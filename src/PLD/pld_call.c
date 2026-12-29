@@ -174,7 +174,7 @@ struct _stSPOLinks {
     struct HIE_tdstSuperObject_* hFatherDyn;
 };
 
-struct stStructDef_ g_stStructArray[228] =
+struct stStructDef_ g_stStructArray[242] =
 {
          1,    1,  128,   12,   44,  164,   16,   24,  436,  400,   12,   12,
         20,  100,   12,  288,    8,   40,   12,   12,   52,   12,   16,   12,
@@ -195,6 +195,8 @@ struct stStructDef_ g_stStructArray[228] =
         28,   12,   20,   36,   20,   12,    8,   12,   20,    8,   40,   12,
          8,   12,  220,   16,   12,   16,   12,   20,   12,   20,    6,  220,
          4,    4,    8,   24,    4,   12,   72,   42,   64,   16,   84,   14,
+         6, 4786,   24,    8,    4,    4,  112,    8,   16,   52,   12,   16,
+        40,    4,
 };
 unsigned int g_ulEngineClass = 2;
 char DAT_005AF33C[] = "I";

@@ -47,7 +47,7 @@ struct IPT_tdstDevice_ {
 
 extern struct IPT_tdstScriptValue_ IPT_g_hScriptKeyValue[];
 extern unsigned char IPT_g_bInputEnabled;
-extern struct IPT_tdstScriptValue_ IPT_g_hScriptPadValue[61];
+extern struct IPT_tdstScriptValue_ IPT_g_hScriptPadValue[86];
 extern char* IPT_g_p_szValidKey;
 
 void IPT_fn_vInitCommandLines(void);

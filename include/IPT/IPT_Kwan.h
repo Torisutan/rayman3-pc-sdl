@@ -20,7 +20,7 @@ struct stDevice {
 };
 
 extern struct IPT_tdstKeyWordElement_* IPT_g_hNextParameter;
-extern unsigned int IPT_g_ulPadAndJoyButtonFlag[16];
+extern unsigned int IPT_g_ulPadAndJoyButtonFlag[32];
 extern struct IPT_tdstEntryElement_* g_h_ActualEntryInput;
 extern float IPT_g_fNormCorrectionTable[46];
 extern unsigned int IPT_g_ulSequenceAnalyseNumber;

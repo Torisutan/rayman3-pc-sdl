@@ -1,8 +1,17 @@
 # Errors of the decompilation
 
-Found against the retail exe (`tools/ref/symbols.py`, `tools/ref/data.py`). "Fixed" names the port's commit or is empty.
+Found against the retail exe (`tools/ref/symbols.py`, `tools/ref/data.py`). Places where the
+source differs from retail; bugs retail has itself are in [BUGS.md](BUGS.md). "Port": corrected here or not. Checked against the
+decompilation at dcb9ce4; every row is looked at again when a newer one is taken over.
 
-| # | Where | Error | Evidence | Fixed |
+| # | Where | Error | Evidence | Port |
 |---|---|---|---|---|
-| 1 | `AI/AIGame/Procedu1.c`, `a_stProcedureTable` entries +c28 (`fn_p_stSelectResolution`) and +c30 (`fn_p_stChangeBrightness`) | The ledger calls 0x004c47b0 `fn_p_stChangeBrightness`, but retail's table has it at the place of `fn_p_stSelectResolution`. The place of `fn_p_stChangeBrightness` holds 0x004b9730, a procedure that passes its parameter to an empty function (0x00401100). One of the two, names or order of the table, is wrong. | table at 0x005c20e0 and 0x005c20e8 | |
-| 2 | `SND/sndcpcwavresobj.cpp`, `CUnknownWav7` | Retail's virtual table has an empty function (0x00433f80) as second entry, the source inherits `CWavResObj::fv_vExecCmd` (0x0041bca0): the class lacks an empty `fv_vExecCmd` of its own. | table at 0x00599134 | |
+| 1 | `AI/AIGame/Procedu1.c`, `a_stProcedureTable` entries +c28 (`fn_p_stSelectResolution`) and +c30 (`fn_p_stChangeBrightness`) | The ledger calls 0x004c47b0 `fn_p_stChangeBrightness`, but retail's table has it at the place of `fn_p_stSelectResolution`. The place of `fn_p_stChangeBrightness` holds 0x004b9730, a procedure that passes its parameter to an empty function (0x00401100). One of the two, names or order of the table, is wrong. | table at 0x005c20e0 and 0x005c20e8 | open |
+| 2 | `SND/sndcpcwavresobj.cpp`, `CUnknownWav7` | Retail's virtual table has an empty function (0x00433f80) as second entry, the source inherits `CWavResObj::fv_vExecCmd` (0x0041bca0): the class lacks an empty `fv_vExecCmd` of its own. | table at 0x00599134 | open |
+| 3 | `Ipt/ipt_main.c`, `IPT_g_ulPadAndJoyButtonFlag` | 16 entries, retail has 32 (1 to 0x80000000). The loops of the source go to 32. | 0x005c5888 | corrected |
+| 4 | `Ipt/ipt_main.c`, `IPT_g_hScriptPadValue` | 61 entries, retail has 86: `JoyButton17` to `JoyButton31`, nine mouse names, `--Last--`. Without the last one the search for a name does not end. | 0x005c55d8 | corrected |
+| 5 | `PLD/pld_call.c`, `g_stStructArray` | 228 entries, retail has 242. The level loader takes the sizes of its structures from it. | 0x005c0700, `g_ulEngineClass` follows at 0x005c08e4 | corrected |
+| 6 | `AI/AIGame/Procedu1.c`, `Procedur.c`, `GAM/Clock.c` | `PRF_C_lMaxNbCheatCodeVariable` is 3, in `GAM/Input.c` 4; entry 3 is used. | `a_p_fnCheatCodeFonction`, 0x005be6f4 | corrected |
+
+Lists the tools write, not repeated here: symbols under another name (`build/ref/missing.txt`, `conflicts.txt`), retail data the source
+has no variable for (`build/ref/gaps.txt`).

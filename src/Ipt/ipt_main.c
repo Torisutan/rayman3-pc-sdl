@@ -134,7 +134,7 @@ struct IPT_tdstScriptValue_ IPT_g_hScriptKeyValue[] =
     { "PadEnter", C_ucKey_PAD_ENTER },
     { "--Last--", -1 },
 };
-struct IPT_tdstScriptValue_ IPT_g_hScriptPadValue[61] =
+struct IPT_tdstScriptValue_ IPT_g_hScriptPadValue[86] =
 {
     { "PadUp", IPT_E_PadUp },
     { "PadDown", IPT_E_PadDown },
@@ -197,8 +197,39 @@ struct IPT_tdstScriptValue_ IPT_g_hScriptPadValue[61] =
     { "JoyButton14", IPT_E_JoyButton14 },
     { "JoyButton15", IPT_E_JoyButton15 },
     { "JoyButton16", IPT_E_JoyButton16 },
+    { "JoyButton17", IPT_E_JoyButton17 },
+    { "JoyButton18", IPT_E_JoyButton18 },
+    { "JoyButton19", IPT_E_JoyButton19 },
+    { "JoyButton20", IPT_E_JoyButton20 },
+    { "JoyButton21", IPT_E_JoyButton21 },
+    { "JoyButton22", IPT_E_JoyButton22 },
+    { "JoyButton23", IPT_E_JoyButton23 },
+    { "JoyButton24", IPT_E_JoyButton24 },
+    { "JoyButton25", IPT_E_JoyButton25 },
+    { "JoyButton26", IPT_E_JoyButton26 },
+    { "JoyButton27", IPT_E_JoyButton27 },
+    { "JoyButton28", IPT_E_JoyButton28 },
+    { "JoyButton29", IPT_E_JoyButton29 },
+    { "JoyButton30", IPT_E_JoyButton30 },
+    { "JoyButton31", IPT_E_JoyButton31 },
+    { "MouseXValue", 0 },
+    { "MouseYValue", 1 },
+    { "MouseZValue", 2 },
+    { "LeftMouseButton", 3 },
+    { "RightMouseButton", 4 },
+    { "MiddleMouseButton", 5 },
+    { "OtherMouseButton", 6 },
+    { "AnyMouseButton", 7 },
+    { "AllMouseButtons", 8 },
+    { "--Last--", -1 },
 };
-unsigned int IPT_g_ulPadAndJoyButtonFlag[16] = { 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768 };
+unsigned int IPT_g_ulPadAndJoyButtonFlag[32] =
+{
+    1, 2, 4, 8, 16, 32, 64, 128,
+    256, 512, 1024, 2048, 4096, 8192, 16384, 32768,
+    65536, 131072, 262144, 524288, 1048576, 2097152, 4194304, 8388608,
+    16777216, 33554432, 67108864, 134217728, 268435456, 536870912, 1073741824, 2147483648U
+};
 unsigned char (*IPT_p_fn_bIsKeyWordValid[IPT_E_NumberOfKeyWord & 0x00ff])(struct IPT_tdstKeyWordElement_*) =
 {
     NULL,
