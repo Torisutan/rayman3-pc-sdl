@@ -44,7 +44,7 @@ To confirm with the retail exe: that nothing sets the FPU again (`WinMain`, 0x00
 ## Measured (2026-12-29, decompilation at dcb9ce4)
 
 - 406 source files, all compile with VC6 SP5 + Processor Pack. The decompilation has never been linked.
-- 209 functions (59,324 bytes, 5 %) have no body in the source, `WinMain` among them; 134 of them are 17 bytes or shorter.
+- 209 functions (59,324 bytes, 5 %) have no body in the source, `WinMain` among them; 131 of them are 17 bytes or shorter.
 - `tools/ref/link.py`, `tools/ref/missing.py`: 253 symbols undefined. 16 MPEG audio (third party), 35 system libraries, 5 known in the
   ledger under another name, 12 of the functions without a body, 19 defined but not visible, 80 with a body of the same name in Rayman M,
   86 found nowhere (JPEG and PNG among them). Many are wrong names of functions that exist: the comparison with retail masks addresses.
