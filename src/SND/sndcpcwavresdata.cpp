@@ -23,6 +23,15 @@ const CClassInfo &usnd::CPCWavResData::fv_roGetClassInfo(void) const
     return fs_roGetPrivateClassInfo();
 }
 
+usnd::CPCWavResData::~CPCWavResData()
+{
+    if (!(m_oWaveFile.f_roGetId() == CUUID::ms_NULL))
+    {
+        delete (CWaveFileIdObj *)m_oWaveFile;
+        m_oWaveFile = NULL;
+    }
+}
+
 CResObj *usnd::CPCWavResData::fv_poCreateResObj(void)
 {
     CResObj *po_Obj;

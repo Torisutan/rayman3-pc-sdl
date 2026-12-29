@@ -257,6 +257,231 @@ int FUN_00401490(int _iReason)
     return 0;
 }
 
+#include <stdio.h>
+#include <string.h>
+#include <direct.h>
+#include <process.h>
+#include <io.h>
+extern char DAT_005d28b8[];
+extern long DAT_007d9cc4;
+extern char DAT_007825c0[];
+extern char DAT_00782600[];
+void fn_v_EngMain_ModuleInit(void);
+void fn_v_EngMain_MainLoop(void);
+void FUN_004477d0(void);
+void FUN_004010b0(void);
+char DAT_0077d0c0[256];
+
+int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR p_szCmdLine, int iShowCmd)
+{
+    BOOL bScreenSaverRunning;
+    HKEY hKey;
+    HANDLE hThread;
+    BOOL bScreenSaverActive;
+    DWORD dwValue;
+    DWORD dwSize;
+    DWORD dwType;
+    RECT stRect;
+    char szPath[260];
+    char szLanguage[256];
+    char szIniFile[260];
+    char szSetup[260];
+    char szIniPath[260];
+    char szAdapter[256];
+    char szGliMode[256];
+    char szIdentifier[256];
+    HMODULE hLibrary;
+    FILE *fp;
+
+    GetWindowsDirectory(szIniFile, MAX_PATH);
+    strcat(szIniFile, "/UbiSoft/Ubi.ini");
+    strcpy(szPath, GetCommandLine() + 1);
+    if (strrchr(szPath, '\\'))
+    {
+        *strrchr(szPath, '\\') = 0;
+        if (_chdir(szPath) == -1)
+        {
+            GetPrivateProfileString("Rayman3", "Directory", "None", szPath, 255, szIniFile);
+            if (stricmp(szPath, "None"))
+                _chdir(szPath);
+        }
+    }
+    else
+    {
+        GetPrivateProfileString("Rayman3", "Directory", "None", szPath, 255, szIniFile);
+        if (stricmp(szPath, "None"))
+            _chdir(szPath);
+    }
+    strcpy(DAT_005d28b8, szPath);
+    _strlwr(DAT_005d28b8);
+    while (strlen(DAT_005d28b8) && DAT_005d28b8[strlen(DAT_005d28b8) - 1] == '\\')
+        DAT_005d28b8[strlen(DAT_005d28b8) - 1] = 0;
+
+    fp = fopen(szIniFile, "rt");
+    GetPrivateProfileString("Rayman3", "Adapter", "", szAdapter, 255, szIniFile);
+    if (fp == NULL || szAdapter[0] == 0)
+    {
+        strcpy(szSetup, DAT_005d28b8);
+        strcat(szSetup, "\\R3_Setup_DX8.exe");
+        fp = fopen(szSetup, "rb");
+        if (fp == NULL)
+        {
+            MessageBox(NULL, "Unable to find R3_Setup_DX8.exe. Please reinstall the game.", "Rayman 3 Error", MB_ICONHAND);
+            return -1;
+        }
+        fclose(fp);
+        _spawnl(_P_WAIT, szSetup, szSetup, NULL);
+        fp = fopen(szIniFile, "rt");
+        if (fp == NULL)
+            return -1;
+    }
+    fclose(fp);
+
+    if (RegOpenKeyEx(HKEY_LOCAL_MACHINE, "SOFTWARE\\UBI SOFT\\RAYMAN 3", 0, KEY_READ, &hKey) == ERROR_SUCCESS)
+    {
+        DAT_007d9cc4 = RegQueryValueEx(hKey, "CompleteInstall", NULL, &dwType, (BYTE *)&dwValue, &dwSize) == ERROR_SUCCESS;
+        if (hKey)
+            RegCloseKey(hKey);
+    }
+    else
+        DAT_007d9cc4 = 0;
+
+    GetPrivateProfileString("Rayman3", "Language", "English", szLanguage, 255, szIniFile);
+    sprintf(DAT_0077d0c0, "%s", "Rayman3");
+    sprintf(GAM_PC_g_szWindowTitle, "%s", "Rayman III");
+    if (!stricmp(szLanguage, "French"))
+    {
+        sprintf(GAM_PC_g_szRestoreTitle, "%s - Restauration des données...", "Rayman III");
+        strcpy(DAT_007825c0, "ou appuyez sur Echap pour quitter Rayman 3.");
+        strcpy(DAT_00782600, "QUITTER");
+        sprintf(GAM_PC_g_szPauseTitle, "%s - Pause", "Rayman III");
+        strcpy(DAT_0077d5e0, "Restauration des données...");
+    }
+    else if (!stricmp(szLanguage, "Spanish"))
+    {
+        sprintf(GAM_PC_g_szRestoreTitle, "%s - Restablecer datos...", "Rayman III");
+        strcpy(DAT_007825c0, "Pulsa ESC para salir Rayman 3.");
+        strcpy(DAT_00782600, "SALIR");
+        sprintf(GAM_PC_g_szPauseTitle, "%s - Rotura", "Rayman III");
+        strcpy(DAT_0077d5e0, "Restablecer datos...");
+    }
+    else if (!stricmp(szLanguage, "Italian"))
+    {
+        sprintf(GAM_PC_g_szRestoreTitle, "%s - Ripristino dati...", "Rayman III");
+        strcpy(DAT_007825c0, "Premi ESC per uscire da Rayman 3.");
+        strcpy(DAT_00782600, "USCIRE");
+        sprintf(GAM_PC_g_szPauseTitle, "%s - Pausa", "Rayman III");
+        strcpy(DAT_0077d5e0, "Ripristino dati...");
+    }
+    else if (!stricmp(szLanguage, "German"))
+    {
+        sprintf(GAM_PC_g_szRestoreTitle, "%s - Daten-Reparatur...", "Rayman III");
+        strcpy(DAT_007825c0, "ESC drücken, um Rayman 3 zu beendigen.");
+        strcpy(DAT_00782600, "BEENDIGEN");
+        sprintf(GAM_PC_g_szPauseTitle, "%s - Pause", "Rayman III");
+        strcpy(DAT_0077d5e0, "Daten-Reparatur...");
+    }
+    else
+    {
+        sprintf(GAM_PC_g_szRestoreTitle, "%s - Restoring data...", "Rayman III");
+        strcpy(DAT_007825c0, "or press ESC to quit Rayman 3.");
+        strcpy(DAT_00782600, "QUIT");
+        sprintf(GAM_PC_g_szPauseTitle, "%s - Pause", "Rayman III");
+        strcpy(DAT_0077d5e0, "Restoring data ...");
+    }
+
+    GAM_PC_g_hSemDraw = CreateSemaphore(NULL, 1, 1, "DRAWSEM");
+    if (hPrevInstance)
+        return -1;
+
+    hLibrary = LoadLibrary("dpnhpast.dll");
+    if (hLibrary == NULL)
+    {
+        if (!stricmp(szLanguage, "French"))
+        {
+            MessageBox(NULL, "Vérifiez votre version de DirectX. La version 8.1 minimum est nécessaire.", "Erreur Rayman 3 ", MB_ICONHAND);
+            return -1;
+        }
+        else if (!stricmp(szLanguage, "Spanish"))
+        {
+            MessageBox(NULL, "Comprueba tu versión de DirectX. Se necesita la versión 8.1 o superior.", "Rayman 3", MB_ICONHAND);
+            return -1;
+        }
+        else if (!stricmp(szLanguage, "Italian"))
+        {
+            MessageBox(NULL, "Controlla la tua versione di DirectX. È necessaria la versione 8.1 o superiore.", "Rayman 3", MB_ICONHAND);
+            return -1;
+        }
+        else if (!stricmp(szLanguage, "German"))
+        {
+            MessageBox(NULL, "Überprüfen Sie, welche DirectX-Version auf Ihrem PC derzeit installiert ist. Sie benötigen DirectX 8.1 oder höher.", "Rayman 3", MB_ICONHAND);
+            return -1;
+        }
+        else
+        {
+            MessageBox(NULL, "Check your version of DirectX. Version 8.1 or higher is required.", "Rayman 3 Error", MB_ICONHAND);
+            return -1;
+        }
+    }
+    FreeLibrary(hLibrary);
+
+    CreateMutex(NULL, TRUE, DAT_0077d0c0);
+    if (GetLastError() == ERROR_ALREADY_EXISTS)
+        return -1;
+
+    GetWindowsDirectory(szIniPath, MAX_PATH);
+    strcat(szIniPath, "/UbiSoft/Ubi.ini");
+    GetPrivateProfileString("Rayman3", "Adapter", "", szAdapter, 255, szIniPath);
+    GetPrivateProfileString("Rayman3", "Identifier", "", szIdentifier, 255, szIniPath);
+    GetPrivateProfileString("Rayman3", "Gli_Mode", "", szGliMode, 255, szIniPath);
+    if (szAdapter[0] == 0 || szIdentifier[0] == 0 || szGliMode[0] == 0)
+    {
+        sprintf(szPath, "Please run the %s setup.", "Rayman III");
+        sprintf(szSetup, "%s not initialized.", "Rayman III");
+        Erm_fn_iMessageBox(szPath, szSetup, 0);
+        exit(-1);
+    }
+    DAT_0077d0a8 = szGliMode[0] != '0';
+    GAM_PC_g_hInstance = hInstance;
+    DuplicateHandle(GetCurrentProcess(), GetCurrentThread(), GetCurrentProcess(), &hThread, THREAD_ALL_ACCESS, FALSE, 0);
+    DAT_0077d4c8 = hThread;
+    strcpy(GAM_g_szCmdLine, p_szCmdLine);
+    SetErrorMode(SEM_FAILCRITICALERRORS);
+    if (strstr(p_szCmdLine, "-cc"))
+        return 0;
+
+    fn_v_EngMain_ModuleInit();
+    if (!GAM_fn_bCreateMainWindow(hInstance, iShowCmd, DAT_0077d0a8))
+        return -1;
+    FUN_00401310();
+    FUN_00401320();
+    FUN_004477d0();
+    GLI_xInitGli();
+    GetWindowRect(GetDesktopWindow(), &stRect);
+    MoveWindow(g_hWnd, (stRect.right - (long)GLI_fn_lDisplayModeWidth()) / 2, (stRect.bottom - (long)GLI_fn_lDisplayModeHeight()) / 2,
+               GLI_fn_lDisplayModeWidth() + 12, GLI_fn_lDisplayModeHeight() + 32, TRUE);
+    FUN_004010b0();
+    SystemParametersInfo(SPI_GETSCREENSAVEACTIVE, 0, &bScreenSaverActive, 0);
+    SystemParametersInfo(SPI_SETSCREENSAVEACTIVE, 0, NULL, 0);
+    ShowCursor(FALSE);
+    bScreenSaverRunning = 0;
+    SystemParametersInfo(SPI_SCREENSAVERRUNNING, TRUE, &bScreenSaverRunning, 0);
+    DAT_0077d0b4 = 1;
+    fn_v_EngMain_MainLoop();
+    FUN_004725a0();
+    MOR_fn_vRemoveAllMorphedObjects();
+    fn_vLastDeinitMorphTaskList();
+    VIG_fn_vFreeVignette();
+    FUN_00472150();
+    GLI_vCloseGli();
+    bScreenSaverRunning = 0;
+    SystemParametersInfo(SPI_SCREENSAVERRUNNING, FALSE, &bScreenSaverRunning, 0);
+    ShowCursor(TRUE);
+    SystemParametersInfo(SPI_SETSCREENSAVEACTIVE, bScreenSaverActive, NULL, 0);
+    CloseHandle(hThread);
+    return 0;
+}
+
 BOOL GAM_fn_bCreateMainWindow(HINSTANCE hInstance, int iShowCmd, BOOL bFullScreen)
 {
     WNDCLASS stWndClass;
@@ -410,4 +635,47 @@ void FUN_00402560(void)
         if (!DAT_0077d0b0 && !DAT_0077d0b4)
             Sleep(0);
     }
+}
+extern int DAT_0077d0b8;
+LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uiMsg, WPARAM wParam, LPARAM lParam)
+{
+    switch (uiMsg)
+    {
+    case WM_ACTIVATEAPP:
+        DAT_0077d0b0 = wParam;
+        break;
+    case WM_CLOSE:
+        FUN_004013a0();
+        DAT_0077d0b8 = 1;
+        if (GAM_PC_g_hSemDraw)
+            CloseHandle(GAM_PC_g_hSemDraw);
+        GAM_PC_g_hSemDraw = NULL;
+        PostQuitMessage(0);
+        return 0;
+    case WM_SETCURSOR:
+        if (DAT_0077d0b0 && DAT_0077d0b4 && DAT_0077d0a8)
+        {
+            FUN_00401320();
+            return 1;
+        }
+        break;
+    case WM_SYSCOMMAND:
+        switch (wParam)
+        {
+        case SC_SIZE:
+        case SC_MOVE:
+        case SC_MAXIMIZE:
+        case SC_KEYMENU:
+        case SC_MONITORPOWER:
+            if (DAT_0077d0a8)
+                return 1;
+            break;
+        }
+        break;
+    case WM_NCHITTEST:
+        if (DAT_0077d0a8)
+            return 1;
+        break;
+    }
+    return DefWindowProc(hWnd, uiMsg, wParam, lParam);
 }

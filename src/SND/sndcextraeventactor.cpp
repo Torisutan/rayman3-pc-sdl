@@ -514,6 +514,105 @@ extern "C" void SND_fn_vSetSwitchMaterial(int iNB)
     g_uiNextSwitchValue = iNB;
 }
 
+extern "C" int SND_fn_iGetSwitchMaterial(void)
+{
+    return g_uiLastSwitchValue;
+}
+
+unsigned char CExtraEventActor::mfn_bPlay(const CEventResData &ro_EventResData, int s32_EventId, void (__stdcall *pfn_Proc)(int))
+{
+    CResObj *po_ResObj;
+    CResData *po_ResData;
+
+    if (mbAllSoundPaused)
+        return 0;
+    po_ResData = ro_EventResData.m_oTargetRes;
+    if (!po_ResData)
+        return 0;
+
+    CActorProgramContext &ro_Context = mpoActorObj->m_oProgramContext;
+
+    if (!fn_bIsResourcesAllowed(*po_ResData))
+        return 0;
+    if (&po_ResData->fv_roGetResType() == &CSwitchResType::fs_roGetInst())
+    {
+        CSwitchResData *pSwitchResData = (CSwitchResData *)po_ResData;
+        unsigned int uiInfoType = pSwitchResData->m_uiUnknown1C;
+
+        if (g_uiNextSwitchValue == (unsigned int)-1)
+            g_uiLastSwitchValue = mpoActorType->mstIActor.Switch(ms32ACPObjectId, uiInfoType);
+        else
+            g_uiLastSwitchValue = g_uiNextSwitchValue;
+        po_ResObj = pSwitchResData->f_poCreateResObjForValue(g_uiLastSwitchValue);
+    }
+    else
+    {
+        po_ResObj = po_ResData->fv_poCreateResObj();
+        g_uiLastSwitchValue = (unsigned int)-1;
+    }
+    if (!po_ResObj)
+        return 0;
+    if (&po_ResObj->f_roGetResData().fv_roGetResType() == &CWavResType::fs_roGetInst())
+    {
+        switch (g_bUseMarkersForNextRequest)
+        {
+        case 1:
+            {
+                CNotifTarget *a1_Params[1];
+
+                a1_Params[0] = &g_oMarkerNotifTarget;
+                po_ResObj->fv_vExecCmd(0x3F5, a1_Params);
+            }
+            break;
+        }
+    }
+
+    CResObjParams *poParams = CResObjParamsPool::fs_poGetParams();
+
+    poParams->f_vSet(s32_EventId, po_ResData, pfn_Proc);
+    poParams->f_vInsertAfter(&m_oResObjParams);
+    ro_Context.fv_vAddRunningObj(*po_ResObj, poParams, -1, false, 0);
+    if (ro_EventResData.m_eEventType != ESTOPANDGO)
+    {
+        if (ro_EventResData.m_fCoeffA != 0.0)
+        {
+            float fNewPitch = (2 * rand() - RAND_MAX) * ro_EventResData.m_fCoeffA * (1.0f / RAND_MAX) + 1.0f;
+
+            if (fNewPitch <= 0.0f)
+                fNewPitch = 1e-7f;
+            po_ResObj->fv_vExecCmd(12, &fNewPitch);
+        }
+        po_ResObj->fv_vExecCmd(0, NULL);
+        return 1;
+    }
+    else
+    {
+        int s32_StopLowWord = 0;
+        int s32_StopHighWord = 0;
+        int s32_PlayLowWord = 0;
+        int s32_PlayHighWord = 0;
+        stMiniStackDesc st_Stack[4] = {
+            {1, &s32_StopLowWord},
+            {1, &s32_StopHighWord},
+            {1, &s32_PlayLowWord},
+            {1, &s32_PlayHighWord},
+        };
+        CEventResData *po_EventResData;
+        unsigned char b_Answer;
+
+        mpoActorObj->fv_vCallHandler("OnGetStopNGoIds", st_Stack);
+        ro_Context.fv_vRemoveRunningObj(*po_ResObj);
+
+        CUUID o_StopId(s32_StopHighWord, s32_StopLowWord);
+        CUUID o_PlayId(s32_PlayHighWord, s32_PlayLowWord);
+
+        CIdObjPtrMgr &ro_Mgr = CIdObjPtrMgr::fs_roGetInst();
+        po_EventResData = (CEventResData *)ro_Mgr.f_poGetIdObj(o_PlayId);
+        b_Answer = mfn_bExecute(1, o_StopId);
+        return po_EventResData && mfn_bPlay(*po_EventResData, s32_EventId, pfn_Proc) && b_Answer;
+    }
+}
+
 unsigned char CExtraEventActor::mfn_bExecute(int s32_CmdId, const CUUID &roId)
 {
     CResObjParams *pParams = m_oResObjParams.m_poNext;

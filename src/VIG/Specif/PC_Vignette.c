@@ -179,6 +179,59 @@ void __cdecl GLI_RefreshUiSurfaceUnsynchronized(void)
     GLI_fn_vBlitSurfaceForBlitInBackBuffer(VIG_g_stActualVignette.p_stSurface, VIG_g_stActualVignette.lBufferDimC, VIG_g_stActualVignette.lBufferDim8, stViewAttrib.dwClipLeftInPix, stViewAttrib.dwClipTopInPix, stViewAttrib.dwClipRightInPix, stViewAttrib.dwClipBottomInPix, 0);
 }
 
+void __cdecl VIG_fn_vSetPointToMemoryBuffer(long lX, long lY, float *a_xColor)
+{
+    float a_xResult[4];
+
+    if (lX >= 0 && lX < VIG_g_stActualVignette.lBufferDimC && lY >= 0 && lY < VIG_g_stActualVignette.lBufferDim8)
+    {
+        if (VIG_g_stActualVignette.ucBitsPerPixel == 32)
+        {
+            unsigned char *p_ucPixel = &VIG_g_stActualVignette.p_ucBuffer[(lY * VIG_g_stActualVignette.lBufferDimC + lX) * 4];
+
+            a_xResult[0] = (float)(p_ucPixel[0] / 255.0) * a_xColor[3] + a_xColor[0] * (1.0f - a_xColor[3]);
+            a_xResult[1] = (float)(p_ucPixel[1] / 255.0) * a_xColor[3] + a_xColor[1] * (1.0f - a_xColor[3]);
+            a_xResult[2] = (float)(p_ucPixel[2] / 255.0) * a_xColor[3] + a_xColor[2] * (1.0f - a_xColor[3]);
+            VIG_g_stActualVignette.p_ucBuffer[(lY * VIG_g_stActualVignette.lBufferDimC + lX) * 4] = (unsigned char)(a_xResult[0] * 255.0f);
+            VIG_g_stActualVignette.p_ucBuffer[(lY * VIG_g_stActualVignette.lBufferDimC + lX) * 4 + 1] = (unsigned char)(a_xResult[1] * 255.0f);
+            VIG_g_stActualVignette.p_ucBuffer[(lY * VIG_g_stActualVignette.lBufferDimC + lX) * 4 + 2] = (unsigned char)(a_xResult[2] * 255.0f);
+        }
+        else if (VIG_g_stActualVignette.ucBitsPerPixel == 16)
+        {
+            struct GLD_stPixelFormat stPixelFormat;
+            unsigned short *p_uwPixel;
+            unsigned short uwPixel;
+            unsigned short uwRed;
+            unsigned short uwGreen;
+            unsigned short uwBlue;
+            unsigned short uwColor;
+            long lRedLoss;
+            long lGreenLoss;
+            long lBlueLoss;
+
+            FUN_00485020(VIG_g_stActualVignette.p_stSurface, &stPixelFormat);
+            lRedLoss = 8 - stPixelFormat.lRedNbBits;
+            lBlueLoss = 8 - stPixelFormat.lBlueNbBits;
+            lGreenLoss = 8 - stPixelFormat.lGreenNbBits;
+            p_uwPixel = &((unsigned short *)VIG_g_stActualVignette.p_ucBuffer)[lY * VIG_g_stActualVignette.lBufferDimC + lX];
+            uwPixel = *p_uwPixel;
+{a_xResult[0] = (unsigned short)((unsigned short)(uwPixel & stPixelFormat.ulRedMask) >> stPixelFormat.lRedShift << lRedLoss);
+a_xResult[0] = a_xResult[0] * a_xColor[3] + a_xColor[0] * (1.0 - a_xColor[3]) * 255.0;
+a_xResult[1] = (unsigned short)((unsigned short)(uwPixel & stPixelFormat.ulGreenMask) >> stPixelFormat.lGreenShift << lGreenLoss);
+a_xResult[1] = a_xResult[1] * a_xColor[3] + a_xColor[1] * (1.0 - a_xColor[3]) * 255.0;
+a_xResult[2] = (unsigned short)((unsigned short)(uwPixel & stPixelFormat.ulBlueMask) >> stPixelFormat.lBlueShift << lBlueLoss);
+a_xResult[2] = a_xResult[2] * a_xColor[3] + a_xColor[2] * (1.0 - a_xColor[3]) * 255.0;
+            uwColor = (unsigned char)a_xResult[0] >> lRedLoss;
+            uwPixel = uwColor << stPixelFormat.lRedShift;
+            uwColor = (unsigned char)a_xResult[1] >> lGreenLoss;
+            uwPixel |= uwColor << stPixelFormat.lGreenShift;
+            uwColor = (unsigned char)a_xResult[2] >> lBlueLoss;
+            uwPixel |= uwColor << stPixelFormat.lBlueShift;
+            *p_uwPixel = uwPixel;
+}        }
+    }
+}
+
 void CDAPFN0506_X_VIG_fn_vAddBarToVignette(void)
 {
     CDAPFN_ENDMARK_X(VIG_fn_vAddBarToVignette);
@@ -207,6 +260,38 @@ void __cdecl VIG_fn_vAddBarToVignette(void)
     FUN_00485000(VIG_g_stActualVignette.p_stSurface, &VIG_g_stActualVignette.p_ucBuffer);
     VIG_fn_vRefreshBarToVignette(0, VIG_g_stActualVignette.ulProgressBarCurPos);
     CDAPFN_ENDMARK(VIG_fn_vAddBarToVignette);
+}
+
+void __cdecl VIG_fn_vRefreshBarToVignette(unsigned long old_progress, unsigned long new_progress)
+{
+    unsigned long ulWidth, ulHeight;
+    unsigned long ulX, ulY;
+    unsigned long ulYUp, ulYDown, ulXLeft, ulXRight;
+    float         a_xColor[4];
+
+    if (old_progress < new_progress)
+    {
+        VIG_g_stActualVignette.p_ucBuffer = FUN_00484fd0(VIG_g_stActualVignette.p_stSurface);
+        ulWidth  = VIG_g_stActualVignette.ulBarXEnd - VIG_g_stActualVignette.ulBarXStart;
+        ulHeight = VIG_g_stActualVignette.ulBarYEnd - VIG_g_stActualVignette.ulBarYStart;
+        for (ulY = VIG_g_stActualVignette.ulBarYStart + 2; ulY <= VIG_g_stActualVignette.ulBarYEnd - 2U; ulY++)
+        {
+            ulYUp   = ulY - VIG_g_stActualVignette.ulBarYStart;
+            ulYDown = VIG_g_stActualVignette.ulBarYEnd - ulY;
+            for (ulX = VIG_g_stActualVignette.ulBarXStart + old_progress + 2; ulX <= VIG_g_stActualVignette.ulBarXStart + new_progress + 1; ulX++)
+            {
+                ulXLeft  = ulX - VIG_g_stActualVignette.ulBarXStart;
+                ulXRight = VIG_g_stActualVignette.ulBarXEnd - ulX;
+                a_xColor[0] = VIG_g_stActualVignette.a_xCornerBlend[0][0] * (float)((ulWidth - ulXLeft) * (ulHeight - ulYUp)) / (float)(ulWidth * ulHeight) + VIG_g_stActualVignette.a_xCornerBlend[1][0] * (float)((ulWidth - ulXRight) * (ulHeight - ulYUp)) / (float)(ulWidth * ulHeight) + VIG_g_stActualVignette.a_xCornerBlend[2][0] * (float)((ulWidth - ulXLeft) * (ulHeight - ulYDown)) / (float)(ulWidth * ulHeight) + VIG_g_stActualVignette.a_xCornerBlend[3][0] * (float)((ulWidth - ulXRight) * (ulHeight - ulYDown)) / (float)(ulWidth * ulHeight);
+                a_xColor[1] = VIG_g_stActualVignette.a_xCornerBlend[0][1] * (float)((ulWidth - ulXLeft) * (ulHeight - ulYUp)) / (float)(ulWidth * ulHeight) + VIG_g_stActualVignette.a_xCornerBlend[1][1] * (float)((ulWidth - ulXRight) * (ulHeight - ulYUp)) / (float)(ulWidth * ulHeight) + VIG_g_stActualVignette.a_xCornerBlend[2][1] * (float)((ulWidth - ulXLeft) * (ulHeight - ulYDown)) / (float)(ulWidth * ulHeight) + VIG_g_stActualVignette.a_xCornerBlend[3][1] * (float)((ulWidth - ulXRight) * (ulHeight - ulYDown)) / (float)(ulWidth * ulHeight);
+                a_xColor[2] = VIG_g_stActualVignette.a_xCornerBlend[0][2] * (float)((ulWidth - ulXLeft) * (ulHeight - ulYUp)) / (float)(ulWidth * ulHeight) + VIG_g_stActualVignette.a_xCornerBlend[1][2] * (float)((ulWidth - ulXRight) * (ulHeight - ulYUp)) / (float)(ulWidth * ulHeight) + VIG_g_stActualVignette.a_xCornerBlend[2][2] * (float)((ulWidth - ulXLeft) * (ulHeight - ulYDown)) / (float)(ulWidth * ulHeight) + VIG_g_stActualVignette.a_xCornerBlend[3][2] * (float)((ulWidth - ulXRight) * (ulHeight - ulYDown)) / (float)(ulWidth * ulHeight);
+                a_xColor[3] = VIG_g_stActualVignette.a_xCornerBlend[0][3] * (float)((ulWidth - ulXLeft) * (ulHeight - ulYUp)) / (float)(ulWidth * ulHeight) + VIG_g_stActualVignette.a_xCornerBlend[1][3] * (float)((ulWidth - ulXRight) * (ulHeight - ulYUp)) / (float)(ulWidth * ulHeight) + VIG_g_stActualVignette.a_xCornerBlend[2][3] * (float)((ulWidth - ulXLeft) * (ulHeight - ulYDown)) / (float)(ulWidth * ulHeight) + VIG_g_stActualVignette.a_xCornerBlend[3][3] * (float)((ulWidth - ulXRight) * (ulHeight - ulYDown)) / (float)(ulWidth * ulHeight);
+                if (ulX <= VIG_g_stActualVignette.ulBarXEnd - 2U)
+                    VIG_fn_vSetPointToMemoryBuffer(ulX, ulY, a_xColor);
+            }
+        }
+        FUN_00485000(VIG_g_stActualVignette.p_stSurface, &VIG_g_stActualVignette.p_ucBuffer);
+    }
 }
 
 void __cdecl VIG_fn_vAddToProgressBar(long lIncrement)

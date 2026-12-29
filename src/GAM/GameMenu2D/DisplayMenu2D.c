@@ -905,6 +905,94 @@ void fn_vChangeCurrentSelectedChar(void)
     }
 }
 
+void fn_vDrawSavePage(void)
+{
+    char szChar[50];
+    int l;
+    int i;
+    char* szTmp;
+    unsigned int j;
+    int c;
+    int N;
+    float fL;
+    float fH;
+
+    szTmp = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[39].hText);
+    N = strlen(szTmp);
+    i = 0;
+    l = 0;
+
+    fn_vDrawTitleFrame(g_XText - 5.0f, 16.0f, g_XText + 50.0f, 28.0f);
+
+    sprintf(szChar, "\\z300:%s  ", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[40].hText));
+    FUN_004650b0(10.0f * g_XText, 250.0f, szChar, M2D_C_ulTextColor);
+    FUN_00464ee0(szChar, &fL, &fH);
+    fL *= 10.0f;
+
+    for (j = 0; j < strlen(g_CurrentNameForSavePage); j++)
+    {
+        if (j == g_NbCharForSaveName - 1)
+        {
+            sprintf(szChar, "%c", g_CurrentNameForSavePage[j]);
+            fn_vDrawSelectedText(10.0f * g_XText + 49.0f * j + fL, 250.0f, szChar);
+        }
+        else
+        {
+            sprintf(szChar, "\\jc\\z300:%c", g_CurrentNameForSavePage[j]);
+            FUN_004650b0(10.0f * g_XText + 49.0f * j + fL, 250.0f, szChar, M2D_C_ulTextColor);
+        }
+    }
+
+    for (j = strlen(g_CurrentNameForSavePage); j < g_NbCharForSaveName; j++)
+    {
+        if (j == strlen(g_CurrentNameForSavePage))
+        {
+            sprintf(szChar, "-");
+            fn_vDrawSelectedText(10.0f * g_XText + 49.0f * j + fL, 250.0f, szChar);
+        }
+        else
+        {
+            sprintf(szChar, "\\jc\\z300:-");
+            FUN_004650b0(10.0f * g_XText + 49.0f * j + fL, 250.0f, szChar, M2D_C_ulTextColor);
+        }
+    }
+
+    if (g_CurrentLineForSelection < g_NbLineForSelection - 1)
+    {
+        if (g_CurrentColForSelection + g_CurrentLineForSelection * g_NbColForSelection >= N)
+            g_CurrentColForSelection = N - g_CurrentLineForSelection * g_NbColForSelection - 1;
+    }
+
+    while (i < N)
+    {
+        for (c = 0; c < g_NbColForSelection; c++)
+        {
+            if (c == g_CurrentColForSelection && l == g_CurrentLineForSelection)
+            {
+                sprintf(szChar, "%c", szTmp[i++]);
+                fn_vDrawSelectedText(10.0f * (g_XText + 4.9f * c), (float)((8 * l + 40) * 10), szChar);
+            }
+            else
+            {
+                sprintf(szChar, "\\jc\\z300:%c", szTmp[i++]);
+                FUN_004650b0(10.0f * (g_XText + 4.9f * c), (float)((8 * l + 40) * 10), szChar, M2D_C_ulTextColor);
+            }
+        }
+        l++;
+    }
+
+    if (g_CurrentLineForSelection < g_NbLineForSelection - 1)
+    {
+        sprintf(szChar, "\\jc\\z300:%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[58].hText));
+        FUN_004650b0(390.0f, (float)((8 * l + 43) * 10), szChar, M2D_C_ulTextColor);
+    }
+    else
+    {
+        sprintf(szChar, "%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[58].hText));
+        fn_vDrawSelectedText(390.0f, (float)((8 * l + 43) * 10), szChar);
+    }
+}
+
 void FUN_00467840(void)
 {
     char szMsg[50];

@@ -2281,6 +2281,111 @@ void FUN_00458360(struct GEO_tdstGeometricObject_* p_stGeoObj, unsigned int ulNb
         FUN_00457c60(p_stGeoObj, a_cModifiedPoint);
 }
 
+void fn_vComputeGeometricJobs(struct HIE_tdstSuperObject_* p_stActorSO)
+{
+    struct GEO_tdstElementDeformationSetInfo_* p_stDeformationSetInfo;
+    unsigned char bWithShadow;
+    struct HIE_tdstSuperObject_* p_stWorkSO;
+    struct PO_tdstPhysicalObject_** pp_stPhysicalObject;
+    unsigned int ulNbVertices;
+    unsigned short uwCurrentChannel;
+    unsigned char bDeformationInAnim;
+    short xMorphTask;
+    struct GEO_tdstGeometricObject_* p_GeoObjToChange;
+    struct PO_tdstPhysicalObject_* hPhysicalObject;
+    unsigned int index;
+    unsigned int Found;
+    struct tdstPLA_Deformation_ stDeformation;
+    struct stSwapInfo_* p_stSwapInfo;
+
+    uwCurrentChannel = 0;
+    bWithShadow = (p_stActorSO->ulFlags & 0x200000) ? 1 : 0;
+    gp_stActorSO = p_stActorSO;
+    gh_st3dData = p_stActorSO->hLinkedObject.p_stCharacter->h_3dData;
+    gulNumberOfChannels = gh_st3dData->ulNumberOfChannels;
+
+    if (gh_st3dData->stFrame3d.stDeformation.ulNbOfDeformationLinks && PLA_bCheckDistForDEnv(p_stActorSO))
+        bDeformationInAnim = 1;
+    else
+        bDeformationInAnim = 0;
+
+    if (MOR_fn_bIsCharacterMorphed(p_stActorSO) || bDeformationInAnim)
+    {
+        while (1)
+        {
+            p_GeoObjToChange = NULL;
+            if (uwCurrentChannel >= gulNumberOfChannels)
+                break;
+            if (gh_st3dData->hArrayOfChannels[uwCurrentChannel].hZoomSupObject)
+                p_stWorkSO = gh_st3dData->hArrayOfChannels[uwCurrentChannel].hZoomSupObject;
+            else if (gh_st3dData->hArrayOfChannels[uwCurrentChannel].hSupObject)
+                p_stWorkSO = gh_st3dData->hArrayOfChannels[uwCurrentChannel].hSupObject;
+            else
+            {
+                uwCurrentChannel++;
+                continue;
+            }
+
+            xMorphTask = MOR_fn_xGetMorphTaskIndex(p_stActorSO, uwCurrentChannel);
+            if (xMorphTask != -1)
+            {
+                MOR_fn_vDoMorph(xMorphTask);
+                hPhysicalObject = MOR_fn_hGetMorphedObject(xMorphTask);
+                p_stWorkSO->hLinkedObject.p_stPhysicalObject = hPhysicalObject;
+                p_stWorkSO->ulTypeOfLinkedObject = hPhysicalObject ? 8 : 1;
+                p_GeoObjToChange = hPhysicalObject->_hVisualSet->d_p_stLodDefinitions->p_stGeometricObject;
+            }
+
+            if (p_stWorkSO->ulTypeOfLinkedObject != 8)
+            {
+                uwCurrentChannel++;
+                continue;
+            }
+
+            pp_stPhysicalObject = &p_stWorkSO->hLinkedObject.p_stPhysicalObject;
+            Found = 0;
+            index = 0;
+            while (!Found && index < gulSwapAllocationIndex)
+            {
+                if (gax_stSwapInfo[index].p_stSuperObject == p_stActorSO && gax_stSwapInfo[index].pp_stPhysicalObject == pp_stPhysicalObject)
+                    Found++;
+                else
+                    index++;
+            }
+
+            if (Found)
+            {
+                FUN_00458200(&gax_stSwapInfo[index], pp_stPhysicalObject);
+                GLI_vApplyChangesToObjectVertices(&gax_stSwapInfo[index].stGeoObjTemp, bWithShadow);
+                uwCurrentChannel++;
+                continue;
+            }
+
+            ulNbVertices = (*pp_stPhysicalObject)->_hVisualSet->d_p_stLodDefinitions->p_stGeometricObject->xNbPoints;
+            p_stDeformationSetInfo = PLA_fn_hGetDeformationSetInfo((*pp_stPhysicalObject)->_hVisualSet->d_p_stLodDefinitions->p_stGeometricObject);
+
+            if (p_stDeformationSetInfo)
+            {
+                fn_vGetDeformationInfoForChannel(uwCurrentChannel, &stDeformation);
+                if (stDeformation.ulNbOfDeformationLinks)
+                {
+                    p_stSwapInfo = FUN_004581e0();
+                    FUN_00458090(p_stSwapInfo, pp_stPhysicalObject, p_stActorSO);
+                    FUN_00458190(ulNbVertices, &p_stSwapInfo->stGeoObjTemp.d_stListOfPoints, &p_stSwapInfo->stGeoObjTemp.d_stListOfPointsNormals, bWithShadow);
+                    FUN_00458120(p_stSwapInfo, ulNbVertices, bWithShadow);
+                    FUN_00458360(&p_stSwapInfo->stGeoObjTemp, ulNbVertices, uwCurrentChannel, &stDeformation, p_stDeformationSetInfo, bWithShadow);
+                    p_GeoObjToChange = &p_stSwapInfo->stGeoObjTemp;
+                }
+            }
+
+            if (p_GeoObjToChange)
+                GLI_vApplyChangesToObjectVertices(p_GeoObjToChange, bWithShadow);
+            uwCurrentChannel++;
+        }
+    }
+
+}
+
 struct tdstState_* fn_hMergeAnimForInterpolation(struct tdstAnim3d_* p_stPreviousAnim, unsigned short uwPreviousFrame, struct tdstState_* h_WantedState, unsigned short uwFirstFrameInWantedState, struct HIE_tdstSuperObject_* p_stSuperObject, unsigned int ulNbFramesForIntermAnim, float xNLParameter)
 {
     struct tdstState_* h_Result;

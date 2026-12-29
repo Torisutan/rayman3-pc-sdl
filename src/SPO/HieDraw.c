@@ -389,6 +389,258 @@ void FUN_0051c300(GLD_tdxHandleToViewportAttributes hVpt, struct HIE_tdstSuperOb
     }
 }
 
+ACP_tdxBool fn_b3dDataCanComputeLight(struct HIE_tdstSuperObject_* hSprObj);
+void __cdecl GLI_vSetLightActivityForChar(int iNum, unsigned char ucState);
+unsigned char GLI_bDoesLightAffectBV(struct GLI_tdstLight_ *p_stLight, struct MTH3D_tdstVector_ *p_stCenter, MTH_tdxReal xRadius);
+void FUN_00592150(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct MTH3D_tdstVector_ *_p_stAmbientColor, struct MTH3D_tdstVector_ *_p_stDirection, struct MTH3D_tdstVector_ *_p_stColor);
+void HIE_fn_vSendCharacterToViewport(struct GLD_tdstViewportAttributes_ *_hVpt, struct HIE_tdstSuperObject_ *_hSprObj, long _DrawMask, long _lCullingResult)
+{
+    void* pvTmp;
+    struct HIE_tdstSuperObject_ *hChild;
+    struct GLI_tdstLight_ *hLight;
+    void *hBoundingSphere;
+    ACP_tdxBool bCanComputeLight, bDisplayed, bIsACinematicActor, bOnPlatform, bDynamicShadowOn;
+    MTH_tdxReal xTransparencyZoneLevel, xTransparencyZoneMax, xMaxZone, xMinZone;
+    unsigned long ulCustomBit, ulFlags, ulDrawMask;
+    unsigned char ucIndex1, ucIndex2, ucNbRLIUse;
+    MTH_tdxReal xPercent;
+    struct MTH3D_tdstVector_ *p_stSphereCenter;
+    MTH_tdxReal xSphereRadius;
+    struct HIE_tdstSuperObject_ *hFather;
+    struct MAT_tdstTransformation_ *hMatrix;
+    struct tdst3dData_ *h_3dData;
+    long iLight;
+    unsigned long i;
+
+    hLight = NULL;
+    xTransparencyZoneLevel = 0.0f;
+    xTransparencyZoneMax = 0.0f;
+    ulFlags = 0;
+    ulDrawMask = 0;
+    p_stSphereCenter = NULL;
+    xSphereRadius = 0.0f;
+    bDynamicShadowOn = FALSE;
+
+    FUN_0051c300(_hVpt, _hSprObj, _DrawMask);
+    HIE_fn_vRefreshHierarchy(_hSprObj);
+    if (HIE_fn_SO_bIsSuperimposed(_hSprObj) || !M_ObjectIsActive((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(_hSprObj)))
+        return;
+
+    ulCustomBit = fn_ulStandardGameGetCustomBitsSO(_hSprObj);
+    if (HIE_fn_SO_bIsHidden(_hSprObj) || (_hSprObj->lIL_Status == 4 && !(g_stEngineStructure.stEngineTimer.ulTrameNumber & 1)))
+    {
+        struct tdstStandardGame_ *hStdGame = M_GetMSHandle(_hSprObj, StandardGame);
+        fn_vStandardGameSetCustomBits(hStdGame, ulCustomBit | GAM_C_CustBitOutOfVisibility);
+        fn_vStandardGameSetUselessCulling(hStdGame, FALSE);
+        return;
+    }
+
+    bOnPlatform = FALSE;
+    hFather = HIE_M_hGetSuperObjectFather(_hSprObj);
+    if (hFather && (HIE_fn_ulGetSuperObjectType(hFather) == HIE_C_ulActor) && (fn_ucStandardGameGetPlatFormType(M_GetMSHandle(hFather, StandardGame)) != 0))
+    {
+        bOnPlatform = TRUE;
+        HIE_fn_vPushMatrix(hFather);
+        HIE_fn_vPushOnCameraMatrixStack(hFather);
+    }
+
+    HIE_fn_vPushMatrix(_hSprObj);
+    HIE_fn_vPushOnCameraMatrixStack(_hSprObj);
+
+    h_3dData = M_GetMSHandle(_hSprObj, 3dData);
+    bIsACinematicActor = (ACP_tdxBool)(h_3dData->h_CurrentCineActor != NULL);
+    GLI_g_CurrentSkinIndex = -1;
+    GLI_g_CurrentSkinMaterial = 0;
+    if (h_3dData->NbSkinMaterials != 0)
+    {
+        for (i = 0; i < h_3dData->NbSkinMaterials; i++)
+        {
+            GLI_vSetCurrentAnimatedTextureNumber(h_3dData->hSkinMaterial[i], h_3dData->xSkinIndex[i]);
+            GLI_vLockAnimatedTexture(h_3dData->hSkinMaterial[i]);
+        }
+    }
+
+    hBoundingSphere = _hSprObj->hVisualBoundingVolume;
+    if (hBoundingSphere)
+    {
+        p_stSphereCenter = COL_fn_pGetCenterPointOfBoundingSphere(hBoundingSphere);
+        xSphereRadius = COL_fn_xGetRadiusOfBoundingSphere(hBoundingSphere);
+    }
+    if (ulCustomBit & GAM_C_CustBitUsesTransparencyZone)
+    {
+        xTransparencyZoneMax = GEO_xGetZFar();
+        xTransparencyZoneLevel = GEO_xGetZFarTransparencyZone();
+        xMaxZone = MTH_M_xLongToReal(fn_ucStandardGameGetTransparencyZoneMaxSO(_hSprObj));
+        xMinZone = MTH_M_xLongToReal(fn_ucStandardGameGetTransparencyZoneMinSO(_hSprObj));
+
+        if (MTH_M_bIsNull(xTransparencyZoneMax))
+        {
+            GEO_vSetZFar(xMaxZone);
+            GEO_vSetZFarTransparencyZone(MTH_M_xSub(xMaxZone, xMinZone));
+        }
+        else if (MTH_M_bLess(xMinZone, xTransparencyZoneMax))
+        {
+            GEO_vSetZFar(MTH_M_xMin(xTransparencyZoneMax, xMaxZone));
+            GEO_vSetZFarTransparencyZone(MTH_M_xSub(GEO_xGetZFar(), xMinZone));
+        }
+        ulFlags = HIE_fn_SO_ulGetFlags(_hSprObj);
+        _hSprObj->ulFlags = ulFlags | HIE_C_Flag_ModuleTransparency;
+        ulDrawMask = HIE_fn_lGetSuperObjectDrawMask(_hSprObj);
+        HIE_fn_vSetSuperObjectDrawMask(_hSprObj, ulDrawMask & ~GLI_C_lIsNotGrided);
+        _lCullingResult &= ~(GEO_C_lCullingNear | GEO_C_lCullingFar);
+    }
+    if ((_lCullingResult != GEO_C_lCullingIn) && hBoundingSphere)
+        _lCullingResult = GEO_lCullingSphereNoMMM(_hVpt, p_stSphereCenter, xSphereRadius, HIE_fn_hGetSuperObjectGlobalMatrix(_hSprObj), _lCullingResult);
+    else
+        _lCullingResult = GEO_C_lCullingIn;
+
+    _DrawMask |= ~HIE_C_InheritableFlags;
+    _DrawMask &= HIE_fn_lGetSuperObjectDrawMask(_hSprObj);
+    if (HIE_M_MustBeDisplayed(_DrawMask) && !HIE_fn_SO_bIsHidden(_hSprObj) && ((_lCullingResult != GEO_C_lCullingOut) || bIsACinematicActor))
+    {
+        ulCustomBit &= ~GAM_C_CustBitOutOfVisibility;
+        bDisplayed = TRUE;
+        fn_vStandardGameSetUselessCulling(M_GetMSHandle(_hSprObj, StandardGame), TRUE);
+    }
+    else
+    {
+        if (g_ucCurrentViewport == 0)
+            ulCustomBit |= GAM_C_CustBitOutOfVisibility;
+        bDisplayed = FALSE;
+        fn_vStandardGameSetUselessCulling(M_GetMSHandle(_hSprObj, StandardGame), FALSE);
+    }
+    fn_vStandardGameSetCustomBits(M_GetMSHandle(_hSprObj, StandardGame), ulCustomBit);
+
+    if (M_GetMSHandle(_hSprObj, 3dData)->xShadowQuality == 3
+        && HIE_M_MustBeDisplayed(_DrawMask)
+        && (ulCustomBit & GAM_C_CustBitActorHasShadow)
+        && !HIE_fn_SO_bIsHidden(_hSprObj)
+        && (_DrawMask & GLI_C_lIsNotDrawingInMirror))
+    {
+        struct tdst3dData_ *h_Current3dData = M_GetMSHandle(_hSprObj, 3dData);
+        MTH_tdxReal xHeight = h_Current3dData->xSHWHeight;
+        struct MTH3D_tdstVector_ *p_stLightDir = &h_Current3dData->stLightDirForDynamicShadow;
+
+        if (_lCullingResult == GEO_C_lCullingOut)
+        {
+            struct MTH3D_tdstVector_ stShadowCenter;
+            MTH_tdxReal xShadowRadius = MTH_M_xMul(xHeight, 0.5f);
+
+            MTH3D_M_vMulScalarVector(&stShadowCenter, xShadowRadius, p_stLightDir);
+            pvTmp = &stShadowCenter;
+            MTH3D_M_vAddVector(pvTmp, p_stSphereCenter, &stShadowCenter);
+            if (GEO_lCullingSphereNoMMM(_hVpt, &stShadowCenter, MTH_M_xAdd(xShadowRadius, xSphereRadius), HIE_fn_hGetSuperObjectGlobalMatrix(_hSprObj), 0) != GEO_C_lCullingOut)
+            {
+                GLI_vSetDynShadowParam(FALSE, p_stLightDir, h_Current3dData->ucShadowRecLevel, xHeight, h_Current3dData->ucIsShadowClosed);
+                for (hChild = _hSprObj->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
+                {
+                    if (HIE_fn_ulGetSuperObjectType(hChild) != HIE_C_ulActor)
+                        HIE_fn_vSendCharacterDynShadowToViewPort(_hVpt, hChild, _DrawMask);
+                }
+            }
+        }
+        else
+        {
+            GLI_vSetDynShadowParam(TRUE, p_stLightDir, h_Current3dData->ucShadowRecLevel, xHeight, h_Current3dData->ucIsShadowClosed);
+            bDynamicShadowOn = TRUE;
+        }
+    }
+
+    if (bDisplayed && (HIE_M_lGetNumberOfChildren(_hSprObj) > 0))
+    {
+        if (_hSprObj->ulFlags & 0x80000)
+            FUN_0049ac70(1, _hSprObj->ulOutlineColor, 0.5f);
+        ucNbRLIUse = fn_ucGetNumberOfRLIFromCharacter(_hSprObj, &ucIndex1, &ucIndex2, &xPercent);
+        HIE_vSetCharactereRLI(ucNbRLIUse, ucIndex1, ucIndex2, xPercent);
+        fn_v3dDataUpdateLightCounter(_hSprObj);
+        bCanComputeLight = fn_b3dDataCanComputeLight(_hSprObj);
+
+        if (ucNbRLIUse > 0)
+        {
+            GLI_xSetViewportLightsOnOff(0);
+        }
+        else
+        {
+            SPO_M_UpdateLightsBeforeSending(_hSprObj, hLight, _hVpt);
+        }
+        if (_hSprObj->lIL_Status != 0)
+        {
+            if (_hSprObj->lIL_Status == 2)
+                GLI_xSetViewportLightsOnOff(0);
+            else
+                GLI_xSetViewportLightsOnOff(1);
+            FUN_00592150(_hVpt, &_hSprObj->stIL_AmbientColor, &_hSprObj->stIL_ParallelDirection, &_hSprObj->stIL_ParallelColor);
+        }
+        else if (ucNbRLIUse == 0)
+            GLI_xSetViewportLightsOnOff(1);
+        if (_hSprObj->lIL_Status != 2)
+        {
+            if (hBoundingSphere)
+            {
+                struct MTH3D_tdstVector_ stTransformedCenter;
+
+                hMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(_hSprObj);
+                xSphereRadius = MTH_M_xMul(MAT_fn_xGetMaxScale(hMatrix), xSphereRadius);
+                MAT_fn_vApplyOnVertex(&stTransformedCenter, hMatrix, p_stSphereCenter);
+                for (iLight = 0; iLight < gs_CurrentNumberOfLightInViewport; iLight++)
+                {
+                    if (GLI_bDoesLightAffectBV(gs_aDEF_p_CurrentListOfLight[iLight], &stTransformedCenter, xSphereRadius))
+                        GLI_vSetLightActivityForChar(iLight, 1);
+                    else
+                        GLI_vSetLightActivityForChar(iLight, 0);
+                }
+            }
+            else
+                GLI_vResetTableOfActiveLightsForChar(bCanComputeLight != 0);
+        }
+        fn_vComputeGeometricJobs(_hSprObj);
+
+        if (PLD_fn_bIsInFix(M_GetEngineObject(_hSprObj)))
+            FUN_00492720(2);
+        else
+            FUN_00492720(1);
+        for (hChild = _hSprObj->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
+        {
+            if (HIE_fn_ulGetSuperObjectType(hChild) != HIE_C_ulActor)
+                HIE_fn_vSendCharacterModulesToViewPort(_hVpt, hChild, _DrawMask);
+        }
+        FUN_00492720(0);
+        if (ucNbRLIUse > 0)
+        {
+            GLI_xSetViewportLightsOnOff(1);
+        }
+        else
+        {
+            SPO_M_UpdateLightsAfterSending(_hSprObj, hLight, _hVpt);
+        }
+
+        HIE_vSetCharactereRLI(0, 0, 0, 0);
+        fn_vPutBackOldGeometricObjectsBeforeAnimPlayer();
+        if (_hSprObj->ulFlags & 0x80000)
+            FUN_0049ac70(0, _hSprObj->ulOutlineColor, 0.5f);
+    }
+    if (bDynamicShadowOn)
+        GLI_vSetDynShadowState(FALSE);
+    if (ulCustomBit & GAM_C_CustBitUsesTransparencyZone)
+    {
+        GEO_vSetZFar(xTransparencyZoneMax);
+        GEO_vSetZFarTransparencyZone(xTransparencyZoneLevel);
+        _hSprObj->ulFlags = ulFlags;
+        HIE_fn_vSetSuperObjectDrawMask(_hSprObj, ulDrawMask);
+    }
+
+    HIE_fn_vPopMatrix();
+    HIE_fn_vPopOnCameraMatrixStack();
+
+    if (bOnPlatform)
+    {
+        HIE_fn_vPopMatrix();
+        HIE_fn_vPopOnCameraMatrixStack();
+    }
+    GLI_g_CurrentSkinIndex = -1;
+    GLI_g_CurrentSkinMaterial = 0;
+}
+
 int HIE_fn_bFindMirrorInHierarchy(struct HIE_tdstSuperObject_* _hSprObj)
 {
     struct HIE_tdstSuperObject_* hChild;

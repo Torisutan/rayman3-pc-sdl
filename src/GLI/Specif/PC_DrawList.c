@@ -1065,6 +1065,229 @@ void FUN_00494f90(unsigned long ulColor)
     GLI_DRAW_LIST->stStates.p_stCurrent->ulAmbientColor = ulColor;
 }
 
+#include <math.h>
+#include <float.h>
+#include "GLI/Specif/light_st.h"
+typedef struct _D3DVECTOR { float x, y, z; } D3DVECTOR;
+struct _D3DLIGHT8
+{
+    DWORD Type;
+    D3DCOLORVALUE Diffuse, Specular, Ambient;
+    D3DVECTOR Position, Direction;
+    float Range, Falloff, Attenuation0, Attenuation1, Attenuation2, Theta, Phi;
+};
+#define D3DCOLOR_RGBA(r,g,b,a) D3DCOLOR_ARGB(a,r,g,b)
+#define D3DCOLOR_COLORVALUE(r,g,b,a) \
+    D3DCOLOR_RGBA((DWORD)((r)*255.f),(DWORD)((g)*255.f),(DWORD)((b)*255.f),(DWORD)((a)*255.f))
+#define D3DLIGHT_POINT          1
+#define D3DLIGHT_SPOT           2
+#define D3DLIGHT_DIRECTIONAL    3
+#define D3DRS_AMBIENT           139
+#define D3DRS_DIFFUSEMATERIALSOURCE 145
+#define D3DRS_AMBIENTMATERIALSOURCE 147
+#define D3DRS_EMISSIVEMATERIALSOURCE 148
+#define D3DMCS_MATERIAL         0
+#define D3DMCS_COLOR1           1
+extern D3DMATERIAL8      DAT_007eafc0;
+extern unsigned char     DAT_007e6418;
+extern unsigned char     DAT_0063bebc;
+extern unsigned long     DAT_005c0518;
+extern float             DAT_005f5e20;
+struct GEO_tdstColor_    DAT_0063be2c;
+
+void FUN_00494fb0(void)
+{
+    struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
+    struct GLI_tdstDrawList_ **p_p_stList = (struct GLI_tdstDrawList_ **)&GLI_BIG_GLOBALS->pvUnknown_5A668;
+    struct GLI_tdstDrawState_ *p_stState = (*p_p_stList)->stStates.p_stCurrent;
+    struct GLI_tdstLight_ *p_stLight;
+    struct GEO_tdstColor_ *p_stColor;
+    D3DLIGHT8 stLight;
+    struct GLI_tdstLight_ **d_p_stLight;
+    unsigned char i, ucLight;
+    long bLights = FUN_00492730();
+
+    GLI_BIG_GLOBALS->lDrawModeMask = p_stState->lDrawModeMask;
+    GLI_BIG_GLOBALS->lCurrentDrawMask = p_stGlobals->hCurrentMaterial->ulMaterialType & p_stState->lDrawModeMask;
+    if (DAT_007eb184 == NULL && !DAT_007e6418)
+    {
+        if (DAT_0063bebc)
+        {
+            DAT_007eafc0.Diffuse.r = 0.2f;
+            DAT_007eafc0.Diffuse.g = 0.2f;
+            DAT_007eafc0.Diffuse.b = 0.2f;
+            DAT_007eafc0.Emissive.r = ((DAT_005c0518 >> 16) & 0xff) * 0.0039f;
+            DAT_007eafc0.Emissive.g = ((DAT_005c0518 >> 8) & 0xff) * 0.0039f;
+            DAT_007eafc0.Emissive.b = (DAT_005c0518 & 0xff) * 0.0039f;
+        }
+        else
+        {
+            DAT_007eafc0.Diffuse.r = p_stGlobals->hCurrentMaterial->stDiffuse.xR;
+            DAT_007eafc0.Diffuse.g = p_stGlobals->hCurrentMaterial->stDiffuse.xG;
+            DAT_007eafc0.Diffuse.b = p_stGlobals->hCurrentMaterial->stDiffuse.xB;
+            DAT_007eafc0.Emissive.r = p_stGlobals->hCurrentMaterial->stAmbient.xR + DAT_005f5e20;
+            DAT_007eafc0.Emissive.g = p_stGlobals->hCurrentMaterial->stAmbient.xG + DAT_005f5e20;
+            DAT_007eafc0.Emissive.b = p_stGlobals->hCurrentMaterial->stAmbient.xB + DAT_005f5e20;
+        }
+    }
+    else
+    {
+        DAT_007eafc0.Diffuse.r = 1.0f;
+        DAT_007eafc0.Diffuse.g = 1.0f;
+        DAT_007eafc0.Diffuse.b = 1.0f;
+        DAT_007eafc0.Emissive.r = 0.0f;
+        DAT_007eafc0.Emissive.g = 0.0f;
+        DAT_007eafc0.Emissive.b = 0.0f;
+    }
+    DAT_007eafc0.Emissive.a = DAT_007eafc0.Diffuse.a = p_stState->xGlobalAlpha;
+    DAT_007eafc0.Ambient = DAT_007eafc0.Diffuse;
+    if (FUN_00492730())
+    {
+        short xElement = 0;
+
+        while (p_stGlobals->p_stObj->d_xListOfElementsTypes[xElement] != 1 && xElement < p_stGlobals->p_stObj->xNbElements)
+            xElement++;
+        if (xElement < p_stGlobals->p_stObj->xNbElements && ((struct GEO_tdstElementIndexedTriangles_ *)p_stGlobals->p_stObj->d_stListOfElements[xElement])->ulUnknown48 == 7)
+        {
+            DAT_007eafc0.Diffuse.r *= 0.75f;
+            DAT_007eafc0.Diffuse.g *= 0.75f;
+            DAT_007eafc0.Diffuse.b *= 0.75f;
+        }
+        else
+        {
+            DAT_007eafc0.Diffuse.r *= 0.5f;
+            DAT_007eafc0.Diffuse.g *= 0.5f;
+            DAT_007eafc0.Diffuse.b *= 0.5f;
+        }
+        DAT_007eafc0.Emissive.r *= 0.5f;
+        DAT_007eafc0.Emissive.g *= 0.5f;
+        DAT_007eafc0.Emissive.b *= 0.5f;
+    }
+    GLI_g_p_stD3DDevice->lpVtbl->SetMaterial(GLI_g_p_stD3DDevice, &DAT_007eafc0);
+    if (((*p_p_stList)->stStates.lFlags & 2) && !DAT_007e6418)
+        return;
+    if ((DAT_007eb184 != NULL && p_stState->ucNbLights == 0 && p_stState->ulAmbientColor == 0) || DAT_007e6418)
+    {
+        GLI_M_vSetRenderState(DAT_007eaf60.ulLighting, D3DRS_LIGHTING, FALSE);
+        return;
+    }
+    GLI_M_vSetRenderState(DAT_007eaf60.ulLighting, D3DRS_LIGHTING, TRUE);
+    if (DAT_007eb184 != NULL)
+    {
+        GLI_M_vSetRenderState(DAT_007eaf60.ulUnknown20, D3DRS_AMBIENTMATERIALSOURCE, D3DMCS_COLOR1);
+        GLI_M_vSetRenderState(DAT_007eaf60.ulUnknown24, D3DRS_DIFFUSEMATERIALSOURCE, D3DMCS_COLOR1);
+        GLI_M_vSetRenderState(DAT_007eaf60.ulUnknown28, D3DRS_EMISSIVEMATERIALSOURCE, D3DMCS_MATERIAL);
+        GLI_M_vSetRenderState(DAT_007eaf60.ulUnknown0C, D3DRS_AMBIENT, D3DCOLOR_COLORVALUE(DAT_007eafc0.Ambient.r, DAT_007eafc0.Ambient.g, DAT_007eafc0.Ambient.b, DAT_007eafc0.Ambient.a));
+    }
+    else
+    {
+        GLI_M_vSetRenderState(DAT_007eaf60.ulUnknown20, D3DRS_AMBIENTMATERIALSOURCE, D3DMCS_MATERIAL);
+        GLI_M_vSetRenderState(DAT_007eaf60.ulUnknown24, D3DRS_DIFFUSEMATERIALSOURCE, D3DMCS_MATERIAL);
+        GLI_M_vSetRenderState(DAT_007eaf60.ulUnknown28, D3DRS_EMISSIVEMATERIALSOURCE, D3DMCS_MATERIAL);
+        GLI_M_vSetRenderState(DAT_007eaf60.ulUnknown0C, D3DRS_AMBIENT, p_stState->ulAmbientColor);
+    }
+    for (ucLight = p_stState->ucNbLights; ucLight < (unsigned long)(*p_p_stList)->stStates.lNbLightsEnabled; ucLight++)
+        GLI_g_p_stD3DDevice->lpVtbl->LightEnable(GLI_g_p_stD3DDevice, ucLight, FALSE);
+    for (i = 0, ucLight = 0, d_p_stLight = p_stState->a8_p_stLight; i < p_stState->ucNbLights; i++, d_p_stLight++)
+    {
+        p_stLight = *d_p_stLight;
+        p_stColor = &p_stLight->stColor;
+        switch (p_stLight->lTypeOfLight)
+        {
+        case 2:
+            if (bLights)
+                continue;
+            stLight.Type = D3DLIGHT_POINT;
+            stLight.Range = p_stLight->xFar;
+            stLight.Attenuation0 = 1.0f;
+            if (p_stLight->xFar > 0.0f)
+            {
+                stLight.Attenuation1 = 9.0f / p_stLight->xFar;
+            }
+            else
+            {
+                stLight.Attenuation1 = 0.0f;
+            }
+            stLight.Attenuation2 = 0.0f;
+            break;
+        case 8:
+            if (bLights)
+            {
+                DAT_0063be2c.xR = p_stColor->xR * 0.5f;
+                DAT_0063be2c.xG = p_stColor->xG * 0.5f;
+                DAT_0063be2c.xB = p_stColor->xB * 0.5f;
+                p_stColor = &DAT_0063be2c;
+            }
+            p_stLight = *d_p_stLight;
+            stLight.Type = D3DLIGHT_POINT;
+            stLight.Range = p_stLight->xFar * 1.5f;
+            stLight.Attenuation0 = 1.0f;
+            stLight.Attenuation1 = 0.0f;
+            stLight.Attenuation2 = 10.0f / p_stLight->xFar;
+            break;
+        case 7:
+            stLight.Type = D3DLIGHT_DIRECTIONAL;
+            stLight.Direction.x = p_stLight->stMatrix.stTransformMatrix.stCol_2.xX;
+            stLight.Direction.y = p_stLight->stMatrix.stTransformMatrix.stCol_2.xY;
+            stLight.Direction.z = p_stLight->stMatrix.stTransformMatrix.stCol_2.xZ;
+            stLight.Range = (float)sqrt(FLT_MAX);
+            p_stColor = &p_stLight->stBackgroundColor;
+            break;
+        case 1:
+            stLight.Type = D3DLIGHT_DIRECTIONAL;
+            stLight.Direction.x = p_stLight->stMatrix.stTransformMatrix.stCol_2.xX;
+            stLight.Direction.y = p_stLight->stMatrix.stTransformMatrix.stCol_2.xY;
+            stLight.Direction.z = p_stLight->stMatrix.stTransformMatrix.stCol_2.xZ;
+            stLight.Range = (float)sqrt(FLT_MAX);
+            break;
+        case 3:
+            stLight.Type = D3DLIGHT_SPOT;
+            stLight.Falloff = 1.0f;
+            stLight.Theta = p_stLight->xLittleAlpha;
+            stLight.Phi = p_stLight->xBigAlpha;
+            stLight.Range = p_stLight->xFar;
+            stLight.Attenuation0 = p_stLight->a3_xAttenuation[0];
+            stLight.Attenuation1 = p_stLight->a3_xAttenuation[1];
+            stLight.Attenuation2 = p_stLight->a3_xAttenuation[2];
+            stLight.Direction.x = -p_stLight->stMatrix.stTransformMatrix.stCol_0.xX;
+            stLight.Direction.y = -p_stLight->stMatrix.stTransformMatrix.stCol_0.xY;
+            stLight.Direction.z = -p_stLight->stMatrix.stTransformMatrix.stCol_0.xZ;
+            break;
+        }
+        if (p_stLight->bIsPainting)
+        {
+            stLight.Ambient = *(D3DCOLORVALUE *)p_stColor;
+            stLight.Diffuse.r = 1.0f;
+            stLight.Diffuse.g = 1.0f;
+            stLight.Diffuse.b = 1.0f;
+            stLight.Specular.r = 1.0f;
+            stLight.Specular.g = 1.0f;
+            stLight.Specular.b = 1.0f;
+        }
+        else
+        {
+            memset(&stLight.Ambient, 0, sizeof(stLight.Ambient));
+            stLight.Diffuse.r = p_stColor->xR * 0.5f;
+            stLight.Diffuse.g = p_stColor->xG * 0.5f;
+            stLight.Diffuse.b = p_stColor->xB * 0.5f;
+        }
+        stLight.Position.x = p_stLight->stMatrix.stTransformMatrix.stCol_3.xX;
+        stLight.Position.y = p_stLight->stMatrix.stTransformMatrix.stCol_3.xY;
+        stLight.Position.z = p_stLight->stMatrix.stTransformMatrix.stCol_3.xZ;
+        if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetLight(GLI_g_p_stD3DDevice, ucLight, &stLight)))
+        {
+            __asm int 3
+        }
+        if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->LightEnable(GLI_g_p_stD3DDevice, ucLight, TRUE)))
+        {
+            __asm int 3
+        }
+        ucLight++;
+    }
+    GLI_DRAW_LIST->stStates.lNbLightsEnabled = p_stState->ucNbLights;
+    GLI_DRAW_LIST->stStates.lFlags |= 2;
+}
+
 void FUN_00495850(void)
 {
     if (!(GLI_DRAW_LIST->stStates.lFlags & 1))

@@ -197,6 +197,68 @@ void FUN_00443b10(void)
     FUN_004544e0(0, 12, 3000);
 }
 
+SYSTEMTIME DAT_007d9e40;
+void FUN_00443da0(void);
+void FUN_00443b10(void);
+#pragma optimize("", off)
+void fn_vFirstInitEngine(void)
+{
+    GetLocalTime(&DAT_007d9e40);
+    G_DMM_CurrentAllocMode = 0;
+    FUN_00401310();
+    FUN_00401320();
+    fn_vInitDefaultValuesForSoundVolumes();
+    FUN_0048ca00();
+    FUN_00443a50();
+    MTH_fn_vInit();
+    g_ucIsEdInGhostMode = 0;
+    fn_vFirstInitEngineClock();
+    fn_vVerifySomeProgramVariables();
+    FUN_00401310();
+    FUN_00401320();
+    fn_vInitFrameLenght();
+    GAM_fn_vCreateGameDeviceAndViewPorts();
+    GLI_PC_fn_vSetOverlayDevice(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[0] - 1, g_stEngineStructure.hDrawSem);
+    VIG_fn_vInitVignette();
+    FON_fn_vInitFonts();
+    DEMO_fn_vAllocateMemory();
+    FUN_00443af0();
+    FUN_004543e0();
+    FUN_004437f0();
+    VIG_fn_vFreeVignette();
+    VIG_fn_vLoadVignetteInStructure("UbiSoft.bmp");
+    VIG_fn_vDisplayVignette(1);
+    FUN_00443da0();
+    g_cChooseLevel = -1;
+    FUN_00443b10();
+    FUN_00401310();
+    FUN_00401320();
+    fn_v_InitInterpol();
+    FUN_004437b0();
+    GAM_fn_bInitSoundTypes();
+    fn_vInitMicrosFunction();
+    GAM_fn_vCreateListOfLevel();
+    fn_vFirstInitObjectTypeStructure();
+    PLD_fn_vLoadFix();
+    FUN_005051a0(GAM_PC_fn_hGetAppInstance(), FUN_00401300(), 0);
+    GLI_vComputeTextures(HMU_fn_ucGetFixNormalMemoryBlock() + 1);
+    GLI_vComputeTextures(HMU_fn_ucGetFixNormalMemoryBlock());
+    PLA_fn_vCreateAndInitHeaps();
+    fn_vFirstTimeInitCollisionGeometricObject();
+    MAT_fn_vSetIdentity(&g_stEngineStructure.stMainCharacterPosition);
+    MAT_fn_vSetIdentity(&g_stEngineStructure.stMainCameraPosition);
+    g_stEngineStructure.bResurection = 0;
+    HIE_fn_vCreateMatrixStack();
+    fn_vInitInGameMenu2D();
+    FUN_004fb4a0();
+    TFMT_vSetDefaultValuesCharacter(1.0f, 2.0f, 0.0f);
+    FUN_004545c0();
+    GLI_xCreateMaterial(&g_hMaterialForText);
+    GLI_xSetMaterialType(g_hMaterialForText, 0x4DDC47F6);
+    GLI_fn_vDoCompleteFadeOut(4);
+}
+#pragma optimize("", on)
+
 void FUN_00443da0(void)
 {
     char szText[512];

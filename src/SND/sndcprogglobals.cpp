@@ -24,3 +24,8 @@ bool usnd::CProgGlobals::f_bInit(CProgramHdr &ro_Hdr, unsigned char *p_ucProgram
         bOk = m_oHdlrMgr.f_bInit(ro_Hdr, p_ucProgram, po_ResObj);
     return bOk;
 }
+
+CHdlrMgr &usnd::CProgGlobals::f_roGetHdlrMgr(void)
+{
+    return m_oHdlrMgr;
+}

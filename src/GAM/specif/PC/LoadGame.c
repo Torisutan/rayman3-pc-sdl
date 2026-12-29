@@ -389,3 +389,76 @@ char *FUN_004464b0(void)
     GetVolumeInformationA(DAT_007d9e70, szVolumeName, 128, NULL, NULL, NULL, NULL, 0);
     return szVolumeName;
 }
+
+extern char g_szCDRomPath[];
+extern char DAT_007d9e70[];
+#pragma optimize("", off)
+void FUN_004464f0(void)
+{
+    DWORD dwDrives;
+    char szLanguage[256];
+    char szIniFile[260];
+    char szWindowTitle[260];
+    BOOL bFound;
+    char szErrorText[260];
+    int i;
+
+    dwDrives = GetLogicalDrives();
+    strcpy(DAT_007d9e70, "A:\\");
+    bFound = FALSE;
+    g_szCDRomPath[0] = 0;
+    while (!bFound)
+    {
+        for (i = 0; i < 32; i++)
+        {
+            if (dwDrives & (1 << i))
+            {
+                DAT_007d9e70[0] = (char)(i + 'A');
+                if (GetDriveTypeA(DAT_007d9e70) == DRIVE_CDROM)
+                {
+                    char *szVolumeName = FUN_004464b0();
+
+                    if (!stricmp(szVolumeName, "R3_CD2") || !stricmp(szVolumeName, "R3_CD3"))
+                    {
+                        sprintf(g_szCDRomPath, "%c:%s", i + 'A', "\\program files\\Ubi Soft\\Rayman3");
+                        bFound = TRUE;
+                        break;
+                    }
+                }
+            }
+        }
+        if (bFound)
+            break;
+        GetWindowsDirectoryA(szIniFile, sizeof(szIniFile));
+        strcat(szIniFile, "/UbiSoft/Ubi.ini");
+        GetPrivateProfileStringA("Rayman3", "Language", "English", szLanguage, 255, szIniFile);
+        if (!stricmp(szLanguage, "French"))
+        {
+            sprintf(szErrorText, "Veuillez insérer le CD 2 ou le CD 3 dans votre lecteur CD-ROM.");
+            sprintf(szWindowTitle, "Impossible de trouver le CD de %s", "Rayman III");
+        }
+        else if (!stricmp(szLanguage, "Spanish"))
+        {
+            sprintf(szErrorText, "Introduce el CD 2 o CD 3 de Rayman 3 en la unidad de CD-ROM.");
+            sprintf(szWindowTitle, "CD de %s no válido", "Rayman III");
+        }
+        else if (!stricmp(szLanguage, "Italian"))
+        {
+            sprintf(szErrorText, "Inserisci il CD 2 o CD 3 di Rayman 3 nel lettore CD-ROM.");
+            sprintf(szWindowTitle, "Impossibile trovare il CD di %s", "Rayman III");
+        }
+        else if (!stricmp(szLanguage, "German"))
+        {
+            sprintf(szErrorText, "Bitte legen Sie CD 2 oder CD 3 von Rayman 3 in Ihr CD-ROM Laufwerk ein..");
+            sprintf(szWindowTitle, "Die %s CD-ROM kann nicht gelesen werden", "Rayman III");
+        }
+        else
+        {
+            sprintf(szErrorText, "Please insert the CD 2 or the CD 3 in the CD-ROM drive.");
+            sprintf(szWindowTitle, "%s CD not found", "Rayman III");
+        }
+        if (Erm_fn_iMessageBox(szErrorText, szWindowTitle, MB_RETRYCANCEL) == IDCANCEL)
+            exit(-1);
+    }
+}
+#pragma optimize("", on)

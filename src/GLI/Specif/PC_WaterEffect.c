@@ -337,6 +337,55 @@ void FUN_00491dc0(struct MTH3D_tdstVector_ *p_stPosition, float fRadius, unsigne
     }
 }
 
+unsigned long DAT_0063be08 = 0;
+
+static signed char FUN_00491eb0_cClamp(long lValue)
+{
+    return (signed char)(lValue < -128 ? -128 : lValue > 127 ? 127 : lValue);
+}
+
+void FUN_00491eb0(void)
+{
+    signed char *p_cHeight, *p_cNext;
+    unsigned long ulMask, ulTexel, i, ulNb;
+    long lUp, lDown, lLeft, lRight, lValue;
+
+    if (!DAT_0063bdf0 || !FUN_00491550())
+        return;
+    FUN_00491b60();
+    if (DAT_0063be1c)
+    {
+        for (i = 0; i < DAT_0063be20; i++)
+            FUN_00491ce0();
+    }
+    DAT_007e6404 = (signed char *)DAT_007e6404 + DAT_0063be08 * DAT_005c031c * DAT_005c0320;
+    DAT_007e6400 = (signed char *)DAT_007e6400 + DAT_0063be08 * DAT_005c031c * DAT_005c0320;
+    p_cHeight = DAT_007e6404;
+    p_cNext = DAT_007e6400;
+    ulMask = 0;
+    for (i = DAT_005c031c * DAT_005c031c / 4; i; i >>= 1)
+        ulMask |= i;
+    ulNb = DAT_005c031c * DAT_005c031c / 16 * 8;
+    for (ulTexel = 0; ulTexel < ulNb; ulTexel++)
+    {
+
+        i = ulTexel & ~7UL;
+        lUp = p_cHeight[((i - DAT_005c031c) & ulMask) + (ulTexel & 7)] >> 1;
+        lDown = p_cHeight[((i + DAT_005c031c) & ulMask) + (ulTexel & 7)] >> 1;
+        lLeft = p_cHeight[(long)ulTexel - 1] >> 1;
+        lRight = p_cHeight[(long)ulTexel + 1] >> 1;
+        lValue = FUN_00491eb0_cClamp(lUp + lDown);
+        lValue = FUN_00491eb0_cClamp(lValue + lLeft);
+        lValue = FUN_00491eb0_cClamp(lValue + lRight);
+        lValue = FUN_00491eb0_cClamp(lValue - p_cNext[ulTexel]);
+        p_cNext[ulTexel] = FUN_00491eb0_cClamp(lValue - (lValue >> 4));
+    }
+    FUN_00491bd0();
+    DAT_0063be08 ^= 1;
+    if (!DAT_0063be08)
+        DAT_007e63fc ^= 1;
+}
+
 void FUN_00492090(void)
 {
     if (FUN_00491550() && DAT_0063be0c[0] != NULL)

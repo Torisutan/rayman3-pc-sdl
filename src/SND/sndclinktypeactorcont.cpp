@@ -21,6 +21,30 @@ int fn_bGhostObjectLinkBis(int s32_Unused0, int s32_Unused1, int s32_Unused2);
 int fn_bGhostObjectRollOff(int s32_Unused0, int s32_Unused1, struct _RollOffParam *pst_RollOff);
 int fn_bGhostObjectInfo(int s32_Unused0, int s32_Unused1, char *pch_String, int s32_Size);
 
+SndReal fn_s32GhostObjectCoordinate(long l_Object)
+{
+    return 0;
+}
+
+unsigned char fn_u8GhostObjectReverb(long l_Object)
+{
+    return 0;
+}
+
+void fn_vGhostObjectExtraCoef(long l_Object, SND_tduRefEvt u_Event, SndReal *pr_Pitch, SndReal *pr_Pan, SndReal *pr_Vol)
+{
+}
+
+long fn_s32GhostObjectSwitch(long l_Object, long l_TypeSwitch)
+{
+    return 0;
+}
+
+SndBool fn_bGhostObjectLink(long l_Object, long l_Micro)
+{
+    return 1;
+}
+
 int fn_bObjectPosition(int s32_Unused0, int s32_Unused1, struct _stVector *pst_Vector)
 {
     int b_Answer = 0;
