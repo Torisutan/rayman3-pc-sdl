@@ -1,5 +1,11 @@
 #include "SND/sndclink.hpp"
 
+CLinkCallbackResObj::CLinkCallbackResObj(CActorResObj &ro_ActorObj, CResObj &ro_ResObj, int s32_Param, void (__stdcall *pfn_Proc)(int))
+    : mroActorObj(ro_ActorObj), mroResObj(ro_ResObj), mpfnProc(pfn_Proc), ms32Param(s32_Param)
+{
+    mroActorObj.m_oProgramContext.fv_vAddRunningObjRef(mroResObj);
+}
+
 CLinkCallbackResObj::~CLinkCallbackResObj()
 {
     mroActorObj.m_oProgramContext.fv_vReleaseRunningObjRef(mroResObj);

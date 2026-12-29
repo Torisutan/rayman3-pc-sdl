@@ -251,6 +251,114 @@ void GEO_vGetNormalOfGeometricObjectElement(ACP_tdxHandleOfObject hObject, ACP_t
     }
 }
 
+#include "GLI/material.h"
+ACP_tdxBool GLI_xGetMultiTextureScrolling(ACP_tdxHandleOfMaterial, long, MTH_tdxReal *, MTH_tdxReal *);
+struct MTH2D_tdstMatrix_
+{
+    struct MTH2D_tdstVector_ stCol_0;
+    struct MTH2D_tdstVector_ stCol_1;
+};
+#define MTH2D_M_vMulScalarVector( VectDest, a, VectA)                   \
+        {       (VectDest)->xX = MTH_M_xMul((a), (VectA)->xX);          \
+                (VectDest)->xY = MTH_M_xMul((a), (VectA)->xY); }
+#define MTH2D_M_vDivScalarVector( VectDest, VectA, a)                   \
+        {       (VectDest)->xX = MTH_M_xDiv((VectA)->xX, (a));          \
+                (VectDest)->xY = MTH_M_xDiv((VectA)->xY, (a)); }
+#define MTH2D_M_vDivScalarMatrix(MatDest, MatA, a)                              \
+                {       MTH2D_M_vDivScalarVector( &((MatDest)->stCol_0),        \
+                                        &((MatA)->stCol_0), (a));               \
+                        MTH2D_M_vDivScalarVector( &((MatDest)->stCol_1),        \
+                                                  &((MatA)->stCol_1), (a)); }
+#define MTH2D_M_xDetMatrix(MatA)                                        \
+                MTH_M_xSub(                                             \
+                MTH_M_xMul( (MatA)->stCol_0.xX, (MatA)->stCol_1.xY ),   \
+                MTH_M_xMul( (MatA)->stCol_0.xY, (MatA)->stCol_1.xX ))
+#define MTH2D_M_vInverMatrix(MatDest, MatA)                                             \
+        {                                                                               \
+            struct MTH2D_tdstMatrix_ MatTmp;                                                    \
+            MTH_tdxReal det;                                                            \
+            MatTmp.stCol_0.xX = (MatA)->stCol_1.xY;                                     \
+            MatTmp.stCol_0.xY = MTH_M_xNeg( (MatA)->stCol_0.xY );                       \
+            MatTmp.stCol_1.xX = MTH_M_xNeg( (MatA)->stCol_1.xX );                       \
+            MatTmp.stCol_1.xY = (MatA)->stCol_0.xX;                                     \
+            det=MTH2D_M_xDetMatrix( MatA );                                             \
+            MTH2D_M_vDivScalarMatrix(MatDest, &(MatTmp), det );                         \
+            }
+#define MTH2D_M_vMulMatrixVectorWithoutBuffer( VectDest, MatA, VectA)           \
+        {     (VectDest)->xX = MTH_M_xAdd(                                      \
+                                MTH_M_xMul( (MatA)->stCol_0.xX, (VectA)->xX),   \
+                        MTH_M_xMul( (MatA)->stCol_1.xX, (VectA)->xY));          \
+             (VectDest)->xY = MTH_M_xAdd(                                       \
+                                MTH_M_xMul( (MatA)->stCol_0.xY, (VectA)->xX),   \
+                        MTH_M_xMul( (MatA)->stCol_1.xY, (VectA)->xY)); }
+unsigned char GEO_vGetFaceSurfaceSpeed(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xElement, ACP_tdxIndex xFace, struct MTH3D_tdstVector_* p_vSpeed, int lMTIndex)
+{
+    struct GEO_tdstElementIndexedTriangles_ *p_stElement;
+    struct MTH3D_tdstVector_ *p_vA, *p_vB, *p_vC;
+    struct ACP_tdst2DUVValues_ *p_uvA, *p_uvB, *p_uvC;
+    int bScrollMode;
+    MTH_tdxReal xUSpeed, xVSpeed;
+    MTH_tdxReal xNewU, xNewV;
+    struct MTH2D_tdstVector_ vNewUV;
+    struct GEO_tdstTripledIndex_ *p_stTripled;
+    struct MTH3D_tdstVector_ vAB, vAC, vUV;
+
+    MTH3D_M_vNullVector(p_vSpeed);
+    if (hObject->d_xListOfElementsTypes[xElement] != 1)
+        return FALSE;
+    p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[xElement];
+    if (lMTIndex == -1)
+    {
+        GLI_xGetMaterialTextureScrollingCoef(p_stElement->hVisualMaterial, 0, &bScrollMode, &xUSpeed, &xVSpeed);
+        if (!bScrollMode)
+            return FALSE;
+    }
+    else
+    {
+        GLI_xGetMultiTextureScrolling(p_stElement->hVisualMaterial, lMTIndex, &xUSpeed, &xVSpeed);
+        bScrollMode = 1;
+    }
+    xUSpeed = MTH_M_xNeg(xUSpeed) * 60.0f;
+    xVSpeed = MTH_M_xNeg(xVSpeed) * 60.0f;
+    p_stTripled = p_stElement->d_stListOfFacesTripled + xFace;
+    p_vA = hObject->d_stListOfPoints + p_stTripled->a3_xIndex[0];
+    p_vB = hObject->d_stListOfPoints + p_stTripled->a3_xIndex[1];
+    p_vC = hObject->d_stListOfPoints + p_stTripled->a3_xIndex[2];
+    p_stTripled = p_stElement->d_stListOfFacesTripledIndexUV + xFace;
+    p_uvA = p_stElement->d_stListOfElementUV + p_stTripled->a3_xIndex[0];
+    p_uvB = p_stElement->d_stListOfElementUV + p_stTripled->a3_xIndex[1];
+    p_uvC = p_stElement->d_stListOfElementUV + p_stTripled->a3_xIndex[2];
+    {
+        struct MTH2D_tdstMatrix_ stMatUV, stInvMatUV;
+        struct MTH2D_tdstVector_ st2AB, st2AC;
+        struct MTH2D_tdstVector_ vSpeedUV;
+
+        st2AB.xX = p_uvB->xU - p_uvA->xU;
+        st2AB.xY = p_uvB->xV - p_uvA->xV;
+        st2AC.xX = p_uvC->xU - p_uvA->xU;
+        st2AC.xY = p_uvC->xV - p_uvA->xV;
+        stMatUV.stCol_0 = st2AB;
+        stMatUV.stCol_1 = st2AC;
+        MTH2D_M_vInverMatrix(&stInvMatUV, &stMatUV);
+        vSpeedUV.xX = xUSpeed;
+        vSpeedUV.xY = xVSpeed;
+        MTH2D_M_vMulMatrixVectorWithoutBuffer(&vNewUV, &stInvMatUV, &vSpeedUV);
+    }
+    {
+        struct MTH3D_tdstMatrix_ stMatrix;
+        struct MTH3D_tdstVector_ vAB, vAC, vUV;
+
+        MTH3D_M_vSetVectorElements(&vUV, vNewUV.xX, vNewUV.xY, MTH_C_ZERO);
+        MTH3D_M_vSubVector(&vAB, p_vB, p_vA);
+        MTH3D_M_vSubVector(&vAC, p_vC, p_vA);
+        MTH3D_M_vCopyVector(&stMatrix.stCol_0, &vAB);
+        MTH3D_M_vCopyVector(&stMatrix.stCol_1, &vAC);
+        MTH3D_M_vNullVector(&stMatrix.stCol_2);
+        MTH3D_M_vMulMatrixVector(p_vSpeed, &stMatrix, &vUV);
+    }
+    return TRUE;
+}
+
 void GEO_vCreateObjectListOfParallelBox(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xNumberOfParallelBoxes)
 {
     short xIndex;

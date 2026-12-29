@@ -614,3 +614,21 @@ void fn_RemoveTextureFromMaterial(struct GLI_tdstMaterial_ *p_stMaterial)
         }
     }
 }
+#include "GEO.h"
+#include "PO.h"
+#include "GLI/VisuSet.h"
+void fn_vSetUnusedTextures(struct tdstEngineObject_ *hPerso)
+{
+    struct PO_tdstPhysicalObject_ *hPhysicalObject;
+    ACP_tdxHandleOfObject hObject;
+    MTH_tdxReal xThreshold;
+    unsigned long j;
+
+    hPhysicalObject = (struct PO_tdstPhysicalObject_ *)hPerso->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[0].h_Target;
+    if (hPhysicalObject != NULL)
+    {
+        GLI_vGetVisualSetLOD(hPhysicalObject->_hVisualSet, 0, &xThreshold, &hObject);
+        for (j = 0; j < hObject->xNbElements; j++)
+            fn_RemoveTextureFromMaterial(((struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[j])->hVisualMaterial);
+    }
+}

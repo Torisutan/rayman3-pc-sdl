@@ -4,6 +4,19 @@ using namespace usnd;
 
 float usnd::C3DParam::ms_fPanWidth = 1.0f;
 
+float usnd::C3DParam::f_fGetObjectPan(const V3Ds &ro_Pos) const
+{
+    V3Ds  o_Right = m_oDir.m_oFront.f_oCross(m_oDir.m_oTop);
+    V3Ds  o_Dir = ro_Pos;
+    float f_Distance;
+
+    o_Dir -= m_oPos;
+    f_Distance = o_Dir.f_fNorm();
+    if (f_Distance == 0.0)
+        return 0.5f;
+    return (o_Right.f_fDot(o_Dir) / f_Distance * ms_fPanWidth + 1.0f) * 0.5f;
+}
+
 float usnd::C3DParam::f_fGetObjectSpace(const V3Ds &ro_Pos) const
 {
     V3Ds  o_Dir = ro_Pos;

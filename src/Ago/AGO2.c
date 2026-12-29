@@ -1264,6 +1264,119 @@ unsigned char AGO2_CreateSerialCameraParticleLeaves(unsigned int ulParticleType,
     return 1;
 }
 
+void AGO2_ProcessLeavesParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(struct AGO2_Part_ *p)
+{
+    struct AGO2_LeavesParticle_ *pParticleArray;
+    int i;
+    float TimeDiff;
+    struct AGO_V4D_ v1;
+    float Dot1;
+    float Dot2;
+    struct MTH3D_tdstVector_ Norm;
+    struct MTH3D_tdstVector_ Down;
+    float cos1;
+    float sin1;
+    float xNorm;
+
+    if (!p->hGroup)
+    {
+        p->GroupNumber = 0;
+        p->ulType |= 1;
+        return;
+    }
+    pParticleArray = (struct AGO2_LeavesParticle_ *)AGO2_MEM_GetPointerFromHandle(p->hGroup);
+    if (!pParticleArray)
+    {
+        printf("AGO2MEM DECONNE UN MAX !!!\n");
+        return;
+    }
+    TimeDiff = (g_fTimeDifference > 0.033333335f) ? 0.033333335f : g_fTimeDifference;
+    for (i = p->GroupNumber; i != 0; pParticleArray++, i--)
+    {
+        if (pParticleArray->Flags & 1)
+            continue;
+        pParticleArray->Direction.xZ -= pParticleArray->Parameters.xW * TimeDiff * 3.5f;
+        Down.xX = 0.0f;
+        Down.xY = 0.0f;
+        Down.xZ = -1.0f;
+        MTH3D_M_vCrossProductVector(&Norm, (struct MTH3D_tdstVector_ *)&pParticleArray->UsedV1, (struct MTH3D_tdstVector_ *)&pParticleArray->UsedV2);
+        MTH3D_M_vNormalizeVector(&Norm, &Norm);
+        Dot1 = MTH3D_M_xDotProductVector(&Norm, &Down);
+        Dot1 = Dot1 * Dot1;
+        Dot2 = 1.0f - Dot1;
+        Dot2 = Dot2 * Dot2;
+        pParticleArray->StillPosition.xX += MTH_M_xMul3(pParticleArray->Direction.xX, Dot1, TimeDiff);
+        pParticleArray->StillPosition.xY += MTH_M_xMul3(pParticleArray->Direction.xY, Dot1, TimeDiff);
+        pParticleArray->StillPosition.xZ += MTH_M_xMul3(pParticleArray->Direction.xZ, Dot2, TimeDiff);
+        pParticleArray->Pads[0] += 2.0f * TimeDiff;
+        cos1 = (float)cos(pParticleArray->Pads[0]);
+        sin1 = (float)sin(pParticleArray->Pads[0]);
+        MTH3D_M_vSetVectorElements((struct MTH3D_tdstVector_ *)&pParticleArray->Position, sin1 * pParticleArray->Parameters.xX + pParticleArray->StillPosition.xX, cos1 * pParticleArray->Parameters.xX + pParticleArray->StillPosition.xY, pParticleArray->StillPosition.xZ);
+        pParticleArray->UsedV1.xX = MTH_M_xMul(pParticleArray->V1.xX, sin1);
+        pParticleArray->UsedV1.xY = MTH_M_xMul(pParticleArray->V1.xY, cos1);
+        pParticleArray->UsedV1.xZ = MTH_M_xMul3(pParticleArray->V1.xZ, sin1, cos1);
+        pParticleArray->UsedV2.xX = MTH_M_xMul(pParticleArray->V2.xX, sin1);
+        pParticleArray->UsedV2.xY = MTH_M_xMul(pParticleArray->V2.xY, cos1);
+        pParticleArray->UsedV2.xZ = MTH_M_xMul3(pParticleArray->V2.xZ, sin1, cos1);
+        MTH3D_M_vNormalizeVector((struct MTH3D_tdstVector_ *)&pParticleArray->UsedV1, (struct MTH3D_tdstVector_ *)&pParticleArray->UsedV1);
+        MTH3D_M_vNormalizeVector((struct MTH3D_tdstVector_ *)&pParticleArray->UsedV2, (struct MTH3D_tdstVector_ *)&pParticleArray->UsedV2);
+        v1.xX = pParticleArray->Position.xX - AGO_g_CameraCoordinatesForRain.xX;
+        v1.xY = pParticleArray->Position.xY - AGO_g_CameraCoordinatesForRain.xY;
+        v1.xZ = pParticleArray->Position.xZ - AGO_g_CameraCoordinatesForRain.xZ;
+        xNorm = MTH3D_M_xInvNormVector((struct MTH3D_tdstVector_ *)&v1);
+        v1.xX = xNorm * v1.xX;
+        v1.xY = xNorm * v1.xY;
+        v1.xZ = xNorm * v1.xZ;
+        if (pParticleArray->Position.xZ < p->xLimit || MTH3D_M_xDotProductVector((struct MTH3D_tdstVector_ *)&v1, (struct MTH3D_tdstVector_ *)&AGO_g_CameraDirectionForRain) < 0.8f)
+        {
+            float RandomValue;
+            float RandomValueX;
+            float RandomValueY;
+            float RandomValueZ;
+            struct MTH3D_tdstVector_ V2;
+
+            RandomValue = AGO2_M_xRand(10.0f, 100.0f);
+            RandomValueX = AGO2_M_xRand(-RandomValue, RandomValue);
+            RandomValueY = AGO2_M_xRand(-RandomValue, RandomValue);
+            RandomValueZ = AGO2_M_xRand(-RandomValue, RandomValue);
+            pParticleArray->Pads[0] = AGO2_M_xRand(0.2f, 1.2f);
+            pParticleArray->Pads[1] = AGO2_M_xRand(-10.0f, 10.0f);
+            pParticleArray->Position.xX = RandomValue * AGO_g_CameraDirectionForRain.xX + AGO_g_CameraCoordinatesForRain.xX + RandomValueX;
+            pParticleArray->Position.xY = RandomValue * AGO_g_CameraDirectionForRain.xY + AGO_g_CameraCoordinatesForRain.xY + RandomValueY;
+            pParticleArray->Position.xZ = RandomValue * AGO_g_CameraDirectionForRain.xZ + AGO_g_CameraCoordinatesForRain.xZ + RandomValueZ;
+            pParticleArray->xTransparency = 150.0f;
+            pParticleArray->Direction.xX = AGO2_M_xRand(-6.0f, 6.0f);
+            pParticleArray->Direction.xY = AGO2_M_xRand(-6.0f, 6.0f);
+            pParticleArray->Direction.xZ = AGO2_M_xRand(-30.0f, -15.0f);
+            pParticleArray->Parameters.xX = AGO2_M_xRand(-2.0f, 2.0f);
+            pParticleArray->Parameters.xY = AGO2_M_xRand(-2.0f, 2.0f);
+            pParticleArray->Parameters.xZ = AGO2_M_xRand(-1.0f, 0.5f);
+            pParticleArray->Parameters.xW = AGO2_M_xRand(0.01f, 1.0f);
+            do
+            {
+                pParticleArray->V1.xX = AGO2_M_xRand(-1.0f, 1.0f);
+                pParticleArray->V1.xY = AGO2_M_xRand(-1.0f, 1.0f);
+                pParticleArray->V1.xZ = AGO2_M_xRand(-1.0f, 1.0f);
+            } while (MTH3D_M_xSqrVector((struct MTH3D_tdstVector_ *)&pParticleArray->V1) <= 0.0001f);
+            do
+            {
+                V2.xX = AGO2_M_xRand(-1.0f, 1.0f);
+                V2.xY = AGO2_M_xRand(-1.0f, 1.0f);
+                V2.xZ = AGO2_M_xRand(-1.0f, 1.0f);
+            } while (MTH3D_M_xSqrVector(&V2) <= 0.01f);
+            MTH3D_M_vNormalizeVector((struct MTH3D_tdstVector_ *)&pParticleArray->V1, (struct MTH3D_tdstVector_ *)&pParticleArray->V1);
+            MTH3D_M_vNormalizeVector(&V2, &V2);
+            MTH3D_M_vCrossProductVector((struct MTH3D_tdstVector_ *)&pParticleArray->V2, (struct MTH3D_tdstVector_ *)&pParticleArray->V1, &V2);
+            MTH3D_M_vNormalizeVector((struct MTH3D_tdstVector_ *)&pParticleArray->V2, (struct MTH3D_tdstVector_ *)&pParticleArray->V2);
+            pParticleArray->UsedV1 = pParticleArray->V1;
+            pParticleArray->UsedV2 = pParticleArray->V2;
+            pParticleArray->StillPosition.xX = pParticleArray->Position.xX;
+            pParticleArray->StillPosition.xY = pParticleArray->Position.xY;
+            pParticleArray->StillPosition.xZ = pParticleArray->Position.xZ;
+        }
+    }
+}
+
 void AGO2_DisplayLeaves(struct AGO2_Part_* p)
 {
     struct AGO2_LeavesParticle_* pParticleArray;

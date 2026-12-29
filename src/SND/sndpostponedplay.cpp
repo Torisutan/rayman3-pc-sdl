@@ -20,6 +20,18 @@ unsigned char PostponedPlay::fs_bPlay(const CEventResData &ro_EventResData, int 
     return bRet;
 }
 
+void PostponedPlay::FUN_0040d990(const CEventResData &ro_EventResData, int s32_Handle, void (__stdcall *pfn_Proc)(int), CExtraEventActor *pEActor)
+{
+    PostponedPlay *e = new PostponedPlay(ro_EventResData, s32_Handle, pfn_Proc, pEActor, ms_pFirst, 0);
+
+    e->m_u32EngineContext = g_bUseMarkersForNextRequest;
+    if (ms_pFirst)
+        ms_pFirst->m_pPrev = e;
+    ms_pFirst = e;
+    if (!ms_pLast)
+        ms_pLast = e;
+}
+
 void PostponedPlay::fs_vSynchro(void)
 {
     while (ms_uiCount < ms_uiMaxPlay && ms_pLast)

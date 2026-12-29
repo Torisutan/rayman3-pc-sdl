@@ -49,6 +49,37 @@ bool usnd::CUnknownWav14::fv_bUnknown8(void)
     return false;
 }
 
+bool usnd::CUnknownWav14::fv_bUnknownC(bool bUnknown)
+{
+    if (!fn_bIsPlaying(m_p_stBuffer) && !bUnknown)
+        return false;
+    if (!fn_bSetPan(m_p_stBuffer, m_fPan))
+        return false;
+    if ((!m_poStream || m_bSilent) && m_fUnknown1C >= 0.0f)
+    {
+        m_fUnknown1C -= 0.2f;
+        if (m_fUnknown1C < 0.0f)
+            m_fUnknown1C = 0.0f;
+    }
+    if (CUnknownWav13::fv_bUnknownC(bUnknown))
+    {
+        bool bOk;
+
+        if (WaitForSingleObject(m_hEvent, 0) != WAIT_OBJECT_0 && !bUnknown)
+            return true;
+        if (!bUnknown)
+        {
+            m_iNbBytes -= m_poSamples->f_uiGetSize();
+            bOk = FUN_00427580();
+        }
+        else
+            bOk = FUN_004275d0();
+        if (bOk)
+            return m_iNbBytes > -2 * (int)m_poSamples->f_uiGetSize();
+    }
+    return false;
+}
+
 bool usnd::CUnknownWav14::FUN_00427580(void)
 {
     FUN_00427260();

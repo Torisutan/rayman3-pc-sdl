@@ -21,6 +21,80 @@ __inline unsigned char MAT_bIsScaled(struct MAT_tdstTransformation_* _hTransform
     return (unsigned char)(_hTransform->eType == MAT_eTransform_Scale || _hTransform->eType == MAT_eTransform_Zoom || _hTransform->eType == MAT_eTransform_RotationScale || _hTransform->eType == MAT_eTransform_RotationZoom || _hTransform->eType == MAT_eTransform_ComplexRotationScale);
 }
 
+__inline void MTH4D_vCrossProductVector(struct MTH4D_tdstVector_ *_p_stDest, struct MTH4D_tdstVector_ *_p_stA, struct MTH4D_tdstVector_ *_p_stB)
+{
+    _p_stDest->xX = MTH_M_xMulSubMul(_p_stA->xY, _p_stB->xZ, _p_stA->xZ, _p_stB->xY);
+    _p_stDest->xY = MTH_M_xMulSubMul(_p_stA->xZ, _p_stB->xX, _p_stA->xX, _p_stB->xZ);
+    _p_stDest->xZ = MTH_M_xMulSubMul(_p_stA->xX, _p_stB->xY, _p_stA->xY, _p_stB->xX);
+    _p_stDest->xW = 1.0f;
+}
+__inline float MTH4D_fn_xNorm(struct MTH4D_tdstVector_ *_p_stVector)
+{
+    return MTH_M_xSqrt(MTH4D_fn_xSqrVector(_p_stVector));
+}
+__inline void MTH4D_vMulScalarVector3(struct MTH4D_tdstVector_ *_p_stDest, float _xScalar, struct MTH4D_tdstVector_ *_p_stVector)
+{
+    MTH3D_M_vMulScalarVector(_p_stDest, _xScalar, _p_stVector);
+    _p_stDest->xW = 1.0f;
+}
+__inline void MTH4D_vNormalizeVector(struct MTH4D_tdstVector_ *_p_stVector)
+{
+    MTH4D_vMulScalarVector3(_p_stVector, 1.0f / MTH4D_fn_xNorm(_p_stVector), _p_stVector);
+}
+__inline void MAT_vSetUnitScale(struct MAT_tdstTransformation_* _hTransform)
+{
+    _hTransform->stScaleVector.xX = 1.0f;
+    _hTransform->stScaleVector.xY = 1.0f;
+    _hTransform->stScaleVector.xZ = 1.0f;
+    _hTransform->stScaleVector.xW = 1.0f;
+}
+void MAT_fn_vNormalize(struct MAT_tdstTransformation_* _hTransform)
+{
+    struct MTH4D_tdstMatrix_ TmpMat;
+    struct MTH4D_tdstMatrix_* p_stMatrix;
+
+    switch (_hTransform->eType)
+    {
+    case MAT_eTransform_Uninitialized:
+    case MAT_eTransform_Identity:
+    case MAT_eTransform_Translation:
+        break;
+    case MAT_eTransform_Zoom:
+    case MAT_eTransform_Scale:
+        _hTransform->eType = MAT_eTransform_Translation;
+        MAT_vSetIdentityRotation(_hTransform);
+        MAT_vSetUnitScale(_hTransform);
+        break;
+    case MAT_eTransform_RotationZoom:
+    case MAT_eTransform_RotationScale:
+        MAT_fn_vRemoveScale(_hTransform, _hTransform);
+    case MAT_eTransform_Rotation:
+        p_stMatrix = &_hTransform->stTransformMatrix;
+        MTH4D_vCrossProductVector(&p_stMatrix->stCol_1, &p_stMatrix->stCol_2, &p_stMatrix->stCol_0);
+        MTH4D_vNormalizeVector(&p_stMatrix->stCol_0);
+        MTH4D_vNormalizeVector(&p_stMatrix->stCol_1);
+        MTH4D_vCrossProductVector(&p_stMatrix->stCol_2, &p_stMatrix->stCol_0, &p_stMatrix->stCol_1);
+        p_stMatrix->stCol_0.xW = p_stMatrix->stCol_1.xW = p_stMatrix->stCol_2.xW = 0.0f;
+        break;
+    case MAT_eTransform_ComplexRotationScale:
+        p_stMatrix = &_hTransform->stTransformMatrix;
+        MAT_vQuatToMatrix(&TmpMat, &_hTransform->stScaleVector);
+        MTH4D_vCopyVector(&TmpMat.stCol_3, &p_stMatrix->stCol_3);
+        MTH4D_vCopyVector(&p_stMatrix->stCol_0, &TmpMat.stCol_0);
+        MTH4D_vCopyVector(&p_stMatrix->stCol_1, &TmpMat.stCol_1);
+        MTH4D_vCopyVector(&p_stMatrix->stCol_2, &TmpMat.stCol_2);
+        MTH4D_vCopyVector(&p_stMatrix->stCol_3, &TmpMat.stCol_3);
+        MTH4D_vCrossProductVector(&p_stMatrix->stCol_1, &p_stMatrix->stCol_2, &p_stMatrix->stCol_0);
+        MTH4D_vNormalizeVector(&p_stMatrix->stCol_0);
+        MTH4D_vNormalizeVector(&p_stMatrix->stCol_1);
+        MTH4D_vCrossProductVector(&p_stMatrix->stCol_2, &p_stMatrix->stCol_0, &p_stMatrix->stCol_1);
+        p_stMatrix->stCol_0.xW = p_stMatrix->stCol_1.xW = p_stMatrix->stCol_2.xW = 0.0f;
+        MAT_vSetUnitScale(_hTransform);
+        _hTransform->eType = MAT_eTransform_Rotation;
+        break;
+    }
+}
+
 void MAT_fn_vInvertRotation(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTransformation_* _hSource)
 {
     struct MTH4D_tdstVector_* p_stVec;

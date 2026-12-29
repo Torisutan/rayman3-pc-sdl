@@ -67,6 +67,11 @@ __inline unsigned int MNC_fn_ulComputeChecksum(char* _pcBuffer, unsigned int _u3
 }
 
 #pragma optimize("", off)
+void FUN_004fe910(char* _pcBuffer, unsigned int _u32Size)
+{
+    g_ulAreaChecksum = MNC_fn_ulComputeChecksum(_pcBuffer, _u32Size);
+}
+
 void* MNC_fn_pvDefaultAllocator(unsigned int u32Size)
 {
     return HMU_fn_p_vMalloc(u32Size, 0);
@@ -334,6 +339,129 @@ long FUN_004ff4b0(void)
         DAT_00754f34 = NULL;
     }
     return DAT_005c4f04;
+}
+#pragma optimize("", on)
+
+#include <io.h>
+#include <fcntl.h>
+#pragma optimize("", off)
+char* MNC_fn_pcLoadAreaWithAllocator(char* _szAreaName, unsigned int _u32AreaId, MNC_tfnAllocator_ _pfnAllocator)
+{
+    char szFilename[256];
+    char szName[260];
+    unsigned int* pu32Adr;
+    int fh;
+    unsigned int u32FileSize;
+    unsigned int u32Area;
+    struct _tdstLink* pstLinksTable;
+    unsigned int i;
+    unsigned int u32NbPointers;
+    char* pcPtrFile;
+    unsigned int u32NbLinks;
+    struct anon_0* pstPtrTable;
+    unsigned int u32DataSize;
+    unsigned int u32AreaSize;
+    struct anon_1* pstOldLinkPointers;
+
+    FUN_00447860();
+    g_a_pcEndOfArea[_u32AreaId] = NULL;
+    strcpy(szFilename, _szAreaName);
+    strcat(szFilename, ".lvl");
+    fh = _open(szFilename, _O_BINARY);
+    if (fh == -1)
+    {
+        strcpy(szName, szFilename);
+        sprintf(szFilename, "%s\\%s", g_szCDRomPath, szName);
+        fh = _open(szFilename, _O_BINARY);
+        while (fh == -1)
+            fh = _open(szFilename, _O_BINARY);
+    }
+    FUN_00447890();
+
+    if (_filelength(fh) <= 4)
+    {
+        _close(fh);
+        return NULL;
+    }
+    if (_read(fh, &u32NbLinks, 4) != 4)
+        return NULL;
+
+    u32FileSize = _filelength(fh) - 4;
+    u32DataSize = u32FileSize;
+    u32AreaSize = u32FileSize;
+    HMU_fn_vSetMemoriesInBinaryMode();
+    g_a_pcAreaBasePointers[_u32AreaId] = (char*)_pfnAllocator(u32AreaSize);
+    g_a_pcEndOfArea[_u32AreaId] = g_a_pcAreaBasePointers[_u32AreaId] + u32AreaSize;
+    if (u32NbLinks == 0)
+        g_a_stOldLinkPointers[_u32AreaId].pstOldLinks = NULL;
+    else
+        g_a_stOldLinkPointers[_u32AreaId].pstOldLinks = (struct anon_1*)_pfnAllocator(u32NbLinks * sizeof(struct anon_1));
+    g_a_stOldLinkPointers[_u32AreaId].u32NbLinks = u32NbLinks;
+
+    if (_read(fh, g_a_pcAreaBasePointers[_u32AreaId], u32AreaSize) != (int)u32AreaSize)
+        return NULL;
+    _close(fh);
+    FUN_004fe910(g_a_pcAreaBasePointers[_u32AreaId], u32DataSize);
+
+    strcpy(szFilename, _szAreaName);
+    strcat(szFilename, ".ptr");
+    FUN_00447860();
+    fh = _open(szFilename, _O_BINARY);
+    if (fh == -1)
+    {
+        strcpy(szName, szFilename);
+        sprintf(szFilename, "%s\\%s", g_szCDRomPath, szName);
+        fh = _open(szFilename, _O_BINARY);
+        while (fh == -1)
+        {
+            if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL) == IDCANCEL)
+                exit(-1);
+            fh = _open(szFilename, _O_BINARY);
+        }
+    }
+    FUN_00447890();
+
+    u32FileSize = _filelength(fh);
+    u32AreaSize = u32FileSize;
+    pcPtrFile = (char*)HMU_fn_p_vMalloc(u32AreaSize, 0);
+    if (_read(fh, pcPtrFile, u32AreaSize) != (int)u32AreaSize)
+        return NULL;
+    _close(fh);
+
+    u32NbPointers = *(unsigned int*)pcPtrFile;
+    pstPtrTable = (struct anon_0*)(pcPtrFile + 4);
+    pstLinksTable = (struct _tdstLink*)(pcPtrFile + 4 + *(unsigned int*)pcPtrFile * sizeof(struct anon_0));
+    pstOldLinkPointers = g_a_stOldLinkPointers[_u32AreaId].pstOldLinks;
+
+    for (i = 0; i < u32NbPointers; i++)
+    {
+        pu32Adr = (unsigned int*)(g_a_pcAreaBasePointers[_u32AreaId] + pstPtrTable[i].u32Offset);
+        if (pstPtrTable[i].u32AreaId == 2 || pstPtrTable[i].u32AreaId == 3)
+            u32Area = pstPtrTable[i].u32AreaId + 2 - fn_lGetTransitionBloc();
+        else
+            u32Area = pstPtrTable[i].u32AreaId;
+        *pu32Adr += (unsigned int)g_a_pcAreaBasePointers[u32Area];
+    }
+
+    for (i = 0; i < u32NbLinks; i++)
+    {
+        if (pstLinksTable[i].u32AreaId == 2 || pstLinksTable[i].u32AreaId == 3)
+            u32Area = pstLinksTable[i].u32AreaId + 2 - fn_lGetTransitionBloc();
+        else
+            u32Area = pstLinksTable[i].u32AreaId;
+        pu32Adr = (unsigned int*)(g_a_pcAreaBasePointers[u32Area] + pstLinksTable[i].u32AreaOffset);
+        pstOldLinkPointers->pPtrAddress = (int)pu32Adr;
+        pstOldLinkPointers->pPtrOldValue = *pu32Adr;
+        pstOldLinkPointers++;
+        if (pstLinksTable[i].u32CMBAreaId == 2 || pstLinksTable[i].u32CMBAreaId == 3)
+            u32Area = pstLinksTable[i].u32CMBAreaId + 2 - fn_lGetTransitionBloc();
+        else
+            u32Area = pstLinksTable[i].u32CMBAreaId;
+        *pu32Adr = (unsigned int)(g_a_pcAreaBasePointers[u32Area] + pstLinksTable[i].u32CMBOffset);
+    }
+
+    HMU_fn_vFree(&pcPtrFile, 0);
+    return g_a_pcAreaBasePointers[_u32AreaId];
 }
 #pragma optimize("", on)
 

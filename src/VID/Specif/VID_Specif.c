@@ -176,6 +176,122 @@ void FUN_004422c0(struct BINK_* hBink)
     BinkClose(hBink);
 }
 
+extern char g_szCDRomPath[];
+void FUN_004427a0(void);
+
+#define BINKSNDTRACK    0x00004000
+#define BINKPRELOADALL  0x00002000
+#define BINKNOSKIP      0x00080000
+#define BINKIOSIZE      0x01000000
+unsigned long DAT_005bd62c = 0xFFFFFFFF;
+
+void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound, long lVolume)
+{
+    char szFileName[MAX_PATH];
+    struct GLD_stPixelFormat stPixelFormat;
+    struct GLD_tdstViewportAttributes_ stViewAttrib;
+    unsigned char ucVideoNumber = VID_g_stGeneralVideos.stNextVideoToPlay.ucVideoNumber;
+
+    gs_hDrawSemaphore = fn_hGetDrawSemaphore();
+    g_stVideoQuality.ucDisplayBPP = (unsigned char)GLI_fn_lDisplayModeBPP();
+    gs_hStopVideo = IPT_fn_hGetEntryActionHandle("StopVideo");
+    DAT_005bd62c = ucVideoNumber;
+    if (bStopSound)
+        SND_fn_vKillAllObjectSound();
+    VIDSPE_fn_vSetVideoQuality(g_stVideoQuality.ucBPP, g_stVideoQuality.ucRealQuality);
+    BinkSetSoundTrack(FUN_00444810() + 1);
+    if (p_szDirectFileName == NULL)
+    {
+        sprintf(szFileName, "%s\\%s", FUN_0055aa00(), VID_g_stGeneralVideos.p_stVideos[ucVideoNumber].p_szVideoFileName);
+        if (FUN_00442130(_strlwr(szFileName)))
+            gs_hBink = FUN_00442240(szFileName, BINKIOSIZE | BINKNOSKIP);
+        else
+            gs_hBink = FUN_00442240(szFileName, BINKIOSIZE | BINKNOSKIP | BINKSNDTRACK);
+        if (gs_hBink == NULL)
+        {
+            sprintf(szFileName, "%s\\%s\\%s", g_szCDRomPath, FUN_0055aa00(), VID_g_stGeneralVideos.p_stVideos[ucVideoNumber].p_szVideoFileName);
+            if (FUN_00442130(_strlwr(VID_g_stGeneralVideos.p_stVideos[ucVideoNumber].p_szVideoFileName)))
+                gs_hBink = FUN_00442240(szFileName, BINKNOSKIP | BINKPRELOADALL);
+            else
+                gs_hBink = FUN_00442240(szFileName, BINKNOSKIP | BINKPRELOADALL | BINKSNDTRACK);
+            if (gs_hBink == NULL)
+                return;
+        }
+    }
+    else
+    {
+        sprintf(szFileName, "%s\\%s", "Videos", p_szDirectFileName);
+        if (FUN_00442130(_strlwr(szFileName)))
+            gs_hBink = FUN_00442240(szFileName, BINKIOSIZE | BINKNOSKIP);
+        else
+            gs_hBink = FUN_00442240(szFileName, BINKIOSIZE | BINKNOSKIP | BINKSNDTRACK);
+        if (gs_hBink == NULL && g_szCDRomPath[0])
+        {
+            sprintf(szFileName, "%s\\%s\\%s", g_szCDRomPath, "Videos", p_szDirectFileName);
+            if (FUN_00442130(_strlwr(p_szDirectFileName)))
+                gs_hBink = FUN_00442240(szFileName, BINKNOSKIP | BINKPRELOADALL);
+            else
+                gs_hBink = FUN_00442240(szFileName, BINKNOSKIP | BINKPRELOADALL | BINKSNDTRACK);
+            if (gs_hBink == NULL)
+                return;
+        }
+    }
+    gs_bStopVideo = 0;
+    gs_ulNbSlowChecks = 0;
+    gs_ulNbFastChecks = 0;
+    gs_ulNbRealtimeChecks = 0;
+    gs_ulMeanFramesTime = 0;
+    gs_ulNbFlips = 0;
+    gs_ulMeanFlipTime = 0;
+    g_stVideoQuality.ulNbFramesLate = 1;
+    if (gs_hBink)
+    {
+        float fRatio;
+        unsigned long ulWidth, ulHeight;
+
+        gs_ulVideoWidth = gs_hBink->Width;
+        gs_ulVideoHeight = gs_hBink->Height;
+        g_stVideoQuality.ucBPP = FUN_00485320(&gs_p_stTexture, gs_hBink->Width, gs_hBink->Height, g_stVideoQuality.ucBPP);
+        if (gs_p_stTexture == NULL)
+            return;
+        VIDSPE_fn_vSetVideoQuality(g_stVideoQuality.ucBPP, g_stVideoQuality.ucRealQuality);
+        FUN_00485400(gs_p_stTexture, &stPixelFormat);
+        FUN_004420f0(&stPixelFormat);
+        GLD_bSetBackgroundColorForDevice(fn_hGetGLDDevice(0), 0);
+        GLD_bClearViewportWithChoice(0, 0, 1);
+        GLD_bFlipDeviceWithSynchro(0, C_NoSynchro);
+        GLD_bClearViewportWithChoice(0, 0, 1);
+        GLD_bGetViewportAttributes(0, 0, &stViewAttrib);
+        fRatio = (float)((double)stViewAttrib.dwWidth / (double)(gs_ulVideoWidth * 2));
+        ulWidth = (unsigned long)(gs_ulVideoWidth * fRatio * 2.0f);
+        ulHeight = (unsigned long)(gs_ulVideoHeight * fRatio);
+        gs_stRect.left = (stViewAttrib.dwHeight - ulHeight) / 2;
+        gs_stRect.right = (stViewAttrib.dwWidth - ulWidth) / 2;
+        gs_stRect.top = gs_stRect.left + ulHeight;
+        gs_stRect.bottom = gs_stRect.right + ulWidth;
+        BinkSetSoundOnOff(gs_hBink, 1);
+        if (lVolume == -1)
+            BinkSetVolume(gs_hBink, gs_lVideoVolume);
+        else
+            BinkSetVolume(gs_hBink, lVolume);
+        GLI_fn_vInitInstantFadeIn(4);
+        FUN_00470f20();
+        FUN_004427a0();
+        FUN_00485390(&gs_p_stTexture);
+        BinkSetSoundOnOff(gs_hBink, 0);
+        FUN_004422c0(gs_hBink);
+        gs_hBink = NULL;
+        FUN_00441f30();
+        GLI_fn_vDoCompleteFadeOut(4);
+        GLD_bSetBackgroundColorForDevice(fn_hGetGLDDevice(0), 0);
+        GLD_bClearViewportWithChoice(0, 0, 3);
+        GLD_bFlipDeviceWithSynchro(0, C_NoSynchro);
+        GLD_bClearViewportWithChoice(0, 0, 3);
+    }
+    else
+        Erm_fn_v_UpdateLastError(6, g_ucVIDModuleId, 0, 7, -1, 0xFF, 0xFF, szFileName);
+}
+
 void FUN_004427a0(void)
 {
     while (!gs_bStopVideo)

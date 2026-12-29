@@ -630,6 +630,104 @@ void CUnknownWater::FUN_00498d10(MTH3D_tdstVector_ *p_stPosition, float fForce)
 
 #define WATER_C_xScale (1.0f / 1024.0f)
 
+static short fn_wSaturate(long lValue)
+{
+    return (short)(lValue < -32768 ? -32768 : lValue > 32767 ? 32767 : lValue);
+}
+
+void CUnknownWater::FUN_00498e90(D3DMATRIX *p_stMatrix)
+{
+    unsigned long     ulNbColumns, ulNbInside, ulX, ulPlace, i;
+    short            *p_xNew, *p_xOld;
+    MTH3D_tdstVector_ stPosition;
+    long              lHeight;
+
+    if (EngineIsFrozen() || fn_bIsEngineInPause())
+        return;
+    if (!m_stClock.FUN_00497b30((float)g_stEngineStructure.stEngineTimer.ulCurrentTimerCount))
+        return;
+    ulNbColumns = m_ulNbColumns;
+    p_xNew = m_a2_p_xHeight[m_ulCurrent];
+    p_xOld = m_a2_p_xHeight[m_ulCurrent ^ 1];
+    if (m_p_stVertices == NULL)
+        return;
+    if (FAILED(m_p_stWaves->lpVtbl->Lock(m_p_stWaves, 0, m_ulNbVertices * sizeof(MTH2D_tdstVector_), (BYTE **)&m_p_stLockedWaves, D3DLOCK_DISCARD)))
+        return;
+
+    if (!m_bPlaced)
+    {
+        m_stMatrix.m[3][0] = p_stMatrix->m[3][0];
+        m_stMatrix.m[3][1] = p_stMatrix->m[3][1];
+        m_stMatrix.m[3][2] = p_stMatrix->m[3][2];
+        m_stMax.x += p_stMatrix->m[3][0];
+        m_stMax.y += p_stMatrix->m[3][1];
+        m_stMax.z += p_stMatrix->m[3][2];
+        m_stMin.x += p_stMatrix->m[3][0];
+        m_stMin.y += p_stMatrix->m[3][1];
+        m_stMin.z += p_stMatrix->m[3][2];
+        m_bPlaced = TRUE;
+        if (DAT_0063be7c)
+            FUN_00499730();
+    }
+
+    if (!((float)fabs(AGO_g_stMainCharacterPreviousPosition.xX - AGO_g_stMainCharacterCurrentPosition.xX) < 0.001f
+       && (float)fabs(AGO_g_stMainCharacterPreviousPosition.xY - AGO_g_stMainCharacterCurrentPosition.xY) < 0.001f
+       && (float)fabs(AGO_g_stMainCharacterPreviousPosition.xZ - AGO_g_stMainCharacterCurrentPosition.xZ) < 0.001f))
+    {
+        stPosition = AGO_g_stMainCharacterFinalPosition;
+        FUN_00498d10(&stPosition, 400.0f);
+    }
+
+    p_xNew += ulNbColumns;
+    p_xOld += ulNbColumns;
+    if (m_bRain)
+    {
+        for (i = (unsigned long)(ulNbColumns * 0.2f); i; i--)
+        {
+            ulX = (unsigned long)FLOAT_RANGED_RANDOM(1.0f, (float)(ulNbColumns - 2) + 1.0f);
+            ulPlace = (unsigned long)FLOAT_RANGED_RANDOM(1.0f, (float)(m_ulNbLines - 2) + 1.0f) * ulNbColumns + ulX;
+            m_a2_p_xHeight[0][ulPlace] = (short)(m_a2_p_xHeight[0][ulPlace] + FLOAT_RANGED_RANDOM(-m_fRainForce, m_fRainForce));
+            m_a2_p_xHeight[0][ulPlace + 1] = (short)(m_a2_p_xHeight[0][ulPlace + 1] + FLOAT_RANGED_RANDOM(-m_fRainForce, m_fRainForce));
+            m_a2_p_xHeight[0][ulPlace + ulNbColumns] = (short)(m_a2_p_xHeight[0][ulPlace + ulNbColumns] + FLOAT_RANGED_RANDOM(-m_fRainForce, m_fRainForce));
+        }
+    }
+
+    ulNbInside = (m_ulNbLines - 2) * m_ulNbColumns;
+    for (i = 0; i < (ulNbInside & ~3); i++)
+    {
+        lHeight = fn_wSaturate((long)p_xOld[i - ulNbColumns] + p_xOld[(long)i - 1]);
+        lHeight = fn_wSaturate(lHeight + p_xOld[i + 1]);
+        lHeight = fn_wSaturate(lHeight + p_xOld[i + ulNbColumns]);
+        lHeight = fn_wSaturate(((short)(lHeight * 3) >> 3) + (p_xOld[i] >> 1));
+        lHeight = fn_wSaturate(lHeight - p_xNew[i]);
+        p_xNew[i] = fn_wSaturate(lHeight - (lHeight >> 5));
+    }
+
+    for (i = 0; i < ulNbColumns; i++, m_p_stLockedWaves++)
+    {
+        m_p_stLockedWaves->xX = 0.0f;
+        m_p_stLockedWaves->xY = 0.0f;
+    }
+    for (i = 0; i < ulNbInside; i++, m_p_stLockedWaves++)
+    {
+        m_p_stLockedWaves->xX = (p_xNew[i] + p_xNew[(long)i - 1]) * WATER_C_xScale;
+        m_p_stLockedWaves->xY = (p_xNew[i] + p_xNew[(long)i - (long)ulNbColumns]) * WATER_C_xScale;
+    }
+    for (i = 0; i < ulNbColumns; i++, m_p_stLockedWaves++)
+    {
+        m_p_stLockedWaves->xX = 0.0f;
+        m_p_stLockedWaves->xY = 0.0f;
+    }
+    m_p_stWaves->lpVtbl->Unlock(m_p_stWaves);
+
+    p_xNew = m_a2_p_xHeight[m_ulCurrent];
+    for (i = 0; i < m_ulNbLines; i++, p_xNew += ulNbColumns)
+    {
+        p_xNew[0] = 0;
+        p_xNew[ulNbColumns - 1] = 0;
+    }
+}
+
 void CUnknownWater::FUN_004993a0(D3DMATRIX *p_stMatrix)
 {
     m_stMatrix.m[3][0] = m_stMove.xX + p_stMatrix->m[3][0];

@@ -56,6 +56,11 @@ extern "C" int GLI_vDrawWorldOrthoPlanarSpriteColor(MTH3D_tdstVector_* param0, G
 extern "C" float AGO2_g_pfCosTable[];
 extern "C" float* p_fCosTable = AGO2_g_pfCosTable;
 
+inline float AGO3_xFastSin(float xAngle)
+{
+    return p_fCosTable[(int)(xAngle * 81.48733f) & 0x1ff];
+}
+
 inline float AGO3_xFastCos(float xAngle)
 {
     return p_fCosTable[((int)(xAngle * 81.48733f) + 0x80) & 0x1ff];
@@ -1006,6 +1011,49 @@ void AGO3_ShootSmoke::Process(void)
     if (m_fTime > 1.3f)
         m_Finished = 1;
     m_fTime += g_fTimeDifference;
+}
+
+void AGO3_ShootSmoke::Display(GLD_tdstViewportAttributes_* hVp)
+{
+    MTH3D_tdstVector_ stSpritePos;
+    float fPercentage;
+    float fScale;
+    float fRayTime;
+    float fAngle;
+    float fRay;
+    unsigned int i;
+
+    if (m_fTime > 0.3f)
+    {
+        fPercentage = 1.0f - (m_fTime - 0.3f);
+        m_fScale = 0.5f * fPercentage;
+        m_fTransparency = 255.0f * fPercentage;
+        fRayTime = 0.3f;
+    }
+    else
+        fRayTime = m_fTime;
+    fAngle = fRayTime * (1.5707964f / 0.3f);
+    fRay = AGO3_xFastCos(fAngle);
+    if (m_fTime > 0.3f)
+        fRay += 0.39999998f * m_fTime;
+    fAngle = 0.0f;
+    for (i = 0; i < 14; i++)
+    {
+        stSpritePos.xX = m_a_fXYNoise[i][0] + fRay * AGO3_xFastSin(fAngle);
+        stSpritePos.xY = m_a_fXYNoise[i][1];
+        stSpritePos.xZ = m_a_fXYNoise[i][2] + fRay * AGO3_xFastCos(fAngle);
+        MTH3D_M_vMulMatrixVector(&stSpritePos, &m_stAxes, &stSpritePos);
+        stSpritePos.xX += m_Position.Vector[0];
+        stSpritePos.xY += m_Position.Vector[1];
+        stSpritePos.xZ += m_Position.Vector[2];
+        GLI_vSetGlobalAlpha(m_fTransparency - m_a_fTransparency[i]);
+        fScale = m_fScale * m_a_fScale[i];
+        if (i < 7)
+            GLI_vDrawWorldSpriteWithUVsOpt(&stSpritePos, m_pMat1, fScale, fScale, 0.0f, 0.5f, 1.0f, 1.0f, hVp, 1);
+        else
+            GLI_vDrawWorldSpriteWithUVsOpt(&stSpritePos, m_pMat1, fScale, fScale, 0.0f, 0.0f, 1.0f, 0.5f, hVp, 1);
+        fAngle += 0.44879895f;
+    }
 }
 
 AGO3_TurningFistSmoke::AGO3_TurningFistSmoke(void)
@@ -2185,6 +2233,153 @@ void AGO3_SwirlingBubbles::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_*
     m_stDirection.xZ = pDirection->xZ;
 }
 
+void AGO3_SwirlingBubbles::Process(void)
+{
+    float fDelay;
+    float fBackwardMultiplier;
+    unsigned int ulNbBubbles;
+    unsigned int ulBubble2;
+    MTH3D_tdstVector_ stV1;
+    MTH3D_tdstVector_ stStep;
+    MTH3D_tdstVector_ stV2;
+    MTH3D_tdstVector_ stOffset;
+    MTH3D_tdstVector_ stOppositeOffset;
+    float fSin;
+    float fCos;
+    float fNorm1;
+    unsigned int ulNbNewBubbles;
+    float fInvNbRaws;
+    float fAngle;
+    unsigned int ulNbRaws;
+    AGO3_SB_SpriteData* pSpriteData;
+    MTH3D_tdstVector_ stPosition;
+    unsigned int ulBubble;
+
+    if (m_bAlive)
+    {
+        fAngle = 25.132742f * g_fTimeDifference;
+        MTH3D_M_vNullVector(&stStep);
+        if (m_bGenerationInProgress)
+        {
+            ulNbRaws = 2 * (int)(0.5f + g_fTimeDifference / g_stEngineStructure.stEngineTimer.xFrameLength);
+            fInvNbRaws = 1.0f / (float)ulNbRaws;
+            fAngle *= fInvNbRaws;
+            stStep.xX = fInvNbRaws * (m_Position.Vector[0] - m_stLastPos.xX);
+            stStep.xY = fInvNbRaws * (m_Position.Vector[1] - m_stLastPos.xY);
+            stStep.xZ = fInvNbRaws * (m_Position.Vector[2] - m_stLastPos.xZ);
+            stPosition.xX = m_stLastPos.xX + stStep.xX;
+            stPosition.xY = m_stLastPos.xY + stStep.xY;
+            stPosition.xZ = m_stLastPos.xZ + stStep.xZ;
+        }
+        else
+        {
+            ulNbRaws = 1;
+            MTH3D_M_vCopyVector(&stPosition, (MTH3D_tdstVector_*)&m_Position);
+        }
+        ulNbNewBubbles = ulNbRaws * 4;
+        if (m_ulNbBubbles + ulNbNewBubbles >= 0x200)
+        {
+            m_ulFirstSet = (m_ulFirstSet + ulNbNewBubbles) & 0x1ff;
+            m_ulNbBubbles -= ulNbNewBubbles;
+        }
+        while (ulNbRaws--)
+        {
+            m_fAngle += fAngle;
+            m_fAngle -= m_fAngle >= 6.2831855f ? 6.2831855f : 0.0f;
+            stV1.xX = -m_stDirection.xY;
+            stV1.xY = m_stDirection.xX;
+            stV1.xZ = 0.0f;
+            fNorm1 = 1.0f / MTH_M_xSqrt(stV1.xZ + (stV1.xX * stV1.xX + stV1.xY * stV1.xY));
+            stV1.xX *= fNorm1;
+            stV1.xY *= fNorm1;
+            stV1.xZ *= fNorm1;
+            stV2.xX = m_stDirection.xY * stV1.xZ - m_stDirection.xZ * stV1.xY;
+            stV2.xY = m_stDirection.xZ * stV1.xX - m_stDirection.xX * stV1.xZ;
+            stV2.xZ = m_stDirection.xX * stV1.xY - m_stDirection.xY * stV1.xX;
+            fSin = AGO3_xFastSin(m_fAngle);
+            fCos = AGO3_xFastCos(m_fAngle);
+            stOffset.xX = 0.9f * (fCos * stV2.xX + fSin * stV1.xX);
+            stOffset.xY = 0.9f * (fCos * stV2.xY + fSin * stV1.xY);
+            stOffset.xZ = 0.9f * (fCos * stV2.xZ + fSin * stV1.xZ);
+            stOppositeOffset.xX = -stOffset.xX;
+            stOppositeOffset.xY = -stOffset.xY;
+            stOppositeOffset.xZ = -stOffset.xZ;
+            for (ulBubble = 0; ulBubble < 1; ulBubble++)
+            {
+                pSpriteData = &m_stSprite[m_ulFirstFree];
+                pSpriteData->stPosition.xX = stPosition.xX + stOffset.xX;
+                pSpriteData->stPosition.xY = stPosition.xY + stOffset.xY;
+                pSpriteData->stPosition.xZ = stPosition.xZ + stOffset.xZ;
+                pSpriteData->stDirection.xX = -m_stDirection.xX;
+                pSpriteData->stDirection.xY = -m_stDirection.xY;
+                pSpriteData->stDirection.xZ = -m_stDirection.xZ;
+                pSpriteData->fSize = 0.04f * FLOAT_RANGED_RANDOM(0.5f, 2.0f);
+                pSpriteData->fDelay = 1.0f;
+                pSpriteData->fTimeBeforeDeath = 10.0f;
+                m_ulFirstFree = (m_ulFirstFree + 1) & 0x1ff;
+                m_ulNbBubbles++;
+            }
+            for (ulBubble = 0; ulBubble < 1; ulBubble++)
+            {
+                pSpriteData = &m_stSprite[m_ulFirstFree];
+                pSpriteData->stPosition.xX = stPosition.xX + stOppositeOffset.xX;
+                pSpriteData->stPosition.xY = stPosition.xY + stOppositeOffset.xY;
+                pSpriteData->stPosition.xZ = stPosition.xZ + stOppositeOffset.xZ;
+                pSpriteData->stDirection.xX = -m_stDirection.xX;
+                pSpriteData->stDirection.xY = -m_stDirection.xY;
+                pSpriteData->stDirection.xZ = -m_stDirection.xZ;
+                pSpriteData->fSize = 0.04f * FLOAT_RANGED_RANDOM(0.5f, 2.0f);
+                pSpriteData->fDelay = 1.0f;
+                pSpriteData->fTimeBeforeDeath = 10.0f;
+                m_ulFirstFree = (m_ulFirstFree + 1) & 0x1ff;
+                m_ulNbBubbles++;
+            }
+            if (m_bGenerationInProgress & ulNbRaws)
+            {
+                stPosition.xX += stStep.xX;
+                stPosition.xY += stStep.xY;
+                stPosition.xZ += stStep.xZ;
+            }
+        }
+    }
+    m_bGenerationInProgress = m_bAlive;
+    ulNbBubbles = m_ulNbBubbles;
+    if (ulNbBubbles == 0)
+    {
+        m_Finished = 1;
+    }
+    else
+    {
+        ulBubble = m_ulFirstSet;
+        pSpriteData = &m_stSprite[ulBubble];
+        for (ulBubble2 = 0; ulBubble2 < ulNbBubbles; ulBubble2++)
+        {
+            pSpriteData->fTimeBeforeDeath -= g_fTimeDifference;
+            if (pSpriteData->fTimeBeforeDeath <= 0.0)
+            {
+                m_ulFirstSet = (m_ulFirstSet + 1) & 0x200;
+                m_ulNbBubbles--;
+                ulBubble = (ulBubble + 1) & 0x1ff;
+                pSpriteData = &m_stSprite[ulBubble];
+            }
+            else
+            {
+                pSpriteData->fDelay -= g_fTimeDifference;
+                fDelay = pSpriteData->fDelay;
+                if (fDelay < 0.0f)
+                    fDelay = 0.0f;
+                fBackwardMultiplier = fDelay * g_fTimeDifference;
+                pSpriteData->stPosition.xX += FLOAT_RANGED_RANDOM(-0.02f, 0.02f) + pSpriteData->stDirection.xX * fBackwardMultiplier;
+                pSpriteData->stPosition.xY += FLOAT_RANGED_RANDOM(-0.02f, 0.02f) + pSpriteData->stDirection.xY * fBackwardMultiplier;
+                pSpriteData->stPosition.xZ += (1.0f - fDelay) * g_fTimeDifference + pSpriteData->stDirection.xZ * fBackwardMultiplier + 0.1f * pSpriteData->fSize;
+                ulBubble = (ulBubble + 1) & 0x1ff;
+                pSpriteData = &m_stSprite[ulBubble];
+            }
+        }
+    }
+    m_bAlive = 0;
+}
+
 void AGO3_SwirlingBubbles::Display(GLD_tdstViewportAttributes_* hVp)
 {
     unsigned int ulBubble;
@@ -2259,6 +2454,157 @@ void AGO3_SphericalRadiance::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector
         m_fOuterRadius = pDirection->xZ;
 }
 
+void AGO3_SphericalRadiance::Process(void)
+{
+    unsigned int ulIterator;
+    unsigned int ulUV;
+    float fInternalDistance;
+    AGO3_SR_SpriteData* pstSprite;
+    float fi;
+    float basey;
+    float basex;
+    float fTime;
+    float time;
+    float ss2;
+    float cc2;
+    float ss1;
+    float cc1;
+    float s4;
+    float c4;
+    float s3;
+    float c3;
+    float s2;
+    float c2;
+    float s1;
+    float c1;
+    float anglez3;
+    float anglex3;
+    float anglez2;
+    float anglex2;
+    float anglez;
+    float anglex;
+    unsigned int i;
+    MTH3D_tdstVector_ stV1;
+    MTH3D_tdstVector_ stV2;
+    MTH3D_tdstVector_ stV3;
+
+    if (m_Finished != 1)
+    {
+        m_fDuration -= g_fTimeDifference;
+        if (m_fCurrentTime == 0.0f)
+        {
+            m_fFinalValue[1] = m_a_stScroll[1].fFirstOffset;
+            m_fCurrentTime += g_fTimeDifference;
+        }
+        else
+        {
+            m_fCurrentTime += g_fTimeDifference;
+            if (m_fDuration <= 0.0f)
+                m_Finished = 1;
+            fTime = m_fCurrentTime * m_fInverseOfDuration;
+            for (ulUV = 1; ulUV < 2; ulUV++)
+            {
+                switch (m_a_stScroll[ulUV].ulAcceleratorType)
+                {
+                case 0:
+                    m_fFinalValue[ulUV] = 0.0f;
+                    break;
+                case 1:
+                    m_fFinalValue[ulUV] = MTH_M_xSqrt(fTime);
+                    break;
+                case 2:
+                    m_fFinalValue[ulUV] = fTime;
+                    break;
+                case 3:
+                    m_fFinalValue[ulUV] = fTime;
+                    for (ulIterator = 0; ulIterator < (unsigned int)m_a_stScroll[ulUV].fAcceleration; ulIterator++)
+                        m_fFinalValue[ulUV] *= fTime;
+                    break;
+                }
+                m_fFinalValue[ulUV] = m_a_stScroll[ulUV].fFirstOffset + m_fFinalValue[ulUV] * (m_a_stScroll[ulUV].fFinalOffset - m_a_stScroll[ulUV].fFirstOffset);
+            }
+        }
+        if (m_fDuration <= 0.0f)
+        {
+            m_Finished = 1;
+        }
+        else
+        {
+            time = 0.1f * g_ffFrameTime;
+            fi = 0.0f;
+            pstSprite = m_a_stSprite;
+            for (i = 0; i < m_ulNumRays; i++)
+            {
+                anglex = 0.9f * time + 0.1354f * fi;
+                anglez = 0.81112f * time + 0.2321f * fi;
+                basex = AGO3_xFastSin((time + fi));
+                basey = AGO3_xFastCos((time + fi));
+                anglex2 = anglex + 0.035f * basex;
+                anglez2 = anglez + 0.035f * basey;
+                anglex3 = 0.5f * (anglex + anglex2);
+                anglez3 = 0.5f * (anglez + anglez2);
+                anglex -= (float)(unsigned int)(int)anglex;
+                anglez -= (float)(unsigned int)(int)anglez;
+                anglex2 -= (float)(unsigned int)(int)anglex2;
+                anglez2 -= (float)(unsigned int)(int)anglez2;
+                anglex3 -= (float)(unsigned int)(int)anglex3;
+                anglez3 -= (float)(unsigned int)(int)anglez3;
+                anglex *= 6.283f;
+                anglez *= 6.283f;
+                anglex2 *= 6.283f;
+                anglez2 *= 6.283f;
+                anglex3 *= 6.283f;
+                anglez3 *= 6.283f;
+                s1 = AGO3_xFastSin(anglex);
+                c1 = AGO3_xFastCos(anglex);
+                s2 = AGO3_xFastSin(anglez);
+                c2 = AGO3_xFastCos(anglez);
+                s3 = AGO3_xFastSin(anglex2);
+                c3 = AGO3_xFastCos(anglex2);
+                s4 = AGO3_xFastSin(anglez2);
+                c4 = AGO3_xFastCos(anglez2);
+                ss1 = AGO3_xFastSin(anglex3);
+                cc1 = AGO3_xFastCos(anglex3);
+                ss2 = AGO3_xFastSin(anglez3);
+                cc2 = AGO3_xFastCos(anglez3);
+                stV1.xX = 0.57735026f * (c1 + s1 * s2 + s1 * c2);
+                stV1.xY = 0.57735026f * (s1 + -c1 * s2 - c1 * c2);
+                stV1.xZ = 0.57735026f * (-c2 + s2);
+                stV2.xX = 0.57735026f * (c3 + s3 * s4 + s3 * c4);
+                stV2.xY = 0.57735026f * (s3 + -c3 * s4 - c3 * c4);
+                stV2.xZ = 0.57735026f * (-c4 + s4);
+                stV3.xX = 0.57735026f * (cc1 + ss1 * ss2 + ss1 * cc2);
+                stV3.xY = 0.57735026f * (ss1 + -cc1 * ss2 - cc1 * cc2);
+                stV3.xZ = 0.57735026f * (-cc2 + ss2);
+                if (m_bHalfSphere)
+                {
+                    stV1.xZ = (float)fabs(stV1.xZ);
+                    stV2.xZ = (float)fabs(stV2.xZ);
+                    stV3.xZ = (float)fabs(stV3.xZ);
+                }
+                pstSprite->P3.xX = m_Position.Vector[0] + stV1.xX * m_fOuterRadius;
+                pstSprite->P3.xY = m_Position.Vector[1] + stV1.xY * m_fOuterRadius;
+                pstSprite->P3.xZ = m_Position.Vector[2] + stV1.xZ * m_fOuterRadius;
+                pstSprite->P4.xX = m_Position.Vector[0] + stV2.xX * m_fOuterRadius;
+                pstSprite->P4.xY = m_Position.Vector[1] + stV2.xY * m_fOuterRadius;
+                pstSprite->P4.xZ = m_Position.Vector[2] + stV2.xZ * m_fOuterRadius;
+                fInternalDistance = m_fOuterRadius - m_fInnerRadius;
+                stV3.xX *= fInternalDistance;
+                stV3.xY *= fInternalDistance;
+                stV3.xZ *= fInternalDistance;
+                pstSprite->P5.xX = pstSprite->P3.xX - stV3.xX;
+                pstSprite->P5.xY = pstSprite->P3.xY - stV3.xY;
+                pstSprite->P5.xZ = pstSprite->P3.xZ - stV3.xZ;
+                pstSprite->P6.xX = pstSprite->P4.xX - stV3.xX;
+                pstSprite->P6.xY = pstSprite->P4.xY - stV3.xY;
+                pstSprite->P6.xZ = pstSprite->P4.xZ - stV3.xZ;
+                fi += 1.0f;
+                pstSprite++;
+            }
+        }
+    }
+}
+
 void AGO3_SphericalRadiance::Display(GLD_tdstViewportAttributes_* hVp)
 {
     AGO3_SR_SpriteData* pstSprite;
@@ -2277,6 +2623,105 @@ AGO3_LightExplosion::AGO3_LightExplosion(void)
 {
     m_fDuration = 0.0f;
     m_ulCloudID = 0;
+}
+
+void AGO3_LightExplosion::Init(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, GLI_tdstMaterial_* pMat1, float fSize)
+{
+    float fNorm;
+    float fSpriteAngle;
+    float c2;
+    float s1;
+    float c1;
+    float s2;
+    float fi;
+    float fAnglex;
+    float fAnglez;
+    AGO3_LE_SpriteData* pSpriteData;
+    unsigned int i;
+
+    m_Finished = 0;
+    m_Position = *p_stPosition;
+    m_pMat1 = pMat1;
+    m_fCreationTime = g_ffFrameTime;
+    if (AGO_bPrevAGOWasExtraParam)
+        m_pLightMat = (int)AGO_gExtraMaterial;
+    MTH3D_M_vCopyVector(&m_stDirection, p_stDirection);
+    m_fSize = fSize;
+    m_bInit = 1;
+    pSpriteData = m_a_stCloud;
+    fi = g_ffFrameTime - (float)(unsigned int)g_ffFrameTime;
+    fi = 8.647f + 0.1f * fi;
+    fSpriteAngle = 0.0f;
+    for (i = 0; i < 12; i++)
+    {
+        fAnglex = 0.1354f * fi;
+        fAnglez = 0.2321f * fi;
+        fAnglex -= (float)(unsigned int)(int)fAnglex;
+        fAnglez -= (float)(unsigned int)(int)fAnglez;
+        fAnglex *= 6.2831855f;
+        fAnglez *= 6.2831855f;
+        s1 = AGO3_xFastSin(fAnglex);
+        c1 = AGO3_xFastCos(fAnglex);
+        s2 = AGO3_xFastSin(fAnglez);
+        c2 = AGO3_xFastCos(fAnglez);
+        pSpriteData->stDirection.xX = c1 + s1 * s2 + s1 * c2;
+        pSpriteData->stDirection.xY = s1 + -c1 * s2 - c1 * c2;
+        pSpriteData->stDirection.xZ = -c2 + s2;
+        fNorm = pSpriteData->stDirection.xX * pSpriteData->stDirection.xX + pSpriteData->stDirection.xY * pSpriteData->stDirection.xY + pSpriteData->stDirection.xZ * pSpriteData->stDirection.xZ;
+        if (fNorm != 0.0f)
+        {
+            fNorm = 1.0f / MTH_M_xSqrt(fNorm);
+            pSpriteData->stDirection.xX *= fNorm;
+            pSpriteData->stDirection.xY *= fNorm;
+            pSpriteData->stDirection.xZ *= fNorm;
+            pSpriteData->stDirection.xX += p_stDirection->xX;
+            pSpriteData->stDirection.xY += p_stDirection->xY;
+            pSpriteData->stDirection.xZ += p_stDirection->xZ;
+        }
+        pSpriteData->fSize = m_fSize;
+        pSpriteData->fTransparency = 255.0f;
+        pSpriteData->fAngle = fSpriteAngle;
+        MTH3D_M_vCopyVector(&pSpriteData->stPosition, p_stPosition);
+        fi += 1.0f;
+        fSpriteAngle += 0.13f * 6.2831855f;
+        pSpriteData++;
+    }
+    pSpriteData = m_a_stParticle;
+    fi = (float)rand() / RAND_MAX;
+    for (i = 0; i < 20; i++)
+    {
+        fAnglex = 0.1354f * fi;
+        fAnglez = 0.2321f * fi;
+        fAnglex -= (float)(unsigned int)(int)fAnglex;
+        fAnglez -= (float)(unsigned int)(int)fAnglez;
+        fAnglex *= 6.2831855f;
+        fAnglez *= 6.2831855f;
+        s1 = AGO3_xFastSin(fAnglex);
+        c1 = AGO3_xFastCos(fAnglex);
+        s2 = AGO3_xFastSin(fAnglez);
+        c2 = AGO3_xFastCos(fAnglez);
+        pSpriteData->stDirection.xX = c1 + s1 * s2 + s1 * c2;
+        pSpriteData->stDirection.xY = s1 + -c1 * s2 - c1 * c2;
+        pSpriteData->stDirection.xZ = -c2 + s2;
+        fNorm = pSpriteData->stDirection.xX * pSpriteData->stDirection.xX + pSpriteData->stDirection.xY * pSpriteData->stDirection.xY + pSpriteData->stDirection.xZ * pSpriteData->stDirection.xZ;
+        if (fNorm != 0.0f)
+        {
+            fNorm = 2.0f * (1.0f / MTH_M_xSqrt(fNorm));
+            pSpriteData->stDirection.xX *= fNorm;
+            pSpriteData->stDirection.xY *= fNorm;
+            pSpriteData->stDirection.xZ *= fNorm;
+            pSpriteData->stDirection.xX += p_stDirection->xX;
+            pSpriteData->stDirection.xY += p_stDirection->xY;
+            pSpriteData->stDirection.xZ += p_stDirection->xZ;
+        }
+        pSpriteData->fSize = 0.25f * m_fSize;
+        pSpriteData->fTransparency = 0.0f;
+        pSpriteData->fAngle = 0.0f;
+        MTH3D_M_vCopyVector(&pSpriteData->stPosition, p_stPosition);
+        m_a_ulParticleID[i] = i & 3;
+        fi += 1.0f;
+        pSpriteData++;
+    }
 }
 
 inline float AGO3_LE_xInterpolate(float* p_fTable, float fValue)
@@ -2978,6 +3423,78 @@ void AGO3_DigitalScoreDisplay::Process(void)
 void AGO3_DigitalScoreDisplay::FUN_004aebc0(GLD_tdstViewportAttributes_* hVp)
 {
     GLI_vDraw2DSpriteWithPercentAndUVs(hVp, m_a_fGlowingPos[0], m_a_fGlowingPos[1], m_a_fGlowingPos[2], m_a_fGlowingPos[3], m_a_fGlowing[0], m_a_fGlowing[2], m_a_fGlowing[1], m_a_fGlowing[3], m_pMat1);
+}
+
+void AGO3_DigitalScoreDisplay::DisplayScore(GLD_tdstViewportAttributes_* hVp)
+{
+    float fX;
+    float fBaseY;
+    float fLoopY;
+    float fX2;
+    float fY2;
+    float fDigit;
+    float fPercentage;
+    float fV;
+    float fCutY;
+    unsigned int dwDigit;
+    unsigned int i;
+    int iScoreID;
+
+    if (m_hHandleID == 1 && m_bVisible[0])
+    {
+        fX = m_Position.Vector[0];
+        fBaseY = m_Position.Vector[1];
+        GLI_vSetGlobalAlpha(255.0f);
+        if (m_dwVibrationType >= 3)
+            FUN_004aebc0(hVp);
+        for (iScoreID = 1; iScoreID >= 0; iScoreID--)
+        {
+            if (iScoreID == 1)
+                fLoopY = m_a_fComboPositionOnScreen[2][1] + fBaseY;
+            else
+                fLoopY = fBaseY;
+            fLoopY += m_a_fVibrationDisplacement[iScoreID];
+            if (m_fSpinningTime[iScoreID] == 0.0f)
+            {
+                for (i = 0; i < m_a_dwNumDigits[iScoreID]; i++)
+                {
+                    dwDigit = m_a_dwDigit[iScoreID][i];
+                    GLI_vDraw2DSpriteWithPercentAndUVs(hVp, fX + m_a_fDigitScreenXY[iScoreID][i][0], fLoopY + m_a_fDigitScreenXY[iScoreID][i][1], fX + m_a_fDigitScreenXY[iScoreID][i][0] + m_a_fDigitSizeOnScreen[iScoreID * 2], fLoopY + m_a_fDigitSizeOnScreen[iScoreID * 2 + 1] + m_a_fDigitScreenXY[iScoreID][i][1], m_a_fDigitUV[dwDigit][0], m_a_fDigitSize[0] + m_a_fDigitUV[dwDigit][0], m_a_fDigitUV[dwDigit][1], m_a_fDigitSize[1] + m_a_fDigitUV[dwDigit][1], m_pMat1);
+                }
+            }
+            else
+            {
+                for (i = 0; i < m_a_dwNumDigits[iScoreID]; i++)
+                {
+                    fDigit = m_a_fDigitValue[iScoreID][i];
+                    if (fDigit < 0.0f)
+                        fDigit += 10.0f;
+                    dwDigit = (unsigned int)fDigit;
+                    fPercentage = fDigit - dwDigit;
+                    if (dwDigit != 9)
+                    {
+                        fV = fPercentage * DAT_005aa618;
+                        GLI_vDraw2DSpriteWithPercentAndUVs(hVp, fX + m_a_fDigitScreenXY[iScoreID][i][0], fLoopY + m_a_fDigitScreenXY[iScoreID][i][1], fX + m_a_fDigitScreenXY[iScoreID][i][0] + m_a_fDigitSizeOnScreen[iScoreID * 2], fLoopY + m_a_fDigitSizeOnScreen[iScoreID * 2 + 1] + m_a_fDigitScreenXY[iScoreID][i][1], m_a_fDigitUV[dwDigit][0], m_a_fDigitSize[0] + m_a_fDigitUV[dwDigit][0], m_a_fDigitUV[dwDigit][1] - fV, m_a_fDigitSize[1] + m_a_fDigitUV[dwDigit][1] - fV, m_pMat1);
+                    }
+                    else
+                    {
+                        fV = (1.0f - fPercentage) * DAT_005aa618;
+                        fCutY = fPercentage * m_a_fDigitSizeOnScreen[iScoreID * 2 + 1];
+                        GLI_vDraw2DSpriteWithPercentAndUVs(hVp, fX + m_a_fDigitScreenXY[iScoreID][i][0], fLoopY + m_a_fDigitScreenXY[iScoreID][i][1], fX + m_a_fDigitScreenXY[iScoreID][i][0] + m_a_fDigitSizeOnScreen[iScoreID * 2], fLoopY + m_a_fDigitScreenXY[iScoreID][i][1] + fCutY, m_a_fDigitUV[0][0], m_a_fDigitUV[0][0] + m_a_fDigitSize[0], m_a_fDigitUV[0][1] + fV, m_a_fDigitUV[0][1] + m_a_fDigitSize[1] - m_fHeightDifference, m_pMat1);
+                        GLI_vDraw2DSpriteWithPercentAndUVs(hVp, fX + m_a_fDigitScreenXY[iScoreID][i][0], fLoopY + m_a_fDigitScreenXY[iScoreID][i][1] + fCutY, fX + m_a_fDigitScreenXY[iScoreID][i][0] + m_a_fDigitSizeOnScreen[iScoreID * 2], fLoopY + m_a_fDigitSizeOnScreen[iScoreID * 2 + 1] + m_a_fDigitScreenXY[iScoreID][i][1], m_a_fDigitUV[9][0], m_a_fDigitUV[9][0] + m_a_fDigitSize[0], m_a_fDigitUV[9][1], m_a_fDigitUV[9][1] + m_fHeightDifference + fV, m_pMat1);
+                    }
+                }
+            }
+            if (iScoreID == 1)
+            {
+                fX2 = m_a_fComboPositionOnScreen[0][0] + fX;
+                fY2 = m_a_fVibrationDisplacement[1] + m_a_fComboPositionOnScreen[2][1] + fBaseY;
+                GLI_vDraw2DSpriteWithPercentAndUVs(hVp, fX2, fY2, m_a_fScoreOnScreen[2] + fX2, m_a_fScoreOnScreen[3] + fY2, m_a_fScoreContainer[m_dwComboID * 4], m_a_fScoreContainer[m_dwComboID * 4 + 2], m_a_fScoreContainer[m_dwComboID * 4 + 1], m_a_fScoreContainer[m_dwComboID * 4 + 3], m_pMat1);
+            }
+        }
+        fBaseY += m_a_fVibrationDisplacement[0];
+        GLI_vDraw2DSpriteWithPercentAndUVs(hVp, fX, fBaseY, m_a_fScoreOnScreen[0] + fX, m_a_fScoreOnScreen[1] + fBaseY, m_a_fScoreContainer[0], m_a_fScoreContainer[2], m_a_fScoreContainer[1], m_a_fScoreContainer[3], m_pMat1);
+    }
 }
 
 AGO3_Snowboard_SnowEffect::AGO3_Snowboard_SnowEffect(void)
@@ -4387,7 +4904,7 @@ unsigned int AGO3_dwGetLastHandle(void)
     return g_hLastAllocatedAGO3;
 }
 
-void AGO3_vKill(int iHandle)
+extern "C" void AGO3_vKill(int iHandle)
 {
     AGO3_Part* pPart;
     int i;
@@ -4404,7 +4921,7 @@ void AGO3_vKill(int iHandle)
     }
 }
 
-void AGO3_ReInit(unsigned int dwHandle, unsigned int dwPartNumber, MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fParameter)
+extern "C" void AGO3_ReInit(unsigned int dwHandle, unsigned int dwPartNumber, MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fParameter)
 {
     int i;
 
