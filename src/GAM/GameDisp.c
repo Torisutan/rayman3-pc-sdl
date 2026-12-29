@@ -94,7 +94,7 @@ void fn_vDisplayAll(unsigned char _ucViewPortIndex)
         }
     }
     if (g_ucDebugCamera)
-        FUN_0046fec0(0, 0, 0, 0);
+        GLI_vClearZBuffer(0, 0, 0, 0);
     GLD_bEndWriteToDevice(g_stEngineStructure.hGLDDevice, &g_stEngineStructure.a_stViewportAttr[_ucViewPortIndex]);
     GAM_PC_M_bReleaseDrawSemaphore(g_stEngineStructure.hDrawSem);
 }

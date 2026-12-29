@@ -259,7 +259,7 @@ void FUN_0055bda0(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF
 
     if (stFile.p_cData != NULL)
     {
-        FUN_0055e220(&stHeader, 15, 1, &stFile);
+        FIL_fn_ulReadPictureFile(&stHeader, 15, 1, &stFile);
         if (stHeader.ulFormat != 1555 && stHeader.ulFormat != 565 && stHeader.ulFormat != 4444 && stHeader.ulFormat != 88
             && stHeader.ulFormat != 888 && stHeader.ulFormat != 8888 && stHeader.ulFormat != 1888)
         {
@@ -278,7 +278,7 @@ void FUN_0055bda0(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF
         p_stGF->p_ucBitMap = stHeader.p_ucBitMap;
         if (p_stGF->ucBytesPerPixel == 1)
         {
-            FUN_0055e220(stHeader.p_ucBitMap, 1, ulPaletteSize, &stFile);
+            FIL_fn_ulReadPictureFile(stHeader.p_ucBitMap, 1, ulPaletteSize, &stFile);
             stHeader.p_ucBitMap += ulPaletteSize;
         }
 
@@ -287,11 +287,11 @@ void FUN_0055bda0(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF
             i = 0;
             while (i < ulSize)
             {
-                FUN_0055e220(&ucByte, 1, 1, &stFile);
+                FIL_fn_ulReadPictureFile(&ucByte, 1, 1, &stFile);
                 if (ucByte == stHeader.ucRepeatByte)
                 {
-                    FUN_0055e220(&ucValue, 1, 1, &stFile);
-                    FUN_0055e220(&ucCount, 1, 1, &stFile);
+                    FIL_fn_ulReadPictureFile(&ucValue, 1, 1, &stFile);
+                    FIL_fn_ulReadPictureFile(&ucCount, 1, 1, &stFile);
                     for (j = 0; j < ucCount; j++)
                         stHeader.p_ucBitMap[(i + j) * p_stGF->ucBytesPerPixel + ulComponent] = ucValue;
                     i += ucCount;
@@ -312,7 +312,7 @@ void FUN_0055bda0(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF
 void FUN_0055c020(void)
 {
     GLI_fn_vCloseBigFileTextures();
-    GLI_fn_vOpenBigFileTextures(FUN_00445ef0());
+    GLI_fn_vOpenBigFileTextures(GAM_fn_szGetTexturesPath());
 }
 
 void FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(struct FIL_tdstConcatFile_ *hConcatFile, char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF)
@@ -427,7 +427,7 @@ void FUN_0055c2b0(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF
     stTGA.p_ucBitMap = NULL;
     if (stFile.p_cData != NULL)
     {
-        FUN_0055e220(&stTGA.stHeader, sizeof(struct FIL_tdstTGAHeader_), 1, &stFile);
+        FIL_fn_ulReadPictureFile(&stTGA.stHeader, sizeof(struct FIL_tdstTGAHeader_), 1, &stFile);
         if (((stTGA.stHeader.ucBitsPerPixel == 24 && stTGA.stHeader.ucDescriptor == 0) || (stTGA.stHeader.ucBitsPerPixel == 32 && (stTGA.stHeader.ucDescriptor == 0 || stTGA.stHeader.ucDescriptor == 8)) || (stTGA.stHeader.ucBitsPerPixel == 8 && (stTGA.stHeader.ucDescriptor == 0 || stTGA.stHeader.ucDescriptor == 8)))
             && (stTGA.stHeader.ucImageType == 1 || stTGA.stHeader.ucImageType == 2 || stTGA.stHeader.ucImageType == 3 || stTGA.stHeader.ucImageType == 10))
         {
@@ -448,7 +448,7 @@ void FUN_0055c2b0(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF
                     stTGA.p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(p_stGF->ucBytesPerPixel * p_stGF->ulHeight * p_stGF->ulWidth + stTGA.stHeader.uwColorMapLength * 4, 1);
                     FUN_0055e2c0(&stFile, stTGA.stHeader.ucImageIdLength + sizeof(struct FIL_tdstTGAHeader_));
                     stTGA.p_ucColorMap = (unsigned char *)HMU_fn_p_vMalloc(stTGA.stHeader.uwColorMapLength * stTGA.stHeader.ucColorMapEntrySize / 8, 1);
-                    FUN_0055e220(stTGA.p_ucColorMap, stTGA.stHeader.ucColorMapEntrySize / 8, stTGA.stHeader.uwColorMapLength, &stFile);
+                    FIL_fn_ulReadPictureFile(stTGA.p_ucColorMap, stTGA.stHeader.ucColorMapEntrySize / 8, stTGA.stHeader.uwColorMapLength, &stFile);
                     for (i = 0; i < stTGA.stHeader.uwColorMapLength; i++)
                     {
                         stTGA.p_ucBitMap[i * 4] = stTGA.p_ucColorMap[i * stTGA.stHeader.ucColorMapEntrySize / 8];
@@ -456,7 +456,7 @@ void FUN_0055c2b0(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF
                         stTGA.p_ucBitMap[i * 4 + 2] = stTGA.p_ucColorMap[i * stTGA.stHeader.ucColorMapEntrySize / 8 + 2];
                         stTGA.p_ucBitMap[i * 4 + 3] = 0;
                     }
-                    FUN_0055e220(stTGA.p_ucBitMap + stTGA.stHeader.uwColorMapLength * 4, p_stGF->ucBytesPerPixel, p_stGF->ulWidth * p_stGF->ulHeight, &stFile);
+                    FIL_fn_ulReadPictureFile(stTGA.p_ucBitMap + stTGA.stHeader.uwColorMapLength * 4, p_stGF->ucBytesPerPixel, p_stGF->ulWidth * p_stGF->ulHeight, &stFile);
                     HMU_fn_vFree(&stTGA.p_ucColorMap, 1);
                 }
                 else
@@ -476,7 +476,7 @@ void FUN_0055c2b0(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF
             {
                 stTGA.p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(p_stGF->ucBytesPerPixel * p_stGF->ulHeight * p_stGF->ulWidth, 1);
                 FUN_0055e2c0(&stFile, stTGA.stHeader.ucImageIdLength + stTGA.stHeader.uwColorMapLength + sizeof(struct FIL_tdstTGAHeader_));
-                FUN_0055e220(stTGA.p_ucBitMap, p_stGF->ucBytesPerPixel, p_stGF->ulWidth * p_stGF->ulHeight, &stFile);
+                FIL_fn_ulReadPictureFile(stTGA.p_ucBitMap, p_stGF->ucBytesPerPixel, p_stGF->ulWidth * p_stGF->ulHeight, &stFile);
             }
             else if (stTGA.stHeader.ucImageType == 3)
             {
@@ -485,7 +485,7 @@ void FUN_0055c2b0(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF
                 FUN_0055e2c0(&stFile, stTGA.stHeader.ucImageIdLength + stTGA.stHeader.uwColorMapLength + sizeof(struct FIL_tdstTGAHeader_));
                 for (i = 0; i < p_stGF->ulWidth * p_stGF->ulHeight; i++)
                 {
-                    FUN_0055e220(&ucByte, 1, 1, &stFile);
+                    FIL_fn_ulReadPictureFile(&ucByte, 1, 1, &stFile);
                     memset(stTGA.p_ucBitMap + p_stGF->ucBytesPerPixel * i, ucByte, p_stGF->ucBytesPerPixel);
                 }
             }
@@ -496,11 +496,11 @@ void FUN_0055c2b0(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF
                 i = 0;
                 while (i < p_stGF->ulWidth * p_stGF->ulHeight)
                 {
-                    FUN_0055e220(&ucByte, 1, 1, &stFile);
+                    FIL_fn_ulReadPictureFile(&ucByte, 1, 1, &stFile);
                     if (ucByte & 0x80)
                     {
                         ucByte = (ucByte & 0x7f) + 1;
-                        FUN_0055e220(a4_ucPixel, 1, p_stGF->ucBytesPerPixel, &stFile);
+                        FIL_fn_ulReadPictureFile(a4_ucPixel, 1, p_stGF->ucBytesPerPixel, &stFile);
                         for (j = 0; j < ucByte; j++)
                         {
                             memcpy(stTGA.p_ucBitMap + p_stGF->ucBytesPerPixel * i, a4_ucPixel, p_stGF->ucBytesPerPixel);
@@ -512,7 +512,7 @@ void FUN_0055c2b0(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF
                         ucByte = (ucByte & 0x7f) + 1;
                         for (j = 0; j < ucByte; j++)
                         {
-                            FUN_0055e220(a4_ucPixel, 1, p_stGF->ucBytesPerPixel, &stFile);
+                            FIL_fn_ulReadPictureFile(a4_ucPixel, 1, p_stGF->ucBytesPerPixel, &stFile);
                             memcpy(stTGA.p_ucBitMap + p_stGF->ucBytesPerPixel * i, a4_ucPixel, p_stGF->ucBytesPerPixel);
                             i++;
                         }
@@ -599,8 +599,8 @@ void FUN_0055c990(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF
 
     if (stFile.p_cData != NULL)
     {
-        FUN_0055e220(&stBMP.stHeader.stFileHeader, sizeof(struct FIL_tdstBMPFileHeader_), 1, &stFile);
-        FUN_0055e220(&stBMP.stHeader.stInfoHeader, sizeof(struct FIL_tdstBMPInfoHeader_), 1, &stFile);
+        FIL_fn_ulReadPictureFile(&stBMP.stHeader.stFileHeader, sizeof(struct FIL_tdstBMPFileHeader_), 1, &stFile);
+        FIL_fn_ulReadPictureFile(&stBMP.stHeader.stInfoHeader, sizeof(struct FIL_tdstBMPInfoHeader_), 1, &stFile);
         if (stBMP.stHeader.stFileHeader.uwType == 0x4d42 && stBMP.stHeader.stInfoHeader.uwPlanes == 1
             && (stBMP.stHeader.stInfoHeader.uwBitCount == 24 || stBMP.stHeader.stInfoHeader.uwBitCount == 8)
             && stBMP.stHeader.stInfoHeader.ulCompression == 0)
@@ -621,7 +621,7 @@ void FUN_0055c990(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF
             }
             stBMP.p_ucBitMap = HMU_fn_p_vMalloc(p_stGF->ucBytesPerPixel * p_stGF->ulHeight * p_stGF->ulWidth + ulPaletteSize, 1);
             p_stGF->p_ucBitMap = stBMP.p_ucBitMap;
-            FUN_0055e220(stBMP.p_ucBitMap, 1, p_stGF->ucBytesPerPixel * p_stGF->ulWidth * p_stGF->ulHeight + ulPaletteSize, &stFile);
+            FIL_fn_ulReadPictureFile(stBMP.p_ucBitMap, 1, p_stGF->ucBytesPerPixel * p_stGF->ulWidth * p_stGF->ulHeight + ulPaletteSize, &stFile);
             FUN_0055e200(&stFile);
         }
         else
@@ -631,7 +631,7 @@ void FUN_0055c990(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF
 
 void FUN_0055cb30(png_structp hPng, png_bytep p_ucData, png_size_t ulLength)
 {
-    FUN_0055e220(p_ucData, 1, ulLength, (struct FIL_tdstPictureFile_ *)png_get_io_ptr(hPng));
+    FIL_fn_ulReadPictureFile(p_ucData, 1, ulLength, (struct FIL_tdstPictureFile_ *)png_get_io_ptr(hPng));
 }
 
 void FUN_0055cb50(png_structp hPng, png_bytep p_ucData, png_size_t ulLength)
@@ -702,7 +702,7 @@ void FUN_0055ccc0(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF
         stPNG.hPng = png_create_read_struct(PNG_LIBPNG_VER_STRING, NULL, NULL, NULL);
         png_set_read_fn(stPNG.hPng, &stFile, FUN_0055cb30);
         stPNG.hInfo = png_create_info_struct(stPNG.hPng);
-        FUN_0055e220(stPNG.a8_ucSignature, 8, 1, &stFile);
+        FIL_fn_ulReadPictureFile(stPNG.a8_ucSignature, 8, 1, &stFile);
         if (png_check_sig(stPNG.a8_ucSignature, 8))
         {
             png_set_sig_bytes(stPNG.hPng, 8);

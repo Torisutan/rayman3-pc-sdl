@@ -146,9 +146,9 @@ void __cdecl VIG_fn_vDisplayVignette(unsigned char bFade)
 {
     struct GLD_tdstViewportAttributes_ stViewAttrib;
 
-    FUN_00402560();
+    GAM_fn_vTreatMessages();
     FUN_00401180();
-    if (FUN_004012e0())
+    if (GAM_fn_bIsApplicationRunning())
     {
         GAM_PC_M_ulWaitDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
         GLD_bGetViewportAttributes(VIG_g_hGLDDevice, VIG_g_hGLDViewport, &stViewAttrib);
@@ -306,9 +306,9 @@ void __cdecl VIG_fn_vAddToProgressBar(long lIncrement)
         if (VIG_g_stActualVignette.ulProgressBarCurPos > VIG_g_stActualVignette.ulProgressBarLastPos)
         {
             if (VIG_g_stActualVignette.ulProgressBarCurPos - VIG_g_stActualVignette.ulProgressBarLastPos > ulSpan / 10 / 5)
-                FUN_00402560();
+                GAM_fn_vTreatMessages();
             FUN_00401180();
-            if (FUN_004012e0())
+            if (GAM_fn_bIsApplicationRunning())
             {
                 VIG_fn_vRefreshBarToVignette(VIG_g_stActualVignette.ulProgressBarLastPos, VIG_g_stActualVignette.ulProgressBarCurPos);
                 VIG_fn_vDisplayBarToVignette();

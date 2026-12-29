@@ -21,9 +21,9 @@
 
 extern char DAT_005d2b50[];
 
-CRITICAL_SECTION DAT_007d7a80;
-HANDLE DAT_007d7a9c;
-HANDLE FUN_00401280(void);
+CRITICAL_SECTION g_stOneTrameCriticalSection;
+HANDLE g_hOneTrameThread;
+HANDLE GAM_fn_hGetMainThread(void);
 
 void* (*fn_pvTransitionAllocatorEven)(unsigned int);
 
@@ -40,7 +40,7 @@ unsigned char g_bLoadNewLevel = 0;
 unsigned char g_bLoadingIsFinished = 0;
 unsigned char g_bLevelHasTransitionMemory = 0;
 long DAT_005d2b4c = 0;
-unsigned long DAT_007d7a98;
+unsigned long g_ulOneTrameThreadId;
 struct tdstGraphChainedListNode_* g_p_stCurrentGraphNode;
 unsigned char ucCurrentTempMemoryBlockBeforePlayingOneTrame;
 unsigned char ucCurrentNormalMemoryBlockBeforePlayingOneTrame;
@@ -116,7 +116,7 @@ void FUN_00447640(void)
 {
     if (!DAT_005d2b4c)
     {
-        SuspendThread(FUN_00401280());
+        SuspendThread(GAM_fn_hGetMainThread());
         DAT_005d2b4c = 1;
     }
 }
@@ -126,7 +126,7 @@ void FUN_00447660(void)
     if (DAT_005d2b4c == 1)
     {
         DAT_005d2b4c = 0;
-        ResumeThread(FUN_00401280());
+        ResumeThread(GAM_fn_hGetMainThread());
     }
 }
 
@@ -137,7 +137,7 @@ DWORD WINAPI fn_vOneTrameThread(LPVOID p_vParam)
         while (FUN_004475a0() || fn_bIsLoadInProgress())
         {
             DAT_005be748 = 0;
-            EnterCriticalSection(&DAT_007d7a80);
+            EnterCriticalSection(&g_stOneTrameCriticalSection);
 
             HMU_fn_vEnterCriticalSection();
             EnterCriticalSection(&g_MmgCriticalSection);
@@ -153,16 +153,16 @@ DWORD WINAPI fn_vOneTrameThread(LPVOID p_vParam)
             fn_vOneTrame();
             HMU_fn_vSetActualNormalMemoryBlock(ucCurrentNormalMemoryBlockBeforePlayingOneTrame);
             HMU_fn_vSetActualTempMemoryBlock(ucCurrentTempMemoryBlockBeforePlayingOneTrame);
-            LeaveCriticalSection(&DAT_007d7a80);
+            LeaveCriticalSection(&g_stOneTrameCriticalSection);
 
             if (fn_bIsLoadInProgress())
             {
-                SetThreadPriority(FUN_00401280(), THREAD_PRIORITY_NORMAL);
-                SetThreadPriority(DAT_007d7a9c, THREAD_PRIORITY_NORMAL);
+                SetThreadPriority(GAM_fn_hGetMainThread(), THREAD_PRIORITY_NORMAL);
+                SetThreadPriority(g_hOneTrameThread, THREAD_PRIORITY_NORMAL);
                 FUN_00447660();
                 Sleep(3);
-                SetThreadPriority(FUN_00401280(), THREAD_PRIORITY_NORMAL);
-                SetThreadPriority(DAT_007d7a9c, THREAD_PRIORITY_ABOVE_NORMAL);
+                SetThreadPriority(GAM_fn_hGetMainThread(), THREAD_PRIORITY_NORMAL);
+                SetThreadPriority(g_hOneTrameThread, THREAD_PRIORITY_ABOVE_NORMAL);
             }
             else if (DAT_005d2b50[0])
             {
@@ -170,44 +170,44 @@ DWORD WINAPI fn_vOneTrameThread(LPVOID p_vParam)
                 DAT_005d2b50[0] = 0;
             }
         }
-        SetThreadPriority(DAT_007d7a9c, THREAD_PRIORITY_NORMAL);
-        SetThreadPriority(FUN_00401280(), THREAD_PRIORITY_NORMAL);
+        SetThreadPriority(g_hOneTrameThread, THREAD_PRIORITY_NORMAL);
+        SetThreadPriority(GAM_fn_hGetMainThread(), THREAD_PRIORITY_NORMAL);
         DAT_005be748 = 1;
         FUN_00447660();
         Sleep(0);
     }
 }
 
-void FUN_004477d0(void)
+void fn_vCreateOneTrameThread(void)
 {
-    InitializeCriticalSection(&DAT_007d7a80);
-    DAT_007d7a9c = CreateThread(NULL, 0, fn_vOneTrameThread, NULL, CREATE_SUSPENDED, &DAT_007d7a98);
-    SetThreadPriority(DAT_007d7a9c, THREAD_PRIORITY_ABOVE_NORMAL);
+    InitializeCriticalSection(&g_stOneTrameCriticalSection);
+    g_hOneTrameThread = CreateThread(NULL, 0, fn_vOneTrameThread, NULL, CREATE_SUSPENDED, &g_ulOneTrameThreadId);
+    SetThreadPriority(g_hOneTrameThread, THREAD_PRIORITY_ABOVE_NORMAL);
 }
 
 void FUN_00447810(void)
 {
-    ResumeThread(DAT_007d7a9c);
+    ResumeThread(g_hOneTrameThread);
 }
 
 void FUN_00447820(void)
 {
     while (!DAT_005be748)
         Sleep(0);
-    SuspendThread(DAT_007d7a9c);
-    SetThreadPriority(DAT_007d7a9c, THREAD_PRIORITY_ABOVE_NORMAL);
+    SuspendThread(g_hOneTrameThread);
+    SetThreadPriority(g_hOneTrameThread, THREAD_PRIORITY_ABOVE_NORMAL);
 }
 
 void FUN_00447860(void)
 {
-    SetThreadPriority(FUN_00401280(), THREAD_PRIORITY_NORMAL);
-    SetThreadPriority(DAT_007d7a9c, THREAD_PRIORITY_ABOVE_NORMAL);
-    EnterCriticalSection(&DAT_007d7a80);
+    SetThreadPriority(GAM_fn_hGetMainThread(), THREAD_PRIORITY_NORMAL);
+    SetThreadPriority(g_hOneTrameThread, THREAD_PRIORITY_ABOVE_NORMAL);
+    EnterCriticalSection(&g_stOneTrameCriticalSection);
 }
 
 void FUN_00447890(void)
 {
-    LeaveCriticalSection(&DAT_007d7a80);
+    LeaveCriticalSection(&g_stOneTrameCriticalSection);
     Sleep(0);
 }
 
@@ -268,7 +268,7 @@ void fn_vEndTransition(void)
     g_bTransitionInProgress = 0;
     FUN_00447af0();
     memset(g_a_hSOCurrentMainSector, 0, sizeof(g_a_hSOCurrentMainSector));
-    FUN_004704a0();
+    GLI_vFreeVertexBuffersOfLastTransition();
     FUN_004867e0();
     fn_vRemoveAllMicros();
 
@@ -306,7 +306,7 @@ void fn_vEndTransition(void)
     PLD_fn_vUnLoadTransition();
     g_stEngineStructure.a_hViewportArray = g_pstBinaryViewport;
     g_stEngineStructure.stCineManager = g_stNewCineManager;
-    FUN_00470f20();
+    GLI_vResetCurrentCamera();
     MOR_fn_vRemoveAllMorphedObjects();
     fn_vLastDeinitMorphTaskList();
     fn_vSetDoTransition(0);

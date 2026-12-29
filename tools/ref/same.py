@@ -1,0 +1,109 @@
+"""same.py [COMMIT] : functions whose machine code differs between COMMIT (default HEAD) and the working tree
+
+Both are compiled with the original's compiler. For changes that must not change the program: names, headers, order of
+declarations. Names go through docs/NAMES.tsv. Also lists files that stop compiling and functions that come or go."""
+import collections
+import concurrent.futures as cf
+import hashlib
+import io
+import os
+import pickle
+import re
+import subprocess
+import sys
+import tarfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import link as r  # noqa: E402
+import symbols as y  # noqa: E402
+import names as n  # noqa: E402  (link.py puts tools/ on the path)
+
+CACHE = os.path.join(r.REF, "same")
+
+
+def compile_(tree, src):
+    """object of a source file, kept under the hash of its preprocessed text"""
+    env = dict(r.ENV, INCLUDE=os.pathsep.join([os.path.join(tree, "include"), os.path.join(tree, "src"), r.SHIM, os.path.join(r.VC6, "VC98", "Include")]))
+    cl = os.path.join(r.BIN, "CL.EXE")
+    flags = [x for x in r.FLAGS if x != "/c"]
+    pre = subprocess.run([cl, *flags, "/EP", src], env=env, capture_output=True).stdout
+    obj = os.path.join(CACHE, hashlib.sha1(src.rsplit("\\src\\", 1)[-1].encode() + pre).hexdigest() + ".obj")
+    if not os.path.exists(obj):
+        p = subprocess.run([cl, *flags, "/c", "/Fo" + obj, src], env=env, capture_output=True, text=True, errors="replace")
+        if p.returncode:
+            return next((x for x in p.stdout.splitlines() if "error" in x), p.stdout[-200:])
+    return functions(obj)
+
+
+def functions(obj):
+    sections, symbols = y.coff(obj)
+    out, starts = {}, collections.defaultdict(list)
+    for s in symbols.values():
+        if 0 < s[2] <= len(sections) and s[3] == 0x20:
+            starts[s[2]].append((s[1], s[0]))
+    for sec, fs in starts.items():
+        fs.sort()
+        _, body, rels = sections[sec - 1]
+        for (a, name), b in zip(fs, [x[0] for x in fs[1:]] + [len(body)]):
+            own = []
+            for o, i, t in rels:
+                if a <= o < b:
+                    to = re.sub(r"\$[A-Z]*\d+", "$", symbols[i][0])
+                    own.append((o - a, t, to))
+            out[name] = (body[a:b].rstrip(b"\x90"), own)
+    return out
+
+
+def tree(root):
+    """{file: functions or the compiler's error}, kept under the hash of all sources"""
+    h = hashlib.sha1()
+    for p in sorted(n.files(root)):
+        h.update(os.path.relpath(p, root).encode() + open(p, "rb").read().replace(b"\r\n", b"\n"))
+    kept = os.path.join(CACHE, h.hexdigest() + ".pickle")
+    if not os.path.exists(kept):
+        result = compile_tree(root)
+        pickle.dump(result, open(kept, "wb"))
+    return pickle.load(open(kept, "rb"))
+
+
+def compile_tree(root):
+    src = sorted(p for p in n.files(root) if "\\src\\" in p and p.lower().endswith((".c", ".cpp")))
+    with cf.ThreadPoolExecutor(max(4, os.cpu_count() // 2)) as ex:
+        return {os.path.relpath(p, root): f for p, f in zip(src, ex.map(lambda p: compile_(root, p), src))}
+
+
+def main():
+    os.makedirs(CACHE, exist_ok=True)
+    commit = subprocess.run(["git", "-C", r.ROOT, "rev-parse", "--short", sys.argv[1] if len(sys.argv) > 1 else "HEAD"],
+                            capture_output=True, text=True, check=True).stdout.strip()
+    old_root = os.path.join(r.REF, "tree-" + commit)
+    if not os.path.isdir(old_root):
+        tar = subprocess.run(["git", "-C", r.ROOT, "archive", commit, "src", "include"], capture_output=True, check=True)
+        tarfile.open(fileobj=io.BytesIO(tar.stdout)).extractall(old_root, filter="data")
+    names = n.table()
+
+    def new_name(s):
+        for w in re.findall(r"(?:FUN|DAT)_[0-9a-f]{8}|\w+", s):
+            s = s.replace(w, names[w]) if w in names else s.replace(w[1:], names[w[1:]]) if w[1:] in names else s
+        return s
+    old, new = tree(old_root), tree(r.ROOT)
+    total = bad = 0
+    for path in sorted(set(old) | set(new)):
+        a, b = old.get(path, {}), new.get(path, {})
+        if isinstance(a, str) or isinstance(b, str):
+            print("%s: before: %s; now: %s" % (path, *[x if isinstance(x, str) else "compiles" for x in (a, b)]))
+            bad += 1
+            continue
+        a = {new_name(k): (c, [(o, t, new_name(s)) for o, t, s in rel]) for k, (c, rel) in a.items()}
+        total += len(b)
+        lines = ["%s only %s" % (k, "before" if k in a else "now") for k in sorted(set(a) ^ set(b))]
+        lines += ["%s differs" % k for k in sorted(set(a) & set(b)) if a[k] != b[k]]
+        bad += len(lines)
+        for x in lines:
+            print("%s: %s" % (path, x))
+    print("%d functions, %d differences to %s" % (total, bad, commit))
+    sys.exit(bool(bad))
+
+
+if __name__ == "__main__":
+    main()

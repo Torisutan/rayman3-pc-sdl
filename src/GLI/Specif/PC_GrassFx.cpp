@@ -76,11 +76,11 @@ void CUnknownGrass::FUN_00497660(D3DMATRIX *p_stMatrix)
 {
     if (m_bLast)
     {
-        m_ulZWrite = DAT_007eaf60.ulZWriteEnable;
-        if (DAT_007eaf60.ulZWriteEnable != FALSE)
+        m_ulZWrite = GLI_g_stRenderStates.ulZWriteEnable;
+        if (GLI_g_stRenderStates.ulZWriteEnable != FALSE)
         {
             GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZWRITEENABLE, FALSE);
-            DAT_007eaf60.ulZWriteEnable = FALSE;
+            GLI_g_stRenderStates.ulZWriteEnable = FALSE;
         }
     }
     else
@@ -98,10 +98,10 @@ BOOL CUnknownGrass::FUN_004976e0(void)
 
     if (m_bLast)
     {
-        if (DAT_007eaf60.ulZWriteEnable != m_ulZWrite)
+        if (GLI_g_stRenderStates.ulZWriteEnable != m_ulZWrite)
         {
             GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZWRITEENABLE, m_ulZWrite);
-            DAT_007eaf60.ulZWriteEnable = m_ulZWrite;
+            GLI_g_stRenderStates.ulZWriteEnable = m_ulZWrite;
         }
         return FALSE;
     }

@@ -75,7 +75,7 @@ void FUN_0055e200(struct FIL_tdstPictureFile_ *p_stFile)
         fclose((FILE *)p_stFile->p_cData);
 }
 
-unsigned long FUN_0055e220(void *p_vBuffer, unsigned long ulSize, unsigned long ulNumber, struct FIL_tdstPictureFile_ *p_stFile)
+unsigned long FIL_fn_ulReadPictureFile(void *p_vBuffer, unsigned long ulSize, unsigned long ulNumber, struct FIL_tdstPictureFile_ *p_stFile)
 {
     if (!p_stFile->bInMemory)
         return fread(p_vBuffer, ulSize, ulNumber, (FILE *)p_stFile->p_cData);
@@ -84,7 +84,7 @@ unsigned long FUN_0055e220(void *p_vBuffer, unsigned long ulSize, unsigned long 
     return ulSize * ulNumber;
 }
 
-unsigned long FUN_0055e270(void *p_vBuffer, unsigned long ulSize, unsigned long ulNumber, struct FIL_tdstPictureFile_ *p_stFile)
+unsigned long FIL_fn_ulWritePictureFile(void *p_vBuffer, unsigned long ulSize, unsigned long ulNumber, struct FIL_tdstPictureFile_ *p_stFile)
 {
     if (!p_stFile->bInMemory)
         return fwrite(p_vBuffer, ulSize, ulNumber, (FILE *)p_stFile->p_cData);

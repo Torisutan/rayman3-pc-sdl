@@ -130,14 +130,14 @@ BOOL GLD_bClearDeviceWithChoice(GLD_tdhDevice hDev, short sChoice)
 {
     g_bGLDBlockSwaping = 1;
     while (g_bGLDSwapInProgress);
-    FUN_0046fe20(sChoice & 2, sChoice & 1, 0);
+    GLI_vClearDevice(sChoice & 2, sChoice & 1, 0);
     g_bGLDBlockSwaping = 0;
     return TRUE;
 }
 
 BOOL GLD_bClearViewportWithChoice(GLD_tdhDevice hDev_unused, GLD_tdhViewport hViewport_unused, short choice)
 {
-    FUN_0046fe20(choice & 2, choice & 1, GLI_gs_lBackGroundColor);
+    GLI_vClearDevice(choice & 2, choice & 1, GLI_gs_lBackGroundColor);
     return 1;
 }
 

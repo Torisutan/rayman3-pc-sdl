@@ -13,10 +13,10 @@ void FUN_00496bf0(void)
 
 void FUN_00496c10(void)
 {
-    if (DAT_007eaf60.ulAlphaBlendEnable != FALSE)
+    if (GLI_g_stRenderStates.ulAlphaBlendEnable != FALSE)
     {
         GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ALPHABLENDENABLE, FALSE);
-        DAT_007eaf60.ulAlphaBlendEnable = FALSE;
+        GLI_g_stRenderStates.ulAlphaBlendEnable = FALSE;
     }
     GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILENABLE, TRUE);
     GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILREF, 0xA0);
@@ -32,50 +32,50 @@ void FUN_00496c90(void)
 void FUN_00496cb0(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILENABLE, FALSE);
-    if (DAT_007eaf60.ulZWriteEnable != TRUE)
+    if (GLI_g_stRenderStates.ulZWriteEnable != TRUE)
     {
         GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZWRITEENABLE, TRUE);
-        DAT_007eaf60.ulZWriteEnable = TRUE;
+        GLI_g_stRenderStates.ulZWriteEnable = TRUE;
     }
-    if (DAT_007eaf60.ulAlphaBlendEnable != FALSE)
+    if (GLI_g_stRenderStates.ulAlphaBlendEnable != FALSE)
     {
         GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ALPHABLENDENABLE, FALSE);
-        DAT_007eaf60.ulAlphaBlendEnable = FALSE;
+        GLI_g_stRenderStates.ulAlphaBlendEnable = FALSE;
     }
     GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_SHADEMODE, D3DSHADE_GOURAUD);
-    if (DAT_007eaf60.xCullMode != (float)D3DCULL_CCW)
+    if (GLI_g_stRenderStates.xCullMode != (float)D3DCULL_CCW)
     {
         GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_CULLMODE, D3DCULL_CCW);
-        DAT_007eaf60.xCullMode = (float)D3DCULL_CCW;
+        GLI_g_stRenderStates.xCullMode = (float)D3DCULL_CCW;
     }
 }
 
 void FUN_00496d50(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
-    if (DAT_007eaf60.ulZWriteEnable != FALSE)
+    if (GLI_g_stRenderStates.ulZWriteEnable != FALSE)
     {
         GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZWRITEENABLE, FALSE);
-        DAT_007eaf60.ulZWriteEnable = FALSE;
+        GLI_g_stRenderStates.ulZWriteEnable = FALSE;
     }
-    if (DAT_007eaf60.ulAlphaBlendEnable != TRUE)
+    if (GLI_g_stRenderStates.ulAlphaBlendEnable != TRUE)
     {
         GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ALPHABLENDENABLE, TRUE);
-        DAT_007eaf60.ulAlphaBlendEnable = TRUE;
+        GLI_g_stRenderStates.ulAlphaBlendEnable = TRUE;
     }
-    if (DAT_007eaf60.ulSrcBlend != D3DBLEND_ZERO)
+    if (GLI_g_stRenderStates.ulSrcBlend != D3DBLEND_ZERO)
     {
         GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_SRCBLEND, D3DBLEND_ZERO);
-        DAT_007eaf60.ulSrcBlend = D3DBLEND_ZERO;
+        GLI_g_stRenderStates.ulSrcBlend = D3DBLEND_ZERO;
     }
-    if (DAT_007eaf60.ulDestBlend != D3DBLEND_ONE)
+    if (GLI_g_stRenderStates.ulDestBlend != D3DBLEND_ONE)
     {
         GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_DESTBLEND, D3DBLEND_ONE);
-        DAT_007eaf60.ulDestBlend = D3DBLEND_ONE;
+        GLI_g_stRenderStates.ulDestBlend = D3DBLEND_ONE;
     }
-    if (DAT_007eb020[0].p_stTexture != NULL)
+    if (GLI_g_a_stTextureStages[0].p_stTexture != NULL)
     {
         GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, NULL);
-        DAT_007eb020[0].p_stTexture = NULL;
+        GLI_g_a_stTextureStages[0].p_stTexture = NULL;
     }
     GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILENABLE, TRUE);
     GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_SHADEMODE, D3DSHADE_FLAT);
@@ -86,44 +86,44 @@ void FUN_00496d50(struct GLD_tdstViewportAttributes_ *p_stVpt)
     GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILMASK, 0xFFFFFFFF);
     GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILWRITEMASK, 0xFFFFFFFF);
     GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILPASS, D3DSTENCILOP_INCR);
-    if (DAT_007eaf60.xCullMode != (float)D3DCULL_CCW)
+    if (GLI_g_stRenderStates.xCullMode != (float)D3DCULL_CCW)
     {
         GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_CULLMODE, D3DCULL_CCW);
-        DAT_007eaf60.xCullMode = (float)D3DCULL_CCW;
+        GLI_g_stRenderStates.xCullMode = (float)D3DCULL_CCW;
     }
 }
 
 void FUN_00496ee0(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILPASS, D3DSTENCILOP_DECR);
-    if (DAT_007eaf60.xCullMode != (float)D3DCULL_CW)
+    if (GLI_g_stRenderStates.xCullMode != (float)D3DCULL_CW)
     {
         GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_CULLMODE, D3DCULL_CW);
-        DAT_007eaf60.xCullMode = (float)D3DCULL_CW;
+        GLI_g_stRenderStates.xCullMode = (float)D3DCULL_CW;
     }
 }
 
 void FUN_00496f30(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
-    if (DAT_007eaf60.ulZWriteEnable != FALSE)
+    if (GLI_g_stRenderStates.ulZWriteEnable != FALSE)
     {
         GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZWRITEENABLE, FALSE);
-        DAT_007eaf60.ulZWriteEnable = FALSE;
+        GLI_g_stRenderStates.ulZWriteEnable = FALSE;
     }
-    if (DAT_007eaf60.ulAlphaBlendEnable != TRUE)
+    if (GLI_g_stRenderStates.ulAlphaBlendEnable != TRUE)
     {
         GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ALPHABLENDENABLE, TRUE);
-        DAT_007eaf60.ulAlphaBlendEnable = TRUE;
+        GLI_g_stRenderStates.ulAlphaBlendEnable = TRUE;
     }
-    if (DAT_007eaf60.ulSrcBlend != D3DBLEND_ZERO)
+    if (GLI_g_stRenderStates.ulSrcBlend != D3DBLEND_ZERO)
     {
         GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_SRCBLEND, D3DBLEND_ZERO);
-        DAT_007eaf60.ulSrcBlend = D3DBLEND_ZERO;
+        GLI_g_stRenderStates.ulSrcBlend = D3DBLEND_ZERO;
     }
-    if (DAT_007eaf60.ulDestBlend != D3DBLEND_ONE)
+    if (GLI_g_stRenderStates.ulDestBlend != D3DBLEND_ONE)
     {
         GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_DESTBLEND, D3DBLEND_ONE);
-        DAT_007eaf60.ulDestBlend = D3DBLEND_ONE;
+        GLI_g_stRenderStates.ulDestBlend = D3DBLEND_ONE;
     }
     GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILREF, 0x7E);
     GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILFUNC, D3DCMP_GREATEREQUAL);

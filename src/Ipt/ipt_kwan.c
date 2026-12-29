@@ -62,8 +62,8 @@ extern int IPT_PC_g_bMouseEnabled;
 
 typedef unsigned char (IPT_tdfn_bIsKeyWordValid)(struct IPT_tdstKeyWordElement_ *);
 
-long DAT_005c67c8 = 2;
-long DAT_005c67cc = 5;
+long IPT_g_lCameraHorizontalAxis = 2;
+long IPT_g_lCameraVerticalAxis = 5;
 float IPT_g_fNormCorrectionTable[46] =
 {
     1.0f, 1.000247f, 1.000987f, 1.00222f, 1.003943f, 1.006154f, 1.00885f, 1.012026f, 1.01568f, 1.019804f,
@@ -403,7 +403,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAxeValue(struct IPT_tdstKey
                 dfPosition = FUN_005864a0(hDev, 1);
                 break;
             case IPT_E_JoyZValue:
-                dfPosition = (DAT_005c67c8 != -1) ? FUN_005864a0(hDev, DAT_005c67c8) : 0.0f;
+                dfPosition = (IPT_g_lCameraHorizontalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
                 break;
             case IPT_E_JoyRValue:
                 dfPosition = FUN_005864a0(hDev, 3);
@@ -412,7 +412,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAxeValue(struct IPT_tdstKey
                 dfPosition = FUN_005864a0(hDev, 4);
                 break;
             case IPT_E_JoyVValue:
-                dfPosition = (DAT_005c67cc != -1) ? FUN_005864a0(hDev, DAT_005c67cc) : 0.0f;
+                dfPosition = (IPT_g_lCameraVerticalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
                 break;
             case IPT_E_JoyS0Value:
                 dfPosition = FUN_005864a0(hDev, 6);
@@ -485,7 +485,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAngularValue(struct IPT_tds
                 fAxisA = FUN_005864a0(hDev, 1);
                 break;
             case IPT_E_JoyZValue:
-                fAxisA = (DAT_005c67c8 != -1) ? FUN_005864a0(hDev, DAT_005c67c8) : 0.0f;
+                fAxisA = (IPT_g_lCameraHorizontalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
                 break;
             case IPT_E_JoyRValue:
                 fAxisA = FUN_005864a0(hDev, 3);
@@ -494,7 +494,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAngularValue(struct IPT_tds
                 fAxisA = FUN_005864a0(hDev, 4);
                 break;
             case IPT_E_JoyVValue:
-                fAxisA = (DAT_005c67cc != -1) ? FUN_005864a0(hDev, DAT_005c67cc) : 0.0f;
+                fAxisA = (IPT_g_lCameraVerticalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
                 break;
             case IPT_E_JoyS0Value:
                 fAxisA = FUN_005864a0(hDev, 6);
@@ -512,7 +512,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAngularValue(struct IPT_tds
                 fAxisB = FUN_005864a0(hDev, 1);
                 break;
             case IPT_E_JoyZValue:
-                fAxisB = (DAT_005c67c8 != -1) ? FUN_005864a0(hDev, DAT_005c67c8) : 0.0f;
+                fAxisB = (IPT_g_lCameraHorizontalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
                 break;
             case IPT_E_JoyRValue:
                 fAxisB = FUN_005864a0(hDev, 3);
@@ -521,7 +521,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAngularValue(struct IPT_tds
                 fAxisB = FUN_005864a0(hDev, 4);
                 break;
             case IPT_E_JoyVValue:
-                fAxisB = (DAT_005c67cc != -1) ? FUN_005864a0(hDev, DAT_005c67cc) : 0.0f;
+                fAxisB = (IPT_g_lCameraVerticalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
                 break;
             case IPT_E_JoyS0Value:
                 fAxisB = FUN_005864a0(hDev, 6);
@@ -585,7 +585,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickTrueNormValue(struct IPT_td
                 xAxisA = FUN_005864a0(hDev, 1);
                 break;
             case IPT_E_JoyZValue:
-                xAxisA = (DAT_005c67c8 != -1) ? FUN_005864a0(hDev, DAT_005c67c8) : 0.0f;
+                xAxisA = (IPT_g_lCameraHorizontalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
                 break;
             case IPT_E_JoyRValue:
                 xAxisA = FUN_005864a0(hDev, 3);
@@ -594,7 +594,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickTrueNormValue(struct IPT_td
                 xAxisA = FUN_005864a0(hDev, 4);
                 break;
             case IPT_E_JoyVValue:
-                xAxisA = (DAT_005c67cc != -1) ? FUN_005864a0(hDev, DAT_005c67cc) : 0.0f;
+                xAxisA = (IPT_g_lCameraVerticalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
                 break;
             case IPT_E_JoyS0Value:
                 xAxisA = FUN_005864a0(hDev, 6);
@@ -612,7 +612,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickTrueNormValue(struct IPT_td
                 xAxisB = FUN_005864a0(hDev, 1);
                 break;
             case IPT_E_JoyZValue:
-                xAxisB = (DAT_005c67c8 != -1) ? FUN_005864a0(hDev, DAT_005c67c8) : 0.0f;
+                xAxisB = (IPT_g_lCameraHorizontalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
                 break;
             case IPT_E_JoyRValue:
                 xAxisB = FUN_005864a0(hDev, 3);
@@ -621,7 +621,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickTrueNormValue(struct IPT_td
                 xAxisB = FUN_005864a0(hDev, 4);
                 break;
             case IPT_E_JoyVValue:
-                xAxisB = (DAT_005c67cc != -1) ? FUN_005864a0(hDev, DAT_005c67cc) : 0.0f;
+                xAxisB = (IPT_g_lCameraVerticalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
                 break;
             case IPT_E_JoyS0Value:
                 xAxisB = FUN_005864a0(hDev, 6);
@@ -682,7 +682,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickCorrectedNormValue(struct I
                 xAxisA = FUN_005864a0(hDev, 1);
                 break;
             case IPT_E_JoyZValue:
-                xAxisA = (DAT_005c67c8 != -1) ? FUN_005864a0(hDev, DAT_005c67c8) : 0.0f;
+                xAxisA = (IPT_g_lCameraHorizontalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
                 break;
             case IPT_E_JoyRValue:
                 xAxisA = FUN_005864a0(hDev, 3);
@@ -691,7 +691,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickCorrectedNormValue(struct I
                 xAxisA = FUN_005864a0(hDev, 4);
                 break;
             case IPT_E_JoyVValue:
-                xAxisA = (DAT_005c67cc != -1) ? FUN_005864a0(hDev, DAT_005c67cc) : 0.0f;
+                xAxisA = (IPT_g_lCameraVerticalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
                 break;
             case IPT_E_JoyS0Value:
                 xAxisA = FUN_005864a0(hDev, 6);
@@ -709,7 +709,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickCorrectedNormValue(struct I
                 xAxisB = FUN_005864a0(hDev, 1);
                 break;
             case IPT_E_JoyZValue:
-                xAxisB = (DAT_005c67c8 != -1) ? FUN_005864a0(hDev, DAT_005c67c8) : 0.0f;
+                xAxisB = (IPT_g_lCameraHorizontalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
                 break;
             case IPT_E_JoyRValue:
                 xAxisB = FUN_005864a0(hDev, 3);
@@ -718,7 +718,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickCorrectedNormValue(struct I
                 xAxisB = FUN_005864a0(hDev, 4);
                 break;
             case IPT_E_JoyVValue:
-                xAxisB = (DAT_005c67cc != -1) ? FUN_005864a0(hDev, DAT_005c67cc) : 0.0f;
+                xAxisB = (IPT_g_lCameraVerticalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
                 break;
             case IPT_E_JoyS0Value:
                 xAxisB = FUN_005864a0(hDev, 6);

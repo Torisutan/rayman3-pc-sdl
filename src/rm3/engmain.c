@@ -8,19 +8,19 @@
 #include "RM3.h"
 #include "GLD.h"
 
-int DAT_0077d0a8;
-int DAT_0077d0b0;
-int DAT_0077d0b4;
-int DAT_0077d0b8;
+int GAM_PC_g_bFullScreen;
+int GAM_PC_g_bApplicationActive;
+int GAM_PC_g_bApplicationRunning;
+int GAM_PC_g_bQuitApplication;
 
 BOOL GLD_bClearDevice(short hDev);
 BOOL GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev,enum Synchro eSynchro);
 
-void FUN_00401320(void);
-void FUN_004013a0(void);
-int FUN_00401420(int _iReason);
-int FUN_00401490(int _iReason);
-void FUN_00402560(void);
+void GAM_fn_vClipCursor(void);
+void GAM_fn_vUnclipCursor(void);
+int GAM_fn_iPauseApplication(int _iReason);
+int GAM_fn_iRestoreApplication(int _iReason);
+void GAM_fn_vTreatMessages(void);
 void *fn_hGetDrawSemaphore(void);
 
 void fn_v_EngMain_ModuleInit(void)
@@ -44,13 +44,13 @@ void fn_v_EngMain_ModuleInit(void)
     fn_vInitEngineWhenInitApplication();
 }
 
-void FUN_004010b0(void)
+void fn_vClearMainDisplayScreen(void)
 {
     GLD_bClearDevice(g_h_AllCm_MainDisplayDevice);
     GLD_bFlipDevice(g_h_AllCm_MainDisplayDevice);
     GLD_bClearDevice(g_h_AllCm_MainDisplayDevice);
     GLD_bFlipDevice(g_h_AllCm_MainDisplayDevice);
-    FUN_00401320();
+    GAM_fn_vClipCursor();
 }
 
 void FUN_00401110(void)
@@ -65,14 +65,14 @@ void FUN_00401120(void)
 
 int FUN_00401130(void)
 {
-    if (DAT_0077d0b8)
+    if (GAM_PC_g_bQuitApplication)
         return 1;
     return fn_bEndOfGame();
 }
 
 int FUN_00401150(void)
 {
-    if (DAT_0077d0b8)
+    if (GAM_PC_g_bQuitApplication)
     {
         fn_vChangeEngineMode(2);
         return 1;
@@ -82,21 +82,21 @@ int FUN_00401150(void)
 
 void FUN_00401180(void)
 {
-    if (!DAT_0077d0b0)
+    if (!GAM_PC_g_bApplicationActive)
     {
-        if (DAT_0077d0b4)
+        if (GAM_PC_g_bApplicationRunning)
         {
             fn_vSetEngineInPaused();
-            FUN_00401420(1);
-            FUN_004013a0();
-            DAT_0077d0b4 = 0;
+            GAM_fn_iPauseApplication(1);
+            GAM_fn_vUnclipCursor();
+            GAM_PC_g_bApplicationRunning = 0;
         }
     }
-    else if (!DAT_0077d0b4)
+    else if (!GAM_PC_g_bApplicationRunning)
     {
-        FUN_00401490(DAT_0077d0a8);
+        GAM_fn_iRestoreApplication(GAM_PC_g_bFullScreen);
         fn_vResetEngineFromPaused();
-        DAT_0077d0b4 = 1;
+        GAM_PC_g_bApplicationRunning = 1;
     }
 }
 
@@ -104,7 +104,7 @@ void FUN_004011e0(void)
 {
     g_stEngineStructure.hGLDDevice = fn_hGetGLDDevice(0);
     g_stEngineStructure.hDrawSem = fn_hGetDrawSemaphore();
-    FUN_00402560();
+    GAM_fn_vTreatMessages();
     FUN_00401180();
     if (!g_stEngineStructure.bEngineIsInPaused)
         fn_vOneTrame();

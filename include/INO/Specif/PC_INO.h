@@ -100,8 +100,8 @@ struct INO_PC_tdstMouseRecord_ {
     ((INO_PC_M_pJoyState(hDevice)->ulButtons & (ulFlag)) != (ulFlag) \
      && (INO_PC_ulGetHistoricRecordFirstDword((hDevice), 1) & (ulFlag)) == (ulFlag))
 
-extern long DAT_005c67c8;
-extern long DAT_005c67cc;
+extern long IPT_g_lCameraHorizontalAxis;
+extern long IPT_g_lCameraVerticalAxis;
 
 short INO_fn_wGetNbDevices(unsigned short uwType);
 short INO_fn_wReleaseDevice(struct stDevice* hDevice);

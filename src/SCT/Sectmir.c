@@ -341,7 +341,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p
                         GLI_vSetWaterplaneOn();
                     GLI_xSendListToViewport(_p_stVpt);
                     FUN_00494a30();
-                    FUN_0046fec0(0, 0, 0, 0);
+                    GLI_vClearZBuffer(0, 0, 0, 0);
                 }
                 if (!hPortalCamera)
                 {

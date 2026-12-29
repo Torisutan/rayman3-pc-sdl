@@ -779,7 +779,7 @@ void AGO_vDisplayIcones(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     int i;
 
-    FUN_00470ae0();
+    GLI_vDisableMipMapping();
     for (i = MAX_ICONES - 1; i >= 0; i--)
     {
         if (i == AGO_g_iIndexOfClippedSprite)

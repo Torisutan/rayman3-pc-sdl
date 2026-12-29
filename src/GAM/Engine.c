@@ -123,12 +123,12 @@ void fn_vChooseTheGoodInit(void)
                 IPT_fn_vDesinitInput();
                 PLD_fn_vUnLoadFix();
                 PLD_fn_vLoadFix();
-                FUN_005051a0(GAM_PC_fn_hGetAppInstance(), FUN_00401300(), 0);
+                FUN_005051a0(GAM_PC_fn_hGetAppInstance(), GAM_fn_hGetMainWindow(), 0);
                 GLI_fn_vCloseBigFileTextures();
                 VIG_fn_vCloseBigFileVignette();
-                sprintf(szFixName, "%sBIN\\%s", g_stDataPath.szGameData, FUN_00445db0());
+                sprintf(szFixName, "%sBIN\\%s", g_stDataPath.szGameData, GAM_fn_szGetTexturesFile());
                 GLI_fn_vOpenBigFileTextures(szFixName);
-                sprintf(szFixName, "%sBIN\\%s", g_stDataPath.szGameData, FUN_00445f20());
+                sprintf(szFixName, "%sBIN\\%s", g_stDataPath.szGameData, GAM_fn_szGetVignettesFile());
                 VIG_fn_vOpenBigFileVignette(szFixName);
                 VIG_fn_vFreeVignette();
                 VIG_fn_vLoadVignetteInStructure("UbiSoft.bmp");

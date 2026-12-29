@@ -21,7 +21,7 @@ unsigned long DAT_005e6a04;
 
 extern int DAT_007a77d8;
 
-void FUN_00445630(char *szSection, char *szKey, long lSize, char *szValue);
+void GAM_fn_vReadUbiIniString(char *szSection, char *szKey, long lSize, char *szValue);
 
 void FUN_00464a20(void)
 {
@@ -59,7 +59,7 @@ void FUN_00464a20(void)
     DAT_005e6a04--;
 
     strcpy(szFormat, "Bmp");
-    FUN_00445630("Rayman3", "SnapShotFormat", sizeof(szFormat), szFormat);
+    GAM_fn_vReadUbiIniString("Rayman3", "SnapShotFormat", sizeof(szFormat), szFormat);
     sprintf(szFileName, "SnapShot\\Snap%04d.%s", DAT_005e6a04, szFormat);
     if (!_stricmp(szFormat, "Bmp"))
         FUN_0055c850(szFileName, &stGF);
@@ -104,7 +104,7 @@ long FUN_00464ce0(void)
     i = -1;
     DAT_007a77d8 = 1;
     DAT_005bf0d4 = -1;
-    strcpy(DAT_005bf0d8 + strlen(C_SnapShotPath "Snap%04d."), DAT_005bf694);
+    strcpy(DAT_005bf0d8 + strlen(C_SnapShotPath "Snap%04d."), GLI_g_szSnapShotFormat);
     hFind = _findfirst(DAT_005bf0d8, &stFindData);
     if (hFind != -1)
     {

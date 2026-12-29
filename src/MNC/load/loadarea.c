@@ -12,9 +12,9 @@
 
 #include "ERM.h"
 
-extern long DAT_007d9cc4;
-int FUN_00445880(void);
-char *FUN_004464b0(void);
+extern long GAM_g_bCompleteInstall;
+int GAM_fn_iGetCDOfCurrentLevel(void);
+char *GAM_fn_szGetCDVolumeName(void);
 void FUN_004fefa0(char *szName);
 extern char g_szCDRomPath[];
 
@@ -97,15 +97,15 @@ int FUN_004fe990(void)
     GetWindowsDirectoryA(szIniPath, sizeof(szIniPath));
     strcat(szIniPath, "/UbiSoft/Ubi.ini");
     GetPrivateProfileStringA("Rayman3", "Language", "English", szLanguage, 255, szIniPath);
-    if (DAT_007d9cc4)
+    if (GAM_g_bCompleteInstall)
         lCDIndex = 0;
     else
-        lCDIndex = FUN_00445880();
+        lCDIndex = GAM_fn_iGetCDOfCurrentLevel();
     switch (lCDIndex)
     {
     case 0:
     {
-        char *szVolumeName = FUN_004464b0();
+        char *szVolumeName = GAM_fn_szGetCDVolumeName();
 
         if (!stricmp(szLanguage, "French"))
         {
@@ -136,13 +136,13 @@ int FUN_004fe990(void)
         {
             if (Erm_fn_iMessageBox(szErrorText, szWindowTitle, MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL) == IDCANCEL)
                 exit(-1);
-            szVolumeName = FUN_004464b0();
+            szVolumeName = GAM_fn_szGetCDVolumeName();
         }
         break;
     }
     case 1:
     {
-        char *szVolumeName = FUN_004464b0();
+        char *szVolumeName = GAM_fn_szGetCDVolumeName();
 
         if (!stricmp(szLanguage, "French"))
         {
@@ -173,13 +173,13 @@ int FUN_004fe990(void)
         {
             if (Erm_fn_iMessageBox(szErrorText, szWindowTitle, MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL) == IDCANCEL)
                 exit(-1);
-            szVolumeName = FUN_004464b0();
+            szVolumeName = GAM_fn_szGetCDVolumeName();
         }
         break;
     }
     case 2:
     {
-        char *szVolumeName = FUN_004464b0();
+        char *szVolumeName = GAM_fn_szGetCDVolumeName();
 
         if (!stricmp(szLanguage, "French"))
         {
@@ -210,7 +210,7 @@ int FUN_004fe990(void)
         {
             if (Erm_fn_iMessageBox(szErrorText, szWindowTitle, MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL) == IDCANCEL)
                 exit(-1);
-            szVolumeName = FUN_004464b0();
+            szVolumeName = GAM_fn_szGetCDVolumeName();
         }
         break;
     }
@@ -246,7 +246,7 @@ int FUN_004ff000(void)
     long iRand;
     char *szVolumeName;
 
-    szVolumeName = FUN_004464b0();
+    szVolumeName = GAM_fn_szGetCDVolumeName();
     if (!stricmp(szVolumeName, "R3_CD2"))
     {
         iRand = rand() * 4 / RAND_MAX;

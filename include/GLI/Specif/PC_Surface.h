@@ -13,10 +13,10 @@ unsigned char FUN_00484f00(IDirect3DSurface8 **pp_stSurface, long lWidth, long l
 unsigned char *FUN_00484fd0(IDirect3DSurface8 *p_stSurface);
 void FUN_00485000(IDirect3DSurface8 *p_stSurface, unsigned char **pp_ucBuffer);
 void FUN_00485020(IDirect3DSurface8 *p_stSurface, struct GLD_stPixelFormat *p_stPixelFormat);
-void FUN_00485180(void);
-void FUN_004852f0(void);
-unsigned char FUN_00485320(IDirect3DTexture8 **pp_stTexture, unsigned long ulWidth, unsigned long ulHeight, unsigned char ucBPP);
-void FUN_00485390(IDirect3DTexture8 **pp_stTexture);
+void GLI_vCreateBlitTexture(void);
+void GLI_vReleaseBlitTexture(void);
+unsigned char GLI_ucCreateVideoTexture(IDirect3DTexture8 **pp_stTexture, unsigned long ulWidth, unsigned long ulHeight, unsigned char ucBPP);
+void GLI_vReleaseVideoTexture(IDirect3DTexture8 **pp_stTexture);
 void *FUN_004853a0(IDirect3DTexture8 *p_stTexture, long *p_lPitch);
 void FUN_004853e0(IDirect3DTexture8 *p_stTexture, void **pp_vBuffer);
 void FUN_00485400(IDirect3DTexture8 *p_stTexture, struct GLD_stPixelFormat *p_stPixelFormat);

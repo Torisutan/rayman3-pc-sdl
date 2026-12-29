@@ -14,7 +14,7 @@
 #include "GLI/Specif/PC_DrawObj.h"
 #include "VIG/Specif/PC_Vignette.h"
 
-int FUN_004012e0(void);
+int GAM_fn_bIsApplicationRunning(void);
 
 
 void GLI_vRemoveScissors(void);
@@ -33,7 +33,7 @@ void fn_vDisplayFix(unsigned char _ucVPIndex)
 {
     int bWriteEnabled;
 
-    if (FUN_004012e0())
+    if (GAM_fn_bIsApplicationRunning())
     {
         if (g_stDisplayVignetteDuringPlaying.bAskToDisplayVignette)
             GLI_RefreshUiSurfaceUnsynchronized();

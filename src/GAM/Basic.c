@@ -43,9 +43,9 @@ struct tdstAlways_ g_stAlways = { 0 };
 struct stLoadingLevelProperty GAM_g_a_stLoadingLevel_Properties[2];
 
 char g_szCDRomPath[260] = "";
-char DAT_005d28b8[260] = "";
-long DAT_005d29bc = 0;
-long DAT_005d29c0 = 0;
+char GAM_g_szGameDirectory[260] = "";
+long GAM_g_lSoundOnHD = 0;
+long GAM_g_lComplete = 0;
 unsigned short GAM_g_uwLoadingLevel = 0;
 
 void fn_vSetGLIDisplayFlag(unsigned int* p_DisplayMode, unsigned int ulFlag, unsigned char ucValue);
@@ -112,7 +112,7 @@ void GAM_fn_vCreateListOfLevel(void)
     g_stEngineStructure.lSubMapNumber = GAM_M_MakeSubMapNumber(0xFF, 0xFF);
 }
 
-void FUN_00444d80(void)
+void fn_vSetDefaultGameDataPath(void)
 {
     char szPath[9];
 
