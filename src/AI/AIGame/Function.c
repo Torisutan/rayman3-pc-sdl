@@ -69,26 +69,6 @@ struct MTH3D_tdstVector_ g_stCollideResultPoint;
 struct MTH3D_tdstVector_ g_stCollideParameterVector;
 struct MTH3D_tdstVector_ g_stCollideParameterPoint;
 
-INLINE void MTH3D_M_vMulVectorASM(struct MTH3D_tdstVector_ *VectDest,struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
-{
-	__asm
-	{
-		mov eax,VectA
-		mov ebx,VectB
-		mov ecx,VectDest
-		fld  dword ptr [eax]
-		fmul dword ptr [ebx]
-		fld  dword ptr [eax+4]
-		fmul dword ptr [ebx+4]
-		fld  dword ptr [eax+8]
-		fmul dword ptr [ebx+8]
-		fxch st(2)
-		fstp dword ptr [ecx]
-		fstp dword ptr [ecx+4]
-		fstp dword ptr [ecx+8]
-	}
-}
-
 void fn_vComputeCollideResult(struct HIE_tdstSuperObject_ *hSender)
 {
     struct HIE_tdstSuperObject_ *hSuperObjectHit;

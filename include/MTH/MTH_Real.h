@@ -44,83 +44,37 @@ __inline float MTH_M_xNegOpt(float xA)
 
 #define MTH_M_xNeg(a) (MTH_M_xNegOpt(a))
 
-#pragma warning( disable : 4035 )
-static __inline unsigned char __fastcall MTH_M_bEqualZeroAsm( float A)
+static __inline unsigned char MTH_M_bEqualZero( float A)
 {
-    __asm
-    {
-        mov ecx,A
-        mov al,0
-        and ecx,0x7FFFFFFF
-        cmp ecx,1
-        adc al,0
-    }
+    return (*(unsigned int *)&A & 0x7FFFFFFF) == 0;
 }
 
-static __inline unsigned char __fastcall MTH_M_bDifferentZeroAsm( float A)
+static __inline unsigned char MTH_M_bDifferentZero( float A)
 {
-    __asm
-    {
-        mov ecx,A
-        mov al,1
-        and ecx,0x7FFFFFFF
-        cmp ecx,1
-        sbb al,0
-    }
+    return (*(unsigned int *)&A & 0x7FFFFFFF) != 0;
 }
 
-static __inline unsigned char __fastcall MTH_M_bGreaterZeroAsm( float A)
+static __inline unsigned char MTH_M_bGreaterZero( float A)
 {
-    __asm
-    {
-        mov ecx,A
-        mov al,0
-        sub ecx,1
-        cmp ecx,0x7fffffff
-        adc al,0
-    }
+    return *(unsigned int *)&A - 1 < 0x7FFFFFFF;
 }
 
-static __inline unsigned char __fastcall MTH_M_bLessEqualZeroAsm( float A)
+static __inline unsigned char MTH_M_bLessEqualZero( float A)
 {
-    __asm
-    {
-        mov ecx,A
-        mov al,1
-        sub ecx,1
-        cmp ecx,0x7fffffff
-        sbb al,0
-    }
+    return *(unsigned int *)&A - 1 >= 0x7FFFFFFF;
 }
 
-static __inline unsigned char __fastcall MTH_M_bLessZeroAsm( float A)
+static __inline unsigned char MTH_M_bLessZero( float A)
 {
-    __asm
-    {
-        mov al,1
-        cmp A,0x80000001
-        sbb al,0
-    }
+    return *(unsigned int *)&A >= 0x80000001;
 }
 
-static __inline unsigned char __fastcall MTH_M_bGreaterEqualZeroAsm( float A)
+static __inline unsigned char MTH_M_bGreaterEqualZero( float A)
 {
-    __asm
-    {
-        mov al,0
-        cmp A,0x80000001
-        adc al,0
-    }
+    return *(unsigned int *)&A < 0x80000001;
 }
 
-#pragma warning( default : 4035 )
 
-#define MTH_M_bEqualZero(a) (MTH_M_bEqualZeroAsm(a))
-#define MTH_M_bDifferentZero(a) (MTH_M_bDifferentZeroAsm(a))
-#define MTH_M_bGreaterZero(a) (MTH_M_bGreaterZeroAsm(a))
-#define MTH_M_bLessEqualZero(a) (MTH_M_bLessEqualZeroAsm(a))
-#define MTH_M_bLessZero(a) (MTH_M_bLessZeroAsm(a))
-#define MTH_M_bGreaterEqualZero(a) (MTH_M_bGreaterEqualZeroAsm(a))
 
 __inline MTH_tdxReal MTH_M_xSign( MTH_tdxReal x)
 {
@@ -155,7 +109,22 @@ __inline MTH_tdxReal MTH_M_xNegAbs( MTH_tdxReal x)
 #include <math.h>
 #define MTH_M_xATan(X) (float)atan(X)
 #define MTH_M_xACos( X )                       \
-                (float) acos((double) (X) )
+                (float) MTH_fn_dACos(X)
+
+/* acos as the original's C library computes it: the steps before the arc tangent, and the last one, are rounded to float,
+ * because the FPU stands at 24 bits (docs/PLAN.md, "Arithmetic") */
+__inline double MTH_fn_dACos( float x )
+{
+    float xA = (float)fabs(x);
+    float xS = (1.0f - xA) * (1.0f + xA);
+    double dAngle;
+
+    xS = (float)sqrt(xS);
+    dAngle = atan2(xS, xA);
+    if (x < 0.0f)
+        dAngle = (float)(3.14159265358979323846 - dAngle);
+    return dAngle;
+}
 
 __inline MTH_tdxReal MTH_M_xSqrOpt( MTH_tdxReal xA )
 {

@@ -61,51 +61,16 @@ void MAT_fn_vSetZRotation(struct MAT_tdstTransformation_* _hTransform, float _xX
         ((volatile struct MAT_tdstTransformation_*)(_hMatrix))->stTransformMatrix.stCol_3.xW = 1.0f; \
     }
 
-__inline void MTH4D_M_vMulMatrixVertexWithoutBufferASM(struct MTH3D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH3D_tdstVector_ *VectA)
+/* VectDest = MatA * VectA + translation of MatA */
+__inline void MTH4D_M_vMulMatrixVertexWithoutBuffer(struct MTH3D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH3D_tdstVector_ *VectA)
 {
-    __asm
-    {
-        mov edx,VectDest
-        mov ebx,VectA
-        mov eax,MatA
-        fld  dword ptr [eax+48]
-        fld  dword ptr [eax+52]
-        fld  dword ptr [eax+56]
-        fld  dword ptr [ebx]
-        fmul dword ptr [eax]
-        fld  dword ptr [ebx]
-        fmul dword ptr [eax+4]
-        fld  dword ptr [ebx]
-        fmul dword ptr [eax+8]
-        fxch st(2)
-        faddp st(5),st
-        faddp st(3),st
-        faddp st(1),st
-        fld  dword ptr [ebx+4]
-        fmul dword ptr [eax+16]
-        fld  dword ptr [ebx+4]
-        fmul dword ptr [eax+20]
-        fld  dword ptr [ebx+4]
-        fmul dword ptr [eax+24]
-        fxch st(2)
-        faddp st(5),st
-        faddp st(3),st
-        faddp st(1),st
-        fld  dword ptr [ebx+8]
-        fmul dword ptr [eax+32]
-        fld  dword ptr [ebx+8]
-        fmul dword ptr [eax+36]
-        fld  dword ptr [ebx+8]
-        fmul dword ptr [eax+40]
-        fxch st(2)
-        faddp st(5),st
-        faddp st(3),st
-        faddp st(1),st
-        fxch st(2)
-        fstp dword ptr [edx]
-        fstp dword ptr [edx+4]
-        fstp dword ptr [edx+8]
-    }
+    float xX = MatA->stCol_3.xX + VectA->xX * MatA->stCol_0.xX + VectA->xY * MatA->stCol_1.xX + VectA->xZ * MatA->stCol_2.xX;
+    float xY = MatA->stCol_3.xY + VectA->xX * MatA->stCol_0.xY + VectA->xY * MatA->stCol_1.xY + VectA->xZ * MatA->stCol_2.xY;
+    float xZ = MatA->stCol_3.xZ + VectA->xX * MatA->stCol_0.xZ + VectA->xY * MatA->stCol_1.xZ + VectA->xZ * MatA->stCol_2.xZ;
+
+    VectDest->xX = xX;
+    VectDest->xY = xY;
+    VectDest->xZ = xZ;
 }
 
 __inline void MTH4D_M_vMulMatrixVertex(struct MTH3D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH3D_tdstVector_ *VectA)
@@ -115,10 +80,10 @@ __inline void MTH4D_M_vMulMatrixVertex(struct MTH3D_tdstVector_ *VectDest, struc
         struct MTH3D_tdstVector_ Vtmp;
 
         MTH3D_M_vCopyVector(&Vtmp, VectA);
-        MTH4D_M_vMulMatrixVertexWithoutBufferASM(VectDest, MatA, &Vtmp);
+        MTH4D_M_vMulMatrixVertexWithoutBuffer(VectDest, MatA, &Vtmp);
     }
     else
-        MTH4D_M_vMulMatrixVertexWithoutBufferASM(VectDest, MatA, VectA);
+        MTH4D_M_vMulMatrixVertexWithoutBuffer(VectDest, MatA, VectA);
 }
 
 __inline void MTH4D_M_vMulMatrixVectorWithoutBuffer(struct MTH3D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH3D_tdstVector_ *VectA)

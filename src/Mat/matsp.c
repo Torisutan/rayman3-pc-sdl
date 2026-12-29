@@ -472,16 +472,16 @@ void MTH4D_fn_vSpecializedMulMatrixMatrixWithoutBuffer(struct MTH4D_tdstMatrix_ 
     _p_stDest->stCol_0.xZ = MTH_M_xMulAddMulAddMul(_p_stA->stCol_0.xZ, _p_stB->stCol_0.xX, _p_stA->stCol_1.xZ, _p_stB->stCol_0.xY, _p_stA->stCol_2.xZ, _p_stB->stCol_0.xZ);
     _p_stDest->stCol_0.xW = 0.0f;
     _p_stDest->stCol_1.xX = MTH_M_xMulAddMulAddMul(_p_stA->stCol_0.xX, _p_stB->stCol_1.xX, _p_stA->stCol_1.xX, _p_stB->stCol_1.xY, _p_stA->stCol_2.xX, _p_stB->stCol_1.xZ);
-    _p_stDest->stCol_1.xY = MTH_M_xMulAddMulAddMul(_p_stA->stCol_0.xY, _p_stB->stCol_1.xX, _p_stA->stCol_1.xY, _p_stB->stCol_1.xY, _p_stA->stCol_2.xY, _p_stB->stCol_1.xZ);
-    _p_stDest->stCol_1.xZ = MTH_M_xMulAddMulAddMul(_p_stA->stCol_0.xZ, _p_stB->stCol_1.xX, _p_stA->stCol_1.xZ, _p_stB->stCol_1.xY, _p_stA->stCol_2.xZ, _p_stB->stCol_1.xZ);
+    _p_stDest->stCol_1.xY = _p_stA->stCol_0.xY * _p_stB->stCol_1.xX + _p_stA->stCol_1.xY * _p_stB->stCol_1.xY + _p_stA->stCol_2.xY * _p_stB->stCol_1.xZ;
+    _p_stDest->stCol_1.xZ = _p_stA->stCol_0.xZ * _p_stB->stCol_1.xX + _p_stA->stCol_1.xZ * _p_stB->stCol_1.xY + _p_stA->stCol_2.xZ * _p_stB->stCol_1.xZ;
     _p_stDest->stCol_1.xW = 0.0f;
     _p_stDest->stCol_2.xX = MTH_M_xMulAddMulAddMul(_p_stA->stCol_0.xX, _p_stB->stCol_2.xX, _p_stA->stCol_1.xX, _p_stB->stCol_2.xY, _p_stA->stCol_2.xX, _p_stB->stCol_2.xZ);
-    _p_stDest->stCol_2.xY = MTH_M_xMulAddMulAddMul(_p_stA->stCol_0.xY, _p_stB->stCol_2.xX, _p_stA->stCol_1.xY, _p_stB->stCol_2.xY, _p_stA->stCol_2.xY, _p_stB->stCol_2.xZ);
-    _p_stDest->stCol_2.xZ = MTH_M_xMulAddMulAddMul(_p_stA->stCol_0.xZ, _p_stB->stCol_2.xX, _p_stA->stCol_1.xZ, _p_stB->stCol_2.xY, _p_stA->stCol_2.xZ, _p_stB->stCol_2.xZ);
+    _p_stDest->stCol_2.xY = _p_stA->stCol_0.xY * _p_stB->stCol_2.xX + _p_stA->stCol_2.xY * _p_stB->stCol_2.xZ + _p_stA->stCol_1.xY * _p_stB->stCol_2.xY;
+    _p_stDest->stCol_2.xZ = _p_stA->stCol_0.xZ * _p_stB->stCol_2.xX + _p_stA->stCol_2.xZ * _p_stB->stCol_2.xZ + _p_stA->stCol_1.xZ * _p_stB->stCol_2.xY;
     _p_stDest->stCol_2.xW = 0.0f;
     _p_stDest->stCol_3.xX = MTH_M_xMulAddMulAddMul(_p_stA->stCol_0.xX, _p_stB->stCol_3.xX, _p_stA->stCol_1.xX, _p_stB->stCol_3.xY, _p_stA->stCol_2.xX, _p_stB->stCol_3.xZ);
-    _p_stDest->stCol_3.xY = MTH_M_xMulAddMulAddMul(_p_stA->stCol_0.xY, _p_stB->stCol_3.xX, _p_stA->stCol_1.xY, _p_stB->stCol_3.xY, _p_stA->stCol_2.xY, _p_stB->stCol_3.xZ);
-    _p_stDest->stCol_3.xZ = MTH_M_xMulAddMulAddMul(_p_stA->stCol_0.xZ, _p_stB->stCol_3.xX, _p_stA->stCol_1.xZ, _p_stB->stCol_3.xY, _p_stA->stCol_2.xZ, _p_stB->stCol_3.xZ);
+    _p_stDest->stCol_3.xY = _p_stA->stCol_0.xY * _p_stB->stCol_3.xX + _p_stA->stCol_1.xY * _p_stB->stCol_3.xY + _p_stA->stCol_2.xY * _p_stB->stCol_3.xZ;
+    _p_stDest->stCol_3.xZ = _p_stA->stCol_0.xZ * _p_stB->stCol_3.xX + _p_stA->stCol_1.xZ * _p_stB->stCol_3.xY + _p_stA->stCol_2.xZ * _p_stB->stCol_3.xZ;
     _p_stDest->stCol_3.xX += _p_stA->stCol_3.xX;
     _p_stDest->stCol_3.xY += _p_stA->stCol_3.xY;
     _p_stDest->stCol_3.xZ += _p_stA->stCol_3.xZ;
@@ -930,10 +930,10 @@ void MAT_fn_vCompose(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTran
 
 void MTH4D_fn_vMulMatrixVertexWithoutBuffer(struct MTH4D_tdstVector_ *_p_stResult, struct MTH4D_tdstMatrix_ *_p_stMatrix, struct MTH4D_tdstVector_ *_p_stVertex)
 {
-    _p_stResult->xX = MTH_M_xAdd(MTH_M_xAdd3(MTH_M_xMul(_p_stMatrix->stCol_1.xX, _p_stVertex->xY), MTH_M_xMul(_p_stMatrix->stCol_2.xX, _p_stVertex->xZ), MTH_M_xMul(_p_stMatrix->stCol_3.xX, _p_stVertex->xW)), MTH_M_xMul(_p_stMatrix->stCol_0.xX, _p_stVertex->xX));
-    _p_stResult->xY = MTH_M_xAdd(MTH_M_xAdd3(MTH_M_xMul(_p_stMatrix->stCol_1.xY, _p_stVertex->xY), MTH_M_xMul(_p_stMatrix->stCol_2.xY, _p_stVertex->xZ), MTH_M_xMul(_p_stMatrix->stCol_3.xY, _p_stVertex->xW)), MTH_M_xMul(_p_stMatrix->stCol_0.xY, _p_stVertex->xX));
-    _p_stResult->xZ = MTH_M_xAdd(MTH_M_xAdd3(MTH_M_xMul(_p_stMatrix->stCol_1.xZ, _p_stVertex->xY), MTH_M_xMul(_p_stMatrix->stCol_2.xZ, _p_stVertex->xZ), MTH_M_xMul(_p_stMatrix->stCol_3.xZ, _p_stVertex->xW)), MTH_M_xMul(_p_stMatrix->stCol_0.xZ, _p_stVertex->xX));
-    _p_stResult->xW = MTH_M_xAdd(MTH_M_xAdd3(MTH_M_xMul(_p_stMatrix->stCol_1.xW, _p_stVertex->xY), MTH_M_xMul(_p_stMatrix->stCol_2.xW, _p_stVertex->xZ), MTH_M_xMul(_p_stMatrix->stCol_3.xW, _p_stVertex->xW)), MTH_M_xMul(_p_stMatrix->stCol_0.xW, _p_stVertex->xX));
+    _p_stResult->xX = MTH_M_xAdd(MTH_M_xAdd3(MTH_M_xMul(_p_stMatrix->stCol_3.xX, _p_stVertex->xW), MTH_M_xMul(_p_stMatrix->stCol_1.xX, _p_stVertex->xY), MTH_M_xMul(_p_stMatrix->stCol_2.xX, _p_stVertex->xZ)), MTH_M_xMul(_p_stMatrix->stCol_0.xX, _p_stVertex->xX));
+    _p_stResult->xY = MTH_M_xAdd(MTH_M_xAdd3(MTH_M_xMul(_p_stMatrix->stCol_3.xY, _p_stVertex->xW), MTH_M_xMul(_p_stMatrix->stCol_1.xY, _p_stVertex->xY), MTH_M_xMul(_p_stMatrix->stCol_2.xY, _p_stVertex->xZ)), MTH_M_xMul(_p_stMatrix->stCol_0.xY, _p_stVertex->xX));
+    _p_stResult->xZ = MTH_M_xAdd(MTH_M_xAdd3(MTH_M_xMul(_p_stMatrix->stCol_3.xZ, _p_stVertex->xW), MTH_M_xMul(_p_stMatrix->stCol_1.xZ, _p_stVertex->xY), MTH_M_xMul(_p_stMatrix->stCol_2.xZ, _p_stVertex->xZ)), MTH_M_xMul(_p_stMatrix->stCol_0.xZ, _p_stVertex->xX));
+    _p_stResult->xW = MTH_M_xAdd(MTH_M_xAdd3(MTH_M_xMul(_p_stMatrix->stCol_3.xW, _p_stVertex->xW), MTH_M_xMul(_p_stMatrix->stCol_1.xW, _p_stVertex->xY), MTH_M_xMul(_p_stMatrix->stCol_2.xW, _p_stVertex->xZ)), MTH_M_xMul(_p_stMatrix->stCol_0.xW, _p_stVertex->xX));
 }
 
 __inline void MAT_vSetIdentityRotation(struct MAT_tdstTransformation_* _hTransform)

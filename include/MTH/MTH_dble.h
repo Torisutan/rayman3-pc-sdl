@@ -19,7 +19,6 @@
                 (MTH_M_bGreater( MTH_M_xAbs((A)-(B)), (EPS) ))
 #define MTH_M_bEqualWithEpsilon( A, B, EPS)                     \
                 (MTH_M_bLess( MTH_M_xAbs((A)-(B)), (EPS) ))
-#define MTH_M_bGreaterZero(x) (MTH_M_bGreaterZeroAsm(x))
 #define MTH_M_bInRange( x, a, b)        \
                 ( MTH_M_bGreater((x),(a)) && MTH_M_bLess((x),(b)) )
 #define MTH_M_bInRangeEqual( x, a, b)   \
@@ -29,7 +28,6 @@
 #define MTH_M_bIsNull MTH_M_bEqualZero
 #define MTH_M_bIsNullWithEpsilon(A, EPS)                        \
                 (MTH_M_bLess( MTH_M_xAbs(A), (EPS) ))
-#define MTH_M_bLessZero(x) (MTH_M_bLessZeroAsm(x))
 #define MTH_M_xCos( X )                                \
                 (float) cos((double) (X) )
 #define MTH_M_xDegToRad( X )            \
@@ -46,13 +44,13 @@
 #define MTH_M_xMul4(a, b, c, d)    \
                 ((a)*(b)*(c)*(d))
 #define MTH_M_xMulAddMulAddMul(a, b, c, d, e, f)        \
-                ((a)*(b) + (c)*(d) + (e)*(f))
+                ((c)*(d) + (e)*(f) + (a)*(b))      /* order: MTH_M_xAdd3 */
 #define MTH_M_xMulSubMul(a, b, c, d)    \
         ((a)*(b) - (c)*(d))
 #define MTH_M_xRadToDeg( X )            \
                 (float) ( ( X ) *( MTH_C_180ByPi ) )
 #define MTH_M_xSin( X )                                \
-                (float) sin((double) (X) )
+                sin((double) (X) )      /* not rounded: the FPU rounds the results of arithmetic only */
 #define MTH_M_xSqr(a) (MTH_M_xSqrOpt(a))
 #define MTH_M_xSqrAddSqr(a, b)                  \
                 ((a)*(a) + (b)*(b))

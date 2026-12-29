@@ -9,7 +9,7 @@ void MAT_fn_v_MatrixToQuat(struct MTH4D_tdstMatrix_* _p_stMatrix, float* _xX, fl
     float xNum2;
     float xNum3;
 
-    xTrace = MTH_M_xAdd3(_p_stMatrix->stCol_0.xX, _p_stMatrix->stCol_1.xY, _p_stMatrix->stCol_2.xZ);
+    xTrace = _p_stMatrix->stCol_2.xZ + _p_stMatrix->stCol_1.xY + _p_stMatrix->stCol_0.xX;
 
     if (xTrace > 0.0f)
     {

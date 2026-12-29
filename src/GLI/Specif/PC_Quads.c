@@ -133,7 +133,7 @@ __inline void GLI_fn_vAddQuad(struct MTH3D_tdstVector_ *p_stCenter, struct GEO_t
     float xAlpha, xDistance;
     unsigned long ulColor;
 
-    MTH4D_M_vMulMatrixVertexWithoutBufferASM(&stInCamera, &GLI_g_p_stCurrentCam->stMatrix.stTransformMatrix, p_stCenter);
+    MTH4D_M_vMulMatrixVertexWithoutBuffer(&stInCamera, &GLI_g_p_stCurrentCam->stMatrix.stTransformMatrix, p_stCenter);
     xDistance = stInCamera.xZ * stInCamera.xZ;
     xAlpha = p_stColor->xA;
     if (xDistance <= 9.0f)

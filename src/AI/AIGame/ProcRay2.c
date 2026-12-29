@@ -1517,7 +1517,7 @@ struct tdstNodeInterpret_* fn_p_stSetSPOCoordinates(struct HIE_tdstSuperObject_*
 		struct MTH3D_tdstVector_ *p_stVector = (struct MTH3D_tdstVector_ *)&hSpo->hGlobalMatrix->stTransformMatrix.stCol_3;
 		MTH3D_M_vCopyVector(&stBefore, p_stVector);
 	}
-	MTH3D_M_vSubVectorASM(&stMove, p_stCoordinates, &stBefore);
+	MTH3D_M_vSubVector(&stMove, p_stCoordinates, &stBefore);
 	POS_fn_vSetTranslationVectorInlined(hSpo->hGlobalMatrix, &M_GetSetParam_stVertexValue(&stParam));
 	hSpo->lLastComputeFrame = HIE_gs_lCurrentFrame;
 	HIE_fn_vComputeNewRelativeMatrix(hSpo);

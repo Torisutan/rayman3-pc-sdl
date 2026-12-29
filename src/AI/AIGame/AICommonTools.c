@@ -159,11 +159,11 @@ float fn_xAngleVectorVertical(struct MTH3D_tdstVector_* stVectorU, struct MTH3D_
     MTH3D_M_vQuickNormalizeVector(&vU, &vU);
     MTH3D_M_vQuickNormalizeVector(&vV, &vV);
 
-    MTH3D_M_vCrossProductVectorASM(&vN, &vU, &vVectorZ);
+    MTH3D_M_vCrossProductVector(&vN, &vU, &vVectorZ);
 
     xCos = MTH3D_M_xDotProductVector(&vV, &vN);
     MTH3D_M_vMulScalarVector(&vTemp, xCos, &vN);
-    MTH3D_M_vSubVectorASM(&vW, &vV, &vTemp);
+    MTH3D_M_vSubVector(&vW, &vV, &vTemp);
     MTH3D_M_vQuickNormalizeVector(&vW, &vW);
 
     xCos = MTH3D_M_xDotProductVector(&vU, &vW);

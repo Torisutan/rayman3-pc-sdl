@@ -72,14 +72,14 @@ void MAT_fn_vInvertRotation(struct MAT_tdstTransformation_* _hDest, struct MAT_t
 void MAT_fn_vRotateAroundAxis(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stAxisVector, float _xAngle)
 {
     struct MTH4D_tdstMatrix_ stMatrix;
-    float xSinAngle;
+    double xSinAngle;
     float xCosAngle;
     struct MTH3D_tdstVector_ stQuat;
     float xScale;
 
     _xAngle = 0.5f * _xAngle;
     xCosAngle = (float)cos(_xAngle);
-    xSinAngle = (float)sin(_xAngle);
+    xSinAngle = sin(_xAngle);
     MTH3D_M_vMulScalarVector(&stQuat, xSinAngle, _p_stAxisVector);
 
     switch (_hTransform->eType)
@@ -133,14 +133,14 @@ void MAT_fn_vRotateAroundAxis(struct MAT_tdstTransformation_* _hTransform, struc
 void MAT_fn_vRotateAroundAxisNoTranslation(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stAxisVector, float _xAngle)
 {
     struct MTH4D_tdstMatrix_ stMatrix;
-    float xSinAngle;
+    double xSinAngle;
     float xCosAngle;
     struct MTH3D_tdstVector_ stQuat;
     float xScale;
 
     _xAngle = 0.5f * _xAngle;
     xCosAngle = (float)cos(_xAngle);
-    xSinAngle = (float)sin(_xAngle);
+    xSinAngle = sin(_xAngle);
     MTH3D_M_vMulScalarVector(&stQuat, xSinAngle, _p_stAxisVector);
 
     switch (_hTransform->eType)

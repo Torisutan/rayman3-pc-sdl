@@ -28,122 +28,51 @@ struct MTH3D_tdstMatrix_ {
 
 #define MTH3D_M_vNullVector( VectDest)    { (VectDest)->xZ=(VectDest)->xY=(VectDest)->xX=MTH_C_ZERO; }
 
-__inline void MTH3D_M_vAddVectorASM(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
+/* VectDest = VectA + VectB */
+__inline void MTH3D_M_vAddVector(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
 {
-    __asm
-    {
-        mov eax,VectA
-        mov ebx,VectB
-        mov ecx,VectDest
-        fld  dword ptr [eax]
-        fadd dword ptr [ebx]
-        fld  dword ptr [eax+4]
-        fadd dword ptr [ebx+4]
-        fld  dword ptr [eax+8]
-        fadd dword ptr [ebx+8]
-        fxch st(2)
-        fstp dword ptr [ecx]
-        fstp dword ptr [ecx+4]
-        fstp dword ptr [ecx+8]
-    }
+    VectDest->xX = VectA->xX + VectB->xX;
+    VectDest->xY = VectA->xY + VectB->xY;
+    VectDest->xZ = VectA->xZ + VectB->xZ;
 }
 
-__inline void MTH3D_M_vSubVectorASM(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
+/* VectDest = VectA - VectB */
+__inline void MTH3D_M_vSubVector(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
 {
-    __asm
-    {
-        mov eax,VectA
-        mov ebx,VectB
-        mov ecx,VectDest
-        fld  dword ptr [eax]
-        fsub dword ptr [ebx]
-        fld  dword ptr [eax+4]
-        fsub dword ptr [ebx+4]
-        fld  dword ptr [eax+8]
-        fsub dword ptr [ebx+8]
-        fxch st(2)
-        fstp dword ptr [ecx]
-        fstp dword ptr [ecx+4]
-        fstp dword ptr [ecx+8]
-    }
+    VectDest->xX = VectA->xX - VectB->xX;
+    VectDest->xY = VectA->xY - VectB->xY;
+    VectDest->xZ = VectA->xZ - VectB->xZ;
 }
 
-#define MTH3D_M_vAddVector( VectDest, VectA, VectB)    MTH3D_M_vAddVectorASM( VectDest, VectA, VectB)
-#define MTH3D_M_vSubVector( VectDest, VectA, VectB)    MTH3D_M_vSubVectorASM( VectDest, VectA, VectB)
 
-__inline void MTH3D_M_vCrossProductVectorWithoutBufferASM(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
+/* VectDest = VectA ^ VectB (VectDest may be one of them) */
+__inline void MTH3D_M_vCrossProductVector(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
 {
-    __asm
-    {
-        mov eax,VectA
-        mov ebx,VectB
-        mov edx,VectDest
-        fld  dword ptr [eax+4]
-        fmul dword ptr [ebx+8]
-        fld  dword ptr [eax+8]
-        fmul dword ptr [ebx]
-        fld  dword ptr [eax]
-        fmul dword ptr [ebx+4]
-        fld  dword ptr [eax+8]
-        fmul dword ptr [ebx+4]
-        fld  dword ptr [eax]
-        fmul dword ptr [ebx+8]
-        fld  dword ptr [eax+4]
-        fmul dword ptr [ebx]
-        fxch st(2)
-        fsubp st(5),st
-        fsubp st(3),st
-        fsubp st(1),st
-        fxch st(2)
-        fstp  dword ptr [edx]
-        fstp  dword ptr [edx+4]
-        fstp  dword ptr [edx+8]
-    }
+    float xX = VectA->xY * VectB->xZ - VectA->xZ * VectB->xY;
+    float xY = VectA->xZ * VectB->xX - VectA->xX * VectB->xZ;
+    float xZ = VectA->xX * VectB->xY - VectA->xY * VectB->xX;
+
+    VectDest->xX = xX;
+    VectDest->xY = xY;
+    VectDest->xZ = xZ;
 }
 
-#define MTH3D_M_vCrossProductVectorWithoutBuffer( VectDest, VectA, VectB)    MTH3D_M_vCrossProductVectorWithoutBufferASM( VectDest, VectA, VectB)
-#define MTH3D_M_vCrossProductVector( VectDest, VectA, VectB)    MTH3D_M_vCrossProductVectorWithoutBufferASM( VectDest, VectA, VectB)
+#define MTH3D_M_vCrossProductVectorWithoutBuffer( VectDest, VectA, VectB)    MTH3D_M_vCrossProductVector( VectDest, VectA, VectB)
 
-__inline void MTH3D_M_vLinearInterpolVectorASM(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB, MTH_tdxReal t)
+/* VectDest = VectA + t * (VectB - VectA) */
+__inline void MTH3D_M_vLinearInterpolVector(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB, MTH_tdxReal t)
 {
-    __asm
-    {
-        mov ebx,VectB
-        mov eax,VectA
-        mov ecx,VectDest
-        fld  dword ptr [ebx]
-        fsub dword ptr [eax]
-        fld  dword ptr [ebx+4]
-        fsub dword ptr [eax+4]
-        fld  dword ptr [ebx+8]
-        fsub dword ptr [eax+8]
-        fxch st(2)
-        fmul dword ptr [t]
-        fld  dword ptr [eax+4]
-        fxch st(2)
-        fmul dword ptr [t]
-        fld  dword ptr [eax]
-        fxch st(4)
-        fmul dword ptr [t]
-        fxch st(2)
-        faddp st(4),st
-        faddp st(2),st
-        fld  dword ptr [eax+8]
-        faddp st(1),st
-        fxch st(2)
-        fstp dword ptr [ecx]
-        fstp dword ptr [ecx+4]
-        fstp dword ptr [ecx+8]
-    }
+    VectDest->xX = (VectB->xX - VectA->xX) * t + VectA->xX;
+    VectDest->xY = (VectB->xY - VectA->xY) * t + VectA->xY;
+    VectDest->xZ = (VectB->xZ - VectA->xZ) * t + VectA->xZ;
 }
 
-#define MTH3D_M_vLinearInterpolVector( VectDest, VectA, VectB, t)    MTH3D_M_vLinearInterpolVectorASM( VectDest, VectA, VectB, t)
 
 #define MTH3D_M_vMulScalarVector( VectDest, a, VectA) \
-                { register MTH_tdxReal xTempMTH3D_M_vMulScalarVectorC=(a); \
-                (VectDest)->xX = MTH_M_xMul(xTempMTH3D_M_vMulScalarVectorC, (VectA)->xX); \
-                (VectDest)->xY = MTH_M_xMul(xTempMTH3D_M_vMulScalarVectorC, (VectA)->xY); \
-                (VectDest)->xZ = MTH_M_xMul(xTempMTH3D_M_vMulScalarVectorC, (VectA)->xZ); }
+                { double xTempMTH3D_M_vMulScalarVectorC=(a); /* a sine or cosine is not rounded before the product */ \
+                (VectDest)->xX = (float)MTH_M_xMul(xTempMTH3D_M_vMulScalarVectorC, (VectA)->xX); \
+                (VectDest)->xY = (float)MTH_M_xMul(xTempMTH3D_M_vMulScalarVectorC, (VectA)->xY); \
+                (VectDest)->xZ = (float)MTH_M_xMul(xTempMTH3D_M_vMulScalarVectorC, (VectA)->xZ); }
 
 #define MTH3D_M_xDotProductVector( VectA, VectB) \
         MTH_M_xAdd( \
@@ -160,74 +89,26 @@ __inline void MTH3D_M_vLinearInterpolVectorASM(struct MTH3D_tdstVector_ *VectDes
 #define MTH3D_M_vSetYofVector( VectDest, Vy)    { (VectDest)->xY = (Vy); }
 #define MTH3D_M_vSetZofVector( VectDest, Vz)    { (VectDest)->xZ = (Vz); }
 
-__inline void MTH3D_M_vScaleVectorASM(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
+/* VectDest = VectA * VectB, component by component */
+__inline void MTH3D_M_vScaleVector(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
 {
-    __asm
-    {
-        mov eax,VectA
-        mov ebx,VectB
-        mov ecx,VectDest
-        fld  dword ptr [eax]
-        fmul dword ptr [ebx]
-        fld  dword ptr [eax+4]
-        fmul dword ptr [ebx+4]
-        fld  dword ptr [eax+8]
-        fmul dword ptr [ebx+8]
-        fxch st(2)
-        fstp dword ptr [ecx]
-        fstp dword ptr [ecx+4]
-        fstp dword ptr [ecx+8]
-    }
+    VectDest->xX = VectA->xX * VectB->xX;
+    VectDest->xY = VectA->xY * VectB->xY;
+    VectDest->xZ = VectA->xZ * VectB->xZ;
 }
-#define MTH3D_M_vScaleVector( VectDest, VectA, VectB)    MTH3D_M_vScaleVectorASM( VectDest, VectA, VectB)
 
-__inline void MTH3D_M_vMulMatrixVectorWithoutBufferASM( struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstMatrix_ *MatA, struct MTH3D_tdstVector_ *VectA)
+/* VectDest = MatA * VectA (VectDest may be VectA) */
+__inline void MTH3D_M_vMulMatrixVector(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstMatrix_ *MatA, struct MTH3D_tdstVector_ *VectA)
 {
-    __asm
-    {
-        mov ebx,VectA
-        mov eax,MatA
-        mov ecx,VectDest
+    float xX = VectA->xX * MatA->stCol_0.xX + VectA->xY * MatA->stCol_1.xX + VectA->xZ * MatA->stCol_2.xX;
+    float xY = VectA->xX * MatA->stCol_0.xY + VectA->xY * MatA->stCol_1.xY + VectA->xZ * MatA->stCol_2.xY;
+    float xZ = VectA->xX * MatA->stCol_0.xZ + VectA->xY * MatA->stCol_1.xZ + VectA->xZ * MatA->stCol_2.xZ;
 
-        fld  dword ptr [ebx]
-        fmul dword ptr [eax]
-        fld     dword ptr [ebx]
-        fmul dword ptr [eax+4]
-        fld     dword ptr [ebx]
-        fmul dword ptr [eax+8]
-
-        fld  dword ptr [ebx+4]
-        fmul dword ptr [eax+12]
-        fld     dword ptr [ebx+4]
-        fmul dword ptr [eax+16]
-        fld     dword ptr [ebx+4]
-        fmul dword ptr [eax+20]
-
-        fxch st(2)
-        faddp st(5),st
-        faddp st(3),st
-        faddp st(1),st
-
-        fld  dword ptr [ebx+8]
-        fmul dword ptr [eax+24]
-        fld     dword ptr [ebx+8]
-        fmul dword ptr [eax+28]
-        fld     dword ptr [ebx+8]
-        fmul dword ptr [eax+32]
-
-        fxch st(2)
-        faddp st(5),st
-        faddp st(3),st
-        faddp st(1),st
-
-        fxch st(2)
-        fstp dword ptr [ecx]
-        fstp dword ptr [ecx+4]
-        fstp dword ptr [ecx+8]
-    }
+    VectDest->xX = xX;
+    VectDest->xY = xY;
+    VectDest->xZ = xZ;
 }
-#define MTH3D_M_vMulMatrixVectorWithoutBuffer( VectDest, MatA, VectA)    MTH3D_M_vMulMatrixVectorWithoutBufferASM( VectDest, MatA, VectA)
-#define MTH3D_M_vMulMatrixVector( VectDest, MatA, VectA)    MTH3D_M_vMulMatrixVectorWithoutBufferASM( VectDest, MatA, VectA)
+#define MTH3D_M_vMulMatrixVectorWithoutBuffer( VectDest, MatA, VectA)    MTH3D_M_vMulMatrixVector( VectDest, MatA, VectA)
 
 #define MTH3D_M_xQuickInvNormVector( VectA )                                         \
                         MTH_M_xInvSqrtLow( MTH3D_M_xSqrVector( VectA ) )
@@ -243,109 +124,15 @@ __inline void MTH3D_M_vMulMatrixVectorWithoutBufferASM( struct MTH3D_tdstVector_
         MTH3D_M_vCopyVector(&((MatDest)->stCol_2),&((MatA)->stCol_2) ); \
      }
 
-__inline void MTH3D_M_vMulMatrixMatrixWithoutBufferASM(struct MTH3D_tdstMatrix_ *MatDest,struct MTH3D_tdstMatrix_ *MatA,struct MTH3D_tdstMatrix_ *MatB)
+/* MatDest = MatA * MatB (MatDest may be MatB, not MatA) */
+__inline void MTH3D_M_vMulMatrixMatrixWithoutBuffer(struct MTH3D_tdstMatrix_ *MatDest, struct MTH3D_tdstMatrix_ *MatA, struct MTH3D_tdstMatrix_ *MatB)
 {
-    __asm
-    {
-        mov ebx,MatB
-        mov eax,MatA
-        mov ecx,MatDest
-        fld  dword ptr [ebx]
-        fmul dword ptr [eax]
-        fld  dword ptr [ebx]
-        fmul dword ptr [eax+4]
-        fld  dword ptr [ebx]
-        fmul dword ptr [eax+8]
-        fld  dword ptr [ebx+4]
-        fmul dword ptr [eax+12]
-        fld  dword ptr [ebx+4]
-        fmul dword ptr [eax+16]
-        fld  dword ptr [ebx+4]
-        fmul dword ptr [eax+20]
-        fxch st(2)
-        faddp st(5),st
-        faddp st(3),st
-        faddp st(1),st
-        fld  dword ptr [ebx+8]
-        fmul dword ptr [eax+24]
-        fld  dword ptr [ebx+8]
-        fmul dword ptr [eax+28]
-        fld  dword ptr [ebx+8]
-        fmul dword ptr [eax+32]
-        fxch st(2)
-        faddp st(5),st
-        faddp st(3),st
-        faddp st(1),st
-        fxch st(1)
-        fld  dword ptr [ebx+12]
-        fxch st(3)
-        fstp dword ptr [ecx]
-        fstp dword ptr [ecx+4]
-        fstp dword ptr [ecx+8]
-        fmul dword ptr [eax]
-        fld  dword ptr [ebx+12]
-        fmul dword ptr [eax+4]
-        fld  dword ptr [ebx+12]
-        fmul dword ptr [eax+8]
-        fld  dword ptr [ebx+16]
-        fmul dword ptr [eax+12]
-        fld  dword ptr [ebx+16]
-        fmul dword ptr [eax+16]
-        fld  dword ptr [ebx+16]
-        fmul dword ptr [eax+20]
-        fxch st(2)
-        faddp st(5),st
-        faddp st(3),st
-        faddp st(1),st
-        fld  dword ptr [ebx+20]
-        fmul dword ptr [eax+24]
-        fld  dword ptr [ebx+20]
-        fmul dword ptr [eax+28]
-        fld  dword ptr [ebx+20]
-        fmul dword ptr [eax+32]
-        fxch st(2)
-        faddp st(5),st
-        faddp st(3),st
-        faddp st(1),st
-        fxch st(2)
-        fld  dword ptr [ebx+24]
-        fmul dword ptr [eax]
-        fxch st(2)
-        fstp dword ptr [ecx+16]
-        fstp dword ptr [ecx+12]
-        fld  dword ptr [ebx+24]
-        fmul dword ptr [eax+4]
-        fld  dword ptr [ebx+24]
-        fmul dword ptr [eax+8]
-        fld  dword ptr [ebx+28]
-        fmul dword ptr [eax+12]
-        fld  dword ptr [ebx+28]
-        fmul dword ptr [eax+16]
-        fld  dword ptr [ebx+28]
-        fmul dword ptr [eax+20]
-        fxch st(2)
-        faddp st(5),st
-        faddp st(3),st
-        faddp st(1),st
-        fxch st(3)
-        fld  dword ptr [ebx+32]
-        fmul dword ptr [eax+24]
-        fld  dword ptr [ebx+32]
-        fmul dword ptr [eax+28]
-        fld  dword ptr [ebx+32]
-        fmul dword ptr [eax+32]
-        fxch st(2)
-        faddp st(5),st
-        faddp st(3),st
-        faddp st(4),st
-        fstp dword ptr [ecx+20]
-        fstp dword ptr [ecx+28]
-        fstp dword ptr [ecx+24]
-        fstp dword ptr [ecx+32]
-    }
+    MTH3D_M_vMulMatrixVector(&MatDest->stCol_0, MatA, &MatB->stCol_0);
+    MTH3D_M_vMulMatrixVector(&MatDest->stCol_1, MatA, &MatB->stCol_1);
+    MTH3D_M_vMulMatrixVector(&MatDest->stCol_2, MatA, &MatB->stCol_2);
 }
 
-#define MTH3D_M_vMulMatrixMatrixASM(Mat_Dest, Mat_A, Mat_B)             \
+#define MTH3D_M_vMulMatrixMatrix(Mat_Dest, Mat_A, Mat_B)             \
     {       if (Mat_Dest==Mat_A)                                        \
             {                                                           \
               struct MTH3D_tdstMatrix_ Mtemp;                                   \
@@ -360,8 +147,6 @@ __inline void MTH3D_M_vMulMatrixMatrixWithoutBufferASM(struct MTH3D_tdstMatrix_ 
                                               Mat_A,  Mat_B);           \
              }                                                          \
     }
-#define MTH3D_M_vMulMatrixMatrixWithoutBuffer(MatDest, MatA, MatB)    MTH3D_M_vMulMatrixMatrixWithoutBufferASM(MatDest, MatA, MatB)
-#define MTH3D_M_vMulMatrixMatrix(MatDest, MatA, MatB)    MTH3D_M_vMulMatrixMatrixASM(MatDest, MatA, MatB)
 
 #define MTH3D_M_bEqualVector( VectA, VectB)                                     \
                 (                                                               \
@@ -376,14 +161,13 @@ __inline void MTH3D_M_vMulMatrixMatrixWithoutBufferASM(struct MTH3D_tdstMatrix_ 
     (VectDest)->xY = MTH_M_xAdd((VectA)->xY, (a));      \
     (VectDest)->xZ = MTH_M_xAdd((VectA)->xZ, (a));      \
   }
-#define MTH3D_M_vDivScalarVector( VectDest, VectA ,a)		MTH3D_M_vDivScalarVectorASM( VectDest, VectA, a)
+#define MTH3D_M_vDivScalarVector( VectDest, VectA ,a)		MTH3D_M_vDivScalarVectorC( VectDest, VectA, a)
 #define MTH3D_M_vFillVector( VectDest, a) { (VectDest)->xX=(a); (VectDest)->xY=(a); (VectDest)->xZ=(a); }
 #define MTH3D_M_vGetVectorElements( Vx, Vy, Vz, VectA)                  \
         {   *Vx = (VectA)->xX;                                          \
             *Vy = (VectA)->xY;                                          \
             *Vz = (VectA)->xZ; }
-#define MTH3D_M_vMulAddVector( VectDest, x,VectA, VectB )		MTH3D_M_vMulAddVectorASM( VectDest, x,VectA, VectB)
-#define MTH3D_M_vNegVector( VectDest, VectA)		MTH3D_M_vNegVectorASM( VectDest, VectA)
+#define MTH3D_M_vNegVector( VectDest, VectA)		MTH3D_M_vNegVectorC( VectDest, VectA)
 #define MTH3D_M_vNormalizeVector(VectDest, VectA)                                  \
          { \
             register MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA);              \
@@ -427,38 +211,19 @@ __inline void MTH3D_M_vMulMatrixMatrixWithoutBufferASM(struct MTH3D_tdstMatrix_ 
                 MTH_M_xSqr((VectA)->xZ) )
 #define MTH3D_M_xVectorGap(VectA, VectB)                                                \
                         (MTH_M_xSqrt( MTH3D_M_xVectorGapSqr(VectA, VectB) ))
+/* summed from z to x, as the original compiler ordered it */
 #define MTH3D_M_xVectorGapSqr(VectA, VectB)                                     \
                         (MTH_M_xSqrAddSqrAddSqr(                                \
-             MTH_M_xSub( (VectA)->xX, (VectB)->xX),                             \
+             MTH_M_xSub( (VectA)->xZ, (VectB)->xZ),                             \
              MTH_M_xSub( (VectA)->xY, (VectB)->xY),                             \
-             MTH_M_xSub( (VectA)->xZ, (VectB)->xZ) ) )
+             MTH_M_xSub( (VectA)->xX, (VectB)->xX) ) )
 
-__inline void MTH3D_M_vMulAddVectorASM(struct MTH3D_tdstVector_ *VectDest,MTH_tdxReal x,struct MTH3D_tdstVector_ *VectA,struct MTH3D_tdstVector_ *VectB)
+/* VectDest = x * VectA + VectB */
+__inline void MTH3D_M_vMulAddVector(struct MTH3D_tdstVector_ *VectDest, MTH_tdxReal x, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
 {
-	__asm
-	{
-		mov eax,VectA
-		mov ebx,VectB
-		mov ecx,VectDest
-
-		fld  dword ptr [eax]
-		fmul dword ptr [x]
-		fld  dword ptr [eax+4]
-		fmul dword ptr [x]
-		fxch st(1)
-		fld  dword ptr [eax+8]
-		fmul dword ptr [x]
-		fxch st(1)
-		fadd dword ptr [ebx]
-		fxch st(2)
-		fadd dword ptr [ebx+4]
-		fxch st(1)
-		fadd dword ptr [ebx+8]
-		fxch st(2)
-		fstp dword ptr [ecx]
-		fstp dword ptr [ecx+4]
-		fstp dword ptr [ecx+8]
-	}
+    VectDest->xX = VectA->xX * x + VectB->xX;
+    VectDest->xY = VectA->xY * x + VectB->xY;
+    VectDest->xZ = VectA->xZ * x + VectB->xZ;
 }
 
 #endif

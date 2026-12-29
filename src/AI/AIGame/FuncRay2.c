@@ -79,26 +79,6 @@ __inline HINSTANCE GotoURL(LPCTSTR url, int showcmd)
     return hinst;
 }
 
-INLINE void MTH3D_M_vMulVectorASM(struct MTH3D_tdstVector_ *VectDest,struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
-{
-	__asm
-	{
-		mov eax,VectA
-		mov ebx,VectB
-		mov ecx,VectDest
-		fld  dword ptr [eax]
-		fmul dword ptr [ebx]
-		fld  dword ptr [eax+4]
-		fmul dword ptr [ebx+4]
-		fld  dword ptr [eax+8]
-		fmul dword ptr [ebx+8]
-		fxch st(2)
-		fstp dword ptr [ecx]
-		fstp dword ptr [ecx+4]
-		fstp dword ptr [ecx+8]
-	}
-}
-
 void fn_vInitDistanceAct(void)
 {
     g_DistanceActMin = 0.0f;
@@ -2064,7 +2044,7 @@ void fn_vInternGetZDxCenter(
                     if ( MAT_M_bTransformHasScale(hGlobalMatrix) )
                     {
                         MAT_fn_vGetScale(hGlobalMatrix, &stScale);
-                        MTH3D_M_vMulVectorASM(_p_stReturnVector, &stScale, _p_stReturnVector);
+                        MTH3D_M_vScaleVector(_p_stReturnVector, &stScale, _p_stReturnVector);
                     }
                 }
                 break;

@@ -63,7 +63,7 @@ void MAT_fn_vScale(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tds
     case MAT_eTransform_RotationZoom:
         _hTransform->eType = MAT_eTransform_RotationScale;
     case MAT_eTransform_RotationScale:
-        MTH3D_M_vScaleVectorASM((struct MTH3D_tdstVector_*)&_hTransform->stScaleVector, (struct MTH3D_tdstVector_*)&_hTransform->stScaleVector, _p_stScale);
+        MTH3D_M_vScaleVector((struct MTH3D_tdstVector_*)&_hTransform->stScaleVector, (struct MTH3D_tdstVector_*)&_hTransform->stScaleVector, _p_stScale);
     case MAT_eTransform_ComplexRotationScale:
         MTH4D_vMulScalarVector(&p_stMatrix->stCol_0, _p_stScale->xX, &p_stMatrix->stCol_0);
         MTH4D_vMulScalarVector(&p_stMatrix->stCol_1, _p_stScale->xY, &p_stMatrix->stCol_1);

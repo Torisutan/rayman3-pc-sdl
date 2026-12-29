@@ -9,22 +9,10 @@ extern unsigned long MTH_g_a2048_fSquareRootTable[1024*2];
 
 __inline float MTH_fn_fSquareRootOpt(float f)
 {
-    float res_sqrt;
+    unsigned int ulBits = *(unsigned int *)&f;
 
-    _asm
-    {
-        mov  ebx,f
-        mov  eax,f
-        and  ebx,0x7F800000
-        and  eax,0x00FFE000
-        add  ebx,0x3F800000
-        shr  ebx,1
-        shr  eax,11
-        and  ebx,0x7F800000
-        add  ebx,dword ptr[MTH_g_a2048_fSquareRootTable+eax]
-        mov  dword ptr[res_sqrt],ebx
-    }
-    return (res_sqrt);
+    ulBits = ((((ulBits & 0x7F800000) + 0x3F800000) >> 1) & 0x7F800000) + MTH_g_a2048_fSquareRootTable[(ulBits & 0x00FFE000) >> 13];
+    return *(float *)&ulBits;
 }
 
 extern unsigned long MTH_g_a1024_fInverse[1024];
@@ -34,21 +22,10 @@ extern unsigned long MTH_g_a1024_fInverse[1024];
 
 __inline float MTH_fn_fInverseOpt(float f)
 {
-    float res_inv;
+    unsigned int ulBits = *(unsigned int *)&f;
 
-    _asm
-    {
-        mov  ebx,f
-        mov  ecx,0x7E800000
-        mov  eax,ebx
-        and  eax,0x007FE000
-        and  ebx,0xFF800000
-        shr  eax,11
-        sub  ecx,ebx
-        add  ecx,dword ptr[MTH_g_a1024_fInverse + eax]
-        mov  dword ptr[res_inv],ecx
-    }
-    return (res_inv);
+    ulBits = 0x7E800000 - (ulBits & 0xFF800000) + MTH_g_a1024_fInverse[(ulBits & 0x007FE000) >> 13];
+    return *(float *)&ulBits;
 }
 
 extern unsigned long MTH_g_a2048_fInvSquareRootTable[1024*2];
@@ -59,23 +36,10 @@ extern unsigned long MTH_g_a2048_fInvSquareRootTable[1024*2];
 
 __inline float MTH_fn_fInvSquareRootOpt(float f)
 {
-    float res_invsqrt;
+    unsigned int ulBits = *(unsigned int *)&f;
 
-    _asm
-    {
-        mov  ecx,f
-        mov  eax,f
-        and  ecx,0x7F800000
-        mov  ebx,0xBD800000
-        and  eax,0x00FFE000
-        sub  ebx,ecx
-        shr  ebx,1
-        shr  eax,11
-        and  ebx,0x7F800000
-        add  ebx,dword ptr[MTH_g_a2048_fInvSquareRootTable + eax]
-        mov  dword ptr[res_invsqrt],ebx
-    }
-    return (res_invsqrt);
+    ulBits = (((0xBD800000 - (ulBits & 0x7F800000)) >> 1) & 0x7F800000) + MTH_g_a2048_fInvSquareRootTable[(ulBits & 0x00FFE000) >> 13];
+    return *(float *)&ulBits;
 }
 
 #define MTH_M_xDivOpt MTH_M_xDivLow

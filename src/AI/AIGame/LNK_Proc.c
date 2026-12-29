@@ -989,7 +989,7 @@ void fn_CheckNewCutPoint(struct LinkActorType_* p_link, unsigned short k)
         {
             MTH3D_M_vCopyVector(&p_stCollidedPoint2, &g_stCollideResultPoint);
             MTH3D_M_vCopyVector(&p_stNormal2, &g_stCollideResultVector);
-            MTH3D_M_vCrossProductVectorASM(&p_stMovePoint, &p_stNormal1, &p_stNormal2);
+            MTH3D_M_vCrossProductVector(&p_stMovePoint, &p_stNormal1, &p_stNormal2);
             if (!MTH3D_M_bIsNullVector(&p_stMovePoint))
                 MTH3D_M_vNormalizeVector(&p_stMovePoint, &p_stMovePoint);
             MTH3D_M_vAddVector(&p_stPointMid, &p_stCollidedPoint1, &p_stCollidedPoint2);

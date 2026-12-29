@@ -3184,7 +3184,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stReadAnalogJoystickMario(
                     }
                     else
                     {
-                        if MTH_M_bDifferentZero(xTrueAnalogForce)
+                        if (MTH_M_bDifferentZero(xTrueAnalogForce))
                         {
                             if ( iRotationAsked == 1 )
                             {

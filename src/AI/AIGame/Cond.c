@@ -1286,7 +1286,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stCollisionWP(
 
 		MTH3D_M_vSubVector(&stPosWP,&hWP->m_stVertex, POS_fn_vGetTranslationVectorReadOnly(hPerso->hGlobalMatrix));
 
-	if MTH_M_bGreaterZero(MTH_M_xSub(MTH3D_M_xSqrVector(&stPosWP),MTH_M_xSqr(hWP->m_xRadius)))
+	if (MTH_M_bGreaterZero(MTH_M_xSub(MTH3D_M_xSqrVector(&stPosWP),MTH_M_xSqr(hWP->m_xRadius))))
 		*p_lValue=FALSE;
 	else
 		*p_lValue=TRUE;

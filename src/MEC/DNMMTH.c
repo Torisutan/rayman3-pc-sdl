@@ -70,7 +70,8 @@ struct MTH3D_tdstVector_ * __cdecl MTH_p_stRotationMulVector (struct MTH_stRotat
 {
 	struct MTH3D_tdstVector_ stTmp0, stTmp1;
 	struct MTH3D_tdstVector_ *p_stAxis;
-	MTH_tdxReal xCos, xSin, xValue, xAngle;
+	MTH_tdxReal xCos, xValue, xAngle;
+	double xSin;
 
 	xAngle = MTH_M_xRotationGetAngle(_p_stRotation);
 	xCos = MTH_M_xCos(xAngle);
