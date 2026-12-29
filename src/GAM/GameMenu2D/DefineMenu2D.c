@@ -114,7 +114,7 @@ int MENU_g_bInversionVertSaved;
 int gStereoMode_Saved;
 unsigned char g_aNbGradOnSaved[3];
 int DAT_007a86c8;
-int g_aSubMenuReturn[4];
+int g_aSubMenuReturn[5];   /* FIX(BUGS.md#10) */
 int g_RecapMenuPage;
 int g_PhotoMenuPage;
 int g_VideoOptionPage;

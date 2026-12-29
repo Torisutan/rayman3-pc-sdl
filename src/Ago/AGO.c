@@ -4490,7 +4490,7 @@ unsigned int LUM_TestPosition(float* pPosition)
         }
     }
 
-    if (fMinSqDistance <= LUM_g_fSquaredDistance)
+    if (ClosestIndex < 150 && fMinSqDistance <= LUM_g_fSquaredDistance)   /* FIX(BUGS.md#12) */
     {
         LUM_g_NumberOfActiveLums--;
         LUM_g_LumActivity[ClosestIndex] = 0;

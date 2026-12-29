@@ -389,19 +389,22 @@ void fn_vInitAveragePositionDatasIfNecessary(struct tdstCineinfo_* _hCineinfo)
 
 void CAM_fn_vRemindSpeed(struct tdstCineinfo_* _hCineinfo, struct MTH_stMove* _p_Speed)
 {
-    memcpy(&_hCineinfo->AveragePosition.a_CheckedSpeed[0], &_hCineinfo->AveragePosition.a_CheckedSpeed[1], 7 * sizeof(struct MTH3D_tdstVector_));
+    /* FIX(BUGS.md#4) */
+    memmove(&_hCineinfo->AveragePosition.a_CheckedSpeed[0], &_hCineinfo->AveragePosition.a_CheckedSpeed[1], 7 * sizeof(struct MTH3D_tdstVector_));
     CAM_M_vCopyHistoryVector(_hCineinfo->AveragePosition.a_CheckedSpeed[7], _p_Speed->m_stLinear);
 }
 
 void CAM_fn_vRemindPos(struct tdstCineinfo_* _hCineinfo, struct MTH_stMove* _p_Pos)
 {
-    memcpy(&_hCineinfo->AveragePosition.a_CheckedPos[0], &_hCineinfo->AveragePosition.a_CheckedPos[1], 7 * sizeof(struct MTH3D_tdstVector_));
+    /* FIX(BUGS.md#4) */
+    memmove(&_hCineinfo->AveragePosition.a_CheckedPos[0], &_hCineinfo->AveragePosition.a_CheckedPos[1], 7 * sizeof(struct MTH3D_tdstVector_));
     CAM_M_vCopyHistoryVector(_hCineinfo->AveragePosition.a_CheckedPos[7], _p_Pos->m_stLinear);
 }
 
 void CAM_fn_vRemindTime(struct tdstCineinfo_* _hCineinfo, float _dt)
 {
-    memcpy(&_hCineinfo->AveragePosition.a_CheckedTime[0], &_hCineinfo->AveragePosition.a_CheckedTime[1], 7 * sizeof(float));
+    /* FIX(BUGS.md#4) */
+    memmove(&_hCineinfo->AveragePosition.a_CheckedTime[0], &_hCineinfo->AveragePosition.a_CheckedTime[1], 7 * sizeof(float));
     _hCineinfo->AveragePosition.a_CheckedTime[7] = _dt;
 }
 

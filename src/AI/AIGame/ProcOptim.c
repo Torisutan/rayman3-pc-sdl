@@ -140,13 +140,14 @@ unsigned int TestPositionOfCheapCharacter(unsigned int ulIndList, struct HIE_tds
         }
     }
 
-    if ((pCheapList->cTestMode & 1) && (fMinSqDistance <= pCheapList->fSquaredMinDistance))
+    /* 40: no active one found, FIX(BUGS.md#12) */
+    if ((pCheapList->cTestMode & 1) && (pCheapList->lIndOfClosestDesactivateCharacter < 40) && (fMinSqDistance <= pCheapList->fSquaredMinDistance))
     {
         pCheapList->List[pCheapList->lIndOfClosestDesactivateCharacter].cActivity = 0;
         pCheapList->List[pCheapList->lIndOfClosestDesactivateCharacter].lTakenTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
         return 2;
     }
-    if ((pCheapList->cTestMode & 2) && (fMaxSqDistance >= pCheapList->fSquaredMaxDistance))
+    if ((pCheapList->cTestMode & 2) && (pCheapList->lIndOfFurthestDesactivateCharacter < 40) && (fMaxSqDistance >= pCheapList->fSquaredMaxDistance))
     {
         pCheapList->List[pCheapList->lIndOfFurthestDesactivateCharacter].cActivity = 0;
         if (pCheapList->cTestMode == 3)

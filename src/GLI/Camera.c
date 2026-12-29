@@ -249,7 +249,7 @@ ACP_tdxBool GLI_vAdjustCameraToMirror(
         xMinX = xClipRight;
         xMaxX = xClipLeft;
         xMinY = xClipBottom;
-        xMaxY = xClipLeft;
+        xMaxY = xClipTop;   /* FIX(BUGS.md#5) */
         for ( i = 0 ; i < 4 ; i++ )
         {
             if ( MTH_M_bLess(a5_stProjPoint[i].xX, xMinX) )    xMinX = a5_stProjPoint[i].xX;
@@ -299,7 +299,7 @@ ACP_tdxBool GLI_vAdjustCameraToMirror(
         xMinX = xClipRight;
         xMaxX = xClipLeft;
         xMinY = xClipBottom;
-        xMaxY = xClipLeft;
+        xMaxY = xClipTop;   /* FIX(BUGS.md#5) */
         for ( i = 0 ; i < xNbPoints ; i++ )
         {
             if ( MTH_M_bLess(a5_stProjPoint[i].xX, xMinX) )    xMinX = a5_stProjPoint[i].xX;

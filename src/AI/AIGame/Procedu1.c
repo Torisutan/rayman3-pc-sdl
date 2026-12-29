@@ -25,7 +25,7 @@
 #define CHEAT_CODE_RANDOM_PAD	3
 extern long AI_PAD_lCurXValue;
 long AI_PAD_lCurXValue, AI_PAD_lCurYValue;
-#define PRF_C_lMaxNbCheatCodeVariable 3
+#define PRF_C_lMaxNbCheatCodeVariable 4
 extern int a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable];
 extern void (*a_p_fnCheatCodeFonction[PRF_C_lMaxNbCheatCodeVariable])(void);
 
@@ -2996,7 +2996,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stReadAnalogJoystickMario(
             AI_PAD_lCurXValue = iXValue;
             AI_PAD_lCurYValue = iYValue;
             if (a_lCheatCodeVariable[CHEAT_CODE_RANDOM_PAD]) (*a_p_fnCheatCodeFonction[CHEAT_CODE_RANDOM_PAD])();
-            if (a_lCheatCodeVariable[CHEAT_CODE_INVERT_PAD]) (*a_p_fnCheatCodeFonction[CHEAT_CODE_RANDOM_PAD])();
+            if (a_lCheatCodeVariable[CHEAT_CODE_INVERT_PAD]) (*a_p_fnCheatCodeFonction[CHEAT_CODE_INVERT_PAD])();   /* FIX(BUGS.md#6) */
             if (AI_PAD_lCurXValue != iXValue) iXValue = AI_PAD_lCurXValue;
             if (AI_PAD_lCurYValue != iYValue) iYValue = AI_PAD_lCurYValue;
             xSquare = MTH_M_xLongToReal(iXValue * iXValue + iYValue * iYValue);

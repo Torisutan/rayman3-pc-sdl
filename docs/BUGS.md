@@ -1,0 +1,38 @@
+# Bugs of the original engine
+
+Bugs the retail executable itself has. The decompilation keeps them; the port fixes them. Each site carries `/* FIX(BUGS.md#n) */`; the
+original code is in the import commit. A place where the source differs from retail is not a bug of the engine: it goes into
+[DECOMP_ERRORS.md](DECOMP_ERRORS.md).
+
+A bug is entered when retail's own code shows it: the function is byte-exact, or its machine code was read. "Fixed" means changed and
+compiled; **no fix has been seen running yet**, there is no game to run (docs/PLAN.md, Phase 0).
+
+## Fixed
+
+| # | Function (file) | Symptom | Cause | Fix |
+|---|---|---|---|---|
+| 1 | `fn_vSortListByFamily`, `fn_vSortListByModel`, `fn_p_stListSort` (`AI/AIBase/List.c`) | Heap overrun when a script filters or sorts a list of objects. | The work array gets one byte per entry; the entries are pointers or floats of 4 bytes. | Size times the entry's size. |
+| 2 | `fn_p_stListSelect` (`AI/AIBase/List.c`), 0x004e1880 | A script's list selection writes through an unset pointer, or loses entries. | The work list on the stack gets its number of entries, but neither its table nor its maximum. The copy back takes the entries from behind the 8-byte structure. | The work list has a table of its own and the maximum of the list; only entries and number are copied back. |
+| 3 | `fn_ucGetFieldAbsoluteAxisX`, `Y`, `Z` (`AI/AIGame/Fields.c`), 0x004fa110 | A script that reads one of the three fields crashes (address 0). All three lead to the same function. | The axes are asked for through NULL pointers. | Local vectors. |
+| 4 | `CAM_fn_vRemindSpeed`, `Pos`, `Time` (`GAM/Actions/cineinfo.c`) | None in retail. Another C library may damage the camera's history. | `memcpy` with overlapping ranges. | `memmove`. |
+| 5 | `GLI_vAdjustCameraToMirror` (`GLI/Camera.c`) | A mirror's rectangle is wrong where the left and top clip edges of the viewport differ. | The greatest y starts at the left edge, in both branches. | It starts at the top edge. |
+| 6 | `fn_p_stReadAnalogJoystickMario` (`AI/AIGame/Procedu1.c`) | The "inverted pad" cheat gives the random pad. | The wrong entry of the cheat table is called. | The entry of the inverted pad. |
+| 7 | `fn_p_stTractionFactorFunction` (`AI/AIGame/FuncRay2.c`), `fn_p_GetComputationFrequency` (`Functio1.c`), `SAV2_fn_xGetAValueAtIndex` (`GAM/GamSave2.c`) | A script gets a wrong number for a traction, a computation frequency, or an 8 or 16 bit value of a saved game. | Only the low 1 or 2 bytes of the 4-byte result are set. | The whole result is set. |
+| 8 | `IPT_fn_vActualizeHistoric` (`Ipt/ipt_hist.c`) | None seen; reads behind a table every frame a pad is active. | The loop covers pad and joystick buttons, the flag table only the 32 of the pad. | Flag 0 past the table: not pressed, not released. |
+| 9 | `Jingle::fs_vSynchronise` (`SND/sndcJingle.cpp`) | Crash or endless loop when a jingle's list ends after another was freed before. | The next list is read from the freed one. Its `delete` has put it into a pool that uses the same field, so the walk goes on through the freed lists. | The next list is read first. |
+| 10 | `fn_vGotoSubMenu` (`GAM/GameMenu2D/DefineMenu2D.c`) | The fifth menu level overwrites `g_RecapMenuPage`. | The way back holds 4 pages, the test lets 5 in. | Room for 5. |
+| 11 | `GAM_fn_vReadUbiIniFileForGame` (`GAM/specif/PC/LoadGame.c`) | A value of 256 characters or more in `ubi.ini` overruns the stack. | Four reads give 260 as the size of a 256-byte buffer. | 255, as the other reads. |
+| 12 | `LUM_TestPosition` (`Ago/AGO.c`), `TestPositionOfCheapCharacter` (`AI/AIGame/ProcOptim.c`) | Writes behind the table when no entry is active and the distance limit lets it through. | "None found" is the index one past the end and is used without a test. | Tested. |
+
+## Open: a fix would change what the player sees, decided when the game runs
+
+| # | Function (file) | What is wrong |
+|---|---|---|
+| 13 | `fn_p_stListSort` (`AI/AIBase/List.c`) | The best value is not reset for the next place, so only the first place is sorted; the others are swapped at random. Rayman 2 has it too. Scripts choose targets with it. |
+| 14 | `FUN_0051c300` (`SPO/HieDraw.c:387`) | `!ulOptionFlags & 1` is meant as `!(ulOptionFlags & 1)`: with any other option set they are missing in mirrors. |
+| 15 | `fn_xIntersectSegmentWithRepositioningSuperObject` (`SPO/HiePick.c:89`) | `!bits & 0x200` is always 0: the custom bit never excludes an object. |
+
+## Compared with Rayman 2 and not present
+
+The pad button test (`IPT_fn_bAButtonPadJustPressed`) that took the wrong index in Rayman 2 is right here.
+`tools/bugscan.py` lists candidates (69 on 2026-12-30, 66 files not analysed because they do not compile yet); all 69 were read.

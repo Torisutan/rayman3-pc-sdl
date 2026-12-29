@@ -102,7 +102,7 @@ extern char* g_aCinematicName[9];
 extern char* g_aMapName[10];
 extern unsigned char g_aNbGradOn[3];
 extern unsigned char g_aNbGradOnSaved[3];
-extern int g_aSubMenuReturn[4];
+extern int g_aSubMenuReturn[5];
 extern char* g_aXtraVideoName[9];
 extern int g_bAlbumInitialized;
 extern char g_szLevelForBonusMenu[9];

@@ -131,7 +131,12 @@ void __cdecl IPT_fn_vActualizeHistoric(void)
 
                     for (j=IPT_E_PadFirstButton;!lFound&&j<IPT_E_JoyLastButton;j++)
                     {
-                        if (INO_PC_M_bJoystickButtonJustPressed(hDevice, IPT_g_ulPadAndJoyButtonFlag[j-IPT_E_PadFirstButton]))
+                        /* FIX(BUGS.md#8) */
+                        /* the flag table holds the 32 pad buttons; past it (the joystick buttons) a zero flag: never
+                           pressed or released, and the counters still count */
+                        unsigned int ulFlag = j <= IPT_E_PadLastButton ? IPT_g_ulPadAndJoyButtonFlag[j-IPT_E_PadFirstButton] : 0;
+
+                        if (INO_PC_M_bJoystickButtonJustPressed(hDevice, ulFlag))
                         {
                             lFound = 1;
                             hHistoricElement.bf2State      = IPT_E_InProgress;
@@ -140,7 +145,7 @@ void __cdecl IPT_fn_vActualizeHistoric(void)
                             hHistoricElement.ucCounter     = 0;
                             IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[IPT_g_hScriptPadValue[j].swKeyValue] = 0;
                         }
-                        else if (INO_PC_M_bJoystickButtonJustReleased(hDevice, IPT_g_ulPadAndJoyButtonFlag[j-IPT_E_PadFirstButton]))
+                        else if (INO_PC_M_bJoystickButtonJustReleased(hDevice, ulFlag))
                             IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[IPT_g_hScriptPadValue[j].swKeyValue] = 0;
                         IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[IPT_g_hScriptPadValue[j].swKeyValue] =
                             min(UCHAR_MAX, IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[IPT_g_hScriptPadValue[j].swKeyValue] + 1);

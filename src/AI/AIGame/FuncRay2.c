@@ -1971,7 +1971,7 @@ struct tdstNodeInterpret_* fn_p_stTractionFactorFunction(struct HIE_tdstSuperObj
         ucTractionFactor = p_stEngineObj->h_StandardGame->ucTractionFactor;
         break;
     }
-    p_stValue->uDummy.uParam.ucValue = ucTractionFactor;
+    p_stValue->uDummy.uParam.lValue = ucTractionFactor;   /* FIX(BUGS.md#7) */
     p_stValue->eType = E_vt_0To255;
     return p_stTree;
 }

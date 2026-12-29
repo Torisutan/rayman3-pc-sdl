@@ -410,11 +410,11 @@ void SAV2_fn_xGetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumb
         switch (p_stElement->ucDataInformation & 0x0F)
         {
         case SAV2_eU8:
-            p_stParamAI->uDummy.uParam.ucValue = p_stElement->uData.u8Data;
+            p_stParamAI->uDummy.uParam.lValue = p_stElement->uData.u8Data;   /* FIX(BUGS.md#7) */
             p_stParamAI->eType = E_vt_0To255;
             return;
         case SAV2_eU16:
-            p_stParamAI->uDummy.uParam.uwValue = p_stElement->uData.u16Data;
+            p_stParamAI->uDummy.uParam.lValue = p_stElement->uData.u16Data;   /* FIX(BUGS.md#7) */
             p_stParamAI->eType = E_vt_0To65535;
             return;
         case SAV2_eU32:
@@ -443,11 +443,11 @@ void SAV2_fn_xGetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumb
         switch (p_stElement->ucDataInformation & 0x0F)
         {
         case SAV2_eU8:
-            p_stParamAI->uDummy.uParam.ucValue = ((unsigned char*)p_stElement->uData.p_vArray)[ulElementNumber];
+            p_stParamAI->uDummy.uParam.lValue = ((unsigned char*)p_stElement->uData.p_vArray)[ulElementNumber];   /* FIX(BUGS.md#7) */
             p_stParamAI->eType = E_vt_0To255;
             return;
         case SAV2_eU16:
-            p_stParamAI->uDummy.uParam.uwValue = ((unsigned short*)p_stElement->uData.p_vArray)[ulElementNumber];
+            p_stParamAI->uDummy.uParam.lValue = ((unsigned short*)p_stElement->uData.p_vArray)[ulElementNumber];   /* FIX(BUGS.md#7) */
             p_stParamAI->eType = E_vt_0To65535;
             return;
         case SAV2_eU32:

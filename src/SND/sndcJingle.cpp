@@ -75,6 +75,7 @@ void Jingle::fs_vSynchronise(void)
         {
             int line = pList->m_iVolumeLine;
             int vol = pList->m_uOldVol;
+            JingleList *pNext = pList->m_pNext;     /* FIX(BUGS.md#9) */
 
             if (pList->m_pNext)
                 pList->m_pNext->m_pPrev = pList->m_pPrev;
@@ -83,7 +84,7 @@ void Jingle::fs_vSynchronise(void)
             else
                 ms_pFirst = pList->m_pNext;
             delete pList;
-            pList = pList->m_pNext;
+            pList = pNext;
             SND_fn_vSetVolumeLineSound(line, vol);
         }
         else

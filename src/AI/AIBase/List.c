@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include <limits.h>
 #include <string.h>
 #include "AI.h"
 #include "ERM.h"
@@ -174,7 +175,7 @@ void fn_vSortListByFamily(struct tdstList_* p_List, struct tdstFamilyList_* hFam
     struct HIE_tdstSuperObject_* hSupObjElt;
 
     ucJ = 0;
-    p_hSupObjElt = (struct HIE_tdstSuperObject_**)HMU_fn_p_vMalloc(p_List->ucNbElt, 1);
+    p_hSupObjElt = (struct HIE_tdstSuperObject_**)HMU_fn_p_vMalloc(p_List->ucNbElt * sizeof(struct HIE_tdstSuperObject_*), 1);   /* FIX(BUGS.md#1) */
     for (ucI = 0; ucI < p_List->ucNbElt; ucI++)
     {
         hSupObjElt = p_List->p_hTabElt[ucI];
@@ -201,7 +202,7 @@ void fn_vSortListByModel(struct tdstList_* p_stList, struct AI_tdstAIModel_* _p_
 
     ucPos = 0;
     ucJ = 0;
-    p_hSupObjElt = (struct HIE_tdstSuperObject_**)HMU_fn_p_vMalloc(p_stList->ucNbElt, 1);
+    p_hSupObjElt = (struct HIE_tdstSuperObject_**)HMU_fn_p_vMalloc(p_stList->ucNbElt * sizeof(struct HIE_tdstSuperObject_*), 1);   /* FIX(BUGS.md#1) */
     hPerso = fn_p_stGetPersoInList(p_stList, 0);
     while (hPerso != NULL)
     {
@@ -376,12 +377,16 @@ struct tdstNodeInterpret_ * fn_p_stListSelect(struct tdstList_ * p_List, char b_
 {
     struct HIE_tdstSuperObject_* *p_p_stPerso;
     struct tdstList_ stWorkList;
+    struct HIE_tdstSuperObject_* a_hWorkElt[UCHAR_MAX];
     char b_cCondResult;
     struct tdstNodeInterpret_ * p_stTreeSv = p_stTree;
     struct tdstGetSetParam_ stParam;
 
     p_p_stPerso = p_List->p_hTabElt;
+    /* FIX(BUGS.md#2) */
     stWorkList.ucNbElt = 0;
+    stWorkList.ucMaxSize = p_List->ucMaxSize;
+    stWorkList.p_hTabElt = a_hWorkElt;
     while (p_p_stPerso < p_List->p_hTabElt + p_List->ucNbElt){
 
         p_stTree = fn_p_stEvalTree(*p_p_stPerso, p_stTreeSv, &stParam);
@@ -393,7 +398,9 @@ struct tdstNodeInterpret_ * fn_p_stListSelect(struct tdstList_ * p_List, char b_
         p_p_stPerso++;
     }
 
-    memcpy (p_List, &stWorkList, sizeof (struct tdstList_) + stWorkList.ucNbElt * sizeof(struct HIE_tdstSuperObject_*));
+    /* FIX(BUGS.md#2) */
+    memcpy (p_List->p_hTabElt, stWorkList.p_hTabElt, stWorkList.ucNbElt * sizeof(struct HIE_tdstSuperObject_*));
+    p_List->ucNbElt = stWorkList.ucNbElt;
     return (p_stTree);
 }
 
@@ -413,7 +420,7 @@ struct tdstNodeInterpret_* fn_p_stListSort(struct tdstList_* p_List, unsigned ch
     ucId = 0;
     p_stTreeSv = p_stTree;
     p_p_stPerso = p_List->p_hTabElt;
-    a_xCriteraResult = (float*)HMU_fn_p_vMalloc(p_List->ucNbElt, 1);
+    a_xCriteraResult = (float*)HMU_fn_p_vMalloc(p_List->ucNbElt * sizeof(float), 1);   /* FIX(BUGS.md#1) */
     for (p_xCriteraResult = a_xCriteraResult; p_p_stPerso < p_List->p_hTabElt + p_List->ucNbElt; p_p_stPerso++, p_xCriteraResult++)
     {
         p_stTree = fn_p_stEvalTree(*p_p_stPerso, p_stTreeSv, &stParam);

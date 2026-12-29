@@ -364,16 +364,16 @@ void GAM_fn_vReadUbiIniFileForGame(void)
     FUN_00401100(GetPrivateProfileIntA(szSection, "Outline", 0, szIniFile));
     GetPrivateProfileStringA(szSection, "TexturesMem", "Agp", szValue, 255, szIniFile);
     GLI_PC_fn_vParseTexturesMemIni(szValue);
-    GetPrivateProfileStringA(szSection, "SoundOnHD", "0", szValue, 260, szIniFile);
+    GetPrivateProfileStringA(szSection, "SoundOnHD", "0", szValue, 255, szIniFile);   /* FIX(BUGS.md#11) */
     sscanf(szValue, "%d", &DAT_005d29bc);
-    GetPrivateProfileStringA(szSection, "Complete", "1", szValue, 260, szIniFile);
+    GetPrivateProfileStringA(szSection, "Complete", "1", szValue, 255, szIniFile);   /* FIX(BUGS.md#11) */
     sscanf(szValue, "%d", &DAT_005d29c0);
     DAT_007d9df0 = 0;
     DAT_005c67c8 = GetPrivateProfileIntA(szSection, "Camera_HorizontalAxis", 2, szIniFile);
     DAT_005c67cc = GetPrivateProfileIntA(szSection, "Camera_VerticalAxis", 5, szIniFile);
-    GetPrivateProfileStringA(szSection, "StartDirectory", "Gamedata", szValue, 260, szIniFile);
+    GetPrivateProfileStringA(szSection, "StartDirectory", "Gamedata", szValue, 255, szIniFile);   /* FIX(BUGS.md#11) */
     fn_vSetGameDataPath(szValue);
-    GetPrivateProfileStringA(szSection, "SingleProcessor", "No", szValue, 260, szIniFile);
+    GetPrivateProfileStringA(szSection, "SingleProcessor", "No", szValue, 255, szIniFile);   /* FIX(BUGS.md#11) */
     if (_stricmp(szValue, "Yes") == 0)
         SetProcessAffinityMask(GetCurrentProcess(), 1);
     FUN_00445fc0();
