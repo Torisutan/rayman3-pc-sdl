@@ -1,0 +1,33 @@
+# rayman3-pc-sdl
+
+A portable engine for **Rayman 3: Hoodlum Havoc** (PC), built from the decompiled source of
+[rayman3-pc-decomp](https://github.com/Torisutan/rayman3-pc-decomp). The original engine structure (modules, names, data
+structures, coding style) is kept.
+
+You need your own copy of the game. This repository contains no game data and no executables.
+
+## Status
+
+Just started: **there is no game to run yet.** The decompiled source has never been linked as a whole and lacks 209 functions.
+
+- Done: untouched import, build with the original compiler, list of what is missing; the maths headers in portable C, bit-identical to
+  the original's x87 code in the functions tested so far
+- Next: make the program complete, then current compilers, SDL3, an own renderer, Linux, 64-bit
+
+Plan, findings and state: [docs/PLAN.md](docs/PLAN.md).
+
+## Tools
+
+Python 3; `local.json` (see `local.json.example`) names a Visual C++ 6.0 SP5 with the Processor Pack.
+
+| Command | Purpose |
+|---|---|
+| `python -I tools/ref/link.py` | builds the import with the original compiler, lists what is undefined |
+| `python -I tools/ref/missing.py DECOMP [SIBLING]` | sorts that list by cause |
+| `python -I tools/ref/listing.py FUNCTION ..` | floating-point code of the original compiler |
+| `python -I tools/mathtest.py [FUNCTION]` | arithmetic, SSE against x87, bit for bit |
+| `python -I tools/syntax.py` | every source file through the current MSVC, errors counted by kind |
+
+## Legal
+
+Rayman is a trademark of Ubisoft. This project is not affiliated with or endorsed by Ubisoft.
