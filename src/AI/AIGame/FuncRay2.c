@@ -1616,7 +1616,7 @@ struct tdstNodeInterpret_ *fn_p_stTravelOnAGraph(
 							hElement->m_hNode->m_lTypeOfWP = lTypeOfWP;
 							break;
 						case 4:
-							hElement->m_hNode->m_lTypeOfWP &= ~lTypeOfWP;;
+							hElement->m_hNode->m_lTypeOfWP &= ~lTypeOfWP;
 							break;
 						case 5:
 							hElement->m_hNode->m_lTypeOfWP = 0;

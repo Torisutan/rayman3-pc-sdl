@@ -13,7 +13,6 @@
 #include "IPT.h"
 #include "IPT/ErrIPT.h"
 #include "LDR/Specif/u_memory.h"
-#include "cdapfn.h"
 
 #include "RM3.h"
 #include "ERM.h"
@@ -273,10 +272,7 @@ unsigned char (*IPT_p_fn_bIsKeyWordValid[IPT_E_NumberOfKeyWord & 0x00ff])(struct
 };
 unsigned char IPT_g_bInputEnabled = 1;
 char* IPT_g_p_szValidKey = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-
-CDAPFN_DECLARE_GLOBAL(IPT_fn_vResetInputEntry);
 void IPT_fn_vResetInputEntry(void);
-CDAPFN_DEFINE_RECORDS(IPT_fn_vResetInputEntry);
 
 void __cdecl IPT_fn_vCreateMouseDevice(long _lParam);
 
@@ -463,11 +459,6 @@ void FUN_005052e0(struct IPT_tdstPadReadingOutput_* p_stPadReadingOutput)
     p_stPadReadingOutput->lSector = 0;
 }
 
-void CDAPFN0506_X_IPT_fn_vResetInputEntry(void)
-{
-    CDAPFN_ENDMARK_X(IPT_fn_vResetInputEntry);
-}
-
 void IPT_fn_vResetInputEntry(void)
 {
     unsigned int i;
@@ -479,7 +470,6 @@ void IPT_fn_vResetInputEntry(void)
     }
     for (i = 0; i < IPT_E_NumberOfDeviceEvent; i++)
         FUN_005052e0(&IPT_g_hInputStructure.a_stDevice[i].stPadReadingOutput);
-    CDAPFN_ENDMARK(IPT_fn_vResetInputEntry);
 }
 
 void IPT_fn_vEnableInput(unsigned char bEnable)

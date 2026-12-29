@@ -200,7 +200,6 @@ void FUN_00443b10(void)
 SYSTEMTIME DAT_007d9e40;
 void FUN_00443da0(void);
 void FUN_00443b10(void);
-#pragma optimize("", off)
 void fn_vFirstInitEngine(void)
 {
     GetLocalTime(&DAT_007d9e40);
@@ -257,7 +256,6 @@ void fn_vFirstInitEngine(void)
     GLI_xSetMaterialType(g_hMaterialForText, 0x4DDC47F6);
     GLI_fn_vDoCompleteFadeOut(4);
 }
-#pragma optimize("", on)
 
 void FUN_00443da0(void)
 {

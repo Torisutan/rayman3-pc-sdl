@@ -5,7 +5,6 @@
 #include "ERM.h"
 #include "FIL/Specif/PC_Pict.h"
 #include "GLI/PixFmt.h"
-#include "cdapfn.h"
 
 #include "GLD.h"
 #include "GLI.h"
@@ -19,13 +18,8 @@ BOOL GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev,enum Synchro eSynchro);
 char *FUN_004fb290(char *p_szString, char *p_szSearched);
 
 void __cdecl VIG_fn_vLoadBMPVignette(char *p_szName);
-
-CDAPFN_DECLARE_GLOBAL(VIG_fn_vAddBarToVignette);
 void __cdecl VIG_fn_vAddBarToVignette(void);
-CDAPFN_DEFINE_RECORDS(VIG_fn_vAddBarToVignette);
-CDAPFN_DECLARE_GLOBAL(VIG_fn_vLoadBMPVignette);
 void __cdecl VIG_fn_vLoadBMPVignette(char *p_szName);
-CDAPFN_DEFINE_RECORDS(VIG_fn_vLoadBMPVignette);
 
 extern char g_szCDRomPath[];
 
@@ -80,11 +74,6 @@ unsigned short VIG_g_hGLDViewport = 0;
 
 unsigned char DAT_005c4b0c = 0xFF;
 
-void CDAPFN0506_X_VIG_fn_vLoadBMPVignette(void)
-{
-    CDAPFN_ENDMARK_X(VIG_fn_vLoadBMPVignette);
-}
-
 void VIG_fn_vFirstInit(void)
 {
     if (DAT_005c4b0c == 0xFF)
@@ -100,7 +89,6 @@ void __cdecl VIG_fn_vInitVignette(void)
     GAM_PC_M_bReleaseDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
 }
 
-#pragma optimize("", off)
 void VIG_fn_vOpenBigFileVignette(char *p_szArchivePath)
 {
     char szPath[256];
@@ -122,7 +110,6 @@ void VIG_fn_vOpenBigFileVignette(char *p_szArchivePath)
     }
     FUN_00447890();
 }
-#pragma optimize("", on)
 
 void VIG_fn_vCloseBigFileVignette(void)
 {
@@ -232,11 +219,6 @@ a_xResult[2] = a_xResult[2] * a_xColor[3] + a_xColor[2] * (1.0 - a_xColor[3]) * 
     }
 }
 
-void CDAPFN0506_X_VIG_fn_vAddBarToVignette(void)
-{
-    CDAPFN_ENDMARK_X(VIG_fn_vAddBarToVignette);
-}
-
 void __cdecl VIG_fn_vAddBarToVignette(void)
 {
     unsigned long ulX, ulY;
@@ -259,7 +241,6 @@ void __cdecl VIG_fn_vAddBarToVignette(void)
     }
     FUN_00485000(VIG_g_stActualVignette.p_stSurface, &VIG_g_stActualVignette.p_ucBuffer);
     VIG_fn_vRefreshBarToVignette(0, VIG_g_stActualVignette.ulProgressBarCurPos);
-    CDAPFN_ENDMARK(VIG_fn_vAddBarToVignette);
 }
 
 void __cdecl VIG_fn_vRefreshBarToVignette(unsigned long old_progress, unsigned long new_progress)
@@ -396,7 +377,6 @@ void __cdecl VIG_fn_vLoadBMPVignette(char *p_szName)
     }
     FUN_00485000(VIG_g_stActualVignette.p_stSurface, &VIG_g_stActualVignette.p_ucBuffer);
     FUN_0055af10(&stGF);
-    CDAPFN_ENDMARK(VIG_fn_vLoadBMPVignette);
 }
 
 char *FUN_004fb290(char *p_szString, char *p_szSearched)

@@ -66,7 +66,6 @@ __inline unsigned int MNC_fn_ulComputeChecksum(char* _pcBuffer, unsigned int _u3
     return u32Checksum;
 }
 
-#pragma optimize("", off)
 void FUN_004fe910(char* _pcBuffer, unsigned int _u32Size)
 {
     g_ulAreaChecksum = MNC_fn_ulComputeChecksum(_pcBuffer, _u32Size);
@@ -76,16 +75,12 @@ void* MNC_fn_pvDefaultAllocator(unsigned int u32Size)
 {
     return HMU_fn_p_vMalloc(u32Size, 0);
 }
-#pragma optimize("", on)
 
-#pragma optimize("", off)
 void MNC_fn_vDefaultDeallocator(void* pvPointer)
 {
     HMU_fn_vFree(&pvPointer, 0);
 }
-#pragma optimize("", on)
 
-#pragma optimize("", off)
 int FUN_004fe990(void)
 {
     char szErrorText[256];
@@ -221,9 +216,7 @@ int FUN_004fe990(void)
     }
     return 0;
 }
-#pragma optimize("", on)
 
-#pragma optimize("", off)
 void FUN_004fefa0(char *szName)
 {
     long i;
@@ -238,9 +231,7 @@ void FUN_004fefa0(char *szName)
         i++;
     }
 }
-#pragma optimize("", on)
 
-#pragma optimize("", off)
 int FUN_004ff000(void)
 {
     long iRand;
@@ -305,9 +296,7 @@ int FUN_004ff000(void)
         return 0;
     return 1;
 }
-#pragma optimize("", on)
 
-#pragma optimize("", off)
 void FUN_004ff390(void)
 {
     char szName[256];
@@ -325,9 +314,7 @@ void FUN_004ff390(void)
     memset(DAT_0083bf20, 0, 255);
     FUN_004fefa0(DAT_0083bf20);
 }
-#pragma optimize("", on)
 
-#pragma optimize("", off)
 long FUN_004ff4b0(void)
 {
     if (DAT_00754f34 != NULL)
@@ -340,11 +327,9 @@ long FUN_004ff4b0(void)
     }
     return DAT_005c4f04;
 }
-#pragma optimize("", on)
 
 #include <io.h>
 #include <fcntl.h>
-#pragma optimize("", off)
 char* MNC_fn_pcLoadAreaWithAllocator(char* _szAreaName, unsigned int _u32AreaId, MNC_tfnAllocator_ _pfnAllocator)
 {
     char szFilename[256];
@@ -463,7 +448,6 @@ char* MNC_fn_pcLoadAreaWithAllocator(char* _szAreaName, unsigned int _u32AreaId,
     HMU_fn_vFree(&pcPtrFile, 0);
     return g_a_pcAreaBasePointers[_u32AreaId];
 }
-#pragma optimize("", on)
 
 void MNC_fn_vUnLoadAreaWithDeallocator(unsigned int _u32AreaId, void (*_fn_vDeallocator)(void*))
 {

@@ -24,7 +24,6 @@
 #include "RM3.h"
 #include "SAI.h"
 #include "ago.h"
-#include "cdapfn.h"
 
 #include "SND.h"
 
@@ -48,10 +47,7 @@ enum tdeInputMode_
  IM_Commands,
  IM_NumberOfMode
 };
-
-CDAPFN_DECLARE_GLOBAL(fn_vInitDeadLoop);
 void fn_vInitDeadLoop(void);
-CDAPFN_DEFINE_RECORDS(fn_vInitDeadLoop);
 
 struct _SND_tdstInitStruct {
     int iNbIrxPath;
@@ -248,11 +244,6 @@ void fn_vCreateVertexBuffersOfSectors(long _lPass)
     }
 }
 
-void CDAPFN0506_X_fn_vInitDeadLoop(void)
-{
-    CDAPFN_ENDMARK_X(fn_vInitDeadLoop);
-}
-
 void fn_vInitDeadLoop(void)
 {
     int i;
@@ -325,7 +316,6 @@ void fn_vInitDeadLoop(void)
     GAM_MultiVP_fn_vInitMultiPlayerMode();
     IPO_fn_vLevelReInitRLI();
     CAM_fn_vAssignCameraToAViewport(4, g_stEngineStructure.h_StdCamCaracter);
-    CDAPFN_ENDMARK(fn_vInitDeadLoop);
 }
 
 void fn_vDesInitDeadLoop(void)

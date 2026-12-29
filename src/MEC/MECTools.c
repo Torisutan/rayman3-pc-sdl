@@ -34,16 +34,6 @@ __inline unsigned char MEC_fn_bMaterialHasType4(struct GMT_tdstGameMaterial_* hM
     return (hCollideMaterial != GMT_C_InvalidCollideMaterial) && ((hCollideMaterial->xIdentifier & 0x10) == 0x10);
 }
 
-__inline float MTH_M_xTruncate(float _xValue)
-{
-    long _lResult;
-    float _xResult;
-    _lResult = (long)(_xValue);
-    return _xResult;
-}
-
-__inline float MTH_M_xLastLongToReal(void) { float _xResult; ; return _xResult; }
-
 __inline struct HIE_tdstSuperObject_* MEC_fn_hFA(struct HIE_tdstSuperObject_* h)
 {
     if (h->ulTypeOfLinkedObject != 2)

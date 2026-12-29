@@ -46,15 +46,11 @@
 #include "LDR/Specif/u_script.h"
 #include "LDR/Specif/u_string.h"
 #include "SAI/Sai_str.h"
-#include "cdapfn.h"
 #include "GLI/Specif/Init_Gli.h"
 #include "VIG/Specif/PC_Vignette.h"
 #include "GLI/Specif/PC_DrawBuf.h"
 #include "GLI/Specif/PC_TextureFormat.h"
-
-CDAPFN_DECLARE_GLOBAL(PLD_fn_vLoadFix);
 void PLD_fn_vLoadFix(void);
-CDAPFN_DEFINE_RECORDS(PLD_fn_vLoadFix);
 void GAM_fn_vReadUbiIniString(char *szSection, char *szKey, long lSize, char *szValue);
 void SHW_fn_vInitShadow(short _hGLDDevice, int bMustAlloc);
 void SND_fn_iSetNbMusicMarkerSlots(int iNbSlots);
@@ -291,7 +287,6 @@ void FUN_0049b9a0(long lType, long lNumber, char **p_pSource, void *p_vDest)
     *p_pSource += p_stDef->u32ActualSize * lNumber;
 }
 
-#pragma optimize("", off)
 char* PLD_fn_pcLoadArea(enum _tdeAreaName _eAreaId, char* _szAreaName)
 {
     char *szFile;
@@ -303,7 +298,6 @@ char* PLD_fn_pcLoadArea(enum _tdeAreaName _eAreaId, char* _szAreaName)
         _eAreaId = fn_lGetTransitionBloc() == 2 ? E_TransitionAreaOdd : E_TransitionAreaEven;
     return MNC_fn_pcLoadArea(szFile, _eAreaId);
 }
-#pragma optimize("", on)
 
 void FUN_0049ba80(char *p_cBase, long lOffset)
 {
@@ -320,11 +314,6 @@ char *FUN_0049bad0(unsigned char ucId)
 {
     sprintf(&DAT_005AF33C[1], "%d", ucId);
     return DAT_005AF33C;
-}
-
-void CDAPFN0506_X_PLD_fn_vLoadFix(void)
-{
-    CDAPFN_ENDMARK_X(PLD_fn_vLoadFix);
 }
 
 void PLD_fn_vLoadFix(void)
@@ -449,7 +438,6 @@ void PLD_fn_vLoadFix(void)
     p_cAnimAddress = *(char **)p_cAddress;
     PLD_fn_vReadAnimationsBanks(&p_cAnimAddress, 0, 1);
     SHW_fn_vInitShadow(g_stEngineStructure.hGLDDevice, 1);
-    CDAPFN_ENDMARK(PLD_fn_vLoadFix);
 }
 
 void PLD_fn_vReadAnimationsBanks(char **_ppcCMBAddress, int iStartBank, int iNumberOfBanks)

@@ -22,16 +22,12 @@
 #include "RND.h"
 #include "VID.h"
 #include "GLI.h"
-#include "cdapfn.h"
 #include "GLI/Specif/VisuS_st.h"
 
 #include "POS.h"
 
 static __inline struct tdstState_* fn_h3dDataGetFirstStateOfAction(struct tdst3dData_* h_3dData);
-
-CDAPFN_DECLARE_GLOBAL(PLA_fn_vCreateAndInitHeaps);
 void PLA_fn_vCreateAndInitHeaps(void);
-CDAPFN_DEFINE_RECORDS(PLA_fn_vCreateAndInitHeaps);
 
 struct stSwapInfo_ {
     struct GEO_tdstGeometricObject_ stGeoObjTemp;
@@ -1140,11 +1136,6 @@ void PLA_fn_vInitHeaps(void)
     PLA_fn_vInitSupObjHeap();
 }
 
-void CDAPFN0506_X_PLA_fn_vCreateAndInitHeaps(void)
-{
-    CDAPFN_ENDMARK_X(PLA_fn_vCreateAndInitHeaps);
-}
-
 void PLA_fn_vCreateAndInitHeaps(void)
 {
 
@@ -1154,7 +1145,6 @@ void PLA_fn_vCreateAndInitHeaps(void)
     PLA_fn_vInitSupObjHeap();
     PLA_g_ulMaxOccupationOfSupObjHeap = 0L;
     PLA_g_ulMaxOccupationOfChannels = 0L;
-    CDAPFN_ENDMARK(PLA_fn_vCreateAndInitHeaps);
 }
 
 struct HIE_tdstSuperObject_* PLA_fn_hFindNextFreeSupObj(void)

@@ -221,7 +221,6 @@ unsigned short __cdecl fn_xMaskOfObstacle(struct DNM_stObstacle *_p_stObstacle)
 
 typedef unsigned long (*tdfn_ulExecVar)(unsigned char *p_ucData, unsigned long *p_ulTable);
 
-#pragma optimize("", off)
 struct tdstNodeInterpret_ *fn_p_ExecuteVariable(
     struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {
@@ -260,7 +259,6 @@ struct tdstNodeInterpret_ *fn_p_ExecuteVariable(
     M_Full_GetSetParam_Integer(p_stValue, lResult);
     return p_stTree;
 }
-#pragma optimize("", on)
 
 struct tdstNodeInterpret_* fn_p_stR3GetValue(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {

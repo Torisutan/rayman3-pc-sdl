@@ -11,7 +11,6 @@ extern long GAM_g_lComplete;
 void FUN_00401100();
 void GLI_PC_fn_vParseTexturesMemIni(char *p_szTexturesMem);
 
-#pragma optimize("", on)
 
 char *GAM_fn_szGetCDVolumeName(void);
 
@@ -380,7 +379,6 @@ void GAM_fn_vReadUbiIniFileForGame(void)
     GAM_fn_lGetUDPPort();
 }
 
-#pragma optimize("", off)
 char *GAM_fn_szGetCDVolumeName(void)
 {
     static char szVolumeName[128];
@@ -392,7 +390,6 @@ char *GAM_fn_szGetCDVolumeName(void)
 
 extern char g_szCDRomPath[];
 extern char GAM_g_szCDDrive[];
-#pragma optimize("", off)
 void GAM_fn_vFindCD(void)
 {
     DWORD dwDrives;
@@ -461,4 +458,3 @@ void GAM_fn_vFindCD(void)
             exit(-1);
     }
 }
-#pragma optimize("", on)
