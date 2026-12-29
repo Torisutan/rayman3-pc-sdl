@@ -294,9 +294,11 @@ int main(int argc, char **argv)
     int i;
     long l;
 
+    /* as in retail: the tables are built at 53 bits, before the Direct3D device lowers the FPU to 24 */
+    _controlfp(_PC_53, _MCW_PC);
+    MTH_fn_vInit();
     if (getenv("MATHTEST_FPU"))     /* precision of the FPU in bits */
         _controlfp(atoi(getenv("MATHTEST_FPU")) == 24 ? _PC_24 : _PC_53, _MCW_PC);
-    MTH_fn_vInit();
     fn_v_InitSinTab();
     if (argc == 1)
     {
