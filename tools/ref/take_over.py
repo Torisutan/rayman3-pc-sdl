@@ -1,5 +1,7 @@
 """take_over.py [DECOMP] : a newer state of the decompilation as one commit on the branch `decomp`
 
+The decompilation's drafts/src (functions that are not byte-exact, with the rest of their file) lies over its src.
+
 The branch holds nothing but untouched imports (its first commit is the root of main), so `git merge decomp` brings the
 changes to main and leaves the port's own as they are. The working tree and the current branch are not touched.
 Prints which files changed. After the merge: IMPORT in link.py to the new commit, link.py, symbols.py, data.py again."""
@@ -29,13 +31,15 @@ def main():
     # what the import commit has beside the sources stays
     lines = [x for x in git("ls-tree", "-r", "decomp").decode("utf-8").splitlines() if not x.split("\t")[1].startswith(("src/", "include/"))]
     have = {x.split()[2] for x in git("ls-tree", "-r", "decomp").decode("utf-8").splitlines()}
-    for x in git("ls-tree", "-r", "HEAD", "Rayman3.exe/src", "Rayman3.exe/include", cwd=decomp).decode("utf-8").splitlines():
+    files = {}
+    for x in sorted(git("ls-tree", "-r", "HEAD", "Rayman3.exe/src", "Rayman3.exe/include", "drafts/src", cwd=decomp).decode("utf-8").splitlines(), key=lambda x: "\tdrafts/" in x):
         head, path = x.split("\t")
         mode, _, blob = head.split()
         path = path.split("/", 1)[1]
         if blob not in have:
             git("hash-object", "-w", "--stdin", data=git("cat-file", "blob", blob, cwd=decomp))
-        lines.append("%s blob %s\t%s" % (mode, blob, path))
+        files[path] = "%s blob %s\t%s" % (mode, blob, path)    # drafts/ comes last and replaces
+    lines += files.values()
     git("update-index", "--index-info", env=index, data=("\n".join(lines) + "\n").encode("utf-8"))
     tree = git("write-tree", env=index).decode().strip()
     os.remove(index["GIT_INDEX_FILE"])
