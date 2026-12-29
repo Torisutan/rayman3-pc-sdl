@@ -2,7 +2,8 @@
 
 A portable engine for Rayman 3: Hoodlum Havoc (PC), hard-forked from the byte-matching decompilation
 [rayman3-pc-decomp](https://github.com/Torisutan/rayman3-pc-decomp). Windows and Linux first, then 64-bit. No game data in the
-repository. Models: `rayman2-pc-sdl` (the aim, the rules) and `raymanm-pc-sdl` (nearest engine, order of the phases, test tools).
+repository. Model: `rayman2-pc-sdl` (the aim, the rules, the renderer). `raymanm-pc-sdl` has the nearest engine, but its public state is
+old: a source of ideas, nothing is taken from it unchecked.
 
 Boxes are ticked only when the item's proof has run. Findings and next steps go into **State** at the end.
 
@@ -37,19 +38,22 @@ So every sum, product, quotient and root is rounded to `float` at once, which is
 
 Do not copy the `double` forms of `raymanm-pc-sdl`. `python -I tools/mathtest.py` compares with the VC6 build of the import.
 
-To confirm with the retail exe: that nothing sets the FPU again (`WinMain`, 0x00401630, is not decompiled), and whether
-`MTH_fn_vInit` runs before or after the device exists (its tables depend on it; 24 bits assumed). `fn_vOneTrameThread`
-(`GAM/transition.c`) runs the engine in a second thread while a level loads, in retail at 53 bits: the port uses 24 everywhere.
+Checked in the retail exe (2026-12-29): `WinMain` creates the window and runs the main loop itself, in one thread. The device is first
+created inside the main loop (`GLI_xInitGli`), and no engine code sets the FPU's precision; only the C library and the inlined
+conversions to whole numbers touch the control word. `MTH_fn_vInit` runs once, before the device exists: **its tables are built at 53
+bits**, so `MTH_fopt.c` keeps `double`. `fn_vOneTrameThread` (`GAM/transition.c`) runs the engine in a second thread while a level loads,
+in retail at 53 bits: open whether game state depends on it.
 
 ## Measured (2026-12-29, decompilation at dcb9ce4)
 
 - 406 source files, all compile with VC6 SP5 + Processor Pack. The decompilation has never been linked.
 - 209 functions (59,324 bytes, 5 %) have no body in the source, `WinMain` among them; 131 of them are 17 bytes or shorter.
-- `tools/ref/link.py`, `tools/ref/missing.py`: 253 symbols undefined. 16 MPEG audio (third party), 35 system libraries, 5 known in the
-  ledger under another name, 12 of the functions without a body, 19 defined but not visible, 80 with a body of the same name in Rayman M,
-  86 found nowhere (JPEG and PNG among them). Many are wrong names of functions that exist: the comparison with retail masks addresses.
-- For the same reason **no value of a global variable has ever been compared with retail**. 100 variables named by address lie between
-  initialised ones and have no value in the source.
+- `tools/ref/link.py`: 253 symbols undefined.
+- `tools/ref/symbols.py`: 5492 of the 5627 byte-exact functions compared again; their relocations give 8843 symbols a retail address, 233
+  of the 253 undefined ones among them. Of those, 106 are a function the source has under another name (many of them empty functions the
+  linker folded into one), 94 are code without a body, 33 belong to libraries. Only 3 names have two addresses (`build/ref/conflicts.txt`).
+- `tools/ref/data.py`: of 1784 variables with a known address 1770 have retail's initial value. 12 of the other 14 are tables the copy
+  protection encrypted, 2 are errors of the source ([DECOMP_ERRORS.md](DECOMP_ERRORS.md)). 60 variables have no known address yet.
 - Current MSVC, calls against their declarations as errors: 149 of 406 files clean, 759 distinct errors, nearly all missing or
   contradicting declarations.
 
@@ -57,10 +61,10 @@ To confirm with the retail exe: that nothing sets the FPU again (`WinMain`, 0x00
 
 ### Phase 0: a complete program
 - [x] repository, untouched import as the first commit, VC6 build of it, list of what is missing
-- [ ] **the retail `Rayman3.exe`** (GOG, MD5 `319d6bb9d352fb9f1b33a4cdc8e5c03d`) and an installed game
-- [ ] symbol addresses read from retail: for every relocation of a byte-exact function the address retail has there. Gives each
-      name its address, shows wrong names and variables, and gives the initial value of every global
-- [ ] initial values compared with retail and corrected
+- [x] the retail `Rayman3.exe` (GOG, MD5 `319d6bb9d352fb9f1b33a4cdc8e5c03d`) and an installed game
+- [x] symbol addresses read from retail (`symbols.py`), initial values compared (`data.py`)
+- [ ] the 106 symbols the source has under another name joined with their function; the 2 data errors corrected
+- [ ] the 135 ledger functions `symbols.py` does not confirm explained (35 not found, 100 differ)
 - [ ] the 209 missing functions, named ones first (renderer, `WinMain`, particles, sound decoder)
 - [ ] reference: the import made complete, linked with VC6, runs menu and first level; exe and hash frozen
 - [ ] test harness: scripted input, virtual clock, fixed random seed, a state hash per frame; two runs give the same
@@ -76,9 +80,15 @@ To confirm with the retail exe: that nothing sets the FPU again (`WinMain`, 0x00
 - [ ] window, input, gamepads, files, per-user settings, sound output, videos (Bink through FFmpeg)
 - [ ] proof: scenarios unchanged, sound level per second as before
 
-### Phase 3: renderer
-- [ ] inventory of the Direct3D 8 states in use, then SDL_GPU in `GLI`; compared by screenshot with the Phase 2 build
-- [ ] proof: scenarios unchanged, pictures reviewed, frame time no worse
+### Phase 3: renderer, as in rayman2-pc-sdl (decided by the user, 2026-12-29)
+Own drivers, no SDL_GPU. Retail calls Direct3D 8 directly from about 15 files of `GLI/Specif` (fixed function, two texture stages, 29 render
+states, vertex and index buffers, two small vertex shaders). These calls go behind a table of driver entry points.
+- [ ] inventory of what each file needs from the device; the `GLI_DRV_` table (`GLI/Specif/GLI_Drivers.c`), one per driver
+- [ ] `GliGL3vf.dll/`: OpenGL 3.3 core, linked into the program, the default. Picture as close to retail's as possible
+- [ ] `GliVKvf.dll/`: Vulkan 1.3 beside it, same picture; what both use in `GliShared/`; shaders are files compiled into the driver
+- [ ] changing the renderer while the game runs
+- [ ] proof: scenarios unchanged, pictures compared with retail and between the drivers, frame time no worse
+- Later, off by default, the original picture stays frozen: per-pixel light, HDR, shadows and the rest of what Rayman 2 has.
 
 ### Phase 4: Linux, then 64-bit
 - [ ] Linux with gcc and clang, strict warnings, AddressSanitizer
@@ -89,11 +99,9 @@ To confirm with the retail exe: that nothing sets the FPU again (`WinMain`, 0x00
 
 ## State
 
-- **Next:** the first open box of Phase 0. It needs the retail exe, which is not on the development PC.
-- **Possible without it:** the declarations of Phase 1 (759 errors), and more functions in `tests/mathtest.c`.
+- **Next:** the 106 symbols under another name, then the missing functions, smallest first, until the import links.
 - `tools/mathtest.py`: 0 of 59 differ; `MAT_fn_vInvertRotation` and `SCT_fn_vGetSymMatrixOfCameraInMirror` cannot run yet, they call
   functions that are missing. With the FPU at 53 bits the original's own code gives other results in 49 of 61.
 - `tools/ref/listing.py FUNCTION`: the original compiler's floating-point code of a function, to read the order of a sum.
 - `MTH_M_xSin` no longer rounds. Its other uses (about 40, most in `Ago/AGO.c`) are not checked yet; `MTH_M_xCos` still rounds.
 - `MTH_M_xAdd3` and `MTH_M_xMulAddMulAddMul` add in VC6's usual order everywhere now; a use outside the test may be an exception.
-- Order to try for the renderer and SDL parts: take them over from `raymanm-pc-sdl` where the module is the same.

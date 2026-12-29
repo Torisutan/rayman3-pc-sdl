@@ -1,4 +1,6 @@
 {
- "vc6": "C:\\path\\to\\msvc600_sp5_vcpp",
- "game": "C:\\path\\to\\installed\\Rayman 3"
+  "vc6": "C:\\path\\to\\msvc600_sp5_vcpp",
+  "game": "C:\\path\\to\\installed\\Rayman 3",
+  "retail": "path/to/Rayman3.exe",
+  "decomp": "path/to/rayman3-pc-decomp"
 }
