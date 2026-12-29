@@ -1,7 +1,7 @@
 """link.py : what the untouched import lacks for a whole program -> build/ref/undefined.txt
 
-The import is commit IMPORT, kept in build/ref/import. Compiles every source file with the original's compiler (VC6 SP5 + Processor Pack, as the decompilation does) into
-build/ref/obj and links the objects with /FORCE. The decompilation keeps only functions that are byte-exact and has never
+The import is commit IMPORT, kept in build/ref/import-IMPORT. Compiles every source file with the original's compiler (VC6 SP5 + Processor Pack, as the decompilation does) into
+build/ref/obj-IMPORT and links the objects with /FORCE. The decompilation keeps only functions that are byte-exact and has never
 been linked, so the linker's list of undefined and doubly defined symbols is the list of what is missing.
 Objects are kept: the import never changes."""
 import collections
@@ -17,15 +17,18 @@ import tarfile
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import lowprio  # noqa: E402,F401
 
-IMPORT = "60fc6ec"
+IMPORT = "d4cb30f"
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 REF = os.path.join(ROOT, "build", "ref")
-TREE = os.path.join(REF, "import")
-VC6 = json.load(open(os.path.join(ROOT, "local.json")))["vc6"]
+TREE = os.path.join(REF, "import-" + IMPORT)
+OBJ = os.path.join(REF, "obj-" + IMPORT)
+LOCAL = json.load(open(os.path.join(ROOT, "local.json")))
+VC6 = LOCAL["vc6"]
 BIN = os.path.join(VC6, "VC98", "Bin")
 SHIM = os.path.join(ROOT, "tools", "ref", "shim")
 FLAGS = ["/nologo", "/c", "/O2", "/Gy", "/W1", "/Dinline=__inline", "/DWIN32"]
-SYSLIBS = "libcmt kernel32 user32 gdi32 shell32 winmm advapi32 ole32 uuid".split()
+SYSLIBS = "libcmt oldnames kernel32 user32 gdi32 shell32 winmm advapi32 ole32 uuid shlwapi".split()
+OWN = "jpeg-6b libpng-1.0.9 zlib-1.1.3 maplay-1.90 binkw32".split()     # libs.py makes them
 
 ENV = dict(os.environ)
 ENV["PATH"] = os.pathsep.join([BIN, os.path.join(VC6, "Common", "MSDev98", "Bin"), ENV["PATH"]])
@@ -36,7 +39,7 @@ ENV["LIB"] = os.path.join(VC6, "VC98", "Lib")
 
 def compile_(src):
     rel = os.path.relpath(src, os.path.join(TREE, "src"))
-    obj = os.path.join(REF, "obj", re.sub(r"[\\/]", "_", os.path.splitext(rel)[0]) + ".obj")
+    obj = os.path.join(OBJ, re.sub(r"[\\/]", "_", os.path.splitext(rel)[0]) + ".obj")
     if os.path.exists(obj):
         return rel, obj, ""
     p = subprocess.run([os.path.join(BIN, "CL.EXE")] + FLAGS + ["/Fo" + obj, src], env=ENV, capture_output=True,
@@ -46,7 +49,7 @@ def compile_(src):
 
 def objects():
     """the import's objects: (source, object or None, compiler's output)"""
-    os.makedirs(os.path.join(REF, "obj"), exist_ok=True)
+    os.makedirs(OBJ, exist_ok=True)
     if not os.path.isdir(TREE):
         tar = subprocess.run(["git", "-C", ROOT, "archive", IMPORT, "src", "include"], capture_output=True, check=True)
         tarfile.open(fileobj=io.BytesIO(tar.stdout)).extractall(TREE, filter="data")
@@ -65,7 +68,10 @@ def main():
     rsp = os.path.join(REF, "objs.txt")
     open(rsp, "w").write("\n".join('"%s"' % obj for _, obj, _ in done if obj))
     p = subprocess.run([os.path.join(BIN, "LINK.EXE"), "/nologo", "/out:probe.exe", "/map:probe.map", "/subsystem:windows",
-                        "/base:0x400000", "/machine:ix86", "/incremental:no", "/opt:noref", "/force", "@" + rsp]
+                        "/base:0x400000", "/machine:ix86", "/incremental:no", "/opt:noref", "/nodefaultlib:libc", "/force", "@" + rsp]
+                       + [os.path.join(REF, "lib", n + ".lib") for n in OWN if os.path.exists(os.path.join(REF, "lib", n + ".lib"))]
+                       + [os.path.join(d, n + ".lib") for d, ns in ((LOCAL.get("dx8"), "d3d8 dinput8 dsound dxguid"), (LOCAL.get("d3dx81"), "d3dx8"))
+                          if d for n in ns.split()]
                        + [n + ".lib" for n in SYSLIBS], env=ENV, capture_output=True, text=True, errors="replace", cwd=REF)
     log = p.stdout + p.stderr
     open(os.path.join(REF, "link.txt"), "w").write(log)
