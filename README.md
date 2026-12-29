@@ -14,7 +14,8 @@ Just started: **there is no game to run yet.** The decompiled source has never b
   the original's x87 code in the functions tested so far
 - Next: make the program complete, then current compilers, SDL3, own OpenGL and Vulkan renderers, Linux, 64-bit
 
-Plan, findings and state: [docs/PLAN.md](docs/PLAN.md).
+Plan, findings and state: [docs/PLAN.md](docs/PLAN.md). Bugs of the original engine: [docs/BUGS.md](docs/BUGS.md). Errors of the
+decompilation: [docs/DECOMP_ERRORS.md](docs/DECOMP_ERRORS.md).
 
 ## Tools
 
@@ -27,6 +28,8 @@ Processor Pack, the retail `Rayman3.exe` (GOG) and a clone of the decompilation.
 | `python -I tools/ref/missing.py DECOMP [SIBLING]` | sorts that list by cause |
 | `python -I tools/ref/symbols.py` | retail address of every symbol, read from the byte-exact functions |
 | `python -I tools/ref/data.py` | initial values of the globals against retail |
+| `python -I tools/ref/take_over.py` | a newer decompilation as a commit on the branch `decomp` |
+| `python -I tools/bugscan.py` | candidates for bugs of the original engine |
 | `python -I tools/ref/listing.py FUNCTION ..` | floating-point code of the original compiler |
 | `python -I tools/mathtest.py [FUNCTION]` | arithmetic, SSE against x87, bit for bit |
 | `python -I tools/syntax.py` | every source file through the current MSVC, errors counted by kind |

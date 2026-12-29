@@ -9,12 +9,38 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 
 ## Rules
 
-- Keep the engine's modules, file layout, data structures and naming style (CPA: `fn_v`, `p_st`, `ul`, `/* */`).
+- Keep the engine's modules, file layout, data structures and names; new code follows "Conventions" below.
 - SSE arithmetic is bit-identical to the original's x87 code (next section). A rounding difference is a bug.
 - Platform code calls SDL directly in the module that owns it: no emulation of Win32 APIs, no `#define` of Win32 names.
 - Removed code is deleted, not fenced. Never guess a name: `FUN_`/`DAT_` stay until evidence names them.
-- Departures from retail go into `docs/DEVIATIONS.md`, bugs of the original into `docs/BUGS.md`, errors of the decompilation into
-  `docs/DECOMP_ERRORS.md` (each made with its first entry). One concern per commit.
+- Bugs of the original engine are fixed, each with `/* FIX(BUGS.md#n) */` and a row in [BUGS.md](BUGS.md). A fix that changes what the
+  player sees waits until it can be compared in the running game.
+- Errors of the decompilation go into [DECOMP_ERRORS.md](DECOMP_ERRORS.md), other departures from retail into `docs/DEVIATIONS.md` (made
+  with its first entry). One concern per commit.
+
+## Conventions
+
+As the original engine writes them; Rayman 3's own files are the first model, `rayman2-pc-sdl` the second.
+
+| What | Form |
+|---|---|
+| platform code | in `<MODULE>/Specif/`, one file per system behind one header of the module: `PC_System.c`, `LNX_System.c`, `sdl_ipt.c` |
+| the platform's name | in file names and `#if` only, never in a function's name; a function that replaces a PC function keeps its name |
+| functions | `<MOD>_fn_vName`, inside one file `fn_vName`; the letter gives the result (`v`, `b`, `l`, `ul`, `x`, `p_st`, `h`, ...) |
+| variables | `g_` shared, `gs_` in one file, then the type: `ul`, `uc`, `sz`, `x` (real), `st`, `p_st`, `a_st`, `d_st` (allocated table), `h` |
+| types, constants, macros | `<MOD>_tdst...`, `<MOD>_tde...`; `<MOD>_C_...`; `<MOD>_M_...` |
+| text | `/* */` comments, `#endif /* NAME */` |
+
+Files outside `Specif` that call Windows or DirectX today, moved behind their module's `Specif` in Phase 2:
+
+| Module | Files | For |
+|---|---|---|
+| `rm3`, `GAM` | `gameitf.c`, `engmain.c`, `transition.c`, `Basic.c`, `Clock.c`, `GamSave2.c`, `GameDisp.c`, `MultiVP.c` | window, messages, threads, locks, date, folders, free space |
+| `AI` | `Fields.c`, `FuncRay2.c`, `Functio1.c`, `Procedur.c` | date, registry, starting other programs |
+| `Ino` | `INO.c` | DirectInput, keyboard layout, mouse |
+| `GLI` | `DevVpt.c`, `Tex.c` | thread, Direct3D textures |
+| `SND` | `sndactor`, `sndcpcstaticsound`, `sndcpcstreamsound`, `sndcsamplethread`, `sndctextfilesrc`, `sndcuuid`, `snddatadirectory`, `sndmemory`, `sndpath`, `sndthread` | DirectSound, threads, locks, paths, files |
+| `DPT`, `MNC`, `Erm`, `HMU`, `MMG`, `PLD` | `DPT.c`, `loadarea.c`, `CpaError.c`, `HMU_Sync.c`, `cpammg.c`, `pld_call.c` | `ubi.ini`, message boxes, locks, memory |
 
 ## Arithmetic
 
@@ -65,7 +91,8 @@ in retail at 53 bits: open whether game state depends on it.
 - [x] symbol addresses read from retail (`symbols.py`), initial values compared (`data.py`)
 - [ ] the 106 symbols the source has under another name joined with their function; the 2 data errors corrected
 - [ ] the 135 ledger functions `symbols.py` does not confirm explained (35 not found, 100 differ)
-- [ ] the 209 missing functions, named ones first (renderer, `WinMain`, particles, sound decoder)
+- [ ] the 209 missing functions: the decompilation delivers them (asked for by the user, 2026-12-30). `tools/ref/take_over.py` brings a new
+  state as a commit on the branch `decomp`, then `git merge decomp`; check it with `link.py`, `symbols.py`, `data.py`
 - [ ] reference: the import made complete, linked with VC6, runs menu and first level; exe and hash frozen
 - [ ] test harness: scripted input, virtual clock, fixed random seed, a state hash per frame; two runs give the same
 
@@ -99,7 +126,10 @@ states, vertex and index buffers, two small vertex shaders). These calls go behi
 
 ## State
 
-- **Next:** the 106 symbols under another name, then the missing functions, smallest first, until the import links.
+- **Next:** take over the decompilation's new state when it is pushed (still dcb9ce4 on 2026-12-30). Until then: the 106 symbols under
+  another name, and the declarations of Phase 1. Files are moved to `Specif` only after that merge, so that it stays simple.
+- 12 bugs of the engine fixed, 3 open; 6 errors of the decompilation, 4 corrected. No fix has been seen running yet.
+- `tools/bugscan.py`: run it again when more files compile.
 - `tools/mathtest.py`: 0 of 59 differ; `MAT_fn_vInvertRotation` and `SCT_fn_vGetSymMatrixOfCameraInMirror` cannot run yet, they call
   functions that are missing. With the FPU at 53 bits the original's own code gives other results in 49 of 61.
 - `tools/ref/listing.py FUNCTION`: the original compiler's floating-point code of a function, to read the order of a sum.
