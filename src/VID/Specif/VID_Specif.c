@@ -251,7 +251,7 @@ void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound,
 
         gs_ulVideoWidth = gs_hBink->Width;
         gs_ulVideoHeight = gs_hBink->Height;
-        g_stVideoQuality.ucBPP = FUN_00485320(&gs_p_stTexture, gs_hBink->Width, gs_hBink->Height, g_stVideoQuality.ucBPP);
+        g_stVideoQuality.ucBPP = GLI_ucCreateVideoTexture(&gs_p_stTexture, gs_hBink->Width, gs_hBink->Height, g_stVideoQuality.ucBPP);
         if (gs_p_stTexture == NULL)
             return;
         VIDSPE_fn_vSetVideoQuality(g_stVideoQuality.ucBPP, g_stVideoQuality.ucRealQuality);
@@ -275,9 +275,9 @@ void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound,
         else
             BinkSetVolume(gs_hBink, lVolume);
         GLI_fn_vInitInstantFadeIn(4);
-        FUN_00470f20();
+        GLI_vResetCurrentCamera();
         FUN_004427a0();
-        FUN_00485390(&gs_p_stTexture);
+        GLI_vReleaseVideoTexture(&gs_p_stTexture);
         BinkSetSoundOnOff(gs_hBink, 0);
         FUN_004422c0(gs_hBink);
         gs_hBink = NULL;
@@ -298,7 +298,7 @@ void FUN_004427a0(void)
     {
         while (!gs_bStopVideo && gs_hBink->FrameNum < gs_hBink->Frames)
         {
-            FUN_00402560();
+            GAM_fn_vTreatMessages();
             FUN_00401180();
             if (!fn_bIsEngineInPause())
             {
@@ -415,20 +415,20 @@ void FUN_00442b60(void)
         gs_ulMeanFlipTime = ((gs_ulNbFlips - 1) * gs_ulMeanFlipTime + gs_ulFlipTime) / gs_ulNbFlips;
 }
 
-void FUN_00442c20(void)
+void VID_fn_vReleaseVideoTexture(void)
 {
     if (gs_hBink && gs_p_stTexture)
     {
-        FUN_00485390(&gs_p_stTexture);
+        GLI_vReleaseVideoTexture(&gs_p_stTexture);
         gs_p_stTexture = NULL;
     }
 }
 
-void FUN_00442c50(void)
+void VID_fn_vRestoreVideoTexture(void)
 {
     if (gs_hBink && !gs_p_stTexture)
     {
-        g_stVideoQuality.ucBPP = FUN_00485320(&gs_p_stTexture, gs_hBink->Width, gs_hBink->Height, g_stVideoQuality.ucBPP);
+        g_stVideoQuality.ucBPP = GLI_ucCreateVideoTexture(&gs_p_stTexture, gs_hBink->Width, gs_hBink->Height, g_stVideoQuality.ucBPP);
         GLD_bSetBackgroundColorForDevice(fn_hGetGLDDevice(0), 0);
         GLD_bClearViewportWithChoice(0, 0, 3);
         GLD_bFlipDeviceWithSynchro(0, C_NoSynchro);

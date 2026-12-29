@@ -2614,7 +2614,7 @@ struct tdstNodeInterpret_* fn_p_stTakePictureProcedure(struct HIE_tdstSuperObjec
         GLI_vAskToTakePicture();
         return p_stTree;
     case eProc_ReleasePicture:
-        FUN_00470ad0();
+        GLI_vFreeSnapShot();
         return p_stTree;
     }
     return p_stTree;

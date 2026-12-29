@@ -17,7 +17,7 @@ unsigned long            GLI_g_ulFadeNumberOfFrameIn;
 
 short fn_hGetGLDDevice(long lDevice);
 void FUN_00401180(void);
-void FUN_00402560(void);
+void GAM_fn_vTreatMessages(void);
 void FUN_00484ed0(IDirect3DSurface8 *p_stDst, RECT *p_stDstRect, IDirect3DSurface8 *p_stSrc, RECT *p_stSrcRect, unsigned long ulFlags, long lParam1, long lParam2);
 void GLI_fn_vFreeSurfaceForBlit(IDirect3DSurface8 **pp_stSurface);
 void GLI_fn_vBlitSurfaceForBlitInBackBuffer(IDirect3DSurface8 *p_stSurface, long lWidth, long lHeight, long lLeft, long lTop, long lRight, long lBottom, long lParam);
@@ -82,7 +82,7 @@ void GLI_fn_vDoCompleteFadeOut(unsigned long ulNumberOfFrame)
     }
     while (GLI_g_ulFadeCurrentFrameOut < GLI_g_ulFadeNumberOfFrameOut)
     {
-        FUN_00402560();
+        GAM_fn_vTreatMessages();
         FUN_00401180();
         if (fn_bIsEngineInPause())
         {
@@ -149,7 +149,7 @@ void GLI_fn_vDoCompleteFadeIn(unsigned long ulNumberOfFrame)
     p_stBackBuffer->lpVtbl->Release(p_stBackBuffer);
     while (GLI_g_ulFadeCurrentFrameIn < GLI_g_ulFadeNumberOfFrameIn)
     {
-        FUN_00402560();
+        GAM_fn_vTreatMessages();
         FUN_00401180();
         if (fn_bIsEngineInPause())
         {

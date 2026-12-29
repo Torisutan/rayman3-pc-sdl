@@ -7,7 +7,7 @@ void FUN_00441e40(void);
 void FUN_00442070(void);
 
 unsigned char g_ucVIDModuleId = C_ucModuleNotInitialized;
-int DAT_005d2680 = 0;
+int VID_g_bIsPlaying = 0;
 struct VID_tdstGeneral_ VID_g_stGeneralVideos;
 
 
@@ -51,9 +51,9 @@ void VID_fn_vPlayVideoIfAskedAfterLevel(void)
 {
     if (VID_g_stGeneralVideos.stNextVideoToPlay.bPlayAfterLevel != 0)
     {
-        DAT_005d2680 = 1;
+        VID_g_bIsPlaying = 1;
         VIDSPE_fn_vPlayVideoNow(0, 1, -1);
-        DAT_005d2680 = 0;
+        VID_g_bIsPlaying = 0;
         VID_g_stGeneralVideos.stNextVideoToPlay.bPlayAfterLevel = 0;
     }
 }

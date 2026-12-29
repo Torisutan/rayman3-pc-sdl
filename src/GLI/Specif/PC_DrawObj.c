@@ -122,10 +122,10 @@ IDirect3DIndexBuffer8   *FUN_0048f020(long lNbQuads);
 #define GLI_M_vResetTextureTransform() \
     if (DAT_005f5e30) \
     { \
-        if (DAT_007eb020[0].xTextureTransformFlags != 0.0f) \
+        if (GLI_g_a_stTextureStages[0].xTextureTransformFlags != 0.0f) \
         { \
             GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE); \
-            DAT_007eb020[0].xTextureTransformFlags = 0.0f; \
+            GLI_g_a_stTextureStages[0].xTextureTransformFlags = 0.0f; \
         } \
         DAT_005f5e30 = FALSE; \
     }
@@ -249,20 +249,20 @@ void GLI_vDisableDepthTest(void)
 {
     GLI_vEndWorldSprites();
     GLI_g_p_stD3DDevice->lpVtbl->GetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZENABLE, &DAT_005bf810);
-    if (DAT_007eaf60.ulZEnable != 0)
+    if (GLI_g_stRenderStates.ulZEnable != 0)
     {
         GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZENABLE, 0);
-        DAT_007eaf60.ulZEnable = 0;
+        GLI_g_stRenderStates.ulZEnable = 0;
     }
 }
 
 void GLI_vEnableDepthTest(void)
 {
     GLI_vEndWorldSprites();
-    if (DAT_007eaf60.ulZEnable != DAT_005bf810)
+    if (GLI_g_stRenderStates.ulZEnable != DAT_005bf810)
     {
         GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZENABLE, DAT_005bf810);
-        DAT_007eaf60.ulZEnable = DAT_005bf810;
+        GLI_g_stRenderStates.ulZEnable = DAT_005bf810;
     }
 }
 
@@ -314,24 +314,24 @@ void FUN_00472430(void)
     HRESULT hr;
     unsigned long i;
 
-    if (!FUN_00470670())
+    if (!GLI_bIsTnL())
     ulUsage = D3DUSAGE_DYNAMIC | D3DUSAGE_SOFTWAREPROCESSING | D3DUSAGE_WRITEONLY;
     hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, C_SpriteVertices * sizeof(struct GLI_tdstSpriteVertex_), ulUsage, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1, D3DPOOL_DEFAULT, &GLI_g_p_stDynamicVertexBuffer);
     if (FAILED(hr))
     {
-        FUN_00470b30(hr);
+        GLI_vReportD3DError(hr);
         return;
     }
     hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, 4 * C_ScreenVertices * sizeof(struct GLI_tdstScreenVertex_), ulUsage, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1, D3DPOOL_DEFAULT, &DAT_005f5df8[0]);
     if (FAILED(hr))
     {
-        FUN_00470b30(hr);
+        GLI_vReportD3DError(hr);
         return;
     }
     hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, 64 * sizeof(struct GLI_tdstScreenVertex_), ulUsage, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1, D3DPOOL_DEFAULT, &DAT_005f5df8[1]);
     if (FAILED(hr))
     {
-        FUN_00470b30(hr);
+        GLI_vReportD3DError(hr);
         return;
     }
     DAT_007eb1f0 = 0;
@@ -368,7 +368,7 @@ void FUN_00472430(void)
     DAT_007eb1e0 = NULL;
 }
 
-void FUN_004725a0(void)
+void GLI_vReleaseDynamicBuffers(void)
 {
     DAT_005f5df8[0]->lpVtbl->Release(DAT_005f5df8[0]);
     DAT_007eb1e0 = NULL;
@@ -1619,21 +1619,21 @@ void GLI_vDraw2DRectangleWithColor(float xLeft, float xRight, float xTop, float 
     GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
     if (hMaterial == NULL)
     {
-        if (DAT_007eb020[0].p_stTexture != NULL)
+        if (GLI_g_a_stTextureStages[0].p_stTexture != NULL)
         {
             GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, NULL);
-            DAT_007eb020[0].p_stTexture = NULL;
+            GLI_g_a_stTextureStages[0].p_stTexture = NULL;
         }
-        GLI_M_vSetRenderState(DAT_007eaf60.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
-        GLI_M_vSetRenderState(DAT_007eaf60.ulAlphaBlendEnable, D3DRS_ALPHABLENDENABLE, TRUE);
+        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
+        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaBlendEnable, D3DRS_ALPHABLENDENABLE, TRUE);
         GLI_M_vSetTextureBlendState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG2);
         GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
         GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
         GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG2);
         GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
         GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
-        GLI_M_vSetRenderState(DAT_007eaf60.ulSrcBlend, D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
-        GLI_M_vSetRenderState(DAT_007eaf60.ulDestBlend, D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
+        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulSrcBlend, D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
+        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulDestBlend, D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
     }
     else
     {
@@ -1641,16 +1641,16 @@ void GLI_vDraw2DRectangleWithColor(float xLeft, float xRight, float xTop, float 
         FUN_0047cdc0();
         FUN_0047ea10();
     }
-    GLI_M_vSetRenderState(DAT_007eaf60.ulZWriteEnable, D3DRS_ZWRITEENABLE, FALSE);
-    GLI_M_vSetRenderState(DAT_007eaf60.ulZFunc, D3DRS_ZFUNC, D3DCMP_ALWAYS);
-    GLI_M_vSetRenderState(DAT_007eaf60.ulZEnable, D3DRS_ZENABLE, FALSE);
+    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, D3DRS_ZWRITEENABLE, FALSE);
+    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZFunc, D3DRS_ZFUNC, D3DCMP_ALWAYS);
+    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZEnable, D3DRS_ZENABLE, FALSE);
     lFogIsOn = GLI_BIG_GLOBALS->xFogIsOn;
     GLI_vFogOff();
-    GLI_M_vSetRenderState(DAT_007eaf60.ulFogEnable, D3DRS_FOGENABLE, FALSE);
+    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulFogEnable, D3DRS_FOGENABLE, FALSE);
     GLI_M_vDrawScreenQuad();
-    GLI_M_vSetRenderState(DAT_007eaf60.ulZWriteEnable, D3DRS_ZWRITEENABLE, TRUE);
-    GLI_M_vSetRenderState(DAT_007eaf60.ulZFunc, D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
-    GLI_M_vSetRenderState(DAT_007eaf60.ulZEnable, D3DRS_ZENABLE, TRUE);
+    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, D3DRS_ZWRITEENABLE, TRUE);
+    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZFunc, D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
+    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZEnable, D3DRS_ZENABLE, TRUE);
     if (lFogIsOn == 1)
         GLI_vFogOn();
 }
@@ -1678,9 +1678,9 @@ void FUN_004782e0(float (*d_a4_xCorner)[4], float (*d_a2_xUV)[2])
     DAT_007eb1e0[DAT_007eb1e8 + 1].xU = d_a2_xUV[3][0];
     DAT_007eb1e0[DAT_007eb1e8 + 1].xV = d_a2_xUV[3][1];
     DAT_005f5df8[0]->lpVtbl->Unlock(DAT_005f5df8[0]);
-    GLI_M_vSetRenderState(DAT_007eaf60.ulZWriteEnable, D3DRS_ZWRITEENABLE, FALSE);
+    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, D3DRS_ZWRITEENABLE, FALSE);
     GLI_M_vDrawScreenQuad();
-    GLI_M_vSetRenderState(DAT_007eaf60.ulZWriteEnable, D3DRS_ZWRITEENABLE, TRUE);
+    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, D3DRS_ZWRITEENABLE, TRUE);
     GLI_M_vLockScreenVertices(0);
     DAT_007eb1e0[DAT_007eb1e8].xZ = DAT_007eb1e0[DAT_007eb1e8 + 1].xZ = DAT_007eb1e0[DAT_007eb1e8 + 2].xZ = DAT_007eb1e0[DAT_007eb1e8 + 3].xZ = 0.0f;
     DAT_005f5df8[0]->lpVtbl->Unlock(DAT_005f5df8[0]);
@@ -1748,7 +1748,7 @@ void GLI_vDisplayLifeBars(void)
     GLI_BIG_GLOBALS->p_stObj = NULL;
     GLI_BIG_GLOBALS->hCurrentMaterial = GLI_g_TheLifeBar.pMat;
     GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = 0xFFFFFBFF;
-    GLI_M_vSetRenderState(DAT_007eaf60.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
+    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
     FUN_0047cdc0();
     FUN_0047e9b0();
     FUN_0047ea10();
@@ -2104,7 +2104,7 @@ void GLI_vDisplayBigBossLifeBars(void)
     GLI_BIG_GLOBALS->p_stObj = NULL;
     GLI_BIG_GLOBALS->hCurrentMaterial = GLI_g_BigBossLifeBar.pMat;
     GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = 0xFFFFFBFF;
-    GLI_M_vSetRenderState(DAT_007eaf60.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
+    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
     FUN_0047cdc0();
     FUN_0047e9b0();
     FUN_0047ea10();
@@ -2510,26 +2510,26 @@ void FUN_0047b600(struct GLD_tdstViewportAttributes_ *p_stVpt)
             GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, DAT_005f5df8[0], sizeof(struct GLI_tdstScreenVertex_));
             GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
             GLI_vFogOff();
-            if (DAT_007eb020[0].p_stTexture != NULL)
+            if (GLI_g_a_stTextureStages[0].p_stTexture != NULL)
             {
                 GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, NULL);
-                DAT_007eb020[0].p_stTexture = NULL;
+                GLI_g_a_stTextureStages[0].p_stTexture = NULL;
             }
-            if (DAT_007eaf60.xCullMode != (float)D3DCULL_NONE)
+            if (GLI_g_stRenderStates.xCullMode != (float)D3DCULL_NONE)
             {
                 GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_CULLMODE, D3DCULL_NONE);
-                DAT_007eaf60.xCullMode = (float)D3DCULL_NONE;
+                GLI_g_stRenderStates.xCullMode = (float)D3DCULL_NONE;
             }
-            GLI_M_vSetRenderState(DAT_007eaf60.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
-            GLI_M_vSetRenderState(DAT_007eaf60.ulAlphaBlendEnable, D3DRS_ALPHABLENDENABLE, TRUE);
+            GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
+            GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaBlendEnable, D3DRS_ALPHABLENDENABLE, TRUE);
             GLI_M_vSetTextureBlendState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG2);
             GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
             GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
             GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG2);
             GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
             GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
-            GLI_M_vSetRenderState(DAT_007eaf60.ulSrcBlend, D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
-            GLI_M_vSetRenderState(DAT_007eaf60.ulDestBlend, D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
+            GLI_M_vSetRenderState(GLI_g_stRenderStates.ulSrcBlend, D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
+            GLI_M_vSetRenderState(GLI_g_stRenderStates.ulDestBlend, D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
             GLI_M_vResetTextureTransform();
             GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, 4, 0, 2);
             DAT_007eb1e8 += 4;
@@ -2569,7 +2569,7 @@ void FUN_00486750(DWORD *d_ulDeclaration, long lNb)
         a10_ulDeclaration[lNb + 3] = D3DVSD_END();
         hResult = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexShader(GLI_g_p_stD3DDevice, a10_ulDeclaration, NULL, &GLI_g_ulVertexShader, 0);
         if (hResult < 0)
-            FUN_00470b30(hResult);
+            GLI_vReportD3DError(hResult);
     }
 }
 
@@ -2698,10 +2698,10 @@ long FUN_00486a30(struct GEO_tdstGeometricObject_ **d_hObjects, void **d_hRadios
         return 0;
     DAT_007e7d2c = 0;
     stDesc.Usage = D3DUSAGE_DYNAMIC;
-    if (!FUN_00470670())
+    if (!GLI_bIsTnL())
         stDesc.Usage |= D3DUSAGE_SOFTWAREPROCESSING;
     stColorDesc.Usage = D3DUSAGE_DYNAMIC;
-    if (!FUN_00470670())
+    if (!GLI_bIsTnL())
         stColorDesc.Usage |= D3DUSAGE_SOFTWAREPROCESSING;
     stColorDesc.Size = 0;
     stDesc.FVF = D3DFVF_XYZ | D3DFVF_NORMAL;
@@ -2876,7 +2876,7 @@ long FUN_00486a30(struct GEO_tdstGeometricObject_ **d_hObjects, void **d_hRadios
         if (FAILED(hr))
         {
             DAT_007d7c58 &= ~2;
-            FUN_00470b30(hr);
+            GLI_vReportD3DError(hr);
             return 0;
         }
         if (DAT_007db015)
@@ -2908,7 +2908,7 @@ long FUN_00486a30(struct GEO_tdstGeometricObject_ **d_hObjects, void **d_hRadios
                 if (FAILED(hr))
                 {
                     DAT_007d7c58 &= ~2;
-                    FUN_00470b30(hr);
+                    GLI_vReportD3DError(hr);
                     return 0;
                 }
             }
@@ -2943,11 +2943,11 @@ void FUN_004870e0(void)
             {
                 hr = DAT_007e7d78[i]->lpVtbl->Lock(DAT_007e7d78[i], 0, 0, &p_ucVertex, D3DLOCK_DISCARD);
                 if (FAILED(hr))
-                    FUN_00470b30(hr);
+                    GLI_vReportD3DError(hr);
                 memcpy(DAT_007e7d70[i], p_ucVertex, DAT_007e7d68[i]);
                 hr = DAT_007e7d78[i]->lpVtbl->Unlock(DAT_007e7d78[i]);
                 if (FAILED(hr))
-                    FUN_00470b30(hr);
+                    GLI_vReportD3DError(hr);
             }
         }
     }
@@ -3029,7 +3029,7 @@ void FUN_004fb330(ACP_tdxHandleOfObject hObject, void *p_vUnknown, ACP_tdxHandle
         }
         d_hObjects[*p_lNbObjects] = hObject;
         if (d_pvUnknown != NULL)
-            d_pvUnknown[*p_lNbObjects] = (void *)FUN_004701c0(hObject);
+            d_pvUnknown[*p_lNbObjects] = (void *)GLI_ulIsObjectInTransition(hObject);
         (*p_lNbObjects)++;
     }
 }

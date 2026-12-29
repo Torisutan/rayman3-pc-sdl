@@ -117,7 +117,7 @@ long __cdecl GLI_lGetLog2n(long lSize)
     return (lSize > 2);
 }
 
-void FUN_00471100(void)
+void GLI_vResetTextures(void)
 {
     GLI_fn_vUnallocAllTextures();
     DAT_007e3a90 = 0;
@@ -169,7 +169,7 @@ struct GLI_tdstTexture_ *__cdecl FUN_00471210(unsigned short uwHeight, unsigned 
     return p_stTexture;
 }
 
-long FUN_00471260(struct GLI_tdstTexture_ *p_stTexture, char *szFileName, void *p_vBuffer)
+long GLI_lReadTextureFile(struct GLI_tdstTexture_ *p_stTexture, char *szFileName, void *p_vBuffer)
 {
     struct FIL_tdstGF_ stGF;
     struct FIL_tdstGF_ stReduced;
@@ -274,7 +274,7 @@ long FUN_00471570(struct GLI_tdstTexture_ *p_stTexture, void *p_vBuffer, int bRe
         GLI_g_ulNumberOfLoadedTexture++;
         if (p_stTexture->ulTextureCaps & 0x8000)
         {
-            lFormat = FUN_00471260(p_stTexture, p_stTexture->szFileName, p_vBuffer);
+            lFormat = GLI_lReadTextureFile(p_stTexture, p_stTexture->szFileName, p_vBuffer);
             p_stTexture->p_vBitMap = p_vBuffer;
             return lFormat;
         }
@@ -357,7 +357,7 @@ void FUN_00471720(unsigned char ucChannel, int bReload)
     GLI_vUnAllocLoadingBloc();
 }
 
-void FUN_00471760(void)
+void GLI_vDownLoadAllTextures(void)
 {
     GLI_vDownLoadTexture(TRUE);
 }
@@ -498,7 +498,7 @@ extern unsigned long GLI_g_ulNumberOfVisualMaterials;
 unsigned char FUN_00496b60(D3DFORMAT eFormat);
 static __inline void GLI_fn_vGetPixelFormat(long lFormat, D3DFORMAT *p_eFormat)
 {
-    if (DAT_007edd65 && FUN_00496b60(D3DFMT_DXT3) && FUN_00496b60(D3DFMT_DXT1))
+    if (GLI_g_bTexturesCompressed && FUN_00496b60(D3DFMT_DXT3) && FUN_00496b60(D3DFMT_DXT1))
     {
         if (lFormat == 8888 || lFormat == 1888 || lFormat == 4444 || lFormat == 1555)
             *p_eFormat = D3DFMT_DXT3;
@@ -561,7 +561,7 @@ void FUN_00471aa0(long lNumber, long lTextureMode, int bReload)
 
             hr = GLI_g_p_stD3DDevice->lpVtbl->CreateTexture(GLI_g_p_stD3DDevice, p_stTexture->uwWidth, p_stTexture->uwHeight, p_stTexture->lNumberOfLod, 0, eFormat, D3DPOOL_MANAGED, &p_stD3DTexture);
             if (hr < 0)
-                FUN_00470b30(hr);
+                GLI_vReportD3DError(hr);
 
             p_ucBitMap = p_stTexture->p_vBitMap;
             ulWidth = p_stTexture->uwRealWidth;
@@ -633,7 +633,7 @@ void FUN_00471e10(unsigned char ucChannel, long lNumber, long lTextureMode, int 
             FUN_00447860();
             hr = GLI_g_p_stD3DDevice->lpVtbl->CreateTexture(GLI_g_p_stD3DDevice, p_stTexture->uwWidth, p_stTexture->uwHeight, p_stTexture->lNumberOfLod, 0, eFormat, D3DPOOL_MANAGED, &p_stD3DTexture);
             if (hr < 0)
-                FUN_00470b30(hr);
+                GLI_vReportD3DError(hr);
 
             p_ucBitMap = p_stTexture->p_vBitMap;
             ulWidth = p_stTexture->uwRealWidth;
@@ -667,7 +667,7 @@ void FUN_00471e10(unsigned char ucChannel, long lNumber, long lTextureMode, int 
     }
 }
 
-void FUN_00472150(void)
+void GLI_vReleaseAllD3DTextures(void)
 {
     struct GLI_tdstTexture_ *p_stTexture;
     IDirect3DTexture8 *p_stD3DTexture;

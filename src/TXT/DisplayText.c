@@ -346,7 +346,7 @@ void TXT_vAffiche(struct GLD_tdstViewportAttributes_* p_stVpt, float fFrameLengh
     struct MTH3D_tdstVector_ x1;
     struct MTH3D_tdstVector_ x2;
 
-    FUN_00470ae0();
+    GLI_vDisableMipMapping();
     for (i = 0; i < 200; i++)
     {
         p = &g_JFFTXT[i];

@@ -41,11 +41,11 @@ long FUN_00489020(ACP_tdxHandleOfObject hObject, short xElement);
 
 char GLI_g_cCurrentVertexBuffers = 0;
 unsigned long GLI_g_ulVertexShader = 0;
-ACP_tdxHandleOfObject *DAT_005f5e74 = NULL;
-long DAT_005f5e78 = 0;
-void **DAT_005f5e7c = NULL;
+ACP_tdxHandleOfObject *GLI_g_d_hObjectsWithBuffers = NULL;
+long GLI_g_lNbObjectsWithBuffers = 0;
+void **GLI_g_d_hRLIsOfObjectsWithBuffers = NULL;
 unsigned long GLI_g_ulNumberOfVisualMaterials = 0;
-unsigned char *DAT_005f5e8c = NULL;
+unsigned char *GLI_g_d_ucObjectIsInTransition = NULL;
 unsigned char DAT_007d7c58;
 unsigned long DAT_007e5adc;
 unsigned long DAT_007e7d04;
@@ -101,7 +101,7 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
         return 0;
     xNbMax = p_stElement->xUnknown32 == 0 ? (short)FUN_00486810(p_stElement) : p_stElement->xUnknown32;
     ulUsage = D3DUSAGE_DYNAMIC;
-    if (!FUN_00470670())
+    if (!GLI_bIsTnL())
         ulUsage = D3DUSAGE_DYNAMIC | D3DUSAGE_SOFTWAREPROCESSING;
     if (p_stElement->xUnknown32 == 0)
     {
@@ -109,7 +109,7 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
         if (FAILED(hr))
         {
             DAT_007d7c58 &= ~2;
-            FUN_00470b30(hr);
+            GLI_vReportD3DError(hr);
             return 0;
         }
     }
@@ -119,7 +119,7 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
         if (FAILED(hr))
         {
             DAT_007d7c58 &= ~2;
-            FUN_00470b30(hr);
+            GLI_vReportD3DError(hr);
             return 0;
         }
     }
@@ -209,7 +209,7 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
             FUN_00587b40(d_ulColor, p_xColor, ISI_fn_xGetNbVertexRLI(hRLI), NULL);
         }
         else
-            FUN_00587b40(d_ulColor, p_xColor, ISI_fn_xGetNbVertexRLI(hRLI), DAT_007eb220);
+            FUN_00587b40(d_ulColor, p_xColor, ISI_fn_xGetNbVertexRLI(hRLI), GLI_g_a_xLightMap);
     }
     p_stBuffers->ulNbPoints = lNbVertices;
     if (p_stElement->xUnknown32 == 0)
@@ -572,7 +572,7 @@ long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, lon
         p_stElement->ulUnknown48 = 0;
     }
     stDesc.Usage = D3DUSAGE_DYNAMIC;
-    if (!FUN_00470670())
+    if (!GLI_bIsTnL())
         stDesc.Usage |= D3DUSAGE_SOFTWAREPROCESSING;
     if (hRLI != NULL)
     {
@@ -634,7 +634,7 @@ long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, lon
         if (FAILED(hr))
         {
             DAT_007d7c58 &= ~2;
-            FUN_00470b30(hr);
+            GLI_vReportD3DError(hr);
             return 0;
         }
     }
@@ -643,7 +643,7 @@ long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, lon
         if (FAILED(hr))
         {
             DAT_007d7c58 &= ~2;
-            FUN_00470b30(hr);
+            GLI_vReportD3DError(hr);
             return 0;
         }
     }
@@ -708,7 +708,7 @@ long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, lon
                 FUN_00587b40(d_ulColor, p_xColor, ISI_fn_xGetNbVertexRLI(hRLI), d_xLightMapU);
         }
         else
-            FUN_00587b40(d_ulColor, p_xColor, ISI_fn_xGetNbVertexRLI(hRLI), DAT_007eb220);
+            FUN_00587b40(d_ulColor, p_xColor, ISI_fn_xGetNbVertexRLI(hRLI), GLI_g_a_xLightMap);
     }
     p_stBuffers->ulNbPoints = lNbVertices;
     xNbVertices = 0;
@@ -828,7 +828,7 @@ BOOL FUN_00488b30(ACP_tdxHandleOfObject hObject, IDirect3DVertexBuffer8** p_p_st
 
     *p_p_stVertexBuffer = NULL;
     stDesc.Usage = D3DUSAGE_DYNAMIC;
-    if (!FUN_00470670())
+    if (!GLI_bIsTnL())
         stDesc.Usage |= D3DUSAGE_SOFTWAREPROCESSING;
     stDesc.Size = 0;
     stDesc.FVF = 0;
@@ -890,7 +890,7 @@ BOOL FUN_00488ca0(ACP_tdxHandleOfObject hDestObject, ACP_tdxHandleOfObject hObje
     long                    i;
 
     ulUsage = D3DUSAGE_DYNAMIC;
-    if (!FUN_00470670())
+    if (!GLI_bIsTnL())
         ulUsage |= D3DUSAGE_SOFTWAREPROCESSING;
     if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->CreateIndexBuffer(GLI_g_p_stD3DDevice, p_stElement->xNbFaces * 3 * 2, ulUsage, D3DFMT_INDEX16, D3DPOOL_SYSTEMMEM, &p_stNewIndexBuffer)))
         return FALSE;
@@ -1019,7 +1019,7 @@ long FUN_00489020(ACP_tdxHandleOfObject hObject, short xElement)
     struct _D3DVERTEXBUFFER_DESC    stDesc;
 
     stDesc.Usage = D3DUSAGE_DYNAMIC;
-    if (!FUN_00470670())
+    if (!GLI_bIsTnL())
         stDesc.Usage |= D3DUSAGE_SOFTWAREPROCESSING;
     ulFVF = D3DFVF_XYZ | D3DFVF_NORMAL;
     ulVertexSize = 6;
@@ -1051,13 +1051,13 @@ long FUN_00489020(ACP_tdxHandleOfObject hObject, short xElement)
     hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, ulSize, stDesc.Usage, ulFVF, D3DPOOL_DEFAULT, &p_stVertexBuffer);
     if (FAILED(hr))
     {
-        FUN_00470b30(hr);
+        GLI_vReportD3DError(hr);
         return 0;
     }
     hr = GLI_g_p_stD3DDevice->lpVtbl->CreateIndexBuffer(GLI_g_p_stD3DDevice, p_stElement->xNbFaces * 3 * 2, stDesc.Usage, D3DFMT_INDEX16, D3DPOOL_SYSTEMMEM, &p_stIndexBuffer);
     if (FAILED(hr))
     {
-        FUN_00470b30(hr);
+        GLI_vReportD3DError(hr);
         return 0;
     }
     p_stBuffers = (struct GLI_tdstElementBuffers_ *)HMU_fn_p_vMalloc(sizeof(struct GLI_tdstElementBuffers_) + (p_stElement->xNbUVStages + 1) * hObject->xNbPoints * sizeof(short), 1);
@@ -1181,8 +1181,8 @@ void FUN_00489350(ACP_tdxHandleOfObject hObject, short xElement, long lDrawMask)
         p_vShared = p_stBuffers->p_vUnknown0C;
         if (p_vShared != NULL && lDrawMask)
         {
-            p_hObject = DAT_005f5e74;
-            p_hLastObject = p_hObject + DAT_005f5e78;
+            p_hObject = GLI_g_d_hObjectsWithBuffers;
+            p_hLastObject = p_hObject + GLI_g_lNbObjectsWithBuffers;
             HMU_fn_vFree(&p_stBuffers->p_vUnknown0C, 1);
             for (; p_hObject < p_hLastObject; p_hObject++)
             {
@@ -1521,7 +1521,7 @@ IDirect3DVertexBuffer8 *FUN_00489e30(long lNbVertices)
     HRESULT hr;
 
     stDesc.Usage = D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY;
-    if (!FUN_00470670())
+    if (!GLI_bIsTnL())
         stDesc.Usage = D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY | D3DUSAGE_SOFTWAREPROCESSING;
     stDesc.Size = lNbVertices * sizeof(struct MTH3D_tdstVector_);
     stDesc.FVF = D3DFVF_XYZ;
@@ -1529,7 +1529,7 @@ IDirect3DVertexBuffer8 *FUN_00489e30(long lNbVertices)
     hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, stDesc.Size, stDesc.Usage, stDesc.FVF, stDesc.Pool, &p_stVertexBuffer);
     if (FAILED(hr))
     {
-        FUN_00470b30(hr);
+        GLI_vReportD3DError(hr);
         return NULL;
     }
     return p_stVertexBuffer;
@@ -1550,7 +1550,7 @@ void FUN_00489ea0(IDirect3DVertexBuffer8 *p_stVertexBuffer, struct MTH3D_tdstVec
     hr = p_stVertexBuffer->lpVtbl->Lock(p_stVertexBuffer, 0, 0, (BYTE **)&p_xVertex, D3DLOCK_DISCARD);
     if (FAILED(hr))
     {
-        FUN_00470b30(hr);
+        GLI_vReportD3DError(hr);
         return;
     }
     for (i = 0; i < ulNbVertices; i++)
@@ -1568,12 +1568,12 @@ IDirect3DIndexBuffer8 *FUN_00489f20(long lNbFaces)
     unsigned long          ulUsage = D3DUSAGE_DYNAMIC;
     HRESULT                hr;
 
-    if (!FUN_00470670())
+    if (!GLI_bIsTnL())
         ulUsage = D3DUSAGE_DYNAMIC | D3DUSAGE_SOFTWAREPROCESSING;
     hr = GLI_g_p_stD3DDevice->lpVtbl->CreateIndexBuffer(GLI_g_p_stD3DDevice, lNbFaces * 3 * sizeof(short), ulUsage, D3DFMT_INDEX16, D3DPOOL_SYSTEMMEM, &p_stIndexBuffer);
     if (FAILED(hr))
     {
-        FUN_00470b30(hr);
+        GLI_vReportD3DError(hr);
         return NULL;
     }
     return p_stIndexBuffer;
@@ -1592,5 +1592,5 @@ void FUN_00489f70(IDirect3DIndexBuffer8 *p_stIndexBuffer, short *d_xIndex, long 
         if (SUCCEEDED(hr))
             return;
     }
-    FUN_00470b30(hr);
+    GLI_vReportD3DError(hr);
 }

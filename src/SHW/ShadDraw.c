@@ -30,7 +30,7 @@ short g_p_hHandleOfElementForShadow[10];
 struct GLD_tdstDeviceAttributes_ g_stDevAttrib;
 struct GLI_tdstTexture_* g_p_stTextureOfTextureShadow;
 
-void FUN_0051a900(short hDevice)
+void SHW_fn_vCloseShadow(short hDevice)
 {
     long i;
     struct GEO_tdstGeometricObject_ **p_hHandleGeoShwObj = g_p_hHandleOfGeometricShadowObject;
@@ -132,7 +132,7 @@ void SHW_fn_vDrawShadow(struct GLD_tdstViewportAttributes_* _p_stVpt, struct HIE
     if ((ulCustomBits & GAM_C_CustBitActorHasShadow) && !bTransitionInProgress)
     {
         xLevelOfQualityOfShadows = M_GetMSHandle(_hHandleOfCharacter, 3dData)->xShadowQuality;
-        if (DAT_0063be50 && xLevelOfQualityOfShadows > 2)
+        if (GLI_g_bDeviceHasStencil && xLevelOfQualityOfShadows > 2)
             return;
         if (xLevelOfQualityOfShadows == 3)
             M_GetMSHandle(_hHandleOfCharacter, 3dData)->xShadowQuality = 2;

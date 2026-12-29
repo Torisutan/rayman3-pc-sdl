@@ -106,7 +106,7 @@ public:
 
 extern "C" {
 extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
-unsigned char FUN_00470670(void);
+unsigned char GLI_bIsTnL(void);
 void FUN_00499780(void);
 }
 
@@ -524,14 +524,14 @@ void CUnknownWater::FUN_00498840(void)
     m_ulNbPrimitives = 2 * ((m_ulNbLines - 3) * (m_ulNbColumns + 2) + 2 * m_ulNbColumns);
     if (m_p_stVertices == NULL)
     {
-        if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, m_ulNbVertices * sizeof(tdstWaterVertex), (FUN_00470670() ? 0 : D3DUSAGE_SOFTWAREPROCESSING) | D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY, D3DFVF_XYZ | D3DFVF_DIFFUSE, D3DPOOL_DEFAULT, &m_p_stVertices)))
+        if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, m_ulNbVertices * sizeof(tdstWaterVertex), (GLI_bIsTnL() ? 0 : D3DUSAGE_SOFTWAREPROCESSING) | D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY, D3DFVF_XYZ | D3DFVF_DIFFUSE, D3DPOOL_DEFAULT, &m_p_stVertices)))
             return;
     }
     else
         bIndicesDone = TRUE;
     if (m_p_stWaves == NULL)
     {
-        if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, m_ulNbVertices * sizeof(MTH2D_tdstVector_), (FUN_00470670() ? 0 : D3DUSAGE_SOFTWAREPROCESSING) | D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY, D3DFVF_TEX1, D3DPOOL_DEFAULT, &m_p_stWaves)))
+        if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, m_ulNbVertices * sizeof(MTH2D_tdstVector_), (GLI_bIsTnL() ? 0 : D3DUSAGE_SOFTWAREPROCESSING) | D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY, D3DFVF_TEX1, D3DPOOL_DEFAULT, &m_p_stWaves)))
             return;
     }
     ulNbIndices = 2 * (m_ulNbLines + 2 * (m_ulNbLines - 1) * m_ulNbColumns - 2);

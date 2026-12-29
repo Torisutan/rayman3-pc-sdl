@@ -155,10 +155,10 @@ void FUN_00494e50(void);
 #define GLI_M_vResetTextureTransform() \
     if (DAT_005f5e30) \
     { \
-        if (DAT_007eb020[0].xTextureTransformFlags != 0.0f) \
+        if (GLI_g_a_stTextureStages[0].xTextureTransformFlags != 0.0f) \
         { \
             GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE); \
-            DAT_007eb020[0].xTextureTransformFlags = 0.0f; \
+            GLI_g_a_stTextureStages[0].xTextureTransformFlags = 0.0f; \
         } \
         DAT_005f5e30 = FALSE; \
     }

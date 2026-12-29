@@ -36,7 +36,7 @@
         xB = 0.0f; \
     xL = (MTH_M_xMax(xR, MTH_M_xMax(xG, xB)) + MTH_M_xMin(xR, MTH_M_xMin(xG, xB))) * 0.25f; \
     if (xL <= 0.5f) \
-        xCoef = DAT_007eb220[-(long)(xL * -255.0f)]; \
+        xCoef = GLI_g_a_xLightMap[-(long)(xL * -255.0f)]; \
     else \
         xCoef = 1.0f; \
     stTriangle.a3_xColor[_i][0] = xR * xCoef * xR; \
@@ -735,7 +735,7 @@ IDirect3DVertexBuffer8 *FUN_0048efc0(long lNbVertices)
     HRESULT hr;
 
     stDesc.Usage = D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY;
-    if (!FUN_00470670())
+    if (!GLI_bIsTnL())
         stDesc.Usage = D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY | D3DUSAGE_SOFTWAREPROCESSING;
     stDesc.Size = lNbVertices * sizeof(struct GLI_tdstSpriteVertex_);
     stDesc.FVF = D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1;
@@ -743,7 +743,7 @@ IDirect3DVertexBuffer8 *FUN_0048efc0(long lNbVertices)
     hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, stDesc.Size, stDesc.Usage, stDesc.FVF, stDesc.Pool, &p_stVertexBuffer);
     if (FAILED(hr))
     {
-        FUN_00470b30(hr);
+        GLI_vReportD3DError(hr);
         return NULL;
     }
     return p_stVertexBuffer;
@@ -760,7 +760,7 @@ IDirect3DIndexBuffer8 *FUN_0048f020(long lNbQuads)
 
     ulNbVertices = lNbQuads * 4;
     stDesc.Usage = D3DUSAGE_DYNAMIC;
-    if (!FUN_00470670())
+    if (!GLI_bIsTnL())
         stDesc.Usage = D3DUSAGE_DYNAMIC | D3DUSAGE_SOFTWAREPROCESSING;
     stDesc.Format = D3DFMT_INDEX16;
     stDesc.Pool = D3DPOOL_SYSTEMMEM;
@@ -768,7 +768,7 @@ IDirect3DIndexBuffer8 *FUN_0048f020(long lNbQuads)
     hr = GLI_g_p_stD3DDevice->lpVtbl->CreateIndexBuffer(GLI_g_p_stD3DDevice, stDesc.Size, stDesc.Usage, stDesc.Format, stDesc.Pool, &p_stIndexBuffer);
     if (FAILED(hr))
     {
-        FUN_00470b30(hr);
+        GLI_vReportD3DError(hr);
         return NULL;
     }
     if (FAILED(p_stIndexBuffer->lpVtbl->Lock(p_stIndexBuffer, 0, 0, (BYTE **)&p_uwIndex, D3DLOCK_DISCARD)))

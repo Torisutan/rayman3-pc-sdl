@@ -21,7 +21,7 @@ void __cdecl GLI_fn_vDrawMirror(int bDetected)
     GLI_BIG_GLOBALS->lAMirrorIsDetected = (bDetected != 0) ? 3 : 0;
 }
 
-void FUN_00470f20(void)
+void GLI_vResetCurrentCamera(void)
 {
     GLI_BIG_GLOBALS->p_stCurrentCamera = NULL;
 }

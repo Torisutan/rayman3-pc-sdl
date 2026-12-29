@@ -65,7 +65,7 @@ unsigned short FUN_0048c710(short xPoint1, short xPoint2, unsigned long *p_ulNbE
 unsigned char DAT_00637d8c = 0;
 unsigned long DAT_00637da0 = 0;
 int GLI_g_AnimatedTextureToUse = NULL;
-unsigned char DAT_0063be50 = 0;
+unsigned char GLI_g_bDeviceHasStencil = 0;
 
 void GLI_vSetModifierIntensity(long lParam1, long lParam2)
 {
@@ -254,7 +254,7 @@ void FUN_0048b8d0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
     short xPoint1, xPoint2, xPoint3;
     short xEdge1, xEdge2, xEdge3;
 
-    if (DAT_0063be50 && DAT_005f5ea0 < C_ShadowVolumes)
+    if (GLI_g_bDeviceHasStencil && DAT_005f5ea0 < C_ShadowVolumes)
     {
         p_stVolume = &DAT_007e6460[DAT_005f5ea0];
         DAT_005f5ea0++;
@@ -410,7 +410,7 @@ void FUN_0048beb0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
     short xPoint1, xPoint2, xPoint3;
     short xEdge1, xEdge2, xEdge3;
 
-    if (DAT_0063be50 && DAT_005f5ea0 < C_ShadowVolumes)
+    if (GLI_g_bDeviceHasStencil && DAT_005f5ea0 < C_ShadowVolumes)
     {
         p_stVolume = &DAT_007e6460[DAT_005f5ea0];
         DAT_005f5ea0++;
@@ -667,7 +667,7 @@ void FUN_0048c770(void)
     struct GEO_tdstElementIndexedTriangles_ *p_stElement;
     ACP_tdxIndex xElement;
 
-    if (DAT_0063be50)
+    if (GLI_g_bDeviceHasStencil)
     {
         if (GLI_BIG_GLOBALS->p_stObj->d_stListOfEdgesDI == NULL)
             FUN_0048c5a0();
@@ -743,7 +743,7 @@ void FUN_0048ca00(void)
 
 void FUN_0048ca60(void)
 {
-    if (DAT_0063be50)
+    if (GLI_g_bDeviceHasStencil)
     {
         FUN_00496bf0();
         GLI_g_ulDynShadowCpt = 0;
@@ -758,7 +758,7 @@ void FUN_0048caa0(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     struct GLI_tdstSpecificAttributesFor3D_ *p_stSpecific = (struct GLI_tdstSpecificAttributesFor3D_ *)p_stVpt->p_vSpecificToXD;
 
-    if (DAT_0063be50 && !DAT_00637d8c)
+    if (GLI_g_bDeviceHasStencil && !DAT_00637d8c)
     {
         FUN_00496d50(p_stVpt);
         FUN_0048b6c0(TRUE);

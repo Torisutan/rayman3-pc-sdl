@@ -24,9 +24,9 @@
 #include "GLI/Specif/PC_Surface.h"
 #include "VIG/Specif/PC_Vignette.h"
 
-HWND FUN_00401300(void);
+HWND GAM_fn_hGetMainWindow(void);
 
-extern char DAT_005d28b8[];
+extern char GAM_g_szGameDirectory[];
 long __stdcall SND_fn_bAddDataDirectory(const char *czDir);
 void __stdcall FUN_0043a5a0(void *);
 void SND_fn_iInitSound(void *);
@@ -56,8 +56,8 @@ enum tdeInputMode_
 };
 void FUN_00401100(long);
 void FUN_00442e80(void);
-void FUN_00442f70(long _lPass);
-void FUN_00443120(long _lViewport);
+void fn_vCreateVertexBuffersOfFamilies(long _lPass);
+void fn_vCreateVertexBuffersOfSectors(long _lViewport);
 unsigned char FUN_004475a0(void);
 void FUN_00554fc0(void);
 void FUN_004475c0(unsigned char bLoading);
@@ -94,7 +94,7 @@ struct MAT_tdstTransformation_ g_hCamMatrix;
 struct MAT_tdstTransformation_ g_hMCLocalMatrix;
 struct MAT_tdstTransformation_ g_hMCMatrix;
 struct DNM_stDynamics* (*g_a_pfnDynamicFunction[2])(struct DNM_stDynamics*, struct HIE_tdstSuperObject_*, struct DNM_stParsingDatas*, void*, float);
-struct GLI_tdstTexture_* DAT_007eba20;
+struct GLI_tdstTexture_* GLI_g_p_stLightMapTexture;
 struct HIE_tdstSuperObject_* gp_stPersoInDynamicHierarchy[30];
 
 void FUN_00443730(void)
@@ -103,8 +103,8 @@ void FUN_00443730(void)
     char szPath[260];
 
     _getcwd(szDirectory, sizeof(szDirectory));
-    if (DAT_005d28b8[0])
-        SND_fn_bAddDataDirectory(DAT_005d28b8);
+    if (GAM_g_szGameDirectory[0])
+        SND_fn_bAddDataDirectory(GAM_g_szGameDirectory);
     else
         SND_fn_bAddDataDirectory(szDirectory);
     sprintf(szPath, "%s%s\\World\\Sound", g_stDataPath.szGameData, "BIN");
@@ -139,10 +139,10 @@ void FUN_004437f0(void)
     strcat(szPath, "\\SaveGame");
     fn_vSetSaveGameDataPath(szPath);
     VIG_fn_vCloseBigFileVignette();
-    sprintf(szPath, "%sBIN\\%s", g_stDataPath.szGameData, FUN_00445f20());
+    sprintf(szPath, "%sBIN\\%s", g_stDataPath.szGameData, GAM_fn_szGetVignettesFile());
     VIG_fn_vOpenBigFileVignette(szPath);
     GLI_fn_vCloseBigFileTextures();
-    sprintf(szPath, "%sBIN\\%s", g_stDataPath.szGameData, FUN_00445db0());
+    sprintf(szPath, "%sBIN\\%s", g_stDataPath.szGameData, GAM_fn_szGetTexturesFile());
     GLI_fn_vOpenBigFileTextures(szPath);
     strcpy(szPath, fn_szGetGameDataPath());
     strcat(szPath, "\\Vignette");
@@ -205,8 +205,8 @@ void fn_vFirstInitEngine(void)
 {
     GetLocalTime(&DAT_007d9e40);
     G_DMM_CurrentAllocMode = 0;
-    FUN_00401310();
-    FUN_00401320();
+    GAM_fn_vActivateClipCursor();
+    GAM_fn_vClipCursor();
     fn_vInitDefaultValuesForSoundVolumes();
     FUN_0048ca00();
     FUN_00443a50();
@@ -214,8 +214,8 @@ void fn_vFirstInitEngine(void)
     g_ucIsEdInGhostMode = 0;
     fn_vFirstInitEngineClock();
     fn_vVerifySomeProgramVariables();
-    FUN_00401310();
-    FUN_00401320();
+    GAM_fn_vActivateClipCursor();
+    GAM_fn_vClipCursor();
     fn_vInitFrameLenght();
     GAM_fn_vCreateGameDeviceAndViewPorts();
     GLI_PC_fn_vSetOverlayDevice(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[0] - 1, g_stEngineStructure.hDrawSem);
@@ -231,8 +231,8 @@ void fn_vFirstInitEngine(void)
     FUN_00443da0();
     g_cChooseLevel = -1;
     FUN_00443b10();
-    FUN_00401310();
-    FUN_00401320();
+    GAM_fn_vActivateClipCursor();
+    GAM_fn_vClipCursor();
     fn_v_InitInterpol();
     FUN_004437b0();
     GAM_fn_bInitSoundTypes();
@@ -240,7 +240,7 @@ void fn_vFirstInitEngine(void)
     GAM_fn_vCreateListOfLevel();
     fn_vFirstInitObjectTypeStructure();
     PLD_fn_vLoadFix();
-    FUN_005051a0(GAM_PC_fn_hGetAppInstance(), FUN_00401300(), 0);
+    FUN_005051a0(GAM_PC_fn_hGetAppInstance(), GAM_fn_hGetMainWindow(), 0);
     GLI_vComputeTextures(HMU_fn_ucGetFixNormalMemoryBlock() + 1);
     GLI_vComputeTextures(HMU_fn_ucGetFixNormalMemoryBlock());
     PLA_fn_vCreateAndInitHeaps();
@@ -269,7 +269,7 @@ void FUN_00443da0(void)
     unsigned char *pucSource;
     int i;
 
-    hWnd = FUN_00401300();
+    hWnd = GAM_fn_hGetMainWindow();
     hDC = GetDC(hWnd);
     stRect.left = 0;
     stRect.right = GLI_fn_lDisplayModeWidth();
@@ -478,7 +478,7 @@ void fn_vInitLevelLoop(void)
     FUN_00442e80();
     fn_vInitAllObjectsWhenMapJustLoaded();
     CAM_fn_vInitCameras();
-    FUN_00470ed0(DAT_007eba20);
+    FUN_00470ed0(GLI_g_p_stLightMapTexture);
     g_hLoadedSuperObjectRoot = SECT_hFatherSector;
     PLD_fn_vReinitPositionOfFixCharacters();
     SAI_fn_bInitAllWhen(2);
@@ -509,12 +509,12 @@ void fn_vInitLevelLoop(void)
     GLD_PC_fn_vRestartFrameTimer();
     g_bLoadNewLevel = 0;
     AGO_g_iIndexOfClippedSprite = -1;
-    FUN_00442f70(0);
-    FUN_00443120(0);
-    FUN_00442f70(1);
-    FUN_00443120(1);
+    fn_vCreateVertexBuffersOfFamilies(0);
+    fn_vCreateVertexBuffersOfSectors(0);
+    fn_vCreateVertexBuffersOfFamilies(1);
+    fn_vCreateVertexBuffersOfSectors(1);
     DAT_005bd8c4 = 0;
-    FUN_00470350();
+    GLI_vCreateVertexBuffersOfAllObjects();
     if (fn_bLevelHadTransitionMemory() && fn_bLevelHasTransitionMemory())
         MEC_fn_vImposeActorMatrix(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()));
     sprintf(szText, "Leave function = fn_vInitLevelLoop (%s)", fn_p_szGetLevelName());
@@ -537,7 +537,7 @@ void fn_vDesInitLevelLoop(void)
         DAT_005d2b50[0] = 0;
     }
     FUN_0044b150();
-    FUN_00470410();
+    GLI_vFreeVertexBuffersOfAllObjects();
     Toby_DestroyAll();
     DAT_00637dc8 = NULL;
     FUN_00401100(0);

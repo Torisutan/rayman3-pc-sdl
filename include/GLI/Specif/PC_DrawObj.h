@@ -23,7 +23,7 @@ extern IDirect3DIndexBuffer8 *DAT_00637dc4;
 void FUN_00472310(unsigned long ulNbVertices);
 void FUN_00472420(void);
 void FUN_00472430(void);
-void FUN_004725a0(void);
+void GLI_vReleaseDynamicBuffers(void);
 void FUN_00472740(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, struct GEO_tdstIndexedSprite_ *p_stSprite, struct GLI_tdstDrawMatrix_ *p_stMatrix);
 void GLI_vDrawWorldTwoTrianglesWithUVs(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct MTH3D_tdstVector_ *p_stC, float xU0, float xV0, float xU1, float xV1, struct MTH3D_tdstVector_ *p_stD, struct MTH3D_tdstVector_ *p_stE, struct MTH3D_tdstVector_ *p_stF, float xU2, float xV2, float xU3, float xV3, struct GLI_tdstMaterial_ *hMaterial);
 void FUN_004782e0(float (*d_a4_xCorner)[4], float (*d_a2_xUV)[2]);

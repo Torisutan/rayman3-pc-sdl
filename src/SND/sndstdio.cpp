@@ -6,7 +6,7 @@ extern "C"
 {
 extern int  DAT_005be748;
 extern char g_szCDRomPath[];
-extern char DAT_005d28b8[];
+extern char GAM_g_szGameDirectory[];
 unsigned char FUN_004475a0(void);
 void FUN_00447860(void);
 void FUN_00447890(void);
@@ -25,8 +25,8 @@ FILE *FUN_00424aa0(const char *czName, const char *czMode)
     {
         strcpy(a260_cName, czName);
         _strlwr(a260_cName);
-        if (DAT_005d28b8[0] && strstr(a260_cName, DAT_005d28b8) == a260_cName)
-            szName = a260_cName + strlen(DAT_005d28b8) + 1;
+        if (GAM_g_szGameDirectory[0] && strstr(a260_cName, GAM_g_szGameDirectory) == a260_cName)
+            szName = a260_cName + strlen(GAM_g_szGameDirectory) + 1;
         p_File = fopen(szName, czMode);
         if (!p_File && g_szCDRomPath[0])
         {

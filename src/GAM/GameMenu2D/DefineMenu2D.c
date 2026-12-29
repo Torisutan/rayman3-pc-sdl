@@ -237,7 +237,7 @@ char* FUN_00458d00(char* szName)
 
 char* FUN_00458d50(char* szName)
 {
-    if (FUN_004709b0(szName))
+    if (GLI_bDoesSnapShotExist(szName))
         return FON_fn_szGetTextPointerForHandle(DAT_007a86c8);
     return NULL;
 }
@@ -601,7 +601,7 @@ void DesinitGameMenu2D(void)
     g_ExitForbidden = 0;
     fn_vDeinitSoundInGameMenu2D((g_2DMenuID != 2) ? 1 : 0);
     if (g_2DMenuID == 2)
-        FUN_00470ad0();
+        GLI_vFreeSnapShot();
     if (g_CurrentMenu2DPage == g_AudioOptionPage)
         FUN_004595b0();
     FUN_00468580();
@@ -1238,7 +1238,7 @@ void fn_vManageMenu2D(void)
                                 g_IsSaveOK = 1;
                                 if (g_2DMenuID == 2)
                                 {
-                                    FUN_004709f0(g_CurrentNameForSavePage);
+                                    GLI_vSaveSnapShot(g_CurrentNameForSavePage);
                                     g_CurrentActionMenu2D = eActionWait;
                                 }
                                 else
@@ -1574,7 +1574,7 @@ void fn_vManageMenu2D(void)
                                         }
                                         else
                                         {
-                                            FUN_004709f0(g_CurrentNameForSavePage);
+                                            GLI_vSaveSnapShot(g_CurrentNameForSavePage);
                                             g_CurrentActionMenu2D = eActionWait;
                                         }
                                     }

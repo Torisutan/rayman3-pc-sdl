@@ -158,7 +158,7 @@ void fn_vInitGameLoop(void)
     GAM_MultiVP_fn_vInitMultiPlayerMode();
 }
 
-void FUN_00442f70(long _lPass)
+void fn_vCreateVertexBuffersOfFamilies(long _lPass)
 {
     struct tdstFamilyList_* hFamily;
     struct tdstFamilyList_* hNextFamily;
@@ -190,10 +190,10 @@ void FUN_00442f70(long _lPass)
                         hPhysicalObject = hTable->d_stObjectsTable[i].h_Target;
                         hVisualSet = PO_fn_hGetVisualSet(hPhysicalObject);
                         GLI_vGetVisualSetLOD(hVisualSet, 0, &xThreshold, &hObject);
-                        for (ulObject = 0; hObject != DAT_005f5e74[ulObject] && ulObject < DAT_005f5e78; ulObject++)
+                        for (ulObject = 0; hObject != GLI_g_d_hObjectsWithBuffers[ulObject] && ulObject < GLI_g_lNbObjectsWithBuffers; ulObject++)
                             ;
-                        if (ulObject != DAT_005f5e78)
-                            DAT_005f5e7c[ulObject] = GLI_hGetRLI(hVisualSet, 0);
+                        if (ulObject != GLI_g_lNbObjectsWithBuffers)
+                            GLI_g_d_hRLIsOfObjectsWithBuffers[ulObject] = GLI_hGetRLI(hVisualSet, 0);
                     }
                 }
             }
@@ -208,7 +208,7 @@ void FUN_00442f70(long _lPass)
     }
 }
 
-void FUN_00443120(long _lPass)
+void fn_vCreateVertexBuffersOfSectors(long _lPass)
 {
     struct HIE_tdstSuperObject_* hChild;
     long lNbObjects;
