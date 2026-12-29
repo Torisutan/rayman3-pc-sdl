@@ -1,0 +1,25 @@
+#ifndef __COL_CSSPHELT_H__
+#define __COL_CSSPHELT_H__
+
+#include "acp_base.h"
+
+struct COL_tdstGVForCollision_;
+struct MAT_tdstTransformation_;
+struct MTH3D_tdstVector_;
+
+extern struct COL_tdstGVForCollision_* g_pstGV;
+extern struct MTH3D_tdstVector_* COL_g_p_stEdgeNormalForNewComputations;
+
+void MAT_fn_vApplyOnVertex(struct MTH3D_tdstVector_* VectDest, struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* VectA);
+ACP_tdxBool COL_fn_bCollideStaticElementSpheresWithStaticBoundingVolumes(struct COL_tdstGVForCollision_* p_stGV, int* _aDEF_lBitsFieldInCollision, ACP_tdxBool _bPartialResult);
+ACP_tdxBool COL_fn_bCollideStaticSphereWithStaticIndexedTriangle(struct COL_tdstGVForCollision_* p_stGV, short xIndex);
+void COL_fn_vCollideStaticElementSpheresWithStaticElementAlignedBoxes(struct COL_tdstGVForCollision_* p_stGV);
+void COL_fn_vCollideStaticElementSpheresWithStaticElementIndexedTriangles(struct COL_tdstGVForCollision_* p_stGV);
+void COL_fn_vCollideStaticElementSpheresWithStaticElementSpheres(struct COL_tdstGVForCollision_* p_stGV);
+void COL_fn_vCollideStaticElementSpheresWithStaticElements(struct COL_tdstGVForCollision_* p_stGV);
+void COL_fn_vCollideStaticElementSpheresWithStaticOctree(struct COL_tdstGVForCollision_* p_stGV);
+void COL_fn_vCollideStaticSphereWithStaticAlignedBox(struct COL_tdstGVForCollision_* p_stGV);
+void COL_fn_vCollideStaticSphereWithStaticSphere(struct COL_tdstGVForCollision_* p_stGV);
+void COL_fn_vEnlargeSphereIfNecessary(struct COL_tdstGVForCollision_* p_stGV);
+
+#endif
