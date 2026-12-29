@@ -40,7 +40,7 @@ def tool(name, path):
 
 
 def build_x87():
-    exe = os.path.join(OUT, "x87.exe")
+    exe = os.path.join(OUT, "x87-%s.exe" % ref.IMPORT)
     if os.path.exists(exe) and os.path.getmtime(exe) > os.path.getmtime(TEST):
         return exe
     obj = os.path.join(OUT, "x87_test.obj")

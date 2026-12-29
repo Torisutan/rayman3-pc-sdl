@@ -2,7 +2,7 @@
 
 Found against the retail exe (`tools/ref/symbols.py`, `tools/ref/data.py`). Places where the
 source differs from retail; bugs retail has itself are in [BUGS.md](BUGS.md). "Port": corrected here or not. Checked against the
-decompilation at dcb9ce4; every row is looked at again when a newer one is taken over.
+decompilation at 95a8445 (rows 1 to 6 are still in it); every row is looked at again when a newer one is taken over.
 
 | # | Where | Error | Evidence | Port |
 |---|---|---|---|---|
@@ -12,6 +12,7 @@ decompilation at dcb9ce4; every row is looked at again when a newer one is taken
 | 4 | `Ipt/ipt_main.c`, `IPT_g_hScriptPadValue` | 61 entries, retail has 86: `JoyButton17` to `JoyButton31`, nine mouse names, `--Last--`. Without the last one the search for a name does not end. | 0x005c55d8 | corrected |
 | 5 | `PLD/pld_call.c`, `g_stStructArray` | 228 entries, retail has 242. The level loader takes the sizes of its structures from it. | 0x005c0700, `g_ulEngineClass` follows at 0x005c08e4 | corrected |
 | 6 | `AI/AIGame/Procedu1.c`, `Procedur.c`, `GAM/Clock.c` | `PRF_C_lMaxNbCheatCodeVariable` is 3, in `GAM/Input.c` 4; entry 3 is used. | `a_p_fnCheatCodeFonction`, 0x005be6f4 | corrected |
+| 7 | `SND/maplay.hpp`, `Obuffer` | `append(channel, sample)` is missing: retail has it inline in `compute_pcm_samples`. It stores `float` without clipping, positions in bytes. With the library's own header the sound would be cut to 16 bits. | 0x0043b540 | in `tools/ref/libs.py` |
 
 Lists the tools write, not repeated here: symbols under another name (`build/ref/missing.txt`, `conflicts.txt`), retail data the source
 has no variable for (`build/ref/gaps.txt`).

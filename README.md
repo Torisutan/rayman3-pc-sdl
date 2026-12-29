@@ -29,6 +29,9 @@ Processor Pack, the retail `Rayman3.exe` (GOG) and a clone of the decompilation.
 | `python -I tools/ref/symbols.py` | retail address of every symbol, read from the byte-exact functions |
 | `python -I tools/ref/data.py` | initial values of the globals against retail |
 | `python -I tools/ref/take_over.py` | a newer decompilation as a commit on the branch `decomp` |
+| `python -I tools/ref/libs.py` | the third-party libraries, compared with retail |
+| `python -I tools/names.py` | proper names for generic ones, from `docs/NAMES.tsv` |
+| `python -I tools/ref/same.py` | functions whose machine code a change touches |
 | `python -I tools/bugscan.py` | candidates for bugs of the original engine |
 | `python -I tools/ref/listing.py FUNCTION ..` | floating-point code of the original compiler |
 | `python -I tools/mathtest.py [FUNCTION]` | arithmetic, SSE against x87, bit for bit |

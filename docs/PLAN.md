@@ -12,7 +12,13 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
 - Keep the engine's modules, file layout, data structures and names; new code follows "Conventions" below.
 - SSE arithmetic is bit-identical to the original's x87 code (next section). A rounding difference is a bug.
 - Platform code calls SDL directly in the module that owns it: no emulation of Win32 APIs, no `#define` of Win32 names.
-- Removed code is deleted, not fenced. Never guess a name: `FUN_`/`DAT_` stay until evidence names them.
+- Removed code is deleted, not fenced.
+- Every generic name (`FUN_`, `DAT_`, `Unknown`) gets a proper one: the original engine's own where a source for it exists, else one that
+  says what the code does (decided by the user, 2026-12-30). Through [NAMES.tsv](NAMES.tsv) and `tools/names.py`, never by hand, so that
+  imports get the same names. Read the body before naming; what is not understood waits.
+- Code bent to reproduce the retail binary is written as the original's authors would have: no optimiser switches, no copy protection, no
+  declarations inside functions, no private copies of prototypes and structures, no leftovers of register allocation. By script where
+  possible. `tools/ref/same.py` shows whose machine code a change touches: for names and headers none may.
 - Bugs of the original engine are fixed, each with `/* FIX(BUGS.md#n) */` and a row in [BUGS.md](BUGS.md). A fix that changes what the
   player sees waits until it can be compared in the running game.
 - Errors of the decompilation go into [DECOMP_ERRORS.md](DECOMP_ERRORS.md), other departures from retail into `docs/DEVIATIONS.md` (made
@@ -49,7 +55,7 @@ Files outside `Specif` that call Windows or DirectX today, moved behind their mo
 - `GLI/Specif/PC_Device.c` creates the Direct3D 8 device with the flags 0x44 or 0x24, without `D3DCREATE_FPU_PRESERVE` (2).
   Measured on Windows 11: `d3d8.dll` then sets the calling thread's FPU from 53 to 24 bits; with the flag it stays at 53.
 - The device is created by the thread that made the window (`fn_bCreateMainDisplayScreen`), and the main loop reads that window's
-  messages itself (`FUN_00402560`), which only the same thread can. Rayman M passes the same flags but runs its engine in a second
+  messages itself (`GAM_fn_vTreatMessages`), which only the same thread can. Rayman M passes the same flags but runs its engine in a second
   thread, and a new thread starts at 53 bits: therefore `double` is right there and wrong here.
 
 So every sum, product, quotient and root is rounded to `float` at once, which is what SSE does. Take care of:
@@ -70,7 +76,16 @@ conversions to whole numbers touch the control word. `MTH_fn_vInit` runs once, b
 bits**, so `MTH_fopt.c` keeps `double`. `fn_vOneTrameThread` (`GAM/transition.c`) runs the engine in a second thread while a level loads,
 in retail at 53 bits: open whether game state depends on it.
 
-## Measured (2026-12-29, decompilation at dcb9ce4)
+## Measured (2026-12-30, decompilation at 95a8445)
+
+- 411 source files, a body for every function; its `drafts/` (209 functions, 5 %, not byte-exact) lie over the sources in the import.
+- `tools/ref/link.py`: links with VC6, **no symbol undefined or defined twice**. Not run yet.
+- `tools/ref/libs.py`: the libraries, built from their sources and compared with retail: libpng 1.0.9 180 of 180 functions, zlib 1.1.3 54 of
+  54, jpeg 6b 293 of 293 (its files and memory come from the engine), maplay 66 of 72.
+- `tools/mathtest.py`: 61 of 61 functions bit-identical.
+- `tools/names.py`: 1439 generic names at the start.
+
+## Measured before (2026-12-29, decompilation at dcb9ce4)
 
 - 406 source files, all compile with VC6 SP5 + Processor Pack. The decompilation has never been linked.
 - 209 functions (59,324 bytes, 5 %) have no body in the source, `WinMain` among them; 131 of them are 17 bytes or shorter.
@@ -89,11 +104,10 @@ in retail at 53 bits: open whether game state depends on it.
 - [x] repository, untouched import as the first commit, VC6 build of it, list of what is missing
 - [x] the retail `Rayman3.exe` (GOG, MD5 `319d6bb9d352fb9f1b33a4cdc8e5c03d`) and an installed game
 - [x] symbol addresses read from retail (`symbols.py`), initial values compared (`data.py`)
-- [ ] the 106 symbols the source has under another name joined with their function; the 2 data errors corrected
 - [ ] the 135 ledger functions `symbols.py` does not confirm explained (35 not found, 100 differ)
-- [ ] the 209 missing functions: the decompilation delivers them (asked for by the user, 2026-12-30). `tools/ref/take_over.py` brings a new
-  state as a commit on the branch `decomp`, then `git merge decomp`; check it with `link.py`, `symbols.py`, `data.py`
-- [ ] reference: the import made complete, linked with VC6, runs menu and first level; exe and hash frozen
+- [x] the 209 missing functions, delivered by the decompilation (`tools/ref/take_over.py`)
+- [x] the import with its libraries links with VC6
+- [ ] reference: runs menu and first level; exe and hash frozen
 - [ ] test harness: scripted input, virtual clock, fixed random seed, a state hash per frame; two runs give the same
 
 ### Phase 1: modern 32-bit build
@@ -126,12 +140,13 @@ states, vertex and index buffers, two small vertex shaders). These calls go behi
 
 ## State
 
-- **Next:** take over the decompilation's new state when it is pushed (still dcb9ce4 on 2026-12-30). Until then: the 106 symbols under
-  another name, and the declarations of Phase 1. Files are moved to `Specif` only after that merge, so that it stays simple.
+- **Next:** run the reference. It reads `UbiSoft/Ubi.ini` in the Windows folder and starts the setup program without it: give it its own
+  folder at link time, do not write into Windows. The 209 draft functions are the first suspects of any fault.
+- Names: 134 given (start, window, device layer). Next with the files of `GLI/Specif`, which have the most.
+- `FUN_00401100` is one address for about 45 empty functions the linker folded: its calls need the right function each, by hand.
+- Next leftovers of byte matching: 877 prototypes and 155 structures inside `.c` files, to be moved into the modules' headers by script.
 - 12 bugs of the engine fixed, 3 open; 6 errors of the decompilation, 4 corrected. No fix has been seen running yet.
 - `tools/bugscan.py`: run it again when more files compile.
-- `tools/mathtest.py`: 0 of 59 differ; `MAT_fn_vInvertRotation` and `SCT_fn_vGetSymMatrixOfCameraInMirror` cannot run yet, they call
-  functions that are missing. With the FPU at 53 bits the original's own code gives other results in 49 of 61.
 - `tools/ref/listing.py FUNCTION`: the original compiler's floating-point code of a function, to read the order of a sum.
 - `MTH_M_xSin` no longer rounds. Its other uses (about 40, most in `Ago/AGO.c`) are not checked yet; `MTH_M_xCos` still rounds.
 - `MTH_M_xAdd3` and `MTH_M_xMulAddMulAddMul` add in VC6's usual order everywhere now; a use outside the test may be an exception.
