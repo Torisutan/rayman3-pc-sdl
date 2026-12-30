@@ -9,6 +9,41 @@ struct MTH3D_tdstVector_;
 struct tdstGetSetParam_;
 struct tdstNodeInterpret_;
 
+/* A link is a line of energy between two actors, the fisher and the fish. It goes round obstacles over cut points. When it is
+ * played over a network, the machine of the fisher sends its events and the others keep a ghost of it.
+ * It comes from Rayman M: no script of Rayman 3 uses it. */
+#define LNK_C_ucMaxLinks 8
+#define LNK_C_ucMaxCutPoints 100
+#define LNK_C_uwNetBufferSize 1000
+#define LNK_C_lNoEvent 30000000         /* the time of the entry after the last event */
+#define LNK_C_ulSendDataPeriod 166      /* ms */
+#define LNK_C_ulSendStatusPeriod 2000
+#define LNK_C_xFisherHeight 1.2f        /* where it is held, above the position of the actor */
+#define LNK_C_xFishHeight 0.05f
+#define LNK_C_xStartEnergy 30.0f
+#define LNK_C_xFullEnergy 60.0f
+
+/* types of AGO_vAddParticle */
+#define LNK_C_ulLinkAgo 21
+#define LNK_C_ulImpactAgo 45
+#define LNK_C_ulOwnLinkAgo 51           /* a link that has a ghost */
+
+/* what LNK_fn_p_DoBehaviour returns to the script */
+enum LinkResult_ {
+    LR_Sleep = 0,
+    LR_Linked = 1,
+    LR_Launch = 2,
+    LR_Unlaunched = 3,
+    LR_Destroyed = 4,
+    LR_FullEnergy = 5,
+};
+
+enum LinkLaunch_ {
+    LL_OnItsWay = 0,
+    LL_Arrived = 1,
+    LL_Hit = 2,
+};
+
 enum LinkDisplayMode_ {
     DM_Launch = 0,
     DM_CheckCollision = 1,
@@ -35,12 +70,6 @@ enum LinkState_ {
     LS_Sleep = 4,
 };
 
-typedef struct {
-    unsigned int xX;
-    unsigned int xY;
-    unsigned int xZ;
-} tdstRawVector;
-
 struct LNK_CutPoint_ {
     struct MTH3D_tdstVector_ Position;
     struct MTH3D_tdstVector_ Speed;
@@ -64,7 +93,7 @@ struct LinkActorType_ {
     float xEnergy;
     float xRay;
     float xGaugeSpeedFactor;
-    struct LNK_CutPoint_ a_Cutpoint[100];
+    struct LNK_CutPoint_ a_Cutpoint[LNK_C_ucMaxCutPoints];
     unsigned char uiLag;
     unsigned int ulSendDataPeriod;
     unsigned int ulSendStatusPeriod;
@@ -96,18 +125,12 @@ struct IntersectionPoint_ {
     struct MTH3D_tdstVector_ Point;
 };
 
-struct EnergyZone_ {
-    unsigned char ui_LowerBound;
-    float ui_CollisionDecrease;
-    float ui_StraightIncrease;
-};
-
 extern struct MTH3D_tdstVector_ g_stCollideParameterPoint;
 extern struct MTH3D_tdstVector_ g_stCollideParameterVector;
 extern unsigned int g_ulCollideTimeCounter;
 extern unsigned int g_ulMode;
 extern struct HIE_tdstSuperObject_* g_hSuperObjectHit;
-extern volatile int agoType;
+extern int agoType;
 extern float agoXParam;
 extern int bSendData;
 extern int bSendStatus;
@@ -116,7 +139,7 @@ extern unsigned short ui_BCPindexWrite;
 extern struct MTH3D_tdstVector_ vNullVector;
 
 void fn_vComputeCollideResult(struct HIE_tdstSuperObject_* hSender);
-void FUN_004e7090(struct LinkActorType_* p_link, enum LinkState_ eState, int bSend);
+void fn_SetState(struct LinkActorType_* p_link, enum LinkState_ eState, int bInit);
 struct tdstNodeInterpret_* LNK_fn_SetFlagStraight(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* LNK_fn_SetLaunchSpeed(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* LNK_fn_SetSendDataRate(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
@@ -149,5 +172,15 @@ void fn_StateConstructor(struct LinkActorType_* p_link);
 void fn_StateDestructor(struct LinkActorType_* p_link);
 struct HIE_tdstSuperObject_* fn_p_Fisher2Fish(struct HIE_tdstSuperObject_* p_Fisher);
 struct IntersectionPoint_* fn_stSegmentDistance(struct LinkActorType_* p_link, unsigned short k, unsigned short i);
+float fn_xGetLinkLength(struct LinkActorType_* p_link, unsigned char ucFirst, unsigned char ucLast);
+void fn_CheckStraightCollision(struct LinkActorType_* p_link);
+void fn_CheckNewCutPoints(struct LinkActorType_* p_link);
+void fn_CheckDeletedCutPoints(struct LinkActorType_* p_link);
+void fn_SavePrevPositions(struct LinkActorType_* p_link);
+void fn_NetMechanics(struct LinkActorType_* p_link);
+int fn_IsInCircle(struct LinkActorType_* p_link);
+void fn_DisplaySegment(struct LinkActorType_* p_link, unsigned short a, unsigned short b);
+struct LinkActorType_* fn_p_NewLink(struct HIE_tdstSuperObject_* hSPO);
+struct LinkActorType_* fn_p_SPO2Link(struct HIE_tdstSuperObject_* hSPO);
 
 #endif
