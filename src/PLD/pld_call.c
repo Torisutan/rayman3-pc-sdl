@@ -174,7 +174,7 @@ unsigned char PLD_fn_bIsInFix(void* Ptr)
     unsigned int ulNbObject;
     unsigned int ulOffset;
 
-    ulNbObject = (ulNbObject = g_stFixInfo.ulNbObject);
+    ulNbObject = g_stFixInfo.ulNbObject;
     for (ulI = 0; ulI < ulNbObject; ulI++)
     {
         if (g_stFixInfo.a20_stObjects[ulI] == Ptr)
@@ -749,7 +749,6 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
         SND_fn_vFinishLoad(szTransitIdentifier);
     }
     strcpy(szBankName, fn_p_szGetLevelName());
-    strrchr(szBankName, 0);
     SND_fn_bLoadBank(szBankName);
     for (hFamily = g_stEngineStructure.hFamilyList.hFirstElementDyn; hFamily; hFamily = hFamily->hNextBrotherDyn)
     {

@@ -108,7 +108,7 @@ struct GLD_stDevice * __cdecl GLD_pGetDevice(GLD_tdhDevice hDev)
 
 BOOL GLD_bClearDevice(short hDev)
 {
-    return GLD_bClearDeviceWithChoice(*(unsigned long *)&hDev, 3);
+    return GLD_bClearDeviceWithChoice(hDev, 3);
 }
 
 BOOL GLD_bClearDeviceWithChoice(GLD_tdhDevice hDev, short sChoice)

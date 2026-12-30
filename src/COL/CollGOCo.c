@@ -141,7 +141,7 @@ void COL_fn_vAddInStaticCollisionTable (MTH_tdxReal _xT,
 
 				while (p ++ < end) iNumberOfElementToCopy ++;
 
-				if (p == (COL_g_stCollisionCase + (COL_C_xMaxNumberOfCollisions+1))) iNumberOfElementToCopy --;
+				if (end == COL_g_stCollisionCase + COL_C_xMaxNumberOfCollisions) iNumberOfElementToCopy --;
 
 				if (iNumberOfElementToCopy )
 				{
@@ -161,7 +161,7 @@ void COL_fn_vAddInStaticCollisionTable (MTH_tdxReal _xT,
 				struct COL_tdstCollisionCase_ * end = COL_g_stCollisionCaseReal +  COL_g_lNbElementsInTable ;
 
 				while (p ++ < end) iNumberOfElementToCopy ++;
-				if (p == (COL_g_stCollisionCase + (COL_C_xMaxNumberOfCollisions + 1))) iNumberOfElementToCopy --;
+				if (end == COL_g_stCollisionCase + COL_C_xMaxNumberOfCollisions) iNumberOfElementToCopy --;
 
 				if (iNumberOfElementToCopy)
 				{
