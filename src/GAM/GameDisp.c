@@ -73,7 +73,7 @@ void fn_vDisplayAll(unsigned char _ucViewPortIndex)
     }
     GLI_vUpdateEffectData(g_stEngineStructure.bEngineFrozen ? 0 : g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime);
     CAM_fn_vActualizeAViewport(_ucViewPortIndex);
-    DAT_0063be24 = 1;
+    GLI_g_bWaterEffectMustBeComputed = TRUE;
     GAM_MultiVP_fn_bWriteFrameToViewPort(_ucViewPortIndex);
     GAM_MultiVP_fn_vDisplayAllInOneViewPort(_ucViewPortIndex);
     if (g_ucDebugCamera && !_ucViewPortIndex)

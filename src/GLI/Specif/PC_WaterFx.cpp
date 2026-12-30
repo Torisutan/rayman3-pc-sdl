@@ -13,19 +13,21 @@ extern "C" {
 #include "GLI/Specif/textu_st.h"
 #include "GLI/Specif/mater_st.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/PC_WaterFx.h"
 }
 #include "GLI/Specif/d3dx8math.h"
 
-class CUnknownClock
+class CEffectClock
 {
 public:
-    CUnknownClock(void);
-    void FUN_00419300(float fPeriod);
-    BOOL FUN_00497b30(float fTime);
+    CEffectClock(void);
+    void SetPeriod(float fPeriod);
+    BOOL IsPeriodElapsed(float fTime);
 
     float m_fPeriod;
     float m_fLast;
-    float m_fUnknown08;
+    float m_fNotUsed;
 };
 
 struct tdstWaterVertex
@@ -34,20 +36,20 @@ struct tdstWaterVertex
     unsigned long     ulColor;
 };
 
-class CUnknownWater
+class CWaterFx
 {
 public:
-    CUnknownWater(void);
-    ~CUnknownWater();
-    unsigned long FUN_004980c0(D3DXVECTOR3 *p_stPosition, D3DXVECTOR3 *d_stPoints, ISI_tdstColor_ *d_stRLI, unsigned long ulNbPoints);
-    void FUN_00498560(MTH3D_tdstVector_ *p_stPosition, float fForce);
-    BOOL FUN_004986c0(MTH3D_tdstVector_ *p_stPosition, BOOL bRain, float fForce);
-    void FUN_004987b0(MTH3D_tdstVector_ *p_stPosition, MTH3D_tdstVector_ *p_stMove);
-    void FUN_00498840(void);
-    void FUN_00498d10(MTH3D_tdstVector_ *p_stPosition, float fForce);
-    void FUN_00498e90(D3DMATRIX *p_stMatrix);
-    void FUN_004993a0(D3DMATRIX *p_stMatrix);
-    void FUN_00499730(void);
+    CWaterFx(void);
+    ~CWaterFx();
+    unsigned long ComputeColorOfPoint(D3DXVECTOR3 *p_stPosition, D3DXVECTOR3 *d_stPoints, ISI_tdstColor_ *d_stRLI, unsigned long ulNbPoints);
+    void GenerateWave(MTH3D_tdstVector_ *p_stPosition, float fForce);
+    BOOL SetRain(MTH3D_tdstVector_ *p_stPosition, BOOL bRain, float fForce);
+    void MoveWater(MTH3D_tdstVector_ *p_stPosition, MTH3D_tdstVector_ *p_stMove);
+    void CreateWater(void);
+    void GenerateTrail(MTH3D_tdstVector_ *p_stPosition, float fForce);
+    void ComputeWaves(D3DMATRIX *p_stMatrix);
+    void DrawWaves(D3DMATRIX *p_stMatrix);
+    void TreatWaitingRain(void);
 
     short                            *m_a2_p_xBlock[2];
     short                            *m_a2_p_xHeight[2];
@@ -83,44 +85,38 @@ public:
     IDirect3DIndexBuffer8            *m_p_stIndices;
     tdstWaterVertex                  *m_p_stLockedVertices;
     MTH2D_tdstVector_                *m_p_stLockedWaves;
-    CUnknownClock                     m_stClock;
+    CEffectClock                     m_stClock;
 };
 
-class CUnknownWaterList
+class CWaterFxList
 {
 public:
     struct Node
     {
-        CUnknownWater *m_pItem;
+        CWaterFx *m_pItem;
         Node          *m_pNext;
     };
 
-    CUnknownWaterList(void);
-    ~CUnknownWaterList();
+    CWaterFxList(void);
+    ~CWaterFxList();
     void Clear(void);
-    void Add(CUnknownWater *pItem);
-    CUnknownWater *Find(GEO_tdstElementIndexedTriangles_ *hKey);
+    void Add(CWaterFx *pItem);
+    CWaterFx *Find(GEO_tdstElementIndexedTriangles_ *hKey);
 
     Node *m_pFirst;
 };
 
-extern "C" {
-extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
-unsigned char GLI_bIsTnL(void);
-void FUN_00499780(void);
-}
+DWORD GLI_g_ulWaterFxVertexShader;
+BOOL  GLI_g_bWaterFxIsWaiting;
 
-DWORD DAT_0063be78;
-BOOL  DAT_0063be7c;
-
-CUnknownClock::CUnknownClock(void)
+CEffectClock::CEffectClock(void)
 {
     m_fPeriod = 1.0f;
     m_fLast = 0.0f;
-    m_fUnknown08 = 0.0f;
+    m_fNotUsed = 0.0f;
 }
 
-BOOL CUnknownClock::FUN_00497b30(float fTime)
+BOOL CEffectClock::IsPeriodElapsed(float fTime)
 {
     BOOL bResult = fTime >= m_fLast;
 
@@ -133,12 +129,12 @@ BOOL CUnknownClock::FUN_00497b30(float fTime)
     return bResult;
 }
 
-void CUnknownClock::FUN_00419300(float fPeriod)
+void CEffectClock::SetPeriod(float fPeriod)
 {
     m_fPeriod = fPeriod;
 }
 
-CUnknownWater::CUnknownWater(void)
+CWaterFx::CWaterFx(void)
 {
     m_a2_p_xBlock[0] = NULL;
     m_a2_p_xBlock[1] = NULL;
@@ -157,10 +153,10 @@ CUnknownWater::CUnknownWater(void)
     m_bPlaced = FALSE;
     m_bWaiting = FALSE;
     m_stMove.xX = m_stMove.xY = m_stMove.xZ = 0.0f;
-    m_stClock.FUN_00419300(1.0f / 30.0f);
+    m_stClock.SetPeriod(1.0f / 30.0f);
 }
 
-CUnknownWater::~CUnknownWater()
+CWaterFx::~CWaterFx()
 {
     if (m_a2_p_xBlock[0] != NULL)
         HMU_fn_vFree((void **)&m_a2_p_xBlock[0], 1);
@@ -176,10 +172,10 @@ CUnknownWater::~CUnknownWater()
         m_p_stWaves->lpVtbl->Release(m_p_stWaves);
         m_p_stWaves = NULL;
     }
-    if (DAT_0063be78 != 0)
+    if (GLI_g_ulWaterFxVertexShader != 0)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->DeleteVertexShader(GLI_g_p_stD3DDevice, DAT_0063be78);
-        DAT_0063be78 = 0;
+        GLI_g_p_stD3DDevice->lpVtbl->DeleteVertexShader(GLI_g_p_stD3DDevice, GLI_g_ulWaterFxVertexShader);
+        GLI_g_ulWaterFxVertexShader = 0;
     }
     if (m_p_stIndices != NULL)
     {
@@ -190,12 +186,12 @@ CUnknownWater::~CUnknownWater()
 
 #define M_bSameSide(fNormal, fSide) (((fNormal) > 0.0f && (fSide) >= 0.0f) || ((fNormal) < 0.0f && (fSide) <= 0.0f))
 
-BOOL FUN_00497ce0(float fA, float fB)
+BOOL GLI_bIsNearlyEqual(float fA, float fB)
 {
     return fabs(fA - fB) < 1e-6f;
 }
 
-void FUN_00497d00(D3DXVECTOR3 *p_stA, D3DXVECTOR3 *p_stB, D3DXVECTOR3 *p_stC, D3DXVECTOR3 *p_stPoint, D3DXVECTOR3 *p_stWeights)
+void GLI_vComputeWeightsInTriangle(D3DXVECTOR3 *p_stA, D3DXVECTOR3 *p_stB, D3DXVECTOR3 *p_stC, D3DXVECTOR3 *p_stPoint, D3DXVECTOR3 *p_stWeights)
 {
     D3DXVECTOR3 stAC, stAB, stPA;
     BOOL  bAB = FALSE, bAC = FALSE, bBC = FALSE;
@@ -204,11 +200,11 @@ void FUN_00497d00(D3DXVECTOR3 *p_stA, D3DXVECTOR3 *p_stB, D3DXVECTOR3 *p_stC, D3
 
     for (k = 0; k < 3; k++)
     {
-        if (!FUN_00497ce0((*p_stA)[k], (*p_stB)[k]))
+        if (!GLI_bIsNearlyEqual((*p_stA)[k], (*p_stB)[k]))
             bAB = TRUE;
-        if (!FUN_00497ce0((*p_stA)[k], (*p_stC)[k]))
+        if (!GLI_bIsNearlyEqual((*p_stA)[k], (*p_stC)[k]))
             bAC = TRUE;
-        if (!FUN_00497ce0((*p_stC)[k], (*p_stB)[k]))
+        if (!GLI_bIsNearlyEqual((*p_stC)[k], (*p_stB)[k]))
             bBC = TRUE;
         stAC[k] = (*p_stC)[k] - (*p_stA)[k];
         stPA[k] = (*p_stA)[k] - (*p_stPoint)[k];
@@ -254,16 +250,16 @@ void FUN_00497d00(D3DXVECTOR3 *p_stA, D3DXVECTOR3 *p_stB, D3DXVECTOR3 *p_stC, D3
     return;
     i = 0;
     j = 0;
-    while (i < 3 && FUN_00497ce0(stAB[i], 0.0f))
+    while (i < 3 && GLI_bIsNearlyEqual(stAB[i], 0.0f))
         i++;
     if (i != 3)
     {
-        while (j < 3 && (FUN_00497ce0(stAC[j], 0.0f) || j == i))
+        while (j < 3 && (GLI_bIsNearlyEqual(stAC[j], 0.0f) || j == i))
             j++;
         if (j != 3)
         {
             fDet = stAC[j] * stAB[i] - stAC[i] * stAB[j];
-            if (!FUN_00497ce0(fDet, 0.0f))
+            if (!GLI_bIsNearlyEqual(fDet, 0.0f))
             {
                 M_vSolve()
             }
@@ -271,7 +267,7 @@ void FUN_00497d00(D3DXVECTOR3 *p_stA, D3DXVECTOR3 *p_stB, D3DXVECTOR3 *p_stC, D3
             if (j != 3)
             {
                 fDet = stAC[j] * stAB[i] - stAC[i] * stAB[j];
-                if (!FUN_00497ce0(fDet, 0.0f))
+                if (!GLI_bIsNearlyEqual(fDet, 0.0f))
                 {
                     M_vSolve()
                 }
@@ -280,16 +276,16 @@ void FUN_00497d00(D3DXVECTOR3 *p_stA, D3DXVECTOR3 *p_stB, D3DXVECTOR3 *p_stC, D3
     }
     i = 0;
     j = 0;
-    while (j < 3 && FUN_00497ce0(stAC[j], 0.0f))
+    while (j < 3 && GLI_bIsNearlyEqual(stAC[j], 0.0f))
         j++;
     if (j != 3)
     {
-        while (i < 3 && (FUN_00497ce0(stAB[i], 0.0f) || j == i))
+        while (i < 3 && (GLI_bIsNearlyEqual(stAB[i], 0.0f) || j == i))
             i++;
         if (i != 3)
         {
             fDet = stAC[j] * stAB[i] - stAC[i] * stAB[j];
-            if (!FUN_00497ce0(fDet, 0.0f))
+            if (!GLI_bIsNearlyEqual(fDet, 0.0f))
             {
                 M_vSolve()
             }
@@ -297,7 +293,7 @@ void FUN_00497d00(D3DXVECTOR3 *p_stA, D3DXVECTOR3 *p_stB, D3DXVECTOR3 *p_stC, D3
             if (i != 3)
             {
                 fDet = stAC[j] * stAB[i] - stAC[i] * stAB[j];
-                if (!FUN_00497ce0(fDet, 0.0f))
+                if (!GLI_bIsNearlyEqual(fDet, 0.0f))
                 {
                     M_vSolve()
                 }
@@ -309,7 +305,7 @@ void FUN_00497d00(D3DXVECTOR3 *p_stA, D3DXVECTOR3 *p_stB, D3DXVECTOR3 *p_stC, D3
     p_stWeights->z = 0.0f;
 }
 
-unsigned long CUnknownWater::FUN_004980c0(D3DXVECTOR3 *p_stPosition, D3DXVECTOR3 *d_stPoints, ISI_tdstColor_ *d_stRLI, unsigned long ulNbPoints)
+unsigned long CWaterFx::ComputeColorOfPoint(D3DXVECTOR3 *p_stPosition, D3DXVECTOR3 *d_stPoints, ISI_tdstColor_ *d_stRLI, unsigned long ulNbPoints)
 {
     float                  a3_a4_fColor[3][4];
     float                  a4_fResult[4];
@@ -356,7 +352,7 @@ unsigned long CUnknownWater::FUN_004980c0(D3DXVECTOR3 *p_stPosition, D3DXVECTOR3
         fSide = stEdge1.x * stEdge2.y - stEdge1.y * stEdge2.x;
         if (!M_bSameSide(fNormal, fSide))
             continue;
-        FUN_00497d00(&d_stPoints[lA], &d_stPoints[lB], &d_stPoints[lC], p_stPosition, &stWeights);
+        GLI_vComputeWeightsInTriangle(&d_stPoints[lA], &d_stPoints[lB], &d_stPoints[lC], p_stPosition, &stWeights);
         if (d_stRLI != NULL)
         {
             a3_a4_fColor[0][0] = d_stRLI[lA].xRed;
@@ -400,7 +396,7 @@ unsigned long CUnknownWater::FUN_004980c0(D3DXVECTOR3 *p_stPosition, D3DXVECTOR3
     return 0;
 }
 
-void CUnknownWater::FUN_00498560(MTH3D_tdstVector_ *p_stPosition, float fForce)
+void CWaterFx::GenerateWave(MTH3D_tdstVector_ *p_stPosition, float fForce)
 {
     float         xX, xY;
     unsigned long ulPlace, ulNbColumns, ulNbPlaces;
@@ -424,7 +420,7 @@ void CUnknownWater::FUN_00498560(MTH3D_tdstVector_ *p_stPosition, float fForce)
     }
 }
 
-BOOL CUnknownWater::FUN_004986c0(MTH3D_tdstVector_ *p_stPosition, BOOL bRain, float fForce)
+BOOL CWaterFx::SetRain(MTH3D_tdstVector_ *p_stPosition, BOOL bRain, float fForce)
 {
     BOOL  bResult = FALSE;
     float xX, xY;
@@ -440,7 +436,7 @@ BOOL CUnknownWater::FUN_004986c0(MTH3D_tdstVector_ *p_stPosition, BOOL bRain, fl
             if (fForce == 0.0f)
                 m_bRain = FALSE;
             m_bWaiting = FALSE;
-            FUN_00499780();
+            GLI_vUpdateWaitingWaterFx();
         }
     }
     else if (!m_bWaiting)
@@ -449,14 +445,14 @@ BOOL CUnknownWater::FUN_004986c0(MTH3D_tdstVector_ *p_stPosition, BOOL bRain, fl
         m_stWaitingPosition.xY = p_stPosition->xY;
         m_fWaitingForce = fForce;
         m_bWaiting = TRUE;
-        DAT_0063be7c = TRUE;
+        GLI_g_bWaterFxIsWaiting = TRUE;
         m_bWaitingRain = bRain;
         bResult = TRUE;
     }
     return bResult;
 }
 
-void CUnknownWater::FUN_004987b0(MTH3D_tdstVector_ *p_stPosition, MTH3D_tdstVector_ *p_stMove)
+void CWaterFx::MoveWater(MTH3D_tdstVector_ *p_stPosition, MTH3D_tdstVector_ *p_stMove)
 {
     if (p_stPosition->xX < m_stLocalMax.x && p_stPosition->xX > m_stLocalMin.x && p_stPosition->xY < m_stLocalMax.y && p_stPosition->xY > m_stLocalMin.y)
     {
@@ -472,7 +468,7 @@ void CUnknownWater::FUN_004987b0(MTH3D_tdstVector_ *p_stPosition, MTH3D_tdstVect
     }
 }
 
-void CUnknownWater::FUN_00498840(void)
+void CWaterFx::CreateWater(void)
 {
     BOOL               bIndicesDone = FALSE;
     D3DXVECTOR3       *p_stPoint;
@@ -587,7 +583,7 @@ void CUnknownWater::FUN_00498840(void)
             stPosition.x = m_stMin.x;
             for (i = 0; i < m_ulNbColumns; i++)
             {
-                unsigned long ulColor = FUN_004980c0(&stPosition, d_stPoints, d_stRLI, ulNbPoints);
+                unsigned long ulColor = ComputeColorOfPoint(&stPosition, d_stPoints, d_stRLI, ulNbPoints);
                 MTH3D_M_vSetVectorElements(&p_stVertex->stPosition, stPosition.x, stPosition.y, stPosition.z);
                 p_stVertex->ulColor = ulColor;
                 p_stVertex++;
@@ -604,7 +600,7 @@ void CUnknownWater::FUN_00498840(void)
     }
 }
 
-void CUnknownWater::FUN_00498d10(MTH3D_tdstVector_ *p_stPosition, float fForce)
+void CWaterFx::GenerateTrail(MTH3D_tdstVector_ *p_stPosition, float fForce)
 {
     unsigned long ulNbColumns = m_ulNbColumns;
     unsigned long ulNbPlaces = m_ulNbLines * ulNbColumns;
@@ -635,7 +631,7 @@ static short fn_wSaturate(long lValue)
     return (short)(lValue < -32768 ? -32768 : lValue > 32767 ? 32767 : lValue);
 }
 
-void CUnknownWater::FUN_00498e90(D3DMATRIX *p_stMatrix)
+void CWaterFx::ComputeWaves(D3DMATRIX *p_stMatrix)
 {
     unsigned long     ulNbColumns, ulNbInside, ulX, ulPlace, i;
     short            *p_xNew, *p_xOld;
@@ -644,7 +640,7 @@ void CUnknownWater::FUN_00498e90(D3DMATRIX *p_stMatrix)
 
     if (EngineIsFrozen() || fn_bIsEngineInPause())
         return;
-    if (!m_stClock.FUN_00497b30((float)g_stEngineStructure.stEngineTimer.ulCurrentTimerCount))
+    if (!m_stClock.IsPeriodElapsed((float)g_stEngineStructure.stEngineTimer.ulCurrentTimerCount))
         return;
     ulNbColumns = m_ulNbColumns;
     p_xNew = m_a2_p_xHeight[m_ulCurrent];
@@ -666,8 +662,8 @@ void CUnknownWater::FUN_00498e90(D3DMATRIX *p_stMatrix)
         m_stMin.y += p_stMatrix->m[3][1];
         m_stMin.z += p_stMatrix->m[3][2];
         m_bPlaced = TRUE;
-        if (DAT_0063be7c)
-            FUN_00499730();
+        if (GLI_g_bWaterFxIsWaiting)
+            TreatWaitingRain();
     }
 
     if (!((float)fabs(AGO_g_stMainCharacterPreviousPosition.xX - AGO_g_stMainCharacterCurrentPosition.xX) < 0.001f
@@ -675,7 +671,7 @@ void CUnknownWater::FUN_00498e90(D3DMATRIX *p_stMatrix)
        && (float)fabs(AGO_g_stMainCharacterPreviousPosition.xZ - AGO_g_stMainCharacterCurrentPosition.xZ) < 0.001f))
     {
         stPosition = AGO_g_stMainCharacterFinalPosition;
-        FUN_00498d10(&stPosition, 400.0f);
+        GenerateTrail(&stPosition, 400.0f);
     }
 
     p_xNew += ulNbColumns;
@@ -728,13 +724,13 @@ void CUnknownWater::FUN_00498e90(D3DMATRIX *p_stMatrix)
     }
 }
 
-void CUnknownWater::FUN_004993a0(D3DMATRIX *p_stMatrix)
+void CWaterFx::DrawWaves(D3DMATRIX *p_stMatrix)
 {
     m_stMatrix.m[3][0] = m_stMove.xX + p_stMatrix->m[3][0];
     m_stMatrix.m[3][1] = m_stMove.xY + p_stMatrix->m[3][1];
     m_stMatrix.m[3][2] = m_stMove.xZ + p_stMatrix->m[3][2];
     GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &m_stMatrix);
-    if (DAT_0063be78 == 0)
+    if (GLI_g_ulWaterFxVertexShader == 0)
     {
         DWORD a_ulDeclaration[] =
         {
@@ -745,9 +741,9 @@ void CUnknownWater::FUN_004993a0(D3DMATRIX *p_stMatrix)
             D3DVSD_REG(7, 1),
             D3DVSD_END()
         };
-        GLI_g_p_stD3DDevice->lpVtbl->CreateVertexShader(GLI_g_p_stD3DDevice, a_ulDeclaration, NULL, &DAT_0063be78, 0);
+        GLI_g_p_stD3DDevice->lpVtbl->CreateVertexShader(GLI_g_p_stD3DDevice, a_ulDeclaration, NULL, &GLI_g_ulWaterFxVertexShader, 0);
     }
-    GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, DAT_0063be78);
+    GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, GLI_g_ulWaterFxVertexShader);
     GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, m_p_stVertices, sizeof(tdstWaterVertex));
     GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 1, m_p_stWaves, sizeof(MTH2D_tdstVector_));
     GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, m_p_stIndices, 0);
@@ -755,17 +751,17 @@ void CUnknownWater::FUN_004993a0(D3DMATRIX *p_stMatrix)
     m_ulCurrent ^= 1;
 }
 
-CUnknownWaterList::CUnknownWaterList(void)
+CWaterFxList::CWaterFxList(void)
 {
     m_pFirst = NULL;
 }
 
-CUnknownWaterList::~CUnknownWaterList()
+CWaterFxList::~CWaterFxList()
 {
     Clear();
 }
 
-void CUnknownWaterList::Clear(void)
+void CWaterFxList::Clear(void)
 {
     Node *pNode = m_pFirst;
     Node *pNext;
@@ -780,7 +776,7 @@ void CUnknownWaterList::Clear(void)
     m_pFirst = NULL;
 }
 
-void CUnknownWaterList::Add(CUnknownWater *pItem)
+void CWaterFxList::Add(CWaterFx *pItem)
 {
     Node *pNode = (Node *)HMU_fn_p_vMalloc(sizeof(Node), 1);
     Node *pLast;
@@ -798,7 +794,7 @@ void CUnknownWaterList::Add(CUnknownWater *pItem)
     }
 }
 
-CUnknownWater *CUnknownWaterList::Find(GEO_tdstElementIndexedTriangles_ *hKey)
+CWaterFx *CWaterFxList::Find(GEO_tdstElementIndexedTriangles_ *hKey)
 {
     Node *pNode = m_pFirst;
 
@@ -809,80 +805,80 @@ CUnknownWater *CUnknownWaterList::Find(GEO_tdstElementIndexedTriangles_ *hKey)
     return NULL;
 }
 
-CUnknownWaterList DAT_0063be70;
-CUnknownWaterList DAT_0063be74;
+CWaterFxList GLI_g_oWaterFxList;
+CWaterFxList GLI_g_oWaterFxListNotUsed;
 
 extern "C" void GLI_vDrawWater(GEO_tdstElementIndexedTriangles_ *p_stElement, D3DMATRIX *p_stMatrix)
 {
-    CUnknownWater *pWater = DAT_0063be70.Find(p_stElement);
+    CWaterFx *pWater = GLI_g_oWaterFxList.Find(p_stElement);
 
     if (pWater != NULL)
     {
-        pWater->FUN_00498e90(p_stMatrix);
-        pWater->FUN_004993a0(p_stMatrix);
+        pWater->ComputeWaves(p_stMatrix);
+        pWater->DrawWaves(p_stMatrix);
     }
 }
 
-extern "C" void FUN_00499620(void)
+extern "C" void GLI_vClearWaterFx(void)
 {
-    DAT_0063be70.Clear();
+    GLI_g_oWaterFxList.Clear();
 }
 
 extern "C" void GLI_vAddWaterFx(void *hObject, GEO_tdstElementIndexedTriangles_ *p_stElement, void *hRLI)
 {
-    CUnknownWater *pWater;
+    CWaterFx *pWater;
 
-    if (DAT_0063be70.Find(p_stElement) == NULL)
+    if (GLI_g_oWaterFxList.Find(p_stElement) == NULL)
     {
-        pWater = new CUnknownWater;
+        pWater = new CWaterFx;
         pWater->m_hKey = p_stElement;
         pWater->m_p_stObject = (GEO_tdstGeometricObject_ *)hObject;
         pWater->m_hRLI = hRLI;
-        pWater->FUN_00498840();
-        DAT_0063be70.Add(pWater);
+        pWater->CreateWater();
+        GLI_g_oWaterFxList.Add(pWater);
     }
 }
 
-extern "C" void FUN_00499690(MTH3D_tdstVector_ *p_stPosition, float fForce)
+extern "C" void GLI_vGenerateWaterFxWave(MTH3D_tdstVector_ *p_stPosition, float fForce)
 {
-    CUnknownWaterList::Node *pNode;
+    CWaterFxList::Node *pNode;
 
-    for (pNode = DAT_0063be70.m_pFirst; pNode != NULL; pNode = pNode->m_pNext)
-        pNode->m_pItem->FUN_00498560(p_stPosition, fForce);
+    for (pNode = GLI_g_oWaterFxList.m_pFirst; pNode != NULL; pNode = pNode->m_pNext)
+        pNode->m_pItem->GenerateWave(p_stPosition, fForce);
 }
 
-extern "C" void FUN_004996c0(MTH3D_tdstVector_ *p_stPosition, int bRain, float fForce)
+extern "C" void GLI_vSetWaterFxRain(MTH3D_tdstVector_ *p_stPosition, int bRain, float fForce)
 {
-    CUnknownWaterList::Node *pNode;
+    CWaterFxList::Node *pNode;
 
-    for (pNode = DAT_0063be70.m_pFirst; pNode != NULL; pNode = pNode->m_pNext)
-        if (pNode->m_pItem->FUN_004986c0(p_stPosition, bRain, fForce))
+    for (pNode = GLI_g_oWaterFxList.m_pFirst; pNode != NULL; pNode = pNode->m_pNext)
+        if (pNode->m_pItem->SetRain(p_stPosition, bRain, fForce))
             break;
 }
 
-extern "C" void FUN_00499700(MTH3D_tdstVector_ *p_stPosition, MTH3D_tdstVector_ *p_stMove)
+extern "C" void GLI_vMoveWaterFx(MTH3D_tdstVector_ *p_stPosition, MTH3D_tdstVector_ *p_stMove)
 {
-    CUnknownWaterList::Node *pNode;
+    CWaterFxList::Node *pNode;
 
-    for (pNode = DAT_0063be70.m_pFirst; pNode != NULL; pNode = pNode->m_pNext)
-        pNode->m_pItem->FUN_004987b0(p_stPosition, p_stMove);
+    for (pNode = GLI_g_oWaterFxList.m_pFirst; pNode != NULL; pNode = pNode->m_pNext)
+        pNode->m_pItem->MoveWater(p_stPosition, p_stMove);
 }
 
-void CUnknownWater::FUN_00499730(void)
+void CWaterFx::TreatWaitingRain(void)
 {
-    CUnknownWaterList::Node *pNode;
+    CWaterFxList::Node *pNode;
 
-    for (pNode = DAT_0063be70.m_pFirst; pNode != NULL && DAT_0063be7c; pNode = pNode->m_pNext)
-        FUN_004986c0(&pNode->m_pItem->m_stWaitingPosition, pNode->m_pItem->m_bWaitingRain, (pNode->m_pItem->m_fWaitingForce));
+    for (pNode = GLI_g_oWaterFxList.m_pFirst; pNode != NULL && GLI_g_bWaterFxIsWaiting; pNode = pNode->m_pNext)
+        SetRain(&pNode->m_pItem->m_stWaitingPosition, pNode->m_pItem->m_bWaitingRain, (pNode->m_pItem->m_fWaitingForce));
 }
 
-extern "C" void FUN_00499780(void)
+extern "C" void GLI_vUpdateWaitingWaterFx(void)
 {
-    CUnknownWaterList::Node *pNode;
+    CWaterFxList::Node *pNode;
 
-    DAT_0063be7c = FALSE;
-    for (pNode = DAT_0063be70.m_pFirst; pNode != NULL; pNode = pNode->m_pNext)
-        DAT_0063be7c |= pNode->m_pItem->m_bWaiting;
+    GLI_g_bWaterFxIsWaiting = FALSE;
+    for (pNode = GLI_g_oWaterFxList.m_pFirst; pNode != NULL; pNode = pNode->m_pNext)
+        GLI_g_bWaterFxIsWaiting |= pNode->m_pItem->m_bWaiting;
 }
 
 extern "C" long GLI_lIsWaterFxElement(GEO_tdstElementIndexedTriangles_ *p_stElement)

@@ -61,6 +61,10 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 41 | `CBoolPtr::f_bWriteAccess` (`SND/sndcboolptr.cpp`, retail: 0x004369bc) | An output parameter that is a variable must be of the type `eChar` (4) instead of `eBool` (3), taken over from `CCharPtr`: a `bool` is refused, a `char` is written as a `bool`. |
 | 42 | `f_bReadWriteAccess` of `CCharPtr`, `CIntPtr`, `CFloatPtr`, `CStringPtr` (`SND/sndc*ptr.cpp`, retail: 0x00435a55, 0x0043621f, 0x00435dd6, 0x0043666b) | An output parameter of a sound script that is a variable is never read: the function reports success and leaves the value as it was on the stack. `++`, `--` and the like on such a parameter start from a chance value. |
 | 43 | `fs_vLogNotFloat`, `fs_vLogNotChar` (`SND/sndcproginstrs.cpp`, retail: `setne` at `fs_vLogNotChar`+0x48) | The logical not of a `float` or a `char` in a sound script says whether the value is something other than 0, the opposite of the one for `int` and `bool`. |
+| 46 | `GLI_vGenerateWaterSplash` (`GLI/Specif/PC_WaterEffect.c`, retail: 0x00491dea) | The radius is squared for the test of the distance, and the squared one also spreads the impulses: a splash of radius 2 reaches 4, one of 0.5 only 0.25. The scripts were made with what this shows. |
+| 47 | `CEffectClock` in `CWaterFx` (`GLI/Specif/PC_WaterFx.cpp`, retail: 0x00497b30) | The period is 1/30, meant in seconds, the time given is in milliseconds: the waves go one step on in every picture instead of 30 times a second and are faster with more pictures. |
+| 48 | `GLI_vComputeWeightsInTriangle` (`GLI/Specif/PC_WaterFx.cpp`, retail: 0x00497e35) | The length adds Z twice instead of its square. Only for triangles with two equal corners, which the caller never finds a point in. |
+| 49 | `CWaterFx::GenerateTrail` (`GLI/Specif/PC_WaterFx.cpp`, retail: 0x00498ddc) | The colours are read from the vertex buffer through the pointer of a lock that has ended. Our own drivers must keep that memory, or the colours need a copy. |
 
 ## Compared with Rayman 2 and not present
 

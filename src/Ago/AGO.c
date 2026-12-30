@@ -4172,13 +4172,13 @@ void AGO_vAddParticleContd(unsigned int PartType, struct MTH3D_tdstVector_ *p_st
     case 7002:
         break;
     case 7005:
-        FUN_00499690(p_stPosition, parameter);
+        GLI_vGenerateWaterFxWave(p_stPosition, parameter);
         break;
     case 7006:
-        FUN_004996c0(p_stPosition, (int)p_stDirection->xX, parameter);
+        GLI_vSetWaterFxRain(p_stPosition, (int)p_stDirection->xX, parameter);
         break;
     case 7007:
-        FUN_00499700(p_stPosition, p_stDirection);
+        GLI_vMoveWaterFx(p_stPosition, p_stDirection);
         break;
     case 7008:
     {

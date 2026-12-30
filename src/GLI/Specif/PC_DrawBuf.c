@@ -760,7 +760,7 @@ long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short 
     if (GLI_M_bIsEffectActive(GLI_C_lEffectWaterCircles) && GLI_lIsWaterEffectElement(p_stElement))
     {
         GLI_vSetWaterEffectSize(p_stElement->hVisualMaterial->a_stMultiMaterial[GLI_g_ulWaterEffectStage].pst_Texture->uwRealWidth);
-        GLI_vCreateWaterEffect(stDesc.FVF, d_xVertex, 4, lNbVertices, p_stElement->xNbFaces, (unsigned long)p_stIndexBuffer);
+        GLI_vCreateWaterEffect(stDesc.FVF, d_xVertex, 4, lNbVertices, p_stElement->xNbFaces, p_stIndexBuffer);
         if (GLI_g_ulWaterEffectStage == 0)
             p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulTextureProperties |= GLI_C_ulTextureWaterEffect;
         else

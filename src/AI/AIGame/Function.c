@@ -2277,7 +2277,7 @@ struct tdstNodeInterpret_* fn_p_st_SFX_IsLightReflectionPossible(struct HIE_tdst
 
 struct tdstNodeInterpret_* fn_p_st_SFX_IsWaterCirclesPossible(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    p_stValue->uDummy.uParam.lValue = FUN_00491510(NULL);
+    p_stValue->uDummy.uParam.lValue = GLI_bIsWaterEffectSupported(NULL);
     p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }

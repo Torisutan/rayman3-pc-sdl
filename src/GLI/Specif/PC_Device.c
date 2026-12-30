@@ -503,7 +503,7 @@ void GLI_vFreeVertexBuffersOfAllObjects(void)
     }
     GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, NULL, 0);
     GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 1, NULL, 0);
-    FUN_00499620();
+    GLI_vClearWaterFx();
     FUN_00497ab0();
     FUN_00497580();
 }

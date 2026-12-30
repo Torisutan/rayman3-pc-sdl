@@ -3861,7 +3861,7 @@ struct tdstNodeInterpret_* fn_p_stWaterEffect_SetRandomPerturbationGeneration(st
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     lValue2 = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue;
 
-    FUN_00491da0(lValue1, lValue2);
+    GLI_vSetRandomWaterImpulses(lValue1, lValue2);
 
     return p_stTree;
 }
@@ -3873,7 +3873,7 @@ struct tdstNodeInterpret_* fn_p_stWaterEffect_GenerateImpulse(struct HIE_tdstSup
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     stPosition = stParam.uDummy.uParam.stVectorValue;
-    FUN_00491c00(&stPosition);
+    GLI_vGenerateWaterImpulse(&stPosition);
 
     return p_stTree;
 }
@@ -3892,7 +3892,7 @@ struct tdstNodeInterpret_* fn_p_stWaterEffect_GenerateSplash(struct HIE_tdstSupe
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     lValue = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue;
 
-    FUN_00491dc0(&stPosition, xValue, lValue);
+    GLI_vGenerateWaterSplash(&stPosition, xValue, lValue);
 
     return p_stTree;
 }

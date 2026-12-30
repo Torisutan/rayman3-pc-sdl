@@ -31,7 +31,7 @@ long FUN_00496ac0(void)
     GLI_g_stCaps.ulMaxStreams = stCaps.MaxStreams;
     if (stCaps.TextureCaps & D3DPTEXTURECAPS_PERSPECTIVE)
         GLI_g_stCaps.ulTextureCaps |= 4;
-    if (!FUN_00491510(&stCaps))
+    if (!GLI_bIsWaterEffectSupported(&stCaps))
         GLI_vActivateEffects(GLI_C_lEffectWaterCircles, FALSE);
     if (!FUN_00496a90(&stCaps))
         GLI_vActivateEffects(GLI_C_lEffectLightReflection, FALSE);
