@@ -81,7 +81,7 @@ extern struct MTH3D_tdstVector_ stVectorStack[11000];
 void fn_vComputeDeformationPS2(struct GEO_tdstGeometricObject_* p_stGeoObj, unsigned int ulNbVertices, unsigned int ulChannelNumber, struct tdstPLA_Deformation_* p_stDeformation, struct GEO_tdstElementDeformationSetInfo_* p_stDeformationSetInfo);
 void FastPS2Copy(void* pDest_, void* pSrc_, unsigned int NbChars);
 void GLI_PS2GL_CleanSpecifForPO(struct PO_tdstPhysicalObject_* PO);
-void GLI_vApplyChangesToObjectVertices(struct GEO_tdstGeometricObject_* p_stObject, unsigned char bWithShadow);
+void GLI_vApplyChangesToObjectVertices(struct GEO_tdstGeometricObject_* p_stObject, unsigned char bWithNormals);
 void GLI_vCleanDispTemporaryDataSPO(struct HIE_tdstSuperObject_* h_SuperObject);
 unsigned char PLA_bCheckDistForDEnv(struct HIE_tdstSuperObject_* p_stActorSO);
 unsigned char PLA_bCheckDistForMorph(struct HIE_tdstSuperObject_* p_stActorSO);

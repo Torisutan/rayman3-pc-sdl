@@ -4,8 +4,8 @@
 #include "GLI/Specif/d3d8.h"
 struct GEO_tdstElementIndexedTriangles_;
 void FUN_00497ab0(void);
-void FUN_00497980(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
-long FUN_00497ac0(struct GEO_tdstElementIndexedTriangles_* p_stElement);
+void GLI_vAddGrassFx(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
+long GLI_lIsGrassFxElement(struct GEO_tdstElementIndexedTriangles_* p_stElement);
 void GLI_vSelectGrass(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
 void GLI_vBeginGrass(D3DMATRIX *p_stMatrix);
 int GLI_bNextGrassPass(void);

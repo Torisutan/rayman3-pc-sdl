@@ -44,7 +44,7 @@ void ISI_ColGEOToISI(short *psDst, const float *pfSrc, long lCount)
     }
 }
 
-void FUN_00587730(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap)
+void ISI_fn_vConvertColorsWithLightMap(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap)
 {
     unsigned long *p_ul = p_ulDst;
     unsigned long *p_ulEnd = p_ul + lCount;
@@ -70,7 +70,7 @@ void FUN_00587730(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_f
     }
 }
 
-void FUN_00587860(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap)
+void ISI_fn_vConvertSquaredColors(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap)
 {
     unsigned long *p_ul = p_ulDst;
     unsigned long *p_ulEnd = p_ul + lCount;
@@ -123,7 +123,7 @@ void FUN_00587860(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_f
     }
 }
 
-void FUN_00587b40(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fTable)
+void ISI_fn_vConvertColors(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fTable)
 {
     unsigned long *p_ul = p_ulDst;
     unsigned long *p_ulEnd = p_ul + lCount;

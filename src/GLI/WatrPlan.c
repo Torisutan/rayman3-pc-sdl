@@ -164,7 +164,7 @@ void GLI_vSinusEffetOn3DVertex(struct MTH3D_tdstVector_ *p_stOut, struct MTH3D_t
     p_stOut->xZ = xNewZ;
 }
 
-void FUN_0048aaa0(struct MTH3D_tdstVector_ *p_stOut, struct MTH3D_tdstVector_ *p_stIn, struct MTH3D_tdstVector_ *p_stNormal)
+void GLI_vApplySinusToVertexAndNormal(struct MTH3D_tdstVector_ *p_stOut, struct MTH3D_tdstVector_ *p_stIn, struct MTH3D_tdstVector_ *p_stNormal)
 {
     MTH_tdxReal xBase;
     MTH_tdxReal xNewX;
@@ -195,7 +195,7 @@ void FUN_0048aaa0(struct MTH3D_tdstVector_ *p_stOut, struct MTH3D_tdstVector_ *p
     MTH3D_M_vNormalizeVector(p_stNormal, p_stNormal);
 }
 
-void FUN_0048abf0(struct MTH3D_tdstVector_ *p_stOut, struct MTH3D_tdstVector_ *p_stIn, float xFactor)
+void GLI_vApplySinusToVertexWithFactor(struct MTH3D_tdstVector_ *p_stOut, struct MTH3D_tdstVector_ *p_stIn, float xFactor)
 {
     MTH_tdxReal xBase;
     MTH_tdxReal xNewX, xNewY, xNewZ;
@@ -274,7 +274,7 @@ void GLI_vWaterplaneDisable2DSinus(void)
 {
 }
 
-void FUN_0048adf0(struct MTH3D_tdstVector_ *p_stIn, struct MTH3D_tdstVector_ *p_stNormal)
+void GLI_vComputeSinusNormal(struct MTH3D_tdstVector_ *p_stIn, struct MTH3D_tdstVector_ *p_stNormal)
 {
     MTH_tdxReal xBase;
     MTH_tdxReal xIndex;

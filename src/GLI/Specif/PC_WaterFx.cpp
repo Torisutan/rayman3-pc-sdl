@@ -828,7 +828,7 @@ extern "C" void FUN_00499620(void)
     DAT_0063be70.Clear();
 }
 
-extern "C" void FUN_00499630(void *hObject, GEO_tdstElementIndexedTriangles_ *p_stElement, void *hRLI)
+extern "C" void GLI_vAddWaterFx(void *hObject, GEO_tdstElementIndexedTriangles_ *p_stElement, void *hRLI)
 {
     CUnknownWater *pWater;
 
@@ -885,7 +885,7 @@ extern "C" void FUN_00499780(void)
         DAT_0063be7c |= pNode->m_pItem->m_bWaiting;
 }
 
-extern "C" long FUN_004997b0(GEO_tdstElementIndexedTriangles_ *p_stElement)
+extern "C" long GLI_lIsWaterFxElement(GEO_tdstElementIndexedTriangles_ *p_stElement)
 {
     GLI_tdstMaterial_ *p_stMaterial = p_stElement->hVisualMaterial;
     long               bFound = FALSE;

@@ -7,8 +7,8 @@ struct GLD_tdstViewportAttributes_;
 struct GLI_tdstMaterial_;
 struct MTH3D_tdstVector_;
 void FUN_00497580(void);
-void FUN_00497590(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
-long FUN_004975e0(struct GEO_tdstElementIndexedTriangles_* p_stElement);
+void GLI_vAddFireFx(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
+long GLI_lIsFireFxElement(struct GEO_tdstElementIndexedTriangles_* p_stElement);
 void GLI_vDrawFire(struct GLD_tdstViewportAttributes_ *p_stViewport, struct MTH3D_tdstVector_ *p_stPosition, struct GEO_tdstElementIndexedTriangles_ *p_stElement, struct GLI_tdstMaterial_ *p_stMaterial);
 
 #endif

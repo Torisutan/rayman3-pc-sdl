@@ -169,7 +169,7 @@ void fn_vCreateVertexBuffersOfFamilies(long _lPass)
             {
                 GLI_lCreateObjectVertexBuffers(&g_a512_hBufferedObjects[i], &g_a512_hBufferedRadiosities[i], &g_a512_pvBufferedTransitions[i], 1, g_a512_pvBufferedTransitions[0], 0);
                 if ((void*)_lPass == g_a512_pvBufferedTransitions[i])
-                    FUN_00488210(g_a512_hBufferedObjects[i], g_a512_hBufferedRadiosities[i], g_a512_pvBufferedTransitions[i], (void*)1);
+                    GLI_lAddObjectToVertexBuffers(g_a512_hBufferedObjects[i], g_a512_hBufferedRadiosities[i], g_a512_pvBufferedTransitions[i], TRUE);
                 GLI_vCopyObjectVertexBuffers();
             }
         }
@@ -194,14 +194,14 @@ void fn_vCreateVertexBuffersOfSectors(long _lPass)
         for (i = 0; i < lNbObjects; i++)
         {
             if (g_a512_pvBufferedTransitions[i] == NULL && !g_a512_hBufferedObjects[i]->ucTransparencyIsDeformed && !g_a512_hBufferedObjects[i]->ucIsDeformed)
-                FUN_00488210(g_a512_hBufferedObjects[i], g_a512_hBufferedRadiosities[i], g_a512_pvBufferedTransitions[i], NULL);
+                GLI_lAddObjectToVertexBuffers(g_a512_hBufferedObjects[i], g_a512_hBufferedRadiosities[i], g_a512_pvBufferedTransitions[i], FALSE);
         }
         for (i = 0; i < lNbObjects; i++)
         {
             if (g_a512_pvBufferedTransitions[i] == NULL && (g_a512_hBufferedObjects[i]->ucTransparencyIsDeformed || g_a512_hBufferedObjects[i]->ucIsDeformed))
             {
                 GLI_lCreateObjectVertexBuffers(&g_a512_hBufferedObjects[i], &g_a512_hBufferedRadiosities[i], &g_a512_pvBufferedTransitions[i], 1, NULL, 1);
-                FUN_00488210(g_a512_hBufferedObjects[i], g_a512_hBufferedRadiosities[i], g_a512_pvBufferedTransitions[i], NULL);
+                GLI_lAddObjectToVertexBuffers(g_a512_hBufferedObjects[i], g_a512_hBufferedRadiosities[i], g_a512_pvBufferedTransitions[i], FALSE);
             }
         }
     }
@@ -211,7 +211,7 @@ void fn_vCreateVertexBuffersOfSectors(long _lPass)
         for (i = 0; i < lNbObjects; i++)
         {
             if (g_a512_pvBufferedTransitions[i] != NULL)
-                FUN_00488210(g_a512_hBufferedObjects[i], g_a512_hBufferedRadiosities[i], g_a512_pvBufferedTransitions[i], NULL);
+                GLI_lAddObjectToVertexBuffers(g_a512_hBufferedObjects[i], g_a512_hBufferedRadiosities[i], g_a512_pvBufferedTransitions[i], FALSE);
         }
     }
 }

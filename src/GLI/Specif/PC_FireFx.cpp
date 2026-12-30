@@ -246,13 +246,13 @@ extern "C" void FUN_00497580(void)
     DAT_0063be58.Clear();
 }
 
-extern "C" void FUN_00497590(GEO_tdstElementIndexedTriangles_ *p_stElement)
+extern "C" void GLI_vAddFireFx(GEO_tdstElementIndexedTriangles_ *p_stElement)
 {
     if (DAT_0063be58.Find(p_stElement) == NULL)
         DAT_0063be58.Add(new CUnknownFire(p_stElement));
 }
 
-extern "C" long FUN_004975e0(struct GEO_tdstElementIndexedTriangles_* p_stElement)
+extern "C" long GLI_lIsFireFxElement(struct GEO_tdstElementIndexedTriangles_* p_stElement)
 {
     struct GLI_tdstMaterial_* p_stMaterial = p_stElement->hVisualMaterial;
     long bFound = FALSE;

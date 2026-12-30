@@ -163,7 +163,7 @@ void SHW_fn_vInitShadow(short _hGLDDevice, int bMustAlloc)
             GEO_vCreateElementIndexedTriangles(*p_hHandleGeoShwObj, p_hHandleOfElementForShadow, 48, 100, 1);
         }
         GEO_vSetVisualMaterialOfIndexedTriangles(*p_hHandleGeoShwObj, *p_hHandleOfElementForShadow, g_hShadowPolygonVisualMaterial);
-        FUN_004894f0(*p_hHandleGeoShwObj);
+        GLI_lCreateShadowObjectBuffers(*p_hHandleGeoShwObj);
     }
 
     HMU_fn_vSetActualNormalMemoryBlock(ucOldHMUNormalBloc);

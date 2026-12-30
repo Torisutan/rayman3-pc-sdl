@@ -32,13 +32,13 @@
 #include "GLI/Specif/PC_WaterFx.h"
 
 #define GLI_M_vDrawElement(_p_stBuffers, _lStage, _eType, _lFirstIndex, _lNbPrimitives) \
-    if ((_p_stBuffers)->a5_p_stUVBuffer[_lStage]) \
+    if ((_p_stBuffers)->a5_p_stColorBuffer[_lStage]) \
         GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, GLI_g_ulVertexShader); \
     else \
         GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, (_p_stBuffers)->ulFVF); \
     GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, (_p_stBuffers)->p_stVertexBuffer, (_p_stBuffers)->ulVertexSize); \
-    if ((_p_stBuffers)->a5_p_stUVBuffer[_lStage]) \
-        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 1, (_p_stBuffers)->a5_p_stUVBuffer[_lStage], 4); \
+    if ((_p_stBuffers)->a5_p_stColorBuffer[_lStage]) \
+        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 1, (_p_stBuffers)->a5_p_stColorBuffer[_lStage], 4); \
     GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, (_p_stBuffers)->p_stIndexBuffer, (_p_stBuffers)->ulFirstVertex); \
     GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, (_eType), 0, (_p_stBuffers)->ulNbPoints, (_lFirstIndex), (_lNbPrimitives))
 #define GLI_M_vLockElement(_p_stBuffers, _p_ulVertex, _ucSize) \
@@ -758,7 +758,7 @@ void GLI_vDrawIndexedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
     long lStage;
     long bOpaque;
 
-    if ((p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulTextureProperties & 0x2000) == 0x2000)
+    if ((p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulTextureProperties & GLI_C_ulTextureGrassFx) == GLI_C_ulTextureGrassFx)
         GLI_vSelectGrass(p_stElement);
     if (p_stElement->hVisualMaterial->ulMultiTextureType == 2)
         return;
@@ -774,7 +774,7 @@ void GLI_vDrawIndexedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
     bOpaque = TRUE;
     do
     {
-        if ((p_stElement->hVisualMaterial->a_stMultiMaterial[lStage].ulTextureProperties & 0x200) == 0x200)
+        if ((p_stElement->hVisualMaterial->a_stMultiMaterial[lStage].ulTextureProperties & GLI_C_ulTextureWaterEffect) == GLI_C_ulTextureWaterEffect)
             GLI_vDrawWaterCircles();
         else
         {
@@ -822,12 +822,12 @@ void GLI_vDrawIndexedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
                     }
                 }
             }
-            if ((p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulTextureProperties & 0x1000) == 0x1000)
+            if ((p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulTextureProperties & GLI_C_ulTextureWaterFx) == GLI_C_ulTextureWaterFx)
             {
                 if (lStage == 0)
                     GLI_vDrawWater(p_stElement, (D3DMATRIX *)&GLI_BIG_GLOBALS->gs_st_CurrentMatrix->stTransformMatrix);
             }
-            else if ((p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulTextureProperties & 0x4000) == 0x4000)
+            else if ((p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulTextureProperties & GLI_C_ulTextureFireFx) == GLI_C_ulTextureFireFx)
             {
                 if (lStage == 0)
                     GLI_vDrawFire(GLI_g_p_stCurrentViewport, (struct MTH3D_tdstVector_ *)&GLI_BIG_GLOBALS->gs_st_CurrentMatrix->stTransformMatrix.stCol_3, p_stElement, p_stElement->hVisualMaterial);

@@ -5,16 +5,16 @@
 
 struct GEO_tdstElementIndexedTriangles_;
 
-void FUN_0049a250(void);
+void GLI_vReleaseHeatFx(void);
 BOOL FUN_00499fe0(D3DCAPS8 *p_stCaps);
-long FUN_0049a3d0(struct GEO_tdstElementIndexedTriangles_* p_stElement);
+long GLI_lIsHeatFxElement(struct GEO_tdstElementIndexedTriangles_* p_stElement);
 
-void FUN_00499fd0(unsigned long ulSize);
-BOOL FUN_0049a010(unsigned long ulParam);
+void GLI_vSetHeatFxSize(unsigned long ulSize);
+BOOL GLI_bCreateHeatFx(unsigned long ulParam);
 
 void GLI_vAnimateHeatTexture(void);
 void GLI_vSetHeatTexture(void);
 
-extern unsigned long DAT_007e3a80;
+extern unsigned long GLI_g_ulHeatFxStage;
 
 #endif

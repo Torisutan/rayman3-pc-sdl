@@ -11,6 +11,12 @@ struct GLI_tdstAnimatedTextureNode_ {
     struct GLI_tdstAnimatedTextureNode_* p_stNextDisplayNode;
 };
 
+/* ulTextureProperties: the texture's name asks for an effect */
+#define GLI_C_ulTextureWaterEffect 0x200
+#define GLI_C_ulTextureWaterFx     0x1000
+#define GLI_C_ulTextureGrassFx     0x2000
+#define GLI_C_ulTextureFireFx      0x4000
+
 struct GLI_tdstMultiMaterial_ {
     struct GLI_tdstTexture_* pst_Texture;
     unsigned char c_Operator;

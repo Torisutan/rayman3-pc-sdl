@@ -22,14 +22,14 @@ unsigned long             DAT_0063bea4;
 signed char              *DAT_0063bea8;
 unsigned long             DAT_0063beac;
 unsigned long             DAT_0063be88;
-unsigned long             DAT_007e3a80;
+unsigned long             GLI_g_ulHeatFxStage;
 unsigned long             DAT_007e3a84;
 signed char              *DAT_007e3a88;
 unsigned long             DAT_005c0514 = 32;
 
 void FUN_0049a150(void);
 
-void FUN_00499fd0(unsigned long ulSize)
+void GLI_vSetHeatFxSize(unsigned long ulSize)
 {
     DAT_005c0514 = ulSize / 4;
 }
@@ -44,7 +44,7 @@ BOOL FUN_00499fe0(D3DCAPS8 *p_stCaps)
     return DAT_0063be90;
 }
 
-BOOL FUN_0049a010(unsigned long ulParam)
+BOOL GLI_bCreateHeatFx(unsigned long ulParam)
 {
     long i;
     long lColor;
@@ -76,10 +76,10 @@ BOOL FUN_0049a010(unsigned long ulParam)
         }
         if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetPaletteEntries(GLI_g_p_stD3DDevice, 2, DAT_0063be9c)))
         {
-            FUN_0049a250();
+            GLI_vReleaseHeatFx();
             return FALSE;
         }
-        DAT_007e3a80 = 0;
+        GLI_g_ulHeatFxStage = 0;
         DAT_0063be94 = TRUE;
     }
     return TRUE;
@@ -101,7 +101,7 @@ void FUN_0049a150(void)
     }
     if (FAILED(hr))
     {
-        FUN_0049a250();
+        GLI_vReleaseHeatFx();
         return;
     }
     DAT_007e3a88 = NULL;
@@ -109,7 +109,7 @@ void FUN_0049a150(void)
         DAT_0063bea8[i] = (FLOAT_RANGED_RANDOM(-1.0f, 1.0f) > 0.0f) ? 1 : -1;
 }
 
-void FUN_0049a250(void)
+void GLI_vReleaseHeatFx(void)
 {
     if (DAT_0063bea8 != NULL)
     {
@@ -188,7 +188,7 @@ void GLI_vAnimateHeatTexture(void)
     }
 }
 
-long FUN_0049a3d0(struct GEO_tdstElementIndexedTriangles_* p_stElement)
+long GLI_lIsHeatFxElement(struct GEO_tdstElementIndexedTriangles_* p_stElement)
 {
     struct GLI_tdstMaterial_* p_stMaterial = p_stElement->hVisualMaterial;
     long bFound = FALSE;
@@ -202,7 +202,7 @@ long FUN_0049a3d0(struct GEO_tdstElementIndexedTriangles_* p_stElement)
             p_szName = p_stMaterial->a_stMultiMaterial[i].pst_Texture->szFileName;
             if (p_szName != NULL && *p_szName != 0 && (strstr(p_szName, "_heatfx") != NULL || strstr(p_szName, "_HEATFX") != NULL))
             {
-                DAT_007e3a80 = i;
+                GLI_g_ulHeatFxStage = i;
                 bFound = TRUE;
                 break;
             }

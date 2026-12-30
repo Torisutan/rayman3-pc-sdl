@@ -40,7 +40,7 @@ void SHW_fn_vCloseShadow(short hDevice)
     for (i = 10; i != 0; i--, p_hHandleGeoShwObj++)
     {
         if (*p_hHandleGeoShwObj)
-            FUN_00489500(*p_hHandleGeoShwObj);
+            GLI_lReleaseShadowObjectBuffers(*p_hHandleGeoShwObj);
     }
     GLI_vReleaseShadowVolumeBuffers();
 }
@@ -86,7 +86,7 @@ void SHW_fn_vSentToViewPort(struct GLD_tdstViewportAttributes_* _p_stVpt, struct
         lAdditionnalDrawMask = - GLI_C_lNotForceZSorting - GLI_C_lIsWriteZBuffer;
     }
 
-    FUN_00489aa0(_hHandleOfGeometricShadowObject);
+    GLI_vFillObjectBuffers(_hHandleOfGeometricShadowObject);
     GLI_vResetCurrentElement();
     GLI_xSendObjectToViewportWithLights(_p_stVpt, _hHandleOfGeometricShadowObject, lAdditionnalDrawMask | _lSectorDrawmask);
     GLI_vSetGlobalAlpha(fGlobalAlphaTemp);

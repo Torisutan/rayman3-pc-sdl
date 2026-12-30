@@ -25,10 +25,10 @@
 #include "GLI/Specif/PC_WaterFx.h"
 
 
-long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, long lNbPoints, unsigned char bShared);
-void FUN_00489850(ACP_tdxHandleOfObject hObject, unsigned char bUnknown);
+long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, long lNbPoints, unsigned char bWithLightMap);
+void GLI_vUpdateObjectVertices(ACP_tdxHandleOfObject hObject, unsigned char bWithNormals);
 
-long FUN_00489020(ACP_tdxHandleOfObject hObject, short xElement);
+long GLI_lCreateEmptyElementBuffers(ACP_tdxHandleOfObject hObject, short xElement);
 
 signed char GLI_g_cCurrentVertexBuffers = 0;
 unsigned long GLI_g_ulVertexShader = 0;
@@ -41,17 +41,17 @@ unsigned char GLI_g_ucVertexBufferLockFlags;
 unsigned long GLI_g_ulObjectFVF;
 long GLI_g_lColorsHaveOwnStream;
 long GLI_g_lNbColorBuffers;
-long GLI_g_lNbVertexBuffers;
+long GLI_g_lNbObjectUVLayers;
 unsigned long GLI_g_a2_ulMaxObjectVertices[2];
 unsigned long GLI_g_ulNbObjectVertices;
 long GLI_g_lNbObjectColors;
 long GLI_g_lNbObjectFloats;
 long GLI_g_lNbFloatsPerVertex;
-IDirect3DVertexBuffer8 *GLI_g_a2_p_stVertexBuffers[5][2];
+IDirect3DVertexBuffer8 *GLI_g_a5_a2_p_stColorBuffers[5][2];
 void *GLI_g_a2_p_vVertexCopies[2];
 IDirect3DVertexBuffer8 *GLI_g_a2_p_stObjectVertexBuffers[2];
 
-long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, void *p_vUnknown2, void *p_vUnknown3)
+long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, void *pvTransition, long bKeepVertexCopy)
 {
     struct GEO_tdstElementIndexedTriangles_ *p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[xElement];
     unsigned long *d_ulColor = NULL;
@@ -98,7 +98,7 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
         HRESULT hr = GLI_g_p_stD3DDevice->lpVtbl->CreateIndexBuffer(GLI_g_p_stD3DDevice, p_stElement->xNbFaces * 3 * sizeof(short), ulUsage, D3DFMT_INDEX16, D3DPOOL_SYSTEMMEM, &p_stIndexBuffer);
         if (FAILED(hr))
         {
-            GLI_g_ucVertexBufferLockFlags &= ~2;
+            GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
             GLI_vReportD3DError(hr);
             return 0;
         }
@@ -108,7 +108,7 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
         HRESULT hr = GLI_g_p_stD3DDevice->lpVtbl->CreateIndexBuffer(GLI_g_p_stD3DDevice, (p_stElement->xNbListTriangles * 3 + p_stElement->xNbStripIndices) * sizeof(short), ulUsage, D3DFMT_INDEX16, D3DPOOL_SYSTEMMEM, &p_stIndexBuffer);
         if (FAILED(hr))
         {
-            GLI_g_ucVertexBufferLockFlags &= ~2;
+            GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
             GLI_vReportD3DError(hr);
             return 0;
         }
@@ -125,7 +125,7 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
         GLI_vReleaseColorBuffers();
         GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]->lpVtbl->Release(GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]);
         p_stIndexBuffer->lpVtbl->Release(p_stIndexBuffer);
-        GLI_g_ucVertexBufferLockFlags &= ~2;
+        GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
         return 0;
     }
     p_xVertex += GLI_g_lNbObjectFloats;
@@ -133,29 +133,29 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
     {
         for (i = 0; i < GLI_g_lNbColorBuffers; i++)
         {
-            if (FAILED(GLI_g_a2_p_stVertexBuffers[i][GLI_g_cCurrentVertexBuffers]->lpVtbl->Lock(GLI_g_a2_p_stVertexBuffers[i][GLI_g_cCurrentVertexBuffers], 0, 0, (BYTE **)&a5_p_ulColor[i], D3DLOCK_DISCARD)))
+            if (FAILED(GLI_g_a5_a2_p_stColorBuffers[i][GLI_g_cCurrentVertexBuffers]->lpVtbl->Lock(GLI_g_a5_a2_p_stColorBuffers[i][GLI_g_cCurrentVertexBuffers], 0, 0, (BYTE **)&a5_p_ulColor[i], D3DLOCK_DISCARD)))
             {
                 GLI_vReleaseColorBuffers();
                 GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]->lpVtbl->Release(GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]);
                 p_stIndexBuffer->lpVtbl->Release(p_stIndexBuffer);
-                GLI_g_ucVertexBufferLockFlags &= ~2;
+                GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
                 return 0;
             }
             a5_p_ulColor[i] += GLI_g_lNbObjectColors;
         }
     }
-    if (fn_bLevelHasTransitionMemory() && p_vUnknown2)
+    if (fn_bLevelHasTransitionMemory() && pvTransition)
         GAM_fn_vSetEngineInTransitionMode();
     lNbVertices = xNbMax;
     p_stBuffers = (struct GLI_tdstElementBuffers_ *)HMU_fn_p_vMalloc(sizeof(struct GLI_tdstElementBuffers_) + (p_stElement->xNbUVStages + 1) * lNbVertices * sizeof(short), 1);
-    if (fn_bLevelHasTransitionMemory() && p_vUnknown2)
+    if (fn_bLevelHasTransitionMemory() && pvTransition)
         GAM_fn_vSetEngineInLevelMode();
     if (p_stBuffers == NULL)
     {
         GLI_vReleaseColorBuffers();
         GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]->lpVtbl->Release(GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]);
         p_stIndexBuffer->lpVtbl->Release(p_stIndexBuffer);
-        GLI_g_ucVertexBufferLockFlags &= ~2;
+        GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
         return 0;
     }
     p_stBuffers->ulFVF = GLI_g_ulObjectFVF;
@@ -168,16 +168,16 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
     for (i = 0; i < GLI_g_lNbColorBuffers; i++)
     {
         if (GLI_g_lColorsHaveOwnStream)
-            p_stBuffers->a5_p_stUVBuffer[i] = GLI_g_a2_p_stVertexBuffers[i][GLI_g_cCurrentVertexBuffers];
+            p_stBuffers->a5_p_stColorBuffer[i] = GLI_g_a5_a2_p_stColorBuffers[i][GLI_g_cCurrentVertexBuffers];
         else
-            p_stBuffers->a5_p_stUVBuffer[i] = NULL;
+            p_stBuffers->a5_p_stColorBuffer[i] = NULL;
     }
     for (i = (short)GLI_g_lNbColorBuffers; i < 5; i++)
-        p_stBuffers->a5_p_stUVBuffer[i] = NULL;
+        p_stBuffers->a5_p_stColorBuffer[i] = NULL;
     if (FAILED(p_stIndexBuffer->lpVtbl->Lock(p_stIndexBuffer, 0, 0, (BYTE **)&p_xIndex, D3DLOCK_DISCARD)))
     {
         p_stIndexBuffer->lpVtbl->Release(p_stIndexBuffer);
-        GLI_g_ucVertexBufferLockFlags &= ~2;
+        GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
         return 0;
     }
     p_xBufferIndex = p_stBuffers->a_xIndex;
@@ -194,12 +194,12 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
             if (p_stElement->ulMultiTextureFunction == 3 || p_stElement->ulMultiTextureFunction == 4 || p_stElement->ulMultiTextureFunction == 6)
             {
                 d_ulLightMapColor = (unsigned long *)HMU_fn_p_vMalloc(ISI_fn_xGetNbVertexRLI(hRLI) * sizeof(unsigned long), 1);
-                FUN_00587860(d_ulLightMapColor, p_xColor, ISI_fn_xGetNbVertexRLI(hRLI), NULL);
+                ISI_fn_vConvertSquaredColors(d_ulLightMapColor, p_xColor, ISI_fn_xGetNbVertexRLI(hRLI), NULL);
             }
-            FUN_00587b40(d_ulColor, p_xColor, ISI_fn_xGetNbVertexRLI(hRLI), NULL);
+            ISI_fn_vConvertColors(d_ulColor, p_xColor, ISI_fn_xGetNbVertexRLI(hRLI), NULL);
         }
         else
-            FUN_00587b40(d_ulColor, p_xColor, ISI_fn_xGetNbVertexRLI(hRLI), GLI_g_a_xLightMap);
+            ISI_fn_vConvertColors(d_ulColor, p_xColor, ISI_fn_xGetNbVertexRLI(hRLI), GLI_g_a_xLightMap);
     }
     p_stBuffers->ulNbPoints = lNbVertices;
     if (p_stElement->xNbOptimizedVertices == 0)
@@ -309,7 +309,7 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
                     k = p_stElement->xNbUVStages;
                 else
                     k = p_stElement->xNbUVStages + 1;
-                for (; k < GLI_g_lNbVertexBuffers; k++)
+                for (; k < GLI_g_lNbObjectUVLayers; k++)
                 {
                     p_xVertex += 2;
                     GLI_g_lNbObjectFloats += 2;
@@ -425,7 +425,7 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
                 k = p_stElement->xNbUVStages;
             else
                 k = p_stElement->xNbUVStages + 1;
-            for (; k < GLI_g_lNbVertexBuffers; k++)
+            for (; k < GLI_g_lNbObjectUVLayers; k++)
             {
                 p_xVertex += 2;
                 GLI_g_lNbObjectFloats += 2;
@@ -461,26 +461,26 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
         HMU_fn_vFree((void **)&d_ulColor, 1);
     if ((p_stElement->ulMultiTextureFunction == 3 || p_stElement->ulMultiTextureFunction == 4 || p_stElement->ulMultiTextureFunction == 6) && d_ulLightMapColor)
         HMU_fn_vFree((void **)&d_ulLightMapColor, 1);
-    if (p_vUnknown3)
-        p_stBuffers->p_vUnknown0C = GLI_g_a2_p_vVertexCopies[GLI_g_cCurrentVertexBuffers];
+    if (bKeepVertexCopy)
+        p_stBuffers->p_vVertexCopy = GLI_g_a2_p_vVertexCopies[GLI_g_cCurrentVertexBuffers];
     else
-        p_stBuffers->p_vUnknown0C = NULL;
+        p_stBuffers->p_vVertexCopy = NULL;
     if (FAILED(GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]->lpVtbl->Unlock(GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers])))
     {
         GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]->lpVtbl->Release(GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]);
         HMU_fn_vFree((void **)&p_stBuffers, 1);
-        GLI_g_ucVertexBufferLockFlags &= ~2;
+        GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
         return 0;
     }
     if (GLI_g_lColorsHaveOwnStream)
     {
         for (i = 0; i < GLI_g_lNbColorBuffers; i++)
         {
-            if (FAILED(GLI_g_a2_p_stVertexBuffers[i][GLI_g_cCurrentVertexBuffers]->lpVtbl->Unlock(GLI_g_a2_p_stVertexBuffers[i][GLI_g_cCurrentVertexBuffers])))
+            if (FAILED(GLI_g_a5_a2_p_stColorBuffers[i][GLI_g_cCurrentVertexBuffers]->lpVtbl->Unlock(GLI_g_a5_a2_p_stColorBuffers[i][GLI_g_cCurrentVertexBuffers])))
             {
-                GLI_g_a2_p_stVertexBuffers[i][GLI_g_cCurrentVertexBuffers]->lpVtbl->Release(GLI_g_a2_p_stVertexBuffers[i][GLI_g_cCurrentVertexBuffers]);
+                GLI_g_a5_a2_p_stColorBuffers[i][GLI_g_cCurrentVertexBuffers]->lpVtbl->Release(GLI_g_a5_a2_p_stColorBuffers[i][GLI_g_cCurrentVertexBuffers]);
                 HMU_fn_vFree((void **)&p_stBuffers, 1);
-                GLI_g_ucVertexBufferLockFlags &= ~2;
+                GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
                 return 0;
             }
         }
@@ -491,16 +491,16 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
         GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]->lpVtbl->Release(GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]);
         p_stIndexBuffer->lpVtbl->Release(p_stIndexBuffer);
         HMU_fn_vFree((void **)&p_stBuffers, 1);
-        GLI_g_ucVertexBufferLockFlags &= ~2;
+        GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
         return 0;
     }
-    GLI_g_ucVertexBufferLockFlags &= ~2;
-    p_stBuffers->lUnknown3C = 0;
+    GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
+    p_stBuffers->lNotUsed = 0;
     p_stElement->p_xSpecialValue = (int)p_stBuffers;
     return 1;
 }
 
-long FUN_00488210(ACP_tdxHandleOfObject hObject, void* p_vUnknown1, void* p_vUnknown2, void* p_vUnknown3)
+long GLI_lAddObjectToVertexBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, void *pvTransition, long bKeepVertexCopy)
 {
     short xElement;
 
@@ -509,7 +509,7 @@ long FUN_00488210(ACP_tdxHandleOfObject hObject, void* p_vUnknown1, void* p_vUnk
         switch (hObject->d_xListOfElementsTypes[xElement])
         {
         case GEO_C_xElementIndexedTriangles:
-            FUN_00487170(hObject, p_vUnknown1, xElement, p_vUnknown2, p_vUnknown3);
+            GLI_lAddElementToObjectVertexBuffers(hObject, hRLI, xElement, pvTransition, bKeepVertexCopy);
             break;
         }
     }
@@ -518,7 +518,7 @@ long FUN_00488210(ACP_tdxHandleOfObject hObject, void* p_vUnknown1, void* p_vUnk
 
 #include "ISI.h"
 
-long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, long lNbPoints, unsigned char bUnknown)
+long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, long lNbPoints, unsigned char bWithLightMap)
 {
     struct GEO_tdstElementIndexedTriangles_ *p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[xElement];
     unsigned long *d_ulColor;
@@ -568,7 +568,7 @@ long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, lon
     {
         lStage++;
     } while (p_stElement->hVisualMaterial->a_stMultiMaterial[lStage].c_Flags & 0x40);
-    if (hRLI == NULL || bUnknown)
+    if (hRLI == NULL || bWithLightMap)
         p_stElement->xNbUVStages++;
     if (p_stElement->hVisualMaterial->ulMultiTextureType == 2)
         stDesc.FVF |= D3DFVF_TEX2;
@@ -598,21 +598,21 @@ long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, lon
         for (i = 0; i < p_stElement->xNbUVStages; i++)
             ulVertexSize += 2;
     }
-    if (hRLI == NULL || bUnknown)
+    if (hRLI == NULL || bWithLightMap)
         p_stElement->xNbUVStages--;
     if (p_stElement->xNumberOfIndexsUsed == 0)
         p_stElement->xNumberOfIndexsUsed = hObject->xNbPoints;
     xNbMax = (short)GLI_ulComputeNbVerticesOfElement(p_stElement);
     lNbVertices = xNbMax;
     ulSize = lNbVertices * ulVertexSize * 4;
-    while (GLI_g_ucVertexBufferLockFlags & 1)
+    while (GLI_g_ucVertexBufferLockFlags & GLI_C_ucBuffersWait)
         ;
-    GLI_g_ucVertexBufferLockFlags |= 2;
+    GLI_g_ucVertexBufferLockFlags |= GLI_C_ucBuffersInUse;
     {
         HRESULT hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, ulSize, stDesc.Usage, stDesc.FVF, D3DPOOL_DEFAULT, &p_stVertexBuffer);
         if (FAILED(hr))
         {
-            GLI_g_ucVertexBufferLockFlags &= ~2;
+            GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
             GLI_vReportD3DError(hr);
             return 0;
         }
@@ -621,7 +621,7 @@ long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, lon
         HRESULT hr = GLI_g_p_stD3DDevice->lpVtbl->CreateIndexBuffer(GLI_g_p_stD3DDevice, p_stElement->xNbFaces * 3 * 2, stDesc.Usage, D3DFMT_INDEX16, D3DPOOL_SYSTEMMEM, &p_stIndexBuffer);
         if (FAILED(hr))
         {
-            GLI_g_ucVertexBufferLockFlags &= ~2;
+            GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
             GLI_vReportD3DError(hr);
             return 0;
         }
@@ -631,7 +631,7 @@ long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, lon
     if (FAILED(p_stVertexBuffer->lpVtbl->Lock(p_stVertexBuffer, 0, 0, (BYTE **)&p_xVertex, D3DLOCK_DISCARD)))
     {
         p_stVertexBuffer->lpVtbl->Release(p_stVertexBuffer);
-        GLI_g_ucVertexBufferLockFlags &= ~2;
+        GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
         return 0;
     }
     d_xVertex = p_xVertex;
@@ -649,7 +649,7 @@ long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, lon
     {
         p_stVertexBuffer->lpVtbl->Release(p_stVertexBuffer);
         p_stIndexBuffer->lpVtbl->Release(p_stIndexBuffer);
-        GLI_g_ucVertexBufferLockFlags &= ~2;
+        GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
         return 0;
     }
     p_stBuffers->ulLastCoefChangeCounter = 2;
@@ -657,16 +657,16 @@ long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, lon
     p_stBuffers->p_stIndexBuffer = p_stIndexBuffer;
     p_stBuffers->ulVertexSize = ulVertexSize * 4;
     p_stBuffers->ulFVF = stDesc.FVF;
-    p_stBuffers->lUnknown3C = 0;
+    p_stBuffers->lNotUsed = 0;
     p_stBuffers->ulFirstVertex = 0;
     p_stBuffers->ulFirstPoint = 0;
-    p_stBuffers->p_vUnknown0C = NULL;
+    p_stBuffers->p_vVertexCopy = NULL;
     for (i = 0; i < 5; i++)
-        p_stBuffers->a5_p_stUVBuffer[i] = NULL;
+        p_stBuffers->a5_p_stColorBuffer[i] = NULL;
     if (FAILED(p_stIndexBuffer->lpVtbl->Lock(p_stIndexBuffer, 0, 0, (BYTE **)&p_xIndex, D3DLOCK_DISCARD)))
     {
         p_stIndexBuffer->lpVtbl->Release(p_stIndexBuffer);
-        GLI_g_ucVertexBufferLockFlags &= ~2;
+        GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
         return 0;
     }
     p_xBufferIndex = (unsigned short *)p_stBuffers->a_xIndex;
@@ -676,18 +676,18 @@ long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, lon
     {
         d_ulColor = (unsigned long *)HMU_fn_p_vMalloc(ISI_fn_xGetNbVertexRLI(hRLI) * sizeof(unsigned long), 1);
         p_xColor = (short *)ISI_fn_dGetVertexRLI(hRLI);
-        if (bUnknown)
+        if (bWithLightMap)
             d_xLightMapU = (float *)ISI_fn_dGetVertexRLILODLightMapU(hRLI, 0);
         if (p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != 3
             && (!hObject->d_dfVertexTransparency || hObject->ucTransparencyIsDeformed || hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulSetMaterialFunction] == NULL))
         {
-            if (GLI_g_stCaps.ulMaxStreams && bUnknown)
-                FUN_00587730(d_ulColor, p_xColor, ISI_fn_xGetNbVertexRLI(hRLI), d_xLightMapU);
+            if (GLI_g_stCaps.ulMaxStreams && bWithLightMap)
+                ISI_fn_vConvertColorsWithLightMap(d_ulColor, p_xColor, ISI_fn_xGetNbVertexRLI(hRLI), d_xLightMapU);
             else
-                FUN_00587b40(d_ulColor, p_xColor, ISI_fn_xGetNbVertexRLI(hRLI), d_xLightMapU);
+                ISI_fn_vConvertColors(d_ulColor, p_xColor, ISI_fn_xGetNbVertexRLI(hRLI), d_xLightMapU);
         }
         else
-            FUN_00587b40(d_ulColor, p_xColor, ISI_fn_xGetNbVertexRLI(hRLI), GLI_g_a_xLightMap);
+            ISI_fn_vConvertColors(d_ulColor, p_xColor, ISI_fn_xGetNbVertexRLI(hRLI), GLI_g_a_xLightMap);
     }
     p_stBuffers->ulNbPoints = lNbVertices;
     xNbVertices = 0;
@@ -737,7 +737,7 @@ long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, lon
                 *(struct ACP_tdst2DUVValues_ *)p_xVertex = p_stElement->d_stListOfElementUV[p_xUV[l * p_stElement->xNbFaces * 3]];
                 p_xVertex += 2;
             }
-            if (p_stElement->hVisualMaterial->ulMultiTextureType != 2 && hRLI != NULL && bUnknown)
+            if (p_stElement->hVisualMaterial->ulMultiTextureType != 2 && hRLI != NULL && bWithLightMap)
             {
                 p_xVertex[0] = 0.5f;
                 p_xVertex[1] = d_xLightMapU[*p_xPoint];
@@ -757,21 +757,21 @@ long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, lon
         p_xPoint++;
         p_xUV++;
     }
-    if (GLI_M_bIsEffectActive(GLI_C_lEffectWaterCircles) && FUN_00492580(p_stElement))
+    if (GLI_M_bIsEffectActive(GLI_C_lEffectWaterCircles) && GLI_lIsWaterEffectElement(p_stElement))
     {
-        FUN_004914f0(p_stElement->hVisualMaterial->a_stMultiMaterial[DAT_007e639c].pst_Texture->uwRealWidth);
-        FUN_004918b0(stDesc.FVF, d_xVertex, 4, lNbVertices, p_stElement->xNbFaces, (unsigned long)p_stIndexBuffer);
-        if (DAT_007e639c == 0)
-            p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulTextureProperties |= 0x200;
+        GLI_vSetWaterEffectSize(p_stElement->hVisualMaterial->a_stMultiMaterial[GLI_g_ulWaterEffectStage].pst_Texture->uwRealWidth);
+        GLI_vCreateWaterEffect(stDesc.FVF, d_xVertex, 4, lNbVertices, p_stElement->xNbFaces, (unsigned long)p_stIndexBuffer);
+        if (GLI_g_ulWaterEffectStage == 0)
+            p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulTextureProperties |= GLI_C_ulTextureWaterEffect;
         else
-            p_stElement->hVisualMaterial->a_stMultiMaterial[DAT_007e639c].c_Operator = 10;
+            p_stElement->hVisualMaterial->a_stMultiMaterial[GLI_g_ulWaterEffectStage].c_Operator = 10;
     }
-    if (GLI_M_bIsEffectActive(GLI_C_lEffectHeat) && FUN_0049a3d0(p_stElement))
+    if (GLI_M_bIsEffectActive(GLI_C_lEffectHeat) && GLI_lIsHeatFxElement(p_stElement))
     {
-        FUN_00499fd0(p_stElement->hVisualMaterial->a_stMultiMaterial[DAT_007e3a80].pst_Texture->uwRealWidth);
-        FUN_0049a010((unsigned long)p_stElement->hVisualMaterial);
+        GLI_vSetHeatFxSize(p_stElement->hVisualMaterial->a_stMultiMaterial[GLI_g_ulHeatFxStage].pst_Texture->uwRealWidth);
+        GLI_bCreateHeatFx((unsigned long)p_stElement->hVisualMaterial);
     }
-    if (hRLI != NULL && bUnknown)
+    if (hRLI != NULL && bWithLightMap)
         p_stBuffers->ulLightMapUVStage = p_stElement->xNbUVStages;
     else
         p_stBuffers->ulLightMapUVStage = (unsigned long)-1;
@@ -781,7 +781,7 @@ long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, lon
     {
         p_stVertexBuffer->lpVtbl->Release(p_stVertexBuffer);
         HMU_fn_vFree((void **)&p_stBuffers, 1);
-        GLI_g_ucVertexBufferLockFlags &= ~2;
+        GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
         return 0;
     }
     if (FAILED(p_stIndexBuffer->lpVtbl->Unlock(p_stIndexBuffer)))
@@ -789,15 +789,15 @@ long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, lon
         p_stVertexBuffer->lpVtbl->Release(p_stVertexBuffer);
         p_stIndexBuffer->lpVtbl->Release(p_stIndexBuffer);
         HMU_fn_vFree((void **)&p_stBuffers, 1);
-        GLI_g_ucVertexBufferLockFlags &= ~2;
+        GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
         return 0;
     }
-    GLI_g_ucVertexBufferLockFlags &= ~2;
+    GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
     p_stElement->p_xSpecialValue = (int)p_stBuffers;
     return 1;
 }
 
-BOOL FUN_00488b30(ACP_tdxHandleOfObject hObject, IDirect3DVertexBuffer8** p_p_stVertexBuffer, void** p_p_vVertex)
+BOOL GLI_bCreateCopyVertexBuffer(ACP_tdxHandleOfObject hObject, IDirect3DVertexBuffer8** p_p_stVertexBuffer, void** p_p_vVertex)
 {
     short                    xElement;
     long                     bFirst = TRUE;
@@ -838,25 +838,25 @@ BOOL FUN_00488b30(ACP_tdxHandleOfObject hObject, IDirect3DVertexBuffer8** p_p_st
             stDesc.FVF = p_stBuffers->ulFVF;
         }
     }
-    while (GLI_g_ucVertexBufferLockFlags & 1)
+    while (GLI_g_ucVertexBufferLockFlags & GLI_C_ucBuffersWait)
         ;
-    GLI_g_ucVertexBufferLockFlags |= 2;
+    GLI_g_ucVertexBufferLockFlags |= GLI_C_ucBuffersInUse;
     if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, stDesc.Size, stDesc.Usage, stDesc.FVF, D3DPOOL_DEFAULT, p_p_stVertexBuffer)))
     {
-        GLI_g_ucVertexBufferLockFlags &= ~2;
+        GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
         return FALSE;
     }
     if (FAILED((*p_p_stVertexBuffer)->lpVtbl->Lock(*p_p_stVertexBuffer, 0, 0, (BYTE **)p_p_vVertex, D3DLOCK_DISCARD)))
     {
         (*p_p_stVertexBuffer)->lpVtbl->Release(*p_p_stVertexBuffer);
-        GLI_g_ucVertexBufferLockFlags &= ~2;
+        GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
         return FALSE;
     }
-    GLI_g_ucVertexBufferLockFlags &= ~2;
+    GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
     return TRUE;
 }
 
-BOOL FUN_00488ca0(ACP_tdxHandleOfObject hDestObject, ACP_tdxHandleOfObject hObject, short xElement, IDirect3DVertexBuffer8* p_stVertexBuffer, void* p_vVertex, long* p_lOffset)
+BOOL GLI_bCopyElementBuffers(ACP_tdxHandleOfObject hDestObject, ACP_tdxHandleOfObject hObject, short xElement, IDirect3DVertexBuffer8* p_stVertexBuffer, void* p_vVertex, long* p_lOffset)
 {
     struct GEO_tdstElementIndexedTriangles_ *p_stDestElement = (struct GEO_tdstElementIndexedTriangles_ *)hDestObject->d_stListOfElements[xElement];
     struct GEO_tdstElementIndexedTriangles_ *p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[xElement];
@@ -883,17 +883,17 @@ BOOL FUN_00488ca0(ACP_tdxHandleOfObject hDestObject, ACP_tdxHandleOfObject hObje
     }
     p_stNewBuffers->ulLastCoefChangeCounter = p_stBuffers->ulLastCoefChangeCounter;
     p_stNewBuffers->p_stVertexBuffer = p_stVertexBuffer;
-    p_stNewBuffers->p_vUnknown0C = p_stBuffers->p_vUnknown0C;
+    p_stNewBuffers->p_vVertexCopy = p_stBuffers->p_vVertexCopy;
     p_stNewBuffers->p_stIndexBuffer = p_stNewIndexBuffer;
     p_stNewBuffers->ulVertexSize = p_stBuffers->ulVertexSize;
     p_stNewBuffers->ulFVF = p_stBuffers->ulFVF;
-    p_stNewBuffers->lUnknown3C = p_stBuffers->lUnknown3C;
+    p_stNewBuffers->lNotUsed = p_stBuffers->lNotUsed;
     p_stNewBuffers->ulFirstVertex = *p_lOffset;
     p_stNewBuffers->ulFirstPoint = p_stBuffers->ulFirstVertex;
     p_stNewBuffers->ulNbPoints = p_stBuffers->ulNbPoints;
     p_stNewBuffers->ulLightMapUVStage = p_stBuffers->ulLightMapUVStage;
     for (i = 0; i < 5; i++)
-        p_stNewBuffers->a5_p_stUVBuffer[i] = NULL;
+        p_stNewBuffers->a5_p_stColorBuffer[i] = NULL;
     memcpy(p_stNewBuffers->a_xIndex, p_stBuffers->a_xIndex, (p_stElement->xNbUVStages + 1) * p_stBuffers->ulNbPoints * sizeof(short));
     if (FAILED(p_stNewIndexBuffer->lpVtbl->Lock(p_stNewIndexBuffer, 0, 0, (BYTE **)&p_xNewIndex, D3DLOCK_DISCARD)))
     {
@@ -940,7 +940,7 @@ BOOL FUN_00488ca0(ACP_tdxHandleOfObject hDestObject, ACP_tdxHandleOfObject hObje
     return TRUE;
 }
 
-long FUN_00488f40(ACP_tdxHandleOfObject hObject)
+long GLI_lReleaseObjectBuffers(ACP_tdxHandleOfObject hObject)
 {
     ACP_tdxIndex xElement;
 
@@ -949,14 +949,14 @@ long FUN_00488f40(ACP_tdxHandleOfObject hObject)
         switch (hObject->d_xListOfElementsTypes[xElement])
         {
         case GEO_C_xElementIndexedTriangles:
-            FUN_00488f80(hObject, xElement);
+            GLI_lReleaseElementBuffers(hObject, xElement);
             break;
         }
     }
     return 1;
 }
 
-long FUN_00488f80(ACP_tdxHandleOfObject hObject, short xElement)
+long GLI_lReleaseElementBuffers(ACP_tdxHandleOfObject hObject, short xElement)
 {
     struct GEO_tdstElementIndexedTriangles_ *p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[xElement];
     GLI_tdstElementBuffers *p_stBuffers = (GLI_tdstElementBuffers *)p_stElement->p_xSpecialValue;
@@ -970,7 +970,7 @@ long FUN_00488f80(ACP_tdxHandleOfObject hObject, short xElement)
     return 1;
 }
 
-long FUN_00488fe0(ACP_tdxHandleOfObject hObject)
+long GLI_lCreateEmptyObjectBuffers(ACP_tdxHandleOfObject hObject)
 {
     ACP_tdxIndex xElement;
 
@@ -979,14 +979,14 @@ long FUN_00488fe0(ACP_tdxHandleOfObject hObject)
         switch (hObject->d_xListOfElementsTypes[xElement])
         {
         case GEO_C_xElementIndexedTriangles:
-            FUN_00489020(hObject, xElement);
+            GLI_lCreateEmptyElementBuffers(hObject, xElement);
             break;
         }
     }
     return 1;
 }
 
-long FUN_00489020(ACP_tdxHandleOfObject hObject, short xElement)
+long GLI_lCreateEmptyElementBuffers(ACP_tdxHandleOfObject hObject, short xElement)
 {
     struct GEO_tdstElementIndexedTriangles_ *p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[xElement];
     struct GLI_tdstElementBuffers_ *p_stBuffers;
@@ -1052,15 +1052,15 @@ long FUN_00489020(ACP_tdxHandleOfObject hObject, short xElement)
     p_stBuffers->ulFirstVertex = 0;
     p_stBuffers->ulVertexSize = ulVertexSize * 4;
     p_stBuffers->ulFirstPoint = 0;
-    p_stBuffers->p_vUnknown0C = NULL;
-    p_stBuffers->lUnknown3C = 0;
+    p_stBuffers->p_vVertexCopy = NULL;
+    p_stBuffers->lNotUsed = 0;
     for (i = 0; i < 5; i++)
-        p_stBuffers->a5_p_stUVBuffer[i] = NULL;
+        p_stBuffers->a5_p_stColorBuffer[i] = NULL;
     p_stElement->p_xSpecialValue = (int)p_stBuffers;
     return 1;
 }
 
-long FUN_004891c0(ACP_tdxHandleOfObject hObject, void *hRLI)
+long GLI_lCreateObjectBuffers(ACP_tdxHandleOfObject hObject, void *hRLI)
 {
     short                            xElement;
     struct GEO_tdstElementIndexedTriangles_ *p_stElement;
@@ -1070,24 +1070,24 @@ long FUN_004891c0(ACP_tdxHandleOfObject hObject, void *hRLI)
         switch (hObject->d_xListOfElementsTypes[xElement])
         {
         case GEO_C_xElementIndexedTriangles:
-            FUN_00488260(hObject, hRLI, xElement, hObject->xNbPoints, 1);
+            GLI_lCreateElementBuffers(hObject, hRLI, xElement, hObject->xNbPoints, 1);
             p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[xElement];
             if (p_stElement != NULL)
             {
-                if (FUN_004997b0(p_stElement))
+                if (GLI_lIsWaterFxElement(p_stElement))
                 {
-                    FUN_00499630(hObject, p_stElement, hRLI);
-                    p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulTextureProperties |= 0x1000;
+                    GLI_vAddWaterFx(hObject, p_stElement, hRLI);
+                    p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulTextureProperties |= GLI_C_ulTextureWaterFx;
                 }
-                if (FUN_00497ac0(p_stElement))
+                if (GLI_lIsGrassFxElement(p_stElement))
                 {
-                    FUN_00497980(p_stElement);
-                    p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulTextureProperties |= 0x2000;
+                    GLI_vAddGrassFx(p_stElement);
+                    p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulTextureProperties |= GLI_C_ulTextureGrassFx;
                 }
-                if (FUN_004975e0(p_stElement))
+                if (GLI_lIsFireFxElement(p_stElement))
                 {
-                    FUN_00497590(p_stElement);
-                    p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulTextureProperties |= 0x4000;
+                    GLI_vAddFireFx(p_stElement);
+                    p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulTextureProperties |= GLI_C_ulTextureFireFx;
                 }
             }
             break;
@@ -1096,7 +1096,7 @@ long FUN_004891c0(ACP_tdxHandleOfObject hObject, void *hRLI)
     return 1;
 }
 
-long FUN_00489280(ACP_tdxHandleOfObject hDestObject, ACP_tdxHandleOfObject hObject)
+long GLI_lCopyObjectBuffers(ACP_tdxHandleOfObject hDestObject, ACP_tdxHandleOfObject hObject)
 {
     short xElement;
     BOOL bLocked;
@@ -1104,7 +1104,7 @@ long FUN_00489280(ACP_tdxHandleOfObject hDestObject, ACP_tdxHandleOfObject hObje
     void *p_vVertex;
     IDirect3DVertexBuffer8 *p_stVertexBuffer;
 
-    bLocked = FUN_00488b30(hObject, &p_stVertexBuffer, &p_vVertex);
+    bLocked = GLI_bCreateCopyVertexBuffer(hObject, &p_stVertexBuffer, &p_vVertex);
     for (xElement = 0; xElement < hObject->xNbElements; xElement++)
     {
         switch (hObject->d_xListOfElementsTypes[xElement])
@@ -1112,16 +1112,16 @@ long FUN_00489280(ACP_tdxHandleOfObject hDestObject, ACP_tdxHandleOfObject hObje
         case GEO_C_xElementIndexedTriangles:
             if (bLocked)
             {
-                if (!FUN_00488ca0(hDestObject, hObject, xElement, p_stVertexBuffer, p_vVertex, &lOffset))
+                if (!GLI_bCopyElementBuffers(hDestObject, hObject, xElement, p_stVertexBuffer, p_vVertex, &lOffset))
                 {
                     p_stVertexBuffer->lpVtbl->Unlock(p_stVertexBuffer);
                     p_stVertexBuffer->lpVtbl->Release(p_stVertexBuffer);
-                    FUN_00488260(hDestObject, 0, xElement, hDestObject->xNbPoints, 1);
+                    GLI_lCreateElementBuffers(hDestObject, 0, xElement, hDestObject->xNbPoints, 1);
                     return 0;
                 }
             }
             else
-                FUN_00488260(hDestObject, 0, xElement, hDestObject->xNbPoints, 1);
+                GLI_lCreateElementBuffers(hDestObject, 0, xElement, hDestObject->xNbPoints, 1);
             break;
         }
     }
@@ -1130,7 +1130,7 @@ long FUN_00489280(ACP_tdxHandleOfObject hDestObject, ACP_tdxHandleOfObject hObje
     return 1;
 }
 
-void FUN_00489350(ACP_tdxHandleOfObject hObject, short xElement, long lDrawMask)
+void GLI_vFreeElementBuffers(ACP_tdxHandleOfObject hObject, short xElement, long lDrawMask)
 {
     struct GEO_tdstElementIndexedTriangles_ *p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[xElement];
     GLI_tdstElementBuffers          *p_stBuffers = (GLI_tdstElementBuffers *)p_stElement->p_xSpecialValue;
@@ -1148,21 +1148,21 @@ void FUN_00489350(ACP_tdxHandleOfObject hObject, short xElement, long lDrawMask)
                 ;
             for (i = 0; i < 5; i++)
             {
-                if (p_stBuffers->a5_p_stUVBuffer[i] != NULL)
+                if (p_stBuffers->a5_p_stColorBuffer[i] != NULL)
                 {
-                    while (p_stBuffers->a5_p_stUVBuffer[i]->lpVtbl->Release(p_stBuffers->a5_p_stUVBuffer[i]) != 0)
+                    while (p_stBuffers->a5_p_stColorBuffer[i]->lpVtbl->Release(p_stBuffers->a5_p_stColorBuffer[i]) != 0)
                         ;
                 }
             }
         }
         while (p_stBuffers->p_stIndexBuffer->lpVtbl->Release(p_stBuffers->p_stIndexBuffer) != 0)
             ;
-        p_vShared = p_stBuffers->p_vUnknown0C;
+        p_vShared = p_stBuffers->p_vVertexCopy;
         if (p_vShared != NULL && lDrawMask)
         {
             p_hObject = GLI_g_d_hObjectsWithBuffers;
             p_hLastObject = p_hObject + GLI_g_lNbObjectsWithBuffers;
-            HMU_fn_vFree(&p_stBuffers->p_vUnknown0C, 1);
+            HMU_fn_vFree(&p_stBuffers->p_vVertexCopy, 1);
             for (; p_hObject < p_hLastObject; p_hObject++)
             {
                 for (i = 0; i < (*p_hObject)->xNbElements; i++)
@@ -1170,8 +1170,8 @@ void FUN_00489350(ACP_tdxHandleOfObject hObject, short xElement, long lDrawMask)
                     if ((*p_hObject)->d_xListOfElementsTypes[i] == GEO_C_xElementIndexedTriangles)
                     {
                         p_stOther = (GLI_tdstElementBuffers *)((struct GEO_tdstElementIndexedTriangles_ *)(*p_hObject)->d_stListOfElements[i])->p_xSpecialValue;
-                        if (p_stOther != NULL && p_stOther->p_vUnknown0C == p_vShared)
-                            p_stOther->p_vUnknown0C = NULL;
+                        if (p_stOther != NULL && p_stOther->p_vVertexCopy == p_vShared)
+                            p_stOther->p_vVertexCopy = NULL;
                     }
                 }
             }
@@ -1179,10 +1179,10 @@ void FUN_00489350(ACP_tdxHandleOfObject hObject, short xElement, long lDrawMask)
         HMU_fn_vFree((void **)&p_stBuffers, 1);
     }
     ((struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[xElement])->p_xSpecialValue = 0;
-    if (FUN_00492580(p_stElement))
-        FUN_00491810();
-    if (FUN_0049a3d0(p_stElement))
-        FUN_0049a250();
+    if (GLI_lIsWaterEffectElement(p_stElement))
+        GLI_vReleaseWaterEffect();
+    if (GLI_lIsHeatFxElement(p_stElement))
+        GLI_vReleaseHeatFx();
 }
 
 void GLI_DRV_vFreeVertexBuffersForElementsInObject(ACP_tdxHandleOfObject hObject, long lDrawMask)
@@ -1194,23 +1194,23 @@ void GLI_DRV_vFreeVertexBuffersForElementsInObject(ACP_tdxHandleOfObject hObject
         switch (hObject->d_xListOfElementsTypes[xElement])
         {
         case GEO_C_xElementIndexedTriangles:
-            FUN_00489350(hObject, xElement, lDrawMask);
+            GLI_vFreeElementBuffers(hObject, xElement, lDrawMask);
             break;
         }
     }
 }
 
-long FUN_004894f0(ACP_tdxHandleOfObject hObject)
+long GLI_lCreateShadowObjectBuffers(ACP_tdxHandleOfObject hObject)
 {
-    return FUN_00488fe0(hObject);
+    return GLI_lCreateEmptyObjectBuffers(hObject);
 }
 
-long FUN_00489500(ACP_tdxHandleOfObject hObject)
+long GLI_lReleaseShadowObjectBuffers(ACP_tdxHandleOfObject hObject)
 {
-    return FUN_00488f40(hObject);
+    return GLI_lReleaseObjectBuffers(hObject);
 }
 
-void FUN_00489510(short xElement, ACP_tdxHandleOfObject hObject)
+void GLI_vFillElementBuffers(short xElement, ACP_tdxHandleOfObject hObject)
 {
     struct GEO_tdstElementIndexedTriangles_ *p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[xElement];
     struct GLI_tdstElementBuffers_ *p_stBuffers = (struct GLI_tdstElementBuffers_ *)p_stElement->p_xSpecialValue;
@@ -1261,7 +1261,7 @@ void FUN_00489510(short xElement, ACP_tdxHandleOfObject hObject)
     p_stIndexBuffer->lpVtbl->Unlock(p_stIndexBuffer);
 }
 
-void FUN_004896e0(short xElement, ACP_tdxHandleOfObject hObject, unsigned char bNormals)
+void GLI_vUpdateElementVertices(short xElement, ACP_tdxHandleOfObject hObject, unsigned char bWithNormals)
 {
     struct GEO_tdstElementIndexedTriangles_ *p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[xElement];
     struct GLI_tdstElementBuffers_ *p_stBuffers = (struct GLI_tdstElementBuffers_ *)p_stElement->p_xSpecialValue;
@@ -1290,7 +1290,7 @@ void FUN_004896e0(short xElement, ACP_tdxHandleOfObject hObject, unsigned char b
     do
     {
         ((struct MTH3D_tdstVector_ *)p_xVertex)[0] = hObject->d_stListOfPoints[*p_xIndex];
-        if (bNormals)
+        if (bWithNormals)
             ((struct MTH3D_tdstVector_ *)p_xVertex)[1] = hObject->d_stListOfPointsNormals[*p_xIndex];
         p_xVertex += ucSize;
         p_xIndex += p_stElement->xNbUVStages + 1;
@@ -1298,7 +1298,7 @@ void FUN_004896e0(short xElement, ACP_tdxHandleOfObject hObject, unsigned char b
     p_stVertexBuffer->lpVtbl->Unlock(p_stVertexBuffer);
 }
 
-void FUN_00489850(ACP_tdxHandleOfObject hObject, unsigned char bUnknown)
+void GLI_vUpdateObjectVertices(ACP_tdxHandleOfObject hObject, unsigned char bWithNormals)
 {
     IDirect3DVertexBuffer8 *p_stVertexBuffer = NULL;
     struct GEO_tdstElementIndexedTriangles_ *p_stElement;
@@ -1324,7 +1324,7 @@ void FUN_00489850(ACP_tdxHandleOfObject hObject, unsigned char bUnknown)
                     p_stVertexBuffer = p_stBuffers->p_stVertexBuffer;
                 else if (p_stBuffers->p_stVertexBuffer != p_stVertexBuffer)
                     bSeparate = 1;
-                if (p_stBuffers->p_vUnknown0C == NULL)
+                if (p_stBuffers->p_vVertexCopy == NULL)
                     bSeparate = 1;
             }
         }
@@ -1335,7 +1335,7 @@ void FUN_00489850(ACP_tdxHandleOfObject hObject, unsigned char bUnknown)
         {
             if (hObject->d_xListOfElementsTypes[i] == GEO_C_xElementIndexedTriangles
              && !(((struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[i])->hVisualMaterial->a_stMultiMaterial[0].c_Flags & 0x20))
-                FUN_004896e0(i, hObject, bUnknown);
+                GLI_vUpdateElementVertices(i, hObject, bWithNormals);
         }
         return;
     }
@@ -1361,12 +1361,12 @@ void FUN_00489850(ACP_tdxHandleOfObject hObject, unsigned char bUnknown)
         if (!(p_stBuffers->ulFVF & D3DFVF_NORMAL))
             ucSize -= 3;
         p_xIndex = p_stBuffers->a_xIndex;
-        p_xVertex = (float *)p_stBuffers->p_vUnknown0C + p_stBuffers->ulFirstPoint * ucSize;
+        p_xVertex = (float *)p_stBuffers->p_vVertexCopy + p_stBuffers->ulFirstPoint * ucSize;
         uwNbPoints = (unsigned short)p_stBuffers->ulNbPoints;
         do
         {
             ((struct MTH3D_tdstVector_ *)p_xVertex)[0] = hObject->d_stListOfPoints[*p_xIndex];
-            if (bUnknown)
+            if (bWithNormals)
                 ((struct MTH3D_tdstVector_ *)p_xVertex)[1] = hObject->d_stListOfPointsNormals[*p_xIndex];
             p_xVertex += ucSize;
             p_xIndex += p_stElement->xNbUVStages + 1;
@@ -1374,12 +1374,12 @@ void FUN_00489850(ACP_tdxHandleOfObject hObject, unsigned char bUnknown)
         p_stVertexBuffer->lpVtbl->GetDesc(p_stVertexBuffer, &stDesc);
         if (FAILED(p_stVertexBuffer->lpVtbl->Lock(p_stVertexBuffer, 0, 0, &p_ucLocked, D3DLOCK_DISCARD)))
             return;
-        memcpy(p_ucLocked, p_stBuffers->p_vUnknown0C, stDesc.Size);
+        memcpy(p_ucLocked, p_stBuffers->p_vVertexCopy, stDesc.Size);
         p_stVertexBuffer->lpVtbl->Unlock(p_stVertexBuffer);
     }
 }
 
-void FUN_00489aa0(ACP_tdxHandleOfObject hObject)
+void GLI_vFillObjectBuffers(ACP_tdxHandleOfObject hObject)
 {
     ACP_tdxIndex xElement;
 
@@ -1388,15 +1388,15 @@ void FUN_00489aa0(ACP_tdxHandleOfObject hObject)
         switch (hObject->d_xListOfElementsTypes[xElement])
         {
         case GEO_C_xElementIndexedTriangles:
-            FUN_00489510(xElement, hObject);
+            GLI_vFillElementBuffers(xElement, hObject);
             break;
         }
     }
 }
 
-void GLI_vApplyChangesToObjectVertices(ACP_tdxHandleOfObject hObject, unsigned char bUnknown)
+void GLI_vApplyChangesToObjectVertices(ACP_tdxHandleOfObject hObject, unsigned char bWithNormals)
 {
-    FUN_00489850(hObject, bUnknown);
+    GLI_vUpdateObjectVertices(hObject, bWithNormals);
 }
 
 void GLI_vResetVertexColorsForIPO(struct IPO_tdstInstanciatedPhysicalObject_ *p_stIPO)
@@ -1455,7 +1455,7 @@ void GLI_vApplySinusEffect(struct GEO_tdstGeometricObject_ *p_stObj)
                 d_xTransparency = d_d_xTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulSetMaterialFunction];
                 for (i = 0; i < (short)p_stBuffers->ulNbPoints; i++)
                 {
-                    FUN_0048abf0((struct MTH3D_tdstVector_ *)p_xVertex, &d_stPoints[*p_xIndex], d_xTransparency[*p_xIndex]);
+                    GLI_vApplySinusToVertexWithFactor((struct MTH3D_tdstVector_ *)p_xVertex, &d_stPoints[*p_xIndex], d_xTransparency[*p_xIndex]);
                     p_xIndex += p_stElement->xNbUVStages + 1;
                     p_xVertex += ucVertexSize;
                 }
@@ -1464,7 +1464,7 @@ void GLI_vApplySinusEffect(struct GEO_tdstGeometricObject_ *p_stObj)
             {
                 for (i = 0; i < (short)p_stBuffers->ulNbPoints; i++)
                 {
-                    FUN_0048aaa0((struct MTH3D_tdstVector_ *)p_xVertex, &d_stPoints[*p_xIndex], (struct MTH3D_tdstVector_ *)(p_xVertex + 3));
+                    GLI_vApplySinusToVertexAndNormal((struct MTH3D_tdstVector_ *)p_xVertex, &d_stPoints[*p_xIndex], (struct MTH3D_tdstVector_ *)(p_xVertex + 3));
                     p_xIndex += p_stElement->xNbUVStages + 1;
                     p_xVertex += ucVertexSize;
                 }
@@ -1484,7 +1484,7 @@ void GLI_vApplySinusEffect(struct GEO_tdstGeometricObject_ *p_stObj)
                 p_xVertex = p_xFirstVertex;
                 for (i = 0; i < (short)p_stBuffers->ulNbPoints; i++)
                 {
-                    FUN_0048adf0((struct MTH3D_tdstVector_ *)p_xVertex, (struct MTH3D_tdstVector_ *)(p_xVertex + 3));
+                    GLI_vComputeSinusNormal((struct MTH3D_tdstVector_ *)p_xVertex, (struct MTH3D_tdstVector_ *)(p_xVertex + 3));
                     p_xVertex += ucVertexSize;
                 }
             }

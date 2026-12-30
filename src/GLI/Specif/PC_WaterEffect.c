@@ -31,7 +31,7 @@ IDirect3DVertexBuffer8   *DAT_0063be14;
 unsigned long             DAT_0063be18;
 unsigned long             DAT_0063be1c;
 unsigned long             DAT_0063be20;
-unsigned long             DAT_007e639c;
+unsigned long             GLI_g_ulWaterEffectStage;
 IDirect3DTexture8        *DAT_007e63a0;
 IDirect3DTexture8        *DAT_007e63a4;
 unsigned long             DAT_007e63a8;
@@ -50,7 +50,7 @@ static const unsigned long DAT_005aa0d4[4] = { D3DFVF_TEX1, D3DFVF_TEX2, D3DFVF_
 struct MTH3D_tdstVector_ DAT_007e63c0;
 struct MTH3D_tdstVector_ DAT_007e63d8;
 
-void FUN_004914f0(unsigned long ulSize)
+void GLI_vSetWaterEffectSize(unsigned long ulSize)
 {
     DAT_005c031c = ulSize;
     DAT_005c0320 = ulSize / 2 - 1;
@@ -105,25 +105,25 @@ BOOL FUN_00491550(void)
     }
     if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetPaletteEntries(GLI_g_p_stD3DDevice, 0, DAT_0063be04)) || FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetPaletteEntries(GLI_g_p_stD3DDevice, 1, DAT_0063be00)))
     {
-        FUN_00491810();
+        GLI_vReleaseWaterEffect();
         return FALSE;
     }
     if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->CreateTexture(GLI_g_p_stD3DDevice, DAT_005c031c, DAT_005c031c, 1, 0, D3DFMT_P8, D3DPOOL_MANAGED, &DAT_0063be0c[0])))
         return FALSE;
     if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->CreateTexture(GLI_g_p_stD3DDevice, DAT_005c031c, DAT_005c031c, 1, 0, D3DFMT_P8, D3DPOOL_MANAGED, &DAT_0063be0c[1])))
     {
-        FUN_00491810();
+        GLI_vReleaseWaterEffect();
         return FALSE;
     }
     if (FAILED(DAT_0063be0c[0]->lpVtbl->LockRect(DAT_0063be0c[0], 0, &stRect1, NULL, 0)))
     {
-        FUN_00491810();
+        GLI_vReleaseWaterEffect();
         return FALSE;
     }
     DAT_007e6408 = (signed char *)stRect1.pBits;
     if (FAILED(DAT_0063be0c[1]->lpVtbl->LockRect(DAT_0063be0c[1], 0, &stRect2, NULL, 0)))
     {
-        FUN_00491810();
+        GLI_vReleaseWaterEffect();
         return FALSE;
     }
     DAT_007e640c = (signed char *)stRect2.pBits;
@@ -134,17 +134,17 @@ BOOL FUN_00491550(void)
     }
     if (FAILED(DAT_0063be0c[0]->lpVtbl->UnlockRect(DAT_0063be0c[0], 0)) || FAILED(DAT_0063be0c[1]->lpVtbl->UnlockRect(DAT_0063be0c[1], 0)))
     {
-        FUN_00491810();
+        GLI_vReleaseWaterEffect();
         return FALSE;
     }
     DAT_007e6404 = NULL;
     DAT_007e6400 = NULL;
-    DAT_007e639c = 0;
+    GLI_g_ulWaterEffectStage = 0;
     DAT_0063bdfc = TRUE;
     return TRUE;
 }
 
-void FUN_00491810(void)
+void GLI_vReleaseWaterEffect(void)
 {
     if (DAT_0063be0c[0] != NULL)
     {
@@ -176,7 +176,7 @@ void FUN_00491810(void)
     DAT_0063bdf0 = FALSE;
 }
 
-void FUN_004918b0(unsigned long ulFVF, float *p_xSource, unsigned long ulPrimitiveType, unsigned long ulNbVertices, unsigned long ulNbPrimitives, unsigned long ulBase)
+void GLI_vCreateWaterEffect(unsigned long ulFVF, float *p_xSource, unsigned long ulPrimitiveType, unsigned long ulNbVertices, unsigned long ulNbPrimitives, unsigned long ulBase)
 {
     struct GLI_tdstSpriteVertex_ *p_stVertex;
     unsigned long i, j;
@@ -229,10 +229,10 @@ void FUN_004918b0(unsigned long ulFVF, float *p_xSource, unsigned long ulPrimiti
             {
                 if ((ulFVF & D3DFVF_TEXCOUNT_MASK) == DAT_005aa0d4[j])
                 {
-                    p_xSource += DAT_007e639c * 2;
+                    p_xSource += GLI_g_ulWaterEffectStage * 2;
                     p_stVertex->xU = *p_xSource++;
                     p_stVertex->xV = *p_xSource++;
-                    p_xSource += (j - DAT_007e639c) * 2;
+                    p_xSource += (j - GLI_g_ulWaterEffectStage) * 2;
                 }
             }
             p_stVertex->ulColor = 0x5F33727F;
@@ -441,7 +441,7 @@ void GLI_vDrawWaterCircles(void)
     }
 }
 
-long FUN_00492580(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
+long GLI_lIsWaterEffectElement(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
 {
     struct GLI_tdstMaterial_ *hMaterial = p_stElement->hVisualMaterial;
     BOOL bFound = FALSE;
@@ -456,7 +456,7 @@ long FUN_00492580(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
             if (p_szName && *p_szName && strstr(p_szName, "watereffect"))
             {
                 bFound = TRUE;
-                DAT_007e639c = i;
+                GLI_g_ulWaterEffectStage = i;
             }
         }
     }

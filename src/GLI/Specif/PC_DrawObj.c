@@ -2514,9 +2514,11 @@ void GLI_vReleaseColorBuffers(void)
 {
     long i;
 
-    for (i = 0; i < GLI_g_lNbVertexBuffers; i++)
+    if (!GLI_g_lColorsHaveOwnStream)
+        return;
+    for (i = 0; i < GLI_g_lNbColorBuffers; i++)        /* FIX(BUGS.md#44) */
     {
-        while (GLI_g_a2_p_stVertexBuffers[i][GLI_g_cCurrentVertexBuffers]->lpVtbl->Release(GLI_g_a2_p_stVertexBuffers[i][GLI_g_cCurrentVertexBuffers]) != 0)
+        while (GLI_g_a5_a2_p_stColorBuffers[i][GLI_g_cCurrentVertexBuffers]->lpVtbl->Release(GLI_g_a5_a2_p_stColorBuffers[i][GLI_g_cCurrentVertexBuffers]) != 0)
             ;
     }
 }
@@ -2725,9 +2727,9 @@ long GLI_lCreateObjectVertexBuffers(struct GEO_tdstGeometricObject_ **d_hObjects
     }
     GLI_g_lNbColorBuffers = lMaxStages;
     if (pvTransition == NULL && !lDeformed)
-        GLI_g_lNbVertexBuffers = lNbUV;
-    else if (lNbUV <= GLI_g_lNbVertexBuffers)
-        lNbUV = GLI_g_lNbVertexBuffers;
+        GLI_g_lNbObjectUVLayers = lNbUV;
+    else if (lNbUV <= GLI_g_lNbObjectUVLayers)
+        lNbUV = GLI_g_lNbObjectUVLayers;
     else if (pvTransition != NULL)
         MessageBox(NULL, "The objects in transition have more uv layers than the objects of the map", "ERROR", MB_ICONHAND);
     else
@@ -2822,13 +2824,13 @@ long GLI_lCreateObjectVertexBuffers(struct GEO_tdstGeometricObject_ **d_hObjects
         GLI_g_a2_ulMaxObjectVertices[i] = a2_ulNbVertices[i];
         if (GLI_g_lColorsHaveOwnStream)
             stColorDesc.Size = a2_ulNbVertices[i] * 4;
-        while (GLI_g_ucVertexBufferLockFlags & 1)
+        while (GLI_g_ucVertexBufferLockFlags & GLI_C_ucBuffersWait)
             ;
-        GLI_g_ucVertexBufferLockFlags |= 2;
+        GLI_g_ucVertexBufferLockFlags |= GLI_C_ucBuffersInUse;
         hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, stDesc.Size, stDesc.Usage, stDesc.FVF, D3DPOOL_DEFAULT, &GLI_g_a2_p_stObjectVertexBuffers[i]);
         if (FAILED(hr))
         {
-            GLI_g_ucVertexBufferLockFlags &= ~2;
+            GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
             GLI_vReportD3DError(hr);
             return 0;
         }
@@ -2857,16 +2859,16 @@ long GLI_lCreateObjectVertexBuffers(struct GEO_tdstGeometricObject_ **d_hObjects
         {
             for (j = 0; j < GLI_g_lNbColorBuffers; j++)
             {
-                hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, stColorDesc.Size, stColorDesc.Usage, 0, D3DPOOL_DEFAULT, &GLI_g_a2_p_stVertexBuffers[j][i]);
+                hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, stColorDesc.Size, stColorDesc.Usage, 0, D3DPOOL_DEFAULT, &GLI_g_a5_a2_p_stColorBuffers[j][i]);
                 if (FAILED(hr))
                 {
-                    GLI_g_ucVertexBufferLockFlags &= ~2;
+                    GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
                     GLI_vReportD3DError(hr);
                     return 0;
                 }
             }
             for (j = GLI_g_lNbColorBuffers; j < 5; j++)
-                GLI_g_a2_p_stVertexBuffers[j][i] = NULL;
+                GLI_g_a5_a2_p_stColorBuffers[j][i] = NULL;
         }
     }
     GLI_g_ulObjectFVF = stDesc.FVF;

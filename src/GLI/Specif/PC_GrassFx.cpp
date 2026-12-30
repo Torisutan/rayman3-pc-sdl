@@ -193,7 +193,7 @@ BOOL              DAT_0063be68;
 BOOL              DAT_0063be6c;
 BOOL              DAT_005c04a4 = TRUE;
 
-extern "C" void FUN_00497980(GEO_tdstElementIndexedTriangles_ *p_stElement)
+extern "C" void GLI_vAddGrassFx(GEO_tdstElementIndexedTriangles_ *p_stElement)
 {
     CUnknownGrass *pGrass;
 
@@ -259,7 +259,7 @@ extern "C" void FUN_00497ab0(void)
     DAT_0063be5c.Clear();
 }
 
-extern "C" long FUN_00497ac0(struct GEO_tdstElementIndexedTriangles_* p_stElement)
+extern "C" long GLI_lIsGrassFxElement(struct GEO_tdstElementIndexedTriangles_* p_stElement)
 {
     struct GLI_tdstMaterial_* p_stMaterial = p_stElement->hVisualMaterial;
     long bFound = FALSE;

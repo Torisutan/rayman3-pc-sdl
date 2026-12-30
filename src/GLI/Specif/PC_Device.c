@@ -479,7 +479,7 @@ void GLI_vCreateVertexBuffersOfAllObjects(void)
             GAM_fn_vSetEngineInTransitionMode();
             ucModeChanged = TRUE;
         }
-        FUN_004891c0(*p_hObject, *p_hRLI);
+        GLI_lCreateObjectBuffers(*p_hObject, *p_hRLI);
         if (GLI_M_bIsEffectActive(GLI_C_lEffectLightReflection))
             GLI_vDetectTextureEffectsOfObject(*p_hObject);
         if (ucModeChanged)

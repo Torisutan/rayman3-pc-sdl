@@ -657,7 +657,7 @@ void FUN_00471e10(unsigned char ucChannel, long lNumber, long lTextureMode, int 
                 lNextStep += DAT_007e3a90 / 10;
         }
         i++;
-        *p_ucState &= ~2;
+        *p_ucState &= ~GLI_C_ucBuffersInUse;
     }
 }
 

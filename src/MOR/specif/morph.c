@@ -874,7 +874,7 @@ ACP_tdxHandleOfObject MOR_fn_xCopyGeometricObjectForMorph(struct GEO_tdstGeometr
             ((struct GEO_tdstElementIndexedTriangles_ *)pNew->d_stListOfElements[i])->d_stListOfFacesAdjacent = ((struct GEO_tdstElementIndexedTriangles_ *)_pGeometricObjectToCopy->d_stListOfElements[i])->d_stListOfFacesAdjacent;
         }
     }
-    FUN_00489280(pNew, _pGeometricObjectToCopy);
+    GLI_lCopyObjectBuffers(pNew, _pGeometricObjectToCopy);
 
     return pNew;
 }
