@@ -131,22 +131,23 @@ MTH_tdxReal fn_xExtendedDistanceBetweenPerso(struct HIE_tdstSuperObject_ *p_Supe
 
 float fn_xComputeDirectionAngle(struct MTH3D_tdstVector_* p_stVector)
 {
-    float xRealX, xRealY, xAngle;
+    float xRealX, xRealY;
+    double xAngle;      /* the arctangent is not rounded, the sums are */
 
     xRealX = p_stVector->xX;
     xRealY = p_stVector->xY;
 
-    if (xRealX) xAngle = MTH_M_xATan(xRealY / xRealX);
+    if (xRealX) xAngle = atan(xRealY / xRealX);
     else if (xRealY < 0.0f) xAngle = MTH_M_xNeg(1.57079632679489661923f);
     else xAngle = 1.57079632679489661923f;
 
-    if (xRealX < 0.0f) xAngle = xAngle + 3.14159265358979323846f;
-    if (xAngle < 0.0f) xAngle = xAngle + 6.28318530717958647692f;
+    if (xRealX < 0.0f) xAngle = (float)(xAngle + 3.14159265358979323846f);
+    if (xAngle < 0.0f) xAngle = (float)(xAngle + 6.28318530717958647692f);
 
-    xAngle = xAngle + 1.57079632679489661923f;
+    xAngle = (float)(xAngle + 1.57079632679489661923f);
     if (xAngle > 6.28318530717958647692f) xAngle = xAngle - 6.28318530717958647692f;
 
-    return xAngle;
+    return (float)xAngle;
 }
 
 MTH_tdxReal __cdecl fn_xComputeBestEcartDirectionAngle(MTH_tdxReal xAngleFollowed, MTH_tdxReal xAngleToFollow)

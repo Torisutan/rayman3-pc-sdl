@@ -59,6 +59,7 @@ RETAIL_C = """/* written by tools/mathtest.py: the retail program in this proces
 #include <stdlib.h>
 float *g_pInverse = (float *)0x%(MTH_g_a1024_fInverse)08x, *g_pSquareRoot = (float *)0x%(MTH_g_a2048_fSquareRootTable)08x;
 float *g_pInvSquareRoot = (float *)0x%(MTH_g_a2048_fInvSquareRootTable)08x;
+float *g_pCosTable = (float *)0x%(AGO2_g_pfCosTable)08x, *g_pCaps = (float *)0x%(GLI_g_stCaps)08x;
 
 void fn_vLoadRetail(void)
 {
@@ -116,11 +117,11 @@ def build_retail():
     for x in open(os.path.join(ref.REF, "symbols.tsv"), encoding="utf-8"):
         x = x.split("\t")
         where.setdefault(x[2][1:], int(x[0], 16))
-    names = set(re.findall(r"^    X\((\w+),", open(TEST).read(), re.M)) | {"MTH_fn_vInit", "fn_v_InitSinTab"}
+    names = set(re.findall(r"^    X\((\w+),", open(TEST).read(), re.M)) | {"MTH_fn_vInit", "fn_v_InitSinTab", "FUN_004b2990"}
     if names - where.keys():
         sys.exit("no address in retail: " + " ".join(sorted(names - where.keys())))
     src = os.path.join(OUT, "retail.c")
-    fields = dict({k: v for k, v in where.items() if k.startswith("MTH_g_")}, exe=RETAIL.replace("\\", "/"))
+    fields = dict({k: v for k, v in where.items() if k.startswith(("MTH_g_", "AGO2_g_", "GLI_g_"))}, exe=RETAIL.replace("\\", "/"))
     open(src, "w").write(RETAIL_C % fields + "".join("__declspec(naked) void %s(void) { __asm { __asm push 0x%08x __asm ret } }\n" % (n, where[n])
                                                      for n in sorted(names)))
     objs = []

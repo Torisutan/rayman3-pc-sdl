@@ -19,7 +19,7 @@
 #include <string.h>
 
 #define NB_RECORDS 20000
-#define NB_WORDS 96
+#define NB_WORDS 128
 
 typedef float F;
 typedef unsigned char B;
@@ -29,11 +29,15 @@ void fn_v_InitSinTab(void);
 #ifdef RETAIL
 void fn_vLoadRetail(void);
 extern F *g_pInverse, *g_pSquareRoot, *g_pInvSquareRoot;
+extern F *g_pCosTable, *g_pCaps;
+#define AGO2_g_pfCosTable g_pCosTable
+#define GLI_g_stCaps g_pCaps
 #define MTH_g_a1024_fInverse g_pInverse
 #define MTH_g_a2048_fSquareRootTable g_pSquareRoot
 #define MTH_g_a2048_fInvSquareRootTable g_pInvSquareRoot
 #else
 extern F MTH_g_a1024_fInverse[1024], MTH_g_a2048_fSquareRootTable[2048], MTH_g_a2048_fInvSquareRootTable[2048];
+extern F AGO2_g_pfCosTable[512], GLI_g_stCaps[];
 #endif
 
 void AGO_Define_OrthogonalVectors(F *, F *, F *);
@@ -98,9 +102,21 @@ void POS_fn_vRotatePositionAroundAxis(F *, F *, F);
 typedef struct { F a[3]; } tdstVec;
 void AI_vComputeNewRotationMatrix(F *, tdstVec, tdstVec, unsigned short);
 void SCT_fn_vGetSymMatrixOfCameraInMirror(F *, F *, F *, F *, F *);
+void MAT_fn_vSetXRotation(F *, F);
+void MAT_fn_vSetZRotation(F *, F);
+void fn_vComputeRotationMatrix(int, F, F *, F *);
+void fn_vTurnMatrixX(F *, F);
+void fn_vTurnMatrixY(F *, F);
+void fn_vTurnMatrixZ(F *, F);
+void MEC_vTurnAroundZAxis(F *, F);
+void GLI_vSetLightAlphas(F *, F, F);
+void GLI_xAdjustCameraToViewport2(F *, F *, F *);
+void FUN_004863e0(F *);         /* the animated texture stages of a material */
+void FUN_004b2990(void);        /* builds AGO2_g_pfCosTable */
 /* retail returns these on the FPU stack without rounding them */
 double POS_fn_xGetMaxScale(F *);
 double fn_xComputeBestEcartDirectionAngle(F, F);
+double fn_xComputeDirectionAngle(F *);
 double fn_xRealModuloAround(F, F, F);
 double CAM_fn_xComputeRotation(F *, F *, F *);
 double CAM_fn_xSetAngleInInterval02Pi(F);
@@ -113,7 +129,7 @@ double SHW_fn_vComputeZofShadowPoint(F *, F *, F, F, F);
 
 /* What the words of a record are: c coordinate, u component of a direction (-1..1), n three words of a vector of length about 1,
  * p size (positive), t 0..1, a angle, m a transformation (type, matrix by columns, scale: 21 words), r the same with a rotation in it,
- * b byte 0 or 1, o the angle between two quaternions, . not used before the call */
+ * i whole number 1..1024, b byte 0 or 1, o the angle between two quaternions, . not used before the call */
 typedef struct { const char *szName, *szWords; } tdstForm;
 static F v[NB_WORDS];
 static unsigned int uiSeed;
@@ -190,7 +206,22 @@ static unsigned int uiSeed;
     X(POS_fn_xGetMaxScale, "r", d = POS_fn_xGetMaxScale(v)) \
     X(AI_vComputeNewRotationMatrix, "rccccccb", AI_vComputeNewRotationMatrix(v, *(tdstVec *)(v + 21), *(tdstVec *)(v + 24), (unsigned short)(lRecord % 6))) \
     X(SCT_fn_vGetSymMatrixOfCameraInMirror, "rr...nccc", SCT_fn_vGetSymMatrixOfCameraInMirror(v, v + 21, v + 42, v + 45, v + 48)) \
-    X(SHW_fn_vComputeZofShadowPoint, "cccnccc", d = SHW_fn_vComputeZofShadowPoint(v, v + 3, v[6], v[7], v[8]))
+    X(SHW_fn_vComputeZofShadowPoint, "cccnccc", d = SHW_fn_vComputeZofShadowPoint(v, v + 3, v[6], v[7], v[8])) \
+    X(MAT_fn_vSetXRotation, ".....................a", MAT_fn_vSetXRotation(v, v[21])) \
+    X(MAT_fn_vSetZRotation, ".....................a", MAT_fn_vSetZRotation(v, v[21])) \
+    X(fn_xComputeDirectionAngle, "ccc", d = fn_xComputeDirectionAngle(v)) \
+    X(fn_vComputeRotationMatrix, "mna", fn_vComputeRotationMatrix(494 + (int)(lRecord % 20), v[24], v + 21, v)) \
+    X(fn_vTurnMatrixX, "ra", fn_vTurnMatrixX(v, v[21])) \
+    X(fn_vTurnMatrixY, "ra", fn_vTurnMatrixY(v, v[21])) \
+    X(fn_vTurnMatrixZ, "ra", fn_vTurnMatrixZ(v, v[21])) \
+    /* the current matrix of a dynamics is at word 51, its flags are words 2 (8: may tilt) and 3 */ \
+    X(MEC_vTurnAroundZAxis, "...................................................ra", (((long *)v)[2] = lRecord & 8, MEC_vTurnAroundZAxis(v, v[72]))) \
+    X(GLI_vSetLightAlphas, ".........tt", GLI_vSetLightAlphas(v, v[9], v[10])) \
+    /* a device, at word 4 a viewport, at 32 a camera of mode 103 */ \
+    X(GLI_xAdjustCameraToViewport2, "..tt..ii..........iiii....ii..........................tt", \
+        (((long *)v)[32] = 103, v[2] = v[2] ? v[2] : 1, v[3] = v[3] ? v[3] : 1, GLI_xAdjustCameraToViewport2(v, v + 4, v + 32))) \
+    /* a material, its four texture stages of 18 words from word 26 */ \
+    X(FUN_004863e0, "...............................cctt..tt.........cctt..tt.........cctt..tt.........cctt..tt", (GLI_g_stCaps[14] = 60.0f, FUN_004863e0(v)))
 
 #define X(name, words, call) { #name, words },
 static const tdstForm a_stForms[] = { FORMS };
@@ -254,6 +285,7 @@ static void fn_vFill(const char *szWords)
             for (i = 0; i < 3; i++)
                 *p_ui++ = fn_uiFloat(i == 0 ? -1 : -5, i == 0 ? 0 : -1, 1);
             break;
+        case 'i': *p_ui++ = 1 + ((fn_uiRandom() >> 6) & 1023); break;
         case 'b': *p_ui++ = (fn_uiRandom() >> 6) & 1; break;
         case 'o': *p_ui++ = (fn_uiRandom() >> 6) & 4095; break;
         case 'm':
@@ -295,7 +327,7 @@ static unsigned int fn_uiRun(int iForm, long lRecord, int bPrint)
     uiSeed = ((unsigned int)(iForm + 1) * 7919U + (unsigned int)lRecord * 104729U) & 0xFFFFFFFFU;
     fn_uiRandom();
     fn_vFill(a_stForms[iForm].szWords);
-    for (i = 0; bPrint && i < 64; i++)
+    for (i = 0; bPrint && i < NB_WORDS; i++)
         printf("%08x%s", p_ui[i], i % 8 == 7 ? "\n" : " ");
 #define X(name, words, call) if (iForm == k++) call;
     FORMS
@@ -311,7 +343,7 @@ static unsigned int fn_uiRun(int iForm, long lRecord, int bPrint)
     if (bPrint)
     {
         printf("after, returns %08x%08x %ld %08x\n", a2_ui[1], a2_ui[0], l, i);
-        for (i = 0; i < 64; i++)
+        for (i = 0; i < NB_WORDS; i++)
             printf("%08x%s", p_ui[i], i % 8 == 7 ? "\n" : " ");
     }
     return uiSum;
@@ -341,11 +373,13 @@ int main(int argc, char **argv)
     if (getenv("MATHTEST_FPU"))     /* precision of the FPU in bits */
         _controlfp(atoi(getenv("MATHTEST_FPU")) == 24 ? _PC_24 : _PC_53, _MCW_PC);
     fn_v_InitSinTab();
+    FUN_004b2990();
     if (argc == 1)
     {
         fn_vTable("MTH_g_a1024_fInverse", MTH_g_a1024_fInverse, 1024);
         fn_vTable("MTH_g_a2048_fSquareRootTable", MTH_g_a2048_fSquareRootTable, 2048);
         fn_vTable("MTH_g_a2048_fInvSquareRootTable", MTH_g_a2048_fInvSquareRootTable, 2048);
+        fn_vTable("AGO2_g_pfCosTable", AGO2_g_pfCosTable, 512);
     }
     for (i = 0; i < NB_FORMS; i++)
     {
