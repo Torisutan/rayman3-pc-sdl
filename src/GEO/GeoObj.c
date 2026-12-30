@@ -262,8 +262,8 @@ struct MTH2D_tdstMatrix_
         {       (VectDest)->xX = MTH_M_xMul((a), (VectA)->xX);          \
                 (VectDest)->xY = MTH_M_xMul((a), (VectA)->xY); }
 #define MTH2D_M_vDivScalarVector( VectDest, VectA, a)                   \
-        {       (VectDest)->xX = MTH_M_xDiv((VectA)->xX, (a));          \
-                (VectDest)->xY = MTH_M_xDiv((VectA)->xY, (a)); }
+        {       (VectDest)->xX = MTH_M_xMul((VectA)->xX, MTH_M_xInv(a));          \
+                (VectDest)->xY = MTH_M_xMul((VectA)->xY, MTH_M_xInv(a)); }
 #define MTH2D_M_vDivScalarMatrix(MatDest, MatA, a)                              \
                 {       MTH2D_M_vDivScalarVector( &((MatDest)->stCol_0),        \
                                         &((MatA)->stCol_0), (a));               \

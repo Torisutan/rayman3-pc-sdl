@@ -257,10 +257,10 @@ void FUN_0055b160(struct FIL_tdstPixel_ *p_stColor, float fDivisor)
     switch (p_stColor->lType)
     {
     case 0:
-        p_stColor->a4_uComponent[2].ulValue /= fDivisor;
-        p_stColor->a4_uComponent[1].ulValue /= fDivisor;
-        p_stColor->a4_uComponent[0].ulValue /= fDivisor;
-        p_stColor->a4_uComponent[3].ulValue /= fDivisor;
+        p_stColor->a4_uComponent[2].ulValue *= 1.0f / fDivisor;
+        p_stColor->a4_uComponent[1].ulValue *= 1.0f / fDivisor;
+        p_stColor->a4_uComponent[0].ulValue *= 1.0f / fDivisor;
+        p_stColor->a4_uComponent[3].ulValue *= 1.0f / fDivisor;
         break;
     case 1:
         p_stColor->a4_uComponent[0].fValue /= fDivisor;

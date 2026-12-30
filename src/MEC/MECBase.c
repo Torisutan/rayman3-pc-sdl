@@ -66,8 +66,8 @@ MTH_tdxReal xDT, MTH_tdxReal xCoef)
         == C_ulDNM_RAYMAN_CUSTOM_BIT)
     {
         lCall = MTH_M_xRealToLong(MTH_M_xAdd(
-        MTH_M_xMul(MTH_M_xDiv(MTH3D_M_xNormVector(&stVector),
-        C_ulDNM_RAYMAN_ZDM_RADIUS),
+        MTH_M_xMul(MTH_M_xMul(MTH3D_M_xNormVector(&stVector),
+        MTH_M_xInv(C_ulDNM_RAYMAN_ZDM_RADIUS)),
         xCoef),
         MTH_C_ONE));
     }

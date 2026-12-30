@@ -26,7 +26,8 @@ void CAM_fn_vGetPersoSightAxis(struct CAM_tdstUpdateCamera_* _p_stStruct, struct
 void CAM_fn_vInitCameraStructure(struct HIE_tdstSuperObject_* _hSuperObjPerso, struct CAM_tdstUpdateCamera_* _p_stStruct);
 void CAM_fn_vSendParametersToParsing(struct CAM_tdstUpdateCamera_* _p_stStruct);
 void CAM_fn_vSetResetInternalFlag(struct tdstCineinfo_* _hCineInfo, unsigned short* _p_uwCurrentValue, unsigned short* _p_uwVisibilityValue, unsigned short* _p_uwWorkValue, int _lTypeOfChange, int _lChangingMode, unsigned short _uwFlag);
-float CAM_fn_xComputeRotation(struct MTH3D_tdstVector_* _p_stDestVector, struct MTH3D_tdstVector_* _p_stSrcVector, struct MTH3D_tdstVector_* _p_stAxisVector);
+/* double: the angle is not rounded before the caller calculates with it (docs/PLAN.md, "Arithmetic") */
+double CAM_fn_xComputeRotation(struct MTH3D_tdstVector_* _p_stDestVector, struct MTH3D_tdstVector_* _p_stSrcVector, struct MTH3D_tdstVector_* _p_stAxisVector);
 float CAM_fn_xSetAngleInInterval02Pi(float _xAngle);
 float CAM_fn_xSetAngleInIntervalPiPi(float _xAngle);
 void CAM_memcpy(void* dest, void* src, int size);

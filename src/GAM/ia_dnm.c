@@ -39,7 +39,7 @@ if (h_Dynam != NULL) \
         if (hIdCard != 0) \
         { \
             p_stParsingDatas = fn_p_stDynamGetParsingDatas(p_stSuperObj->hLinkedObject.p_stCharacter->h_Dynam); \
-            g_a_pfnDynamicFunction[DNM_fn_eIdentityCardGetType((void*)hIdCard)](p_stDynamics, p_stSuperObj, p_stParsingDatas, (void*)hIdCard, (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime / 1000.0f); \
+            g_a_pfnDynamicFunction[DNM_fn_eIdentityCardGetType((void*)hIdCard)](p_stDynamics, p_stSuperObj, p_stParsingDatas, (void*)hIdCard, (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime * (1.0f / 1000.0f)); \
             if (fn_bHasEndFlag4000(p_stDynamics)) \
                 p_stDynamics->m_tdstDynamicsBaseBlock.m_pstReport->m_ulPrevSurfaceState = p_stDynamics->m_tdstDynamicsBaseBlock.m_pstReport->m_ulCurrSurfaceState; \
             fn_vDynamSetUsedMechanics(h_Dynam, DNM_fn_eIdentityCardGetType((void*)hIdCard)); \

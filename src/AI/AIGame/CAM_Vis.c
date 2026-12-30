@@ -27,7 +27,7 @@ unsigned short guw_NbVectorArrayCpt = 0;
 {\
 	int _iTemp_;\
 	_iTemp_ = MTH_M_xRealToLong(MTH_M_xMul(MTH3D_M_xGet##Type##ofVector(&Vector), MTH_M_xLongToReal(1000)));\
-	MTH3D_M_vSet##Type##ofVector(&Vector, MTH_M_xDiv(MTH_M_xLongToReal(_iTemp_), MTH_M_xLongToReal(1000)));\
+	MTH3D_M_vSet##Type##ofVector(&Vector, MTH_M_xMul(MTH_M_xLongToReal(_iTemp_), MTH_M_xInv(MTH_M_xLongToReal(1000))));\
 }
 
 struct tdstInternalStructurCineinfo_ gst_Ideal;

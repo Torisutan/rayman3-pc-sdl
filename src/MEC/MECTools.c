@@ -725,7 +725,7 @@ MTH_tdxReal MEC_fn_xConvertScale ( MTH_tdxReal xValue, ACP_tdxBool _bFrameComp )
 		return xTmpValue;
 
 	if (MTH_M_xAbs(MTH_M_xSub(g_stEngineStructure.stEngineTimer.xFrameLength, MEC_C_xFrameNominal)) > MEC_C_xFrameEpsilon)
-		xTmpValue = (float)pow(xTmpValue, g_stEngineStructure.stEngineTimer.xFrameLength * 60.0f);
+		xTmpValue = (float)MTH_fn_dPow(xTmpValue, g_stEngineStructure.stEngineTimer.xFrameLength * 60.0f);
 
 	return xTmpValue;
 }

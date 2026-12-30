@@ -21,10 +21,10 @@ void GLI_vSetFog2(MTH_tdxReal xBlendStart, MTH_tdxReal xDepthStart, MTH_tdxReal 
         GLI_gp_stCurrentFog->stColor.xG = 1.0f;
         GLI_gp_stCurrentFog->stColor.xB = 1.0f;
         GLI_gp_stCurrentFog->stColor.xA = 1.0f;
-        xDepthEnd = (rand() / (float)RAND_MAX) * 40.0f + 60.0f;
+        xDepthEnd = (rand() * (1.0f / RAND_MAX)) * 40.0f + 60.0f;
         xDepthStart = 0.0f;
         xBlendStart = 10.0f;
-        xBlendEnd = (rand() / (float)RAND_MAX) * 55.0f + 150.0f;
+        xBlendEnd = (rand() * (1.0f / RAND_MAX)) * 55.0f + 150.0f;
     }
     else
         GLI_gp_stCurrentFog->stColor = *p_stFogColor;

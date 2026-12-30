@@ -34,12 +34,12 @@ struct V3Ds
     V3Ds(float f_X, float f_Y, float f_Z) : fX(f_X), fY(f_Y), fZ(f_Z) {}
     V3Ds(const V3Ds &ro_V) : fX(ro_V.fX), fY(ro_V.fY), fZ(ro_V.fZ) {}
 
-    float f_fNorm(void) const { return sqrt(fX * fX + fY * fY + fZ * fZ); }
-    float f_fDot(const V3Ds &ro_V) const { return fX * ro_V.fX + fY * ro_V.fY + fZ * ro_V.fZ; }
+    float f_fNorm(void) const { return sqrt(fY * fY + fZ * fZ + fX * fX); }
+    float f_fDot(const V3Ds &ro_V) const { return fY * ro_V.fY + fZ * ro_V.fZ + fX * ro_V.fX; }
     V3Ds &operator=(const V3Ds &ro_V) { fX = ro_V.fX; fY = ro_V.fY; fZ = ro_V.fZ; return *this; }
     V3Ds &operator-=(const V3Ds &ro_V) { fX -= ro_V.fX; fY -= ro_V.fY; fZ -= ro_V.fZ; return *this; }
     V3Ds operator-(const V3Ds &ro_V) const { V3Ds o_V = *this; o_V -= ro_V; return o_V; }
-    float f_fDistance(const V3Ds &ro_V) const { V3Ds o_Dir = *this; o_Dir -= ro_V; float f = o_Dir.f_fNorm(); return f; }
+    float f_fDistance(const V3Ds &ro_V) const { V3Ds o_Dir = *this; o_Dir -= ro_V; float f = sqrt(o_Dir.fX * o_Dir.fX + o_Dir.fY * o_Dir.fY + o_Dir.fZ * o_Dir.fZ); return f; }
     V3Ds f_oCross(const V3Ds &ro_V) const { return V3Ds(fY * ro_V.fZ - fZ * ro_V.fY, fZ * ro_V.fX - fX * ro_V.fZ, fX * ro_V.fY - fY * ro_V.fX); }
     void f_vSet(float f_X, float f_Y, float f_Z)
     {

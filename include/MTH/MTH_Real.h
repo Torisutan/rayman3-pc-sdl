@@ -111,19 +111,29 @@ __inline MTH_tdxReal MTH_M_xNegAbs( MTH_tdxReal x)
 #define MTH_M_xACos( X )                       \
                 MTH_fn_dACos(X)
 
-/* acos as the original's C library computes it: the steps before the arc tangent, and the last one, are rounded to float,
- * because the FPU stands at 24 bits (docs/PLAN.md, "Arithmetic") */
+/* acos as the original's C library computes it: the steps before the arc tangent are rounded to float, because the FPU stands
+ * at 24 bits, and the arc is not (docs/PLAN.md, "Arithmetic") */
 __inline double MTH_fn_dACos( float x )
 {
-    float xA = (float)fabs(x);
-    float xS = (1.0f - xA) * (1.0f + xA);
-    double dAngle;
+    float xSin = (float)sqrt((1.0f - x) * (1.0f + x));
 
-    xS = (float)sqrt(xS);
-    dAngle = atan2(xS, xA);
-    if (x < 0.0f)
-        dAngle = (float)(3.14159265358979323846 - dAngle);
-    return dAngle;
+    return atan2(xSin, x);
+}
+
+/* pow as the original's C library computes it at 24 bits: the exponent of two is split into whole and rest, and the rest and
+ * its power are rounded to float */
+__inline double MTH_fn_dPow( double x, double y )
+{
+    double dExponent, dWhole;
+    float xRest, xPower;
+
+    if (x <= 0.0)
+        return pow(x, y);
+    dExponent = y * (log(x) / 0.69314718055994530942);
+    dWhole = floor(dExponent + 0.5);
+    xRest = (float)(dExponent - dWhole);
+    xPower = (float)exp(xRest * 0.69314718055994530942);
+    return ldexp(xPower, (int)dWhole);
 }
 
 __inline MTH_tdxReal MTH_M_xSqrOpt( MTH_tdxReal xA )

@@ -81,7 +81,7 @@ struct DIDEVCAPS     INO_PC_stDevCapsDX5;
     else if (ucDraw > 122)                                                                  \
         (lInput) = 0;
 #define INO_PC_M_xRangedRandom(lMin, lMax)                                                  \
-    ((lMin) + ((float)rand() / (float)RAND_MAX) * ((lMax) - (lMin)))
+    ((lMin) + ((float)rand() * (1.0f / RAND_MAX)) * ((lMax) - (lMin)))
 #define INO_PC_M_lClampMouseAxis(pDevice, lAxis) \
     max(-0xff, min(0xff, (long)(INO_PC_xGetMouseAxis(pDevice) * (lAxis))))
 unsigned char INO_PC_aucScanToVK[0x100];
@@ -1018,7 +1018,7 @@ signed char __cdecl INO_fn_cStopFFBEffectWithFade(unsigned long ulCurrentTime, s
             break;
     if (i == INO_C_wNbMaxDevice)
         return -1;
-    xConstantValue = INO_PC_g_aSlotTable[i].m_stForceFeedBack[cEffectNumber].m_stConstantForce.lMagnitude / (float)DI_FFNOMINALMAX;
+    xConstantValue = INO_PC_g_aSlotTable[i].m_stForceFeedBack[cEffectNumber].m_stConstantForce.lMagnitude * (1.0f / DI_FFNOMINALMAX);
     cNewEffectNumber = INO_fn_cCreateAndLaunchConstantFFBEffect(ulCurrentTime, hDev, xConstantValue, 0.0f,
                                                                 xConstantValue, 0.0f, xFadeOutStopValue, xFadeOutTime);
     INO_fn_vStopFFBEffect(ulCurrentTime, hDev, cEffectNumber);

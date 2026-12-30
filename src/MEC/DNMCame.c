@@ -616,7 +616,7 @@ struct DNM_stMecObstacle * __cdecl DNM_p_stObstacleCameraObstacle (
 				{
 					DNM_M_bReportSetWallFlagToFalse(p_stReport);
 
-					xAngle = MTH_M_xDiv(MTH3D_M_xDotProductVector(p_stTempVector, p_stObstacleNorm), xNormTempVector);
+					xAngle = MTH_M_xMul(MTH3D_M_xDotProductVector(p_stTempVector, p_stObstacleNorm), MTH_M_xInv(xNormTempVector));
 					if (MTH_M_bLess(xAngle, MTH_M_xConstFloatToReal(-0.7f)))
 					{
 						MTH3D_M_vSubVector(p_stTempVector1, M_p_stMACDPIDGetPosReferencePoint(p_stMACDPID), p_stCurrentPosition);

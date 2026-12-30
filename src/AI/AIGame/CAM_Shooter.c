@@ -1017,12 +1017,12 @@ void FUN_004ec0a0(struct CAM_Shooter_* pcs)
             xDelta = -((float)lInputAxisZ / stCamShooter_CV.xMouseFactorY * g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime);
         else if (lInputAxisZ < 0)
         {
-            xDelta = (float)(lInputAxisZ + 12) * g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime / 11000.0;
+            xDelta = (float)(lInputAxisZ + 12) * g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime * (1.0 / 11000.0);
             xDelta = -(xDelta * xDelta);
         }
         else
         {
-            xDelta = (float)(lInputAxisZ - 12) * g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime / 11000.0;
+            xDelta = (float)(lInputAxisZ - 12) * g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime * (1.0 / 11000.0);
             xDelta = xDelta * xDelta;
         }
         pcs->xDeltaTheta_User -= xDelta;
@@ -1056,12 +1056,12 @@ void FUN_004ec260(struct CAM_Shooter_* pcs)
     {
         if (lInputAxisV < 0)
         {
-            xDelta = (float)(lInputAxisV + 12) * g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime / 13000.0;
+            xDelta = (float)(lInputAxisV + 12) * g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime * (1.0 / 13000.0);
             xDelta = -(xDelta * xDelta);
         }
         else
         {
-            xDelta = (float)(lInputAxisV - 12) * g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime / 13000.0;
+            xDelta = (float)(lInputAxisV - 12) * g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime * (1.0 / 13000.0);
             xDelta = xDelta * xDelta;
         }
         pcs->xAlpha_User -= xDelta;
@@ -1107,13 +1107,13 @@ void CSH_fn_vFastAlign(struct CAM_Shooter_* pcs)
     CAM_fn_vSetResetInternalFlag(hCineInfo, &hCineInfo->hCurrent->uwDNMFlags, &hCineInfo->hVisibility->uwDNMFlags, &hCineInfo->hWork->uwDNMFlags, 0, 1, 8);
     if (xAngle > 1.5707964f)
     {
-        xDist = ((xAngle - 1.5707964f) / 1.5707964f) * (pcs->xFastAlign_StartDistance - 6.0f) + 6.0f;
+        xDist = ((xAngle - 1.5707964f) * (1.0f / 1.5707964f)) * (pcs->xFastAlign_StartDistance - 6.0f) + 6.0f;
         if (pcs->xDistMax > xDist)
             pcs->xDistMax = xDist;
     }
     else if (xAngle > 0.2)
     {
-        xDist = ((xAngle - 1.5707964f) / 1.5707964f) * (pcs->xDistMax_Default - 6.0f) + 6.0f;
+        xDist = ((xAngle - 1.5707964f) * (1.0f / 1.5707964f)) * (pcs->xDistMax_Default - 6.0f) + 6.0f;
         if (pcs->xDistMax > xDist)
             pcs->xDistMax = xDist;
     }
@@ -1401,7 +1401,7 @@ void FUN_004ed5e0(struct CAM_Shooter_* pcs)
     {
         vShiftPos.xX = hCineInfo->hCurrent->stShiftPos.xX;
         vShiftPos.xY = hCineInfo->hCurrent->stShiftPos.xY;
-        vShiftPos.xZ = hCineInfo->hCurrent->stShiftPos.xZ + (4.0f - pcs->xDistMax) / 3.0f;
+        vShiftPos.xZ = hCineInfo->hCurrent->stShiftPos.xZ + (4.0f - pcs->xDistMax) * (1.0f / 3.0f);
         fn_ChangeCameraVectorParameter(hCineInfo, eProc_Cam_ChangeShiftPos, 1, 1, &vShiftPos);
     }
 }
@@ -1505,7 +1505,7 @@ float FUN_004edcb0(struct CAM_Shooter_* pcs)
     float xDist;
 
     if (pcs->xTheta_User < pcs->xTheta_Default)
-        xDist = (pcs->xTheta_User - pcs->xTheta_Min) * (pcs->xDistMax_Default - 4.5) / (pcs->xTheta_Default - pcs->xTheta_Min) + 4.5;
+        xDist = (pcs->xTheta_User - pcs->xTheta_Min) * (pcs->xDistMax_Default - 4.5f) / (pcs->xTheta_Default - pcs->xTheta_Min) + 4.5f;
     else
         xDist = (pcs->xTheta_User - pcs->xTheta_Max) * (pcs->xDistMax_Default - 2.0f) / (pcs->xTheta_Default - pcs->xTheta_Max) + 2.0f;
     if (xDist > pcs->xDistMax_Default)
@@ -1653,7 +1653,7 @@ unsigned char fn_MarioMode(struct CAM_Shooter_* pcs)
     FUN_004eff40(pcs);
     if (!pcs->bFastAlign)
     {
-        xSpeed = MTH_M_xSqrt(pcs->xDistMax / 10.0f) * 3.5;
+        xSpeed = MTH_M_xSqrt(pcs->xDistMax * (1.0f / 10.0f)) * 3.5;
         if (xSpeed > 3.5 || bMovedCameraX || bMovedCameraY)
             xSpeed = 3.5f;
         else if (xSpeed < 1.0f)
@@ -1829,7 +1829,7 @@ void FUN_004eea00(struct CAM_Shooter_* pcs)
                 xDelta += 12.0f;
             else
                 xDelta -= 12.0f;
-            xDelta = xDelta * g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime / 13000.0;
+            xDelta = xDelta * g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime * (1.0 / 13000.0);
             pcs->xDeltaTheta_User -= xDelta * MTH_M_xAbs(xDelta);
             pcs->xTheta_User = pcs->xDeltaTheta_User + xDefault;
         }
@@ -1855,7 +1855,7 @@ void FUN_004eeb40(struct CAM_Shooter_* pcs)
         fn_ChangeCameraRealParameter(hCineInfo, eProc_Cam_ChangeAngularSpeed, 1, 1, 6.0f);
         fn_ChangeCameraRealParameter(hCineInfo, eProc_Cam_ChangeLinearSpeed, 1, 1, 67.0f);
         pcs->ulAlignDelayTime = 0;
-        fn_RotateVectorByAngle(&pcs->vRefAxis, (lInputAxisV > 0 ? lInputAxisV - 12 : lInputAxisV + 12) * -0.000025 * g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime, &vVectorZ);
+        fn_RotateVectorByAngle(&pcs->vRefAxis, (float)(lInputAxisV > 0 ? lInputAxisV - 12 : lInputAxisV + 12) * (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime * -0.000025, &vVectorZ);
     }
     else if (!pcs->bSideCollision)
     {
@@ -1887,7 +1887,7 @@ void FUN_004eed30(struct CAM_Shooter_* pcs)
             xNorm = MTH3D_M_xNormVector(pcs->pTargetActor_speed);
             vShift.xX = 0.0f;
             vShift.xZ = -0.5f;
-            vShift.xY = (xAngle < 1.5707964f ? xAngle - 0.7853982f : 2.6179938f - xAngle) * xNorm / -1.5707964f;
+            vShift.xY = (xAngle < 1.5707964f ? xAngle - 0.7853982f : 2.6179938f - xAngle) * xNorm * (1.0f / -1.5707964f);
             fn_ChangeCameraVectorParameter(hCineInfo, eProc_Cam_ChangeShiftTarget, 1, 1, &vShift);
         }
         else if (xAngle < 0.7853982f)
@@ -1904,7 +1904,7 @@ void FUN_004eed30(struct CAM_Shooter_* pcs)
         vShift.xZ = 0.0f;
         vShift.xX = 0.0f;
         xNorm = MTH3D_M_xNormVector(pcs->pTargetActor_speed);
-        vShift.xY = -(xNorm * xAngle) / 1.7;
+        vShift.xY = -(xNorm * xAngle) * (1.0 / 1.7);
         fn_ChangeCameraVectorParameter(hCineInfo, eProc_Cam_ChangeShiftTarget, 1, 1, &vShift);
     }
 }
@@ -2369,24 +2369,24 @@ unsigned char fn_StrafeLockMode(struct CAM_Shooter_* pcs)
             xD2r = 0.001 * (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime;
         if (lInputAxisZ < -25)
         {
-            xStep = (float)(lInputAxisZ + 25) / 75.0f;
+            xStep = (float)(lInputAxisZ + 25) * (1.0f / 75.0f);
             xTheta = xStep * xStep * 0.45;
         }
         else if (lInputAxisZ > 25)
         {
-            xStep = (float)(lInputAxisZ - 25) / 75.0f;
+            xStep = (float)(lInputAxisZ - 25) * (1.0f / 75.0f);
             xTheta = -(xStep * xStep) * 0.45;
         }
         else
             xTheta = 0.0f;
         if (lInputAxisV < -25)
         {
-            xStep = (float)(lInputAxisV + 25) / 75.0f;
+            xStep = (float)(lInputAxisV + 25) * (1.0f / 75.0f);
             xAlpha = xStep * xStep * 0.45;
         }
         else if (lInputAxisV > 25)
         {
-            xStep = (float)(lInputAxisV - 25) / 75.0f;
+            xStep = (float)(lInputAxisV - 25) * (1.0f / 75.0f);
             xAlpha = -(xStep * xStep) * 0.45;
         }
         else

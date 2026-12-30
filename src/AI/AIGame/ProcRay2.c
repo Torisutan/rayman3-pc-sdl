@@ -699,9 +699,9 @@ struct tdstNodeInterpret_ *fn_p_stSPOSuperimpoed(struct HIE_tdstSuperObject_ *p_
 			lY = M_GetSetParam_lValue(&stParam);
 			M_EvalNextParameter(&stParam);
 			lZ = M_GetSetParam_lValue(&stParam);
-			xX = (float)lX / 1000.0f;
-			xY = (float)lY / 1000.0f;
-			xZ = (float)lZ / 1000.0f;
+			xX = (float)lX * (1.0f / 1000.0f);
+			xY = (float)lY * (1.0f / 1000.0f);
+			xZ = (float)lZ * (1.0f / 1000.0f);
 			GLI_vGet3DVertexFromScreenPos(&g_stEngineStructure.a_stFixViewportAttr[ViewportIndex], &stVertex, xX, xY, xZ);
 			POS_fn_vSetTranslationVectorInlined(hPersoGlobalMatrix, &stVertex);
 			if (h_Dynam)
@@ -762,15 +762,15 @@ struct tdstNodeInterpret_ *fn_p_stSPOSuperimpoed(struct HIE_tdstSuperObject_ *p_
 			lRight = M_GetSetParam_lValue(&stParam);
 			fSize = (float)g_stEngineStructure.a_stFixViewportAttr[4].dwHeight;
 			fPos = (float)g_stEngineStructure.a_stFixViewportAttr[4].dwTopInPix;
-			fRate = (float)lTop / 1000.0f;
+			fRate = (float)lTop * (1.0f / 1000.0f);
 			lTop = (int)(fRate * fSize + fPos);
-			fRate = (float)lBottom / 1000.0f;
+			fRate = (float)lBottom * (1.0f / 1000.0f);
 			lBottom = (int)(fRate * fSize + fPos);
 			fSize = (float)g_stEngineStructure.a_stFixViewportAttr[4].dwWidth;
 			fPos = (float)g_stEngineStructure.a_stFixViewportAttr[4].dwLeftInPix;
-			fRate = (float)lLeft / 1000.0f;
+			fRate = (float)lLeft * (1.0f / 1000.0f);
 			lLeft = (int)(fRate * fSize + fPos);
-			fRate = (float)lRight / 1000.0f;
+			fRate = (float)lRight * (1.0f / 1000.0f);
 			lRight = (int)(fRate * fSize + fPos);
 			HIE_fn_SO_SetSuperImposedClipping(hNewSuperObjPerso, lTop, lLeft, lBottom, lRight);
 		}
@@ -1017,15 +1017,15 @@ struct tdstNodeInterpret_* fn_p_stFixePositionFade(struct HIE_tdstSuperObject_* 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     lY = stParam.uDummy.uParam.lValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    xX = (float)lX / 100.0f;
-    xY = (float)lY / 100.0f;
-    GLI_vGet3DVertexFromScreenPos(&g_stEngineStructure.a_stFixViewportAttr[0], &stVertex, xX, xY, (float)stParam.uDummy.uParam.lValue / 1000.0f);
+    xX = (float)lX * (1.0f / 100.0f);
+    xY = (float)lY * (1.0f / 100.0f);
+    GLI_vGet3DVertexFromScreenPos(&g_stEngineStructure.a_stFixViewportAttr[0], &stVertex, xX, xY, (float)stParam.uDummy.uParam.lValue * (1.0f / 1000.0f));
     if (hMatrix->eType == MAT_eTransform_Identity)
         hMatrix->eType = MAT_eTransform_Translation;
 
     MTH3D_M_vCopyVector(&hMatrix->stTransformMatrix.stCol_3, &stVertex);
     hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
-    xX = (float)g_stEngineStructure.a_stFixViewportAttr[0].dwWidth / 640.0f;
+    xX = (float)g_stEngineStructure.a_stFixViewportAttr[0].dwWidth * (1.0f / 640.0f);
     stScale.xX = xX;
     stScale.xY = 1.0f;
     stScale.xZ = xX;

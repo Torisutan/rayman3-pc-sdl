@@ -132,7 +132,7 @@ void CUnknownFire::FUN_00497290(float fTime)
     fUp = fTime * 50.0f;
     fShrink = fTime * 1.95f;
     m_fLastTime = (float)g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
-    fCentre = (fTime / 0.032f) * 0.6f;
+    fCentre = (fTime * (1.0f / 0.032f)) * 0.6f;
     ulNb = m_ulNbParticles;
     d_stParticles = m_d_stParticles;
     for (i = 0; i != ulNb; i++)

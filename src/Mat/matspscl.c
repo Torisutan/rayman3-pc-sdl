@@ -292,7 +292,7 @@ float MAT_fn_xGetXScale(struct MAT_tdstTransformation_* _hTransform)
             float x0 = _hTransform->stTransformMatrix.stCol_0.xX;
             float x1 = _hTransform->stTransformMatrix.stCol_1.xX;
             float x2 = _hTransform->stTransformMatrix.stCol_2.xX;
-            xScale = (float)sqrt(x0 * x0 + x1 * x1 + x2 * x2);
+            xScale = (float)sqrt(x1 * x1 + x2 * x2 + x0 * x0);
         }
         break;
     default:

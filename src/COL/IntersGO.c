@@ -950,7 +950,7 @@ ACP_tdxBool INT_fn_bDetectIntersectGeomObjWithGeomObj ( struct COL_tdstCollideOb
 
                   p_stIndexedAlignedBox2 = p_stElementAlignedBoxes2->d_stListOfAlignedBoxes + xDataElementIndex2;
 
-                  if (INT_fn_bIntersectSphereWithBox ( &stCenter1in2, MTH_M_xDiv ( MTH_M_xMul ( p_stIndexedSphere1->xRadius, xScale1 ), xScale2 ),
+                  if (INT_fn_bIntersectSphereWithBox ( &stCenter1in2, MTH_M_xMul ( MTH_M_xMul ( p_stIndexedSphere1->xRadius, xScale1 ), MTH_M_xInv ( xScale2 ) ),
                                                        p_stGeomObj2->d_stListOfPoints + p_stIndexedAlignedBox2->xMinPoint,
                                                        p_stGeomObj2->d_stListOfPoints + p_stIndexedAlignedBox2->xMaxPoint ) )
                   {
@@ -999,7 +999,7 @@ ACP_tdxBool INT_fn_bDetectIntersectGeomObjWithGeomObj ( struct COL_tdstCollideOb
 
                   POS_fn_vMulMatrixVertex ( &stCenter2in1, &st21TransformMatrix, p_stGeomObj2->d_stListOfPoints + p_stIndexedSphere2->xCenterPoint );
 
-                  if (INT_fn_bIntersectSphereWithBox ( &stCenter2in1, MTH_M_xDiv ( MTH_M_xMul ( p_stIndexedSphere2->xRadius, xScale2 ), xScale1 ),
+                  if (INT_fn_bIntersectSphereWithBox ( &stCenter2in1, MTH_M_xMul ( MTH_M_xMul ( p_stIndexedSphere2->xRadius, xScale2 ), MTH_M_xInv ( xScale1 ) ),
                                                        p_stGeomObj1->d_stListOfPoints + p_stIndexedAlignedBox1->xMinPoint,
                                                        p_stGeomObj1->d_stListOfPoints + p_stIndexedAlignedBox1->xMaxPoint ) )
                   {

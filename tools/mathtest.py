@@ -117,7 +117,7 @@ def build_retail():
     for x in open(os.path.join(ref.REF, "symbols.tsv"), encoding="utf-8"):
         x = x.split("\t")
         where.setdefault(x[2][1:], int(x[0], 16))
-    names = set(re.findall(r"^    X\((\w+),", open(TEST).read(), re.M)) | {"MTH_fn_vInit", "fn_v_InitSinTab", "FUN_004b2990"}
+    names = set(re.findall(r"^    X\((\w+),", open(TEST).read(), re.M)) - {"acos", "pow"} | {"MTH_fn_vInit", "fn_v_InitSinTab", "FUN_004b2990"}
     if names - where.keys():
         sys.exit("no address in retail: " + " ".join(sorted(names - where.keys())))
     src = os.path.join(OUT, "retail.c")

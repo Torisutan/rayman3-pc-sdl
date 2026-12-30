@@ -68,7 +68,7 @@ void GLI_vGet3DVertexFromScreenPos(struct GLD_tdstViewportAttributes_ *p_stVpt, 
     float xWidth, xRatio, xScreen, xInvDepth;
 
     xWidth = (float)p_stVpt->dwWidth;
-    xRatio = xWidth / 640.0f;
+    xRatio = xWidth * (1.0f / 640.0f);
     stScreen.xX = xX * 640.0f;
     stScreen.xY = xY * 480.0f;
     p_stCam = ((struct GLI_tdstSpecificAttributesFor3D_ *)p_stVpt->p_vSpecificToXD)->p_stCam;
@@ -80,7 +80,7 @@ void GLI_vGet3DVertexFromScreenPos(struct GLD_tdstViewportAttributes_ *p_stVpt, 
         break;
     case GLI_C_lPersCamWithDistorsion:
     case GLI_C_lPersCamWithoutDistorsion:
-        xScreen = xWidth * p_stCam->xScreen / 640.0f;
+        xScreen = xWidth * p_stCam->xScreen * (1.0f / 640.0f);
         break;
     default:
         p_stResult->xX = p_stResult->xY = p_stResult->xZ = MTH_C_ZERO;

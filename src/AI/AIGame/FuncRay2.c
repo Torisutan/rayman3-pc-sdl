@@ -285,12 +285,12 @@ struct tdstNodeInterpret_ *fn_p_stCode4TextAffiche(
                     if(TEXT_gc_ViewportFixed)
                     {
                         struct MTH3D_tdstVector_ stScale;
-                        stScale.xX = g_stEngineStructure.a_stFixViewportAttr[ucViewPortIndex].dwWidth / 640.0f;
+                        stScale.xX = g_stEngineStructure.a_stFixViewportAttr[ucViewPortIndex].dwWidth * (1.0f / 640.0f);
                         stScale.xY = 1.0f;
-                        stScale.xZ = g_stEngineStructure.a_stFixViewportAttr[ucViewPortIndex].dwHeight / 480.0f;
+                        stScale.xZ = g_stEngineStructure.a_stFixViewportAttr[ucViewPortIndex].dwHeight * (1.0f / 480.0f);
                         HIE_fn_SO_vSetSuperimposedFlag(p_SuperObjPersoGenerated);
-                        xPosY = MTH_M_xDiv( lPosY, MTH_M_xConstFloatToReal(1000.0f)) ;
-                        xPosZ = MTH_M_xDiv( lPosZ, MTH_M_xConstFloatToReal(1000.0f) );
+                        xPosY = MTH_M_xMul( lPosY, MTH_M_xInv(MTH_M_xConstFloatToReal(1000.0f)) ) ;
+                        xPosZ = MTH_M_xMul( lPosZ, MTH_M_xInv(MTH_M_xConstFloatToReal(1000.0f)) );
                         if ( stStatus.cJustificationMode == 'c' )
                         {
                             xPosX = MTH_M_xDiv( MTH_M_xConstFloatToReal(500.0f), MTH_M_xConstFloatToReal(1000.0f) );
@@ -299,7 +299,7 @@ struct tdstNodeInterpret_ *fn_p_stCode4TextAffiche(
                         }
                         else
                         {
-                            xPosX = MTH_M_xDiv( lPosX, MTH_M_xConstFloatToReal(1000.0f) ) ;
+                            xPosX = MTH_M_xMul( lPosX, MTH_M_xInv(MTH_M_xConstFloatToReal(1000.0f)) ) ;
                             GLI_vGet3DVertexFromScreenPos( &g_stEngineStructure.a_stFixViewportAttr[ucViewPortIndex], &stVertex, xPosX, xPosY, xPosZ);
                         }
                         MAT_fn_vSetScale(hPersoGlobalMatrix, &stScale);
@@ -2280,7 +2280,7 @@ struct tdstNodeInterpret_* fn_p_stFunctTurnToPosition(struct HIE_tdstSuperObject
 		xCos = 1.0f;
 	else if (xCos < -1.0f)
 		xCos = -1.0f;
-	xAngle = (float)acos(xCos);
+	xAngle = (float)MTH_M_xACos(xCos);
 	if (MTH_M_bLessZero(MTH_M_xMulSubMul(stDir.xX, stTemp.xY, stDir.xY, stTemp.xX)))
 		xAngle = MTH_M_xNeg(xAngle);
 	if (xAngle > xValue)

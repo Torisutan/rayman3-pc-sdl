@@ -110,7 +110,7 @@ float usnd::CMicroManager::FUN_004156f0(const C3DParam *po_Micro, const C3DParam
     float f_Distance;
 
     o_Dir -= po_Micro->m_oPos;
-    f_Distance = sqrt(o_Dir.fX * o_Dir.fX + o_Dir.fY * o_Dir.fY + o_Dir.fZ * o_Dir.fZ);
+    f_Distance = sqrt(o_Dir.fY * o_Dir.fY + o_Dir.fZ * o_Dir.fZ + o_Dir.fX * o_Dir.fX);
     if (f_Distance == 0.0f)
         return 1.0f;
     float f_Speed = f_Distance * ms_fSoundSpeed;

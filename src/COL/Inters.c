@@ -131,7 +131,7 @@ INT_fn_bIntersectSphereWithBox(struct MTH3D_tdstVector_ *p_stCenter,
 ACP_tdxBool INT_fn_bIntersectSphereWithSphere(struct MTH3D_tdstVector_* p_stCenter1, float xRadius1, struct MTH3D_tdstVector_* p_stCenter2, float xRadius2)
 {
     float xDX; float xDY; float xDZ; float xDist;
-    xDX = p_stCenter1->xX - p_stCenter2->xX; xDY = p_stCenter1->xY - p_stCenter2->xY; xDZ = p_stCenter1->xZ - p_stCenter2->xZ; MTH_SQR3_TO(xDist, xDX, xDY, xDZ); return xDist <= (xRadius1 + xRadius2) * (xRadius1 + xRadius2);
+    xDX = p_stCenter1->xX - p_stCenter2->xX; xDY = p_stCenter1->xY - p_stCenter2->xY; xDZ = p_stCenter1->xZ - p_stCenter2->xZ; MTH_SQR3_TO(xDist, xDY, xDZ, xDX); return xDist <= (xRadius1 + xRadius2) * (xRadius1 + xRadius2);
 }
 
 unsigned int INT_fn_ulGetPositionPointWithBox(struct MTH3D_tdstVector_* p_stPoint, struct MTH3D_tdstVector_* p_stMinPoint, struct MTH3D_tdstVector_* p_stMaxPoint)
@@ -814,7 +814,7 @@ ACP_tdxBool INT_fn_bDetectIntersectSegmentWithTriangle ( struct MTH3D_tdstVector
 ACP_tdxBool INT_fn_bGetInclusionPointInSphere(struct MTH3D_tdstVector_* p_stPoint, struct MTH3D_tdstVector_* p_stSphereCenter, float xSphereRadius)
 {
     float xDx, xDy, xDz, xSqrNorm;
-    xDx = p_stPoint->xX - p_stSphereCenter->xX; xDy = p_stPoint->xY - p_stSphereCenter->xY; xDz = p_stPoint->xZ - p_stSphereCenter->xZ; MTH_SQR3_TO(xSqrNorm, xDx, xDy, xDz); return (xSqrNorm <= xSphereRadius * xSphereRadius);
+    xDx = p_stPoint->xX - p_stSphereCenter->xX; xDy = p_stPoint->xY - p_stSphereCenter->xY; xDz = p_stPoint->xZ - p_stSphereCenter->xZ; MTH_SQR3_TO(xSqrNorm, xDy, xDz, xDx); return (xSqrNorm <= xSphereRadius * xSphereRadius);
 }
 
 ACP_tdxBool

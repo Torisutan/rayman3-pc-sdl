@@ -70,7 +70,7 @@ unsigned int fn_ulDetermineUsefulDT(void)
         lResult = MTH_M_xRealToLong(8.0f * xFrameLengthInMs);
 
     xResult = (float)lResult;
-    xAverage = ceil((xResult / 1000.0f) / g_stEngineStructure.stEngineTimer.xFrameLength);
+    xAverage = ceil((xResult * (1.0f / 1000.0f)) / g_stEngineStructure.stEngineTimer.xFrameLength);
     GAM_g_a_xMat[GAM_g_ulMai] = xResult;
 
     GAM_g_ulMai++;
@@ -84,7 +84,7 @@ unsigned int fn_ulDetermineUsefulDT(void)
         GAM_g_ulMatc = 5;
         for (i = 0; i < 5; i++)
             xAverage += GAM_g_a_xMat[i];
-        xAverage /= 5.0f;
+        xAverage *= 1.0f / 5.0f;
     }
     else
     {

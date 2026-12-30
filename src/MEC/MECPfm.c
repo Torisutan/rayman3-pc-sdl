@@ -181,8 +181,8 @@ struct MAT_tdstTransformation_* hMatrix, struct MAT_tdstTransformation_* hInvMat
     MTH3D_M_vSetVectorElements ( &stMove, Vx, Vy, Vz );
 
     xFps = MTH_M_xDiv ( MTH_C_ONE, xDT );
-    xEpsilon = MTH_M_xAdd ( MTH_M_xDiv(MTH_M_xMul(MTH_M_xSub(xFps, 60.0f), 0.000001f), 140.0f),
-    MTH_M_xDiv(MTH_M_xMul(MTH_M_xSub(200.0f, xFps), 0.0001f), 140.0f) );
+    xEpsilon = MTH_M_xAdd ( MTH_M_xMul(MTH_M_xMul(MTH_M_xSub(xFps, 60.0f), 0.000001f), MTH_M_xInv(140.0f)),
+    MTH_M_xMul(MTH_M_xMul(MTH_M_xSub(200.0f, xFps), 0.0001f), MTH_M_xInv(140.0f)) );
 
     POS_fn_vRotateVector ( &stMove, hMatrix, &stMove );
 

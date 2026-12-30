@@ -14,7 +14,7 @@ float usnd::C3DParam::f_fGetObjectPan(const V3Ds &ro_Pos) const
     f_Distance = o_Dir.f_fNorm();
     if (f_Distance == 0.0)
         return 0.5f;
-    return (o_Right.f_fDot(o_Dir) / f_Distance * ms_fPanWidth + 1.0f) * 0.5f;
+    return ((o_Right.fZ * o_Dir.fZ + o_Right.fX * o_Dir.fX + o_Right.fY * o_Dir.fY) / f_Distance * ms_fPanWidth + 1.0f) * 0.5f;
 }
 
 float usnd::C3DParam::f_fGetObjectSpace(const V3Ds &ro_Pos) const
@@ -23,7 +23,7 @@ float usnd::C3DParam::f_fGetObjectSpace(const V3Ds &ro_Pos) const
     float f_Distance;
 
     o_Dir -= m_oPos;
-    f_Distance = sqrt(o_Dir.fX * o_Dir.fX + o_Dir.fY * o_Dir.fY + o_Dir.fZ * o_Dir.fZ);
+    f_Distance = sqrt(o_Dir.fY * o_Dir.fY + o_Dir.fZ * o_Dir.fZ + o_Dir.fX * o_Dir.fX);
     if (f_Distance == 0.0)
         return 0.5f;
     f_Distance = (o_Dir.f_fDot(m_oDir.m_oFront) / f_Distance + 1.0f) * 0.5f;

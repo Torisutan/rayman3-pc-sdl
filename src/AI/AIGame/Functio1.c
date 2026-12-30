@@ -1352,7 +1352,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stVectorAndAngle(
 				xCos = MTH_C_ONE;
 			else if ( MTH_M_bLess(xCos,MTH_C_MinusONE) )
 				xCos = MTH_C_MinusONE;
-			xAngle = (float)acos(xCos);
+			xAngle = (float)MTH_M_xACos(xCos);
 
 			switch ( ucPlan )
 			{
@@ -1888,9 +1888,9 @@ struct tdstNodeInterpret_ *__cdecl fn_p_ComputeJumpImpulsion(
 
     xt = MTH_M_xDiv(MTH_M_xSub(MTH_M_xNeg(xb), MTH_M_xSqrt(xDelta)), MTH_M_xMul(MTH_C_2, xa));
 
-    MTH3D_M_vSetXofVector(&stImpulsion, MTH_M_xDiv(MTH_M_xSub(MTH3D_M_xGetXofVector(&stEndPosition), MTH3D_M_xGetXofVector(&stStartPosition)), xt));
+    MTH3D_M_vSetXofVector(&stImpulsion, MTH_M_xMul(MTH_M_xInv(xt), MTH_M_xSub(MTH3D_M_xGetXofVector(&stEndPosition), MTH3D_M_xGetXofVector(&stStartPosition))));
 
-    MTH3D_M_vSetYofVector(&stImpulsion, MTH_M_xDiv(MTH_M_xSub(MTH3D_M_xGetYofVector(&stEndPosition), MTH3D_M_xGetYofVector(&stStartPosition)), xt));
+    MTH3D_M_vSetYofVector(&stImpulsion, MTH_M_xMul(MTH_M_xInv(xt), MTH_M_xSub(MTH3D_M_xGetYofVector(&stEndPosition), MTH3D_M_xGetYofVector(&stStartPosition))));
 
     if (g_iNewImpulseTribe)
     {

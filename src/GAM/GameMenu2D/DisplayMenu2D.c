@@ -118,8 +118,8 @@ void fn_vDrawForeground(void)
 void FUN_00464ff0(float fLeft, float fRight, float fTop, float fBottom, unsigned long ulColor)
 {
     GLI_vSetGlobalAlpha((float)(ulColor >> 24));
-    GLI_vDraw2DRectangleWithColor(fLeft * (float)g_p_stVpt->dwWidth / 100.0f, fRight * (float)g_p_stVpt->dwWidth / 100.0f,
-        fTop * (float)g_p_stVpt->dwHeight / 100.0f, fBottom * (float)g_p_stVpt->dwHeight / 100.0f, g_hSelectedFrameMaterialForMenu2D, ulColor);
+    GLI_vDraw2DRectangleWithColor(fLeft * (float)g_p_stVpt->dwWidth * (1.0f / 100.0f), fRight * (float)g_p_stVpt->dwWidth * (1.0f / 100.0f),
+        fTop * (float)g_p_stVpt->dwHeight * (1.0f / 100.0f), fBottom * (float)g_p_stVpt->dwHeight * (1.0f / 100.0f), g_hSelectedFrameMaterialForMenu2D, ulColor);
     GLI_vSetGlobalAlpha(255.0f);
 }
 
@@ -204,9 +204,9 @@ void fn_vDrawSelectedText(float X, float Y, char* szText)
 
     FUN_00464ee0(szText, &fWidth, &fHeight);
     if (strstr(szText, "\\l") != NULL)
-        GLI_vDraw2DSpriteWithPercentAndUVs(g_p_stVpt, 0.1 * X - fWidth - 2.0, 0.1 * Y - 7.0, 0.1 * X + fWidth + 1.0, 0.1 * Y + fHeight, 0.3f, 0.64f, 0.42f, 0.56f, g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteWithPercentAndUVs(g_p_stVpt, (float)(0.1 * X) - fWidth - 2.0f, (float)(0.1 * Y) - 7.0f, (float)(0.1 * X) + fWidth + 1.0f, (float)(0.1 * Y) + fHeight, 0.3f, 0.64f, 0.42f, 0.56f, g_hFixMaterialForMenu2D);
     else
-        GLI_vDraw2DSpriteWithPercentAndUVs(g_p_stVpt, 0.1 * X - fWidth - 2.0, 0.1 * Y - 7.0, 0.1 * X + fWidth + 1.0, 0.1 * Y + fHeight, 0.3f, 0.64f, 0.42f, 0.56f, g_hFixMaterialForMenu2D);
+        GLI_vDraw2DSpriteWithPercentAndUVs(g_p_stVpt, (float)(0.1 * X) - fWidth - 2.0f, (float)(0.1 * Y) - 7.0f, (float)(0.1 * X) + fWidth + 1.0f, (float)(0.1 * Y) + fHeight, 0.3f, 0.64f, 0.42f, 0.56f, g_hFixMaterialForMenu2D);
 
     sprintf(szMsg, "\\jc\\z%d:%s", g_CurrentSelectedTextSize, szText + (szText[0] == '\\' && szText[1] == 'j' ? 3 : 0));
     FUN_004650b0(X, Y, szMsg, M2D_C_ulSelectedColor);
@@ -1055,19 +1055,19 @@ void fn_vDrawCinematicPage(void)
             if (j < g_NbCinematicOpen)
             {
                 if (bSelected)
-                    fn_vDraw2DSelectedSpriteWithPercentAndUVs(g_p_stVpt, 22.0f + 11.0f * c, 28.0f + 17.0f * l, 22.0f + 10.0f * (c + 1) + c, 28.0f + 16.0f * (l + 1) + l - 1.5f,
+                    fn_vDraw2DSelectedSpriteWithPercentAndUVs(g_p_stVpt, 22.0f + 11.0f * c, 28.0f + 17.0f * l, 10.0f * (c + 1) + c + 22.0f, 16.0f * (l + 1) + l + 28.0f - 1.5f,
                         0.33f * c, 0.33f * (c + 1.0f), 0.33f * l, 0.33f * (l + 1.0f), g_hFixMaterialForSelectedFilms);
                 else
-                    GLI_vDraw2DSpriteWithPercentAndUVs(g_p_stVpt, 22.0f + 11.0f * c, 28.0f + 17.0f * l, 22.0f + 10.0f * (c + 1) + c, 28.0f + 16.0f * (l + 1) + l - 1.5f,
+                    GLI_vDraw2DSpriteWithPercentAndUVs(g_p_stVpt, 22.0f + 11.0f * c, 28.0f + 17.0f * l, 10.0f * (c + 1) + c + 22.0f, 16.0f * (l + 1) + l + 28.0f - 1.5f,
                         0.33f * c, 0.33f * (c + 1.0f), 0.33f * l, 0.33f * (l + 1.0f), g_hFixMaterialForSelectedFilms);
             }
             else
             {
                 if (bSelected)
-                    fn_vDraw2DSelectedSpriteWithPercentAndUVs(g_p_stVpt, 22.0f + 11.0f * c, 28.0f + 17.0f * l, 22.0f + 10.0f * (c + 1) + c, 28.0f + 16.0f * (l + 1) + l - 1.5f,
+                    fn_vDraw2DSelectedSpriteWithPercentAndUVs(g_p_stVpt, 22.0f + 11.0f * c, 28.0f + 17.0f * l, 10.0f * (c + 1) + c + 22.0f, 16.0f * (l + 1) + l + 28.0f - 1.5f,
                         0.5f, 1.0f, 0.0f, 0.5f, g_hFixMaterialForArcadeAndFilms);
                 else
-                    GLI_vDraw2DSpriteWithPercentAndUVs(g_p_stVpt, 22.0f + 11.0f * c, 28.0f + 17.0f * l, 22.0f + 10.0f * (c + 1) + c, 28.0f + 16.0f * (l + 1) + l - 1.5,
+                    GLI_vDraw2DSpriteWithPercentAndUVs(g_p_stVpt, 22.0f + 11.0f * c, 28.0f + 17.0f * l, 10.0f * (c + 1) + c + 22.0f, 16.0f * (l + 1) + l + 28.0f - 1.5,
                         0.5f, 1.0f, 0.0f, 0.5f, g_hFixMaterialForArcadeAndFilms);
             }
             j++;

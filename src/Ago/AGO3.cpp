@@ -472,7 +472,7 @@ void AGO3_Target::Display(GLD_tdstViewportAttributes_* hVp)
 {
     GLI_vSetGlobalAlpha(255.0f);
     GLI_vDisableDepthTest();
-    GLI_vDrawWorldSpriteWithUVsOrientedOpt((MTH3D_tdstVector_*)&m_Position, m_pMat1, m_fSize, m_fSize, 0.0f, 1.0f, 1.0f, 0.0f, hVp, 1, 5.0f * g_ffFrameTime * m_fOrientation);
+    GLI_vDrawWorldSpriteWithUVsOrientedOpt((MTH3D_tdstVector_*)&m_Position, m_pMat1, m_fSize, m_fSize, 0.0f, 1.0f, 1.0f, 0.0f, hVp, 1, g_ffFrameTime * m_fOrientation * 5.0f);
     GLI_vEnableDepthTest();
 }
 
@@ -665,7 +665,7 @@ void AGO3_WaveEnvelopedFist::Process(void)
             if (ulNbAGOs > 1)
             {
                 pPreviousSpritePosition = &m_stSprite[ulFist][(ulEntry + 63) & 63].stPosition;
-                pSpriteData->ulNbIntermediates = (int)(0.5f + 2.0f * g_fTimeDifference / g_stEngineStructure.stEngineTimer.xFrameLength) - 1;
+                pSpriteData->ulNbIntermediates = (int)(0.5f + 2.0f * g_fTimeDifference * (1.0f / g_stEngineStructure.stEngineTimer.xFrameLength)) - 1;
                 if (pSpriteData->ulNbIntermediates > 10)
                     pSpriteData->ulNbIntermediates = 10;
                 fInterval = 1.0f / (float)(pSpriteData->ulNbIntermediates + 1);
@@ -860,7 +860,7 @@ void AGO3_WaveEnvelopedFist2::Process(void)
             pSpriteData = &m_stSprite[ulFist][ulEntry];
             if (ulNbAGOs > 1)
             {
-                pSpriteData->ulNbIntermediates = (int)(0.5f + 4.0f * g_fTimeDifference / g_stEngineStructure.stEngineTimer.xFrameLength) - 1;
+                pSpriteData->ulNbIntermediates = (int)(0.5f + 4.0f * g_fTimeDifference * (1.0f / g_stEngineStructure.stEngineTimer.xFrameLength)) - 1;
                 if (pSpriteData->ulNbIntermediates > 10)
                     pSpriteData->ulNbIntermediates = 10;
                 fInterval = 1.0f / (float)(pSpriteData->ulNbIntermediates + 1);
@@ -1147,7 +1147,7 @@ void AGO3_TurningFistSmoke::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_
     for (i = 0; i < 6; i++)
     {
         cvRandomDirection = cvDirection;
-        cvRandomDirection *= -0.5f + (float)rand() / RAND_MAX;
+        cvRandomDirection *= -0.5f + (float)rand() * (1.0f / RAND_MAX);
         cvRandomDirection += (i & 1) == 0 ? a_cvDirection[0] : a_cvDirection[1];
         pSpriteData->a_stSpritePosition[0][i].xX = pPosition->xX + cvRandomDirection.Vector[0];
         pSpriteData->a_stSpritePosition[0][i].xY = pPosition->xY + cvRandomDirection.Vector[1];
@@ -1195,7 +1195,7 @@ void AGO3_TurningFistSmoke::Process(void)
                     pSpriteData->fTransparency = 255.0f;
                 else
                     pSpriteData->fTransparency -= FLOAT_RANGED_RANDOM(0.5f, 1.7f) * g_fTimeDifference * 500.0f;
-                fAngle = pSpriteData->fTransparency / 255.0f * 1.5707964f;
+                fAngle = pSpriteData->fTransparency * (1.0f / 255.0f) * 1.5707964f;
                 fSpeed = AGO3_xFastCos(fAngle) + 1.0f;
                 a_stSpriteDirection[0] = pSpriteData->a_stSpriteDirection[0];
                 a_stSpriteDirection[0] *= fTimeDifference * fSpeed;
@@ -1859,7 +1859,7 @@ void AGO3_HurricaneUpper::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* 
             fLength = 1.0f / MTH_M_xSqrt(fLength);
             pDirection->xX *= fLength;
             pDirection->xY *= fLength;
-            fDirAngle = acos(pDirection->xX);
+            fDirAngle = MTH_fn_dACos(pDirection->xX);
             if (pDirection->xY < 0.0f)
             {
                 if (pDirection->xX < 0.0f)
@@ -1925,7 +1925,7 @@ void AGO3_HurricaneUpper::Process(void)
     {
         ulDying = m_bAlive == 0;
         *pTime += g_fTimeDifference;
-        fPercentageUntilTop = *pTime / 0.025f;
+        fPercentageUntilTop = *pTime * (1.0f / 0.025f);
         fMultiplier = fPercentageUntilTop;
         if (fMultiplier > fMultiplier2)
             fMultiplier = fMultiplier2;
@@ -1949,7 +1949,7 @@ void AGO3_HurricaneUpper::Process(void)
             {
                 *pEndTime = m_fEndTime - g_fTimeDifference;
             }
-            fMultiplier2 = *pEndTime / 0.6f;
+            fMultiplier2 = *pEndTime * (1.0f / 0.6f);
             if (fMultiplier2 > 1.0f)
                 fMultiplier2 = 1.0f;
         }
@@ -2687,7 +2687,7 @@ void AGO3_LightExplosion::Init(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector
         pSpriteData++;
     }
     pSpriteData = m_a_stParticle;
-    fi = (float)rand() / RAND_MAX;
+    fi = (float)rand() * (1.0f / RAND_MAX);
     for (i = 0; i < 20; i++)
     {
         fAnglex = 0.1354f * fi;
@@ -2761,14 +2761,14 @@ void AGO3_LightExplosion::Process(void)
         return;
     }
 
-    fPercentage = m_fDuration / 0.75f;
+    fPercentage = m_fDuration * (1.0f / 0.75f);
     if (m_fDuration >= 0.55f)
         fTransparency = (0.75f - m_fDuration) * (255.0f / (0.75f - 0.55f));
     else
         fTransparency = 255.0f;
 
     pSpriteData = m_a_stCloud;
-    fMultiplier = m_fSize * AGO3_LE_xInterpolate(m_a_fCloudExpansionTrajectory1, 10.0f * (m_fDuration / 0.75f));
+    fMultiplier = m_fSize * AGO3_LE_xInterpolate(m_a_fCloudExpansionTrajectory1, 10.0f * (m_fDuration * (1.0f / 0.75f)));
     fDirectionSpeed = 0.25f;
     for (i = 0; i < 12; i += 2, pSpriteData += 2)
     {
@@ -2782,7 +2782,7 @@ void AGO3_LightExplosion::Process(void)
     }
 
     pSpriteData = &m_a_stCloud[1];
-    fMultiplier = m_fSize * AGO3_LE_xInterpolate(m_a_fCloudExpansionTrajectory2, 10.0f * (m_fDuration / 0.75f));
+    fMultiplier = m_fSize * AGO3_LE_xInterpolate(m_a_fCloudExpansionTrajectory2, 10.0f * (m_fDuration * (1.0f / 0.75f)));
     for (i = 1; i < 12; i += 2, pSpriteData += 2)
     {
         pSpriteData->stPosition.xX = m_Position.Vector[0] + pSpriteData->stDirection.xX * fMultiplier;
@@ -2991,7 +2991,7 @@ void AGO3_DigitalScoreDisplay::SetSizes(float fContainerWidthPercentage)
         fRatio = 1.0f;
     m_fContainerWidthPercentage = fContainerWidthPercentage;
     m_a_fScoreOnScreen[0] = fContainerWidthPercentage;
-    m_fPixelToScreen = m_a_fScoreOnScreen[0] / (m_a_fScoreContainer[2] - m_a_fScoreContainer[0]);
+    m_fPixelToScreen = m_a_fScoreOnScreen[0] * (1.0f / (m_a_fScoreContainer[2] - m_a_fScoreContainer[0]));
     m_fYPixelToScreen = m_fPixelToScreen * fRatio;
     m_a_fScoreOnScreen[1] = m_fYPixelToScreen * (m_a_fScoreContainer[3] - m_a_fScoreContainer[1]);
     m_a_fScoreOnScreen[2] = m_fPixelToScreen * (m_a_fScoreContainer[6] - m_a_fScoreContainer[4]);
@@ -3480,8 +3480,8 @@ void AGO3_DigitalScoreDisplay::DisplayScore(GLD_tdstViewportAttributes_* hVp)
                     {
                         fV = (1.0f - fPercentage) * DAT_005aa618;
                         fCutY = fPercentage * m_a_fDigitSizeOnScreen[iScoreID * 2 + 1];
-                        GLI_vDraw2DSpriteWithPercentAndUVs(hVp, fX + m_a_fDigitScreenXY[iScoreID][i][0], fLoopY + m_a_fDigitScreenXY[iScoreID][i][1], fX + m_a_fDigitScreenXY[iScoreID][i][0] + m_a_fDigitSizeOnScreen[iScoreID * 2], fLoopY + m_a_fDigitScreenXY[iScoreID][i][1] + fCutY, m_a_fDigitUV[0][0], m_a_fDigitUV[0][0] + m_a_fDigitSize[0], m_a_fDigitUV[0][1] + fV, m_a_fDigitUV[0][1] + m_a_fDigitSize[1] - m_fHeightDifference, m_pMat1);
-                        GLI_vDraw2DSpriteWithPercentAndUVs(hVp, fX + m_a_fDigitScreenXY[iScoreID][i][0], fLoopY + m_a_fDigitScreenXY[iScoreID][i][1] + fCutY, fX + m_a_fDigitScreenXY[iScoreID][i][0] + m_a_fDigitSizeOnScreen[iScoreID * 2], fLoopY + m_a_fDigitSizeOnScreen[iScoreID * 2 + 1] + m_a_fDigitScreenXY[iScoreID][i][1], m_a_fDigitUV[9][0], m_a_fDigitUV[9][0] + m_a_fDigitSize[0], m_a_fDigitUV[9][1], m_a_fDigitUV[9][1] + m_fHeightDifference + fV, m_pMat1);
+                        GLI_vDraw2DSpriteWithPercentAndUVs(hVp, fX + m_a_fDigitScreenXY[iScoreID][i][0], fLoopY + m_a_fDigitScreenXY[iScoreID][i][1], fX + m_a_fDigitScreenXY[iScoreID][i][0] + m_a_fDigitSizeOnScreen[iScoreID * 2], fCutY + fLoopY + m_a_fDigitScreenXY[iScoreID][i][1], m_a_fDigitUV[0][0], m_a_fDigitUV[0][0] + m_a_fDigitSize[0], m_a_fDigitUV[0][1] + fV, m_a_fDigitUV[0][1] + m_a_fDigitSize[1] - m_fHeightDifference, m_pMat1);
+                        GLI_vDraw2DSpriteWithPercentAndUVs(hVp, fX + m_a_fDigitScreenXY[iScoreID][i][0], fCutY + fLoopY + m_a_fDigitScreenXY[iScoreID][i][1], fX + m_a_fDigitScreenXY[iScoreID][i][0] + m_a_fDigitSizeOnScreen[iScoreID * 2], fLoopY + m_a_fDigitSizeOnScreen[iScoreID * 2 + 1] + m_a_fDigitScreenXY[iScoreID][i][1], m_a_fDigitUV[9][0], m_a_fDigitUV[9][0] + m_a_fDigitSize[0], m_a_fDigitUV[9][1], m_a_fDigitUV[9][1] + m_fHeightDifference + fV, m_pMat1);
                     }
                 }
             }
@@ -3572,7 +3572,7 @@ void AGO3_Snowboard_SnowEffect::Init(MTH3D_tdstVector_* p_stPosition, MTH3D_tdst
         m_dwEffectID = 4;
         m_fWidth = p_stPosition->xX;
         m_fLength = p_stPosition->xY;
-        m_fMaxVerticalAngle = 6.2831855f * p_stPosition->xZ / 360.0f;
+        m_fMaxVerticalAngle = 6.2831855f * p_stPosition->xZ * (1.0f / 360.0f);
     }
     else if (m_fParameter >= -1.0f && m_fParameter <= 1.0f)
     {
@@ -3882,12 +3882,12 @@ void AGO3_CustomRipple::Process(void)
         }
     }
 
-    fPercentage = m_fTime / m_fTimeToReachNextLevel;
+    fPercentage = 1.0f / m_fTimeToReachNextLevel * m_fTime;
 
     if (!m_bRegeneration)
     {
         m_fTime2 += g_fTimeDifference;
-        ulSpriteLimit = m_fTime2 > 0.0f ? (unsigned int)(m_fTime2 / m_fTimeToReachNextLevel) : 0;
+        ulSpriteLimit = m_fTime2 > 0.0f ? (unsigned int)(m_fTime2 * (1.0f / m_fTimeToReachNextLevel)) : 0;
         if (ulSpriteLimit >= m_dwNumRipples - 1)
             m_Finished = 1;
     }
@@ -3909,9 +3909,9 @@ void AGO3_CustomRipple::Process(void)
         if (pSpriteData->ulType != 2)
         {
             if (fPosition < m_fRippleFadeInDistance)
-                pSpriteData->fTransparency = 255.0f * fPosition / m_fRippleFadeInDistance;
+                pSpriteData->fTransparency = fPosition * (255.0f / m_fRippleFadeInDistance);
             else if (fPosition > m_fRippleFadeOutDistance)
-                pSpriteData->fTransparency = 255.0f - 255.0f * (fPosition - m_fRippleFadeOutDistance) / m_fRippleFadeInDistance;
+                pSpriteData->fTransparency = 255.0f - (fPosition - m_fRippleFadeOutDistance) * (255.0f / m_fRippleFadeInDistance);
             else
                 pSpriteData->fTransparency = 255.0f;
         }
@@ -3947,9 +3947,9 @@ void AGO3_CustomRipple::Process(void)
             pSpriteData->stPosition.xZ = m_Position.Vector[2] + m_stDirection.xZ * fPosition;
             pSpriteData->ulType = 0;
             if (fPosition < m_fRippleFadeInDistance)
-                pSpriteData->fTransparency = 255.0f * fPosition / m_fRippleFadeInDistance;
+                pSpriteData->fTransparency = fPosition * (255.0f / m_fRippleFadeInDistance);
             else if (fPosition > m_fRippleFadeOutDistance)
-                pSpriteData->fTransparency = 255.0f - 255.0f * (fPosition - m_fRippleFadeOutDistance) / m_fRippleFadeInDistance;
+                pSpriteData->fTransparency = 255.0f - (fPosition - m_fRippleFadeOutDistance) * (255.0f / m_fRippleFadeInDistance);
             else
                 pSpriteData->fTransparency = 255.0f;
         }
@@ -4054,7 +4054,7 @@ void AGO3_OrientedTarget::Display(GLD_tdstViewportAttributes_* hVp)
             else if (fCos <= -0.9999989867f)
                 fZAngle = 3.1415927f;
             else
-                fZAngle = acosf(fCos);
+                fZAngle = (float)MTH_fn_dACos(fCos);
             if (stToCamera.xX * stToTarget.xY - stToCamera.xY * stToTarget.xX > 0.0f)
                 fZAngle = -fZAngle;
             fn_vTurnMatrixZ(&stTargetTransMat, -fZAngle);
@@ -4229,7 +4229,7 @@ void AGO3_LinkChainComputing::Init(MTH3D_tdstVector_* p_stStartingPosition, MTH3
     fX = p_stStartingPosition->xX - p_stEndingDirection->xX;
     fY = p_stStartingPosition->xY - p_stEndingDirection->xY;
     fZ = p_stStartingPosition->xZ - p_stEndingDirection->xZ;
-    fR = fX * fX + fY * fY + fZ * fZ;
+    fR = fY * fY + fZ * fZ + fX * fX;
     if (fR > 0.0f)
         fR = MTH_M_xSqrt(fR);
     ulNbLinks = (unsigned int)(2.0f * fR);
@@ -4304,7 +4304,7 @@ void AGO3_LinkChainComputing::Init(MTH3D_tdstVector_* p_stStartingPosition, MTH3
             unsigned int ulPrevLLink;
 
             m_ulNbLightnings++;
-            ulLLink += (unsigned int)(2.0f + (float)rand() / RAND_MAX);
+            ulLLink += (unsigned int)(2.0f + (float)rand() * (1.0f / RAND_MAX));
             if (ulLLink > ulNbLinks2)
             {
                 ulNbLinks2--;

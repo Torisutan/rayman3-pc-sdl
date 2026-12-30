@@ -347,7 +347,7 @@ MTH_tdxReal FUN_00496120(struct GLI_tdstLight_ *p_stLight, struct GEO_tdstGeomet
             if (xDist < xNear)
                 xResult = xDist != 0.0f ? xScale : 1.0f;
             else if (xDist < xFar)
-                xResult = (xFar - xDist) * xCoef * xScale;
+                xResult = (xFar - xDist) * xScale * xCoef;
         }
     }
     return xResult;
@@ -398,7 +398,7 @@ void FUN_00496290(struct GLI_tdstLight_ **d_p_stLights, struct GEO_tdstGeometric
                         if (xDist < xNear)
                             xIntensity = xDist != 0.0f ? xScale : 1.0f;
                         else if (xDist < xFar)
-                            xIntensity = (xFar - xDist) * xCoef * xScale;
+                            xIntensity = (xFar - xDist) * xScale * xCoef;
                         else
                             continue;
                         (*p_p_stLight)->stColor.xR *= xIntensity;

@@ -10,11 +10,13 @@ double MTH_gs_dDecal;
 void MTH_PC_vBuildSquareRootTable(void)
 {
     float xTmp;
+    float xSqrt2 = (float)sqrt(2.0);
+    float xSqrt;
     int   i;
     for (i = 0; i < 1024; i++) {
-        xTmp = (float)sqrt(i * (1.0f / 1024.0f) + 1.0);
+        xTmp = xSqrt = (float)sqrt(i * (1.0f / 1024.0f) + 1.0f);
         MTH_g_a2048_fSquareRootTable[i + 1024] = *(long *)&xTmp & 0x7FFFFF;
-        xTmp = (float)(sqrt(2.0) * sqrt(i * (1.0f / 1024.0f) + 1.0));
+        xTmp = xSqrt2 * xSqrt;
         MTH_g_a2048_fSquareRootTable[i] = *(long *)&xTmp & 0x7FFFFF;
     }
 }
@@ -36,11 +38,14 @@ void MTH_PC_vBuildInverseTable(void)
 void MTH_PC_vBuildInvSquareRootTable(void)
 {
     float xTmp;
+    float xSqrt2 = (float)sqrt(2.0);
+    float xSqrt;
     int   i;
     for (i = 0; i < 1024; i++) {
-        xTmp = (float)(2.0 / sqrt(i * (1.0f / 1024.0f) + 1.0));
+        xSqrt = (float)sqrt(i * (1.0f / 1024.0f) + 1.0f);
+        xTmp = 2.0f / xSqrt;
         MTH_g_a2048_fInvSquareRootTable[i + 1024] = *(unsigned long *)&xTmp & 0x7FFFFF;
-        xTmp = (float)(sqrt(2.0) / sqrt(i * (1.0f / 1024.0f) + 1.0));
+        xTmp = xSqrt2 / xSqrt;
         MTH_g_a2048_fInvSquareRootTable[i] = (*(unsigned long *)&xTmp & 0x7FFFFF) + 0x800000;
     }
     MTH_g_a2048_fInvSquareRootTable[1024] = 0x800000;

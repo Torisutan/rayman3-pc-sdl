@@ -509,8 +509,8 @@ void CUnknownWater::FUN_00498840(void)
     m_stLocalMax.x = m_stMax.x;
     m_stLocalMax.y = m_stMax.y;
     m_stLocalMax.z = m_stMax.z;
-    m_ulNbCellsX = (unsigned long)((m_stMax.x - m_stMin.x) / 0.65f);
-    m_ulNbCellsY = (unsigned long)((m_stMax.y - m_stMin.y) / 0.65f);
+    m_ulNbCellsX = (unsigned long)((m_stMax.x - m_stMin.x) * (1.0f / 0.65f));
+    m_ulNbCellsY = (unsigned long)((m_stMax.y - m_stMin.y) * (1.0f / 0.65f));
     m_ulNbCellsX = (m_ulNbCellsX + 15) & ~15;
     m_ulNbColumns = m_ulNbCellsX + 1;
     m_ulNbLines = m_ulNbCellsY + 1;

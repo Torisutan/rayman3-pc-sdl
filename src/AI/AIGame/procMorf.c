@@ -193,7 +193,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stMorphing(
     xChannelIndex            = M_GetSetParam_lModuleValue(&stValue[3]);
 
     xEndIndexInObjectTable = xEndIndexInObjectTable - 1;
-    xRatio = xRatio / 100.0f;
+    xRatio = xRatio * (1.0f / 100.0f);
     if (!PLA_bCheckDistForMorph(p_SuperObjPerso))
         MOR_fn_xStopMorph(p_SuperObjPerso, xChannelIndex);
 

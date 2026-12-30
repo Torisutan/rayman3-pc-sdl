@@ -57,7 +57,7 @@ struct AGO2_BeeParticle_
 
 __inline float GLI_xRandom(float xMin, float xMax)
 {
-    return xMin + (xMax - xMin) * (float)rand() / RAND_MAX;
+    return xMin + (xMax - xMin) * (float)rand() * (1.0f / RAND_MAX);
 }
 
 void GLI_v_StartDrawingRain(struct GLD_tdstViewportAttributes_ *pViewport)
@@ -318,9 +318,9 @@ void GLI_v_DisplayLightning(struct GLD_tdstViewportAttributes_ *pViewport, struc
     }
     MTH3D_M_vSubVector(&Direction, pDestination, pSource);
     MTH3D_M_vCopyVector(&DirectionStep, &Direction);
-    DirectionStep.xX /= 7.0f;
-    DirectionStep.xY /= 7.0f;
-    DirectionStep.xZ /= 7.0f;
+    DirectionStep.xX *= 1.0f / 7.0f;
+    DirectionStep.xY *= 1.0f / 7.0f;
+    DirectionStep.xZ *= 1.0f / 7.0f;
     xLength = MTH_M_xSqrt(MTH3D_M_xSqrVector(&Direction));
     Length = xLength * (1.0f / 14.0f);
     MTH3D_M_vDivScalarVector(&Direction, &Direction, xLength);
@@ -328,7 +328,7 @@ void GLI_v_DisplayLightning(struct GLD_tdstViewportAttributes_ *pViewport, struc
     MTH3D_M_vCopyVector(&Pos1, pSource);
     MTH3D_M_vCopyVector(&PosCurrent, pSource);
     xAlpha = FLOAT_RANGED_RANDOM(0.0f, 255.0f);
-    GLI_BIG_GLOBALS->xGlobalAlpha = xAlpha / 255.0f;
+    GLI_BIG_GLOBALS->xGlobalAlpha = xAlpha * (1.0f / 255.0f);
     ulColor = ((unsigned char)xAlpha << 24) | 0xffffff;
     ulBranchColor = ((unsigned char)(xAlpha * 0.1f) << 24) | 0xffffff;
     for (i = 0; i < 7; i++)
@@ -467,9 +467,9 @@ void GLI_vDisplaySerialLeaves(struct GLD_tdstViewportAttributes_ *pViewport, str
             DAT_007e6414[1].ulColor = ulColor;
             DAT_007e6410[1].xU = 0.0f;
             DAT_007e6410[1].xV = 1.0f;
-            DAT_007e6410[2].stPosition.xX = xX + xV2X + xV1X;
-            DAT_007e6410[2].stPosition.xY = xY + xV2Y + xV1Y;
-            DAT_007e6410[2].stPosition.xZ = xZ + xV2Z + xV1Z;
+            DAT_007e6410[2].stPosition.xX = xV2X + xV1X + xX;
+            DAT_007e6410[2].stPosition.xY = xV2Y + xV1Y + xY;
+            DAT_007e6410[2].stPosition.xZ = xV2Z + xV1Z + xZ;
             DAT_007e6414[2].ulColor = ulColor;
             DAT_007e6410[2].xU = 0.0f;
             DAT_007e6410[2].xV = 0.0f;

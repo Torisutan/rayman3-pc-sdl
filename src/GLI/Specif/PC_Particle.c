@@ -79,7 +79,7 @@ void FUN_00590a10(float *p_fDest, float *p_fA, float *p_fB)
 
 float FUN_00590a40(float *p_fA, float *p_fB)
 {
-    return p_fA[0] * p_fB[0] + p_fA[1] * p_fB[1] + p_fA[2] * p_fB[2];
+    return p_fA[1] * p_fB[1] + p_fA[2] * p_fB[2] + p_fA[0] * p_fB[0];
 }
 
 void FUN_00590a60(float *p_fDest, float *p_fA)
@@ -246,9 +246,9 @@ void FUN_00590b20(struct _Toby_Part_ *p_stSegment)
 
         fTime = fabs(g_ffFrameTime) * 1.5f;
         fTime = fTime - (unsigned long)fTime;
-        fU0 = fTime - (float)(unsigned long)(fTime / 0.2f) * 0.2f;
+        fU0 = fTime - (float)(unsigned long)(fTime * (1.0f / 0.2f)) * 0.2f;
         fU1 = fU0 + fLength;
-        fNb = (fLength / 0.2f);
+        fNb = (fLength * (1.0f / 0.2f));
         FUN_005909e0(vSide2, p_stSegment->pEnd, p_stSegment->pStart);
         FUN_00590a60(vSide2, vSide2);
         vSide1[0] = vSide1[1] = vSide1[3] = 0.0f;
@@ -282,9 +282,9 @@ void FUN_00590b20(struct _Toby_Part_ *p_stSegment)
 
         fTime = fabs(g_ffFrameTime) * 0.5f;
         fTime = fTime - (unsigned long)fTime + 0.213333f;
-        fU0 = (fTime - (float)(unsigned long)(fTime / 0.3f) * 0.3f);
+        fU0 = (fTime - (float)(unsigned long)(fTime * (1.0f / 0.3f)) * 0.3f);
         fU1 = fU0 + fLength;
-        fNb = (fLength / 0.3f);
+        fNb = (fLength * (1.0f / 0.3f));
         FUN_005909e0(vV2, p_stSegment->pEnd, p_stSegment->pStart);
         FUN_00590a60(vV2, vV2);
         vV3[0] = vV3[1] = vV3[3] = 0.0f;

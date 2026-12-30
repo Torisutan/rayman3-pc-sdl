@@ -191,11 +191,11 @@ struct tdstNodeInterpret_* fn_p_stChangeTextDefaultColor(struct HIE_tdstSuperObj
     float xG;
     struct tdstGetSetParam_ stParam;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    xR = (float)stParam.uDummy.uParam.lValue / 255.0f;
+    xR = (float)stParam.uDummy.uParam.lValue * (1.0f / 255.0f);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    xG = (float)stParam.uDummy.uParam.lValue / 255.0f;
+    xG = (float)stParam.uDummy.uParam.lValue * (1.0f / 255.0f);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    TXT_ChangeDefaultColor(xR, xG, (float)stParam.uDummy.uParam.lValue / 255.0f);
+    TXT_ChangeDefaultColor(xR, xG, (float)stParam.uDummy.uParam.lValue * (1.0f / 255.0f));
     return p_stTree;
 }
 
@@ -2998,8 +2998,8 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stReadAnalogJoystickMario(
             if (MTH_M_bGreater(xSquare, MTH_M_xLongToReal(8100)))
             {
                 xSquare = MTH_M_xSqrt(xSquare);
-                iXValue = MTH_M_xRealToLong(MTH_M_xDiv(MTH_M_xLongToReal(iXValue * 100), xSquare));
-                iYValue = MTH_M_xRealToLong(MTH_M_xDiv(MTH_M_xLongToReal(iYValue * 100), xSquare));
+                iXValue = MTH_M_xRealToLong(MTH_M_xMul(MTH_M_xInv(xSquare), MTH_M_xLongToReal(iXValue * 100)));
+                iYValue = MTH_M_xRealToLong(MTH_M_xMul(MTH_M_xInv(xSquare), MTH_M_xLongToReal(iYValue * 100)));
             }
         }
         stJoyVector.xX = MTH_M_xLongToReal(-iXValue);
@@ -3069,7 +3069,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stReadAnalogJoystickMario(
                         MTH_C_ONE,
                         MTH_M_xMul(
                             MTH_M_xFloatToReal(1.5f),
-                            MTH_M_xDoubleToReal(pow(
+                            MTH_M_xDoubleToReal(MTH_fn_dPow(
                                 MTH_M_xRealToDouble(MTH_M_xAbs(xDotX)),
                                 0.3
                             )
@@ -3083,7 +3083,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stReadAnalogJoystickMario(
                         MTH_C_ONE,
                         MTH_M_xMul(
                             MTH_M_xFloatToReal(1.5f),
-                            MTH_M_xDoubleToReal(pow(
+                            MTH_M_xDoubleToReal(MTH_fn_dPow(
                                 MTH_M_xRealToDouble(MTH_M_xAbs(xDotZ)),
                                 0.3
                             )

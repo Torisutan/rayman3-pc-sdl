@@ -9,14 +9,25 @@
  * The numbers come from integers only, so that every build gets the same ones. No header of the engine is used: the
  * reference has other declarations. C89, for VC6.
  *
- * Not compared: the last digit of a double from acos, which belongs to the C library and not to the engine (its result is
- * compared as the float that the callers store), and a division by zero in the two functions that round to a multiple, whose
+ * acos and pow are the original's C library against MTH_fn_dACos and MTH_fn_dPow, the arc after one more multiplication: its
+ * digits beyond the float matter there, those beyond the double do not.
+ *
+ * Not compared: a division by zero in the two functions that round to a multiple, whose
  * infinite quotient the FPU makes 0 and SSE the smallest whole number. */
 #include <excpt.h>
 #include <float.h>
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#if _MSC_VER < 1300
+#define M_dACos acos
+#define M_dPow pow
+#else
+#include "MTH/MTH_Real.h"
+#define M_dACos MTH_fn_dACos
+#define M_dPow MTH_fn_dPow
+#endif
 
 #define NB_RECORDS 20000
 #define NB_WORDS 128
@@ -166,7 +177,7 @@ static unsigned int uiSeed;
     X(INT_fn_xDistancePointToLine, "ccccccccc....", d = INT_fn_xDistancePointToLine(v, v + 3, v + 6, v + 9, v + 10)) \
     X(fn_xRModulus, "cp", d = fn_xRModulus(v[0], v[1])) \
     X(fn_v_QuatToMatrix, ".........uuuu", fn_v_QuatToMatrix(v, v + 9)) \
-    X(fn_v_QuatSlerp, "....uuuuuuuut", fn_v_QuatSlerp(v, v + 4, v + 8, v[12])) \
+    X(fn_v_QuatSlerp, "....qt", fn_v_QuatSlerp(v, v + 4, v + 8, v[12])) \
     X(DNM_fn_vDynamicsTakeCareOfLastMove, "ccccccu", DNM_fn_vDynamicsTakeCareOfLastMove(v, v + 3, v[6])) \
     X(DNM_fn_vDynamicsCameraPositionParsing, "ppppbbcccccc......", DNM_fn_vDynamicsCameraPositionParsing(v[0], v[1], v[2], v[3], *(char *)(v + 4), *(char *)(v + 5), v + 6, v + 9, v + 12, v + 15)) \
     X(DNM_fn_xDynamicsCameraAngleParsing, "tttttbb", f = DNM_fn_xDynamicsCameraAngleParsing(v[0], v[1], v[2], v[3], v[4], *(char *)(v + 5), *(char *)(v + 6))) \
@@ -221,7 +232,9 @@ static unsigned int uiSeed;
     X(GLI_xAdjustCameraToViewport2, "..tt..ii..........iiii....ii..........................tt", \
         (((long *)v)[32] = 103, v[2] = v[2] ? v[2] : 1, v[3] = v[3] ? v[3] : 1, GLI_xAdjustCameraToViewport2(v, v + 4, v + 32))) \
     /* a material, its four texture stages of 18 words from word 26 */ \
-    X(FUN_004863e0, "...............................cctt..tt.........cctt..tt.........cctt..tt.........cctt..tt", (GLI_g_stCaps[14] = 60.0f, FUN_004863e0(v)))
+    X(FUN_004863e0, "...............................cctt..tt.........cctt..tt.........cctt..tt.........cctt..tt", (GLI_g_stCaps[14] = 60.0f, FUN_004863e0(v))) \
+    X(acos, "u", f = (F)(M_dACos(v[0]) * 57.29578f)) \
+    X(pow, "pc", f = (F)M_dPow(v[0], v[1]))
 
 #define X(name, words, call) { #name, words },
 static const tdstForm a_stForms[] = { FORMS };
@@ -285,6 +298,23 @@ static void fn_vFill(const char *szWords)
             for (i = 0; i < 3; i++)
                 *p_ui++ = fn_uiFloat(i == 0 ? -1 : -5, i == 0 ? 0 : -1, 1);
             break;
+        case 'q':       /* two rotations of an animation, 16 bits a part: as a rule nearly the same */
+        {
+            int a6_i[6], k, lNear = 1 << (fn_uiRandom() >> 6) % 14;
+
+            for (i = 0; i < 3; i++)
+            {
+                a6_i[i] = (int)((fn_uiRandom() >> 6) % 20000) - 10000;
+                a6_i[i + 3] = a6_i[i] + (int)((fn_uiRandom() >> 6) % (2 * lNear + 1)) - lNear;
+            }
+            for (k = 0; k < 6; k += 3)
+            {
+                for (i = 0; i < 3; i++)
+                    *(F *)p_ui++ = (F)a6_i[k + i] / 32768.0f;
+                *(F *)p_ui++ = (F)(32766 - (a6_i[k] * a6_i[k] + a6_i[k + 1] * a6_i[k + 1] + a6_i[k + 2] * a6_i[k + 2]) / 65536) / 32768.0f;
+            }
+            break;
+        }
         case 'i': *p_ui++ = 1 + ((fn_uiRandom() >> 6) & 1023); break;
         case 'b': *p_ui++ = (fn_uiRandom() >> 6) & 1; break;
         case 'o': *p_ui++ = (fn_uiRandom() >> 6) & 4095; break;
@@ -367,11 +397,9 @@ int main(int argc, char **argv)
 #ifdef RETAIL
     fn_vLoadRetail();
 #endif
-    /* as in retail: the tables are built at 53 bits, before the Direct3D device lowers the FPU to 24 */
-    _controlfp(_PC_53, _MCW_PC);
-    MTH_fn_vInit();
     if (getenv("MATHTEST_FPU"))     /* precision of the FPU in bits */
         _controlfp(atoi(getenv("MATHTEST_FPU")) == 24 ? _PC_24 : _PC_53, _MCW_PC);
+    MTH_fn_vInit();
     fn_v_InitSinTab();
     FUN_004b2990();
     if (argc == 1)

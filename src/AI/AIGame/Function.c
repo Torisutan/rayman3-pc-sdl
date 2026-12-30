@@ -179,9 +179,9 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stCode4VitessePadAnalogique(
             M_EvalNextParameter(p_stValue);
             lSpeedFromIA = M_ReturnParam_lValue(p_stValue);
 
-            xSpeedX = MTH_M_xMul( lSpeedFromIA, MTH_M_xDiv( xXvalue, 100 ) );
+            xSpeedX = MTH_M_xMul( lSpeedFromIA, MTH_M_xMul( xXvalue, MTH_M_xInv(100.0f) ) );
 
-            xSpeedY = MTH_M_xMul( lSpeedFromIA, MTH_M_xDiv( xYvalue, 100 ) );
+            xSpeedY = MTH_M_xMul( lSpeedFromIA, MTH_M_xMul( xYvalue, MTH_M_xInv(100.0f) ) );
 
             MTH3D_M_vNullVector( &stSpeedVector );
             MTH3D_M_vSetXofVector( &stSpeedVector, xSpeedX );
@@ -655,7 +655,7 @@ struct tdstNodeInterpret_ *fn_p_stInterpolationBt3WP(struct HIE_tdstSuperObject_
 
 		MTH3D_M_vCrossProductVectorWithoutBuffer(&stSighting, &stPlaneNormal, &stRadiusVec);
 
-		xTimeParameter = (float)acos(MTH3D_M_xDotProductVector(&stPV1, &stPV2));
+		xTimeParameter = (float)MTH_M_xACos(MTH3D_M_xDotProductVector(&stPV1, &stPV2));
 		if (xTimeParameter != 0.0f)
 		{
 			MTH3D_M_vNegVector(&stPV1, &stPV1);
@@ -663,7 +663,7 @@ struct tdstNodeInterpret_ *fn_p_stInterpolationBt3WP(struct HIE_tdstSuperObject_
 			if (xCos >= 1.0f)
 				xReturnValue = 0.0f;
 			else
-				xReturnValue = acos(xCos) / xTimeParameter;
+				xReturnValue = MTH_M_xACos(xCos) / xTimeParameter;
 		}
 		else
 		{

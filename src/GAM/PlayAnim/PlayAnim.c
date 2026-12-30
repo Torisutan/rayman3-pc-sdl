@@ -450,8 +450,8 @@ void PLA_fn_vDoFrame(struct tdstAnim3d_* p_stCurrentAnim, float xCurrentFrame, s
                                         ucAmount2 = p_stMorphDataKF2->a_ucMorphingAmountMT[uc2];
                                     else
                                         ucAmount2 = 0;
-                                    axRatio[uc] = ((float)ucAmount1 / 100.0f) * (1.0f - xMorphingInterpolationRatio);
-                                    axRatio[uc] += ((float)ucAmount2 / 100.0f) * xMorphingInterpolationRatio;
+                                    axRatio[uc] = ((float)ucAmount1 * (1.0f / 100.0f)) * (1.0f - xMorphingInterpolationRatio);
+                                    axRatio[uc] += ((float)ucAmount2 * (1.0f / 100.0f)) * xMorphingInterpolationRatio;
                                 }
                                 xMorphTaskIndex = MOR_fn_xMorphing(p_stSuperObject, wElement, p_stMorphDataKF1->a_xIndexTargetMT, p_stMorphDataKF1->ucNbTarget, axRatio, p_stElt3d->ucChannelNumber, 4);
                                 if (xMorphTaskIndex != -1)
@@ -501,8 +501,8 @@ void PLA_fn_vDoFrame(struct tdstAnim3d_* p_stCurrentAnim, float xCurrentFrame, s
                                     ucAmount2 = p_stMorphDataKF2->a_ucMorphingAmountMT[uc2];
                                 else
                                     ucAmount2 = 0;
-                                axRatio[uc] = ((float)ucAmount1 / 100.0f) * (1.0f - xMorphingInterpolationRatio);
-                                axRatio[uc] += ((float)ucAmount2 / 100.0f) * xMorphingInterpolationRatio;
+                                axRatio[uc] = ((float)ucAmount1 * (1.0f / 100.0f)) * (1.0f - xMorphingInterpolationRatio);
+                                axRatio[uc] += ((float)ucAmount2 * (1.0f / 100.0f)) * xMorphingInterpolationRatio;
                             }
                             MOR_fn_xMorphing2(p_stSuperObject, wElement, p_stMorphDataKF1->a_xIndexTargetMT, p_stMorphDataKF1->ucNbTarget, axRatio, p_stElt3d->ucChannelNumber, 5);
                             p_stTargetSO->ulTypeOfLinkedObject = p_stCurrentObjectsTableElement->h_Target ? HIE_C_ulPO : HIE_C_ulSuperObject;
@@ -706,7 +706,7 @@ void PLA_fn_vRefreshFrameNumber(struct HIE_tdstSuperObject_* p_stSuperObject)
         if (g_bAnimConstantSpeed)
             xNbFrames = h_Current3dData->xCurrentFrame + 1.0f;
         else
-            xNbFrames = (float)h_Current3dData->ucFrameRate * (float)(unsigned int)(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - h_Current3dData->ulStartTime) / 1000.0f;
+            xNbFrames = (float)h_Current3dData->ucFrameRate * (float)(unsigned int)(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - h_Current3dData->ulStartTime) * (1.0f / 1000.0f);
 
         if (xNbFrames >= (float)p_stCurrentAnim->uwNumberOfFrames)
         {
@@ -958,7 +958,7 @@ unsigned char PLA_fn_bDoAnimPlayerForCharacter(struct HIE_tdstSuperObject_* p_st
 
     LST2_M_DynamicForEachMovingElementOf(&h_Current3dData->hForSubAnimInUseArray, hSubAnimInUse, hNextSubAnim, i)
     {
-        hSubAnimInUse->xFrameNumber = MTH_M_xMul((float)(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - hSubAnimInUse->ulStartFrame) / 1000.0f, ((float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->ucFrameRate * g_fGlobalAccelerationFactorForAnims));
+        hSubAnimInUse->xFrameNumber = MTH_M_xMul((float)(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - hSubAnimInUse->ulStartFrame) * (1.0f / 1000.0f), ((float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->ucFrameRate * g_fGlobalAccelerationFactorForAnims));
         if (hSubAnimInUse->xFrameNumber >= (float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames)
         {
             if (hSubAnimInUse->ulLoop)
@@ -1042,7 +1042,7 @@ void PLA_fn_vComputeNextFrame(struct HIE_tdstSuperObject_* p_stSuperObject)
         if (g_bAnimConstantSpeed)
             xNextFrameNumber = h_Current3dData->xCurrentFrame + 1.0f;
         else
-            xNextFrameNumber = (float)(h_Current3dData->ucFrameRate * (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - h_Current3dData->ulStartTime)) / 1000.0f;
+            xNextFrameNumber = (float)(h_Current3dData->ucFrameRate * (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - h_Current3dData->ulStartTime)) * (1.0f / 1000.0f);
 
         if (xNextFrameNumber >= (float)p_stCurrentAnim->uwNumberOfFrames)
         {
@@ -1882,7 +1882,7 @@ struct MTH3D_tdstVector_* PLA_fn_stGetLinearSpeedVector(struct HIE_tdstSuperObje
                 MTH3D_M_vAddVector(&stSpeedVector, &stSpeedVector, &stCopy);
             }
 
-            xInvFramePassed = 1.0f / ((float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime / 1000.0f);
+            xInvFramePassed = 1.0f / ((float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime * (1.0f / 1000.0f));
             MTH3D_M_vMulScalarVector(&stSpeedVector, xInvFramePassed, &stSpeedVector);
         }
         else
@@ -2256,11 +2256,11 @@ void FUN_00458360(struct GEO_tdstGeometricObject_* p_stGeoObj, unsigned int ulNb
                 {
                     lRemainingInfluence -= p_stInfluence->uwInfluence;
                     MAT_fn_vApplyOnVertex(&stPoint, &DAT_005d2ce0[ulMatrix].stMatrix, p_stPoint);
-                    xInfluence = MTH_M_xLongToReal(p_stInfluence->uwInfluence) / 65535.0f;
+                    xInfluence = MTH_M_xLongToReal(p_stInfluence->uwInfluence) * (1.0f / 65535.0f);
                     MTH3D_M_vMulAddVector(p_stSum, xInfluence, p_stTemp, p_stSum);
                 }
             }
-            xInfluence = MTH_M_xLongToReal(lRemainingInfluence) / 65535.0f;
+            xInfluence = MTH_M_xLongToReal(lRemainingInfluence) * (1.0f / 65535.0f);
             MTH3D_M_vMulAddVector(p_stPoint, xInfluence, p_stPoint, p_stSum);
         }
     }

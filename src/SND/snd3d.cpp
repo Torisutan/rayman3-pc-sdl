@@ -195,7 +195,7 @@ extern "C" void __stdcall SND_fn_vSetJingleReduction(long s32_Percent)
         s32_Percent = 100;
     else if (s32_Percent < 0)
         s32_Percent = 0;
-    Jingle::ms_fVolReduction = s32_Percent / 100.0f;
+    Jingle::ms_fVolReduction = s32_Percent * (1.0f / 100.0f);
 }
 
 extern "C" long __stdcall SND_fn_s32SendRequestSound(long s32_ObjectId, long s32_ChannelId, long s32_TypeId, SND_tduRefEvt u_RefEvt, long s32_Prio, SND_td_pfn_vSoundCallback pfn_Proc)

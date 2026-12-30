@@ -564,7 +564,7 @@ static unsigned char fn_ucGetNumberOfRLI(struct tdstMSLight_* hMSLight, unsigned
     {
         *ucIndex1 = hMSLight->ucFirstRLI;
         *ucIndex2 = hMSLight->ucSecondRLI;
-        *xPercent = (float)hMSLight->ucBlendPercent / 100.0f;
+        *xPercent = (float)hMSLight->ucBlendPercent * (1.0f / 100.0f);
         return hMSLight->ucNbRLIUse;
     }
     return 0;

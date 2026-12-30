@@ -153,19 +153,19 @@ char* TFMT_pszReadNextChar(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSup
                 case 'Z':
                 case 'z':
                     _pszCurrentChar++;
-                    _p_stStatus->xCharZoom = (float)atoi(_pszCurrentChar) / 1000.0f;
+                    _p_stStatus->xCharZoom = (float)atoi(_pszCurrentChar) * (1.0f / 1000.0f);
                     break;
 
                 case 'W':
                 case 'w':
                     _pszCurrentChar++;
-                    _p_stStatus->xCharWidth = _p_stStatus->xCharZoom * ((float)atoi(_pszCurrentChar) / 1000.0f);
+                    _p_stStatus->xCharWidth = _p_stStatus->xCharZoom * ((float)atoi(_pszCurrentChar) * (1.0f / 1000.0f));
                     break;
 
                 case 'H':
                 case 'h':
                     _pszCurrentChar++;
-                    _p_stStatus->xLineHeight = _p_stStatus->xCharZoom * ((float)atoi(_pszCurrentChar) / 1000.0f);
+                    _p_stStatus->xLineHeight = _p_stStatus->xCharZoom * ((float)atoi(_pszCurrentChar) * (1.0f / 1000.0f));
                     break;
 
                 case 'C':
@@ -190,7 +190,7 @@ char* TFMT_pszReadNextChar(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSup
                 case 'r':
                     _pszCurrentChar++;
                     lValue = atoi(_pszCurrentChar);
-                    _p_stStatus->xRandomPosRadius = (float)lValue / 1000.0f;
+                    _p_stStatus->xRandomPosRadius = (float)lValue * (1.0f / 1000.0f);
                     RDN_fn_vSetRandomSeed(gs_hRandomHandleForTFMT, lValue);
                     break;
 
@@ -445,7 +445,7 @@ long TFMT_lProcessFormater(struct stTfmtStatus_ *p_stStatus, char *szString,
     case 'H':
     case 'h':
 
-        p_stStatus->xLineHeight = MTH_M_xDiv(MTH_M_xLongToReal(atoi(szString)), MTH_M_xLongToReal(1000));
+        p_stStatus->xLineHeight = MTH_M_xMul(MTH_M_xLongToReal(atoi(szString)), MTH_M_xInv(MTH_M_xLongToReal(1000)));
         break;
 
     case 'L':
@@ -459,13 +459,13 @@ long TFMT_lProcessFormater(struct stTfmtStatus_ *p_stStatus, char *szString,
     case 'W':
     case 'w':
 
-        p_stStatus->xCharWidth = MTH_M_xDiv(MTH_M_xLongToReal(atoi(szString)), MTH_M_xLongToReal(1000));
+        p_stStatus->xCharWidth = MTH_M_xMul(MTH_M_xLongToReal(atoi(szString)), MTH_M_xInv(MTH_M_xLongToReal(1000)));
         break;
 
     case 'Z':
     case 'z':
 
-        p_stStatus->xCharZoom = MTH_M_xDiv(MTH_M_xLongToReal(atoi(szString)), MTH_M_xLongToReal(1000));
+        p_stStatus->xCharZoom = MTH_M_xMul(MTH_M_xLongToReal(atoi(szString)), MTH_M_xInv(MTH_M_xLongToReal(1000)));
         break;
 
     case 'o':
@@ -939,14 +939,14 @@ void TFMT_vUpdateSpacingTable(char* szText)
     int i;
 
     szCur = strtok(szText, ":");
-    TFMT_ga_fLetterSpacing[0] = (float)atol(szCur) / 1000.0f;
+    TFMT_ga_fLetterSpacing[0] = (float)atol(szCur) * (1.0f / 1000.0f);
     i = 1;
     while (szCur != NULL && i < 256)
     {
         szCur = strtok(NULL, ":");
         if (szCur != NULL)
         {
-            TFMT_ga_fLetterSpacing[i] = (float)atol(szCur) / 1000.0f; i++;
+            TFMT_ga_fLetterSpacing[i] = (float)atol(szCur) * (1.0f / 1000.0f); i++;
             szCur[-1] = ':';
         }
     }
@@ -958,14 +958,14 @@ void TFMT_vUpdateScaleTable(char* szText)
     int i;
 
     szCur = strtok(szText, ":");
-    TFMT_ga_fLetterScale[0] = (float)atol(szCur) / 1000.0f;
+    TFMT_ga_fLetterScale[0] = (float)atol(szCur) * (1.0f / 1000.0f);
     i = 1;
     while (szCur != NULL && i < 256)
     {
         szCur = strtok(NULL, ":");
         if (szCur != NULL)
         {
-            TFMT_ga_fLetterScale[i] = (float)atol(szCur) / 1000.0f; i++;
+            TFMT_ga_fLetterScale[i] = (float)atol(szCur) * (1.0f / 1000.0f); i++;
             szCur[-1] = ':';
         }
     }

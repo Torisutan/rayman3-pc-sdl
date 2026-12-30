@@ -65,7 +65,7 @@ unsigned char CINE_bCheckEndAllActors(struct CINE_tdstCine_* hCine)
                     else
                     {
                         xElapsedTime = (float)(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - h_Current3dData->ulStartTime);
-                        xFrame = xElapsedTime * (float)h_Current3dData->ucFrameRate / 1000.0f;
+                        xFrame = xElapsedTime * (float)h_Current3dData->ucFrameRate * (1.0f / 1000.0f);
                     }
                     if (xFrame >= (float)p_stCurrentAnim->uwNumberOfFrames)
                     {

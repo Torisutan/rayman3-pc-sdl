@@ -1111,7 +1111,7 @@ unsigned char AGO2_CreateSerialCameraParticleSnow(unsigned int ulParticleType, s
         pParticleArray[i].Pads[0] = (long)AGO2_M_xRand(0.2f, 1.2f);
         pParticleArray[i].Pads[1] = (long)AGO2_M_xRand(-10.0f, 10.0f);
         pParticleArray[i].Position.xX = RandomValue * Direction->xX + Position->xX + RandomValueX;
-        pParticleArray[i].Position.xY = RandomValue * Direction->xY + Position->xY + RandomValueY;
+        pParticleArray[i].Position.xY = RandomValue * Direction->xY + RandomValueY + Position->xY;
         pParticleArray[i].Position.xZ = RandomValue * Direction->xZ + Position->xZ + 15.0f;
         pParticleArray[i].xTransparency = 150.0f;
         pParticleArray[i].Direction.xX = AGO2_M_xRand(-6.0f, 6.0f);
@@ -1341,9 +1341,9 @@ void AGO2_ProcessLeavesParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(st
             RandomValueZ = AGO2_M_xRand(-RandomValue, RandomValue);
             pParticleArray->Pads[0] = AGO2_M_xRand(0.2f, 1.2f);
             pParticleArray->Pads[1] = AGO2_M_xRand(-10.0f, 10.0f);
-            pParticleArray->Position.xX = RandomValue * AGO_g_CameraDirectionForRain.xX + AGO_g_CameraCoordinatesForRain.xX + RandomValueX;
-            pParticleArray->Position.xY = RandomValue * AGO_g_CameraDirectionForRain.xY + AGO_g_CameraCoordinatesForRain.xY + RandomValueY;
-            pParticleArray->Position.xZ = RandomValue * AGO_g_CameraDirectionForRain.xZ + AGO_g_CameraCoordinatesForRain.xZ + RandomValueZ;
+            pParticleArray->Position.xX = RandomValue * AGO_g_CameraDirectionForRain.xX + RandomValueX + AGO_g_CameraCoordinatesForRain.xX;
+            pParticleArray->Position.xY = RandomValue * AGO_g_CameraDirectionForRain.xY + RandomValueY + AGO_g_CameraCoordinatesForRain.xY;
+            pParticleArray->Position.xZ = RandomValue * AGO_g_CameraDirectionForRain.xZ + RandomValueZ + AGO_g_CameraCoordinatesForRain.xZ;
             pParticleArray->xTransparency = 150.0f;
             pParticleArray->Direction.xX = AGO2_M_xRand(-6.0f, 6.0f);
             pParticleArray->Direction.xY = AGO2_M_xRand(-6.0f, 6.0f);

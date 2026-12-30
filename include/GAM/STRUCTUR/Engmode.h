@@ -127,7 +127,7 @@ enum tdeEngineMode_
 #define M_ulGetUsefulDeltaTimeInMilliSeconds(stTimer) ((stTimer).ulUsefulDeltaTime)
 #define M_xGetFrameLength(stTimer) ((stTimer).xFrameLength)
 #define M_xGetUsefulDeltaTimeInSeconds(stTimer)\
-	(MTH_M_xDiv(MTH_M_xLongToReal(stTimer.ulUsefulDeltaTime),\
-				MTH_M_xLongToReal(1000)))
+	(MTH_M_xMul(MTH_M_xLongToReal(stTimer.ulUsefulDeltaTime),\
+				MTH_M_xInv(MTH_M_xLongToReal(1000))))
 
 #endif

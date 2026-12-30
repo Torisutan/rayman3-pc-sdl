@@ -428,7 +428,7 @@ void MEC_fn_vWallObstacleManagement
 
 		xFactor = MTH_M_xMul(MTH3D_M_xNormVector(pstMove),MTH_M_xSign(xDotProd1));
 		if (MTH_M_bGreater(xDotProd2,C_xDNM_CLIMB_COS_ANGLE_LIMIT))
-			xFactor = MTH_M_xMul ( xFactor, MTH_M_xDiv(MTH_M_xSub(MTH_C_ONE,xDotProd2),MTH_M_xSub(MTH_C_ONE,C_xDNM_CLIMB_COS_ANGLE_LIMIT)) );
+			xFactor = MTH_M_xMul ( xFactor, MTH_M_xMul(MTH_M_xSub(MTH_C_ONE,xDotProd2),MTH_M_xInv(MTH_M_xSub(MTH_C_ONE,C_xDNM_CLIMB_COS_ANGLE_LIMIT))) );
 	}
 	else
 		xFactor = xDotProd1;

@@ -435,8 +435,7 @@ char CAM_fn_cDynChangeTheta(struct CAM_tdstUpdateCamera_ *_p_stStruct, struct MT
 	MTH3D_M_vNormalizeVector(&stMove, &stMove);
 
 	MTH3D_M_vSetVectorElements(&stRef, MTH_C_ZERO, MTH_C_ZERO, MTH_C_ONE);
-	xAngle = CAM_fn_xComputeRotation(&stRef, &stMove, NULL);
-	xAngle = MTH_M_xSub(xAngle, MTH_C_PiBy2);
+	xAngle = MTH_M_xSub(CAM_fn_xComputeRotation(&stRef, &stMove, NULL), MTH_C_PiBy2);
 
 	MTH3D_M_vSubVector(&stRef, &_p_stStruct->stTargetedPersoPos, _p_stTestedPos);
 	MTH3D_M_vNormalizeVector(&stRef, &stRef);
@@ -625,10 +624,9 @@ void CAM_fn_vComputeSpeed(struct CAM_tdstUpdateCamera_ *_p_stStruct)
 				MTH3D_M_vSubVector(&stTempVector1, &_p_stStruct->stTargetedPersoPos, &_p_stStruct->stWantedCameraPos);
 				if (!MTH3D_M_bIsNullVector(&stTempVector1))
 					MTH3D_M_vNormalizeVector(&stTempVector1, &stTempVector1);
-				xNorm = CAM_fn_xComputeRotation(&stTempVector, &stTempVector1, NULL);
+				xNorm = MTH_M_xMul(CAM_fn_xComputeRotation(&stTempVector, &stTempVector1, NULL), CAM_C_xDynSpeed_AngularFactNorm);
 			}
 
-			xNorm = MTH_M_xMul(xNorm, CAM_C_xDynSpeed_AngularFactNorm);
 			if(MTH_M_bGreater(xNorm, CAM_C_xDynSpeed_AngularMax))
 				xNorm = CAM_C_xDynSpeed_AngularMax;
 

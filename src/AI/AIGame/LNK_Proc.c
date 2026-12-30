@@ -296,7 +296,7 @@ __inline void LNK_vDisplaySegment(struct LinkActorType_* p_link, unsigned char a
 {
     float xParam;
 
-    if (agoType == 21) xParam = floorf(0.1f + LNK_xVectorGap(&p_link->a_Cutpoint[b].Position, &p_link->a_Cutpoint[a].Position) / 1.5f);
+    if (agoType == 21) xParam = floorf(0.1f + LNK_xVectorGap(&p_link->a_Cutpoint[b].Position, &p_link->a_Cutpoint[a].Position) * (1.0f / 1.5f));
     else xParam = agoXParam;
     if (p_link->bIsGhost || !p_link->p_GhostLinkSPO) AGO_vAddParticle(agoType, &p_link->a_Cutpoint[a].Position, &p_link->a_Cutpoint[b].Position, hVisualMaterial[p_link->bIsGhost ? 0 : 1], xParam);
     else AGO_vAddParticle(51, &p_link->a_Cutpoint[a].Position, &p_link->a_Cutpoint[b].Position, hVisualMaterial[p_link->bIsGhost ? 0 : 1], xParam);
@@ -721,7 +721,7 @@ struct tdstNodeInterpret_* LNK_fn_p_FollowLinkDirection(struct HIE_tdstSuperObje
                     MTH3D_M_vSubVector(&vGap, &p_link->a_Cutpoint[0].Position, &p_link->a_Cutpoint[1].Position);
                     xNorm = MTH3D_M_xNormVector(&vGap);
                     if (xNorm < 5.0f)
-                        xNorm = xNorm * (3.5 - xNorm * 0.5f);
+                        xNorm = xNorm * (3.5f - xNorm * 0.5f);
                 }
                 xNorm = xSpeed / xNorm;
                 MTH3D_M_vMulScalarVector(&vDirection, xNorm, &vDirection);
@@ -1213,7 +1213,7 @@ struct IntersectionPoint_* fn_stSegmentDistance(struct LinkActorType_* p_link, u
         t = (b * d - a * e) * det;
         if (s >= 0.0f && s <= 1.0f && t >= 0.0f && t <= 1.0f)
         {
-            DP.xDist = a * s * s + 2.0f * (b * s * t + d * s + e * t) + c * t * t + f;
+            DP.xDist = f + 2.0f * ((s * b + e) * t + s * d) + t * t * c + s * s * a;
             MTH3D_M_vMulScalarVector(&u, s, &u);
             MTH3D_M_vMulScalarVector(&v, t, &v);
             MTH3D_M_vAddVector(&u, p0, &u);
@@ -1583,7 +1583,7 @@ void FUN_004e9c00(struct LinkActorType_* p_link, unsigned short a, unsigned shor
         struct MTH3D_tdstVector_ vGap;
 
         MTH3D_M_vSubVector(&vGap, &p_link->a_Cutpoint[b].Position, &p_link->a_Cutpoint[a].Position);
-        xParam = (float)floor(MTH3D_M_xNormVector(&vGap) / 1.5 + 0.1);
+        xParam = (float)floor((float)((float)(MTH3D_M_xNormVector(&vGap) * (1.0 / 1.5)) + 0.1));
     }
     else
         xParam = agoXParam;

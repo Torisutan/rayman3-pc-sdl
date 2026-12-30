@@ -9,7 +9,7 @@ struct GLI_tdstMaterial_;
 struct IDirect3DSurface8;
 struct MTH3D_tdstVector_;
 
-#define FLOAT_RANGED_RANDOM(x, y) ((x) + ((((float)rand()) * ((y) - (x))) / (float)RAND_MAX))
+#define FLOAT_RANGED_RANDOM(x, y) ((x) + ((((float)rand()) * ((y) - (x))) * (1.0f / RAND_MAX)))
 
 extern struct GLI_tdstMaterial_* hVisualMaterial[3];
 extern unsigned char g_bInGameMenu;

@@ -628,7 +628,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickTrueNormValue(struct IPT_td
                 break;
         }
 
-        dNorm = sqrt(xAxisA * xAxisA + xAxisB * xAxisB) * 100.0;
+        dNorm = (float)sqrt(xAxisA * xAxisA + xAxisB * xAxisB) * 100.0f;
         lNorm = (long)dNorm;
         ucReturn = (lNorm >= lMinValue && lNorm <= lMaxValue) ? IPT_C_TRUE : IPT_C_FALSE;
         if (ucReturn == IPT_C_TRUE)
@@ -727,7 +727,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickCorrectedNormValue(struct I
 
 
         dAngle = atan2(fabs(xAxisB), fabs(xAxisA));
-        xNorm = sqrt(xAxisA * xAxisA + xAxisB * xAxisB) * 100.0;
+        xNorm = (float)sqrt(xAxisA * xAxisA + xAxisB * xAxisB) * 100.0f;
 
         xAngle = 7.853981633974482E-1 - fabs(dAngle - 7.853981633974482E-1);
         lIndex = (long)(xAngle * -MTH_C_180ByPi);

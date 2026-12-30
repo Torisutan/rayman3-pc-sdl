@@ -336,7 +336,7 @@ void CAM_fn_vComputeProjection(struct MTH3D_tdstVector_* _p_sDestVector, struct 
     }
 }
 
-float CAM_fn_xComputeRotation(struct MTH3D_tdstVector_* _p_stDestVector, struct MTH3D_tdstVector_* _p_stSrcVector, struct MTH3D_tdstVector_* _p_stAxisVector)
+double CAM_fn_xComputeRotation(struct MTH3D_tdstVector_* _p_stDestVector, struct MTH3D_tdstVector_* _p_stSrcVector, struct MTH3D_tdstVector_* _p_stAxisVector)
 {
     MTH_tdxReal xCos;
     MTH_tdxReal xDenom, xNumer;

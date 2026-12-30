@@ -930,7 +930,7 @@ void TXT_vDrawString(struct GLD_tdstViewportAttributes_* p_stVpt, struct _JFFTXT
     }
     else if (fRatioVpt < 0.75f)
     {
-        TXT_g_CurrentWidthRatio = fRatioVpt / 0.75f;
+        TXT_g_CurrentWidthRatio = fRatioVpt * (1.0f / 0.75f);
     }
 
     g_stColor.xR = MTH_M_xMul((float)((p->ulColor >> 16) & 0xFF), 0.003921569f);
@@ -944,7 +944,7 @@ void TXT_vDrawString(struct GLD_tdstViewportAttributes_* p_stVpt, struct _JFFTXT
     szString = (unsigned char*)p->pString;
     if (szString)
     {
-        fY = p->a3_Pos[1] * (float)p_stVpt->dwHeight / 1000.0f;
+        fY = p->a3_Pos[1] * (float)p_stVpt->dwHeight * (1.0f / 1000.0f);
 
         if (TXT_g_GettingExtents)
         {
@@ -979,7 +979,7 @@ void TXT_vDrawString(struct GLD_tdstViewportAttributes_* p_stVpt, struct _JFFTXT
             g_szTmpStringToDisplay[L] = 0;
             szString = pDest;
 
-            fX = p->a3_Pos[0] * (float)p_stVpt->dwWidth / 1000.0f;
+            fX = p->a3_Pos[0] * (float)p_stVpt->dwWidth * (1.0f / 1000.0f);
 
             if (g_szTmpStringToDisplay[0] == '\\')
             {
@@ -1044,7 +1044,7 @@ void TXT_GetBoundingBox2(struct GLD_tdstViewportAttributes_* p_stVpt, unsigned c
         }
         else if (fRatioVpt < 0.75f)
         {
-            TXT_g_CurrentWidthRatio = fRatioVpt / 0.75f;
+            TXT_g_CurrentWidthRatio = fRatioVpt * (1.0f / 0.75f);
         }
 
         g_ucCurrentNumFont = 0;
@@ -1087,7 +1087,7 @@ void TXT_GetBoundingBox(int Index, int* x1, int* y1f, int* x2, int* y2)
             p_stVpt = &g_stEngineStructure.a_stViewportAttr[p->DestinationViewport];
         else
             p_stVpt = &g_stEngineStructure.a_stFixViewportAttr[0];
-        TXT_GetBoundingBox2(p_stVpt, (unsigned char*)p->pString, x1, y1f, x2, y2, (int)(p->a3_Pos[0] / 10.0f), (int)(p->a3_Pos[1] / 10.0f));
+        TXT_GetBoundingBox2(p_stVpt, (unsigned char*)p->pString, x1, y1f, x2, y2, (int)(p->a3_Pos[0] * (1.0f / 10.0f)), (int)(p->a3_Pos[1] * (1.0f / 10.0f)));
     }
 }
 

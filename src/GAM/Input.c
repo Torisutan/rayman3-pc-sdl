@@ -58,7 +58,7 @@ void __cdecl fnRandomPad(void)
     float Test;
 
     Test = (float) (rand() *2);
-    Test /= (float) RAND_MAX;
+    Test *= 1.0f / RAND_MAX;
     AI_PAD_lCurXValue *= Test;
     AI_PAD_lCurYValue *= Test;
 }

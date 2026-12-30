@@ -664,7 +664,7 @@ int fn_bTestSubAnimNearEnd(struct HIE_tdstSuperObject_* _hCharacter, long ulNumb
     {
         if (hSubAnimInUse->p_stTheSubAnim == hSubAnimInFamily)
         {
-            if (((float)(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount + g_stEngineStructure.stEngineTimer.ulDeltaTimerCount - hSubAnimInUse->ulStartFrame) / 1000.0f)
+            if (((float)(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount + g_stEngineStructure.stEngineTimer.ulDeltaTimerCount - hSubAnimInUse->ulStartFrame) * (1.0f / 1000.0f))
                 * ((float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->ucFrameRate * g_fGlobalAccelerationFactorForAnims)
                 > (float)hSubAnimInUse->p_stTheSubAnim->p_stSubAnim->uwNumberOfFrames)
                 return 1;

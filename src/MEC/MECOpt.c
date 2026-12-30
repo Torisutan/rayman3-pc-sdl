@@ -157,7 +157,7 @@ void __cdecl MEC_fn_vAddTiltSpeed ( struct DNM_stDynamics *p_stDynamic, MTH_tdxR
 
 	xDotProd = MTH3D_M_xDotProductVector ( &stPreviousI, &stCurrentJ );
 	xAngle = MTH_M_xMul ( MTH_M_xMul ( xDotProd, DNM_M_xDynamicsGetTiltIntensity(p_stDynamic)) , MTH3D_M_xNormVector(DNM_M_pDynamicsGetPreviousSpeed(p_stDynamic)) );
-	xAngle = MTH_M_xDiv ( xAngle, MTH_M_xLongToReal(10) );
+	xAngle = MTH_M_xMul ( xAngle, MTH_M_xInv(MTH_M_xLongToReal(10)) );
 
 	xTiltAngle = DNM_M_xDynamicsGetTiltAngle(p_stDynamic);
 	xInitTiltAngle = xTiltAngle;

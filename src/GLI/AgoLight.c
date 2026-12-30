@@ -32,9 +32,9 @@ void TestAddAGOLight(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct MTH3D_
     MAT_fn_vSetIdentity(&stMatrix);
     MAT_fn_vTranslate(&stMatrix, _p_stPosition);
     GLI_xSetLightMatrix(&AGO_g_pLightList[ulLight], &stMatrix);
-    _p_stColor->xR = MTH_M_xSqr(_p_stColor->xR / 255.0f) * 510.0f;
-    _p_stColor->xG = MTH_M_xSqr(_p_stColor->xG / 255.0f) * 510.0f;
-    _p_stColor->xB = MTH_M_xSqr(_p_stColor->xB / 255.0f) * 510.0f;
+    _p_stColor->xR = MTH_M_xSqr(_p_stColor->xR * (1.0f / 255.0f)) * 510.0f;
+    _p_stColor->xG = MTH_M_xSqr(_p_stColor->xG * (1.0f / 255.0f)) * 510.0f;
+    _p_stColor->xB = MTH_M_xSqr(_p_stColor->xB * (1.0f / 255.0f)) * 510.0f;
     AGO_g_pLightList[ulLight].stColor.xR = _p_stColor->xR;
     AGO_g_pLightList[ulLight].stColor.xG = _p_stColor->xG;
     AGO_g_pLightList[ulLight].stColor.xB = _p_stColor->xB;
