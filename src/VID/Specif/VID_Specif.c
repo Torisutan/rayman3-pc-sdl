@@ -257,7 +257,7 @@ void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound,
         if (gs_p_stTexture == NULL)
             return;
         VIDSPE_fn_vSetVideoQuality(g_stVideoQuality.ucBPP, g_stVideoQuality.ucRealQuality);
-        FUN_00485400(gs_p_stTexture, &stPixelFormat);
+        GLI_vGetPixelFormatOfVideoTexture(gs_p_stTexture, &stPixelFormat);
         FUN_004420f0(&stPixelFormat);
         GLD_bSetBackgroundColorForDevice(fn_hGetGLDDevice(0), 0);
         GLD_bClearViewportWithChoice(0, 0, 1);
@@ -345,9 +345,9 @@ void FUN_00442900(void)
     }
     ulFlags = g_stVideoQuality.lSurfaceType | g_stVideoQuality.ulCopyFlags | (g_stVideoQuality.ulNbFramesLate == 1 ? 0 : BINKCOPYALL);
     GAM_PC_M_ulWaitDrawSemaphore(gs_hDrawSemaphore);
-    gs_p_vBuffer = FUN_004853a0(gs_p_stTexture, &lPitch);
+    gs_p_vBuffer = GLI_p_vLockVideoTexture(gs_p_stTexture, &lPitch);
     BinkCopyToBuffer(gs_hBink, gs_p_vBuffer, lPitch, gs_hBink->Height, 0, 0, ulFlags);
-    FUN_004853e0(gs_p_stTexture, &gs_p_vBuffer);
+    GLI_vUnlockVideoTexture(gs_p_stTexture, &gs_p_vBuffer);
     GAM_PC_M_bReleaseDrawSemaphore(gs_hDrawSemaphore);
     FUN_00442b60();
     g_stVideoQuality.ulNbFramesLate = 1;
@@ -407,7 +407,7 @@ void FUN_00442b60(void)
 
     GAM_PC_M_ulWaitDrawSemaphore(gs_hDrawSemaphore);
     GLD_bClearViewportWithChoice(0, 0, 1);
-    FUN_004854f0(gs_p_stTexture, gs_ulVideoWidth, gs_ulVideoHeight, gs_stRect.right, gs_stRect.left, gs_stRect.bottom, gs_stRect.top, 1);
+    GLI_vDrawVideoTexture(gs_p_stTexture, gs_ulVideoWidth, gs_ulVideoHeight, gs_stRect.right, gs_stRect.left, gs_stRect.bottom, gs_stRect.top, 1);
     FUN_0047c000();
     GLD_bFlipDeviceWithSynchro(0, C_NoSynchro);
     GAM_PC_M_bReleaseDrawSemaphore(gs_hDrawSemaphore);

@@ -71,17 +71,17 @@ unsigned char GAM_fn_bLoadBitmapForAGO(int lNum, char *p_szPicture, unsigned cha
     else
         p_ucBitMap = stGF.p_ucBitMap;
 
-    ucSurfaceBitsPerPixel = FUN_00484f00(&p_stSurface, ulWidth, stGF.ulHeight, ucBitsPerPixel);
-    p_ucBuffer = FUN_00484fd0(p_stSurface);
+    ucSurfaceBitsPerPixel = GLI_fn_ucCreateSurfaceForBlit(&p_stSurface, ulWidth, stGF.ulHeight, ucBitsPerPixel);
+    p_ucBuffer = GLI_fn_p_ucLockSurfaceForBlit(p_stSurface);
     if (ucSurfaceBitsPerPixel == ucBitsPerPixel)
         memcpy(p_ucBuffer, p_ucBitMap, ucSurfaceBitsPerPixel * stGF.ulHeight * ulWidth / 8);
     else if (ucSurfaceBitsPerPixel == 32 && ucBitsPerPixel == 24)
-        FUN_00491400(p_ucBuffer, p_ucBitMap, ulWidth, stGF.ulHeight);
+        GLI_vCopy24To32BitsPerPixel(p_ucBuffer, p_ucBitMap, ulWidth, stGF.ulHeight);
     else if (ucSurfaceBitsPerPixel == 16 && ucBitsPerPixel == 24)
     {
         GLD_vBitmapConvert24bTo16bPixelFormat((unsigned short *)p_ucBuffer, p_ucBitMap, ulWidth, stGF.ulHeight);
         GLD_vSetDefinedPixelFormat(&stFormat, 12);
-        FUN_00485020(p_stSurface, &stSurfaceFormat);
+        GLI_fn_vGetPixelFormatOfSurfaceForBlit(p_stSurface, &stSurfaceFormat);
         GLD_vBitmapConvert16bPixelFormat(&stSurfaceFormat, &stFormat, (unsigned short *)p_ucBuffer, stGF.ulHeight * ulWidth * 2);
     }
     else
@@ -93,7 +93,7 @@ unsigned char GAM_fn_bLoadBitmapForAGO(int lNum, char *p_szPicture, unsigned cha
         return 0;
     }
 
-    FUN_00485000(p_stSurface, &p_ucBuffer);
+    GLI_fn_vUnlockSurfaceForBlit(p_stSurface, &p_ucBuffer);
     AGO_fn_vSetBitmap(lViewport, lNum, &p_stPosition->xX, &p_stSize->xX, p_stSurface, ulWidth, stGF.ulHeight);
     FIL_fn_vFreePicture(&stGF);
     return 1;

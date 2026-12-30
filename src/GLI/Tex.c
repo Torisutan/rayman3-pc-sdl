@@ -153,7 +153,7 @@ void GLI_xCreateTexture(struct GLI_tdstTexture_ **h_stTexture)
     TEX_vSetTextureQualityLevel(*h_stTexture, TEX_C_QNORMAL);
 }
 
-struct GLI_tdstTexture_ *__cdecl FUN_00471210(unsigned short uwHeight, unsigned short uwWidth)
+struct GLI_tdstTexture_ *__cdecl GLI_p_stCreateTextureWithSize(unsigned short uwHeight, unsigned short uwWidth)
 {
     struct GLI_tdstTexture_ *p_stTexture;
 
@@ -396,7 +396,7 @@ BOOL GLI_bLoadSnapShotTexture(char *p_szFileName, ACP_tdxHandleOfMaterial *p_hMa
             }
         }
         p_stD3DTexture->lpVtbl->GetLevelDesc(p_stD3DTexture, 0, &stDesc);
-        p_stTexture = FUN_00471210((unsigned short)stDesc.Width, (unsigned short)stDesc.Height);
+        p_stTexture = GLI_p_stCreateTextureWithSize((unsigned short)stDesc.Width, (unsigned short)stDesc.Height);
         FUN_00486270(*p_hMaterial, 0, p_stTexture);
         p_stTexture->p_stSpecParam = p_stD3DTexture;
         p_stTexture->ucIsLoaded = TRUE;
@@ -422,7 +422,7 @@ long FUN_00471880(struct GLI_tdstTexture_ *p_stTexture, long lFormat)
     else
         FUN_00471a40(p_stTexture, 0, "GLI_DRV_lGetTextureSize : Invalid format");
     cNumberOfLod = p_stTexture->lNumberOfLod != 0;
-    return FUN_00496b90(cPixelSize, cNumberOfLod, p_stTexture->uwWidth, p_stTexture->uwHeight);
+    return GLI_lComputeSizeOfTexture(cPixelSize, cNumberOfLod, p_stTexture->uwWidth, p_stTexture->uwHeight);
 }
 
 int FUN_00471910(void *p_vBitMap, IDirect3DTexture8 *p_stD3DTexture, long lFormat, long lLod)
@@ -492,7 +492,7 @@ void FUN_00471a40(struct GLI_tdstTexture_ *p_stTexture, long lError, char *szTex
 
 static __inline void GLI_fn_vGetPixelFormat(long lFormat, D3DFORMAT *p_eFormat)
 {
-    if (GLI_g_bTexturesCompressed && FUN_00496b60(D3DFMT_DXT3) && FUN_00496b60(D3DFMT_DXT1))
+    if (GLI_g_bTexturesCompressed && GLI_ucIsTextureFormatSupported(D3DFMT_DXT3) && GLI_ucIsTextureFormatSupported(D3DFMT_DXT1))
     {
         if (lFormat == FIL_C_ulFormat8888 || lFormat == FIL_C_ulFormat1888 || lFormat == FIL_C_ulFormat4444 || lFormat == FIL_C_ulFormat1555)
             *p_eFormat = D3DFMT_DXT3;
@@ -504,17 +504,17 @@ static __inline void GLI_fn_vGetPixelFormat(long lFormat, D3DFORMAT *p_eFormat)
     else
     {
         if (lFormat == FIL_C_ulFormat8888 || lFormat == FIL_C_ulFormat1888)
-            *p_eFormat = FUN_00496b60(D3DFMT_A8R8G8B8) ? D3DFMT_A8R8G8B8 : D3DFMT_A4R4G4B4;
+            *p_eFormat = GLI_ucIsTextureFormatSupported(D3DFMT_A8R8G8B8) ? D3DFMT_A8R8G8B8 : D3DFMT_A4R4G4B4;
         else if (lFormat == FIL_C_ulFormat4444)
             *p_eFormat = D3DFMT_A4R4G4B4;
         else if (lFormat == FIL_C_ulFormat1555)
             *p_eFormat = D3DFMT_A1R5G5B5;
         else if (lFormat == FIL_C_ulFormat888)
         {
-            if (FUN_00496b60(D3DFMT_R8G8B8))
+            if (GLI_ucIsTextureFormatSupported(D3DFMT_R8G8B8))
                 *p_eFormat = D3DFMT_R8G8B8;
             else
-                *p_eFormat = FUN_00496b60(D3DFMT_A8R8G8B8) ? D3DFMT_A8R8G8B8 : D3DFMT_R5G6B5;
+                *p_eFormat = GLI_ucIsTextureFormatSupported(D3DFMT_A8R8G8B8) ? D3DFMT_A8R8G8B8 : D3DFMT_R5G6B5;
         }
         else if (lFormat == FIL_C_ulFormat565)
             *p_eFormat = D3DFMT_R5G6B5;

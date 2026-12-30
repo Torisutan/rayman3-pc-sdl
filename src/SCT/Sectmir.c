@@ -286,7 +286,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p
                     }
                     else
                     {
-                        FUN_004855c0();
+                        GLI_vBeginRenderInTexture();
                         POS_fn_vGetTranslationVector(hPortalCamera->hGlobalMatrix, &stGlobalPositionOfSymCamera);
                         hMatrix = hPortalCamera->hGlobalMatrix;
                         MTH3D_M_vCopyVector(&stICam, (struct MTH3D_tdstVector_*)&hMatrix->stTransformMatrix.stCol_0);
@@ -308,7 +308,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p
                             SCT_fn_vSendSectorWhereIAmToViewport(&stGlobalPositionOfSymCamera, _p_stVpt, hSprObjPortalSector, _lDrawMask + 0xFFF00000);
                     }
                     if (bTVMode)
-                        FUN_004857b0();
+                        GLI_vEndRenderInTexture();
                     SCT_g_ulDisplayingAgos = 1;
                     AGO_vProcessAllParts(_p_stVpt);
                     SCT_g_ulDisplayingAgos = 0;
@@ -376,7 +376,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p
                     hMaterial = FUN_004fdaf0(hObject, 0, 0);
                     p_stTexture = FUN_00486300(hMaterial, 0);
                     ulTextureOp = FUN_004863c0(hMaterial, 0);
-                    GLI_xSetMaterialTexture(hMaterial, FUN_004857f0());
+                    GLI_xSetMaterialTexture(hMaterial, GLI_p_stGetRenderTexture());
                     GLI_Material_fn_lSetTextureOp(hMaterial, 0, 2);
                     fn_vSendOneModuleToViewPort(_p_stVpt, hHandleOfMirror[i], _lDrawMask & 0xF7FFFFFF);
                     GLI_xSendListToViewport(_p_stVpt);

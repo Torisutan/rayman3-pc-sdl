@@ -14,7 +14,7 @@ void __cdecl GLI_PC_fn_vParseTexturesMemIni(char *szValue);
 long GLI_lReadTextureFile(struct GLI_tdstTexture_ *p_stTexture, char *szFileName, void *p_vBuffer);
 void GLI_vResetTextures(void);
 void __cdecl GLI_TEX_vSignalCurrentMemoryChannel(unsigned char ucChannel);
-struct GLI_tdstTexture_ *__cdecl FUN_00471210(unsigned short uwHeight, unsigned short uwWidth);
+struct GLI_tdstTexture_ *__cdecl GLI_p_stCreateTextureWithSize(unsigned short uwHeight, unsigned short uwWidth);
 long FUN_00471880(struct GLI_tdstTexture_ *p_stTexture, long lFormat);
 void GLI_vReleaseAllD3DTextures(void);
 void GLI_vDownLoadAllTextures(void);

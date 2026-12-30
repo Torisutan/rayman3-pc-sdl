@@ -65,14 +65,14 @@ void GLI_fn_vDoCompleteFadeOut(unsigned long ulNumberOfFrame)
     if (!GLI_g_stDisplayMode.bFullScreen)
     {
         GLI_g_p_stD3D->lpVtbl->GetAdapterDisplayMode(GLI_g_p_stD3D, 0, &stMode);
-        FUN_00484f00(&p_stSurface, stMode.Width, stMode.Height, 32);
+        GLI_fn_ucCreateSurfaceForBlit(&p_stSurface, stMode.Width, stMode.Height, 32);
         GLI_g_p_stD3DDevice->lpVtbl->GetFrontBuffer(GLI_g_p_stD3DDevice, p_stSurface);
         GetWindowRect(GLI_g_hWindow, &stSource);
     }
     else
     {
         stSource = stDest;
-        FUN_00484f00(&p_stSurface, stDest.right - stDest.left, stDest.bottom - stDest.top, 32);
+        GLI_fn_ucCreateSurfaceForBlit(&p_stSurface, stDest.right - stDest.left, stDest.bottom - stDest.top, 32);
         GLI_g_p_stD3DDevice->lpVtbl->GetFrontBuffer(GLI_g_p_stD3DDevice, p_stSurface);
     }
     while (GLI_g_ulFadeCurrentFrameOut < GLI_g_ulFadeNumberOfFrameOut)
@@ -84,7 +84,7 @@ void GLI_fn_vDoCompleteFadeOut(unsigned long ulNumberOfFrame)
             GLI_g_ulFadeCurrentFrameOut = GLI_g_ulFadeNumberOfFrameOut;
             break;
         }
-        FUN_00484ed0(GLI_g_p_stBackBuffer, &stDest, p_stSurface, &stSource, 0, 0, 0);
+        GLI_fn_vCopySurface(GLI_g_p_stBackBuffer, &stDest, p_stSurface, &stSource, 0, 0, 0);
         FUN_0047bd00();
         GLD_bFlipDeviceWithSynchro(fn_hGetGLDDevice(0), C_DefaultSynchro);
     }
@@ -138,7 +138,7 @@ void GLI_fn_vDoCompleteFadeIn(unsigned long ulNumberOfFrame)
     stRect.right = stViewAttrib.dwWidth;
     stRect.bottom = stViewAttrib.dwHeight;
     GLD_bGetPixelFormatOfDevice(&stPixelFormat, 0, 0);
-    FUN_00484f00(&p_stSurface, stRect.right - stRect.left, stRect.bottom - stRect.top, (unsigned char)stPixelFormat.lPixelNbBits);
+    GLI_fn_ucCreateSurfaceForBlit(&p_stSurface, stRect.right - stRect.left, stRect.bottom - stRect.top, (unsigned char)stPixelFormat.lPixelNbBits);
     GLI_g_p_stD3DDevice->lpVtbl->GetBackBuffer(GLI_g_p_stD3DDevice, 0, D3DBACKBUFFER_TYPE_MONO, &p_stBackBuffer);
     D3DXLoadSurfaceFromSurface(p_stSurface, NULL, &stRect, p_stBackBuffer, NULL, &stRect, D3DX_FILTER_LINEAR, 0);
     p_stBackBuffer->lpVtbl->Release(p_stBackBuffer);

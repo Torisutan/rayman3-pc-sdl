@@ -54,6 +54,8 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 63 | `SAV2_fn_vSaveBuffer` (`GAM/GamSave2.c`, retail: 0x0044a6e3) | One byte behind the buffer is read when a saved game fills it exactly. | The byte is looked at before its position is checked. | The position is checked first. |
 | 64 | `CPartFileSrcFlow::fv_uiRead` (`SND/sndcpartfilesrcflow.cpp`, retail: 0x0041ada2) | Heap overrun when more is read than is left of a sound inside a file. | What is left becomes the size of one block instead of their number: the last 100 bytes, asked for as 4096 times 1, are read as 4096 times 100. | It becomes the number. |
 | 65 | `CPCStreamWavResObj::f_vRemoveOnceNotifs` (`SND/sndcpcstreamwavresobj.cpp`, retail: 0x00413776) | Memory is lost when a streamed sound jumps to a marker or its start while a script waits for its next marker. | The notification goes without releasing its target. | The target is released. |
+| 68 | `GLI_vEndRenderInTexture` (`GLI/Specif/PC_Surface.c`, retail: 0x004857b0) | A sector with a television: the depth buffer has one user more with every picture and is never freed. | `GetDepthStencilSurface` counts a user, nothing releases it. | It is released after the old target is set. |
+| 69 | `GLI_lComputeSizeOfTexture` (`GLI/Specif/PC_Surface.c`, retail: 0x00496bca) | None: its caller asks for one level at most. | The width is halved only while the height is above 1. | The width is tested. |
 
 ## Open: a fix would change what the player sees, decided when the game runs
 
@@ -83,6 +85,7 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 62 | `SAV2_fn_bSaveAllOnDisk` (`GAM/GamSave2.c`, retail: 0x0044ac14) | A text or a vector that a script declares for the saved game but never sets is a null pointer: the game crashes when it saves. Whether a script does this is not known. |
 | 66 | `CPCStreamWavResObj::f_vTransitionFrom` (`SND/sndcpcstreamwavresobj.cpp`, retail: 0x00413145) | Crash when a sound script asks a streamed sound that was never played for a transition: it has no marker source yet. If the next sound plays already, its own sample is lost. |
 | 67 | `CPCStreamWavResObj::fv_vPlay` (`SND/sndcpcstreamwavresobj.cpp`, retail: 0x00413180) | A streamed sound that is played again makes a new sample, read ahead buffer and marker source; the old ones are never freed, and the old buffer may still read from the sound. |
+| 70 | `GLI_fn_vGetPixelFormatOfSurfaceForBlit`, `GLI_vGetPixelFormatOfVideoTexture` (`GLI/Specif/PC_Surface.c`, retail: 0x004850e4) | The mask of green in 16 bits is 0xF7E0 instead of 0x07E0 and takes red along: what `VIG` blends over a 16 bit picture gets a wrong green. |
 
 ## Compared with Rayman 2 and not present
 

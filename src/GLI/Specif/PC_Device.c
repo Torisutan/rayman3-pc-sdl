@@ -185,7 +185,7 @@ long GLI_lCreateD3DDevice(HWND hWnd, long bFullScreen, unsigned long ulWidth, un
         stParameters.SwapEffect = D3DSWAPEFFECT_COPY_VSYNC;
         eAdapterFormat = stMode.Format;
         stParameters.BackBufferFormat = stMode.Format;
-        lBPP = GLI_g_lDeviceBPP = FUN_00484ea0(stMode.Format);
+        lBPP = GLI_g_lDeviceBPP = GLI_lGetBitsPerPixelOfFormat(stMode.Format);
     }
     stParameters.BackBufferWidth = ulWidth;
     stParameters.BackBufferHeight = ulHeight;
@@ -711,7 +711,7 @@ void GLI_vAskToTakePicture(void)
     GLI_g_stSnapShot.ucBytesPerPixel = 3;
     GLI_g_stSnapShot.ulFormat = FIL_C_ulFormat888;
     GLI_g_stSnapShot.p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(512 * 512 * 3, 1);
-    FUN_004914d0(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[4], GLI_g_stSnapShot.ulWidth, GLI_g_stSnapShot.ulHeight, GLI_g_stSnapShot.p_ucBitMap);
+    GLD_bGetReducedBackBuffer(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[4], GLI_g_stSnapShot.ulWidth, GLI_g_stSnapShot.ulHeight, GLI_g_stSnapShot.p_ucBitMap);
 }
 
 BOOL GLI_bDoesSnapShotExist(char *p_szName)

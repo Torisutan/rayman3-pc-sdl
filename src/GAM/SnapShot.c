@@ -34,7 +34,7 @@ void fn_vSaveSnapShot(void)
     stGF.ucBytesPerPixel = 3;
     stGF.ulFormat = FIL_C_ulFormat888;
     stGF.p_ucBitMap = HMU_fn_p_vMalloc(stGF.ulWidth * stGF.ulHeight * 3, 1);
-    FUN_004914b0(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[4], stGF.ulWidth, stGF.ulHeight, stGF.p_ucBitMap);
+    GLD_bGetFrontBuffer(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[4], stGF.ulWidth, stGF.ulHeight, stGF.p_ucBitMap);
 
     bFree = 0;
     while (!bFree && g_ulNextSnapShot < 10000)
