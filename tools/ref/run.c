@@ -20,6 +20,8 @@ static long gs_lEnd;                /* R3_FRAMES: the program ends after so many
 static long gs_lFrame, gs_lShotEvery, gs_lFaults, gs_lMissing;
 static DWORD gs_dwWatch;             /* R3_WATCH: every write to these four bytes by the main thread is logged */
 static long gs_lWrites;
+static DWORD gs_a_dwCalled[3];       /* R3_CALLS: every call to these functions by the main thread, see fn_vLogCall, in PROGRAM.calls */
+static FILE *gs_pCalls, *gs_pTrace;
 static DWORD gs_dwTextLow, gs_dwTextHigh;
 
 static void fn_vLog(const char *szFormat, ...)
@@ -67,11 +69,46 @@ static void fn_vLogStack(DWORD *p_dwStack)
 static __int64 fn_i64Look(int iStep);
 static BYTE *gs_a_pRdtsc[8];
 static int gs_iRdtsc;
+static long gs_lTraceFirst = -1, gs_lTraceLast = -2;
+/* the function, who called, six arguments, and for those that are addresses the sixteen floats there */
+static void fn_vLogCall(DWORD dwCalled, DWORD *p)
+{
+    int i, k;
+
+    if (!gs_pCalls || (gs_lTraceFirst >= 0 && (gs_lFrame + 1 < gs_lTraceFirst || gs_lFrame + 1 > gs_lTraceLast)))
+        return;
+    fprintf(gs_pCalls, "%ld %08lx %08lx esp=%08lx", gs_lFrame + 1, dwCalled, p[0], (DWORD)p);
+    for (i = 1; i < 7; i++)
+    {
+        if (p[i] < 0x10000 || IsBadReadPtr((void *)p[i], 64) || (p[i] >= gs_dwTextLow && p[i] < gs_dwTextHigh))
+            fprintf(gs_pCalls, " %08lx=%.9g", p[i], ((float *)p)[i]);
+        else
+        {
+            fprintf(gs_pCalls, " {");
+            for (k = 0; k < 16; k++)
+                fprintf(gs_pCalls, k ? " %.9g" : "%.9g", ((float *)p[i])[k]);
+            fprintf(gs_pCalls, "}");
+        }
+    }
+    fprintf(gs_pCalls, "\n");
+    fflush(gs_pCalls);
+}
+
+#define WATCH_NOW 0xE0525733
+static BOOL gs_bWatching;
 static LONG WINAPI fn_lFault(EXCEPTION_POINTERS *p)
 {
     EXCEPTION_RECORD *e = p->ExceptionRecord;
     CONTEXT *c = p->ContextRecord;
 
+    if (e->ExceptionCode == WATCH_NOW)      /* the thread's own debug registers can only be set from here */
+    {
+        gs_bWatching = TRUE;
+        c->ContextFlags |= CONTEXT_DEBUG_REGISTERS;
+        c->Dr0 = gs_dwWatch;
+        c->Dr7 |= 0x000D0001;
+        return EXCEPTION_CONTINUE_EXECUTION;
+    }
     if (e->ExceptionCode == EXCEPTION_BREAKPOINT)
     {
         int i;
@@ -87,9 +124,15 @@ static LONG WINAPI fn_lFault(EXCEPTION_POINTERS *p)
                 return EXCEPTION_CONTINUE_EXECUTION;
             }
     }
+    if (e->ExceptionCode == EXCEPTION_SINGLE_STEP && c->Eip && (c->Eip == gs_a_dwCalled[0] || c->Eip == gs_a_dwCalled[1] || c->Eip == gs_a_dwCalled[2]))
+    {
+        fn_vLogCall(c->Eip, (DWORD *)c->Esp);
+        c->EFlags |= 0x10000;                               /* go on behind the breakpoint */
+        return EXCEPTION_CONTINUE_EXECUTION;
+    }
     if (e->ExceptionCode == EXCEPTION_SINGLE_STEP && gs_dwWatch)
     {
-        if (InterlockedIncrement(&gs_lWrites) <= 40)
+        if ((gs_lTraceFirst < 0 || (gs_lFrame + 1 >= gs_lTraceFirst && gs_lFrame + 1 <= gs_lTraceLast)) && InterlockedIncrement(&gs_lWrites) <= 400)
         {
             fn_vLog("WATCH stack %08lx wrote %08lx", c->Eip, *(DWORD *)gs_dwWatch);
             fn_vLogStack((DWORD *)c->Esp);
@@ -100,6 +143,8 @@ static LONG WINAPI fn_lFault(EXCEPTION_POINTERS *p)
         return EXCEPTION_CONTINUE_SEARCH;
     if (InterlockedIncrement(&gs_lFaults) <= 10)
     {
+        if (gs_pTrace)
+            fflush(gs_pTrace);
         fn_vLog("FAULT %08lx at %08lx (%s %08lx) eax %08lx ebx %08lx ecx %08lx edx %08lx esi %08lx edi %08lx ebp %08lx esp %08lx",
                 e->ExceptionCode, c->Eip, e->NumberParameters ? e->ExceptionInformation[0] ? "write" : "read" : "-",
                 e->NumberParameters > 1 ? e->ExceptionInformation[1] : 0, c->Eax, c->Ebx, c->Ecx, c->Edx, c->Esi, c->Edi, c->Ebp, c->Esp);
@@ -214,7 +259,22 @@ static DWORD gs_dwMainThread;
 static __int64 gs_i64Clock;             /* 10 MHz */
 
 static BOOL fn_bMain(void) { return GetCurrentThreadId() == gs_dwMainThread || !gs_dwMainThread; }
-static __int64 fn_i64Look(int iStep) { return fn_bMain() ? gs_i64Clock += iStep : gs_i64Clock; }
+static long gs_lLooks, gs_lLooksFrame;
+/* Once the game shows pictures a look moves the clock only when there were very many in one picture, so that something waits for it: how
+ * often the game looks depends on its other threads, and the smallest step changes how far everything moves. */
+static __int64 fn_i64Look(int iStep)
+{
+    if (!fn_bMain())
+        return gs_i64Clock;
+    if (gs_lLooksFrame != gs_lFrame)
+    {
+        gs_lLooksFrame = gs_lFrame;
+        gs_lLooks = 0;
+    }
+    if (!gs_lFrame || ++gs_lLooks > 20000)
+        gs_i64Clock += iStep;
+    return gs_i64Clock;
+}
 
 static BOOL WINAPI h_QueryPerformanceFrequency(LARGE_INTEGER *p) { if (!gs_bVirtual) return QueryPerformanceFrequency(p); p->QuadPart = 10000000; return TRUE; }
 static BOOL WINAPI h_QueryPerformanceCounter(LARGE_INTEGER *p) { if (!gs_bVirtual) return QueryPerformanceCounter(p); p->QuadPart = fn_i64Look(10); return TRUE; }
@@ -233,7 +293,19 @@ static void WINAPI h_GetSystemTime(SYSTEMTIME *p)
     h_GetSystemTimeAsFileTime(&f);
     FileTimeToSystemTime(&f, p);
 }
-static void WINAPI h_GetLocalTime(SYSTEMTIME *p) { if (gs_bVirtual) h_GetSystemTime(p); else GetLocalTime(p); }
+static void WINAPI h_GetLocalTime(SYSTEMTIME *p)            /* time() of the old runtime starts from it, that of the new one from the time above */
+{
+    FILETIME f, l;
+
+    if (!gs_bVirtual)
+    {
+        GetLocalTime(p);
+        return;
+    }
+    h_GetSystemTimeAsFileTime(&f);
+    FileTimeToLocalFileTime(&f, &l);
+    FileTimeToSystemTime(&l, p);
+}
 static LONG WINAPI h_BinkWait(void *p) { return 0; }       /* the next picture of a video is always due */
 static LONG (WINAPI *o_BinkWait)(void *);
 static LONG WINAPI h_BinkWaitReal(void *p) { return gs_bVirtual ? h_BinkWait(p) : o_BinkWait(p); }
@@ -241,9 +313,8 @@ static LONG WINAPI h_BinkWaitReal(void *p) { return gs_bVirtual ? h_BinkWait(p) 
 /* ---- every call to Direct3D by the game's own thread: a hash per picture in PROGRAM.frames, the calls of the pictures
  * R3_TRACE=FIRST-LAST in PROGRAM.trace. Objects have the number of their first use, so two programs can be compared. ---- */
 
-static long gs_lTraceFirst = -1, gs_lTraceLast = -2;
 static DWORD gs_dwHash = 2166136261u, gs_dwDraws, gs_dwCalls;
-static FILE *gs_pTrace, *gs_pFrames;
+static FILE *gs_pFrames;
 /* textures and buffers: a number at the first use, and what they were made as. An address that is given out again is a new object. */
 static struct { void *pv; int iNumber; char szWhat[28]; } gs_a_stObjects[16384];
 static int gs_iObjects, gs_iUsed;
@@ -477,6 +548,8 @@ static HRESULT WINAPI h_Present(void *pDevice, const RECT *a, const RECT *b, HWN
         return gs_pfnPresent(pDevice, a, b, hWnd, c);
     gs_lFrame++;
     gs_i64Clock += 166667;
+    if (gs_dwWatch && gs_lTraceFirst > 0 && gs_lFrame + 1 >= gs_lTraceFirst && !gs_bWatching)
+        RaiseException(WATCH_NOW, 0, 0, NULL);
     if (gs_pFrames)
     {
         fprintf(gs_pFrames, "%ld draws %lu calls %lu hash %08lx clock %lu\n", gs_lFrame, gs_dwDraws, gs_dwCalls, gs_dwHash, (DWORD)(gs_i64Clock / 10000));
@@ -759,21 +832,22 @@ static void fn_vInstall(void)
         DWORD dwOld;
 
         VirtualProtect(pCode, gs_dwTextHigh - gs_dwTextLow, PAGE_EXECUTE_READWRITE, &dwOld);
-        for (; pCode < (BYTE *)gs_dwTextHigh - 2; pCode++)
-            if (pCode[0] == 0x0F && pCode[1] == 0x31 && gs_iRdtsc < 8)
+        /* the same two bytes also occur inside addresses; behind the instruction eax is stored or edx popped */
+        for (; pCode < (BYTE *)gs_dwTextHigh - 3; pCode++)
+            if (pCode[0] == 0x0F && pCode[1] == 0x31 && (pCode[2] == 0x89 || pCode[2] == 0x5A) && gs_iRdtsc < 8)
             {
                 gs_a_pRdtsc[gs_iRdtsc++] = pCode;
                 pCode[0] = 0xCC;
                 pCode[1] = 0x90;
             }
     }
-    fn_vLog("%d imports replaced, code %08lx-%08lx", n, gs_dwTextLow, gs_dwTextHigh);
+    fn_vLog("%d imports and %d rdtsc replaced, code %08lx-%08lx", n, gs_iRdtsc, gs_dwTextLow, gs_dwTextHigh);
 }
 
 BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, void *pvUnused)
 {
     static char gs_szKeys[4096];
-    char szValue[32], szPath[MAX_PATH + 16];
+    char szValue[128], szPath[MAX_PATH + 16];
 
     if (dwReason == DLL_PROCESS_ATTACH)
     {
@@ -787,6 +861,12 @@ BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, void *pvUnused)
             gs_lShotEvery = atol(szValue);
         if (GetEnvironmentVariableA("R3_WATCH", szValue, sizeof(szValue)))
             gs_dwWatch = strtoul(szValue, NULL, 16);
+        if (GetEnvironmentVariableA("R3_CALLS", szValue, sizeof(szValue)))
+        {
+            sscanf(szValue, "%lx,%lx,%lx", &gs_a_dwCalled[0], &gs_a_dwCalled[1], &gs_a_dwCalled[2]);
+            sprintf(szPath, "%s.calls", gs_szProgram);
+            gs_pCalls = fopen(szPath, "w");
+        }
         gs_bVisible = GetEnvironmentVariableA("R3_VISIBLE", szValue, sizeof(szValue)) != 0;
         gs_bSkip = GetEnvironmentVariableA("R3_SKIP", szValue, sizeof(szValue)) != 0;
         if (GetEnvironmentVariableA("R3_FRAMES", szValue, sizeof(szValue)))
@@ -863,14 +943,24 @@ int main(int argc, char **argv)
         TerminateProcess(stProcess.hProcess, 1);
         return 2;
     }
-    if (getenv("R3_WATCH"))
+    if (getenv("R3_WATCH") || getenv("R3_CALLS"))
     {
         CONTEXT c;
 
         c.ContextFlags = CONTEXT_DEBUG_REGISTERS;
         GetThreadContext(stProcess.hThread, &c);
-        c.Dr0 = strtoul(getenv("R3_WATCH"), NULL, 16);
-        c.Dr7 = 0x000D0001;                                 /* four bytes, writes */
+        c.Dr7 = 0;
+        if (getenv("R3_WATCH") && !getenv("R3_TRACE"))     /* else from the first traced picture on */
+        {
+            c.Dr0 = strtoul(getenv("R3_WATCH"), NULL, 16);
+            c.Dr7 |= 0x000D0001;                            /* four bytes, writes */
+        }
+        if (getenv("R3_CALLS"))
+        {
+            int n = sscanf(getenv("R3_CALLS"), "%lx,%lx,%lx", &c.Dr1, &c.Dr2, &c.Dr3);
+
+            c.Dr7 |= n == 3 ? 0x54 : n == 2 ? 0x14 : 0x04;  /* the instructions there */
+        }
         SetThreadContext(stProcess.hThread, &c);
     }
     ResumeThread(stProcess.hThread);

@@ -69,6 +69,12 @@ def build():
     return exe
 
 
+def port(name="msvc"):
+    """RUN/msvc.exe and msvc.map: the port that tools/build.py made in build/NAME"""
+    for end in (".exe", ".map"):
+        shutil.copy2(os.path.join(r.ROOT, "build", name, "Rayman3" + end), os.path.join(RUN, "msvc" + end))
+
+
 def aliases():
     """object with the old names the third-party libraries were built with, each a jump to the new one"""
     c = os.path.join(RUN, "alias.c")
@@ -153,7 +159,7 @@ def home(name):
 
 def main():
     args = sys.argv[1:]
-    which = next((x for x in args if x in ("ours", "again", "Rayman3")), "Rayman3" if "retail" in args else "ours")
+    which = next((x for x in args if x in ("ours", "again", "msvc", "Rayman3")), "Rayman3" if "retail" in args else "ours")
     retail = which == "Rayman3"
     numbers = [x for x in args if x.isdigit()] + ["20", "0"][len([x for x in args if x.isdigit()]):]
     folder()
@@ -163,9 +169,11 @@ def main():
     for f in os.listdir(RUN):
         if f == base + ".log" or re.fullmatch(base + r"_\d+\.(bmp|png)", f):
             os.remove(os.path.join(RUN, f))
-    watch = os.environ.get("R3_WATCH")
-    if watch and not re.fullmatch("[0-9a-f]{8}", watch):
-        os.environ["R3_WATCH"] = "%08x" % next(a for a, s in addresses(retail, which) if s in (watch, "_" + watch))
+    for option in ("R3_WATCH", "R3_CALLS"):
+        what = os.environ.get(option)
+        if what:
+            table = {s: a for a, s in reversed(addresses(retail, which))}
+            os.environ[option] = ",".join(x if re.fullmatch("[0-9a-f]{8}", x) else "%08x" % (table.get("_" + x) or table[x]) for x in what.split(","))
     if os.environ.get("R3_LEVEL"):
         os.environ["R3_LEVEL"] = "%08x:%s" % (next(a for a, s in addresses(retail, which) if s in ("g_aMapName", "_g_aMapName")), os.environ["R3_LEVEL"])
     p = subprocess.run([launcher, numbers[0], dll, exe], env=dict({"R3_SKIP": "1"}, **os.environ, R3_HOME=home(base), R3_SHOTS=numbers[1], R3_WHERE=str(max(1, int(numbers[0]) - 1))), capture_output=True, text=True)
@@ -180,6 +188,10 @@ def main():
         return m[0] if i < 0 or a - keys[i] > 0x8000 else "%s+%x" % (table[i][1], a - keys[i])
     text = "\n".join(re.sub(r"\b00[4-7][0-9a-f]{5}\b", named, x) if re.search(r" (FAULT|WATCH|stack)\b", x) else x for x in text.splitlines())
     open(log, "w").write(text + "\n")
+    if os.environ.get("R3_CALLS"):
+        calls = os.path.join(RUN, base + ".calls")
+        text = open(calls).read()
+        open(calls, "w").write(re.sub(r"\b00[4-7][0-9a-f]{5}\b", named, text))
     for f in sorted(os.listdir(RUN)):
         if re.fullmatch(base + r"_\d+\.bmp", f):
             png(os.path.join(RUN, f))

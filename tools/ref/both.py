@@ -2,12 +2,13 @@
 
 Both have the same virtual clock, chance and keys (run.c), so every call to Direct3D should be equal. Names go to the environment
 of both: KEYS=FRAME:DIK:FRAMES,... TRACE=FIRST-LAST. `twice` instead of retail: our build against itself, for what is not settled by
-the clock; `noise`: against itself rounded otherwise (/Op), how far rounding alone carries. Prints the first picture that differs, and of traced pictures the first calls that differ.
+the clock; CALLS=FUNCTION,FUNCTION,FUNCTION: who calls them with what (PORT=order plays the port of build/order, which inlines less), and the first picture with another number of calls; `noise`: against itself rounded otherwise (/Op), how far rounding alone carries. Prints the first picture that differs, and of traced pictures the first calls that differ.
 
 VC6 orders the sums of our portable C in its own way, so the last bits of a matrix drift apart in this build; the SSE build has retail's
 (tools/mathtest.py). In traced pictures numbers within 1/5000 of the largest of the call are therefore taken for equal, and counted."""
 import concurrent.futures as cf
 import difflib
+import itertools
 import os
 import re
 import subprocess
@@ -100,19 +101,40 @@ def other_rounding():
     run.build()
 
 
+def callers(names):
+    """R3_CALLS: the first picture in which the functions are called another number of times, and by whom"""
+    rows = []
+    for n in names:
+        d = {}
+        for x in open(os.path.join(run.RUN, n + ".calls")):
+            picture, _, who = x.split()[:3]
+            d.setdefault(int(picture), []).append(who.rsplit("+", 1)[0])
+        rows.append(d)
+    a, b = rows
+    off = [i for i in sorted(set(a) | set(b)) if len(a.get(i, [])) != len(b.get(i, []))]
+    print("calls: %d and %d, another number in %d pictures%s" % (*(sum(map(len, x.values())) for x in rows), len(off), ": " + " ".join(map(str, off[:12])) if off else ""))
+    if off:
+        for n, x in zip(names, rows):
+            print("  %s, picture %d:" % (n, off[0]), " ".join("%s*%d" % (k, len(list(g))) for k, g in itertools.groupby(x.get(off[0], []))))
+
+
 def main():
-    args = [a for a in sys.argv[1:] if "=" not in a and a not in ("twice", "noise")]
+    args = [a for a in sys.argv[1:] if "=" not in a and a not in ("twice", "noise", "msvc")]
     env = dict(os.environ, R3_FRAMES=args[0], **{"R3_" + k: v for k, v in (a.split("=", 1) for a in sys.argv[1:] if "=" in a)})
     if args[0] == "0":      # the traces that are there
         return compare(("ours", "Rayman3"))
     run.folder()
     run.tools()
-    run.build()
+    if "msvc" not in sys.argv:
+        run.build()
     if "noise" in sys.argv:
         other_rounding()
     if "twice" in sys.argv:
         keep()
     names = ("ours", "again" if "twice" in sys.argv or "noise" in sys.argv else "Rayman3")
+    if "msvc" in sys.argv:      # the port in place of the build with the original's compiler
+        run.port(env.get("R3_PORT", "msvc"))
+        names = ("msvc", names[1])
     me = os.path.join(os.path.dirname(os.path.abspath(__file__)), "run.py")
     with cf.ThreadPoolExecutor(2) as ex:
         for n, p in zip(names, ex.map(lambda n: subprocess.run([sys.executable, me, n, "250", *args[1:2]], env=env, capture_output=True, text=True), names)):
@@ -124,6 +146,8 @@ def main():
     calls = [i for i in off if a[i].split(" hash ")[0] != b[i].split(" hash ")[0]]
     if off:
         print("another number of calls in %d%s" % (len(calls), ", first %d: %s | %s" % (calls[0], a[calls[0]], b[calls[0]]) if calls else ""))
+    if env.get("R3_CALLS"):
+        callers(names)
     if env.get("R3_TRACE"):
         compare(names)
         distance(names)
