@@ -73,6 +73,7 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 54 | `CAdpcmDecoder::f_iDecodeSamples` (`SND/sndcunknownadpcm1.cpp`, retail: 0x00426abb) | Crash when a sound file ends inside a state block. | The bytes read so far go to `m_p_ucPart`, which nothing ever allocates. | Not fixed; the files of the game are whole. |
 | 56 | `AGO3_CanRipple::Display` (`Ago/AGO3.cpp`, retail: 0x004ac485) | The coordinate along the direction is computed, but always written to Z: ripples along X or Y would be at the wrong height and would not move apart. Whether the game has any is not known. |
 | 57 | `AGO3_CanRipple::Process` (`Ago/AGO3.cpp`, retail: 0x004ac3f6) | The position of the effect is added to the distance of a new sprite, and `Display` adds it again: for one picture every new ripple is at the wrong place, almost transparent. Tried in `tower_20`: storing only the distance changes every 30th picture from 701 on and no other. |
+| 58 | `fn_p_RemoveMainActor` (`AI/AIGame/CAM_Shooter.c`, retail: 0x004eafc9) | The actors behind the removed one move up, but all the skins do, also those before it, and even if the actor is not in the list. After that the camera takes the skin of an actor for that of another one, or for none, when it looks for the actor that is aimed at. |
 
 ## Compared with Rayman 2 and not present
 

@@ -26,19 +26,46 @@ struct tdstNodeInterpret_;
 #define MTH_SQRT_TO(_result, _value) \
     _result = (float)sqrt((double)(_value));
 
+#define CSH_C_NbCameras 4
+#define CSH_C_NbDsgVars 5
+#define CSH_C_NbMainActors 4
+#define CSH_C_lDeadZone 25
+
+/* iMode, and what the function of a mode returns: the mode that follows */
+#define CSH_C_ucSameMode       0
+#define CSH_C_ucBackMode       1
+#define CSH_C_ucMarioMode      2
+#define CSH_C_ucStrafeLockMode 3
+
+/* the variables of the script that the camera reads and writes */
+#define CSH_C_IntAxisX 0
+#define CSH_C_IntAxisY 1
+#define CSH_C_IntAxisV 2
+#define CSH_C_IntAxisZ 3
+#define CSH_C_FloatViewFinderSpeed 0
+#define CSH_C_PersoLocked  0
+#define CSH_C_PersoAimedAt 1
+#define CSH_C_BooleanStrafeLock    0
+#define CSH_C_BooleanActorIsLocked 1
+#define CSH_C_BooleanAlignCamera   2
+#define CSH_C_BooleanRestart       3
+#define CSH_C_BooleanIsBot         4
+#define CSH_C_VectorShotDirection   0
+#define CSH_C_VectorRestartPosition 1
+
 struct CAM_Shooter_ {
-    int* aiExternDsgVarInt[5];
-    float* axExternDsgVarFloat[5];
-    struct HIE_tdstSuperObject_** apExternDsgVarPerso[5];
-    char* abExternDsgVarBoolean[5];
-    struct MTH3D_tdstVector_* avExternDsgVarVector[5];
+    int* aiExternDsgVarInt[CSH_C_NbDsgVars];
+    float* axExternDsgVarFloat[CSH_C_NbDsgVars];
+    struct HIE_tdstSuperObject_** apExternDsgVarPerso[CSH_C_NbDsgVars];
+    char* abExternDsgVarBoolean[CSH_C_NbDsgVars];
+    struct MTH3D_tdstVector_* avExternDsgVarVector[CSH_C_NbDsgVars];
     struct HIE_tdstSuperObject_* pCamera;
     struct HIE_tdstSuperObject_* pTargetActor;
     struct HIE_tdstSuperObject_* pTargetSkin;
     struct HIE_tdstSuperObject_* pMultiControl;
 
-    struct HIE_tdstSuperObject_* apMainActors[4];
-    struct HIE_tdstSuperObject_* apSkins[4];
+    struct HIE_tdstSuperObject_* apMainActors[CSH_C_NbMainActors];
+    struct HIE_tdstSuperObject_* apSkins[CSH_C_NbMainActors];
     short iNumberOfMainActors;
     struct GLD_tdstViewportAttributes_* p_stViewport;
     struct tdstCineinfo_* hCineInfo;
@@ -123,7 +150,7 @@ struct CAM_Shooter_ {
 
     int iOldInputAxisZ;
     unsigned int m_ulOldButtons;
-    int llUnknown2A0;
+    int m_ulButtons;
     unsigned int m_ulJustPressedButtons;
     struct GMT_tdstGameMaterial_* hWaterGMT;
     float xViewFinderWidth_2;

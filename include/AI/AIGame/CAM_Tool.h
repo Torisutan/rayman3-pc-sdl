@@ -12,6 +12,19 @@ struct tdstCineinfo_;
 
 typedef union { struct MTH3D_tdstVector_ stVector; int aiWords[3]; } CAMUV3;
 
+/* _lTypeOfChange */
+#define CAM_C_lChangeAll  0     /* the current values and with them the others */
+#define CAM_C_lChangeWork 1     /* only the work values: for this picture */
+
+/* _lChangingMode of a value */
+#define CAM_C_lModeInit (-1)    /* back to the initial value */
+#define CAM_C_lModeAdd  0
+#define CAM_C_lModeSet  1
+
+/* _lChangingMode of a flag */
+#define CAM_C_lFlagReset 0
+#define CAM_C_lFlagSet   1
+
 ACP_tdxBool CAM_fn_bEqualVectorWithEpsilon(struct MTH3D_tdstVector_* _p_stVector1, struct MTH3D_tdstVector_* _p_stVector2, float _xEpsilon);
 ACP_tdxBool CAM_fn_bPersoIsMoving(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stMove);
 ACP_tdxBool CAM_fn_bPersoIsTurning(struct HIE_tdstSuperObject_* _h_SuperObjPerso, float* _p_xAngularSpeed);

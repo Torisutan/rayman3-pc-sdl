@@ -4,6 +4,11 @@
 struct HIE_tdstSuperObject_;
 struct MTH3D_tdstVector_;
 
+/* ulMode of the ray casts */
+#define AI_C_ulRayCastSectors 0
+#define AI_C_ulRayCastActors  1
+#define AI_C_ulRayCastAll     2
+
 void fn_CollisionRayCast(struct HIE_tdstSuperObject_* hSender, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode);
 void fn_GetPersoBanking(struct MTH3D_tdstVector_* p_stDest, struct HIE_tdstSuperObject_* hSuperObjPerso);
 void fn_GetPersoHorizon(struct MTH3D_tdstVector_* p_stDest, struct HIE_tdstSuperObject_* hSuperObjPerso);

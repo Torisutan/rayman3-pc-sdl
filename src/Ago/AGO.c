@@ -3172,7 +3172,7 @@ void AGO_vAddParticle(unsigned int PartType, struct MTH3D_tdstVector_ *p_stPosit
         if (p) p->Transparency = 300.0f;
     }
     break;
-    case 50:
+    case AGO_C_ulExtraParameters:
     {
         Copy_a3f_Array(AGO_gExtraParameter1, Pos);
         Copy_a3f_Array(AGO_gExtraParameter2, Direction);

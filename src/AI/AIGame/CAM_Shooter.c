@@ -11,6 +11,9 @@
 #include "MOR.h"
 #include "PO.h"
 #include "AI/AIBase/ActParam.h"
+#include "AI/AIGame/AICommonTools.h"
+#include "AI/AIGame/CAM_Tool.h"
+#include "MEC/dnmcame.h"
 #include "AI/AIBase/Specif/ActTable.h"
 #include "GLI/Specif/VisuS_st.h"
 #include "GLI/Specif/mater_st.h"
@@ -23,6 +26,11 @@
 #include "SPO/HieSpObj.h"
 
 #define CSH_M_hCineInfo(hPerso)	((hPerso)->hLinkedObject.p_stCharacter->h_Cineinfo)
+
+#define CSH_M_vChangeIAFlag(_lTypeOfChange, _lChangingMode, _uwFlag) \
+    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwIAFlags, &CSH_g_hCineInfo->hVisibility->uwIAFlags, &CSH_g_hCineInfo->hWork->uwIAFlags, _lTypeOfChange, _lChangingMode, _uwFlag)
+#define CSH_M_vChangeDNMFlag(_lTypeOfChange, _lChangingMode, _uwFlag) \
+    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, _lTypeOfChange, _lChangingMode, _uwFlag)
 
 struct CAM_Shooter_CV_ {
     float xTheta_Init;
@@ -47,7 +55,7 @@ struct CAM_Shooter_CV_ {
 
 struct CAM_Shooter_CV_ stCamShooter_CV;
 
-struct CAM_Shooter_ a_stCamShooter[4];
+struct CAM_Shooter_ a_stCamShooter[CSH_C_NbCameras];
 
 union CSH_tduWordVector
 {
@@ -61,29 +69,29 @@ union CSH_tduFloatBits
     unsigned int u;
 };
 
-void FUN_004eb4f0(struct tdstCineinfo_* hCineInfo, int lTypeOfChange, int lChangingMode, struct MTH3D_tdstVector_* p_stMin, struct MTH3D_tdstVector_* p_stMax);
-void FUN_004eb560(struct CAM_Shooter_* pcs);
-int FUN_004eb630(struct HIE_tdstSuperObject_* hPerso, struct tdstComport_* p_stComport);
-void FUN_004eb660(struct tdstCineinfo_* hCineInfo, struct HIE_tdstSuperObject_* hSuperObject);
-void FUN_004ebd30(struct MTH3D_tdstVector_* p_vPos, struct CAM_Shooter_* pcs);
-void FUN_004ec0a0(struct CAM_Shooter_* pcs);
-void FUN_004ec260(struct CAM_Shooter_* pcs);
+void CSH_fn_vForceRefAxis(struct tdstCineinfo_* hCineInfo, int lTypeOfChange, int lChangingMode, struct MTH3D_tdstVector_* p_stMin, struct MTH3D_tdstVector_* p_stMax);
+void CSH_fn_vResetFlags(struct CAM_Shooter_* pcs);
+int CSH_fn_bIsInComport(struct HIE_tdstSuperObject_* hPerso, struct tdstComport_* p_stComport);
+void CSH_fn_vSetTarget(struct tdstCineinfo_* hCineInfo, struct HIE_tdstSuperObject_* hSuperObject);
+void CSH_fn_vComputePosition(struct MTH3D_tdstVector_* p_vPos, struct CAM_Shooter_* pcs);
+void CSH_fn_vComputeUserTheta(struct CAM_Shooter_* pcs);
+void CSH_fn_vComputeUserAlpha(struct CAM_Shooter_* pcs);
 void CSH_fn_vCheckFastAlign(struct CAM_Shooter_* pcs);
 void CSH_fn_vFastAlign(struct CAM_Shooter_* pcs);
-void FUN_004ec550(struct CAM_Shooter_* pcs);
-void FUN_004ecc10(struct CAM_Shooter_* pcs);
-void FUN_004ecca0(struct CAM_Shooter_* pcs);
-void FUN_004ecfb0(struct CAM_Shooter_* pcs);
-void FUN_004ed5e0(struct CAM_Shooter_* pcs);
-void FUN_004ee6e0(struct CAM_Shooter_* pcs);
-void FUN_004eea00(struct CAM_Shooter_* pcs);
-void FUN_004eeb40(struct CAM_Shooter_* pcs);
-void FUN_004eed30(struct CAM_Shooter_* pcs);
-void FUN_004eef80(struct CAM_Shooter_* pcs);
-void FUN_004efb90(struct CAM_Shooter_* pcs);
-void FUN_004efd80(struct CAM_Shooter_* pcs);
-void FUN_004eff40(struct CAM_Shooter_* pcs);
-void FUN_004f0070(struct CAM_Shooter_* pcs);
+void CSH_fn_vCheckObstacles(struct CAM_Shooter_* pcs);
+void CSH_fn_vShortenDistance(struct CAM_Shooter_* pcs);
+void CSH_fn_vAimWithPad(struct CAM_Shooter_* pcs);
+void CSH_fn_vAimWithMouse(struct CAM_Shooter_* pcs);
+void CSH_fn_vRaiseNearCamera(struct CAM_Shooter_* pcs);
+void CSH_fn_vComputeSpeeds(struct CAM_Shooter_* pcs);
+void CSH_fn_vComputeUserThetaMario(struct CAM_Shooter_* pcs);
+void CSH_fn_vComputeRefAxis(struct CAM_Shooter_* pcs);
+void CSH_fn_vShiftTarget(struct CAM_Shooter_* pcs);
+void CSH_fn_vCheckCollisions(struct CAM_Shooter_* pcs);
+void CSH_fn_vAlignCamera(struct CAM_Shooter_* pcs);
+void CSH_fn_vComputeCurrentTheta(struct CAM_Shooter_* pcs);
+void CSH_fn_vSetCameraParameters(struct CAM_Shooter_* pcs);
+void CSH_fn_vAimInMarioMode(struct CAM_Shooter_* pcs);
 
 float xMouseSensitivityFactor[4] = { 160000.0f, 90000.0f, 50000.0f, 30000.0f };
 float xCameraDelayAlign = 2000.0f;
@@ -117,41 +125,41 @@ __inline void CSH_fn_vCheckRestart(struct CAM_Shooter_* pcs)
 {
     struct MTH3D_tdstVector_ vDist;
 
-    if (*pcs->abExternDsgVarBoolean[3])
+    if (*pcs->abExternDsgVarBoolean[CSH_C_BooleanRestart])
     {
-        MTH3D_M_vSubVector(&vDist, pcs->pTargetActor_position, pcs->avExternDsgVarVector[1]);
+        MTH3D_M_vSubVector(&vDist, pcs->pTargetActor_position, pcs->avExternDsgVarVector[CSH_C_VectorRestartPosition]);
         if (MTH3D_M_xNormVector(&vDist) < 1.0f)
         {
             CAM_fn_vInitCompleteCineinfo(CSH_g_hCineInfo);
-            FUN_004eb660(CSH_g_hCineInfo, pcs->pTargetActor);
+            CSH_fn_vSetTarget(CSH_g_hCineInfo, pcs->pTargetActor);
             switch (pcs->iMode)
             {
-            case 1:
+            case CSH_C_ucBackMode:
                 fn_InitBackMode(pcs);
                 break;
-            case 2:
+            case CSH_C_ucMarioMode:
                 fn_InitMarioMode(pcs);
                 break;
-            case 3:
+            case CSH_C_ucStrafeLockMode:
                 fn_InitStrafeLockMode(pcs);
                 break;
             }
             fn_GetPersoNegativeSighting(&pcs->vRefAxis, pcs->pTargetActor);
-            FUN_004eb4f0(CSH_g_hCineInfo, 0, 1, &pcs->vRefAxis, &vVectorZ);
+            CSH_fn_vForceRefAxis(CSH_g_hCineInfo, CAM_C_lChangeAll, CAM_C_lFlagSet, &pcs->vRefAxis, &vVectorZ);
             pcs->ulAlignDelayTime = 0;
-            *pcs->abExternDsgVarBoolean[3] = 0;
+            *pcs->abExternDsgVarBoolean[CSH_C_BooleanRestart] = 0;
         }
     }
 }
 
 __inline void CSH_fn_vReadInputs(struct CAM_Shooter_* pcs)
 {
-    lInputAxisX = *pcs->aiExternDsgVarInt[0];
-    lInputAxisY = *pcs->aiExternDsgVarInt[1];
-    lInputAxisV = pcs->bIsBot ? 0 : *pcs->aiExternDsgVarInt[2];
-    lInputAxisZ = *pcs->aiExternDsgVarInt[3];
-    bMovedX = lInputAxisX < -25 || lInputAxisX > 25;
-    bMovedY = lInputAxisY < -25 || lInputAxisY > 25;
+    lInputAxisX = *pcs->aiExternDsgVarInt[CSH_C_IntAxisX];
+    lInputAxisY = *pcs->aiExternDsgVarInt[CSH_C_IntAxisY];
+    lInputAxisV = pcs->bIsBot ? 0 : *pcs->aiExternDsgVarInt[CSH_C_IntAxisV];
+    lInputAxisZ = *pcs->aiExternDsgVarInt[CSH_C_IntAxisZ];
+    bMovedX = lInputAxisX < -CSH_C_lDeadZone || lInputAxisX > CSH_C_lDeadZone;
+    bMovedY = lInputAxisY < -CSH_C_lDeadZone || lInputAxisY > CSH_C_lDeadZone;
     if (pcs->bMouseDriven)
     {
         bMovedCameraX = lInputAxisV != 0;
@@ -159,8 +167,8 @@ __inline void CSH_fn_vReadInputs(struct CAM_Shooter_* pcs)
     }
     else
     {
-        bMovedCameraX = lInputAxisV < -25 || lInputAxisV > 25;
-        bMovedCameraY = lInputAxisZ < -25 || lInputAxisZ > 25;
+        bMovedCameraX = lInputAxisV < -CSH_C_lDeadZone || lInputAxisV > CSH_C_lDeadZone;
+        bMovedCameraY = lInputAxisZ < -CSH_C_lDeadZone || lInputAxisZ > CSH_C_lDeadZone;
     }
 }
 
@@ -174,7 +182,7 @@ __inline void CSH_fn_vComputeTargetAngle(struct CAM_Shooter_* pcs)
 
 __inline int CSH_fn_bIsHangingOrClimbing(struct CAM_Shooter_* pcs, struct HIE_tdstSuperObject_* pTargetActor)
 {
-    return FUN_004eb630(pTargetActor, pcs->pMAComport_Hang) || FUN_004eb630(pTargetActor, pcs->pMAComport_Climb);
+    return CSH_fn_bIsInComport(pTargetActor, pcs->pMAComport_Hang) || CSH_fn_bIsInComport(pTargetActor, pcs->pMAComport_Climb);
 }
 
 struct tdstNodeInterpret_* fn_p_InitCamShooter(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
@@ -227,7 +235,7 @@ struct tdstNodeInterpret_* fn_p_InitCamShooter(struct HIE_tdstSuperObject_* p_Su
     pcs->vStartProjectilePosition.xY = 0.0f;
     pcs->vStartProjectilePosition.xZ = 1.4f;
     pcs->iOldInputAxisZ = 0;
-    pcs->llUnknown2A0 = 0;
+    pcs->m_ulButtons = 0;
     pcs->xAlpha_User = 0.0f;
     pcs->iNumberOfMainActors = 0;
     pcs->vCollisionDirectionV.xY = 0.0f;
@@ -248,7 +256,7 @@ struct tdstNodeInterpret_* fn_p_InitCamShooter(struct HIE_tdstSuperObject_* p_Su
         pcs->iViewportIndex = CSH_g_hCineInfo->hCurrent->eTypeOfViewport + 1;
     }
     fn_InitCSH_Common();
-    FUN_004eb560(pcs);
+    CSH_fn_vResetFlags(pcs);
     return p_stTree;
 }
 
@@ -259,7 +267,7 @@ struct tdstNodeInterpret_* fn_p_InitBackMode(struct HIE_tdstSuperObject_* hCamer
     CSH_g_hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
     pcs = &a_stCamShooter[CSH_g_hCineInfo->hCurrent->eTypeOfViewport];
     fn_InitBackMode(pcs);
-    pcs->iMode = 1;
+    pcs->iMode = CSH_C_ucBackMode;
     return p_stTree;
 }
 
@@ -270,7 +278,7 @@ struct tdstNodeInterpret_* fn_p_BackMode(struct HIE_tdstSuperObject_* hCamera, s
     CSH_g_hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
     pcs = &a_stCamShooter[CSH_g_hCineInfo->hCurrent->eTypeOfViewport];
     p_stValue->uDummy.uParam.lValue = (long)fn_BackMode(pcs);
-    p_stValue->eType = 6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
@@ -281,7 +289,7 @@ struct tdstNodeInterpret_* fn_p_InitMarioMode(struct HIE_tdstSuperObject_* hCame
     CSH_g_hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
     pcs = &a_stCamShooter[CSH_g_hCineInfo->hCurrent->eTypeOfViewport];
     fn_InitMarioMode(pcs);
-    pcs->iMode = 2;
+    pcs->iMode = CSH_C_ucMarioMode;
     return p_stTree;
 }
 
@@ -292,7 +300,7 @@ struct tdstNodeInterpret_* fn_p_MarioMode(struct HIE_tdstSuperObject_* hCamera, 
     CSH_g_hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
     pcs = &a_stCamShooter[CSH_g_hCineInfo->hCurrent->eTypeOfViewport];
     p_stValue->uDummy.uParam.lValue = fn_MarioMode(pcs);
-    p_stValue->eType = 6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
@@ -303,7 +311,7 @@ struct tdstNodeInterpret_* fn_p_InitStrafeLockMode(struct HIE_tdstSuperObject_* 
     CSH_g_hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
     pcs = &a_stCamShooter[CSH_g_hCineInfo->hCurrent->eTypeOfViewport];
     fn_InitStrafeLockMode(pcs);
-    pcs->iMode = 3;
+    pcs->iMode = CSH_C_ucStrafeLockMode;
     return p_stTree;
 }
 
@@ -314,7 +322,7 @@ struct tdstNodeInterpret_* fn_p_StrafeLockMode(struct HIE_tdstSuperObject_* hCam
     CSH_g_hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
     pcs = &a_stCamShooter[CSH_g_hCineInfo->hCurrent->eTypeOfViewport];
     p_stValue->uDummy.uParam.lValue = fn_StrafeLockMode(pcs);
-    p_stValue->eType = 6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
@@ -403,23 +411,23 @@ struct tdstNodeInterpret_* fn_p_RegisterDesignVar(struct HIE_tdstSuperObject_* p
     switch (eProcedureId)
     {
     case eProc_CSHRegisterIntegerVar:
-        if (iCSVarId >= 0 && iCSVarId < 5)
+        if (iCSVarId >= 0 && iCSVarId < CSH_C_NbDsgVars)
             pCamShooter->aiExternDsgVarInt[iCSVarId] = (int*)M_GetDsgVarAddr(p_stMind, ucVarId);
         break;
     case eProc_CSHRegisterVectorVar:
-        if (iCSVarId >= 0 && iCSVarId < 5)
+        if (iCSVarId >= 0 && iCSVarId < CSH_C_NbDsgVars)
             pCamShooter->avExternDsgVarVector[iCSVarId] = (struct MTH3D_tdstVector_*)M_GetDsgVarAddr(p_stMind, ucVarId);
         break;
     case eProc_CSHRegisterPersoVar:
-        if (iCSVarId >= 0 && iCSVarId < 5)
+        if (iCSVarId >= 0 && iCSVarId < CSH_C_NbDsgVars)
             pCamShooter->apExternDsgVarPerso[iCSVarId] = (struct HIE_tdstSuperObject_**)M_GetDsgVarAddr(p_stMind, ucVarId);
         break;
     case eProc_CSHRegisterBooleanVar:
-        if (iCSVarId >= 0 && iCSVarId < 5)
+        if (iCSVarId >= 0 && iCSVarId < CSH_C_NbDsgVars)
             pCamShooter->abExternDsgVarBoolean[iCSVarId] = (char*)M_GetDsgVarAddr(p_stMind, ucVarId);
         break;
     case eProc_CSHRegisterFloatVar:
-        if (iCSVarId >= 0 && iCSVarId < 5)
+        if (iCSVarId >= 0 && iCSVarId < CSH_C_NbDsgVars)
             pCamShooter->axExternDsgVarFloat[iCSVarId] = (float*)M_GetDsgVarAddr(p_stMind, ucVarId);
         break;
     }
@@ -436,7 +444,7 @@ struct tdstNodeInterpret_* fn_p_AddMainActor(struct HIE_tdstSuperObject_* p_Supe
     pMainActor = fn_h_StandardGameGetSuperObject(stValue.uDummy.uParam.p_stEngObjValue->h_StandardGame);
     CSH_g_hCineInfo = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Cineinfo;
     pcs = &a_stCamShooter[CSH_g_hCineInfo->hCurrent->eTypeOfViewport];
-    if (fn_bIsValidObject(pMainActor) && pcs->iNumberOfMainActors < 4)
+    if (fn_bIsValidObject(pMainActor) && pcs->iNumberOfMainActors < CSH_C_NbMainActors)
     {
         pcs->apMainActors[pcs->iNumberOfMainActors++] = pMainActor;
     }
@@ -462,7 +470,7 @@ struct tdstNodeInterpret_* fn_p_RemoveMainActor(struct HIE_tdstSuperObject_* p_S
     {
         if (pcs->apMainActors[k] == pMainActor)
             bFound = 1;
-        if (bFound && k < 3)
+        if (bFound && k < CSH_C_NbMainActors - 1)
             pcs->apMainActors[k] = pcs->apMainActors[k + 1];
         pcs->apSkins[k] = pcs->apSkins[k + 1];
     }
@@ -551,13 +559,13 @@ void fn_ChangeCameraVectorParameter(struct tdstCineinfo_* hCineInfo, enum tdePro
 
     switch (eProcedureId)
     {
-    case 0x23A:
+    case eProc_Cam_ChangeShiftTarget:
         p_vInitialVectorValue = &hCineInfo->hInit->stShiftTarget;
         p_vCurrentVectorValue = &hCineInfo->hCurrent->stShiftTarget;
         p_vVisibilityVectorValue = &hCineInfo->hVisibility->stShiftTarget;
         p_vWorkVectorValue = &hCineInfo->hWork->stShiftTarget;
         break;
-    case 0x23B:
+    case eProc_Cam_ChangeShiftPos:
         p_vInitialVectorValue = &hCineInfo->hInit->stShiftPos;
         p_vCurrentVectorValue = &hCineInfo->hCurrent->stShiftPos;
         p_vVisibilityVectorValue = &hCineInfo->hVisibility->stShiftPos;
@@ -582,109 +590,109 @@ void fn_ChangeCameraRealParameter(struct tdstCineinfo_* hCineInfo, enum tdeProce
 
     switch (eProcedureId)
     {
-    case 0x23C:
+    case eProc_Cam_ChangeDistMin:
         p_xInitialValue = &hCineInfo->hInit->xDistMin;
         p_xCurrentValue = &hCineInfo->hCurrent->xDistMin;
         p_xVisibilityValue = &hCineInfo->hVisibility->xDistMin;
         p_xWorkValue = &hCineInfo->hWork->xDistMin;
         break;
-    case 0x23D:
+    case eProc_Cam_ChangeDistMax:
         p_xInitialValue = &hCineInfo->hInit->xDistMax;
         p_xCurrentValue = &hCineInfo->hCurrent->xDistMax;
         p_xVisibilityValue = &hCineInfo->hVisibility->xDistMax;
         p_xWorkValue = &hCineInfo->hWork->xDistMax;
         break;
-    case 0x23E:
+    case eProc_Cam_ChangeBoundDistMin:
         p_xInitialValue = &hCineInfo->hInit->xBoundDistMin;
         p_xCurrentValue = &hCineInfo->hCurrent->xBoundDistMin;
         p_xVisibilityValue = &hCineInfo->hVisibility->xBoundDistMin;
         p_xWorkValue = &hCineInfo->hWork->xBoundDistMin;
         break;
-    case 0x23F:
+    case eProc_Cam_ChangeBoundDistMax:
         p_xInitialValue = &hCineInfo->hInit->xBoundDistMax;
         p_xCurrentValue = &hCineInfo->hCurrent->xBoundDistMax;
         p_xVisibilityValue = &hCineInfo->hVisibility->xBoundDistMax;
         p_xWorkValue = &hCineInfo->hWork->xBoundDistMax;
         break;
-    case 0x240:
+    case eProc_Cam_ChangeAngleAlpha:
         p_xInitialValue = &hCineInfo->hInit->xAngleAlpha;
         p_xCurrentValue = &hCineInfo->hCurrent->xAngleAlpha;
         p_xVisibilityValue = &hCineInfo->hVisibility->xAngleAlpha;
         p_xWorkValue = &hCineInfo->hWork->xAngleAlpha;
         break;
-    case 0x241:
+    case eProc_Cam_ChangeAngleShiftAlpha:
         p_xInitialValue = &hCineInfo->hInit->xAngleShiftAlpha;
         p_xCurrentValue = &hCineInfo->hCurrent->xAngleShiftAlpha;
         p_xVisibilityValue = &hCineInfo->hVisibility->xAngleShiftAlpha;
         p_xWorkValue = &hCineInfo->hWork->xAngleShiftAlpha;
         break;
-    case 0x242:
+    case eProc_Cam_ChangeAngleTheta:
         p_xInitialValue = &hCineInfo->hInit->xAngleTheta;
         p_xCurrentValue = &hCineInfo->hCurrent->xAngleTheta;
         p_xVisibilityValue = &hCineInfo->hVisibility->xAngleTheta;
         p_xWorkValue = &hCineInfo->hWork->xAngleTheta;
         break;
-    case 0x243:
+    case eProc_Cam_ChangeAngleShiftTheta:
         p_xInitialValue = &hCineInfo->hInit->xAngleShiftTheta;
         p_xCurrentValue = &hCineInfo->hCurrent->xAngleShiftTheta;
         p_xVisibilityValue = &hCineInfo->hVisibility->xAngleShiftTheta;
         p_xWorkValue = &hCineInfo->hWork->xAngleShiftTheta;
         break;
-    case 0x244:
+    case eProc_Cam_ChangeLinearSpeed:
         p_xInitialValue = &hCineInfo->hInit->xLinearSpeed;
         p_xCurrentValue = &hCineInfo->hCurrent->xLinearSpeed;
         p_xVisibilityValue = &hCineInfo->hVisibility->xLinearSpeed;
         p_xWorkValue = &hCineInfo->hWork->xLinearSpeed;
         break;
-    case 0x245:
+    case eProc_Cam_ChangeLinearIncreaseSpeed:
         p_xInitialValue = &hCineInfo->hInit->xLinearIncreaseSpeed;
         p_xCurrentValue = &hCineInfo->hCurrent->xLinearIncreaseSpeed;
         p_xVisibilityValue = &hCineInfo->hVisibility->xLinearIncreaseSpeed;
         p_xWorkValue = &hCineInfo->hWork->xLinearIncreaseSpeed;
         break;
-    case 0x246:
+    case eProc_Cam_ChangeLinearDecreaseSpeed:
         p_xInitialValue = &hCineInfo->hInit->xLinearDecreaseSpeed;
         p_xCurrentValue = &hCineInfo->hCurrent->xLinearDecreaseSpeed;
         p_xVisibilityValue = &hCineInfo->hVisibility->xLinearDecreaseSpeed;
         p_xWorkValue = &hCineInfo->hWork->xLinearDecreaseSpeed;
         break;
-    case 0x247:
+    case eProc_Cam_ChangeAngularSpeed:
         p_xInitialValue = &hCineInfo->hInit->xAngularSpeed;
         p_xCurrentValue = &hCineInfo->hCurrent->xAngularSpeed;
         p_xVisibilityValue = &hCineInfo->hVisibility->xAngularSpeed;
         p_xWorkValue = &hCineInfo->hWork->xAngularSpeed;
         break;
-    case 0x248:
+    case eProc_Cam_ChangeAngularIncreaseSpeed:
         p_xInitialValue = &hCineInfo->hInit->xAngularIncreaseSpeed;
         p_xCurrentValue = &hCineInfo->hCurrent->xAngularIncreaseSpeed;
         p_xVisibilityValue = &hCineInfo->hVisibility->xAngularIncreaseSpeed;
         p_xWorkValue = &hCineInfo->hWork->xAngularIncreaseSpeed;
         break;
-    case 0x249:
+    case eProc_Cam_ChangeAngularDecreaseSpeed:
         p_xInitialValue = &hCineInfo->hInit->xAngularDecreaseSpeed;
         p_xCurrentValue = &hCineInfo->hCurrent->xAngularDecreaseSpeed;
         p_xVisibilityValue = &hCineInfo->hVisibility->xAngularDecreaseSpeed;
         p_xWorkValue = &hCineInfo->hWork->xAngularDecreaseSpeed;
         break;
-    case 0x24A:
+    case eProc_Cam_ChangeTargetSpeed:
         p_xInitialValue = &hCineInfo->hInit->xTargetSpeed;
         p_xCurrentValue = &hCineInfo->hCurrent->xTargetSpeed;
         p_xVisibilityValue = &hCineInfo->hVisibility->xTargetSpeed;
         p_xWorkValue = &hCineInfo->hWork->xTargetSpeed;
         break;
-    case 0x24B:
+    case eProc_Cam_ChangeTargetIncreaseSpeed:
         p_xInitialValue = &hCineInfo->hInit->xTargetIncreaseSpeed;
         p_xCurrentValue = &hCineInfo->hCurrent->xTargetIncreaseSpeed;
         p_xVisibilityValue = &hCineInfo->hVisibility->xTargetIncreaseSpeed;
         p_xWorkValue = &hCineInfo->hWork->xTargetIncreaseSpeed;
         break;
-    case 0x24C:
+    case eProc_Cam_ChangeTargetDecreaseSpeed:
         p_xInitialValue = &hCineInfo->hInit->xTargetDecreaseSpeed;
         p_xCurrentValue = &hCineInfo->hCurrent->xTargetDecreaseSpeed;
         p_xVisibilityValue = &hCineInfo->hVisibility->xTargetDecreaseSpeed;
         p_xWorkValue = &hCineInfo->hWork->xTargetDecreaseSpeed;
         break;
-    case 0x24D:
+    case eProc_Cam_ChangeFocal:
         p_xInitialValue = &hCineInfo->hInit->xFocal;
         p_xCurrentValue = &hCineInfo->hCurrent->xFocal;
         p_xVisibilityValue = &hCineInfo->hVisibility->xFocal;
@@ -695,31 +703,31 @@ void fn_ChangeCameraRealParameter(struct tdstCineinfo_* hCineInfo, enum tdeProce
     CAM_fn_vChangeARealParameter(hCineInfo, p_xInitialValue, p_xCurrentValue, p_xVisibilityValue, p_xWorkValue, lTypeOfChange, lChangingMode, xValue);
 }
 
-void FUN_004eb4f0(struct tdstCineinfo_* hCineInfo, int lTypeOfChange, int lChangingMode, struct MTH3D_tdstVector_* p_stMin, struct MTH3D_tdstVector_* p_stMax)
+void CSH_fn_vForceRefAxis(struct tdstCineinfo_* hCineInfo, int lTypeOfChange, int lChangingMode, struct MTH3D_tdstVector_* p_stMin, struct MTH3D_tdstVector_* p_stMax)
 {
-    if (lChangingMode == 1)
+    if (lChangingMode == CAM_C_lFlagSet)
     {
         MTH3D_M_vCopyVector(&hCineInfo->stForceRefAxisY, p_stMin);
         MTH3D_M_vCopyVector(&hCineInfo->stForceRefAxisZ, p_stMax);
     }
-    CAM_fn_vSetResetInternalFlag(hCineInfo, &hCineInfo->hCurrent->uwIAFlags, &hCineInfo->hVisibility->uwIAFlags, &hCineInfo->hWork->uwIAFlags, lTypeOfChange, lChangingMode, 0x4000);
+    CAM_fn_vSetResetInternalFlag(hCineInfo, &hCineInfo->hCurrent->uwIAFlags, &hCineInfo->hVisibility->uwIAFlags, &hCineInfo->hWork->uwIAFlags, lTypeOfChange, lChangingMode, C_IAFlags_RefAxisIsAlreadyComputed);
 }
 
-void FUN_004eb560(struct CAM_Shooter_* pcs)
+void CSH_fn_vResetFlags(struct CAM_Shooter_* pcs)
 {
     pcs->bIsBot = pcs->bRaiseCamera = pcs->bSideCollision = pcs->bStartAlignCamera = pcs->bVerticalCollision = pcs->bWasClimbing = pcs->bFastAlign = pcs->bIsJumpFalling = pcs->bLowCeiling = pcs->bObstacleCollision = pcs->bAlignCamera = pcs->bAutoAlign = pcs->bCollision = pcs->bCollisionAlign = 0;
 }
 
-void FUN_004eb5c0(struct CAM_Shooter_* pcs, int lTypeOfChange, int lChangingMode, struct MTH3D_tdstVector_* p_stVector)
+void CSH_fn_vForcePosition(struct CAM_Shooter_* pcs, int lTypeOfChange, int lChangingMode, struct MTH3D_tdstVector_* p_stVector)
 {
-    if (lChangingMode == 1)
+    if (lChangingMode == CAM_C_lFlagSet)
     {
         MTH3D_M_vCopyVector(&pcs->hCineInfo->stForcePosition, p_stVector);
     }
-    CAM_fn_vSetResetInternalFlag(pcs->hCineInfo, &pcs->hCineInfo->hCurrent->uwIAFlags, &pcs->hCineInfo->hVisibility->uwIAFlags, &pcs->hCineInfo->hWork->uwIAFlags, lTypeOfChange, lChangingMode, 0x2000);
+    CAM_fn_vSetResetInternalFlag(pcs->hCineInfo, &pcs->hCineInfo->hCurrent->uwIAFlags, &pcs->hCineInfo->hVisibility->uwIAFlags, &pcs->hCineInfo->hWork->uwIAFlags, lTypeOfChange, lChangingMode, C_IAFlags_PositionIsAlreadyComputed);
 }
 
-int FUN_004eb630(struct HIE_tdstSuperObject_* hPerso, struct tdstComport_* p_stComport)
+int CSH_fn_bIsInComport(struct HIE_tdstSuperObject_* hPerso, struct tdstComport_* p_stComport)
 {
     struct AI_tdstMind_* p_stMind = hPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
 
@@ -728,7 +736,7 @@ int FUN_004eb630(struct HIE_tdstSuperObject_* hPerso, struct tdstComport_* p_stC
     return 0;
 }
 
-void FUN_004eb660(struct tdstCineinfo_* hCineInfo, struct HIE_tdstSuperObject_* hSuperObject)
+void CSH_fn_vSetTarget(struct tdstCineinfo_* hCineInfo, struct HIE_tdstSuperObject_* hSuperObject)
 {
     hCineInfo->hCurrent->hSuperObjectTargeted = hSuperObject;
     hCineInfo->hVisibility->hSuperObjectTargeted = hSuperObject;
@@ -736,7 +744,7 @@ void FUN_004eb660(struct tdstCineinfo_* hCineInfo, struct HIE_tdstSuperObject_* 
     CAM_fn_vUpdateTargetPosition(hCineInfo);
 }
 
-struct HIE_tdstSuperObject_* FUN_004eb690(struct CAM_Shooter_* pcs, struct HIE_tdstSuperObject_* pSkin)
+struct HIE_tdstSuperObject_* CSH_fn_hGetActorOfSkin(struct CAM_Shooter_* pcs, struct HIE_tdstSuperObject_* pSkin)
 {
     int i;
 
@@ -761,7 +769,7 @@ unsigned char fn_BackMode(struct CAM_Shooter_* pcs)
     pcs->xTheta_Min = -0.8f;
     pcs->xTheta_Max = 1.2f;
     pcs->xDistMax = pcs->xDistMax_Default = stCamShooter_CV.xDistMax_Init;
-    if (FUN_004eb630(pcs->pTargetActor, pcs->pMAComport_Climb))
+    if (CSH_fn_bIsInComport(pcs->pTargetActor, pcs->pMAComport_Climb))
     {
         pcs->xTheta_Default = stCamShooter_CV.xTheta_Init_Climb;
         pcs->xDistMax = pcs->xDistMax_Default = stCamShooter_CV.xDistMax_Init_Climb;
@@ -775,13 +783,13 @@ unsigned char fn_BackMode(struct CAM_Shooter_* pcs)
         {
             if (MTH3D_M_xNormVector(pcs->pTargetActor_speed) < 0.1f)
             {
-                fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearSpeed, 1, 1, 8.0f);
-                fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngularSpeed, 1, 1, 1.0f);
+                fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearSpeed, CAM_C_lChangeWork, CAM_C_lModeSet, 8.0f);
+                fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngularSpeed, CAM_C_lChangeWork, CAM_C_lModeSet, 1.0f);
             }
             else
             {
-                fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearSpeed, 1, 1, 16.0f);
-                fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngularSpeed, 1, 1, 2.0f);
+                fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearSpeed, CAM_C_lChangeWork, CAM_C_lModeSet, 16.0f);
+                fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngularSpeed, CAM_C_lChangeWork, CAM_C_lModeSet, 2.0f);
             }
         }
     }
@@ -797,17 +805,17 @@ unsigned char fn_BackMode(struct CAM_Shooter_* pcs)
         pcs->xTheta_Default = stCamShooter_CV.xTheta_Init_Climb;
         pcs->xDistMax_Default = pcs->xDistMax = stCamShooter_CV.xDistMax_Init_Climb;
     }
-    else if (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - pcs->ulDelayTime < 2000 && FUN_004eb630(pcs->pTargetActor, pcs->pMAComport_Wait))
+    else if (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - pcs->ulDelayTime < 2000 && CSH_fn_bIsInComport(pcs->pTargetActor, pcs->pMAComport_Wait))
     {
-        fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearSpeed, 1, 1, 16.0f);
-        fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngularSpeed, 1, 1, 1.0f);
+        fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearSpeed, CAM_C_lChangeWork, CAM_C_lModeSet, 16.0f);
+        fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngularSpeed, CAM_C_lChangeWork, CAM_C_lModeSet, 1.0f);
     }
 
     fn_GetPersoNegativeSighting(&pcs->vRefAxis, pcs->pTargetActor);
-    FUN_004eb4f0(CSH_g_hCineInfo, 0, 1, &pcs->vRefAxis, &vVectorZ);
-    fn_CollisionRayCast(pcs->pCamera, pcs->vCameraPosition, &vVectorZ, 0);
+    CSH_fn_vForceRefAxis(CSH_g_hCineInfo, CAM_C_lChangeAll, CAM_C_lFlagSet, &pcs->vRefAxis, &vVectorZ);
+    fn_CollisionRayCast(pcs->pCamera, pcs->vCameraPosition, &vVectorZ, AI_C_ulRayCastSectors);
     MTH3D_M_vCopyVector(&pcs->vCeilingCollisionPoint, &g_stCollideResultPoint);
-    FUN_004ec0a0(pcs);
+    CSH_fn_vComputeUserTheta(pcs);
 
     if (!CSH_fn_bIsHangingOrClimbing(pcs, pcs->pTargetActor))
         pcs->xAlpha_User = 0.0f;
@@ -827,36 +835,36 @@ unsigned char fn_BackMode(struct CAM_Shooter_* pcs)
         }
     }
     else
-        FUN_004ec260(pcs);
+        CSH_fn_vComputeUserAlpha(pcs);
 
     if (pcs->bMouseDriven)
-        FUN_004ecfb0(pcs);
+        CSH_fn_vAimWithMouse(pcs);
     else
-        FUN_004ecca0(pcs);
+        CSH_fn_vAimWithPad(pcs);
     pcs->xTheta_Current = pcs->xTheta_User;
     if (!pcs->bMouseDriven)
     {
         CSH_fn_vCheckFastAlign(pcs);
         CSH_fn_vFastAlign(pcs);
     }
-    FUN_004ec550(pcs);
-    FUN_004ecc10(pcs);
-    FUN_004ed5e0(pcs);
-    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeDistMin, 0, 1, pcs->xDistMax);
-    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeDistMax, 0, 1, pcs->xDistMax);
-    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngleTheta, 0, 1, pcs->xTheta_Current);
-    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngleAlpha, 0, 1, pcs->xAlpha_User);
+    CSH_fn_vCheckObstacles(pcs);
+    CSH_fn_vShortenDistance(pcs);
+    CSH_fn_vRaiseNearCamera(pcs);
+    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeDistMin, CAM_C_lChangeAll, CAM_C_lModeSet, pcs->xDistMax);
+    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeDistMax, CAM_C_lChangeAll, CAM_C_lModeSet, pcs->xDistMax);
+    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngleTheta, CAM_C_lChangeAll, CAM_C_lModeSet, pcs->xTheta_Current);
+    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngleAlpha, CAM_C_lChangeAll, CAM_C_lModeSet, pcs->xAlpha_User);
     if (pcs->bMouseDriven && MTH_M_xAbs((float)lInputAxisV) > 400.0f)
     {
-        fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngularSpeed, 1, 1, 290.0f);
-        fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearSpeed, 1, 1, 290.0f);
-        FUN_004ebd30(&vPos, pcs);
-        FUN_004eb5c0(pcs, 1, 1, &vPos);
+        fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngularSpeed, CAM_C_lChangeWork, CAM_C_lModeSet, 290.0f);
+        fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearSpeed, CAM_C_lChangeWork, CAM_C_lModeSet, 290.0f);
+        CSH_fn_vComputePosition(&vPos, pcs);
+        CSH_fn_vForcePosition(pcs, CAM_C_lChangeWork, CAM_C_lFlagSet, &vPos);
     }
-    return 0;
+    return CSH_C_ucSameMode;
 }
 
-void FUN_004ebd30(struct MTH3D_tdstVector_* p_vPos, struct CAM_Shooter_* pcs)
+void CSH_fn_vComputePosition(struct MTH3D_tdstVector_* p_vPos, struct CAM_Shooter_* pcs)
 {
     struct MTH3D_tdstVector_ vDir;
     struct MTH3D_tdstVector_ vHorizon;
@@ -874,23 +882,23 @@ __inline void fn_InitBackMode(struct CAM_Shooter_* pcs)
 {
     struct MTH3D_tdstVector_ vShiftPos;
 
-    FUN_004eb560(pcs);
+    CSH_fn_vResetFlags(pcs);
     vShiftPos.xX = 0.0f;
     vShiftPos.xY = 0.0f;
     vShiftPos.xZ = 2.5f;
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwIAFlags, &CSH_g_hCineInfo->hVisibility->uwIAFlags, &CSH_g_hCineInfo->hWork->uwIAFlags, 0, 1, 0x80);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 0, 0, 4);
-    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngularSpeed, 0, 1, 35.7f);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 0, 0, 1);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 0, 1, 0x10);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 0, 0, 8);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 0, 1, 2);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 0, 1, 0x20);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 0, 1, 0x40);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwIAFlags, &CSH_g_hCineInfo->hVisibility->uwIAFlags, &CSH_g_hCineInfo->hWork->uwIAFlags, 0, 1, 8);
-    fn_ChangeCameraVectorParameter(CSH_g_hCineInfo, eProc_Cam_ChangeShiftPos, 0, 1, &vShiftPos);
-    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngleAlpha, 0, 1, 0.0f);
-    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearSpeed, 0, 1, 56.0f);
+    CSH_M_vChangeIAFlag(CAM_C_lChangeAll, CAM_C_lFlagSet, C_IAFlags_NoDynSpeed);
+    CSH_M_vChangeDNMFlag(CAM_C_lChangeAll, CAM_C_lFlagReset, DNM_CAM_C_NoAngularParsing);
+    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngularSpeed, CAM_C_lChangeAll, CAM_C_lModeSet, 35.7f);
+    CSH_M_vChangeDNMFlag(CAM_C_lChangeAll, CAM_C_lFlagReset, DNM_CAM_C_NoLinearParsing);
+    CSH_M_vChangeDNMFlag(CAM_C_lChangeAll, CAM_C_lFlagSet, DNM_CAM_C_NoTargetParsing);
+    CSH_M_vChangeDNMFlag(CAM_C_lChangeAll, CAM_C_lFlagReset, DNM_CAM_C_NoAngularInertia);
+    CSH_M_vChangeDNMFlag(CAM_C_lChangeAll, CAM_C_lFlagSet, DNM_CAM_C_NoLinearInertia);
+    CSH_M_vChangeDNMFlag(CAM_C_lChangeAll, CAM_C_lFlagSet, DNM_CAM_C_NoTargetInertia);
+    CSH_M_vChangeDNMFlag(CAM_C_lChangeAll, CAM_C_lFlagSet, DNM_CAM_C_NoObstacle);
+    CSH_M_vChangeIAFlag(CAM_C_lChangeAll, CAM_C_lFlagSet, C_IAFlags_NoVisibility);
+    fn_ChangeCameraVectorParameter(CSH_g_hCineInfo, eProc_Cam_ChangeShiftPos, CAM_C_lChangeAll, CAM_C_lModeSet, &vShiftPos);
+    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngleAlpha, CAM_C_lChangeAll, CAM_C_lModeSet, 0.0f);
+    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearSpeed, CAM_C_lChangeAll, CAM_C_lModeSet, 56.0f);
 
     pcs->xTheta_Default = stCamShooter_CV.xTheta_Init;
     pcs->xTheta_Min = -0.8f;
@@ -898,14 +906,14 @@ __inline void fn_InitBackMode(struct CAM_Shooter_* pcs)
     pcs->xDistMax = pcs->xDistMax_Default = stCamShooter_CV.xDistMax_Init;
     pcs->xTheta_User = pcs->xTheta_Current = pcs->xTheta_Default;
     pcs->xDeltaTheta_User = 0.0f;
-    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngleTheta, 0, 1, pcs->xTheta_Current);
+    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngleTheta, CAM_C_lChangeAll, CAM_C_lModeSet, pcs->xTheta_Current);
     pcs->hWaterGMT = (struct GMT_tdstGameMaterial_*)stCamShooter_CV.hVMTViewFinder_white;
 }
 
-void FUN_004ec0a0(struct CAM_Shooter_* pcs)
+void CSH_fn_vComputeUserTheta(struct CAM_Shooter_* pcs)
 {
     float xDelta;
-    int bReset = *pcs->abExternDsgVarBoolean[2];
+    int bReset = *pcs->abExternDsgVarBoolean[CSH_C_BooleanAlignCamera];
 
     if (bMovedCameraY && (lInputAxisZ <= 0 || MTH3D_M_bIsNullVector(&pcs->vCeilingCollisionPoint)) && !bReset)
     {
@@ -942,7 +950,7 @@ void FUN_004ec0a0(struct CAM_Shooter_* pcs)
     pcs->iOldInputAxisZ = lInputAxisZ;
 }
 
-void FUN_004ec260(struct CAM_Shooter_* pcs)
+void CSH_fn_vComputeUserAlpha(struct CAM_Shooter_* pcs)
 {
     float xDelta;
 
@@ -978,7 +986,7 @@ void CSH_fn_vCheckFastAlign(struct CAM_Shooter_* pcs)
     if (MTH_M_xAbs(pcs->xTargetAngle) > 0.2)
     {
         pTargetActor = pcs->pTargetActor;
-        if (!FUN_004eb630(pTargetActor, pcs->pMAComport_Hang) && !FUN_004eb630(pTargetActor, pcs->pMAComport_Climb))
+        if (!CSH_fn_bIsInComport(pTargetActor, pcs->pMAComport_Hang) && !CSH_fn_bIsInComport(pTargetActor, pcs->pMAComport_Climb))
         {
             pcs->bFastAlign = 1;
             pcs->xFastAlign_StartDistance = pcs->xDistMax;
@@ -996,11 +1004,11 @@ void CSH_fn_vFastAlign(struct CAM_Shooter_* pcs)
 
     fn_GetPersoNegativeSighting(&pcs->vRefAxis, pcs->pTargetActor);
     xAngle = MTH_M_xAbs(pcs->xTargetAngle);
-    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngularSpeed, 1, 1, 180.0f);
-    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearSpeed, 1, 1, 180.0f);
-    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeTargetSpeed, 1, 1, 180.0f);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwIAFlags, &CSH_g_hCineInfo->hVisibility->uwIAFlags, &CSH_g_hCineInfo->hWork->uwIAFlags, 1, 1, 0x80);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 0, 1, 8);
+    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngularSpeed, CAM_C_lChangeWork, CAM_C_lModeSet, 180.0f);
+    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearSpeed, CAM_C_lChangeWork, CAM_C_lModeSet, 180.0f);
+    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeTargetSpeed, CAM_C_lChangeWork, CAM_C_lModeSet, 180.0f);
+    CSH_M_vChangeIAFlag(CAM_C_lChangeWork, CAM_C_lFlagSet, C_IAFlags_NoDynSpeed);
+    CSH_M_vChangeDNMFlag(CAM_C_lChangeAll, CAM_C_lFlagSet, DNM_CAM_C_NoAngularInertia);
     if (xAngle > 1.5707964f)
     {
         xDist = ((xAngle - 1.5707964f) * (1.0f / 1.5707964f)) * (pcs->xFastAlign_StartDistance - 6.0f) + 6.0f;
@@ -1017,7 +1025,7 @@ void CSH_fn_vFastAlign(struct CAM_Shooter_* pcs)
         pcs->bFastAlign = 0;
 }
 
-void FUN_004ec550(struct CAM_Shooter_* pcs)
+void CSH_fn_vCheckObstacles(struct CAM_Shooter_* pcs)
 {
     struct MTH3D_tdstVector_ vDir;
     struct MTH3D_tdstVector_ vCameraDistance;
@@ -1039,7 +1047,7 @@ void FUN_004ec550(struct CAM_Shooter_* pcs)
     fn_GetPersoHorizon(&vHorizon, pcs->pCamera);
     MTH3D_M_vMulScalarVector(&vHorizon, 0.7f, &vHorizon);
     MTH3D_M_vSubVector(&vDir, &vHorizon, &vCameraDistance);
-    fn_CollisionRayCast(pcs->pCamera, &vOrigin, &vDir, 0);
+    fn_CollisionRayCast(pcs->pCamera, &vOrigin, &vDir, AI_C_ulRayCastSectors);
     if (!MTH3D_M_bIsNullVector(&g_stCollideResultPoint))
     {
         if (pcs->hWaterGMT)
@@ -1070,7 +1078,7 @@ void FUN_004ec550(struct CAM_Shooter_* pcs)
     }
     MTH3D_M_vNegVector(&vHorizon, &vHorizon);
     MTH3D_M_vSubVector(&vDir, &vHorizon, &vCameraDistance);
-    fn_CollisionRayCast(pcs->pCamera, &vOrigin, &vDir, 0);
+    fn_CollisionRayCast(pcs->pCamera, &vOrigin, &vDir, AI_C_ulRayCastSectors);
     if (!MTH3D_M_bIsNullVector(&g_stCollideResultPoint))
     {
         if (pcs->hWaterGMT)
@@ -1108,18 +1116,18 @@ void FUN_004ec550(struct CAM_Shooter_* pcs)
         pcs->xDistMax = xNorm;
         if (xNorm < 2.0f)
         {
-            CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 1, 1, 4);
-            CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 1, 1, 0x20);
+            CSH_M_vChangeDNMFlag(CAM_C_lChangeWork, CAM_C_lFlagSet, DNM_CAM_C_NoAngularParsing);
+            CSH_M_vChangeDNMFlag(CAM_C_lChangeWork, CAM_C_lFlagSet, DNM_CAM_C_NoTargetInertia);
         }
     }
 }
 
-void FUN_004ecc10(struct CAM_Shooter_* pcs)
+void CSH_fn_vShortenDistance(struct CAM_Shooter_* pcs)
 {
     struct HIE_tdstSuperObject_* pTargetActor = pcs->pTargetActor;
     float xDist;
 
-    if (!FUN_004eb630(pTargetActor, pcs->pMAComport_Climb) && !FUN_004eb630(pTargetActor, pcs->pMAComport_Hang))
+    if (!CSH_fn_bIsInComport(pTargetActor, pcs->pMAComport_Climb) && !CSH_fn_bIsInComport(pTargetActor, pcs->pMAComport_Hang))
     {
         if (pcs->xTheta_Current < pcs->xTheta_Default)
         {
@@ -1130,7 +1138,7 @@ void FUN_004ecc10(struct CAM_Shooter_* pcs)
     }
 }
 
-void FUN_004ecca0(struct CAM_Shooter_* pcs)
+void CSH_fn_vAimWithPad(struct CAM_Shooter_* pcs)
 {
     struct MTH3D_tdstVector_ vDir;
     struct MTH3D_tdstVector_ vIcon1;
@@ -1144,27 +1152,27 @@ void FUN_004ecca0(struct CAM_Shooter_* pcs)
     MTH3D_M_vAddVector(&vOrigin, pcs->pTargetActor_position, &vVectorZ);
     xNorm = 200.0f / MTH3D_M_xNormVector(&vDir);
     MTH3D_M_vMulScalarVector(&vDir, xNorm, &vDir);
-    fn_CollisionRayCast(pcs->pCamera, &vOrigin, &vDir, 2);
+    fn_CollisionRayCast(pcs->pCamera, &vOrigin, &vDir, AI_C_ulRayCastAll);
     if (g_hSuperObjectHit)
     {
         if (g_hSuperObjectHit->ulTypeOfLinkedObject == HIE_C_ulActor && g_hSuperObjectHit != pcs->pTargetSkin)
         {
             MTH3D_M_vCopyVector(&pcs->vViewFinderPosition, &g_hSuperObjectHit->hGlobalMatrix->stTransformMatrix.stCol_3);
             pcs->vViewFinderPosition.xZ += 1.0f;
-            *pcs->apExternDsgVarPerso[1] = FUN_004eb690(pcs, g_hSuperObjectHit);
+            *pcs->apExternDsgVarPerso[CSH_C_PersoAimedAt] = CSH_fn_hGetActorOfSkin(pcs, g_hSuperObjectHit);
             bFound = 1;
         }
         else
         {
             MTH3D_M_vCopyVector(&pcs->vViewFinderPosition, &g_stCollideResultPoint);
-            *pcs->apExternDsgVarPerso[1] = NULL;
+            *pcs->apExternDsgVarPerso[CSH_C_PersoAimedAt] = NULL;
         }
     }
     else
     {
         MTH3D_M_vAddVector(&pcs->vViewFinderPosition, &vOrigin, &vDir);
-        fn_GetPersoSighting(pcs->avExternDsgVarVector[0], pcs->pTargetActor);
-        *pcs->apExternDsgVarPerso[1] = NULL;
+        fn_GetPersoSighting(pcs->avExternDsgVarVector[CSH_C_VectorShotDirection], pcs->pTargetActor);
+        *pcs->apExternDsgVarPerso[CSH_C_PersoAimedAt] = NULL;
     }
     fn_vGetViewportCoordinates(&vIcon1, &pcs->vViewFinderPosition, pcs->p_stViewport);
     MTH3D_M_vCopyVector(&vIcon2, &vIcon1);
@@ -1173,20 +1181,20 @@ void FUN_004ecca0(struct CAM_Shooter_* pcs)
     vIcon2.xX += pcs->xViewFinderWidth_2;
     vIcon2.xY += pcs->xViewFinderHeight_2;
     MTH3D_M_vSubVector(&vDir, &pcs->vViewFinderPosition, &vOrigin);
-    MTH3D_M_vNormalizeVector(pcs->avExternDsgVarVector[0], &vDir);
+    MTH3D_M_vNormalizeVector(pcs->avExternDsgVarVector[CSH_C_VectorShotDirection], &vDir);
     if (bFound)
     {
-        AGO_vAddParticle(50, &stCamShooter_CV.vViewFinderRedIconUV1, &stCamShooter_CV.vViewFinderRedIconUV2, stCamShooter_CV.hVMTViewFinder_white, 0.0f);
+        AGO_vAddParticle(AGO_C_ulExtraParameters, &stCamShooter_CV.vViewFinderRedIconUV1, &stCamShooter_CV.vViewFinderRedIconUV2, stCamShooter_CV.hVMTViewFinder_white, 0.0f);
         AGO_vSetIcon(pcs->iViewportIndex, pcs->iViewFinderIconId, &vIcon1.xX, &vIcon2.xX, 255.0f, stCamShooter_CV.hVMTViewFinder_red);
     }
     else
     {
-        AGO_vAddParticle(50, &stCamShooter_CV.vViewFinderWhiteIconUV1, &stCamShooter_CV.vViewFinderWhiteIconUV2, stCamShooter_CV.hVMTViewFinder_white, 0.0f);
+        AGO_vAddParticle(AGO_C_ulExtraParameters, &stCamShooter_CV.vViewFinderWhiteIconUV1, &stCamShooter_CV.vViewFinderWhiteIconUV2, stCamShooter_CV.hVMTViewFinder_white, 0.0f);
         AGO_vSetIcon(pcs->iViewportIndex, pcs->iViewFinderIconId, &vIcon1.xX, &vIcon2.xX, 255.0f, stCamShooter_CV.hVMTViewFinder_white);
     }
 }
 
-void FUN_004ecfb0(struct CAM_Shooter_* pcs)
+void CSH_fn_vAimWithMouse(struct CAM_Shooter_* pcs)
 {
     struct MTH3D_tdstVector_ vDiff;
     struct MTH3D_tdstVector_ vDir;
@@ -1210,15 +1218,15 @@ void FUN_004ecfb0(struct CAM_Shooter_* pcs)
     MTH3D_M_vAddVector(&vOrigin, pcs->pTargetActor_position, &vVectorZ);
     xNorm = 200.0f / MTH3D_M_xNormVector(&vDir);
     MTH3D_M_vMulScalarVector(&vDir, xNorm, &vDir);
-    *pcs->apExternDsgVarPerso[1] = NULL;
-    fn_CollisionRayCast(pcs->pCamera, &vOrigin, &vDir, pcs->bAutoAim ? 2 : 0);
+    *pcs->apExternDsgVarPerso[CSH_C_PersoAimedAt] = NULL;
+    fn_CollisionRayCast(pcs->pCamera, &vOrigin, &vDir, pcs->bAutoAim ? AI_C_ulRayCastAll : AI_C_ulRayCastSectors);
     if (g_hSuperObjectHit)
     {
         if (g_hSuperObjectHit->ulTypeOfLinkedObject == HIE_C_ulActor && g_hSuperObjectHit != pcs->pTargetSkin)
         {
             MTH3D_M_vCopyVector(&pcs->vViewFinderPosition, &g_hSuperObjectHit->hGlobalMatrix->stTransformMatrix.stCol_3);
             pcs->vViewFinderPosition.xZ += 1.0f;
-            *pcs->apExternDsgVarPerso[1] = FUN_004eb690(pcs, g_hSuperObjectHit);
+            *pcs->apExternDsgVarPerso[CSH_C_PersoAimedAt] = CSH_fn_hGetActorOfSkin(pcs, g_hSuperObjectHit);
             bFound = 1;
         }
         else
@@ -1240,7 +1248,7 @@ void FUN_004ecfb0(struct CAM_Shooter_* pcs)
                             MTH3D_M_vCopyVector(&pcs->vViewFinderPosition, &vIntersect);
                             xDist = xNorm;
                             bFound = 1;
-                            *pcs->apExternDsgVarPerso[1] = pcs->apMainActors[i];
+                            *pcs->apExternDsgVarPerso[CSH_C_PersoAimedAt] = pcs->apMainActors[i];
                         }
                     }
                 }
@@ -1250,7 +1258,7 @@ void FUN_004ecfb0(struct CAM_Shooter_* pcs)
     else
     {
         MTH3D_M_vAddVector(&pcs->vViewFinderPosition, &vOrigin, &vDir);
-        fn_GetPersoSighting(pcs->avExternDsgVarVector[0], pcs->pTargetActor);
+        fn_GetPersoSighting(pcs->avExternDsgVarVector[CSH_C_VectorShotDirection], pcs->pTargetActor);
     }
     fn_vGetViewportCoordinates(&vIcon1, &pcs->vViewFinderPosition, pcs->p_stViewport);
     MTH3D_M_vSubVector(&vDiff, &vIcon1, &pcs->v2DViewFinderPosition);
@@ -1276,20 +1284,20 @@ void FUN_004ecfb0(struct CAM_Shooter_* pcs)
     vIcon2.xX += pcs->xViewFinderWidth_2;
     vIcon2.xY += pcs->xViewFinderHeight_2;
     MTH3D_M_vSubVector(&vDir, &pcs->vViewFinderPosition, &vOrigin);
-    MTH3D_M_vNormalizeVector(pcs->avExternDsgVarVector[0], &vDir);
+    MTH3D_M_vNormalizeVector(pcs->avExternDsgVarVector[CSH_C_VectorShotDirection], &vDir);
     if (bFound)
     {
-        AGO_vAddParticle(50, &stCamShooter_CV.vViewFinderRedIconUV1, &stCamShooter_CV.vViewFinderRedIconUV2, stCamShooter_CV.hVMTViewFinder_white, 0.0f);
+        AGO_vAddParticle(AGO_C_ulExtraParameters, &stCamShooter_CV.vViewFinderRedIconUV1, &stCamShooter_CV.vViewFinderRedIconUV2, stCamShooter_CV.hVMTViewFinder_white, 0.0f);
         AGO_vSetIcon(pcs->iViewportIndex, pcs->iViewFinderIconId, &vIcon1.xX, &vIcon2.xX, 255.0f, stCamShooter_CV.hVMTViewFinder_red);
     }
     else
     {
-        AGO_vAddParticle(50, &stCamShooter_CV.vViewFinderWhiteIconUV1, &stCamShooter_CV.vViewFinderWhiteIconUV2, stCamShooter_CV.hVMTViewFinder_white, 0.0f);
+        AGO_vAddParticle(AGO_C_ulExtraParameters, &stCamShooter_CV.vViewFinderWhiteIconUV1, &stCamShooter_CV.vViewFinderWhiteIconUV2, stCamShooter_CV.hVMTViewFinder_white, 0.0f);
         AGO_vSetIcon(pcs->iViewportIndex, pcs->iViewFinderIconId, &vIcon1.xX, &vIcon2.xX, 255.0f, stCamShooter_CV.hVMTViewFinder_white);
     }
 }
 
-void FUN_004ed5e0(struct CAM_Shooter_* pcs)
+void CSH_fn_vRaiseNearCamera(struct CAM_Shooter_* pcs)
 {
     struct MTH3D_tdstVector_ vShiftPos;
 
@@ -1298,7 +1306,7 @@ void FUN_004ed5e0(struct CAM_Shooter_* pcs)
         vShiftPos.xX = CSH_g_hCineInfo->hCurrent->stShiftPos.xX;
         vShiftPos.xY = CSH_g_hCineInfo->hCurrent->stShiftPos.xY;
         vShiftPos.xZ = CSH_g_hCineInfo->hCurrent->stShiftPos.xZ + (4.0f - pcs->xDistMax) * (1.0f / 3.0f);
-        fn_ChangeCameraVectorParameter(CSH_g_hCineInfo, eProc_Cam_ChangeShiftPos, 1, 1, &vShiftPos);
+        fn_ChangeCameraVectorParameter(CSH_g_hCineInfo, eProc_Cam_ChangeShiftPos, CAM_C_lChangeWork, CAM_C_lModeSet, &vShiftPos);
     }
 }
 
@@ -1306,23 +1314,23 @@ __inline void fn_InitMarioMode(struct CAM_Shooter_* pcs)
 {
     struct MTH3D_tdstVector_ vShiftPos;
 
-    FUN_004eb560(pcs);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwIAFlags, &CSH_g_hCineInfo->hVisibility->uwIAFlags, &CSH_g_hCineInfo->hWork->uwIAFlags, 0, 0, 0x80);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 0, 0, 4);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 0, 0, 1);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 0, 0, 0x10);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 0, 0, 8);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 0, 0, 2);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 0, 0, 0x20);
-    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngularIncreaseSpeed, 0, 1, 0.5f);
-    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngularDecreaseSpeed, 0, 1, 0.5f);
-    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearIncreaseSpeed, 0, 1, 5.0f);
-    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearDecreaseSpeed, 0, 1, 0.0f);
-    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearSpeed, 0, 1, 24.0f);
-    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeTargetSpeed, 0, 1, 24.0f);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 0, 1, 0x40);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwIAFlags, &CSH_g_hCineInfo->hVisibility->uwIAFlags, &CSH_g_hCineInfo->hWork->uwIAFlags, 0, 1, 8);
-    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngleAlpha, 0, 1, 0.0f);
+    CSH_fn_vResetFlags(pcs);
+    CSH_M_vChangeIAFlag(CAM_C_lChangeAll, CAM_C_lFlagReset, C_IAFlags_NoDynSpeed);
+    CSH_M_vChangeDNMFlag(CAM_C_lChangeAll, CAM_C_lFlagReset, DNM_CAM_C_NoAngularParsing);
+    CSH_M_vChangeDNMFlag(CAM_C_lChangeAll, CAM_C_lFlagReset, DNM_CAM_C_NoLinearParsing);
+    CSH_M_vChangeDNMFlag(CAM_C_lChangeAll, CAM_C_lFlagReset, DNM_CAM_C_NoTargetParsing);
+    CSH_M_vChangeDNMFlag(CAM_C_lChangeAll, CAM_C_lFlagReset, DNM_CAM_C_NoAngularInertia);
+    CSH_M_vChangeDNMFlag(CAM_C_lChangeAll, CAM_C_lFlagReset, DNM_CAM_C_NoLinearInertia);
+    CSH_M_vChangeDNMFlag(CAM_C_lChangeAll, CAM_C_lFlagReset, DNM_CAM_C_NoTargetInertia);
+    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngularIncreaseSpeed, CAM_C_lChangeAll, CAM_C_lModeSet, 0.5f);
+    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngularDecreaseSpeed, CAM_C_lChangeAll, CAM_C_lModeSet, 0.5f);
+    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearIncreaseSpeed, CAM_C_lChangeAll, CAM_C_lModeSet, 5.0f);
+    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearDecreaseSpeed, CAM_C_lChangeAll, CAM_C_lModeSet, 0.0f);
+    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearSpeed, CAM_C_lChangeAll, CAM_C_lModeSet, 24.0f);
+    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeTargetSpeed, CAM_C_lChangeAll, CAM_C_lModeSet, 24.0f);
+    CSH_M_vChangeDNMFlag(CAM_C_lChangeAll, CAM_C_lFlagSet, DNM_CAM_C_NoObstacle);
+    CSH_M_vChangeIAFlag(CAM_C_lChangeAll, CAM_C_lFlagSet, C_IAFlags_NoVisibility);
+    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngleAlpha, CAM_C_lChangeAll, CAM_C_lModeSet, 0.0f);
     if (GAM_MultiVP_fn_ucGetNumberOfPlayers() == 2)
     {
         vShiftPos.xX = 0.0f;
@@ -1335,15 +1343,15 @@ __inline void fn_InitMarioMode(struct CAM_Shooter_* pcs)
         vShiftPos.xY = 0.0f;
         vShiftPos.xZ = 3.0f;
     }
-    fn_ChangeCameraVectorParameter(CSH_g_hCineInfo, eProc_Cam_ChangeShiftPos, 0, 1, &vShiftPos);
+    fn_ChangeCameraVectorParameter(CSH_g_hCineInfo, eProc_Cam_ChangeShiftPos, CAM_C_lChangeAll, CAM_C_lModeSet, &vShiftPos);
 
     pcs->xTheta_Default = stCamShooter_CV.xTheta_Init_mario;
     pcs->xTheta_Min = -0.6f;
     pcs->xTheta_Max = 1.3f;
     pcs->xDistMax = pcs->xDistMax_Default = stCamShooter_CV.xDistMax_Init_mario;
     pcs->xTheta_User = pcs->xTheta_Current = pcs->xTheta_Default;
-    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngleTheta, 0, 1, pcs->xTheta_Current);
-    pcs->bIsBot = *pcs->abExternDsgVarBoolean[4];
+    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngleTheta, CAM_C_lChangeAll, CAM_C_lModeSet, pcs->xTheta_Current);
+    pcs->bIsBot = *pcs->abExternDsgVarBoolean[CSH_C_BooleanIsBot];
 }
 
 void fn_GetTheoreticalPosition_UsingRealPosition(struct MTH3D_tdstVector_* vTPosition, struct CAM_Shooter_* pcs, unsigned int iMode)
@@ -1377,7 +1385,7 @@ void fn_GetTheoreticalPosition_UsingRealPosition(struct MTH3D_tdstVector_* vTPos
     MTH3D_M_vAddVector(vTPosition, &vCenter, &vDiff);
 }
 
-void FUN_004edb90(struct MTH3D_tdstVector_* vTPosition, struct CAM_Shooter_* pcs, unsigned int iMode)
+void CSH_fn_vGetTheoreticalPosition(struct MTH3D_tdstVector_* vTPosition, struct CAM_Shooter_* pcs, unsigned int iMode)
 {
     struct MTH3D_tdstVector_* p_vShift;
     struct MTH3D_tdstVector_ vCenter;
@@ -1396,7 +1404,7 @@ void FUN_004edb90(struct MTH3D_tdstVector_* vTPosition, struct CAM_Shooter_* pcs
     MTH3D_M_vAddVector(vTPosition, &vCenter, &vDiff);
 }
 
-float FUN_004edcb0(struct CAM_Shooter_* pcs)
+float CSH_fn_xGetDistanceForTheta(struct CAM_Shooter_* pcs)
 {
     float xDist;
 
@@ -1446,7 +1454,7 @@ void fn_PutCameraAgainstWall(struct CAM_Shooter_* pcs, struct MTH3D_tdstVector_*
         MTH3D_M_vCopyVector(&vHorizon, &pcs->vRefAxis);
         fn_RotateVectorByAngle(&vHorizon, -1.5707964f, &vVectorZ);
         fn_RotateVectorByAngle(&vRayCast, xNewTheta, &vHorizon);
-        fn_CollisionRayCast(pcs->pCamera, &pcs->vRayCastOrigin, &vRayCast, 0);
+        fn_CollisionRayCast(pcs->pCamera, &pcs->vRayCastOrigin, &vRayCast, AI_C_ulRayCastSectors);
         if (MTH3D_M_bIsNullVector(&g_stCollideResultPoint))
             pcs->xDistMax = pcs->xDistMax_Default;
         else
@@ -1487,8 +1495,8 @@ unsigned char fn_MarioMode(struct CAM_Shooter_* pcs)
     float xSpeed;
 
     CSH_fn_vCheckRestart(pcs);
-    if (*pcs->abExternDsgVarBoolean[0] && !pcs->bIsBot)
-        return 3;
+    if (*pcs->abExternDsgVarBoolean[CSH_C_BooleanStrafeLock] && !pcs->bIsBot)
+        return CSH_C_ucStrafeLockMode;
     CSH_fn_vReadInputs(pcs);
 
     pcs->xTheta_Default = stCamShooter_CV.xTheta_Init_mario;
@@ -1497,9 +1505,9 @@ unsigned char fn_MarioMode(struct CAM_Shooter_* pcs)
     pcs->xDistMax_Default = stCamShooter_CV.xDistMax_Init_mario;
     pcs->xDistMax = stCamShooter_CV.xDistMax_Init_mario;
     fn_GetPersoSighting(&pcs->vCameraSighting, pcs->pCamera);
-    FUN_004ee6e0(pcs);
+    CSH_fn_vComputeSpeeds(pcs);
 
-    if (FUN_004eb630(pcs->pTargetActor, pcs->pMAComport_Climb))
+    if (CSH_fn_bIsInComport(pcs->pTargetActor, pcs->pMAComport_Climb))
     {
         pcs->xDistMax_Default = stCamShooter_CV.xDistMax_Init_Climb;
         pcs->xDistMax = stCamShooter_CV.xDistMax_Init_Climb;
@@ -1514,39 +1522,39 @@ unsigned char fn_MarioMode(struct CAM_Shooter_* pcs)
         pcs->bWasClimbing = 0;
         if (pcs->bLowCeiling)
         {
-            CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwIAFlags, &CSH_g_hCineInfo->hVisibility->uwIAFlags, &CSH_g_hCineInfo->hWork->uwIAFlags, 1, 1, 0x80);
+            CSH_M_vChangeIAFlag(CAM_C_lChangeWork, CAM_C_lFlagSet, C_IAFlags_NoDynSpeed);
             pcs->xTheta_Default = 0.1f;
             bMovedCameraY = 0;
         }
-        else if (!fn_bCollideWithGround(pcs->pTargetSkin) && pcs->pTargetActor_speed->xZ < -0.2 && !FUN_004eb630(pcs->pTargetActor, pcs->pMAComport_Climb))
+        else if (!fn_bCollideWithGround(pcs->pTargetSkin) && pcs->pTargetActor_speed->xZ < -0.2 && !CSH_fn_bIsInComport(pcs->pTargetActor, pcs->pMAComport_Climb))
         {
-            CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwIAFlags, &CSH_g_hCineInfo->hVisibility->uwIAFlags, &CSH_g_hCineInfo->hWork->uwIAFlags, 1, 1, 0x80);
-            CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 1, 1, 0x20);
-            CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 1, 1, 2);
+            CSH_M_vChangeIAFlag(CAM_C_lChangeWork, CAM_C_lFlagSet, C_IAFlags_NoDynSpeed);
+            CSH_M_vChangeDNMFlag(CAM_C_lChangeWork, CAM_C_lFlagSet, DNM_CAM_C_NoTargetInertia);
+            CSH_M_vChangeDNMFlag(CAM_C_lChangeWork, CAM_C_lFlagSet, DNM_CAM_C_NoLinearInertia);
             xSpeed = MTH3D_M_xNormVector(pcs->pTargetActor_speed) * 1.1;
-            fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearSpeed, 1, 1, xSpeed);
-            fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeTargetSpeed, 1, 1, xSpeed);
+            fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearSpeed, CAM_C_lChangeWork, CAM_C_lModeSet, xSpeed);
+            fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeTargetSpeed, CAM_C_lChangeWork, CAM_C_lModeSet, xSpeed);
         }
         else
             pcs->bRaiseCamera = 0;
     }
 
     CSH_fn_vComputeTargetAngle(pcs);
-    FUN_004eed30(pcs);
+    CSH_fn_vShiftTarget(pcs);
     if (!bGCubeVersion)
-        FUN_004eea00(pcs);
+        CSH_fn_vComputeUserThetaMario(pcs);
     if (!pcs->bAlignCamera)
-        FUN_004eeb40(pcs);
+        CSH_fn_vComputeRefAxis(pcs);
     if (fn_bCollideWithGround(pcs->pTargetSkin) && MTH_M_xAbs(pcs->xTargetAngle) > 1.9634954f)
-        CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwIAFlags, &CSH_g_hCineInfo->hVisibility->uwIAFlags, &CSH_g_hCineInfo->hWork->uwIAFlags, 1, 1, 0x80);
-    FUN_004edb90(&pcs->vTheoreticalPosition, pcs, 0);
-    FUN_004eef80(pcs);
-    FUN_004efb90(pcs);
-    FUN_004efd80(pcs);
-    xSpeed = FUN_004edcb0(pcs);
+        CSH_M_vChangeIAFlag(CAM_C_lChangeWork, CAM_C_lFlagSet, C_IAFlags_NoDynSpeed);
+    CSH_fn_vGetTheoreticalPosition(&pcs->vTheoreticalPosition, pcs, 0);
+    CSH_fn_vCheckCollisions(pcs);
+    CSH_fn_vAlignCamera(pcs);
+    CSH_fn_vComputeCurrentTheta(pcs);
+    xSpeed = CSH_fn_xGetDistanceForTheta(pcs);
     if (xSpeed < pcs->xDistMax)
         pcs->xDistMax = xSpeed;
-    FUN_004eff40(pcs);
+    CSH_fn_vSetCameraParameters(pcs);
     if (!pcs->bFastAlign)
     {
         xSpeed = MTH_M_xSqrt(pcs->xDistMax * (1.0f / 10.0f)) * 3.5;
@@ -1554,12 +1562,12 @@ unsigned char fn_MarioMode(struct CAM_Shooter_* pcs)
             xSpeed = 3.5f;
         else if (xSpeed < 1.0f)
             xSpeed = 1.0f;
-        fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngularSpeed, 0, 1, xSpeed);
+        fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngularSpeed, CAM_C_lChangeAll, CAM_C_lModeSet, xSpeed);
     }
-    FUN_004f0070(pcs);
+    CSH_fn_vAimInMarioMode(pcs);
     MTH3D_M_vCopyVector(&pcs->vOldPosition, pcs->vCameraPosition);
     MTH3D_M_vCopyVector(&pcs->vOldSighting, &pcs->vCameraSighting);
-    return 0;
+    return CSH_C_ucSameMode;
 }
 
 __inline float CSH_fn_xGetAngleTheta(struct tdstCineinfo_* hCineInfo)
@@ -1581,12 +1589,12 @@ __inline void CSH_fn_vUpdateViewFinder(struct CAM_Shooter_* pcs)
 
     MTH3D_M_vCopyVector(&vPos, pcs->pTargetActor_position);
     vPos.xZ += 1.0f;
-    if (*pcs->abExternDsgVarBoolean[1])
+    if (*pcs->abExternDsgVarBoolean[CSH_C_BooleanActorIsLocked])
     {
-        pcs->pLockedActor = *pcs->apExternDsgVarPerso[0];
+        pcs->pLockedActor = *pcs->apExternDsgVarPerso[CSH_C_PersoLocked];
         if (fn_bIsValidObject(pcs->pLockedActor))
         {
-            AGO_vAddParticle(50, &stCamShooter_CV.vViewFinderRedIconUV1, &stCamShooter_CV.vViewFinderRedIconUV2, stCamShooter_CV.hVMTViewFinder_white, 0.0f);
+            AGO_vAddParticle(AGO_C_ulExtraParameters, &stCamShooter_CV.vViewFinderRedIconUV1, &stCamShooter_CV.vViewFinderRedIconUV2, stCamShooter_CV.hVMTViewFinder_white, 0.0f);
             MTH3D_M_vCopyVector(&vLocked, &pcs->pLockedActor->hGlobalMatrix->stTransformMatrix.stCol_3);
             vLocked.xZ += 1.0f;
             MTH3D_M_vSubVector(&vDir, &vLocked, &vPos);
@@ -1607,11 +1615,11 @@ __inline void CSH_fn_vUpdateViewFinder(struct CAM_Shooter_* pcs)
             MTH3D_M_vAddVector(&pcs->vViewFinderPosition, &vPos, &vDir);
         }
         else
-            AGO_vAddParticle(50, &stCamShooter_CV.vViewFinderWhiteIconUV1, &stCamShooter_CV.vViewFinderWhiteIconUV2, stCamShooter_CV.hVMTViewFinder_white, 0.0f);
+            AGO_vAddParticle(AGO_C_ulExtraParameters, &stCamShooter_CV.vViewFinderWhiteIconUV1, &stCamShooter_CV.vViewFinderWhiteIconUV2, stCamShooter_CV.hVMTViewFinder_white, 0.0f);
     }
     else
     {
-        AGO_vAddParticle(50, &stCamShooter_CV.vViewFinderWhiteIconUV1, &stCamShooter_CV.vViewFinderWhiteIconUV2, stCamShooter_CV.hVMTViewFinder_white, 0.0f);
+        AGO_vAddParticle(AGO_C_ulExtraParameters, &stCamShooter_CV.vViewFinderWhiteIconUV1, &stCamShooter_CV.vViewFinderWhiteIconUV2, stCamShooter_CV.hVMTViewFinder_white, 0.0f);
         fn_GetPersoSighting(&vDir, pcs->pTargetActor);
         if (pcs->xAlphaLock != 0.0f)
             fn_RotateVectorByAngle(&vDir, pcs->xAlphaLock, &vVectorZ);
@@ -1629,12 +1637,12 @@ __inline void CSH_fn_vUpdateViewFinder(struct CAM_Shooter_* pcs)
         pcs->v2DViewFinderPosition.xX = -300.0f;
         pcs->v2DViewFinderPosition.xY = -300.0f;
         pcs->v2DViewFinderPosition.xZ = 0.0f;
-        fn_GetPersoSighting(pcs->avExternDsgVarVector[0], pcs->pTargetActor);
+        fn_GetPersoSighting(pcs->avExternDsgVarVector[CSH_C_VectorShotDirection], pcs->pTargetActor);
     }
     else
     {
         MTH3D_M_vSubVector(&vDir, &pcs->vViewFinderPosition, &vPos);
-        MTH3D_M_vNormalizeVector(pcs->avExternDsgVarVector[0], &vDir);
+        MTH3D_M_vNormalizeVector(pcs->avExternDsgVarVector[CSH_C_VectorShotDirection], &vDir);
     }
     MTH3D_M_vCopyVector(&vIcon1, &pcs->v2DViewFinderPosition);
     vIcon2.xX = pcs->v2DViewFinderPosition.xX - pcs->xViewFinderWidth_2;
@@ -1644,7 +1652,7 @@ __inline void CSH_fn_vUpdateViewFinder(struct CAM_Shooter_* pcs)
     AGO_vSetIcon(pcs->iViewportIndex, pcs->iViewFinderIconId, &vIcon2.xX, &vIcon1.xX, 255.0f, stCamShooter_CV.hVMTViewFinder_red);
 }
 
-void FUN_004ee6e0(struct CAM_Shooter_* pcs)
+void CSH_fn_vComputeSpeeds(struct CAM_Shooter_* pcs)
 {
     struct MTH3D_tdstVector_ vTemp1;
     struct MTH3D_tdstVector_ vTemp2;
@@ -1654,18 +1662,18 @@ void FUN_004ee6e0(struct CAM_Shooter_* pcs)
     if (bMovedCameraX)
     {
         if (lInputAxisV < 0)
-            xSpeedX = (float)(lInputAxisV + 25);
+            xSpeedX = (float)(lInputAxisV + CSH_C_lDeadZone);
         else
-            xSpeedX = (float)(lInputAxisV - 25);
+            xSpeedX = (float)(lInputAxisV - CSH_C_lDeadZone);
     }
     else
         xSpeedX = 0.0f;
     if (bMovedCameraY)
     {
         if (lInputAxisZ < 0)
-            xSpeedY = (float)(25 - lInputAxisZ);
+            xSpeedY = (float)(CSH_C_lDeadZone - lInputAxisZ);
         else
-            xSpeedY = (float)(-25 - lInputAxisZ);
+            xSpeedY = (float)(-CSH_C_lDeadZone - lInputAxisZ);
     }
     else
         xSpeedY = 0.0f;
@@ -1698,7 +1706,7 @@ void FUN_004ee6e0(struct CAM_Shooter_* pcs)
     }
 }
 
-void FUN_004eea00(struct CAM_Shooter_* pcs)
+void CSH_fn_vComputeUserThetaMario(struct CAM_Shooter_* pcs)
 {
     float xDelta;
     float xDefault;
@@ -1742,14 +1750,14 @@ void FUN_004eea00(struct CAM_Shooter_* pcs)
     }
 }
 
-void FUN_004eeb40(struct CAM_Shooter_* pcs)
+void CSH_fn_vComputeRefAxis(struct CAM_Shooter_* pcs)
 {
     if (bMovedCameraX)
     {
-        CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwIAFlags, &CSH_g_hCineInfo->hVisibility->uwIAFlags, &CSH_g_hCineInfo->hWork->uwIAFlags, 1, 1, 0x80);
-        CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 1, 0, 4);
-        fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngularSpeed, 1, 1, 6.0f);
-        fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearSpeed, 1, 1, 67.0f);
+        CSH_M_vChangeIAFlag(CAM_C_lChangeWork, CAM_C_lFlagSet, C_IAFlags_NoDynSpeed);
+        CSH_M_vChangeDNMFlag(CAM_C_lChangeWork, CAM_C_lFlagReset, DNM_CAM_C_NoAngularParsing);
+        fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngularSpeed, CAM_C_lChangeWork, CAM_C_lModeSet, 6.0f);
+        fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearSpeed, CAM_C_lChangeWork, CAM_C_lModeSet, 67.0f);
         pcs->ulAlignDelayTime = 0;
         fn_RotateVectorByAngle(&pcs->vRefAxis, (float)(lInputAxisV > 0 ? lInputAxisV - 12 : lInputAxisV + 12) * (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime * -0.000025, &vVectorZ);
     }
@@ -1764,7 +1772,7 @@ void FUN_004eeb40(struct CAM_Shooter_* pcs)
     }
 }
 
-void FUN_004eed30(struct CAM_Shooter_* pcs)
+void CSH_fn_vShiftTarget(struct CAM_Shooter_* pcs)
 {
     struct MTH3D_tdstVector_ vShift;
     struct MTH3D_tdstVector_ vDir;
@@ -1784,14 +1792,14 @@ void FUN_004eed30(struct CAM_Shooter_* pcs)
             vShift.xX = 0.0f;
             vShift.xZ = -0.5f;
             vShift.xY = (xAngle < 1.5707964f ? xAngle - 0.7853982f : 2.6179938f - xAngle) * xNorm * (1.0f / -1.5707964f);
-            fn_ChangeCameraVectorParameter(CSH_g_hCineInfo, eProc_Cam_ChangeShiftTarget, 1, 1, &vShift);
+            fn_ChangeCameraVectorParameter(CSH_g_hCineInfo, eProc_Cam_ChangeShiftTarget, CAM_C_lChangeWork, CAM_C_lModeSet, &vShift);
         }
         else if (xAngle < 0.7853982f)
         {
             vShift.xY = 0.0f;
             vShift.xX = 0.0f;
             vShift.xZ = -2.0f;
-            fn_ChangeCameraVectorParameter(CSH_g_hCineInfo, eProc_Cam_ChangeShiftTarget, 1, 1, &vShift);
+            fn_ChangeCameraVectorParameter(CSH_g_hCineInfo, eProc_Cam_ChangeShiftTarget, CAM_C_lChangeWork, CAM_C_lModeSet, &vShift);
         }
     }
     else if (xAngle > 0.7853982f && xAngle < 2.3561945f)
@@ -1801,11 +1809,11 @@ void FUN_004eed30(struct CAM_Shooter_* pcs)
         vShift.xX = 0.0f;
         xNorm = MTH3D_M_xNormVector(pcs->pTargetActor_speed);
         vShift.xY = -(xNorm * xAngle) * (1.0 / 1.7);
-        fn_ChangeCameraVectorParameter(CSH_g_hCineInfo, eProc_Cam_ChangeShiftTarget, 1, 1, &vShift);
+        fn_ChangeCameraVectorParameter(CSH_g_hCineInfo, eProc_Cam_ChangeShiftTarget, CAM_C_lChangeWork, CAM_C_lModeSet, &vShift);
     }
 }
 
-void FUN_004eef80(struct CAM_Shooter_* pcs)
+void CSH_fn_vCheckCollisions(struct CAM_Shooter_* pcs)
 {
     struct MTH3D_tdstVector_ vCentralSegment;
     struct MTH3D_tdstVector_ vRayCastDirection1;
@@ -1831,7 +1839,7 @@ void FUN_004eef80(struct CAM_Shooter_* pcs)
     MTH3D_M_vCopyVector(&vOrigin, pcs->pTargetActor_position);
     MTH3D_M_vMulScalarVector(&vShift, -CSH_g_hCineInfo->hWork->stShiftTarget.xY, &pcs->vCameraSighting);
     MTH3D_M_vAddVector(&vOrigin, &vShift, &vOrigin);
-    vOrigin.xZ += (FUN_004eb630(pcs->pTargetActor, pcs->pMAComport_Hang) || FUN_004eb630(pcs->pTargetActor, pcs->pMAComport_Climb)) ? 3.5 : 1.5;
+    vOrigin.xZ += (CSH_fn_bIsInComport(pcs->pTargetActor, pcs->pMAComport_Hang) || CSH_fn_bIsInComport(pcs->pTargetActor, pcs->pMAComport_Climb)) ? 3.5 : 1.5;
     if (pcs->bAlignCamera && !pcs->bObstacleCollision)
     {
         fn_GetTheoreticalPosition_UsingRealPosition(&vTemp, pcs, 0);
@@ -1886,7 +1894,7 @@ void FUN_004eef80(struct CAM_Shooter_* pcs)
     fn_CreateRaycastDirection(pcs, &vRayCastDirection2, &vCentralSegment, &pcs->vCheckCollisionShift1);
 
     MTH3D_M_vCopyVector(&vOrigin1, &vOrigin);
-    fn_CollisionRayCast(pcs->pCamera, &vOrigin1, &vRayCastDirection1, 0);
+    fn_CollisionRayCast(pcs->pCamera, &vOrigin1, &vRayCastDirection1, AI_C_ulRayCastSectors);
     bHit1 = !MTH3D_M_bIsNullVector(&g_stCollideResultPoint);
     MTH3D_M_vSubVector(&vTemp, &vOrigin1, &g_stCollideResultPoint);
     xDist1 = MTH3D_M_xNormVector(&vTemp);
@@ -1894,7 +1902,7 @@ void FUN_004eef80(struct CAM_Shooter_* pcs)
     MTH3D_M_vCopyVector(&pcs->vCollisionPoint, &g_stCollideResultPoint);
 
     MTH3D_M_vCopyVector(&vOrigin2, &vOrigin);
-    fn_CollisionRayCast(pcs->pCamera, &vOrigin2, &vRayCastDirection2, 0);
+    fn_CollisionRayCast(pcs->pCamera, &vOrigin2, &vRayCastDirection2, AI_C_ulRayCastSectors);
     MTH3D_M_vSubVector(&vTemp, &vOrigin2, &g_stCollideResultPoint);
     xDist2 = MTH3D_M_xNormVector(&vTemp);
     bHit2 = !MTH3D_M_bIsNullVector(&g_stCollideResultPoint);
@@ -1919,7 +1927,7 @@ void FUN_004eef80(struct CAM_Shooter_* pcs)
         xDistance = MTH3D_M_xNormVector(&vTemp) * MTH_M_xCos(xAngle);
         MTH3D_M_vAddVector(&vTemp, &pcs->vRayCastOrigin, &pcs->vRayCastDirection);
         MTH3D_M_vNegVector(&vRayCastDirection1, &pcs->vRayCastDirection);
-        fn_CollisionRayCast(pcs->pCamera, &vTemp, &vRayCastDirection1, 0);
+        fn_CollisionRayCast(pcs->pCamera, &vTemp, &vRayCastDirection1, AI_C_ulRayCastSectors);
         bOtherWall = !MTH3D_M_bIsNullVector(&g_stCollideResultVector) && !MTH3D_M_bEqualVector(&pcs->vNormalCollision, &g_stCollideResultVector);
         if (bOtherWall)
         {
@@ -1943,13 +1951,13 @@ void FUN_004eef80(struct CAM_Shooter_* pcs)
                 {
                     fn_xAngleVectorVertical(&g_stCollideResultVector, &vVectorZ);
                     MTH3D_M_vSubVector(&vTemp, &g_stCollideResultPoint, pcs->vCameraPosition);
-                    if (lInputAxisZ > 25 || pcs->bObstacleCollision)
+                    if (lInputAxisZ > CSH_C_lDeadZone || pcs->bObstacleCollision)
                         fn_PutCameraAgainstWall(pcs, &vOrigin, xDistance);
                     else
                     {
                         fn_GetPersoNegativeSighting(&vRayCastDirection1, pcs->pTargetActor);
                         MTH3D_M_vMulScalarVector(&vRayCastDirection1, pcs->xDistMax_Default, &vRayCastDirection1);
-                        fn_CollisionRayCast(pcs->pCamera, &vOrigin, &vRayCastDirection1, 0);
+                        fn_CollisionRayCast(pcs->pCamera, &vOrigin, &vRayCastDirection1, AI_C_ulRayCastSectors);
                         if (MTH3D_M_bIsNullVector(&g_stCollideResultPoint))
                         {
                             if (!pcs->bAlignCamera)
@@ -1971,19 +1979,19 @@ void FUN_004eef80(struct CAM_Shooter_* pcs)
         pcs->bObstacleCollision = 0;
 }
 
-void FUN_004efb90(struct CAM_Shooter_* pcs)
+void CSH_fn_vAlignCamera(struct CAM_Shooter_* pcs)
 {
     struct MTH3D_tdstVector_ vDir;
 
     if (!bMovedX && !bMovedY && !bMovedCameraX && !bMovedCameraY)
     {
-        if ((float)(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - pcs->ulAlignDelayTime) > xCameraDelayAlign || *pcs->abExternDsgVarBoolean[2])
+        if ((float)(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - pcs->ulAlignDelayTime) > xCameraDelayAlign || *pcs->abExternDsgVarBoolean[CSH_C_BooleanAlignCamera])
         {
             pcs->ulAlignDelayTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
             pcs->bAutoAlign = 1;
             pcs->bStartAlignCamera = 1;
         }
-        else if (FUN_004eb630(pcs->pTargetActor, pcs->pMAComport_Climb))
+        else if (CSH_fn_bIsInComport(pcs->pTargetActor, pcs->pMAComport_Climb))
             fn_GetPersoNegativeSighting(&pcs->vRefAxis, pcs->pTargetActor);
     }
     else
@@ -1999,8 +2007,8 @@ void FUN_004efb90(struct CAM_Shooter_* pcs)
         fn_GetPersoNegativeSighting(&vDir, pcs->pCamera);
         if (MTH_M_xAbs(fn_xAngleVectorXOY(&vDir, &pcs->vRefAxis)) > 0.1 && !pcs->bSideCollision)
         {
-            CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwIAFlags, &CSH_g_hCineInfo->hVisibility->uwIAFlags, &CSH_g_hCineInfo->hWork->uwIAFlags, 1, 1, 0x80);
-            CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 1, 1, 8);
+            CSH_M_vChangeIAFlag(CAM_C_lChangeWork, CAM_C_lFlagSet, C_IAFlags_NoDynSpeed);
+            CSH_M_vChangeDNMFlag(CAM_C_lChangeWork, CAM_C_lFlagSet, DNM_CAM_C_NoAngularInertia);
         }
         else
         {
@@ -2010,10 +2018,10 @@ void FUN_004efb90(struct CAM_Shooter_* pcs)
         }
     }
     else if (!bMovedCameraX && !pcs->bAlignCamera && !pcs->bFastAlign)
-        fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngleShiftAlpha, 1, 1, 3.2f);
+        fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngleShiftAlpha, CAM_C_lChangeWork, CAM_C_lModeSet, 3.2f);
 }
 
-void FUN_004efd80(struct CAM_Shooter_* pcs)
+void CSH_fn_vComputeCurrentTheta(struct CAM_Shooter_* pcs)
 {
     struct MTH3D_tdstVector_ vDiff;
     struct MTH3D_tdstVector_ vFlat;
@@ -2045,22 +2053,22 @@ void FUN_004efd80(struct CAM_Shooter_* pcs)
     }
 }
 
-void FUN_004eff40(struct CAM_Shooter_* pcs)
+void CSH_fn_vSetCameraParameters(struct CAM_Shooter_* pcs)
 {
-    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngleTheta, 0, 1, pcs->xTheta_Current);
-    FUN_004eb4f0(CSH_g_hCineInfo, 0, 1, &pcs->vRefAxis, &vVectorZ);
-    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeDistMin, 0, 1, pcs->xDistMax);
-    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeDistMax, 0, 1, pcs->xDistMax);
+    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngleTheta, CAM_C_lChangeAll, CAM_C_lModeSet, pcs->xTheta_Current);
+    CSH_fn_vForceRefAxis(CSH_g_hCineInfo, CAM_C_lChangeAll, CAM_C_lFlagSet, &pcs->vRefAxis, &vVectorZ);
+    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeDistMin, CAM_C_lChangeAll, CAM_C_lModeSet, pcs->xDistMax);
+    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeDistMax, CAM_C_lChangeAll, CAM_C_lModeSet, pcs->xDistMax);
     if (MTH_M_xAbs(pcs->xDistMax - pcs->xOldDistMax) > 0.2 || pcs->bObstacleCollision)
     {
-        CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwIAFlags, &CSH_g_hCineInfo->hVisibility->uwIAFlags, &CSH_g_hCineInfo->hWork->uwIAFlags, 1, 1, 0x80);
-        fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearSpeed, 1, 1, 180.0f);
-        fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeTargetSpeed, 1, 1, 180.0f);
+        CSH_M_vChangeIAFlag(CAM_C_lChangeWork, CAM_C_lFlagSet, C_IAFlags_NoDynSpeed);
+        fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearSpeed, CAM_C_lChangeWork, CAM_C_lModeSet, 180.0f);
+        fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeTargetSpeed, CAM_C_lChangeWork, CAM_C_lModeSet, 180.0f);
     }
     pcs->xOldDistMax = pcs->xDistMax;
 }
 
-void FUN_004f0070(struct CAM_Shooter_* pcs)
+void CSH_fn_vAimInMarioMode(struct CAM_Shooter_* pcs)
 {
     struct MTH3D_tdstVector_ vDir;
     struct MTH3D_tdstVector_ vIcon1;
@@ -2071,7 +2079,7 @@ void FUN_004f0070(struct CAM_Shooter_* pcs)
     if (pcs->xTargetAngle < -1.5707964f || pcs->xTargetAngle > 1.5707964f)
     {
         AGO_vSetIcon(pcs->iViewportIndex, pcs->iViewFinderIconId, &vVectorZ.xX, &vVectorZ.xX, 0.0f, stCamShooter_CV.hVMTViewFinder_red);
-        fn_GetPersoSighting(pcs->avExternDsgVarVector[0], pcs->pTargetActor);
+        fn_GetPersoSighting(pcs->avExternDsgVarVector[CSH_C_VectorShotDirection], pcs->pTargetActor);
     }
     else
     {
@@ -2080,26 +2088,26 @@ void FUN_004f0070(struct CAM_Shooter_* pcs)
         MTH3D_M_vCopyVector(&vOrigin, pcs->pTargetActor_position);
         vOrigin.xZ += 1.0f;
         MTH3D_M_vMulScalarVector(&vDir, 200.0f, &vDir);
-        fn_CollisionRayCast(pcs->pCamera, &vOrigin, &vDir, bGCubeVersion ? 1 : 2);
+        fn_CollisionRayCast(pcs->pCamera, &vOrigin, &vDir, bGCubeVersion ? AI_C_ulRayCastActors : AI_C_ulRayCastAll);
         if (g_hSuperObjectHit)
         {
             if (g_hSuperObjectHit->ulTypeOfLinkedObject == HIE_C_ulActor && g_hSuperObjectHit != pcs->pTargetSkin)
             {
                 MTH3D_M_vCopyVector(&pcs->vViewFinderPosition, &g_hSuperObjectHit->hGlobalMatrix->stTransformMatrix.stCol_3);
                 pcs->vViewFinderPosition.xZ += 1.0f;
-                *pcs->apExternDsgVarPerso[1] = FUN_004eb690(pcs, g_hSuperObjectHit);
+                *pcs->apExternDsgVarPerso[CSH_C_PersoAimedAt] = CSH_fn_hGetActorOfSkin(pcs, g_hSuperObjectHit);
                 bFound = 1;
             }
             else
             {
                 MTH3D_M_vCopyVector(&pcs->vViewFinderPosition, &g_stCollideResultPoint);
-                *pcs->apExternDsgVarPerso[1] = NULL;
+                *pcs->apExternDsgVarPerso[CSH_C_PersoAimedAt] = NULL;
             }
         }
         else
         {
             MTH3D_M_vAddVector(&pcs->vViewFinderPosition, &vOrigin, &vDir);
-            *pcs->apExternDsgVarPerso[1] = NULL;
+            *pcs->apExternDsgVarPerso[CSH_C_PersoAimedAt] = NULL;
         }
         fn_vGetViewportCoordinates(&vIcon1, &pcs->vViewFinderPosition, pcs->p_stViewport);
         if (vIcon1.xX < -5.0f || vIcon1.xX > 105.0f || vIcon1.xY < 0.0f)
@@ -2107,12 +2115,12 @@ void FUN_004f0070(struct CAM_Shooter_* pcs)
             vIcon1.xX = -300.0f;
             vIcon1.xY = -300.0f;
             vIcon1.xZ = 0.0f;
-            fn_GetPersoSighting(pcs->avExternDsgVarVector[0], pcs->pTargetActor);
+            fn_GetPersoSighting(pcs->avExternDsgVarVector[CSH_C_VectorShotDirection], pcs->pTargetActor);
         }
         else
         {
             MTH3D_M_vSubVector(&vDir, &pcs->vViewFinderPosition, &vOrigin);
-            MTH3D_M_vNormalizeVector(pcs->avExternDsgVarVector[0], &vDir);
+            MTH3D_M_vNormalizeVector(pcs->avExternDsgVarVector[CSH_C_VectorShotDirection], &vDir);
         }
         MTH3D_M_vCopyVector(&vIcon2, &vIcon1);
         vIcon1.xX -= pcs->xViewFinderWidth_2;
@@ -2121,12 +2129,12 @@ void FUN_004f0070(struct CAM_Shooter_* pcs)
         vIcon2.xY += pcs->xViewFinderHeight_2;
         if (bFound)
         {
-            AGO_vAddParticle(50, &stCamShooter_CV.vViewFinderRedIconUV1, &stCamShooter_CV.vViewFinderRedIconUV2, stCamShooter_CV.hVMTViewFinder_white, 0.0f);
+            AGO_vAddParticle(AGO_C_ulExtraParameters, &stCamShooter_CV.vViewFinderRedIconUV1, &stCamShooter_CV.vViewFinderRedIconUV2, stCamShooter_CV.hVMTViewFinder_white, 0.0f);
             AGO_vSetIcon(pcs->iViewportIndex, pcs->iViewFinderIconId, &vIcon1.xX, &vIcon2.xX, 255.0f, stCamShooter_CV.hVMTViewFinder_red);
         }
         else
         {
-            AGO_vAddParticle(50, &stCamShooter_CV.vViewFinderWhiteIconUV1, &stCamShooter_CV.vViewFinderWhiteIconUV2, stCamShooter_CV.hVMTViewFinder_white, 0.0f);
+            AGO_vAddParticle(AGO_C_ulExtraParameters, &stCamShooter_CV.vViewFinderWhiteIconUV1, &stCamShooter_CV.vViewFinderWhiteIconUV2, stCamShooter_CV.hVMTViewFinder_white, 0.0f);
             AGO_vSetIcon(pcs->iViewportIndex, pcs->iViewFinderIconId, &vIcon1.xX, &vIcon2.xX, 140.0f, stCamShooter_CV.hVMTViewFinder_white);
         }
     }
@@ -2140,27 +2148,27 @@ __inline void fn_InitStrafeLockMode(struct CAM_Shooter_* pcs)
     vShiftPos.xX = 0.0f;
     vShiftPos.xY = 0.0f;
     vShiftPos.xZ = 2.5f;
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwIAFlags, &CSH_g_hCineInfo->hVisibility->uwIAFlags, &CSH_g_hCineInfo->hWork->uwIAFlags, 0, 1, 0x80);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 0, 0, 4);
-    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngularSpeed, 0, 1, bGCubeVersion ? 60.0 : 5.7);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 0, 0, 1);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 0, 1, 0x10);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 0, 0, 8);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 0, 1, 2);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 0, 1, 0x20);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, 0, 1, 0x40);
-    CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwIAFlags, &CSH_g_hCineInfo->hVisibility->uwIAFlags, &CSH_g_hCineInfo->hWork->uwIAFlags, 0, 1, 8);
-    fn_ChangeCameraVectorParameter(CSH_g_hCineInfo, eProc_Cam_ChangeShiftPos, 0, 1, &vShiftPos);
-    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngleAlpha, 0, 1, 0.0f);
+    CSH_M_vChangeIAFlag(CAM_C_lChangeAll, CAM_C_lFlagSet, C_IAFlags_NoDynSpeed);
+    CSH_M_vChangeDNMFlag(CAM_C_lChangeAll, CAM_C_lFlagReset, DNM_CAM_C_NoAngularParsing);
+    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngularSpeed, CAM_C_lChangeAll, CAM_C_lModeSet, bGCubeVersion ? 60.0 : 5.7);
+    CSH_M_vChangeDNMFlag(CAM_C_lChangeAll, CAM_C_lFlagReset, DNM_CAM_C_NoLinearParsing);
+    CSH_M_vChangeDNMFlag(CAM_C_lChangeAll, CAM_C_lFlagSet, DNM_CAM_C_NoTargetParsing);
+    CSH_M_vChangeDNMFlag(CAM_C_lChangeAll, CAM_C_lFlagReset, DNM_CAM_C_NoAngularInertia);
+    CSH_M_vChangeDNMFlag(CAM_C_lChangeAll, CAM_C_lFlagSet, DNM_CAM_C_NoLinearInertia);
+    CSH_M_vChangeDNMFlag(CAM_C_lChangeAll, CAM_C_lFlagSet, DNM_CAM_C_NoTargetInertia);
+    CSH_M_vChangeDNMFlag(CAM_C_lChangeAll, CAM_C_lFlagSet, DNM_CAM_C_NoObstacle);
+    CSH_M_vChangeIAFlag(CAM_C_lChangeAll, CAM_C_lFlagSet, C_IAFlags_NoVisibility);
+    fn_ChangeCameraVectorParameter(CSH_g_hCineInfo, eProc_Cam_ChangeShiftPos, CAM_C_lChangeAll, CAM_C_lModeSet, &vShiftPos);
+    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngleAlpha, CAM_C_lChangeAll, CAM_C_lModeSet, 0.0f);
     if (GAM_MultiVP_fn_ucGetNumberOfPlayers() == 2)
     {
         vShiftPos.xX = 0.0f;
         vShiftPos.xY = 0.0f;
         vShiftPos.xZ = 2.5f;
-        fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearSpeed, 0, 1, bGCubeVersion ? 60.0 : 26.0);
+        fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearSpeed, CAM_C_lChangeAll, CAM_C_lModeSet, bGCubeVersion ? 60.0 : 26.0);
     }
     else
-        fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearSpeed, 0, 1, bGCubeVersion ? 60.0 : 36.0);
+        fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeLinearSpeed, CAM_C_lChangeAll, CAM_C_lModeSet, bGCubeVersion ? 60.0 : 36.0);
 
     pcs->xTheta_Default = stCamShooter_CV.xTheta_Init;
     pcs->xTheta_Min = -0.8f;
@@ -2168,9 +2176,9 @@ __inline void fn_InitStrafeLockMode(struct CAM_Shooter_* pcs)
     pcs->xDistMax = pcs->xDistMax_Default = stCamShooter_CV.xDistMax_Init;
     pcs->xTheta_User = pcs->xTheta_Current = pcs->xTheta_Default;
 
-    if (*pcs->abExternDsgVarBoolean[1])
+    if (*pcs->abExternDsgVarBoolean[CSH_C_BooleanActorIsLocked])
     {
-        pcs->pLockedActor = *pcs->apExternDsgVarPerso[0];
+        pcs->pLockedActor = *pcs->apExternDsgVarPerso[CSH_C_PersoLocked];
         if (fn_bIsValidObject(pcs->pLockedActor))
         {
             MTH3D_M_vSubVector(&vTemp1, pcs->pTargetActor_position, (struct MTH3D_tdstVector_ *)&pcs->pLockedActor->hGlobalMatrix->stTransformMatrix.stCol_3);
@@ -2199,7 +2207,7 @@ unsigned char fn_StrafeLockMode(struct CAM_Shooter_* pcs)
     struct MTH3D_tdstVector_ vTemp1;
 
     fn_GetPersoSighting(&pcs->vCameraSighting, pcs->pCamera);
-    if (*pcs->abExternDsgVarBoolean[0])
+    if (*pcs->abExternDsgVarBoolean[CSH_C_BooleanStrafeLock])
     {
     CSH_fn_vCheckRestart(pcs);
     pcs->xTheta_Default = stCamShooter_CV.xTheta_Init;
@@ -2208,9 +2216,9 @@ unsigned char fn_StrafeLockMode(struct CAM_Shooter_* pcs)
     pcs->xDistMax = pcs->xDistMax_Default = stCamShooter_CV.xDistMax_Init;
     CSH_fn_vReadInputs(pcs);
 
-    if (*pcs->abExternDsgVarBoolean[1])
+    if (*pcs->abExternDsgVarBoolean[CSH_C_BooleanActorIsLocked])
     {
-        pcs->pLockedActor = *pcs->apExternDsgVarPerso[0];
+        pcs->pLockedActor = *pcs->apExternDsgVarPerso[CSH_C_PersoLocked];
         if (fn_bIsValidObject(pcs->pLockedActor))
         {
             MTH3D_M_vSubVector(&vTemp1, pcs->pTargetActor_position, (struct MTH3D_tdstVector_ *)&pcs->pLockedActor->hGlobalMatrix->stTransformMatrix.stCol_3);
@@ -2218,7 +2226,7 @@ unsigned char fn_StrafeLockMode(struct CAM_Shooter_* pcs)
             vTemp2.xY = vTemp1.xY;
             vTemp2.xZ = 0.0f;
             xD2r = fn_xAngleVectorVertical(&vTemp1, &vTemp2);
-            fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngleTheta, 0, 1, CSH_MTH_xSign(vTemp1.xZ) * MTH_M_xAbs(xD2r) + 0.15f);
+            fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngleTheta, CAM_C_lChangeAll, CAM_C_lModeSet, CSH_MTH_xSign(vTemp1.xZ) * MTH_M_xAbs(xD2r) + 0.15f);
             fn_GetPersoNegativeSighting(&vTemp2, pcs->pTargetActor);
             vTemp2.xZ = 0.0f;
             if (MTH3D_M_bIsNullVector(&vTemp2))
@@ -2234,7 +2242,7 @@ unsigned char fn_StrafeLockMode(struct CAM_Shooter_* pcs)
                 fn_GetPersoNegativeSighting(&vTemp2, pcs->pTargetActor);
             else
                 MTH3D_M_vNormalizeVector(&pcs->vRefAxis, &vTemp2);
-            fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngleTheta, 0, 1, 0.15f);
+            fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngleTheta, CAM_C_lChangeAll, CAM_C_lModeSet, 0.15f);
         }
     }
     else
@@ -2246,42 +2254,42 @@ unsigned char fn_StrafeLockMode(struct CAM_Shooter_* pcs)
             fn_GetPersoNegativeSighting(&vTemp2, pcs->pTargetActor);
         else
             MTH3D_M_vNormalizeVector(&pcs->vRefAxis, &vTemp2);
-        fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngleTheta, 0, 1, 0.15f);
+        fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngleTheta, CAM_C_lChangeAll, CAM_C_lModeSet, 0.15f);
     }
-    FUN_004eb4f0(CSH_g_hCineInfo, 0, 1, &pcs->vRefAxis, &vVectorZ);
+    CSH_fn_vForceRefAxis(CSH_g_hCineInfo, CAM_C_lChangeAll, CAM_C_lFlagSet, &pcs->vRefAxis, &vVectorZ);
 
     if (!bGCubeVersion)
     {
         float xStep;
 
-        if (pcs->axExternDsgVarFloat[0])
+        if (pcs->axExternDsgVarFloat[CSH_C_FloatViewFinderSpeed])
         {
-            xD2r = *pcs->axExternDsgVarFloat[0] * (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime;
+            xD2r = *pcs->axExternDsgVarFloat[CSH_C_FloatViewFinderSpeed] * (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime;
             if (xD2r == 0.0f)
                 xD2r = 0.001 * (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime;
         }
         else
             xD2r = 0.001 * (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime;
-        if (lInputAxisZ < -25)
+        if (lInputAxisZ < -CSH_C_lDeadZone)
         {
-            xStep = (float)(lInputAxisZ + 25) * (1.0f / 75.0f);
+            xStep = (float)(lInputAxisZ + CSH_C_lDeadZone) * (1.0f / 75.0f);
             xTheta = xStep * xStep * 0.45;
         }
-        else if (lInputAxisZ > 25)
+        else if (lInputAxisZ > CSH_C_lDeadZone)
         {
-            xStep = (float)(lInputAxisZ - 25) * (1.0f / 75.0f);
+            xStep = (float)(lInputAxisZ - CSH_C_lDeadZone) * (1.0f / 75.0f);
             xTheta = -(xStep * xStep) * 0.45;
         }
         else
             xTheta = 0.0f;
-        if (lInputAxisV < -25)
+        if (lInputAxisV < -CSH_C_lDeadZone)
         {
-            xStep = (float)(lInputAxisV + 25) * (1.0f / 75.0f);
+            xStep = (float)(lInputAxisV + CSH_C_lDeadZone) * (1.0f / 75.0f);
             xAlpha = xStep * xStep * 0.45;
         }
-        else if (lInputAxisV > 25)
+        else if (lInputAxisV > CSH_C_lDeadZone)
         {
-            xStep = (float)(lInputAxisV - 25) * (1.0f / 75.0f);
+            xStep = (float)(lInputAxisV - CSH_C_lDeadZone) * (1.0f / 75.0f);
             xAlpha = -(xStep * xStep) * 0.45;
         }
         else
@@ -2302,14 +2310,14 @@ unsigned char fn_StrafeLockMode(struct CAM_Shooter_* pcs)
     CSH_fn_vUpdateViewFinder(pcs);
 
     pcs->xTheta_Current = CSH_fn_xGetAngleTheta(CSH_g_hCineInfo);
-    FUN_004ecc10(pcs);
+    CSH_fn_vShortenDistance(pcs);
     CSH_fn_vComputeTargetAngle(pcs);
-    FUN_004ec550(pcs);
+    CSH_fn_vCheckObstacles(pcs);
     CSH_fn_vCheckFastAlign(pcs);
     CSH_fn_vFastAlign(pcs);
-    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeDistMin, 0, 1, pcs->xDistMax);
-    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeDistMax, 0, 1, pcs->xDistMax);
-    return 0;
+    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeDistMin, CAM_C_lChangeAll, CAM_C_lModeSet, pcs->xDistMax);
+    fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeDistMax, CAM_C_lChangeAll, CAM_C_lModeSet, pcs->xDistMax);
+    return CSH_C_ucSameMode;
     }
-    return 2;
+    return CSH_C_ucMarioMode;
 }

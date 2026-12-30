@@ -9,6 +9,9 @@ struct GLI_tdstMaterial_;
 struct IDirect3DSurface8;
 struct MTH3D_tdstVector_;
 
+/* AGO_vAddParticle: makes no particle, keeps the parameters for the next one */
+#define AGO_C_ulExtraParameters 50
+
 #define FLOAT_RANGED_RANDOM(x, y) ((x) + ((((float)rand()) * ((y) - (x))) * (1.0f / RAND_MAX)))
 
 struct AGO_Part_ {

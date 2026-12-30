@@ -94,7 +94,7 @@ __inline void LNK_vCheckStraightCollision(struct LinkActorType_* _p_link)
     stDiff.xX = p_link->a_Cutpoint[1].Position.xX - p_link->a_Cutpoint[0].Position.xX;
     stDiff.xY = p_link->a_Cutpoint[1].Position.xY - p_link->a_Cutpoint[0].Position.xY;
     stDiff.xZ = p_link->a_Cutpoint[1].Position.xZ - p_link->a_Cutpoint[0].Position.xZ;
-    fn_CollisionRayCastLnKProc(p_link, &p_link->a_Cutpoint[0].Position, &stDiff, 0);
+    fn_CollisionRayCastLnKProc(p_link, &p_link->a_Cutpoint[0].Position, &stDiff, AI_C_ulRayCastSectors);
     if (g_stCollideResultPoint.xX == 0.0f && g_stCollideResultPoint.xY == 0.0f && g_stCollideResultPoint.xZ == 0.0f) {
     } else {
         AGO_vAddParticle(45, &g_stCollideResultPoint, &g_stCollideResultPoint, LNK_g_a3_hVisualMaterial[p_link->ui_Material], 4.0f);
@@ -760,7 +760,7 @@ void FUN_004e71e0(struct LinkActorType_* p_link)
     struct MTH3D_tdstVector_ vDirection;
 
     MTH3D_M_vSubVector(&vDirection, &p_link->a_Cutpoint[1].Position, &p_link->a_Cutpoint[0].Position);
-    fn_CollisionRayCastLnKProc(p_link, &p_link->a_Cutpoint[0].Position, &vDirection, 0);
+    fn_CollisionRayCastLnKProc(p_link, &p_link->a_Cutpoint[0].Position, &vDirection, AI_C_ulRayCastSectors);
     if (!MTH3D_M_bIsNullVector(&g_stCollideResultPoint))
     {
         AGO_vAddParticle(45, &g_stCollideResultPoint, &g_stCollideResultPoint, LNK_g_a3_hVisualMaterial[p_link->ui_Material], 4.0f);
@@ -849,7 +849,7 @@ void fn_CheckNewCutPoint(struct LinkActorType_* p_link, unsigned short k)
 
     p_stPoint1 = &p_link->a_Cutpoint[k].Position;
     MTH3D_M_vSubVector(&p_Direction, &p_link->a_Cutpoint[k + 1].Position, p_stPoint1);
-    fn_CollisionRayCastLnKProc(p_link, p_stPoint1, &p_Direction, 2);
+    fn_CollisionRayCastLnKProc(p_link, p_stPoint1, &p_Direction, AI_C_ulRayCastAll);
     if (!MTH3D_M_bIsNullVector(&g_stCollideResultPoint) && g_hSuperObjectHit != p_link->p_RefFish && g_hSuperObjectHit != p_link->p_RefFisher)
     {
         if (p_link->bStraightLink)
@@ -862,7 +862,7 @@ void fn_CheckNewCutPoint(struct LinkActorType_* p_link, unsigned short k)
         MTH3D_M_vCopyVector(&p_stNormal1, &g_stCollideResultVector);
         p_stPoint1 = &p_link->a_Cutpoint[k + 1].Position;
         MTH3D_M_vSubVector(&p_Direction, &p_link->a_Cutpoint[k].Position, p_stPoint1);
-        fn_CollisionRayCastLnKProc(p_link, p_stPoint1, &p_Direction, 2);
+        fn_CollisionRayCastLnKProc(p_link, p_stPoint1, &p_Direction, AI_C_ulRayCastAll);
         if (MTH3D_M_bIsNullVector(&g_stCollideResultPoint))
         {
             MTH3D_M_vMulScalarVector(&p_stNormal1, p_link->xRay, &p_stNormal1);
@@ -887,7 +887,7 @@ void fn_CheckNewCutPoint(struct LinkActorType_* p_link, unsigned short k)
                 MTH3D_M_vSubVector(&p_stMovePoint, &p_stMovePoint, &p_link->a_Cutpoint[k].Position);
                 MTH3D_M_vAddVector(&p_stPointMid, &p_stPointMid, &p_stMovePoint);
                 MTH3D_M_vMulScalarVector(&p_Direction, -2.0f, &p_stMovePoint);
-                fn_CollisionRayCastLnKProc(p_link, &p_stPointMid, &p_Direction, 2);
+                fn_CollisionRayCastLnKProc(p_link, &p_stPointMid, &p_Direction, AI_C_ulRayCastAll);
                 if (!MTH3D_M_bIsNullVector(&g_stCollideResultPoint))
                 {
                     MTH3D_M_vCopyVector(&p_stPointMid, &g_stCollideResultPoint);
@@ -1022,13 +1022,13 @@ void fn_MoveCutPoint(struct LinkActorType_* p_link, unsigned short k)
         if (bMovePoint)
         {
             MTH3D_M_vSubVector(&p_tempVector, &p_NewPointB, p_stPointB);
-            fn_CollisionRayCastLnKProc(p_link, p_stPointB, &p_tempVector, 0);
+            fn_CollisionRayCastLnKProc(p_link, p_stPointB, &p_tempVector, AI_C_ulRayCastSectors);
             if (MTH3D_M_bIsNullVector(&g_stCollideResultPoint))
                 MTH3D_M_vCopyVector(p_stPointB, &p_NewPointB);
         }
     }
     MTH3D_M_vSubVector(&p_tempVector, p_stPointA, p_stPointC);
-    fn_CollisionRayCastLnKProc(p_link, p_stPointC, &p_tempVector, 0);
+    fn_CollisionRayCastLnKProc(p_link, p_stPointC, &p_tempVector, AI_C_ulRayCastSectors);
     if (MTH3D_M_bIsNullVector(&g_stCollideResultPoint))
     {
         MTH3D_M_vSubVector(&p_tempVector, p_stPointA, p_stPointB);
@@ -1040,7 +1040,7 @@ void fn_MoveCutPoint(struct LinkActorType_* p_link, unsigned short k)
         MTH3D_M_vAddVector(&p_stPointD, p_stPointB, &p_tempVector);
         MTH3D_M_vSubVector(&p_stPointE, p_stPointB, &p_tempVector);
         MTH3D_M_vSubVector(&p_tempVector, &p_stPointE, &p_stPointD);
-        fn_CollisionRayCastLnKProc(p_link, &p_stPointD, &p_tempVector, 0);
+        fn_CollisionRayCastLnKProc(p_link, &p_stPointD, &p_tempVector, AI_C_ulRayCastSectors);
         if (MTH3D_M_bIsNullVector(&g_stCollideResultPoint))
             MTH3D_M_vCopyVector(p_stPointB, &p_NewPointB);
     }
@@ -1190,7 +1190,7 @@ unsigned char fn_Launch(struct LinkActorType_* p_link)
     else
         xScale = 1.0f;
     MTH3D_M_vSubVector(&stDiff, &p_link->a_Cutpoint[1].Position, &p_link->a_Cutpoint[2].Position);
-    fn_CollisionRayCastLnKProc(p_link, &p_link->a_Cutpoint[0].Position, &stDiff, 0);
+    fn_CollisionRayCastLnKProc(p_link, &p_link->a_Cutpoint[0].Position, &stDiff, AI_C_ulRayCastSectors);
     if (MTH3D_M_bIsNullVector(&g_stCollideResultPoint))
     {
         if (!MTH3D_M_bIsNullVector(&stDiff))

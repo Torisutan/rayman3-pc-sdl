@@ -82,7 +82,7 @@ void fn_vComputeCollideResult(struct HIE_tdstSuperObject_ *hSender)
     g_hColMatHit = NULL;
     hSuperObjectHit = NULL;
     hSector = SECT_fn_hResearchInWhatSectorIAm(SECT_g_hFatherSector, &g_stCollideParameterPoint);
-    if (g_ulMode != 1)
+    if (g_ulMode != AI_C_ulRayCastActors)
     {
         g_ulSpoMask = g_ulOverRideRayTraceSpoMask;
         if (hSector == NULL)
@@ -99,7 +99,7 @@ void fn_vComputeCollideResult(struct HIE_tdstSuperObject_ *hSender)
                     HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, hSector1, &g_stCollideResultPoint, &g_stCollideResultVector, &g_hSuperObjectHit, &hColMatHit);
             }
         }
-        if (g_ulMode == 0)
+        if (g_ulMode == AI_C_ulRayCastSectors)
         {
             g_hColMatHit = hColMatHit;
             return;

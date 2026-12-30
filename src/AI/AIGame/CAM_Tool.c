@@ -147,7 +147,7 @@ void CAM_memcpy(void* dest, void* src, int size)
 
 void CAM_fn_vSetResetInternalFlag(struct tdstCineinfo_* _hCineInfo, unsigned short* _p_uwCurrentValue, unsigned short* _p_uwVisibilityValue, unsigned short* _p_uwWorkValue, int _lTypeOfChange, int _lChangingMode, unsigned short _uwFlag)
 {
-    if (_lTypeOfChange == 1)
+    if (_lTypeOfChange == CAM_C_lChangeWork)
     {
         CAM_fn_vSetCineinfoWorkFromCurrent(_hCineInfo);
         if (_lChangingMode)

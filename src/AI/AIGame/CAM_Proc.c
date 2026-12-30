@@ -99,28 +99,28 @@ void CAM_fn_vChangeARealParameter(struct tdstCineinfo_* _hCineInfo, float* _p_xI
 {
     float xActualValue = 0.0f;
 
-    if (_lTypeOfChange == 1)
+    if (_lTypeOfChange == CAM_C_lChangeWork)
     {
         CAM_fn_vSetCineinfoWorkFromCurrent(_hCineInfo);
         _p_xCurrentValue = _p_xWorkValue;
     }
     switch (_lChangingMode)
     {
-    case -1:
+    case CAM_C_lModeInit:
         xActualValue = *_p_xInitialValue;
         break;
-    case 0:
-        if (_hCineInfo->ucVolIAFlags & 1)
+    case CAM_C_lModeAdd:
+        if (_hCineInfo->ucVolIAFlags & C_VolIAFlags_CurrentAlreadyCopiedInWork)
             xActualValue = *_p_xWorkValue + _xValue;
         else
             xActualValue = *_p_xCurrentValue + _xValue;
         break;
-    case 1:
+    case CAM_C_lModeSet:
         xActualValue = _xValue;
         break;
     }
     *_p_xCurrentValue = xActualValue;
-    if (_lTypeOfChange != 1)
+    if (_lTypeOfChange != CAM_C_lChangeWork)
     {
         *_p_xVisibilityValue = xActualValue;
         *_p_xWorkValue = xActualValue;
@@ -132,7 +132,7 @@ void CAM_fn_vActivateCamera(struct tdstCineinfo_* _hCineInfo, int _lTypeOfChange
     struct tdstInternalStructurCineinfo_* hCineInfoTest;
     struct tdstInternalStructurCineinfo_* param0;
 
-    if (_lTypeOfChange == 1)
+    if (_lTypeOfChange == CAM_C_lChangeWork)
     {
         CAM_fn_vSetCineinfoWorkFromCurrent(_hCineInfo);
         param0 = _hCineInfo->hWork;
@@ -141,7 +141,7 @@ void CAM_fn_vActivateCamera(struct tdstCineinfo_* _hCineInfo, int _lTypeOfChange
     else
     {
         param0 = _hCineInfo->hCurrent;
-        if (_hCineInfo->ucVolIAFlags & 1)
+        if (_hCineInfo->ucVolIAFlags & C_VolIAFlags_CurrentAlreadyCopiedInWork)
             hCineInfoTest = _hCineInfo->hWork;
         else
             hCineInfoTest = param0;
@@ -153,7 +153,7 @@ void CAM_fn_vActivateCamera(struct tdstCineinfo_* _hCineInfo, int _lTypeOfChange
         if (_bActive == 0)
             param0->eTypeOfViewport = CAM_e_NoViewport;
 
-        if (_lTypeOfChange != 1)
+        if (_lTypeOfChange != CAM_C_lChangeWork)
         {
             if (_bActive == 0)
             {
@@ -183,7 +183,7 @@ void CAM_fn_vChangeAVectorParameter
 
 	MTH3D_M_vNullVector(&stActualValue);
 
-	if (_lTypeOfChange == 1)
+	if (_lTypeOfChange == CAM_C_lChangeWork)
 	{
 		CAM_fn_vSetCineinfoWorkFromCurrent(_hCineInfo);
 		_p_stCurrentValue = _p_stWorkValue;
@@ -191,10 +191,10 @@ void CAM_fn_vChangeAVectorParameter
 
 	switch(_lChangingMode)
 	{
-	case -1:
+	case CAM_C_lModeInit:
 		MTH3D_M_vCopyVector(&stActualValue, _p_stInitialValue);
 		break;
-	case 0:
+	case CAM_C_lModeAdd:
 		if (_hCineInfo->ucVolIAFlags & C_VolIAFlags_CurrentAlreadyCopiedInWork)
 		{
 			MTH3D_M_vAddVector(&stActualValue, _p_stWorkValue, _p_stValue);
@@ -204,14 +204,14 @@ void CAM_fn_vChangeAVectorParameter
 			MTH3D_M_vAddVector(&stActualValue, _p_stCurrentValue, _p_stValue);
 		}
 		break;
-	case 1:
+	case CAM_C_lModeSet:
 		MTH3D_M_vCopyVector(&stActualValue, _p_stValue);
 		break;
 	}
 
 	MTH3D_M_vCopyVector(_p_stCurrentValue, &stActualValue);
 
-	if (_lTypeOfChange != 1)
+	if (_lTypeOfChange != CAM_C_lChangeWork)
 	{
 		MTH3D_M_vCopyVector(_p_stVisibilityValue, &stActualValue);
 		MTH3D_M_vCopyVector(_p_stWorkValue, &stActualValue);
