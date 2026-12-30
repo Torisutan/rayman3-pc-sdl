@@ -2244,7 +2244,7 @@ struct tdstNodeInterpret_* fn_p_st_SPO_SetDrawFlag(struct HIE_tdstSuperObject_* 
 
     if ((hSpo != NULL) && (lBit >= 0) && (lBit <= 31))
     {
-        lMask = 1 << lBit;
+        lMask = 1U << lBit;
         lDrawMask = hSpo->lDrawModeMask;
         if (lType == 2)
             lType = (lDrawMask & lMask) ? 0 : 1;
@@ -2278,7 +2278,7 @@ struct tdstNodeInterpret_* fn_p_st_SPO_SetEngineDisplayModeFlag(struct HIE_tdstS
 
     if ((lBit >= 0) && (lBit <= 31))
     {
-        lMask = 1 << lBit;
+        lMask = 1U << lBit;
         if (lType == 2)
             lType = (g_stEngineStructure.ulDisplayMode & lMask) ? 0 : 1;
 
@@ -2316,7 +2316,7 @@ struct tdstNodeInterpret_* fn_p_st_ACT_SetDrawFlag(struct HIE_tdstSuperObject_* 
     if ((hCharact != NULL) && (lBit >= 0) && (lBit <= 31))
     {
         h3dData = hCharact->hLinkedObject.p_stCharacter->h_3dData;
-        lMask = 1 << lBit;
+        lMask = 1U << lBit;
         lDrawMask = h3dData->lDrawMask;
         if (lType == 2)
             lType = (lDrawMask & lMask) ? 0 : 1;

@@ -46,6 +46,8 @@ play position is the suspect), so differences there count only beyond that. The 
 All levels at once: `tools/ref/wine.py` on a Linux machine, about 15 minutes for all of them beside retail. Under that load single levels differ now and
 then (`menu_00`, `fact_22`) and match in the next run: a difference is repeated there and on Windows before it is a finding. Retail strays, too: once in
 `keys-moves` from picture 1752 on. Whose hash the repeat confirms is right.
+`tower_20` has two outcomes on Windows, in retail as well: pictures 876, 911, 946, 981 and 999 come with one hash or another, both programs draw both.
+"0 differ" counts only with all pictures (1000, `moves` 1910): `R3_SECONDS=200` for `levels.py`, and nothing beside it on the same machine.
 
 After larger changes the builds `asan` and `rtc` play every level again (`tools/ref/sanitize.py`); on 2026-12-30 both had no reports in any level.
 
@@ -59,8 +61,7 @@ Stop and ask only for what the user alone can decide. Bugs of the engine go into
 ## Steps
 
 - [ ] MSVC `/W4 /WX /permissive-` and `/analyze`, warning by warning: `tools/warnings.py` counts them, `tools/warnings.py C4018` shows the places. A kind that is at 0 goes into `ERRORS` of `tools/syntax.py`. `/permissive-` is on. Left on purpose: C4201 (standard since C11), C5205 (maplay, will be replaced), C4152 (last row of `g_a_stStructureHandleFunction`, still to be looked at). `/analyze`: 274 places on 2026-12-30; the uninitialized variables, bounds and bit operations were read (bugs 28 to 33), of the possible null pointers the unusual ones; most are the pattern "report the error, go on", which stays. Still to do: C6340 (`%d` with unsigned), C28251 (own declarations of C library functions: include the header). C4100 stays (functions of a table share their parameters), C4244 is settled with the CPA types (looked through by pattern, about 130 of 378 lines read: all meant); the libraries in `build/ref/lib` do not count
-- [ ] gcc and clang on Linux, `tools/gcc.py`, `tools/gcc.py clang`: 0 errors. All kinds were read on 2026-12-30 except `unused-parameter`, `unused-but-set`, `char-subscripts` and `missing-braces` (bugs 34 to 37). Left on purpose: `bitwise-instead-of-logical` (both sides read their parameters), the conditions of the open bugs. Undefined behaviour while the game runs: `tools/build.py clang-ubsan -DR3_UBSAN=ON`, then `tools/ref/sanitize.py` with `R3_PORT=clang-ubsan`
-- [ ] open on 2026-12-30: the shifts done as unsigned numbers are in the working tree, not committed (VC6: only the two sound functions differ, as meant). They need the MSVC build and the sessions moves, mount_4x, knaar_10, and swamp_60 and tower_20 in full: for c792dbe these two were cut at about 400 of 1000 pictures by the time limit. Nothing else may run beside them; "0 differ" counts only with all 1000 pictures. Result of UBSan over all levels: `build/ref/clang-ubsan.txt`. Left on purpose: the macros of DirectX 8, `a_stMatrix - 1` in `PC_DrawList.c`, the flat water in `PC_WaterFx.cpp`
+- [ ] gcc and clang on Linux, `tools/gcc.py`, `tools/gcc.py clang`: 0 errors. All kinds were read on 2026-12-30 except `unused-parameter`, `unused-but-set`, `char-subscripts` and `missing-braces` (bugs 34 to 37). Left on purpose: `bitwise-instead-of-logical` (both sides read their parameters), the conditions of the open bugs. Undefined behaviour while the game runs: `tools/build.py clang-ubsan -DR3_UBSAN=ON`, then `tools/ref/sanitize.py` with `R3_PORT=clang-ubsan`. Its result over all levels is `build/ref/clang-ubsan.txt`; left on purpose: the macros of DirectX 8, `a_stMatrix - 1` in `PC_DrawList.c`, the flat water in `PC_WaterFx.cpp`
 - [ ] names, file by file from the table
 - [ ] CPA's basic types in place of the decompiler's `int`, `long`, `float`, `unsigned char`: `MTH_tdxReal`, `ACP_tdxBool`, `ACP_tdxIndex`, the handles; module by module, by tool, `same.py` proves that no code changes
 - [ ] no raw values: numbers that stand for something become members of an enum or named constants, flags get names, offsets into bytes become struct fields; where the enum is missing, it is defined (rule of the user, 2026-12-30). `tools/trim.py` counts what is left
@@ -86,11 +87,11 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 | generic names | 1303 | 1289 |
 | prototypes of other files' functions in .c files | 384 | 60 |
 | variables of other files declared in .c files | 102 | 9 |
-| types defined in .c files | 191 | 131 |
-| declarations inside functions | 36 | 29 |
+| types defined in .c files | 191 | 127 |
+| declarations inside functions | 36 | 26 |
 | calls of the folded empty function | 39 | 0 |
 | inline assembly | 21 | 6 |
-| volatile, register | 43 | 43 |
+| volatile, register | 43 | 39 |
 | files outside Specif that use Windows | 21 | 21 |
 | files the current MSVC refuses | 260 | 0 |
 | distinct errors of the current MSVC | 801 | 0 |

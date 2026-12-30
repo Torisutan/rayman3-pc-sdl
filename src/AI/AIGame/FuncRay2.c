@@ -1557,7 +1557,7 @@ struct tdstNodeInterpret_ *fn_p_stTravelOnAGraph(
 		{
 			hWayPoint2 = (struct WP_tdstWayPoint_*) NULL;
 			if ( hListOfArc ) {
-				long lBestWeight = (long) ( ((unsigned long) (1 << 31)) - 1 );
+				long lBestWeight = WPG_C_lMaxWeight;
 				long lMaxWeight = 0;
 				struct WP_tdstArc_* hElement;
 				LST2_M_DynamicForEachElementOf(&hListOfArc->m_hArc, hElement, lIndex) {
@@ -1765,7 +1765,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stPersoCapabilityFunction(
 struct tdstNodeInterpret_* fn_p_stCapabilityFunction(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-    p_stValue->uDummy.uParam.lValue = 1 << p_stValue->uDummy.uParam.ucValue;
+    p_stValue->uDummy.uParam.lValue = 1U << p_stValue->uDummy.uParam.ucValue;
     p_stValue->eType = E_vt_Caps;
     return p_stTree;
 }

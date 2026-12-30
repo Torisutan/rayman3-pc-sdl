@@ -666,7 +666,7 @@ struct WP_tdstGraph_* __cdecl WPG_fn_lBuildOrderedPath(struct WP_tdstGraph_* hGr
 
         do {
             iIndexOfBestNode = -1;
-            lBestWeight = lBestPonderation = (long)(((unsigned long)(1 << 31)) - 1);
+            lBestWeight = lBestPonderation = WPG_C_lMaxWeight;
             for (iCount = 1; iCount < iNbElementInTheGraph; iCount++) {
                 if (iCount != iCurrentIndex) {
                     if ((WPG_fn_lGetArcCapabilities(d_hListOfWPNode[iCurrentIndex], d_hListOfWPNode[iCount], &ulCapability) != -1)

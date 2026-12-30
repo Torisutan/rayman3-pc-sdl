@@ -134,11 +134,11 @@ void GEO_xComputeIndexUsedByElements(struct GEO_tdstGeometricObject_ *p_stObj)
 
             for (xTriangleIndex = 0; xTriangleIndex < p_stLocalElement->xNbFaces; xTriangleIndex++) {
                 xObjIndex = p_stLocalElement->d_stListOfFacesTripled[xTriangleIndex].a3_xIndex[0];
-                aDEF_ulCountBuffer[xObjIndex >> 3] |= (unsigned char)(1 << (xObjIndex & 7));
+                aDEF_ulCountBuffer[xObjIndex >> 3] |= (unsigned char)(1U << (xObjIndex & 7));
                 xObjIndex = p_stLocalElement->d_stListOfFacesTripled[xTriangleIndex].a3_xIndex[1];
-                aDEF_ulCountBuffer[xObjIndex >> 3] |= (unsigned char)(1 << (xObjIndex & 7));
+                aDEF_ulCountBuffer[xObjIndex >> 3] |= (unsigned char)(1U << (xObjIndex & 7));
                 xObjIndex = p_stLocalElement->d_stListOfFacesTripled[xTriangleIndex].a3_xIndex[2];
-                aDEF_ulCountBuffer[xObjIndex >> 3] |= (unsigned char)(1 << (xObjIndex & 7));
+                aDEF_ulCountBuffer[xObjIndex >> 3] |= (unsigned char)(1U << (xObjIndex & 7));
             }
 
             p_stLocalElement->xNumberOfIndexsUsed = 0;

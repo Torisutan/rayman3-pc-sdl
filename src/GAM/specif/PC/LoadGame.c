@@ -402,7 +402,7 @@ void GAM_fn_vFindCD(void)
     {
         for (i = 0; i < 32; i++)
         {
-            if (dwDrives & (1 << i))
+            if (dwDrives & (1U << i))
             {
                 GAM_g_szCDDrive[0] = (char)(i + 'A');
                 if (GetDriveTypeA(GAM_g_szCDDrive) == DRIVE_CDROM)

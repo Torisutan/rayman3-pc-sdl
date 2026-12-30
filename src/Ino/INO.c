@@ -1162,7 +1162,7 @@ short __cdecl INO_PC_wSetupMouseDI(struct stDevice *pDevice)
         case DI_OK:
             pCaps->a_stAxis[i].m_lCenter = (stRange.lMin + stRange.lMax) >> 1;
             pCaps->a_stAxis[i].m_lRange  = stRange.lMax - pCaps->a_stAxis[i].m_lCenter;
-            pCaps->m_ulCapsFlags |= 1 << i;
+            pCaps->m_ulCapsFlags |= 1U << i;
             break;
         default:
             INO_fn_vUpdateLastError(E_uwINO_DirectInputError);
@@ -1273,7 +1273,7 @@ short __cdecl INO_PC_wReadMouseDI(struct stDevice *hDevice)
     pstMouse->ulButtons = 0;
     for (i = 0; i < hDevice->m_p_stCaps->m_ucNbButtons; i++)
         if (stState.rgbButtons[i] & INO_C_ucButtonDown)
-            pstMouse->ulButtons |= 1 << i;
+            pstMouse->ulButtons |= 1U << i;
     return 1;
 }
 
@@ -1778,7 +1778,7 @@ short INO_PC_wSetupJoystickDI(struct stDevice *pDevice)
             pCaps->a_stAxis[i].m_lCenter = (stRange.lMax + stRange.lMin) >> 1;
             pCaps->a_stAxis[i].m_lRange = (stRange.lMax - stRange.lMin) >> 1;
             pCaps->a_stAxis[i].m_lThreshold = pCaps->a_stAxis[i].m_lRange >> 1;
-            pCaps->m_ulCapsFlags |= 1 << i;
+            pCaps->m_ulCapsFlags |= 1U << i;
             break;
         default:
             INO_fn_vUpdateLastError(E_uwINO_DirectInputError);
@@ -1907,7 +1907,7 @@ short __cdecl INO_PC_wReadJoystickDI(struct stDevice *pDevice)
     pstJoy->ulButtons = 0;
     for (sButton = 0; sButton < INO_M_ucNbButtons(pDevice); sButton++) {
         if (stState.rgbButtons[sButton] & INO_C_ucButtonDown) {
-            pstJoy->ulButtons |= 1 << sButton;
+            pstJoy->ulButtons |= 1U << sButton;
         }
     }
     return 1;

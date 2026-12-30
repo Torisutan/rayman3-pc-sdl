@@ -123,7 +123,7 @@ __inline void GLI_fn_vAddQuad(struct MTH3D_tdstVector_ *p_stCenter, struct GEO_t
         xAlpha = xAlpha * (xDistance - 9.0f) * 0.0625f;
     if (DAT_007e6414 != NULL)
     {
-        ulColor = ((((((long)(xAlpha * 255.0f) << 8) | (long)(p_stColor->xR * 255.0f)) << 8) | (long)(p_stColor->xG * 255.0f)) << 8) | (long)(p_stColor->xB * 255.0f);
+        ulColor = ((((((unsigned long)(long)(xAlpha * 255.0f) << 8) | (long)(p_stColor->xR * 255.0f)) << 8) | (long)(p_stColor->xG * 255.0f)) << 8) | (long)(p_stColor->xB * 255.0f);
         DAT_007e6410[0].stPosition.xX = p_stCenter->xX - GLI_g_stXVect.xX - GLI_g_stYVect.xX;
         DAT_007e6410[0].stPosition.xY = p_stCenter->xY - GLI_g_stXVect.xY - GLI_g_stYVect.xY;
         DAT_007e6410[0].stPosition.xZ = p_stCenter->xZ - GLI_g_stXVect.xZ - GLI_g_stYVect.xZ;
@@ -266,7 +266,7 @@ void FUN_0048d280(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
         ulFrame++;
         if (ulFrame == ulNbFrames)
             ulFrame = 0;
-        ulColor = ((((((long)(d_stParticles[i].a4_xColor[3] * 255.0f) << 8) | (long)(d_stParticles[i].a4_xColor[0] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[1] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[2] * 255.0f);
+        ulColor = ((((((unsigned long)(long)(d_stParticles[i].a4_xColor[3] * 255.0f) << 8) | (long)(d_stParticles[i].a4_xColor[0] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[1] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[2] * 255.0f);
         DAT_007e6410[0].stPosition.xX = xX - xSumX;
         DAT_007e6410[0].stPosition.xY = xY - xSumY;
         DAT_007e6410[0].stPosition.xZ = xZ - xSumZ;
@@ -357,7 +357,7 @@ void FUN_0048d760(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
                 xX = d_stParticles[i].a4_xPoint[0];
                 xY = d_stParticles[i].a4_xPoint[1];
                 xZ = d_stParticles[i].a4_xPoint[2];
-                ulColor = ((((((long)(d_stParticles[i].a4_xColor[3] * 255.0f) << 8) | (long)(d_stParticles[i].a4_xColor[0] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[1] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[2] * 255.0f);
+                ulColor = ((((((unsigned long)(long)(d_stParticles[i].a4_xColor[3] * 255.0f) << 8) | (long)(d_stParticles[i].a4_xColor[0] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[1] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[2] * 255.0f);
                 DAT_007e6410[0].stPosition.xX = xX - xSumX;
                 DAT_007e6410[0].stPosition.xY = xY - xSumY;
                 DAT_007e6410[0].stPosition.xZ = xZ - xSumZ;
@@ -477,7 +477,7 @@ void FUN_0048dbc0(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
             ulFrame++;
             if (ulFrame == ulNbFrames)
                 ulFrame = 0;
-            ulColor = ((((((long)(d_stParticles[i].a4_xColor[3] * 255.0f) << 8) | (long)(d_stParticles[i].a4_xColor[0] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[1] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[2] * 255.0f);
+            ulColor = ((((((unsigned long)(long)(d_stParticles[i].a4_xColor[3] * 255.0f) << 8) | (long)(d_stParticles[i].a4_xColor[0] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[1] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[2] * 255.0f);
             DAT_007e6410[0].stPosition.xX = xX - xSumX;
             DAT_007e6410[0].stPosition.xY = xY - xSumY;
             DAT_007e6410[0].stPosition.xZ = xZ - xSumZ;

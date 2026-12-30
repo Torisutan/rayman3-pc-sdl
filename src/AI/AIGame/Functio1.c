@@ -1934,7 +1934,7 @@ struct tdstNodeInterpret_ *fn_p_GetBooleanInArray(
             {
                 unsigned long ulValue = M_GetSetParam_lValue(p_stValue);
 
-                M_Full_GetSetParam_Integer(p_stValue, (ulValue & (1 << ulIndexFirstBit)) ? 1 : 0);
+                M_Full_GetSetParam_Integer(p_stValue, (ulValue & (1U << ulIndexFirstBit)) ? 1 : 0);
             }
             break;
         }
@@ -1966,7 +1966,7 @@ struct tdstNodeInterpret_ *fn_p_GetBooleanInArray(
 
                     for (ulIndexBit = ulFirstBit; ulIndexBit <= ulLastBit; ulIndexBit++)
                     {
-                        if (ulValue & (1 << ulIndexBit))      ulNumberOfBits++;
+                        if (ulValue & (1U << ulIndexBit))      ulNumberOfBits++;
                     }
                 }
             }

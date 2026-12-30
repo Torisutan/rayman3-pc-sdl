@@ -299,7 +299,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stCheckCapabilities(
         return(p_stTree);
 		break;
       }
-      ubf32BitOfCapability = 1<<ucBitNumber;
+      ubf32BitOfCapability = 1U<<ucBitNumber;
       break;
     }
     case eCond_PersoHasTheCapability:
@@ -327,7 +327,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stCheckCapabilities(
         return(p_stTree);
 		break;
       }
-      ubf32BitOfCapability = 1<<ucBitNumber;
+      ubf32BitOfCapability = 1U<<ucBitNumber;
       break;
     }
 	default:

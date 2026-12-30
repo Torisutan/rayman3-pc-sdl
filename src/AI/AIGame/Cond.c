@@ -1207,9 +1207,9 @@ struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTre
         {
             short wBit = (short)(M_GetSetParam_lValue(&stParam) - 1);
             if (wBit < 32)
-                *p_lValue = (M_GetMSHandle(hNewSuperObjPerso,StandardGame)->ulCustomBits & (1 << wBit)) ? TRUE : FALSE;
+                *p_lValue = (M_GetMSHandle(hNewSuperObjPerso,StandardGame)->ulCustomBits & (1U << wBit)) ? TRUE : FALSE;
             else
-                *p_lValue = (M_GetMSHandle(hNewSuperObjPerso,StandardGame)->ulAICustomBits & (1 << (wBit - 32))) ? TRUE : FALSE;
+                *p_lValue = (M_GetMSHandle(hNewSuperObjPerso,StandardGame)->ulAICustomBits & (1U << (wBit - 32))) ? TRUE : FALSE;
         }
         break;
 

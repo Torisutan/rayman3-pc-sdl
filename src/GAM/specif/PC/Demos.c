@@ -701,7 +701,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         gp_DEMO_CurrentPosInMemory += 1;
         LST2_M_StaticGetElementNumber(g_hDemoSOList, p_stListElement, wSO_Number, i);
         ulFlags = p_stListElement->hCharacterSupObject->ulFlags;
-        ulFlag = 1 << ulFlagId;
+        ulFlag = 1U << ulFlagId;
         if (ucSet)
             ulFlags |= ulFlag;
         else
@@ -1168,7 +1168,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         gp_DEMO_CurrentPosInMemory += 1;
         LST2_M_StaticGetElementNumber(g_hDemoSOList, p_stListElement, wSO_Number, i);
         bSetOrClear = ucBitIndex & 0x80;
-        ulMask = 1 << (ucBitIndex & 0x7F);
+        ulMask = 1U << (ucBitIndex & 0x7F);
         hStdGame = p_stListElement->hCharacterSupObject->hLinkedObject.p_stCharacter->h_StandardGame;
         ulCurrentBits = hStdGame->ulCustomBits;
         if (bSetOrClear)

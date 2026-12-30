@@ -1850,7 +1850,7 @@ struct tdstNodeInterpret_* fn_p_st_SPO_GetDrawFlag(struct HIE_tdstSuperObject_* 
     lBit = stParam.uDummy.uParam.lValue;
 
     if ((hSpo != NULL) && (lBit >= 0) && (lBit <= 31))
-        lReturn = ((1 << lBit) & hSpo->lDrawModeMask) ? 1 : 0;
+        lReturn = ((1U << lBit) & hSpo->lDrawModeMask) ? 1 : 0;
 
     p_stValue->uDummy.uParam.lValue = lReturn;
     p_stValue->eType = E_vt_Integer;

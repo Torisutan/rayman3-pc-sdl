@@ -108,12 +108,15 @@ bool usnd::CUnknownAdpcm1::FUN_00426280(void)
     }
     for (int i = 0; i < m_stFormat.m_uwNbChannels; i++)
     {
-        for (int j = 0; j < 5; j++)
+        int j;
+
+        for (j = 0; j < 4; j++)
         {
             m_p_stStates[i].m_a4_wUnknown20[j] = 0;
-            m_p_stStates[i].m_a5_wUnknown28[j] = 0;
             m_p_stStates[i].m_a4_wUnknown18[j] = 0;
         }
+        for (j = 0; j < 5; j++)
+            m_p_stStates[i].m_a5_wUnknown28[j] = 0;
         m_p_stStates[i].m_iUnknown4 = 5;
         m_p_stStates[i].m_wUnknown10 = 0;
         m_p_stStates[i].m_wUnknown12 = 0;

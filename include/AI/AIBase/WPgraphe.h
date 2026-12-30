@@ -1,6 +1,8 @@
 #ifndef __AI_AIBASE_WPGRAPHE_H__
 #define __AI_AIBASE_WPGRAPHE_H__
 
+#define WPG_C_lMaxWeight 0x7FFFFFFF        /* no way found yet */
+
 struct MTH3D_tdstVector_;
 struct WP_tdstListOfArc_;
 struct WP_tdstWayPoint_;

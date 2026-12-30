@@ -10,8 +10,8 @@
 
 #define min(a,b)            (((a) < (b)) ? (a) : (b))
 
-#define COL_M_vSetBitOfLong( lValue, lBitNumber )		(lValue) |= ( 1 << (lBitNumber) )
-#define COL_M_bIsSetBitOfLong( lValue, lBitNumber )		( (lValue) & ( 1 << (lBitNumber) ) )
+#define COL_M_vSetBitOfLong( lValue, lBitNumber )		(lValue) |= ( 1U << (lBitNumber) )
+#define COL_M_bIsSetBitOfLong( lValue, lBitNumber )		( (lValue) & ( 1U << (lBitNumber) ) )
 
 static float COL_g_xEdgeCoeffForNewComputations;
 struct MTH3D_tdstVector_* COL_g_p_stEdgeNormalForNewComputations;
@@ -387,7 +387,7 @@ void COL_fn_vCollideStaticElementSpheresWithStaticElementIndexedTriangles(struct
 
     for (xDynamicIndexedSphereIndex = 0; xDynamicIndexedSphereIndex < p_stGV->p_stDynamicElementSpheres->xNbSpheres; xDynamicIndexedSphereIndex++)
     {
-        if (p_stGV->lBitsFieldOfIndexedSpheresInCollision == -1 || (p_stGV->lBitsFieldOfIndexedSpheresInCollision & (1 << xDynamicIndexedSphereIndex)))
+        if (p_stGV->lBitsFieldOfIndexedSpheresInCollision == -1 || (p_stGV->lBitsFieldOfIndexedSpheresInCollision & (1U << xDynamicIndexedSphereIndex)))
         {
             p_stGV->p_stDynamicIndexedSphere = &p_stGV->p_stDynamicElementSpheres->d_stListOfSpheres[xDynamicIndexedSphereIndex];
             p_stGV->p_stDynamicCenter = &p_stGV->p_stDynamicColObj->d_stListOfPoints[p_stGV->p_stDynamicIndexedSphere->xCenterPoint];

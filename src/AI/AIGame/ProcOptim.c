@@ -427,9 +427,9 @@ struct tdstNodeInterpret_* fn_p_stSetCheapCharacterOptions(struct HIE_tdstSuperO
     ulValue = M_GetSetParam_ulValue(&stParam);
     if (eProcedureId == eProc_SetCheapCharacterOptions) {
         if (ulValue == 1)
-            pCheapList->ulOptionFlags |= 1 << (ulBit - 1);
+            pCheapList->ulOptionFlags |= 1U << (ulBit - 1);
         else
-            pCheapList->ulOptionFlags &= ~(1 << (ulBit - 1));
+            pCheapList->ulOptionFlags &= ~(1U << (ulBit - 1));
     }
     return p_stTree;
 }

@@ -1668,7 +1668,7 @@ void GLI_vAddLifeBars(float PosRightX, float PosBottomY, float CirclePerCent, fl
     GLI_g_TheLifeBar.MaxLife = MaxLife;
     GLI_g_TheLifeBar.CenterIcon = CenterIcon;
     GLI_g_TheLifeBar.pMat = pMat;
-    GLI_g_LifeBarIsInit = (long)(fAlpha * 255.0f) << 24;
+    GLI_g_LifeBarIsInit = (unsigned long)(long)(fAlpha * 255.0f) << 24;
 }
 
 void GLI_vDesinitLifeBars(void)
@@ -1684,7 +1684,7 @@ void GLI_vAddBigBossLifeBars(float PosRightX, float PosBottomY, float CurrentLif
     GLI_g_BigBossLifeBar.MaxLife = MaxLife;
     GLI_g_BigBossLifeBar.CenterIcon = CenterIcon;
     GLI_g_BigBossLifeBar.pMat = pMat;
-    GLI_g_BigBossLifeBarIsInit = (long)(fAlpha * 255.0f) << 24;
+    GLI_g_BigBossLifeBarIsInit = (unsigned long)(long)(fAlpha * 255.0f) << 24;
 }
 
 void GLI_vDesinitBigBossLifeBars(void)

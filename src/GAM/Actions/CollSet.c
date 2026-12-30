@@ -497,7 +497,7 @@ void CS_fn_vSetPrivilegedActivationZone(unsigned char _ucZoneType, struct tdstCo
         break;
     case edmPriviligedActivated:
         ulFB &= ~(3 << wDecal);
-        ulFB |= 1 << wDecal;
+        ulFB |= 1U << wDecal;
         break;
     case edmPriviligedDisactivated:
         ulFB &= ~(3 << wDecal);

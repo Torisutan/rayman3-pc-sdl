@@ -97,7 +97,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stCustomBitsProc(
             bSet = (M_GetSetParam_lValue(&stParam) != 0);
             if ( wBit < 32 )
             {
-                ulMask = 1 << wBit;
+                ulMask = 1U << wBit;
                 ulCurrentBits = fn_ulStandardGameGetCustomBits(hStdGame);
                 if ( bSet )
                     ulCurrentBits |= ulMask;
@@ -108,7 +108,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stCustomBitsProc(
             else
             {
 
-                ulMask = 1 << (wBit - 32);
+                ulMask = 1U << (wBit - 32);
                 ulCurrentBits = fn_ulStandardGameGetAICustomBits(hStdGame);
                 if ( bSet )
                     ulCurrentBits |= ulMask;
@@ -2296,7 +2296,7 @@ struct tdstNodeInterpret_* fn_SPO_p_stChangeFlag(struct HIE_tdstSuperObject_* p_
     case eProc_SPO_ChangeFlagRecursively:
         param0 = hSPO->hFirstElementDyn;
         if (param0) {
-            ulMask = 1 << lFlag;
+            ulMask = 1U << lFlag;
             do {
                 ulFlags = param0->ulFlags;
                 if (lSet)
@@ -2310,7 +2310,7 @@ struct tdstNodeInterpret_* fn_SPO_p_stChangeFlag(struct HIE_tdstSuperObject_* p_
     /* falls through */
     case eProc_SPO_ChangeFlag:
         ulFlags = hSPO->ulFlags;
-        ulMask = 1 << lFlag;
+        ulMask = 1U << lFlag;
         if (lSet)
             ulFlags |= ulMask;
         else
@@ -2340,7 +2340,7 @@ struct tdstNodeInterpret_ *fn_p_stChangeActorSpoFlag(struct HIE_tdstSuperObject_
 
 	COLANTIBUG_hHandleOfCharacter = (int)hNewSuperObjPerso;
 	ulFlags = hNewSuperObjPerso->ulFlags;
-	ulMask = 1 << lFlag;
+	ulMask = 1U << lFlag;
 	if (lSet)
 		ulFlags |= ulMask;
 	else
@@ -3592,11 +3592,11 @@ struct tdstNodeInterpret_* fn_p_stSetBooleanInArray(struct HIE_tdstSuperObject_*
 				unsigned ulValue = M_GetSetParam_lValue(&stParam);
 				if(bState)
 				{
-					ulValue |= (1 << ulBit);
+					ulValue |= (1U << ulBit);
 				}
 				else
 				{
-					ulValue &= ~(1 << ulBit);
+					ulValue &= ~(1U << ulBit);
 				}
 
 				M_Full_GetSetParam_Integer(&stParam , ulValue);

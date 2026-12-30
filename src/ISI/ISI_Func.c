@@ -64,7 +64,7 @@ void FUN_00587730(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_f
         if (lG > 0xff) lG = 0xff; else if (lG < 0) lG = 0;
         if (lB > 0xff) lB = 0xff; else if (lB < 0) lB = 0;
         if (lA > 0xff) lA = 0xff; else if (lA < 0) lA = 0;
-        *p_ul++ = (((((lA << 8) | lR) << 8) | lG) << 8) | lB;
+        *p_ul++ = ((((((unsigned long)lA << 8) | lR) << 8) | lG) << 8) | lB;
         p_sColor += 4;
         p_fLightMap++;
     }
@@ -96,7 +96,7 @@ void FUN_00587860(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_f
             if (lG > 0xff) lG = 0xff; else if (lG < 0) lG = 0;
             if (lB > 0xff) lB = 0xff; else if (lB < 0) lB = 0;
             if (lA > 0xff) lA = 0xff; else if (lA < 0) lA = 0;
-            *p_ul++ = (((((lA << 8) | lR) << 8) | lG) << 8) | lB;
+            *p_ul++ = ((((((unsigned long)lA << 8) | lR) << 8) | lG) << 8) | lB;
             p_sColor += 4;
             p_fLightMap++;
         }
@@ -117,7 +117,7 @@ void FUN_00587860(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_f
             if (lG > 0xff) lG = 0xff; else if (lG < 0) lG = 0;
             if (lB > 0xff) lB = 0xff; else if (lB < 0) lB = 0;
             if (lA > 0xff) lA = 0xff; else if (lA < 0) lA = 0;
-            *p_ul++ = (((((lA << 8) | lR) << 8) | lG) << 8) | lB;
+            *p_ul++ = ((((((unsigned long)lA << 8) | lR) << 8) | lG) << 8) | lB;
             p_sColor += 4;
         }
     }
@@ -144,7 +144,7 @@ void FUN_00587b40(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_f
             if (lG > 0xff) lG = 0xff; else if (lG < 0) lG = 0;
             if (lB > 0xff) lB = 0xff; else if (lB < 0) lB = 0;
             if (lA > 0xff) lA = 0xff; else if (lA < 0) lA = 0;
-            *p_ul++ = (((((lA << 8) | lR) << 8) | lG) << 8) | lB;
+            *p_ul++ = ((((((unsigned long)lA << 8) | lR) << 8) | lG) << 8) | lB;
             p_sColor += 4;
         }
     }
@@ -174,7 +174,7 @@ void FUN_00587b40(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_f
             if (lG > 0xff) lG = 0xff; else if (lG < 0) lG = 0;
             if (lB > 0xff) lB = 0xff; else if (lB < 0) lB = 0;
             if (lA > 0xff) lA = 0xff; else if (lA < 0) lA = 0;
-            *p_ul++ = (((((lA << 8) | lR) << 8) | lG) << 8) | lB;
+            *p_ul++ = ((((((unsigned long)lA << 8) | lR) << 8) | lG) << 8) | lB;
             p_sColor += 4;
         }
     }

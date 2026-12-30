@@ -51,7 +51,7 @@ static int fn_iDifference(int iLog, bool bNegative)
     if (iLog < 256)
         return 0;
     iPower = gs_a33_iPower[(iLog & 0xFF) >> 3];
-    return ((bNegative ? -iPower : iPower) << (iLog >> 8)) >> 10;
+    return ((bNegative ? -iPower : iPower) * (1 << (iLog >> 8))) >> 10;
 }
 
 static int fn_iNextStep(int iStep, int iAdd)
