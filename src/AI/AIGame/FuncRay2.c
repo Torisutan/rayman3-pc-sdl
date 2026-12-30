@@ -26,6 +26,7 @@
 #include "LDR/Specif/u_string.h"
 #include "MNC/load/loadarea.h"
 #include "ago.h"
+#include "MNC/Specif/PC_CD.h"
 
 #define AI_FR2_xNormEpsilon (1.0e-9f)
 
@@ -2380,10 +2381,10 @@ struct tdstNodeInterpret_ *fn_p_stFunctPS2(struct HIE_tdstSuperObject_ *p_SuperO
             ulValue = 1;
             break;
         case 1532:
-            if (FUN_004ff000())
+            if (MNC_fn_bChooseCDCheckFile())
             {
-                FUN_004ff390();
-                if (FUN_004ff4b0() < DAT_00754f2c + 15166600)
+                MNC_fn_vOpenCDCheckFile();
+                if (MNC_fn_lGetSizeOfCDCheckFile() < g_lCDCheckSize + C_lCDCheckOffset)
                     ulValue = 1;
             }
             break;

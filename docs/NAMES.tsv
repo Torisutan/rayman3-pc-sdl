@@ -969,3 +969,11 @@ FUN_0041c330	f_bIsVolumeSourceUsed	use
 FUN_0041c350	f_vSetPitchSourceUsed	use
 FUN_0041c390	f_bIsPitchSourceUsed	use
 m_uiUnknown28	m_uiFileVersion	use
+FUN_004fefa0	fn_vDecodeFileName	use
+FUN_004ff000	MNC_fn_bChooseCDCheckFile	use
+FUN_004ff390	MNC_fn_vOpenCDCheckFile	use
+FUN_004ff4b0	MNC_fn_lGetSizeOfCDCheckFile	use
+DAT_00754f2c	g_lCDCheckSize	use
+DAT_00754f34	gs_pCDCheckFile	use
+DAT_0083bf20	gs_szCDCheckFile	use
+DAT_005c4f04	gs_lSizeOfCDCheckFile	use

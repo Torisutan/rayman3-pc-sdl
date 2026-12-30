@@ -64,6 +64,7 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 77 | `VIDSPE_fn_hOpenVideo` (`VID/Specif/VID_Specif.c`, retail: 0x004422f7, 0x00442317) | None in retail. Another C library may crash at the end of a video; a file stays open when Bink cannot read it. | The file of the video stays open beside Bink, is closed at the end and then read ten times more; nobody closes it when `BinkOpen` fails. | It is closed after its start was read, before Bink opens it. |
 | 78 | `VIDSPE_fn_vPlayVideoNow` (`VID/Specif/VID_Specif.c`, retail: 0x004425be) | A video of more than 512 x 512 is not shown and stays open in Bink. | The way out for a missing texture does not close it. | It is closed. |
 | 81 | `fn_vComputeGeometricJobs` and `PLA_fn_vDeformObject` (`GAM/PlayAnim/PlayAnim.c`, retail: 0x004581e0, 0x00458190) | None seen; memory behind the tables is overwritten. | The deformed objects of a picture go into a table of 256 and a stack of 11000 vectors, their points into marks for 5000: nobody looks whether there is room. | An object that has no room is not deformed. |
+| 83 | `MNC_fn_pcLoadAreaWithAllocator` (`MNC/load/loadarea.c`, retail: 0x004ff699) | The game hangs without a word when the `.lvl` file of a level is neither on the hard disk nor on the CD. | It tries to open the file again and again; only for the `.ptr` file, which comes next, does it ask for the CD. | It asks for both (`MNC_fn_pOpenFile`). |
 
 ## Open: a fix would change what the player sees, decided when the game runs
 
