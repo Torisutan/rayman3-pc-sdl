@@ -1,5 +1,5 @@
 """wine.py pack [NAME] : on Windows: the harness, the port of build/NAME (msvc) and retail with the addresses they need -> build/ref/wine.tar.gz
-wine.py GAME [JOBS] [LEVEL ...] : on Linux, in the unpacked folder: a new game in each level, the port beside retail, JOBS pairs at once
+wine.py GAME [JOBS] [LEVEL ...] : on Linux, in the unpacked folder: a new game in each level, the port beside retail, JOBS games at once
 
 The same as levels.py, but many at a time: every game gets a folder, a screen (Xvfb) and a runtime folder of its own, the sound goes nowhere.
 GAME: a folder with the game's data, only read. Default levels: `moves` (docs/keys-moves.txt) and all of them. Every game keeps about two
@@ -115,16 +115,25 @@ def main():
 
     free = prefixes(env, jobs)
 
-    def pair(level):
-        start, prefix = time.time(), free.get()
-        (x, a), (y, b) = (play(game, dict(env, WINEPREFIX=prefix), config, "%s_%d" % (level, i), p, level) for i, p in enumerate((first, "Rayman3")))
-        free.put(prefix)
+    def one(level, i, program):
+        prefix = free.get()
+        try:
+            return play(game, dict(env, WINEPREFIX=prefix), config, "%s_%d" % (level, i), program, level)
+        finally:
+            free.put(prefix)
+
+    def line(level, x, a, y, b):
         off = [i for i in x if x[i] != y.get(i)]
-        return "%-10s %4d %4d pictures, %d differ%s, %ds %s" % (level, len(x), len(y), len(off), " from " + off[0] if off else "", time.time() - start,
-                                                              " ".join("%s: %s" % (n, "; ".join(t)) for n, t in ((first, a), ("Rayman3", b)) if t))
-    with cf.ThreadPoolExecutor(jobs) as pool:
-        for job in cf.as_completed([pool.submit(pair, x) for x in levels]):
-            print(job.result(), flush=True)
+        return "%-10s %4d %4d pictures, %d differ%s, after %ds %s" % (level, len(x), len(y), len(off), " from " + off[0] if off else "", time.time() - start,
+                                                                    " ".join("%s: %s" % (n, "; ".join(t)) for n, t in ((first, a), ("Rayman3", b)) if t))
+
+    start = time.time()
+    with cf.ThreadPoolExecutor(jobs) as pool:       # every game a job of its own: the two of a level do not wait for each other
+        pairs = {level: [pool.submit(one, level, i, p) for i, p in enumerate((first, "Rayman3"))] for level in levels}
+        for job in cf.as_completed([x for two in pairs.values() for x in two]):
+            for level in [k for k, two in pairs.items() if job in two and all(x.done() for x in two)]:
+                x, y = pairs.pop(level)
+                print(line(level, *x.result(), *y.result()), flush=True)
 
 
 if __name__ == "__main__":
