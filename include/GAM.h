@@ -183,7 +183,7 @@ extern int g_NbCageMax[10];
 extern float g_SpeedScaleStamp;
 extern unsigned int __text_end;
 extern unsigned int __text_start;
-extern int bFirst;
+extern int GAM_g_bFirst;
 extern int g_AlphabetCharacterPointer;
 extern unsigned int g_FixMemHasBeenSet;
 extern int g_JustForSPR;

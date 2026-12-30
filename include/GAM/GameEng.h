@@ -7,7 +7,7 @@ struct HIE_tdstSuperObject_;
 struct MTH3D_tdstVector_;
 
 extern unsigned char g_ucIsEdInGhostMode;
-extern struct HIE_tdstSuperObject_* SECT_hFatherSector;
+extern struct HIE_tdstSuperObject_* SECT_g_hFatherSector;
 extern struct HIE_tdstSuperObject_* gp_stDynamicWorld;
 extern struct HIE_tdstSuperObject_* gp_stInactiveDynamicWorld;
 extern unsigned int g_a2_ulPos[2];

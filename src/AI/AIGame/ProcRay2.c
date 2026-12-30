@@ -464,10 +464,10 @@ struct tdstNodeInterpret_* fn_p_stSetLight(struct HIE_tdstSuperObject_* p_SuperO
 		GLI_xSetLightColor(hLight, &stColor);
 		return p_stTree;
 	case eProc_CalculeLumiere:
-		RAY_vComputeAllSector(SECT_hFatherSector, 0);
+		RAY_vComputeAllSector(SECT_g_hFatherSector, 0);
 		return p_stTree;
 	case eProc_CalculeLumiereAvecOmbres:
-		RAY_vComputeAllSector(SECT_hFatherSector, 1);
+		RAY_vComputeAllSector(SECT_g_hFatherSector, 1);
 		return p_stTree;
 	}
 	return p_stTree;

@@ -36,7 +36,7 @@ struct AGO_Part_ {
     unsigned int Channel;
 };
 
-extern struct GLI_tdstMaterial_* hVisualMaterial[3];
+extern struct GLI_tdstMaterial_* LNK_g_a3_hVisualMaterial[3];
 extern unsigned char g_bInGameMenu;
 extern unsigned int AGO_G_CurrentVU1Frame;
 extern float AGO_G_fCurrentTime;

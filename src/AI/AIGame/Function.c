@@ -81,12 +81,12 @@ void fn_vComputeCollideResult(struct HIE_tdstSuperObject_ *hSender)
     g_hSuperObjectHit = NULL;
     g_hColMatHit = NULL;
     hSuperObjectHit = NULL;
-    hSector = SECT_fn_hResearchInWhatSectorIAm(SECT_hFatherSector, &g_stCollideParameterPoint);
+    hSector = SECT_fn_hResearchInWhatSectorIAm(SECT_g_hFatherSector, &g_stCollideParameterPoint);
     if (g_ulMode != 1)
     {
         g_ulSpoMask = g_ulOverRideRayTraceSpoMask;
         if (hSector == NULL)
-            HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, SECT_hFatherSector, &g_stCollideResultPoint, &g_stCollideResultVector, &g_hSuperObjectHit, &hColMatHit);
+            HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, SECT_g_hFatherSector, &g_stCollideResultPoint, &g_stCollideResultVector, &g_hSuperObjectHit, &hColMatHit);
         else
         {
             HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, hSector, &g_stCollideResultPoint, &g_stCollideResultVector, &g_hSuperObjectHit, &hColMatHit);

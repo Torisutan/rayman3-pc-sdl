@@ -137,7 +137,7 @@ extern int bMovedX;
 extern int bMovedY;
 extern struct MTH3D_tdstVector_ g_stCollideResultPoint;
 extern struct MTH3D_tdstVector_ g_stCollideResultVector;
-extern struct tdstCineinfo_* hCineInfo;
+extern struct tdstCineinfo_* CSH_g_hCineInfo;
 extern int lInputAxisV;
 extern int lInputAxisX;
 extern int lInputAxisY;

@@ -41,7 +41,7 @@ struct stDynSpoInitialPosition {
 
 struct stDynSpoInitialPosition g_a50_stDynSpoInitialPos[300];
 
-int bFirst = TRUE;
+int GAM_g_bFirst = TRUE;
 struct tdstStructureHandleFunction_ g_a_stStructureHandleFunction[12] =
 {
     { fn_v3dDataCopyClone, fn_ul3dDataSizeOf, fn_v3dDataAlloc, fn_v3dDataFree, fn_v3dDataInit, fn_v3dDataDesinit },
@@ -87,7 +87,7 @@ void FUN_00442e80(void)
 {
     memset(g_a50_stDynSpoInitialPos, 0, sizeof(g_a50_stDynSpoInitialPos));
     DAT_005d2690 = 0;
-    FUN_00442e20(SECT_hFatherSector);
+    FUN_00442e20(SECT_g_hFatherSector);
 }
 
 void fn_vInitGameLoop(void)
@@ -182,10 +182,10 @@ void fn_vCreateVertexBuffersOfSectors(long _lPass)
     long i;
 
     lNbObjects = 0;
-    if (SECT_hFatherSector == NULL)
+    if (SECT_g_hFatherSector == NULL)
         return;
     DAT_007db015 = 0;
-    LST2_M_DynamicForEachElementOf(SECT_hFatherSector, hChild, i)
+    LST2_M_DynamicForEachElementOf(SECT_g_hFatherSector, hChild, i)
         FUN_004fb410(hChild, DAT_007dc020, DAT_007db820, DAT_007db020, &lNbObjects, 512);
     if (_lPass == 0)
     {
@@ -227,7 +227,7 @@ void fn_vInitDeadLoop(void)
     g_stEngineStructure.cCameraMode = 0;
     InitListOfCheapCharacterList();
     fn_vStartEngineClock();
-    fn_vReinitTheStaticHierarchie(SECT_hFatherSector);
+    fn_vReinitTheStaticHierarchie(SECT_g_hFatherSector);
 
     for (i = 0; i < 300; i++)
     {
@@ -313,7 +313,7 @@ void fn_vReinitTheMap(void)
     fn_vDestructAllFatherSonLinks();
     SAI_fn_bInitAllWhen(0x10);
     fn_vForceReinitAllObjects();
-    fn_vReinitTheStaticHierarchie(SECT_hFatherSector);
+    fn_vReinitTheStaticHierarchie(SECT_g_hFatherSector);
 
     for (i = 0; i < 300; i++)
     {

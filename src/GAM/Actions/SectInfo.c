@@ -135,10 +135,10 @@ void fn_vSectInfoInitForSingleCharacter(struct HIE_tdstSuperObject_* hCharacter,
 
 	hSectInfo = M_GetMSHandle(hCharacter,SectInfo);
 
-	testSO = (struct HIE_tdstSuperObject_*)SECT_fn_hResearchInWhatSectorIAm(SECT_hFatherSector,hPosition);
+	testSO = (struct HIE_tdstSuperObject_*)SECT_fn_hResearchInWhatSectorIAm(SECT_g_hFatherSector,hPosition);
 
 
-	hSectInfo->hCurrentSector = testSO ? testSO : HIE_fn_hGetChildNumber(SECT_hFatherSector,HIE_fn_lGetNumberOfChildren(SECT_hFatherSector)-1);
+	hSectInfo->hCurrentSector = testSO ? testSO : HIE_fn_hGetChildNumber(SECT_g_hFatherSector,HIE_fn_lGetNumberOfChildren(SECT_g_hFatherSector)-1);
 
 	SECT_fn_vSetCharacterPointerInCharacterList(hSectInfo->hNodeInSector, hCharacter);
 

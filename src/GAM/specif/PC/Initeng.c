@@ -440,7 +440,7 @@ void fn_vInitLevelLoop(void)
     fn_vInitAllObjectsWhenMapJustLoaded();
     CAM_fn_vInitCameras();
     FUN_00470ed0(GLI_g_p_stLightMapTexture);
-    g_hLoadedSuperObjectRoot = SECT_hFatherSector;
+    g_hLoadedSuperObjectRoot = SECT_g_hFatherSector;
     PLD_fn_vReinitPositionOfFixCharacters();
     SAI_fn_bInitAllWhen(2);
     fn_vInitDeadLoop();
@@ -457,10 +457,10 @@ void fn_vInitLevelLoop(void)
     InitArrayOfDynamicFunction(g_a_pfnDynamicFunction);
     IPT_fn_vResetInputEntry();
     PLA_fn_vInitHeaps();
-    bFirst = 0;
+    GAM_g_bFirst = 0;
     GLI_cGlobalFogIsOn = 0;
     GLI_vInitWaterplaneModule();
-    SCT_fn_vInitMirrorFlagForAllSectors(SECT_hFatherSector);
+    SCT_fn_vInitMirrorFlagForAllSectors(SECT_g_hFatherSector);
     IPT_fn_vActivateAllEntryElements();
     IPT_fn_vReadInput(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
     IPT_fn_vReadInput(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);

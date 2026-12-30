@@ -25,7 +25,6 @@ extern unsigned char g_bFrozenWhenStart;
 extern struct HIE_tdstSuperObject_* g_a_hSOCurrentMainSector[4];
 extern union _SND_tduRefEvt g_stBeginMapSoundEvent;
 extern int gp_lBeginMapSoundEventID;
-extern short hDevice;
 extern unsigned char g_bBeginMapSoundEventFlag;
 extern struct HIE_tdstSuperObject_* g_hLoadedSuperObjectRoot;
 

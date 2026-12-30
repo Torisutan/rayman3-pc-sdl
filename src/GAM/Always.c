@@ -195,7 +195,7 @@ struct HIE_tdstSuperObject_* fn_p_stAllocateAlways(int otObjectModelType, struct
             p_stPosition = POS_fn_p_stGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(h_stSuperObject));
             h_SOSector = GAM_fn_hGetCurrentSector(_hGenerator);
             if (!SECT_fn_bIsInBorderBox(p_stPosition, (struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(h_SOSector)))
-                h_SOSector = SECT_fn_hResearchInWhatSectorIAm(SECT_hFatherSector, p_stPosition);
+                h_SOSector = SECT_fn_hResearchInWhatSectorIAm(SECT_g_hFatherSector, p_stPosition);
             if (h_SOSector == NULL)
             {
                 g_stAlways.d_hAlwaysGenerator[MsNb] = NULL;

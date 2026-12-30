@@ -136,7 +136,7 @@ struct tdstViewportManagement_* g_pstBinaryViewport;
 struct tdst_EntryActions_ g_st_3DOS_EntryActions;
 struct HIE_tdstSuperObject_* gp_stNewActualWorld;
 int gp_stLight;
-struct HIE_tdstSuperObject_* SECT_hFatherSector;
+struct HIE_tdstSuperObject_* SECT_g_hFatherSector;
 struct HIE_tdstSuperObject_* gp_stInactiveDynamicWorld;
 struct HIE_tdstSuperObject_* SECT_hNewFatherSector;
 struct HIE_tdstSuperObject_* gp_stNewDynamicWorld;
@@ -625,12 +625,12 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
         PLD_M_vRead(struct HIE_tdstSuperObject_ *, gp_stDynamicWorld);
         p_cAddress += 4;
         PLD_M_vRead(struct HIE_tdstSuperObject_ *, gp_stInactiveDynamicWorld);
-        PLD_M_vRead(struct HIE_tdstSuperObject_ *, SECT_hFatherSector);
+        PLD_M_vRead(struct HIE_tdstSuperObject_ *, SECT_g_hFatherSector);
     }
     else
     {
         p_cAddress += 16;
-        PLD_M_vRead(struct HIE_tdstSuperObject_ *, SECT_hFatherSector);
+        PLD_M_vRead(struct HIE_tdstSuperObject_ *, SECT_g_hFatherSector);
     }
     PLD_M_vRead(struct tdstSubMapPosition_ *, gs_hFirstSubMapPosition);
     FUN_0049b9a0(0xC0, 1, &p_cAddress, &g_stAlways);

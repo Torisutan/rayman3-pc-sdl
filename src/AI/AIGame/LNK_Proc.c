@@ -83,7 +83,7 @@ float agoXParam;
 volatile int agoType;
 unsigned short ui_BCPindexWrite;
 unsigned short ui_BCPindexRead;
-struct GLI_tdstMaterial_* hVisualMaterial[3];
+struct GLI_tdstMaterial_* LNK_g_a3_hVisualMaterial[3];
 struct MTH3D_tdstVector_ vNullVector;
 
 __inline void LNK_vCheckStraightCollision(struct LinkActorType_* _p_link)
@@ -97,7 +97,7 @@ __inline void LNK_vCheckStraightCollision(struct LinkActorType_* _p_link)
     fn_CollisionRayCastLnKProc(p_link, &p_link->a_Cutpoint[0].Position, &stDiff, 0);
     if (g_stCollideResultPoint.xX == 0.0f && g_stCollideResultPoint.xY == 0.0f && g_stCollideResultPoint.xZ == 0.0f) {
     } else {
-        AGO_vAddParticle(45, &g_stCollideResultPoint, &g_stCollideResultPoint, hVisualMaterial[p_link->ui_Material], 4.0f);
+        AGO_vAddParticle(45, &g_stCollideResultPoint, &g_stCollideResultPoint, LNK_g_a3_hVisualMaterial[p_link->ui_Material], 4.0f);
         p_link->State = LS_Destroying;
         fn_StateConstructor(p_link);
     }
@@ -237,8 +237,8 @@ __inline void LNK_vDisplaySegment(struct LinkActorType_* p_link, unsigned char a
 
     if (agoType == 21) xParam = floorf(0.1f + LNK_xVectorGap(&p_link->a_Cutpoint[b].Position, &p_link->a_Cutpoint[a].Position) * (1.0f / 1.5f));
     else xParam = agoXParam;
-    if (p_link->bIsGhost || !p_link->p_GhostLinkSPO) AGO_vAddParticle(agoType, &p_link->a_Cutpoint[a].Position, &p_link->a_Cutpoint[b].Position, hVisualMaterial[p_link->bIsGhost ? 0 : 1], xParam);
-    else AGO_vAddParticle(51, &p_link->a_Cutpoint[a].Position, &p_link->a_Cutpoint[b].Position, hVisualMaterial[p_link->bIsGhost ? 0 : 1], xParam);
+    if (p_link->bIsGhost || !p_link->p_GhostLinkSPO) AGO_vAddParticle(agoType, &p_link->a_Cutpoint[a].Position, &p_link->a_Cutpoint[b].Position, LNK_g_a3_hVisualMaterial[p_link->bIsGhost ? 0 : 1], xParam);
+    else AGO_vAddParticle(51, &p_link->a_Cutpoint[a].Position, &p_link->a_Cutpoint[b].Position, LNK_g_a3_hVisualMaterial[p_link->bIsGhost ? 0 : 1], xParam);
 }
 
 struct tdstNodeInterpret_* LNK_fn_p_InitAll(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
@@ -295,7 +295,7 @@ struct tdstNodeInterpret_* LNK_fn_p_Init(struct HIE_tdstSuperObject_* p_SuperObj
         for (k = 0; k < 3; k++)
         {
             p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-            hVisualMaterial[k] = stValue.uDummy.uParam.hVisualMaterial;
+            LNK_g_a3_hVisualMaterial[k] = stValue.uDummy.uParam.hVisualMaterial;
         }
         p_link->xRay = 0.7f;
         p_link->ui_CutPointNb = cp = 2;
@@ -739,7 +739,7 @@ void fn_StateConstructor(struct LinkActorType_* p_link)
     case LS_CheckCollision:
         MTH3D_M_vCopyVector(&p_link->a_Cutpoint[1].Position, &p_link->a_Cutpoint[2].Position);
         vPointK = &p_link->a_Cutpoint[1].Position;
-        AGO_vAddParticle(45, vPointK, vPointK, hVisualMaterial[p_link->ui_Material], 4.0f);
+        AGO_vAddParticle(45, vPointK, vPointK, LNK_g_a3_hVisualMaterial[p_link->ui_Material], 4.0f);
         break;
     case LS_Launch:
         p_link->ulInitTime = p_link->ulPrevFrameTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
@@ -817,7 +817,7 @@ void FUN_004e71e0(struct LinkActorType_* p_link)
     fn_CollisionRayCastLnKProc(p_link, &p_link->a_Cutpoint[0].Position, &vDirection, 0);
     if (!MTH3D_M_bIsNullVector(&g_stCollideResultPoint))
     {
-        AGO_vAddParticle(45, &g_stCollideResultPoint, &g_stCollideResultPoint, hVisualMaterial[p_link->ui_Material], 4.0f);
+        AGO_vAddParticle(45, &g_stCollideResultPoint, &g_stCollideResultPoint, LNK_g_a3_hVisualMaterial[p_link->ui_Material], 4.0f);
         FUN_004e7090(p_link, LS_Destroying, 1);
     }
 }
@@ -908,7 +908,7 @@ void fn_CheckNewCutPoint(struct LinkActorType_* p_link, unsigned short k)
     {
         if (p_link->bStraightLink)
         {
-            AGO_vAddParticle(45, &g_stCollideResultPoint, &g_stCollideResultPoint, hVisualMaterial[p_link->ui_Material], 4.0f);
+            AGO_vAddParticle(45, &g_stCollideResultPoint, &g_stCollideResultPoint, LNK_g_a3_hVisualMaterial[p_link->ui_Material], 4.0f);
             FUN_004e7090(p_link, LS_Destroying, 1);
             return;
         }
@@ -1216,7 +1216,7 @@ int fn_DeleteLoops(struct LinkActorType_* p_link)
             MTH3D_M_vMulScalarVector(&p_link->a_Cutpoint[k + 1].Normal, 0.5f, &p_link->a_Cutpoint[k + 1].Normal);
             MTH3D_M_vMulScalarVector(&p_link->a_Cutpoint[k + 1].Speed, 0.3f, &p_link->a_Cutpoint[k + 1].Normal);
             fn_DeleteCutPoint(p_link, k + 2, i);
-            AGO_vAddParticle(45, &Ipoint->Point, &Ipoint->Point, hVisualMaterial[p_link->ui_Material], 4.0f);
+            AGO_vAddParticle(45, &Ipoint->Point, &Ipoint->Point, LNK_g_a3_hVisualMaterial[p_link->ui_Material], 4.0f);
         }
     }
     return bLoop;
@@ -1260,7 +1260,7 @@ unsigned char fn_Launch(struct LinkActorType_* p_link)
     }
     else
     {
-        AGO_vAddParticle(45, &g_stCollideResultPoint, &g_stCollideResultPoint, hVisualMaterial[p_link->ui_Material], 8.0f);
+        AGO_vAddParticle(45, &g_stCollideResultPoint, &g_stCollideResultPoint, LNK_g_a3_hVisualMaterial[p_link->ui_Material], 8.0f);
         return 2;
     }
 }
@@ -1526,9 +1526,9 @@ void FUN_004e9c00(struct LinkActorType_* p_link, unsigned short a, unsigned shor
     else
         xParam = agoXParam;
     if (!p_link->bIsGhost && p_link->p_GhostLinkSPO)
-        AGO_vAddParticle(51, &p_link->a_Cutpoint[a].Position, &p_link->a_Cutpoint[b].Position, hVisualMaterial[p_link->bIsGhost ? 0 : 1], xParam);
+        AGO_vAddParticle(51, &p_link->a_Cutpoint[a].Position, &p_link->a_Cutpoint[b].Position, LNK_g_a3_hVisualMaterial[p_link->bIsGhost ? 0 : 1], xParam);
     else
-        AGO_vAddParticle(agoType, &p_link->a_Cutpoint[a].Position, &p_link->a_Cutpoint[b].Position, hVisualMaterial[p_link->bIsGhost ? 0 : 1], xParam);
+        AGO_vAddParticle(agoType, &p_link->a_Cutpoint[a].Position, &p_link->a_Cutpoint[b].Position, LNK_g_a3_hVisualMaterial[p_link->bIsGhost ? 0 : 1], xParam);
 }
 
 void fn_DisplayLink(struct LinkActorType_* p_link, int displayMode)

@@ -294,7 +294,7 @@ void fn_vEndTransition(void)
     gp_stActualWorld = gp_stNewActualWorld;
     gp_stDynamicWorld = gp_stNewDynamicWorld;
     gp_stInactiveDynamicWorld = gp_stNewInactiveDynamicWorld;
-    SECT_hFatherSector = SECT_hNewFatherSector;
+    SECT_g_hFatherSector = SECT_hNewFatherSector;
 
     for (p_GraphChainedListNode = g_stEngineStructure.p_GraphChainedList; p_GraphChainedListNode; p_GraphChainedListNode = p_GraphChainedListNode->p_NextGraphChainedListNode)
     {

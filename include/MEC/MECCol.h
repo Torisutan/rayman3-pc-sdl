@@ -12,7 +12,6 @@ struct MTH3D_tdstVector_;
 #define MTH_DOT3_TO(_result, _ax, _ay, _az, _bx, _by, _bz) \
     _result = _ax * _bx + _ay * _by + _az * _bz;
 
-extern float xEps;
 extern struct DNM_stMecObstacle* g_a_stObstacle;
 extern unsigned char MEC_bSoftActorCollision;
 
