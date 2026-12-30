@@ -58,6 +58,7 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 69 | `GLI_lComputeSizeOfTexture` (`GLI/Specif/PC_Surface.c`, retail: 0x00496bca) | None: its caller asks for one level at most. | The width is halved only while the height is above 1. | The width is tested. |
 | 71 | `CPCSound`, the sound thread `fn_vSoundThread` (`SND/sndcpcstaticsound.cpp`, retail: 0x004253f7) | Memory is lost when a sound ends while a picture takes longer than 20 ms. | Every 20 ms the thread hands the callbacks to delete over and overwrites the list that the game has not emptied yet. | It hands them over when the list is empty. |
 | 72 | `CPCSound`, the sound thread `fn_vSoundThread` (`SND/sndcpcstaticsound.cpp`, retail: 0x004255d5) | A sound that is stopped or resumed at the moment its pause is reached stays paused; a stopped one is never deleted. | The state is set to paused without a look at what the game has asked for meanwhile. | It becomes paused only if a pause is still asked for. |
+| 74 | `GLI_vDrawAnimatedHatchSprites`, `GLI_vDrawAnimatedAlignedHatchSprites` (`GLI/Specif/PC_Quads.c`, retail: 0x0048d4fd) | Crash when the vertex buffer of the hatch sprites cannot be made or locked. | The other two ways to draw them look whether the lock worked, these write through the null pointer; `GLI_v_StopDrawingRain` unlocks a buffer that does not exist. | All of them test it, also after a full buffer was drawn. |
 
 ## Open: a fix would change what the player sees, decided when the game runs
 

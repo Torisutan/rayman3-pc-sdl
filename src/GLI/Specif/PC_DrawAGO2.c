@@ -57,7 +57,7 @@ void GLI_v_StopDrawingRain(struct GLD_tdstViewportAttributes_ *pViewport)
         GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, GLI_g_ulNbQuadVertices, 0, GLI_g_ulNbQuadVertices >> 1);
         GLI_g_ulNbQuadVertices = 0;
     }
-    else
+    else if (GLI_g_p_stQuadVertexBuffer != NULL)                        /* FIX(BUGS.md#74) */
         GLI_g_p_stQuadVertexBuffer->lpVtbl->Unlock(GLI_g_p_stQuadVertexBuffer);
 }
 

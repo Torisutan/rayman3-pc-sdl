@@ -272,12 +272,12 @@ void __cdecl GLI_vSetCurrentAnimatedTextureNumber(ACP_tdxHandleOfMaterial hMater
 
 void __cdecl GLI_vLockAnimatedTexture(ACP_tdxHandleOfMaterial _hMaterial)
 {
-	_hMaterial->uwFlags |= 1;
+	_hMaterial->uwFlags |= GLI_C_uwMaterialAnimationLocked;
 }
 
 void __cdecl GLI_vUnLockAnimatedTexture(ACP_tdxHandleOfMaterial _hMaterial)
 {
-	_hMaterial->uwFlags &= ~1;
+	_hMaterial->uwFlags &= ~GLI_C_uwMaterialAnimationLocked;
 }
 
 void __cdecl FUN_00485df0(ACP_tdxHandleOfMaterial _hMaterial, long bSwitch)
@@ -489,23 +489,23 @@ long __cdecl GLI_Material_fn_lSetTextureOp(ACP_tdxHandleOfMaterial _hVisualMat, 
 	return 0;
 }
 
-long __cdecl FUN_00486340(ACP_tdxHandleOfMaterial _hMaterial)
+long __cdecl GLI_lIsAnimatedHatchedMaterial(ACP_tdxHandleOfMaterial _hMaterial)
 {
-	if (_hMaterial && (GLI_ulGetMaterialFlags(_hMaterial) & 0xC) == 0xC)
+	if (_hMaterial && (GLI_ulGetMaterialFlags(_hMaterial) & (GLI_C_uwMaterialHatched | GLI_C_uwMaterialHatchAnimated)) == (GLI_C_uwMaterialHatched | GLI_C_uwMaterialHatchAnimated))
 		return 1;
 	return 0;
 }
 
-long __cdecl FUN_00486370(ACP_tdxHandleOfMaterial _hMaterial)
+long __cdecl GLI_lIsAlignedHatchedMaterial(ACP_tdxHandleOfMaterial _hMaterial)
 {
-	if (_hMaterial && (GLI_ulGetMaterialFlags(_hMaterial) & 0x14) == 0x14)
+	if (_hMaterial && (GLI_ulGetMaterialFlags(_hMaterial) & (GLI_C_uwMaterialHatched | GLI_C_uwMaterialHatchAligned)) == (GLI_C_uwMaterialHatched | GLI_C_uwMaterialHatchAligned))
 		return 1;
 	return 0;
 }
 
 long __cdecl GLI_lIsHatchedMaterial(ACP_tdxHandleOfMaterial _hMaterial)
 {
-	if (_hMaterial && (GLI_ulGetMaterialFlags(_hMaterial) & 4))
+	if (_hMaterial && (GLI_ulGetMaterialFlags(_hMaterial) & GLI_C_uwMaterialHatched))
 		return 1;
 	return 0;
 }

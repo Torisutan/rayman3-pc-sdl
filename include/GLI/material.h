@@ -7,6 +7,12 @@ struct GEO_tdstColor_;
 struct GLI_tdstMaterial_;
 struct GLI_tdstTexture_;
 
+/* uwFlags of a material */
+#define GLI_C_uwMaterialAnimationLocked 0x01
+#define GLI_C_uwMaterialHatched         0x04    /* drawn as sprites along hatch lines */
+#define GLI_C_uwMaterialHatchAnimated   0x08    /* the sprites' texture holds frames */
+#define GLI_C_uwMaterialHatchAligned    0x10    /* the sprites turn around the axis of their line */
+
 long GLI_lGetCurrentAnimatedTextureNumber(ACP_tdxHandleOfMaterial hMaterial);
 long GLI_lGetMaterialNumberOfAnimatedTexture(ACP_tdxHandleOfMaterial hMaterial);
 void GLI_xGetMaterialAmbientCoef(ACP_tdxHandleOfMaterial hMaterial, struct GEO_tdstColor_* p_stColor);
@@ -35,8 +41,8 @@ ACP_tdxBool GLI_xGetMultiTextureScrolling(ACP_tdxHandleOfMaterial hMaterial, lon
 void GLI_xRefreshAnimatedTexture(ACP_tdxHandleOfMaterial hMaterial);
 long __cdecl GLI_lIsHatchedMaterial(ACP_tdxHandleOfMaterial _hMaterial);
 void GLI_Material_fn_vInitMultiTexturePart(ACP_tdxHandleOfMaterial _hVisualMat);
-long __cdecl FUN_00486340(ACP_tdxHandleOfMaterial _hMaterial);
-long __cdecl FUN_00486370(ACP_tdxHandleOfMaterial _hMaterial);
+long __cdecl GLI_lIsAnimatedHatchedMaterial(ACP_tdxHandleOfMaterial _hMaterial);
+long __cdecl GLI_lIsAlignedHatchedMaterial(ACP_tdxHandleOfMaterial _hMaterial);
 long __cdecl FUN_00486270(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex, struct GLI_tdstTexture_ *_p_stTexture);
 struct GLI_tdstTexture_ *__cdecl FUN_00486300(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex);
 void __cdecl GLI_xDeleteMaterial( ACP_tdxHandleOfMaterial hMaterial );
