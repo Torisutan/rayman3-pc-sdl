@@ -73,6 +73,7 @@ struct tdstNodeInterpret_* fn_p_stSoundProcedureSendRequest(struct HIE_tdstSuper
         break;
     case eProc_SND_SendMusicRequestWithMarkers:
         g_bUseMarkersForNextRequest = 2;
+    /* falls through */
     case eProc_SND_SendMusicRequestSemaphore:
     case eProc_SND_SendMusicRequest:
         s32_TypeId = g_lSoundObjectTypeMusic;

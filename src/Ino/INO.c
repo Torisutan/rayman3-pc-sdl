@@ -626,6 +626,7 @@ long __cdecl INO_PC_wAcquireDeviceAndGetCaps(struct stDevice *pDevice)
                 {
                 case INO_C_uwJoystick:
                     pCaps->ucNbPOVs = (unsigned char)INO_PC_stDevCapsDX3.dwPOVs;
+                /* falls through */
                 case INO_C_uwMouse:
                     pCaps->ucNbAxes = (unsigned char)INO_PC_stDevCapsDX3.dwAxes;
                     break;

@@ -86,6 +86,7 @@ void fn_vBrainInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ 
         break;
     case OTI_WhenGameStart:
         p_stObject->h_Brain->bActiveDuringTransition = 0;
+    /* falls through */
     case OTI_MapLoaded:
         if ((p_stObject->h_StandardGame->ucMiscFlags & GAM_C_AllSecondPassDone) == 0)
             fn_vSecondPassOfMindLoading(AI_M_p_stGetMind(p_stObject), PLD_fn_bIsInFix(p_stObject), eObjectInit);

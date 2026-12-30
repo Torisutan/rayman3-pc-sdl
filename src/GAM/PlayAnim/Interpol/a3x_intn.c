@@ -938,7 +938,7 @@ void fn_vUpdateFrameMatrixForSubAnim(void* _p_stSuperObject, struct tdstFrame3d_
     }
 }
 
-int fn_v_MergePositions(struct tdstChannel_* p_stChannel, struct tdstAChannel_* p_stCurrentChannel, unsigned char bHierarchized)
+void fn_v_MergePositions(struct tdstChannel_* p_stChannel, struct tdstAChannel_* p_stCurrentChannel, unsigned char bHierarchized)
 {
     float xRatio;
     struct MTH3D_tdstVector_ stVector;

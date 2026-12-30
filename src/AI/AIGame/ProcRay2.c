@@ -298,6 +298,7 @@ struct tdstNodeInterpret_ *fn_p_stCode4AirPointsProcedures(struct HIE_tdstSuperO
 		break;
 	case eProc_EnlevePointsDair:
 		xSign = -1.0f;
+	/* falls through */
 	case eProc_AjoutePointsDair:
 		stExtendDatas4Ray.xAirPoints4Ray += xSign * M_GetSetParam_xValue(&stParam);
 		if (stExtendDatas4Ray.xAirPoints4Ray > stExtendDatas4Ray.xAirPointsMax4Ray)
@@ -307,6 +308,7 @@ struct tdstNodeInterpret_ *fn_p_stCode4AirPointsProcedures(struct HIE_tdstSuperO
 		break;
 	case eProc_EnlevePointsDairMax:
 		xSign = -1.0f;
+	/* falls through */
 	case eProc_AjoutePointsDairMax:
 		stExtendDatas4Ray.xAirPointsMax4Ray += xSign * M_GetSetParam_xValue(&stParam);
 		if (stExtendDatas4Ray.xAirPointsMax4Ray < 0.0f)
@@ -680,6 +682,7 @@ struct tdstNodeInterpret_ *fn_p_stSPOSuperimpoed(struct HIE_tdstSuperObject_ *p_
 				DestinationViewport = 0;
 			ViewportIndex = DestinationViewport;
 		}
+	/* falls through */
 	case eProc_SetSuperimposed:
 		{
 			struct MAT_tdstTransformation_ *hPersoGlobalMatrix;
@@ -2310,6 +2313,7 @@ struct tdstNodeInterpret_* fn_p_stSetCinemascopeRatio(struct HIE_tdstSuperObject
     switch (eProcedureId) {
     case eProc_SetCinemascopeRatio:
         fn_vSetCinemascopeRatio(stParam.uDummy.uParam.lValue);
+        break;      /* FIX(BUGS.md#34) */
     default:
         fn_vOnAIErm_M_UpdateLastError(39, 0);
     }

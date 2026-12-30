@@ -40,6 +40,7 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 30 | Start of the program (`rm3/gameitf.c`, retail: 0x00401935) | "CompleteInstall" may count as missing. | The registry is asked with a size that was never set. | The size of the value. |
 | 31 | `PostponedPlay::fs_pPopLast` (`SND/sndpostponedplay.hpp`, retail: 0x0040da6a) | None in retail. A sound that waits may lose its last command when playing it lets another wait; another compiler may drop its data. | The entry is freed before it is used. | Freed after. |
 | 33 | `FUN_0048b1d0` (`GLI/Specif/PC_ShadowVol.c`, retail: 0x0048b1d0) | Crash or damaged stack when an object with more than 500 points throws a shadow volume. | One distance per point goes into a table for 500, without a test. | A table for the points of the object. |
+| 34 | `fn_p_stSetCinemascopeRatio` (`AI/AIGame/ProcRay2.c`, retail: 0x004c9226) | None seen; every call by a script reports an error. | The `break` before `default` is missing. | It is there. |
 
 ## Open: a fix would change what the player sees, decided when the game runs
 
@@ -49,6 +50,7 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 14 | `FUN_0051c300` (`SPO/HieDraw.c:387`) | `!ulOptionFlags & 1` is meant as `!(ulOptionFlags & 1)`: with any other option set they are missing in mirrors. |
 | 15 | `fn_xIntersectSegmentWithRepositioningSuperObject` (`SPO/HiePick.c:89`) | `!bits & 0x200` is always 0: the custom bit never excludes an object. |
 | 32 | `AGO3_CustomRipple::Init` (`Ago/AGO3.cpp`, retail: 0x004afd29) | Only X of the direction is tested for 0 before the ripple starts: one that runs exactly along Y or Z is not drawn. Y and Z were probably meant as well. |
+| 35 | `fn_lAToI` (`GAM/Basic.c`, retail: 0x00444e37) | The test for a text that is no number asks for a letter below '0' and above '9' at once and never reports one. Reporting it could stop the game where retail goes on with 0. |
 
 ## Compared with Rayman 2 and not present
 

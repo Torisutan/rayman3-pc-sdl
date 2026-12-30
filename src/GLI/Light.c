@@ -307,6 +307,7 @@ void FUN_004969f0(struct GLI_tdstLight_ *p_stLight, void *p_vUnknown, struct GEO
         return;
     case 0:
         p_stColor->xA += p_stLight->stColor.xA;
+    /* falls through */
     case 2:
         if (FUN_00492730())
         {
@@ -445,6 +446,7 @@ void FUN_00496290(struct GLI_tdstLight_ **d_p_stLights, struct GEO_tdstGeometric
             case 8:
                 if (FUN_00492730())
                     break;
+            /* falls through */
             case GLI_C_lSphericalLight:
                 if (GLI_fn_bLightTouchesObject(*p_p_stLight))
                     FUN_00494f60(*p_p_stLight);

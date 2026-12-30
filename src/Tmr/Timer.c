@@ -15,13 +15,10 @@ struct _tdstTimer a_stTimerTab[16];
 
 void HIE_vSetCharactereRLI(unsigned char ucNbRLI, unsigned char ucIndex1, unsigned char ucIndex2, float xPercent)
 {
-    if (ucNbRLI <= 2 || ucNbRLI >= 0)
-    {
-        g_ucNbRLIUse = ucNbRLI;
-        g_ucIndex1 = (char)ucIndex1 - 1;
-        g_ucIndex2 = (char)ucIndex2 - 1;
-        g_xPercent = xPercent;
-    }
+    g_ucNbRLIUse = ucNbRLI;
+    g_ucIndex1 = (char)ucIndex1 - 1;
+    g_ucIndex2 = (char)ucIndex2 - 1;
+    g_xPercent = xPercent;
 }
 
 void __cdecl fn_vAddTimerValues(struct _stTimerCount* stOp1, struct _stTimerCount* stOp2)

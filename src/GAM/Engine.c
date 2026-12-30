@@ -93,11 +93,13 @@ void fn_vChooseTheGoodInit(void)
     case 10:
         g_stEngineStructure.eEngineMode = 1;
 
+    /* falls through */
     case 1:
         fn_vFirstInitEngine();
         fn_vFreeNextLevelName();
         fn_vChangeEngineMode(3);
 
+    /* falls through */
     case 3:
         GAM_fn_vActualizeAllGameViewportSize();
         fn_vInitGameLoop();

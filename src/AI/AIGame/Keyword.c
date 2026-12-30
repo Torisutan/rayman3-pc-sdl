@@ -249,31 +249,37 @@ struct tdstNodeInterpret_* fn_p_stIfKeyWord(struct HIE_tdstSuperObject_* p_Super
         {
         case eKeyWord_IfNot2:
             cInvert = 1;
+        /* falls through */
         case eKeyWord_If2:
             cMax = gcGlobAleat & 0x01;
             goto ComIf;
         case eKeyWord_IfNot4:
             cInvert = 1;
+        /* falls through */
         case eKeyWord_If4:
             cMax = gcGlobAleat & 0x03;
             goto ComIf;
         case eKeyWord_IfNot8:
             cInvert = 1;
+        /* falls through */
         case eKeyWord_If8:
             cMax = gcGlobAleat & 0x07;
             goto ComIf;
         case eKeyWord_IfNot16:
             cInvert = 1;
+        /* falls through */
         case eKeyWord_If16:
             cMax = gcGlobAleat & 0x0F;
             goto ComIf;
         case eKeyWord_IfNot32:
             cInvert = 1;
+        /* falls through */
         case eKeyWord_If32:
             cMax = gcGlobAleat & 0x1F;
             goto ComIf;
         case eKeyWord_IfNot64:
             cInvert = 1;
+        /* falls through */
         case eKeyWord_If64:
             cMax = gcGlobAleat & 0x3F;
             goto ComIf;

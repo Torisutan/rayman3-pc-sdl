@@ -222,6 +222,7 @@ void fn_vLightInit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_
 	case OTI_MapLoaded:
 		fn_vLightInitValueSAI(p_stObject->h_MSLight);
 		fn_vLightSavedValueSAI(p_stObject->h_MSLight);
+	/* falls through */
 	case OTI_WhenGameStart:
 		if ((short)GLI_lGetLightType(fn_p_stMSLightGetLight(p_stObject->h_MSLight))!=GLI_C_lHotSpotLight)
 		{
@@ -232,6 +233,7 @@ void fn_vLightInit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_
 			p_stObject->h_MSLight->p_stVisuLight=fn_pCreateCone(fn_xMSLightGetOffsetX(p_stObject->h_MSLight),fn_xMSLightGetOffsetY(p_stObject->h_MSLight),fn_xMSLightGetOffsetZ(p_stObject->h_MSLight),MTH_C_ONE);
 		}
 
+	/* falls through */
 	case OTI_AlwaysCreated:
 	case OTI_PlayerDead:
 	case OTI_ReinitTheMap:

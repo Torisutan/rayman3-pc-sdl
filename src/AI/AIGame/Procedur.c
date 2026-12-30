@@ -1750,6 +1750,7 @@ struct tdstNodeInterpret_* fn_p_stChangeActionProcedure(struct HIE_tdstSuperObje
     {
     case eProc_ChangeActionSmoothNoSpeed:
         g_bNoSpeedForIntermAnim = TRUE;
+    /* falls through */
     case eProc_ChangeActionSmooth:
     case eProc_ChangeActionForceSmooth:
     case eProc_ChangeActionRandomSmooth:
@@ -1943,6 +1944,7 @@ struct tdstNodeInterpret_* fn_p_stTransparenceProcedure(struct HIE_tdstSuperObje
         if (hNewSuperObjPerso == NULL)
             break;
         hNewSuperObjPerso->ulFlags |= 0x10000;
+    /* falls through */
     case eProc_SetTransparency:
         xValue = (stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue;
         if (MTH_M_bLessZero(xValue))
@@ -1964,6 +1966,7 @@ struct tdstNodeInterpret_* fn_p_stTransparenceProcedure(struct HIE_tdstSuperObje
         if (hModule == NULL)
             break;
         bModule = 1;
+    /* falls through */
     case eProc_TransparentDisplay:
         lValue = hNewSuperObjPerso->lDrawModeMask;
         if (stParam.uDummy.uParam.lValue)

@@ -664,6 +664,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_st3DFunc(
 
         lGlobalAxis = 0;
 
+    /* falls through */
     case eFunc_GetModuleAbsolutePosition:
     case eFunc_GetModuleSighting:
     case eFunc_GetModuleHorizon:

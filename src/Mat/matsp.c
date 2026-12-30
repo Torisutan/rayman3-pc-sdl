@@ -766,6 +766,7 @@ void MAT_fn_vCompose(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTran
         case MAT_eTransform_RotationZoom:
         case MAT_eTransform_RotationScale:
             bTestScale = 1;
+        /* falls through */
         case MAT_eTransform_ComplexRotationScale:
             hResult->eType = _hB->eType;
             bComposeMatrixes = 1;
@@ -800,6 +801,7 @@ void MAT_fn_vCompose(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTran
         case MAT_eTransform_RotationZoom:
         case MAT_eTransform_RotationScale:
             bTestScale = 1;
+        /* falls through */
         case MAT_eTransform_ComplexRotationScale:
             hResult->eType = MAT_eTransform_ComplexRotationScale;
             bComposeMatrixes = 1;
@@ -841,6 +843,7 @@ void MAT_fn_vCompose(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTran
             }
             hResult->eType = MAT_eTransform_Zoom;
             uiSimplification++;
+        /* falls through */
         case MAT_eTransform_Zoom:
             if (MTH_M_xAbs(hResult->stScaleVector.xX - 1.0f) < 0.0001f)
             {
@@ -856,6 +859,7 @@ void MAT_fn_vCompose(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTran
             }
             hResult->eType = MAT_eTransform_RotationZoom;
             uiSimplification++;
+        /* falls through */
         case MAT_eTransform_RotationZoom:
             if (MTH_M_xAbs(hResult->stScaleVector.xX - 1.0f) < 0.0001f)
             {
@@ -1097,6 +1101,7 @@ void MAT_fn_vComposeWithoutTranslation(struct MAT_tdstTransformation_* _hDest, s
             }
             hResult->eType = MAT_eTransform_Zoom;
             uiSimplification++;
+        /* falls through */
         case MAT_eTransform_Zoom:
             if (MTH_M_xAbs(hResult->stScaleVector.xX - 1.0f) < 0.0001f)
             {
@@ -1112,6 +1117,7 @@ void MAT_fn_vComposeWithoutTranslation(struct MAT_tdstTransformation_* _hDest, s
             }
             hResult->eType = MAT_eTransform_RotationZoom;
             uiSimplification++;
+        /* falls through */
         case MAT_eTransform_RotationZoom:
             if (MTH_M_xAbs(hResult->stScaleVector.xX - 1.0f) < 0.0001f)
             {
@@ -1302,6 +1308,7 @@ unsigned char MAT_fn_bAreEquivalent(struct MAT_tdstTransformation_* _hTransform1
             MTH_M_bEqual(_hTransform1->stScaleVector.xY, _hTransform2->stScaleVector.xY) &&
             MTH_M_bEqual(_hTransform1->stScaleVector.xZ, _hTransform2->stScaleVector.xZ)))
             return 0;
+    /* falls through */
     case MAT_eTransform_Translation:
         bEquivalent = (MTH_M_bEqual(_hTransform1->stTransformMatrix.stCol_3.xX, _hTransform2->stTransformMatrix.stCol_3.xX) &&
             MTH_M_bEqual(_hTransform1->stTransformMatrix.stCol_3.xY, _hTransform2->stTransformMatrix.stCol_3.xY) &&
@@ -1351,6 +1358,7 @@ unsigned char MAT_fn_bAreEquivalentWithEps(struct MAT_tdstTransformation_* _hTra
     case MAT_eTransform_Scale:
         if (!(MTH4D_bEqualVectorWithEpsilon(&_hTransform1->stScaleVector, &_hTransform2->stScaleVector, _xEps)))
             return 0;
+    /* falls through */
     case MAT_eTransform_Translation:
         bEquivalent = (MTH4D_bEqualVectorWithEpsilon(&_hTransform1->stTransformMatrix.stCol_3, &_hTransform2->stTransformMatrix.stCol_3, _xEps));
         break;

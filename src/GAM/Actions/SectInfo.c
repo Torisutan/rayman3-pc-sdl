@@ -76,6 +76,7 @@ void fn_vSectInfoInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeIn
     {
     case OTI_MapLoaded:
         p_stObject->h_SectInfo->hCurrentSector = NULL;
+    /* falls through */
     case OTI_LoadSavedGame:
     case OTI_ReinitTheMap:
     case OTI_PlayerDead:

@@ -433,6 +433,7 @@ struct tdstNodeInterpret_ * fn_p_st3DProc_ForReorientation(struct HIE_tdstSuperO
 		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
 		bGlobalVectors = M_GetSetParam_ucValue(&stParam);
 		bTranslationChanged |= (eProcedureId == eProc_SetFullModuleOrientationWithOffset);
+	/* falls through */
 	case eProc_SetFullPersoOrientation:
 	case eProc_SetFullPersoOrientationWithOffset:
 		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -871,6 +872,7 @@ struct tdstNodeInterpret_ *fn_p_st3DProc(
 		}
 		hChannelSuperObject = fn_hGetSuperObjectInChannel(M_GetMSHandle(hNewSuperObjPerso,3dData)->hArrayOfChannels, ucChannel);
 		M_EvalNextParameter(&stParam);
+	/* falls through */
 	case eProc_RotatePersoAroundVectorWithOffset:
 		stPositionToReach = M_GetSetParam_stVectorValue(&stParam);
 		M_EvalNextParameter(&stParam);
@@ -890,6 +892,7 @@ struct tdstNodeInterpret_ *fn_p_st3DProc(
 		}
 		hChannelSuperObject = fn_hGetSuperObjectInChannel(M_GetMSHandle(hNewSuperObjPerso,3dData)->hArrayOfChannels, ucChannel);
 		M_EvalNextParameter(&stParam);
+	/* falls through */
 	case eProc_RotatePersoAroundVector:
 		stPositionToReach = M_GetSetParam_stVectorValue(&stParam);
 		M_EvalNextParameter(&stParam);
@@ -932,6 +935,7 @@ struct tdstNodeInterpret_ *fn_p_st3DProc(
 		}
 		hChannelSuperObject = fn_hGetSuperObjectInChannel(M_GetMSHandle(hNewSuperObjPerso,3dData)->hArrayOfChannels, ucChannel);
 		M_EvalNextParameter(&stParam);
+	/* falls through */
 	case eProc_ZoomPerso:
 		stPositionToReach = M_GetSetParam_stVectorValue(&stParam);
 		bGlobalAxis = 1;
@@ -947,6 +951,7 @@ struct tdstNodeInterpret_ *fn_p_st3DProc(
 		}
 		hChannelSuperObject = fn_hGetSuperObjectInChannel(M_GetMSHandle(hNewSuperObjPerso,3dData)->hArrayOfChannels, ucChannel);
 		M_EvalNextParameter(&stParam);
+	/* falls through */
 	case eProc_RotatePersoAroundXwithOffset:
 	case eProc_RotatePersoAroundYwithOffset:
 	case eProc_RotatePersoAroundZwithOffset:
@@ -968,6 +973,7 @@ struct tdstNodeInterpret_ *fn_p_st3DProc(
 		}
 		hChannelSuperObject = fn_hGetSuperObjectInChannel(M_GetMSHandle(hNewSuperObjPerso,3dData)->hArrayOfChannels, ucChannel);
 		M_EvalNextParameter(&stParam);
+	/* falls through */
 	case eProc_RotatePersoAroundX:
 	case eProc_RotatePersoAroundY:
 	case eProc_RotatePersoAroundZ:
@@ -1047,6 +1053,7 @@ struct tdstNodeInterpret_ *fn_p_st3DProc(
 		case eProc_RotateModuleAroundVectorWithOffset:
 		case eProc_RotatePersoAroundVectorWithOffset:
 			MAT_fn_vApplyOnVector(&stTempVector, hGLobalMovedMatrix, &stGlobalTranslation);
+		/* falls through */
 		case eProc_RotateModuleAroundVector:
 		case eProc_RotatePersoAroundVector:
 				MTH3D_M_vNormalizeVector(&stPositionToReach, &stPositionToReach);
@@ -1063,6 +1070,7 @@ struct tdstNodeInterpret_ *fn_p_st3DProc(
 			break;
 		case eProc_ZoomPerso:
 			bScaleChanged = 1;
+		/* falls through */
 		case eProc_ZoomModule:
 			if ( HIE_fn_SO_bHasNoTransformationMatrix(hNewSuperObjPerso) )
 			{
@@ -1088,6 +1096,7 @@ struct tdstNodeInterpret_ *fn_p_st3DProc(
 		case eProc_RotatePersoAroundYwithOffset:
 		case eProc_RotatePersoAroundZwithOffset:
 			MAT_fn_vApplyOnVector(&stTempVector, hGLobalMovedMatrix, &stPositionToReach);
+		/* falls through */
 		case eProc_RotateModuleAroundX:
 		case eProc_RotateModuleAroundY:
 		case eProc_RotateModuleAroundZ:
@@ -1142,6 +1151,7 @@ struct tdstNodeInterpret_ *fn_p_st3DProc(
 		case eProc_ChangePersoSightingWithOffset:
 		case eProc_ChangeModuleSightingWithOffset:
 			MAT_fn_vApplyOnVector(&M_GetSetParam_stVertexValue(&stParam), hGLobalMovedMatrix, &stGlobalTranslation);
+		/* falls through */
 		case eProc_ChangePersoAnySighting:
 		case eProc_ChangeModuleSighting:
 			{
@@ -1197,6 +1207,7 @@ label_RelativeMovePerso:
 		case eProc_SetModuleAbsolutePosition:
 			if (!bGlobalAxis)
 				MAT_fn_vApplyOnVertex(&stPositionToReach, &stPersoToWorldMatrix, &stPositionToReach);
+		/* falls through */
 		case eProc_SetPersoAbsolutePosition:
 label_SetPersoAbsolutePosition:
 			POS_fn_vGetTranslationVector(hGLobalMovedMatrix, &stGlobalTranslation);
@@ -1375,6 +1386,7 @@ struct tdstNodeInterpret_* fn_p_stChangeScreen(struct HIE_tdstSuperObject_* p_Su
         break;
     case eProc_ChangeScreenPosPercent:
         ulChangeScreenPositionInPercent = 1;
+    /* falls through */
     case eProc_ChangeScreenPos:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         lVal1 = stParam.uDummy.uParam.lValue;
@@ -2295,6 +2307,7 @@ struct tdstNodeInterpret_* fn_SPO_p_stChangeFlag(struct HIE_tdstSuperObject_* p_
                 param0 = param0->hNextBrotherDyn;
             } while (param0);
         }
+    /* falls through */
     case eProc_SPO_ChangeFlag:
         ulFlags = hSPO->ulFlags;
         ulMask = 1 << lFlag;

@@ -185,6 +185,7 @@ void fn_v3dDataInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit
         p_stObject->h_3dData->hArrayOfChannels = NULL;
         p_stObject->h_3dData->ulNumberOfChannels = p_stObject->h_3dData->h_Family->ulNumberOfChannels;
 
+    /* falls through */
     case OTI_LoadSavedGame:
     case OTI_PlayerDead:
     case OTI_ReinitTheMap:
@@ -218,6 +219,7 @@ void fn_v3dDataInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit
         p_stObject->h_3dData->bSkipCurrentFrame = FALSE;
         p_stObject->h_3dData->cLightCounter = -1;
 
+    /* falls through */
     case OTI_AlwaysCreated:
         fn_vInitMorphList(&(p_stObject->h_3dData->hMorphChannelList));
 

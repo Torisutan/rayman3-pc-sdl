@@ -189,9 +189,11 @@ void MAT_fn_vZoom(struct MAT_tdstTransformation_* _hTransform, float _xZoomFacto
         break;
     case MAT_eTransform_Rotation:
         _hTransform->eType = MAT_eTransform_RotationZoom;
+    /* falls through */
     case MAT_eTransform_RotationZoom:
     case MAT_eTransform_RotationScale:
         MTH3D_M_vMulScalarVector(&_hTransform->stScaleVector, _xZoomFactor, &_hTransform->stScaleVector);
+    /* falls through */
     case MAT_eTransform_ComplexRotationScale:
         MTH4D_vMulScalarVector(&p_stMatrix->stCol_0, _xZoomFactor, &p_stMatrix->stCol_0);
         MTH4D_vMulScalarVector(&p_stMatrix->stCol_1, _xZoomFactor, &p_stMatrix->stCol_1);

@@ -407,6 +407,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stCode4PointsDair(
     case eFunc_EnleveEtLitPointsDair:
         xSign = MTH_C_MinusONE;
 
+    /* falls through */
     case eFunc_AjouteEtLitPointsDair:
         {
 
@@ -427,6 +428,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stCode4PointsDair(
     case eFunc_EnleveEtLitPointsDairMax:
         xSign = MTH_C_MinusONE;
 
+    /* falls through */
     case eFunc_AjouteEtLitPointsDairMax:
         {
 
@@ -784,6 +786,7 @@ struct tdstNodeInterpret_* fn_p_stCode4PersoLePlusProche(struct HIE_tdstSuperObj
     case eFunc_NearerActorOfFamilyInFOVWithOffsetExtended:
         M_EvalNextParameter(&stParam);
         hFamily = M_GetSetParam_hFamily(&stParam);
+    /* falls through */
     case eFunc_NearerActorInFieldOfVision:
     case eFunc_NearerActorInFieldOfVisionExtended:
     case eFunc_NearerActorInFieldOfVisionWithOffset:
@@ -928,6 +931,7 @@ struct tdstNodeInterpret_* fn_p_stGraphToWayFunction(struct HIE_tdstSuperObject_
         return p_stTree;
     case eFunc_NetworkBuildOrderedPathCircular:
         bIsCircular = 1;
+    /* falls through */
     case eFunc_NetworkBuildOrderedPath:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         hWayPoint1 = p_stValue->uDummy.uParam.m_hWayPoint;
@@ -949,6 +953,7 @@ struct tdstNodeInterpret_* fn_p_stGraphToWayFunction(struct HIE_tdstSuperObject_
         return p_stTree;
     case eFunc_NetworkBuildRandomCircularPath:
         bIsCircular = 1;
+    /* falls through */
     case eFunc_NetworkBuildRandomPath:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         hWayPoint1 = p_stValue->uDummy.uParam.m_hWayPoint;
@@ -970,6 +975,7 @@ struct tdstNodeInterpret_* fn_p_stGraphToWayFunction(struct HIE_tdstSuperObject_
         return p_stTree;
     case eFunc_NetworkAllocateGraphToMSWayCircular:
         bIsCircular = 1;
+    /* falls through */
     case eFunc_NetworkAllocateGraphToMSWay:
         if (h_MSWay == NULL || hGraph == NULL) {
             p_stValue->uDummy.uParam.lValue = 0;
@@ -1330,6 +1336,7 @@ struct tdstNodeInterpret_* fn_p_stCloserWPInGraph(struct HIE_tdstSuperObject_* p
 		M_EvalNextParameter(p_stValue);
 		hWayPoint2 = M_GetSetParam_WayPointValue(p_stValue);
 
+	/* falls through */
 	case eFunc_ReseauWPLePlusProche:
 	case eFunc_ReseauWPLePlusProcheZPoids:
 	case eFunc_ReseauWPLePlusProcheAvecAngle:
@@ -1417,6 +1424,7 @@ struct tdstNodeInterpret_* fn_p_stCloserWPInGraph(struct HIE_tdstSuperObject_* p
 		M_EvalNextParameter(p_stValue);
 		lTypeOfWPToTest = (long)M_GetSetParam_CapsValue(p_stValue);
 
+	/* falls through */
 	case eFunc_ReseauWPLePlusDansLAxe:
 		{
 			struct MTH3D_tdstVector_ stAxisVector, stPersoWaypointVector;

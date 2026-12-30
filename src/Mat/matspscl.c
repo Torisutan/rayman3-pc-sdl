@@ -54,6 +54,7 @@ void MAT_fn_vScale(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tds
         break;
     case MAT_eTransform_Zoom:
         _hTransform->eType = MAT_eTransform_Scale;
+    /* falls through */
     case MAT_eTransform_Scale:
         p_stMatrix->stCol_0.xX *= _p_stScale->xX;
         p_stMatrix->stCol_1.xY *= _p_stScale->xY;
@@ -62,8 +63,10 @@ void MAT_fn_vScale(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tds
     case MAT_eTransform_Rotation:
     case MAT_eTransform_RotationZoom:
         _hTransform->eType = MAT_eTransform_RotationScale;
+    /* falls through */
     case MAT_eTransform_RotationScale:
         MTH3D_M_vScaleVector((struct MTH3D_tdstVector_*)&_hTransform->stScaleVector, (struct MTH3D_tdstVector_*)&_hTransform->stScaleVector, _p_stScale);
+    /* falls through */
     case MAT_eTransform_ComplexRotationScale:
         MTH4D_vMulScalarVector(&p_stMatrix->stCol_0, _p_stScale->xX, &p_stMatrix->stCol_0);
         MTH4D_vMulScalarVector(&p_stMatrix->stCol_1, _p_stScale->xY, &p_stMatrix->stCol_1);
@@ -92,6 +95,7 @@ void MAT_fn_vSetZoom(struct MAT_tdstTransformation_* _hTransform, float _xZoomFa
     case MAT_eTransform_Translation:
     case MAT_eTransform_Scale:
         _hTransform->eType = MAT_eTransform_Zoom;
+    /* falls through */
     case MAT_eTransform_Zoom:
         p_stMatrix->stCol_0.xX = p_stMatrix->stCol_1.xY = p_stMatrix->stCol_2.xZ = _xZoomFactor;
         MTH4D_vSetVector(&_hTransform->stScaleVector, _xZoomFactor, _xZoomFactor, _xZoomFactor, 1.0f);
@@ -106,6 +110,7 @@ void MAT_fn_vSetZoom(struct MAT_tdstTransformation_* _hTransform, float _xZoomFa
         break;
     case MAT_eTransform_RotationScale:
         _hTransform->eType = MAT_eTransform_RotationZoom;
+    /* falls through */
     case MAT_eTransform_RotationZoom:
         MTH4D_vMulScalarVector(&p_stMatrix->stCol_0, _xZoomFactor / _hTransform->stScaleVector.xX, &p_stMatrix->stCol_0);
         MTH4D_vMulScalarVector(&p_stMatrix->stCol_1, _xZoomFactor / MAT_xComponent(_hTransform->stScaleVector.xY), &p_stMatrix->stCol_1);
@@ -143,6 +148,7 @@ void MAT_fn_vSetScale(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_
     case MAT_eTransform_Translation:
     case MAT_eTransform_Zoom:
         _hTransform->eType = MAT_eTransform_Scale;
+    /* falls through */
     case MAT_eTransform_Scale:
         p_stMatrix->stCol_0.xX = _p_stScale->xX;
         p_stMatrix->stCol_1.xY = _p_stScale->xY;
@@ -159,6 +165,7 @@ void MAT_fn_vSetScale(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_
         break;
     case MAT_eTransform_RotationZoom:
         _hTransform->eType = MAT_eTransform_RotationScale;
+    /* falls through */
     case MAT_eTransform_RotationScale:
         MTH4D_vMulScalarVector(&p_stMatrix->stCol_0, _p_stScale->xX / _hTransform->stScaleVector.xX, &p_stMatrix->stCol_0);
         MTH4D_vMulScalarVector(&p_stMatrix->stCol_1, _p_stScale->xY / _hTransform->stScaleVector.xY, &p_stMatrix->stCol_1);

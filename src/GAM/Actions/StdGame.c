@@ -151,6 +151,7 @@ void fn_vStdGameInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit
         fn_vStandardGameSetIsActivable(p_stObject->h_StandardGame,1);
         if (fn_ulStandardGameGetCustomBits(p_stObject->h_StandardGame) & GAM_C_CustBitRayman)
             fn_vStdGamePlayerSavedValueSAI(p_stObject->h_StandardGame);
+    /* falls through */
     case OTI_WhenGameStart:
         if (!fn_bIsAllSecondPassDone(p_stObject->h_StandardGame))
             fn_vStdGameInitValueSAI(p_stObject->h_StandardGame);
