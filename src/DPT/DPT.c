@@ -28,7 +28,7 @@ void fn_vSetSaveGameDataPath(char* _p_szPath)
     strcpy(g_stDataPath.szSaveGame, _p_szPath);
 }
 
-char* FUN_0055a930(void)
+char* fn_szGetSaveGamePathOfUbiIni(void)
 {
     static char szSaveDir[260];
     char szIniFile[260];
@@ -41,12 +41,12 @@ char* FUN_0055a930(void)
     return szSaveDir;
 }
 
-void FUN_0055a9e0(char* _p_szPath)
+void fn_vSetVideosDataPath(char* _p_szPath)
 {
     strcpy(g_stDataPath.szVideo, _p_szPath);
 }
 
-char* FUN_0055aa00(void)
+char* fn_szGetVideosDataPath(void)
 {
     return g_stDataPath.szVideo;
 }

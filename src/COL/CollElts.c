@@ -6,16 +6,16 @@
 #include "GEO.h"
 
 
-unsigned char DAT_005caf2c = 0xFF;
+unsigned char g_ucCOLModuleId = 0xFF;
 
 #define COL_ELEMENTTYPE_SPHERES 7
 
 #define COL_ELEMENTTYPE_ALIGNEDBOXES 8
 
-void FUN_00554fc0(void)
+void COL_fn_vFirstInit(void)
 {
-    if (DAT_005caf2c == C_ucModuleNotInitialized)
-        DAT_005caf2c = Erm_fn_ucInitErrMsg();
+    if (g_ucCOLModuleId == C_ucModuleNotInitialized)
+        g_ucCOLModuleId = Erm_fn_ucInitErrMsg();
 }
 
 void COL_vGetGameMaterialOfIndexedTriangles(struct COL_tdstCollideObject_* hObject, short hElement, struct GMT_tdstGameMaterial_** p_hMaterial)

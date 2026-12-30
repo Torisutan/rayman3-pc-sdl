@@ -24,9 +24,9 @@ void fn_vReleaseMergeA3dGeneral(unsigned short _uwIndex);
 void fn_v_InitInterpol(void);
 void fn_v_InterpolBetweenKeys(struct tdstKeyFrame_* _p_stKey1, struct tdstKeyFrame_* _p_stKey2, struct tdstChannel_* _p_stChannel, struct stInterpolatedPosition* _p_stResult, unsigned char _bHierarchized, float _xT);
 
-void FUN_00454510(void);
+void fn_vDesInitAnimStacksOfLevel(void);
 
-void FUN_004543e0(void);
-void FUN_004544e0(long lBank, unsigned short uwType, unsigned long ulNumber);
+void fn_vFirstInitAnimStacks(void);
+void fn_vSetMaxPosOfAnimStack(long lBank, unsigned short uwType, unsigned long ulNumber);
 
 #endif

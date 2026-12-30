@@ -4,12 +4,12 @@
 
 extern "C"
 {
-extern int  DAT_005be748;
+extern int  g_bOneTrameThreadIsIdle;
 extern char g_szCDRomPath[];
 extern char GAM_g_szGameDirectory[];
-unsigned char FUN_004475a0(void);
-void FUN_00447860(void);
-void FUN_00447890(void);
+unsigned char fn_bIsTransitionRunning(void);
+void fn_vEnterOneTrameCriticalSection(void);
+void fn_vLeaveOneTrameCriticalSection(void);
 
 FILE *FUN_00424aa0(const char *czName, const char *czMode)
 {
@@ -18,8 +18,8 @@ FILE *FUN_00424aa0(const char *czName, const char *czMode)
     char *szName = a260_cName;
     FILE *p_File;
 
-    if (!DAT_005be748 && FUN_004475a0())
-        FUN_00447860();
+    if (!g_bOneTrameThreadIsIdle && fn_bIsTransitionRunning())
+        fn_vEnterOneTrameCriticalSection();
     p_File = fopen(czName, czMode);
     if (!p_File)
     {
@@ -36,8 +36,8 @@ FILE *FUN_00424aa0(const char *czName, const char *czMode)
             strcpy(szName, a256_cName);
         }
     }
-    if (!DAT_005be748 && FUN_004475a0())
-        FUN_00447890();
+    if (!g_bOneTrameThreadIsIdle && fn_bIsTransitionRunning())
+        fn_vLeaveOneTrameCriticalSection();
     return p_File;
 }
 

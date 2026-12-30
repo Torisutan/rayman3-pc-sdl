@@ -35,6 +35,6 @@ int GEO_lCullingSphere(struct GLD_tdstViewportAttributes_* p_stVpt, struct MTH3D
 
 long GEO_lCullingSphereNoMMM( struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stShereCenter, MTH_tdxReal xRadius, struct MAT_tdstTransformation_ *p_stMatrix, long _lCullingresult);
 
-void FUN_004fb4a0(void);
+void GEO_vCreateCullingMaterial(void);
 
 #endif

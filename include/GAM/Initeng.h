@@ -42,7 +42,7 @@ void fn_vReinitTheMap(void);
 void fn_vReinitTheStaticHierarchie(struct HIE_tdstSuperObject_* hSuperObject);
 void fn_vLastDesinitEngine(void);
 
-void FUN_00442e80(void);
+void fn_vSaveInitialPosOfDynSpos(void);
 void fn_vCreateVertexBuffersOfFamilies(long _lPass);
 void fn_vCreateVertexBuffersOfSectors(long _lPass);
 

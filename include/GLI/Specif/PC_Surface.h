@@ -21,7 +21,7 @@ void *FUN_004853a0(IDirect3DTexture8 *p_stTexture, long *p_lPitch);
 void FUN_004853e0(IDirect3DTexture8 *p_stTexture, void **pp_vBuffer);
 void FUN_00485400(IDirect3DTexture8 *p_stTexture, struct GLD_stPixelFormat *p_stPixelFormat);
 void FUN_004854f0(struct IDirect3DTexture8 *p_stTexture, unsigned long ulWidth, unsigned long ulHeight, unsigned long ulLeft, unsigned long ulTop, unsigned long ulRight, unsigned long ulBottom, unsigned long ulUnknown);
-void FUN_00485800(void);
+void GLI_vReleaseRenderSurface(void);
 void FUN_00491400(unsigned char *p_ucDst, unsigned char *p_ucSrc, long lWidth, long lHeight);
 BOOL FUN_004914b0(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer);
 BOOL FUN_004914d0(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer);

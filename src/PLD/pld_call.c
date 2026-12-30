@@ -116,20 +116,20 @@ int g_iNbPersoOfFixInDynamicHierarchy = 0;
 int COL_g_lMaxNumberOfTaggedFaces;
 unsigned long DAT_0078f694;
 struct FON_tdstGeneral_ FON_g_stGeneral;
-struct tdstPLA_DeformationLink_ *g_ax_pDeformations[100];
-struct stMorphData *g_ax_pMorphData[100];
-struct tdstEvent_ *g_ax_pEvents[100];
-struct tdstKeyFrame_ *g_ax_pKeyFrames[100];
-int *g_ax_pFramesKFIndex[100];
-unsigned short *g_ax_pFramesNumOfNTTO[100];
-struct tdstChannel_ *g_ax_pChannels[100];
-struct tdstOnlyFrame_ *g_ax_pOnlyFrames[100];
-struct tdstNTTO_ *g_ax_pNTTO[100];
-struct tdstCouple_ *g_ax_pHierarchies[100];
-short (*g_ax_pQuaternions[100])[4];
-struct MTH3D_tdstVector_ *g_ax_pVectors[100];
-struct tdstA3dGENERAL_* g_ax_pA3dGENERAL[100];
-struct tdstStackInfos_ g_tdstStackInfos[100][13];
+struct tdstPLA_DeformationLink_ *g_ax_pDeformations[C_NbAnimBanks];
+struct stMorphData *g_ax_pMorphData[C_NbAnimBanks];
+struct tdstEvent_ *g_ax_pEvents[C_NbAnimBanks];
+struct tdstKeyFrame_ *g_ax_pKeyFrames[C_NbAnimBanks];
+int *g_ax_pFramesKFIndex[C_NbAnimBanks];
+unsigned short *g_ax_pFramesNumOfNTTO[C_NbAnimBanks];
+struct tdstChannel_ *g_ax_pChannels[C_NbAnimBanks];
+struct tdstOnlyFrame_ *g_ax_pOnlyFrames[C_NbAnimBanks];
+struct tdstNTTO_ *g_ax_pNTTO[C_NbAnimBanks];
+struct tdstCouple_ *g_ax_pHierarchies[C_NbAnimBanks];
+short (*g_ax_pQuaternions[C_NbAnimBanks])[4];
+struct MTH3D_tdstVector_ *g_ax_pVectors[C_NbAnimBanks];
+struct tdstA3dGENERAL_* g_ax_pA3dGENERAL[C_NbAnimBanks];
+struct tdstStackInfos_ g_tdstStackInfos[C_NbAnimBanks][eNbAnimStack];
 struct CINE_Manager_* g_stNewCineManager;
 struct LST2_tdstAnchorToMC_tdxHandleToMainCharacterNodeDyn g_pstMainCharacterList;
 struct tdstViewportManagement_* g_pstBinaryViewport;
@@ -353,22 +353,22 @@ void PLD_fn_vReadAnimationsBanks(char **_ppcCMBAddress, int iStartBank, int iNum
 {
     int i;
 
-    FUN_0049b9a0(0xB9, iNumberOfBanks * 13, _ppcCMBAddress, g_tdstStackInfos[iStartBank]);
+    FUN_0049b9a0(0xB9, iNumberOfBanks * eNbAnimStack, _ppcCMBAddress, g_tdstStackInfos[iStartBank]);
     for (i = iStartBank; i < iStartBank + iNumberOfBanks; i++)
     {
-        PLD_M_vReadBank(g_ax_pA3dGENERAL, 0)
-        PLD_M_vReadBank(g_ax_pVectors, 1)
-        PLD_M_vReadBank(g_ax_pQuaternions, 2)
-        PLD_M_vReadBank(g_ax_pHierarchies, 3)
-        PLD_M_vReadBank(g_ax_pNTTO, 4)
-        PLD_M_vReadBank(g_ax_pOnlyFrames, 5)
-        PLD_M_vReadBank(g_ax_pChannels, 6)
-        PLD_M_vReadBank(g_ax_pFramesNumOfNTTO, 7)
-        PLD_M_vReadBank(g_ax_pFramesKFIndex, 8)
-        PLD_M_vReadBank(g_ax_pKeyFrames, 9)
-        PLD_M_vReadBank(g_ax_pEvents, 10)
-        PLD_M_vReadBank(g_ax_pMorphData, 11)
-        PLD_M_vReadBank(g_ax_pDeformations, 12)
+        PLD_M_vReadBank(g_ax_pA3dGENERAL, eAnimStackGeneral)
+        PLD_M_vReadBank(g_ax_pVectors, eAnimStackVectors)
+        PLD_M_vReadBank(g_ax_pQuaternions, eAnimStackQuaternions)
+        PLD_M_vReadBank(g_ax_pHierarchies, eAnimStackHierarchies)
+        PLD_M_vReadBank(g_ax_pNTTO, eAnimStackNTTO)
+        PLD_M_vReadBank(g_ax_pOnlyFrames, eAnimStackOnlyFrames)
+        PLD_M_vReadBank(g_ax_pChannels, eAnimStackChannels)
+        PLD_M_vReadBank(g_ax_pFramesNumOfNTTO, eAnimStackFramesNumOfNTTO)
+        PLD_M_vReadBank(g_ax_pFramesKFIndex, eAnimStackFramesKFIndex)
+        PLD_M_vReadBank(g_ax_pKeyFrames, eAnimStackKeyFrames)
+        PLD_M_vReadBank(g_ax_pEvents, eAnimStackEvents)
+        PLD_M_vReadBank(g_ax_pMorphData, eAnimStackMorphData)
+        PLD_M_vReadBank(g_ax_pDeformations, eAnimStackDeformations)
     }
 }
 
@@ -380,31 +380,31 @@ void PLD_fn_vClearAnimationsBanks(int iStartBank, int iNumberOfBanks)
     iEndBank = iStartBank + iNumberOfBanks;
     for (i = iStartBank; i < iEndBank; i++)
     {
-        g_tdstStackInfos[i][0].ulMaxPos = 0;
+        g_tdstStackInfos[i][eAnimStackGeneral].ulMaxPos = 0;
         g_ax_pA3dGENERAL[i] = 0;
-        g_tdstStackInfos[i][1].ulMaxPos = 0;
+        g_tdstStackInfos[i][eAnimStackVectors].ulMaxPos = 0;
         g_ax_pVectors[i] = 0;
-        g_tdstStackInfos[i][2].ulMaxPos = 0;
+        g_tdstStackInfos[i][eAnimStackQuaternions].ulMaxPos = 0;
         g_ax_pQuaternions[i] = 0;
-        g_tdstStackInfos[i][3].ulMaxPos = 0;
+        g_tdstStackInfos[i][eAnimStackHierarchies].ulMaxPos = 0;
         g_ax_pHierarchies[i] = 0;
-        g_tdstStackInfos[i][4].ulMaxPos = 0;
+        g_tdstStackInfos[i][eAnimStackNTTO].ulMaxPos = 0;
         g_ax_pNTTO[i] = 0;
-        g_tdstStackInfos[i][5].ulMaxPos = 0;
+        g_tdstStackInfos[i][eAnimStackOnlyFrames].ulMaxPos = 0;
         g_ax_pOnlyFrames[i] = 0;
-        g_tdstStackInfos[i][6].ulMaxPos = 0;
+        g_tdstStackInfos[i][eAnimStackChannels].ulMaxPos = 0;
         g_ax_pChannels[i] = 0;
-        g_tdstStackInfos[i][7].ulMaxPos = 0;
+        g_tdstStackInfos[i][eAnimStackFramesNumOfNTTO].ulMaxPos = 0;
         g_ax_pFramesNumOfNTTO[i] = 0;
-        g_tdstStackInfos[i][8].ulMaxPos = 0;
+        g_tdstStackInfos[i][eAnimStackFramesKFIndex].ulMaxPos = 0;
         g_ax_pFramesKFIndex[i] = 0;
-        g_tdstStackInfos[i][9].ulMaxPos = 0;
+        g_tdstStackInfos[i][eAnimStackKeyFrames].ulMaxPos = 0;
         g_ax_pKeyFrames[i] = 0;
-        g_tdstStackInfos[i][10].ulMaxPos = 0;
+        g_tdstStackInfos[i][eAnimStackEvents].ulMaxPos = 0;
         g_ax_pEvents[i] = 0;
-        g_tdstStackInfos[i][11].ulMaxPos = 0;
+        g_tdstStackInfos[i][eAnimStackMorphData].ulMaxPos = 0;
         g_ax_pMorphData[i] = 0;
-        g_tdstStackInfos[i][12].ulMaxPos = 0;
+        g_tdstStackInfos[i][eAnimStackDeformations].ulMaxPos = 0;
         g_ax_pDeformations[i] = 0;
     }
 }

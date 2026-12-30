@@ -27,13 +27,13 @@ struct tdstA3dGENERAL_* gp_stA3dGENERAL;
         (_p_dst)->xX = pSrc->xX; (_p_dst)->xY = pSrc->xY; (_p_dst)->xZ = pSrc->xZ; \
     }
 
-void FUN_004543e0(void)
+void fn_vFirstInitAnimStacks(void)
 {
     long i, j;
 
-    for (i = 0; i < 100; i++)
+    for (i = 0; i < C_NbAnimBanks; i++)
     {
-        for (j = 0; j < 13; j++)
+        for (j = 0; j < eNbAnimStack; j++)
         {
             g_tdstStackInfos[i][j].ulPosAlloc = 0;
             g_tdstStackInfos[i][j].ulStackPos = 0;
@@ -67,20 +67,20 @@ void fn_v_InitInterpol(void)
     fn_v_InitSinTab();
 }
 
-void FUN_004544e0(long lBank, unsigned short uwType, unsigned long ulNumber)
+void fn_vSetMaxPosOfAnimStack(long lBank, unsigned short uwType, unsigned long ulNumber)
 {
     if (g_tdstStackInfos[lBank][uwType].ulMaxPos == 0)
         g_tdstStackInfos[lBank][uwType].ulMaxPos = ulNumber;
 }
 
-void FUN_00454510(void)
+void fn_vDesInitAnimStacksOfLevel(void)
 {
     unsigned long i;
     unsigned short j;
 
-    for (i = 1; i < 100; i++)
-        for (j = 0; j < 13; j++)
-            FUN_004544e0(i, j, 0);
+    for (i = 1; i < C_NbAnimBanks; i++)
+        for (j = 0; j < eNbAnimStack; j++)
+            fn_vSetMaxPosOfAnimStack(i, j, 0);
     fn_vChangeStorageBank(0);
 }
 

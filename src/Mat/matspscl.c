@@ -18,7 +18,7 @@ __inline float MTH4D_xSqr3(float xX, float yY, float zZ)
     return xResult;
 }
 
-void FUN_00588120(void)
+void MAT_fn_vFirstInit(void)
 {
     if (g_ucMATModuleId == 0xFF)
         g_ucMATModuleId = Erm_fn_ucInitErrMsg();

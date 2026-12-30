@@ -46,11 +46,11 @@ void fn_vSetLevelHasTransitionMemory(unsigned char bValue);
 void fn_vSetTransitionBloc(int lBloc);
 void fn_vStopTransition(void);
 
-unsigned char FUN_004475a0(void);
-void FUN_004475c0(unsigned char bValue);
-void FUN_00447620(unsigned char bValue);
-void FUN_00447860(void);
-void FUN_00447890(void);
+unsigned char fn_bIsTransitionRunning(void);
+void fn_vSetLoadInProgress(unsigned char bValue);
+void fn_vSetLevelHadTransitionMemory(unsigned char bValue);
+void fn_vEnterOneTrameCriticalSection(void);
+void fn_vLeaveOneTrameCriticalSection(void);
 void fn_vCreateOneTrameThread(void);
 
 #endif

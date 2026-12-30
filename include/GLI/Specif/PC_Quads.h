@@ -10,9 +10,9 @@ struct GLD_tdstViewportAttributes_;
 struct GLI_tdstMaterial_;
 struct MAT_tdstTransformation_;
 
-extern struct GLI_tdstMaterial_ *DAT_00637dc8;
-extern GLI_tdstSpriteVertex *DAT_007e6410;
-extern GLI_tdstSpriteVertex *DAT_007e6414;
+extern struct GLI_tdstMaterial_ *GLI_g_hQuadMaterial;
+extern GLI_tdstSpriteVertex *GLI_g_p_stQuadVertex;
+extern GLI_tdstSpriteVertex *GLI_g_p_stQuadVertices;
 extern struct MTH3D_tdstVector_ GLI_g_stXVect;
 extern struct MTH3D_tdstVector_ GLI_g_stYVect;
 extern struct GLD_tdstViewportAttributes_ *GLI_g_p_stCurrentViewport;

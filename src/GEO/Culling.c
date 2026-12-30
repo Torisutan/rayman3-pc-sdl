@@ -26,11 +26,11 @@ float GEO_g_xZFarTransparencyZone = MTH_M_xLongToReal(10);
 float GEO_g_xOoZFarTransparencyZone = MTH_M_xConstFloatToReal(0.1f);
 float GEO_g_xZFarTransparencyLevel = MTH_M_xLongToReal(1);
 float GEO_g_xZFar = MTH_C_ZERO;
-struct GLI_tdstMaterial_ *DAT_0083bf04;
+struct GLI_tdstMaterial_ *GEO_g_hCullingMaterial;
 
-void FUN_004fb4a0(void)
+void GEO_vCreateCullingMaterial(void)
 {
-    GLI_xCreateMaterial(&DAT_0083bf04);
+    GLI_xCreateMaterial(&GEO_g_hCullingMaterial);
 }
 
 void GEO_xInitGEOError(void)

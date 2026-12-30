@@ -61,7 +61,7 @@ struct tdstStructureHandleFunction_ g_a_stStructureHandleFunction[12] =
 struct HIE_tdstSuperObject_* g_hLoadedSuperObjectRoot = NULL;
 unsigned char g_bBeginMapSoundEventFlag = FALSE;
 unsigned char g_bFrozenWhenStart = 0;
-unsigned long DAT_005d2690 = 0;
+unsigned long g_ulNbDynSpoInitialPos = 0;
 int g_bMinimalLoading = 0;
 union _SND_tduRefEvt g_stBeginMapSoundEvent;
 unsigned char g_ucCreatesBuffersOfFamilies;
@@ -69,26 +69,26 @@ void* g_a512_pvBufferedTransitions[512];
 void* g_a512_hBufferedRadiosities[512];
 struct GEO_tdstGeometricObject_* g_a512_hBufferedObjects[512];
 
-void FUN_00442e20(struct HIE_tdstSuperObject_* _hSuperObject)
+void fn_vSaveInitialPosOfDynSpo(struct HIE_tdstSuperObject_* _hSuperObject)
 {
     struct HIE_tdstSuperObject_* hChild;
     long i;
 
     if (!(_hSuperObject->ulFlags & HIE_C_Flag_ulNoTransformationMatrix))
     {
-        g_a50_stDynSpoInitialPos[DAT_005d2690].hDynSpo = _hSuperObject;
-        g_a50_stDynSpoInitialPos[DAT_005d2690].stMatrix = *_hSuperObject->hLocalMatrix;
-        DAT_005d2690++;
+        g_a50_stDynSpoInitialPos[g_ulNbDynSpoInitialPos].hDynSpo = _hSuperObject;
+        g_a50_stDynSpoInitialPos[g_ulNbDynSpoInitialPos].stMatrix = *_hSuperObject->hLocalMatrix;
+        g_ulNbDynSpoInitialPos++;
     }
     LST2_M_DynamicForEachElementOf(_hSuperObject, hChild, i)
-        FUN_00442e20(hChild);
+        fn_vSaveInitialPosOfDynSpo(hChild);
 }
 
-void FUN_00442e80(void)
+void fn_vSaveInitialPosOfDynSpos(void)
 {
     memset(g_a50_stDynSpoInitialPos, 0, sizeof(g_a50_stDynSpoInitialPos));
-    DAT_005d2690 = 0;
-    FUN_00442e20(SECT_g_hFatherSector);
+    g_ulNbDynSpoInitialPos = 0;
+    fn_vSaveInitialPosOfDynSpo(SECT_g_hFatherSector);
 }
 
 void fn_vInitGameLoop(void)

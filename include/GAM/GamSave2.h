@@ -122,17 +122,17 @@ void SAV2_fn_vUpdateVibrations(void);
 void SAV2_fn_xGetASingleValue(char* p_szElementName, void* p_stParam);
 void SAV2_fn_xGetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumber, void* p_stParam);
 
-void FUN_0044b440(char *p_szName);
+void SAV2_fn_vSaveAfterTransition(char *p_szName);
 
 struct _stat;
 unsigned char FUN_0044ace0(char* p_szSaveName, struct SAV2_tdstHeader_* p_stHeader, struct _stat* p_stStat);
-void FUN_0044b150(void);
+void SAV2_fn_vFreeListOfExistingSaves(void);
 
 void FUN_00449710(void);
-void FUN_0045d2e0(void);
+void fn_vInitLoadingLevelProperties(void);
 
 int FUN_0044a570(char* p_szPath, unsigned long ulSize);
 
-extern char DAT_005d2b50[256];
+extern char SAV2_g_szSaveAfterTransition[256];
 
 #endif

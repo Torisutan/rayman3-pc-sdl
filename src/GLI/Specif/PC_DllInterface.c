@@ -5,7 +5,7 @@
 #include "GLI/Specif/PC_DllInterface.h"
 
 
-void FUN_00470ed0(struct GLI_tdstTexture_ *p_stTexture)
+void GLI_vSetLightMapTexture(struct GLI_tdstTexture_ *p_stTexture)
 {
     GLI_BIG_GLOBALS->p_stLightMapTexture = p_stTexture;
 }

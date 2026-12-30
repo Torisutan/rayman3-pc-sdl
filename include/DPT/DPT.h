@@ -24,7 +24,7 @@ char* fn_szGetGameDataPath(void);
 void fn_vSetGameDataPath(char* _p_szPath);
 
 char* fn_szGetLevelsDataPath(void);
-char* FUN_0055a930(void);
+char* fn_szGetSaveGamePathOfUbiIni(void);
 char* fn_szGetEngineDLLPath(void);
 void fn_vSetEngineDLLPath(char* _p_szPath);
 void fn_vSetLevelsDataPath(char* _p_szPath);
@@ -36,8 +36,8 @@ void fn_vSetWorldDataPath(char* _p_szPath);
 void fn_vComputeTempDataPath(void);
 
 unsigned char FUN_0055ac80(char *_p_szStartPath, char *_p_szFileName);
-void FUN_0055a9e0(char* _p_szPath);
-char* FUN_0055aa00(void);
+void fn_vSetVideosDataPath(char* _p_szPath);
+char* fn_szGetVideosDataPath(void);
 char* fn_szGetVignettesDataPath(void);
 
 #endif

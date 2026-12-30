@@ -7,10 +7,10 @@ using namespace usnd;
 
 extern "C"
 {
-extern int DAT_005be748;
-unsigned char FUN_004475a0(void);
-void FUN_00447860(void);
-void FUN_00447890(void);
+extern int g_bOneTrameThreadIsIdle;
+unsigned char fn_bIsTransitionRunning(void);
+void fn_vEnterOneTrameCriticalSection(void);
+void fn_vLeaveOneTrameCriticalSection(void);
 }
 
 static CUnknownDirectories gs_oDirectories;
@@ -19,11 +19,11 @@ bool CUnknownDirectory::FUN_00410d40(const CUnknownDirectory &ro_Name, CUnknownD
 {
     bool bFound;
 
-    if (!DAT_005be748 && FUN_004475a0())
-        FUN_00447860();
+    if (!g_bOneTrameThreadIsIdle && fn_bIsTransitionRunning())
+        fn_vEnterOneTrameCriticalSection();
     bFound = SearchPath(c_str(), ro_Name.c_str(), NULL, 0, NULL, NULL) > 0;
-    if (!DAT_005be748 && FUN_004475a0())
-        FUN_00447890();
+    if (!g_bOneTrameThreadIsIdle && fn_bIsTransitionRunning())
+        fn_vLeaveOneTrameCriticalSection();
     if (bFound)
     {
         if (strstr(c_str(), ro_Name.c_str()))

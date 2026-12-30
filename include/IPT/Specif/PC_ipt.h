@@ -3,6 +3,6 @@
 
 #include <windows.h>
 
-void __cdecl FUN_005051a0(HINSTANCE hInstance, HWND hWindow, long lParam);
+void __cdecl IPT_fn_vInitDevices(HINSTANCE hInstance, HWND hWindow, long lParam);
 
 #endif

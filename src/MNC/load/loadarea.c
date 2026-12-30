@@ -345,7 +345,7 @@ char* MNC_fn_pcLoadAreaWithAllocator(char* _szAreaName, unsigned int _u32AreaId,
     unsigned int u32AreaSize;
     struct anon_1* pstOldLinkPointers;
 
-    FUN_00447860();
+    fn_vEnterOneTrameCriticalSection();
     g_a_pcEndOfArea[_u32AreaId] = NULL;
     strcpy(szFilename, _szAreaName);
     strcat(szFilename, ".lvl");
@@ -358,7 +358,7 @@ char* MNC_fn_pcLoadAreaWithAllocator(char* _szAreaName, unsigned int _u32AreaId,
         while (fh == -1)
             fh = _open(szFilename, _O_BINARY);
     }
-    FUN_00447890();
+    fn_vLeaveOneTrameCriticalSection();
 
     if (_filelength(fh) <= 4)
     {
@@ -387,7 +387,7 @@ char* MNC_fn_pcLoadAreaWithAllocator(char* _szAreaName, unsigned int _u32AreaId,
 
     strcpy(szFilename, _szAreaName);
     strcat(szFilename, ".ptr");
-    FUN_00447860();
+    fn_vEnterOneTrameCriticalSection();
     fh = _open(szFilename, _O_BINARY);
     if (fh == -1)
     {
@@ -401,7 +401,7 @@ char* MNC_fn_pcLoadAreaWithAllocator(char* _szAreaName, unsigned int _u32AreaId,
             fh = _open(szFilename, _O_BINARY);
         }
     }
-    FUN_00447890();
+    fn_vLeaveOneTrameCriticalSection();
 
     u32FileSize = _filelength(fh);
     u32AreaSize = u32FileSize;

@@ -9,11 +9,11 @@ int VID_g_bIsPlaying = 0;
 struct VID_tdstGeneral_ VID_g_stGeneralVideos;
 
 
-void FUN_00442cc0(void)
+void VID_fn_vFirstInit(void)
 {
     Erm_M_InitErrMsg(VID);
-    FUN_00442070();
-    FUN_00441e40();
+    VIDSPE_fn_vFirstInit();
+    VIDSPE_fn_vInitSound();
 }
 
 void VID_fn_vSetVideoQuality(unsigned char ucBPP, unsigned char ucVideoQuality)
@@ -62,7 +62,7 @@ void VID_fn_vPlayVideoNow(void)
     VIDSPE_fn_vPlayVideoNow(0, 1, -1);
 }
 
-void FUN_00442de0(char *p_szFileName, unsigned char bCanBeInterrupt, unsigned char bLoop, unsigned char bStopSound, long lVolume)
+void VID_fn_vPlayVideoFileNow(char *p_szFileName, unsigned char bCanBeInterrupt, unsigned char bLoop, unsigned char bStopSound, long lVolume)
 {
     VID_g_stGeneralVideos.stNextVideoToPlay.bCanBeInterrupt = bCanBeInterrupt;
     VID_g_stGeneralVideos.stNextVideoToPlay.bLoop = bLoop;

@@ -21,7 +21,7 @@ unsigned long DAT_005d2c70;
 
 void FUN_0044b240(void);
 
-char DAT_005d2b50[256] = "";
+char SAV2_g_szSaveAfterTransition[256] = "";
 struct tdstEnvValue_ g_aEnvValue[10];
 unsigned char SAV2_ExitCode = 0;
 struct FIL_tdstFileNameList_* SAV2_g_hExistSaveOnDisk = NULL;
@@ -674,7 +674,7 @@ unsigned char SAV2_fn_bSaveAllOnDisk(char* p_szSaveName)
     if (strlen(p_szSaveName) == 0)
         strcpy(p_szSaveName, "ODI");
 
-    sprintf(szPath, "%s\\%s.sav", FUN_0055a930(), p_szSaveName);
+    sprintf(szPath, "%s\\%s.sav", fn_szGetSaveGamePathOfUbiIni(), p_szSaveName);
     GetLocalTime(&stTime);
     FUN_0044a530();
     if (strlen(p_szSaveName) < 10)
@@ -789,7 +789,7 @@ unsigned char FUN_0044ace0(char* p_szSaveName, struct SAV2_tdstHeader_* p_stHead
     FILE* hFile;
     int iHandle;
 
-    sprintf(szPath, "%s\\%s.sav", FUN_0055a930(), p_szSaveName);
+    sprintf(szPath, "%s\\%s.sav", fn_szGetSaveGamePathOfUbiIni(), p_szSaveName);
     hFile = fopen(szPath, "rb");
     if (hFile != NULL)
     {
@@ -821,7 +821,7 @@ unsigned char SAV2_fn_bReadAllFromDisk(char* p_szSaveName)
     ucElementNumber = 0;
     ucDataInformation = 0;
     ucTempU8 = 0;
-    sprintf(szPath, "%s\\%s.sav", FUN_0055a930(), p_szSaveName);
+    sprintf(szPath, "%s\\%s.sav", fn_szGetSaveGamePathOfUbiIni(), p_szSaveName);
     hFile = fopen(szPath, "rb");
     if (hFile != NULL)
     {
@@ -916,7 +916,7 @@ unsigned char SAV2_fn_bRemoveSaveFromDisk(char* p_szSaveName)
 {
     char szPath[260];
 
-    sprintf(szPath, "%s\\%s.sav", FUN_0055a930(), p_szSaveName);
+    sprintf(szPath, "%s\\%s.sav", fn_szGetSaveGamePathOfUbiIni(), p_szSaveName);
     if (_unlink(szPath) == 0)
     {
         SAV2_ExitCode = 1;
@@ -927,7 +927,7 @@ unsigned char SAV2_fn_bRemoveSaveFromDisk(char* p_szSaveName)
     return 0;
 }
 
-void FUN_0044b150(void)
+void SAV2_fn_vFreeListOfExistingSaves(void)
 {
     if (SAV2_g_hExistSaveOnDisk != NULL)
         FIL_fn_vDestroySearchedFile(SAV2_g_hExistSaveOnDisk);
@@ -943,7 +943,7 @@ unsigned char SAV2_fn_bActualizeExistingSave(void)
     if (SAV2_g_hExistSaveOnDisk != NULL)
         FIL_fn_vDestroySearchedFile(SAV2_g_hExistSaveOnDisk);
 
-    sprintf(szPath, "%s\\*.sav", FUN_0055a930());
+    sprintf(szPath, "%s\\*.sav", fn_szGetSaveGamePathOfUbiIni());
     SAV2_g_hExistSaveOnDisk = FIL_fn_hSearchFile(szPath, FILE_ATTRIBUTE_ARCHIVE);
     LST2_M_DynamicForEachElementOf(&SAV2_g_hExistSaveOnDisk->hFileNameListAnchor, hElement, i)
     {
@@ -1054,12 +1054,12 @@ void SAV2_fn_vActualizeMenuOptionsAfterLoad(void)
     SAV2_fn_vUpdateVibrations();
 }
 
-void FUN_0044b440(char *p_szName)
+void SAV2_fn_vSaveAfterTransition(char *p_szName)
 {
-    strcpy(DAT_005d2b50, p_szName);
+    strcpy(SAV2_g_szSaveAfterTransition, p_szName);
 }
 
-void FUN_0045d2e0(void)
+void fn_vInitLoadingLevelProperties(void)
 {
     GAM_g_a_stLoadingLevel_Properties[0].uwMaskValue = 1;
     strcpy(GAM_g_a_stLoadingLevel_Properties[0].szScriptTag, "S");

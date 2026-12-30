@@ -68,9 +68,9 @@ unsigned long            DAT_00637db0;
 unsigned long            GLI_g_ulNbQuadVertices;
 IDirect3DVertexBuffer8  *GLI_g_p_stQuadVertexBuffer;
 IDirect3DIndexBuffer8   *GLI_g_p_stQuadIndexBuffer;
-struct GLI_tdstMaterial_ *DAT_00637dc8;
-GLI_tdstSpriteVertex    *DAT_007e6410;
-GLI_tdstSpriteVertex    *DAT_007e6414;
+struct GLI_tdstMaterial_ *GLI_g_hQuadMaterial;
+GLI_tdstSpriteVertex    *GLI_g_p_stQuadVertex;
+GLI_tdstSpriteVertex    *GLI_g_p_stQuadVertices;
 struct MTH3D_tdstVector_ GLI_g_stXVect;
 struct MTH3D_tdstVector_ GLI_g_stYVect;
 struct GLI_tdstCamera_  *GLI_g_p_stCurrentCam;
@@ -85,12 +85,12 @@ void FUN_0048cb60(void *p_vUnused, float xSizeX, float xSizeY, struct GLD_tdstVi
         GLI_g_p_stQuadVertexBuffer = GLI_p_stCreateQuadVertexBuffer(C_Quads);
     if (GLI_g_p_stQuadIndexBuffer == NULL)
         GLI_g_p_stQuadIndexBuffer = GLI_p_stCreateQuadIndexBuffer(C_Quads);
-    if (DAT_00637dc8 == NULL)
-        GLI_xCreateMaterial(&DAT_00637dc8);
-    *DAT_00637dc8 = *GLI_BIG_GLOBALS->hCurrentMaterial;
-    DAT_00637dc8->a_stMultiMaterial[0].a2_fDynamicTrans[0] = 0.0f;
-    DAT_00637dc8->a_stMultiMaterial[0].a2_fDynamicTrans[1] = 0.0f;
-    GLI_BIG_GLOBALS->hCurrentMaterial = DAT_00637dc8;
+    if (GLI_g_hQuadMaterial == NULL)
+        GLI_xCreateMaterial(&GLI_g_hQuadMaterial);
+    *GLI_g_hQuadMaterial = *GLI_BIG_GLOBALS->hCurrentMaterial;
+    GLI_g_hQuadMaterial->a_stMultiMaterial[0].a2_fDynamicTrans[0] = 0.0f;
+    GLI_g_hQuadMaterial->a_stMultiMaterial[0].a2_fDynamicTrans[1] = 0.0f;
+    GLI_BIG_GLOBALS->hCurrentMaterial = GLI_g_hQuadMaterial;
     GLI_BIG_GLOBALS->p_vLightMapCoordinates = NULL;
     GLI_vSetMaterialStatesOfWorldSprites();
     GLI_g_p_stCurrentCam = ((struct GLI_tdstSpecificAttributesFor3D_ *)p_stVpt->p_vSpecificToXD)->p_stCam;
@@ -102,10 +102,10 @@ void FUN_0048cb60(void *p_vUnused, float xSizeX, float xSizeY, struct GLD_tdstVi
     GLI_g_stYVect.xX = stInverse.stTransformMatrix.stCol_1.xX * xSizeY;
     GLI_g_stYVect.xY = stInverse.stTransformMatrix.stCol_1.xY * xSizeY;
     GLI_g_stYVect.xZ = stInverse.stTransformMatrix.stCol_1.xZ * xSizeY;
-    if (GLI_g_p_stQuadVertexBuffer != NULL && SUCCEEDED(GLI_g_p_stQuadVertexBuffer->lpVtbl->Lock(GLI_g_p_stQuadVertexBuffer, 0, 0, (BYTE **)&DAT_007e6414, D3DLOCK_DISCARD)))
-        DAT_007e6410 = DAT_007e6414;
+    if (GLI_g_p_stQuadVertexBuffer != NULL && SUCCEEDED(GLI_g_p_stQuadVertexBuffer->lpVtbl->Lock(GLI_g_p_stQuadVertexBuffer, 0, 0, (BYTE **)&GLI_g_p_stQuadVertices, D3DLOCK_DISCARD)))
+        GLI_g_p_stQuadVertex = GLI_g_p_stQuadVertices;
     else
-        DAT_007e6414 = NULL;
+        GLI_g_p_stQuadVertices = NULL;
 }
 
 __inline void GLI_fn_vAddQuad(struct MTH3D_tdstVector_ *p_stCenter, struct GEO_tdstColor_ *p_stColor)
@@ -121,35 +121,35 @@ __inline void GLI_fn_vAddQuad(struct MTH3D_tdstVector_ *p_stCenter, struct GEO_t
         return;
     if (xDistance < 25.0f)
         xAlpha = xAlpha * (xDistance - 9.0f) * 0.0625f;
-    if (DAT_007e6414 != NULL)
+    if (GLI_g_p_stQuadVertices != NULL)
     {
         ulColor = ((((((unsigned long)(long)(xAlpha * 255.0f) << 8) | (long)(p_stColor->xR * 255.0f)) << 8) | (long)(p_stColor->xG * 255.0f)) << 8) | (long)(p_stColor->xB * 255.0f);
-        DAT_007e6410[0].stPosition.xX = p_stCenter->xX - GLI_g_stXVect.xX - GLI_g_stYVect.xX;
-        DAT_007e6410[0].stPosition.xY = p_stCenter->xY - GLI_g_stXVect.xY - GLI_g_stYVect.xY;
-        DAT_007e6410[0].stPosition.xZ = p_stCenter->xZ - GLI_g_stXVect.xZ - GLI_g_stYVect.xZ;
-        DAT_007e6414[0].ulColor = ulColor;
-        DAT_007e6410[0].xU = 0.0f;
-        DAT_007e6410[0].xV = 0.0f;
-        DAT_007e6410[1].stPosition.xX = GLI_g_stXVect.xX + p_stCenter->xX - GLI_g_stYVect.xX;
-        DAT_007e6410[1].stPosition.xY = GLI_g_stXVect.xY + p_stCenter->xY - GLI_g_stYVect.xY;
-        DAT_007e6410[1].stPosition.xZ = GLI_g_stXVect.xZ + p_stCenter->xZ - GLI_g_stYVect.xZ;
-        DAT_007e6414[1].ulColor = ulColor;
-        DAT_007e6410[1].xU = 1.0f;
-        DAT_007e6410[1].xV = 0.0f;
-        DAT_007e6410[2].stPosition.xX = p_stCenter->xX + GLI_g_stXVect.xX + GLI_g_stYVect.xX;
-        DAT_007e6410[2].stPosition.xY = p_stCenter->xY + GLI_g_stXVect.xY + GLI_g_stYVect.xY;
-        DAT_007e6410[2].stPosition.xZ = p_stCenter->xZ + GLI_g_stXVect.xZ + GLI_g_stYVect.xZ;
-        DAT_007e6414[2].ulColor = ulColor;
-        DAT_007e6410[2].xU = 1.0f;
-        DAT_007e6410[2].xV = 1.0f;
-        DAT_007e6410[3].stPosition.xX = p_stCenter->xX - GLI_g_stXVect.xX + GLI_g_stYVect.xX;
-        DAT_007e6410[3].stPosition.xY = p_stCenter->xY - GLI_g_stXVect.xY + GLI_g_stYVect.xY;
-        DAT_007e6410[3].stPosition.xZ = p_stCenter->xZ - GLI_g_stXVect.xZ + GLI_g_stYVect.xZ;
-        DAT_007e6414[3].ulColor = ulColor;
-        DAT_007e6410[3].xU = 0.0f;
-        DAT_007e6410[3].xV = 1.0f;
-        DAT_007e6410 += 4;
-        DAT_007e6414 += 4;
+        GLI_g_p_stQuadVertex[0].stPosition.xX = p_stCenter->xX - GLI_g_stXVect.xX - GLI_g_stYVect.xX;
+        GLI_g_p_stQuadVertex[0].stPosition.xY = p_stCenter->xY - GLI_g_stXVect.xY - GLI_g_stYVect.xY;
+        GLI_g_p_stQuadVertex[0].stPosition.xZ = p_stCenter->xZ - GLI_g_stXVect.xZ - GLI_g_stYVect.xZ;
+        GLI_g_p_stQuadVertices[0].ulColor = ulColor;
+        GLI_g_p_stQuadVertex[0].xU = 0.0f;
+        GLI_g_p_stQuadVertex[0].xV = 0.0f;
+        GLI_g_p_stQuadVertex[1].stPosition.xX = GLI_g_stXVect.xX + p_stCenter->xX - GLI_g_stYVect.xX;
+        GLI_g_p_stQuadVertex[1].stPosition.xY = GLI_g_stXVect.xY + p_stCenter->xY - GLI_g_stYVect.xY;
+        GLI_g_p_stQuadVertex[1].stPosition.xZ = GLI_g_stXVect.xZ + p_stCenter->xZ - GLI_g_stYVect.xZ;
+        GLI_g_p_stQuadVertices[1].ulColor = ulColor;
+        GLI_g_p_stQuadVertex[1].xU = 1.0f;
+        GLI_g_p_stQuadVertex[1].xV = 0.0f;
+        GLI_g_p_stQuadVertex[2].stPosition.xX = p_stCenter->xX + GLI_g_stXVect.xX + GLI_g_stYVect.xX;
+        GLI_g_p_stQuadVertex[2].stPosition.xY = p_stCenter->xY + GLI_g_stXVect.xY + GLI_g_stYVect.xY;
+        GLI_g_p_stQuadVertex[2].stPosition.xZ = p_stCenter->xZ + GLI_g_stXVect.xZ + GLI_g_stYVect.xZ;
+        GLI_g_p_stQuadVertices[2].ulColor = ulColor;
+        GLI_g_p_stQuadVertex[2].xU = 1.0f;
+        GLI_g_p_stQuadVertex[2].xV = 1.0f;
+        GLI_g_p_stQuadVertex[3].stPosition.xX = p_stCenter->xX - GLI_g_stXVect.xX + GLI_g_stYVect.xX;
+        GLI_g_p_stQuadVertex[3].stPosition.xY = p_stCenter->xY - GLI_g_stXVect.xY + GLI_g_stYVect.xY;
+        GLI_g_p_stQuadVertex[3].stPosition.xZ = p_stCenter->xZ - GLI_g_stXVect.xZ + GLI_g_stYVect.xZ;
+        GLI_g_p_stQuadVertices[3].ulColor = ulColor;
+        GLI_g_p_stQuadVertex[3].xU = 0.0f;
+        GLI_g_p_stQuadVertex[3].xV = 1.0f;
+        GLI_g_p_stQuadVertex += 4;
+        GLI_g_p_stQuadVertices += 4;
         GLI_g_ulNbQuadVertices += 4;
     }
     if (GLI_g_ulNbQuadVertices >= C_Quads - 4)
@@ -159,9 +159,9 @@ __inline void GLI_fn_vAddQuad(struct MTH3D_tdstVector_ *p_stCenter, struct GEO_t
         GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, 0);
         GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
         GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, GLI_g_ulNbQuadVertices, 0, GLI_g_ulNbQuadVertices >> 1);
-        if (FAILED(GLI_g_p_stQuadVertexBuffer->lpVtbl->Lock(GLI_g_p_stQuadVertexBuffer, 0, 0, (BYTE **)&DAT_007e6414, D3DLOCK_DISCARD)))
-            DAT_007e6414 = NULL;
-        DAT_007e6410 = DAT_007e6414;
+        if (FAILED(GLI_g_p_stQuadVertexBuffer->lpVtbl->Lock(GLI_g_p_stQuadVertexBuffer, 0, 0, (BYTE **)&GLI_g_p_stQuadVertices, D3DLOCK_DISCARD)))
+            GLI_g_p_stQuadVertices = NULL;
+        GLI_g_p_stQuadVertex = GLI_g_p_stQuadVertices;
         GLI_g_ulNbQuadVertices = 0;
     }
 }
@@ -267,32 +267,32 @@ void FUN_0048d280(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
         if (ulFrame == ulNbFrames)
             ulFrame = 0;
         ulColor = ((((((unsigned long)(long)(d_stParticles[i].a4_xColor[3] * 255.0f) << 8) | (long)(d_stParticles[i].a4_xColor[0] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[1] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[2] * 255.0f);
-        DAT_007e6410[0].stPosition.xX = xX - xSumX;
-        DAT_007e6410[0].stPosition.xY = xY - xSumY;
-        DAT_007e6410[0].stPosition.xZ = xZ - xSumZ;
-        DAT_007e6414[0].ulColor = ulColor;
-        DAT_007e6410[0].xU = xU;
-        DAT_007e6410[0].xV = xV + xStepV;
-        DAT_007e6410[1].stPosition.xX = xX + xDiffX;
-        DAT_007e6410[1].stPosition.xY = xY + xDiffY;
-        DAT_007e6410[1].stPosition.xZ = xZ + xDiffZ;
-        DAT_007e6414[1].ulColor = ulColor;
-        DAT_007e6410[1].xU = xU - xStepU;
-        DAT_007e6410[1].xV = xV + xStepV;
-        DAT_007e6410[2].stPosition.xX = xX + xSumX;
-        DAT_007e6410[2].stPosition.xY = xY + xSumY;
-        DAT_007e6410[2].stPosition.xZ = xZ + xSumZ;
-        DAT_007e6414[2].ulColor = ulColor;
-        DAT_007e6410[2].xU = xU - xStepU;
-        DAT_007e6410[2].xV = xV;
-        DAT_007e6410[3].stPosition.xX = xX - xDiffX;
-        DAT_007e6410[3].stPosition.xY = xY - xDiffY;
-        DAT_007e6410[3].stPosition.xZ = xZ - xDiffZ;
-        DAT_007e6414[3].ulColor = ulColor;
-        DAT_007e6410[3].xU = xU;
-        DAT_007e6410[3].xV = xV;
-        DAT_007e6410 += 4;
-        DAT_007e6414 += 4;
+        GLI_g_p_stQuadVertex[0].stPosition.xX = xX - xSumX;
+        GLI_g_p_stQuadVertex[0].stPosition.xY = xY - xSumY;
+        GLI_g_p_stQuadVertex[0].stPosition.xZ = xZ - xSumZ;
+        GLI_g_p_stQuadVertices[0].ulColor = ulColor;
+        GLI_g_p_stQuadVertex[0].xU = xU;
+        GLI_g_p_stQuadVertex[0].xV = xV + xStepV;
+        GLI_g_p_stQuadVertex[1].stPosition.xX = xX + xDiffX;
+        GLI_g_p_stQuadVertex[1].stPosition.xY = xY + xDiffY;
+        GLI_g_p_stQuadVertex[1].stPosition.xZ = xZ + xDiffZ;
+        GLI_g_p_stQuadVertices[1].ulColor = ulColor;
+        GLI_g_p_stQuadVertex[1].xU = xU - xStepU;
+        GLI_g_p_stQuadVertex[1].xV = xV + xStepV;
+        GLI_g_p_stQuadVertex[2].stPosition.xX = xX + xSumX;
+        GLI_g_p_stQuadVertex[2].stPosition.xY = xY + xSumY;
+        GLI_g_p_stQuadVertex[2].stPosition.xZ = xZ + xSumZ;
+        GLI_g_p_stQuadVertices[2].ulColor = ulColor;
+        GLI_g_p_stQuadVertex[2].xU = xU - xStepU;
+        GLI_g_p_stQuadVertex[2].xV = xV;
+        GLI_g_p_stQuadVertex[3].stPosition.xX = xX - xDiffX;
+        GLI_g_p_stQuadVertex[3].stPosition.xY = xY - xDiffY;
+        GLI_g_p_stQuadVertex[3].stPosition.xZ = xZ - xDiffZ;
+        GLI_g_p_stQuadVertices[3].ulColor = ulColor;
+        GLI_g_p_stQuadVertex[3].xU = xU;
+        GLI_g_p_stQuadVertex[3].xV = xV;
+        GLI_g_p_stQuadVertex += 4;
+        GLI_g_p_stQuadVertices += 4;
         GLI_g_ulNbQuadVertices += 4;
         if (GLI_g_ulNbQuadVertices >= C_Quads - 4)
         {
@@ -301,9 +301,9 @@ void FUN_0048d280(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
             GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, 0);
             GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
             GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, GLI_g_ulNbQuadVertices, 0, GLI_g_ulNbQuadVertices >> 1);
-            if (FAILED(GLI_g_p_stQuadVertexBuffer->lpVtbl->Lock(GLI_g_p_stQuadVertexBuffer, 0, 0, (BYTE **)&DAT_007e6414, D3DLOCK_DISCARD)))
-                DAT_007e6414 = NULL;
-            DAT_007e6410 = DAT_007e6414;
+            if (FAILED(GLI_g_p_stQuadVertexBuffer->lpVtbl->Lock(GLI_g_p_stQuadVertexBuffer, 0, 0, (BYTE **)&GLI_g_p_stQuadVertices, D3DLOCK_DISCARD)))
+                GLI_g_p_stQuadVertices = NULL;
+            GLI_g_p_stQuadVertex = GLI_g_p_stQuadVertices;
             GLI_g_ulNbQuadVertices = 0;
         }
     }
@@ -337,7 +337,7 @@ void FUN_0048d760(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
     xDiffZ = 0.0f;
     bNewAxis = TRUE;
     ulStep = GLI_g_ulNbHatchTextures;
-    if (DAT_007e6414 != NULL)
+    if (GLI_g_p_stQuadVertices != NULL)
     {
         for (i = 0; i < ulNbParticles; i += ulStep)
         {
@@ -358,32 +358,32 @@ void FUN_0048d760(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
                 xY = d_stParticles[i].a4_xPoint[1];
                 xZ = d_stParticles[i].a4_xPoint[2];
                 ulColor = ((((((unsigned long)(long)(d_stParticles[i].a4_xColor[3] * 255.0f) << 8) | (long)(d_stParticles[i].a4_xColor[0] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[1] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[2] * 255.0f);
-                DAT_007e6410[0].stPosition.xX = xX - xSumX;
-                DAT_007e6410[0].stPosition.xY = xY - xSumY;
-                DAT_007e6410[0].stPosition.xZ = xZ - xSumZ;
-                DAT_007e6414[0].ulColor = ulColor;
-                DAT_007e6410[0].xU = 0.0f;
-                DAT_007e6410[0].xV = 0.0f;
-                DAT_007e6410[1].stPosition.xX = xX + xSumX;
-                DAT_007e6410[1].stPosition.xY = xY + xSumY;
-                DAT_007e6410[1].stPosition.xZ = xZ + xSumZ;
-                DAT_007e6414[1].ulColor = ulColor;
-                DAT_007e6410[1].xU = 1.0f;
-                DAT_007e6410[1].xV = 0.0f;
-                DAT_007e6410[2].stPosition.xX = xX + xDiffX;
-                DAT_007e6410[2].stPosition.xY = xY + xDiffY;
-                DAT_007e6410[2].stPosition.xZ = xZ + xDiffZ;
-                DAT_007e6414[2].ulColor = ulColor;
-                DAT_007e6410[2].xU = 1.0f;
-                DAT_007e6410[2].xV = 1.0f;
-                DAT_007e6410[3].stPosition.xX = xX - xDiffX;
-                DAT_007e6410[3].stPosition.xY = xY - xDiffY;
-                DAT_007e6410[3].stPosition.xZ = xZ - xDiffZ;
-                DAT_007e6414[3].ulColor = ulColor;
-                DAT_007e6410[3].xU = 0.0f;
-                DAT_007e6410[3].xV = 1.0f;
-                DAT_007e6410 += 4;
-                DAT_007e6414 += 4;
+                GLI_g_p_stQuadVertex[0].stPosition.xX = xX - xSumX;
+                GLI_g_p_stQuadVertex[0].stPosition.xY = xY - xSumY;
+                GLI_g_p_stQuadVertex[0].stPosition.xZ = xZ - xSumZ;
+                GLI_g_p_stQuadVertices[0].ulColor = ulColor;
+                GLI_g_p_stQuadVertex[0].xU = 0.0f;
+                GLI_g_p_stQuadVertex[0].xV = 0.0f;
+                GLI_g_p_stQuadVertex[1].stPosition.xX = xX + xSumX;
+                GLI_g_p_stQuadVertex[1].stPosition.xY = xY + xSumY;
+                GLI_g_p_stQuadVertex[1].stPosition.xZ = xZ + xSumZ;
+                GLI_g_p_stQuadVertices[1].ulColor = ulColor;
+                GLI_g_p_stQuadVertex[1].xU = 1.0f;
+                GLI_g_p_stQuadVertex[1].xV = 0.0f;
+                GLI_g_p_stQuadVertex[2].stPosition.xX = xX + xDiffX;
+                GLI_g_p_stQuadVertex[2].stPosition.xY = xY + xDiffY;
+                GLI_g_p_stQuadVertex[2].stPosition.xZ = xZ + xDiffZ;
+                GLI_g_p_stQuadVertices[2].ulColor = ulColor;
+                GLI_g_p_stQuadVertex[2].xU = 1.0f;
+                GLI_g_p_stQuadVertex[2].xV = 1.0f;
+                GLI_g_p_stQuadVertex[3].stPosition.xX = xX - xDiffX;
+                GLI_g_p_stQuadVertex[3].stPosition.xY = xY - xDiffY;
+                GLI_g_p_stQuadVertex[3].stPosition.xZ = xZ - xDiffZ;
+                GLI_g_p_stQuadVertices[3].ulColor = ulColor;
+                GLI_g_p_stQuadVertex[3].xU = 0.0f;
+                GLI_g_p_stQuadVertex[3].xV = 1.0f;
+                GLI_g_p_stQuadVertex += 4;
+                GLI_g_p_stQuadVertices += 4;
                 GLI_g_ulNbQuadVertices += 4;
                 if (GLI_g_ulNbQuadVertices >= C_Quads - 4)
                 {
@@ -392,9 +392,9 @@ void FUN_0048d760(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
                     GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, 0);
                     GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
                     GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, GLI_g_ulNbQuadVertices, 0, GLI_g_ulNbQuadVertices >> 1);
-                    if (FAILED(GLI_g_p_stQuadVertexBuffer->lpVtbl->Lock(GLI_g_p_stQuadVertexBuffer, 0, 0, (BYTE **)&DAT_007e6414, D3DLOCK_DISCARD)))
-                        DAT_007e6414 = NULL;
-                    DAT_007e6410 = DAT_007e6414;
+                    if (FAILED(GLI_g_p_stQuadVertexBuffer->lpVtbl->Lock(GLI_g_p_stQuadVertexBuffer, 0, 0, (BYTE **)&GLI_g_p_stQuadVertices, D3DLOCK_DISCARD)))
+                        GLI_g_p_stQuadVertices = NULL;
+                    GLI_g_p_stQuadVertex = GLI_g_p_stQuadVertices;
                     GLI_g_ulNbQuadVertices = 0;
                 }
             }
@@ -478,32 +478,32 @@ void FUN_0048dbc0(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
             if (ulFrame == ulNbFrames)
                 ulFrame = 0;
             ulColor = ((((((unsigned long)(long)(d_stParticles[i].a4_xColor[3] * 255.0f) << 8) | (long)(d_stParticles[i].a4_xColor[0] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[1] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[2] * 255.0f);
-            DAT_007e6410[0].stPosition.xX = xX - xSumX;
-            DAT_007e6410[0].stPosition.xY = xY - xSumY;
-            DAT_007e6410[0].stPosition.xZ = xZ - xSumZ;
-            DAT_007e6414[0].ulColor = ulColor;
-            DAT_007e6410[0].xU = xU;
-            DAT_007e6410[0].xV = xV + xStepV;
-            DAT_007e6410[1].stPosition.xX = xX + xDiffX;
-            DAT_007e6410[1].stPosition.xY = xY + xDiffY;
-            DAT_007e6410[1].stPosition.xZ = xZ + xDiffZ;
-            DAT_007e6414[1].ulColor = ulColor;
-            DAT_007e6410[1].xU = xU - xStepU;
-            DAT_007e6410[1].xV = xV + xStepV;
-            DAT_007e6410[2].stPosition.xX = xX + xSumX;
-            DAT_007e6410[2].stPosition.xY = xY + xSumY;
-            DAT_007e6410[2].stPosition.xZ = xZ + xSumZ;
-            DAT_007e6414[2].ulColor = ulColor;
-            DAT_007e6410[2].xU = xU - xStepU;
-            DAT_007e6410[2].xV = xV;
-            DAT_007e6410[3].stPosition.xX = xX - xDiffX;
-            DAT_007e6410[3].stPosition.xY = xY - xDiffY;
-            DAT_007e6410[3].stPosition.xZ = xZ - xDiffZ;
-            DAT_007e6414[3].ulColor = ulColor;
-            DAT_007e6410[3].xU = xU;
-            DAT_007e6410[3].xV = xV;
-            DAT_007e6410 += 4;
-            DAT_007e6414 += 4;
+            GLI_g_p_stQuadVertex[0].stPosition.xX = xX - xSumX;
+            GLI_g_p_stQuadVertex[0].stPosition.xY = xY - xSumY;
+            GLI_g_p_stQuadVertex[0].stPosition.xZ = xZ - xSumZ;
+            GLI_g_p_stQuadVertices[0].ulColor = ulColor;
+            GLI_g_p_stQuadVertex[0].xU = xU;
+            GLI_g_p_stQuadVertex[0].xV = xV + xStepV;
+            GLI_g_p_stQuadVertex[1].stPosition.xX = xX + xDiffX;
+            GLI_g_p_stQuadVertex[1].stPosition.xY = xY + xDiffY;
+            GLI_g_p_stQuadVertex[1].stPosition.xZ = xZ + xDiffZ;
+            GLI_g_p_stQuadVertices[1].ulColor = ulColor;
+            GLI_g_p_stQuadVertex[1].xU = xU - xStepU;
+            GLI_g_p_stQuadVertex[1].xV = xV + xStepV;
+            GLI_g_p_stQuadVertex[2].stPosition.xX = xX + xSumX;
+            GLI_g_p_stQuadVertex[2].stPosition.xY = xY + xSumY;
+            GLI_g_p_stQuadVertex[2].stPosition.xZ = xZ + xSumZ;
+            GLI_g_p_stQuadVertices[2].ulColor = ulColor;
+            GLI_g_p_stQuadVertex[2].xU = xU - xStepU;
+            GLI_g_p_stQuadVertex[2].xV = xV;
+            GLI_g_p_stQuadVertex[3].stPosition.xX = xX - xDiffX;
+            GLI_g_p_stQuadVertex[3].stPosition.xY = xY - xDiffY;
+            GLI_g_p_stQuadVertex[3].stPosition.xZ = xZ - xDiffZ;
+            GLI_g_p_stQuadVertices[3].ulColor = ulColor;
+            GLI_g_p_stQuadVertex[3].xU = xU;
+            GLI_g_p_stQuadVertex[3].xV = xV;
+            GLI_g_p_stQuadVertex += 4;
+            GLI_g_p_stQuadVertices += 4;
             GLI_g_ulNbQuadVertices += 4;
             if (GLI_g_ulNbQuadVertices >= C_Quads - 4)
             {
@@ -512,9 +512,9 @@ void FUN_0048dbc0(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
                 GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, 0);
                 GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
                 GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, GLI_g_ulNbQuadVertices, 0, GLI_g_ulNbQuadVertices >> 1);
-                if (FAILED(GLI_g_p_stQuadVertexBuffer->lpVtbl->Lock(GLI_g_p_stQuadVertexBuffer, 0, 0, (BYTE **)&DAT_007e6414, D3DLOCK_DISCARD)))
-                    DAT_007e6414 = NULL;
-                DAT_007e6410 = DAT_007e6414;
+                if (FAILED(GLI_g_p_stQuadVertexBuffer->lpVtbl->Lock(GLI_g_p_stQuadVertexBuffer, 0, 0, (BYTE **)&GLI_g_p_stQuadVertices, D3DLOCK_DISCARD)))
+                    GLI_g_p_stQuadVertices = NULL;
+                GLI_g_p_stQuadVertex = GLI_g_p_stQuadVertices;
                 GLI_g_ulNbQuadVertices = 0;
             }
         }

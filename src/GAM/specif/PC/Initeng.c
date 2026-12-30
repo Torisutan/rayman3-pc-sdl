@@ -35,20 +35,31 @@
 #include "RM3/Specif/PC_gameitf.h"
 
 
+/* bytes the game reserves when it starts */
+#define C_ulFixNormalMemory 0x96000
+#define C_ulFixTempMemory   0xC00000
+#define C_ulBinaryMemory    0x1200000
+
+#define C_lUbiSoftVideoVolume 0x4000
+
+/* the texts of fn_vDisplayUserInfo are not readable in the program */
+#define C_UserInfoLength 64
+#define C_ucUserInfoKey  0xE1
+
 char gs_szApplicationName[] = "Rayman3";
-unsigned char DAT_005bd8c4 = 1;
-unsigned char DAT_005bd8cf = 0;
-unsigned char DAT_005bd8d0[64] =
+unsigned char g_bNoLevelIsLoadedYet = 1;
+unsigned char g_bUserInfoIsDisplayed = 0;
+unsigned char g_a64_ucUserName[C_UserInfoLength] =
 {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 };
-unsigned char DAT_005bd910[64] =
+unsigned char g_a64_ucUserCompany[C_UserInfoLength] =
 {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 };
-unsigned char DAT_005bd950[64] =
+unsigned char g_a64_ucUserDate[C_UserInfoLength] =
 {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
@@ -61,7 +72,7 @@ struct DNM_stDynamics* (*g_a_pfnDynamicFunction[2])(struct DNM_stDynamics*, stru
 struct GLI_tdstTexture_* GLI_g_p_stLightMapTexture;
 struct HIE_tdstSuperObject_* gp_stPersoInDynamicHierarchy[30];
 
-void FUN_00443730(void)
+void fn_vInitSoundDataDirectories(void)
 {
     char szDirectory[260];
     char szPath[260];
@@ -76,7 +87,7 @@ void FUN_00443730(void)
     SND_fn_bAddDataDirectory(szPath);
 }
 
-void FUN_004437b0(void)
+void fn_vInitSoundEngine(void)
 {
     struct SND_tdstInitStruct stSndInit;
 
@@ -86,7 +97,7 @@ void FUN_004437b0(void)
     SND_fn_bInitDataLoadSnd(gs_szApplicationName);
 }
 
-void FUN_004437f0(void)
+void fn_vInitDataPaths(void)
 {
     char szPath[256];
 
@@ -97,7 +108,7 @@ void FUN_004437f0(void)
     strcpy(szPath, fn_szGetGameDataPath());
     strcat(szPath, "\\World\\Levels");
     fn_vSetLevelsDataPath(szPath);
-    FUN_00443730();
+    fn_vInitSoundDataDirectories();
     strcpy(szPath, fn_szGetGameDataPath());
     strcat(szPath, "\\SaveGame");
     fn_vSetSaveGameDataPath(szPath);
@@ -111,7 +122,7 @@ void FUN_004437f0(void)
     strcat(szPath, "\\Vignette");
     fn_vSetVignettesDataPath(szPath);
     strcpy(szPath, "Videos");
-    FUN_0055a9e0(szPath);
+    fn_vSetVideosDataPath(szPath);
     strcpy(szPath, fn_szGetGameDataPath());
     strcat(szPath, "\\Options");
     fn_vSetOptionsDataPath(szPath);
@@ -120,7 +131,7 @@ void FUN_004437f0(void)
     fn_vSetSoundDataPath(szPath);
 }
 
-void FUN_00443a50(void)
+void fn_vFirstInitEngineStructure(void)
 {
     g_stEngineStructure.hGLDDevice = fn_hGetGLDDevice(0);
     g_stEngineStructure.hDrawSem = fn_hGetDrawSemaphore();
@@ -138,40 +149,40 @@ void FUN_00443a50(void)
     memset(g_stEngineStructure.a_hSO_CurrentMainPlayers, 0, sizeof(g_stEngineStructure.a_hSO_CurrentMainPlayers));
 }
 
-void FUN_00443af0(void)
+void fn_vPlayUbiSoftVideo(void)
 {
-    FUN_00442de0("Ubi.bik", 0, 0, 0, 0x4000);
+    VID_fn_vPlayVideoFileNow("Ubi.bik", FALSE, FALSE, FALSE, C_lUbiSoftVideoVolume);
 }
 
-void FUN_00443b10(void)
+void fn_vInitAnimStacksOfFix(void)
 {
-    FUN_004544e0(0, 0, 1500);
-    FUN_004544e0(0, 1, 65534);
-    FUN_004544e0(0, 2, 60000);
-    FUN_004544e0(0, 3, 5000);
-    FUN_004544e0(0, 4, 40000);
-    FUN_004544e0(0, 5, 30000);
-    FUN_004544e0(0, 6, 30000);
-    FUN_004544e0(0, 7, 52000);
-    FUN_004544e0(0, 8, 230000);
-    FUN_004544e0(0, 9, 70000);
-    FUN_004544e0(0, 10, 10000);
-    FUN_004544e0(0, 11, 30000);
-    FUN_004544e0(0, 12, 3000);
+    fn_vSetMaxPosOfAnimStack(0, eAnimStackGeneral, 1500);
+    fn_vSetMaxPosOfAnimStack(0, eAnimStackVectors, 65534);
+    fn_vSetMaxPosOfAnimStack(0, eAnimStackQuaternions, 60000);
+    fn_vSetMaxPosOfAnimStack(0, eAnimStackHierarchies, 5000);
+    fn_vSetMaxPosOfAnimStack(0, eAnimStackNTTO, 40000);
+    fn_vSetMaxPosOfAnimStack(0, eAnimStackOnlyFrames, 30000);
+    fn_vSetMaxPosOfAnimStack(0, eAnimStackChannels, 30000);
+    fn_vSetMaxPosOfAnimStack(0, eAnimStackFramesNumOfNTTO, 52000);
+    fn_vSetMaxPosOfAnimStack(0, eAnimStackFramesKFIndex, 230000);
+    fn_vSetMaxPosOfAnimStack(0, eAnimStackKeyFrames, 70000);
+    fn_vSetMaxPosOfAnimStack(0, eAnimStackEvents, 10000);
+    fn_vSetMaxPosOfAnimStack(0, eAnimStackMorphData, 30000);
+    fn_vSetMaxPosOfAnimStack(0, eAnimStackDeformations, 3000);
 }
 
-SYSTEMTIME DAT_007d9e40;
-void FUN_00443da0(void);
-void FUN_00443b10(void);
+SYSTEMTIME g_stStartTime;
+void fn_vDisplayUserInfo(void);
+
 void fn_vFirstInitEngine(void)
 {
-    GetLocalTime(&DAT_007d9e40);
+    GetLocalTime(&g_stStartTime);
     G_DMM_CurrentAllocMode = 0;
     GAM_fn_vActivateClipCursor();
     GAM_fn_vClipCursor();
     fn_vInitDefaultValuesForSoundVolumes();
     GLI_vCreateShadowMaterial();
-    FUN_00443a50();
+    fn_vFirstInitEngineStructure();
     MTH_fn_vInit();
     g_ucIsEdInGhostMode = 0;
     fn_vFirstInitEngineClock();
@@ -184,25 +195,25 @@ void fn_vFirstInitEngine(void)
     VIG_fn_vInitVignette();
     FON_fn_vInitFonts();
     DEMO_fn_vAllocateMemory();
-    FUN_00443af0();
-    FUN_004543e0();
-    FUN_004437f0();
+    fn_vPlayUbiSoftVideo();
+    fn_vFirstInitAnimStacks();
+    fn_vInitDataPaths();
     VIG_fn_vFreeVignette();
     VIG_fn_vLoadVignetteInStructure("UbiSoft.bmp");
     VIG_fn_vDisplayVignette(1);
-    FUN_00443da0();
+    fn_vDisplayUserInfo();
     g_cChooseLevel = -1;
-    FUN_00443b10();
+    fn_vInitAnimStacksOfFix();
     GAM_fn_vActivateClipCursor();
     GAM_fn_vClipCursor();
     fn_v_InitInterpol();
-    FUN_004437b0();
+    fn_vInitSoundEngine();
     GAM_fn_bInitSoundTypes();
     fn_vInitMicrosFunction();
     GAM_fn_vCreateListOfLevel();
     fn_vFirstInitObjectTypeStructure();
     PLD_fn_vLoadFix();
-    FUN_005051a0(GAM_PC_fn_hGetAppInstance(), GAM_fn_hGetMainWindow(), 0);
+    IPT_fn_vInitDevices(GAM_PC_fn_hGetAppInstance(), GAM_fn_hGetMainWindow(), 0);
     GLI_vComputeTextures(HMU_fn_ucGetFixNormalMemoryBlock() + 1);
     GLI_vComputeTextures(HMU_fn_ucGetFixNormalMemoryBlock());
     PLA_fn_vCreateAndInitHeaps();
@@ -212,15 +223,15 @@ void fn_vFirstInitEngine(void)
     g_stEngineStructure.bResurection = 0;
     HIE_fn_vCreateMatrixStack();
     fn_vInitInGameMenu2D();
-    FUN_004fb4a0();
+    GEO_vCreateCullingMaterial();
     TFMT_vSetDefaultValuesCharacter(1.0f, 2.0f, 0.0f);
-    FUN_004545c0();
+    PLA_fn_vInitStateOfSupObjHeap();
     GLI_xCreateMaterial(&g_hMaterialForText);
     GLI_xSetMaterialType(g_hMaterialForText, 0x4DDC47F6);
     GLI_fn_vDoCompleteFadeOut(4);
 }
 
-void FUN_00443da0(void)
+void fn_vDisplayUserInfo(void)
 {
     char szText[512];
     RECT stRect;
@@ -236,10 +247,10 @@ void FUN_00443da0(void)
     stRect.right = GLI_fn_lDisplayModeWidth();
     stRect.top = 0;
     stRect.bottom = GLI_fn_lDisplayModeHeight();
-    if (DAT_005bd8cf == 1)
+    if (g_bUserInfoIsDisplayed == 1)
     {
         pcText = szText;
-        pucSource = DAT_005bd8d0;
+        pucSource = g_a64_ucUserName;
         *pcText++ = 'U';
         *pcText++ = 's';
         *pcText++ = 'e';
@@ -252,16 +263,16 @@ void FUN_00443da0(void)
         *pcText++ = ' ';
         *pcText++ = ':';
         *pcText++ = ' ';
-        for (i = 0; i < 64; i++)
+        for (i = 0; i < C_UserInfoLength; i++)
         {
             *pcText = *pucSource++;
-            *pcText ^= 0xE1;
+            *pcText ^= C_ucUserInfoKey;
             if (*pcText == 0)
                 break;
             pcText++;
         }
         *pcText++ = '\n';
-        pucSource = DAT_005bd910;
+        pucSource = g_a64_ucUserCompany;
         *pcText++ = 'U';
         *pcText++ = 's';
         *pcText++ = 'e';
@@ -277,16 +288,16 @@ void FUN_00443da0(void)
         *pcText++ = ' ';
         *pcText++ = ':';
         *pcText++ = ' ';
-        for (i = 0; i < 64; i++)
+        for (i = 0; i < C_UserInfoLength; i++)
         {
             *pcText = *pucSource++;
-            *pcText ^= 0xE1;
+            *pcText ^= C_ucUserInfoKey;
             if (*pcText == 0)
                 break;
             pcText++;
         }
         *pcText++ = '\n';
-        pucSource = DAT_005bd950;
+        pucSource = g_a64_ucUserDate;
         *pcText++ = 'D';
         *pcText++ = 'a';
         *pcText++ = 't';
@@ -294,10 +305,10 @@ void FUN_00443da0(void)
         *pcText++ = ' ';
         *pcText++ = ':';
         *pcText++ = ' ';
-        for (i = 0; i < 64; i++)
+        for (i = 0; i < C_UserInfoLength; i++)
         {
             *pcText = *pucSource++;
-            *pcText ^= 0xE1;
+            *pcText ^= C_ucUserInfoKey;
             if (*pcText == 0)
                 break;
             pcText++;
@@ -311,36 +322,36 @@ void FUN_00443da0(void)
 void fn_vInitEngineWhenInitApplication(void)
 {
     HMU_fn_vFirstInit();
-    if (g_ucGameModuleId == 0xFF)
+    if (g_ucGameModuleId == C_ucModuleNotInitialized)
         g_ucGameModuleId = Erm_fn_ucInitErrMsg();
     fn_vComputeTempDataPath();
     GAM_fn_vReadUbiIniFileForGame();
-    FUN_0045d2e0();
+    fn_vInitLoadingLevelProperties();
     GAM_fn_vTreatExeParameters();
-    g_stEngineStructure.eEngineMode = 1;
+    g_stEngineStructure.eEngineMode = EM_ModeStartingProgram;
     GEO_xInitGEOError();
     IPT_fn_vFirstInitInput();
     RND_fn_vFirstInitRandom();
-    FUN_00554fc0();
+    COL_fn_vFirstInit();
     SAI_fn_vFirstInit();
     FIL_fn_vFirstInit();
     FON_fn_vFirstInit();
     AI_fn_vFirstInit();
-    FUN_00588120();
-    FUN_00500570();
-    FUN_00442cc0();
+    MAT_fn_vFirstInit();
+    SCT_fn_vFirstInit();
+    VID_fn_vFirstInit();
     VIG_fn_vFirstInit();
     SAV2_fn_vFirstInit();
     fn_vInitAndRegisterAllScriptSections();
-    HMU_fn_vInitNormalFixMemory(0x96000);
+    HMU_fn_vInitNormalFixMemory(C_ulFixNormalMemory);
     HMU_fn_vSetMemoriesInFixMode();
     GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetFixNormalMemoryBlock());
-    HMU_fn_vInitTempFixMemory(0xC00000);
-    HMU_fn_vInitBinaryMemory(0x1200000);
+    HMU_fn_vInitTempFixMemory(C_ulFixTempMemory);
+    HMU_fn_vInitBinaryMemory(C_ulBinaryMemory);
     GAM_fn_vSetEngineInFixMode();
 }
 
-void FUN_00443fc0(void)
+void fn_vLoadLevelAndKeepEngineData(void)
 {
     float a_xNear[5];
     struct tdstEngineTimerStructure_ stEngineTimer;
@@ -396,13 +407,13 @@ void fn_vInitLevelLoop(void)
     char szText[1024];
 
     sprintf(szText, "Enter function = fn_vInitLevelLoop (%s)", fn_p_szGetLevelName());
-    FUN_00447620(fn_bLevelHasTransitionMemory());
+    fn_vSetLevelHadTransitionMemory(fn_bLevelHasTransitionMemory());
     fn_vSetLevelHasTransitionMemory(0);
     g_bLoadNewLevel = 1;
     InitListOfCheapCharacterList();
     SCT_fn_vInitMaterialForGoThrough();
     SECT_fnvInitGlobalsForActivity();
-    FUN_00443fc0();
+    fn_vLoadLevelAndKeepEngineData();
     fn_vReInitAllMiscFlagForAlwaysActiveState();
     GAM_fn_vInitFamiliesToLoad();
     GAM_fn_vInitActorsToLoad();
@@ -431,23 +442,23 @@ void fn_vInitLevelLoop(void)
     }
     if (fn_bLevelHadTransitionMemory())
     {
-        FUN_004475c0(0);
-        while (FUN_004475a0())
+        fn_vSetLoadInProgress(0);
+        while (fn_bIsTransitionRunning())
             Sleep(0);
         fn_vEndTransition();
     }
     g_cChooseLevel = -1;
-    FUN_00442e80();
+    fn_vSaveInitialPosOfDynSpos();
     fn_vInitAllObjectsWhenMapJustLoaded();
     CAM_fn_vInitCameras();
-    FUN_00470ed0(GLI_g_p_stLightMapTexture);
+    GLI_vSetLightMapTexture(GLI_g_p_stLightMapTexture);
     g_hLoadedSuperObjectRoot = SECT_g_hFatherSector;
     PLD_fn_vReinitPositionOfFixCharacters();
     SAI_fn_bInitAllWhen(2);
     fn_vInitDeadLoop();
     GAM_fn_vActualizeAllGameViewportSize();
     TXT_vInit();
-    if (g_stEngineStructure.eEngineMode == 5 || g_stEngineStructure.eEngineMode == 3)
+    if (g_stEngineStructure.eEngineMode == EM_ModeEnterLevel || g_stEngineStructure.eEngineMode == EM_ModeEnterGame)
     {
         if (g_bBeginMapSoundEventFlag)
         {
@@ -475,7 +486,7 @@ void fn_vInitLevelLoop(void)
     fn_vCreateVertexBuffersOfSectors(0);
     fn_vCreateVertexBuffersOfFamilies(1);
     fn_vCreateVertexBuffersOfSectors(1);
-    DAT_005bd8c4 = 0;
+    g_bNoLevelIsLoadedYet = 0;
     GLI_vCreateVertexBuffersOfAllObjects();
     if (fn_bLevelHadTransitionMemory() && fn_bLevelHasTransitionMemory())
         MEC_fn_vImposeActorMatrix(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()));
@@ -493,15 +504,15 @@ void fn_vDesInitLevelLoop(void)
 
     sprintf(szText, "Enter function = fn_vDesInitLevelLoop (%s)", fn_p_szGetLevelName());
     SND_fn_vKillAllObjectSound();
-    if (DAT_005d2b50[0])
+    if (SAV2_g_szSaveAfterTransition[0])
     {
-        SAV2_fn_bSaveAllOnDisk(DAT_005d2b50);
-        DAT_005d2b50[0] = 0;
+        SAV2_fn_bSaveAllOnDisk(SAV2_g_szSaveAfterTransition);
+        SAV2_g_szSaveAfterTransition[0] = 0;
     }
-    FUN_0044b150();
+    SAV2_fn_vFreeListOfExistingSaves();
     GLI_vFreeVertexBuffersOfAllObjects();
     Toby_DestroyAll();
-    DAT_00637dc8 = NULL;
+    GLI_g_hQuadMaterial = NULL;
     fn_vDesInitDeadLoop();
     if (!fn_bLevelHasTransitionMemory())
         fn_vStopEngineClock();
@@ -520,7 +531,7 @@ void fn_vDesInitLevelLoop(void)
         hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter);
         while (hCharacter != NULL)
         {
-            if (hCharacter->ulTypeOfLinkedObject == 2)
+            if (hCharacter->ulTypeOfLinkedObject == HIE_C_ulActor)
             {
                 if (!fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hCharacter,SectInfo))->xTransition)
                     fn_vRemoveObjectInSectorList(hCharacter);
@@ -548,11 +559,11 @@ void fn_vDesInitLevelLoop(void)
         fn_vRemoveWorldSectInfo();
     }
     fn_vLastDeinitMorphTaskList();
-    FUN_00454510();
+    fn_vDesInitAnimStacksOfLevel();
     g_hLoadedSuperObjectRoot = NULL;
     fn_vRemoveAllMicros();
     fn_vReputGameViewportCamera();
-    FUN_00485800();
+    GLI_vReleaseRenderSurface();
     fn_vTakeControlOfLipChannel(NULL, 0);
     LST2_M_DynamicInitAnchor(&g_stEngineStructure.hCameraList);
     if (!fn_bLevelHasTransitionMemory())
@@ -561,7 +572,7 @@ void fn_vDesInitLevelLoop(void)
     fn_vFreeLevelAllowedMemory();
     if (fn_bLevelHasTransitionMemory() && !fn_bDoTransition())
         fn_vFreeTransitionAllocatedMemory();
-    if (g_stEngineStructure.eEngineMode == 6)
+    if (g_stEngineStructure.eEngineMode == EM_ModeChangeLevel)
         VID_fn_vPlayVideoIfAskedAfterLevel();
     sprintf(szText, "Leave function = fn_vDesInitLevelLoop (%s)", fn_p_szGetLevelName());
 }

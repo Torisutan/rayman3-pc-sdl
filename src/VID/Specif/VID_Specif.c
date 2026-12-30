@@ -69,14 +69,14 @@ unsigned long gs_ulKeySequence = 0;
 void FUN_00442900(void);
 void FUN_00442b60(void);
 
-void FUN_00441e40(void)
+void VIDSPE_fn_vInitSound(void)
 {
     BinkSetSoundSystem((BINKSNDSYSOPEN)BinkOpenDirectSound, 0);
     BinkSetSoundOnOff(NULL, 0);
     BinkSetIOSize(0x80000000);
 }
 
-void FUN_00441e70(void)
+void VIDSPE_fn_vReadUbiIniFile(void)
 {
     char szFileName[MAX_PATH];
 
@@ -105,9 +105,9 @@ void FUN_00441f30(void)
     WritePrivateProfileStringA("Rayman Arena", "Video_AutoAdjustQuality", szValue, szFileName);
 }
 
-void FUN_00442070(void)
+void VIDSPE_fn_vFirstInit(void)
 {
-    FUN_00441e70();
+    VIDSPE_fn_vReadUbiIniFile();
     VIDSPE_fn_vSetVideoQuality(g_stVideoQuality.ucBPP, g_stVideoQuality.ucWantedQuality);
 }
 
@@ -204,14 +204,14 @@ void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound,
     BinkSetSoundTrack(FUN_00444810() + 1);
     if (p_szDirectFileName == NULL)
     {
-        sprintf(szFileName, "%s\\%s", FUN_0055aa00(), VID_g_stGeneralVideos.p_stVideos[ucVideoNumber].p_szVideoFileName);
+        sprintf(szFileName, "%s\\%s", fn_szGetVideosDataPath(), VID_g_stGeneralVideos.p_stVideos[ucVideoNumber].p_szVideoFileName);
         if (FUN_00442130(_strlwr(szFileName)))
             gs_hBink = FUN_00442240(szFileName, BINKIOSIZE | BINKNOSKIP);
         else
             gs_hBink = FUN_00442240(szFileName, BINKIOSIZE | BINKNOSKIP | BINKSNDTRACK);
         if (gs_hBink == NULL)
         {
-            sprintf(szFileName, "%s\\%s\\%s", g_szCDRomPath, FUN_0055aa00(), VID_g_stGeneralVideos.p_stVideos[ucVideoNumber].p_szVideoFileName);
+            sprintf(szFileName, "%s\\%s\\%s", g_szCDRomPath, fn_szGetVideosDataPath(), VID_g_stGeneralVideos.p_stVideos[ucVideoNumber].p_szVideoFileName);
             if (FUN_00442130(_strlwr(szFileName)))
                 gs_hBink = FUN_00442240(szFileName, BINKNOSKIP | BINKPRELOADALL);
             else

@@ -33,7 +33,7 @@ void* (*fn_pvTransitionAllocatorEven)(unsigned int);
 void* (*fn_pvTransitionAllocatorOdd)(unsigned int);
 
 int g_lTransitionBloc = 2;
-volatile long DAT_005be748 = 1;
+volatile long g_bOneTrameThreadIsIdle = 1;
 unsigned char g_bDoTransition = 0;
 unsigned char g_bTransitionIsRunning = 0;
 unsigned char g_bLoadInProgress = 0;
@@ -42,7 +42,7 @@ unsigned char g_bTransitionInProgress = 0;
 unsigned char g_bLoadNewLevel = 0;
 unsigned char g_bLoadingIsFinished = 0;
 unsigned char g_bLevelHasTransitionMemory = 0;
-long DAT_005d2b4c = 0;
+long g_bMainThreadIsSuspended = 0;
 unsigned long g_ulOneTrameThreadId;
 struct tdstGraphChainedListNode_* g_p_stCurrentGraphNode;
 unsigned char ucCurrentTempMemoryBlockBeforePlayingOneTrame;
@@ -65,7 +65,7 @@ void fn_vSetDoTransition(unsigned char bValue)
     g_bDoTransition = bValue;
 }
 
-unsigned char FUN_004475a0(void)
+unsigned char fn_bIsTransitionRunning(void)
 {
     return g_bTransitionIsRunning;
 }
@@ -75,7 +75,7 @@ void fn_vStopTransition(void)
     g_bTransitionIsRunning = 0;
 }
 
-void FUN_004475c0(unsigned char bValue)
+void fn_vSetLoadInProgress(unsigned char bValue)
 {
     g_bLoadInProgress = bValue;
 }
@@ -105,7 +105,7 @@ unsigned char fn_bLevelHadTransitionMemory(void)
     return g_bLevelHadTransitionMemory;
 }
 
-void FUN_00447620(unsigned char bValue)
+void fn_vSetLevelHadTransitionMemory(unsigned char bValue)
 {
     g_bLevelHadTransitionMemory = bValue;
 }
@@ -115,20 +115,20 @@ unsigned char fn_bScriptTransitionDeallocationCondition(void)
     return 1;
 }
 
-void FUN_00447640(void)
+void fn_vSuspendMainThread(void)
 {
-    if (!DAT_005d2b4c)
+    if (!g_bMainThreadIsSuspended)
     {
         SuspendThread(GAM_fn_hGetMainThread());
-        DAT_005d2b4c = 1;
+        g_bMainThreadIsSuspended = 1;
     }
 }
 
-void FUN_00447660(void)
+void fn_vResumeMainThread(void)
 {
-    if (DAT_005d2b4c == 1)
+    if (g_bMainThreadIsSuspended == 1)
     {
-        DAT_005d2b4c = 0;
+        g_bMainThreadIsSuspended = 0;
         ResumeThread(GAM_fn_hGetMainThread());
     }
 }
@@ -137,18 +137,18 @@ DWORD WINAPI fn_vOneTrameThread(LPVOID p_vParam)
 {
     for (;;)
     {
-        while (FUN_004475a0() || fn_bIsLoadInProgress())
+        while (fn_bIsTransitionRunning() || fn_bIsLoadInProgress())
         {
-            DAT_005be748 = 0;
+            g_bOneTrameThreadIsIdle = 0;
             EnterCriticalSection(&g_stOneTrameCriticalSection);
 
             HMU_fn_vEnterCriticalSection();
             EnterCriticalSection(&g_MmgCriticalSection);
-            FUN_00414260();
-            FUN_00447640();
+            SND_fn_pvLock();
+            fn_vSuspendMainThread();
             LeaveCriticalSection(&g_MmgCriticalSection);
             HMU_fn_vLeaveCriticalSection();
-            FUN_004142a0();
+            SND_fn_vUnlock();
 
             ucCurrentNormalMemoryBlockBeforePlayingOneTrame = HMU_fn_ucGetActualNormalMemoryBlockUsed();
             ucCurrentTempMemoryBlockBeforePlayingOneTrame = HMU_fn_ucGetActualTempMemoryBlockUsed();
@@ -162,21 +162,21 @@ DWORD WINAPI fn_vOneTrameThread(LPVOID p_vParam)
             {
                 SetThreadPriority(GAM_fn_hGetMainThread(), THREAD_PRIORITY_NORMAL);
                 SetThreadPriority(g_hOneTrameThread, THREAD_PRIORITY_NORMAL);
-                FUN_00447660();
+                fn_vResumeMainThread();
                 Sleep(3);
                 SetThreadPriority(GAM_fn_hGetMainThread(), THREAD_PRIORITY_NORMAL);
                 SetThreadPriority(g_hOneTrameThread, THREAD_PRIORITY_ABOVE_NORMAL);
             }
-            else if (DAT_005d2b50[0])
+            else if (SAV2_g_szSaveAfterTransition[0])
             {
-                SAV2_fn_bSaveAllOnDisk(DAT_005d2b50);
-                DAT_005d2b50[0] = 0;
+                SAV2_fn_bSaveAllOnDisk(SAV2_g_szSaveAfterTransition);
+                SAV2_g_szSaveAfterTransition[0] = 0;
             }
         }
         SetThreadPriority(g_hOneTrameThread, THREAD_PRIORITY_NORMAL);
         SetThreadPriority(GAM_fn_hGetMainThread(), THREAD_PRIORITY_NORMAL);
-        DAT_005be748 = 1;
-        FUN_00447660();
+        g_bOneTrameThreadIsIdle = 1;
+        fn_vResumeMainThread();
         Sleep(0);
     }
 }
@@ -188,27 +188,27 @@ void fn_vCreateOneTrameThread(void)
     SetThreadPriority(g_hOneTrameThread, THREAD_PRIORITY_ABOVE_NORMAL);
 }
 
-void FUN_00447810(void)
+void fn_vResumeOneTrameThread(void)
 {
     ResumeThread(g_hOneTrameThread);
 }
 
-void FUN_00447820(void)
+void fn_vSuspendOneTrameThread(void)
 {
-    while (!DAT_005be748)
+    while (!g_bOneTrameThreadIsIdle)
         Sleep(0);
     SuspendThread(g_hOneTrameThread);
     SetThreadPriority(g_hOneTrameThread, THREAD_PRIORITY_ABOVE_NORMAL);
 }
 
-void FUN_00447860(void)
+void fn_vEnterOneTrameCriticalSection(void)
 {
     SetThreadPriority(GAM_fn_hGetMainThread(), THREAD_PRIORITY_NORMAL);
     SetThreadPriority(g_hOneTrameThread, THREAD_PRIORITY_ABOVE_NORMAL);
     EnterCriticalSection(&g_stOneTrameCriticalSection);
 }
 
-void FUN_00447890(void)
+void fn_vLeaveOneTrameCriticalSection(void)
 {
     LeaveCriticalSection(&g_stOneTrameCriticalSection);
     Sleep(0);
@@ -217,7 +217,7 @@ void FUN_00447890(void)
 void fn_vPlugMicroOnSO(struct HIE_tdstSuperObject_* hSO)
 {
     struct tdstEngineObject_* pEO;
-    if (hSO->ulTypeOfLinkedObject == 2) {
+    if (hSO->ulTypeOfLinkedObject == HIE_C_ulActor) {
         pEO = hSO->hLinkedObject.p_stCharacter;
         if (pEO->h_Micro)
             fn_vMicroInit(pEO, OTI_MapLoaded);
@@ -249,16 +249,16 @@ void fn_vBeginTransition(void)
 {
     g_bTransitionInProgress = 1;
     g_bTransitionIsRunning = 1;
-    FUN_004475c0(1);
+    fn_vSetLoadInProgress(1);
     g_bLoadingIsFinished = 0;
     g_bEngineCallOneTrameWhileLoading = 1;
-    FUN_00447810();
+    fn_vResumeOneTrameThread();
 }
 
-void FUN_00447af0(void)
+void fn_vStopOneTrameWhileLoading(void)
 {
     g_bEngineCallOneTrameWhileLoading = 0;
-    FUN_00447820();
+    fn_vSuspendOneTrameThread();
 }
 
 void fn_vEndTransition(void)
@@ -269,7 +269,7 @@ void fn_vEndTransition(void)
     struct HIE_tdstSuperObject_* hNewFather;
 
     g_bTransitionInProgress = 0;
-    FUN_00447af0();
+    fn_vStopOneTrameWhileLoading();
     memset(g_a_hSOCurrentMainSector, 0, sizeof(g_a_hSOCurrentMainSector));
     GLI_vFreeVertexBuffersOfLastTransition();
     GLI_vDeleteVertexShader();

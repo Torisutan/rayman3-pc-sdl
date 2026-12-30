@@ -481,7 +481,7 @@ struct tdstNodeInterpret_ *fn_p_stMiscProcedure(struct HIE_tdstSuperObject_ *p_S
             if (g_DoAutoSaveWhenChangeMap == 1)
             {
                 fn_vR3StoreInitScore();
-                FUN_0044b440(g_CurrentSaveName);
+                SAV2_fn_vSaveAfterTransition(g_CurrentSaveName);
             }
         }
         return p_stTree;
@@ -3473,14 +3473,14 @@ struct tdstNodeInterpret_* fn_p_stSAV2SaveProcedure(struct HIE_tdstSuperObject_*
 	}
 
 	case eProc_SAV2_SaveOnDisk:
-		FUN_0044b440(p_szElementName);
+		SAV2_fn_vSaveAfterTransition(p_szElementName);
 		return p_stTree;
 
 	case eProc_SAV2_AutoSaveOnDisk:
 		if (g_DoAutoSaveWhenChangeMap == 1)
 		{
 			fn_vR3StoreInitScore();
-			FUN_0044b440(g_CurrentSaveName);
+			SAV2_fn_vSaveAfterTransition(g_CurrentSaveName);
 		}
 		return p_stTree;
 	case eProc_SAV2_LoadOnDisk:

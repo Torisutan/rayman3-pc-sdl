@@ -286,20 +286,42 @@ extern struct HIE_tdstSuperObject_* gp_stNewInactiveDynamicWorld;
 extern int g_iLinkNumberA;
 extern int g_iNbPersoOfFixInDynamicHierarchy;
 extern struct _tdstFixInfo g_stFixInfo;
-extern struct tdstA3dGENERAL_* g_ax_pA3dGENERAL[100];
-extern struct tdstChannel_ *g_ax_pChannels[100];
-extern struct tdstPLA_DeformationLink_ *g_ax_pDeformations[100];
-extern struct tdstEvent_ *g_ax_pEvents[100];
-extern int *g_ax_pFramesKFIndex[100];
-extern unsigned short *g_ax_pFramesNumOfNTTO[100];
-extern struct tdstCouple_ *g_ax_pHierarchies[100];
-extern struct tdstKeyFrame_ *g_ax_pKeyFrames[100];
-extern struct stMorphData *g_ax_pMorphData[100];
-extern struct tdstNTTO_ *g_ax_pNTTO[100];
-extern struct tdstOnlyFrame_ *g_ax_pOnlyFrames[100];
-extern short (*g_ax_pQuaternions[100])[4];
-extern struct MTH3D_tdstVector_ *g_ax_pVectors[100];
-extern struct tdstStackInfos_ g_tdstStackInfos[100][13];
+
+#define C_NbAnimBanks 100
+
+/* second index of g_tdstStackInfos */
+enum
+{
+    eAnimStackGeneral,
+    eAnimStackVectors,
+    eAnimStackQuaternions,
+    eAnimStackHierarchies,
+    eAnimStackNTTO,
+    eAnimStackOnlyFrames,
+    eAnimStackChannels,
+    eAnimStackFramesNumOfNTTO,
+    eAnimStackFramesKFIndex,
+    eAnimStackKeyFrames,
+    eAnimStackEvents,
+    eAnimStackMorphData,
+    eAnimStackDeformations,
+    eNbAnimStack
+};
+
+extern struct tdstA3dGENERAL_* g_ax_pA3dGENERAL[C_NbAnimBanks];
+extern struct tdstChannel_ *g_ax_pChannels[C_NbAnimBanks];
+extern struct tdstPLA_DeformationLink_ *g_ax_pDeformations[C_NbAnimBanks];
+extern struct tdstEvent_ *g_ax_pEvents[C_NbAnimBanks];
+extern int *g_ax_pFramesKFIndex[C_NbAnimBanks];
+extern unsigned short *g_ax_pFramesNumOfNTTO[C_NbAnimBanks];
+extern struct tdstCouple_ *g_ax_pHierarchies[C_NbAnimBanks];
+extern struct tdstKeyFrame_ *g_ax_pKeyFrames[C_NbAnimBanks];
+extern struct stMorphData *g_ax_pMorphData[C_NbAnimBanks];
+extern struct tdstNTTO_ *g_ax_pNTTO[C_NbAnimBanks];
+extern struct tdstOnlyFrame_ *g_ax_pOnlyFrames[C_NbAnimBanks];
+extern short (*g_ax_pQuaternions[C_NbAnimBanks])[4];
+extern struct MTH3D_tdstVector_ *g_ax_pVectors[C_NbAnimBanks];
+extern struct tdstStackInfos_ g_tdstStackInfos[C_NbAnimBanks][eNbAnimStack];
 extern struct tdstSubMapPosition_* gs_hFirstSubMapPosition;
 extern struct tdstViewportManagement_* g_pstBinaryViewport;
 extern struct LST2_tdstAnchorToMC_tdxHandleToMainCharacterNodeDyn g_pstMainCharacterList;

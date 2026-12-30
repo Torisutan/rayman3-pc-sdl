@@ -49,7 +49,7 @@ struct tdstDataPath_ g_stDataPath;
 __inline unsigned char ENG_bIsModeDeadLoop(void)
 {
     unsigned char b = 0;
-    if (g_stEngineStructure.eEngineMode == 2)
+    if (g_stEngineStructure.eEngineMode == EM_ModeStoppingProgram)
         b = 1;
     return b;
 }
@@ -58,7 +58,7 @@ unsigned char fn_bEndOfGame(void)
 {
     unsigned char ucReturn;
     ucReturn = 0;
-    if (g_stEngineStructure.eEngineMode == 2)
+    if (g_stEngineStructure.eEngineMode == EM_ModeStoppingProgram)
         ucReturn = 1;
     return ucReturn;
 }
@@ -67,9 +67,9 @@ unsigned char fn_bEndOfOneStep(void)
 {
     unsigned char ucReturn;
     ucReturn = 0;
-    if ((g_stEngineStructure.eEngineMode == 2) ||
-        (g_stEngineStructure.eEngineMode == 6) ||
-        (g_stEngineStructure.eEngineMode == 8))
+    if ((g_stEngineStructure.eEngineMode == EM_ModeStoppingProgram) ||
+        (g_stEngineStructure.eEngineMode == EM_ModeChangeLevel) ||
+        (g_stEngineStructure.eEngineMode == EM_ModePlayerDead))
     {
         ucReturn = 1;
     }
@@ -91,7 +91,7 @@ void fn_vChooseTheGoodInit(void)
     switch (g_stEngineStructure.eEngineMode)
     {
     case 10:
-        g_stEngineStructure.eEngineMode = 1;
+        g_stEngineStructure.eEngineMode = EM_ModeStartingProgram;
 
     /* falls through */
     case 1:
@@ -129,11 +129,11 @@ void fn_vChooseTheGoodInit(void)
             if (_stricmp(szLastFixLoaded, szPath))
             {
                 SND_fn_vPurgeDataDirectory();
-                FUN_00443730();
+                fn_vInitSoundDataDirectories();
                 IPT_fn_vDesinitInput();
                 PLD_fn_vUnLoadFix();
                 PLD_fn_vLoadFix();
-                FUN_005051a0(GAM_PC_fn_hGetAppInstance(), GAM_fn_hGetMainWindow(), 0);
+                IPT_fn_vInitDevices(GAM_PC_fn_hGetAppInstance(), GAM_fn_hGetMainWindow(), 0);
                 GLI_fn_vCloseBigFileTextures();
                 VIG_fn_vCloseBigFileVignette();
                 sprintf(szFixName, "%sBIN\\%s", g_stDataPath.szGameData, GAM_fn_szGetTexturesFile());
@@ -208,9 +208,9 @@ void fn_vOneTrame(void)
     {
         p_fn_vEngine(0);
         AI_vBatchProccessOrder();
-        if (g_stEngineStructure.eEngineMode != 2)
+        if (g_stEngineStructure.eEngineMode != EM_ModeStoppingProgram)
         {
-            if (g_stEngineStructure.eEngineMode != 8)
+            if (g_stEngineStructure.eEngineMode != EM_ModePlayerDead)
             {
                 FUN_0047c000();
                 if (!GLD_bFlipDeviceWithSynchro(g_stEngineStructure.hGLDDevice, C_DefaultSynchro))

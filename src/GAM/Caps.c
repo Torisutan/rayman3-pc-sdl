@@ -45,7 +45,7 @@ void fn_vChangeCapabilities(struct tdstEngineObject_* _p_stObject, unsigned int 
 
 void fn_vChangeEngineMode(unsigned char eNewMode)
 {
-    if (g_stEngineStructure.eEngineMode == 0)
+    if (g_stEngineStructure.eEngineMode == EM_ModeInvalid)
 
         Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 49, -1, 255, 255, NULL);
 

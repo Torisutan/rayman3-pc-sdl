@@ -132,7 +132,7 @@ __inline struct tdstAChannel_* PLA_fn_p_stGetChannel(struct tdst3dData_* h_3dDat
     return &h_3dData->hArrayOfChannels[ucChannel];
 }
 
-void FUN_004545c0(void)
+void PLA_fn_vInitStateOfSupObjHeap(void)
 {
     memset(PLA_g_a_wStateOfSupObjHeap, 0, sizeof(PLA_g_a_wStateOfSupObjHeap));
 }

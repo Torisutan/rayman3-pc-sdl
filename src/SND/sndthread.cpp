@@ -51,7 +51,7 @@ extern "C" void usnd_vDeleteCritSect(unsigned int uiCritSect)
 
 static usnd::_Lockit *gs_poLockit;
 
-void *FUN_00414260(void)
+void *SND_fn_pvLock(void)
 {
     if (!gs_poLockit)
         gs_poLockit = (usnd::_Lockit *)usnd_malloc(sizeof(usnd::_Lockit));
@@ -59,7 +59,7 @@ void *FUN_00414260(void)
     return gs_poLockit;
 }
 
-void FUN_004142a0(void)
+void SND_fn_vUnlock(void)
 {
     if (gs_poLockit)
         gs_poLockit->~_Lockit();

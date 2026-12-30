@@ -61,7 +61,7 @@ void VIG_fn_vOpenBigFileVignette(char *p_szArchivePath)
 {
     char szPath[256];
 
-    FUN_00447860();
+    fn_vEnterOneTrameCriticalSection();
     VIG_g_hConcatVignetteFile = FIL_fn_vOpenConcatFile(p_szArchivePath);
     if (VIG_g_hConcatVignetteFile == NULL)
     {
@@ -76,7 +76,7 @@ void VIG_fn_vOpenBigFileVignette(char *p_szArchivePath)
         }
         strcpy(p_szArchivePath, szPath);
     }
-    FUN_00447890();
+    fn_vLeaveOneTrameCriticalSection();
 }
 
 void VIG_fn_vCloseBigFileVignette(void)

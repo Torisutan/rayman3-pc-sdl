@@ -337,7 +337,7 @@ struct GLI_tdstTexture_ *__cdecl FUN_004857f0(void)
     return GLI_g_p_stRenderTexture;
 }
 
-void __cdecl FUN_00485800(void)
+void __cdecl GLI_vReleaseRenderSurface(void)
 {
     if (GLI_g_p_stRenderDepthStencil != NULL)
     {

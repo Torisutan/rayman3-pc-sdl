@@ -217,7 +217,7 @@ char* FUN_00458d00(char* szName)
 {
     char szPath[260];
 
-    sprintf(szPath, "%s\\%s.sav", FUN_0055a930(), szName);
+    sprintf(szPath, "%s\\%s.sav", fn_szGetSaveGamePathOfUbiIni(), szName);
     if (FIL_fn_bIsFileExist(szPath))
         return FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[106].hText);
     return NULL;

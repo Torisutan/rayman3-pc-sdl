@@ -350,7 +350,7 @@ struct MTH3D_tdstVector_* SECT_fn_p_stGetMaxPointInBorder(struct SECT_tdstSector
     return &_hSector->stMinMaxPoints[1];
 }
 
-void FUN_00500570(void)
+void SCT_fn_vFirstInit(void)
 {
     if (g_ucSCTModuleId == 0xFF)
         g_ucSCTModuleId = Erm_fn_ucInitErrMsg();
