@@ -18,7 +18,7 @@ void GLI_vCreateDevice(HWND hWnd, long bFullScreen, unsigned long ulWidth, unsig
 void GLI_vCloseDevice(void);
 void GLI_vClearDevice(BOOL bClearZBuffer, BOOL bClearTarget, unsigned long ulColor);
 void GLI_vClearZBuffer(long lParam1, long lParam2, long lParam3, long lParam4);
-void FUN_0046fed0(void);
+void GLI_DRV_vFlipDeviceWithSyncro(void);
 unsigned long GLI_ulIsObjectInTransition(ACP_tdxHandleOfObject hObject);
 void GLI_vCreateVertexBuffersOfAllObjects(void);
 void GLI_vFreeVertexBuffersOfAllObjects(void);

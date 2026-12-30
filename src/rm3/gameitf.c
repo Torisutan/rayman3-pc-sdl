@@ -25,7 +25,6 @@
 #include "GLI/DevVpt.h"
 #include "VID/VID_Pub.h"
 
-void Erm_fn_vSetWndHdl4Request(HWND hWin);
 LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uiMsg, WPARAM wParam, LPARAM lParam);
 
 HINSTANCE GAM_PC_g_hInstance;
@@ -522,7 +521,6 @@ BOOL GAM_fn_bCreateMainWindow(HINSTANCE hInstance, int iShowCmd, BOOL bFullScree
         UpdateWindow(hWnd);
         SetForegroundWindow(hWnd);
     }
-    Erm_fn_vSetWndHdl4Request(hWnd);
     GAM_fn_hLoadRestoreBitmap(hWnd);
     GAM_PC_g_bMainWindowCreated = 1;
     return fn_bCreateMainDisplayScreen();

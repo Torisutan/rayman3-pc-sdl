@@ -1110,7 +1110,7 @@ void TXT_vAfficheSimpleWithColor(struct GLD_tdstViewportAttributes_* stVpt, char
     TXT_g_ulDefaultColor = ulOldDefaultColor;
 }
 
-int FUN_00441d70(char* String, float x, float y, float z, unsigned int ulTextColor)
+int TXT_bAfficheMessage(char* String, float x, float y, float z, unsigned int ulTextColor)
 {
     if (g_hMaterialForText)
     {

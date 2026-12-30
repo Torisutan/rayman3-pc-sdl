@@ -116,6 +116,6 @@ float atoff(const char* _szString);
 float fn_fDrawAChar(float fX, float fY, unsigned char cChar);
 void fn_vInitFont(void);
 
-int FUN_00441d70(char* String, float x, float y, float z, unsigned int ulTextColor);
+int TXT_bAfficheMessage(char* String, float x, float y, float z, unsigned int ulTextColor);
 
 #endif

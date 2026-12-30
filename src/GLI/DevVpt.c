@@ -451,7 +451,7 @@ BOOL GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev, enum GLD_tdeSynchro_ eSynchr
     g_bGLDBlockSwaping = 1;
     if (g_bGLDSwapInProgress != 0)
         for (;;) ;
-    FUN_0046fed0();
+    GLI_DRV_vFlipDeviceWithSyncro();
     g_bGLDBlockSwaping = 0;
     TMR_fn_wResetTimer((short)GLD_gs_wTimerForSmoothSyncro);
     TMR_fn_wStartTimer((short)GLD_gs_wTimerForSmoothSyncro);

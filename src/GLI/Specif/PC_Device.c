@@ -331,7 +331,7 @@ void GLI_vClearZBuffer(long lParam1, long lParam2, long lParam3, long lParam4)
     GLI_vClearDevice(TRUE, FALSE, 0);
 }
 
-void FUN_0046fed0(void)
+void GLI_DRV_vFlipDeviceWithSyncro(void)
 {
     float xMaxRate = 60.0f;
     struct _D3DDISPLAYMODE stMode;
