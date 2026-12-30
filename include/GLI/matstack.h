@@ -6,10 +6,10 @@
 struct MAT_tdstTransformation_;
 
 extern struct MAT_tdstTransformation_* g_p_stCurrentMatrix;
-extern struct MAT_tdstTransformation_ g_aDEF_stMatrixStack[1];
+#define GLI_C_lMaxMatrixInStack 100
+extern struct MAT_tdstTransformation_ g_aDEF_stMatrixStack[GLI_C_lMaxMatrixInStack];
 extern int g_lNbMatrixInStack;
 
-#define GLI_C_lMaxMatrixInStack 100
 
 void GLI_xInitMatrixStack( void );
 

@@ -48,7 +48,8 @@ extern int TXT_g_GettingExtents;
 extern float TXT_g_StringExtents[4];
 extern int TXT_g_WeirdThing;
 extern char g_GLI_bForceAAAColor;
-extern struct _tdstFont g_ListOfFonts[2];
+#define TXT_C_ucNbMaxFonts 10
+extern struct _tdstFont g_ListOfFonts[TXT_C_ucNbMaxFonts];
 extern float g_fCurrentSizeFontH;
 extern float g_fCurrentSizeFontW;
 extern float g_fInterLetterRatio;

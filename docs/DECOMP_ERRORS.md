@@ -16,6 +16,8 @@ decompilation at 95a8445 (rows 1 to 6 are still in it); every row is looked at a
 | 8 | `SPO/HieDraw.c`, `HIE_fn_vSendCharacterToViewport` (draft) | `MAT_fn_xGetMaxScale` is called without a declaration: its `float` is taken for an `int`, the radius for choosing a character's lights is rubbish. | 0x0051c916 multiplies the returned float | corrected (declared in the header) |
 | 9 | `Ipt/ipt_main.c`, `IPT_fn_vPauseAllConstantFFBEffectForAllDevices` | Calls `INO_fn_vPauseAllFFBEffectForAllDevice` without the time it takes. | 0x00505f90 is a jump: the argument is still in its place | corrected |
 | 10 | `GLI/Specif/PC_Surface.c`, `FUN_00496b60` | Returns `BOOL`; the callers in retail test one byte (`test al, al`). | 0x00471b61 | `unsigned char` |
+| 11 | `GLI/matstack.c`, `g_aDEF_stMatrixStack` | One matrix instead of 100: setting up the stack overwrites the variables behind it. | 0x007eba40 to 0x007edb10 | `GLI_C_lMaxMatrixInStack` |
+| 12 | `TXT/DisplayText.c`, `g_ListOfFonts` | Two fonts instead of ten. | 0x00795060 to 0x007a0b54 | ten |
 
 Lists the tools write, not repeated here: symbols under another name (`build/ref/missing.txt`, `conflicts.txt`), retail data the source
 has no variable for (`build/ref/gaps.txt`).

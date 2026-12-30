@@ -19,14 +19,17 @@ calls of `FUN_00401100` are left; no new one may come in.
 
 Is an argument passed, is a result one byte or a float: `tools/ref/calls.py FUNCTION` shows every call in the retail program.
 
+What a run shows: `tools/ref/run.py [retail] SECONDS SHOTS` logs faults with their callers, takes pictures, and with
+`R3_WATCH=VARIABLE` lists who writes to it. `tools/ref/sizes.py` lists arrays that are shorter than in retail.
+
 Nothing goes into BUGS.md before the retail program shows the same: the 209 functions that came as drafts have mistakes of their own.
 
 Stop and ask only for what the user alone can decide. Bugs of the engine go into BUGS.md, errors of the decompilation into DECOMP_ERRORS.md.
 
 ## Steps
 
-- [ ] the reference runs: its own folder instead of the Windows folder, a window instead of full screen
-- [ ] scripted input, virtual clock, fixed random seed, state hash per frame; two runs give the same
+- [ ] scripted input, virtual clock, fixed random seed, state hash per frame; two runs give the same (in `tools/ref/run.c`, so for retail too)
+- [ ] the title screen equals retail's, picture by picture; then the menu and the first level
 - [ ] every file compiles with the current MSVC
 - [ ] CMake: MSVC, then clang; the game runs like the reference
 - [ ] types defined twice: one definition in the module's header

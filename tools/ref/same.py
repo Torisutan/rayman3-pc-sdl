@@ -21,8 +21,8 @@ import names as n  # noqa: E402  (link.py puts tools/ on the path)
 CACHE = os.path.join(r.REF, "same")
 
 
-def compile_(tree, src):
-    """object of a source file, kept under the hash of its preprocessed text"""
+def object_(tree, src):
+    """(object of a source file, None) or (None, the compiler's error); kept under the hash of its preprocessed text"""
     env = dict(r.ENV, INCLUDE=os.pathsep.join([os.path.join(tree, "include"), os.path.join(tree, "src"), r.SHIM, os.path.join(r.VC6, "VC98", "Include")]))
     cl = os.path.join(r.BIN, "CL.EXE")
     flags = [x for x in r.FLAGS if x != "/c"]
@@ -31,8 +31,13 @@ def compile_(tree, src):
     if not os.path.exists(obj):
         p = subprocess.run([cl, *flags, "/c", "/Fo" + obj, src], env=env, capture_output=True, text=True, errors="replace")
         if p.returncode:
-            return next((x for x in p.stdout.splitlines() if "error" in x), p.stdout[-200:])
-    return functions(obj)
+            return None, next((x for x in p.stdout.splitlines() if "error" in x), p.stdout[-200:])
+    return obj, None
+
+
+def compile_(tree, src):
+    obj, error = object_(tree, src)
+    return functions(obj) if obj else error
 
 
 def functions(obj):

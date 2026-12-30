@@ -75,7 +75,7 @@ float TXT_Time = 0.0f;
 unsigned char g_NbFont = 0;
 unsigned char g_ucNbFontBitmap = 0;
 struct _tdstBitmapFont g_TabBitmapFont[50];
-struct _tdstFont g_ListOfFonts[2];
+struct _tdstFont g_ListOfFonts[TXT_C_ucNbMaxFonts];
 unsigned char g_ucPreviousChar;
 float g_fCurrentSizeFontH;
 float g_fLetterHeightMax;

@@ -3,7 +3,7 @@
 #include "RM3.h"
 #include "SPO.h"
 
-struct MAT_tdstTransformation_ g_aDEF_stMatrixStack[1];
+struct MAT_tdstTransformation_ g_aDEF_stMatrixStack[GLI_C_lMaxMatrixInStack];
 int g_lNbMatrixInStack;
 struct MAT_tdstTransformation_* g_p_stCurrentMatrix;
 

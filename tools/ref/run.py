@@ -1,0 +1,165 @@
+"""run.py [retail] [SECONDS] [SHOTS] : the game, built with the original's compiler, for SECONDS (20) -> build/ref/run/ours.log or Rayman3.log
+
+Builds the working tree (or takes the retail program), puts it beside a copy of the game's data in build/ref/run (the retail folder
+is only read) and starts it in a window that is never shown and never takes the focus, see run.c; R3_VISIBLE=1 shows it.
+It is muted, and videos are skipped.
+R3_WATCH=a variable or an address: every write to it goes to the log.
+SHOTS: a picture every so many frames, as PNG. Addresses in the log get the names of the functions."""
+import bisect
+import concurrent.futures as cf
+import hashlib
+import os
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import zlib
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import link as r  # noqa: E402
+import names as n  # noqa: E402
+import same  # noqa: E402
+
+RUN = os.path.join(r.REF, "run")
+INI = """[Rayman3]
+Gli_Mode=0 - 800 x 600 x 32
+Adapter=0
+Identifier=00000000-0000-0000-0000-000000000000
+Language=English
+TexturesFile=Tex32_1.cnt
+VignettesFile=Vignette.cnt
+TnL=1
+TriLinear=1
+TexturesCompressed=1
+TexturesMem=Agp
+SoundOnHD=1
+Complete=1
+"""
+
+
+def build():
+    """RUN/ours.exe and ours.map of the working tree"""
+    src = sorted(p for p in n.files(r.ROOT) if "\\src\\" in p and p.lower().endswith((".c", ".cpp")))
+    os.makedirs(same.CACHE, exist_ok=True)
+    with cf.ThreadPoolExecutor(6) as ex:
+        objs = list(ex.map(lambda p: same.object_(r.ROOT, p), src))
+    bad = [(s, e) for s, (o, e) in zip(src, objs) if not o]
+    for e in sorted({e for _, e in bad})[:10]:
+        print(e)
+    if bad:
+        sys.exit("%d files do not compile" % len(bad))
+    objs = [o for o, _ in objs]
+    key = hashlib.sha1("\n".join(objs).encode()).hexdigest()
+    exe, kept = os.path.join(RUN, "ours.exe"), os.path.join(RUN, "ours.key")
+    if os.path.exists(exe) and os.path.exists(kept) and open(kept).read() == key:
+        return exe
+    code, log = r.link_(objs + [aliases()], exe, os.path.join(RUN, "ours.map"))
+    lines = [x for x in log.splitlines() if "error" in x]
+    print("\n".join(lines[:15]))
+    if code or lines:
+        sys.exit("%d link errors" % len(lines))
+    open(kept, "w").write(key)
+    return exe
+
+
+def aliases():
+    """object with the old names the third-party libraries were built with, each a jump to the new one"""
+    c = os.path.join(RUN, "alias.c")
+    text = open(os.path.join(r.ROOT, "tools", "ref", "libs.py")).read()
+    names = [(old, n.table()[old]) for old in sorted(set(re.findall(r"FUN_[0-9a-f]{8}", text))) if old in n.table()]
+    open(c, "w").write("".join("void %s(void);\n__declspec(naked) void %s(void) { __asm jmp %s }\n" % (new, old, new) for old, new in names))
+    subprocess.run([os.path.join(r.BIN, "CL.EXE"), "/nologo", "/c", "/Fo" + c[:-1] + "obj", c], env=r.ENV, capture_output=True, check=True)
+    return c[:-1] + "obj"
+
+
+def tools():
+    """run.exe and run.dll, built when run.c changed"""
+    c, out = os.path.join(r.ROOT, "tools", "ref", "run.c"), []
+    for name, flags in (("run.exe", []), ("run.dll", ["/LD", "/DRUN_DLL"])):
+        path = os.path.join(RUN, name)
+        out.append(path)
+        if not os.path.exists(path) or os.path.getmtime(path) < os.path.getmtime(c):
+            p = subprocess.run([os.path.join(r.BIN, "CL.EXE"), "/nologo", "/O2", *flags, "/Fo" + path + ".obj", "/Fe" + path, c, "user32.lib"],
+                               env=r.ENV, capture_output=True, text=True, errors="replace")
+            if p.returncode:
+                sys.exit(p.stdout)
+    return out
+
+
+def folder():
+    os.makedirs(os.path.join(RUN, "UbiSoft"), exist_ok=True)
+    retail = os.path.dirname(r.LOCAL["retail"])
+    for d in ("Gamedatabin", "videos", "Drivers"):
+        if not os.path.isdir(os.path.join(RUN, d)):
+            shutil.copytree(os.path.join(retail, d), os.path.join(RUN, d + ".part"), dirs_exist_ok=True)
+            os.rename(os.path.join(RUN, d + ".part"), os.path.join(RUN, d))
+    for f in ("binkw32.dll", "Rayman3.exe"):
+        if not os.path.exists(os.path.join(RUN, f)):
+            shutil.copy2(os.path.join(retail, f), RUN)
+    ini = os.path.join(RUN, "UbiSoft", "Ubi.ini")
+    if not os.path.exists(ini):
+        open(ini, "w").write(INI)
+
+
+def png(bmp):
+    b = open(bmp, "rb").read()
+    w, h = struct.unpack_from("<ii", b, 18)
+    h = -h
+    raw = bytearray()
+    for y in range(h):
+        line = b[54 + y * w * 4:54 + (y + 1) * w * 4]
+        rgb = bytearray(w * 3)
+        rgb[0::3], rgb[1::3], rgb[2::3] = line[2::4], line[1::4], line[0::4]
+        raw += b"\0" + rgb
+
+    def chunk(t, d):
+        return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d))
+    open(bmp[:-3] + "png", "wb").write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
+                                       + chunk(b"IDAT", zlib.compress(bytes(raw), 6)) + chunk(b"IEND", b""))
+    os.remove(bmp)
+
+
+def addresses(retail):
+    """[(address, name)] in order"""
+    if retail:
+        rows = [x.rstrip("\n").split("\t") for x in open(os.path.join(r.REF, "symbols.tsv"), encoding="utf-8")]
+        return sorted((int(x[0], 16), x[2]) for x in rows if re.fullmatch(r"(0x)?[0-9a-f]{8}", x[0]))
+    text = open(os.path.join(RUN, "ours.map"), errors="replace").read()
+    return sorted((int(a, 16), s) for s, a in re.findall(r"(?m)^ 000[1-5]:[0-9a-f]{8}\s+(\S+)\s+([0-9a-f]{8}) ", text))
+
+
+def main():
+    args = sys.argv[1:]
+    retail = "retail" in args
+    numbers = [x for x in args if x.isdigit()] + ["20", "0"][len([x for x in args if x.isdigit()]):]
+    folder()
+    launcher, dll = tools()
+    exe = os.path.join(RUN, "Rayman3.exe") if retail else build()
+    base = os.path.basename(exe)[:-4]
+    for f in os.listdir(RUN):
+        if f == base + ".log" or re.fullmatch(base + r"_\d+\.(bmp|png)", f):
+            os.remove(os.path.join(RUN, f))
+    watch = os.environ.get("R3_WATCH")
+    if watch and not re.fullmatch("[0-9a-f]{8}", watch):
+        os.environ["R3_WATCH"] = "%08x" % next(a for a, s in addresses(retail) if s in (watch, "_" + watch))
+    p = subprocess.run([launcher, numbers[0], dll, exe], env=dict({"R3_SKIP": "1"}, **os.environ, R3_SHOTS=numbers[1], R3_WHERE=str(max(1, int(numbers[0]) - 1))), capture_output=True, text=True)
+    log = os.path.join(RUN, base + ".log")
+    text = open(log, errors="replace").read() if os.path.exists(log) else ""
+    table = addresses(retail)
+    keys = [a for a, _ in table]
+
+    def named(m):
+        a = int(m[0], 16)
+        i = bisect.bisect_right(keys, a) - 1
+        return m[0] if i < 0 or a - keys[i] > 0x8000 else "%s+%x" % (table[i][1], a - keys[i])
+    text = "\n".join(re.sub(r"\b00[4-7][0-9a-f]{5}\b", named, x) if re.search(r" (FAULT|WATCH|stack)\b", x) else x for x in text.splitlines())
+    open(log, "w").write(text + "\n")
+    for f in sorted(os.listdir(RUN)):
+        if re.fullmatch(base + r"_\d+\.bmp", f):
+            png(os.path.join(RUN, f))
+    print(p.stdout.strip())
+
+
+if __name__ == "__main__":
+    main()

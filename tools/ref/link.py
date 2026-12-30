@@ -59,21 +59,26 @@ def objects():
         return list(ex.map(compile_, sorted(sources)))
 
 
+def link_(objs, exe, map_, more=()):
+    """(exit code, the linker's output) of a program from these objects"""
+    rsp = os.path.splitext(exe)[0] + ".rsp"
+    open(rsp, "w").write("\n".join('"%s"' % x for x in objs))
+    p = subprocess.run([os.path.join(BIN, "LINK.EXE"), "/nologo", "/out:" + exe, "/map:" + map_, "/subsystem:windows",
+                        "/base:0x400000", "/machine:ix86", "/incremental:no", "/opt:noref", "/nodefaultlib:libc", *more, "@" + rsp]
+                       + [os.path.join(REF, "lib", x + ".lib") for x in OWN if os.path.exists(os.path.join(REF, "lib", x + ".lib"))]
+                       + [os.path.join(d, x + ".lib") for d, ns in ((LOCAL.get("dx8"), "d3d8 dinput8 dsound dxguid"), (LOCAL.get("d3dx81"), "d3dx8"))
+                          if d for x in ns.split()]
+                       + [x + ".lib" for x in SYSLIBS], env=ENV, capture_output=True, text=True, errors="replace", cwd=REF)
+    return p.returncode, p.stdout + p.stderr
+
+
 def main():
     done = objects()
     bad = [(rel, log) for rel, obj, log in done if not obj]
     print("%d files, %d do not compile" % (len(done), len(bad)))
     for rel, log in bad:
         print("  %s: %s" % (rel, next((x for x in log.splitlines() if "error" in x), log[-200:])))
-    rsp = os.path.join(REF, "objs.txt")
-    open(rsp, "w").write("\n".join('"%s"' % obj for _, obj, _ in done if obj))
-    p = subprocess.run([os.path.join(BIN, "LINK.EXE"), "/nologo", "/out:probe.exe", "/map:probe.map", "/subsystem:windows",
-                        "/base:0x400000", "/machine:ix86", "/incremental:no", "/opt:noref", "/nodefaultlib:libc", "/force", "@" + rsp]
-                       + [os.path.join(REF, "lib", n + ".lib") for n in OWN if os.path.exists(os.path.join(REF, "lib", n + ".lib"))]
-                       + [os.path.join(d, n + ".lib") for d, ns in ((LOCAL.get("dx8"), "d3d8 dinput8 dsound dxguid"), (LOCAL.get("d3dx81"), "d3dx8"))
-                          if d for n in ns.split()]
-                       + [n + ".lib" for n in SYSLIBS], env=ENV, capture_output=True, text=True, errors="replace", cwd=REF)
-    log = p.stdout + p.stderr
+    code, log = link_([obj for _, obj, _ in done if obj], os.path.join(REF, "probe.exe"), os.path.join(REF, "probe.map"), ["/force"])
     open(os.path.join(REF, "link.txt"), "w").write(log)
     users = collections.defaultdict(set)
     for obj, sym in re.findall(r"(?m)^(\S+)\s*: error LNK2001: unresolved external symbol (.+)$", log):
@@ -83,7 +88,7 @@ def main():
         for sym in sorted(users):
             f.write("%s\t%s\n" % (sym, " ".join(sorted(users[sym]))))
     open(os.path.join(REF, "double.txt"), "w").write("\n".join(double))
-    print("link exit %d: %d symbols undefined, %d defined twice" % (p.returncode, len(users), len(double)))
+    print("link exit %d: %d symbols undefined, %d defined twice" % (code, len(users), len(double)))
 
 
 if __name__ == "__main__":

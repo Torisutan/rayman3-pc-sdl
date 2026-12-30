@@ -142,9 +142,10 @@ states, vertex and index buffers, two small vertex shaders). These calls go behi
 ## State
 
 - **Work goes on by [LOOP.md](LOOP.md)**: its steps, counts that may only fall, strict compiler settings and when they start.
-- Still open from Phase 0: run the reference. It reads `UbiSoft/Ubi.ini` in the Windows folder and starts the setup program without it: give it its own
-  folder at link time, do not write into Windows. The 209 draft functions are the first suspects of any fault.
-- 14 bugs of the engine fixed, 3 open; 10 errors of the decompilation, 7 corrected. No fix has been seen running yet.
+- `tools/ref/run.py` runs the working tree, built with the original's compiler, and the retail program in the same way, hidden and muted
+  (`tools/ref/run.c` answers for the Windows folder, registry, focus, DirectPlay). 2026-12-30: both play the first video with equal
+  pictures and reach the title screen; there our 3D world is too dark and lacks parts. The 209 draft functions are the first suspects.
+- 14 bugs of the engine fixed, 3 open; 12 errors of the decompilation, 9 corrected. No fix has been compared in a running game yet.
 - `tools/bugscan.py`: run it again when more files compile.
 - `tools/ref/listing.py FUNCTION`: the original compiler's floating-point code of a function, to read the order of a sum.
 - `MTH_M_xSin` no longer rounds. Its other uses (about 40, most in `Ago/AGO.c`) are not checked yet; `MTH_M_xCos` still rounds.
