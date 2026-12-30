@@ -112,8 +112,8 @@ bool CBankDescCont::mfn_bRemoveBankDesc(const char *pch_FileName)
                         {
                             if (po_BankDesc->find(po_Params->m_poResData->m_oId) != po_BankDesc->end())
                             {
-                                ro_Context.f_vExecCmdOnObjsWithUserData(2, po_Params, -1);
-                                ro_Context.f_vExecCmdOnObjsWithUserData(1, po_Params, -1);
+                                ro_Context.f_vExecCmdOnObjsWithUserData(E_CmdPause, po_Params, -1);
+                                ro_Context.f_vExecCmdOnObjsWithUserData(E_CmdStop, po_Params, -1);
                             }
                         }
                     }

@@ -71,7 +71,7 @@ CResObj *usnd::CRandomResData::fv_poCreateResObj(void)
 
     if (!po_Obj)
         return 0;
-    po_Obj->fv_vExecCmd(6, &m_fVolume);
+    po_Obj->fv_vExecCmd(E_CmdSetVolume, &m_fVolume);
     if (ms_poResObjCreationNotifTarget)
         ms_poResObjCreationNotifTarget->fv_vUnknown8(*this, po_Obj);
     return po_Obj;

@@ -98,7 +98,7 @@ inline void CResObjState::f_vExecCmd(unsigned int uiCmd, void *pv_Param)
 
         stCmd.m_p_uiCmd = &uiCmd;
         stCmd.m_pvParam = &oDone;
-        m_poOwner->fv_vExecCmd(1000, &stCmd);
+        m_poOwner->fv_vExecCmd(E_CmdHasHandler, &stCmd);
         if (oDone.f_bGetValue() == true)
             return;
     }
@@ -112,7 +112,7 @@ inline char CResObjState::f_bIsPlaying(void)
 
     CBoolRefParam oPlaying;
 
-    f_vExecCmd(4, &oPlaying);
+    f_vExecCmd(E_CmdIsPlaying, &oPlaying);
     return oPlaying.f_bGetValue();
 }
 }

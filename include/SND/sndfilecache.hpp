@@ -49,12 +49,12 @@ public:
 CUnknownFile0 *FUN_00426d60(const char *czName, const char *czMode);
 int FUN_00426e20(CUnknownFile0 *po_File);
 
-class CUnknownFile1 : public CSrcFlow
+class CPartFileSrcFlow : public CSrcFlow
 {
 public:
     SND_M_UsndNewDelete
-    CUnknownFile1(const char *czName, unsigned int uiBegin, unsigned int uiSize);
-    virtual ~CUnknownFile1();
+    CPartFileSrcFlow(const char *czName, unsigned int uiBegin, unsigned int uiSize);
+    virtual ~CPartFileSrcFlow();
     virtual unsigned int fv_uiGetPos(void);
     virtual unsigned int fv_uiSetPos(int iOffset, ESEEKMODE e_Mode);
     virtual bool fv_bIsEnd(void);

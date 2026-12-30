@@ -52,6 +52,8 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 60 | `SAV2_fn_vLoadBuffer` (`GAM/GamSave2.c`, retail: 0x0044a4c1) | Heap overrun when a saved game with more than 1024 bytes of data is read. | The buffer grows when a game is saved, not when it is read. | It grows there, too. |
 | 61 | `SAV2_fn_bSaveAllOnDisk`, `SAV2_fn_bReadAllFromDisk` (`GAM/GamSave2.c`, retail: 0x0044abd7, 0x0044affe) | Heap overrun when a saved game with an array of vectors is read. | Each vector is written and read with the number of vectors as its count. | One vector is read, the others are skipped; the file stays as it was. |
 | 63 | `SAV2_fn_vSaveBuffer` (`GAM/GamSave2.c`, retail: 0x0044a6e3) | One byte behind the buffer is read when a saved game fills it exactly. | The byte is looked at before its position is checked. | The position is checked first. |
+| 64 | `CPartFileSrcFlow::fv_uiRead` (`SND/sndcpartfilesrcflow.cpp`, retail: 0x0041ada2) | Heap overrun when more is read than is left of a sound inside a file. | What is left becomes the size of one block instead of their number: the last 100 bytes, asked for as 4096 times 1, are read as 4096 times 100. | It becomes the number. |
+| 65 | `CPCStreamWavResObj::f_vRemoveOnceNotifs` (`SND/sndcpcstreamwavresobj.cpp`, retail: 0x00413776) | Memory is lost when a streamed sound jumps to a marker or its start while a script waits for its next marker. | The notification goes without releasing its target. | The target is released. |
 
 ## Open: a fix would change what the player sees, decided when the game runs
 
@@ -79,6 +81,8 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 58 | `fn_p_RemoveMainActor` (`AI/AIGame/CAM_Shooter.c`, retail: 0x004eafc9) | The actors behind the removed one move up, but all the skins do, also those before it, and even if the actor is not in the list. After that the camera takes the skin of an actor for that of another one, or for none, when it looks for the actor that is aimed at. |
 | 59 | `M2D_fn_vListSaveFiles`, `fn_vUpdatePlayerGameName` (`GAM/GameMenu2D/DefineMenu2D.c`, retail: 0x00458b73), `fn_vDrawLoadPage` (`DisplayMenu2D.c`) | The list of the saved games has 8 characters for a name and copies the name of any `*.sav` file to it, `g_CurrentSaveName` has 8, too, and the line on the screen 50. The game itself takes 6 characters at most, but a file that was given a longer name shows no right date, and a very long one runs over the stack. |
 | 62 | `SAV2_fn_bSaveAllOnDisk` (`GAM/GamSave2.c`, retail: 0x0044ac14) | A text or a vector that a script declares for the saved game but never sets is a null pointer: the game crashes when it saves. Whether a script does this is not known. |
+| 66 | `CPCStreamWavResObj::f_vTransitionFrom` (`SND/sndcpcstreamwavresobj.cpp`, retail: 0x00413145) | Crash when a sound script asks a streamed sound that was never played for a transition: it has no marker source yet. If the next sound plays already, its own sample is lost. |
+| 67 | `CPCStreamWavResObj::fv_vPlay` (`SND/sndcpcstreamwavresobj.cpp`, retail: 0x00413180) | A streamed sound that is played again makes a new sample, read ahead buffer and marker source; the old ones are never freed, and the old buffer may still read from the sound. |
 
 ## Compared with Rayman 2 and not present
 

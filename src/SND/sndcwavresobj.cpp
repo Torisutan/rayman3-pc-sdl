@@ -37,84 +37,84 @@ void usnd::CWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
 
     switch (uiCmd)
     {
-    case 0:
+    case E_CmdPlay:
         fv_vPlay();
         break;
-    case 1:
-        if ((ro_ResData.m_ucUnknown3C & 4) && m_uiChannel)
+    case E_CmdStop:
+        if ((ro_ResData.m_ucWavFlags & CWavResData::E_CanBeStopped) && m_uiChannel)
         {
             m_poSample->fv_vStop(m_uiChannel);
             m_poSample->fv_vCloseChannel(m_uiChannel);
             m_uiChannel = 0;
         }
         break;
-    case 2:
+    case E_CmdPause:
         if (m_uiChannel)
         {
-            if (!(ro_ResData.m_ucUnknown3C & 4))
+            if (!(ro_ResData.m_ucWavFlags & CWavResData::E_CanBeStopped))
                 m_poSample->fv_vStop(m_uiChannel);
             else
                 m_poSample->fv_vPause(m_uiChannel);
         }
         break;
-    case 3:
+    case E_CmdResume:
         if (m_uiChannel)
             m_poSample->fv_vResume(m_uiChannel);
         break;
-    case 4:
+    case E_CmdIsPlaying:
         ((CBoolRefParam *)pv_Param)->f_vSetValue(fv_bIsPlaying());
         break;
-    case 6:
+    case E_CmdSetVolume:
     {
         float fValue = *(float *)pv_Param;
 
         FUN_0041c090(0, fValue);
         break;
     }
-    case 7:
+    case E_CmdGetVolume:
         *(float *)pv_Param = FUN_0041c0b0(0);
         break;
-    case 8:
+    case E_CmdGetVolumeModifier:
         *(unsigned int *)pv_Param = FUN_0041c100();
         break;
-    case 9:
+    case E_CmdReleaseVolumeModifier:
         FUN_0041c150(*(unsigned int *)pv_Param);
         break;
-    case 10:
+    case E_CmdSetVolumeEx:
         FUN_0041c090(((sUnknownWav1 *)pv_Param)->m_uiSlot, ((sUnknownWav1 *)pv_Param)->m_fValue);
         break;
-    case 12:
+    case E_CmdSetPitch:
     {
         float fValue = *(float *)pv_Param;
 
         FUN_0041c0c0(0, fValue);
         break;
     }
-    case 13:
+    case E_CmdGetPitch:
         *(float *)pv_Param = FUN_0041c0f0(0);
         break;
-    case 14:
+    case E_CmdGetPitchModifier:
         *(unsigned int *)pv_Param = FUN_0041c1a0();
         break;
-    case 15:
+    case E_CmdReleasePitchModifier:
         FUN_0041c1f0(*(unsigned int *)pv_Param);
         break;
-    case 16:
+    case E_CmdSetPitchEx:
         FUN_0041c0c0(((sUnknownWav1 *)pv_Param)->m_uiSlot, ((sUnknownWav1 *)pv_Param)->m_fValue);
         break;
-    case 18:
+    case E_CmdSetPan:
     {
         float fValue = *(float *)pv_Param;
 
         m_o2DParams.m_fPan = fValue;
-        if (m_uiChannel && (ro_ResData.m_ucUnknown3C & 0x10))
+        if (m_uiChannel && (ro_ResData.m_ucWavFlags & CWavResData::E_Use2DPan))
             m_poSample->fv_vSetPan(fValue, m_uiChannel);
         break;
     }
-    case 19:
+    case E_CmdGetPan:
         *(float *)pv_Param = m_o2DParams.m_fPan;
         break;
-    case 20:
+    case E_CmdSetSpace:
     {
         float fValue = *(float *)pv_Param;
 
@@ -123,17 +123,17 @@ void usnd::CWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
             m_poSample->fv_vSetSpace(fValue, m_uiChannel);
         break;
     }
-    case 21:
+    case E_CmdGetSpace:
         *(float *)pv_Param = m_o2DParams.m_fSpace;
         break;
-    case 22:
+    case E_CmdSet2DParams:
         f_vSet2DParams(*(C2DParams *)pv_Param);
         break;
-    case 31:
+    case E_CmdUses3DParams:
         ((CBoolRefParam *)pv_Param)->f_vSetValue(false);
         break;
-    case 30:
-        ((CBoolRefParam *)pv_Param)->f_vSetValue(((ro_ResData.m_ucUnknown3C & 8) || (ro_ResData.m_ucUnknown3C & 0x10)) ? 1 : 0);
+    case E_CmdUses2DParams:
+        ((CBoolRefParam *)pv_Param)->f_vSetValue(((ro_ResData.m_ucWavFlags & CWavResData::E_Use2DVolume) || (ro_ResData.m_ucWavFlags & CWavResData::E_Use2DPan)) ? 1 : 0);
         break;
     }
 }
@@ -167,12 +167,12 @@ void usnd::CWavResObj::fv_vSetVol(float f_Volume)
 void usnd::CWavResObj::f_vSet2DParams(const C2DParams &ro_Params)
 {
     m_o2DParams = ro_Params;
-    if (((CWavResData &)f_roGetResData()).m_ucUnknown3C & 8)
+    if (((CWavResData &)f_roGetResData()).m_ucWavFlags & CWavResData::E_Use2DVolume)
         FUN_0041c090(1, ro_Params.m_fVol);
     else
         f_vUpdateVolume();
     FUN_0041c0c0(1, ro_Params.m_fPitch);
-    if (m_uiChannel && (((CWavResData &)f_roGetResData()).m_ucUnknown3C & 0x10))
+    if (m_uiChannel && (((CWavResData &)f_roGetResData()).m_ucWavFlags & CWavResData::E_Use2DPan))
     {
         m_poSample->fv_vSetPan(ro_Params.m_fPan, m_uiChannel);
         m_poSample->fv_vSetSpace(ro_Params.m_fSpace, m_uiChannel);
@@ -192,7 +192,7 @@ float usnd::CWavResObj::FUN_0041c0b0(unsigned int uiSlot)
 
 void usnd::CWavResObj::FUN_0041c0c0(unsigned int uiSlot, float f_Pitch)
 {
-    if ((((CWavResData &)f_roGetResData()).m_ucUnknown3C & 0x20) || uiSlot != 1)
+    if ((((CWavResData &)f_roGetResData()).m_ucWavFlags & CWavResData::E_Use2DPitch) || uiSlot != 1)
     {
         m_a3_fPitch[uiSlot] = f_Pitch;
         f_vUpdatePitch();

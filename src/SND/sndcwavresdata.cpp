@@ -13,7 +13,7 @@ const CClassInfo &usnd::CWavResData::fs_roGetPrivateClassInfo(void)
 usnd::CWavResData::CWavResData(void)
     : m_fUnknown18(0.0f), m_fUnknown1C(1.0f), m_fUnknown38(0.5f)
 {
-    m_ucUnknown3C = 0x1C;
+    m_ucWavFlags = E_CanBeStopped | E_Use2DVolume | E_Use2DPan;
 }
 
 const CClassInfo &usnd::CWavResData::fv_roGetClassInfo(void) const
@@ -43,7 +43,7 @@ void usnd::CWavResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
         bool bValue;
 
         ReadFromFlow(ro_Flow, bValue);
-        FUN_00427e10(1, bValue);
+        f_vSetFlag(E_Loop, bValue);
         if (m_uiVersion < 2)
         {
             ReadFromFlow(ro_Flow, bValue);
@@ -55,24 +55,24 @@ void usnd::CWavResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
         else if (m_uiVersion < 3)
         {
             ReadFromFlow(ro_Flow, bValue);
-            f_vSetUnknownFlags(bValue);
+            f_vSetUse2DParams(bValue);
             ReadFromFlow(ro_Flow, bValue);
-            FUN_00427e10(4, bValue);
+            f_vSetFlag(E_CanBeStopped, bValue);
         }
-        FUN_00427e10(0x10, true);
-        FUN_00427e10(0x20, false);
+        f_vSetFlag(E_Use2DPan, true);
+        f_vSetFlag(E_Use2DPitch, false);
     }
     else
-        ro_Flow.fv_uiRead(&m_ucUnknown3C, 1, 1);
+        ro_Flow.fv_uiRead(&m_ucWavFlags, 1, 1);
     ReadFromFlow(ro_Flow, m_oWaveFileId);
     if (m_uiVersion < 3)
     {
         bool bValue;
 
         ReadFromFlow(ro_Flow, bValue);
-        FUN_00427e10(2, bValue);
+        f_vSetFlag(E_MultiLanguage, bValue);
     }
-    if (!f_bGetFlag(2))
+    if (!f_bGetFlag(E_MultiLanguage))
         return;
 
     unsigned int uiNb;
@@ -97,9 +97,9 @@ void usnd::CWavResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
     m_oWaveFileId = (*it).second;
 }
 
-void usnd::CWavResData::FUN_00427e10(unsigned int uiFlag, bool bValue)
+void usnd::CWavResData::f_vSetFlag(unsigned int uiFlag, bool bValue)
 {
-    m_ucUnknown3C = (m_ucUnknown3C & ~uiFlag) | (bValue ? uiFlag : 0);
+    m_ucWavFlags = (m_ucWavFlags & ~uiFlag) | (bValue ? uiFlag : 0);
 }
 
 CResType &usnd::CWavResData::fv_roGetResType(void)
@@ -142,9 +142,9 @@ void usnd::CWavResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
     WriteToFlow(ro_Flow, m_fUnknown18);
     WriteToFlow(ro_Flow, m_fUnknown38);
     WriteToFlow(ro_Flow, m_fUnknown1C);
-    WriteToFlow(ro_Flow, (char)m_ucUnknown3C);
+    WriteToFlow(ro_Flow, (char)m_ucWavFlags);
     WriteToFlow(ro_Flow, m_oWaveFileId);
-    if (f_bGetFlag(2))
+    if (f_bGetFlag(E_MultiLanguage))
     {
         WriteToFlow(ro_Flow, m_oWaveFileIds.size());
         for (smap<unsigned int, CUUID, less<unsigned int> >::iterator it = m_oWaveFileIds.begin(); it != m_oWaveFileIds.end(); it++)

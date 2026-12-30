@@ -91,7 +91,7 @@ void usnd::CUnknownSmp8::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, i
     usnd_vLeaveCritSect(m_uiCritSect);
 }
 
-void usnd::CUnknownSmp8::FUN_00419fc0(void)
+void usnd::CUnknownSmp8::f_vStartReadAhead(void)
 {
     usnd_vEnterCritSect(ms_uiCritSect);
     if (ms_poNew)

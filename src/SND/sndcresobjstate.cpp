@@ -22,9 +22,9 @@ void usnd::CResObjState::f_vScanAvailableCommands(void)
 
     CBoolRefParam oRef;
 
-    m_poResObj->fv_vExecCmd(0x1F, &oRef);
+    m_poResObj->fv_vExecCmd(E_CmdUses3DParams, &oRef);
     m_b3DRes = oRef.f_bGetValue();
-    m_poResObj->fv_vExecCmd(0x1E, &oRef);
+    m_poResObj->fv_vExecCmd(E_CmdUses2DParams, &oRef);
     if (oRef.f_bGetValue())
         m_bHasPosition = true;
     else
@@ -44,28 +44,28 @@ void usnd::CResObjState::f_vScanAvailableCommands(void)
             stCmd.m_p_uiCmd = &uiCmd;
             stCmd.m_pvParam = &oDone;
             m_bAcceptsSet2DParamsCmd = true;
-            uiCmd = 6;
-            m_poOwner->fv_vExecCmd(1000, &stCmd);
+            uiCmd = E_CmdSetVolume;
+            m_poOwner->fv_vExecCmd(E_CmdHasHandler, &stCmd);
             if (oDone.f_bGetValue() == true)
                 m_bAcceptsSet2DParamsCmd = false;
             if (m_bAcceptsSet2DParamsCmd)
             {
-                uiCmd = 0xC;
-                m_poOwner->fv_vExecCmd(1000, &stCmd);
+                uiCmd = E_CmdSetPitch;
+                m_poOwner->fv_vExecCmd(E_CmdHasHandler, &stCmd);
                 if (oDone.f_bGetValue() == true)
                     m_bAcceptsSet2DParamsCmd = false;
             }
             if (m_bAcceptsSet2DParamsCmd)
             {
-                uiCmd = 0x12;
-                m_poOwner->fv_vExecCmd(1000, &stCmd);
+                uiCmd = E_CmdSetPan;
+                m_poOwner->fv_vExecCmd(E_CmdHasHandler, &stCmd);
                 if (oDone.f_bGetValue() == true)
                     m_bAcceptsSet2DParamsCmd = false;
             }
             if (m_bAcceptsSet2DParamsCmd)
             {
-                uiCmd = 0x16;
-                m_poOwner->fv_vExecCmd(1000, &stCmd);
+                uiCmd = E_CmdSet2DParams;
+                m_poOwner->fv_vExecCmd(E_CmdHasHandler, &stCmd);
                 if (oDone.f_bGetValue() == true)
                     m_bAcceptsSet2DParamsCmd = false;
             }

@@ -40,30 +40,47 @@ public:
 class CWaveFileIdObj : public CRefIdObj
 {
 public:
+    /* m_ucFileFlags */
+    enum
+    {
+        E_ExternalFile = 1,
+        E_Streamed = 2,
+        E_DataInMemory = 4
+    };
     CWaveFileIdObj(void);
     virtual ~CWaveFileIdObj();
     virtual const CClassInfo &fv_roGetClassInfo(void) const;
     virtual void fv_vReadFromFlow(CSrcFlow &ro_Flow);
     virtual void fv_vWriteToFlow(CDestFlow &ro_Flow);
     CEdiWaveFile *f_poGetEdiWaveFile(void);
-    void f_vSetFlag(unsigned int uiFlag, bool bValue) { m_ucUnknown2C = (m_ucUnknown2C & ~uiFlag) | (bValue ? uiFlag : 0); }
-    bool f_bGetFlag(unsigned int uiFlag) const { return (m_ucUnknown2C & uiFlag) != 0; }
+    void f_vSetFlag(unsigned int uiFlag, bool bValue) { m_ucFileFlags = (m_ucFileFlags & ~uiFlag) | (bValue ? uiFlag : 0); }
+    bool f_bGetFlag(unsigned int uiFlag) const { return (m_ucFileFlags & uiFlag) != 0; }
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
     static CClassInfo ms_oClassInfo;
     static CRTTIClass *fs_poCreateObj(void);
     float         m_fUnknown10;
-    unsigned int  m_uiUnknown14;
+    unsigned int  m_uiFilePos;
     unsigned int  m_uiUnknown18;
     CEdiWaveFile *m_poEdiWaveFile;
-    sstring       m_oUnknown20;
-    sstring       m_oUnknown24;
+    sstring       m_oFileName;
+    sstring       m_oRelativeName;
     unsigned int  m_uiUnknown28;
-    unsigned char m_ucUnknown2C;
+    unsigned char m_ucFileFlags;
 };
 
 class CWavResData : public CResData
 {
 public:
+    /* m_ucWavFlags */
+    enum
+    {
+        E_Loop = 1,
+        E_MultiLanguage = 2,
+        E_CanBeStopped = 4,
+        E_Use2DVolume = 8,
+        E_Use2DPan = 0x10,
+        E_Use2DPitch = 0x20
+    };
     CWavResData(void);
     virtual ~CWavResData();
     virtual const CClassInfo &fv_roGetClassInfo(void) const;
@@ -73,15 +90,15 @@ public:
     virtual CResType &fv_roGetResType(void);
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
     static CClassInfo ms_oClassInfo;
-    bool f_bGetFlag(unsigned int uiFlag) const { return (m_ucUnknown3C & uiFlag) != 0; }
-    void FUN_00427e10(unsigned int uiFlag, bool bValue);
-    void f_vSetUnknownFlags(bool bValue) { FUN_00427e10(0x10, bValue); FUN_00427e10(8, bValue); }
+    bool f_bGetFlag(unsigned int uiFlag) const { return (m_ucWavFlags & uiFlag) != 0; }
+    void f_vSetFlag(unsigned int uiFlag, bool bValue);
+    void f_vSetUse2DParams(bool bValue) { f_vSetFlag(E_Use2DPan, bValue); f_vSetFlag(E_Use2DVolume, bValue); }
     float         m_fUnknown18;
     float         m_fUnknown1C;
     CUUID         m_oWaveFileId;
     smap<unsigned int, CUUID, less<unsigned int> > m_oWaveFileIds;
     float         m_fUnknown38;
-    unsigned char m_ucUnknown3C;
+    unsigned char m_ucWavFlags;
     CIdObjPtr<CWaveFileIdObj> m_oWaveFile;
 };
 
@@ -145,7 +162,7 @@ public:
     }
     sNode        *m_poFree;
     sNode        *m_poUsed;
-    CUnknownMutex m_oMutex;
+    CMutex m_oMutex;
 };
 
 #define SND_M_PoolNewDelete(Class) \
@@ -444,7 +461,7 @@ public:
     float         m_fPan;
 };
 
-class CUnknownWav15;
+class CPCStreamSample;
 
 class CUnknownWav14 : public CUnknownWav13
 {
@@ -479,7 +496,7 @@ public:
             p_stNotify->Release();
         return bOk;
     }
-    bool f_bStart(CUnknownWav15 *po_Stream)
+    bool f_bStart(CPCStreamSample *po_Stream)
     {
         EnterCriticalSection(&m_stCritSect);
         m_poStream = po_Stream;
@@ -487,7 +504,7 @@ public:
         LeaveCriticalSection(&m_stCritSect);
         return f_bChangeState(ms_iUnknown20, ms_iFormatPcm);
     }
-    void f_vSetStream(CUnknownWav15 *po_Stream)
+    void f_vSetStream(CPCStreamSample *po_Stream)
     {
         EnterCriticalSection(&m_stCritSect);
         m_poStream = po_Stream;
@@ -512,19 +529,19 @@ public:
     bool FUN_00427640(void *pv_Data, unsigned int uiSize);
     CRITICAL_SECTION m_stCritSect;
     float            m_fPan;
-    CUnknownWav15 *volatile m_poStream;
+    CPCStreamSample *volatile m_poStream;
     HANDLE           m_hEvent;
     int              m_iNbBytes;
     bool             m_bSecondHalf;
     volatile bool    m_bSilent;
 };
 
-class CUnknownWav15 : public C2DRenderer
+class CPCStreamSample : public C2DRenderer
 {
 public:
-    CUnknownWav15(const sSampleFormat &ro_Format, unsigned int uiMilliSeconds);
+    CPCStreamSample(const sSampleFormat &ro_Format, unsigned int uiMilliSeconds);
     virtual void fv_vConnectIn(CPulledBox *po_Source, unsigned int uiUnknown, unsigned int uiUnknown2);
-    virtual ~CUnknownWav15();
+    virtual ~CPCStreamSample();
     virtual unsigned int fv_uiOpenChannel(void);
     virtual void fv_vCloseChannel(unsigned int uiChannel);
     virtual bool fv_bSetEopCB(unsigned int uiChannel, void (*pfn_vProc)(void *), void *pv_User);
@@ -712,22 +729,28 @@ struct tdstWaitMarkerName
     CNotifTarget *m_poTarget;
 };
 
-struct sUnknownWav17
+struct sMarkerNotif
 {
+    /* m_ucFlags */
+    enum
+    {
+        E_Sync = 1, /* told when it is heard, not when it is read */
+        E_Once = 2
+    };
     void *operator new(size_t ui_Size) { return fs_pvAlloc(ui_Size); }
     void operator delete(void *pv_Ptr) { fs_vFree(pv_Ptr); }
-    sUnknownWav17(int iPos, CNotifTarget *po_Target, sstring *po_Name, unsigned char ucFlags)
+    sMarkerNotif(int iPos, CNotifTarget *po_Target, sstring *po_Name, unsigned char ucFlags)
         : m_poPrev(NULL), m_poNext(NULL), m_ucFlags(ucFlags), m_iPos(iPos), m_poName(po_Name), m_poTarget(po_Target) {}
     static void *fs_pvAlloc(size_t ui_Size);
     static void fs_vFree(void *pv_Ptr);
-    sUnknownWav17 *m_poPrev;
-    sUnknownWav17 *m_poNext;
+    sMarkerNotif *m_poPrev;
+    sMarkerNotif *m_poNext;
     unsigned char  m_ucFlags;
     int            m_iPos;
     sstring       *m_poName;
     CNotifTarget  *m_poTarget;
-    static CUnknownMutex  ms_oMutex;
-    static sUnknownWav17 *ms_poFree;
+    static CMutex  ms_oMutex;
+    static sMarkerNotif *ms_poFree;
 };
 
 class CPCStreamWavResObj : public CWavResObj, public CNotifTarget
@@ -739,28 +762,28 @@ public:
     virtual void fv_vPlay(void);
     virtual bool fv_bIsPlaying(void);
     virtual void fv_vNotify(void *pv_Sender, void *pv_Param);
-    static void FUN_00412af0(unsigned int uiTime);
-    static void FUN_00412b00(unsigned int uiTime);
-    void FUN_00413100(CPCStreamWavResObj *po_Other);
+    static void fs_vSetBufferTime(unsigned int uiTime);
+    static void fs_vSetReadAheadTime(unsigned int uiTime);
+    void f_vTransitionFrom(CPCStreamWavResObj *po_Other);
     void f_vNotifyTargets(void);
-    void FUN_004135a0(unsigned int uiPos);
-    void FUN_004135d0(int iPos);
-    void FUN_00413630(int iPos, CNotifTarget *po_Target, sstring *po_Name, unsigned char ucFlags);
-    void FUN_00413680(sUnknownWav17 *po_Wait);
-    sUnknownWav17 *f_pGetNextNotif(int iPos);
-    void f_vInsertNotif(sUnknownWav17 *po_Wait);
-    void FUN_00413760(void);
+    void f_vGotoPos(unsigned int uiPos);
+    void f_vSetNextNotifPos(int iPos);
+    void f_vAddNotif(int iPos, CNotifTarget *po_Target, sstring *po_Name, unsigned char ucFlags);
+    void f_vRemoveNotif(sMarkerNotif *po_Wait);
+    sMarkerNotif *f_pGetNextNotif(int iPos);
+    void f_vInsertNotif(sMarkerNotif *po_Wait);
+    void f_vRemoveOnceNotifs(void);
     typedef smultimap<unsigned int, sstring, less<unsigned int> > tdoMarkers;
     typedef sset<CTimer *, less<CTimer *> > tdoTimers;
     tdoTimers      m_oTimers;
     tdoMarkers    *m_poMarkers;
     unsigned int   m_uiPos;
     CNotifTarget  *m_poEndTarget;
-    sUnknownWav17 *m_poFirstWait;
+    sMarkerNotif *m_poFirstWait;
     CSimpleTriggerBox *m_poMarkerSource;
-    CUnknownSmp11 *m_poAhead;
-    CUnknownMutex  m_oMutex;
-    CUnknownSmp12 *m_poSource;
+    CReadAheadBox *m_poAhead;
+    CMutex  m_oMutex;
+    CReadAheadSource *m_poSource;
 };
 }
 

@@ -16,5 +16,5 @@ void usnd::CPitchActorModifier::fv_vRecomputeResult(void)
 
     stValue.m_iSource = 2;
     stValue.m_fValue = m_fResultValue;
-    m_pActor->fv_vExecCmd(16, &stValue);
+    m_pActor->fv_vExecCmd(E_CmdSetPitchEx, &stValue);
 }

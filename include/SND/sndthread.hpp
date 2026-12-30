@@ -37,21 +37,21 @@ public:
     unsigned int m_uiCritSect;
 };
 
-class CUnknownMutex
+class CMutex
 {
 public:
-    CUnknownMutex(void);
-    ~CUnknownMutex();
+    CMutex(void);
+    ~CMutex();
     void f_vEnter(void);
     void f_vLeave(void);
 };
 
-class CUnknownMutexUser
+class CMutexUser
 {
 public:
-    CUnknownMutexUser(CUnknownMutex &ro_Mutex) : m_roMutex(ro_Mutex) { m_roMutex.f_vEnter(); }
-    ~CUnknownMutexUser() { m_roMutex.f_vLeave(); }
-    CUnknownMutex &m_roMutex;
+    CMutexUser(CMutex &ro_Mutex) : m_roMutex(ro_Mutex) { m_roMutex.f_vEnter(); }
+    ~CMutexUser() { m_roMutex.f_vLeave(); }
+    CMutex &m_roMutex;
 };
 
 class CCritSectUser

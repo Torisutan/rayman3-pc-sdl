@@ -12,8 +12,8 @@ sUnknownDS1::sUnknownDS1(HWND hWnd)
 void FUN_0040b430(const sUnknownDS1 *p_stParams)
 {
     CResInitMgr::fs_roGetInst().f_bInit();
-    CPCStreamWavResObj::FUN_00412af0(p_stParams->m_uiBufferTime);
-    CPCStreamWavResObj::FUN_00412b00(p_stParams->m_uiReadAheadTime);
+    CPCStreamWavResObj::fs_vSetBufferTime(p_stParams->m_uiBufferTime);
+    CPCStreamWavResObj::fs_vSetReadAheadTime(p_stParams->m_uiReadAheadTime);
 
     sUnknownDS2 st_Params(p_stParams->m_hWnd);
 

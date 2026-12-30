@@ -79,7 +79,7 @@ void usnd::CActorProgramContext::fv_vAddRunningObj(CResObj &ro_Obj, void *pv_Use
         ms_poNotifTarget->fv_vUnknown0(m_pActor, &ro_Obj);
     if (bIsProgram)
     {
-        ro_Obj.fv_vExecCmd(0x20, this);
+        ro_Obj.fv_vExecCmd(E_CmdSetProgramContext, this);
         m_pActor->f_vRefreshObjState(*po_State, true);
     }
     else
@@ -88,10 +88,10 @@ void usnd::CActorProgramContext::fv_vAddRunningObj(CResObj &ro_Obj, void *pv_Use
         {
             float fValue;
 
-            ro_Obj.fv_vExecCmd(8, &fValue);
-            ro_Obj.fv_vExecCmd(8, &fValue);
-            ro_Obj.fv_vExecCmd(0xE, &fValue);
-            ro_Obj.fv_vExecCmd(0xE, &fValue);
+            ro_Obj.fv_vExecCmd(E_CmdGetVolumeModifier, &fValue);
+            ro_Obj.fv_vExecCmd(E_CmdGetVolumeModifier, &fValue);
+            ro_Obj.fv_vExecCmd(E_CmdGetPitchModifier, &fValue);
+            ro_Obj.fv_vExecCmd(E_CmdGetPitchModifier, &fValue);
         }
         m_pActor->f_vRefreshObjState(*po_State, true);
     }
@@ -116,7 +116,7 @@ bool usnd::CActorProgramContext::fv_bAddRunningObj(CResObj &ro_Obj, CResObj &ro_
         ms_poNotifTarget->fv_vUnknown0(m_pActor, &ro_Obj);
     if (bIsProgram)
     {
-        ro_Obj.fv_vExecCmd(0x20, this);
+        ro_Obj.fv_vExecCmd(E_CmdSetProgramContext, this);
         m_pActor->f_vRefreshObjState(*po_State, true);
     }
     else
@@ -125,10 +125,10 @@ bool usnd::CActorProgramContext::fv_bAddRunningObj(CResObj &ro_Obj, CResObj &ro_
         {
             float fValue;
 
-            ro_Obj.fv_vExecCmd(8, &fValue);
-            ro_Obj.fv_vExecCmd(8, &fValue);
-            ro_Obj.fv_vExecCmd(0xE, &fValue);
-            ro_Obj.fv_vExecCmd(0xE, &fValue);
+            ro_Obj.fv_vExecCmd(E_CmdGetVolumeModifier, &fValue);
+            ro_Obj.fv_vExecCmd(E_CmdGetVolumeModifier, &fValue);
+            ro_Obj.fv_vExecCmd(E_CmdGetPitchModifier, &fValue);
+            ro_Obj.fv_vExecCmd(E_CmdGetPitchModifier, &fValue);
         }
         m_pActor->f_vRefreshObjState(*po_State, true);
     }
@@ -311,7 +311,7 @@ CResObjState *usnd::CActorProgramContext::f_poFindState(CResObj &ro_Obj)
 
 void usnd::CActorProgramContext::f_vKill(void)
 {
-    CUnknownMutexUser o_User(m_oMutex);
+    CMutexUser o_User(m_oMutex);
     CResObjState     *po_State;
 
     for (po_State = m_oObjStates.m_poNext; po_State; po_State = po_State->m_poNext)
@@ -353,7 +353,7 @@ void usnd::CActorProgramContext::f_vKill(void)
         uiNbLeft = uiNb;
     }
     for (po_State = m_oObjStates.m_poNext; po_State; po_State = po_State->m_poNext)
-        po_State->m_poResObj->fv_vExecCmd(0x20, this);
+        po_State->m_poResObj->fv_vExecCmd(E_CmdSetProgramContext, this);
 }
 
 void usnd::CActorProgramContext::f_vSetRunningObjResident(CResObj *po_Obj)

@@ -4,21 +4,21 @@ void CActorResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
 {
     switch (uiCmd)
     {
-    case 6:
+    case E_CmdSetVolume:
         f_vSetVolume(*(float *)pv_Param);
         break;
-    case 7:
+    case E_CmdGetVolume:
         *(float *)pv_Param = f_fGetVolume();
         break;
-    case 24:
+    case E_CmdSetPosition:
         fv_vSetPos(((V3Ds *)pv_Param)->fX, ((V3Ds *)pv_Param)->fY, ((V3Ds *)pv_Param)->fZ);
         break;
-    case 26:
+    case E_CmdSetSpeed:
         m_o3DParams.m_oSpeed.f_vSet(((V3Ds *)pv_Param)->fX, ((V3Ds *)pv_Param)->fY, ((V3Ds *)pv_Param)->fZ);
         m_b3DParamsChanged = true;
         break;
-    case 28:
-        f_vExecCmdOnObjs(28, pv_Param);
+    case E_CmdSetOrientation:
+        f_vExecCmdOnObjs(E_CmdSetOrientation, pv_Param);
         break;
     case 1100:
         m_oRolloff = *(CRolloffParam *)pv_Param;
@@ -26,10 +26,10 @@ void CActorResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
     case 1101:
         f_vKill();
         break;
-    case 1:
-    case 2:
-    case 3:
-    case 5:
+    case E_CmdStop:
+    case E_CmdPause:
+    case E_CmdResume:
+    case E_CmdSendEvent:
         f_vExecCmdOnObjs(uiCmd, pv_Param);
         break;
     default:
@@ -74,7 +74,7 @@ void CActorResObj::fv_vCallHandler(const char *sz_Name, void *pv_Data)
 
     stCall.m_poName = &oName;
     stCall.m_pvParams = pv_Data;
-    f_vExecCmdOnObjs(5, &stCall);
+    f_vExecCmdOnObjs(E_CmdSendEvent, &stCall);
 }
 
 void CActorResObj::f_vRefresh(void)
@@ -108,9 +108,9 @@ void CActorResObj::f_vRefreshObjState(CResObjState &ro_State, bool bForce)
 
         stValue.m_iSource = 2;
         stValue.m_fValue = m_oVolModifier.f_fGetValue();
-        ro_State.f_vExecCmd(10, &stValue);
+        ro_State.f_vExecCmd(E_CmdSetVolumeEx, &stValue);
         stValue.m_fValue = m_oPitchModifier.f_fGetValue();
-        ro_State.f_vExecCmd(16, &stValue);
+        ro_State.f_vExecCmd(E_CmdSetPitchEx, &stValue);
     }
     if (m_b3DRes && ro_State.m_bHasPosition)
     {
@@ -118,30 +118,30 @@ void CActorResObj::f_vRefreshObjState(CResObjState &ro_State, bool bForce)
         {
             C3DParam &ro_3DParams = m_o3DParams;
 
-            ro_State.f_vExecCmd(24, &ro_3DParams);
+            ro_State.f_vExecCmd(E_CmdSetPosition, &ro_3DParams);
         }
         else if (ro_State.m_b2DRes)
         {
             C2DParams &ro_2DParams = f_roGet2DParams();
 
             if (ro_State.m_bAcceptsSet2DParamsCmd)
-                ro_State.f_vExecCmd(22, &ro_2DParams);
+                ro_State.f_vExecCmd(E_CmdSet2DParams, &ro_2DParams);
             else
             {
                 tdstValueCmd stValue;
 
                 float &rf_Pan = m_o2DParams.m_fPan;
 
-                ro_State.f_vExecCmd(18, &rf_Pan);
+                ro_State.f_vExecCmd(E_CmdSetPan, &rf_Pan);
 
                 float &rf_Space = m_o2DParams.m_fSpace;
 
-                ro_State.f_vExecCmd(20, &rf_Space);
+                ro_State.f_vExecCmd(E_CmdSetSpace, &rf_Space);
                 stValue.m_iSource = 1;
                 stValue.m_fValue = m_o2DParams.m_fVol;
-                ro_State.f_vExecCmd(10, &stValue);
+                ro_State.f_vExecCmd(E_CmdSetVolumeEx, &stValue);
                 stValue.m_fValue = m_o2DParams.m_fPitch;
-                ro_State.f_vExecCmd(16, &stValue);
+                ro_State.f_vExecCmd(E_CmdSetPitchEx, &stValue);
             }
         }
     }
@@ -153,7 +153,7 @@ void CActorResObj::f_vInternalCallHandler(const char *sz_Name, void *pv_Data)
 
     stCall.m_szName = sz_Name;
     stCall.m_pvParams = pv_Data;
-    f_vExecCmdOnObjs(1001, &stCall);
+    f_vExecCmdOnObjs(E_CmdCallHandler, &stCall);
 }
 
 void CActorResObj::f_vKill(void)

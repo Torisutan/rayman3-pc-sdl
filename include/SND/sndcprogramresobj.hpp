@@ -159,7 +159,7 @@ public:
     bool FUN_0042add0(CProgExecContext &ro_Context);
     CProgGlobals &FUN_0042ae00(void);
     CTimers          m_oTimers;
-    CUnknownMutex    m_oMutex;
+    CMutex    m_oMutex;
     CProgGlobals     m_oGlobals;
     tdpfn_poGetFn    m_pfnGetFn;
     bool             m_bInitialised;

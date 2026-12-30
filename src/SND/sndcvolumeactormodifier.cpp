@@ -16,5 +16,5 @@ void usnd::CVolumeActorModifier::fv_vRecomputeResult(void)
 
     stValue.m_iSource = 2;
     stValue.m_fValue = m_fResultValue;
-    m_pActor->fv_vExecCmd(10, &stValue);
+    m_pActor->fv_vExecCmd(E_CmdSetVolumeEx, &stValue);
 }

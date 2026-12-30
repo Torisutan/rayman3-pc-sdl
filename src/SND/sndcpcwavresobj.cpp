@@ -31,7 +31,7 @@ void usnd::CUnknownWav8::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
 {
     switch (uiCmd)
     {
-    case 1003:
+    case E_CmdSetEndNotif:
         m_poUnknown48 = *(CNotifTarget **)pv_Param;
         m_poSample->fv_bSetEopCB(m_uiChannel, CConvertNotifToCB::fs_pfnGetCallback(), CConvertNotifToCB::fs_pvGetParam(this));
         break;
@@ -54,7 +54,7 @@ usnd::CUnknownWav5::CUnknownWav5(CPCWavResData &ro_ResData) : CWavResObj(ro_ResD
     CPCWaveFileIdObj *po_File = (CPCWaveFileIdObj *)(CWaveFileIdObj *)ro_ResData.m_oWaveFile;
 
     m_poSample = po_File->FUN_0041d790();
-    if (m_poSample && (ro_ResData.m_ucUnknown3C & 1))
+    if (m_poSample && (ro_ResData.m_ucWavFlags & CWavResData::E_Loop))
         ((CUnknownWav4 *)m_poSample)->FUN_00429458(true);
 }
 

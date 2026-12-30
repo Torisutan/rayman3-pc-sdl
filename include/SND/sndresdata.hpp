@@ -104,6 +104,63 @@ public:
     sstring      m_oUnknown14;
 };
 
+/* what CResObj::fv_vExecCmd is asked to do: the commands of all sounds, then those of a wave */
+enum ECMD
+{
+    E_CmdPlay = 0,
+    E_CmdStop = 1,
+    E_CmdPause = 2,
+    E_CmdResume = 3,
+    E_CmdIsPlaying = 4,
+    E_CmdSendEvent = 5,
+    E_CmdSetVolume = 6,
+    E_CmdGetVolume = 7,
+    E_CmdGetVolumeModifier = 8,
+    E_CmdReleaseVolumeModifier = 9,
+    E_CmdSetVolumeEx = 10,
+    E_CmdGetVolumeEx = 11,
+    E_CmdSetPitch = 12,
+    E_CmdGetPitch = 13,
+    E_CmdGetPitchModifier = 14,
+    E_CmdReleasePitchModifier = 15,
+    E_CmdSetPitchEx = 16,
+    E_CmdGetPitchEx = 17,
+    E_CmdSetPan = 18,
+    E_CmdGetPan = 19,
+    E_CmdSetSpace = 20,
+    E_CmdGetSpace = 21,
+    E_CmdSet2DParams = 22,
+    E_CmdCommitDeferredSettings = 23,
+    E_CmdSetPosition = 24,
+    E_CmdGetPosition = 25,
+    E_CmdSetSpeed = 26,
+    E_CmdGetSpeed = 27,
+    E_CmdSetOrientation = 28,
+    E_CmdGetOrientation = 29,
+    E_CmdUses2DParams = 30,
+    E_CmdUses3DParams = 31,
+    E_CmdSetProgramContext = 32,
+    E_CmdHasHandler = 1000,
+    E_CmdCallHandler = 1001,
+};
+
+enum EWAVECMD
+{
+    E_CmdDoTransition = 1002,
+    E_CmdSetEndNotif = 1003,
+    E_CmdGotoMarker = 1004,
+    E_CmdGotoStart = 1005,
+    E_CmdSetNextNamedTransMarker = 1006,
+    E_CmdSetNextTransMarker = 1007,
+    E_CmdSetNamedTransMarkers = 1008,
+    E_CmdSetAllTransMarkers = 1009,
+    E_CmdSetNextNamedSyncMarker = 1010,
+    E_CmdSetNextSyncMarker = 1011,
+    E_CmdSetNamedSyncMarkers = 1012,
+    E_CmdSetAllSyncMarkers = 1013,
+    E_CmdSetSyncEndNotif = 1014,
+};
+
 class CResObj
 {
 public:

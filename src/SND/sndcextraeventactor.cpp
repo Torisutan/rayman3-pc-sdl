@@ -323,12 +323,12 @@ unsigned char CExtraEventActor::mfn_bApplySectorActivation(void)
             b_Answer = 1;
         if (!b_Answer && !mbAllSoundPaused)
         {
-            mpoActorObj->fv_vExecCmd(2, NULL);
+            mpoActorObj->fv_vExecCmd(E_CmdPause, NULL);
             mbAllSoundPaused = 1;
         }
         else if (b_Answer && mbAllSoundPaused)
         {
-            mpoActorObj->fv_vExecCmd(3, NULL);
+            mpoActorObj->fv_vExecCmd(E_CmdResume, NULL);
             mbAllSoundPaused = 0;
         }
     }
@@ -350,7 +350,7 @@ unsigned char CExtraEventActor::mfn_bApplyAllParams(bool bforce)
         mbWaitForKill = !mfn_bApplyPositionAndVelocity();
         mbWaitForKill = !mfn_bApplyRollOff() && mbWaitForKill ? 1 : 0;
         if (mbWaitForKill)
-            mpoActorObj->fv_vExecCmd(1, NULL);
+            mpoActorObj->fv_vExecCmd(E_CmdStop, NULL);
         mfn_bApplySectorActivation();
         b_Answer = 1;
     }
@@ -432,7 +432,7 @@ unsigned char CExtraEventActor::fn_bIsResourcesAllowed(const CResData &ro_ResDat
             {
                 CBoolRefParam oBoolRef;
 
-                apObjects[uiResult]->fv_vExecCmd(4, &oBoolRef);
+                apObjects[uiResult]->fv_vExecCmd(E_CmdIsPlaying, &oBoolRef);
                 if (oBoolRef.f_bGetValue() == true)
                     return 0;
             }
@@ -468,7 +468,7 @@ unsigned char CExtraEventActor::fn_bIsSoundPlaying(CResData *po_ResData)
     {
         CBoolRefParam oBoolRef;
 
-        apObjects[uiResult]->fv_vExecCmd(4, &oBoolRef);
+        apObjects[uiResult]->fv_vExecCmd(E_CmdIsPlaying, &oBoolRef);
         if (oBoolRef.f_bGetValue() == true)
             return 1;
     }
@@ -490,7 +490,7 @@ unsigned char CExtraEventActor::fn_bIsSoundPlaying(int s32_Handle)
         {
             CBoolRefParam oBoolRef;
 
-            apObjects[uiResult]->fv_vExecCmd(4, &oBoolRef);
+            apObjects[uiResult]->fv_vExecCmd(E_CmdIsPlaying, &oBoolRef);
             if (oBoolRef.f_bGetValue() == true)
                 return 1;
         }
@@ -556,7 +556,7 @@ unsigned char CExtraEventActor::mfn_bPlay(const CEventResData &ro_EventResData, 
                 CNotifTarget *a1_Params[1];
 
                 a1_Params[0] = &g_oMarkerNotifTarget;
-                po_ResObj->fv_vExecCmd(0x3F5, a1_Params);
+                po_ResObj->fv_vExecCmd(E_CmdSetAllSyncMarkers, a1_Params);
             }
             break;
         }
@@ -575,9 +575,9 @@ unsigned char CExtraEventActor::mfn_bPlay(const CEventResData &ro_EventResData, 
 
             if (fNewPitch <= 0.0f)
                 fNewPitch = 1e-7f;
-            po_ResObj->fv_vExecCmd(12, &fNewPitch);
+            po_ResObj->fv_vExecCmd(E_CmdSetPitch, &fNewPitch);
         }
-        po_ResObj->fv_vExecCmd(0, NULL);
+        po_ResObj->fv_vExecCmd(E_CmdPlay, NULL);
         return 1;
     }
     else

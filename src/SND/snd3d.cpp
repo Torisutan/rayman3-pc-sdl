@@ -383,7 +383,7 @@ extern "C" void SND_fn_vStopSoundFromHandle(long s32_HandleId)
     unsigned int ui;
 
     for (ui = 0; ui < uiNb; ui++)
-        spo_Objs[ui]->fv_vExecCmd(1, NULL);
+        spo_Objs[ui]->fv_vExecCmd(E_CmdStop, NULL);
 }
 
 extern "C" void SND_fn_vPauseSoundFromHandle(long s32_HandleId)
@@ -393,7 +393,7 @@ extern "C" void SND_fn_vPauseSoundFromHandle(long s32_HandleId)
     unsigned int ui;
 
     for (ui = 0; ui < uiNb; ui++)
-        spo_Objs[ui]->fv_vExecCmd(2, NULL);
+        spo_Objs[ui]->fv_vExecCmd(E_CmdPause, NULL);
 }
 
 extern "C" void SND_fn_vResumeSoundFromHandle(long s32_HandleId)
@@ -403,7 +403,7 @@ extern "C" void SND_fn_vResumeSoundFromHandle(long s32_HandleId)
     unsigned int ui;
 
     for (ui = 0; ui < uiNb; ui++)
-        spo_Objs[ui]->fv_vExecCmd(3, NULL);
+        spo_Objs[ui]->fv_vExecCmd(E_CmdResume, NULL);
 }
 
 extern "C" long SND_fn_s32GetLastMarker(void)

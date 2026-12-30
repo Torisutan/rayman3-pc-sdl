@@ -58,7 +58,7 @@ public:
     CResObjState  m_oObjStates;
     CActorResObj *m_pActor;
     CVarPtrMap    m_oVariables;
-    CUnknownMutex m_oMutex;
+    CMutex m_oMutex;
 };
 }
 

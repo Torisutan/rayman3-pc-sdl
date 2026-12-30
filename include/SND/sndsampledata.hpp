@@ -394,7 +394,7 @@ public:
     static void FUN_0041a1a0(void);
     static void FUN_0041a1b0(void);
     void FUN_00419ee0(void);
-    void FUN_00419fc0(void);
+    void f_vStartReadAhead(void);
     unsigned int FUN_0041a000(void);
     bool FUN_0041a030(void);
     void FUN_0041a060(unsigned char *p_ucDest, unsigned int uiSize);
@@ -470,23 +470,23 @@ public:
     void         *m_pvEndParam;
 };
 
-class CUnknownSmp11 : public CPullingBox, public CPulledBox
+class CReadAheadBox : public CPullingBox, public CPulledBox
 {
 public:
-    unsigned int f_uiUnknownNbSamples(void) { return m_poBuffer->FUN_0041a000(); }
+    unsigned int f_uiGetNbSamplesAhead(void) { return m_poBuffer->FUN_0041a000(); }
     SND_M_UsndNewDelete
-    CUnknownSmp11(const sSampleFormat &ro_Format, unsigned int uiNbSamples) : m_poBuffer(new CUnknownSmp8(ro_Format, uiNbSamples)) {}
-    ~CUnknownSmp11() { m_poBuffer->FUN_00419ee0(); }
+    CReadAheadBox(const sSampleFormat &ro_Format, unsigned int uiNbSamples) : m_poBuffer(new CUnknownSmp8(ro_Format, uiNbSamples)) {}
+    ~CReadAheadBox() { m_poBuffer->FUN_00419ee0(); }
     virtual void fv_vConnectIn(CPulledBox *po_Source, unsigned int uiUnknown, unsigned int uiUnknown2) { m_poBuffer->fv_vConnectIn(po_Source, uiUnknown, uiUnknown2); }
     virtual void fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End) { m_poBuffer->fv_vPull(ro_Data, uiUnknown, pi_End); }
     CUnknownSmp8 *m_poBuffer;
 };
 
-class CUnknownSmp12 : public CBaseSource
+class CReadAheadSource : public CBaseSource
 {
 public:
-    CUnknownSmp12(const sSampleFormat &ro_Format, unsigned int uiNbSamples, CBaseSource *po_Source) : m_poBuffer(new CUnknownSmp9(ro_Format, uiNbSamples, po_Source)) {}
-    virtual ~CUnknownSmp12() { m_poBuffer->FUN_0041a350(); }
+    CReadAheadSource(const sSampleFormat &ro_Format, unsigned int uiNbSamples, CBaseSource *po_Source) : m_poBuffer(new CUnknownSmp9(ro_Format, uiNbSamples, po_Source)) {}
+    virtual ~CReadAheadSource() { m_poBuffer->FUN_0041a350(); }
     virtual void fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End) { m_poBuffer->fv_vPull(ro_Data, uiUnknown, pi_End); }
     virtual unsigned int fv_uiSetPos(unsigned int uiPos) { return m_poBuffer->fv_uiSetPos(uiPos); }
     const sSampleFormat &f_roGetFormat(void) { return m_poBuffer->FUN_0041a450(); }

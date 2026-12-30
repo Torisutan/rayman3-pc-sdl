@@ -39,7 +39,7 @@ CResObj *usnd::CPCWavResData::fv_poCreateResObj(void)
 
     if (!po_File)
         po_Obj = new CUnknownWav7(*this);
-    else if (!(po_File->m_ucUnknown2C & 2))
+    else if (!(po_File->m_ucFileFlags & CWaveFileIdObj::E_Streamed))
     {
         m_iUnknown44++;
         po_Obj = new CUnknownWav8(*this);

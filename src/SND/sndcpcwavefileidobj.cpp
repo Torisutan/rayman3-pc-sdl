@@ -36,7 +36,7 @@ usnd::CPCWaveFileIdObj::~CPCWaveFileIdObj()
 void usnd::CPCWaveFileIdObj::fv_vReadFromFlow(CSrcFlow &ro_Flow)
 {
     CWaveFileIdObj::fv_vReadFromFlow(ro_Flow);
-    if (!(m_ucUnknown2C & 2) && !CFlowContext::fs_poGetFlowContext(ro_Flow)->f_bInEditor())
+    if (!(m_ucFileFlags & E_Streamed) && !CFlowContext::fs_poGetFlowContext(ro_Flow)->f_bInEditor())
         FUN_0041d590();
 }
 
@@ -86,7 +86,7 @@ void usnd::CPCWaveFileIdObj::FUN_0041d590(void)
 
 C2DRenderer *usnd::CPCWaveFileIdObj::FUN_0041d790(void)
 {
-    if (m_ucUnknown2C & 2)
+    if (m_ucFileFlags & E_Streamed)
         return NULL;
     if (!m_poSample)
         FUN_0041d590();

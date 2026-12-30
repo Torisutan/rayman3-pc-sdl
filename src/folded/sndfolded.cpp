@@ -16,10 +16,10 @@ usnd::CCritSect::~CCritSect() {}
 void usnd::CCritSect::f_vEnter(void) {}
 void usnd::CCritSect::f_vLeave(void) {}
 
-usnd::CUnknownMutex::CUnknownMutex(void) {}
-usnd::CUnknownMutex::~CUnknownMutex() {}
-void usnd::CUnknownMutex::f_vEnter(void) {}
-void usnd::CUnknownMutex::f_vLeave(void) {}
+usnd::CMutex::CMutex(void) {}
+usnd::CMutex::~CMutex() {}
+void usnd::CMutex::f_vEnter(void) {}
+void usnd::CMutex::f_vLeave(void) {}
 
 usnd::CAdpcmReader::~CAdpcmReader() {}
 Ibitstream::~Ibitstream() {}

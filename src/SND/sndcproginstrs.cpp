@@ -805,7 +805,7 @@ void usnd::CProgInstrs::fs_vHandlerCall(CProgExecContext &ro_Context)
 
     stCall.m_szName = szName;
     stCall.m_pvParams = pvParams;
-    ro_Context.m_poResObj->fv_vExecCmd(0x3E9, &stCall);
+    ro_Context.m_poResObj->fv_vExecCmd(E_CmdCallHandler, &stCall);
 }
 
 void usnd::CProgInstrs::fs_vIncChar(CProgExecContext &ro_Context)
@@ -1402,7 +1402,7 @@ void usnd::CProgInstrs::fs_vProgHandlerCall(CProgExecContext &ro_Context)
         if (poObj != ro_Context.m_poResObj)
             poObj->fv_vExecCmd(0x3EF, &stCall);
         else
-            poObj->fv_vExecCmd(0x3E9, &stCall);
+            poObj->fv_vExecCmd(E_CmdCallHandler, &stCall);
     }
     else
         fs_vWarning(ro_Context, "Handler call on NULL ResObj Ptr!!!");

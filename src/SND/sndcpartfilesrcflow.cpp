@@ -2,23 +2,23 @@
 
 using namespace usnd;
 
-usnd::CUnknownFile1::CUnknownFile1(const char *czName, unsigned int uiBegin, unsigned int uiSize)
+usnd::CPartFileSrcFlow::CPartFileSrcFlow(const char *czName, unsigned int uiBegin, unsigned int uiSize)
     : m_poFile(FUN_00426d60(czName, "rb")), m_uiBegin(uiBegin), m_uiSize(uiSize), m_uiPos(0)
 {
     if (m_poFile)
         m_poFile->f_uiSeek(uiBegin, SEEK_SET);
 }
 
-usnd::CUnknownFile1::~CUnknownFile1()
+usnd::CPartFileSrcFlow::~CPartFileSrcFlow()
 {
     if (m_poFile)
         FUN_00426e20(m_poFile);
 }
 
-unsigned int usnd::CUnknownFile1::fv_uiRead(void *pv_Data, unsigned int uiSize, unsigned int uiCount)
+unsigned int usnd::CPartFileSrcFlow::fv_uiRead(void *pv_Data, unsigned int uiSize, unsigned int uiCount)
 {
     if (uiSize * uiCount + m_uiPos > m_uiSize)
-        uiSize = (m_uiSize - m_uiPos) / uiSize;
+        uiCount = (m_uiSize - m_uiPos) / uiSize;   /* FIX(BUGS.md#64) */
 
     unsigned int uiNbRead = m_poFile->f_uiRead(pv_Data, uiSize, uiCount);
 
@@ -26,7 +26,7 @@ unsigned int usnd::CUnknownFile1::fv_uiRead(void *pv_Data, unsigned int uiSize, 
     return uiNbRead;
 }
 
-unsigned int usnd::CUnknownFile1::fv_uiSetPos(int iOffset, ESEEKMODE e_Mode)
+unsigned int usnd::CPartFileSrcFlow::fv_uiSetPos(int iOffset, ESEEKMODE e_Mode)
 {
     switch (e_Mode)
     {
@@ -49,12 +49,12 @@ unsigned int usnd::CUnknownFile1::fv_uiSetPos(int iOffset, ESEEKMODE e_Mode)
     return m_uiPos;
 }
 
-unsigned int usnd::CUnknownFile1::fv_uiGetPos(void)
+unsigned int usnd::CPartFileSrcFlow::fv_uiGetPos(void)
 {
     return m_uiPos;
 }
 
-bool usnd::CUnknownFile1::fv_bIsEnd(void)
+bool usnd::CPartFileSrcFlow::fv_bIsEnd(void)
 {
     return m_uiPos >= m_uiSize;
 }

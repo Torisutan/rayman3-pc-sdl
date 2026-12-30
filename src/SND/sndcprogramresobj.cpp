@@ -116,19 +116,19 @@ void usnd::CProgramResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
 
     switch (uiCmd)
     {
-    case 2:
+    case E_CmdPause:
         m_oTimers.FUN_0042a250();
         po_Handler = FUN_0042ae00().m_oHdlrMgr.f_poGetCmdHdlr(2);
         if (po_Handler)
             f_vInterpretHdlr(*po_Handler, pv_Param, DAT_005ba4c8[2]);
         break;
-    case 3:
+    case E_CmdResume:
         m_oTimers.FUN_0042a280();
         po_Handler = FUN_0042ae00().m_oHdlrMgr.f_poGetCmdHdlr(3);
         if (po_Handler)
             f_vInterpretHdlr(*po_Handler, pv_Param, DAT_005ba4c8[3]);
         break;
-    case 4:
+    case E_CmdIsPlaying:
         if (!m_bInitialised)
         {
             ((CBoolRefParam *)pv_Param)->f_vSetValue(false);
@@ -158,7 +158,7 @@ void usnd::CProgramResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
 
                     if (po_Obj)
                     {
-                        po_Obj->fv_vExecCmd(4, pv_Param);
+                        po_Obj->fv_vExecCmd(E_CmdIsPlaying, pv_Param);
                         if (((CBoolRefParam *)pv_Param)->f_bGetValue() == true)
                             return;
                     }
@@ -178,28 +178,28 @@ void usnd::CProgramResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
             break;
         }
         break;
-    case 5:
+    case E_CmdSendEvent:
         m_oMutex.f_vEnter();
         FUN_0042a440(((tdstHandlerCall *)pv_Param)->m_poName->c_str(), ((tdstHandlerCall *)pv_Param)->m_pvParams);
         m_oMutex.f_vLeave();
         break;
-    case 0:
-    case 1:
-    case 6:
-    case 12:
+    case E_CmdPlay:
+    case E_CmdStop:
+    case E_CmdSetVolume:
+    case E_CmdSetPitch:
         po_Handler = FUN_0042ae00().m_oHdlrMgr.f_poGetCmdHdlr(uiCmd);
         if (po_Handler)
             f_vInterpretHdlr(*po_Handler, pv_Param, DAT_005ba4c8[uiCmd]);
         if (uiCmd == 0)
             m_bPlayed = true;
         break;
-    case 0x20:
+    case E_CmdSetProgramContext:
         m_oMutex.f_vEnter();
         FUN_0042a410((CProgramContext *)pv_Param);
         FUN_0042aad0(m_poContext, ro_Data.m_oHdr);
         m_oMutex.f_vLeave();
         break;
-    case 22:
+    case E_CmdSet2DParams:
         po_Handler = FUN_0042ae00().m_oHdlrMgr.f_poGetCmdHdlr(22);
         if (po_Handler)
             f_vInterpretHdlr(*po_Handler, pv_Param, DAT_005ba4c8[22]);
@@ -218,7 +218,7 @@ void usnd::CProgramResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
                 f_vInterpretHdlr(*po_Handler, p_fParams, DAT_005ba4c8[18]);
         }
         break;
-    case 0x3E8:
+    case E_CmdHasHandler:
         {
             tdstParentCmd *p_stCmd = (tdstParentCmd *)pv_Param;
             unsigned int uiQuery = *p_stCmd->m_p_uiCmd;
@@ -237,7 +237,7 @@ void usnd::CProgramResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
         m_poContext->fv_vReleaseRunningObjRef(*this);
         m_oMutex.f_vLeave();
         break;
-    case 0x3E9:
+    case E_CmdCallHandler:
     case 0x3EF:
         FUN_0042a440(((tdstNamedHandlerCall *)pv_Param)->m_szName, ((tdstNamedHandlerCall *)pv_Param)->m_pvParams);
         break;
