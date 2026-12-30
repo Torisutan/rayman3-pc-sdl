@@ -83,7 +83,7 @@ in retail at 53 bits: open whether game state depends on it.
 - `tools/ref/link.py`: links with VC6, **no symbol undefined or defined twice**. Not run yet.
 - `tools/ref/libs.py`: the libraries, built from their sources and compared with retail: libpng 1.0.9 180 of 180 functions, zlib 1.1.3 54 of
   54, jpeg 6b 293 of 293 (its files and memory come from the engine), maplay 66 of 72.
-- `tools/mathtest.py`: 74 of 74 functions and tables bit-identical with the retail program.
+- `tools/mathtest.py`: 87 of 87 functions and tables bit-identical with the retail program.
 - `tools/names.py`: 1439 generic names at the start.
 
 ## Measured before (2026-12-29, decompilation at dcb9ce4)
@@ -148,10 +148,13 @@ states, vertex and index buffers, two small vertex shaders). These calls go behi
   pictures and reach the title screen; with the virtual clock the title screen (685 pictures) and the menu up to the
   name of a new game are equal, every Direct3D call to the last bit; the first level (630 pictures) has the same calls in every
   picture and differs in rounding only, where VC6 orders the sums of our portable C differently
-  (`tools/ref/both.py`).
+  (`tools/ref/both.py`). A new game starts in each of the 60 levels, walks and jumps like retail (`tools/ref/levels.py`, 1000
+  pictures): 52 have the same calls in every picture. `fact_40`, `fact_55`, `tower_20`, `wood_19` differ in a few, as our source
+  built with other rounding does; `sk8_*` and `moor_00` in a few that also differ between two runs of one program.
 - 15 bugs of the engine fixed, 3 open; 19 errors of the decompilation, 16 corrected. The fixes have been compared with retail up to the
   start of the first level.
 - `tools/bugscan.py`: run it again when more files compile.
 - `tools/ref/listing.py FUNCTION`: the original compiler's floating-point code of a function, to read the order of a sum.
-- `MTH_M_xSin` no longer rounds. Its other uses (about 40, most in `Ago/AGO.c`) are not checked yet; `MTH_M_xCos` still rounds.
+- Sines, cosines, tangents and arcs stay unrounded until the next operation, as on the FPU: `tools/ref/angles.py` reads from
+  retail's code which results it stores at once and which not; all 60 engine functions with such calls agree with it.
 - `MTH_M_xAdd3` and `MTH_M_xMulAddMulAddMul` add in VC6's usual order everywhere now; a use outside the test may be an exception.

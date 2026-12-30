@@ -107,9 +107,9 @@ __inline MTH_tdxReal MTH_M_xNegAbs( MTH_tdxReal x)
 }
 
 #include <math.h>
-#define MTH_M_xATan(X) (float)atan(X)
+#define MTH_M_xATan(X) atan(X)
 #define MTH_M_xACos( X )                       \
-                (float) MTH_fn_dACos(X)
+                MTH_fn_dACos(X)
 
 /* acos as the original's C library computes it: the steps before the arc tangent, and the last one, are rounded to float,
  * because the FPU stands at 24 bits (docs/PLAN.md, "Arithmetic") */

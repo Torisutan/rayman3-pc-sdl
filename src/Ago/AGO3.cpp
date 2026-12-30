@@ -1838,7 +1838,7 @@ void AGO3_HurricaneUpper::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* 
     float fLength;
     MTH3D_tdstVector_ stVerticalDir;
     unsigned int ulLayer;
-    float fDirAngle;
+    double fDirAngle;
     float fBend;
     AGO3_HU_SpriteData* pSpriteData;
     MTH3D_tdstVector_ stHorizontalDir;
@@ -1859,15 +1859,15 @@ void AGO3_HurricaneUpper::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* 
             fLength = 1.0f / MTH_M_xSqrt(fLength);
             pDirection->xX *= fLength;
             pDirection->xY *= fLength;
-            fDirAngle = acosf(pDirection->xX);
+            fDirAngle = acos(pDirection->xX);
             if (pDirection->xY < 0.0f)
             {
                 if (pDirection->xX < 0.0f)
-                    fDirAngle = 6.2831855f - fDirAngle;
+                    fDirAngle = (float)(6.2831855f - fDirAngle);
                 else
                     fDirAngle = -fDirAngle;
             }
-            fDirAngle += 2.3561945f;
+            fDirAngle = (float)(fDirAngle + 2.3561945f);
             stHorizontalDir.xX = (float)cos(fDirAngle);
             stHorizontalDir.xY = (float)sin(fDirAngle);
         }

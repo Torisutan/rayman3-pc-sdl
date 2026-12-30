@@ -533,8 +533,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAngularValue(struct IPT_tds
             fAngle = MTH_C_ZERO;
         else
         {
-            fAngle = atan2(fAxisB, fAxisA);
-            fAngle *= MTH_C_180ByPi;
+            fAngle = (float)(atan2(fAxisB, fAxisA) * MTH_C_180ByPi);
         }
 
         lAngle = (long)fAngle;

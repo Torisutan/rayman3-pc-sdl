@@ -566,7 +566,7 @@ void TXT_vDrawAStringOnLine(float fX, float fY, unsigned char* szText, struct _J
     float fCurX;
     unsigned short L;
     unsigned short i;
-    float sintime;
+    double sintime;
     char Str[100];
 
     fCurX = fX;
@@ -681,9 +681,9 @@ void TXT_vDrawAStringOnLine(float fX, float fY, unsigned char* szText, struct _J
                 break;
             case 'b':
                 sintime = MTH_M_xSin(5.0f * TXT_Time);
-                g_stColor.xR = 0.65f + 0.35f * sintime;
-                g_stColor.xG = (1.0f + sintime) * 0.2f;
-                g_stColor.xB = (1.0f + sintime) * 0.2f;
+                g_stColor.xR = 0.65f + (float)(0.35f * sintime);
+                g_stColor.xG = (float)(1.0f + sintime) * 0.2f;
+                g_stColor.xB = (float)(1.0f + sintime) * 0.2f;
                 GLI_xSetMaterialAmbientCoef(g_hMaterialForText, &g_stColor);
                 break;
             case 'c':

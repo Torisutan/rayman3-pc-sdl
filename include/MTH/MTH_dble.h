@@ -28,8 +28,10 @@
 #define MTH_M_bIsNull MTH_M_bEqualZero
 #define MTH_M_bIsNullWithEpsilon(A, EPS)                        \
                 (MTH_M_bLess( MTH_M_xAbs(A), (EPS) ))
+/* Sine, cosine, tangent and arc are doubles: the FPU rounds the results of arithmetic only. They become `float` when a variable takes them;
+ * a product with one, inside a longer expression, needs its `(float)`. tools/ref/angles.py shows what retail does. */
 #define MTH_M_xCos( X )                                \
-                (float) cos((double) (X) )
+                cos((double) (X) )
 #define MTH_M_xDegToRad( X )            \
                 (float) ( ( X ) *( MTH_C_PiBy180 ) )
 #define MTH_M_xDiv MTH_M_xDivOpt
@@ -50,7 +52,7 @@
 #define MTH_M_xRadToDeg( X )            \
                 (float) ( ( X ) *( MTH_C_180ByPi ) )
 #define MTH_M_xSin( X )                                \
-                sin((double) (X) )      /* not rounded: the FPU rounds the results of arithmetic only */
+                sin((double) (X) )
 #define MTH_M_xSqr(a) (MTH_M_xSqrOpt(a))
 #define MTH_M_xSqrAddSqr(a, b)                  \
                 ((a)*(a) + (b)*(b))
@@ -58,7 +60,7 @@
                 (MTH_M_xSqr(a) + MTH_M_xSqr(b) + MTH_M_xSqr(c))
 #define MTH_M_xSqrt MTH_M_xSqrtOpt
 #define MTH_M_xTan( X )                                \
-                (float) tan((double) (X) )
+                tan((double) (X) )
 #define MTH_M_xTrinomeDelta( a, b, c)                                   \
      ( MTH_M_xSub ( MTH_M_xSqr ( (b) ),                                 \
                     MTH_M_xMul ( MTH_C_4, MTH_M_xMul ( (a), (c) ) ) )   \

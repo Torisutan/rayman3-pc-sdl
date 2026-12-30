@@ -1675,9 +1675,9 @@ struct tdstNodeInterpret_ *__cdecl fn_p_SetMechanicRealParameter(
 
     case eProc_SetMechanicSlopeLimit :
         {
-            MTH_tdxReal xTan = MTH_M_xTan (MTH_M_xDegToRad (xValue));
+            double xTan = MTH_M_xTan (MTH_M_xDegToRad (xValue));
             DNM_M_vDynamicsSetSlopeLimit (pstDynamic,xTan);
-            DNM_M_vDynamicsSetCosSlope (pstDynamic,MTH_M_xSqrt (MTH_M_xDiv (MTH_C_ONE,MTH_M_xAdd (MTH_C_ONE,MTH_M_xSqr (xTan)))));
+            DNM_M_vDynamicsSetCosSlope (pstDynamic,MTH_M_xSqrt (MTH_M_xDiv (MTH_C_ONE,MTH_M_xAdd (MTH_C_ONE,(float)MTH_M_xSqr (xTan)))));
         }
         break;
 

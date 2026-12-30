@@ -31,7 +31,11 @@ Ours against retail: `tools/ref/both.py PICTURES 0 KEYS=PICTURE:DIK:PICTURES,...
 `TRACE=A-B` writes the difference to `build/ref/run/trace.diff`. Then `tools/ref/asm.py FUNCTION` sets our machine code beside retail's.
 Look for a variable that is read and never written before reading the drawing code. 420 pictures take a minute.
 The VC6 build of our source rounds differently from retail, the SSE build does not: a last digit in `both.py` is no error, one in
-`tools/mathtest.py` is.
+`tools/mathtest.py` is. A camera that drifts is judged with `both.py ... noise`: our source built with other rounding (`/Op`). As far as
+those two are apart, retail may be too; more is a finding. `LEVEL=Intro_20` starts a new game in that level (Rayman can move there
+from picture 1000: `docs/keys-moves.txt` walks, jumps, hovers, hits, locks on, looks, rolls). `tools/ref/levels.py` runs every level.
+`both.py ... twice` runs one program twice: `sk8_*` and `moor_00` do not repeat themselves exactly (not the clock; the sound card's
+play position is the suspect), so differences there count only beyond that.
 
 Nothing goes into BUGS.md before the retail program shows the same: the 209 functions that came as drafts have mistakes of their own.
 
@@ -39,8 +43,6 @@ Stop and ask only for what the user alone can decide. Bugs of the engine go into
 
 ## Steps
 
-- [ ] walk, jump and hit in the first level with scripted keys, equal to retail (the start is: 630 pictures, `python tools/ref/both.py 1300 0 "$(cat docs/keys-intro.txt)"`); in the runs of the MSVC build too
-- [ ] every engine function of `build/ref/angles.txt` (`tools/ref/floats.py`) is in the maths test and equals retail in SSE
 - [ ] CMake: MSVC, then clang; the game runs like the reference
 - [ ] types defined twice: one definition in the module's header
 - [ ] names, file by file from the table

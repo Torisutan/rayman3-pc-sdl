@@ -663,7 +663,7 @@ struct tdstNodeInterpret_ *fn_p_stInterpolationBt3WP(struct HIE_tdstSuperObject_
 			if (xCos >= 1.0f)
 				xReturnValue = 0.0f;
 			else
-				xReturnValue = (float)acos(xCos) / xTimeParameter;
+				xReturnValue = acos(xCos) / xTimeParameter;
 		}
 		else
 		{

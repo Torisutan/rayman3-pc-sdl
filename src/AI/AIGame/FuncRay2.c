@@ -1401,7 +1401,7 @@ struct tdstNodeInterpret_* fn_p_stCloserWPInGraph(struct HIE_tdstSuperObject_* p
 							xNorm = MTH3D_M_xNormVector(&stTempVector);
 							if (xNorm > 0.00001f)
 							{
-								if (MTH3D_M_xDotProductVector(&stTempVector, &stConeDir) > MTH3D_M_xNormVector(&stConeDir) * xNorm * MTH_M_xCos(MTH_M_xDegToRad(xAngle)))
+								if (MTH3D_M_xDotProductVector(&stTempVector, &stConeDir) > (float)(MTH3D_M_xNormVector(&stConeDir) * xNorm * MTH_M_xCos(MTH_M_xDegToRad(xAngle))))
 								{
 									xBestDist = xTmp;
 									hBestWP = hWayPoint;

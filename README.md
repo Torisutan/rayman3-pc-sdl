@@ -39,6 +39,9 @@ Processor Pack, the retail `Rayman3.exe` (GOG) and a clone of the decompilation.
 | `python -I tools/names.py` | proper names for generic ones, from `docs/NAMES.tsv` |
 | `python -I tools/ref/same.py` | functions whose machine code a change touches |
 | `python -I tools/bugscan.py` | candidates for bugs of the original engine |
+| `python -I tools/ref/both.py 1910 0 "$(cat docs/keys-moves.txt)" LEVEL=Intro_20` | our build and retail, played by a key script, picture by picture |
+| `python -I tools/ref/angles.py` | which sines and arcs retail rounds at once, and what our source does |
+| `python -I tools/ref/levels.py` | the same for the start of every level |
 | `python -I tools/ref/listing.py FUNCTION ..` | floating-point code of the original compiler |
 | `python -I tools/mathtest.py [FUNCTION]` | arithmetic, SSE against the code of the retail program, bit for bit |
 | `python -I tools/syntax.py` | every source file through the current MSVC, errors counted by kind |

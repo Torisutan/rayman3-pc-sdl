@@ -1311,7 +1311,7 @@ void AGO2_ProcessLeavesParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(st
         pParticleArray->Pads[0] += 2.0f * TimeDiff;
         cos1 = (float)cos(pParticleArray->Pads[0]);
         sin1 = (float)sin(pParticleArray->Pads[0]);
-        MTH3D_M_vSetVectorElements((struct MTH3D_tdstVector_ *)&pParticleArray->Position, sin1 * pParticleArray->Parameters.xX + pParticleArray->StillPosition.xX, cos1 * pParticleArray->Parameters.xX + pParticleArray->StillPosition.xY, pParticleArray->StillPosition.xZ);
+        MTH3D_M_vSetVectorElements((struct MTH3D_tdstVector_ *)&pParticleArray->Position, (float)(sin(pParticleArray->Pads[0]) * pParticleArray->Parameters.xX) + pParticleArray->StillPosition.xX, cos1 * pParticleArray->Parameters.xX + pParticleArray->StillPosition.xY, pParticleArray->StillPosition.xZ);
         pParticleArray->UsedV1.xX = MTH_M_xMul(pParticleArray->V1.xX, sin1);
         pParticleArray->UsedV1.xY = MTH_M_xMul(pParticleArray->V1.xY, cos1);
         pParticleArray->UsedV1.xZ = MTH_M_xMul3(pParticleArray->V1.xZ, sin1, cos1);
@@ -1981,9 +1981,9 @@ unsigned char AGO2_CreateBalloon(unsigned int ulParticleType, struct AGO2_Part_ 
     float ZStep;
     float AngleStep;
     float delta;
-    float cos1;
-    float sin1;
-    float cos2;
+    double cos1;
+    double sin1;
+    double cos2;
     float sin2;
     float z;
     float z2;
@@ -2023,21 +2023,21 @@ unsigned char AGO2_CreateBalloon(unsigned int ulParticleType, struct AGO2_Part_ 
         {
             if (AGO2_M_xRand(0.0f, 10.0f) < 3.0f && NumberOfParticlesCreated < p->GroupNumber)
             {
-                cos1 = (float)cos(delta);
-                sin1 = (float)sin(delta);
-                cos2 = (float)cos(delta + AngleStep);
+                cos1 = cos(delta);
+                sin1 = sin(delta);
+                cos2 = cos(delta + AngleStep);
                 sin2 = (float)sin(delta + AngleStep);
-                pParticleArray->Points[0].xX = p->Position.xX + xParam1 * (cos1 * SqrtOneMinusSquaredZ);
-                pParticleArray->Points[0].xY = p->Position.xY + xParam1 * (sin1 * SqrtOneMinusSquaredZ);
+                pParticleArray->Points[0].xX = p->Position.xX + xParam1 * (float)(cos1 * SqrtOneMinusSquaredZ);
+                pParticleArray->Points[0].xY = p->Position.xY + xParam1 * (float)(sin1 * SqrtOneMinusSquaredZ);
                 pParticleArray->Points[0].xZ = p->Position.xZ + z * xParam1;
-                pParticleArray->Points[1].xX = p->Position.xX + xParam1 * (cos2 * SqrtOneMinusSquaredZ);
+                pParticleArray->Points[1].xX = p->Position.xX + xParam1 * (float)(cos2 * SqrtOneMinusSquaredZ);
                 pParticleArray->Points[1].xY = p->Position.xY + xParam1 * (sin2 * SqrtOneMinusSquaredZ);
                 pParticleArray->Points[1].xZ = p->Position.xZ + z * xParam1;
-                pParticleArray->Points[2].xX = p->Position.xX + xParam1 * (cos2 * SqrtOneMinusSquaredZ2);
+                pParticleArray->Points[2].xX = p->Position.xX + xParam1 * (float)(cos2 * SqrtOneMinusSquaredZ2);
                 pParticleArray->Points[2].xY = p->Position.xY + xParam1 * (sin2 * SqrtOneMinusSquaredZ2);
                 pParticleArray->Points[2].xZ = p->Position.xZ + z2 * xParam1;
-                pParticleArray->Points[3].xX = p->Position.xX + xParam1 * (cos1 * SqrtOneMinusSquaredZ2);
-                pParticleArray->Points[3].xY = p->Position.xY + xParam1 * (sin1 * SqrtOneMinusSquaredZ2);
+                pParticleArray->Points[3].xX = p->Position.xX + xParam1 * (float)(cos1 * SqrtOneMinusSquaredZ2);
+                pParticleArray->Points[3].xY = p->Position.xY + xParam1 * (float)(sin1 * SqrtOneMinusSquaredZ2);
                 pParticleArray->Points[3].xZ = p->Position.xZ + z2 * xParam1;
                 pParticleArray->CenterPosition.xX = 0.5f * (pParticleArray->Points[0].xX + pParticleArray->Points[1].xX);
                 pParticleArray->CenterPosition.xY = 0.5f * (pParticleArray->Points[0].xY + pParticleArray->Points[1].xY);
@@ -2121,8 +2121,8 @@ void AGO2_ProcessBalloon(struct AGO2_Part_* p)
     float yy;
     float y;
     float z;
-    float cos1;
-    float sin1;
+    double cos1;
+    double sin1;
     float zz;
     float delta;
     float xx;
@@ -2159,20 +2159,20 @@ void AGO2_ProcessBalloon(struct AGO2_Part_* p)
                 z = CenteredPoints[j].xZ;
                 delta = pParticleArray->RotationAngles.xX * g_fTimeDifference;
                 cos1 = (float)cos(delta);
-                sin1 = (float)sin(delta);
+                sin1 = sin(delta);
                 xx = x;
-                yy = cos1 * y + sin1 * z;
-                zz = cos1 * z - sin1 * y;
+                yy = (float)(cos1 * y) + (float)(sin1 * z);
+                zz = (float)(cos1 * z) - (float)(sin1 * y);
                 delta = pParticleArray->RotationAngles.xY * g_fTimeDifference;
                 cos1 = (float)cos(delta);
-                sin1 = (float)sin(delta);
-                x = cos1 * xx + sin1 * zz;
-                z = cos1 * zz - sin1 * xx;
+                sin1 = sin(delta);
+                x = (float)(cos1 * xx) + (float)(sin1 * zz);
+                z = (float)(cos1 * zz) - (float)(sin1 * xx);
                 delta = pParticleArray->RotationAngles.xZ * g_fTimeDifference;
-                cos1 = (float)cos(delta);
-                sin1 = (float)sin(delta);
-                CenteredPoints[j].xX = sin1 * yy + cos1 * x;
-                CenteredPoints[j].xY = cos1 * yy - sin1 * x;
+                cos1 = cos(delta);
+                sin1 = sin(delta);
+                CenteredPoints[j].xX = (float)(sin1 * yy) + (float)(cos1 * x);
+                CenteredPoints[j].xY = (float)(cos1 * yy) - (float)(sin1 * x);
                 CenteredPoints[j].xZ = z;
             }
             for (j = 0; j < 4; j++)
@@ -2386,10 +2386,10 @@ unsigned char AGO2_CreateForceField(unsigned int ulParticleType, struct AGO2_Par
     float ZStep;
     float AngleStep;
     float delta;
-    float cos1;
-    float sin1;
+    double cos1;
+    double sin1;
     float cos2;
-    float sin2;
+    double sin2;
     float z;
     float z2;
     float SqrtOneMinusSquaredZ;
@@ -2426,26 +2426,26 @@ unsigned char AGO2_CreateForceField(unsigned int ulParticleType, struct AGO2_Par
         {
             if (NumberOfParticlesCreated < p->GroupNumber)
             {
-                cos1 = (float)cos(delta);
-                sin1 = (float)sin(delta);
+                cos1 = cos(delta);
+                sin1 = sin(delta);
                 cos2 = (float)cos(delta + AngleStep);
-                sin2 = (float)sin(delta + AngleStep);
-                pParticleArray->Points[0].xX = p->Position.xX + xParam1 * (cos1 * SqrtOneMinusSquaredZ);
-                pParticleArray->Points[0].xY = p->Position.xY + xParam1 * (sin1 * SqrtOneMinusSquaredZ);
+                sin2 = sin(delta + AngleStep);
+                pParticleArray->Points[0].xX = p->Position.xX + xParam1 * (float)(cos1 * SqrtOneMinusSquaredZ);
+                pParticleArray->Points[0].xY = p->Position.xY + xParam1 * (float)(sin1 * SqrtOneMinusSquaredZ);
                 pParticleArray->Points[0].xZ = p->Position.xZ + z * xParam1;
                 pParticleArray->Points[1].xX = p->Position.xX + xParam1 * (cos2 * SqrtOneMinusSquaredZ);
-                pParticleArray->Points[1].xY = p->Position.xY + xParam1 * (sin2 * SqrtOneMinusSquaredZ);
+                pParticleArray->Points[1].xY = p->Position.xY + xParam1 * (float)(sin2 * SqrtOneMinusSquaredZ);
                 pParticleArray->Points[1].xZ = p->Position.xZ + z * xParam1;
                 pParticleArray->Points[2].xX = p->Position.xX + xParam1 * (cos2 * SqrtOneMinusSquaredZ2);
-                pParticleArray->Points[2].xY = p->Position.xY + xParam1 * (sin2 * SqrtOneMinusSquaredZ2);
+                pParticleArray->Points[2].xY = p->Position.xY + xParam1 * (float)(sin2 * SqrtOneMinusSquaredZ2);
                 pParticleArray->Points[2].xZ = p->Position.xZ + z2 * xParam1;
-                pParticleArray->Points[3].xX = p->Position.xX + xParam1 * (cos1 * SqrtOneMinusSquaredZ2);
-                pParticleArray->Points[3].xY = p->Position.xY + xParam1 * (sin1 * SqrtOneMinusSquaredZ2);
+                pParticleArray->Points[3].xX = p->Position.xX + xParam1 * (float)(cos1 * SqrtOneMinusSquaredZ2);
+                pParticleArray->Points[3].xY = p->Position.xY + xParam1 * (float)(sin1 * SqrtOneMinusSquaredZ2);
                 pParticleArray->Points[3].xZ = p->Position.xZ + z2 * xParam1;
                 pParticleArray->CenterPosition.xX = (pParticleArray->Points[0].xX + pParticleArray->Points[1].xX) * 0.5f;
                 pParticleArray->CenterPosition.xY = (pParticleArray->Points[0].xY + pParticleArray->Points[1].xY) * 0.5f;
                 pParticleArray->CenterPosition.xZ = (pParticleArray->Points[0].xZ + pParticleArray->Points[2].xZ) * 0.5f;
-                pParticleArray->VertexUVs[0][0] = (cos1 + 1.0f) * 0.5f;
+                pParticleArray->VertexUVs[0][0] = (float)(cos1 + 1.0f) * 0.5f;
                 pParticleArray->VertexUVs[0][1] = (z + 1.0f) * 0.5f;
                 pParticleArray->VertexUVs[1][0] = (cos2 + 1.0f) * 0.5f;
                 pParticleArray->VertexUVs[1][1] = (z2 + 1.0f) * 0.5f;
@@ -2551,8 +2551,8 @@ void AGO2_DisplayCylinder(struct AGO2_Part_ *p)
     DirVect.xZ = p->Direction.xZ - p->Position.xZ;
     MTH3D_M_vNormalizeVector((struct MTH3D_tdstVector_ *)&DirVect, (struct MTH3D_tdstVector_ *)&DirVect);
     AGO_Define_OrthogonalVectors((struct MTH3D_tdstVector_ *)&DirVect, (struct MTH3D_tdstVector_ *)&V1, (struct MTH3D_tdstVector_ *)&V2);
-    c1 = MTH_M_xMul(radius, (float)cos(0.0));
-    s1 = MTH_M_xMul(radius, (float)sin(0.0));
+    c1 = MTH_M_xMul(radius, cos(0.0));
+    s1 = MTH_M_xMul(radius, sin(0.0));
     FirstP1.xX = P1.xX = p->Position.xX + (c1 * V1.xX + s1 * V2.xX);
     FirstP1.xY = P1.xY = p->Position.xY + (c1 * V1.xY + s1 * V2.xY);
     FirstP1.xZ = P1.xZ = p->Position.xZ + (c1 * V1.xZ + s1 * V2.xZ);

@@ -1533,7 +1533,8 @@ void GLI_vDraw2DSpriteWithPercentAndUVs(struct GLD_tdstViewportAttributes_ *p_st
 void GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(struct GLD_tdstViewportAttributes_ *p_stVpt, float xLeft, float xTop, float xRight, float xBottom, float xULeft, float xURight, float xVTop, float xVBottom, float xAngle, struct GLI_tdstMaterial_ *hMaterial)
 {
     long xFogIsOn;
-    float xWidth, xHeight, xDiagonal, xCorner;
+    float xWidth, xHeight, xCorner;
+    double xDiagonal;
 
     FUN_00477190(p_stVpt, &xLeft, &xTop, &xRight, &xBottom, hMaterial);
     xWidth = xRight - xLeft;
@@ -1541,18 +1542,18 @@ void GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(struct GLD_tdstViewportAttribut
     xRight = MTH_M_xSqrt(xWidth * xWidth + xHeight * xHeight) * 0.5f;
     xLeft = xLeft + xWidth * 0.5f;
     xTop = xTop + xHeight * 0.5f;
-    xDiagonal = (float)atan(xHeight / xWidth);
+    xDiagonal = atan(xHeight / xWidth);
     xAngle = -xAngle;
-    DAT_007eb1e0[DAT_007eb1e8].xX = xRight * MTH_M_xCos(MTH_M_xSub(MTH_M_xAdd(xAngle, 3.1416f), xDiagonal)) + xLeft;
-    DAT_007eb1e0[DAT_007eb1e8].xY = xRight * MTH_M_xSin(MTH_M_xSub(MTH_M_xAdd(xAngle, 3.1416f), xDiagonal)) + xTop;
+    DAT_007eb1e0[DAT_007eb1e8].xX = (float)(xRight * MTH_M_xCos((float)(MTH_M_xAdd(xAngle, 3.1416f) - xDiagonal))) + xLeft;
+    DAT_007eb1e0[DAT_007eb1e8].xY = (float)(xRight * MTH_M_xSin((float)(MTH_M_xAdd(xAngle, 3.1416f) - xDiagonal))) + xTop;
     xBottom = xAngle + xDiagonal;
-    DAT_007eb1e0[DAT_007eb1e8 + 1].xX = xRight * MTH_M_xCos(xBottom) + xLeft;
-    DAT_007eb1e0[DAT_007eb1e8 + 1].xY = xRight * MTH_M_xSin(xBottom) + xTop;
-    DAT_007eb1e0[DAT_007eb1e8 + 2].xX = xRight * MTH_M_xCos(MTH_M_xSub(xAngle, xDiagonal)) + xLeft;
-    DAT_007eb1e0[DAT_007eb1e8 + 2].xY = xRight * MTH_M_xSin(MTH_M_xSub(xAngle, xDiagonal)) + xTop;
+    DAT_007eb1e0[DAT_007eb1e8 + 1].xX = (float)(xRight * MTH_M_xCos(xBottom)) + xLeft;
+    DAT_007eb1e0[DAT_007eb1e8 + 1].xY = (float)(xRight * MTH_M_xSin(xBottom)) + xTop;
+    DAT_007eb1e0[DAT_007eb1e8 + 2].xX = (float)(xRight * MTH_M_xCos((float)(xAngle - xDiagonal))) + xLeft;
+    DAT_007eb1e0[DAT_007eb1e8 + 2].xY = (float)(xRight * MTH_M_xSin((float)(xAngle - xDiagonal))) + xTop;
     xCorner = MTH_M_xAdd(xBottom, 3.1416f);
-    DAT_007eb1e0[DAT_007eb1e8 + 3].xX = xRight * MTH_M_xCos(xCorner) + xLeft;
-    DAT_007eb1e0[DAT_007eb1e8 + 3].xY = xRight * MTH_M_xSin(xCorner) + xTop;
+    DAT_007eb1e0[DAT_007eb1e8 + 3].xX = (float)(xRight * MTH_M_xCos(xCorner)) + xLeft;
+    DAT_007eb1e0[DAT_007eb1e8 + 3].xY = (float)(xRight * MTH_M_xSin(xCorner)) + xTop;
     DAT_007eb1e0[DAT_007eb1e8 + 3].xU = xULeft;
     DAT_007eb1e0[DAT_007eb1e8 + 2].xU = xURight;
     DAT_007eb1e0[DAT_007eb1e8 + 1].xU = xURight;
@@ -1705,6 +1706,7 @@ void GLI_vDisplayLifeBars(void)
     float fTexToScreenX, fTexToScreenY, fXtender, fExtendScreenSize;
     float Life_fX4a, Life_fX4b, Life_fY4a, Life_fY4b, Life_fX5a, Life_fX6a, Life_fXCurrent;
     float fAngle, fCurrAngle, fCenterX, fCenterY, fRadiusX, fRadiusY, fTexRadiusX, fTexRadiusY, fCos1, fSin1;
+    double dCos, dSin;
     float a3_fX[3], a3_fU[3];
     unsigned long i, ulNbVertices, ulNbTriangles, iCurrentIcon;
     unsigned long ulNbLifeVertices;
@@ -1805,22 +1807,22 @@ void GLI_vDisplayLifeBars(void)
             fCurrAngle += 0.49087384f;
             if (fAngle <= fCurrAngle)
             {
-                fCos1 = (float)cos(fAngle);
-                fSin1 = (float)sin(fAngle);
+                dCos = cos(fAngle);
+                dSin = sin(fAngle);
                 i = 14;
             }
             else
             {
-                fCos1 = (float)cos(fCurrAngle);
-                fSin1 = (float)sin(fCurrAngle);
+                dCos = cos(fCurrAngle);
+                dSin = sin(fCurrAngle);
             }
-            p_stVertex->xX = fCos1 * fRadiusX + fCenterX;
-            p_stVertex->xY = fCenterY - fSin1 * fRadiusY;
+            p_stVertex->xX = (float)(dCos * fRadiusX) + fCenterX;
+            p_stVertex->xY = fCenterY - (float)(dSin * fRadiusY);
             p_stVertex->xZ = 0.0f;
             p_stVertex->xRHW = 0.99999f;
             p_stVertex->ulColor = ulColor;
-            p_stVertex->xU = fCos1 * fTexRadiusX + LB_CircleCenter[0];
-            p_stVertex->xV = fSin1 * fTexRadiusY + LB_CircleCenter[1];
+            p_stVertex->xU = (float)(dCos * fTexRadiusX) + LB_CircleCenter[0];
+            p_stVertex->xV = (float)(dSin * fTexRadiusY) + LB_CircleCenter[1];
             p_stVertex++;
             ulNbTriangles++;
         }

@@ -539,7 +539,8 @@ struct AGO_Part_ *AGO_vCreatePart(unsigned long parm_ulType, struct MTH3D_tdstVe
 	else if ((parm_ulType & AGO_GEOMETRY_TYPE_MASK) == 0x90000000)
 	{
 		struct MTH4D_tdstVector_ V1,V2;
-		MTH_tdxReal Sin1,Cos1,Sin2,Cos2,Angle;
+		double Sin1,Cos1;
+		MTH_tdxReal Sin2,Cos2,Angle;
 
 		AGO_Define_OrthogonalVectors((struct MTH3D_tdstVector_ *)p->a3_fDirection, (struct MTH3D_tdstVector_ *)&V1, (struct MTH3D_tdstVector_ *)&V2);
 		Cos1 = MTH_M_xCos(TimeLimit);
@@ -547,9 +548,9 @@ struct AGO_Part_ *AGO_vCreatePart(unsigned long parm_ulType, struct MTH3D_tdstVe
 		Angle = TimeLimit + MTH_M_xConstFloatToReal(1.5707963f);
 		Cos2 = MTH_M_xCos(Angle);
 		Sin2 = MTH_M_xSin(Angle);
-		p->a3_fInitialPosition[0] = Cos1 * V1.xX + Sin1 * V2.xX;
-		p->a3_fInitialPosition[1] = Cos1 * V1.xY + Sin1 * V2.xY;
-		p->a3_fInitialPosition[2] = Cos1 * V1.xZ + Sin1 * V2.xZ;
+		p->a3_fInitialPosition[0] = (float)(Cos1 * V1.xX) + (float)(Sin1 * V2.xX);
+		p->a3_fInitialPosition[1] = (float)(Cos1 * V1.xY) + (float)(Sin1 * V2.xY);
+		p->a3_fInitialPosition[2] = (float)(Cos1 * V1.xZ) + (float)(Sin1 * V2.xZ);
 		p->a3_fAdditionnalVector[0] = Cos2 * V1.xX + Sin2 * V2.xX;
 		p->a3_fAdditionnalVector[1] = Cos2 * V1.xY + Sin2 * V2.xY;
 		p->a3_fAdditionnalVector[2] = Cos2 * V1.xZ + Sin2 * V2.xZ;
@@ -1177,8 +1178,8 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, struct GLD_tdstViewportAttribut
             float *pp = p->a3_fInitialPosition;
             float timet = (g_ffFrameTime - p->fCreationTime) * p->a3_fInitialPosition[2] + p->a3_fDirection[2];
             AddY = MTH_M_xCos(timet) * pp[0];
-            AddX = MTH_M_xSin(timet) * pp[0] + MTH_M_xCos(timet) * pp[1];
-            AddZ = MTH_M_xSin(timet) * pp[1];
+            AddX = (float)(MTH_M_xSin(timet) * pp[0]) + (float)(MTH_M_xCos(timet) * pp[1]);
+            AddZ = (float)MTH_M_xSin(timet) * pp[1];
             pp2[0] += AddX;
             pp2[1] += AddY;
             pp2[2] += AddZ;
@@ -1394,8 +1395,8 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, struct GLD_tdstViewportAttribut
             FragTransparency = p->Transparency;
             dt = FragTransparency / p->a3_fAdditionnalVector[1];
             Scale = p->fScale[0];
-            x3[0] = Position.xX + MTH_M_xSin(Angle) * Scale;
-            x3[1] = Position.xY + MTH_M_xCos(Angle) * Scale;
+            x3[0] = Position.xX + (float)(MTH_M_xSin(Angle) * Scale);
+            x3[1] = Position.xY + (float)(MTH_M_xCos(Angle) * Scale);
             x3[2] = Z;
             i = (int)p->a3_fAdditionnalVector[1];
             while (Angle - 0.6283185f >= p->a3_fAdditionnalVector[0] && i != 0)
@@ -1405,8 +1406,8 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, struct GLD_tdstViewportAttribut
                 x1[2] = x3[2];
                 Angle -= 0.6283185f;
                 Z -= xx2;
-                x3[0] = Position.xX + MTH_M_xSin(Angle) * Scale;
-                x3[1] = Position.xY + MTH_M_xCos(Angle) * Scale;
+                x3[0] = Position.xX + (float)(MTH_M_xSin(Angle) * Scale);
+                x3[1] = Position.xY + (float)(MTH_M_xCos(Angle) * Scale);
                 x3[2] = Z;
                 x2[0] = x1[0];
                 x2[1] = x1[1];
@@ -1437,8 +1438,8 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, struct GLD_tdstViewportAttribut
             FragTransparency = p->Transparency;
             dt = FragTransparency / p->a3_fAdditionnalVector[1];
             Scale = p->fScale[0];
-            x3[0] = p->a3_fPosition[0] + MTH_M_xSin(Angle) * Scale;
-            x3[1] = p->a3_fPosition[1] + MTH_M_xCos(Angle) * Scale;
+            x3[0] = p->a3_fPosition[0] + (float)(MTH_M_xSin(Angle) * Scale);
+            x3[1] = p->a3_fPosition[1] + (float)(MTH_M_xCos(Angle) * Scale);
             x3[2] = Z;
             i = (int)p->a3_fAdditionnalVector[1];
             while (Angle - 0.52359873f >= p->a3_fAdditionnalVector[0] && i != 0)
@@ -1448,8 +1449,8 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, struct GLD_tdstViewportAttribut
                 x1[2] = x3[2];
                 Angle -= 0.52359873f;
                 Z -= xx2;
-                x3[0] = p->a3_fPosition[0] + MTH_M_xSin(Angle) * Scale;
-                x3[1] = p->a3_fPosition[1] + MTH_M_xCos(Angle) * Scale;
+                x3[0] = p->a3_fPosition[0] + (float)(MTH_M_xSin(Angle) * Scale);
+                x3[1] = p->a3_fPosition[1] + (float)(MTH_M_xCos(Angle) * Scale);
                 x3[2] = Z;
                 Scale += 0.2f;
                 x2[0] = x1[0];
@@ -1758,7 +1759,8 @@ void AGO_vProcessPart(unsigned int ulPartNumber, struct GLD_tdstViewportAttribut
 
         case AGO_ROTATING_SLOW:
         {
-            MTH_tdxReal cosx, sinx, cosy,siny,cosz, sinz;
+            MTH_tdxReal cosx, sinx, cosy;
+            double siny, cosz, sinz;
             MTH_tdxReal X,Y,Z;
             MTH_tdxReal pos0,pos1,pos2;
 
@@ -1777,21 +1779,21 @@ void AGO_vProcessPart(unsigned int ulPartNumber, struct GLD_tdstViewportAttribut
             p->a3_fPosition[0] = p->a3_fDirection[0] +
                 MTH_M_xMul(p->LimitParam.fTimeLimit,
                 (
-                (cosy * cosz) * X +
-                (-(siny * cosx * cosz) - cosx * sinz) * Y +
-                (-(siny * cosx * cosz) + sinx * sinz) * Z
+                (float)(cosy * cosz) * X +
+                (-(float)((float)(siny * cosx) * cosz) - (float)(cosx * sinz)) * Y +
+                (-(float)((float)(siny * cosx) * cosz) + (float)(sinx * sinz)) * Z
                 ));
             p->a3_fPosition[1] = p->a3_fDirection[1] +
                 MTH_M_xMul(p->LimitParam.fTimeLimit,
-                (cosy * sinz) * X +
-                (cosx * cosz - sinx * (sinz * siny)) * Y +
-                (-(cosx * (sinz * siny)) - sinx * cosz) * Z
+                (float)(cosy * sinz) * X +
+                ((float)(cosx * cosz) - sinx * (float)(sinz * siny)) * Y +
+                (-(cosx * (float)(sinz * siny)) - (float)(sinx * cosz)) * Z
                 );
             p->a3_fPosition[2] = p->a3_fDirection[2] +
                 MTH_M_xMul(p->LimitParam.fTimeLimit,
                 (
-                siny * X +
-                (sinx * siny) * Y +
+                (float)(siny * X) +
+                (float)(sinx * siny) * Y +
                 (cosx * cosy) * Z
                 ));
 
@@ -2161,8 +2163,8 @@ void CreateType62AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVe
 
 void CreateType35AGO(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stDirection, void *hVisualMaterial, float parameter)
 {
-    float sin1;
-    float cos1;
+    double sin1;
+    double cos1;
     float Mul2;
     float Mul1;
     float Pos[3];
@@ -2180,11 +2182,11 @@ void CreateType35AGO(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVe
     stV1.xZ *= Mul1;
     AGO_Define_OrthogonalVectors(&stV1, &stV2, &stV3);
     Mul1 = FLOAT_RANGED_RANDOM(-6.28f, 6.28f);
-    cos1 = (float)cos(Mul1);
-    sin1 = (float)sin(Mul1);
-    stV1.xX = cos1 * stV2.xX + sin1 * stV3.xX;
-    stV1.xY = cos1 * stV2.xY + sin1 * stV3.xY;
-    stV1.xZ = cos1 * stV2.xZ + sin1 * stV3.xZ;
+    cos1 = cos(Mul1);
+    sin1 = sin(Mul1);
+    stV1.xX = (float)(cos1 * stV2.xX) + (float)(sin1 * stV3.xX);
+    stV1.xY = (float)(cos1 * stV2.xY) + (float)(sin1 * stV3.xY);
+    stV1.xZ = (float)(cos1 * stV2.xZ) + (float)(sin1 * stV3.xZ);
     Mul2 = stV1.xX * stV1.xX + stV1.xY * stV1.xY + stV1.xZ * stV1.xZ;
     if (Mul2 < 1.0f && AGO_g_OddFrame)
         Mul2 = Mul2 * parameter;
@@ -3404,9 +3406,9 @@ void AGO_vAddParticleContd(unsigned int PartType, struct MTH3D_tdstVector_ *p_st
         static float ZAngle;
         float Norm;
         scale = FLOAT_RANGED_RANDOM(0.6f * parameter, 0.8f * parameter);
-        Direction[0] = 0.5773502691896f * MTH_M_xCos(XAngle) - 0.5773502691896f * MTH_M_xSin(YAngle);
-        Direction[1] = 0.5773502691896f * MTH_M_xSin(XAngle) + 0.5773502691896f * MTH_M_xCos(YAngle) + 0.5773502691896f * MTH_M_xCos(ZAngle) - 0.5773502691896f * MTH_M_xSin(XAngle);
-        Direction[2] = 0.5773502691896f * MTH_M_xCos(XAngle) - 0.5773502691896f * MTH_M_xCos(YAngle) + 0.5773502691896f * MTH_M_xSin(ZAngle) - 0.5773502691896f * MTH_M_xCos(YAngle);
+        Direction[0] = (float)(0.5773502691896f * MTH_M_xCos(XAngle)) - (float)(0.5773502691896f * MTH_M_xSin(YAngle));
+        Direction[1] = (float)((float)(MTH_M_xCos(ZAngle) + MTH_M_xSin(XAngle)) + MTH_M_xCos(YAngle)) * 0.5773502691896f - (float)(0.5773502691896f * MTH_M_xSin(XAngle));
+        Direction[2] = (float)(0.5773502691896f * MTH_M_xCos(XAngle)) - (float)(0.5773502691896f * MTH_M_xCos(YAngle)) + (float)(0.5773502691896f * MTH_M_xSin(ZAngle)) - (float)(0.5773502691896f * MTH_M_xCos(YAngle));
         XAngle += g_fTimeDifference * 1.0f;
         YAngle += g_fTimeDifference * 6.9f;
         ZAngle += g_fTimeDifference * 3.1564f;
@@ -3540,12 +3542,12 @@ void AGO_vAddParticleContd(unsigned int PartType, struct MTH3D_tdstVector_ *p_st
         parameter = scale * FLOAT_RANGED_RANDOM(0.5f, 2.0f);
         Pos2[0] = Pos[0];
         Pos2[1] = 1.0f + Pos[1];
-        Pos2[2] = Pos[2] + 1.0f + MTH_M_xSin(45.654655f + 1.1654f * sx);
+        Pos2[2] = (float)(MTH_M_xSin(45.654655f + 1.1654f * sx) + Pos[2]) + 1.0f;
         AGO_vCreatePart(AGO_STILL | AGO_SHADE_TWOFRAMES, (struct MTH3D_tdstVector_ *)Pos2, NULL, 1.0f, 0.25f * parameter, 0.25f * parameter, hVisualMaterial);
         parameter = scale * FLOAT_RANGED_RANDOM(0.5f, 2.0f);
         Pos2[0] = Pos[0] + MTH_M_xSin(3.01321f + 2.0f * sx);
         Pos2[1] = Pos[1] + MTH_M_xCos(3.01321f + 2.0f * sx);
-        Pos2[2] = 2.564f + Pos[2] + MTH_M_xSin(2.0f * sx) * MTH_M_xCos(2.0f * sx);
+        Pos2[2] = (float)(MTH_M_xSin(2.0f * sx) * MTH_M_xCos(2.0f * sx)) + Pos[2] + 2.564f;
         AGO_vCreatePart(AGO_STILL | AGO_SHADE_TWOFRAMES, (struct MTH3D_tdstVector_ *)Pos2, NULL, 1.0f, 0.25f * parameter, 0.25f * parameter, hVisualMaterial);
         parameter = scale * FLOAT_RANGED_RANDOM(0.5f, 2.0f);
         Pos2[0] = Pos[0] - MTH_M_xCos(10.0f + sx);
