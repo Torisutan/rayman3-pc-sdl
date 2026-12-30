@@ -54,6 +54,7 @@ Processor Pack, the retail `Rayman3.exe` (GOG) and a clone of the decompilation.
 | `python -I tools/syntax.py [clang] [PART ...]` | every source file, or those with PART in their path, through the current MSVC or clang, errors counted by kind |
 | `python3 -I tools/gcc.py [-fanalyzer]` | on Linux: every C file through gcc with the headers of Wine, warnings by kind |
 | `python -I tools/case.py [fix]` | include names spelled unlike the file |
+| `python -I tools/warnings.py [analyze] [CODE ...]` | warnings of MSVC at `/W4` or `/analyze` by kind, or the places of some |
 | `python -I tools/types.py [TYPE]` | types defined more than once, or in a source file although a header names them |
 | `python -I tools/prototypes.py` | prototypes in headers that contradict the definition |
 
