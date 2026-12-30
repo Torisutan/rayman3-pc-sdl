@@ -83,7 +83,7 @@ in retail at 53 bits: open whether game state depends on it.
 - `tools/ref/link.py`: links with VC6, **no symbol undefined or defined twice**. Not run yet.
 - `tools/ref/libs.py`: the libraries, built from their sources and compared with retail: libpng 1.0.9 180 of 180 functions, zlib 1.1.3 54 of
   54, jpeg 6b 293 of 293 (its files and memory come from the engine), maplay 66 of 72.
-- `tools/mathtest.py`: 61 of 61 functions bit-identical.
+- `tools/mathtest.py`: 74 of 74 functions and tables bit-identical with the retail program.
 - `tools/names.py`: 1439 generic names at the start.
 
 ## Measured before (2026-12-29, decompilation at dcb9ce4)
@@ -145,7 +145,8 @@ states, vertex and index buffers, two small vertex shaders). These calls go behi
 - **Work goes on by [LOOP.md](LOOP.md)**: its steps, counts that may only fall, strict compiler settings and when they start.
 - `tools/ref/run.py` runs the working tree, built with the original's compiler, and the retail program in the same way, hidden and muted
   (`tools/ref/run.c` answers for the Windows folder, registry, focus, DirectPlay). 2026-12-30: both play the first video with equal
-  pictures and reach the title screen; with the virtual clock all 420 compared pictures are equal, every Direct3D call
+  pictures and reach the title screen; with the virtual clock the title screen (685 pictures) and the menu up to the
+  name of a new game (640) are equal, every Direct3D call to the last bit; after that VC6, not the port, rounds our sums differently
   (`tools/ref/both.py`).
 - 15 bugs of the engine fixed, 3 open; 17 errors of the decompilation, 14 corrected. The fixes have been compared with retail up to the
   title screen only.

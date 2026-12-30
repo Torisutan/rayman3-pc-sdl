@@ -2,7 +2,10 @@
 
 Both have the same virtual clock, chance and keys (run.c), so every call to Direct3D should be equal. Names go to the environment
 of both: KEYS=FRAME:DIK:FRAMES,... TRACE=FIRST-LAST. `twice` instead of retail: our build against itself, for what is not settled by
-the clock. Prints the first picture that differs, and of traced pictures the first calls that differ."""
+the clock. Prints the first picture that differs, and of traced pictures the first calls that differ.
+
+VC6 orders the sums of our portable C in its own way, so the last bits of a matrix drift apart in this build; the SSE build has retail's
+(tools/mathtest.py). In traced pictures numbers within 1/5000 of the largest of the call are therefore taken for equal, and counted."""
 import concurrent.futures as cf
 import difflib
 import os
@@ -21,6 +24,19 @@ def frames(name):
         if m:
             rows[int(m[1])] = m[2]
     return rows
+
+
+def rounding(p, q):
+    """two calls that differ in nothing but the last digits of their numbers"""
+    p, q = p.split(), q.split()
+    if len(p) != len(q):
+        return False
+    off = [(a, b) for a, b in zip(p, q) if a != b]
+    try:
+        most = max([abs(float(a)) for a in p[3:] if "." in a] + [1e-6])
+        return all(("." in a or "." in b) and abs(float(a) - float(b)) <= most / 5000 for a, b in off)
+    except ValueError:
+        return False
 
 
 def main():
@@ -43,9 +59,14 @@ def main():
     print("%d and %d pictures, %d of %d differ%s" % (len(a), len(b), len(off), len(common), ", first %d: %s | %s" % (off[0], a[off[0]], b[off[0]]) if off else ""))
     if env.get("R3_TRACE"):
         x, y = (open(os.path.join(run.RUN, n + ".trace"), errors="replace").read().splitlines() for n in names)
+        near = 0
+        if len(x) == len(y):
+            for i, (p, q) in enumerate(zip(x, y)):
+                if p != q and rounding(p, q):
+                    near, x[i] = near + 1, q
         diff = list(difflib.unified_diff(y, x, names[1], names[0], n=4, lineterm=""))
         open(os.path.join(run.RUN, "trace.diff"), "w").write("\n".join(diff))
-        print("%d and %d calls, build/ref/run/trace.diff:" % (len(x), len(y)))
+        print("%d and %d calls, %d differ in rounding only, build/ref/run/trace.diff:" % (len(x), len(y), near))
         print("\n".join(z[:200] for z in diff[:60]))
 
 

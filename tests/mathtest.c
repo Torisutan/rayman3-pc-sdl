@@ -95,6 +95,8 @@ void POS_fn_vInvertMatrix(F *, F *);
 void POS_fn_vInvertIsoMatrix(F *, F *);
 void POS_fn_vMulMatrixMatrix(F *, F *, F *);
 void POS_fn_vRotatePositionAroundAxis(F *, F *, F);
+typedef struct { F a[3]; } tdstVec;
+void AI_vComputeNewRotationMatrix(F *, tdstVec, tdstVec, unsigned short);
 void SCT_fn_vGetSymMatrixOfCameraInMirror(F *, F *, F *, F *, F *);
 /* retail returns these on the FPU stack without rounding them */
 double POS_fn_xGetMaxScale(F *);
@@ -186,6 +188,7 @@ static unsigned int uiSeed;
     X(POS_fn_vMulMatrixMatrix, "rrr", POS_fn_vMulMatrixMatrix(v, v + 21, v + 42)) \
     X(POS_fn_vRotatePositionAroundAxis, "rna", POS_fn_vRotatePositionAroundAxis(v, v + 21, v[24])) \
     X(POS_fn_xGetMaxScale, "r", d = POS_fn_xGetMaxScale(v)) \
+    X(AI_vComputeNewRotationMatrix, "rccccccb", AI_vComputeNewRotationMatrix(v, *(tdstVec *)(v + 21), *(tdstVec *)(v + 24), (unsigned short)(lRecord % 6))) \
     X(SCT_fn_vGetSymMatrixOfCameraInMirror, "rr...nccc", SCT_fn_vGetSymMatrixOfCameraInMirror(v, v + 21, v + 42, v + 45, v + 48)) \
     X(SHW_fn_vComputeZofShadowPoint, "cccnccc", d = SHW_fn_vComputeZofShadowPoint(v, v + 3, v[6], v[7], v[8]))
 

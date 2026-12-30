@@ -270,9 +270,10 @@ static int fn_iObject(void *pv)
     return gs_iSeen;
 }
 
+static long gs_lStackFrame, gs_lStackFirst, gs_lStackCall;     /* R3_STACK=PICTURE:LINE: who made a call and the two after it */
 static void fn_vTrace(const char *szFormat, ...)
 {
-    char sz[512];
+    char sz[640];
     va_list pArgs;
     int n;
 
@@ -285,11 +286,16 @@ static void fn_vTrace(const char *szFormat, ...)
     gs_dwCalls++;
     if (gs_lFrame + 1 >= gs_lTraceFirst && gs_lFrame + 1 <= gs_lTraceLast && gs_pTrace)
         fprintf(gs_pTrace, "%ld %s\n", gs_lFrame + 1, sz);
+    if (gs_lFrame + 1 == gs_lStackFrame && ++gs_lStackCall >= gs_lStackFirst && gs_lStackCall < gs_lStackFirst + 3)
+    {
+        fn_vLog("call %ld %s", gs_lStackCall, sz);
+        fn_vLogStack((DWORD *)&szFormat);
+    }
 }
 
 static const char *fn_szFloats(const float *p, int n)
 {
-    static char a_sz[4][400];
+    static char a_sz[4][500];
     static int i;
     char *sz = a_sz[i = (i + 1) & 3];
     int k, o = 0;
@@ -297,7 +303,7 @@ static const char *fn_szFloats(const float *p, int n)
     if (!p)
         return "-";
     for (k = 0; k < n; k++)
-        o += sprintf(sz + o, " %.6g", p[k]);
+        o += sprintf(sz + o, " %.9g", p[k]);
     return sz;
 }
 
@@ -749,6 +755,8 @@ BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, void *pvUnused)
         }
         sprintf(szPath, "%s.frames", gs_szProgram);
         gs_pFrames = fopen(szPath, "w");
+        if (GetEnvironmentVariableA("R3_STACK", szValue, sizeof(szValue)))
+            sscanf(szValue, "%ld:%ld", &gs_lStackFrame, &gs_lStackFirst);
         if (GetEnvironmentVariableA("R3_TRACE", szValue, sizeof(szValue)) && sscanf(szValue, "%ld-%ld", &gs_lTraceFirst, &gs_lTraceLast) == 2)
         {
             sprintf(szPath, "%s.trace", gs_szProgram);

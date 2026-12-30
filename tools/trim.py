@@ -70,7 +70,7 @@ def slow():
     clean = sum(int(x) for x in re.findall(r"files, clean (\d+)", syntax))
     files = sum(int(x) for x in re.findall(r"(\d+) files, clean", syntax))
     calls = set(re.findall(r"C4013: '(\w+)'", open(os.path.join(names.ROOT, "build", "syntax.txt"), encoding="utf-8").read()))
-    differ = re.search(r"sse against x87 24: (\d+) of", maths)
+    differ = re.search(r"sse against retail: (\d+) of", maths)
     crash = re.search(r"crash: (\d+)", maths)
     return {"functions called without a declaration": len(calls), "files the current MSVC refuses": files - clean, "distinct errors of the current MSVC": int(re.search(r"(\d+) distinct", syntax)[1]),
             "maths functions that differ from the original": int(differ[1]) + int(crash[1]) if differ and crash else 999}

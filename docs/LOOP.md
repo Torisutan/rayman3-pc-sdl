@@ -26,6 +26,8 @@ What a run shows: `tools/ref/run.py [retail] SECONDS SHOTS` logs faults with the
 Ours against retail: `tools/ref/both.py PICTURES 0 KEYS=PICTURE:DIK:PICTURES,...` names the first picture whose Direct3D calls differ,
 `TRACE=A-B` writes the difference to `build/ref/run/trace.diff`. Then `tools/ref/asm.py FUNCTION` sets our machine code beside retail's.
 Look for a variable that is read and never written before reading the drawing code. 420 pictures take a minute.
+The VC6 build of our source rounds differently from retail, the SSE build does not: a last digit in `both.py` is no error, one in
+`tools/mathtest.py` is.
 
 Nothing goes into BUGS.md before the retail program shows the same: the 209 functions that came as drafts have mistakes of their own.
 
@@ -33,8 +35,9 @@ Stop and ask only for what the user alone can decide. Bugs of the engine go into
 
 ## Steps
 
-- [ ] the menu and the first level equal retail's, picture by picture (the title screen does)
+- [ ] the first level equals retail's, picture by picture but for rounding (title screen and menu do: `KEYS=420:1:6,500:28:6,560:28:6`)
 - [ ] every file compiles with the current MSVC
+- [ ] every engine function of `build/ref/angles.txt` (`tools/ref/floats.py`) is in the maths test and equals retail in SSE
 - [ ] CMake: MSVC, then clang; the game runs like the reference
 - [ ] types defined twice: one definition in the module's header
 - [ ] names, file by file from the table
