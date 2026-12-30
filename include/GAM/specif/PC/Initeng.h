@@ -5,4 +5,7 @@
 void FUN_00443730(void);
 void fn_vInitEngineWhenInitApplication(void);
 
+struct GLI_tdstTexture_;
+extern struct GLI_tdstTexture_* GLI_g_p_stLightMapTexture;
+
 #endif

@@ -32,8 +32,6 @@
 #include "GLI/material.h"
 #include "ago/AGO.h"
 
-extern char g_szCDRomPath[];
-
 
 #define C_DISTANCE_X   1
 #define C_DISTANCE_XY  3

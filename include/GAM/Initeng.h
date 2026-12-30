@@ -33,4 +33,6 @@ void fn_vCreateVertexBuffersOfSectors(long _lPass);
 
 void fn_vVerifySomeProgramVariables(void);
 
+extern unsigned char DAT_007db015;
+
 #endif

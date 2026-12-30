@@ -11,7 +11,6 @@
 #include "GLI.h"
 #include "GLI/Specif/PC_LinearOp.h"
 
-void GLI_xSerialProjection(void* p_stCamera, long lNbPoints, struct GLI_tdstAligned3DVector_* a_stSource, struct GLI_tdstAligned3DVector_* a_stDest);
 
 MTH_tdxReal __cdecl CAM_fn_xGetARealParameter
 (
@@ -558,7 +557,7 @@ struct tdstNodeInterpret_* CAM_fn_p_stGetSetMirrorFlag(struct HIE_tdstSuperObjec
 void fn_vGetViewportCoordinates(struct MTH3D_tdstVector_* pDestination2D, struct MTH3D_tdstVector_* pWorldPoint, struct GLD_tdstViewportAttributes_* _p_stViewport)
 {
     struct GLI_tdstAligned3DVector_ stRotated;
-    struct GLI_tdstAligned3DVector_ stProjected;
+    struct GLI_tdstAligned2DVector_ stProjected;
     struct GLI_tdstCamera_* p_stCamera;
     float xRatioX;
     float xRatioY;
@@ -582,7 +581,7 @@ void fn_vGetViewportCoordinates(struct MTH3D_tdstVector_* pDestination2D, struct
     }
     pDestination2D->xX = (stProjected.xX - _p_stViewport->dwLeftInPixForClip) / _p_stViewport->dwWidth * xRatioX * 100.0f;
     pDestination2D->xY = (stProjected.xY - _p_stViewport->dwTopInPixForClip) / _p_stViewport->dwHeight * xRatioY * 100.0f;
-    pDestination2D->xZ = stProjected.xZ;
+    pDestination2D->xZ = stProjected.xOoZ;
 }
 
 struct tdstNodeInterpret_* CAM_fn_p_GetViewportCoordinates(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)

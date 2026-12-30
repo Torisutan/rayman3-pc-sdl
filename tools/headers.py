@@ -76,9 +76,16 @@ def home_of(path, name):
     """header a function's declaration belongs into; functions the linker folded into one go by their module"""
     if "/folded/" in path:
         return next(("include/" + h for start, h in FOLDED if name.startswith(start)), None)
-    if path.endswith(".cpp"):
-        return None
+    if path == "src/Ago/AGO3.cpp":
+        return "include/ago/AGO.h"
+    if path.startswith("src/SND/"):
+        return "include/SND/sound3D.h"
     return "include/" + (OTHER_NAME.get(path) or os.path.splitext(path[4:])[0] + ".h")
+
+
+def agree(a, b):
+    """same type; an array without its size agrees with one that has it"""
+    return a == b or a[0] == b[0] and "[]" in (a[1], b[1]) and "[" in a[1] and "[" in b[1]
 
 
 def undeclared(lower):
@@ -103,6 +110,11 @@ def main():
             for m in re.finditer(r"(?m)^#define (\w+)[ \t]+(__stdcall)[ \t]*$", t):
                 ALIAS[m[1]] = [m[2]]
     written = {}
+    known = {m[1] for p, t in plain.items() if p.endswith(".h") for m in re.finditer(r"\b(\w+)[ \t]*;", t) if "typedef" in t}
+    known |= set(ALIAS) | BUILTIN | {"BOOL", "HANDLE", "UINT"}
+    for p in plain:
+        if p.endswith(".cpp"):  # as C writes it
+            plain[p] = re.sub(r"(?<!struct )\b(?=\w*(?:_tdst|\bst[A-Z]))(\w*tdst\w+_|stMusicMarkerSlot)\b", r"struct \1", plain[p])
     header, defined = collections.defaultdict(list), collections.defaultdict(list)
     for p, t in plain.items():
         if p.endswith((".h", ".hpp")):
@@ -114,6 +126,14 @@ def main():
             for m in DEFINITION.finditer(t):
                 defined[m[2]].append((p, kind(m[1], m[3])))
                 written[m[2]] = " ".join((m[1] + m[2] + "(" + m[3] + ");").split())
+            for m in re.finditer(r'(?m)^extern "C" ([^\n;{}=#()]*?)\b([A-Za-z_]\w*)[ \t]*\(([^;{}]*?)\)\s*\{', t):
+                defined[m[2]].append((p, kind(m[1], m[3])))
+                written[m[2]] = " ".join((m[1] + m[2] + "(" + m[3] + ");").split())
+            flat = re.sub(r"(?s)(?<=\n)\{.*?\n\}", "", t)
+            for m in re.finditer(r'(?m)^(?:extern "C" )?((?!typedef|return|else|static|extern)[A-Za-z_][^\n;{}=#()]*?)\b([A-Za-z_]\w*)[ \t]*((?:\[[^\n;=]*\])*)[ \t]*(?:=|;)', flat):
+                defined[m[2]].append((p, (resolve(m[1].replace("*", " * ").split()), m[3].replace(" ", ""))))
+                size = m[3] if not re.search(r"[A-Za-z]", m[3]) else re.sub(r"^\[[^]]*\]", "[]", m[3])
+                written[m[2]] = "extern " + " ".join(m[1].split()) + " " + m[2] + size + ";"
 
     def includes(p, seen):
         for x in re.findall(r'(?m)^[ \t]*#[ \t]*include[ \t]*"([^"]+)"', texts[p]):
@@ -125,6 +145,9 @@ def main():
                         includes(q, seen)
                     break
         return seen
+
+    for n in written:
+        written[n] = re.sub(r"\bBOOL\b", "int", re.sub(r"\bHANDLE\b", "void *", written[n]))
 
     def visible(home, line):
         """typedefs the header cannot see, replaced by what they stand for"""
@@ -141,7 +164,8 @@ def main():
             home = folders.get(d.lower(), d) + "/" + f
             guard = "__%s__" % re.sub(r"\W", "_", home[8:]).upper()
             lower[home.lower()] = home
-            texts[home] = plain[home] = '#ifndef %s\n#define %s\n\n#include "acp_base.h"\n#endif\n' % (guard, guard)
+            texts[home] = plain[home] = '#ifndef %s\n#define %s\n\n#include "%s"\n#endif\n' % (
+                guard, guard, "GLI/Specif/d3d8.h" if "/GLI/Specif/" in home else "acp_base.h")
         return lower[home.lower()]
     write = "--write" in sys.argv
     wanted = [a for a in sys.argv[1:] if a[:1] != "-"] or ["same"]
@@ -157,10 +181,12 @@ def main():
             n = m[2]
             if any(q == p for q, _ in defined[n]):
                 continue
+            if n == "FUN_00401100":  # not one function: see LOOP.md
+                continue
             here = [k for q, k in header[n] if q in seen]
             other = [(q, k) for q, k in header[n] if q not in seen and q.endswith(".h")]
             truth = [k for _, k in defined[n]]
-            if any(k != mine for k in here + truth):
+            if any(not agree(k, mine) for k in here + truth):
                 what = "contradiction"
             elif here:
                 what = "same"
@@ -172,18 +198,24 @@ def main():
                 q = defined[n][0][0]
                 own = home_of(q, n)
                 what = "no module" if not own else "owner" if own.lower() in lower else "homeless"
-                if re.search(PLATFORM, written[n]):
+                base = [x for x in re.findall(r"\w+", re.sub(r"\b(?:struct|enum|union) \w+", "", re.split(r"\b%s\b" % n, written[n])[0]))]
+                if own and re.search(PLATFORM, written[n]) and "/specif/" not in own.lower():
                     what = "platform type"
+                elif any(x not in known and x not in ("extern", "__stdcall", "__cdecl", "SND_CALL") and not re.search(PLATFORM, x) for x in base):
+                    what = "type of the .c file"
             tally[what] += 1
             log.append("%s\t%s\t%s\t%s" % (what, p, " ".join(m[0].split()), (here + truth)[:1] if what == "contradiction" else ""))
             if what in wanted:
                 gone[p].append(m[0])
+                own = home_of(defined[n][0][0], n) if defined[n] else None
                 home = other[0][0] if what == "include" else own if what in ("owner", "homeless") else None
+                if what == "contradiction" and own:
+                    home = next((q for q, _ in header[n] if q.endswith(".h")), own)
                 if home:
                     home = place(home)
                     if home not in seen:
                         needed[p].add(home)
-                    if what != "include":
+                    if what != "include" and home not in [q for q, _ in header[n]]:
                         added[home].setdefault(n, visible(home, written[n]))
     for p, n in undeclared(lower):
         seen = includes(p, set())

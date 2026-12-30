@@ -22,12 +22,11 @@
 #include "GLI/Specif/PC_DllInterface.h"
 #include "GLI/Specif/PC_DrawObj.h"
 #include "SND/sndlock.h"
+#include "RM3/gameitf.h"
 
-extern char DAT_005d2b50[];
 
 CRITICAL_SECTION g_stOneTrameCriticalSection;
 HANDLE g_hOneTrameThread;
-HANDLE GAM_fn_hGetMainThread(void);
 
 void* (*fn_pvTransitionAllocatorEven)(unsigned int);
 

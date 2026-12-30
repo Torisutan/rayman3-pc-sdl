@@ -46,4 +46,9 @@ void GLI_vFreeVertexBuffersOfLastTransition(void);
 BOOL GLI_bGetFrontBuffer(unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer);
 BOOL GLI_bGetReducedBackBuffer(unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer);
 
+extern long GLI_g_lDeviceIsFullScreen;
+extern long GLI_g_lDeviceBPP;
+extern D3DMATERIAL8 GLI_g_stD3DMaterial;
+extern D3DFORMAT GLI_g_eAdapterFormat;
+
 #endif

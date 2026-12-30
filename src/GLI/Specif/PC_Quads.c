@@ -23,6 +23,10 @@
 #include "GLI/Specif/PC_DrawBuf.h"
 #include "ago/AGO_pub.h"
 #include "COL/CsSphElt.h"
+#include "GLI/Specif/PC_DrawObj.h"
+#include "GLI/Specif/PC_HatchLines.h"
+#include "GLI/Specif/PC_ShadowVol.h"
+#include "ago/AGO2.h"
 
 #define C_HatchLines 8192
 #define GLI_M_vGetVertexColor(_i) \
@@ -54,32 +58,11 @@
 unsigned long            DAT_005bfb14 = 1;
 unsigned long            DAT_00637db4;
 unsigned long            DAT_00637db8;
-struct tdstHatchTriangle_
-{
-    float a3_xPoint[3][4];
-    float a3_xColor[3][4];
-    struct MTH2D_tdstVector_ a3_stUV[3];
-};
 unsigned long            DAT_00637da4;
 unsigned long            DAT_00637dcc;
-extern unsigned char     DAT_007e6418;
-void FUN_0049a5f0(struct GLI_tdstQuadParticle_ *a_stLine, unsigned long ulNumberOfLines);
-unsigned long FUN_0049a650(struct GLI_tdstQuadParticle_ *a_stLine, unsigned long ulMaxLines, struct tdstHatchTriangle_ *p_stTriangle, float xStepU, float xStepV, float xNoise, float xNoiseZ);
 
 #define C_Quads 2000
 
-struct GLI_tdstQuadParticle_
-{
-    struct MTH3D_tdstVector_ stPosition;
-    long lUnknown0C;
-    struct GEO_tdstColor_ stColor;
-    unsigned char ucState;
-    unsigned char ucNewAxis;
-    struct MTH3D_tdstVector_ stAxis;
-    long lUnknown30;
-};
-
-extern unsigned long     DAT_00637da0;
 unsigned long            DAT_005bfb10 = 10000;
 unsigned long            DAT_00637db0;
 unsigned long            DAT_00637dbc;
@@ -93,7 +76,6 @@ struct MTH3D_tdstVector_ GLI_g_stYVect;
 struct GLI_tdstCamera_  *GLI_g_p_stCurrentCam;
 struct GLD_tdstViewportAttributes_ *DAT_007e6440;
 
-void GLI_v_StopDrawingRain(void);
 
 void FUN_0048cb60(void *p_vUnused, float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, long lUnused)
 {
@@ -184,7 +166,7 @@ __inline void GLI_fn_vAddQuad(struct MTH3D_tdstVector_ *p_stCenter, struct GEO_t
     }
 }
 
-void FUN_0048ccd0(struct GLI_tdstMaterial_ *hMaterial, struct GLI_tdstQuadParticle_ *d_stParticles, unsigned long ulNbParticles)
+void FUN_0048ccd0(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_stParticles, unsigned long ulNbParticles)
 {
     float xSizeX, xSizeY;
     unsigned long i;
@@ -198,13 +180,13 @@ void FUN_0048ccd0(struct GLI_tdstMaterial_ *hMaterial, struct GLI_tdstQuadPartic
     FUN_0048cb60(hMaterial, xSizeX, xSizeY, DAT_007e6440, 1);
     for (i = 0; i < ulNbParticles; i++)
     {
-        struct GLI_tdstQuadParticle_ *p_stParticle = &d_stParticles[i];
-        GLI_fn_vAddQuad(&p_stParticle->stPosition, &p_stParticle->stColor);
+        struct tdstHatchLine_ *p_stParticle = &d_stParticles[i];
+        GLI_fn_vAddQuad((struct MTH3D_tdstVector_ *)p_stParticle->a4_xPoint, (struct GEO_tdstColor_ *)p_stParticle->a4_xColor);
     }
-    GLI_v_StopDrawingRain();
+    GLI_v_StopDrawingRain(NULL);
 }
 
-void FUN_0048d110(struct MAT_tdstTransformation_ *p_stTransform, struct GLI_tdstQuadParticle_ *p_stParticle, float xSizeX, float xSizeY)
+void FUN_0048d110(struct MAT_tdstTransformation_ *p_stTransform, struct tdstHatchLine_ *p_stParticle, float xSizeX, float xSizeY)
 {
     struct MTH3D_tdstVector_ stCross, stFront, stDirection;
 
@@ -229,7 +211,7 @@ void GLI_v_CalculateInverseCamMat(struct MAT_tdstTransformation_ *p_stInverse, s
     MAT_fn_vInvert(p_stInverse, &GLI_g_p_stCurrentCam->stMatrix);
 }
 
-void FUN_0048d280(struct GLI_tdstMaterial_ *hMaterial, struct GLI_tdstQuadParticle_ *d_stParticles, unsigned long ulNbParticles)
+void FUN_0048d280(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_stParticles, unsigned long ulNbParticles)
 {
     struct GEO_tdstColor_ stDiffuse;
     struct MAT_tdstTransformation_ stInverse;
@@ -273,18 +255,18 @@ void FUN_0048d280(struct GLI_tdstMaterial_ *hMaterial, struct GLI_tdstQuadPartic
     ulStep = DAT_00637da0;
     for (i = 0; i < ulNbParticles; i += ulStep)
     {
-        if (d_stParticles[i].ucState == 2)
+        if (d_stParticles[i].ucType == 2)
             continue;
-        xX = d_stParticles[i].stPosition.xX;
-        xY = d_stParticles[i].stPosition.xY;
-        xZ = d_stParticles[i].stPosition.xZ;
+        xX = d_stParticles[i].a4_xPoint[0];
+        xY = d_stParticles[i].a4_xPoint[1];
+        xZ = d_stParticles[i].a4_xPoint[2];
         ulRow = ulFrame / ulNbColumns;
         xU = -((float)(ulFrame - ulRow * ulNbColumns) * xStepU);
         xV = (float)(long)ulRow * xStepV + 1.0f;
         ulFrame++;
         if (ulFrame == ulNbFrames)
             ulFrame = 0;
-        ulColor = ((((((long)(d_stParticles[i].stColor.xA * 255.0f) << 8) | (long)(d_stParticles[i].stColor.xR * 255.0f)) << 8) | (long)(d_stParticles[i].stColor.xG * 255.0f)) << 8) | (long)(d_stParticles[i].stColor.xB * 255.0f);
+        ulColor = ((((((long)(d_stParticles[i].a4_xColor[3] * 255.0f) << 8) | (long)(d_stParticles[i].a4_xColor[0] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[1] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[2] * 255.0f);
         DAT_007e6410[0].stPosition.xX = xX - xSumX;
         DAT_007e6410[0].stPosition.xY = xY - xSumY;
         DAT_007e6410[0].stPosition.xZ = xZ - xSumZ;
@@ -325,10 +307,10 @@ void FUN_0048d280(struct GLI_tdstMaterial_ *hMaterial, struct GLI_tdstQuadPartic
             DAT_00637dbc = 0;
         }
     }
-    GLI_v_StopDrawingRain();
+    GLI_v_StopDrawingRain(NULL);
 }
 
-void FUN_0048d760(struct GLI_tdstMaterial_ *hMaterial, struct GLI_tdstQuadParticle_ *d_stParticles, unsigned long ulNbParticles)
+void FUN_0048d760(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_stParticles, unsigned long ulNbParticles)
 {
     struct MAT_tdstTransformation_ stInverse;
     float xSizeX, xSizeY;
@@ -370,12 +352,12 @@ void FUN_0048d760(struct GLI_tdstMaterial_ *hMaterial, struct GLI_tdstQuadPartic
                 xDiffY = GLI_g_stXVect.xY - GLI_g_stYVect.xY;
                 xDiffZ = GLI_g_stXVect.xZ - GLI_g_stYVect.xZ;
             }
-            if (d_stParticles[i].ucState != 2)
+            if (d_stParticles[i].ucType != 2)
             {
-                xX = d_stParticles[i].stPosition.xX;
-                xY = d_stParticles[i].stPosition.xY;
-                xZ = d_stParticles[i].stPosition.xZ;
-                ulColor = ((((((long)(d_stParticles[i].stColor.xA * 255.0f) << 8) | (long)(d_stParticles[i].stColor.xR * 255.0f)) << 8) | (long)(d_stParticles[i].stColor.xG * 255.0f)) << 8) | (long)(d_stParticles[i].stColor.xB * 255.0f);
+                xX = d_stParticles[i].a4_xPoint[0];
+                xY = d_stParticles[i].a4_xPoint[1];
+                xZ = d_stParticles[i].a4_xPoint[2];
+                ulColor = ((((((long)(d_stParticles[i].a4_xColor[3] * 255.0f) << 8) | (long)(d_stParticles[i].a4_xColor[0] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[1] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[2] * 255.0f);
                 DAT_007e6410[0].stPosition.xX = xX - xSumX;
                 DAT_007e6410[0].stPosition.xY = xY - xSumY;
                 DAT_007e6410[0].stPosition.xZ = xZ - xSumZ;
@@ -423,10 +405,10 @@ void FUN_0048d760(struct GLI_tdstMaterial_ *hMaterial, struct GLI_tdstQuadPartic
             }
         }
     }
-    GLI_v_StopDrawingRain();
+    GLI_v_StopDrawingRain(NULL);
 }
 
-void FUN_0048dbc0(struct GLI_tdstMaterial_ *hMaterial, struct GLI_tdstQuadParticle_ *d_stParticles, unsigned long ulNbParticles)
+void FUN_0048dbc0(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_stParticles, unsigned long ulNbParticles)
 {
     struct GEO_tdstColor_ stDiffuse;
     struct MAT_tdstTransformation_ stInverse;
@@ -484,18 +466,18 @@ void FUN_0048dbc0(struct GLI_tdstMaterial_ *hMaterial, struct GLI_tdstQuadPartic
             xDiffY = GLI_g_stXVect.xY - GLI_g_stYVect.xY;
             xDiffZ = GLI_g_stXVect.xZ - GLI_g_stYVect.xZ;
         }
-        if (d_stParticles[i].ucState != 2)
+        if (d_stParticles[i].ucType != 2)
         {
-            xX = d_stParticles[i].stPosition.xX;
-            xY = d_stParticles[i].stPosition.xY;
-            xZ = d_stParticles[i].stPosition.xZ;
+            xX = d_stParticles[i].a4_xPoint[0];
+            xY = d_stParticles[i].a4_xPoint[1];
+            xZ = d_stParticles[i].a4_xPoint[2];
             ulRow = ulFrame / ulNbColumns;
             xU = -((float)(ulFrame - ulRow * ulNbColumns) * xStepU);
             xV = (float)(long)ulRow * xStepV + 1.0f;
             ulFrame++;
             if (ulFrame == ulNbFrames)
                 ulFrame = 0;
-            ulColor = ((((((long)(d_stParticles[i].stColor.xA * 255.0f) << 8) | (long)(d_stParticles[i].stColor.xR * 255.0f)) << 8) | (long)(d_stParticles[i].stColor.xG * 255.0f)) << 8) | (long)(d_stParticles[i].stColor.xB * 255.0f);
+            ulColor = ((((((long)(d_stParticles[i].a4_xColor[3] * 255.0f) << 8) | (long)(d_stParticles[i].a4_xColor[0] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[1] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[2] * 255.0f);
             DAT_007e6410[0].stPosition.xX = xX - xSumX;
             DAT_007e6410[0].stPosition.xY = xY - xSumY;
             DAT_007e6410[0].stPosition.xZ = xZ - xSumZ;
@@ -542,7 +524,7 @@ void FUN_0048dbc0(struct GLI_tdstMaterial_ *hMaterial, struct GLI_tdstQuadPartic
                 bNewAxis = TRUE;
         }
     }
-    GLI_v_StopDrawingRain();
+    GLI_v_StopDrawingRain(NULL);
 }
 
 float FUN_0048e150(struct MTH3D_tdstVector_ *p_stCenter, float xRadius)
@@ -565,8 +547,8 @@ float FUN_0048e150(struct MTH3D_tdstVector_ *p_stCenter, float xRadius)
 
 void FUN_0048e1f0(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
 {
-    struct GLI_tdstQuadParticle_ a_stLine[C_HatchLines];
-    struct GLI_tdstQuadParticle_ *d_stLines;
+    struct tdstHatchLine_ a_stLine[C_HatchLines];
+    struct tdstHatchLine_ *d_stLines;
     struct tdstHatchTriangle_ stTriangle;
     long *p_lNbLines = NULL;
     struct MTH3D_tdstVector_ *d_stPoints = GLI_BIG_GLOBALS->p_stObj->d_stListOfPoints;
@@ -601,15 +583,15 @@ void FUN_0048e1f0(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
     if (p_lBuffer && bStatic)
     {
         ulNbLines = p_lBuffer[0];
-        d_stLines = (struct GLI_tdstQuadParticle_ *)(p_lBuffer + 4);
+        d_stLines = (struct tdstHatchLine_ *)(p_lBuffer + 4);
     }
     else
     {
         if (bStatic)
         {
-            p_lBuffer = (long *)HMU_fn_p_vMalloc(C_HatchLines * sizeof(struct GLI_tdstQuadParticle_) + 16, 1);
+            p_lBuffer = (long *)HMU_fn_p_vMalloc(C_HatchLines * sizeof(struct tdstHatchLine_) + 16, 1);
             memset(p_lBuffer + 4, 0, 20);
-            d_stLines = (struct GLI_tdstQuadParticle_ *)(p_lBuffer + 4);
+            d_stLines = (struct tdstHatchLine_ *)(p_lBuffer + 4);
             p_lNbLines = p_lBuffer;
             p_stElement->p_xSpecialValue = (int)p_lBuffer;
         }
@@ -691,7 +673,7 @@ void FUN_0048e1f0(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
         FUN_0049a5f0(d_stLines, ulNbLines);
         if (bStatic)
         {
-            d_stLines = (struct GLI_tdstQuadParticle_ *)(p_lBuffer + 4);
+            d_stLines = (struct tdstHatchLine_ *)(p_lBuffer + 4);
             p_lNbLines[0] = ulNbLines;
         }
     }

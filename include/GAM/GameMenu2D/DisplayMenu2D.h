@@ -112,4 +112,11 @@ void FUN_00468580(void);
 void FUN_00466d10(void);
 void FUN_00466d60(void);
 
+struct IPT_tdstEntryElement_;
+extern struct IPT_tdstEntryElement_* DAT_005e6a24;
+extern struct IPT_tdstEntryElement_* DAT_005e6a28;
+extern int DAT_007a7914;
+extern int DAT_005e6a6c;
+extern int DAT_007a77d8;
+
 #endif

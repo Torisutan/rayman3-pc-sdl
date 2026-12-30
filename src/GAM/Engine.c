@@ -31,11 +31,11 @@
 #include "VIG/Specif/PC_Vignette.h"
 #include "IPT/Specif/PC_ipt.h"
 #include "RM3/Specif/PC_gameitf.h"
+#include "GLI/DevVpt.h"
+#include "SND/sound3D.h"
 
 void FUN_00401100(unsigned char);
-void __stdcall SND_fn_vPurgeDataDirectory(void);
 
-BOOL GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev,enum Synchro eSynchro);
 
 void (*p_fn_vReadInput)(void) = fn_vEngineReadInput;
 void (*p_fn_vEngine)(int) = FUN_00401100;

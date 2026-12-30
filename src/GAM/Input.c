@@ -12,10 +12,6 @@
 #include "VIG/Specif/PC_Vignette.h"
 #include "GAM/specif/PC/Demos.h"
 
-extern unsigned char DAT_00754e51;
-extern char DAT_007d9e80[150][30];
-extern unsigned char DAT_007db014;
-extern unsigned char g_ucDisplayWaypoints;
 
 unsigned char g_ucDebugCamera = 0;
 #define PRF_C_lMaxNbCheatCodeVariable 4
@@ -31,8 +27,6 @@ unsigned char g_ucDisplayCenters;
 unsigned char g_ucControlFrom2ndViewport;
 unsigned char g_ucDisplayActivatedGendoors;
 
-extern long AI_PAD_lCurXValue;
-extern long AI_PAD_lCurYValue;
 
 void fn_vLastDesinitEngine(void)
 {

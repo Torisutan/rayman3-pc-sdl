@@ -20,8 +20,6 @@ long DAT_005bf0d4 = -1;
 char DAT_005bf0d8[] = C_SnapShotPath "*.Bmp";
 unsigned long DAT_005e6a04;
 
-extern int DAT_007a77d8;
-
 
 void FUN_00464a20(void)
 {

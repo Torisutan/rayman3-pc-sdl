@@ -15,7 +15,6 @@
 #include "TXT.h"
 #include "GLI/Specif/PC_TextureFormat.h"
 
-extern char g_szCDRomPath[];
 
 __inline void MTH4D_vSetVector(struct MTH4D_tdstVector_ *_p_stDest, float _xX, float _xY, float _xZ, float _xW);
 

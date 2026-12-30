@@ -32,7 +32,6 @@
 #include "DPT/DPT.h"
 
 
-typedef unsigned char tdeEngineMode;
 
 static enum GAM_eLoadingMode GAM_gs_tdeLoadingMode;
 int g_iAllocModePos = 0;

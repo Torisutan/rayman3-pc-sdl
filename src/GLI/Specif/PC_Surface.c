@@ -18,7 +18,6 @@ struct GLI_tdstTexture_          *GLI_g_p_stRenderTexture;
 IDirect3DSurface8        *GLI_g_p_stBackBuffer;
 struct GLI_tdstTexture_          *GLI_g_p_stBlitTexture;
 IDirect3DSurface8        *GLI_g_p_stDepthStencil;
-extern D3DFORMAT          GLI_g_eAdapterFormat;
 
 ACP_tdxHandleOfMaterial   GLI_g_hBlitMaterial;
 
@@ -385,7 +384,7 @@ BOOL FUN_004914d0(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned lon
     return GLI_bGetReducedBackBuffer(ulWidth, ulHeight, p_ucBuffer);
 }
 
-BOOL __cdecl FUN_00496b60(D3DFORMAT eFormat)
+unsigned char __cdecl FUN_00496b60(D3DFORMAT eFormat)
 {
     return GLI_g_p_stD3D->lpVtbl->CheckDeviceFormat(GLI_g_p_stD3D, GLI_g_ulAdapter, D3DDEVTYPE_HAL, GLI_g_eAdapterFormat, 0, D3DRTYPE_TEXTURE, eFormat) == 0;
 }

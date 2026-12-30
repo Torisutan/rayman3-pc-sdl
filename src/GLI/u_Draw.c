@@ -15,12 +15,10 @@
 #include "SPO.h"
 #include "GLI/Specif/PC_DrawMat.h"
 #include "GLI/Specif/PC_DrawObj.h"
+#include "GLI/Specif/Init_Gli.h"
 
 char g_GLI_bForceAAAColor = 0;
 
-extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
-extern unsigned long     DAT_007eb1f0;
-extern struct MAT_tdstTransformation_ GLI_g_stInvertedCameraMatrix;
 
 unsigned char fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_stVpt)
 {

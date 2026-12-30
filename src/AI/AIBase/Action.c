@@ -3,7 +3,6 @@
 #include "FMN.h"
 #include "AI/AIBase/ActParam.h"
 
-void __cdecl fn_vSetActionParamlValue(unsigned char ucN, struct HIE_tdstSuperObject_ *p_SuperObjPerso, long lValue);
 
 struct tdstNodeInterpret_ *__cdecl fn_p_stDefaultActionInit(struct HIE_tdstSuperObject_* p_SuperObjPerso,
                                                        struct tdstNodeInterpret_ *p_stTree)

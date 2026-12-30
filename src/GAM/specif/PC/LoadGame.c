@@ -9,8 +9,6 @@
 #include "GLI/texture.h"
 #include "RM3/gameitf.h"
 
-extern long GAM_g_lSoundOnHD;
-extern long GAM_g_lComplete;
 void FUN_00401100();
 
 
@@ -390,7 +388,6 @@ char *GAM_fn_szGetCDVolumeName(void)
     return szVolumeName;
 }
 
-extern char g_szCDRomPath[];
 extern char GAM_g_szCDDrive[];
 void GAM_fn_vFindCD(void)
 {

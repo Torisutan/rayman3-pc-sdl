@@ -16,7 +16,6 @@
 #include "LDR/Specif/u_string.h"
 #include "GAM/SnapShot.h"
 
-BOOL FUN_004717b0(char* p_szFileName, ACP_tdxHandleOfMaterial* p_hMaterial);
 
 #define M2D_C_ulTextColor     0xFFF5E9CF
 #define M2D_C_ulSelectedColor 0xFFFFDA00

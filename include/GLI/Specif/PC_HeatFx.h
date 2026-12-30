@@ -15,4 +15,6 @@ BOOL FUN_0049a010(unsigned long ulParam);
 void FUN_0049a320(void);
 void FUN_0049a440(void);
 
+extern unsigned long DAT_007e3a80;
+
 #endif

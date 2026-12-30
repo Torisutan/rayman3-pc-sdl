@@ -36,4 +36,7 @@ void __cdecl FUN_004855c0(void);
 void __cdecl FUN_004857b0(void);
 struct GLI_tdstTexture_ *__cdecl FUN_004857f0(void);
 
+void __cdecl FUN_00484ed0(IDirect3DSurface8 *p_stDst, RECT *p_stDstRect, IDirect3DSurface8 *p_stSrc, RECT *p_stSrcRect, unsigned long ulFlags, long lParam1, long lParam2);
+unsigned char __cdecl FUN_00496b60(D3DFORMAT eFormat);
+
 #endif

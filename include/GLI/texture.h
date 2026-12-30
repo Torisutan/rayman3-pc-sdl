@@ -20,4 +20,8 @@ void GLI_vReleaseAllD3DTextures(void);
 void GLI_vDownLoadAllTextures(void);
 void GLI_xCreateTexture(struct GLI_tdstTexture_ **h_stTexture);
 
+struct FIL_tdstConcatFile_;
+extern struct FIL_tdstConcatFile_ * GLI_g_hConcatTexturesFile;
+int FUN_004717b0(char *p_szFileName, ACP_tdxHandleOfMaterial *p_hMaterial);
+
 #endif

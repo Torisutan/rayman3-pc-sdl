@@ -17,4 +17,7 @@ void *fn_hGetDrawSemaphore(void);
 void GAM_fn_vActivateClipCursor(void);
 char *GAM_PC_fn_szGetCmdLine(void);
 
+void fn_vInitSoundStruct(unsigned long *p_aContext);
+void * GAM_fn_hGetMainThread(void);
+
 #endif

@@ -24,11 +24,8 @@
 
 #define CHEAT_CODE_INVERT_PAD	2
 #define CHEAT_CODE_RANDOM_PAD	3
-extern long AI_PAD_lCurXValue;
 long AI_PAD_lCurXValue, AI_PAD_lCurYValue;
 #define PRF_C_lMaxNbCheatCodeVariable 4
-extern int a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable];
-extern void (*a_p_fnCheatCodeFonction[PRF_C_lMaxNbCheatCodeVariable])(void);
 
 
 int COLANTIBUG_hHandleOfCharacter;

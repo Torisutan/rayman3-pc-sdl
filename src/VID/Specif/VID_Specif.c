@@ -14,6 +14,7 @@
 #include "DPT/DPT.h"
 #include "GLI/Specif/DispMode.h"
 #include "GLI/Specif/PC_DllInterface.h"
+#include "GLI/DevVpt.h"
 
 #define BINKSURFACE32		3
 #define BINKSURFACE565		10
@@ -25,7 +26,6 @@
 
 struct IDirect3DTexture8;
 
-BOOL GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev,enum Synchro eSynchro);
 
 HBINK gs_hBink;
 BINKREALTIME gs_stRealtime;
@@ -179,7 +179,6 @@ void FUN_004422c0(struct BINK_* hBink)
     BinkClose(hBink);
 }
 
-extern char g_szCDRomPath[];
 void FUN_004427a0(void);
 
 #define BINKSNDTRACK    0x00004000

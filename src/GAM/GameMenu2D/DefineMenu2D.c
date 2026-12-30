@@ -31,12 +31,6 @@
 #include "GAM/SnapShot.h"
 #include <direct.h>
 
-extern struct IPT_tdstEntryElement_* DAT_005e6a24;
-extern struct IPT_tdstEntryElement_* DAT_005e6a28;
-
-extern int DAT_007a7914;
-extern int DAT_005e6a6c;
-
 
 void FUN_00459450(char* szLevelName);
 void FUN_004595b0(void);

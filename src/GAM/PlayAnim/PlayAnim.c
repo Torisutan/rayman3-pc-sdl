@@ -81,7 +81,6 @@ struct tdst3dData_* gh_st3dData = NULL;
       (_VDst)->xY = MTH3D_M_xDotRow((_M)->stCol_0.xY, (_VSrc)->xX, (_M)->stCol_1.xY, (_VSrc)->xY, (_M)->stCol_2.xY, (_VSrc)->xZ); \
       (_VDst)->xZ = MTH3D_M_xDotRow((_M)->stCol_0.xZ, (_VSrc)->xX, (_M)->stCol_1.xZ, (_VSrc)->xY, (_M)->stCol_2.xZ, (_VSrc)->xZ); }
 
-struct HIE_tdstSuperObject_* CAM_fn_hGetActiveCamera(i);
 
 #define PLA_M_hGetChannelMatrix(_uwChannel) \
     (gh_st3dData->hArrayOfChannels[_uwChannel].hZoomSupObject ? gh_st3dData->hArrayOfChannels[_uwChannel].hZoomSupObject->hGlobalMatrix : gh_st3dData->hArrayOfChannels[_uwChannel].hSupObject->hGlobalMatrix)

@@ -8,14 +8,12 @@
 #include "RM3.h"
 #include "GLD.h"
 #include "GAM/specif/PC/Initeng.h"
+#include "GLI/DevVpt.h"
 
 int GAM_PC_g_bFullScreen;
 int GAM_PC_g_bApplicationActive;
 int GAM_PC_g_bApplicationRunning;
 int GAM_PC_g_bQuitApplication;
-
-BOOL GLD_bClearDevice(short hDev);
-BOOL GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev,enum Synchro eSynchro);
 
 
 void fn_v_EngMain_ModuleInit(void)

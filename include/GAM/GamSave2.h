@@ -133,4 +133,6 @@ void FUN_0045d2e0(void);
 
 int FUN_0044a570(char* p_szPath, unsigned long ulSize);
 
+extern char DAT_005d2b50[256];
+
 #endif

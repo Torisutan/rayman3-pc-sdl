@@ -58,4 +58,14 @@ long FUN_00489500(ACP_tdxHandleOfObject hObject);
 void FUN_00489aa0(ACP_tdxHandleOfObject hObject);
 long FUN_004894f0(ACP_tdxHandleOfObject hObject);
 
+extern unsigned long DAT_007e7d04;
+extern long DAT_007e7d08;
+extern long DAT_007e7d0c;
+extern unsigned long DAT_007e7d18[2];
+extern unsigned long DAT_007e7d20;
+extern long DAT_007e7d24;
+extern long DAT_007e7d28;
+extern long DAT_007e7d2c;
+extern unsigned long GLI_g_ulNumberOfVisualMaterials;
+
 #endif

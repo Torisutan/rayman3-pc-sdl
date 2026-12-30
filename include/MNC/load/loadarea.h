@@ -19,4 +19,6 @@ int FUN_004ff000(void);
 void FUN_004ff390(void);
 long FUN_004ff4b0(void);
 
+extern long DAT_00754f2c;
+
 #endif

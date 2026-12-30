@@ -30,4 +30,7 @@ void FUN_00480c20(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
 
 void FUN_0047d3a0(void);
 
+extern float DAT_005f5e20;
+extern int DAT_005f5e30;
+
 #endif

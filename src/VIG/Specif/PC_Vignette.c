@@ -17,8 +17,8 @@
 #include "RM3/engmain.h"
 #include "RM3/gameitf.h"
 #include <time.h>
+#include "GLI/DevVpt.h"
 
-BOOL GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev,enum Synchro eSynchro);
 
 char *FUN_004fb290(char *p_szString, char *p_szSearched);
 
@@ -26,7 +26,6 @@ void __cdecl VIG_fn_vLoadBMPVignette(char *p_szName);
 void __cdecl VIG_fn_vAddBarToVignette(void);
 void __cdecl VIG_fn_vLoadBMPVignette(char *p_szName);
 
-extern char g_szCDRomPath[];
 
 #define GAM_PC_M_bReleaseDrawSemaphore(hSemaphore) ReleaseSemaphore((hSemaphore), 1, 0)
 #define GAM_PC_M_ulWaitDrawSemaphore(hSemaphore)   WaitForSingleObject((hSemaphore), 0xFFFFFFFF)

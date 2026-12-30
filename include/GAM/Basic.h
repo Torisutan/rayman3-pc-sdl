@@ -63,4 +63,13 @@ void GAM_fn_vCreateListOfLevel(void);
 void fn_vSetDefaultGameDataPath(void);
 void fn_vSetFirstLevelName(char *_szName);
 
+extern char g_szCDRomPath[260];
+extern char DAT_007d9e80[150][30];
+extern unsigned char DAT_007db014;
+extern char GAM_g_szGameDirectory[260];
+extern long GAM_g_lSoundOnHD;
+extern long GAM_g_lComplete;
+typedef unsigned char tdeEngineMode;
+tdeEngineMode fn_eGetEngineMode(void);
+
 #endif

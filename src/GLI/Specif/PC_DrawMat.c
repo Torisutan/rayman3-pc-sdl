@@ -11,12 +11,11 @@
 #include "GLI/Specif/PC_DrawList.h"
 #include "GLI/Specif/PC_DrawMat.h"
 #include "GLI/Specif/PC_WaterEffect.h"
+#include "GLI/Specif/Init_Gli.h"
+#include "GLI/Specif/PC_GrassFx.h"
 
 static __inline void GLI_vUnknownSetTexture(long _lStage);
 
-BOOL FUN_00497aa0(void);
-
-extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
 
 float                    DAT_005f5e20;
 unsigned long            DAT_005f5e2c;

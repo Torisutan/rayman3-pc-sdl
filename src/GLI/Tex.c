@@ -22,8 +22,7 @@
 #include "GLI/Specif/PC_DrawBuf.h"
 #include "GAM/transition.h"
 #include "SVG/mc_menu.h"
-
-extern char g_szCDRomPath[];
+#include "GAM/Basic.h"
 
 
 long GLI_gs_lConvertBufferMipMappingSizeInBytes;
@@ -491,8 +490,6 @@ void FUN_00471a40(struct GLI_tdstTexture_ *p_stTexture, long lError, char *szTex
         FUN_00401100(szMessage, "Unknown texture name");
 }
 
-extern unsigned long GLI_g_ulNumberOfVisualMaterials;
-unsigned char FUN_00496b60(D3DFORMAT eFormat);
 static __inline void GLI_fn_vGetPixelFormat(long lFormat, D3DFORMAT *p_eFormat)
 {
     if (GLI_g_bTexturesCompressed && FUN_00496b60(D3DFMT_DXT3) && FUN_00496b60(D3DFMT_DXT1))

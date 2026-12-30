@@ -21,6 +21,9 @@
 #include "SHW/ShwFunct.h"
 #include "VID/Specif/VID_Specif.h"
 #include "RM3/Specif/PC_gameitf.h"
+#include "GAM/specif/PC/LoadGame.h"
+#include "GLI/DevVpt.h"
+#include "VID/VID_Pub.h"
 
 void Erm_fn_vSetWndHdl4Request(HWND hWin);
 LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uiMsg, WPARAM wParam, LPARAM lParam);
@@ -38,14 +41,8 @@ unsigned char GAM_PC_g_bClipCursor = 0;
 HWND GAM_PC_g_hMessageBoxWindow = NULL;
 HBITMAP GAM_PC_g_hRestoreBitmap = NULL;
 int GAM_PC_g_bFullScreenBeforePause;
-extern int GAM_PC_g_bFullScreen;
-extern int GAM_PC_g_bApplicationActive;
-extern int GAM_PC_g_bApplicationRunning;
-extern int VID_g_bIsPlaying;
 
 void FUN_00401100(unsigned char);
-unsigned char fn_eGetEngineMode(void);
-int GLD_bCreateDevice(struct GLD_tdstDeviceAttributes_ *_p_stAttrib, short *_p_hDevice);
 
 HWND GAM_fn_hGetWindowHandle(void);
 BOOL fn_bCreateMainDisplayScreen(void);
@@ -257,10 +254,6 @@ int GAM_fn_iRestoreApplication(int _iReason)
 #include <direct.h>
 #include <process.h>
 #include <io.h>
-extern char GAM_g_szGameDirectory[];
-extern long GAM_g_bCompleteInstall;
-extern char Erm_g_szQuitText[];
-extern char Erm_g_szQuitButton[];
 char GAM_PC_g_szMutexName[256];
 
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR p_szCmdLine, int iShowCmd)
@@ -627,7 +620,6 @@ void GAM_fn_vTreatMessages(void)
             Sleep(0);
     }
 }
-extern int GAM_PC_g_bQuitApplication;
 LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uiMsg, WPARAM wParam, LPARAM lParam)
 {
     switch (uiMsg)

@@ -31,7 +31,6 @@
 #include "GLI/Specif/PC_DrawBuf.h"
 #include "GLI/Specif/PC_DrawObj.h"
 
-void FUN_00486a30(struct GEO_tdstGeometricObject_** d_hObjects, void** d_hRadiosities, void** d_pvUnknown, long lNbObjects, void* pvUnknown, long lUnknown);
 
 enum tdeDisplayFixMode_
 {

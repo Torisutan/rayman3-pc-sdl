@@ -18,15 +18,12 @@
 #include "GLI/Specif/PC_HeatFx.h"
 #include "GLI/Specif/PC_WaterEffect.h"
 #include "GLI/Specif/PC_DrawList.h"
+#include "GLI/Specif/PC_FireFx.h"
+#include "GLI/Specif/PC_GrassFx.h"
+#include "GLI/Specif/PC_WaterFx.h"
 
 
 long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, long lNbPoints, unsigned char bShared);
-void FUN_00497590(struct GEO_tdstElementIndexedTriangles_* p_stElement);
-long FUN_004975e0(struct GEO_tdstElementIndexedTriangles_* p_stElement);
-void FUN_00497980(struct GEO_tdstElementIndexedTriangles_* p_stElement);
-long FUN_00497ac0(struct GEO_tdstElementIndexedTriangles_* p_stElement);
-void FUN_00499630(ACP_tdxHandleOfObject hObject, struct GEO_tdstElementIndexedTriangles_* p_stElement, void *hRLI);
-long FUN_004997b0(struct GEO_tdstElementIndexedTriangles_* p_stElement);
 void FUN_00489850(ACP_tdxHandleOfObject hObject, unsigned char bUnknown);
 
 long FUN_00489020(ACP_tdxHandleOfObject hObject, short xElement);
@@ -519,8 +516,6 @@ long FUN_00488210(ACP_tdxHandleOfObject hObject, void* p_vUnknown1, void* p_vUnk
 }
 
 #include "ISI.h"
-extern long              DAT_007e639c;
-extern long              DAT_007e3a80;
 
 long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, long lNbPoints, unsigned char bUnknown)
 {

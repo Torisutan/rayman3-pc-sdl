@@ -13,9 +13,7 @@
 #include "ERM.h"
 #include "GAM/specif/PC/LoadGame.h"
 
-extern long GAM_g_bCompleteInstall;
 void FUN_004fefa0(char *szName);
-extern char g_szCDRomPath[];
 
 struct anon_0 {
     unsigned int u32AreaId;

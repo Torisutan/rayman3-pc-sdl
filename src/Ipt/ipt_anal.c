@@ -6,9 +6,9 @@
 #include "acp_base.h"
 
 #include "INO.h"
+#include "INO/INO.h"
 
 #define IPT_PC_wPollDevice(hDevice) INO_M_wReadDevice((struct stDevice *)(hDevice))
-extern int IPT_PC_g_bMouseEnabled;
 #define LONG_MAX      2147483647L
 #define LONG_MIN    (-2147483647L - 1)
 

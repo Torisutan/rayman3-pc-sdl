@@ -19,16 +19,14 @@
 #include "GLI/AgoLight.h"
 #include "GLI/Specif/DispMode.h"
 #include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/PC_WaterFx.h"
+#include "SND/sound3D.h"
 
 __inline void AGO_vCrossProductVector4D(struct MTH4D_tdstVector_* p_stDst, struct MTH4D_tdstVector_* p_stA, struct MTH4D_tdstVector_* p_stB);
 __inline float AGO_xDotProductVector4D(struct MTH4D_tdstVector_* p_stA, struct MTH4D_tdstVector_* p_stB);
 
 #define EXPLOSION_SPEED MTH_M_xLongToReal(3)
 
-void __stdcall SND_fn_vSetNearestMicro(long bNearest);
-void FUN_00499690(struct MTH3D_tdstVector_ *p_stPosition, float parameter);
-void FUN_004996c0(struct MTH3D_tdstVector_ *p_stPosition, int lValue, float parameter);
-void FUN_00499700(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stDirection);
 
 #define MAX_GAUGES 40
 #define MAX_ICONES 200

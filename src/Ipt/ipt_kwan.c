@@ -9,6 +9,7 @@
 
 #include "SND.h"
 #include "MTH.h"
+#include "INO/INO.h"
 
 #define min(a,b)            (((a) < (b)) ? (a) : (b))
 
@@ -56,7 +57,6 @@
 #define IPT_PC_M_ulDevButtons(hDev)  IPT_PC_M_ulPadButtons((struct INO_PC_tdstJoyState_ *)(hDev)->m_p_stState)
 #define IPT_PC_M_uwDevDirs(hDev)     IPT_PC_M_uwPadDirs((struct INO_PC_tdstJoyState_ *)(hDev)->m_p_stState)
 
-extern int IPT_PC_g_bMouseEnabled;
 
 #define IPT_KW_xJoyAxisScale  (100.0f)
 

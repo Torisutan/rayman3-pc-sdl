@@ -19,8 +19,6 @@
 
 #define CHEAT_CODE_DELTA_TIME	1
 #define PRF_C_lMaxNbCheatCodeVariable 4
-extern int a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable];
-extern void (*a_p_fnCheatCodeFonction[PRF_C_lMaxNbCheatCodeVariable])(void);
 
 
 unsigned long GAM_g_ulMatc = 0;

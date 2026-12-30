@@ -58,7 +58,6 @@ struct FIL_tdstPNG_
 };
 
 unsigned char DAT_00755ee4;
-extern struct FIL_tdstConcatFile_ *GLI_g_hConcatTexturesFile;
 
 struct FIL_tdstFileInConcatFile_
 {

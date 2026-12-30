@@ -65,4 +65,7 @@ struct tdstNodeInterpret_ *FUN_004dcbd0(struct HIE_tdstSuperObject_ *p_SuperObjP
 struct tdstNodeInterpret_ *FUN_004dcbf0(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
 struct tdstNodeInterpret_ *FUN_004dcc10(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
 
+extern unsigned char DAT_00754e51;
+extern unsigned char g_ucDisplayWaypoints;
+
 #endif

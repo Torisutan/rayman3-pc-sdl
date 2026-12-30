@@ -26,6 +26,9 @@
 #include "GLI/Specif/PC_DeviceState.h"
 #include "GLI/Specif/PC_DeviceCaps.h"
 #include "PLD/pld_call.h"
+#include "GLI/Specif/PC_FireFx.h"
+#include "GLI/Specif/PC_GrassFx.h"
+#include "GLI/Specif/PC_WaterFx.h"
 
 #define GLI_C_lNbFrameRates 60
 long                         GLI_g_lDeviceIsFullScreen = 1;
@@ -50,7 +53,6 @@ unsigned char GLI_g_bTrilinear;
 char *GLI_g_d_cLastObjectIsInTransition;
 long GLI_g_lNbLastObjectsWithBuffers;
 ACP_tdxHandleOfObject *GLI_g_d_hLastObjectsWithBuffers;
-extern float                 DAT_007e5ad8;
 static struct _stTimerCount  gs_stLastFrameCount;
 static struct _stTimerCount  gs_stCurrentFrameCount;
 static unsigned char         DAT_005e6c44;
@@ -66,9 +68,6 @@ IDirect3DDevice8    *GLI_g_p_stD3DDevice;
 char                 GLI_g_szSnapShotFormat[] = "Bmp";
 struct FIL_tdstGF_   GLI_g_stSnapShot;
 
-void FUN_00499620(void);
-void FUN_00497ab0(void);
-void FUN_00497580(void);
 
 long GLI_lCreateD3DDevice(HWND hWnd, long bFullScreen, unsigned long ulWidth, unsigned long ulHeight, long lBPP);
 void GLI_vReleaseD3DDevice(void);

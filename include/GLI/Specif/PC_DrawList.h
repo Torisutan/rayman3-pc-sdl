@@ -170,4 +170,7 @@ void FUN_00494fb0(void);
 void FUN_00495930(void);
 void FUN_00495a30(void);
 
+void FUN_00494d40(void *p_vElement, long lType, long lUnknown);
+extern struct MAT_tdstTransformation_ GLI_g_stInvertedCameraMatrix;
+
 #endif

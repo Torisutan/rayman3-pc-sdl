@@ -5,6 +5,7 @@
 #include <string.h>
 #include <time.h>
 #include "ERM.h"
+#include "GLI/DevVpt.h"
 #define __DeclareGlobalVariableErrINO_h__
 #include "INO.h"
 #include "IPT.h"
@@ -14,6 +15,7 @@
 #include "GAM.h"
 #include "RM3.h"
 #include "SND.h"
+#include "GLI/DevVpt.h"
 
 int INO_PC_g_lStoredValue = 0;
 
@@ -93,7 +95,6 @@ unsigned char INO_PC_ucShiftDown;
 unsigned char INO_PC_aucKeyboardLayoutName[0x20];
 
 
-BOOL GLD_bIsDeviceHandleValid( GLD_tdhDevice ); extern void GLD_vInvalidateDeviceHandle( GLD_tdhDevice * );
 #define INO_PC_M_wReadMouse(pDevice)               INO_PC_wReadMouseDI(pDevice)
 #define INO_PC_M_wReadJoystick(pDevice)            INO_PC_wReadJoystickDI(pDevice)
 

@@ -29,4 +29,7 @@ ACP_tdxIndex ISI_fn_xGetNbLOD(ACP_tdxHandleToRadiosity hRLI);
 void ISI_ColGEOToISI(short *psDst, const float *pfSrc, long lCount);
 void ISI_ColISIToGEO(float *pfDst, const short *psSrc, long lCount);
 
+void* ISI_fn_hCreateISI(short _xNbISILOD);
+struct ISI_tdstColor_* ISI_fn_hCreateISILOD(void* _hISI, short _xNumISILOD, short _xNbVertexRLI);
+
 #endif

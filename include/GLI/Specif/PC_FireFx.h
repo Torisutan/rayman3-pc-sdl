@@ -1,0 +1,14 @@
+#ifndef __GLI_SPECIF_PC_FIREFX_H__
+#define __GLI_SPECIF_PC_FIREFX_H__
+
+#include "GLI/Specif/d3d8.h"
+struct GEO_tdstElementIndexedTriangles_;
+struct GLD_tdstViewportAttributes_;
+struct GLI_tdstMaterial_;
+struct MTH3D_tdstVector_;
+void FUN_00497580(void);
+void FUN_00497590(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
+long FUN_004975e0(struct GEO_tdstElementIndexedTriangles_* p_stElement);
+void FUN_004974f0(struct GLD_tdstViewportAttributes_ *p_stViewport, struct MTH3D_tdstVector_ *p_stPosition, struct GEO_tdstElementIndexedTriangles_ *p_stElement, struct GLI_tdstMaterial_ *p_stMaterial);
+
+#endif

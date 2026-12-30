@@ -828,7 +828,7 @@ extern "C" void FUN_00499620(void)
     DAT_0063be70.Clear();
 }
 
-extern "C" void FUN_00499630(void *hObject, GEO_tdstElementIndexedTriangles_ *p_stElement, long hRLI)
+extern "C" void FUN_00499630(void *hObject, GEO_tdstElementIndexedTriangles_ *p_stElement, void *hRLI)
 {
     CUnknownWater *pWater;
 
@@ -837,7 +837,7 @@ extern "C" void FUN_00499630(void *hObject, GEO_tdstElementIndexedTriangles_ *p_
         pWater = new CUnknownWater;
         pWater->m_hKey = p_stElement;
         pWater->m_p_stObject = (GEO_tdstGeometricObject_ *)hObject;
-        pWater->m_hRLI = (void *)hRLI;
+        pWater->m_hRLI = hRLI;
         pWater->FUN_00498840();
         DAT_0063be70.Add(pWater);
     }

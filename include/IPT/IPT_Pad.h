@@ -39,4 +39,6 @@ float IPT_fn_xGetRotationAngleForPadNumber(unsigned char ucPadNumber);
 int IPT_fn_xGetSectorForPadNumber(unsigned char ucPadNumber);
 float IPT_fn_xGetTrueAnalogForceForPadNumber(unsigned char ucPadNumber);
 
+unsigned char IPT_fn_bIsValidJoystick(unsigned char ucPadNumber);
+
 #endif

@@ -18,7 +18,6 @@
 #include "ERM.h"
 #include "INO/INO.h"
 
-extern int IPT_PC_g_bMouseEnabled;
 
 char *IPT_g_p_szValidKeyForChat = " ,.;:?/-+&!";
 struct IPT_tdstConvertValue_ IPT_g_ConvertAZERTYtoQWERTY[] =

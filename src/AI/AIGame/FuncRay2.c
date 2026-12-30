@@ -39,7 +39,6 @@ __inline float MTH_xCross(float _a, float _b, float _c, float _d) { float _r; _r
 
 __inline unsigned char fn_ucIsMaskedMiscFlag(struct tdstStandardGame_* _hStdGame) { return (unsigned char)((_hStdGame->ucMiscFlags & 1) ? 1 : 0); }
 
-extern long DAT_00754f2c;
 __inline HINSTANCE GotoURL(LPCTSTR url, int showcmd)
 {
     char key[MAX_PATH + MAX_PATH];

@@ -24,4 +24,13 @@ long SND_fn_hGetCurrentSoundHandle(void);
 long SND_fn_iDesInitSound(void);
 void SND_fn_vSetSwitchMaterial(int iNB);
 
+struct stMusicMarkerSlot;
+void __stdcall SND_fn_vSetNearestMicro(long bNearest);
+void __stdcall SND_fn_vPurgeDataDirectory(void);
+long __stdcall SND_fn_bAddDataDirectory(const char *czDir);
+struct SND_tdstInitStruct;
+int SND_fn_iInitSound(struct SND_tdstInitStruct *pInitStruct);
+void SND_fn_iSetNbMusicMarkerSlots(int iNB);
+void SND_fn_p_stSetMusicMarkerSlots(struct stMusicMarkerSlot *p_stPointer);
+
 #endif

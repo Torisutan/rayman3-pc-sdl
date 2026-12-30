@@ -10,30 +10,13 @@
 #include "GLI/Specif/PC_DrawBuf.h"
 #include "GLI/Specif/PC_ShadowVol.h"
 
-typedef struct tdstHatchTriangle_
-{
-    float a3_xPoint[3][4];
-    float a3_xNormal[3][4];
-    struct MTH2D_tdstVector_ a3_stUV[3];
-} tdstHatchTriangle;
-
 typedef struct tdstHatchEnd_
 {
     float a4_xPoint[4];
-    float a4_xNormal[4];
+    float a4_xColor[4];
     float xU;
     float xV;
 } tdstHatchEnd;
-
-typedef struct tdstHatchLine_
-{
-    float a4_xPoint[4];
-    float a4_xNormal[4];
-    unsigned char ucType;
-    unsigned char ucUnknown21;
-    struct MTH3D_tdstVector_ stFaceNormal;
-    long lUnknown30;
-} tdstHatchLine;
 
 #define C_HatchNoiseSize 2052
 
@@ -216,10 +199,10 @@ unsigned long FUN_0049a650(tdstHatchLine *a_stLine, unsigned long ulMaxLines, td
             {
                 for (xV = xMinV; xV <= xMaxV && ulNumberOfLines < ulMaxLines; xV += xStepV)
                 {
-                    a_stLine[ulNumberOfLines].ucUnknown21 = ucFirst;
-                    a_stLine[ulNumberOfLines].stFaceNormal.xX = stNormal.xX;
-                    a_stLine[ulNumberOfLines].stFaceNormal.xY = stNormal.xY;
-                    a_stLine[ulNumberOfLines].stFaceNormal.xZ = stNormal.xZ;
+                    a_stLine[ulNumberOfLines].ucNewAxis = ucFirst;
+                    a_stLine[ulNumberOfLines].stAxis.xX = stNormal.xX;
+                    a_stLine[ulNumberOfLines].stAxis.xY = stNormal.xY;
+                    a_stLine[ulNumberOfLines].stAxis.xZ = stNormal.xZ;
                     ucFirst = FALSE;
                     FUN_0049aac0(&a_stLine[ulNumberOfLines++], p_stFirst, p_stLast, xV);
                 }
@@ -251,7 +234,7 @@ void FUN_0049aac0(tdstHatchLine *p_stLine, tdstHatchEnd *p_stEnd1, tdstHatchEnd 
     for (i = 0; i < 4; i++)
     {
         p_stLine->a4_xPoint[i] = xInvT * p_stEnd1->a4_xPoint[i] + xT * p_stEnd2->a4_xPoint[i] + DAT_0063beb0[lNoise + i] * ((i == 2) ? DAT_0063beb8 : DAT_0063beb4);
-        p_stLine->a4_xNormal[i] = xInvT * p_stEnd1->a4_xNormal[i] + xT * p_stEnd2->a4_xNormal[i];
+        p_stLine->a4_xColor[i] = xInvT * p_stEnd1->a4_xColor[i] + xT * p_stEnd2->a4_xColor[i];
     }
 }
 
@@ -288,7 +271,7 @@ void FUN_0049abc0(tdstHatchTriangle *p_stTriangle, tdstHatchEnd *p_stEnd, long l
     for (i = 0; i < 4; i++)
     {
         p_stEnd->a4_xPoint[i] = xInvT * p_stTriangle->a3_xPoint[lPoint1][i] + xT * p_stTriangle->a3_xPoint[lPoint2][i];
-        p_stEnd->a4_xNormal[i] = xInvT * p_stTriangle->a3_xNormal[lPoint1][i] + xT * p_stTriangle->a3_xNormal[lPoint2][i];
+        p_stEnd->a4_xColor[i] = xInvT * p_stTriangle->a3_xColor[lPoint1][i] + xT * p_stTriangle->a3_xColor[lPoint2][i];
     }
     p_stEnd->xU = xU;
     p_stEnd->xV = xInvT * p_stTriangle->a3_stUV[lPoint1].xY + xT * p_stTriangle->a3_stUV[lPoint2].xY;

@@ -22,6 +22,7 @@
 #include "GLI/Specif/PC_DrawObj.h"
 #include "GLI/Specif/PC_Quads.h"
 #include "ago/AGO_pub.h"
+#include "ago/AGO.h"
 
 unsigned char            GLI_g_a2_bVertexBufferLocked[2];
 long                     GLI_g_lCurrentVertexBuffer;
@@ -57,19 +58,14 @@ struct GLI_tdstTexture_  *DAT_005f5de8;
 unsigned long            DAT_005f5dec;
 GLI_tdstSpriteVertex    *DAT_007eb1ec;
 unsigned long            DAT_007eb1f0;
-unsigned long            DAT_00637dbc;
-IDirect3DIndexBuffer8   *DAT_00637dc0;
-IDirect3DIndexBuffer8   *DAT_00637dc4;
 IDirect3DVertexBuffer8  *DAT_005f5df8[2];
 void                    *DAT_007eb1dc;
 GLI_tdstScreenVertex    *DAT_007eb1e0;
 unsigned long            DAT_007eb1e4;
 unsigned long            DAT_007eb1e8;
-extern struct MAT_tdstTransformation_ GLI_g_stInvertedCameraMatrix;
 
 BOOL                     DAT_005f5e0c;
 struct GLI_tdstMaterial_ DAT_005e6c58;
-extern BOOL              DAT_005f5e30;
 
 #define GLI_M_vTestSpriteVertices(_lNb) \
     if (((DAT_007eb1f0 + (_lNb)) & ~3) >= C_SpriteVertices) \
@@ -180,7 +176,6 @@ typedef struct BigBossLifeBarStruct_ {
 BigBossLifeBarStruct GLI_g_BigBossLifeBar;
 LifeBarStruct GLI_g_TheLifeBar;
 
-void AGO3_DisplayTransitionMessage(struct GLD_tdstViewportAttributes_ *p_stVpt);
 
 float BBLB_BarLeft[4] = { 0.1015625f, 0.58203125f, 0.15625f, 0.51953125f };
 float BBLB_BarMiddle[4] = { 0.1796875f, 0.58203125f, 0.234375f, 0.51953125f };
@@ -482,7 +477,6 @@ void FUN_00472ba0(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdst
 }
 
 GLI_tdstSpriteToDraw DAT_005e6de0[1024];
-void FUN_00494d40(void *p_vElement, long lType);
 static __inline void GLI_fn_vAddWorldQuad(struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct MTH3D_tdstVector_ *p_stC, struct MTH3D_tdstVector_ *p_stD, struct GLI_tdstMaterial_ *hMaterial, unsigned long ulColor)
 {
     GLI_tdstSpriteToDraw *p_stSprite;
@@ -501,7 +495,7 @@ static __inline void GLI_fn_vAddWorldQuad(struct MTH3D_tdstVector_ *p_stA, struc
         p_stSprite->u.a3_stCorner[2] = *p_stD;
         p_stSprite->hMaterial = hMaterial;
         p_stSprite->lColor = ulColor;
-        FUN_00494d40(p_stSprite, 0x80);
+        FUN_00494d40(p_stSprite, 0x80, 0);    /* FIX(BUGS.md#16) */
     }
 }
 
@@ -534,7 +528,7 @@ void GLI_vDrawWorldQuadOpt(struct GLD_tdstViewportAttributes_ *p_stVpt, struct M
     g_bOneShotAnim = 0;
 }
 
-long GLI_vDrawWorldSpriteOpt(struct MTH3D_tdstVector_ *p_stCenter, struct GLI_tdstMaterial_ *hMaterial, float xSizeX, float xSizeY, void *p_vViewport, unsigned long ulDepth)
+long GLI_vDrawWorldSpriteOpt(struct MTH3D_tdstVector_ *p_stCenter, struct GLI_tdstMaterial_ *hMaterial, float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulDepth)
 {
     long lDrawModeMask;
 
@@ -547,9 +541,9 @@ long GLI_vDrawWorldSpriteOpt(struct MTH3D_tdstVector_ *p_stCenter, struct GLI_td
     GLI_BIG_GLOBALS->lDrawModeMask = 0xFFFFFBF7;
     GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
     if (GLI_BIG_GLOBALS->lClippingModeMask & 0x8000)
-        FUN_004732b0(p_stCenter, xSizeX, xSizeY, p_vViewport, -1);
+        FUN_004732b0(p_stCenter, xSizeX, xSizeY, p_stVpt, -1);
     else
-        FUN_004732b0(p_stCenter, xSizeX, xSizeY, p_vViewport, -1);
+        FUN_004732b0(p_stCenter, xSizeX, xSizeY, p_stVpt, -1);
     GLI_BIG_GLOBALS->xWaterPlaneDistance = 0;
     GLI_BIG_GLOBALS->lDrawModeMask = lDrawModeMask;
     g_bTakeCareOfAnimationCoordination = 0;
@@ -709,7 +703,7 @@ static __inline void GLI_fn_vAddPlanarSprite(struct MTH3D_tdstVector_ *p_stCente
         p_stSprite->u.stSize.xSizeX = xSizeX;
         p_stSprite->u.stSize.xSizeY = xSizeY;
         p_stSprite->lColor = ulColor;
-        FUN_00494d40(p_stSprite, 0x80);
+        FUN_00494d40(p_stSprite, 0x80, 0);    /* FIX(BUGS.md#16) */
     }
 }
 
@@ -796,7 +790,7 @@ static __inline void GLI_fn_vAddOrthoPlanarSprite(struct MTH3D_tdstVector_ *p_st
         p_stSprite->u.stSize.stAxisX = *p_stAxisX;
         p_stSprite->u.stSize.stAxisZ = *p_stAxisZ;
         p_stSprite->lColor = ulColor;
-        FUN_00494d40(p_stSprite, 0x80);
+        FUN_00494d40(p_stSprite, 0x80, 0);    /* FIX(BUGS.md#16) */
     }
 }
 
@@ -2637,15 +2631,6 @@ long FUN_004869f0(struct GEO_tdstGeometricObject_ *p_stObj)
 #define D3DVSDE_TEXCOORD1   8
 #define D3DVSDE_TEXCOORD2   9
 #define D3DVSDE_TEXCOORD3   10
-extern unsigned char     DAT_007db015;
-extern unsigned long     DAT_007e7d04;
-extern long              DAT_007e7d08;
-extern long              DAT_007e7d0c;
-extern unsigned long     DAT_007e7d18[2];
-extern unsigned long     DAT_007e7d20;
-extern unsigned long     DAT_007e7d24;
-extern unsigned long     DAT_007e7d28;
-extern unsigned long     DAT_007e7d2c;
 unsigned long FUN_00486810(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
 
 long FUN_00486a30(struct GEO_tdstGeometricObject_ **d_hObjects, void **d_hRadiosities, void **d_pvUnknown, long lNbObjects, void *pvUnknown, long lUnknown)

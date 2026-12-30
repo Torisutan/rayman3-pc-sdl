@@ -4,9 +4,8 @@
 
 #include "MTH.h"
 #include "POS.h"
+#include "COL/CollGOUt.h"
 
-
-ACP_tdxBool __cdecl COL_fn_bGetSurfaceInGeometricObject(ACP_tdxHandleOfObject _hGeometricObject);
 
 struct COL_tdstGVForCollision_ COL_g_stGVForCol;
 

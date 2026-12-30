@@ -126,8 +126,8 @@ extern void GLI_vDesinitLifeBars(void);
 extern void GLI_vDisplayBigBossLifeBars(void);
 extern void GLI_vDisplayLifeBars(void);
 extern void GLI_vDraw2DSpriteWithPercent(struct GLD_tdstViewportAttributes_* p_stVpt, float xXMin, float yYMin, float xXMax, float yYMax, void* hMaterial);
-extern void GLI_vDrawWorldSemiLookatSprite(struct MTH3D_tdstVector_* p_stPos1, struct MTH3D_tdstVector_* p_stPos2, struct GLI_tdstMaterial_* hMaterial, float SizeX, struct GLD_tdstViewportAttributes_* p_stVpt, float AnimTime, int bMode, float fAlpha1, float fAlpha2);
-extern int GLI_vDrawWorldSpriteOpt(struct MTH3D_tdstVector_* pPosition, struct GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY, struct GLD_tdstViewportAttributes_* p_stViewport, unsigned int AnimTime);
+extern void GLI_vDrawWorldSemiLookatSprite(struct MTH3D_tdstVector_* p_stPos1, struct MTH3D_tdstVector_* p_stPos2, struct GLI_tdstMaterial_* hMaterial, float SizeX, struct GLD_tdstViewportAttributes_* p_stVpt, float AnimTime, long bMode, float fAlpha1, float fAlpha2);
+extern long GLI_vDrawWorldSpriteOpt(struct MTH3D_tdstVector_* pPosition, struct GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY, struct GLD_tdstViewportAttributes_* p_stViewport, unsigned long AnimTime);
 extern int GLI_vDrawWorldSpriteWithUVAnimation(struct GLI_tdstMaterial_* hMaterial, struct MTH3D_tdstVector_* p_stPos, float SizeX, float SizeY, float AnimTime);
 extern void GLI_vEndNewSprite(void);
 extern void GLI_vPrepareDisplayingAGOs(struct GLD_tdstViewportAttributes_* p_stViewport);
@@ -143,5 +143,7 @@ void GLI_vEndWorldSprites(void);
 void AGO_fn_vSetBitmap(int NumeroVp, int Num, MTH_tdxReal *V1, MTH_tdxReal *V2, struct IDirect3DSurface8 *p_stSurface, unsigned long ulWidth, unsigned long ulHeight);
 
 unsigned int AGO3_dwGetLastHandle(void);
+
+void AGO3_DisplayTransitionMessage(struct GLD_tdstViewportAttributes_ *hVp);
 
 #endif

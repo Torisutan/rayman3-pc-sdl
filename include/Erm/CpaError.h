@@ -108,4 +108,7 @@ struct tdstErrorMsg_
 
 unsigned short Erm_fn_uwCheckError(unsigned char ucModuleId, unsigned long ulChannelId);
 
+extern char Erm_g_szQuitText[64];
+extern char Erm_g_szQuitButton[64];
+
 #endif

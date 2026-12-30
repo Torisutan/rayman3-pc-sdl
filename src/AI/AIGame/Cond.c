@@ -29,7 +29,6 @@
 		M_EvalNextParameter(&stParam2);
 #define AI_MTH_C_EpsilonPlus  1.0e-5f
 
-unsigned char IPT_fn_bIsValidJoystick(long lJoystick);
 
 static __inline unsigned char fn_bZDMMaterialMatch(struct GMT_tdstGameMaterial_* hGameMat, unsigned short xTestMask)
 {

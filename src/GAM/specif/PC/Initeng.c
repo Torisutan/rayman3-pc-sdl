@@ -34,13 +34,8 @@
 #include "IPT/Specif/PC_ipt.h"
 #include "RM3/Specif/PC_gameitf.h"
 
-HWND GAM_fn_hGetMainWindow(void);
 
-extern char GAM_g_szGameDirectory[];
-long __stdcall SND_fn_bAddDataDirectory(const char *czDir);
 void __stdcall FUN_0043a5a0(void *);
-void SND_fn_iInitSound(void *);
-void fn_vInitSoundStruct(void *p_vSndInit);
 enum tdeDisplayFixMode_
 {
  DFM_DisplayAll       = 0xff,
@@ -56,7 +51,6 @@ enum tdeInputMode_
  IM_NumberOfMode
 };
 void FUN_00401100(long);
-extern char DAT_005d2b50[];
 
 char gs_szApplicationName[] = "Rayman3";
 unsigned char DAT_005bd8c4 = 1;
@@ -105,7 +99,7 @@ void FUN_004437b0(void)
 
     FUN_0043a5a0(fn_szGetEngineDLLPath());
     fn_vInitSoundStruct(a3_lSndInit);
-    SND_fn_iInitSound(a3_lSndInit);
+    SND_fn_iInitSound((struct SND_tdstInitStruct *)a3_lSndInit);
     fn_vReinitEngineClock(0);
     SND_fn_bInitDataLoadSnd(gs_szApplicationName);
 }

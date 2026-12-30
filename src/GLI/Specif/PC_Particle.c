@@ -11,7 +11,6 @@
 #include "GLI/Specif/PC_DrawMat.h"
 #include "GLI/Specif/PC_DrawObj.h"
 
-extern struct MAT_tdstTransformation_ GLI_g_stInvertedCameraMatrix;
 
 void FUN_00590b20(struct _Toby_Part_ *p_stSegment);
 
@@ -117,12 +116,6 @@ void FUN_00590af0(float *p_fDest, float *p_fA, float fScale)
 #include <math.h>
 #include "GLI/Specif/PC_DeviceState.h"
 #define C_SpriteVertices 4000
-
-extern long              GLI_g_lCurrentVertexBuffer;
-extern IDirect3DVertexBuffer8 *GLI_g_p_stDynamicVertexBuffer;
-extern unsigned long     DAT_007eb1f0;
-extern unsigned long     DAT_005f5dec;
-extern BOOL              DAT_005f5e30;
 
 
 #define GLI_M_vLockSpriteVertices(_lNb) \

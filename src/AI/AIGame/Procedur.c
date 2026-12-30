@@ -36,7 +36,6 @@
 #define CHEAT_CODE_INVERT_PAD	2
 #define CHEAT_CODE_RANDOM_PAD	3
 #define PRF_C_lMaxNbCheatCodeVariable 4
-extern int a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable];
 
 #define MMG_PC_C_lTamperDsgMemShift        0x78
 #define MMG_PC_C_lTamperIntelligenceShift  0x60

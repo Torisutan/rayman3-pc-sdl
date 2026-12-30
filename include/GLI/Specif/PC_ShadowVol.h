@@ -17,4 +17,6 @@ void FUN_0048c770(void);
 void FUN_0048ca00(void);
 void FUN_0048c5a0(void);
 
+extern unsigned long DAT_00637da0;
+
 #endif

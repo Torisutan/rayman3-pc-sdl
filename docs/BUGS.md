@@ -23,6 +23,7 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 10 | `fn_vGotoSubMenu` (`GAM/GameMenu2D/DefineMenu2D.c`) | The fifth menu level overwrites `g_RecapMenuPage`. | The way back holds 4 pages, the test lets 5 in. | Room for 5. |
 | 11 | `GAM_fn_vReadUbiIniFileForGame` (`GAM/specif/PC/LoadGame.c`) | A value of 256 characters or more in `ubi.ini` overruns the stack. | Four reads give 260 as the size of a 256-byte buffer. | 255, as the other reads. |
 | 12 | `LUM_TestPosition` (`Ago/AGO.c`), `TestPositionOfCheapCharacter` (`AI/AIGame/ProcOptim.c`) | Writes behind the table when no entry is active and the distance limit lets it through. | "None found" is the index one past the end and is used without a test. | Tested. |
+| 16 | `FUN_00494d40` calls in `GLI_vDrawWorldQuadOpt`, `GLI_vDrawWorldPlanarSprite`, `GLI_vDrawWorldOrthoPlanarSprite` (`GLI/Specif/PC_DrawObj.c`) | A sprite may apply the vertex changes of the object drawn before it a second time. | The flag that asks for it is the third argument; four calls pass two (retail: 0x00472f4d, 0x0047394e, 0x00473eb2, 0x0047408f), so it is what lies on the stack. | 0. To be compared once the game runs. |
 
 ## Open: a fix would change what the player sees, decided when the game runs
 

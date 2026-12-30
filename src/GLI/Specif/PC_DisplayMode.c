@@ -10,6 +10,7 @@
 #include "GLI/Specif/PC_Surface.h"
 #include "RM3/engmain.h"
 #include "RM3/gameitf.h"
+#include "GLI/DevVpt.h"
 
 GLI_tdstDisplayMode      GLI_g_stDisplayMode;
 unsigned long            GLI_g_ulFadeCurrentFrameOut;
@@ -17,8 +18,6 @@ unsigned long            GLI_g_ulFadeNumberOfFrameOut;
 unsigned long            GLI_g_ulFadeCurrentFrameIn;
 unsigned long            GLI_g_ulFadeNumberOfFrameIn;
 
-void FUN_00484ed0(IDirect3DSurface8 *p_stDst, RECT *p_stDstRect, IDirect3DSurface8 *p_stSrc, RECT *p_stSrcRect, unsigned long ulFlags, long lParam1, long lParam2);
-BOOL GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev,enum Synchro eSynchro);
 
 void FUN_0047bce0(unsigned long ulNumberOfFrame);
 void FUN_0047bd00(void);

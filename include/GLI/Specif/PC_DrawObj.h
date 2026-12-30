@@ -34,7 +34,7 @@ typedef struct GLI_tdstSpriteToDraw_ {
 
 extern GLI_tdstSpriteVertex *DAT_007eb1ec;
 extern unsigned long DAT_00637dbc;
-extern IDirect3DIndexBuffer8 *DAT_00637dc0;
+extern IDirect3DVertexBuffer8 *DAT_00637dc0;
 extern IDirect3DIndexBuffer8 *DAT_00637dc4;
 
 void FUN_00472310(unsigned long ulNbVertices);
@@ -64,5 +64,12 @@ void FUN_004867e0(void);
 void FUN_00472ba0(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *a3_stPoint, struct GLI_tdst2DUVValues_ *a3_stUV, struct GLI_tdstMaterial_ *hMaterial);
 void FUN_00472640(GLI_tdstSpriteToDraw *p_stSprite);
 void FUN_00494200(struct GLI_tdstDrawSpriteList_ *p_stList);
+
+long FUN_00486a30(struct GEO_tdstGeometricObject_ **d_hObjects, void **d_hRadiosities, void **d_pvUnknown, long lNbObjects, void *pvUnknown, long lUnknown);
+extern unsigned char DAT_007e6418;
+extern long GLI_g_lCurrentVertexBuffer;
+extern IDirect3DVertexBuffer8 * GLI_g_p_stDynamicVertexBuffer;
+extern unsigned long DAT_007eb1f0;
+extern unsigned long DAT_005f5dec;
 
 #endif

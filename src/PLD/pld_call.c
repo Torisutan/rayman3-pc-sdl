@@ -53,9 +53,8 @@
 #include "SHW/ShadDraw.h"
 #include "SHW/ShwFunct.h"
 #include "GAM/specif/PC/LoadGame.h"
+#include "GAM/specif/PC/Initeng.h"
 void PLD_fn_vLoadFix(void);
-void SND_fn_iSetNbMusicMarkerSlots(int iNbSlots);
-void SND_fn_p_stSetMusicMarkerSlots(struct stMusicMarkerSlot *p_stSlots);
 void FUN_00401100(void);
 __declspec(dllimport) int __stdcall MessageBoxA(void *hWnd, char *szText, char *szCaption, unsigned int uiType);
 struct GLI_PC_stProgressUi
@@ -79,8 +78,6 @@ struct GLI_PC_stProgressUi
     float               a_xBackgroundBlend[4];
     float               a_xCornerBlend[4][4];
 };
-extern struct GLI_tdstTexture_ *GLI_g_p_stLightMapTexture;
-extern unsigned long     GLI_g_ulNumberOfVisualMaterials;
 
 #define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
 #define PLD_M_vRead(_xType, _xDest) \

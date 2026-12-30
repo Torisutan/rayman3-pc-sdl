@@ -10,4 +10,6 @@ char *GAM_fn_szGetTexturesPath(void);
 char *GAM_fn_szGetTexturesFile(void);
 char *GAM_fn_szGetVignettesFile(void);
 
+extern long GAM_g_bCompleteInstall;
+
 #endif

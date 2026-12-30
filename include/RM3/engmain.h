@@ -16,4 +16,9 @@ void fn_v_EngMain_VBLCallback(void);
 void FUN_00401180(void);
 void fn_vClearMainDisplayScreen(void);
 
+extern int GAM_PC_g_bFullScreen;
+extern int GAM_PC_g_bApplicationActive;
+extern int GAM_PC_g_bApplicationRunning;
+extern int GAM_PC_g_bQuitApplication;
+
 #endif
