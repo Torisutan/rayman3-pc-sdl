@@ -727,7 +727,7 @@ void GLI_vCreateShadowMaterial(void)
     GLI_xCreateMaterial(&GLI_g_hShadowMaterial);
     GLI_xSetMaterialAmbientCoef(GLI_g_hShadowMaterial, &stColor);
     GLI_xSetMaterialDiffuseCoef(GLI_g_hShadowMaterial, &stColor);
-    GLI_g_hShadowMaterial->a_stMultiMaterial[0].c_Operator = 3;
+    GLI_g_hShadowMaterial->a_stMultiMaterial[0].c_Operator = GLI_C_ucOperatorTransparent;
 }
 
 void GLI_vResetShadowVolumes(void)

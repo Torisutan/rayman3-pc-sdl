@@ -260,8 +260,8 @@ void GLI_DRV_vDownLoadAllTextures(void *p_vBuffer)
         p_stMaterial = GLI_g_pArrayOfVisualMaterial[ulMaterial];
         if ((p_stMaterial->ulNbTextureStages == 0 || p_stMaterial->ulNbTextureStages == 1) && p_stMaterial->a_stMultiMaterial[0].pst_Texture != NULL
             && (p_stMaterial->a_stMultiMaterial[0].pst_Texture->bIsAvailable == FIL_C_ulFormat1555 || p_stMaterial->a_stMultiMaterial[0].pst_Texture->bIsAvailable == FIL_C_ulFormat1888)
-            && p_stMaterial->a_stMultiMaterial[0].c_Operator == 3)
-            p_stMaterial->a_stMultiMaterial[0].c_Operator = 8;
+            && p_stMaterial->a_stMultiMaterial[0].c_Operator == GLI_C_ucOperatorTransparent)
+            p_stMaterial->a_stMultiMaterial[0].c_Operator = GLI_C_ucOperatorChromaKey;
     }
 }
 

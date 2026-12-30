@@ -171,7 +171,7 @@ void __cdecl GLI_vCreateBlitTexture(void)
             GLI_xCreateMaterial(&GLI_g_hBlitMaterial);
             GLI_xSetMaterialType(GLI_g_hBlitMaterial, 0xFFFFFFF7);
             GLI_xSetMaterialTexture(GLI_g_hBlitMaterial, GLI_g_p_stBlitTexture);
-            GLI_Material_fn_lSetTextureOp(GLI_g_hBlitMaterial, 0, 2);
+            GLI_Material_fn_lSetTextureOp(GLI_g_hBlitMaterial, 0, GLI_C_ucOperatorOpaque);
             GLI_xSetMaterialAmbientCoef(GLI_g_hBlitMaterial, &stColor);
         }
         GLI_g_p_stBlitTexture->p_stSpecParam = p_stTexture;

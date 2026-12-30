@@ -93,14 +93,14 @@ void fn_vGetTextSizeInPercent(char* szText, float* p_fWidth, float* p_fHeight)
 
 void fn_vDrawBackground(void)
 {
-    GLI_Material_fn_lSetTextureOp(g_hBGMaterialForMenu2D, 0, 2);
+    GLI_Material_fn_lSetTextureOp(g_hBGMaterialForMenu2D, 0, GLI_C_ucOperatorOpaque);
     GLI_vSetGlobalAlpha(255.0f);
     GLI_vDraw2DSpriteWithPercentAndUVs(g_p_stVpt, 0.0f, 0.0f, 100.0f, 100.0f, 0.0f, 1.0f, 0.0f, 1.0f, g_hBGMaterialForMenu2D);
 }
 
 void fn_vDrawForeground(void)
 {
-    GLI_Material_fn_lSetTextureOp(g_hBGMaterialForMenu2D, 0, 3);
+    GLI_Material_fn_lSetTextureOp(g_hBGMaterialForMenu2D, 0, GLI_C_ucOperatorTransparent);
     GLI_vSetGlobalAlpha(255.0f);
     GLI_vDraw2DSpriteWithPercentAndUVs(g_p_stVpt, 0.0f, 0.0f, 100.0f, 100.0f, 0.0f, 1.0f, 0.0f, 1.0f, g_hBGMaterialForMenu2D);
 }

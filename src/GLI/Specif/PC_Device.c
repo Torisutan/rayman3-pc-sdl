@@ -439,7 +439,7 @@ void GLI_vDetectTextureEffectsOfObject(ACP_tdxHandleOfObject hObject)
                     {
                         case 1:
                             hObject->ulSpecialDrawFlags |= GEO_C_ulDrawReflectionMask;
-                            p_stMaterial->a_stMultiMaterial[i].c_Operator = 9;
+                            p_stMaterial->a_stMultiMaterial[i].c_Operator = GLI_C_ucOperatorNotDrawn;
                             bFound = TRUE;
                             break;
                         case 2:
@@ -448,7 +448,7 @@ void GLI_vDetectTextureEffectsOfObject(ACP_tdxHandleOfObject hObject)
                             break;
                         case 3:
                             hObject->ulSpecialDrawFlags |= GEO_C_ulDrawHeat;
-                            p_stMaterial->a_stMultiMaterial[i].c_Operator = 9;
+                            p_stMaterial->a_stMultiMaterial[i].c_Operator = GLI_C_ucOperatorNotDrawn;
                             bFound = TRUE;
                             break;
                     }

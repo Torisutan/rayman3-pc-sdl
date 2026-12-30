@@ -554,7 +554,7 @@ void M2D_fn_vInitSelectedFrameMaterial(void)
     GLI_xCreateMaterial(&g_hSelectedFrameMaterialForMenu2D);
     GLI_xSetMaterialAmbientCoef(g_hSelectedFrameMaterialForMenu2D, &stColor);
     GLI_xSetMaterialDiffuseCoef(g_hSelectedFrameMaterialForMenu2D, &stColor);
-    GLI_Material_fn_lSetTextureOp(g_hSelectedFrameMaterialForMenu2D, 0, 3);
+    GLI_Material_fn_lSetTextureOp(g_hSelectedFrameMaterialForMenu2D, 0, GLI_C_ucOperatorTransparent);
 }
 
 void M2D_fn_vStoreVolumes(void)

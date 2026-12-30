@@ -3,7 +3,9 @@
 
 /* ulTextureCaps */
 #define GLI_C_ulTextureIsTransparent  0x00000008
+#define GLI_C_ulTextureIsAdditive     0x00000020
 #define GLI_C_ulTextureIsChromaKeyed  0x00000100    /* one bit of alpha */
+#define GLI_C_ulTextureUsesAmbient    0x00000200    /* its sprites have the ambient color of the material */
 #define GLI_C_ulTextureIsInFile       0x00008000
 #define GLI_C_ulTextureIsGradient     0x00020000    /* the file holds one line, the square is computed from it */
 

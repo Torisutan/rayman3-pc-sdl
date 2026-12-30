@@ -71,7 +71,7 @@ void GLI_xInitGli(void)
             GLI_BIG_GLOBALS->p_stLightMapTexture = NULL;
             GLI_g_p_stLightMapTexture = NULL;
             GLI_xCreateMaterial(&gs_hDefaultMaterial);
-            GLI_Material_fn_lSetTextureOp(gs_hDefaultMaterial, 0, 2);
+            GLI_Material_fn_lSetTextureOp(gs_hDefaultMaterial, 0, GLI_C_ucOperatorOpaque);
             GLI_vResetTextures();
             GLI_vInitWaterplaneModule();
             GLI_xInitMatrixStack();

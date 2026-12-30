@@ -46,25 +46,9 @@ extern GLI_tdstTextureStage GLI_g_a_stTextureStages[GLI_C_lNbTextureStages];
     GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[_ulStage].a6_ulState[(_eState) - 1], _ulStage, _eState, _ulValue)
 
 #define GLI_M_vSetAddress(_lStage, _ulTextureProperties) \
-    if (((_ulTextureProperties) & 3) == 0) \
     { \
-        GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[_lStage].ulAddressU, (_lStage), D3DTSS_ADDRESSU, D3DTADDRESS_CLAMP); \
-        GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[_lStage].ulAddressV, (_lStage), D3DTSS_ADDRESSV, D3DTADDRESS_CLAMP); \
-    } \
-    else if (((_ulTextureProperties) & 3) == 1) \
-    { \
-        GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[_lStage].ulAddressU, (_lStage), D3DTSS_ADDRESSU, D3DTADDRESS_WRAP); \
-        GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[_lStage].ulAddressV, (_lStage), D3DTSS_ADDRESSV, D3DTADDRESS_CLAMP); \
-    } \
-    else if (((_ulTextureProperties) & 3) == 2) \
-    { \
-        GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[_lStage].ulAddressU, (_lStage), D3DTSS_ADDRESSU, D3DTADDRESS_CLAMP); \
-        GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[_lStage].ulAddressV, (_lStage), D3DTSS_ADDRESSV, D3DTADDRESS_WRAP); \
-    } \
-    else if (((_ulTextureProperties) & 3) == 3) \
-    { \
-        GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[_lStage].ulAddressU, (_lStage), D3DTSS_ADDRESSU, D3DTADDRESS_WRAP); \
-        GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[_lStage].ulAddressV, (_lStage), D3DTSS_ADDRESSV, D3DTADDRESS_WRAP); \
+        GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[_lStage].ulAddressU, (_lStage), D3DTSS_ADDRESSU, (unsigned long)(((_ulTextureProperties) & GLI_C_ulTextureTileU) ? D3DTADDRESS_WRAP : D3DTADDRESS_CLAMP)); \
+        GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[_lStage].ulAddressV, (_lStage), D3DTSS_ADDRESSV, (unsigned long)(((_ulTextureProperties) & GLI_C_ulTextureTileV) ? D3DTADDRESS_WRAP : D3DTADDRESS_CLAMP)); \
     }
 
 #define GLI_M_vSetCullMode( _eMode ) \

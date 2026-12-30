@@ -227,7 +227,7 @@ void GLI_vSendIndexedTriangles(ACP_tdxIndex xElement)
     if (GLI_lIsHatchedMaterial(GLI_BIG_GLOBALS->hCurrentMaterial))
     {
         GLI_vPrepareHatchedMaterial();
-        if (p_stGlobals->lClippingModeMask & 0x8000)
+        if (p_stGlobals->lClippingModeMask & GLI_C_lIsSorted)
             GLI_vAddElementToSortedDrawList(p_stElement, GEO_C_xElementIndexedTriangles, 0);
         else
             GLI_vDrawHatchedTriangles(p_stGlobals->p_stObj->d_stListOfElements[xElement]);
@@ -260,7 +260,7 @@ void GLI_vSendIndexedTriangles(ACP_tdxIndex xElement)
             GLI_vAddElementToDrawList(p_stElement, GEO_C_xElementIndexedTriangles, GLI_BIG_GLOBALS->p_stReflectionDrawList, 0);
         }
     }
-    else if (p_stGlobals->lClippingModeMask & 0x8000)
+    else if (p_stGlobals->lClippingModeMask & GLI_C_lIsSorted)
         GLI_vAddElementToSortedDrawList(p_stElement, GEO_C_xElementIndexedTriangles, GLI_ucGetActorIsDrawn());
     else
     {
@@ -284,14 +284,14 @@ static __inline void GLI_vDrawSprites(ACP_tdxIndex xElement)
 
     p_stList = (struct GLI_tdstDrawSpriteList_ *)p_stGlobals->p_stObj->d_stListOfElements[xElement];
     lSavedMask = p_stGlobals->lDrawModeMask;
-    p_stGlobals->lDrawModeMask &= ~0x400;
+    p_stGlobals->lDrawModeMask &= ~GLI_C_lIsTestingBackface;
     p_stSprite = p_stList->d_stSprite;
     p_stEnd = p_stSprite + p_stList->xNbSprites;
     for (; p_stSprite != p_stEnd; p_stSprite++)
     {
         p_stGlobals->hCurrentMaterial = *p_stSprite->hSprite->d_hVisualMaterial;
         GLI_vPrepareMaterial();
-        if (p_stGlobals->lClippingModeMask & 0x8000)
+        if (p_stGlobals->lClippingModeMask & GLI_C_lIsSorted)
         {
             if (bFirstInList)
             {
@@ -472,7 +472,7 @@ static __inline void GLI_vSetTextureMapping(unsigned long ulStage, struct GLI_td
 {
     unsigned long eTransform;
 
-    if (p_stMaterial->c_UVSource < 4)
+    if (p_stMaterial->c_UVSource < GLI_C_ucUVSourceEnvironment)
     {
         if (GLI_g_a_stTextureStages[ulStage].xTexCoordIndex != (float)p_stMaterial->c_UVSource)
         {
@@ -480,7 +480,7 @@ static __inline void GLI_vSetTextureMapping(unsigned long ulStage, struct GLI_td
             GLI_g_a_stTextureStages[ulStage].xTexCoordIndex = (float)p_stMaterial->c_UVSource;
         }
     }
-    else if (p_stMaterial->c_UVSource == 4)
+    else if (p_stMaterial->c_UVSource == GLI_C_ucUVSourceEnvironment)
     {
         if (GLI_g_a_stTextureStages[ulStage].xTexCoordIndex != (float)D3DTSS_TCI_CAMERASPACENORMAL)
         {
@@ -506,7 +506,7 @@ static __inline void GLI_vSetTextureMapping(unsigned long ulStage, struct GLI_td
         eTransform = D3DTS_TEXTURE0;
         break;
     }
-    if (p_stMaterial->c_UVSource == 4)
+    if (p_stMaterial->c_UVSource == GLI_C_ucUVSourceEnvironment)
     {
         GLI_g_stTextureMatrix.m[0][0] = 0.5f;
         GLI_g_stTextureMatrix.m[1][0] = 0.0f;
@@ -576,7 +576,7 @@ void GLI_xSendListToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
             for (i = 0; i < 4; i++)
             {
                 GLI_g_p_stCurrentMultiMaterial = hMaterial->a_stMultiMaterial;
-                if (GLI_g_p_stCurrentMultiMaterial[i].c_Operator == 9)
+                if (GLI_g_p_stCurrentMultiMaterial[i].c_Operator == GLI_C_ucOperatorNotDrawn)
                 {
                     long lStage = 0;
 
@@ -584,10 +584,10 @@ void GLI_xSendListToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
                     GLI_M_vSetTexture();
                     if (i != 0)
                     {
-                        GLI_g_p_stCurrentMultiMaterial[i].c_Operator = 2;
+                        GLI_g_p_stCurrentMultiMaterial[i].c_Operator = GLI_C_ucOperatorOpaque;
                         GLI_g_p_stCurrentMultiMaterial->c_ColorOperator = 0;
                         GLI_lSetNextTextureStage(&lStage, p_stBuffers, hMaterial->ulMultiTextureType);
-                        GLI_g_p_stCurrentMultiMaterial->c_ColorOperator = 2;
+                        GLI_g_p_stCurrentMultiMaterial->c_ColorOperator = GLI_C_ucColorOperatorLit;
                     }
                     else
                     {
@@ -606,7 +606,7 @@ void GLI_xSendListToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
                     p_stTriangles->lOnlyTextureStage = i;
                     GLI_vDrawIndexedTriangles(p_stTriangles);
                     p_stTriangles->lOnlyTextureStage = -1;
-                    hMaterial->a_stMultiMaterial[i].c_Operator = 9;
+                    hMaterial->a_stMultiMaterial[i].c_Operator = GLI_C_ucOperatorNotDrawn;
                     if (p_stElement->p_stObj->ulSpecialDrawFlags & GEO_C_ulDrawHeat)
                         bHeat = TRUE;
                     break;
@@ -762,7 +762,7 @@ void GLI_vDrawIndexedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
         GLI_vSelectGrass(p_stElement);
     if (p_stElement->hVisualMaterial->ulMultiTextureType == 2)
         return;
-    lStage = p_stElement->ulMultiTextureFunction == 3 ? 1 : 0;
+    lStage = p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureBlend ? 1 : 0;
     if (p_stElement->lOnlyTextureStage != -1)
         lStage = p_stElement->lOnlyTextureStage;
     if (GLI_BIG_GLOBALS->hCurrentMaterial->ulCoefChangeCounter > p_stBuffers->ulLastCoefChangeCounter)
@@ -854,9 +854,9 @@ void GLI_vDrawIndexedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
                     }
                 } while (GLI_bNextGrassPass());
             }
-            if (p_stElement->ulMultiTextureFunction == 3 || p_stElement->ulMultiTextureFunction == 5 || p_stElement->ulMultiTextureFunction == 4 || p_stElement->ulMultiTextureFunction == 6 || p_stElement->ulMultiTextureFunction == 7)
+            if (p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureBlend || p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureMultiply || p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureAdd || p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureLightMap || p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureLit)
             {
-                if (p_stElement->ulMultiTextureFunction != 3 && lStage == 0)
+                if (p_stElement->ulMultiTextureFunction != GLI_C_ulMultiTextureBlend && lStage == 0)
                     lStage = 1;
                 GLI_M_vSetTextureBlendState(1, D3DTSS_COLOROP, D3DTOP_DISABLE);
                 GLI_M_vSetTextureBlendState(1, D3DTSS_COLORARG1, D3DTA_TEXTURE);
@@ -1125,7 +1125,7 @@ void GLI_vApplyDrawState(void)
 
         while (p_stGlobals->p_stObj->d_xListOfElementsTypes[xElement] != GEO_C_xElementIndexedTriangles && xElement < p_stGlobals->p_stObj->xNbElements)
             xElement++;
-        if (xElement < p_stGlobals->p_stObj->xNbElements && ((struct GEO_tdstElementIndexedTriangles_ *)p_stGlobals->p_stObj->d_stListOfElements[xElement])->ulMultiTextureFunction == 7)
+        if (xElement < p_stGlobals->p_stObj->xNbElements && ((struct GEO_tdstElementIndexedTriangles_ *)p_stGlobals->p_stObj->d_stListOfElements[xElement])->ulMultiTextureFunction == GLI_C_ulMultiTextureLit)
         {
             GLI_g_stD3DMaterial.Diffuse.r *= 0.75f;
             GLI_g_stD3DMaterial.Diffuse.g *= 0.75f;

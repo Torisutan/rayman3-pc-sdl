@@ -11,7 +11,45 @@ struct GLI_tdstAnimatedTextureNode_ {
     struct GLI_tdstAnimatedTextureNode_* p_stNextDisplayNode;
 };
 
-/* ulTextureProperties: the texture's name asks for an effect */
+/* c_Operator: how a layer goes over what is there */
+enum GLI_tdeOperator_ {
+    GLI_C_ucOperatorMultiply = 0,
+    GLI_C_ucOperatorAdd = 1,
+    GLI_C_ucOperatorOpaque = 2,
+    GLI_C_ucOperatorTransparent = 3,
+    GLI_C_ucOperatorMultiply2X = 5,
+    GLI_C_ucOperatorChromaKey = 8,
+    GLI_C_ucOperatorNotDrawn = 9,       /* a mask for reflections or heat */
+    GLI_C_ucOperatorWaterCircles = 10,
+    GLI_C_ucOperatorAddLit = 11,        /* the color of the vertices counts */
+    GLI_C_ucOperatorNone = 255
+};
+
+/* c_ColorOperator */
+#define GLI_C_ucColorOperatorLit 2      /* texture times color of the vertices */
+
+/* c_UVSource: a set of UVs of the element, or: */
+#define GLI_C_ucUVSourceEnvironment 4   /* the normals make them */
+
+/* c_Flags */
+#define GLI_C_ucLayerIsFollowed 0x40    /* by another one */
+
+/* ulMultiTextureFunction of an element: layers that are drawn at once */
+#define GLI_C_ulMultiTextureNone     0
+#define GLI_C_ulMultiTextureBlend    3
+#define GLI_C_ulMultiTextureAdd      4
+#define GLI_C_ulMultiTextureMultiply 5
+#define GLI_C_ulMultiTextureLightMap 6  /* one layer and the light map */
+#define GLI_C_ulMultiTextureLit      7  /* one layer, twice as bright */
+
+/* ulTextureProperties */
+#define GLI_C_ulTextureTileU       0x1
+#define GLI_C_ulTextureTileV       0x2
+#define GLI_C_ulTextureAdd         0x20
+#define GLI_C_ulTextureChromaKey   0x40
+#define GLI_C_ulTextureMultiply    0x80
+#define GLI_C_ulTextureMultiply2X  0x100
+/* the texture's name asks for an effect */
 #define GLI_C_ulTextureWaterEffect 0x200
 #define GLI_C_ulTextureWaterFx     0x1000
 #define GLI_C_ulTextureGrassFx     0x2000

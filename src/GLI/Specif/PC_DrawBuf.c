@@ -188,10 +188,10 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
         d_ulColor = (unsigned long *)HMU_fn_p_vMalloc(ISI_fn_xGetNbVertexRLI(hRLI) * sizeof(unsigned long), 1);
         p_xColor = (short *)ISI_fn_dGetVertexRLI(hRLI);
         d_xLightMapU = (float *)ISI_fn_dGetVertexRLILODLightMapU(hRLI, 0);
-        if (p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != 3
+        if (p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != GLI_C_ucOperatorTransparent
             && (!hObject->d_dfVertexTransparency || hObject->ucTransparencyIsDeformed || !hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulSetMaterialFunction]))
         {
-            if (p_stElement->ulMultiTextureFunction == 3 || p_stElement->ulMultiTextureFunction == 4 || p_stElement->ulMultiTextureFunction == 6)
+            if (p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureBlend || p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureAdd || p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureLightMap)
             {
                 d_ulLightMapColor = (unsigned long *)HMU_fn_p_vMalloc(ISI_fn_xGetNbVertexRLI(hRLI) * sizeof(unsigned long), 1);
                 ISI_fn_vConvertSquaredColors(d_ulLightMapColor, p_xColor, ISI_fn_xGetNbVertexRLI(hRLI), NULL);
@@ -259,7 +259,7 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
                 {
                     if (GLI_g_lColorsHaveOwnStream && hRLI)
                     {
-                        if ((p_stElement->ulMultiTextureFunction == 3 || p_stElement->ulMultiTextureFunction == 4 || p_stElement->ulMultiTextureFunction == 6) && l < 2 && d_ulLightMapColor)
+                        if ((p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureBlend || p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureAdd || p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureLightMap) && l < 2 && d_ulLightMapColor)
                         {
                             if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
                                 *a5_p_ulColor[l] = d_ulLightMapColor[*p_xPoint] | 0xFF000000;
@@ -288,7 +288,7 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
                     GLI_g_lNbObjectFloats += 2;
                     if (GLI_g_lColorsHaveOwnStream)
                     {
-                        if ((p_stElement->ulMultiTextureFunction == 3 || p_stElement->ulMultiTextureFunction == 4 || p_stElement->ulMultiTextureFunction == 6) && d_ulLightMapColor)
+                        if ((p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureBlend || p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureAdd || p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureLightMap) && d_ulLightMapColor)
                         {
                             if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
                                 *a5_p_ulColor[l] = d_ulLightMapColor[*p_xPoint] | 0xFF000000;
@@ -373,7 +373,7 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
             {
                 if (GLI_g_lColorsHaveOwnStream && hRLI)
                 {
-                    if ((p_stElement->ulMultiTextureFunction == 3 || p_stElement->ulMultiTextureFunction == 4 || p_stElement->ulMultiTextureFunction == 6) && j < 2 && d_ulLightMapColor)
+                    if ((p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureBlend || p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureAdd || p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureLightMap) && j < 2 && d_ulLightMapColor)
                     {
                         if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
                             *a5_p_ulColor[j] = d_ulLightMapColor[p_stElement->a2_d_xOptimizedVertices[0][xFace]] | 0xFF000000;
@@ -400,9 +400,9 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
                 p_xVertex[1] = d_xLightMapU[p_stElement->a2_d_xOptimizedVertices[0][xFace]];
                 p_xVertex += 2;
                 GLI_g_lNbObjectFloats += 2;
-                if (GLI_g_lColorsHaveOwnStream && p_stElement->ulMultiTextureFunction != 6)
+                if (GLI_g_lColorsHaveOwnStream && p_stElement->ulMultiTextureFunction != GLI_C_ulMultiTextureLightMap)
                 {
-                    if ((p_stElement->ulMultiTextureFunction == 3 || p_stElement->ulMultiTextureFunction == 4) && d_ulLightMapColor)
+                    if ((p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureBlend || p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureAdd) && d_ulLightMapColor)
                     {
                         if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
                             *a5_p_ulColor[j] = d_ulLightMapColor[p_stElement->a2_d_xOptimizedVertices[0][xFace]] | 0xFF000000;
@@ -459,7 +459,7 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
         p_stBuffers->ulLightMapUVStage = (unsigned long)-1;
     if (d_ulColor)
         HMU_fn_vFree((void **)&d_ulColor, 1);
-    if ((p_stElement->ulMultiTextureFunction == 3 || p_stElement->ulMultiTextureFunction == 4 || p_stElement->ulMultiTextureFunction == 6) && d_ulLightMapColor)
+    if ((p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureBlend || p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureAdd || p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureLightMap) && d_ulLightMapColor)
         HMU_fn_vFree((void **)&d_ulLightMapColor, 1);
     if (bKeepVertexCopy)
         p_stBuffers->p_vVertexCopy = GLI_g_a2_p_vVertexCopies[GLI_g_cCurrentVertexBuffers];
@@ -548,7 +548,7 @@ long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short 
     if (!GLI_g_stCaps.ulMaxStreams)
     {
         p_stElement->xNbOptimizedVertices = 0;
-        p_stElement->ulMultiTextureFunction = 0;
+        p_stElement->ulMultiTextureFunction = GLI_C_ulMultiTextureNone;
     }
     stDesc.Usage = D3DUSAGE_DYNAMIC;
     if (!GLI_bIsTnL())
@@ -567,7 +567,7 @@ long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short 
     do
     {
         lStage++;
-    } while (p_stElement->hVisualMaterial->a_stMultiMaterial[lStage].c_Flags & 0x40);
+    } while (p_stElement->hVisualMaterial->a_stMultiMaterial[lStage].c_Flags & GLI_C_ucLayerIsFollowed);
     if (hRLI == NULL || bWithLightMap)
         p_stElement->xNbUVStages++;
     if (p_stElement->hVisualMaterial->ulMultiTextureType == 2)
@@ -678,7 +678,7 @@ long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short 
         p_xColor = (short *)ISI_fn_dGetVertexRLI(hRLI);
         if (bWithLightMap)
             d_xLightMapU = (float *)ISI_fn_dGetVertexRLILODLightMapU(hRLI, 0);
-        if (p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != 3
+        if (p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != GLI_C_ucOperatorTransparent
             && (!hObject->d_dfVertexTransparency || hObject->ucTransparencyIsDeformed || hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulSetMaterialFunction] == NULL))
         {
             if (GLI_g_stCaps.ulMaxStreams && bWithLightMap)
@@ -764,7 +764,7 @@ long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short 
         if (GLI_g_ulWaterEffectStage == 0)
             p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulTextureProperties |= GLI_C_ulTextureWaterEffect;
         else
-            p_stElement->hVisualMaterial->a_stMultiMaterial[GLI_g_ulWaterEffectStage].c_Operator = 10;
+            p_stElement->hVisualMaterial->a_stMultiMaterial[GLI_g_ulWaterEffectStage].c_Operator = GLI_C_ucOperatorWaterCircles;
     }
     if (GLI_M_bIsEffectActive(GLI_C_lEffectHeat) && GLI_lIsHeatFxElement(p_stElement))
     {
@@ -1446,9 +1446,9 @@ void GLI_vApplySinusEffect(struct GEO_tdstGeometricObject_ *p_stObj)
             do
             {
                 xStage++;
-                if (p_stElement->hVisualMaterial->a_stMultiMaterial[xStage].c_UVSource == 4)
+                if (p_stElement->hVisualMaterial->a_stMultiMaterial[xStage].c_UVSource == GLI_C_ucUVSourceEnvironment)
                     bNormals = TRUE;
-            } while (p_stElement->hVisualMaterial->a_stMultiMaterial[xStage].c_Flags & 0x40);
+            } while (p_stElement->hVisualMaterial->a_stMultiMaterial[xStage].c_Flags & GLI_C_ucLayerIsFollowed);
 
             if (GLI_BIG_GLOBALS->p_stObj != NULL && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency != NULL && GLI_BIG_GLOBALS->p_stObj->ucTransparencyIsDeformed)
             {

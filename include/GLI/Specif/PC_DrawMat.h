@@ -18,12 +18,6 @@ void GLI_vSetMaterialStatesOfWorldSprites(void);
 void GLI_vPrepareMultiTextureMaterial(unsigned long ulFunction);
 long GLI_lSetNextTextureStage(long *p_lStage, struct GLI_tdstElementBuffers_ *p_stBuffers, unsigned long ulFunction);
 
-void FUN_00480c60(void);
-void FUN_00481450(void);
-void FUN_00481c40(void);
-void FUN_00482420(void);
-void FUN_00482d60(void);
-
 struct GEO_tdstElementIndexedTriangles_;
 void GLI_vSelectMultiTextureFunctionWithRLI(struct GEO_tdstElementIndexedTriangles_ *p_stElement, float **d_dfVertexTransparency);
 void GLI_vSelectMultiTextureFunctionWithoutRLI(struct GEO_tdstElementIndexedTriangles_ *p_stElement);

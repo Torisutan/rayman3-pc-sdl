@@ -46,7 +46,7 @@ void GLI_v_DisplayTobies(struct GLD_tdstViewportAttributes_ *p_stViewport)
         GLI_vBeginDrawState();
         GLI_vPrepareMaterial();
         GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
-        if (GLI_BIG_GLOBALS->lClippingModeMask & 0x8000)
+        if (GLI_BIG_GLOBALS->lClippingModeMask & GLI_C_lIsSorted)
         {
             GLI_vSetZWriteOfMaterial();
             GLI_vSetMaterialStatesOfSortedElement();

@@ -23,11 +23,16 @@ void GLI_xClearViewingList(void);
 #define GLI_C_lIsNotVisibleInRealWorld				0x800000
 #define GLI_C_lIsNotVisibleInSymetricWorld			0x1000000
 #define GLI_C_lIsNotWired							4
+#define GLI_C_lIsTestingBackface					1024
 #define GLI_C_lIsUseStaticLights					32768
 #define GLI_C_lIsWriteZBuffer						0x8000000
 #define GLI_C_lNotForceZSorting						262144
 #define GLI_C_lNotHideWhatIsUnderWater				0x100000
 #define GLI_C_lNotInvertBackfaces					524288
+
+/* lClippingModeMask */
+#define GLI_C_lIsSorted								0x8000	/* transparent: drawn after the others, from back to front */
+
 #define ISI_tdxColorCompFac 256.f
 #define ISI_tdxColorCompMax 32767
 #define ISI_tdxColorCompMin -32768
