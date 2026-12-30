@@ -386,7 +386,7 @@ void FUN_00491eb0(void)
         DAT_007e63fc ^= 1;
 }
 
-void FUN_00492090(void)
+void GLI_vDrawWaterCircles(void)
 {
     if (FUN_00491550() && DAT_0063be0c[0] != NULL)
     {

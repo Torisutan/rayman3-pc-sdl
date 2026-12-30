@@ -10,6 +10,6 @@ void FUN_00499700(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVecto
 void FUN_00499620(void);
 void FUN_00499630(void *hObject, struct GEO_tdstElementIndexedTriangles_ *p_stElement, void *hRLI);
 long FUN_004997b0(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
-void FUN_004995f0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, D3DMATRIX *p_stMatrix);
+void GLI_vDrawWater(struct GEO_tdstElementIndexedTriangles_ *p_stElement, D3DMATRIX *p_stMatrix);
 
 #endif

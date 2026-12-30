@@ -22,12 +22,12 @@ typedef struct tdstHatchLine_
     long lUnknown30;
 } tdstHatchLine;
 
-extern unsigned char DAT_0063bebc;
+extern unsigned char GLI_g_ucOutlineIsOn;
 
-void FUN_0049ac70(unsigned char ucActive, unsigned long ulColor, float xWidth);
-void FUN_0049ac90(void);
+void GLI_vSetOutline(unsigned char ucActive, unsigned long ulColor, float xWidth);
+void GLI_vPrepareOutlineOfObject(void);
 
-extern unsigned long DAT_005c0518;
+extern unsigned long GLI_g_ulOutlineColor;
 void FUN_0049a5f0(tdstHatchLine *a_stLine, unsigned long ulNumberOfLines);
 unsigned long FUN_0049a650(tdstHatchLine *a_stLine, unsigned long ulMaxLines, tdstHatchTriangle *p_stTriangle, float xStepU, float xStepV, float xNoise, float xNoiseZ);
 

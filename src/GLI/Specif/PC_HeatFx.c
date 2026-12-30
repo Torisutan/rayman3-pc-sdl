@@ -150,7 +150,7 @@ void FUN_0049a300(void)
     DAT_007e3a88 = NULL;
 }
 
-void FUN_0049a320(void)
+void GLI_vAnimateHeatTexture(void)
 {
     signed char   *p_cTexel;
     signed char   *p_cStep;
@@ -211,7 +211,7 @@ long FUN_0049a3d0(struct GEO_tdstElementIndexedTriangles_* p_stElement)
     return bFound;
 }
 
-void FUN_0049a440(void)
+void GLI_vSetHeatTexture(void)
 {
     GLI_g_p_stD3DDevice->lpVtbl->SetCurrentTexturePalette(GLI_g_p_stD3DDevice, 2);
     GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, DAT_0063be98);

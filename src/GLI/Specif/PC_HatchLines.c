@@ -23,9 +23,9 @@ typedef struct tdstHatchEnd_
 float        *DAT_0063beb0;
 float         DAT_0063beb4;
 float         DAT_0063beb8;
-unsigned char DAT_0063bebc;
-unsigned long DAT_005c0518 = 0xFFFF0000;
-float         DAT_005c051c = 1.5f;
+unsigned char GLI_g_ucOutlineIsOn;
+unsigned long GLI_g_ulOutlineColor = 0xFFFF0000;
+float         GLI_g_xOutlineWidth = 1.5f;
 
 void FUN_0049aac0(tdstHatchLine *p_stLine, tdstHatchEnd *p_stEnd1, tdstHatchEnd *p_stEnd2, float xV);
 void FUN_0049abc0(tdstHatchTriangle *p_stTriangle, tdstHatchEnd *p_stEnd, long lEdge, float xU);
@@ -277,28 +277,28 @@ void FUN_0049abc0(tdstHatchTriangle *p_stTriangle, tdstHatchEnd *p_stEnd, long l
     p_stEnd->xV = xInvT * p_stTriangle->a3_stUV[lPoint1].xY + xT * p_stTriangle->a3_stUV[lPoint2].xY;
 }
 
-void FUN_0049ac70(unsigned char ucActive, unsigned long ulColor, float xWidth)
+void GLI_vSetOutline(unsigned char ucActive, unsigned long ulColor, float xWidth)
 {
-    DAT_0063bebc = ucActive;
-    DAT_005c0518 = ulColor;
-    DAT_005c051c = xWidth;
+    GLI_g_ucOutlineIsOn = ucActive;
+    GLI_g_ulOutlineColor = ulColor;
+    GLI_g_xOutlineWidth = xWidth;
 }
 
-void FUN_0049ac90(void)
+void GLI_vPrepareOutlineOfObject(void)
 {
-    if (!DAT_0063bebc)
+    if (!GLI_g_ucOutlineIsOn)
     {
-        if (GLI_BIG_GLOBALS->p_stObj->ucUnknown42)
+        if (GLI_BIG_GLOBALS->p_stObj->ucOutlined)
         {
-            GLI_BIG_GLOBALS->p_stObj->ucUnknown42 = 0;
-            if (DAT_00841670)
-                GLI_vResetVertexColorsForIPO(DAT_00841670);
+            GLI_BIG_GLOBALS->p_stObj->ucOutlined = 0;
+            if (GLI_g_hCurrentIPO)
+                GLI_vResetVertexColorsForIPO(GLI_g_hCurrentIPO);
         }
     }
     else
     {
-        GLI_BIG_GLOBALS->p_stObj->ucUnknown42 = 1;
+        GLI_BIG_GLOBALS->p_stObj->ucOutlined = 1;
         if (!GLI_BIG_GLOBALS->p_stObj->d_stListOfEdgesDI)
-            FUN_0048c5a0();
+            GLI_vComputeEdgesOfObject();
     }
 }

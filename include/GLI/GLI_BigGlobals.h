@@ -46,9 +46,9 @@ struct GLI_tdstInternalGlobalValuesFor3dEngine_ {
 
     struct GEO_tdstColor_ GLI_stColorsAdd;
     struct GEO_tdstColor_ GLI_stColorsMul;
-    void* pvUnknown_5A588;
-    struct GLI_tdstTexture_* p_stUnknown_5A58C;
-    void* pvUnknown_5A590;
+    void* p_vLightMapCoordinates;
+    struct GLI_tdstTexture_* p_stLightMapTexture;
+    int lLightMapIsDrawn;
     void* pvUnknown_5A594;
     struct MAT_tdstTransformation_* gs_st_CameraMatrix;
     struct MAT_tdstTransformation_* gs_st_CurrentMatrix;
@@ -60,10 +60,10 @@ struct GLI_tdstInternalGlobalValuesFor3dEngine_ {
     int xWaterPlaneDistance;
     struct GLI_tdstAligned3DVector_ stWaterPlanNormale;
     unsigned int ulColorInitForSprite;
-    void* pvUnknown_5A668;
-    void* pvUnknown_5A66C;
-    void* pvUnknown_5A670;
-    float a4_a4_fUnknown_5A674[4][4];
+    struct GLI_tdstDrawList_* p_stSortedDrawList;
+    struct GLI_tdstDrawList_* p_stReflectionMaskDrawList;
+    struct GLI_tdstDrawList_* p_stReflectionDrawList;
+    float a4_a4_fSpriteWorldMatrix[4][4];
 
     struct tdstFogParams_* p_stActiveFog;
     struct tdstFogParams_* p_stLastComputedFog;
@@ -77,11 +77,22 @@ struct GLI_tdstInternalGlobalValuesFor3dEngine_ {
     float xGlobalAlpha;
     int lUnknown_5A6D4;
     int lUnknown_5A6D8;
-    short wUnknown_5A6DC;
-    int lUnknown_5A6E0;
-    int lUnknown_5A6E4;
+    short xCurrentElement;
+    int lActiveEffects;
+    int lAllowedEffects;
 };
 
 extern struct GLI_tdstInternalGlobalValuesFor3dEngine_* GLI_BIG_GLOBALS;
+
+/* lActiveEffects, lAllowedEffects */
+#define GLI_C_lEffectLightReflection 0x01
+#define GLI_C_lEffectWaterCircles    0x02
+#define GLI_C_lEffectHeat            0x04
+#define GLI_C_lEffectMirror          0x08
+#define GLI_C_lEffectSinus           0x10
+#define GLI_C_lAllEffects            0xFFFFFFFF
+
+#define GLI_M_bIsEffectActive(_lEffect) \
+    ((GLI_BIG_GLOBALS->lActiveEffects & (_lEffect)) == (_lEffect) && (GLI_BIG_GLOBALS->lAllowedEffects & (_lEffect)) == (_lEffect))
 
 #endif

@@ -18,9 +18,9 @@
 static __inline void GLI_vUnknownSetTexture(long _lStage);
 
 
-float                    DAT_005f5e20;
+float                    GLI_g_xAddedBrightness;
 unsigned long            DAT_005f5e2c;
-D3DMATRIX DAT_005bf9d0 =
+D3DMATRIX GLI_g_stTextureMatrix =
 {
     1.0f, 0.0f, 0.0f, 0.0f,
     0.0f, 1.0f, 0.0f, 0.0f,
@@ -33,12 +33,12 @@ unsigned char            DAT_005bfa11 = 0xFF;
     ((((((((unsigned long)(_A) << 8) | ((unsigned long)(long)(_R) & 0xFF)) << 8) | ((unsigned long)(long)(_G) & 0xFF)) << 8) | ((unsigned long)(long)(_B) & 0xFF)))
 
 
-void FUN_0047d3a0(void);
+void GLI_vSetMaterialStates(void);
 
 BOOL DAT_005f5e30 = 0;
 unsigned char DAT_005f5e3a = 0;
 
-void FUN_0047cd10(void)
+void GLI_vPrepareHatchedMaterial(void)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
     long bAlpha;
@@ -61,7 +61,7 @@ void FUN_0047cd10(void)
     }
 }
 
-void FUN_0047cdc0(void)
+void GLI_vPrepareMaterial(void)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
     struct GLI_tdstMaterial_ *hMaterial;
@@ -73,7 +73,7 @@ void FUN_0047cdc0(void)
         p_stGlobals->hCurrentMaterial = gs_hDefaultMaterial;
     p_stGlobals->lCurrentDrawMask = p_stGlobals->lDrawModeMask & p_stGlobals->hCurrentMaterial->ulMaterialType;
     GLI_xRefreshAnimatedTexture(p_stGlobals->hCurrentMaterial);
-    FUN_0047d3a0();
+    GLI_vSetMaterialStates();
     if (p_stGlobals->lCurrentDrawMask & GLI_C_lIsNotGrided)
     {
         xAlpha = 1.0f;
@@ -121,15 +121,15 @@ void FUN_0047cdc0(void)
         p_stGlobals->GLI_stColorsMul.xB = 0.0f;
         p_stGlobals->GLI_stColorsMul.xA = 0.0f;
     }
-    p_stGlobals->GLI_stColorsAdd.xR += DAT_005f5e20;
-    p_stGlobals->GLI_stColorsAdd.xG += DAT_005f5e20;
-    p_stGlobals->GLI_stColorsAdd.xB += DAT_005f5e20;
-    p_stGlobals->GLI_stColorsMul.xR += DAT_005f5e20;
-    p_stGlobals->GLI_stColorsMul.xG += DAT_005f5e20;
-    p_stGlobals->GLI_stColorsMul.xB += DAT_005f5e20;
+    p_stGlobals->GLI_stColorsAdd.xR += GLI_g_xAddedBrightness;
+    p_stGlobals->GLI_stColorsAdd.xG += GLI_g_xAddedBrightness;
+    p_stGlobals->GLI_stColorsAdd.xB += GLI_g_xAddedBrightness;
+    p_stGlobals->GLI_stColorsMul.xR += GLI_g_xAddedBrightness;
+    p_stGlobals->GLI_stColorsMul.xG += GLI_g_xAddedBrightness;
+    p_stGlobals->GLI_stColorsMul.xB += GLI_g_xAddedBrightness;
 }
 
-void FUN_0047d090(struct tdstFogParams_ *p_stFog)
+void GLI_vSetFog(struct tdstFogParams_ *p_stFog)
 {
     float xDepthStart, xStart, xEnd, xBlendStart, xBlendEnd;
     struct GEO_tdstColor_ stColor;
@@ -159,7 +159,7 @@ void FUN_0047d090(struct tdstFogParams_ *p_stFog)
         p_stFog->stColor.xB = 0.0f;
     else if (p_stFog->stColor.xB > 1.0f)
         p_stFog->stColor.xB = 1.0f;
-    if (FUN_00492730() && GLI_BIG_GLOBALS->hCurrentMaterial->a_stMultiMaterial[0].c_Operator != 8)
+    if (GLI_ucGetActorIsDrawn() && GLI_BIG_GLOBALS->hCurrentMaterial->a_stMultiMaterial[0].c_Operator != 8)
     {
         stColor.xR = p_stFog->stColor.xR * 0.5f;
         stColor.xG = p_stFog->stColor.xG * 0.5f;
@@ -191,13 +191,13 @@ void FUN_0047d090(struct tdstFogParams_ *p_stFog)
     }
 }
 
-void FUN_0047d320(void)
+void GLI_vRefreshFog(void)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
 
     if (p_stGlobals->xFogIsOn && p_stGlobals->p_stLastComputedFog != p_stGlobals->p_stActiveFog)
     {
-        FUN_0047d090(p_stGlobals->p_stActiveFog);
+        GLI_vSetFog(p_stGlobals->p_stActiveFog);
         p_stGlobals->p_stLastComputedFog = p_stGlobals->p_stActiveFog;
     }
 }
@@ -232,35 +232,35 @@ static __inline void GLI_vSetTextureTransform(long _lStage, struct GLI_tdstMulti
     }
     if (p_stMulti->c_UVSource == 4)
     {
-        DAT_005bf9d0.m[0][0] = 0.5f;
-        DAT_005bf9d0.m[1][0] = 0.0f;
-        DAT_005bf9d0.m[0][1] = 0.0f;
-        DAT_005bf9d0.m[1][1] = 0.5f;
-        DAT_005bf9d0.m[2][0] = 0.0f;
-        DAT_005bf9d0.m[2][1] = 0.0f;
-        DAT_005bf9d0.m[3][0] = 0.5f;
-        DAT_005bf9d0.m[3][1] = 0.5f;
+        GLI_g_stTextureMatrix.m[0][0] = 0.5f;
+        GLI_g_stTextureMatrix.m[1][0] = 0.0f;
+        GLI_g_stTextureMatrix.m[0][1] = 0.0f;
+        GLI_g_stTextureMatrix.m[1][1] = 0.5f;
+        GLI_g_stTextureMatrix.m[2][0] = 0.0f;
+        GLI_g_stTextureMatrix.m[2][1] = 0.0f;
+        GLI_g_stTextureMatrix.m[3][0] = 0.5f;
+        GLI_g_stTextureMatrix.m[3][1] = 0.5f;
         if (GLI_g_a_stTextureStages[_lStage].xTextureTransformFlags != 2.0f)
         {
             GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, _lStage, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_COUNT2);
             GLI_g_a_stTextureStages[_lStage].xTextureTransformFlags = 2.0f;
         }
-        GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_TEXTURE0 + _lStage, &DAT_005bf9d0);
+        GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_TEXTURE0 + _lStage, &GLI_g_stTextureMatrix);
     }
     else
     {
-        DAT_005bf9d0.m[0][0] = p_stMulti->a2_fDynamicRot[0] * p_stMulti->fScaleU;
-        DAT_005bf9d0.m[1][0] = p_stMulti->a2_fDynamicRot[1] * p_stMulti->fScaleU;
-        DAT_005bf9d0.m[0][1] = -(MTH_M_xMul(p_stMulti->a2_fDynamicRot[1], p_stMulti->fScaleV));
-        DAT_005bf9d0.m[1][1] = MTH_M_xMul(p_stMulti->a2_fDynamicRot[0], p_stMulti->fScaleV);
-        DAT_005bf9d0.m[2][0] = p_stMulti->a2_fDynamicTrans[0];
-        DAT_005bf9d0.m[2][1] = p_stMulti->a2_fDynamicTrans[1];
+        GLI_g_stTextureMatrix.m[0][0] = p_stMulti->a2_fDynamicRot[0] * p_stMulti->fScaleU;
+        GLI_g_stTextureMatrix.m[1][0] = p_stMulti->a2_fDynamicRot[1] * p_stMulti->fScaleU;
+        GLI_g_stTextureMatrix.m[0][1] = -(MTH_M_xMul(p_stMulti->a2_fDynamicRot[1], p_stMulti->fScaleV));
+        GLI_g_stTextureMatrix.m[1][1] = MTH_M_xMul(p_stMulti->a2_fDynamicRot[0], p_stMulti->fScaleV);
+        GLI_g_stTextureMatrix.m[2][0] = p_stMulti->a2_fDynamicTrans[0];
+        GLI_g_stTextureMatrix.m[2][1] = p_stMulti->a2_fDynamicTrans[1];
         if (GLI_g_a_stTextureStages[_lStage].xTextureTransformFlags != 2.0f)
         {
             GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, _lStage, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_COUNT2);
             GLI_g_a_stTextureStages[_lStage].xTextureTransformFlags = 2.0f;
         }
-        GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_TEXTURE0 + _lStage, &DAT_005bf9d0);
+        GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_TEXTURE0 + _lStage, &GLI_g_stTextureMatrix);
     }
 }
 
@@ -272,15 +272,15 @@ long GLI_DRV_bBeginScene(void)
 
 static __inline void GLI_vUnknownSetTexture(long _lStage)
 {
-    if (GLI_g_a_stTextureStages[_lStage].p_stTexture != (IDirect3DTexture8 *)DAT_007eafac->pst_Texture->p_stSpecParam)
+    if (GLI_g_a_stTextureStages[_lStage].p_stTexture != (IDirect3DTexture8 *)GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, _lStage, (IDirect3DTexture8 *)DAT_007eafac->pst_Texture->p_stSpecParam);
-        GLI_g_a_stTextureStages[_lStage].p_stTexture = (IDirect3DTexture8 *)DAT_007eafac->pst_Texture->p_stSpecParam;
+        GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, _lStage, (IDirect3DTexture8 *)GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam);
+        GLI_g_a_stTextureStages[_lStage].p_stTexture = (IDirect3DTexture8 *)GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam;
     }
-    GLI_vSetTextureTransform(_lStage, DAT_007eafac);
+    GLI_vSetTextureTransform(_lStage, GLI_g_p_stCurrentMultiMaterial);
 }
 
-void FUN_0047d3a0(void)
+void GLI_vSetMaterialStates(void)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
     long bAlpha;
@@ -298,9 +298,9 @@ void FUN_0047d3a0(void)
         GLI_M_vSetRenderState(GLI_g_stRenderStates.ulNormalizeNormals, D3DRS_NORMALIZENORMALS, FALSE);
         break;
     }
-    DAT_007eafac = p_stGlobals->hCurrentMaterial->a_stMultiMaterial;
-    GLI_BIG_GLOBALS->pvUnknown_5A590 = NULL;
-    if (DAT_007eafac->pst_Texture && DAT_007eafac->pst_Texture->ucIsLoaded)
+    GLI_g_p_stCurrentMultiMaterial = p_stGlobals->hCurrentMaterial->a_stMultiMaterial;
+    GLI_BIG_GLOBALS->lLightMapIsDrawn = FALSE;
+    if (GLI_g_p_stCurrentMultiMaterial->pst_Texture && GLI_g_p_stCurrentMultiMaterial->pst_Texture->ucIsLoaded)
         bAlpha = 1;
     else
         bAlpha = 0;
@@ -318,25 +318,25 @@ void FUN_0047d3a0(void)
         || (!(p_stGlobals->lCurrentDrawMask & 8) && p_stGlobals->xGlobalAlpha < 0.98f))
     {
         p_stGlobals->lClippingModeMask |= 0x8000;
-        if (bAlpha && !(DAT_007eafac->pst_Texture->ulTextureCaps & 8))
+        if (bAlpha && !(GLI_g_p_stCurrentMultiMaterial->pst_Texture->ulTextureCaps & 8))
             p_stGlobals->xTextureDontAcceptFog = 1;
         return;
     }
-    if (p_stGlobals->p_stObj && p_stGlobals->p_stObj->d_dfVertexTransparency && !p_stGlobals->p_stObj->ucUnknown0C && p_stGlobals->p_stObj->d_dfVertexTransparency[DAT_007eafac->ulSetMaterialFunction]
+    if (p_stGlobals->p_stObj && p_stGlobals->p_stObj->d_dfVertexTransparency && !p_stGlobals->p_stObj->ucUnknown0C && p_stGlobals->p_stObj->d_dfVertexTransparency[GLI_g_p_stCurrentMultiMaterial->ulSetMaterialFunction]
         && p_stGlobals->p_stObj->d_xListOfElementsTypes[0] == GEO_C_xElementIndexedTriangles)
     {
         p_stGlobals->lClippingModeMask |= 0x8000;
-        if (bAlpha && !(DAT_007eafac->pst_Texture->ulTextureCaps & 8))
+        if (bAlpha && !(GLI_g_p_stCurrentMultiMaterial->pst_Texture->ulTextureCaps & 8))
             p_stGlobals->xTextureDontAcceptFog = 1;
         return;
     }
-    FUN_00494fb0();
+    GLI_vApplyDrawState();
     p_stGlobals->lClippingModeMask &= ~0x8000;
     if (p_stGlobals->xFogIsOn)
     {
         if (p_stGlobals->p_stActiveFog)
         {
-            FUN_0047d090(p_stGlobals->p_stActiveFog);
+            GLI_vSetFog(p_stGlobals->p_stActiveFog);
             p_stGlobals->p_stLastComputedFog = p_stGlobals->p_stActiveFog;
             GLI_M_vSetRenderState(GLI_g_stRenderStates.ulFogEnable, D3DRS_FOGENABLE, TRUE);
         }
@@ -383,11 +383,11 @@ void FUN_0047d3a0(void)
     }
     if (bAlpha)
     {
-        switch (DAT_007eafac->c_Operator)
+        switch (GLI_g_p_stCurrentMultiMaterial->c_Operator)
         {
         case 2:
             GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, D3DRS_ZWRITEENABLE, TRUE);
-            if (DAT_007eafac->c_ColorOperator == 2)
+            if (GLI_g_p_stCurrentMultiMaterial->c_ColorOperator == 2)
             {
                 GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
                 GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaBlendEnable, D3DRS_ALPHABLENDENABLE, FALSE);
@@ -469,7 +469,7 @@ void FUN_0047d3a0(void)
             break;
         case 8:
             GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, D3DRS_ZWRITEENABLE, TRUE);
-            if (DAT_007eafac->c_ColorOperator == 2)
+            if (GLI_g_p_stCurrentMultiMaterial->c_ColorOperator == 2)
             {
                 GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, TRUE);
                 GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaBlendEnable, D3DRS_ALPHABLENDENABLE, FALSE);
@@ -504,7 +504,7 @@ void FUN_0047d3a0(void)
             GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, D3DRS_ZWRITEENABLE, TRUE);
             break;
         }
-        if (GLI_BIG_GLOBALS->p_stObj && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && !GLI_BIG_GLOBALS->p_stObj->ucUnknown0C && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[DAT_007eafac->ulSetMaterialFunction])
+        if (GLI_BIG_GLOBALS->p_stObj && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && !GLI_BIG_GLOBALS->p_stObj->ucUnknown0C && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[GLI_g_p_stCurrentMultiMaterial->ulSetMaterialFunction])
         {
             GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, D3DRS_ZWRITEENABLE, FALSE);
             GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
@@ -518,32 +518,32 @@ void FUN_0047d3a0(void)
             GLI_M_vSetRenderState(GLI_g_stRenderStates.ulSrcBlend, D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
             GLI_M_vSetRenderState(GLI_g_stRenderStates.ulDestBlend, D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
         }
-        if ((DAT_007eafac->ulTextureProperties & 3) == 0)
+        if ((GLI_g_p_stCurrentMultiMaterial->ulTextureProperties & 3) == 0)
         {
             GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressU, 0, D3DTSS_ADDRESSU, D3DTADDRESS_CLAMP);
             GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressV, 0, D3DTSS_ADDRESSV, D3DTADDRESS_CLAMP);
         }
-        else if ((DAT_007eafac->ulTextureProperties & 3) == 1)
+        else if ((GLI_g_p_stCurrentMultiMaterial->ulTextureProperties & 3) == 1)
         {
             GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressU, 0, D3DTSS_ADDRESSU, D3DTADDRESS_WRAP);
             GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressV, 0, D3DTSS_ADDRESSV, D3DTADDRESS_CLAMP);
         }
-        else if ((DAT_007eafac->ulTextureProperties & 3) == 2)
+        else if ((GLI_g_p_stCurrentMultiMaterial->ulTextureProperties & 3) == 2)
         {
             GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressU, 0, D3DTSS_ADDRESSU, D3DTADDRESS_CLAMP);
             GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressV, 0, D3DTSS_ADDRESSV, D3DTADDRESS_WRAP);
         }
-        else if ((DAT_007eafac->ulTextureProperties & 3) == 3)
+        else if ((GLI_g_p_stCurrentMultiMaterial->ulTextureProperties & 3) == 3)
         {
             GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressU, 0, D3DTSS_ADDRESSU, D3DTADDRESS_WRAP);
             GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressV, 0, D3DTSS_ADDRESSV, D3DTADDRESS_WRAP);
         }
-        if (GLI_g_a_stTextureStages[0].p_stTexture != (IDirect3DTexture8 *)DAT_007eafac->pst_Texture->p_stSpecParam)
+        if (GLI_g_a_stTextureStages[0].p_stTexture != (IDirect3DTexture8 *)GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam)
         {
-            GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, (IDirect3DTexture8 *)DAT_007eafac->pst_Texture->p_stSpecParam);
-            GLI_g_a_stTextureStages[0].p_stTexture = (IDirect3DTexture8 *)DAT_007eafac->pst_Texture->p_stSpecParam;
+            GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, (IDirect3DTexture8 *)GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam);
+            GLI_g_a_stTextureStages[0].p_stTexture = (IDirect3DTexture8 *)GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam;
         }
-        GLI_vSetTextureTransform(0, DAT_007eafac);
+        GLI_vSetTextureTransform(0, GLI_g_p_stCurrentMultiMaterial);
     }
     else
     {
@@ -562,7 +562,7 @@ void FUN_0047d3a0(void)
         {
             if (p_stGlobals->p_stActiveFog)
             {
-                FUN_0047d090(p_stGlobals->p_stActiveFog);
+                GLI_vSetFog(p_stGlobals->p_stActiveFog);
                 p_stGlobals->p_stLastComputedFog = p_stGlobals->p_stActiveFog;
                 GLI_M_vSetRenderState(GLI_g_stRenderStates.ulFogEnable, D3DRS_FOGENABLE, TRUE);
             }
@@ -579,7 +579,7 @@ void FUN_0047d3a0(void)
     }
 }
 
-void FUN_0047e9b0(void)
+void GLI_vSetZWriteOfMaterial(void)
 {
     if (GLI_BIG_GLOBALS->lCurrentDrawMask & GLI_C_lIsWriteZBuffer)
     {
@@ -599,34 +599,34 @@ void FUN_0047e9b0(void)
     }
 }
 
-void FUN_0047ea10(void)
+void GLI_vSetMaterialStatesOfSortedElement(void)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
     unsigned char ucAdditive = 0;
     long bFog;
 
-    DAT_007eafac = p_stGlobals->hCurrentMaterial->a_stMultiMaterial;
+    GLI_g_p_stCurrentMultiMaterial = p_stGlobals->hCurrentMaterial->a_stMultiMaterial;
     GLI_M_vSetTextureBlendState(1, D3DTSS_COLOROP, D3DTOP_DISABLE);
     GLI_M_vSetTextureBlendState(1, D3DTSS_COLORARG1, D3DTA_TEXTURE);
     GLI_M_vSetTextureBlendState(1, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
     GLI_M_vSetTextureBlendState(1, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
     GLI_M_vSetTextureBlendState(1, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
     GLI_M_vSetTextureBlendState(1, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
-    GLI_BIG_GLOBALS->pvUnknown_5A590 = NULL;
-    FUN_00494fb0();
+    GLI_BIG_GLOBALS->lLightMapIsDrawn = FALSE;
+    GLI_vApplyDrawState();
     GLI_M_vSetCullMode(D3DCULL_NONE);
-    if (DAT_007eafac->c_Operator != 0xFF)
+    if (GLI_g_p_stCurrentMultiMaterial->c_Operator != 0xFF)
     {
-        if (DAT_007eafac->pst_Texture && DAT_007eafac->pst_Texture->ucIsLoaded)
+        if (GLI_g_p_stCurrentMultiMaterial->pst_Texture && GLI_g_p_stCurrentMultiMaterial->pst_Texture->ucIsLoaded)
         {
-            switch (DAT_007eafac->c_Operator)
+            switch (GLI_g_p_stCurrentMultiMaterial->c_Operator)
             {
             case 3:
                 if (p_stGlobals->xFogIsOn)
                 {
                     if (p_stGlobals->p_stActiveFog)
                     {
-                        FUN_0047d090(p_stGlobals->p_stActiveFog);
+                        GLI_vSetFog(p_stGlobals->p_stActiveFog);
                         p_stGlobals->p_stLastComputedFog = p_stGlobals->p_stActiveFog;
                         GLI_M_vSetRenderState(GLI_g_stRenderStates.ulFogEnable, D3DRS_FOGENABLE, TRUE);
                     }
@@ -635,7 +635,7 @@ void FUN_0047ea10(void)
                 {
                     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulFogEnable, D3DRS_FOGENABLE, FALSE);
                 }
-                if (DAT_007eafac->c_ColorOperator == 2)
+                if (GLI_g_p_stCurrentMultiMaterial->c_ColorOperator == 2)
                 {
                     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
                     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaBlendEnable, D3DRS_ALPHABLENDENABLE, TRUE);
@@ -663,7 +663,7 @@ void FUN_0047ea10(void)
                 }
                 break;
             case 8:
-                if (DAT_007eafac->c_ColorOperator == 2)
+                if (GLI_g_p_stCurrentMultiMaterial->c_ColorOperator == 2)
                 {
                     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, TRUE);
                     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaBlendEnable, D3DRS_ALPHABLENDENABLE, FALSE);
@@ -732,7 +732,7 @@ void FUN_0047ea10(void)
                 {
                     if (p_stGlobals->p_stActiveFog)
                     {
-                        FUN_0047d090(p_stGlobals->p_stActiveFog);
+                        GLI_vSetFog(p_stGlobals->p_stActiveFog);
                         p_stGlobals->p_stLastComputedFog = p_stGlobals->p_stActiveFog;
                     }
                 }
@@ -754,7 +754,7 @@ void FUN_0047ea10(void)
                 {
                     if (p_stGlobals->p_stActiveFog)
                     {
-                        FUN_0047d090(p_stGlobals->p_stActiveFog);
+                        GLI_vSetFog(p_stGlobals->p_stActiveFog);
                         p_stGlobals->p_stLastComputedFog = p_stGlobals->p_stActiveFog;
                     }
                 }
@@ -767,7 +767,7 @@ void FUN_0047ea10(void)
                 {
                     if (p_stGlobals->p_stActiveFog)
                     {
-                        FUN_0047d090(p_stGlobals->p_stActiveFog);
+                        GLI_vSetFog(p_stGlobals->p_stActiveFog);
                         p_stGlobals->p_stLastComputedFog = p_stGlobals->p_stActiveFog;
                         GLI_M_vSetRenderState(GLI_g_stRenderStates.ulFogEnable, D3DRS_FOGENABLE, TRUE);
                     }
@@ -788,33 +788,33 @@ void FUN_0047ea10(void)
                 GLI_M_vSetRenderState(GLI_g_stRenderStates.ulDestBlend, D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
                 break;
             }
-            if ((DAT_007eafac->ulTextureProperties & 3) == 0)
+            if ((GLI_g_p_stCurrentMultiMaterial->ulTextureProperties & 3) == 0)
             {
                 GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressU, 0, D3DTSS_ADDRESSU, D3DTADDRESS_CLAMP);
                 GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressV, 0, D3DTSS_ADDRESSV, D3DTADDRESS_CLAMP);
             }
-            else if ((DAT_007eafac->ulTextureProperties & 3) == 1)
+            else if ((GLI_g_p_stCurrentMultiMaterial->ulTextureProperties & 3) == 1)
             {
                 GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressU, 0, D3DTSS_ADDRESSU, D3DTADDRESS_WRAP);
                 GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressV, 0, D3DTSS_ADDRESSV, D3DTADDRESS_CLAMP);
             }
-            else if ((DAT_007eafac->ulTextureProperties & 3) == 2)
+            else if ((GLI_g_p_stCurrentMultiMaterial->ulTextureProperties & 3) == 2)
             {
                 GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressU, 0, D3DTSS_ADDRESSU, D3DTADDRESS_CLAMP);
                 GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressV, 0, D3DTSS_ADDRESSV, D3DTADDRESS_WRAP);
             }
-            else if ((DAT_007eafac->ulTextureProperties & 3) == 3)
+            else if ((GLI_g_p_stCurrentMultiMaterial->ulTextureProperties & 3) == 3)
             {
                 GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressU, 0, D3DTSS_ADDRESSU, D3DTADDRESS_WRAP);
                 GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressV, 0, D3DTSS_ADDRESSV, D3DTADDRESS_WRAP);
             }
-            if (GLI_g_a_stTextureStages[0].p_stTexture != (IDirect3DTexture8 *)DAT_007eafac->pst_Texture->p_stSpecParam)
+            if (GLI_g_a_stTextureStages[0].p_stTexture != (IDirect3DTexture8 *)GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam)
             {
-                GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, (IDirect3DTexture8 *)DAT_007eafac->pst_Texture->p_stSpecParam);
-                GLI_g_a_stTextureStages[0].p_stTexture = (IDirect3DTexture8 *)DAT_007eafac->pst_Texture->p_stSpecParam;
+                GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, (IDirect3DTexture8 *)GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam);
+                GLI_g_a_stTextureStages[0].p_stTexture = (IDirect3DTexture8 *)GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam;
             }
-            GLI_vSetTextureTransform(0, DAT_007eafac);
-            if (ucAdditive && GLI_BIG_GLOBALS->p_stObj && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && !GLI_BIG_GLOBALS->p_stObj->ucUnknown0C && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[DAT_007eafac->ulSetMaterialFunction])
+            GLI_vSetTextureTransform(0, GLI_g_p_stCurrentMultiMaterial);
+            if (ucAdditive && GLI_BIG_GLOBALS->p_stObj && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && !GLI_BIG_GLOBALS->p_stObj->ucUnknown0C && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[GLI_g_p_stCurrentMultiMaterial->ulSetMaterialFunction])
             {
                 GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
                 GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaBlendEnable, D3DRS_ALPHABLENDENABLE, TRUE);
@@ -834,7 +834,7 @@ void FUN_0047ea10(void)
             {
                 if (p_stGlobals->p_stActiveFog)
                 {
-                    FUN_0047d090(p_stGlobals->p_stActiveFog);
+                    GLI_vSetFog(p_stGlobals->p_stActiveFog);
                     p_stGlobals->p_stLastComputedFog = p_stGlobals->p_stActiveFog;
                     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulFogEnable, D3DRS_FOGENABLE, TRUE);
                 }
@@ -861,26 +861,26 @@ void FUN_0047fe10(void)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
 
-    DAT_007eafac = p_stGlobals->hCurrentMaterial->a_stMultiMaterial;
+    GLI_g_p_stCurrentMultiMaterial = p_stGlobals->hCurrentMaterial->a_stMultiMaterial;
     GLI_M_vSetCullMode(D3DCULL_NONE);
-    if (DAT_007eafac->pst_Texture)
+    if (GLI_g_p_stCurrentMultiMaterial->pst_Texture)
     {
-        if ((DAT_007eafac->ulTextureProperties & 3) == 0)
+        if ((GLI_g_p_stCurrentMultiMaterial->ulTextureProperties & 3) == 0)
         {
             GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressU, 0, D3DTSS_ADDRESSU, D3DTADDRESS_CLAMP);
             GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressV, 0, D3DTSS_ADDRESSV, D3DTADDRESS_CLAMP);
         }
-        else if ((DAT_007eafac->ulTextureProperties & 3) == 1)
+        else if ((GLI_g_p_stCurrentMultiMaterial->ulTextureProperties & 3) == 1)
         {
             GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressU, 0, D3DTSS_ADDRESSU, D3DTADDRESS_WRAP);
             GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressV, 0, D3DTSS_ADDRESSV, D3DTADDRESS_CLAMP);
         }
-        else if ((DAT_007eafac->ulTextureProperties & 3) == 2)
+        else if ((GLI_g_p_stCurrentMultiMaterial->ulTextureProperties & 3) == 2)
         {
             GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressU, 0, D3DTSS_ADDRESSU, D3DTADDRESS_CLAMP);
             GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressV, 0, D3DTSS_ADDRESSV, D3DTADDRESS_WRAP);
         }
-        else if ((DAT_007eafac->ulTextureProperties & 3) == 3)
+        else if ((GLI_g_p_stCurrentMultiMaterial->ulTextureProperties & 3) == 3)
         {
             GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressU, 0, D3DTSS_ADDRESSU, D3DTADDRESS_WRAP);
             GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressV, 0, D3DTSS_ADDRESSV, D3DTADDRESS_WRAP);
@@ -889,7 +889,7 @@ void FUN_0047fe10(void)
         {
             if (p_stGlobals->p_stActiveFog)
             {
-                FUN_0047d090(p_stGlobals->p_stActiveFog);
+                GLI_vSetFog(p_stGlobals->p_stActiveFog);
                 p_stGlobals->p_stLastComputedFog = p_stGlobals->p_stActiveFog;
                 GLI_M_vSetRenderState(GLI_g_stRenderStates.ulFogEnable, D3DRS_FOGENABLE, TRUE);
             }
@@ -898,8 +898,8 @@ void FUN_0047fe10(void)
         {
             GLI_M_vSetRenderState(GLI_g_stRenderStates.ulFogEnable, D3DRS_FOGENABLE, FALSE);
         }
-        FUN_00494fb0();
-        switch (DAT_007eafac->c_Operator)
+        GLI_vApplyDrawState();
+        switch (GLI_g_p_stCurrentMultiMaterial->c_Operator)
         {
         case 2:
             GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
@@ -995,11 +995,11 @@ void FUN_0047fe10(void)
         default:
             break;
         }
-        GLI_vSetTextureTransform(0, DAT_007eafac);
-        if (GLI_g_a_stTextureStages[0].p_stTexture != (IDirect3DTexture8 *)DAT_007eafac->pst_Texture->p_stSpecParam)
+        GLI_vSetTextureTransform(0, GLI_g_p_stCurrentMultiMaterial);
+        if (GLI_g_a_stTextureStages[0].p_stTexture != (IDirect3DTexture8 *)GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam)
         {
-            GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, (IDirect3DTexture8 *)DAT_007eafac->pst_Texture->p_stSpecParam);
-            GLI_g_a_stTextureStages[0].p_stTexture = (IDirect3DTexture8 *)DAT_007eafac->pst_Texture->p_stSpecParam;
+            GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, (IDirect3DTexture8 *)GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam);
+            GLI_g_a_stTextureStages[0].p_stTexture = (IDirect3DTexture8 *)GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam;
         }
     }
     else
@@ -1031,9 +1031,9 @@ void FUN_00480bd0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long *d_
         && p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != 8
         && p_stElement->hVisualMaterial->a_stMultiMaterial[0].pst_Texture
         && !(p_stElement->hVisualMaterial->a_stMultiMaterial[0].pst_Texture->ulTextureCaps & 0x100))
-        p_stElement->ulUnknown48 = 6;
+        p_stElement->ulMultiTextureFunction = 6;
     else
-        p_stElement->ulUnknown48 = 0;
+        p_stElement->ulMultiTextureFunction = 0;
 }
 
 void FUN_00480c20(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
@@ -1044,9 +1044,9 @@ void FUN_00480c20(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
             && p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != 8
             && p_stElement->hVisualMaterial->a_stMultiMaterial[0].pst_Texture
             && !(p_stElement->hVisualMaterial->a_stMultiMaterial[0].pst_Texture->ulTextureCaps & 0x100))
-            p_stElement->ulUnknown48 = 7;
+            p_stElement->ulMultiTextureFunction = 7;
         else
-            p_stElement->ulUnknown48 = 0;
+            p_stElement->ulMultiTextureFunction = 0;
     }
 }
 
@@ -1059,7 +1059,7 @@ void FUN_00480c60(void)
     }
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaBlendEnable, D3DRS_ALPHABLENDENABLE, FALSE);
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, D3DRS_ZWRITEENABLE, TRUE);
-    GLI_M_vSetAddress(0, DAT_007eafac->ulTextureProperties);
+    GLI_M_vSetAddress(0, GLI_g_p_stCurrentMultiMaterial->ulTextureProperties);
     GLI_M_vSetTextureBlendState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
     GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
     GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
@@ -1067,8 +1067,8 @@ void FUN_00480c60(void)
     GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
     GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
     GLI_vUnknownSetTexture(0);
-    DAT_007eafac++;
-    GLI_M_vSetAddress(1, DAT_007eafac->ulTextureProperties);
+    GLI_g_p_stCurrentMultiMaterial++;
+    GLI_M_vSetAddress(1, GLI_g_p_stCurrentMultiMaterial->ulTextureProperties);
     GLI_M_vSetTextureBlendState(1, D3DTSS_COLOROP, D3DTOP_BLENDCURRENTALPHA);
     GLI_M_vSetTextureBlendState(1, D3DTSS_COLORARG1, D3DTA_TEXTURE);
     GLI_M_vSetTextureBlendState(1, D3DTSS_COLORARG2, D3DTA_CURRENT);
@@ -1087,7 +1087,7 @@ void FUN_00481450(void)
     }
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaBlendEnable, D3DRS_ALPHABLENDENABLE, FALSE);
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, D3DRS_ZWRITEENABLE, TRUE);
-    GLI_M_vSetAddress(0, DAT_007eafac->ulTextureProperties);
+    GLI_M_vSetAddress(0, GLI_g_p_stCurrentMultiMaterial->ulTextureProperties);
     GLI_M_vSetTextureBlendState(0, D3DTSS_COLOROP, D3DTOP_MODULATE);
     GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
     GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
@@ -1095,8 +1095,8 @@ void FUN_00481450(void)
     GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
     GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
     GLI_vUnknownSetTexture(0);
-    DAT_007eafac++;
-    GLI_M_vSetAddress(1, DAT_007eafac->ulTextureProperties);
+    GLI_g_p_stCurrentMultiMaterial++;
+    GLI_M_vSetAddress(1, GLI_g_p_stCurrentMultiMaterial->ulTextureProperties);
     GLI_M_vSetTextureBlendState(1, D3DTSS_COLOROP, D3DTOP_ADD);
     GLI_M_vSetTextureBlendState(1, D3DTSS_COLORARG1, D3DTA_CURRENT);
     GLI_M_vSetTextureBlendState(1, D3DTSS_COLORARG2, D3DTA_TEXTURE);
@@ -1115,7 +1115,7 @@ void FUN_00481c40(void)
     }
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaBlendEnable, D3DRS_ALPHABLENDENABLE, FALSE);
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, D3DRS_ZWRITEENABLE, TRUE);
-    GLI_M_vSetAddress(0, DAT_007eafac->ulTextureProperties);
+    GLI_M_vSetAddress(0, GLI_g_p_stCurrentMultiMaterial->ulTextureProperties);
     GLI_M_vSetTextureBlendState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
     GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
     GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
@@ -1123,8 +1123,8 @@ void FUN_00481c40(void)
     GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
     GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
     GLI_vUnknownSetTexture(0);
-    DAT_007eafac++;
-    GLI_M_vSetAddress(1, DAT_007eafac->ulTextureProperties);
+    GLI_g_p_stCurrentMultiMaterial++;
+    GLI_M_vSetAddress(1, GLI_g_p_stCurrentMultiMaterial->ulTextureProperties);
     GLI_M_vSetTextureBlendState(1, D3DTSS_COLOROP, D3DTOP_MODULATE);
     GLI_M_vSetTextureBlendState(1, D3DTSS_COLORARG1, D3DTA_CURRENT);
     GLI_M_vSetTextureBlendState(1, D3DTSS_COLORARG2, D3DTA_TEXTURE);
@@ -1137,13 +1137,13 @@ void FUN_00481c40(void)
 void FUN_00482420(void)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
-    struct GLI_tdstElementBuffers_ *p_stBuffers = (struct GLI_tdstElementBuffers_ *)((struct GEO_tdstElementIndexedTriangles_ *)p_stGlobals->p_stObj->d_stListOfElements[p_stGlobals->wUnknown_5A6DC])->p_xSpecialValue;
+    struct GLI_tdstElementBuffers_ *p_stBuffers = (struct GLI_tdstElementBuffers_ *)((struct GEO_tdstElementIndexedTriangles_ *)p_stGlobals->p_stObj->d_stListOfElements[p_stGlobals->xCurrentElement])->p_xSpecialValue;
 
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaBlendEnable, D3DRS_ALPHABLENDENABLE, FALSE);
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, D3DRS_ZWRITEENABLE, TRUE);
-    GLI_M_vSetAddress(0, DAT_007eafac->ulTextureProperties);
-    if ((GLI_BIG_GLOBALS->p_stObj->ulUnknown58 & 0x40) != 0)
+    GLI_M_vSetAddress(0, GLI_g_p_stCurrentMultiMaterial->ulTextureProperties);
+    if ((GLI_BIG_GLOBALS->p_stObj->ulSpecialDrawFlags & GEO_C_ulDrawAllLights) != 0)
     {
         GLI_M_vSetTextureBlendState(0, D3DTSS_COLOROP, D3DTOP_MODULATE);
         GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
@@ -1168,23 +1168,23 @@ void FUN_00482420(void)
         GLI_M_vSetTextureBlendState(1, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
         GLI_M_vSetTextureBlendState(1, D3DTSS_ALPHAARG1, D3DTA_CURRENT);
         GLI_M_vSetTextureBlendState(1, D3DTSS_ALPHAARG2, D3DTA_TEXTURE);
-        if (GLI_g_a_stTextureStages[1].p_stTexture != (IDirect3DTexture8 *)GLI_BIG_GLOBALS->p_stUnknown_5A58C->p_stSpecParam)
+        if (GLI_g_a_stTextureStages[1].p_stTexture != (IDirect3DTexture8 *)GLI_BIG_GLOBALS->p_stLightMapTexture->p_stSpecParam)
         {
-            GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 1, (IDirect3DTexture8 *)GLI_BIG_GLOBALS->p_stUnknown_5A58C->p_stSpecParam);
-            GLI_g_a_stTextureStages[1].p_stTexture = (IDirect3DTexture8 *)GLI_BIG_GLOBALS->p_stUnknown_5A58C->p_stSpecParam;
+            GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 1, (IDirect3DTexture8 *)GLI_BIG_GLOBALS->p_stLightMapTexture->p_stSpecParam);
+            GLI_g_a_stTextureStages[1].p_stTexture = (IDirect3DTexture8 *)GLI_BIG_GLOBALS->p_stLightMapTexture->p_stSpecParam;
         }
-        if (GLI_g_a_stTextureStages[1].xTexCoordIndex != (float)p_stBuffers->ulUnknown04)
+        if (GLI_g_a_stTextureStages[1].xTexCoordIndex != (float)p_stBuffers->ulLightMapUVStage)
         {
-            GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 1, D3DTSS_TEXCOORDINDEX, p_stBuffers->ulUnknown04);
-            GLI_g_a_stTextureStages[1].xTexCoordIndex = (float)p_stBuffers->ulUnknown04;
+            GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 1, D3DTSS_TEXCOORDINDEX, p_stBuffers->ulLightMapUVStage);
+            GLI_g_a_stTextureStages[1].xTexCoordIndex = (float)p_stBuffers->ulLightMapUVStage;
         }
     }
-    DAT_005bf9d0.m[0][0] = 1.0f;
-    DAT_005bf9d0.m[1][1] = 1.0f;
-    DAT_005bf9d0.m[2][0] = 0.0f;
-    DAT_005bf9d0.m[2][1] = 0.0f;
-    DAT_005bf9d0.m[0][1] = 0.0f;
-    DAT_005bf9d0.m[1][0] = 0.0f;
+    GLI_g_stTextureMatrix.m[0][0] = 1.0f;
+    GLI_g_stTextureMatrix.m[1][1] = 1.0f;
+    GLI_g_stTextureMatrix.m[2][0] = 0.0f;
+    GLI_g_stTextureMatrix.m[2][1] = 0.0f;
+    GLI_g_stTextureMatrix.m[0][1] = 0.0f;
+    GLI_g_stTextureMatrix.m[1][0] = 0.0f;
     if (!DAT_005f5e30)
     {
         if (GLI_g_a_stTextureStages[1].xTextureTransformFlags != 0.0f)
@@ -1194,7 +1194,7 @@ void FUN_00482420(void)
         }
         DAT_005f5e30 = TRUE;
     }
-    GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_TEXTURE1, &DAT_005bf9d0);
+    GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_TEXTURE1, &GLI_g_stTextureMatrix);
     GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[1].ulAddressU, 1, D3DTSS_ADDRESSU, D3DTADDRESS_CLAMP);
     GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[1].ulAddressV, 1, D3DTSS_ADDRESSV, D3DTADDRESS_CLAMP);
 }
@@ -1204,7 +1204,7 @@ void FUN_00482d60(void)
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaBlendEnable, D3DRS_ALPHABLENDENABLE, FALSE);
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, D3DRS_ZWRITEENABLE, TRUE);
-    GLI_M_vSetAddress(0, DAT_007eafac->ulTextureProperties);
+    GLI_M_vSetAddress(0, GLI_g_p_stCurrentMultiMaterial->ulTextureProperties);
     GLI_M_vSetTextureBlendState(0, D3DTSS_COLOROP, D3DTOP_MODULATE2X);
     GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
     GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
@@ -1214,14 +1214,14 @@ void FUN_00482d60(void)
     GLI_vUnknownSetTexture(0);
 }
 
-void FUN_004831a0(unsigned long ulFunction)
+void GLI_vSetMultiTextureStates(unsigned long ulFunction)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
     long bAlpha;
 
-    DAT_007eafac = p_stGlobals->hCurrentMaterial->a_stMultiMaterial;
-    GLI_BIG_GLOBALS->pvUnknown_5A590 = NULL;
-    if (DAT_007eafac->pst_Texture && DAT_007eafac->pst_Texture->ucIsLoaded)
+    GLI_g_p_stCurrentMultiMaterial = p_stGlobals->hCurrentMaterial->a_stMultiMaterial;
+    GLI_BIG_GLOBALS->lLightMapIsDrawn = FALSE;
+    if (GLI_g_p_stCurrentMultiMaterial->pst_Texture && GLI_g_p_stCurrentMultiMaterial->pst_Texture->ucIsLoaded)
         bAlpha = 1;
     else
         bAlpha = 0;
@@ -1233,25 +1233,25 @@ void FUN_004831a0(unsigned long ulFunction)
         || (!(p_stGlobals->lCurrentDrawMask & 8) && p_stGlobals->xGlobalAlpha < 0.98f))
     {
         p_stGlobals->lClippingModeMask |= 0x8000;
-        if (bAlpha && !(DAT_007eafac->pst_Texture->ulTextureCaps & 8))
+        if (bAlpha && !(GLI_g_p_stCurrentMultiMaterial->pst_Texture->ulTextureCaps & 8))
             p_stGlobals->xTextureDontAcceptFog = 1;
         return;
     }
-    if (p_stGlobals->p_stObj && p_stGlobals->p_stObj->d_dfVertexTransparency && !p_stGlobals->p_stObj->ucUnknown0C && p_stGlobals->p_stObj->d_dfVertexTransparency[DAT_007eafac->ulSetMaterialFunction]
+    if (p_stGlobals->p_stObj && p_stGlobals->p_stObj->d_dfVertexTransparency && !p_stGlobals->p_stObj->ucUnknown0C && p_stGlobals->p_stObj->d_dfVertexTransparency[GLI_g_p_stCurrentMultiMaterial->ulSetMaterialFunction]
         && p_stGlobals->p_stObj->d_xListOfElementsTypes[0] == GEO_C_xElementIndexedTriangles)
     {
         p_stGlobals->lClippingModeMask |= 0x8000;
-        if (bAlpha && !(DAT_007eafac->pst_Texture->ulTextureCaps & 8))
+        if (bAlpha && !(GLI_g_p_stCurrentMultiMaterial->pst_Texture->ulTextureCaps & 8))
             p_stGlobals->xTextureDontAcceptFog = 1;
         return;
     }
-    FUN_00494fb0();
+    GLI_vApplyDrawState();
     p_stGlobals->lClippingModeMask &= ~0x8000;
     if (p_stGlobals->xFogIsOn)
     {
         if (p_stGlobals->p_stActiveFog)
         {
-            FUN_0047d090(p_stGlobals->p_stActiveFog);
+            GLI_vSetFog(p_stGlobals->p_stActiveFog);
             p_stGlobals->p_stLastComputedFog = p_stGlobals->p_stActiveFog;
             GLI_M_vSetRenderState(GLI_g_stRenderStates.ulFogEnable, D3DRS_FOGENABLE, TRUE);
         }
@@ -1319,7 +1319,7 @@ void FUN_004831a0(unsigned long ulFunction)
     }
 }
 
-void FUN_004834a0(unsigned long ulFunction)
+void GLI_vPrepareMultiTextureMaterial(unsigned long ulFunction)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
     struct GLI_tdstMaterial_ *hMaterial;
@@ -1332,7 +1332,7 @@ void FUN_004834a0(unsigned long ulFunction)
         p_stGlobals->hCurrentMaterial = gs_hDefaultMaterial;
     p_stGlobals->lCurrentDrawMask = p_stGlobals->lDrawModeMask & p_stGlobals->hCurrentMaterial->ulMaterialType;
     GLI_xRefreshAnimatedTexture(p_stGlobals->hCurrentMaterial);
-    FUN_004831a0(ulFunction);
+    GLI_vSetMultiTextureStates(ulFunction);
     if (p_stGlobals->lCurrentDrawMask & GLI_C_lIsNotGrided)
     {
         xAlpha = 1.0f;
@@ -1381,46 +1381,46 @@ void FUN_004834a0(unsigned long ulFunction)
         p_stGlobals->GLI_stColorsMul.xB = 0.0f;
         p_stGlobals->GLI_stColorsMul.xA = 0.0f;
     }
-    p_stGlobals->GLI_stColorsAdd.xR += DAT_005f5e20;
-    p_stGlobals->GLI_stColorsAdd.xG += DAT_005f5e20;
-    p_stGlobals->GLI_stColorsAdd.xB += DAT_005f5e20;
-    p_stGlobals->GLI_stColorsMul.xR += DAT_005f5e20;
-    p_stGlobals->GLI_stColorsMul.xG += DAT_005f5e20;
-    p_stGlobals->GLI_stColorsMul.xB += DAT_005f5e20;
+    p_stGlobals->GLI_stColorsAdd.xR += GLI_g_xAddedBrightness;
+    p_stGlobals->GLI_stColorsAdd.xG += GLI_g_xAddedBrightness;
+    p_stGlobals->GLI_stColorsAdd.xB += GLI_g_xAddedBrightness;
+    p_stGlobals->GLI_stColorsMul.xR += GLI_g_xAddedBrightness;
+    p_stGlobals->GLI_stColorsMul.xG += GLI_g_xAddedBrightness;
+    p_stGlobals->GLI_stColorsMul.xB += GLI_g_xAddedBrightness;
 }
 
-long FUN_00483760(long *p_lStage, struct GLI_tdstElementBuffers_ *p_stBuffers, unsigned long ulFunction)
+long GLI_lSetNextTextureStage(long *p_lStage, struct GLI_tdstElementBuffers_ *p_stBuffers, unsigned long ulFunction)
 {
     long bTransparency;
     long bEqual;
 
-    while (DAT_007eafac->c_Flags & 0x40)
+    while (GLI_g_p_stCurrentMultiMaterial->c_Flags & 0x40)
     {
-        bEqual = DAT_007eafac->c_Operator == 8 && !DAT_005f5e3a;
+        bEqual = GLI_g_p_stCurrentMultiMaterial->c_Operator == 8 && !DAT_005f5e3a;
         if (bEqual)
         {
             GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZFunc, D3DRS_ZFUNC, D3DCMP_EQUAL);
             DAT_005f5e3a = TRUE;
         }
-        DAT_007eafac++;
-        if (DAT_007eafac->c_Operator != 255)
+        GLI_g_p_stCurrentMultiMaterial++;
+        if (GLI_g_p_stCurrentMultiMaterial->c_Operator != 255)
         {
-            if ((DAT_007eafac->ulTextureProperties & 3) == 0)
+            if ((GLI_g_p_stCurrentMultiMaterial->ulTextureProperties & 3) == 0)
             {
                 GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressU, 0, D3DTSS_ADDRESSU, D3DTADDRESS_CLAMP);
                 GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressV, 0, D3DTSS_ADDRESSV, D3DTADDRESS_CLAMP);
             }
-            else if ((DAT_007eafac->ulTextureProperties & 3) == 1)
+            else if ((GLI_g_p_stCurrentMultiMaterial->ulTextureProperties & 3) == 1)
             {
                 GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressU, 0, D3DTSS_ADDRESSU, D3DTADDRESS_WRAP);
                 GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressV, 0, D3DTSS_ADDRESSV, D3DTADDRESS_CLAMP);
             }
-            else if ((DAT_007eafac->ulTextureProperties & 3) == 2)
+            else if ((GLI_g_p_stCurrentMultiMaterial->ulTextureProperties & 3) == 2)
             {
                 GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressU, 0, D3DTSS_ADDRESSU, D3DTADDRESS_CLAMP);
                 GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressV, 0, D3DTSS_ADDRESSV, D3DTADDRESS_WRAP);
             }
-            else if ((DAT_007eafac->ulTextureProperties & 3) == 3)
+            else if ((GLI_g_p_stCurrentMultiMaterial->ulTextureProperties & 3) == 3)
             {
                 GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressU, 0, D3DTSS_ADDRESSU, D3DTADDRESS_WRAP);
                 GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressV, 0, D3DTSS_ADDRESSV, D3DTADDRESS_WRAP);
@@ -1430,14 +1430,14 @@ long FUN_00483760(long *p_lStage, struct GLI_tdstElementBuffers_ *p_stBuffers, u
         {
             GLI_M_vSetRenderState(GLI_g_stRenderStates.ulFogEnable, D3DRS_FOGENABLE, TRUE);
         }
-        switch (DAT_007eafac->c_Operator)
+        switch (GLI_g_p_stCurrentMultiMaterial->c_Operator)
         {
         case 9:
         case 255:
             (*p_lStage)++;
             continue;
         case 2:
-            if (DAT_007eafac->c_ColorOperator == 2)
+            if (GLI_g_p_stCurrentMultiMaterial->c_ColorOperator == 2)
             {
                 GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
                 GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaBlendEnable, D3DRS_ALPHABLENDENABLE, FALSE);
@@ -1464,7 +1464,7 @@ long FUN_00483760(long *p_lStage, struct GLI_tdstElementBuffers_ *p_stBuffers, u
                 GLI_M_vSetRenderState(GLI_g_stRenderStates.ulDestBlend, D3DRS_DESTBLEND, D3DBLEND_ZERO);
             }
             if (GLI_BIG_GLOBALS->p_stObj != NULL && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency != 0 && !GLI_BIG_GLOBALS->p_stObj->ucUnknown0C
-                && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[DAT_007eafac->ulSetMaterialFunction] != NULL)
+                && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[GLI_g_p_stCurrentMultiMaterial->ulSetMaterialFunction] != NULL)
                 bTransparency = 1;
             else
                 bTransparency = 0;
@@ -1499,7 +1499,7 @@ long FUN_00483760(long *p_lStage, struct GLI_tdstElementBuffers_ *p_stBuffers, u
             }
             break;
         case 3:
-            if (DAT_007eafac->c_ColorOperator == 2)
+            if (GLI_g_p_stCurrentMultiMaterial->c_ColorOperator == 2)
             {
                 GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
                 GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaBlendEnable, D3DRS_ALPHABLENDENABLE, TRUE);
@@ -1578,7 +1578,7 @@ long FUN_00483760(long *p_lStage, struct GLI_tdstElementBuffers_ *p_stBuffers, u
             GLI_M_vSetRenderState(GLI_g_stRenderStates.ulDestBlend, D3DRS_DESTBLEND, D3DBLEND_SRCCOLOR);
             break;
         case 8:
-            if (DAT_007eafac->c_ColorOperator == 2)
+            if (GLI_g_p_stCurrentMultiMaterial->c_ColorOperator == 2)
             {
                 GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, TRUE);
                 GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaBlendEnable, D3DRS_ALPHABLENDENABLE, FALSE);
@@ -1606,24 +1606,24 @@ long FUN_00483760(long *p_lStage, struct GLI_tdstElementBuffers_ *p_stBuffers, u
             }
             break;
         case 10:
-            if ((GLI_BIG_GLOBALS->lUnknown_5A6E0 & 2) == 2 && (GLI_BIG_GLOBALS->lUnknown_5A6E4 & 2) == 2)
-                FUN_00492090();
+            if (GLI_M_bIsEffectActive(GLI_C_lEffectWaterCircles))
+                GLI_vDrawWaterCircles();
             break;
         default:
             break;
         }
-        GLI_vSetTextureTransform(0, DAT_007eafac);
-        if (GLI_g_a_stTextureStages[0].p_stTexture != (IDirect3DTexture8 *)DAT_007eafac->pst_Texture->p_stSpecParam)
+        GLI_vSetTextureTransform(0, GLI_g_p_stCurrentMultiMaterial);
+        if (GLI_g_a_stTextureStages[0].p_stTexture != (IDirect3DTexture8 *)GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam)
         {
-            GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, (IDirect3DTexture8 *)DAT_007eafac->pst_Texture->p_stSpecParam);
-            GLI_g_a_stTextureStages[0].p_stTexture = (IDirect3DTexture8 *)DAT_007eafac->pst_Texture->p_stSpecParam;
+            GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, (IDirect3DTexture8 *)GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam);
+            GLI_g_a_stTextureStages[0].p_stTexture = (IDirect3DTexture8 *)GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam;
         }
         return TRUE;
     }
-    if (GLI_BIG_GLOBALS->pvUnknown_5A588 && !GLI_BIG_GLOBALS->pvUnknown_5A590 && DAT_007eafac->pst_Texture && GLI_BIG_GLOBALS->p_stUnknown_5A58C
-        && p_stBuffers->ulUnknown04 != -1 && ulFunction != 6)
+    if (GLI_BIG_GLOBALS->p_vLightMapCoordinates && !GLI_BIG_GLOBALS->lLightMapIsDrawn && GLI_g_p_stCurrentMultiMaterial->pst_Texture && GLI_BIG_GLOBALS->p_stLightMapTexture
+        && p_stBuffers->ulLightMapUVStage != -1 && ulFunction != 6)
     {
-        if (DAT_007eafac->c_Operator == 8 && !DAT_005f5e3a)
+        if (GLI_g_p_stCurrentMultiMaterial->c_Operator == 8 && !DAT_005f5e3a)
         {
             if (FUN_00497aa0())
             {
@@ -1646,22 +1646,22 @@ long FUN_00483760(long *p_lStage, struct GLI_tdstElementBuffers_ *p_stBuffers, u
         GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
         GLI_M_vSetRenderState(GLI_g_stRenderStates.ulSrcBlend, D3DRS_SRCBLEND, D3DBLEND_DESTCOLOR);
         GLI_M_vSetRenderState(GLI_g_stRenderStates.ulDestBlend, D3DRS_DESTBLEND, D3DBLEND_SRCCOLOR);
-        if (GLI_g_a_stTextureStages[0].p_stTexture != (IDirect3DTexture8 *)GLI_BIG_GLOBALS->p_stUnknown_5A58C->p_stSpecParam)
+        if (GLI_g_a_stTextureStages[0].p_stTexture != (IDirect3DTexture8 *)GLI_BIG_GLOBALS->p_stLightMapTexture->p_stSpecParam)
         {
-            GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, (IDirect3DTexture8 *)GLI_BIG_GLOBALS->p_stUnknown_5A58C->p_stSpecParam);
-            GLI_g_a_stTextureStages[0].p_stTexture = (IDirect3DTexture8 *)GLI_BIG_GLOBALS->p_stUnknown_5A58C->p_stSpecParam;
+            GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, (IDirect3DTexture8 *)GLI_BIG_GLOBALS->p_stLightMapTexture->p_stSpecParam);
+            GLI_g_a_stTextureStages[0].p_stTexture = (IDirect3DTexture8 *)GLI_BIG_GLOBALS->p_stLightMapTexture->p_stSpecParam;
         }
-        if (GLI_g_a_stTextureStages[0].xTexCoordIndex != (float)p_stBuffers->ulUnknown04)
+        if (GLI_g_a_stTextureStages[0].xTexCoordIndex != (float)p_stBuffers->ulLightMapUVStage)
         {
-            GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_TEXCOORDINDEX, p_stBuffers->ulUnknown04);
-            GLI_g_a_stTextureStages[0].xTexCoordIndex = (float)p_stBuffers->ulUnknown04;
+            GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_TEXCOORDINDEX, p_stBuffers->ulLightMapUVStage);
+            GLI_g_a_stTextureStages[0].xTexCoordIndex = (float)p_stBuffers->ulLightMapUVStage;
         }
-        DAT_005bf9d0.m[0][0] = 1.0f;
-        DAT_005bf9d0.m[1][1] = 1.0f;
-        DAT_005bf9d0.m[2][0] = 0.0f;
-        DAT_005bf9d0.m[2][1] = 0.0f;
-        DAT_005bf9d0.m[0][1] = 0.0f;
-        DAT_005bf9d0.m[1][0] = 0.0f;
+        GLI_g_stTextureMatrix.m[0][0] = 1.0f;
+        GLI_g_stTextureMatrix.m[1][1] = 1.0f;
+        GLI_g_stTextureMatrix.m[2][0] = 0.0f;
+        GLI_g_stTextureMatrix.m[2][1] = 0.0f;
+        GLI_g_stTextureMatrix.m[0][1] = 0.0f;
+        GLI_g_stTextureMatrix.m[1][0] = 0.0f;
         if (!DAT_005f5e30)
         {
             if (GLI_g_a_stTextureStages[0].xTextureTransformFlags != 0.0f)
@@ -1671,13 +1671,13 @@ long FUN_00483760(long *p_lStage, struct GLI_tdstElementBuffers_ *p_stBuffers, u
             }
             DAT_005f5e30 = TRUE;
         }
-        GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_TEXTURE0, &DAT_005bf9d0);
+        GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_TEXTURE0, &GLI_g_stTextureMatrix);
         GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressU, 0, D3DTSS_ADDRESSU, D3DTADDRESS_CLAMP);
         GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressV, 0, D3DTSS_ADDRESSV, D3DTADDRESS_CLAMP);
-        GLI_BIG_GLOBALS->pvUnknown_5A590 = (void *)1;
+        GLI_BIG_GLOBALS->lLightMapIsDrawn = TRUE;
         return TRUE;
     }
-    if (!FUN_00492730() || GLI_BIG_GLOBALS->pvUnknown_5A590 || ulFunction == 7)
+    if (!GLI_ucGetActorIsDrawn() || GLI_BIG_GLOBALS->lLightMapIsDrawn || ulFunction == 7)
     {
         GLI_M_vSetTextureBlendState(0, D3DTSS_COLOROP, D3DTOP_MODULATE);
         GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);

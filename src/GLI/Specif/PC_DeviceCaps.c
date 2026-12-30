@@ -32,9 +32,9 @@ long FUN_00496ac0(void)
     if (stCaps.TextureCaps & D3DPTEXTURECAPS_PERSPECTIVE)
         GLI_g_stCaps.ulTextureCaps |= 4;
     if (!FUN_00491510(&stCaps))
-        FUN_00470b60(2, FALSE);
+        GLI_vActivateEffects(GLI_C_lEffectWaterCircles, FALSE);
     if (!FUN_00496a90(&stCaps))
-        FUN_00470b60(1, FALSE);
+        GLI_vActivateEffects(GLI_C_lEffectLightReflection, FALSE);
     FUN_00499fe0(&stCaps);
     return 0;
 }

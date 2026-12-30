@@ -11,7 +11,7 @@ void FUN_00496bf0(void)
     GLI_g_p_stD3DDevice->lpVtbl->Clear(GLI_g_p_stD3DDevice, 0, NULL, D3DCLEAR_STENCIL, 0, 0.0f, C_StencilStart);
 }
 
-void FUN_00496c10(void)
+void GLI_vBeginStencilOfObject(void)
 {
     if (GLI_g_stRenderStates.ulAlphaBlendEnable != FALSE)
     {
@@ -24,7 +24,7 @@ void FUN_00496c10(void)
     GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILPASS, D3DSTENCILOP_REPLACE);
 }
 
-void FUN_00496c90(void)
+void GLI_vEndStencilOfObject(void)
 {
     GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILENABLE, FALSE);
 }

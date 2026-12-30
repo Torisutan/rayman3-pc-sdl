@@ -11,14 +11,14 @@ typedef struct GLI_tdstRenderStates_
     unsigned long ulSrcBlend;
     unsigned long ulDestBlend;
     float xCullMode;
-    unsigned long ulUnknown0C;
+    unsigned long ulAmbient;
     float xFogStart;
     float xFogEnd;
     unsigned long ulFogColor;
     unsigned long ulZFunc;
-    unsigned long ulUnknown20;
-    unsigned long ulUnknown24;
-    unsigned long ulUnknown28;
+    unsigned long ulAmbientMaterialSource;
+    unsigned long ulDiffuseMaterialSource;
+    unsigned long ulEmissiveMaterialSource;
     unsigned long ulFogEnable;
     unsigned long ulAlphaTestEnable;
     unsigned long ulAlphaBlendEnable;

@@ -510,7 +510,7 @@ float fn_fDrawAChar(float fX, float fY, unsigned char cChar)
 
             alphaval = GLI_vGetGlobalAlpha();
             GLI_vSetGlobalAlpha(FLOAT_RANGED_RANDOM(80.0f, 200.0f));
-            FUN_0047ea10();
+            GLI_vSetMaterialStatesOfSortedElement();
 
             GLI_vDraw2DSpriteWithUVWithOptimization(g_p_stVpt, fX + dx1, fX + fWidth + dx2, fY + dy1, fY + fHeight + dy2, fUorigin + fU, fUorigin, 1.0f - (fVorigin + fV), 1.0f - fVorigin, g_hMaterialForText);
 

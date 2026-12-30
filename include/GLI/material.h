@@ -32,7 +32,7 @@ void GLI_xSetMaterialTexture(ACP_tdxHandleOfMaterial hMaterial, struct GLI_tdstT
 
 ACP_tdxBool GLI_xGetMultiTextureScrolling(ACP_tdxHandleOfMaterial hMaterial, long lNumberOfTexture, MTH_tdxReal *p_fUSpeed, MTH_tdxReal *p_fVSpeed);
 void GLI_xRefreshAnimatedTexture(ACP_tdxHandleOfMaterial hMaterial);
-long __cdecl FUN_004863a0(ACP_tdxHandleOfMaterial _hMaterial);
+long __cdecl GLI_lIsHatchedMaterial(ACP_tdxHandleOfMaterial _hMaterial);
 void GLI_Material_fn_vInitMultiTexturePart(ACP_tdxHandleOfMaterial _hVisualMat);
 long __cdecl FUN_00486340(ACP_tdxHandleOfMaterial _hMaterial);
 long __cdecl FUN_00486370(ACP_tdxHandleOfMaterial _hMaterial);

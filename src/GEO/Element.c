@@ -88,8 +88,8 @@ struct GEO_tdstElementIndexedTriangles_* GEO_p_stAllocElementIndexedTriangles(AC
     p_stLocalElement->d_stListOfIndexUsedByThisElement = NULL;
     p_stLocalElement->xIndexOfParallelBox = -1;
     p_stLocalElement->bVisibleInPortal = 1;
-    p_stLocalElement->xUnknown32 = 0;
-    p_stLocalElement->lUnknown4C = -1;
+    p_stLocalElement->xNbOptimizedVertices = 0;
+    p_stLocalElement->lOnlyTextureStage = -1;
     return p_stLocalElement;
 }
 

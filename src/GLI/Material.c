@@ -288,7 +288,7 @@ void __cdecl FUN_00485df0(ACP_tdxHandleOfMaterial _hMaterial, long bSwitch)
 		_hMaterial->uwFlags &= ~2;
 }
 
-unsigned long __cdecl FUN_00485e10(ACP_tdxHandleOfMaterial _hMaterial)
+unsigned long __cdecl GLI_ulGetMaterialFlags(ACP_tdxHandleOfMaterial _hMaterial)
 {
 	return _hMaterial->uwFlags;
 }
@@ -491,21 +491,21 @@ long __cdecl GLI_Material_fn_lSetTextureOp(ACP_tdxHandleOfMaterial _hVisualMat, 
 
 long __cdecl FUN_00486340(ACP_tdxHandleOfMaterial _hMaterial)
 {
-	if (_hMaterial && (FUN_00485e10(_hMaterial) & 0xC) == 0xC)
+	if (_hMaterial && (GLI_ulGetMaterialFlags(_hMaterial) & 0xC) == 0xC)
 		return 1;
 	return 0;
 }
 
 long __cdecl FUN_00486370(ACP_tdxHandleOfMaterial _hMaterial)
 {
-	if (_hMaterial && (FUN_00485e10(_hMaterial) & 0x14) == 0x14)
+	if (_hMaterial && (GLI_ulGetMaterialFlags(_hMaterial) & 0x14) == 0x14)
 		return 1;
 	return 0;
 }
 
-long __cdecl FUN_004863a0(ACP_tdxHandleOfMaterial _hMaterial)
+long __cdecl GLI_lIsHatchedMaterial(ACP_tdxHandleOfMaterial _hMaterial)
 {
-	if (_hMaterial && (FUN_00485e10(_hMaterial) & 4))
+	if (_hMaterial && (GLI_ulGetMaterialFlags(_hMaterial) & 4))
 		return 1;
 	return 0;
 }

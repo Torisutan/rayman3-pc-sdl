@@ -309,7 +309,7 @@ void FUN_004969f0(struct GLI_tdstLight_ *p_stLight, void *p_vUnknown, struct GEO
         p_stColor->xA += p_stLight->stColor.xA;
     /* falls through */
     case 2:
-        if (FUN_00492730())
+        if (GLI_ucGetActorIsDrawn())
         {
             p_stColor->xR += p_stLight->stColor.xR * 0.5f;
             p_stColor->xG += p_stLight->stColor.xG * 0.5f;
@@ -354,7 +354,7 @@ MTH_tdxReal FUN_00496120(struct GLI_tdstLight_ *p_stLight, struct GEO_tdstGeomet
     return xResult;
 }
 
-void FUN_00496290(struct GLI_tdstLight_ **d_p_stLights, struct GEO_tdstGeometricObject_ *p_stObj, long lNbLights, long lUnknown)
+void GLI_vSelectLightsOfObject(struct GLI_tdstLight_ **d_p_stLights, struct GEO_tdstGeometricObject_ *p_stObj, long lNbLights, long lUnknown)
 {
     long i;
     long bAmbient = 0;
@@ -363,7 +363,7 @@ void FUN_00496290(struct GLI_tdstLight_ **d_p_stLights, struct GEO_tdstGeometric
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
     struct GEO_tdstColor_ *p_stColor = &p_stGlobals->GLI_aDEF_stColorsRLIA;
     long a50_bNotAmbient[50];
-    long bAllLights = (p_stObj->ulUnknown58 & 0x40) == 0x40;
+    long bAllLights = (p_stObj->ulSpecialDrawFlags & GEO_C_ulDrawAllLights) == GEO_C_ulDrawAllLights;
 
     MAT_fn_vApplyOnVertex(&p_stGlobals->stCenterOfCurrentBoundingSphere, p_stGlobals->gs_st_CurrentMatrix, &p_stGlobals->p_stObj->xBoudingSphereCenter);
     p_stGlobals->stRadiusOfCurrentBoundingSphere = MAT_fn_xGetMaxScale(p_stGlobals->gs_st_CurrentMatrix) * p_stGlobals->p_stObj->xBoudingSphereRadius;
@@ -432,7 +432,7 @@ void FUN_00496290(struct GLI_tdstLight_ **d_p_stLights, struct GEO_tdstGeometric
             }
         }
     }
-    FUN_00494e50();
+    GLI_vBeginDrawState();
     for (p_p_stLight = d_p_stLights, i = 0; i < lNbLights; i++, p_p_stLight++)
     {
         if ((*p_p_stLight)->b_lOnOff && (*p_p_stLight)->bValid && (g_ucTableOfActiveLightsForChar[i] || bAllLights))
@@ -444,12 +444,12 @@ void FUN_00496290(struct GLI_tdstLight_ **d_p_stLights, struct GEO_tdstGeometric
                 FUN_004969f0(*p_p_stLight, p_stObj, p_stColor);
                 break;
             case 8:
-                if (FUN_00492730())
+                if (GLI_ucGetActorIsDrawn())
                     break;
             /* falls through */
             case GLI_C_lSphericalLight:
                 if (GLI_fn_bLightTouchesObject(*p_p_stLight))
-                    FUN_00494f60(*p_p_stLight);
+                    GLI_vAddLightToDrawState(*p_p_stLight);
                 break;
             case 7:
             {
@@ -462,22 +462,22 @@ void FUN_00496290(struct GLI_tdstLight_ **d_p_stLights, struct GEO_tdstGeometric
                     (*p_p_stLight)->stBackgroundColor.xG = (*p_p_stLight)->stColor.xG * xIntensity;
                     (*p_p_stLight)->stBackgroundColor.xB = (*p_p_stLight)->stColor.xB * xIntensity;
                     (*p_p_stLight)->stBackgroundColor.xA = (*p_p_stLight)->stColor.xA * xIntensity;
-                    FUN_00494f60(*p_p_stLight);
+                    GLI_vAddLightToDrawState(*p_p_stLight);
                 }
                 break;
             }
             case GLI_C_lParallelLight:
-                FUN_00494f60(*p_p_stLight);
+                GLI_vAddLightToDrawState(*p_p_stLight);
                 break;
             case GLI_C_lHotSpotLight:
                 if (FUN_00496930(*p_p_stLight))
-                    FUN_00494f60(*p_p_stLight);
+                    GLI_vAddLightToDrawState(*p_p_stLight);
                 break;
             }
         }
     }
-    if (DAT_0063bebc)
-        FUN_00494f90(0xffffffff);
+    if (GLI_g_ucOutlineIsOn)
+        GLI_vSetAmbientColorOfDrawState(0xffffffff);
     else if (bAmbient)
     {
         if (ulNbNotAmbient && (p_stColor->xR < 0.0f || p_stColor->xG < 0.0f || p_stColor->xB < 0.0f))
@@ -504,6 +504,6 @@ void FUN_00496290(struct GLI_tdstLight_ **d_p_stLights, struct GEO_tdstGeometric
                 }
             }
         }
-        FUN_00494f90(GLI_M_ulColorOfBytes(0xFF, (p_stColor->xR < 1.0f ? p_stColor->xR : 1.0f) * 255.0f, (p_stColor->xG < 1.0f ? p_stColor->xG : 1.0f) * 255.0f, (p_stColor->xB < 1.0f ? p_stColor->xB : 1.0f) * 255.0f));
+        GLI_vSetAmbientColorOfDrawState(GLI_M_ulColorOfBytes(0xFF, (p_stColor->xR < 1.0f ? p_stColor->xR : 1.0f) * 255.0f, (p_stColor->xG < 1.0f ? p_stColor->xG : 1.0f) * 255.0f, (p_stColor->xB < 1.0f ? p_stColor->xB : 1.0f) * 255.0f));
     }
 }

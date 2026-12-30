@@ -54,13 +54,13 @@ struct GEO_tdstElementIndexedTriangles_ {
     int p_xSpecialValue;
     unsigned char bVisibleInPortal;
     unsigned char ucUnknown31;
-    short xUnknown32;
-    short* a2_d_xUnknown34[2];
-    short xUnknown3C;
-    short xUnknown3E;
-    short* a2_d_xUnknown40[2];
-    unsigned long ulUnknown48;
-    long lUnknown4C;
+    short xNbOptimizedVertices;
+    short* a2_d_xOptimizedVertices[2];
+    short xNbStripIndices;
+    short xNbListTriangles;
+    short* a2_d_xOptimizedIndices[2];
+    unsigned long ulMultiTextureFunction;
+    long lOnlyTextureStage;
 };
 
 struct GEO_tdstElementLines_ {

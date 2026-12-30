@@ -104,7 +104,7 @@ signed char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex)
     cReturn = 1;
     GLD_bBeginWriteToDevice(g_stEngineStructure.hGLDDevice);
     FUN_0048ca60();
-    FUN_00494a30();
+    GLI_vResetDrawLists();
     if (!GLD_bRequestWriteToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucIndex], &g_stEngineStructure.a_stViewportAttr[_ucIndex], &bWriteEnabled))
     {
         M_GameFatalError(E_uwGameCantWriteToViewPort);
@@ -129,10 +129,10 @@ signed char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex)
             if (!g_bInGameMenu)
                 fn_bDisplaySky(hCamCurrentSector, hSprObjCamera, &g_stEngineStructure.a_stViewportAttr[_ucIndex]);
             GLI_xSendListToViewport(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
-            FUN_00494a30();
+            GLI_vResetDrawLists();
             HIE_fn_vInitMatrixStack();
             FUN_0048caa0(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
-            FUN_004925d0(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
+            GLI_vDrawAurasOfCheapCharacters(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
             GLD_bEndWriteToDevice(g_stEngineStructure.hGLDDevice, &g_stEngineStructure.a_stViewportAttr[_ucIndex]);
         }
     }

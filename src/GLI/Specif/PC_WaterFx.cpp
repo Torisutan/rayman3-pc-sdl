@@ -812,7 +812,7 @@ CUnknownWater *CUnknownWaterList::Find(GEO_tdstElementIndexedTriangles_ *hKey)
 CUnknownWaterList DAT_0063be70;
 CUnknownWaterList DAT_0063be74;
 
-extern "C" void FUN_004995f0(GEO_tdstElementIndexedTriangles_ *p_stElement, D3DMATRIX *p_stMatrix)
+extern "C" void GLI_vDrawWater(GEO_tdstElementIndexedTriangles_ *p_stElement, D3DMATRIX *p_stMatrix)
 {
     CUnknownWater *pWater = DAT_0063be70.Find(p_stElement);
 

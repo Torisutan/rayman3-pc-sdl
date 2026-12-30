@@ -227,7 +227,7 @@ CUnknownFire *CUnknownFireList::Find(GEO_tdstElementIndexedTriangles_ *hKey)
 CUnknownFireList DAT_0063be58;
 CUnknownFireList DAT_0063be54;
 
-extern "C" void FUN_004974f0(GLD_tdstViewportAttributes_ *p_stViewport, MTH3D_tdstVector_ *p_stPosition, GEO_tdstElementIndexedTriangles_ *p_stElement, GLI_tdstMaterial_ *p_stMaterial)
+extern "C" void GLI_vDrawFire(GLD_tdstViewportAttributes_ *p_stViewport, MTH3D_tdstVector_ *p_stPosition, GEO_tdstElementIndexedTriangles_ *p_stElement, GLI_tdstMaterial_ *p_stMaterial)
 {
     CUnknownFire *pFire = DAT_0063be58.Find(p_stElement);
 

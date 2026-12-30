@@ -10,6 +10,14 @@
 #define GLI_C_lNbDrawStatesPerBlock	256
 #define GLI_C_lNbLightsPerDrawState	8
 
+/* type of a drawn element that is none of the types in GEO */
+#define GLI_C_lElementDelayedSprite	0x80
+
+/* whose object is being drawn */
+#define GLI_C_ucNoActor	0
+#define GLI_C_ucActorOfLevel	1
+#define GLI_C_ucActorOfFix	2
+
 struct GLI_tdstLight_;
 struct IPO_tdstInstanciatedPhysicalObject_;
 
@@ -36,7 +44,7 @@ typedef struct GLI_tdstDrawElement_
     long lCurrentDrawMask;
     long xSkinIndex;
     long hSkinMaterial;
-    long lUnknown_A0;
+    long lActorIsDrawn;
     struct GLI_tdstDrawElement_ *p_stNext;
     long lPriority;
 } GLI_tdstDrawElement;
@@ -108,7 +116,7 @@ typedef struct GLI_tdstDrawList_
 } GLI_tdstDrawList;
 
 #define GLI_C_lNbDrawLists	3
-#define GLI_DRAW_LIST ((GLI_tdstDrawList *)GLI_BIG_GLOBALS->pvUnknown_5A668)
+#define GLI_DRAW_LIST (GLI_BIG_GLOBALS->p_stSortedDrawList)
 
 #define GLI_M_ulColorOfBytes(_A, _R, _G, _B) \
     ((((((((unsigned long)(_A) << 8) | (unsigned char)(MTH_tdllInteger)(_R)) << 8) | (unsigned char)(MTH_tdllInteger)(_G)) << 8) | (unsigned char)(MTH_tdllInteger)(_B)))
@@ -144,32 +152,32 @@ struct ISI_tdstColor_;
 struct MTH3D_tdstVector_;
 struct MTH4D_tdstMatrix_;
 
-extern D3DMATRIX DAT_005c0338;
-extern struct IPO_tdstInstanciatedPhysicalObject_ *DAT_00841670;
-extern struct ISI_tdstColor_ *DAT_007eb184;
+extern D3DMATRIX GLI_g_stIdentityMatrix;
+extern struct IPO_tdstInstanciatedPhysicalObject_ *GLI_g_hCurrentIPO;
+extern struct ISI_tdstColor_ *GLI_g_p_stCurrentRLI;
 
-void FUN_004943a0(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
-void FUN_00494a30(void);
-void FUN_004925d0(struct GLD_tdstViewportAttributes_ *p_stVpt);
-void FUN_00492720(unsigned char bValue);
-unsigned char FUN_00492730(void);
-long FUN_00492740(struct GLI_tdstCamera_ *p_stCam);
+void GLI_vDrawIndexedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
+void GLI_vResetDrawLists(void);
+void GLI_vDrawAurasOfCheapCharacters(struct GLD_tdstViewportAttributes_ *p_stVpt);
+void GLI_vSetActorIsDrawn(unsigned char ucActor);
+unsigned char GLI_ucGetActorIsDrawn(void);
+long GLI_lSetViewMatrix(struct GLI_tdstCamera_ *p_stCam);
 void GLI_xSetRLIForNextObjectToDraw(struct ISI_tdstColor_ *p_ListOfRLI, struct GEO_tdstGeometricObject_ *p_stObj);
-void FUN_00492940(void *p_vValue);
+void GLI_vSetLightMapForNextObjectToDraw(void *p_vCoordinates);
 void GLI_xSendObjectToViewportWithLightsFlag(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, long lDrawModeMask, unsigned int ulSuperObjectFlag);
 void GLI_xSendListToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt);
-void FUN_00494e50(void);
-void FUN_00494f60(struct GLI_tdstLight_ *p_stLight);
-void FUN_00494f90(unsigned long ulColor);
+void GLI_vBeginDrawState(void);
+void GLI_vAddLightToDrawState(struct GLI_tdstLight_ *p_stLight);
+void GLI_vSetAmbientColorOfDrawState(unsigned long ulColor);
 void GLI_vSetScissors(struct GLD_tdstViewportAttributes_ *p_stVpt);
-void FUN_00495940(struct MTH4D_tdstMatrix_ *p_stMatrix, struct MTH3D_tdstVector_ *d_stPoints, unsigned long ulNbPoints, struct GEO_tdstTripledIndex_ *d_stFaces, unsigned long ulNbFaces);
+void GLI_vDrawShadowVolume(struct MTH4D_tdstMatrix_ *p_stMatrix, struct MTH3D_tdstVector_ *d_stPoints, unsigned long ulNbPoints, struct GEO_tdstTripledIndex_ *d_stFaces, unsigned long ulNbFaces);
 
-void FUN_00494fb0(void);
+void GLI_vApplyDrawState(void);
 
-void FUN_00495930(void);
-void FUN_00495a30(void);
+void GLI_vResetCurrentElement(void);
+void GLI_vReleaseShadowVolumeBuffers(void);
 
-void FUN_00494d40(void *p_vElement, long lType, long lUnknown);
+void GLI_vAddElementToSortedDrawList(void *p_vElement, long lType, long lActorIsDrawn);
 extern struct MAT_tdstTransformation_ GLI_g_stInvertedCameraMatrix;
 
 #endif

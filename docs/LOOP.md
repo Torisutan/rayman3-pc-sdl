@@ -67,8 +67,8 @@ Stop and ask only for what the user alone can decide. Bugs of the engine go into
 
 ## Steps
 
-- [ ] gcc and clang on Linux, `tools/gcc.py`, `tools/gcc.py clang`: 0 errors. C and C++. Next: the numbers of type `char` in the sound scripts (`TTypedVar<char>`, `ReadFromFlow`, `WriteToFlow`), which are unsigned on ARM; then `-Wconversion` where the level loader reads. All kinds were read on 2026-12-30 (bugs 34 to 37) except `unused-parameter`, which is C4100; the variables that are set and never used are the programmers' own. Left on purpose: `bitwise-instead-of-logical` (both sides read their parameters), the conditions of the open bugs. Undefined behaviour while the game runs: `tools/build.py clang-ubsan -DR3_UBSAN=ON`, then `tools/ref/sanitize.py` with `R3_PORT=clang-ubsan`. Its result over all levels is `build/ref/clang-ubsan.txt`; left on purpose: the macros of DirectX 8, `a_stMatrix - 1` in `PC_DrawList.c`, the flat water in `PC_WaterFx.cpp`
-- [ ] names, file by file from the table
+- [ ] gcc and clang on Linux, `tools/gcc.py`, `tools/gcc.py clang`: 0 errors. C and C++. The `char` of the sound scripts was read: every instruction takes it as `unsigned char`, the sign matters nowhere (bugs 42 and 43 came of it). Next: `-Wconversion` where the level loader reads. All kinds were read on 2026-12-30 (bugs 34 to 37) except `unused-parameter`, which is C4100; the variables that are set and never used are the programmers' own. Left on purpose: `bitwise-instead-of-logical` (both sides read their parameters), the conditions of the open bugs. Undefined behaviour while the game runs: `tools/build.py clang-ubsan -DR3_UBSAN=ON`, then `tools/ref/sanitize.py` with `R3_PORT=clang-ubsan`. Its result over all levels is `build/ref/clang-ubsan.txt`; left on purpose: the macros of DirectX 8, `a_stMatrix - 1` in `PC_DrawList.c`, the flat water in `PC_WaterFx.cpp`
+- [ ] names, file by file from the table. `PC_DrawList.c` is done but for `ucUnknown0C` of the object (its transparency is not used, set by the data). `GLI_g_xAddedBrightness` is never written, `ulSpecialDrawFlags` come from the texture names (`_reflect1`, `_reflect2`, `_heatfx`)
 - [ ] CPA's basic types in place of the decompiler's `int`, `long`, `float`, `unsigned char`: `MTH_tdxReal`, `ACP_tdxBool`, `ACP_tdxIndex`, the handles; module by module, by tool, `same.py` proves that no code changes
 - [ ] no raw values: numbers that stand for something become members of an enum or named constants, flags get names, offsets into bytes become struct fields; where the enum is missing, it is defined (rule of the user, 2026-12-30). `tools/trim.py` counts what is left
 - [ ] platform code into `<MODULE>/Specif`
@@ -90,7 +90,7 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 <!-- counts -->
 | What | Start | Now |
 |---|---|---|
-| generic names | 1303 | 1289 |
+| generic names | 1303 | 1176 |
 | prototypes of other files' functions in .c files | 384 | 60 |
 | variables of other files declared in .c files | 102 | 9 |
 | types defined in .c files | 191 | 127 |
@@ -110,16 +110,16 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 <!-- files -->
 | File | Left | Most of it |
 |---|---|---|
-| `src/GLI/Specif/PC_DrawList.c` | 101 | 101 generic |
-| `src/GLI/Specif/PC_DrawObj.c` | 96 | 92 generic, 4 types defined in .c files |
-| `src/GLI/Specif/PC_DrawBuf.c` | 78 | 78 generic |
+| `src/GLI/Specif/PC_DrawObj.c` | 81 | 77 generic, 4 types defined in .c files |
+| `src/GLI/Specif/PC_DrawBuf.c` | 61 | 61 generic |
 | `src/GAM/GameMenu2D/DisplayMenu2D.c` | 55 | 54 generic, 1 types defined in .c files |
-| `src/GLI/Specif/PC_ShadowVol.c` | 46 | 43 generic, 3 types defined in .c files |
-| `src/GLI/Specif/PC_WaterEffect.c` | 46 | 46 generic |
-| `src/GLI/Specif/PC_WaterFx.cpp` | 46 | 29 generic, 11 declarations inside functions |
+| `src/GLI/Specif/PC_WaterEffect.c` | 45 | 45 generic |
+| `src/GLI/Specif/PC_WaterFx.cpp` | 45 | 28 generic, 11 declarations inside functions |
 | `src/SND/sndcunknownadpcm1.cpp` | 43 | 41 generic, 2 prototypes of other files' functions in .c files |
 | `src/GAM/GameMenu2D/DefineMenu2D.c` | 42 | 41 generic, 1 types defined in .c files |
-| `src/GLI/Specif/PC_DrawMat.c` | 42 | 42 generic |
+| `src/GLI/Specif/PC_ShadowVol.c` | 38 | 35 generic, 3 types defined in .c files |
 | `src/GAM/GamSave2.c` | 37 | 36 generic, 1 files outside Specif that use Windows |
 | `src/GAM/specif/PC/Initeng.c` | 37 | 37 generic |
+| `src/FIL/Specif/PC_ConcatFile.c` | 36 | 30 generic, 6 types defined in .c files |
+| `src/SND/sndcpcstreamwavresobj.cpp` | 31 | 31 generic |
 <!-- end -->

@@ -77,7 +77,7 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
         return 0;
     if (!FUN_004869f0(hObject))
         return 0;
-    if (FUN_004863a0(p_stElement->hVisualMaterial))
+    if (GLI_lIsHatchedMaterial(p_stElement->hVisualMaterial))
         return 0;
     if (p_stElement->p_xSpecialValue)
     {
@@ -89,11 +89,11 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
     }
     if (p_stElement->hVisualMaterial->ulMultiTextureType == 2)
         return 0;
-    xNbMax = p_stElement->xUnknown32 == 0 ? (short)FUN_00486810(p_stElement) : p_stElement->xUnknown32;
+    xNbMax = p_stElement->xNbOptimizedVertices == 0 ? (short)FUN_00486810(p_stElement) : p_stElement->xNbOptimizedVertices;
     ulUsage = D3DUSAGE_DYNAMIC;
     if (!GLI_bIsTnL())
         ulUsage = D3DUSAGE_DYNAMIC | D3DUSAGE_SOFTWAREPROCESSING;
-    if (p_stElement->xUnknown32 == 0)
+    if (p_stElement->xNbOptimizedVertices == 0)
     {
         HRESULT hr = GLI_g_p_stD3DDevice->lpVtbl->CreateIndexBuffer(GLI_g_p_stD3DDevice, p_stElement->xNbFaces * 3 * sizeof(short), ulUsage, D3DFMT_INDEX16, D3DPOOL_SYSTEMMEM, &p_stIndexBuffer);
         if (FAILED(hr))
@@ -105,7 +105,7 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
     }
     else
     {
-        HRESULT hr = GLI_g_p_stD3DDevice->lpVtbl->CreateIndexBuffer(GLI_g_p_stD3DDevice, (p_stElement->xUnknown3E * 3 + p_stElement->xUnknown3C) * sizeof(short), ulUsage, D3DFMT_INDEX16, D3DPOOL_SYSTEMMEM, &p_stIndexBuffer);
+        HRESULT hr = GLI_g_p_stD3DDevice->lpVtbl->CreateIndexBuffer(GLI_g_p_stD3DDevice, (p_stElement->xNbListTriangles * 3 + p_stElement->xNbStripIndices) * sizeof(short), ulUsage, D3DFMT_INDEX16, D3DPOOL_SYSTEMMEM, &p_stIndexBuffer);
         if (FAILED(hr))
         {
             DAT_007d7c58 &= ~2;
@@ -161,7 +161,7 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
     p_stBuffers->ulFVF = DAT_007e7d04;
     p_stBuffers->ulFirstVertex = DAT_007e7d20;
     p_stBuffers->ulFirstPoint = DAT_007e7d20;
-    p_stBuffers->ulUnknown00 = 2;
+    p_stBuffers->ulLastCoefChangeCounter = 2;
     p_stBuffers->p_stVertexBuffer = DAT_007e7d78[GLI_g_cCurrentVertexBuffers];
     p_stBuffers->p_stIndexBuffer = p_stIndexBuffer;
     p_stBuffers->ulVertexSize = DAT_007e7d2c * sizeof(float);
@@ -191,7 +191,7 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
         if (p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != 3
             && (!hObject->d_dfVertexTransparency || hObject->ucUnknown0C || !hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulSetMaterialFunction]))
         {
-            if (p_stElement->ulUnknown48 == 3 || p_stElement->ulUnknown48 == 4 || p_stElement->ulUnknown48 == 6)
+            if (p_stElement->ulMultiTextureFunction == 3 || p_stElement->ulMultiTextureFunction == 4 || p_stElement->ulMultiTextureFunction == 6)
             {
                 d_ulLightMapColor = (unsigned long *)HMU_fn_p_vMalloc(ISI_fn_xGetNbVertexRLI(hRLI) * sizeof(unsigned long), 1);
                 FUN_00587860(d_ulLightMapColor, p_xColor, ISI_fn_xGetNbVertexRLI(hRLI), NULL);
@@ -202,7 +202,7 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
             FUN_00587b40(d_ulColor, p_xColor, ISI_fn_xGetNbVertexRLI(hRLI), GLI_g_a_xLightMap);
     }
     p_stBuffers->ulNbPoints = lNbVertices;
-    if (p_stElement->xUnknown32 == 0)
+    if (p_stElement->xNbOptimizedVertices == 0)
     {
         xNbVertices = 0;
         for (xFace = 0; xFace < p_stElement->xNbFaces * 3; xFace++)
@@ -259,7 +259,7 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
                 {
                     if (DAT_007e7d08 && hRLI)
                     {
-                        if ((p_stElement->ulUnknown48 == 3 || p_stElement->ulUnknown48 == 4 || p_stElement->ulUnknown48 == 6) && l < 2 && d_ulLightMapColor)
+                        if ((p_stElement->ulMultiTextureFunction == 3 || p_stElement->ulMultiTextureFunction == 4 || p_stElement->ulMultiTextureFunction == 6) && l < 2 && d_ulLightMapColor)
                         {
                             if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
                                 *a5_p_ulColor[l] = d_ulLightMapColor[*p_xPoint] | 0xFF000000;
@@ -288,7 +288,7 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
                     DAT_007e7d28 += 2;
                     if (DAT_007e7d08)
                     {
-                        if ((p_stElement->ulUnknown48 == 3 || p_stElement->ulUnknown48 == 4 || p_stElement->ulUnknown48 == 6) && d_ulLightMapColor)
+                        if ((p_stElement->ulMultiTextureFunction == 3 || p_stElement->ulMultiTextureFunction == 4 || p_stElement->ulMultiTextureFunction == 6) && d_ulLightMapColor)
                         {
                             if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
                                 *a5_p_ulColor[l] = d_ulLightMapColor[*p_xPoint] | 0xFF000000;
@@ -343,28 +343,28 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
     }
     else
     {
-        for (xFace = 0; xFace < p_stElement->xUnknown32; xFace++)
+        for (xFace = 0; xFace < p_stElement->xNbOptimizedVertices; xFace++)
         {
-            p_xBufferIndex[xFace * (p_stElement->xNbUVStages + 1)] = p_stElement->a2_d_xUnknown34[0][xFace];
-            *(struct MTH3D_tdstVector_ *)p_xVertex = hObject->d_stListOfPoints[p_stElement->a2_d_xUnknown34[0][xFace]];
+            p_xBufferIndex[xFace * (p_stElement->xNbUVStages + 1)] = p_stElement->a2_d_xOptimizedVertices[0][xFace];
+            *(struct MTH3D_tdstVector_ *)p_xVertex = hObject->d_stListOfPoints[p_stElement->a2_d_xOptimizedVertices[0][xFace]];
             p_xVertex += 3;
             DAT_007e7d28 += 3;
-            *(struct MTH3D_tdstVector_ *)p_xVertex = hObject->d_stListOfPointsNormals[p_stElement->a2_d_xUnknown34[0][xFace]];
+            *(struct MTH3D_tdstVector_ *)p_xVertex = hObject->d_stListOfPointsNormals[p_stElement->a2_d_xOptimizedVertices[0][xFace]];
             p_xVertex += 3;
             DAT_007e7d28 += 3;
             if (hRLI && !DAT_007e7d08)
             {
                 if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
-                    *(unsigned long *)p_xVertex = d_ulColor[p_stElement->a2_d_xUnknown34[0][xFace]] | 0xFF000000;
+                    *(unsigned long *)p_xVertex = d_ulColor[p_stElement->a2_d_xOptimizedVertices[0][xFace]] | 0xFF000000;
                 else
-                    *(unsigned long *)p_xVertex = d_ulColor[p_stElement->a2_d_xUnknown34[0][xFace]];
+                    *(unsigned long *)p_xVertex = d_ulColor[p_stElement->a2_d_xOptimizedVertices[0][xFace]];
                 p_xVertex++;
                 DAT_007e7d28++;
             }
             for (j = 0; j < p_stElement->xNbUVStages; j++)
             {
-                p_xBufferIndex[xFace * (p_stElement->xNbUVStages + 1) + j + 1] = p_stElement->a2_d_xUnknown34[1][xFace * p_stElement->xNbUVStages + j];
-                *(struct ACP_tdst2DUVValues_ *)p_xVertex = p_stElement->d_stListOfElementUV[p_stElement->a2_d_xUnknown34[1][xFace * p_stElement->xNbUVStages + j]];
+                p_xBufferIndex[xFace * (p_stElement->xNbUVStages + 1) + j + 1] = p_stElement->a2_d_xOptimizedVertices[1][xFace * p_stElement->xNbUVStages + j];
+                *(struct ACP_tdst2DUVValues_ *)p_xVertex = p_stElement->d_stListOfElementUV[p_stElement->a2_d_xOptimizedVertices[1][xFace * p_stElement->xNbUVStages + j]];
                 p_xVertex += 2;
                 DAT_007e7d28 += 2;
             }
@@ -373,23 +373,23 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
             {
                 if (DAT_007e7d08 && hRLI)
                 {
-                    if ((p_stElement->ulUnknown48 == 3 || p_stElement->ulUnknown48 == 4 || p_stElement->ulUnknown48 == 6) && j < 2 && d_ulLightMapColor)
+                    if ((p_stElement->ulMultiTextureFunction == 3 || p_stElement->ulMultiTextureFunction == 4 || p_stElement->ulMultiTextureFunction == 6) && j < 2 && d_ulLightMapColor)
                     {
                         if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
-                            *a5_p_ulColor[j] = d_ulLightMapColor[p_stElement->a2_d_xUnknown34[0][xFace]] | 0xFF000000;
+                            *a5_p_ulColor[j] = d_ulLightMapColor[p_stElement->a2_d_xOptimizedVertices[0][xFace]] | 0xFF000000;
                         else
-                            *a5_p_ulColor[j] = d_ulLightMapColor[p_stElement->a2_d_xUnknown34[0][xFace]];
+                            *a5_p_ulColor[j] = d_ulLightMapColor[p_stElement->a2_d_xOptimizedVertices[0][xFace]];
                         if (hObject->d_dfVertexTransparency && !hObject->ucUnknown0C && hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction])
-                            *a5_p_ulColor[j] = (*a5_p_ulColor[j] & 0xFFFFFF) | ((unsigned long)(long)(hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction][p_stElement->a2_d_xUnknown34[0][xFace]] * 255.0f) << 24);
+                            *a5_p_ulColor[j] = (*a5_p_ulColor[j] & 0xFFFFFF) | ((unsigned long)(long)(hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction][p_stElement->a2_d_xOptimizedVertices[0][xFace]] * 255.0f) << 24);
                     }
                     else
                     {
                         if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
-                            *a5_p_ulColor[j] = d_ulColor[p_stElement->a2_d_xUnknown34[0][xFace]] | 0xFF000000;
+                            *a5_p_ulColor[j] = d_ulColor[p_stElement->a2_d_xOptimizedVertices[0][xFace]] | 0xFF000000;
                         else
-                            *a5_p_ulColor[j] = d_ulColor[p_stElement->a2_d_xUnknown34[0][xFace]];
+                            *a5_p_ulColor[j] = d_ulColor[p_stElement->a2_d_xOptimizedVertices[0][xFace]];
                         if (hObject->d_dfVertexTransparency && !hObject->ucUnknown0C && hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction])
-                            *a5_p_ulColor[j] = (*a5_p_ulColor[j] & 0xFFFFFF) | ((unsigned long)(long)(hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction][p_stElement->a2_d_xUnknown34[0][xFace]] * 255.0f) << 24);
+                            *a5_p_ulColor[j] = (*a5_p_ulColor[j] & 0xFFFFFF) | ((unsigned long)(long)(hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction][p_stElement->a2_d_xOptimizedVertices[0][xFace]] * 255.0f) << 24);
                     }
                     a5_p_ulColor[j]++;
                 }
@@ -397,27 +397,27 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
             if (hRLI)
             {
                 p_xVertex[0] = 0.5f;
-                p_xVertex[1] = d_xLightMapU[p_stElement->a2_d_xUnknown34[0][xFace]];
+                p_xVertex[1] = d_xLightMapU[p_stElement->a2_d_xOptimizedVertices[0][xFace]];
                 p_xVertex += 2;
                 DAT_007e7d28 += 2;
-                if (DAT_007e7d08 && p_stElement->ulUnknown48 != 6)
+                if (DAT_007e7d08 && p_stElement->ulMultiTextureFunction != 6)
                 {
-                    if ((p_stElement->ulUnknown48 == 3 || p_stElement->ulUnknown48 == 4) && d_ulLightMapColor)
+                    if ((p_stElement->ulMultiTextureFunction == 3 || p_stElement->ulMultiTextureFunction == 4) && d_ulLightMapColor)
                     {
                         if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
-                            *a5_p_ulColor[j] = d_ulLightMapColor[p_stElement->a2_d_xUnknown34[0][xFace]] | 0xFF000000;
+                            *a5_p_ulColor[j] = d_ulLightMapColor[p_stElement->a2_d_xOptimizedVertices[0][xFace]] | 0xFF000000;
                         else
-                            *a5_p_ulColor[j] = d_ulLightMapColor[p_stElement->a2_d_xUnknown34[0][xFace]];
+                            *a5_p_ulColor[j] = d_ulLightMapColor[p_stElement->a2_d_xOptimizedVertices[0][xFace]];
                     }
                     else
                     {
                         if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
-                            *a5_p_ulColor[j] = d_ulColor[p_stElement->a2_d_xUnknown34[0][xFace]] | 0xFF000000;
+                            *a5_p_ulColor[j] = d_ulColor[p_stElement->a2_d_xOptimizedVertices[0][xFace]] | 0xFF000000;
                         else
-                            *a5_p_ulColor[j] = d_ulColor[p_stElement->a2_d_xUnknown34[0][xFace]];
+                            *a5_p_ulColor[j] = d_ulColor[p_stElement->a2_d_xOptimizedVertices[0][xFace]];
                     }
                     if (hObject->d_dfVertexTransparency && !hObject->ucUnknown0C && hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction])
-                        *a5_p_ulColor[j] = (*a5_p_ulColor[j] & 0xFFFFFF) | ((unsigned long)(long)(hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction][p_stElement->a2_d_xUnknown34[0][xFace]] * 255.0f) << 24);
+                        *a5_p_ulColor[j] = (*a5_p_ulColor[j] & 0xFFFFFF) | ((unsigned long)(long)(hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction][p_stElement->a2_d_xOptimizedVertices[0][xFace]] * 255.0f) << 24);
                     a5_p_ulColor[j]++;
                 }
             }
@@ -442,24 +442,24 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
                 DAT_007e7d24++;
             DAT_007e7d20++;
         }
-        for (i = 0; i < p_stElement->xUnknown3C; i++)
+        for (i = 0; i < p_stElement->xNbStripIndices; i++)
         {
-            *p_xIndex = p_stElement->a2_d_xUnknown40[0][i];
+            *p_xIndex = p_stElement->a2_d_xOptimizedIndices[0][i];
             p_xIndex++;
         }
-        for (i = 0; i < p_stElement->xUnknown3E * 3; i++)
+        for (i = 0; i < p_stElement->xNbListTriangles * 3; i++)
         {
-            *p_xIndex = p_stElement->a2_d_xUnknown40[1][i];
+            *p_xIndex = p_stElement->a2_d_xOptimizedIndices[1][i];
             p_xIndex++;
         }
     }
     if (hRLI)
-        p_stBuffers->ulUnknown04 = p_stElement->xNbUVStages;
+        p_stBuffers->ulLightMapUVStage = p_stElement->xNbUVStages;
     else
-        p_stBuffers->ulUnknown04 = (unsigned long)-1;
+        p_stBuffers->ulLightMapUVStage = (unsigned long)-1;
     if (d_ulColor)
         HMU_fn_vFree((void **)&d_ulColor, 1);
-    if ((p_stElement->ulUnknown48 == 3 || p_stElement->ulUnknown48 == 4 || p_stElement->ulUnknown48 == 6) && d_ulLightMapColor)
+    if ((p_stElement->ulMultiTextureFunction == 3 || p_stElement->ulMultiTextureFunction == 4 || p_stElement->ulMultiTextureFunction == 6) && d_ulLightMapColor)
         HMU_fn_vFree((void **)&d_ulLightMapColor, 1);
     if (p_vUnknown3)
         p_stBuffers->p_vUnknown0C = DAT_007e7d70[GLI_g_cCurrentVertexBuffers];
@@ -543,12 +543,12 @@ long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, lon
 
     if (p_stElement->p_xSpecialValue)
         return 1;
-    if (FUN_004863a0(p_stElement->hVisualMaterial))
+    if (GLI_lIsHatchedMaterial(p_stElement->hVisualMaterial))
         return 1;
     if (!GLI_g_stCaps.ulMaxStreams)
     {
-        p_stElement->xUnknown32 = 0;
-        p_stElement->ulUnknown48 = 0;
+        p_stElement->xNbOptimizedVertices = 0;
+        p_stElement->ulMultiTextureFunction = 0;
     }
     stDesc.Usage = D3DUSAGE_DYNAMIC;
     if (!GLI_bIsTnL())
@@ -652,7 +652,7 @@ long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, lon
         DAT_007d7c58 &= ~2;
         return 0;
     }
-    p_stBuffers->ulUnknown00 = 2;
+    p_stBuffers->ulLastCoefChangeCounter = 2;
     p_stBuffers->p_stVertexBuffer = p_stVertexBuffer;
     p_stBuffers->p_stIndexBuffer = p_stIndexBuffer;
     p_stBuffers->ulVertexSize = ulVertexSize * 4;
@@ -757,7 +757,7 @@ long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, lon
         p_xPoint++;
         p_xUV++;
     }
-    if ((GLI_BIG_GLOBALS->lUnknown_5A6E0 & 2) == 2 && (GLI_BIG_GLOBALS->lUnknown_5A6E4 & 2) == 2 && FUN_00492580(p_stElement))
+    if (GLI_M_bIsEffectActive(GLI_C_lEffectWaterCircles) && FUN_00492580(p_stElement))
     {
         FUN_004914f0(p_stElement->hVisualMaterial->a_stMultiMaterial[DAT_007e639c].pst_Texture->uwRealWidth);
         FUN_004918b0(stDesc.FVF, d_xVertex, 4, lNbVertices, p_stElement->xNbFaces, (unsigned long)p_stIndexBuffer);
@@ -766,15 +766,15 @@ long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, lon
         else
             p_stElement->hVisualMaterial->a_stMultiMaterial[DAT_007e639c].c_Operator = 10;
     }
-    if ((GLI_BIG_GLOBALS->lUnknown_5A6E0 & 4) == 4 && (GLI_BIG_GLOBALS->lUnknown_5A6E4 & 4) == 4 && FUN_0049a3d0(p_stElement))
+    if (GLI_M_bIsEffectActive(GLI_C_lEffectHeat) && FUN_0049a3d0(p_stElement))
     {
         FUN_00499fd0(p_stElement->hVisualMaterial->a_stMultiMaterial[DAT_007e3a80].pst_Texture->uwRealWidth);
         FUN_0049a010((unsigned long)p_stElement->hVisualMaterial);
     }
     if (hRLI != NULL && bUnknown)
-        p_stBuffers->ulUnknown04 = p_stElement->xNbUVStages;
+        p_stBuffers->ulLightMapUVStage = p_stElement->xNbUVStages;
     else
-        p_stBuffers->ulUnknown04 = (unsigned long)-1;
+        p_stBuffers->ulLightMapUVStage = (unsigned long)-1;
     if (d_ulColor != NULL)
         HMU_fn_vFree((void **)&d_ulColor, 1);
     if (FAILED(p_stVertexBuffer->lpVtbl->Unlock(p_stVertexBuffer)))
@@ -881,7 +881,7 @@ BOOL FUN_00488ca0(ACP_tdxHandleOfObject hDestObject, ACP_tdxHandleOfObject hObje
         p_stNewIndexBuffer->lpVtbl->Release(p_stNewIndexBuffer);
         return FALSE;
     }
-    p_stNewBuffers->ulUnknown00 = p_stBuffers->ulUnknown00;
+    p_stNewBuffers->ulLastCoefChangeCounter = p_stBuffers->ulLastCoefChangeCounter;
     p_stNewBuffers->p_stVertexBuffer = p_stVertexBuffer;
     p_stNewBuffers->p_vUnknown0C = p_stBuffers->p_vUnknown0C;
     p_stNewBuffers->p_stIndexBuffer = p_stNewIndexBuffer;
@@ -891,7 +891,7 @@ BOOL FUN_00488ca0(ACP_tdxHandleOfObject hDestObject, ACP_tdxHandleOfObject hObje
     p_stNewBuffers->ulFirstVertex = *p_lOffset;
     p_stNewBuffers->ulFirstPoint = p_stBuffers->ulFirstVertex;
     p_stNewBuffers->ulNbPoints = p_stBuffers->ulNbPoints;
-    p_stNewBuffers->ulUnknown04 = p_stBuffers->ulUnknown04;
+    p_stNewBuffers->ulLightMapUVStage = p_stBuffers->ulLightMapUVStage;
     for (i = 0; i < 5; i++)
         p_stNewBuffers->a5_p_stUVBuffer[i] = NULL;
     memcpy(p_stNewBuffers->a_xIndex, p_stBuffers->a_xIndex, (p_stElement->xNbUVStages + 1) * p_stBuffers->ulNbPoints * sizeof(short));
@@ -1140,7 +1140,7 @@ void FUN_00489350(ACP_tdxHandleOfObject hObject, short xElement, long lDrawMask)
     void                            *p_vShared;
     long                             i;
 
-    if (p_stBuffers != NULL && !FUN_004863a0(p_stElement->hVisualMaterial))
+    if (p_stBuffers != NULL && !GLI_lIsHatchedMaterial(p_stElement->hVisualMaterial))
     {
         if (p_stBuffers->ulFirstVertex == 0)
         {
@@ -1403,7 +1403,7 @@ void GLI_vResetVertexColorsForIPO(struct IPO_tdstInstanciatedPhysicalObject_ *p_
 {
 }
 
-void FUN_00489b50(struct GEO_tdstGeometricObject_ *p_stObj)
+void GLI_vApplySinusEffect(struct GEO_tdstGeometricObject_ *p_stObj)
 {
     struct MTH3D_tdstVector_ *d_stPoints = p_stObj->d_stListOfPoints;
     float **d_d_xTransparency = p_stObj->d_dfVertexTransparency;
@@ -1417,7 +1417,7 @@ void FUN_00489b50(struct GEO_tdstGeometricObject_ *p_stObj)
     short xElement, xStage, i;
     long bNormals, bNormalsDone;
 
-    if ((GLI_BIG_GLOBALS->lUnknown_5A6E0 & 0x10) == 0x10 && (GLI_BIG_GLOBALS->lUnknown_5A6E4 & 0x10) == 0x10)
+    if (GLI_M_bIsEffectActive(GLI_C_lEffectSinus))
     {
         if (p_stBuffers->ulFVF & D3DFVF_DIFFUSE)
             ucVertexSize++;
@@ -1493,7 +1493,7 @@ void FUN_00489b50(struct GEO_tdstGeometricObject_ *p_stObj)
     }
 }
 
-IDirect3DVertexBuffer8 *FUN_00489e30(long lNbVertices)
+IDirect3DVertexBuffer8 *GLI_p_stCreatePointBuffer(long lNbVertices)
 {
     IDirect3DVertexBuffer8 *p_stVertexBuffer;
     struct _D3DVERTEXBUFFER_DESC stDesc;
@@ -1514,13 +1514,13 @@ IDirect3DVertexBuffer8 *FUN_00489e30(long lNbVertices)
     return p_stVertexBuffer;
 }
 
-void FUN_00489e80(IDirect3DVertexBuffer8 *p_stVertexBuffer)
+void GLI_vReleaseBuffer(IDirect3DVertexBuffer8 *p_stVertexBuffer)
 {
     while (p_stVertexBuffer->lpVtbl->Release(p_stVertexBuffer) != 0)
         ;
 }
 
-void FUN_00489ea0(IDirect3DVertexBuffer8 *p_stVertexBuffer, struct MTH3D_tdstVector_ *d_stVertices, unsigned long ulNbVertices)
+void GLI_vFillPointBuffer(IDirect3DVertexBuffer8 *p_stVertexBuffer, struct MTH3D_tdstVector_ *d_stVertices, unsigned long ulNbVertices)
 {
     float         *p_xVertex;
     unsigned long  i;
@@ -1541,7 +1541,7 @@ void FUN_00489ea0(IDirect3DVertexBuffer8 *p_stVertexBuffer, struct MTH3D_tdstVec
     p_stVertexBuffer->lpVtbl->Unlock(p_stVertexBuffer);
 }
 
-IDirect3DIndexBuffer8 *FUN_00489f20(long lNbFaces)
+IDirect3DIndexBuffer8 *GLI_p_stCreateFaceBuffer(long lNbFaces)
 {
     IDirect3DIndexBuffer8 *p_stIndexBuffer;
     unsigned long          ulUsage = D3DUSAGE_DYNAMIC;
@@ -1558,7 +1558,7 @@ IDirect3DIndexBuffer8 *FUN_00489f20(long lNbFaces)
     return p_stIndexBuffer;
 }
 
-void FUN_00489f70(IDirect3DIndexBuffer8 *p_stIndexBuffer, short *d_xIndex, long lNbFaces)
+void GLI_vFillFaceBuffer(IDirect3DIndexBuffer8 *p_stIndexBuffer, short *d_xIndex, long lNbFaces)
 {
     short   *p_xIndex;
     HRESULT  hr;

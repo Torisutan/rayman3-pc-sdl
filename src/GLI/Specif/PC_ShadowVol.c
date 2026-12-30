@@ -59,7 +59,7 @@ float                    DAT_00637d70;
 struct MTH3D_tdstVector_ DAT_00637d74;
 struct MTH3D_tdstVector_ DAT_00637d80;
 void FUN_0048b1d0(GLI_tdstShadowVolume *p_stVolume);
-void FUN_0048c770(void);
+void GLI_vComputeShadowVolumeOfObject(void);
 
 unsigned short FUN_0048c710(short xPoint1, short xPoint2, unsigned long *p_ulNbEdges, GLI_tdstShadowEdge *p_stEdge);
 
@@ -78,7 +78,7 @@ void GLI_vSetModifierIntensity(long lParam1, long lParam2)
     }
 }
 
-unsigned char FUN_0048b170(void *p_vElement, long lUnknown)
+unsigned char GLI_ucAddShadowVolume(void *p_vElement, long lUnknown)
 {
     if (DAT_005f5ea0 < C_ShadowVolumes)
     {
@@ -211,9 +211,9 @@ void FUN_0048b6c0(unsigned char bFirstPass)
     for (i = 0; i < DAT_005f5ea0; i++)
     {
         if (DAT_007e6460[i].ulNbPoints != 0)
-            FUN_00495940(DAT_007e6460[i].p_stMatrix, DAT_007e6460[i].d_stPoints, DAT_007e6460[i].ulNbPoints, DAT_007e6460[i].d_stFaces, DAT_007e6460[i].ulNbFaces);
+            GLI_vDrawShadowVolume(DAT_007e6460[i].p_stMatrix, DAT_007e6460[i].d_stPoints, DAT_007e6460[i].ulNbPoints, DAT_007e6460[i].d_stFaces, DAT_007e6460[i].ulNbFaces);
         if (DAT_007e6460[i].p_vElement != NULL)
-            FUN_004943a0(DAT_007e6460[i].p_vElement);
+            GLI_vDrawIndexedTriangles(DAT_007e6460[i].p_vElement);
     }
     g_cSinusEffectState = bSaved;
 }
@@ -609,7 +609,7 @@ void FUN_0048beb0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
     }
 }
 
-void FUN_0048c5a0(void)
+void GLI_vComputeEdgesOfObject(void)
 {
     ACP_tdxIndex xElement;
     unsigned long ulNbEdges = 0;
@@ -624,7 +624,7 @@ void FUN_0048c5a0(void)
             struct GEO_tdstTripledIndex_ *p_stFace = p_stElement->d_stListOfFacesTripled;
             struct GEO_tdstTripledIndex_ *p_stFaceEdges;
 
-            if (FUN_00492730() == 2)
+            if (GLI_ucGetActorIsDrawn() == GLI_C_ucActorOfFix)
             {
                 GAM_fn_vPushAllocMode(0);
                 p_stElement->d_stListOfFacesEdges = p_stFaceEdges = (struct GEO_tdstTripledIndex_ *)HMU_fn_p_vMalloc(p_stElement->xNbFaces * sizeof(struct GEO_tdstTripledIndex_), 1);
@@ -662,7 +662,7 @@ unsigned short FUN_0048c710(short xPoint1, short xPoint2, unsigned long *p_ulNbE
     return (unsigned short)ulNbEdges;
 }
 
-void FUN_0048c770(void)
+void GLI_vComputeShadowVolumeOfObject(void)
 {
     struct MAT_tdstTransformation_ stInverted;
     struct GEO_tdstElementIndexedTriangles_ *p_stElement;
@@ -671,7 +671,7 @@ void FUN_0048c770(void)
     if (GLI_g_bDeviceHasStencil)
     {
         if (GLI_BIG_GLOBALS->p_stObj->d_stListOfEdgesDI == NULL)
-            FUN_0048c5a0();
+            GLI_vComputeEdgesOfObject();
         DAT_00637d80 = DAT_005bfb00;
         MAT_fn_vInvert(&stInverted, GLI_BIG_GLOBALS->gs_st_CurrentMatrix);
         MAT_fn_vApplyOnVector(&DAT_00637d80, &stInverted, &DAT_005bfb00);
@@ -720,7 +720,7 @@ void FUN_0048c990(struct GEO_tdstGeometricObject_ *p_stObj)
     GLI_BIG_GLOBALS->gs_st_CameraMatrix = &GLI_BIG_GLOBALS->p_stCurrentCamera->stMatrix;
     GLI_BIG_GLOBALS->lClippingModeMask = 0;
     GLI_BIG_GLOBALS->p_stObj = p_stObj;
-    FUN_0048c770();
+    GLI_vComputeShadowVolumeOfObject();
 }
 
 void GLI_vDrawVisualSetDynamicShadow(struct GEO_tdstVisualSet_ *hVisualSet)
@@ -766,8 +766,8 @@ void FUN_0048caa0(struct GLD_tdstViewportAttributes_ *p_stVpt)
         FUN_00496ee0(p_stVpt);
         FUN_0048b6c0(FALSE);
         FUN_00496f30(p_stVpt);
-        DAT_007eb184 = (struct ISI_tdstColor_ *)TRUE;
-        FUN_00492720(FALSE);
+        GLI_g_p_stCurrentRLI = (struct ISI_tdstColor_ *)TRUE;
+        GLI_vSetActorIsDrawn(GLI_C_ucNoActor);
         GLI_BIG_GLOBALS->p_stCurrentCamera = p_stSpecific->p_stCam;
         GLI_vDraw2DRectangleWithColor(0.0f, (float)p_stVpt->dwWidth, 0.0f, (float)p_stVpt->dwInitialHeight, GLI_g_hShadowMaterial, 0x55000000);
         FUN_00496cb0(p_stVpt);

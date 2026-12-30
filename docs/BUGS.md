@@ -57,6 +57,8 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 37 | `fn_xComputeAngleOfPerso` (`GAM/Actions/MSlight.c`, retail: 0x00461380) | The test that the cosine is not 0 asks for a value above and below the same limit at once and never holds: the angle is always 90 or -90 degrees, the arc tangent is never used. Lights that turn with a character point the wrong way. |
 | 40 | `CBoolPtr::f_bWriteAccess` (`SND/sndcboolptr.cpp`, retail: 0x00436a65) | A sound script that writes a `bool` variable of operand kind 9 gets the answer from a byte of the stack that was never set: the highest byte of the object's address, 0 for an object on the main thread's stack, so the write is refused. The other pointer classes answer yes. The port always answers no. |
 | 41 | `CBoolPtr::f_bWriteAccess` (`SND/sndcboolptr.cpp`, retail: 0x004369bc) | An output parameter that is a variable must be of the type `eChar` (4) instead of `eBool` (3), taken over from `CCharPtr`: a `bool` is refused, a `char` is written as a `bool`. |
+| 42 | `f_bReadWriteAccess` of `CCharPtr`, `CIntPtr`, `CFloatPtr`, `CStringPtr` (`SND/sndc*ptr.cpp`, retail: 0x00435a55, 0x0043621f, 0x00435dd6, 0x0043666b) | An output parameter of a sound script that is a variable is never read: the function reports success and leaves the value as it was on the stack. `++`, `--` and the like on such a parameter start from a chance value. |
+| 43 | `fs_vLogNotFloat`, `fs_vLogNotChar` (`SND/sndcproginstrs.cpp`, retail: `setne` at `fs_vLogNotChar`+0x48) | The logical not of a `float` or a `char` in a sound script says whether the value is something other than 0, the opposite of the one for `int` and `bool`. |
 
 ## Compared with Rayman 2 and not present
 

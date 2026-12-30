@@ -151,7 +151,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p
         GLD_bGetDeviceAttributes(_hDevice, &stDevAttrib);
         for (i = 0; i < 1; i++)
         {
-            if (GAM_MultiVP_fn_ucGetNumberOfPlayers() >= 2 || (GLI_BIG_GLOBALS->lUnknown_5A6E0 & 8) != 8 || (GLI_BIG_GLOBALS->lUnknown_5A6E4 & 8) != 8)
+            if (GAM_MultiVP_fn_ucGetNumberOfPlayers() >= 2 || !GLI_M_bIsEffectActive(GLI_C_lEffectMirror))
                 break;
             p_bIDrawTheMirror[i] = 1;
             p_hGlobalMatrixOfMirror[i] = hHandleOfMirror[i]->hGlobalMatrix;
@@ -331,7 +331,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p
                     if (p_hHandleOfGeometricMirror[i]->xNbElements != 1)
                         GLI_vSetWaterplaneOn();
                     GLI_xSendListToViewport(_p_stVpt);
-                    FUN_00494a30();
+                    GLI_vResetDrawLists();
                     GLI_vClearZBuffer(0, 0, 0, 0);
                 }
                 if (!hPortalCamera)
@@ -386,7 +386,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p
                 else
                     fn_vSendOneModuleToViewPort(_p_stVpt, hHandleOfMirror[i], _lDrawMask & 0xF7FFFFFF);
                 GLI_xSendListToViewport(_p_stVpt);
-                FUN_00494a30();
+                GLI_vResetDrawLists();
                 GLI_vClearListOfLightInViewport(_p_stVpt);
                 HIE_fn_bPopMatrix();
                 HIE_fn_bPopOnCameraMatrixStack();

@@ -35,7 +35,7 @@ void fn_vDisplayFix(unsigned char _ucVPIndex)
     {
         if (g_stDisplayVignetteDuringPlaying.bAskToDisplayVignette)
             GLI_RefreshUiSurfaceUnsynchronized();
-        FUN_00494a30();
+        GLI_vResetDrawLists();
         GEO_fn_vComputeCameraParametersForCulling(&g_stEngineStructure.a_stFixViewportAttr[_ucVPIndex], 0.0f);
         if (!GLD_bRequestWriteToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucVPIndex], &g_stEngineStructure.a_stFixViewportAttr[_ucVPIndex], &bWriteEnabled))
         {

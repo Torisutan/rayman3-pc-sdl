@@ -99,17 +99,17 @@ void GLI_vCreateDevice(HWND hWnd, long bFullScreen, unsigned long ulWidth, unsig
     struct _D3DVIEWPORT8 stViewport;
 
     GAM_fn_vPushAllocMode(0);
-    if (GLI_BIG_GLOBALS->pvUnknown_5A668 == NULL)
-        GLI_BIG_GLOBALS->pvUnknown_5A668 = HMU_fn_p_vMalloc(sizeof(struct GLI_tdstDrawList_), 1);
-    if (GLI_BIG_GLOBALS->pvUnknown_5A66C == NULL)
-        GLI_BIG_GLOBALS->pvUnknown_5A66C = HMU_fn_p_vMalloc(sizeof(struct GLI_tdstDrawList_), 1);
-    memset(GLI_BIG_GLOBALS->pvUnknown_5A66C, 0, sizeof(struct GLI_tdstDrawList_));
-    if (GLI_BIG_GLOBALS->pvUnknown_5A670 == NULL)
-        GLI_BIG_GLOBALS->pvUnknown_5A670 = HMU_fn_p_vMalloc(sizeof(struct GLI_tdstDrawList_), 1);
-    memset(GLI_BIG_GLOBALS->pvUnknown_5A670, 0, sizeof(struct GLI_tdstDrawList_));
+    if (GLI_BIG_GLOBALS->p_stSortedDrawList == NULL)
+        GLI_BIG_GLOBALS->p_stSortedDrawList = HMU_fn_p_vMalloc(sizeof(struct GLI_tdstDrawList_), 1);
+    if (GLI_BIG_GLOBALS->p_stReflectionMaskDrawList == NULL)
+        GLI_BIG_GLOBALS->p_stReflectionMaskDrawList = HMU_fn_p_vMalloc(sizeof(struct GLI_tdstDrawList_), 1);
+    memset(GLI_BIG_GLOBALS->p_stReflectionMaskDrawList, 0, sizeof(struct GLI_tdstDrawList_));
+    if (GLI_BIG_GLOBALS->p_stReflectionDrawList == NULL)
+        GLI_BIG_GLOBALS->p_stReflectionDrawList = HMU_fn_p_vMalloc(sizeof(struct GLI_tdstDrawList_), 1);
+    memset(GLI_BIG_GLOBALS->p_stReflectionDrawList, 0, sizeof(struct GLI_tdstDrawList_));
     GAM_fn_vPopAllocMode();
-    memset(GLI_BIG_GLOBALS->pvUnknown_5A668, 0, sizeof(struct GLI_tdstDrawList_));
-    FUN_00494a30();
+    memset(GLI_BIG_GLOBALS->p_stSortedDrawList, 0, sizeof(struct GLI_tdstDrawList_));
+    GLI_vResetDrawLists();
     GLI_g_hWindow = hWnd;
     GLI_lCreateD3DDevice(hWnd, bFullScreen, ulWidth, ulHeight, ulBPP);
     SetFocus(GLI_g_hWindow);
@@ -438,16 +438,16 @@ void GLI_vDetectTextureEffectsOfObject(ACP_tdxHandleOfObject hObject)
                     switch (GLI_lGetTextureEffect(p_stMaterial->a_stMultiMaterial[i].pst_Texture->szFileName))
                     {
                         case 1:
-                            hObject->ulUnknown58 |= 0x10;
+                            hObject->ulSpecialDrawFlags |= GEO_C_ulDrawReflectionMask;
                             p_stMaterial->a_stMultiMaterial[i].c_Operator = 9;
                             bFound = TRUE;
                             break;
                         case 2:
-                            hObject->ulUnknown58 |= 0x20;
+                            hObject->ulSpecialDrawFlags |= GEO_C_ulDrawReflection;
                             bFound = TRUE;
                             break;
                         case 3:
-                            hObject->ulUnknown58 |= 8;
+                            hObject->ulSpecialDrawFlags |= GEO_C_ulDrawHeat;
                             p_stMaterial->a_stMultiMaterial[i].c_Operator = 9;
                             bFound = TRUE;
                             break;
@@ -480,7 +480,7 @@ void GLI_vCreateVertexBuffersOfAllObjects(void)
             ucModeChanged = TRUE;
         }
         FUN_004891c0(*p_hObject, *p_hRLI);
-        if ((GLI_BIG_GLOBALS->lUnknown_5A6E0 & 1) == 1 && (GLI_BIG_GLOBALS->lUnknown_5A6E4 & 1) == 1)
+        if (GLI_M_bIsEffectActive(GLI_C_lEffectLightReflection))
             GLI_vDetectTextureEffectsOfObject(*p_hObject);
         if (ucModeChanged)
             GAM_fn_vSetEngineInLevelMode();

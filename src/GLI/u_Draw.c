@@ -70,7 +70,7 @@ unsigned char fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_stVpt)
     GLI_BIG_GLOBALS->lCurrentDrawMask = 0xFFFFFBFF;
     lSavedFog = GLI_BIG_GLOBALS->xFogIsOn;
     GLI_BIG_GLOBALS->xFogIsOn = 2;
-    FUN_0047cdc0();
+    GLI_vPrepareMaterial();
     FUN_004782e0(a4_a4_xCorner, a4_a2_xUV);
     GLI_BIG_GLOBALS->xFogIsOn = lSavedFog;
     return 1;

@@ -12,8 +12,8 @@ long FUN_0049a3d0(struct GEO_tdstElementIndexedTriangles_* p_stElement);
 void FUN_00499fd0(unsigned long ulSize);
 BOOL FUN_0049a010(unsigned long ulParam);
 
-void FUN_0049a320(void);
-void FUN_0049a440(void);
+void GLI_vAnimateHeatTexture(void);
+void GLI_vSetHeatTexture(void);
 
 extern unsigned long DAT_007e3a80;
 

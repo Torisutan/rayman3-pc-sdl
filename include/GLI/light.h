@@ -65,7 +65,7 @@ void GLI_xSetViewportLightsOnOff(unsigned char bOnOff);
 
 struct GEO_tdstGeometricObject_;
 struct MTH3D_tdstVector_;
-void FUN_00496290(struct GLI_tdstLight_ **d_p_stLights, struct GEO_tdstGeometricObject_ *p_stObj, long lNbLights, long lUnknown);
+void GLI_vSelectLightsOfObject(struct GLI_tdstLight_ **d_p_stLights, struct GEO_tdstGeometricObject_ *p_stObj, long lNbLights, long lUnknown);
 void __cdecl GLI_vSetLightActivityForChar(int iNum, unsigned char ucState);
 unsigned char GLI_bDoesLightAffectBV(struct GLI_tdstLight_ *p_stLight, struct MTH3D_tdstVector_ *p_stCenter, MTH_tdxReal xRadius);
 

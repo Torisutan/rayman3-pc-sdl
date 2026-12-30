@@ -43,10 +43,10 @@ extern IDirect3DVertexBuffer8 *DAT_00637dc0;
 extern IDirect3DIndexBuffer8 *DAT_00637dc4;
 
 void FUN_00472310(unsigned long ulNbVertices);
-void FUN_00472420(void);
+void GLI_vResetDelayedSprites(void);
 void FUN_00472430(void);
 void GLI_vReleaseDynamicBuffers(void);
-void FUN_00472740(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, struct GEO_tdstIndexedSprite_ *p_stSprite, struct GLI_tdstDrawMatrix_ *p_stMatrix);
+void GLI_vDrawSpriteOfObject(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, struct GEO_tdstIndexedSprite_ *p_stSprite, struct GLI_tdstDrawMatrix_ *p_stMatrix);
 void GLI_vDrawWorldTwoTrianglesWithUVs(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct MTH3D_tdstVector_ *p_stC, float xU0, float xV0, float xU1, float xV1, struct MTH3D_tdstVector_ *p_stD, struct MTH3D_tdstVector_ *p_stE, struct MTH3D_tdstVector_ *p_stF, float xU2, float xV2, float xU3, float xV3, struct GLI_tdstMaterial_ *hMaterial);
 void FUN_004782e0(float (*d_a4_xCorner)[4], float (*d_a2_xUV)[2]);
 void GLI_vAddLifeBars(float PosRightX, float PosBottomY, float CirclePerCent, float CurrentLife, float MaxLife, float CenterIcon, struct GLI_tdstMaterial_ *pMat, float fAlpha);
@@ -68,11 +68,11 @@ struct GLI_tdst2DUVValues_;
 struct GLI_tdstDrawSpriteList_;
 void FUN_004867e0(void);
 void FUN_00472ba0(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *a3_stPoint, struct GLI_tdst2DUVValues_ *a3_stUV, struct GLI_tdstMaterial_ *hMaterial);
-void FUN_00472640(GLI_tdstSpriteToDraw *p_stSprite);
-void FUN_00494200(struct GLI_tdstDrawSpriteList_ *p_stList);
+void GLI_vDrawDelayedSprite(GLI_tdstSpriteToDraw *p_stSprite);
+void GLI_vDrawSpriteList(struct GLI_tdstDrawSpriteList_ *p_stList);
 
 long FUN_00486a30(struct GEO_tdstGeometricObject_ **d_hObjects, void **d_hRadiosities, void **d_pvUnknown, long lNbObjects, void *pvUnknown, long lUnknown);
-extern unsigned char DAT_007e6418;
+extern unsigned char GLI_g_bLightingIsOff;
 extern long GLI_g_lCurrentVertexBuffer;
 extern IDirect3DVertexBuffer8 * GLI_g_p_stDynamicVertexBuffer;
 extern unsigned long DAT_007eb1f0;

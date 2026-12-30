@@ -191,7 +191,7 @@ void HIE_fn_vSendStaticWorldToViewport(GLD_tdxHandleToViewportAttributes _hVpt,
     HIE_fn_vPushOnCameraMatrixStack(_hSprObj);
 
     if (_hSprObj->ulFlags & 0x80000)
-        FUN_0049ac70(1, _hSprObj->ulOutlineColor, 0.5f);
+        GLI_vSetOutline(1, _hSprObj->ulOutlineColor, 0.5f);
     if (_lCullingResult != GEO_C_lCullingOut)
     {
         if (HIE_M_MustBeDisplayed(_DrawMask) && !HIE_fn_SO_bIsHidden( _hSprObj ))
@@ -232,7 +232,7 @@ void HIE_fn_vSendStaticWorldToViewport(GLD_tdxHandleToViewportAttributes _hVpt,
         }
     }
     if (_hSprObj->ulFlags & 0x80000)
-        FUN_0049ac70(0, _hSprObj->ulOutlineColor, 0.5f);
+        GLI_vSetOutline(0, _hSprObj->ulOutlineColor, 0.5f);
     HIE_fn_vPopMatrix();
     HIE_fn_vPopOnCameraMatrixStack();
 }
@@ -353,15 +353,15 @@ void HIE_fn_SendListOfFakeInstanceToViewport(struct GLD_tdstViewportAttributes_ 
             HIE_fn_vRefreshHierarchy(g_hFakeInstance);
             HIE_fn_vPushMatrix(g_hFakeInstance);
             if (PLD_fn_bIsInFix(M_GetEngineObject(g_hFakeInstance)))
-                FUN_00492720(2);
+                GLI_vSetActorIsDrawn(GLI_C_ucActorOfFix);
             else
-                FUN_00492720(1);
+                GLI_vSetActorIsDrawn(GLI_C_ucActorOfLevel);
             for (hChild = g_hFakeInstance->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
             {
                 if (HIE_fn_ulGetSuperObjectType(hChild) != HIE_C_ulActor)
                     HIE_fn_vSendCharacterModulesToViewPort(_hVpt, hChild, DrawMask);
             }
-            FUN_00492720(0);
+            GLI_vSetActorIsDrawn(GLI_C_ucNoActor);
             HIE_fn_vPopMatrix();
         }
     }
@@ -539,7 +539,7 @@ void HIE_fn_vSendCharacterToViewport(struct GLD_tdstViewportAttributes_ *_hVpt, 
     if (bDisplayed && (HIE_M_lGetNumberOfChildren(_hSprObj) > 0))
     {
         if (_hSprObj->ulFlags & 0x80000)
-            FUN_0049ac70(1, _hSprObj->ulOutlineColor, 0.5f);
+            GLI_vSetOutline(1, _hSprObj->ulOutlineColor, 0.5f);
         ucNbRLIUse = fn_ucGetNumberOfRLIFromCharacter(_hSprObj, &ucIndex1, &ucIndex2, &xPercent);
         HIE_vSetCharactereRLI(ucNbRLIUse, ucIndex1, ucIndex2, xPercent);
         fn_v3dDataUpdateLightCounter(_hSprObj);
@@ -586,15 +586,15 @@ void HIE_fn_vSendCharacterToViewport(struct GLD_tdstViewportAttributes_ *_hVpt, 
         fn_vComputeGeometricJobs(_hSprObj);
 
         if (PLD_fn_bIsInFix(M_GetEngineObject(_hSprObj)))
-            FUN_00492720(2);
+            GLI_vSetActorIsDrawn(GLI_C_ucActorOfFix);
         else
-            FUN_00492720(1);
+            GLI_vSetActorIsDrawn(GLI_C_ucActorOfLevel);
         for (hChild = _hSprObj->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
         {
             if (HIE_fn_ulGetSuperObjectType(hChild) != HIE_C_ulActor)
                 HIE_fn_vSendCharacterModulesToViewPort(_hVpt, hChild, _DrawMask);
         }
-        FUN_00492720(0);
+        GLI_vSetActorIsDrawn(GLI_C_ucNoActor);
         if (ucNbRLIUse > 0)
         {
             GLI_xSetViewportLightsOnOff(1);
@@ -607,7 +607,7 @@ void HIE_fn_vSendCharacterToViewport(struct GLD_tdstViewportAttributes_ *_hVpt, 
         HIE_vSetCharactereRLI(0, 0, 0, 0);
         fn_vPutBackOldGeometricObjectsBeforeAnimPlayer();
         if (_hSprObj->ulFlags & 0x80000)
-            FUN_0049ac70(0, _hSprObj->ulOutlineColor, 0.5f);
+            GLI_vSetOutline(0, _hSprObj->ulOutlineColor, 0.5f);
     }
     if (bDynamicShadowOn)
         GLI_vSetDynShadowState(FALSE);
@@ -930,7 +930,7 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
     struct IPO_tdstInstanciatedPhysicalObject_ *hIPO;
     void * hRLI;
 
-    DAT_00841670 = NULL;
+    GLI_g_hCurrentIPO = NULL;
     g_lDisplayPriority = 0;
     fGlobalAlphaTemp = GLI_vGetGlobalAlpha();
     fCullingTransparency = GEO_xGetZFarTransparencyLevel();
@@ -990,7 +990,7 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
         MTH3D_M_vCopyVector(&stCenter, COL_fn_pGetMinPointOfParallelBox(hBV));
         xRadius = COL_fn_xGetRadiusOfBoundingSphere(hBV);
         hIPO = HIE_fn_hGetSuperObjectObject(_hSprObj);
-        DAT_00841670 = hIPO;
+        GLI_g_hCurrentIPO = hIPO;
         g_lDisplayPriority = _hSprObj->lDisplayPrioriry;
         hRLI = IPO_fn_hGetRadiosity(hIPO);
         IPO_fn_vComputeRadiosity(hIPO);

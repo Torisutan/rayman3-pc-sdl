@@ -2246,7 +2246,7 @@ struct tdstNodeInterpret_* fn_p_st_SFX_GetLightReflectionStatus(struct HIE_tdstS
 {
     long lValue;
 
-    if ((GLI_BIG_GLOBALS->lUnknown_5A6E0 & 1) == 1 && (GLI_BIG_GLOBALS->lUnknown_5A6E4 & 1) == 1)
+    if (GLI_M_bIsEffectActive(GLI_C_lEffectLightReflection))
         lValue = 1;
     else
         lValue = 0;
@@ -2259,7 +2259,7 @@ struct tdstNodeInterpret_* fn_p_st_SFX_GetWaterCirclesStatus(struct HIE_tdstSupe
 {
     long lValue;
 
-    if ((GLI_BIG_GLOBALS->lUnknown_5A6E0 & 2) == 2 && (GLI_BIG_GLOBALS->lUnknown_5A6E4 & 2) == 2)
+    if (GLI_M_bIsEffectActive(GLI_C_lEffectWaterCircles))
         lValue = 1;
     else
         lValue = 0;

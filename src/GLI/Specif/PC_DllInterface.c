@@ -7,7 +7,7 @@
 
 void FUN_00470ed0(struct GLI_tdstTexture_ *p_stTexture)
 {
-    GLI_BIG_GLOBALS->p_stUnknown_5A58C = p_stTexture;
+    GLI_BIG_GLOBALS->p_stLightMapTexture = p_stTexture;
 }
 
 void GLI_vSignalCurrentMemoryChannel(unsigned char ucChannel)

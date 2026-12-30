@@ -5,18 +5,18 @@
 
 struct GLI_tdstElementBuffers_;
 
-extern D3DMATRIX DAT_005bf9d0;
-extern struct GLI_tdstMultiMaterial_ *DAT_007eafac;
+extern D3DMATRIX GLI_g_stTextureMatrix;
+extern struct GLI_tdstMultiMaterial_ *GLI_g_p_stCurrentMultiMaterial;
 
-void FUN_0047cd10(void);
-void FUN_0047cdc0(void);
-void FUN_0047d320(void);
+void GLI_vPrepareHatchedMaterial(void);
+void GLI_vPrepareMaterial(void);
+void GLI_vRefreshFog(void);
 long GLI_DRV_bBeginScene(void);
-void FUN_0047e9b0(void);
-void FUN_0047ea10(void);
+void GLI_vSetZWriteOfMaterial(void);
+void GLI_vSetMaterialStatesOfSortedElement(void);
 void FUN_0047fe10(void);
-void FUN_004834a0(unsigned long ulFunction);
-long FUN_00483760(long *p_lStage, struct GLI_tdstElementBuffers_ *p_stBuffers, unsigned long ulFunction);
+void GLI_vPrepareMultiTextureMaterial(unsigned long ulFunction);
+long GLI_lSetNextTextureStage(long *p_lStage, struct GLI_tdstElementBuffers_ *p_stBuffers, unsigned long ulFunction);
 
 void FUN_00480c60(void);
 void FUN_00481450(void);
@@ -28,9 +28,9 @@ struct GEO_tdstElementIndexedTriangles_;
 void FUN_00480bd0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long *d_lUnknown);
 void FUN_00480c20(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
 
-void FUN_0047d3a0(void);
+void GLI_vSetMaterialStates(void);
 
-extern float DAT_005f5e20;
+extern float GLI_g_xAddedBrightness;
 extern int DAT_005f5e30;
 
 #endif

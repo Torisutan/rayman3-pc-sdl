@@ -205,7 +205,7 @@ extern "C" void FUN_00497980(GEO_tdstElementIndexedTriangles_ *p_stElement)
     }
 }
 
-extern "C" void FUN_004979e0(GEO_tdstElementIndexedTriangles_ *p_stElement)
+extern "C" void GLI_vSelectGrass(GEO_tdstElementIndexedTriangles_ *p_stElement)
 {
     CUnknownGrass *pGrass;
 
@@ -217,7 +217,7 @@ extern "C" void FUN_004979e0(GEO_tdstElementIndexedTriangles_ *p_stElement)
     }
 }
 
-extern "C" void FUN_00497a10(D3DMATRIX *p_stMatrix)
+extern "C" void GLI_vBeginGrass(D3DMATRIX *p_stMatrix)
 {
     if (DAT_0063be64 != NULL)
     {
@@ -227,7 +227,7 @@ extern "C" void FUN_00497a10(D3DMATRIX *p_stMatrix)
     }
 }
 
-extern "C" BOOL FUN_00497a40(void)
+extern "C" BOOL GLI_bNextGrassPass(void)
 {
     if (DAT_0063be64 != NULL)
     {
@@ -238,7 +238,7 @@ extern "C" BOOL FUN_00497a40(void)
     return FALSE;
 }
 
-extern "C" void FUN_00497a70(void)
+extern "C" void GLI_vEndGrass(void)
 {
     if (DAT_0063be64 != NULL)
     {

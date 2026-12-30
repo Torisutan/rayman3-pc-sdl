@@ -74,7 +74,7 @@ GLI_tdstSpriteVertex    *DAT_007e6414;
 struct MTH3D_tdstVector_ GLI_g_stXVect;
 struct MTH3D_tdstVector_ GLI_g_stYVect;
 struct GLI_tdstCamera_  *GLI_g_p_stCurrentCam;
-struct GLD_tdstViewportAttributes_ *DAT_007e6440;
+struct GLD_tdstViewportAttributes_ *GLI_g_p_stCurrentViewport;
 
 
 void FUN_0048cb60(void *p_vUnused, float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, long lUnused)
@@ -91,7 +91,7 @@ void FUN_0048cb60(void *p_vUnused, float xSizeX, float xSizeY, struct GLD_tdstVi
     DAT_00637dc8->a_stMultiMaterial[0].a2_fDynamicTrans[0] = 0.0f;
     DAT_00637dc8->a_stMultiMaterial[0].a2_fDynamicTrans[1] = 0.0f;
     GLI_BIG_GLOBALS->hCurrentMaterial = DAT_00637dc8;
-    GLI_BIG_GLOBALS->pvUnknown_5A588 = NULL;
+    GLI_BIG_GLOBALS->p_vLightMapCoordinates = NULL;
     FUN_0047fe10();
     GLI_g_p_stCurrentCam = ((struct GLI_tdstSpecificAttributesFor3D_ *)p_stVpt->p_vSpecificToXD)->p_stCam;
     MAT_fn_vCompose(&stInverse, &GLI_g_p_stCurrentCam->stMatrix, GLI_BIG_GLOBALS->gs_st_CurrentMatrix);
@@ -177,7 +177,7 @@ void FUN_0048ccd0(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
         xSizeX = 0.01f;
     if (xSizeY <= 0.0f)
         xSizeY = 0.01f;
-    FUN_0048cb60(hMaterial, xSizeX, xSizeY, DAT_007e6440, 1);
+    FUN_0048cb60(hMaterial, xSizeX, xSizeY, GLI_g_p_stCurrentViewport, 1);
     for (i = 0; i < ulNbParticles; i++)
     {
         struct tdstHatchLine_ *p_stParticle = &d_stParticles[i];
@@ -242,8 +242,8 @@ void FUN_0048d280(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
         xSizeX = 0.01f;
     if (xSizeY <= 0.0f)
         xSizeY = 0.01f;
-    GLI_v_CalculateInverseCamMat(&stInverse, DAT_007e6440);
-    FUN_0048cb60(hMaterial, xSizeX, xSizeY, DAT_007e6440, 1);
+    GLI_v_CalculateInverseCamMat(&stInverse, GLI_g_p_stCurrentViewport);
+    FUN_0048cb60(hMaterial, xSizeX, xSizeY, GLI_g_p_stCurrentViewport, 1);
     xStepU = -xStepU;
     xStepV = -xStepV;
     xSumX = GLI_g_stXVect.xX + GLI_g_stYVect.xX;
@@ -327,8 +327,8 @@ void FUN_0048d760(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
         xSizeX = 0.01f;
     if (xSizeY <= 0.0f)
         xSizeY = 0.01f;
-    GLI_v_CalculateInverseCamMat(&stInverse, DAT_007e6440);
-    FUN_0048cb60(hMaterial, xSizeX, xSizeY, DAT_007e6440, 1);
+    GLI_v_CalculateInverseCamMat(&stInverse, GLI_g_p_stCurrentViewport);
+    FUN_0048cb60(hMaterial, xSizeX, xSizeY, GLI_g_p_stCurrentViewport, 1);
     xSumX = 0.0f;
     xSumY = 0.0f;
     xSumZ = 0.0f;
@@ -441,8 +441,8 @@ void FUN_0048dbc0(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
         xSizeX = 0.01f;
     if (xSizeY <= 0.0f)
         xSizeY = 0.01f;
-    GLI_v_CalculateInverseCamMat(&stInverse, DAT_007e6440);
-    FUN_0048cb60(hMaterial, xSizeX, xSizeY, DAT_007e6440, 1);
+    GLI_v_CalculateInverseCamMat(&stInverse, GLI_g_p_stCurrentViewport);
+    FUN_0048cb60(hMaterial, xSizeX, xSizeY, GLI_g_p_stCurrentViewport, 1);
     ulStep = DAT_00637da0;
     xStepU = -xStepU;
     xStepV = -xStepV;
@@ -545,7 +545,7 @@ float FUN_0048e150(struct MTH3D_tdstVector_ *p_stCenter, float xRadius)
     return MTH_M_xSqrt(MTH_M_xAdd(MTH_M_xAdd(MTH_M_xSqr(stDelta.xX), MTH_M_xSqr(stDelta.xY)), MTH_M_xSqr(stDelta.xZ))) - xRadius;
 }
 
-void FUN_0048e1f0(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
+void GLI_vDrawHatchedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
 {
     struct tdstHatchLine_ a_stLine[C_HatchLines];
     struct tdstHatchLine_ *d_stLines;
@@ -563,8 +563,8 @@ void FUN_0048e1f0(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
     unsigned long i;
     long lPoint1, lPoint2, lPoint3;
 
-    if (DAT_00841670)
-        hISI = GMT_fn_hGetCollideMaterial((struct GMT_tdstGameMaterial_ *)DAT_00841670);
+    if (GLI_g_hCurrentIPO)
+        hISI = GMT_fn_hGetCollideMaterial((struct GMT_tdstGameMaterial_ *)GLI_g_hCurrentIPO);
     else
         hISI = NULL;
     xDistance = FUN_0048e150(&GLI_BIG_GLOBALS->p_stObj->xBoudingSphereCenter, GLI_BIG_GLOBALS->p_stObj->xBoudingSphereRadius);
@@ -683,7 +683,7 @@ void FUN_0048e1f0(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
     else
         DAT_00637db0 = (unsigned long)(MTH_tdllInteger)((float)ulNbLines * (1.0f - (xDistance - 30.0f) * 0.025f));
     DAT_00637da0 = p_stElement->hVisualMaterial->uwNumberOfDisplayNode ? p_stElement->hVisualMaterial->uwNumberOfDisplayNode : 1;
-    DAT_007e6418 = TRUE;
+    GLI_g_bLightingIsOff = TRUE;
     for (DAT_00637da4 = 0; DAT_00637da4 < DAT_00637da0; DAT_00637da4++)
     {
         if (DAT_005bfb14)
@@ -706,7 +706,7 @@ void FUN_0048e1f0(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
         else if (DAT_00637db0 != 0 && DAT_00637db0 > DAT_00637da4)
             FUN_0048ccd0(p_stElement->hVisualMaterial, &d_stLines[DAT_00637da4], DAT_00637db0 - DAT_00637da4);
     }
-    DAT_007e6418 = FALSE;
+    GLI_g_bLightingIsOff = FALSE;
 }
 
 IDirect3DVertexBuffer8 *FUN_0048efc0(long lNbVertices)

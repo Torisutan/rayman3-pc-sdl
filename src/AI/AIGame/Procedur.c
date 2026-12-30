@@ -3905,7 +3905,7 @@ struct tdstNodeInterpret_* fn_p_stSFX_ActivateLightReflection(struct HIE_tdstSup
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     lValue = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue;
 
-    FUN_00470b60(1, lValue);
+    GLI_vActivateEffects(GLI_C_lEffectLightReflection, lValue);
 
     return p_stTree;
 }
@@ -3918,7 +3918,7 @@ struct tdstNodeInterpret_* fn_p_stSFX_ActivateWaterCircles(struct HIE_tdstSuperO
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     lValue = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue;
 
-    FUN_00470b60(2, lValue);
+    GLI_vActivateEffects(GLI_C_lEffectWaterCircles, lValue);
 
     return p_stTree;
 }

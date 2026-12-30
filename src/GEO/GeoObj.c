@@ -201,7 +201,7 @@ void GEO_vInitGeometricObject(struct GEO_tdstGeometricObject_* p_stObjectToCreat
     p_stObjectToCreate->ucUnknown0D = 0;
     p_stObjectToCreate->bUsedForShadowDrawing = 1;
     p_stObjectToCreate->bUsedForShadowCreating = 1;
-    p_stObjectToCreate->ulUnknown58 = 0;
+    p_stObjectToCreate->ulSpecialDrawFlags = 0;
 }
 
 void GEO_vCreateGeometricObject(

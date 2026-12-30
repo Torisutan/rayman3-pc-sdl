@@ -31,7 +31,7 @@ long                     GLI_g_lCurrentVertexBuffer;
 IDirect3DVertexBuffer8  *GLI_g_p_stDynamicVertexBuffer;
 unsigned long            DAT_005bf810 = 1;
 
-unsigned long            DAT_005f5e00;
+unsigned long            GLI_g_ulNbDelayedSprites;
 unsigned long            GLI_g_LifeBarIsInit;
 unsigned long            GLI_g_BigBossLifeBarIsInit;
 float                    DAT_005f5e10;
@@ -215,7 +215,7 @@ void FUN_00474130(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSiz
 void FUN_004745a0(struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct MTH3D_tdstVector_ *p_stC, struct MTH3D_tdstVector_ *p_stD, long lColor);
 
 unsigned char DAT_007e3a8c[3];
-unsigned char DAT_007e6418;
+unsigned char GLI_g_bLightingIsOff;
 unsigned long DAT_007e7d68[2];
 
 void GLI_vDisableDepthTest(void)
@@ -276,9 +276,9 @@ void FUN_004723f0(void)
     GLI_g_a2_bVertexBufferLocked[GLI_g_lCurrentVertexBuffer] = 0;
 }
 
-void FUN_00472420(void)
+void GLI_vResetDelayedSprites(void)
 {
-    DAT_005f5e00 = 0;
+    GLI_g_ulNbDelayedSprites = 0;
 }
 
 void FUN_00472430(void)
@@ -368,7 +368,7 @@ void GLI_vReleaseDynamicBuffers(void)
     DAT_005f5de8 = NULL;
 }
 
-void FUN_00472640(GLI_tdstSpriteToDraw *p_stSprite)
+void GLI_vDrawDelayedSprite(GLI_tdstSpriteToDraw *p_stSprite)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
     unsigned long ulMaterialType;
@@ -376,9 +376,9 @@ void FUN_00472640(GLI_tdstSpriteToDraw *p_stSprite)
     p_stGlobals->hCurrentMaterial = p_stSprite->hMaterial;
     ulMaterialType = p_stGlobals->hCurrentMaterial->ulMaterialType;
     p_stGlobals->hCurrentMaterial->ulMaterialType = ulMaterialType & ~0x400;
-    FUN_0047cdc0();
-    FUN_00494e50();
-    FUN_0047ea10();
+    GLI_vPrepareMaterial();
+    GLI_vBeginDrawState();
+    GLI_vSetMaterialStatesOfSortedElement();
     switch (p_stSprite->cType)
     {
         case 0:
@@ -404,14 +404,14 @@ static __inline void GLI_fn_vTransformVertexUnknownInlined(struct MTH3D_tdstVect
     _p_stDest->xZ = MTH_M_xAdd(MTH_M_xMulAddMulAddMul(_p_stVertex->xX, _p_stMatrix->stCol_0.xZ, _p_stVertex->xY, _p_stMatrix->stCol_1.xZ, _p_stVertex->xZ, _p_stMatrix->stCol_2.xZ), _p_stMatrix->stCol_3.xZ);
 }
 
-void FUN_00472740(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, struct GEO_tdstIndexedSprite_ *p_stSprite, struct GLI_tdstDrawMatrix_ *p_stMatrix)
+void GLI_vDrawSpriteOfObject(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, struct GEO_tdstIndexedSprite_ *p_stSprite, struct GLI_tdstDrawMatrix_ *p_stMatrix)
 {
-    struct MTH4D_tdstMatrix_ *p_stWorld = (struct MTH4D_tdstMatrix_ *)GLI_BIG_GLOBALS->a4_a4_fUnknown_5A674;
+    struct MTH4D_tdstMatrix_ *p_stWorld = (struct MTH4D_tdstMatrix_ *)GLI_BIG_GLOBALS->a4_a4_fSpriteWorldMatrix;
 
     if (p_stSprite->hSprite != NULL && !(p_stSprite->hSprite->d_xSpriteDrawMode[0] & GEO_C_lSpriteDrawDisable))
     {
         GLI_vEndWorldSprites();
-        FUN_0047ea10();
+        GLI_vSetMaterialStatesOfSortedElement();
         GLI_M_vTestSpriteVertices(4);
         GLI_fn_vTransformVertexUnknownInlined(&p_stObj->d_stListOfPoints[p_stSprite->xCenterPoint], p_stWorld, (struct MTH3D_tdstVector_ *)p_stMatrix->a4_a4_f[3]);
         GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, (D3DMATRIX *)p_stMatrix);
@@ -448,12 +448,12 @@ void FUN_00472ba0(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdst
     lDrawModeMask = GLI_BIG_GLOBALS->lDrawModeMask;
     GLI_BIG_GLOBALS->lDrawModeMask = lDrawModeMask & 0xFFFFFBF7;
     GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask;
-    FUN_0047cdc0();
+    GLI_vPrepareMaterial();
     if (GLI_BIG_GLOBALS->lClippingModeMask & 0x8000)
-        FUN_0047ea10();
+        GLI_vSetMaterialStatesOfSortedElement();
     GLI_BIG_GLOBALS->p_stObj = NULL;
     GLI_M_vResetTextureTransform();
-    GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &DAT_005c0338);
+    GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &GLI_g_stIdentityMatrix);
     GLI_M_vLockSpriteVertices(3);
     for (i = 0; i < 3; i++)
     {
@@ -479,13 +479,13 @@ static __inline void GLI_fn_vAddWorldQuad(struct MTH3D_tdstVector_ *p_stA, struc
 {
     GLI_tdstSpriteToDraw *p_stSprite;
 
-    if (DAT_005f5e00 == 1024)
+    if (GLI_g_ulNbDelayedSprites == 1024)
     {
         Erm_M_vBreak();
     }
     else
     {
-        p_stSprite = &DAT_005e6de0[DAT_005f5e00++];
+        p_stSprite = &DAT_005e6de0[GLI_g_ulNbDelayedSprites++];
         p_stSprite->cType = 3;
         p_stSprite->stCenter = *p_stA;
         p_stSprite->u.a3_stCorner[0] = *p_stB;
@@ -493,7 +493,7 @@ static __inline void GLI_fn_vAddWorldQuad(struct MTH3D_tdstVector_ *p_stA, struc
         p_stSprite->u.a3_stCorner[2] = *p_stD;
         p_stSprite->hMaterial = hMaterial;
         p_stSprite->lColor = ulColor;
-        FUN_00494d40(p_stSprite, 0x80, 0);    /* FIX(BUGS.md#16) */
+        GLI_vAddElementToSortedDrawList(p_stSprite, GLI_C_lElementDelayedSprite, 0);    /* FIX(BUGS.md#16) */
     }
 }
 
@@ -508,15 +508,15 @@ void GLI_vDrawWorldQuadOpt(struct GLD_tdstViewportAttributes_ *p_stVpt, struct M
     g_bHasTextureAnimationFinished = 0;
     p_stGlobals->hCurrentMaterial = hMaterial;
     p_stGlobals->lDrawModeMask = 0xFFFFFBF7;
-    FUN_0047cdc0();
+    GLI_vPrepareMaterial();
     if (p_stGlobals->lClippingModeMask & 0x8000)
     {
         if (SCT_g_ulDisplayingAgos == 0)
             GLI_fn_vAddWorldQuad(p_stA, p_stB, p_stC, p_stD, hMaterial, p_stGlobals->ulColorInitForSprite);
         else
         {
-            FUN_00494e50();
-            FUN_0047ea10();
+            GLI_vBeginDrawState();
+            GLI_vSetMaterialStatesOfSortedElement();
             FUN_004745a0(p_stA, p_stB, p_stC, p_stD, p_stGlobals->ulColorInitForSprite);
         }
     }
@@ -587,12 +587,12 @@ void GLI_vEndWorldSprites(void)
     {
         hSavedMaterial = GLI_BIG_GLOBALS->hCurrentMaterial;
         GLI_BIG_GLOBALS->hCurrentMaterial = DAT_005f5de4;
-        DAT_007e6418 = TRUE;
+        GLI_g_bLightingIsOff = TRUE;
         GLI_xRefreshAnimatedTexture(DAT_005f5de4);
-        FUN_00494e50();
+        GLI_vBeginDrawState();
         FUN_0047fe10();
         GLI_BIG_GLOBALS->hCurrentMaterial = hSavedMaterial;
-        if (SUCCEEDED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &DAT_005c0338)))
+        if (SUCCEEDED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &GLI_g_stIdentityMatrix)))
         {
             FUN_004723f0();
             GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, DAT_00637dc4, DAT_005f5dec);
@@ -600,7 +600,7 @@ void GLI_vEndWorldSprites(void)
             GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
             ulNbVertices = DAT_007eb1f0 - DAT_005f5dec;
             GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, ulNbVertices, 0, ulNbVertices / 2);
-            DAT_007e6418 = FALSE;
+            GLI_g_bLightingIsOff = FALSE;
             DAT_005f5dec = DAT_007eb1f0;
             if (((DAT_007eb1f0 + 4) & ~3) >= C_SpriteVertices)
             {
@@ -688,20 +688,20 @@ static __inline void GLI_fn_vAddPlanarSprite(struct MTH3D_tdstVector_ *p_stCente
 {
     GLI_tdstSpriteToDraw *p_stSprite;
 
-    if (DAT_005f5e00 == 1024)
+    if (GLI_g_ulNbDelayedSprites == 1024)
     {
         Erm_M_vBreak();
     }
     else
     {
-        p_stSprite = &DAT_005e6de0[DAT_005f5e00++];
+        p_stSprite = &DAT_005e6de0[GLI_g_ulNbDelayedSprites++];
         p_stSprite->cType = 1;
         p_stSprite->stCenter = *p_stCenter;
         p_stSprite->hMaterial = hMaterial;
         p_stSprite->u.stSize.xSizeX = xSizeX;
         p_stSprite->u.stSize.xSizeY = xSizeY;
         p_stSprite->lColor = ulColor;
-        FUN_00494d40(p_stSprite, 0x80, 0);    /* FIX(BUGS.md#16) */
+        GLI_vAddElementToSortedDrawList(p_stSprite, GLI_C_lElementDelayedSprite, 0);    /* FIX(BUGS.md#16) */
     }
 }
 
@@ -719,15 +719,15 @@ long GLI_vDrawWorldPlanarSprite(struct MTH3D_tdstVector_ *p_stCenter, struct GLI
     GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask;
     GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
     GLI_BIG_GLOBALS->xWaterPlaneDistance = 1;
-    FUN_0047cdc0();
+    GLI_vPrepareMaterial();
     if (GLI_BIG_GLOBALS->lClippingModeMask & 0x8000)
     {
         if (SCT_g_ulDisplayingAgos == 0)
             GLI_fn_vAddPlanarSprite(p_stCenter, xSizeX, xSizeY, hMaterial, GLI_BIG_GLOBALS->ulColorInitForSprite);
         else
         {
-            FUN_00494e50();
-            FUN_0047ea10();
+            GLI_vBeginDrawState();
+            GLI_vSetMaterialStatesOfSortedElement();
             FUN_004739e0(p_stCenter, xSizeX, xSizeY, p_stVpt, GLI_BIG_GLOBALS->ulColorInitForSprite);
         }
     }
@@ -743,11 +743,11 @@ long GLI_vDrawWorldPlanarSprite(struct MTH3D_tdstVector_ *p_stCenter, struct GLI
 void FUN_004739e0(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, void *p_vViewport, long lColor)
 {
     GLI_BIG_GLOBALS->p_stObj = NULL;
-    if (GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &DAT_005c0338) < 0)
+    if (GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &GLI_g_stIdentityMatrix) < 0)
         return;
     GLI_vEndWorldSprites();
-    FUN_0047e9b0();
-    FUN_0047ea10();
+    GLI_vSetZWriteOfMaterial();
+    GLI_vSetMaterialStatesOfSortedElement();
     GLI_M_vTestSpriteVertices(4);
     GLI_M_vLockSpriteVertices(4);
     DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xX = DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xX = MTH_M_xAdd(p_stCenter->xX, xSizeX);
@@ -773,13 +773,13 @@ static __inline void GLI_fn_vAddOrthoPlanarSprite(struct MTH3D_tdstVector_ *p_st
 {
     GLI_tdstSpriteToDraw *p_stSprite;
 
-    if (DAT_005f5e00 == 1024)
+    if (GLI_g_ulNbDelayedSprites == 1024)
     {
         Erm_M_vBreak();
     }
     else
     {
-        p_stSprite = &DAT_005e6de0[DAT_005f5e00++];
+        p_stSprite = &DAT_005e6de0[GLI_g_ulNbDelayedSprites++];
         p_stSprite->cType = 2;
         p_stSprite->stCenter = *p_stCenter;
         p_stSprite->hMaterial = hMaterial;
@@ -788,7 +788,7 @@ static __inline void GLI_fn_vAddOrthoPlanarSprite(struct MTH3D_tdstVector_ *p_st
         p_stSprite->u.stSize.stAxisX = *p_stAxisX;
         p_stSprite->u.stSize.stAxisZ = *p_stAxisZ;
         p_stSprite->lColor = ulColor;
-        FUN_00494d40(p_stSprite, 0x80, 0);    /* FIX(BUGS.md#16) */
+        GLI_vAddElementToSortedDrawList(p_stSprite, GLI_C_lElementDelayedSprite, 0);    /* FIX(BUGS.md#16) */
     }
 }
 
@@ -804,7 +804,7 @@ long GLI_vDrawWorldOrthoPlanarSprite(struct MTH3D_tdstVector_ *p_stCenter, struc
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
     GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType;
     GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask;
-    FUN_0047cdc0();
+    GLI_vPrepareMaterial();
     GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
     GLI_BIG_GLOBALS->xWaterPlaneDistance = 1;
     if (GLI_BIG_GLOBALS->lClippingModeMask & 0x8000)
@@ -813,9 +813,9 @@ long GLI_vDrawWorldOrthoPlanarSprite(struct MTH3D_tdstVector_ *p_stCenter, struc
             GLI_fn_vAddOrthoPlanarSprite(p_stCenter, xSizeX, xSizeY, p_stAxisX, p_stAxisZ, hMaterial, GLI_BIG_GLOBALS->ulColorInitForSprite);
         else
         {
-            FUN_00494e50();
-            FUN_0047e9b0();
-            FUN_0047ea10();
+            GLI_vBeginDrawState();
+            GLI_vSetZWriteOfMaterial();
+            GLI_vSetMaterialStatesOfSortedElement();
             FUN_00474130(p_stCenter, xSizeX, xSizeY, p_stVpt, GLI_BIG_GLOBALS->ulColorInitForSprite, p_stAxisX, p_stAxisZ);
         }
     }
@@ -840,7 +840,7 @@ long GLI_vDrawWorldOrthoPlanarSpriteColor(struct MTH3D_tdstVector_ *p_stCenter, 
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
     GLI_BIG_GLOBALS->lDrawModeMask &= 0xFFFFFBF7;
     GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask;
-    FUN_0047cdc0();
+    GLI_vPrepareMaterial();
     GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
     GLI_BIG_GLOBALS->xWaterPlaneDistance = 1;
     if (GLI_BIG_GLOBALS->lClippingModeMask & 0x8000)
@@ -849,9 +849,9 @@ long GLI_vDrawWorldOrthoPlanarSpriteColor(struct MTH3D_tdstVector_ *p_stCenter, 
             GLI_fn_vAddOrthoPlanarSprite(p_stCenter, xSizeX, xSizeY, p_stAxisX, p_stAxisZ, hMaterial, ulColor);
         else
         {
-            FUN_00494e50();
-            FUN_0047e9b0();
-            FUN_0047ea10();
+            GLI_vBeginDrawState();
+            GLI_vSetZWriteOfMaterial();
+            GLI_vSetMaterialStatesOfSortedElement();
             FUN_00474130(p_stCenter, xSizeX, xSizeY, p_stVpt, ulColor, p_stAxisX, p_stAxisZ);
         }
     }
@@ -866,13 +866,13 @@ long GLI_vDrawWorldOrthoPlanarSpriteColor(struct MTH3D_tdstVector_ *p_stCenter, 
 
 void FUN_00474130(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, void *p_vViewport, long lColor, struct MTH3D_tdstVector_ *p_stAxisX, struct MTH3D_tdstVector_ *p_stAxisZ)
 {
-    D3DMATRIX *p_stMatrix = (D3DMATRIX *)GLI_BIG_GLOBALS->a4_a4_fUnknown_5A674;
+    D3DMATRIX *p_stMatrix = (D3DMATRIX *)GLI_BIG_GLOBALS->a4_a4_fSpriteWorldMatrix;
     struct MTH3D_tdstVector_ stAxisY;
 
     GLI_BIG_GLOBALS->p_stObj = NULL;
     GLI_vEndWorldSprites();
-    DAT_007e6418 = TRUE;
-    FUN_0047ea10();
+    GLI_g_bLightingIsOff = TRUE;
+    GLI_vSetMaterialStatesOfSortedElement();
     GLI_M_vTestSpriteVertices(4);
     GLI_M_vResetTextureTransform();
     MTH3D_M_vCrossProductVectorWithoutBuffer(&stAxisY, p_stAxisX, p_stAxisZ);
@@ -911,15 +911,15 @@ void FUN_00474130(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSiz
     GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
     GLI_M_vResetTextureTransform();
     GLI_M_vDrawSpriteQuad();
-    DAT_007e6418 = FALSE;
+    GLI_g_bLightingIsOff = FALSE;
 }
 
 void FUN_004745a0(struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct MTH3D_tdstVector_ *p_stC, struct MTH3D_tdstVector_ *p_stD, long lColor)
 {
     GLI_vEndWorldSprites();
-    FUN_0047ea10();
+    GLI_vSetMaterialStatesOfSortedElement();
     GLI_M_vTestSpriteVertices(4);
-    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &DAT_005c0338)))
+    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &GLI_g_stIdentityMatrix)))
         return;
     GLI_M_vLockSpriteVertices(4);
     GLI_BIG_GLOBALS->p_stObj = NULL;
@@ -1076,16 +1076,16 @@ void GLI_vDrawWorldTwoTrianglesWithUVs(struct GLD_tdstViewportAttributes_ *p_stV
     GLI_vEndWorldSprites();
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
     GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = 0xFFFFFBFF;
-    FUN_00494e50();
-    FUN_0047cdc0();
+    GLI_vBeginDrawState();
+    GLI_vPrepareMaterial();
     GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
     if (GLI_BIG_GLOBALS->lClippingModeMask & 0x8000)
     {
-        FUN_0047e9b0();
-        FUN_0047ea10();
+        GLI_vSetZWriteOfMaterial();
+        GLI_vSetMaterialStatesOfSortedElement();
     }
     GLI_M_vTestSpriteVertices(12);
-    if (GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &DAT_005c0338) < 0)
+    if (GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &GLI_g_stIdentityMatrix) < 0)
         return;
     GLI_BIG_GLOBALS->p_stObj = NULL;
     GLI_M_vLockSpriteVertices(6);
@@ -1128,13 +1128,13 @@ void GLI_vDraw2DSpriteWithUVWithOptimization(struct GLD_tdstViewportAttributes_ 
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
     GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = 0xFFFFFBFF;
     GLI_BIG_GLOBALS->p_stObj = NULL;
-    FUN_00494e50();
-    FUN_0047cdc0();
+    GLI_vBeginDrawState();
+    GLI_vPrepareMaterial();
     GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
     if (GLI_BIG_GLOBALS->lClippingModeMask & 0x8000)
     {
-        FUN_0047e9b0();
-        FUN_0047ea10();
+        GLI_vSetZWriteOfMaterial();
+        GLI_vSetMaterialStatesOfSortedElement();
     }
     GLI_M_vLockScreenVertices(4);
     DAT_007eb1e0[DAT_007eb1e8 + 1].xX = DAT_007eb1e0[DAT_007eb1e8 + 2].xX = xRight;
@@ -1190,15 +1190,15 @@ void GLI_vDrawWorldSemiLookatSprite(struct MTH3D_tdstVector_ *p_stA, struct MTH3
     GLI_BIG_GLOBALS->lCurrentDrawMask = 0xFFFFFBF7;
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
     GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = GLI_BIG_GLOBALS->lCurrentDrawMask;
-    FUN_00494e50();
+    GLI_vBeginDrawState();
     GLI_BIG_GLOBALS->p_stObj = NULL;
-    FUN_0047cdc0();
+    GLI_vPrepareMaterial();
     if (GLI_BIG_GLOBALS->lClippingModeMask & 0x8000)
     {
-        FUN_0047e9b0();
-        FUN_0047ea10();
+        GLI_vSetZWriteOfMaterial();
+        GLI_vSetMaterialStatesOfSortedElement();
     }
-    GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &DAT_005c0338);
+    GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &GLI_g_stIdentityMatrix);
     if (bFading)
     {
         GLI_M_vLockSpriteVertices(12);
@@ -1369,15 +1369,15 @@ void GLI_vDrawWorldSemiLookatSpriteWithUVs(struct MTH3D_tdstVector_ *p_stA, stru
     GLI_BIG_GLOBALS->lCurrentDrawMask = 0xFFFFFBF7;
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
     GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = GLI_BIG_GLOBALS->lCurrentDrawMask;
-    FUN_00494e50();
+    GLI_vBeginDrawState();
     GLI_BIG_GLOBALS->p_stObj = NULL;
-    FUN_0047cdc0();
+    GLI_vPrepareMaterial();
     if (GLI_BIG_GLOBALS->lClippingModeMask & 0x8000)
     {
-        FUN_0047e9b0();
-        FUN_0047ea10();
+        GLI_vSetZWriteOfMaterial();
+        GLI_vSetMaterialStatesOfSortedElement();
     }
-    GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &DAT_005c0338);
+    GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &GLI_g_stIdentityMatrix);
     GLI_M_vLockSpriteVertices(6);
     DAT_007eb1ec[DAT_007eb1f0].stPosition.xX = stCentre.xX - stAxisX.xX - stAxisZ.xX;
     DAT_007eb1ec[DAT_007eb1f0].stPosition.xY = stCentre.xY - stAxisX.xY - stAxisZ.xY;
@@ -1439,15 +1439,15 @@ void FUN_00477190(struct GLD_tdstViewportAttributes_ *p_stVpt, float *p_xLeft, f
     *p_xBottom *= xRatio;
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
     GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = 0xFFFFFBF7;
-    FUN_00494e50();
+    GLI_vBeginDrawState();
     GLI_BIG_GLOBALS->p_stObj = NULL;
-    FUN_0047cdc0();
+    GLI_vPrepareMaterial();
     GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
     GLI_M_vLockScreenVertices(4);
     if (GLI_BIG_GLOBALS->lClippingModeMask & 0x8000)
     {
-        FUN_0047e9b0();
-        FUN_0047ea10();
+        GLI_vSetZWriteOfMaterial();
+        GLI_vSetMaterialStatesOfSortedElement();
     }
     if (g_GLI_bForceAAAColor)
     {
@@ -1587,7 +1587,7 @@ void GLI_vDraw2DRectangleWithColor(float xLeft, float xRight, float xTop, float 
     DAT_007eb1e0[DAT_007eb1e8 + 3].xV = 1.0f;
     DAT_005f5df8[0]->lpVtbl->Unlock(DAT_005f5df8[0]);
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
-    FUN_00494e50();
+    GLI_vBeginDrawState();
     GLI_BIG_GLOBALS->p_stObj = NULL;
     GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
     if (hMaterial == NULL)
@@ -1611,8 +1611,8 @@ void GLI_vDraw2DRectangleWithColor(float xLeft, float xRight, float xTop, float 
     else
     {
         GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = 0xFFFFFBFF;
-        FUN_0047cdc0();
-        FUN_0047ea10();
+        GLI_vPrepareMaterial();
+        GLI_vSetMaterialStatesOfSortedElement();
     }
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, D3DRS_ZWRITEENABLE, FALSE);
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZFunc, D3DRS_ZFUNC, D3DCMP_ALWAYS);
@@ -1723,9 +1723,9 @@ void GLI_vDisplayLifeBars(void)
     GLI_BIG_GLOBALS->hCurrentMaterial = GLI_g_TheLifeBar.pMat;
     GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = 0xFFFFFBFF;
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
-    FUN_0047cdc0();
-    FUN_0047e9b0();
-    FUN_0047ea10();
+    GLI_vPrepareMaterial();
+    GLI_vSetZWriteOfMaterial();
+    GLI_vSetMaterialStatesOfSortedElement();
 
     fSizeX = 20.0f / (fWidth / fHeight) * (LB_MainPart[2] - LB_MainPart[0]) / (LB_MainPart[1] - LB_MainPart[3]);
     fTexToScreenX = fSizeX / (LB_MainPart[2] - LB_MainPart[0]) * fPercentX;
@@ -2079,9 +2079,9 @@ void GLI_vDisplayBigBossLifeBars(void)
     GLI_BIG_GLOBALS->hCurrentMaterial = GLI_g_BigBossLifeBar.pMat;
     GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = 0xFFFFFBFF;
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
-    FUN_0047cdc0();
-    FUN_0047e9b0();
-    FUN_0047ea10();
+    GLI_vPrepareMaterial();
+    GLI_vSetZWriteOfMaterial();
+    GLI_vSetMaterialStatesOfSortedElement();
 
     fSizeX = 20.0f / (fWidth / fHeight) * (LB_MainPart[2] - LB_MainPart[0]) / (LB_MainPart[1] - LB_MainPart[3]);
     fTexToScreenX = fSizeX / (LB_MainPart[2] - LB_MainPart[0]) * fPercentX;
@@ -2355,17 +2355,17 @@ void GLI_vDrawWorldOrthoPlanarOrientedSprite(struct MTH3D_tdstVector_ *p_stCente
     g_bHasTextureAnimationFinished = 0;
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
     GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType;
-    FUN_0047cdc0();
+    GLI_vPrepareMaterial();
     GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
     GLI_BIG_GLOBALS->xWaterPlaneDistance = 1;
-    FUN_00494e50();
-    FUN_0047e9b0();
-    FUN_0047ea10();
+    GLI_vBeginDrawState();
+    GLI_vSetZWriteOfMaterial();
+    GLI_vSetMaterialStatesOfSortedElement();
     GLI_BIG_GLOBALS->xWaterPlaneDistance = 0;
-    p_stMatrix = (D3DMATRIX *)GLI_BIG_GLOBALS->a4_a4_fUnknown_5A674;
+    p_stMatrix = (D3DMATRIX *)GLI_BIG_GLOBALS->a4_a4_fSpriteWorldMatrix;
     GLI_BIG_GLOBALS->p_stObj = NULL;
     GLI_vEndWorldSprites();
-    FUN_0047ea10();
+    GLI_vSetMaterialStatesOfSortedElement();
     GLI_M_vTestSpriteVertices(4);
     GLI_M_vResetTextureTransform();
     MTH3D_M_vCrossProductVectorWithoutBuffer(&stAxisY, p_stAxisX, p_stAxisZ);
@@ -2701,7 +2701,7 @@ long FUN_00486a30(struct GEO_tdstGeometricObject_ **d_hObjects, void **d_hRadios
             {
             case GEO_C_xElementIndexedTriangles:
                 p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)p_stObj->d_stListOfElements[j];
-                if (!FUN_004863a0(p_stElement->hVisualMaterial))
+                if (!GLI_lIsHatchedMaterial(p_stElement->hVisualMaterial))
                 {
                     if (hRadiosity != NULL)
                         FUN_00480bd0(p_stElement, p_stObj->ucUnknown0C ? NULL : (long *)p_stObj->d_dfVertexTransparency);
@@ -2797,12 +2797,12 @@ long FUN_00486a30(struct GEO_tdstGeometricObject_ **d_hObjects, void **d_hRadios
             {
             case GEO_C_xElementIndexedTriangles:
                 p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)p_stObj->d_stListOfElements[j];
-                if (!FUN_004863a0(p_stElement->hVisualMaterial) && p_stElement->hVisualMaterial->ulMultiTextureType != 2)
+                if (!GLI_lIsHatchedMaterial(p_stElement->hVisualMaterial) && p_stElement->hVisualMaterial->ulMultiTextureType != 2)
                 {
                     if (p_stElement->xNumberOfIndexsUsed == 0)
                         p_stElement->xNumberOfIndexsUsed = p_stObj->xNbPoints;
-                    if (p_stElement->xUnknown32 != 0)
-                        ulNbPoints = p_stElement->xUnknown32;
+                    if (p_stElement->xNbOptimizedVertices != 0)
+                        ulNbPoints = p_stElement->xNbOptimizedVertices;
                     else
                         ulNbPoints = FUN_00486810(p_stElement);
                     a2_ulNbVertices[lNbBuffers - 1] += ulNbPoints;
@@ -2912,7 +2912,7 @@ void FUN_004870e0(void)
     }
 }
 
-void FUN_00494200(struct GLI_tdstDrawSpriteList_ *p_stList)
+void GLI_vDrawSpriteList(struct GLI_tdstDrawSpriteList_ *p_stList)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
     struct GLI_tdstDrawSprite_ *p_stSprite, *p_stEnd;
@@ -2930,11 +2930,11 @@ void FUN_00494200(struct GLI_tdstDrawSpriteList_ *p_stList)
     for (; p_stSprite != p_stEnd; p_stSprite++)
     {
         p_stGlobals->hCurrentMaterial = *p_stSprite->p_stElement->p_hMaterial;
-        FUN_00494e50();
-        FUN_0047cdc0();
+        GLI_vBeginDrawState();
+        GLI_vPrepareMaterial();
         if (p_stGlobals->lClippingModeMask & 0x8000)
         {
-            FUN_0047ea10();
+            GLI_vSetMaterialStatesOfSortedElement();
             if (bFirst)
             {
                 p_stCamMatrix = &(*(struct GLI_tdstCamera_ **)p_stGlobals->p_stVpt->p_vSpecificToXD)->stMatrix;
@@ -2965,7 +2965,7 @@ void FUN_00494200(struct GLI_tdstDrawSpriteList_ *p_stList)
                 stMatrix.a4_a4_f[3][3] = 1.0f;
                 bFirst = 0;
             }
-            FUN_00472740(p_stGlobals->p_stVpt, p_stGlobals->p_stObj, (struct GEO_tdstIndexedSprite_ *)p_stSprite, &stMatrix);
+            GLI_vDrawSpriteOfObject(p_stGlobals->p_stVpt, p_stGlobals->p_stObj, (struct GEO_tdstIndexedSprite_ *)p_stSprite, &stMatrix);
         }
     }
     p_stGlobals->lDrawModeMask = lSavedMask;

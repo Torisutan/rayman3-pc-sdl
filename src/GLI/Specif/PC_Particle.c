@@ -43,15 +43,15 @@ void GLI_v_DisplayTobies(struct GLD_tdstViewportAttributes_ *p_stViewport)
         GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = 0xFFFFFBFF;
         GLI_BIG_GLOBALS->lDrawModeMask = 0xFFFFFBFF;
         GLI_BIG_GLOBALS->lCurrentDrawMask = 0xFFFFFBFF;
-        FUN_00494e50();
-        FUN_0047cdc0();
+        GLI_vBeginDrawState();
+        GLI_vPrepareMaterial();
         GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
         if (GLI_BIG_GLOBALS->lClippingModeMask & 0x8000)
         {
-            FUN_0047e9b0();
-            FUN_0047ea10();
+            GLI_vSetZWriteOfMaterial();
+            GLI_vSetMaterialStatesOfSortedElement();
         }
-        if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &DAT_005c0338)))
+        if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &GLI_g_stIdentityMatrix)))
             return;
         for (i = 0; i < 5; i++)
         {

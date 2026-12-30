@@ -29,14 +29,14 @@ struct GEO_tdstGeometricObject_ {
     struct MTH3D_tdstVector_ xBoudingSphereCenter;
     struct GEO_tdstDoubledIndex_* d_stListOfEdgesDI;
     short xNbEdgesDI;
-    unsigned char ucUnknown42;
+    unsigned char ucOutlined;
     unsigned char ucUnknown43;
     unsigned long ulUnknown44;
     int bUsedForShadowDrawing;
     int bUsedForShadowCreating;
     unsigned int bIsStatic;
     unsigned long ulUnknown54;
-    unsigned long ulUnknown58;
+    unsigned long ulSpecialDrawFlags;
 };
 
 struct GEO_tdstParallelBox_ {
@@ -65,6 +65,12 @@ void GEO_xComputeObjectNormals(struct GEO_tdstGeometricObject_* p_stObj);
 
 #define C_lMaxVertexPerObject 5000
 #define GEO_C_xNoParallelBox	((ACP_tdxIndex)-1)
+
+/* ulSpecialDrawFlags */
+#define GEO_C_ulDrawHeat            0x08
+#define GEO_C_ulDrawReflectionMask  0x10
+#define GEO_C_ulDrawReflection      0x20
+#define GEO_C_ulDrawAllLights       0x40
 
 void GEO_xComputeNormalWeightedBySurf( struct MTH3D_tdstVector_ *p_stPResult, struct MTH3D_tdstVector_ *p_stPA, struct MTH3D_tdstVector_ *p_stPB, struct MTH3D_tdstVector_ *p_stPC);
 void GEO_xComputeObjectSphereBox(ACP_tdxHandleOfObject hObject, struct MTH3D_tdstVector_* p_stCenter, float* p_xRadius);

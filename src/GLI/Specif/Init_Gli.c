@@ -32,20 +32,20 @@ long GLI_xIsGliInit(void)
     return g_lGliInit == 1;
 }
 
-void FUN_00470b60(unsigned long ulMask, BOOL bSet)
+void GLI_vActivateEffects(unsigned long ulMask, BOOL bSet)
 {
     if (bSet)
-        GLI_BIG_GLOBALS->lUnknown_5A6E0 |= ulMask;
+        GLI_BIG_GLOBALS->lActiveEffects |= ulMask;
     else
-        GLI_BIG_GLOBALS->lUnknown_5A6E0 &= ~ulMask;
+        GLI_BIG_GLOBALS->lActiveEffects &= ~ulMask;
 }
 
-void FUN_00470ba0(unsigned long ulMask, BOOL bSet)
+void GLI_vAllowEffects(unsigned long ulMask, BOOL bSet)
 {
     if (bSet)
-        GLI_BIG_GLOBALS->lUnknown_5A6E4 |= ulMask;
+        GLI_BIG_GLOBALS->lAllowedEffects |= ulMask;
     else
-        GLI_BIG_GLOBALS->lUnknown_5A6E4 &= ~ulMask;
+        GLI_BIG_GLOBALS->lAllowedEffects &= ~ulMask;
 }
 
 void GLI_xInitGli(void)
@@ -65,18 +65,18 @@ void GLI_xInitGli(void)
             GLI_BIG_GLOBALS->lDisplayMenuIsDetected = 0;
             GLI_BIG_GLOBALS->xGlobalAlpha = 0.0f;
             GLI_BIG_GLOBALS->p_stCurrentCamera = NULL;
-            GLI_BIG_GLOBALS->pvUnknown_5A668 = NULL;
-            GLI_BIG_GLOBALS->pvUnknown_5A66C = NULL;
-            GLI_BIG_GLOBALS->pvUnknown_5A670 = NULL;
-            GLI_BIG_GLOBALS->p_stUnknown_5A58C = NULL;
+            GLI_BIG_GLOBALS->p_stSortedDrawList = NULL;
+            GLI_BIG_GLOBALS->p_stReflectionMaskDrawList = NULL;
+            GLI_BIG_GLOBALS->p_stReflectionDrawList = NULL;
+            GLI_BIG_GLOBALS->p_stLightMapTexture = NULL;
             GLI_g_p_stLightMapTexture = NULL;
             GLI_xCreateMaterial(&gs_hDefaultMaterial);
             GLI_Material_fn_lSetTextureOp(gs_hDefaultMaterial, 0, 2);
             GLI_vResetTextures();
             GLI_vInitWaterplaneModule();
             GLI_xInitMatrixStack();
-            FUN_00470b60(0xFFFFFFFF, TRUE);
-            FUN_00470ba0(0xFFFFFFFF, TRUE);
+            GLI_vActivateEffects(GLI_C_lAllEffects, TRUE);
+            GLI_vAllowEffects(GLI_C_lAllEffects, TRUE);
         }
         GLI_vCreateDevice(GAM_fn_hGetMainWindow(), GLI_fn_lIsFullScreenMode(), GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight(), GLI_fn_lDisplayModeBPP());
         GLI_g_lFirstInit = 0;

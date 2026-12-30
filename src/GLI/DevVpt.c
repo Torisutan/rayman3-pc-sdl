@@ -412,7 +412,7 @@ BOOL GLD_bRequestWriteToViewport(GLD_tdhDevice hNotUsed,
     p_stDev->lWriteInProgress = 1;
     g_bGLDBlockSwaping = 0;
     GLI_vSetScissors(pstViewAttrib);
-    FUN_00492740(((struct GLI_tdstSpecificAttributesFor3D_ *)pstViewAttrib->p_vSpecificToXD)->p_stCam);
+    GLI_lSetViewMatrix(((struct GLI_tdstSpecificAttributesFor3D_ *)pstViewAttrib->p_vSpecificToXD)->p_stCam);
 
     return TRUE;
 }
@@ -571,5 +571,5 @@ BOOL FUN_0046f690(GLD_tdhDevice hDev, GLD_tdhViewport hVP)
 void FUN_0046f6d0(struct GLD_tdstViewportAttributes_ *pstViewAttrib)
 {
     GLI_vSetScissors(pstViewAttrib);
-    FUN_00492740(((struct GLI_tdstSpecificAttributesFor3D_ *)pstViewAttrib->p_vSpecificToXD)->p_stCam);
+    GLI_lSetViewMatrix(((struct GLI_tdstSpecificAttributesFor3D_ *)pstViewAttrib->p_vSpecificToXD)->p_stCam);
 }

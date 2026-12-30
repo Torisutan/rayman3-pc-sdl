@@ -13,7 +13,7 @@ void FUN_00491da0(unsigned long ulUnknown1, unsigned long ulUnknown2);
 BOOL FUN_00491510(D3DCAPS8 *p_stCaps);
 void FUN_00491c00(struct MTH3D_tdstVector_ *p_stPosition);
 void FUN_00491dc0(struct MTH3D_tdstVector_ *p_stPosition, float fRadius, unsigned long ulNbImpulses);
-void FUN_00492090(void);
+void GLI_vDrawWaterCircles(void);
 long FUN_00492580(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
 
 void FUN_004914f0(unsigned long ulSize);
