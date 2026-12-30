@@ -68,7 +68,7 @@ def tree(root):
 
 def compile_tree(root):
     src = sorted(p for p in n.files(root) if "\\src\\" in p and p.lower().endswith((".c", ".cpp")))
-    with cf.ThreadPoolExecutor(max(4, os.cpu_count() // 2)) as ex:
+    with cf.ThreadPoolExecutor(max(4, os.cpu_count() - 2)) as ex:
         return {os.path.relpath(p, root): f for p, f in zip(src, ex.map(lambda p: compile_(root, p), src))}
 
 
@@ -88,10 +88,11 @@ def main():
         return s
     old, new = tree(old_root), tree(r.ROOT)
     total = bad = 0
+    broken = collections.defaultdict(list)
     for path in sorted(set(old) | set(new)):
         a, b = old.get(path, {}), new.get(path, {})
         if isinstance(a, str) or isinstance(b, str):
-            print("%s: before: %s; now: %s" % (path, *[x if isinstance(x, str) else "compiles" for x in (a, b)]))
+            broken["before: %s; now: %s" % tuple(x if isinstance(x, str) else "compiles" for x in (a, b))].append(path)
             bad += 1
             continue
         a = {new_name(k): (c, [(o, t, new_name(s)) for o, t, s in rel]) for k, (c, rel) in a.items()}
@@ -101,6 +102,8 @@ def main():
         bad += len(lines)
         for x in lines:
             print("%s: %s" % (path, x))
+    for cause, paths in broken.items():
+        print("%d files, %s ...: %s" % (len(paths), ", ".join(paths[:3]), cause))
     print("%d functions, %d differences to %s" % (total, bad, commit))
     sys.exit(bool(bad))
 

@@ -132,7 +132,8 @@ states, vertex and index buffers, two small vertex shaders). These calls go behi
 - Later, off by default, the original picture stays frozen: per-pixel light, HDR, shadows and the rest of what Rayman 2 has.
 
 ### Phase 4: Linux, then 64-bit
-- [ ] Linux with gcc and clang, strict warnings, AddressSanitizer
+- [ ] Linux with gcc and clang, strict warnings, sanitizers (stages in LOOP.md)
+- [ ] then aarch64 on a small ARM machine
 - [ ] level loader that widens the 32-bit data; Windows x64, Linux x86_64
 
 ### Phase 5: player features
@@ -140,12 +141,10 @@ states, vertex and index buffers, two small vertex shaders). These calls go behi
 
 ## State
 
-- **Next:** run the reference. It reads `UbiSoft/Ubi.ini` in the Windows folder and starts the setup program without it: give it its own
+- **Work goes on by [LOOP.md](LOOP.md)**: its steps, counts that may only fall, strict compiler settings and when they start.
+- Still open from Phase 0: run the reference. It reads `UbiSoft/Ubi.ini` in the Windows folder and starts the setup program without it: give it its own
   folder at link time, do not write into Windows. The 209 draft functions are the first suspects of any fault.
-- Names: 134 given (start, window, device layer). Next with the files of `GLI/Specif`, which have the most.
-- `FUN_00401100` is one address for about 45 empty functions the linker folded: its calls need the right function each, by hand.
-- Next leftovers of byte matching: 877 prototypes and 155 structures inside `.c` files, to be moved into the modules' headers by script.
-- 12 bugs of the engine fixed, 3 open; 6 errors of the decompilation, 4 corrected. No fix has been seen running yet.
+- 12 bugs of the engine fixed, 3 open; 8 errors of the decompilation, 5 corrected. No fix has been seen running yet.
 - `tools/bugscan.py`: run it again when more files compile.
 - `tools/ref/listing.py FUNCTION`: the original compiler's floating-point code of a function, to read the order of a sum.
 - `MTH_M_xSin` no longer rounds. Its other uses (about 40, most in `Ago/AGO.c`) are not checked yet; `MTH_M_xCos` still rounds.
