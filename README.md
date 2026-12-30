@@ -24,6 +24,7 @@ Processor Pack, the retail `Rayman3.exe` (GOG) and a clone of the decompilation.
 
 | Command | Purpose |
 |---|---|
+| `python -I tools/build.py [NAME] ["-DR3_OPTIMIZE=..."]` | the port with the current MSVC and CMake: `build/NAME/Rayman3.exe` (default `msvc`) |
 | `python -I tools/ref/link.py` | builds the import with the original compiler, lists what is undefined |
 | `python -I tools/ref/missing.py DECOMP [SIBLING]` | sorts that list by cause |
 | `python -I tools/ref/symbols.py` | retail address of every symbol, read from the byte-exact functions |
@@ -39,9 +40,11 @@ Processor Pack, the retail `Rayman3.exe` (GOG) and a clone of the decompilation.
 | `python -I tools/names.py` | proper names for generic ones, from `docs/NAMES.tsv` |
 | `python -I tools/ref/same.py` | functions whose machine code a change touches |
 | `python -I tools/bugscan.py` | candidates for bugs of the original engine |
-| `python -I tools/ref/both.py 1910 0 "$(cat docs/keys-moves.txt)" LEVEL=Intro_20` | our build and retail, played by a key script, picture by picture |
+| `python -I tools/ref/both.py 1910 0 "$(cat docs/keys-moves.txt)" LEVEL=Intro_20` | our build and retail, played by a key script, picture by picture; `msvc` at the end: the port |
 | `python -I tools/ref/angles.py` | which sines and arcs retail rounds at once, and what our source does |
-| `python -I tools/ref/levels.py` | the same for the start of every level |
+| `python -I tools/ref/levels.py` | the same for the start of every level, also with `msvc` |
+| `python -I tools/ref/order.py` | formulas whose terms the port calculates in another order than retail |
+| `python -I tools/reciprocal.py` | divisions by a constant, which retail does as a multiplication |
 | `python -I tools/ref/listing.py FUNCTION ..` | floating-point code of the original compiler |
 | `python -I tools/mathtest.py [FUNCTION]` | arithmetic, SSE against the code of the retail program, bit for bit |
 | `python -I tools/syntax.py` | every source file through the current MSVC, errors counted by kind |

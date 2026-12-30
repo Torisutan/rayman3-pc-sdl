@@ -29,12 +29,16 @@ What a run shows: `tools/ref/run.py [retail] SECONDS SHOTS` logs faults with the
 
 Ours against retail: `tools/ref/both.py PICTURES 0 KEYS=PICTURE:DIK:PICTURES,...` names the first picture whose Direct3D calls differ,
 `TRACE=A-B` writes the difference to `build/ref/run/trace.diff`. Then `tools/ref/asm.py FUNCTION` sets our machine code beside retail's.
+New arithmetic follows "Arithmetic" in PLAN.md; `tools/reciprocal.py` stays at 0, `tools/ref/order.py` without another order.
 Look for a variable that is read and never written before reading the drawing code. 420 pictures take a minute.
-The VC6 build of our source rounds differently from retail, the SSE build does not: a last digit in `both.py` is no error, one in
-`tools/mathtest.py` is. A camera that drifts is judged with `both.py ... noise`: our source built with other rounding (`/Op`). As far as
+The port (`tools/build.py`, then `both.py ... msvc`, `levels.py msvc`) draws bit for bit what retail draws: every picture that differs is a
+finding. `CALLS=F,F,F` logs who calls these functions with what; `/O2` inlines much, `PORT=order` plays a build that does not
+(`tools/build.py order "-DR3_OPTIMIZE=-O1 -Ob1 -Oi"`). A fault that a rebuild moves: suspect the harness too, it patches the program.
+
+The VC6 build of our source rounds differently from retail: a last digit there is no error. A camera that drifts there is judged with `both.py ... noise`: our source built with other rounding (`/Op`). As far as
 those two are apart, retail may be too; more is a finding. `LEVEL=Intro_20` starts a new game in that level (Rayman can move there
 from picture 1000: `docs/keys-moves.txt` walks, jumps, hovers, hits, locks on, looks, rolls). `tools/ref/levels.py` runs every level.
-`both.py ... twice` runs one program twice: `sk8_*` and `moor_00` do not repeat themselves exactly (not the clock; the sound card's
+`both.py ... twice` runs one program twice: `sk8_*` and `moor_00` do not repeat themselves exactly, retail neither (not the clock; the sound card's
 play position is the suspect), so differences there count only beyond that.
 
 Nothing goes into BUGS.md before the retail program shows the same: the 209 functions that came as drafts have mistakes of their own.
@@ -43,7 +47,7 @@ Stop and ask only for what the user alone can decide. Bugs of the engine go into
 
 ## Steps
 
-- [ ] CMake: MSVC, then clang; the game runs like the reference
+- [ ] CMake with clang (`tools/build.py clang`, the clang-cl of Visual Studio): the errors it reports are mostly the next step's; then the game runs like the reference
 - [ ] types defined twice: one definition in the module's header
 - [ ] names, file by file from the table
 - [ ] platform code into `<MODULE>/Specif`

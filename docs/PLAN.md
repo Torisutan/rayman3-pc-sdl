@@ -62,10 +62,13 @@ So every sum, product, quotient and root is rounded to `float` at once, which is
 
 | Case | In the port |
 |---|---|
-| order of a sum: VC6 regroups, mostly `(b + c) + a` for `a + b + c` | `MTH_M_xAdd3`, `MTH_M_xMulAddMulAddMul` have that order; lines that differ are written out |
-| `sin`, `cos`, `atan`: the FPU does not round them to 24 bits | keep the result in a `double`, round after the next operation |
-| `acos` | `MTH_fn_dACos`: the steps of the original C library, each rounded |
-| `double` constants and variables | the result of each operation is still rounded to `float` |
+| order of a sum or product: VC6 regroups, mostly `(b + c) + a` for `a + b + c` | the source has the order retail calculates in, read from its machine code by `tools/ref/order.py`; `MTH_M_xAdd3`, `MTH_M_xMulAddMulAddMul` have it built in |
+| division by a constant: VC6 multiplies by the inverse | `x * (1.0f / C)`; `tools/reciprocal.py` lists what still divides |
+| `sin`, `cos`, `tan`, `atan`: the FPU does not round them to 24 bits | keep the result in a `double`, round after the next operation; a function that returns such a value returns `double` |
+| `sqrt` is rounded | `(float)sqrt(x)` before it is used further |
+| `acos` | `MTH_fn_dACos`: the steps of the original C library before the arc tangent are rounded, the arc is not |
+| `pow` | `MTH_fn_dPow`: whole and rest of the exponent as in the original C library, rest and result rounded (measured on the FPU: without it the last digit differs in 4 of 100). `exp`, `log`, `fmod` do not depend on the 24 bits |
+| `double` constants and variables | the result of each operation is still rounded to `float`: constants are written `1.5f`, or MSVC calculates the whole line in `double` |
 | 32-bit MSVC computes some returned values on the FPU | the 32-bit build has to set its FPU to 24 bits at the start |
 
 Do not copy the `double` forms of `raymanm-pc-sdl`. `python -I tools/mathtest.py` compares with the machine code of
@@ -73,8 +76,9 @@ the retail program, which it loads and calls.
 
 Checked in the retail exe (2026-12-29): `WinMain` creates the window and runs the main loop itself, in one thread. The device is first
 created inside the main loop (`GLI_xInitGli`), and no engine code sets the FPU's precision; only the C library and the inlined
-conversions to whole numbers touch the control word. `MTH_fn_vInit` runs once, before the device exists: **its tables are built at 53
-bits**, so `MTH_fopt.c` keeps `double`. `fn_vOneTrameThread` (`GAM/transition.c`) runs the engine in a second thread while a level loads,
+conversions to whole numbers touch the control word. `MTH_fn_vInit` runs once, before that device exists, and yet **its tables
+are built at 24 bits** too: with `double` steps the port left retail at picture 1030 of the moves session, with rounded steps it does
+not leave it. `fn_vOneTrameThread` (`GAM/transition.c`) runs the engine in a second thread while a level loads,
 in retail at 53 bits: open whether game state depends on it.
 
 ## Measured (2026-12-30, decompilation at 95a8445)
@@ -143,6 +147,11 @@ states, vertex and index buffers, two small vertex shaders). These calls go behi
 ## State
 
 - **Work goes on by [LOOP.md](LOOP.md)**: its steps, counts that may only fall, strict compiler settings and when they start.
+- 2026-12-30: **the port, built by CMake with the current MSVC (`/O2`, SSE2), draws what retail draws, to the last bit of every
+  Direct3D call**: the intro and first level (1000 pictures), a session in `Intro_20` that walks, jumps, hovers, hits and looks (1910),
+  and the start of 57 of the 61 levels (1000 each). In the other four, `sk8_*` and `moor_00`, retail itself draws up to 200 pictures
+  differently from run to run, and the port differs from it by as many. Still on Direct3D 8, Bink and Windows. The numbers below are
+  those of the build with the original's compiler, which orders sums in its own way.
 - `tools/ref/run.py` runs the working tree, built with the original's compiler, and the retail program in the same way, hidden and muted
   (`tools/ref/run.c` answers for the Windows folder, registry, focus, DirectPlay). 2026-12-30: both play the first video with equal
   pictures and reach the title screen; with the virtual clock the title screen (685 pictures) and the menu up to the
