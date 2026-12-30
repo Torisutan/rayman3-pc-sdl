@@ -81,29 +81,6 @@ struct tdstNodeInterpret_* g_p_stTreeMacro = NULL;
 unsigned char ucProcedureActionReturn = 0;
 unsigned char bSomethingDone;
 
-static __inline void fn_vSetScheduleFromActionTable(struct tdstIntelligence_* p_stIntelligence)
-{
-    unsigned char ucIndTabAction;
-
-    ucIndTabAction = fn_ucIsRuleInActionTable(p_stIntelligence, 0);
-    if (ucIndTabAction < p_stIntelligence->p_stActionTable->ucNbEntries)
-    {
-        p_stIntelligence->p_stCurrentSchedule = fn_p_stGetTableAction(p_stIntelligence, ucIndTabAction);
-        fn_vUnuseAllRulesFromSchedule(p_stIntelligence);
-    }
-}
-
-static __inline struct tdstNodeInterpret_* fn_p_stSkipArgumentInline(struct tdstNodeInterpret_* p_stTree)
-{
-    unsigned char ucDepth;
-    p_stTree++;
-    ucDepth = (p_stTree - 1)->ucDepth;
-    while (p_stTree->ucDepth > ucDepth && p_stTree->eType != 8) {
-        p_stTree++;
-    }
-    return p_stTree;
-}
-
 struct tdstNodeInterpret_* fn_p_stEvalMacro(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     struct tdstMacro_* p_stMacro = p_stTree->uDummy.uParam.p_stMacro;

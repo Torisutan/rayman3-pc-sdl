@@ -112,22 +112,6 @@ __inline void LNK_vCheckNewCutPoints(struct LinkActorType_* p_link)
     for (k = 0; k < n - 1; k++) fn_CheckNewCutPoint(p_link, k);
 }
 
-static __inline void LNK_vMechanicsInline(struct LinkActorType_* p_link)
-{
-    int n;
-    unsigned short k;
-
-    n = (unsigned short)(p_link->ui_CutPointNb - 2);
-    if (n > 0) {
-        for (k = 0; k < n; k++) {
-            fn_MoveCutPoint(p_link, k);
-        }
-        if (bSendStatus) {
-            fn_NetSendEvent(p_link, (enum LinkNetEventType_)0x6b, 0, &vNullVector, 0.0f);
-        }
-    }
-}
-
 __inline struct HIE_tdstSuperObject_* LNK_hFindFisher(struct LinkActorType_* p_link)
 {
     struct HIE_tdstSuperObject_* p_Fish;
@@ -171,34 +155,6 @@ __inline float LNK_xDotProduct3(float _x1, float _x2, float _y1, float _y2, floa
     return _r;
 }
 
-static __inline void LNK_vMoveCutPointAdd(struct MTH3D_tdstVector_* _d, struct MTH3D_tdstVector_* _a, float _k, float _x, float _y, float _z)
-{
-    _d->xX = _a->xX + _k * _x; _d->xY = _a->xY + _k * _y; _d->xZ = _a->xZ + _k * _z;
-}
-
-static __inline void LNK_vMoveCutPointSub(struct MTH3D_tdstVector_* _d, struct MTH3D_tdstVector_* _a, float _k, float _x, float _y, float _z)
-{
-    _d->xX = _a->xX - _k * _x; _d->xY = _a->xY - _k * _y; _d->xZ = _a->xZ - _k * _z;
-}
-
-static __inline void LNK_vMoveCutPointSubSub(struct MTH3D_tdstVector_* _d, struct MTH3D_tdstVector_* _a, struct MTH3D_tdstVector_* _b, struct MTH3D_tdstVector_* _c)
-{
-    float _x = _a->xX - _b->xX;
-    float _y = _a->xY - _b->xY;
-    float _z = _a->xZ - _b->xZ;
-    _d->xX = _x - _c->xX; _d->xY = _y - _c->xY; _d->xZ = _z - _c->xZ;
-}
-
-static __inline void LNK_vMoveCutPointRayCast(struct LinkActorType_* p_link, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode)
-{
-    MTH3D_M_vCopyVector(&g_stCollideParameterPoint, p_vPoint);
-    MTH3D_M_vCopyVector(&g_stCollideParameterVector, p_vDirection);
-    g_ulMode = ulMode;
-    g_ulCollideTimeCounter = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
-    g_hSuperObjectHit = 0;
-    fn_vComputeCollideResult(p_link->p_LinkSPO);
-}
-
 __inline float LNK_xDot3(float _x1, float _x2, float _y1, float _y2, float _z1, float _z2)
 {
     float _r;
@@ -211,16 +167,6 @@ __inline float LNK_xSqrt(float _x)
     float _r;
     _r = (float)sqrt((double)(_x));
     return _r;
-}
-
-static __inline void LNK_vCollisionRayCastInline(struct LinkActorType_* p_link, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode)
-{
-    MTH3D_M_vCopyVector(&g_stCollideParameterPoint, p_vPoint);
-    MTH3D_M_vCopyVector(&g_stCollideParameterVector, p_vDirection);
-    g_ulMode = ulMode;
-    g_ulCollideTimeCounter = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
-    g_hSuperObjectHit = 0;
-    fn_vComputeCollideResult(p_link->p_LinkSPO);
 }
 
 __inline float LNK_xNorm3(float _xX, float _xY, float _xZ)

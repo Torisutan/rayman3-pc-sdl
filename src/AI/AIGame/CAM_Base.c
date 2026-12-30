@@ -450,7 +450,7 @@ char CAM_fn_cDynChangeTheta(struct CAM_tdstUpdateCamera_ *_p_stStruct, struct MT
 
 	if(MTH_M_bLess(MTH_M_xMul(xThetaAngle, xAngle), MTH_C_ZERO))
 	{
-		xAngle = xAngle;
+		/* the other way round: the whole angle */
 	}
 	else if (MTH_M_bLessEqual(MTH_M_xAbs(xThetaAngle), MTH_M_xAbs(xAngle)))
 	{

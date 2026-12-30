@@ -30,28 +30,6 @@
 #define AI_MTH_C_EpsilonPlus  1.0e-5f
 
 
-static __inline unsigned char fn_bZDMMaterialMatch(struct GMT_tdstGameMaterial_* hGameMat, unsigned short xTestMask)
-{
-    struct GMT_tdstCollideMaterial_* hCollideMat;
-    unsigned short xId;
-    if (!GMT_fn_b_ulIsValid(hGameMat))
-        return 0;
-    hCollideMat = GMT_fn_hGetCollideMaterial(hGameMat);
-    if (hCollideMat == (struct GMT_tdstCollideMaterial_*)-1)
-        return 0;
-    xId = GMT_fn_hGetCollideMaterialIdentifier(hCollideMat);
-    return (xTestMask & xId) == xTestMask;
-}
-
-static __inline unsigned char fn_bIsTypeOfGMTCollide(struct HIE_tdstSuperObject_* p_SuperObjPerso, unsigned short xTestMask)
-{
-    struct DNM_stReport* p_stDynamReport;
-    p_stDynamReport = fn_pstGetDNMReport(p_SuperObjPerso);
-    if (p_stDynamReport == NULL)
-        return 0;
-    return fn_bZDMMaterialMatch(p_stDynamReport->m_stGround.hCollidedMaterial, xTestMask);
-}
-
 ACP_tdxBool __cdecl fn_bTestTypeOfGameMaterial(struct GMT_tdstGameMaterial_* hGameMat,
                                                GMT_tdxMask xTestMask)
 {

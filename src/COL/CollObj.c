@@ -9,10 +9,6 @@
 #include "GEO.h"
 
 
-static int gs_pstGeoObject;
-
-static int gs_aGeoITElements[25];
-
 short COL_xGetParallelBoxIndexOfElement(struct COL_tdstCollideObject_* hObject, short xIndexElement);
 void COL_fn_vAddObjectToSphere( struct COL_tdstCollideObject_ *_hGeometricObject, struct MTH3D_tdstVector_ *_p_stSphereCenter, MTH_tdxReal *_p_xSphereRadius);
 

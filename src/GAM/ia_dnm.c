@@ -16,65 +16,11 @@
 #include "SPO.h"
 #include "PLD.h"
 
-#define MAKE_CHARACTER_REACT_DYNAMICS()  \
-{ \
-struct DNM_stParsingDatas* p_stParsingDatas; \
-struct DNM_stDynamics* p_stDynamics; \
-struct tdstState_* h_State; \
-struct tdstDynam_* h_Dynam; \
-int hIdCard; \
-h_Dynam = p_stSuperObj->hLinkedObject.p_stCharacter->h_Dynam; \
-if (h_Dynam != NULL) \
-{ \
-    if ((p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam)) != NULL) \
-    { \
-        GAM_vClearCop0Register24Sync(); \
-        h_State = p_stSuperObj->hLinkedObject.p_stCharacter->h_3dData->h_CurrentState; \
-        if (h_State == NULL) \
-            hIdCard = 0; \
-        else \
-            hIdCard = fn_hGetStateMechanicsIdCard(h_State); \
-        if (p_stDynamics->m_tdstDynamicsBaseBlock.m_pCurrentIdCard != hIdCard) \
-            DNM_fn_vChangeIdCard(p_stDynamics, hIdCard); \
-        if (hIdCard != 0) \
-        { \
-            p_stParsingDatas = fn_p_stDynamGetParsingDatas(p_stSuperObj->hLinkedObject.p_stCharacter->h_Dynam); \
-            g_a_pfnDynamicFunction[DNM_fn_eIdentityCardGetType((void*)hIdCard)](p_stDynamics, p_stSuperObj, p_stParsingDatas, (void*)hIdCard, (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime * (1.0f / 1000.0f)); \
-            if (fn_bHasEndFlag4000(p_stDynamics)) \
-                p_stDynamics->m_tdstDynamicsBaseBlock.m_pstReport->m_ulPrevSurfaceState = p_stDynamics->m_tdstDynamicsBaseBlock.m_pstReport->m_ulCurrSurfaceState; \
-            fn_vDynamSetUsedMechanics(h_Dynam, DNM_fn_eIdentityCardGetType((void*)hIdCard)); \
-        } \
-        GAM_vClearCop0Register24Sync(); \
-    } \
-} \
-}
-
 char gcGlobAleat = 0;
 
 INLINE
 tdObjectType fn_otStandardGameGetFamilyType (struct tdstStandardGame_* h_StdGame)
     { return(h_StdGame->otObjectFamilyType); }
-
-static __inline unsigned char fn_bIsMiscFlag80(struct tdstStandardGame_* p_stStdGame)
-{
-    int bFlag = 0;
-    if (p_stStdGame->ucMiscFlags & 0x80) bFlag = 1;
-    return bFlag;
-}
-
-static __inline int fn_bHasEndFlag4000(struct DNM_stDynamics* p_stDyn)
-{
-    int bFlag = 0;
-    if (p_stDyn->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4000) bFlag = 1;
-    return bFlag;
-}
-
-static __inline unsigned short fn_uwGetBrainMainCounter(struct tdstEngineObject_* p_stObject)
-{
-    unsigned short uwCounter = 0;
-    if (p_stObject->h_3dData != NULL) uwCounter = p_stObject->h_3dData->uwBrainMainCounter;
-    return uwCounter;
-}
 
 void fn_vGetScrollSpeedMatCollided(struct HIE_tdstSuperObject_ *p_stSuperObj, struct MTH3D_tdstVector_ *p_stVector,
                                            unsigned int ulObstacleType, int ulMTIndex)

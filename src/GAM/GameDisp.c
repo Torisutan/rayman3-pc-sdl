@@ -34,10 +34,6 @@
 #define GAM_PC_M_ulWaitDrawSemaphore(hSemaphore)   WaitForSingleObject((hSemaphore), 0xFFFFFFFF)
 
 
-static int p_stGeoCurr4Gendoors;
-
-static int p_stGeoModel4Gendoors;
-
 void fn_vSendBackGroundColor(struct HIE_tdstSuperObject_ *_hSprObjSector);
 
 unsigned char g_ucGameModuleId = C_ucModuleNotInitialized;
@@ -88,8 +84,6 @@ void fn_vDisplayAll(unsigned char _ucViewPortIndex)
             h_CineInfo = p_stNodeCamera->p_stSuperObjectCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
             if (CAM_fn_bCineInfoGetIsDebugCamera(h_CineInfo->hCurrent))
                 j++;
-            if (j == g_ucDebugCamera && CAM_fn_bCineInfoGetIsDebugCamera(h_CineInfo->hCurrent))
-                ;
         }
     }
     if (g_ucDebugCamera)

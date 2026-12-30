@@ -28,47 +28,6 @@ __inline unsigned char MEC_fn_bMaterialIsSolid(struct GMT_tdstGameMaterial_* hMa
 
 __inline unsigned char MEC_fn_bObstacleNotDeleted(struct DNM_stMecObstacle* p_stObstacle) { return p_stObstacle->m_xCollidedEntity != 99; }
 
-static __inline void MEC_vCopyVector(struct MTH3D_tdstVector_* _d, struct MTH3D_tdstVector_* _s) { MTH3D_M_vCopyVector((_d), (_s)); }
-
-static __inline void MEC_vSubVector(struct MTH3D_tdstVector_* _d, struct MTH3D_tdstVector_* _a, struct MTH3D_tdstVector_* _b) { MTH3D_M_vSubVector(_d, _a, _b); }
-
-static __inline void MEC_vAddVector(struct MTH3D_tdstVector_* _d, struct MTH3D_tdstVector_* _a, struct MTH3D_tdstVector_* _b) { MTH3D_M_vAddVector(_d, _a, _b); }
-
-static __inline void MEC_vDivScalarVector(struct MTH3D_tdstVector_* _d, struct MTH3D_tdstVector_* _a, float _s) { (_d)->xX = (_a)->xX / _s; (_d)->xY = (_a)->xY / _s; (_d)->xZ = (_a)->xZ / _s; }
-
-static __inline float MEC_M_xLimitSpeed(float _xMove, float _xMax)
-{
-    float xScratch;
-    union { float f; unsigned int i; } uSign;
-    unsigned int ulBits;
-    float xSign;
-
-    xScratch = _xMove;
-    ulBits = *(unsigned int*)&xScratch;
-    if ((ulBits & 0x7FFFFFFF) == 0)
-    {
-        xSign = 0.0f;
-        return _xMax * xSign;
-    }
-    uSign.i = ulBits;
-    uSign.i &= 0x80000000;
-    uSign.i |= 0x3F800000;
-    xSign = uSign.f;
-    return _xMax * xSign;
-}
-
-static __inline float MEC_M_xDotProduct(float _xAX, float _xAY, float _xAZ, float _xBX, float _xBY, float _xBZ)
-{
-    _xBX = _xAX * _xBX + _xAY * _xBY + _xAZ * _xBZ;
-    return _xBX;
-}
-
-static __inline float MEC_M_xSqr3(float _xX, float _xY, float _xZ)
-{
-    _xY = _xX * _xX + _xY * _xY + _xZ * _xZ;
-    return _xY;
-}
-
 __inline void MEC_vSetTranslationVector(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stTrans)
 {
     if (_hMatrix->eType == MAT_eTransform_Identity) _hMatrix->eType = MAT_eTransform_Translation;

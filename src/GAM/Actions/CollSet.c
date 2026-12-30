@@ -207,21 +207,19 @@ void fn_vCollSetSetColliderType(struct tdstCollSet_* _hCollSet, unsigned char _u
 void fn_vCollSetSetColliderVector(struct tdstCollSet_* _hCollSet, short _wIndex, struct MTH3D_tdstVector_* _p_stVector)
 {
     if (_wIndex >= 0 && _wIndex < 2)
-        ((struct MTH3D_tdstVector_*)((char*)&_hCollSet->stColliderInfo.a_stColliderVectors[0]))[_wIndex] = *_p_stVector;
+        _hCollSet->stColliderInfo.a_stColliderVectors[_wIndex] = *_p_stVector;
 }
 
 void fn_vCollSetSetColliderActor(struct tdstCollSet_* _hCollSet, short _wIndex, struct HIE_tdstSuperObject_* _hActor)
 {
-
-    int o; if (_wIndex >= 0 && (o = _wIndex * 4, _wIndex < 2))
-        *(int*)((char*)&_hCollSet->stColliderInfo.a_stColliderActors[0] + o) = (int)_hActor;
+    if (_wIndex >= 0 && _wIndex < 2)
+        _hCollSet->stColliderInfo.a_stColliderActors[_wIndex] = _hActor;
 }
 
 void fn_vCollSetSetColliderReal(struct tdstCollSet_* _hCollSet, short _wIndex, float _xReal)
 {
-
-    int o; if (_wIndex >= 0 && (o = _wIndex * 4, _wIndex < 2))
-        *(float*)((char*)&_hCollSet->stColliderInfo.a_xColliderReals[0] + o) = _xReal;
+    if (_wIndex >= 0 && _wIndex < 2)
+        _hCollSet->stColliderInfo.a_xColliderReals[_wIndex] = _xReal;
 }
 
 struct tdstZdxList_* CS_fn_hGetZdxList(unsigned char ucZoneType, struct HIE_tdstSuperObject_* hSuperObj)

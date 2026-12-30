@@ -14,7 +14,7 @@ struct tdstZdxList_;
 struct tdstZoneSetList_;
 
 struct stColliderInfo_ {
-    int a_stColliderActors[2];
+    struct HIE_tdstSuperObject_* a_stColliderActors[2];
     struct MTH3D_tdstVector_ a_stColliderVectors[2];
     float a_xColliderReals[2];
     unsigned char ucColliderType;

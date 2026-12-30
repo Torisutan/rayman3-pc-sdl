@@ -274,7 +274,7 @@ void Mmg_fn_vInitSpecificBlock (unsigned char _ucBlockId, unsigned char _ucModul
 
 
 				p_stMyBlockInfo->p_cMaxMem-=1;
-#else D_CheckSystemForBlockWithoutFree
+#else /* D_CheckSystemForBlockWithoutFree */
 				p_stMyBlockInfo->p_cMaxMem = p_cBegin-1;
 #endif
 

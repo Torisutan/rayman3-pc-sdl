@@ -178,8 +178,6 @@ struct AGO_Bitmap_ {
     unsigned char ucDestinationViewport;
 };
 
-static float g_OldPloufDirection[3];
-
 struct tdstFootStep_ AGO_g_FootSteps[100];
 
 struct AGO_Triangles_ g_pAGO_Triangles[200];
@@ -271,20 +269,6 @@ unsigned int LUM_g_NumberOfLums;
 struct MTH3D_tdstVector_ AGO_g_stMainCharacterCurrentPosition;
 unsigned int AGO_g_CurrentFrame;
 float AGO_gExtraFloatParameter;
-
-static __inline float AGO_MTH_xSqrt(float xValue)
-{
-    float xResult;
-    xResult = (float)sqrt((double)(xValue));
-    return xResult;
-}
-
-static __inline float AGO_MTH_xAbs(float xValue)
-{
-    float xResult;
-    xResult = (float)fabs((double)(xValue));
-    return xResult;
-}
 
 __inline void AGO_vGetMainCharacterPosition(struct MTH3D_tdstVector_* p_stPos)
 {

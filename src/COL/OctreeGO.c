@@ -6,27 +6,6 @@
 short COL_g_xSelectedDepth;
 short COL_g_xDepth;
 
-static __inline void COL_fn_vInsertNodeSortedByT(struct COL_tdstOctreeNode_* p_stNode, float xT, struct COL_tdstOctreeNode_** d_pstSelectedNode, float* d_xSelectedT, short* p_xNumberOfSelectedNodes)
-{
-    short i;
-
-    for (i = *p_xNumberOfSelectedNodes; i > 0 && xT < d_xSelectedT[i - 1]; i--)
-    {
-        if (i < 100)
-        {
-            d_pstSelectedNode[i] = d_pstSelectedNode[i - 1];
-            d_xSelectedT[i] = d_xSelectedT[i - 1];
-        }
-    }
-    if (i < 100)
-    {
-        d_pstSelectedNode[i] = p_stNode;
-        d_xSelectedT[i] = xT;
-        if (*p_xNumberOfSelectedNodes < 100)
-            (*p_xNumberOfSelectedNodes)++;
-    }
-}
-
 void COL_fn_vExploreRecursiveOctreeWithBox(struct COL_tdstOctreeNode_* p_stNodeToBeExplored, struct MTH3D_tdstVector_* p_stMinSituation, struct MTH3D_tdstVector_* p_stMaxSituation, struct COL_tdstOctreeNode_** d_pstSelectedNode, short* p_xNumberOfSelectedNodes)
 {
     COL_g_xDepth++;

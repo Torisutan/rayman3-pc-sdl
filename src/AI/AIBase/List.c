@@ -11,25 +11,6 @@
 
 struct HIE_tdstSuperObject_ *g_a_hPersoInZone[256];
 
-static __inline struct HIE_tdstSuperObject_* fn_p_stGetPersoInListInline(struct tdstList_* p_List, unsigned char ucPosition)
-{
-    struct HIE_tdstSuperObject_* pNull;
-
-    if (p_List->ucNbElt == 0)
-    {
-        pNull = NULL;
-        return pNull;
-    }
-
-    if ((ucPosition >= p_List->ucNbElt) && (ucPosition != 0xff))
-        return NULL;
-
-    if (ucPosition == 0xff)
-        return p_List->p_hTabElt[p_List->ucNbElt - 1];
-    else
-        return p_List->p_hTabElt[ucPosition];
-}
-
 struct tdstNodeInterpret_* fn_p_stEvalSubRoutine(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue, struct tdstMacro_* p_stMacro)
 {
     struct tdstNodeInterpret_* p_stTreeTmp;

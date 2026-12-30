@@ -29,7 +29,6 @@ unsigned char fn_ucGetDsgVarFloat(void* pMyVarAddr, unsigned char ucIndex, struc
 unsigned char fn_ucGetDsgVarPerso(void *pMyVarAddr,unsigned char ucIndex,struct tdstGetSetParam_ *p_stGetSetParam)
 {
     struct HIE_tdstSuperObject_ *hSuperObjectPerso =*(struct HIE_tdstSuperObject_ **)pMyVarAddr;
-    ucIndex=ucIndex;
 	M_Full_GetSetParam_Perso(p_stGetSetParam,hSuperObjectPerso);
 	if (hSuperObjectPerso==NULL)
 		return(C_INVALID_GET);
@@ -42,7 +41,7 @@ unsigned char fn_ucGetDsgVarInput(void* pMyVarAddr, unsigned char ucIndex, struc
 
     *(struct IPT_tdstEntryElement_**)&p_stGetSetParam->uDummy.uParam = hEntryElement; p_stGetSetParam->eType = E_vt_Button;
 
-    if (hEntryElement == NULL) return 0; return 1;
+    return (hEntryElement != NULL) ? C_VALID_GET : C_INVALID_GET;
 }
 
 unsigned char fn_ucGetDsgVarSoundEvent(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
@@ -134,7 +133,7 @@ unsigned char fn_ucGetDsgVarAction(void* pMyVarAddr, unsigned char ucIndex, stru
     struct tdstState_* hAction = *(struct tdstState_**)pMyVarAddr;
     p_stGetSetParam->uDummy.uParam.tdxstHandleToState = hAction; p_stGetSetParam->eType = E_vt_Action;
 
-    if (hAction == NULL) return 0; return 1;
+    return (hAction != NULL) ? C_VALID_GET : C_INVALID_GET;
 }
 
 unsigned char fn_ucGetDsgVarComport(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
@@ -156,7 +155,7 @@ unsigned char fn_ucGetDsgVarText(void* pMyVarAddr, unsigned char ucIndex, struct
 
     p_stGetSetParam->uDummy.uParam.hText = hText; p_stGetSetParam->eType = E_vt_Text;
 
-    if (hText == -1) return 0; return 1;
+    return (hText != -1) ? C_VALID_GET : C_INVALID_GET;
 }
 
 unsigned char fn_ucGetDsgVarList(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)

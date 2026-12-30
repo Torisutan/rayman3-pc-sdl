@@ -29,19 +29,6 @@ struct tdstMicro_* fn_h_MicroRealAlloc();
 unsigned char fn_bMicroGetActivationFlag(struct tdstMicro_* h_MS_Micro);
 int fn_bGetMicroPosition(int s32_ObjectId, struct _stVector* pst_Vector);
 
-static __inline struct MTH3D_tdstVector_ fn_stClampVector(struct MTH3D_tdstVector_* p_stVector)
-{
-    struct MTH3D_tdstVector_ stResult;
-    stResult.xX = 0.0f;
-    if (p_stVector != NULL)
-    {
-        stResult.xX = fn_rClampValue(p_stVector->xX);
-        stResult.xY = fn_rClampValue(p_stVector->xY);
-        stResult.xZ = fn_rClampValue(p_stVector->xZ);
-    }
-    return stResult;
-}
-
 void fn_vMicroFree(struct tdstEngineObject_* p_stObject)
 {
     if (!p_stObject) {

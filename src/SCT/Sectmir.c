@@ -22,8 +22,6 @@
 #include "GLI/Specif/PC_Surface.h"
 
 
-static int bNotCreateDefaultMaterial;
-
 unsigned long SCT_g_ulDisplayingAgos = 0;
 unsigned char g_bMirrorOnly = 0;
 unsigned int SCT_g_DrawingMirrored = 0;

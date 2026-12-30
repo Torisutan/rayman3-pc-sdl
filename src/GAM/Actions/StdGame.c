@@ -300,25 +300,15 @@ unsigned char fn_ucStandardGameGetTransparencyZoneMaxSO(struct HIE_tdstSuperObje
 
 float fn_xStandardGameGetCustomFloatSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex)
 {
-    struct tdstEngineObject_* p_stObject;
-    float* p_xCustomFloat;
-    struct tdstStandardGame_* p_stStandardGame;
-    float xValue;
     if ((_lIndex < 2) && (_lIndex >= 0))
-
-    { p_stObject = _hSO->hLinkedObject.p_stCharacter; p_stStandardGame = p_stObject->h_StandardGame; p_xCustomFloat = &p_stStandardGame->a_xCustomFloats[_lIndex]; xValue = *p_xCustomFloat; }
-
-    else xValue = 0.0f; return xValue;
+        return _hSO->hLinkedObject.p_stCharacter->h_StandardGame->a_xCustomFloats[_lIndex];
+    return 0.0f;
 }
 
 void fn_vStandardGameSetCustomFloatSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex, float _xValue)
 {
-    struct tdstStandardGame_* p_stStandardGame;
     if ((_lIndex < 2) && (_lIndex >= 0))
-    {
-        float* p_xCustomFloat;
-        p_stStandardGame = _hSO->hLinkedObject.p_stCharacter->h_StandardGame; p_xCustomFloat = &p_stStandardGame->a_xCustomFloats[_lIndex]; *p_xCustomFloat = _xValue;
-    }
+        _hSO->hLinkedObject.p_stCharacter->h_StandardGame->a_xCustomFloats[_lIndex] = _xValue;
 }
 
 int fn_lStandardGameGetCustomLongSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex)

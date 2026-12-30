@@ -40,61 +40,6 @@ void fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, struct HIE_tdstS
 
 char g_cInitializingTransitionSPO = 0;
 
-static __inline void HIE_vChangeFatherAsFirstChild(struct HIE_tdstSuperObject_* hFatherSupObj, struct HIE_tdstSuperObject_* hSupObj)
-{
-    LST2_M_DynamicAddHead(hFatherSupObj, hSupObj);
-}
-
-static __inline void HIE_vChangeFatherAsLastChild(struct HIE_tdstSuperObject_* hFatherSupObj, struct HIE_tdstSuperObject_* hSupObj)
-{
-    LST2_M_DynamicAddTail(hFatherSupObj, hSupObj);
-}
-
-static __inline struct tdstFrame3d_* fn_p_stGetFrame3d(struct tdst3dData_* h_3dData)
-{
-    return &h_3dData->stFrame3d;
-}
-
-static __inline void fn_vFreeOneObject(struct HIE_tdstSuperObject_* p_stSuperObject)
-{
-    int i;
-    struct tdstEngineObject_* p_stObject;
-
-    if (p_stSuperObject->ulTypeOfLinkedObject == 2)
-    {
-        p_stObject = p_stSuperObject->hLinkedObject.p_stCharacter;
-        for (i = 10; i >= 0; i--)
-        {
-            if (((void**)p_stObject)[i] != 0)
-            {
-                g_a_stStructureHandleFunction[i].p_fn_vFreeFunction(p_stObject);
-            }
-        }
-    }
-    else
-    {
-        Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0x39, -1, 0xFF, 0xFF, NULL);
-    }
-}
-
-static __inline void fn_vKillEngineObject(struct tdstEngineObject_* p_stObject)
-{
-    PLA_fn_vDesInitAllChildOfCharacter(fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame), p_stObject);
-    if (!(unsigned char)((p_stObject->h_StandardGame->ucMiscFlags & 1) ? 1 : 0))
-    {
-        p_stObject->h_StandardGame->ucMiscFlags |= 1;
-        if (p_stObject->h_StandardGame->eInitFlagWhenDeadOrTaken == 5)
-            p_stObject->h_StandardGame->ucMiscFlags &= 0xFD;
-        else
-            p_stObject->h_StandardGame->ucMiscFlags |= 2;
-        if (p_stObject->h_StandardGame->eInitFlagWhenDeadOrTaken == 1)
-            fn_vInitOneObject(p_stObject, 4);
-        else
-            p_stObject->h_StandardGame->ucMiscFlags &= 0xFB;
-    }
-    SND_fn_vKillObjectSound2(fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame), g_lSoundObjectTypeAnim);
-}
-
 static __inline unsigned char fn_ucGetInitFlagWhenDeadOrTaken(struct tdstStandardGame_* h_StdGame)
 {
     return h_StdGame->eInitFlagWhenDeadOrTaken;

@@ -207,12 +207,13 @@ void IPO_fn_vSetAddRLITable(char _cIndexToReach, unsigned int _ulChangeDuration,
 void IPO_fn_vFrameInitForRLITables(void)
 {
     unsigned int ulCurrentTime;
-    unsigned int lDelta;
-    float fDelta;
+    unsigned int ulDelta;
 
     if (IPO_g_cTransitionInProgress)
     {
-        ulCurrentTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount; lDelta = (int)(ulCurrentTime - IPO_g_ulCurrentTime); fDelta = lDelta >= 0 ? (float)lDelta : (float)((int)((unsigned int)lDelta >> 1) | (lDelta & 1)) + (float)((int)((unsigned int)lDelta >> 1) | (lDelta & 1)); IPO_g_fCurrentIncrementRatio = IPO_g_fIncrementByMilliSecond * fDelta;
+        ulCurrentTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+        ulDelta = ulCurrentTime - IPO_g_ulCurrentTime;
+        IPO_g_fCurrentIncrementRatio = IPO_g_fIncrementByMilliSecond * (float)ulDelta;
         IPO_g_fPreviousGlobalRatio = IPO_g_fCurrentGlobalRatio;
         IPO_g_fCurrentGlobalRatio = IPO_g_fCurrentGlobalRatio + IPO_g_fCurrentIncrementRatio;
         if (IPO_g_cChangeMode == 1)
