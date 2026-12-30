@@ -11,7 +11,7 @@ usnd::sUnknownDS2::sUnknownDS2(HWND hWnd)
 bool usnd::FUN_00412470(sUnknownDS2 *p_stParams)
 {
     usnd_uiInitTimers();
-    CUnknownSmp8::FUN_0041a1a0();
+    CReadAheadBuffer::fs_vInitReadAhead();
 
     sUnknownDS0 st_Params;
 
@@ -27,13 +27,13 @@ bool usnd::FUN_00412470(sUnknownDS2 *p_stParams)
 void usnd::FUN_004124e0(void)
 {
     FUN_00419cb0();
-    CUnknownSmp8::FUN_0041a1b0();
+    CReadAheadBuffer::fs_vDesInitReadAhead();
     usnd_uiDesinitTimers();
 }
 
 void usnd::FUN_00412500(void)
 {
-    CUnknownSmp8::FUN_00419e30();
+    CReadAheadBuffer::fs_vReadAheadAll();
     FUN_00419cc0();
     usnd_vUpdateTimers();
 }

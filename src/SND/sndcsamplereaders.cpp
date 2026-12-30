@@ -24,10 +24,10 @@ usnd::CMpegSource::~CMpegSource()
         delete m_poFlow;
 }
 
-void usnd::CMpegSource::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End)
+void usnd::CMpegSource::fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int *pi_End)
 {
     if (m_poDecoder)
-        m_poDecoder->fv_vPull(ro_Data, uiUnknown, pi_End);
+        m_poDecoder->fv_vPull(ro_Data, uiOutput, pi_End);
     else
     {
         ro_Data.m_uiNbSamples = 0;
@@ -92,7 +92,7 @@ usnd::CAdpcmSource::~CAdpcmSource()
         delete m_poFlow;
 }
 
-void usnd::CAdpcmSource::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End)
+void usnd::CAdpcmSource::fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int *pi_End)
 {
     unsigned int uiNbDone = 0;
 
@@ -150,7 +150,7 @@ usnd::CPcmSource::~CPcmSource()
         delete m_poFlow;
 }
 
-void usnd::CPcmSource::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End)
+void usnd::CPcmSource::fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int *pi_End)
 {
     unsigned int uiNb = 0;
     unsigned int uiRest = m_uiNbSamples - m_uiPos;

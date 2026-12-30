@@ -12,7 +12,7 @@ usnd::CSimpleTriggerBox::~CSimpleTriggerBox()
 {
 }
 
-void usnd::CSimpleTriggerBox::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End)
+void usnd::CSimpleTriggerBox::fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int *pi_End)
 {
     if (m_uiMarkerPos >= m_uiPos && m_uiMarkerPos < m_uiPos + ro_Data.m_uiNbSamples && m_poMarkerTarget)
     {
@@ -30,7 +30,7 @@ void usnd::CSimpleTriggerBox::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnkno
                 *pi_End = 1;
         }
         iEnd = 0;
-        m_poSource->fv_vPull(st_Data, uiUnknown, &iEnd);
+        m_poSource->fv_vPull(st_Data, uiOutput, &iEnd);
         m_uiPos += st_Data.m_uiNbSamples;
         m_uiNbGiven += st_Data.m_uiNbSamples;
         if (iEnd == 2)
@@ -57,7 +57,7 @@ void usnd::CSimpleTriggerBox::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnkno
         st_Rest.m_pvData = (unsigned char *)ro_Data.m_pvData + st_Data.m_p_stFormat->m_uwNbBlockBytes * st_Data.m_uiNbSamples;
         st_Rest.m_uiNbSamples = ro_Data.m_uiNbSamples - st_Data.m_uiNbSamples;
         st_Rest.m_p_stFormat = ro_Data.m_p_stFormat;
-        fv_vPull(st_Rest, uiUnknown, pi_End);
+        fv_vPull(st_Rest, uiOutput, pi_End);
         ro_Data.m_uiNbSamples = st_Rest.m_uiNbSamples + st_Data.m_uiNbSamples;
     }
     else
@@ -69,7 +69,7 @@ void usnd::CSimpleTriggerBox::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnkno
         st_Data.m_p_stFormat = ro_Data.m_p_stFormat;
         if (m_poSource)
         {
-            m_poSource->fv_vPull(st_Data, uiUnknown, pi_End);
+            m_poSource->fv_vPull(st_Data, uiOutput, pi_End);
             m_uiPos += st_Data.m_uiNbSamples;
             m_uiNbGiven += st_Data.m_uiNbSamples;
         }
@@ -97,7 +97,7 @@ void usnd::CSimpleTriggerBox::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnkno
             st_Rest.m_pvData = (unsigned char *)ro_Data.m_pvData + st_Data.m_p_stFormat->m_uwNbBlockBytes * st_Data.m_uiNbSamples;
             st_Rest.m_uiNbSamples = ro_Data.m_uiNbSamples - st_Data.m_uiNbSamples;
             st_Rest.m_p_stFormat = ro_Data.m_p_stFormat;
-            fv_vPull(st_Rest, uiUnknown, pi_End);
+            fv_vPull(st_Rest, uiOutput, pi_End);
             ro_Data.m_uiNbSamples = st_Rest.m_uiNbSamples + st_Data.m_uiNbSamples;
             m_uiNbGiven = 0;
             return;
@@ -107,10 +107,10 @@ void usnd::CSimpleTriggerBox::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnkno
     }
 }
 
-void usnd::CSimpleTriggerBox::fv_vConnectIn(CPulledBox *po_Source, unsigned int uiUnknown, unsigned int uiUnknown2)
+void usnd::CSimpleTriggerBox::fv_vConnectIn(CPulledBox *po_Source, unsigned int uiOutput, unsigned int uiInput)
 {
     m_poSource = po_Source;
-    m_uiUnknown = uiUnknown;
+    m_uiSourceOutput = uiOutput;
 }
 
 void usnd::CSimpleTriggerBox::f_vSetCurPos(unsigned int uiPos)

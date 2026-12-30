@@ -3,7 +3,7 @@
 using namespace usnd;
 
 usnd::CPCStaticSample::CPCStaticSample(unsigned int uiNbSamples, const sSampleFormat &ro_Format, bool bLoop)
-    : m_uiUnknown4(0xFFFFFFFF), m_poSource(NULL), m_poSamples(NULL), m_poSounds(NULL)
+    : m_uiSourceOutput(C_uiNoOutput), m_poSource(NULL), m_poSamples(NULL), m_poSounds(NULL)
 {
     m_poSamples = new CPCSamples(uiNbSamples, ro_Format, bLoop);
 }
@@ -23,10 +23,10 @@ bool usnd::CPCStaticSample::FUN_00428afc(unsigned int uiChannel)
     return poSound != NULL ? true : false;
 }
 
-void usnd::CPCStaticSample::fv_vConnectIn(CPulledBox *po_Source, unsigned int uiUnknown, unsigned int uiUnknown2)
+void usnd::CPCStaticSample::fv_vConnectIn(CPulledBox *po_Source, unsigned int uiOutput, unsigned int uiInput)
 {
     m_poSource = po_Source;
-    m_uiUnknown4 = uiUnknown;
+    m_uiSourceOutput = uiOutput;
 }
 
 bool usnd::CPCStaticSample::fv_bUnknown48(void)
@@ -40,7 +40,7 @@ bool usnd::CPCStaticSample::fv_bUnknown48(void)
     CWaveBlock stData(pvData, stFormat, m_poSamples->f_uiGetNbSamples());
     int iEnd = 0;
 
-    m_poSource->fv_vPull(stData, m_uiUnknown4, &iEnd);
+    m_poSource->fv_vPull(stData, m_uiSourceOutput, &iEnd);
     if (stData.f_uiGet())
         return true;
     return false;

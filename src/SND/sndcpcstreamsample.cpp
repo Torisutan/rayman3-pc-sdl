@@ -3,7 +3,7 @@
 using namespace usnd;
 
 usnd::CPCStreamSample::CPCStreamSample(const sSampleFormat &ro_Format, unsigned int uiMilliSeconds)
-    : m_oFormat(ro_Format), m_uiUnknown14(0xFFFFFFFF), m_uiNbSamples(ro_Format.m_uiFrequency * uiMilliSeconds / 1000), m_poSound(NULL), m_poSamples(NULL)
+    : m_oFormat(ro_Format), m_uiSourceOutput(C_uiNoOutput), m_uiNbSamples(ro_Format.m_uiFrequency * uiMilliSeconds / 1000), m_poSound(NULL), m_poSamples(NULL)
 {
 }
 
@@ -19,7 +19,7 @@ unsigned int usnd::CPCStreamSample::FUN_0041c940(void *pv_Data)
     unsigned char *p_ucData = m_poSamples->f_p_ucGetData();
     CWaveBlock st_Data(p_ucData, m_oFormat, m_uiNbSamples);
 
-    m_poSource->fv_vPull(st_Data, m_uiUnknown14, &iEnd);
+    m_poSource->fv_vPull(st_Data, m_uiSourceOutput, &iEnd);
 
     unsigned int uiBlock = m_oFormat.m_uwNbBlockBytes;
     unsigned int uiNbSamples = st_Data.m_uiNbSamples;
@@ -35,10 +35,10 @@ unsigned int usnd::CPCStreamSample::FUN_0041c940(void *pv_Data)
     return m_uiNbSamples * uiBlock;
 }
 
-void usnd::CPCStreamSample::fv_vConnectIn(CPulledBox *po_Source, unsigned int uiUnknown, unsigned int uiUnknown2)
+void usnd::CPCStreamSample::fv_vConnectIn(CPulledBox *po_Source, unsigned int uiOutput, unsigned int uiInput)
 {
     m_poSource = po_Source;
-    m_uiUnknown14 = uiUnknown;
+    m_uiSourceOutput = uiOutput;
 }
 
 unsigned int usnd::CPCStreamSample::fv_uiOpenChannel(void)

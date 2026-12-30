@@ -1006,3 +1006,15 @@ FUN_00424bf0	SND_fn_iSeekFile	use
 FUN_00424c10	SND_fn_iGetFilePos	use
 FUN_00424c20	SND_fn_uiReadFile	use
 FUN_00424c30	SND_fn_iIsEndOfFile	use
+CUnknownSmp8	CReadAheadBuffer	use
+CUnknownSmp13	CBlockBox	use
+CUnknownSmp14	CSkipBox	use
+CUnknownSmp3	CBufferBox	use
+FUN_00419e30	fs_vReadAheadAll	use
+FUN_0041a1a0	fs_vInitReadAhead	use
+FUN_0041a1b0	fs_vDesInitReadAhead	use
+FUN_00419ee0	f_vDeleteLater	use
+FUN_0041a000	f_uiGetNbBufferedSamples	use
+FUN_0041a030	f_bReadAhead	use
+FUN_0041a060	f_vCopyOut	use
+FUN_0041a0c0	f_vFill	use

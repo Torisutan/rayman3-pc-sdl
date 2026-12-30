@@ -540,7 +540,7 @@ class CPCStreamSample : public C2DRenderer
 {
 public:
     CPCStreamSample(const sSampleFormat &ro_Format, unsigned int uiMilliSeconds);
-    virtual void fv_vConnectIn(CPulledBox *po_Source, unsigned int uiUnknown, unsigned int uiUnknown2);
+    virtual void fv_vConnectIn(CPulledBox *po_Source, unsigned int uiOutput, unsigned int uiInput);
     virtual ~CPCStreamSample();
     virtual unsigned int fv_uiOpenChannel(void);
     virtual void fv_vCloseChannel(unsigned int uiChannel);
@@ -558,7 +558,7 @@ public:
     virtual float fv_fGetPan(unsigned int uiChannel);
     unsigned int FUN_0041c940(void *pv_Data);
     sSampleFormat   m_oFormat;
-    unsigned int   m_uiUnknown14;
+    unsigned int   m_uiSourceOutput;
     unsigned int   m_uiNbSamples;
     CPCStreamSound *m_poSound;
     CPulledBox  *m_poSource;
@@ -569,7 +569,7 @@ class CPCStaticSample : public C2DRenderer
 {
 public:
     CPCStaticSample(unsigned int uiNbSamples, const sSampleFormat &ro_Format, bool bLoop);
-    virtual void fv_vConnectIn(CPulledBox *po_Source, unsigned int uiUnknown, unsigned int uiUnknown2);
+    virtual void fv_vConnectIn(CPulledBox *po_Source, unsigned int uiOutput, unsigned int uiInput);
     virtual ~CPCStaticSample();
     virtual unsigned int fv_uiOpenChannel(void);
     virtual void fv_vCloseChannel(unsigned int uiChannel);
@@ -600,7 +600,7 @@ public:
     }
     bool FUN_00428afc(unsigned int uiChannel);
     void FUN_00429458(bool bLoop);
-    unsigned int   m_uiUnknown4;
+    unsigned int   m_uiSourceOutput;
     CPulledBox  *m_poSource;
     CPCSamples *m_poSamples;
     CPCStaticSound  *m_poSounds;

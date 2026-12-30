@@ -45,7 +45,7 @@ void usnd::CUnknownSmp9::FUN_0041a350(void)
     m_bToDelete = true;
 }
 
-void usnd::CUnknownSmp9::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End)
+void usnd::CUnknownSmp9::fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int *pi_End)
 {
     unsigned int uiPart = m_uiNbBytes;
     unsigned int uiSize = ro_Data.m_p_stFormat->m_uwNbBlockBytes * ro_Data.m_uiNbSamples;
