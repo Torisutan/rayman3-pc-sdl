@@ -43,6 +43,7 @@ Processor Pack, the retail `Rayman3.exe` (GOG) and a clone of the decompilation.
 | `python -I tools/ref/both.py 1910 0 "$(cat docs/keys-moves.txt)" LEVEL=Intro_20` | our build and retail, played by a key script, picture by picture; `msvc` at the end: the port |
 | `python -I tools/ref/angles.py` | which sines and arcs retail rounds at once, and what our source does |
 | `python -I tools/ref/levels.py` | the same for the start of every level, also with `msvc` |
+| `python3 -I tools/ref/wine.py` | the same on Linux with Wine, several levels at a time; `wine.py pack` on Windows collects what it needs |
 | `python -I tools/ref/order.py` | formulas whose terms the port calculates in another order than retail |
 | `python -I tools/reciprocal.py` | divisions by a constant, which retail does as a multiplication |
 | `python -I tools/ref/listing.py FUNCTION ..` | floating-point code of the original compiler |

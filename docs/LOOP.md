@@ -41,7 +41,12 @@ The VC6 build of our source rounds differently from retail: a last digit there i
 those two are apart, retail may be too; more is a finding. `LEVEL=Intro_20` starts a new game in that level (Rayman can move there
 from picture 1000: `docs/keys-moves.txt` walks, jumps, hovers, hits, locks on, looks, rolls). `tools/ref/levels.py` runs every level.
 `both.py ... twice` runs one program twice: `sk8_*` and `moor_00` do not repeat themselves exactly, retail neither (not the clock; the sound card's
-play position is the suspect), so differences there count only beyond that.
+play position is the suspect), so differences there count only beyond that. The credits (`staff`) are the same case.
+
+All levels at once: `tools/ref/wine.py` on a Linux machine, about 15 minutes for all of them beside retail. Under that load single levels differ now and
+then (`menu_00`, `fact_22`) and match in the next run: a difference is repeated there and on Windows before it is a finding.
+
+After larger changes the builds `asan` and `rtc` play every level again (`tools/ref/sanitize.py`); on 2026-12-30 both had no reports in any level.
 
 Nothing goes into BUGS.md before the retail program shows the same: the 209 functions that came as drafts have mistakes of their own.
 
@@ -52,8 +57,7 @@ Stop and ask only for what the user alone can decide. Bugs of the engine go into
 
 ## Steps
 
-- [ ] AddressSanitizer and `/RTC1` runs of the MSVC build: first a planted error that has to show in the log, then both key sessions and all levels; what they report is fixed before the next step
-- [ ] MSVC `/W4 /WX /permissive-` and `/analyze`, warning by warning
+- [ ] MSVC `/W4 /WX /permissive-` and `/analyze`, warning by warning. Count of 2026-12-30: 3033 places, 1501 of them C4305 in the tables of maplay (which is to be replaced). First the ones that can be errors: C4477 (`_JFFTXT_.pString` is a pointer declared as `int`), C4474, C4005, C4018, C4389, C4245, C5287, C5205; then C4244
 - [ ] names, file by file from the table
 - [ ] CPA's basic types in place of the decompiler's `int`, `long`, `float`, `unsigned char`: `MTH_tdxReal`, `ACP_tdxBool`, `ACP_tdxIndex`, the handles; module by module, by tool, `same.py` proves that no code changes
 - [ ] no raw values: numbers that stand for something become members of an enum or named constants, flags get names, offsets into bytes become struct fields; where the enum is missing, it is defined (rule of the user, 2026-12-30). `tools/trim.py` counts what is left
@@ -76,13 +80,13 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 <!-- counts -->
 | What | Start | Now |
 |---|---|---|
-| generic names | 1303 | 1290 |
+| generic names | 1303 | 1289 |
 | prototypes of other files' functions in .c files | 384 | 60 |
 | variables of other files declared in .c files | 102 | 9 |
-| types defined in .c files | 191 | 185 |
+| types defined in .c files | 191 | 131 |
 | declarations inside functions | 36 | 29 |
 | calls of the folded empty function | 39 | 0 |
-| inline assembly | 21 | 21 |
+| inline assembly | 21 | 6 |
 | volatile, register | 43 | 43 |
 | files outside Specif that use Windows | 21 | 21 |
 | files the current MSVC refuses | 260 | 0 |
@@ -96,16 +100,16 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 <!-- files -->
 | File | Left | Most of it |
 |---|---|---|
-| `src/GLI/Specif/PC_DrawList.c` | 107 | 101 generic, 4 inline assembly |
-| `src/GLI/Specif/PC_DrawObj.c` | 103 | 92 generic, 6 inline assembly |
-| `src/GLI/Specif/PC_DrawBuf.c` | 80 | 78 generic, 2 inline assembly |
+| `src/GLI/Specif/PC_DrawList.c` | 101 | 101 generic |
+| `src/GLI/Specif/PC_DrawObj.c` | 96 | 92 generic, 4 types defined in .c files |
+| `src/GLI/Specif/PC_DrawBuf.c` | 78 | 78 generic |
 | `src/GAM/GameMenu2D/DisplayMenu2D.c` | 55 | 54 generic, 1 types defined in .c files |
 | `src/GLI/Specif/PC_ShadowVol.c` | 46 | 43 generic, 3 types defined in .c files |
 | `src/GLI/Specif/PC_WaterEffect.c` | 46 | 46 generic |
 | `src/GLI/Specif/PC_WaterFx.cpp` | 46 | 29 generic, 11 declarations inside functions |
-| `src/SND/sndcunknownadpcm1.cpp` | 44 | 42 generic, 2 prototypes of other files' functions in .c files |
-| `src/GLI/Specif/PC_DrawMat.c` | 43 | 42 generic, 1 inline assembly |
+| `src/SND/sndcunknownadpcm1.cpp` | 43 | 41 generic, 2 prototypes of other files' functions in .c files |
 | `src/GAM/GameMenu2D/DefineMenu2D.c` | 42 | 41 generic, 1 types defined in .c files |
-| `src/GAM/specif/PC/Initeng.c` | 39 | 37 generic, 2 types defined in .c files |
-| `src/FIL/Specif/PC_ConcatFile.c` | 38 | 30 generic, 8 types defined in .c files |
+| `src/GLI/Specif/PC_DrawMat.c` | 42 | 42 generic |
+| `src/GAM/GamSave2.c` | 37 | 36 generic, 1 files outside Specif that use Windows |
+| `src/GAM/specif/PC/Initeng.c` | 37 | 37 generic |
 <!-- end -->
