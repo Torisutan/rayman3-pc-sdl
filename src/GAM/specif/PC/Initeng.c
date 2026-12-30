@@ -78,10 +78,10 @@ void FUN_00443730(void)
 
 void FUN_004437b0(void)
 {
-    long a3_lSndInit[3];
+    struct SND_tdstInitStruct stSndInit;
 
-    fn_vInitSoundStruct(a3_lSndInit);
-    SND_fn_iInitSound((struct SND_tdstInitStruct *)a3_lSndInit);
+    fn_vInitSoundStruct(&stSndInit);
+    SND_fn_iInitSound(&stSndInit);
     SND_fn_vSetDopplerFactorSound(0);
     SND_fn_bInitDataLoadSnd(gs_szApplicationName);
 }

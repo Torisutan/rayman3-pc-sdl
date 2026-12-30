@@ -450,7 +450,7 @@ template <class K, class V, class KFN, class CMP, class A> struct stree : public
             iterator _oIt = _oPos;
 
             if (key_compare(_Key((--_oIt)._Mynode()), KFN::_Get(_roValue)) && key_compare(KFN::_Get(_roValue), _Key(_oPos._Mynode())))
-                if (_oIt._Right(_Mynode()) == &_NilElmt)
+                if (_oIt._Right(_oIt._Mynode()) == &_NilElmt)
                     return _Insert((sTreeNode *)&_NilElmt, _oIt._Mynode(), _roValue);
                 else
                     return _Insert(_oPos._Mynode(), _oPos._Mynode(), _roValue);

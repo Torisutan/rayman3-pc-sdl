@@ -2345,9 +2345,9 @@ struct tdstNodeInterpret_* fn_p_stSkipLoop(struct tdstNodeInterpret_* p_stTreeIn
     } else {
         while (p_stTree->eType != 8) {
             if (p_stTree->eType == 4) {
-                if (p_stTree->uDummy.uId.eKeyWordId == eKeyWord_Boucle)
+                if (p_stTree->uDummy.uId.eProcedureId == eKeyWord_Boucle)
                     iLevel++;
-                else if (p_stTree->uDummy.uId.eKeyWordId == eKeyWord_FinBoucle) {
+                else if (p_stTree->uDummy.uId.eProcedureId == eKeyWord_FinBoucle) {
                     iLevel--;
                     if (iLevel <= 0) {
                         p_stTree++;

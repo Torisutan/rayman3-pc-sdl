@@ -35,7 +35,7 @@ struct _tdstFont {
 };
 
 struct _JFFTXT_ {
-    int pString;
+    unsigned char* pString;
     float a3_Pos[3];
     float xTempSize;
     unsigned int ulColor;

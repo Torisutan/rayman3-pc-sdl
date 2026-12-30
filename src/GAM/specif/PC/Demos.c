@@ -1231,7 +1231,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         fn_vChangeStorageBank(hSO->hLinkedObject.p_stCharacter->h_3dData->h_Family->ucStorageBank);
         h_ResultState = fn_hMergeAnimForInterpolation(fn_p_stGetAnimInState(h_PreviousState), uwPreviousFrame, h_WantedState, uwFirstFrameInWantedState, hSO, ulNbFramesForIntermAnim, xNLParameter);
         FUN_0044c770((int)h_ResultState, u16TmpStateId);
-        printf("-> tmp st %08x\n", h_ResultState);
+        printf("-> tmp st %p\n", h_ResultState);
         break;
     }
     case 47:
@@ -1309,7 +1309,7 @@ void DEMO_fn_vReadAlwaysActivationDesactivation(struct HIE_tdstSuperObject_* hSO
     wSO_Number = 0;
     Demo_Flag = 0;
     MAT_fn_vSetIdentity(&p_stPosMatrix);
-    printf("DEMO_fn_vReadAlwaysActivationDesactivation(0x%08x)\n", hSO);
+    printf("DEMO_fn_vReadAlwaysActivationDesactivation(0x%p)\n", hSO);
     if (g_DEMO_KeybTest == 2)
     {
         memcpy(&Demo_Flag, gp_DEMO_CurrentPosInMemory, 2);

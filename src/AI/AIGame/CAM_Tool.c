@@ -13,8 +13,6 @@
 #include "POS.h"
 
 
-#define MTH_M_xDiv( A, B) ((A) / (B))
-
 float CAM_fn_xSetAngleInInterval02Pi(float _xAngle);
 
 __inline float MTH_xDotProduct3(float _x1, float _x2, float _y1, float _y2, float _z1, float _z2)

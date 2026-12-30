@@ -33,7 +33,7 @@ struct _JFFTXT_ g_JFFTXT[200];
         struct _JFFTXT_ _DummyString;                               \
         _p = &_DummyString;                                  \
         if (_String) {                                      \
-            _p->pString = (int)(_String);                    \
+            _p->pString = (unsigned char*)(_String);                    \
             _p->ucTransparency = 255;                        \
             _p->a3_Pos[0] = (_x);                            \
             _p->a3_Pos[1] = (_y);                            \
@@ -121,7 +121,7 @@ void MJ_JFFTXT_vAddText(int ViewportNumber, int StringNumber, struct MTH3D_tdstV
     {
 
         p = &g_JFFTXT[StringNumber];
-        p->pString = (int)pszString;
+        p->pString = pszString;
         p->ulColor = TXT_g_ulDefaultColor;
         p->ucTransparency = ucParameter;
         p->bFrozenDisplay = 0;
@@ -147,7 +147,7 @@ void MJ_JFFTXT_vAddText3D(int ViewportNumber, int StringNumber, struct MTH3D_tds
     {
 
         p = &g_JFFTXT[StringNumber];
-        p->pString = (int)pszString;
+        p->pString = pszString;
         p->ulColor = TXT_g_ulDefaultColor;
         p->ucTransparency = ucParameter;
         p->bFrozenDisplay = 0;
@@ -172,7 +172,7 @@ void JFFTXT_vAddText(int StringNumber, struct MTH3D_tdstVector_* p_stPosition, u
     struct _JFFTXT_* p;
     if (StringNumber < 200) {
         p = &g_JFFTXT[StringNumber];
-        p->pString = (int)pszString;
+        p->pString = pszString;
         p->ulColor = TXT_g_ulDefaultColor;
         p->ucTransparency = ucParameter;
         p->ucDrawThisStringDuringSaveGame = 1;
@@ -314,9 +314,9 @@ void JFFTXT_vModifyCaracter(int StringNumber, int Position, unsigned char newcar
     if (StringNumber < 200)
     {
         p = &g_JFFTXT[StringNumber];
-        if (p->pString != 0)
+        if (p->pString != NULL)
         {
-            s = (unsigned char*)p->pString;
+            s = p->pString;
             s += Position;
             *s = newcar;
         }
@@ -925,7 +925,7 @@ void TXT_vDrawString(struct GLD_tdstViewportAttributes_* p_stVpt, struct _JFFTXT
     GLI_xSetMaterialAmbientCoef(g_hMaterialForText, &g_stColor);
     GLI_vSetGlobalAlpha((float)p->ucTransparency);
 
-    szString = (unsigned char*)p->pString;
+    szString = p->pString;
     if (szString)
     {
         fY = p->a3_Pos[1] * (float)p_stVpt->dwHeight * (1.0f / 1000.0f);
@@ -1071,7 +1071,7 @@ void TXT_GetBoundingBox(int Index, int* x1, int* y1f, int* x2, int* y2)
             p_stVpt = &g_stEngineStructure.a_stViewportAttr[p->DestinationViewport];
         else
             p_stVpt = &g_stEngineStructure.a_stFixViewportAttr[0];
-        TXT_GetBoundingBox2(p_stVpt, (unsigned char*)p->pString, x1, y1f, x2, y2, (int)(p->a3_Pos[0] * (1.0f / 10.0f)), (int)(p->a3_Pos[1] * (1.0f / 10.0f)));
+        TXT_GetBoundingBox2(p_stVpt, p->pString, x1, y1f, x2, y2, (int)(p->a3_Pos[0] * (1.0f / 10.0f)), (int)(p->a3_Pos[1] * (1.0f / 10.0f)));
     }
 }
 
@@ -1090,7 +1090,7 @@ void TXT_vAfficheSimple(struct GLD_tdstViewportAttributes_* stVpt, char* String,
     struct _JFFTXT_ DummyString;
     p = &DummyString;
     if (String) {
-        p->pString = (int)String;
+        p->pString = (unsigned char*)String;
         p->ucTransparency = 255;
         p->a3_Pos[0] = x;
         p->a3_Pos[1] = y;

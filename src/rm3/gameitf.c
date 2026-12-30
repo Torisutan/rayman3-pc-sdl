@@ -132,11 +132,11 @@ void GAM_fn_vUnclipCursor(void)
     ShowCursor(TRUE);
 }
 
-void fn_vInitSoundStruct(unsigned long *p_aContext)
+void fn_vInitSoundStruct(struct SND_tdstInitStruct *p_stInitStruct)
 {
-    p_aContext[0] = (unsigned long)GAM_PC_g_hInstance;
-    p_aContext[1] = (unsigned long)g_hWnd;
-    p_aContext[2] = 0;
+    p_stInitStruct->hProcessInstance = GAM_PC_g_hInstance;
+    p_stInitStruct->hMainWindow = g_hWnd;
+    p_stInitStruct->hMutexDX = NULL;
 }
 
 void *fn_hGetDrawSemaphore(void)

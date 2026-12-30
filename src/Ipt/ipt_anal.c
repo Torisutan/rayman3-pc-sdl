@@ -2,6 +2,8 @@
 #include "AI.h"
 #include "ERM.h"
 #include "INO/Specif/dinput.h"
+#include <limits.h>
+
 #include "IPT.h"
 #include "acp_base.h"
 
@@ -9,8 +11,6 @@
 #include "INO/INO.h"
 
 #define IPT_PC_wPollDevice(hDevice) INO_M_wReadDevice((struct stDevice *)(hDevice))
-#define LONG_MAX      2147483647L
-#define LONG_MIN    (-2147483647L - 1)
 
 void __cdecl IPT_fn_vReadInput(unsigned int ulCurrentTime)
 {

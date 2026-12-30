@@ -6,13 +6,8 @@
 
 #include "SND/sndcclassinfo.hpp"
 #include "SND/sndsystem.hpp"
+#include "SND/Specif/PC_SndInit.h"
 
-struct SND_tdstInitStruct
-{
-    HINSTANCE hProcessInstance;
-    HWND      hMainWindow;
-    HANDLE    hMutexDX;
-};
 
 usnd::streebase::sTreeLink usnd::streebase::_NilElmt = { NULL, NULL, NULL, usnd::streebase::_Black };
 

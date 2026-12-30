@@ -31,12 +31,12 @@ template <class T, class A = sallocator<T> > struct slist
     {
         iterator(void) {}
         iterator(_Node *_P) : const_iterator(_P) {}
-        T &operator*(void) const { return _Ptr->_Value; }
-        iterator &operator++(void) { _Ptr = _Ptr->_Next; return *this; }
+        T &operator*(void) const { return this->_Ptr->_Value; }
+        iterator &operator++(void) { this->_Ptr = this->_Ptr->_Next; return *this; }
         iterator operator++(int) { iterator _Tmp = *this; ++*this; return _Tmp; }
-        iterator &operator--(void) { _Ptr = _Ptr->_Prev; return *this; }
+        iterator &operator--(void) { this->_Ptr = this->_Ptr->_Prev; return *this; }
         iterator operator--(int) { iterator _Tmp = *this; --*this; return _Tmp; }
-        bool operator==(const iterator &_X) const { return _Ptr == _X._Ptr; }
+        bool operator==(const iterator &_X) const { return this->_Ptr == _X._Ptr; }
         bool operator!=(const iterator &_X) const { return !(*this == _X); }
     };
 

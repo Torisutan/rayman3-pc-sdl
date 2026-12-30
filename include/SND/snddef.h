@@ -1,7 +1,8 @@
 #ifndef __SND_SNDDEF_H__
 #define __SND_SNDDEF_H__
 
-#define SND_CALL WINAPI
+#include "SND/sndtype.h"
+
 #define max(a,b)            (((a) > (b)) ? (a) : (b))
 
 #endif

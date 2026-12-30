@@ -2,7 +2,8 @@
 
 using namespace usnd;
 
-char *usnd::sstring::ms_szEmpty = "";
+static char gs_szEmpty[] = "";
+char *usnd::sstring::ms_szEmpty = gs_szEmpty;
 
 void usnd::CVar::f_vValueChanged(void)
 {

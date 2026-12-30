@@ -28,10 +28,6 @@ float GEO_g_xZFarTransparencyLevel = MTH_M_xLongToReal(1);
 float GEO_g_xZFar = MTH_C_ZERO;
 struct GLI_tdstMaterial_ *DAT_0083bf04;
 
-#define M_Min(a, b) (((a) < (b)) ? (a) : (b))
-
-#define M_Max(a, b) (((a) > (b)) ? (a) : (b))
-
 void FUN_004fb4a0(void)
 {
     GLI_xCreateMaterial(&DAT_0083bf04);

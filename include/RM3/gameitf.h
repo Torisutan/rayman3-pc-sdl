@@ -1,6 +1,8 @@
 #ifndef __RM3_GAMEITF_H__
 #define __RM3_GAMEITF_H__
 
+#include "SND/Specif/PC_SndInit.h"
+
 extern short g_h_AllCm_MainDisplayDevice;
 
 short fn_hGetGLDDevice(unsigned long _ulValue);
@@ -17,7 +19,7 @@ void *fn_hGetDrawSemaphore(void);
 void GAM_fn_vActivateClipCursor(void);
 char *GAM_PC_fn_szGetCmdLine(void);
 
-void fn_vInitSoundStruct(unsigned long *p_aContext);
+void fn_vInitSoundStruct(struct SND_tdstInitStruct *p_stInitStruct);
 void * GAM_fn_hGetMainThread(void);
 
 #endif

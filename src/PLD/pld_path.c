@@ -115,7 +115,7 @@ char* PLD_szLvlKeyFramesName(char* szName)
 
 char* PLD_szKeyFramesName(char* szName)
 {
-    sprintf(PLD_g_szAreaFileName, "%sKf", szName, szName);
+    sprintf(PLD_g_szAreaFileName, "%sKf", szName);
     return PLD_g_szAreaFileName;
 }
 
