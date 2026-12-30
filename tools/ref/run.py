@@ -35,6 +35,10 @@ TexturesCompressed=1
 TexturesMem=Agp
 SoundOnHD=1
 Complete=1
+[Rayman Arena]
+Video_AutoAdjustQuality=0
+Video_RealQuality=0
+Video_BPP=32
 """
 
 
@@ -98,7 +102,7 @@ def folder():
         if not os.path.exists(os.path.join(RUN, f)):
             shutil.copy2(os.path.join(retail, f), RUN)
     ini = os.path.join(RUN, "UbiSoft", "Ubi.ini")
-    if not os.path.exists(ini):
+    if not os.path.exists(ini) or open(ini).read() != INI:
         open(ini, "w").write(INI)
 
 
@@ -124,18 +128,20 @@ def addresses(retail):
     """[(address, name)] in order"""
     if retail:
         rows = [x.rstrip("\n").split("\t") for x in open(os.path.join(r.REF, "symbols.tsv"), encoding="utf-8")]
-        return sorted((int(x[0], 16), x[2]) for x in rows if re.fullmatch(r"(0x)?[0-9a-f]{8}", x[0]))
+        new = n.table()
+        return sorted((int(x[0], 16), "_" + new.get(x[2][1:], x[2][1:]) if x[2][:1] == "_" else x[2]) for x in rows if re.fullmatch(r"(0x)?[0-9a-f]{8}", x[0]))
     text = open(os.path.join(RUN, "ours.map"), errors="replace").read()
     return sorted((int(a, 16), s) for s, a in re.findall(r"(?m)^ 000[1-5]:[0-9a-f]{8}\s+(\S+)\s+([0-9a-f]{8}) ", text))
 
 
 def main():
     args = sys.argv[1:]
-    retail = "retail" in args
+    which = next((x for x in args if x in ("ours", "again", "Rayman3")), "Rayman3" if "retail" in args else "ours")
+    retail = which == "Rayman3"
     numbers = [x for x in args if x.isdigit()] + ["20", "0"][len([x for x in args if x.isdigit()]):]
     folder()
     launcher, dll = tools()
-    exe = os.path.join(RUN, "Rayman3.exe") if retail else build()
+    exe = build() if which == "ours" and "again" not in args and not os.environ.get("R3_FRAMES") else os.path.join(RUN, which + ".exe")
     base = os.path.basename(exe)[:-4]
     for f in os.listdir(RUN):
         if f == base + ".log" or re.fullmatch(base + r"_\d+\.(bmp|png)", f):

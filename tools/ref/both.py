@@ -1,0 +1,53 @@
+"""both.py FRAMES [SHOTS] [NAME=VALUE ...] : our build and retail side by side for FRAMES pictures, and where they part
+
+Both have the same virtual clock, chance and keys (run.c), so every call to Direct3D should be equal. Names go to the environment
+of both: KEYS=FRAME:DIK:FRAMES,... TRACE=FIRST-LAST. `twice` instead of retail: our build against itself, for what is not settled by
+the clock. Prints the first picture that differs, and of traced pictures the first calls that differ."""
+import concurrent.futures as cf
+import difflib
+import os
+import re
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import run  # noqa: E402
+
+
+def frames(name):
+    rows = {}
+    for x in open(os.path.join(run.RUN, name + ".frames")):
+        m = re.match(r"(\d+) (.* hash \w+)", x)
+        if m:
+            rows[int(m[1])] = m[2]
+    return rows
+
+
+def main():
+    args = [a for a in sys.argv[1:] if "=" not in a and a != "twice"]
+    env = dict(os.environ, R3_FRAMES=args[0], **{"R3_" + k: v for k, v in (a.split("=", 1) for a in sys.argv[1:] if "=" in a)})
+    run.folder()
+    run.tools()
+    run.build()
+    if "twice" in sys.argv:
+        run.shutil.copy2(os.path.join(run.RUN, "ours.exe"), os.path.join(run.RUN, "again.exe"))
+        run.shutil.copy2(os.path.join(run.RUN, "ours.map"), os.path.join(run.RUN, "again.map"))
+    names = ("ours", "again" if "twice" in sys.argv else "Rayman3")
+    me = os.path.join(os.path.dirname(os.path.abspath(__file__)), "run.py")
+    with cf.ThreadPoolExecutor(2) as ex:
+        for n, p in zip(names, ex.map(lambda n: subprocess.run([sys.executable, me, n, "75", *args[1:2]], env=env, capture_output=True, text=True), names)):
+            print(n + ":", (p.stdout + p.stderr[-600:]).strip())
+    a, b = (frames(n) for n in names)
+    common = sorted(set(a) & set(b))
+    off = [i for i in common if a[i] != b[i]]
+    print("%d and %d pictures, %d of %d differ%s" % (len(a), len(b), len(off), len(common), ", first %d: %s | %s" % (off[0], a[off[0]], b[off[0]]) if off else ""))
+    if env.get("R3_TRACE"):
+        x, y = (open(os.path.join(run.RUN, n + ".trace"), errors="replace").read().splitlines() for n in names)
+        diff = list(difflib.unified_diff(y, x, names[1], names[0], n=4, lineterm=""))
+        open(os.path.join(run.RUN, "trace.diff"), "w").write("\n".join(diff))
+        print("%d and %d calls, build/ref/run/trace.diff:" % (len(x), len(y)))
+        print("\n".join(z[:200] for z in diff[:60]))
+
+
+if __name__ == "__main__":
+    main()

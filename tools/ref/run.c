@@ -16,6 +16,7 @@
 static char gs_szFolder[MAX_PATH], gs_szProgram[MAX_PATH];     /* the program without .exe */
 static CRITICAL_SECTION gs_stLock;
 static DWORD gs_dwStart;
+static long gs_lEnd;                /* R3_FRAMES: the program ends after so many pictures */
 static long gs_lFrame, gs_lShotEvery, gs_lFaults, gs_lMissing;
 static DWORD gs_dwWatch;             /* R3_WATCH: every write to these four bytes by the main thread is logged */
 static long gs_lWrites;
@@ -63,11 +64,29 @@ static void fn_vLogStack(DWORD *p_dwStack)
     fn_vLog("stack%s", szLine);
 }
 
+static __int64 fn_i64Look(int iStep);
+static BYTE *gs_a_pRdtsc[8];
+static int gs_iRdtsc;
 static LONG WINAPI fn_lFault(EXCEPTION_POINTERS *p)
 {
     EXCEPTION_RECORD *e = p->ExceptionRecord;
     CONTEXT *c = p->ContextRecord;
 
+    if (e->ExceptionCode == EXCEPTION_BREAKPOINT)
+    {
+        int i;
+
+        for (i = 0; i < gs_iRdtsc; i++)
+            if (gs_a_pRdtsc[i] == (BYTE *)c->Eip)
+            {
+                __int64 t = fn_i64Look(10) * 300;
+
+                c->Eax = (DWORD)t;
+                c->Edx = (DWORD)(t >> 32);
+                c->Eip += 2;
+                return EXCEPTION_CONTINUE_EXECUTION;
+            }
+    }
     if (e->ExceptionCode == EXCEPTION_SINGLE_STEP && gs_dwWatch)
     {
         if (InterlockedIncrement(&gs_lWrites) <= 40)
@@ -187,15 +206,246 @@ static void fn_vShot(void *pDevice)
     ((ULONG (WINAPI *)(void *))M_Method(pBack, 2))(pBack);
 }
 
+static BOOL gs_bVisible;
+/* ---- time and chance: a clock that only the game's own thread moves, by 1/60 s with every picture, by a little with every look ---- */
+
+static BOOL gs_bVirtual;
+static DWORD gs_dwMainThread;
+static __int64 gs_i64Clock;             /* 10 MHz */
+
+static BOOL fn_bMain(void) { return GetCurrentThreadId() == gs_dwMainThread || !gs_dwMainThread; }
+static __int64 fn_i64Look(int iStep) { return fn_bMain() ? gs_i64Clock += iStep : gs_i64Clock; }
+
+static BOOL WINAPI h_QueryPerformanceFrequency(LARGE_INTEGER *p) { if (!gs_bVirtual) return QueryPerformanceFrequency(p); p->QuadPart = 10000000; return TRUE; }
+static BOOL WINAPI h_QueryPerformanceCounter(LARGE_INTEGER *p) { if (!gs_bVirtual) return QueryPerformanceCounter(p); p->QuadPart = fn_i64Look(10); return TRUE; }
+static DWORD WINAPI h_GetTickCount(void) { return gs_bVirtual ? (DWORD)(fn_i64Look(100) / 10000) + 1000000 : GetTickCount(); }
+static void WINAPI h_GetSystemTimeAsFileTime(FILETIME *p)
+{
+    if (gs_bVirtual)
+        *(__int64 *)p = 126890000000000000i64 + fn_i64Look(0);      /* in February 2003 */
+    else
+        GetSystemTimeAsFileTime(p);
+}
+static void WINAPI h_GetSystemTime(SYSTEMTIME *p)
+{
+    FILETIME f;
+
+    h_GetSystemTimeAsFileTime(&f);
+    FileTimeToSystemTime(&f, p);
+}
+static void WINAPI h_GetLocalTime(SYSTEMTIME *p) { if (gs_bVirtual) h_GetSystemTime(p); else GetLocalTime(p); }
+static LONG WINAPI h_BinkWait(void *p) { return 0; }       /* the next picture of a video is always due */
+static LONG (WINAPI *o_BinkWait)(void *);
+static LONG WINAPI h_BinkWaitReal(void *p) { return gs_bVirtual ? h_BinkWait(p) : o_BinkWait(p); }
+
+/* ---- every call to Direct3D by the game's own thread: a hash per picture in PROGRAM.frames, the calls of the pictures
+ * R3_TRACE=FIRST-LAST in PROGRAM.trace. Objects have the number of their first use, so two programs can be compared. ---- */
+
+static long gs_lTraceFirst = -1, gs_lTraceLast = -2;
+static DWORD gs_dwHash = 2166136261u, gs_dwDraws, gs_dwCalls;
+static FILE *gs_pTrace, *gs_pFrames;
+static void *gs_a_pvSeen[8192];
+static int gs_iSeen;
+
+static DWORD fn_dwHash(DWORD h, const void *pv, UINT n)
+{
+    const BYTE *p = (const BYTE *)pv;
+
+    while (n--)
+        h = (h ^ *p++) * 16777619u;
+    return h;
+}
+
+static int fn_iObject(void *pv)
+{
+    int i;
+
+    if (!pv)
+        return 0;
+    for (i = 0; i < gs_iSeen; i++)
+        if (gs_a_pvSeen[i] == pv)
+            return i + 1;
+    if (gs_iSeen < 8192)
+        gs_a_pvSeen[gs_iSeen++] = pv;
+    return gs_iSeen;
+}
+
+static void fn_vTrace(const char *szFormat, ...)
+{
+    char sz[512];
+    va_list pArgs;
+    int n;
+
+    if (!gs_pFrames || !fn_bMain())
+        return;
+    va_start(pArgs, szFormat);
+    n = _vsnprintf(sz, sizeof(sz) - 2, szFormat, pArgs);
+    va_end(pArgs);
+    gs_dwHash = fn_dwHash(gs_dwHash, sz, n);
+    gs_dwCalls++;
+    if (gs_lFrame + 1 >= gs_lTraceFirst && gs_lFrame + 1 <= gs_lTraceLast && gs_pTrace)
+        fprintf(gs_pTrace, "%ld %s\n", gs_lFrame + 1, sz);
+}
+
+static const char *fn_szFloats(const float *p, int n)
+{
+    static char a_sz[4][400];
+    static int i;
+    char *sz = a_sz[i = (i + 1) & 3];
+    int k, o = 0;
+
+    if (!p)
+        return "-";
+    for (k = 0; k < n; k++)
+        o += sprintf(sz + o, " %.6g", p[k]);
+    return sz;
+}
+
+/* without the fields Direct3D does not read: the game leaves in them what lay on the stack (BUGS.md 18). Nothing turns specular on. */
+static const char *fn_szLight(const DWORD *l)
+{
+    float a[25];
+
+    memcpy(a, l + 1, sizeof(a));
+    a[3] = 0;                                       /* alpha of the light */
+    memset(a + 4, 0, 4 * sizeof(float));            /* specular */
+    if (l[0] == 1)                                  /* point */
+        memset(a + 15, 0, 3 * sizeof(float));
+    if (l[0] == 3)                                  /* directional */
+        memset(a + 20, 0, 3 * sizeof(float));
+    if (l[0] != 2)                                  /* spot */
+        a[19] = a[23] = a[24] = 0;
+    return fn_szFloats(a, 25);
+}
+
+static void *gs_a_pvDevice[100];
+static BYTE gs_a_ucPrims[] = { 0, 1, 2, 2, 3, 1, 1 }, gs_a_ucFirst[] = { 0, 0, 0, 1, 0, 2, 2 };
+static UINT fn_uiVertices(DWORD t, UINT n) { return t < 7 ? n * gs_a_ucPrims[t] + gs_a_ucFirst[t] : 0; }
+#define M_Hook(iIndex, Name, Params, Args, Trace) \
+    static HRESULT WINAPI t_##Name Params { Trace; return ((HRESULT (WINAPI *) Params)gs_a_pvDevice[iIndex]) Args; }
+
+static long gs_lBuffers;
+static void fn_vBuffer(const char *szWhat, UINT a, DWORD b, DWORD c, DWORD *p)
+{
+    if (gs_lTraceLast >= 0 && InterlockedIncrement(&gs_lBuffers) <= 400)
+    {
+        fn_vLog("%s %u usage %lx %lx", szWhat, a, b, c);
+        fn_vLogStack(p);
+    }
+}
+M_Hook(23, CreateVertexBuffer, (void *d, UINT n, DWORD u, DWORD f, DWORD p, void **pp), (d, n, u, f, p, pp), fn_vBuffer("vertices", n, u, f, (DWORD *)&d))
+M_Hook(24, CreateIndexBuffer, (void *d, UINT n, DWORD u, DWORD f, DWORD p, void **pp), (d, n, u, f, p, pp), fn_vBuffer("indices", n, u, f, (DWORD *)&d))
+M_Hook(31, SetRenderTarget, (void *d, void *a, void *b), (d, a, b), fn_vTrace("SetRenderTarget"))
+M_Hook(36, Clear, (void *d, DWORD n, void *r, DWORD f, DWORD c, float z, DWORD s), (d, n, r, f, c, z, s), fn_vTrace("Clear %lu %lx %08lx %g %lu", n, f, c, z, s))
+M_Hook(37, SetTransform, (void *d, DWORD t, const float *m), (d, t, m), fn_vTrace("SetTransform %lu%s", t, fn_szFloats(m, 16)))
+M_Hook(40, SetViewport, (void *d, DWORD *v), (d, v), fn_vTrace("SetViewport %lu %lu %lu %lu%s", v[0], v[1], v[2], v[3], fn_szFloats((float *)v + 4, 2)))
+M_Hook(42, SetMaterial, (void *d, const float *m), (d, m), fn_vTrace("SetMaterial%s", fn_szFloats(m, 17)))
+M_Hook(44, SetLight, (void *d, DWORD i, const DWORD *l), (d, i, l), fn_vTrace("SetLight %lu type %lu%s", i, l[0], fn_szLight(l)))
+M_Hook(46, LightEnable, (void *d, DWORD i, BOOL b), (d, i, b), fn_vTrace("LightEnable %lu %d", i, b))
+M_Hook(50, SetRenderState, (void *d, DWORD t, DWORD v), (d, t, v), fn_vTrace("SetRenderState %lu %lx", t, v))
+M_Hook(61, SetTexture, (void *d, DWORD i, void *t), (d, i, t), fn_vTrace("SetTexture %lu #%d", i, fn_iObject(t)))
+M_Hook(63, SetTextureStageState, (void *d, DWORD i, DWORD t, DWORD v), (d, i, t, v), fn_vTrace("SetTextureStageState %lu %lu %lx", i, t, v))
+M_Hook(70, DrawPrimitive, (void *d, DWORD t, UINT f, UINT n), (d, t, f, n), gs_dwDraws++; fn_vTrace("DrawPrimitive %lu %u %u", t, f, n))
+M_Hook(71, DrawIndexedPrimitive, (void *d, DWORD t, UINT m, UINT v, UINT f, UINT n), (d, t, m, v, f, n), gs_dwDraws++; fn_vTrace("DrawIndexedPrimitive %lu %u %u %u %u", t, m, v, f, n))
+M_Hook(72, DrawPrimitiveUP, (void *d, DWORD t, UINT n, const void *p, UINT s), (d, t, n, p, s), gs_dwDraws++; fn_vTrace("DrawPrimitiveUP %lu %u %u %08lx", t, n, s, fn_dwHash(0, p, s * fn_uiVertices(t, n))))
+M_Hook(73, DrawIndexedPrimitiveUP, (void *d, DWORD t, UINT m, UINT v, UINT n, const void *x, DWORD f, const void *p, UINT s), (d, t, m, v, n, x, f, p, s),
+       gs_dwDraws++; fn_vTrace("DrawIndexedPrimitiveUP %lu %u %u %u %u %08lx %08lx", t, m, v, n, s, fn_dwHash(0, x, (f == 101 ? 2 : 4) * fn_uiVertices(t, n)), fn_dwHash(0, (const BYTE *)p + m * s, s * v)))
+M_Hook(76, SetVertexShader, (void *d, DWORD h), (d, h), fn_vTrace("SetVertexShader %lx", h))
+M_Hook(79, SetVertexShaderConstant, (void *d, DWORD r, const float *p, DWORD n), (d, r, p, n), fn_vTrace("SetVertexShaderConstant %lu %lu%s", r, n, fn_szFloats(p, n > 4 ? 16 : n * 4)))
+M_Hook(83, SetStreamSource, (void *d, UINT i, void *b, UINT s), (d, i, b, s), fn_vTrace("SetStreamSource %u #%d %u", i, fn_iObject(b), s))
+M_Hook(85, SetIndices, (void *d, void *b, UINT v), (d, b, v), fn_vTrace("SetIndices #%d %u", fn_iObject(b), v))
+M_Hook(88, SetPixelShader, (void *d, DWORD h), (d, h), fn_vTrace("SetPixelShader %lx", h))
+M_Hook(91, SetPixelShaderConstant, (void *d, DWORD r, const float *p, DWORD n), (d, r, p, n), fn_vTrace("SetPixelShaderConstant %lu %lu%s", r, n, fn_szFloats(p, n > 4 ? 16 : n * 4)))
+
+static struct { int iIndex; void *pvNew; } gs_a_stTrace[] =
+{
+    { 23, t_CreateVertexBuffer }, { 24, t_CreateIndexBuffer }, { 31, t_SetRenderTarget }, { 36, t_Clear }, { 37, t_SetTransform }, { 40, t_SetViewport }, { 42, t_SetMaterial }, { 44, t_SetLight },
+    { 46, t_LightEnable }, { 50, t_SetRenderState }, { 61, t_SetTexture }, { 63, t_SetTextureStageState }, { 70, t_DrawPrimitive },
+    { 71, t_DrawIndexedPrimitive }, { 72, t_DrawPrimitiveUP }, { 73, t_DrawIndexedPrimitiveUP }, { 76, t_SetVertexShader },
+    { 79, t_SetVertexShaderConstant }, { 83, t_SetStreamSource }, { 85, t_SetIndices }, { 88, t_SetPixelShader }, { 91, t_SetPixelShaderConstant }
+};
+
+/* ---- the keyboard from a script: R3_KEYS=FRAME:DIK_CODE:FRAMES,... ; no other device ---- */
+
+static BYTE gs_a16_ucKeyboard[16] = { 0x61, 0x2B, 0x1D, 0x6F, 0xA0, 0xD5, 0xCF, 0x11, 0xBF, 0xC7, 0x44, 0x45, 0x53, 0x54, 0x00, 0x00 };
+static struct { long lFrame, lKey, lFrames; } gs_a_stKeys[256];
+static int gs_iKeys;
+static void *gs_pvKeyboard;
+
+static HRESULT WINAPI h_GetDeviceState(void *pDevice, DWORD dwSize, BYTE *p)
+{
+    int i;
+
+    memset(p, 0, dwSize);
+    if (pDevice == gs_pvKeyboard)
+        for (i = 0; i < gs_iKeys; i++)
+            if (gs_lFrame >= gs_a_stKeys[i].lFrame && gs_lFrame < gs_a_stKeys[i].lFrame + gs_a_stKeys[i].lFrames && (DWORD)gs_a_stKeys[i].lKey < dwSize)
+                p[gs_a_stKeys[i].lKey] = 0x80;
+    return 0;
+}
+static HRESULT WINAPI h_Acquire(void *pDevice) { return 0; }
+static HRESULT (WINAPI *o_EnumDevices)(void *, DWORD, void *, void *, DWORD);
+static BOOL (WINAPI *gs_pfnFound)(const DWORD *, void *);
+static BOOL WINAPI fn_bFound(const DWORD *p_stDevice, void *pvRef)       /* the user's mouse and joysticks are not there */
+{
+    return (p_stDevice[9] & 0xFF) == 0x13 ? gs_pfnFound(p_stDevice, pvRef) : TRUE;
+}
+static HRESULT WINAPI h_EnumDevices(void *p, DWORD a, void *b, void *c, DWORD d)
+{
+    gs_pfnFound = (BOOL (WINAPI *)(const DWORD *, void *))b;
+    return o_EnumDevices(p, a, fn_bFound, c, d);
+}
+static HRESULT (WINAPI *o_InputDevice)(void *, const BYTE *, void **, void *);
+static HRESULT WINAPI h_InputDevice(void *p, const BYTE *pGuid, void **ppDevice, void *q)
+{
+    HRESULT hr = o_InputDevice(p, pGuid, ppDevice, q);
+
+    if (hr >= 0)
+    {
+        if (!memcmp(pGuid, gs_a16_ucKeyboard, 16))
+            gs_pvKeyboard = *ppDevice;
+        fn_pvPatch(&M_Method(*ppDevice, 9), h_GetDeviceState);
+        fn_pvPatch(&M_Method(*ppDevice, 7), h_Acquire);
+    }
+    fn_vLog("input device -> %08lx", hr);
+    return hr;
+}
+static HRESULT (WINAPI *o_DirectInput8Create)(HINSTANCE, DWORD, const void *, void **, void *);
+static HRESULT WINAPI h_DirectInput8Create(HINSTANCE a, DWORD b, const void *c, void **pp, void *d)
+{
+    HRESULT hr = o_DirectInput8Create(a, b, c, pp, d);
+
+    if (hr >= 0 && !gs_bVisible && M_Method(*pp, 3) != (void *)h_InputDevice)
+    {
+        o_InputDevice = (HRESULT (WINAPI *)(void *, const BYTE *, void **, void *))fn_pvPatch(&M_Method(*pp, 3), h_InputDevice);
+        o_EnumDevices = (HRESULT (WINAPI *)(void *, DWORD, void *, void *, DWORD))fn_pvPatch(&M_Method(*pp, 4), h_EnumDevices);
+    }
+    return hr;
+}
+
 static HRESULT WINAPI h_Present(void *pDevice, const RECT *a, const RECT *b, HWND hWnd, const void *c)
 {
     static HRESULT hrLast;
     HRESULT hr;
 
+    if (!fn_bMain())                    /* the pictures while a level loads are drawn by another thread, as many as there is time for */
+        return gs_pfnPresent(pDevice, a, b, hWnd, c);
     gs_lFrame++;
+    gs_i64Clock += 166667;
+    if (gs_pFrames)
+    {
+        fprintf(gs_pFrames, "%ld draws %lu calls %lu hash %08lx clock %lu\n", gs_lFrame, gs_dwDraws, gs_dwCalls, gs_dwHash, (DWORD)(gs_i64Clock / 10000));
+        fflush(gs_pFrames);
+        if (gs_pTrace)
+            fflush(gs_pTrace);
+        gs_dwHash = 2166136261u;
+        gs_dwDraws = gs_dwCalls = 0;
+    }
     if (gs_lShotEvery && gs_lFrame % gs_lShotEvery == 0)
         fn_vShot(pDevice);
     hr = gs_pfnPresent(pDevice, a, b, hWnd, c);
+    if (gs_lFrame == gs_lEnd)
+        TerminateProcess(GetCurrentProcess(), 0);
     if (hr != hrLast)
         fn_vLog("Present %08lx", hr);
     hrLast = hr;
@@ -204,15 +454,24 @@ static HRESULT WINAPI h_Present(void *pDevice, const RECT *a, const RECT *b, HWN
 
 static HRESULT WINAPI h_CreateDevice(void *pD3D, UINT uiAdapter, DWORD dwType, HWND hWnd, DWORD dwFlags, DWORD *p, void **ppDevice)
 {
-    HRESULT hr = gs_pfnCreateDevice(pD3D, uiAdapter, dwType, hWnd, dwFlags, p, ppDevice);
+    HRESULT hr;
+
+    if (!gs_bVisible)
+        p[5] = 3;                       /* D3DSWAPEFFECT_COPY: nobody sees it, no waiting for the monitor */
+    hr = gs_pfnCreateDevice(pD3D, uiAdapter, dwType, hWnd, dwFlags, p, ppDevice);
 
     fn_vLog("CreateDevice %lux%lu format %lu windowed %lu flags %lx -> %08lx", p[0], p[1], p[2], p[7], dwFlags, hr);
     if (hr >= 0 && M_Method(*ppDevice, 15) != (void *)h_Present)
+    {
+        int i;
+
         gs_pfnPresent = (tdfnPresent)fn_pvPatch(&M_Method(*ppDevice, 15), h_Present);
+        for (i = 0; gs_pFrames && i < sizeof(gs_a_stTrace) / sizeof(gs_a_stTrace[0]); i++)
+            gs_a_pvDevice[gs_a_stTrace[i].iIndex] = fn_pvPatch(&M_Method(*ppDevice, gs_a_stTrace[i].iIndex), gs_a_stTrace[i].pvNew);
+    }
     return hr;
 }
 
-static BOOL gs_bVisible;
 static void fn_vMute(void);
 static void *(WINAPI *o_Direct3DCreate8)(UINT);
 static void *WINAPI h_Direct3DCreate8(UINT uiVersion)
@@ -220,6 +479,7 @@ static void *WINAPI h_Direct3DCreate8(UINT uiVersion)
     void *p = o_Direct3DCreate8(uiVersion);
 
     fn_vLog("Direct3DCreate8 %p", p);
+    gs_dwMainThread = GetCurrentThreadId();
     if (!gs_bVisible)
         fn_vMute();
     if (p && M_Method(p, 15) != (void *)h_CreateDevice)
@@ -255,7 +515,6 @@ static BOOL WINAPI h_SetCursorPos(int x, int y) { return TRUE; }
 static BOOL WINAPI h_SetForegroundWindow(HWND hWnd) { return TRUE; }
 /* The window exists but is never shown (Direct3D 8 makes no device on another desktop), and never gets the focus. The game waits
  * in a loop until it has it, so it is told so. R3_VISIBLE: an ordinary window. */
-static BOOL gs_bVisible;
 static HWND gs_hFocus;
 static HWND WINAPI h_CreateWindowExA(DWORD dwEx, const char *a, const char *b, DWORD dwStyle, int x, int y, int w, int h, HWND c, HMENU d, HINSTANCE e, void *f)
 {
@@ -395,7 +654,10 @@ static struct { const char *szName; void *pvNew; void **p_pvOld; } gs_a_stHook[]
 {
     { "GetWindowsDirectoryA", h_GetWindowsDirectoryA }, { "MessageBoxA", h_MessageBoxA }, { "ClipCursor", h_ClipCursor },
     { "CreateWindowExA", h_CreateWindowExA }, { "ShowWindow", h_ShowWindow }, { "SetWindowPos", h_SetWindowPos },
-    { "GetAsyncKeyState", h_GetAsyncKeyState }, { "GetKeyState", h_GetKeyState }, { "SetFocus", h_SetFocus }, { "GetFocus", h_GetFocus }, { "SetCursorPos", h_SetCursorPos }, { "SetForegroundWindow", h_SetForegroundWindow },
+    { "QueryPerformanceFrequency", h_QueryPerformanceFrequency }, { "QueryPerformanceCounter", h_QueryPerformanceCounter },
+    { "GetTickCount", h_GetTickCount }, { "timeGetTime", h_GetTickCount }, { "GetLocalTime", h_GetLocalTime }, { "GetSystemTime", h_GetSystemTime },
+    { "GetSystemTimeAsFileTime", h_GetSystemTimeAsFileTime }, { "_BinkWait@4", h_BinkWaitReal, (void **)&o_BinkWait },
+    { "DirectInput8Create", h_DirectInput8Create, (void **)&o_DirectInput8Create }, { "GetAsyncKeyState", h_GetAsyncKeyState }, { "GetKeyState", h_GetKeyState }, { "SetFocus", h_SetFocus }, { "GetFocus", h_GetFocus }, { "SetCursorPos", h_SetCursorPos }, { "SetForegroundWindow", h_SetForegroundWindow },
     { "SystemParametersInfoA", h_SystemParametersInfoA }, { "ShellExecuteA", h_ShellExecuteA }, { "WinExec", h_WinExec },
     { "CreateProcessA", h_CreateProcessA }, { "OutputDebugStringA", h_OutputDebugStringA },
     { "RegOpenKeyExA", h_RegOpenKeyExA, (void **)&o_RegOpenKeyExA },
@@ -438,12 +700,27 @@ static void fn_vInstall(void)
     }
     if (pfnAdd)
         pfnAdd(1, fn_lFault);
+    if (gs_bVirtual)        /* the processor's counter: a breakpoint in its place, answered in fn_lFault */
+    {
+        BYTE *pCode = (BYTE *)gs_dwTextLow;
+        DWORD dwOld;
+
+        VirtualProtect(pCode, gs_dwTextHigh - gs_dwTextLow, PAGE_EXECUTE_READWRITE, &dwOld);
+        for (; pCode < (BYTE *)gs_dwTextHigh - 2; pCode++)
+            if (pCode[0] == 0x0F && pCode[1] == 0x31 && gs_iRdtsc < 8)
+            {
+                gs_a_pRdtsc[gs_iRdtsc++] = pCode;
+                pCode[0] = 0xCC;
+                pCode[1] = 0x90;
+            }
+    }
     fn_vLog("%d imports replaced, code %08lx-%08lx", n, gs_dwTextLow, gs_dwTextHigh);
 }
 
 BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, void *pvUnused)
 {
-    char szValue[32];
+    static char gs_szKeys[4096];
+    char szValue[32], szPath[MAX_PATH + 16];
 
     if (dwReason == DLL_PROCESS_ATTACH)
     {
@@ -459,6 +736,24 @@ BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, void *pvUnused)
             gs_dwWatch = strtoul(szValue, NULL, 16);
         gs_bVisible = GetEnvironmentVariableA("R3_VISIBLE", szValue, sizeof(szValue)) != 0;
         gs_bSkip = GetEnvironmentVariableA("R3_SKIP", szValue, sizeof(szValue)) != 0;
+        if (GetEnvironmentVariableA("R3_FRAMES", szValue, sizeof(szValue)))
+            gs_lEnd = atol(szValue);
+        gs_bVirtual = !GetEnvironmentVariableA("R3_REAL_TIME", szValue, sizeof(szValue));
+        if (GetEnvironmentVariableA("R3_KEYS", gs_szKeys, sizeof(gs_szKeys)))
+        {
+            char *p = strtok(gs_szKeys, ",");
+
+            for (; p && gs_iKeys < 256; p = strtok(NULL, ","))
+                if (sscanf(p, "%ld:%ld:%ld", &gs_a_stKeys[gs_iKeys].lFrame, &gs_a_stKeys[gs_iKeys].lKey, &gs_a_stKeys[gs_iKeys].lFrames) == 3)
+                    gs_iKeys++;
+        }
+        sprintf(szPath, "%s.frames", gs_szProgram);
+        gs_pFrames = fopen(szPath, "w");
+        if (GetEnvironmentVariableA("R3_TRACE", szValue, sizeof(szValue)) && sscanf(szValue, "%ld-%ld", &gs_lTraceFirst, &gs_lTraceLast) == 2)
+        {
+            sprintf(szPath, "%s.trace", gs_szProgram);
+            gs_pTrace = fopen(szPath, "w");
+        }
         fn_vInstall();
         if (GetEnvironmentVariableA("R3_WHERE", szValue, sizeof(szValue)))
         {
