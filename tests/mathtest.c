@@ -1,5 +1,6 @@
-/* mathtest.c : the arithmetic functions of the engine on made numbers, for the comparison with the code of the original's compiler
- * (tools/mathtest.py builds it with the VC6 objects of the reference and with each compiler of the port).
+/* mathtest.c : the arithmetic functions of the engine on made numbers, for the comparison with the machine code of the retail program
+ * (tools/mathtest.py builds it with each compiler of the port, and with RETAIL, where every function is a jump into the loaded retail
+ * program).
  *
  *   mathtest                 for each function its name and a sum over the bits of every record's results
  *   mathtest FUNCTION        the sum of each record
@@ -25,7 +26,15 @@ typedef unsigned char B;
 
 void MTH_fn_vInit(void);
 void fn_v_InitSinTab(void);
+#ifdef RETAIL
+void fn_vLoadRetail(void);
+extern F *g_pInverse, *g_pSquareRoot, *g_pInvSquareRoot;
+#define MTH_g_a1024_fInverse g_pInverse
+#define MTH_g_a2048_fSquareRootTable g_pSquareRoot
+#define MTH_g_a2048_fInvSquareRootTable g_pInvSquareRoot
+#else
 extern F MTH_g_a1024_fInverse[1024], MTH_g_a2048_fSquareRootTable[2048], MTH_g_a2048_fInvSquareRootTable[2048];
+#endif
 
 void AGO_Define_OrthogonalVectors(F *, F *, F *);
 F fn_xAngleVectorXOY(F *, F *);
@@ -36,6 +45,7 @@ void COL_fn_vComputeBoundingBoxOfSphereAndBox(F *, F *, F *, F, F *, F *);
 B INT_fn_bFastRejectIntersectSemiaxeWithSphere(F *, F *, F *, F);
 B INT_fn_bIntersectSemiAxeWithSphere(F *, F *, F *, F, B *, F *, F *, F *);
 void fn_v_QuatToMatrix(F *, F *);
+void fn_v_QuatSlerp(F *, F *, F *, F);
 short INT_fn_xTrinomeResolution(F, F, F, F *, F *);
 B INT_fn_bIntersectSphereWithBox(F *, F, F *, F *);
 B INT_fn_bIntersectSphereWithSphere(F *, F, F *, F);
@@ -74,8 +84,20 @@ void MAT_fn_vSetScale(F *, F *);
 void MAT_fn_v_MatrixToQuat(F *, F *, F *, F *, F *);
 void MAT_fn_vQuatToMatrix(F *, F, F, F, F);
 void MAT_fn_vNormQuatToMatrix(F *, F, F, F, F);
+void MAT_fn_vApplyOnVertex(F *, F *, F *);
+void MAT_fn_vComposeWithoutTranslation(F *, F *, F *);
+void MAT_fn_vNormalize(F *);
+B MAT_fn_bAreRotationEquivalent(F *, F *);
+void POS_fn_vMulMatrixVertex(F *, F *, F *);
+void POS_fn_vMulMatrixVector(F *, F *, F *);
+void POS_fn_vRotateVector(F *, F *, F *);
+void POS_fn_vInvertMatrix(F *, F *);
+void POS_fn_vInvertIsoMatrix(F *, F *);
+void POS_fn_vMulMatrixMatrix(F *, F *, F *);
+void POS_fn_vRotatePositionAroundAxis(F *, F *, F);
 void SCT_fn_vGetSymMatrixOfCameraInMirror(F *, F *, F *, F *, F *);
 /* retail returns these on the FPU stack without rounding them */
+double POS_fn_xGetMaxScale(F *);
 double fn_xComputeBestEcartDirectionAngle(F, F);
 double fn_xRealModuloAround(F, F, F);
 double CAM_fn_xComputeRotation(F *, F *, F *);
@@ -126,6 +148,7 @@ static unsigned int uiSeed;
     X(INT_fn_xDistancePointToLine, "ccccccccc....", d = INT_fn_xDistancePointToLine(v, v + 3, v + 6, v + 9, v + 10)) \
     X(fn_xRModulus, "cp", d = fn_xRModulus(v[0], v[1])) \
     X(fn_v_QuatToMatrix, ".........uuuu", fn_v_QuatToMatrix(v, v + 9)) \
+    X(fn_v_QuatSlerp, "....uuuuuuuut", fn_v_QuatSlerp(v, v + 4, v + 8, v[12])) \
     X(DNM_fn_vDynamicsTakeCareOfLastMove, "ccccccu", DNM_fn_vDynamicsTakeCareOfLastMove(v, v + 3, v[6])) \
     X(DNM_fn_vDynamicsCameraPositionParsing, "ppppbbcccccc......", DNM_fn_vDynamicsCameraPositionParsing(v[0], v[1], v[2], v[3], *(char *)(v + 4), *(char *)(v + 5), v + 6, v + 9, v + 12, v + 15)) \
     X(DNM_fn_xDynamicsCameraAngleParsing, "tttttbb", f = DNM_fn_xDynamicsCameraAngleParsing(v[0], v[1], v[2], v[3], v[4], *(char *)(v + 5), *(char *)(v + 6))) \
@@ -151,6 +174,18 @@ static unsigned int uiSeed;
     X(MAT_fn_v_MatrixToQuat, "r....", MAT_fn_v_MatrixToQuat(v + 1, v + 21, v + 22, v + 23, v + 24)) \
     X(MAT_fn_vQuatToMatrix, "................uuuu", MAT_fn_vQuatToMatrix(v, v[16], v[17], v[18], v[19])) \
     X(MAT_fn_vNormQuatToMatrix, "................uuuu", MAT_fn_vNormQuatToMatrix(v, v[16], v[17], v[18], v[19])) \
+    X(MAT_fn_vApplyOnVertex, "...mccc", MAT_fn_vApplyOnVertex(v, v + 3, v + 24)) \
+    X(MAT_fn_vComposeWithoutTranslation, "rrr", MAT_fn_vComposeWithoutTranslation(v, v + 21, v + 42)) \
+    X(MAT_fn_vNormalize, "r", MAT_fn_vNormalize(v)) \
+    X(MAT_fn_bAreRotationEquivalent, "rr", l = MAT_fn_bAreRotationEquivalent(v, v + 21)) \
+    X(POS_fn_vMulMatrixVertex, "...rccc", POS_fn_vMulMatrixVertex(v, v + 3, v + 24)) \
+    X(POS_fn_vMulMatrixVector, "...rccc", POS_fn_vMulMatrixVector(v, v + 3, v + 24)) \
+    X(POS_fn_vRotateVector, "...rccc", POS_fn_vRotateVector(v, v + 3, v + 24)) \
+    X(POS_fn_vInvertMatrix, "rr", POS_fn_vInvertMatrix(v, v + 21)) \
+    X(POS_fn_vInvertIsoMatrix, "rr", POS_fn_vInvertIsoMatrix(v, v + 21)) \
+    X(POS_fn_vMulMatrixMatrix, "rrr", POS_fn_vMulMatrixMatrix(v, v + 21, v + 42)) \
+    X(POS_fn_vRotatePositionAroundAxis, "rna", POS_fn_vRotatePositionAroundAxis(v, v + 21, v[24])) \
+    X(POS_fn_xGetMaxScale, "r", d = POS_fn_xGetMaxScale(v)) \
     X(SCT_fn_vGetSymMatrixOfCameraInMirror, "rr...nccc", SCT_fn_vGetSymMatrixOfCameraInMirror(v, v + 21, v + 42, v + 45, v + 48)) \
     X(SHW_fn_vComputeZofShadowPoint, "cccnccc", d = SHW_fn_vComputeZofShadowPoint(v, v + 3, v[6], v[7], v[8]))
 
@@ -294,6 +329,9 @@ int main(int argc, char **argv)
     int i;
     long l;
 
+#ifdef RETAIL
+    fn_vLoadRetail();
+#endif
     /* as in retail: the tables are built at 53 bits, before the Direct3D device lowers the FPU to 24 */
     _controlfp(_PC_53, _MCW_PC);
     MTH_fn_vInit();

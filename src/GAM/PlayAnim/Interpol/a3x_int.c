@@ -82,7 +82,7 @@ float fn_xRModulus(float xValue, float xModulus)
 
 void fn_v_QuatSlerp(float* _a4_xQuatD, float* _a4_xQuatS1, float* _a4_xQuatS2, float _xT)
 {
-    float xOmega;
+    double dOmega, dSinOmega;     /* not rounded: docs/PLAN.md, "Arithmetic" */
     float xCosOmega;
     float xSinOmega;
     float xTbyOmega;
@@ -90,7 +90,7 @@ void fn_v_QuatSlerp(float* _a4_xQuatD, float* _a4_xQuatS1, float* _a4_xQuatS2, f
     float xCoef2;
     float xCoef3;
 
-    xCosOmega = _a4_xQuatS1[0] * _a4_xQuatS2[0] + _a4_xQuatS1[1] * _a4_xQuatS2[1] + _a4_xQuatS1[2] * _a4_xQuatS2[2] + _a4_xQuatS1[3] * _a4_xQuatS2[3];
+    xCosOmega = _a4_xQuatS1[0] * _a4_xQuatS2[0] + _a4_xQuatS1[2] * _a4_xQuatS2[2] + _a4_xQuatS1[1] * _a4_xQuatS2[1] + _a4_xQuatS1[3] * _a4_xQuatS2[3];     /* order: MTH_M_xAdd3 */
 
     if (xCosOmega < 0.0f)
     {
@@ -104,14 +104,14 @@ void fn_v_QuatSlerp(float* _a4_xQuatD, float* _a4_xQuatS1, float* _a4_xQuatS2, f
 
     if (xCosOmega < 0.999f)
     {
-        xOmega = (float)acos(xCosOmega);
-        xSinOmega = MTH_M_xSin(xOmega);
-        if (xSinOmega != 0.0f)
+        dOmega = MTH_fn_dACos(xCosOmega);
+        dSinOmega = MTH_M_xSin(dOmega);
+        if (dSinOmega != 0.0)
         {
-            xSinOmega = 1.0f / xSinOmega;
-            xTbyOmega = _xT * xOmega;
-            xCoef1 = MTH_M_xSin(xOmega - xTbyOmega) * xSinOmega;
-            xCoef2 = MTH_M_xSin(xTbyOmega) * xSinOmega;
+            xSinOmega = (float)(1.0 / dSinOmega);
+            xTbyOmega = (float)(_xT * dOmega);
+            xCoef1 = (float)(MTH_M_xSin((float)(dOmega - xTbyOmega)) * xSinOmega);
+            xCoef2 = (float)(MTH_M_xSin(xTbyOmega) * xSinOmega);
         }
         else
         {

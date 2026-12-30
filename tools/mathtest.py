@@ -1,13 +1,14 @@
 """mathtest.py [FUNCTION] : the engine's arithmetic, SSE against the original compiler's x87 code, bit for bit
 
 tests/mathtest.c calls the functions with the same made records in three programs:
-  x87 24   the untouched import built with VC6, FPU at 24 bits: how retail runs (docs/PLAN.md, "Arithmetic")
-  x87 53   the same program with the FPU at 53 bits, for comparison only
+  retail   the machine code of the retail program itself, FPU at 24 bits (docs/PLAN.md, "Arithmetic")
+  x87 24   the untouched import built with VC6: where it differs from retail the decompilation is wrong
   sse      the port's sources built with the current MSVC, SSE2; its FPU at 24 bits too, because MSVC computes some
            returned values on it in 32-bit programs
-With FUNCTION: the first record that differs, as words before and after the call. The exit code is 0 if sse equals x87 24.
+With FUNCTION: the first record that differs, as words before and after the call. The exit code is 0 if sse equals retail.
 Only the C files are linked: the sound library (C++) has constructors that need its missing parts. The programs are linked with /FORCE as long as the source is incomplete: only the functions of the test may be called."""
 import concurrent.futures as cf
+import json
 import os
 import re
 import subprocess
@@ -18,6 +19,7 @@ sys.path[:0] = [HERE, os.path.join(HERE, "ref")]
 import link as ref  # noqa: E402
 
 ROOT = ref.ROOT
+RETAIL = json.load(open(os.path.join(ROOT, "local.json")))["retail"]
 TEST = os.path.join(ROOT, "tests", "mathtest.c")
 OUT = os.path.join(ROOT, "build", "mathtest")
 VSWHERE = "C:/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe"
@@ -47,6 +49,87 @@ def build_x87():
     subprocess.run([os.path.join(ref.BIN, "CL.EXE")] + ref.FLAGS + ["/Fo" + obj, TEST], env=ref.ENV, check=True, stdout=subprocess.DEVNULL)
     link(os.path.join(ref.BIN, "LINK.EXE"), ref.ENV, exe, [o for src, o, _ in ref.objects() if o and src.endswith(".c")] + [obj],
          ["/nodefaultlib:msvcrt"] + [n + ".lib" for n in ref.SYSLIBS])
+    return exe
+
+
+RETAIL_C = """/* written by tools/mathtest.py: the retail program in this process */
+#define _WIN32_WINNT 0x0400
+#include <windows.h>
+#include <stdio.h>
+#include <stdlib.h>
+float *g_pInverse = (float *)0x%(MTH_g_a1024_fInverse)08x, *g_pSquareRoot = (float *)0x%(MTH_g_a2048_fSquareRootTable)08x;
+float *g_pInvSquareRoot = (float *)0x%(MTH_g_a2048_fInvSquareRootTable)08x;
+
+void fn_vLoadRetail(void)
+{
+    FILE *p = fopen("%(exe)s", "rb");
+    static BYTE a_ucHead[4096];
+    IMAGE_NT_HEADERS *h;
+    IMAGE_SECTION_HEADER *s;
+    int i;
+
+    if (!p || !fread(a_ucHead, sizeof(a_ucHead), 1, p))
+        exit(3);
+    h = (IMAGE_NT_HEADERS *)(a_ucHead + ((IMAGE_DOS_HEADER *)a_ucHead)->e_lfanew);
+    s = IMAGE_FIRST_SECTION(h);
+    if (!getenv("MATHTEST_PLACE"))      /* again, with its place kept before anything else is loaded */
+    {
+        STARTUPINFO si;
+        PROCESS_INFORMATION pi;
+        DWORD dw = 4;
+
+        memset(&si, 0, sizeof(si));
+        si.cb = sizeof(si);
+        SetEnvironmentVariable("MATHTEST_PLACE", "1");
+        for (i = 0; i < 20 && dw == 4; i++)
+        {
+            if (!CreateProcess(NULL, GetCommandLine(), NULL, NULL, TRUE, CREATE_SUSPENDED, NULL, NULL, &si, &pi))
+                exit(5);
+            if (VirtualAllocEx(pi.hProcess, (void *)h->OptionalHeader.ImageBase, h->OptionalHeader.SizeOfImage, MEM_RESERVE, PAGE_EXECUTE_READWRITE))
+            {
+                ResumeThread(pi.hThread);
+                WaitForSingleObject(pi.hProcess, INFINITE);
+                GetExitCodeProcess(pi.hProcess, &dw);
+            }
+            else
+                TerminateProcess(pi.hProcess, 4);
+        }
+        ExitProcess(dw);
+    }
+    if (!VirtualAlloc((void *)h->OptionalHeader.ImageBase, h->OptionalHeader.SizeOfImage, MEM_COMMIT, PAGE_EXECUTE_READWRITE))
+        exit(6);
+    for (i = 0; i < h->FileHeader.NumberOfSections; i++, s++)
+    {
+        fseek(p, s->PointerToRawData, SEEK_SET);
+        fread((char *)h->OptionalHeader.ImageBase + s->VirtualAddress, 1, s->SizeOfRawData, p);
+    }
+    fclose(p);
+}
+"""
+
+
+def build_retail():
+    exe = os.path.join(OUT, "retail.exe")
+    if os.path.exists(exe) and os.path.getmtime(exe) > max(os.path.getmtime(TEST), os.path.getmtime(os.path.abspath(__file__))):
+        return exe
+    where = {}
+    for x in open(os.path.join(ref.REF, "symbols.tsv"), encoding="utf-8"):
+        x = x.split("\t")
+        where.setdefault(x[2][1:], int(x[0], 16))
+    names = set(re.findall(r"^    X\((\w+),", open(TEST).read(), re.M)) | {"MTH_fn_vInit", "fn_v_InitSinTab"}
+    if names - where.keys():
+        sys.exit("no address in retail: " + " ".join(sorted(names - where.keys())))
+    src = os.path.join(OUT, "retail.c")
+    fields = dict({k: v for k, v in where.items() if k.startswith("MTH_g_")}, exe=RETAIL.replace("\\", "/"))
+    open(src, "w").write(RETAIL_C % fields + "".join("__declspec(naked) void %s(void) { __asm { __asm push 0x%08x __asm ret } }\n" % (n, where[n])
+                                                     for n in sorted(names)))
+    objs = []
+    for c, more in ((src, []), (TEST, ["/DRETAIL"])):
+        objs.append(os.path.join(OUT, "retail_" + os.path.basename(c)[:-2] + ".obj"))
+        p = subprocess.run([os.path.join(ref.BIN, "CL.EXE"), "/nologo", "/c", "/O2", "/W1"] + more + ["/Fo" + objs[-1], c], env=ref.ENV, capture_output=True, text=True)
+        if p.returncode:
+            sys.exit(p.stdout[-1500:])
+    link(os.path.join(ref.BIN, "LINK.EXE"), ref.ENV, exe, objs, ["/base:0x10000000", "/fixed", "kernel32.lib"])
     return exe
 
 
@@ -95,22 +178,23 @@ def run(exe, fpu, *args):
 def main():
     os.makedirs(OUT, exist_ok=True)
     function = sys.argv[1:2]
-    x87, sse = build_x87(), build_sse()
+    retail, x87, sse = build_retail(), build_x87(), build_sse()
     with cf.ThreadPoolExecutor(3) as ex:
-        want, wide, have = ex.map(lambda a: run(*a, *function), [(x87, 24), (x87, 53), (sse, 24)])
-    if not want or len(want) != len(have):
-        sys.exit("INCOMPLETE: x87 gave %d lines, sse %d" % (len(want), len(have)))
+        want, source, have = ex.map(lambda a: run(a, 24, *function), (retail, x87, sse))
+    if not want or not len(want) == len(have) == len(source):
+        sys.exit("INCOMPLETE: retail gave %d lines, x87 %d, sse %d" % (len(want), len(source), len(have)))
     if function:
-        differ = [i for i, (a, b) in enumerate(zip(want, have)) if a != b]
-        print("%d of %d records differ" % (len(differ), len(want)))
-        for exe, fpu in ((x87, 24), (sse, 24)) if differ else ():
-            print("\n".join([os.path.basename(exe)] + run(exe, fpu, *function, str(differ[0]))))
-        sys.exit(bool(differ))
-    crash = [a.split()[0] for a, b, c in zip(want, wide, have) if "crash" in a + b + c]
+        for exe, lines in ((x87, source), (sse, have)):
+            differ = [i for i, (a, b) in enumerate(zip(want, lines)) if a != b]
+            print("%s: %d of %d records differ from retail" % (os.path.basename(exe), len(differ), len(want)))
+            for x in (retail, exe) if differ else ():
+                print("\n".join([os.path.basename(x)] + run(x, 24, *function, str(differ[0]))))
+        sys.exit(have != want)
+    crash = [a.split()[0] for a, b, c in zip(want, source, have) if "crash" in a + b + c]
     print("not tested, crash: %d %s" % (len(crash), " ".join(crash)))
-    for name, lines in (("x87 53", wide), ("sse", have)):
+    for name, lines in (("the decompilation (x87)", source), ("sse", have)):
         differ = [a.split()[0] for a, b in zip(want, lines) if a != b]
-        print("%s against x87 24: %d of %d functions differ" % (name, len(differ), len(want)))
+        print("%s against retail: %d of %d functions differ" % (name, len(differ), len(want)))
         print("  " + " ".join(differ))
     sys.exit(have != want or bool(crash))
 

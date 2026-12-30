@@ -68,7 +68,8 @@ So every sum, product, quotient and root is rounded to `float` at once, which is
 | `double` constants and variables | the result of each operation is still rounded to `float` |
 | 32-bit MSVC computes some returned values on the FPU | the 32-bit build has to set its FPU to 24 bits at the start |
 
-Do not copy the `double` forms of `raymanm-pc-sdl`. `python -I tools/mathtest.py` compares with the VC6 build of the import.
+Do not copy the `double` forms of `raymanm-pc-sdl`. `python -I tools/mathtest.py` compares with the machine code of
+the retail program, which it loads and calls.
 
 Checked in the retail exe (2026-12-29): `WinMain` creates the window and runs the main loop itself, in one thread. The device is first
 created inside the main loop (`GLI_xInitGli`), and no engine code sets the FPU's precision; only the C library and the inlined
