@@ -18,7 +18,7 @@ WALK = "800:200:40,850:203:30,890:46:10,910:200:60"
 
 def play(name, level, env):
     me = os.path.join(os.path.dirname(os.path.abspath(__file__)), "run.py")
-    p = subprocess.run([sys.executable, me, name, "60", "0"], env=dict(env, R3_LEVEL=level), capture_output=True, text=True)
+    p = subprocess.run([sys.executable, me, name, env.get("R3_SECONDS", "60"), "0"], env=dict(env, R3_LEVEL=level), capture_output=True, text=True)
     log = open(os.path.join(run.RUN, name + ".log"), errors="replace").read()
     end = p.stdout.strip().splitlines()[-1:] or [p.stderr[-80:]]
     return ("" if end[0].endswith("code 00000000") else end[0] + " "), re.findall(r"FAULT.*", log)[:1]

@@ -210,6 +210,11 @@ def main():
     print(p.stdout.strip())
     for f in sorted(os.listdir(RUN)):
         if f.startswith(base + ".asan"):
+            path = os.path.join(RUN, f)
+            text = open(path, errors="replace").read()
+            if "RuntimeCheck" in text:
+                text = re.sub(r"(?m)^stack.*", lambda x: re.sub(r"\b00[4-9a-f][0-9a-f]{5}\b", named, x[0]), text)
+                open(path, "w").write(text)
             print("sanitizer report: build/ref/run/" + f)
 
 

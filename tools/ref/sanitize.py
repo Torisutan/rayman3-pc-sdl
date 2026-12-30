@@ -1,4 +1,4 @@
-"""sanitize.py [LEVEL ...] : a new game in each level (default: all) with the build of build/NAME (R3_PORT, default `asan`)
+"""sanitize.py [LEVEL ...] : a new game in each level (default: all) with the build of build/NAME (R3_PORT: `asan`, or `rtc`)
 
 Keys and length as levels.py. One line a level; every error once, by its place in the source, with the first level it came up in:
 build/ref/NAME.txt, the full reports in build/ref/NAME/LEVEL.txt."""
@@ -15,6 +15,10 @@ import run  # noqa: E402
 def places(text):
     """{(kind, the innermost three places of ours): how often}"""
     out = {}
+    for x in text.split("ERROR: RuntimeCheck: ")[1:]:
+        what, stack = x.split("\nstack", 1)
+        key = (" ".join(what.split()), " < ".join(re.findall(r"_?([\w?@$]+)\+[0-9a-f]+", stack.split("\n")[0])[:3]))
+        out[key] = out.get(key, 0) + 1
     for x in text.split("ERROR: AddressSanitizer: ")[1:]:
         at = re.findall(r"in \S+ [A-Z]:\\\S*?\\((?:src|include)\\\S+?:\d+)", x.split("\n\n")[0])
         key = (x.split()[0], " < ".join(at[:3]))
