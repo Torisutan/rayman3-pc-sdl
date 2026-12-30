@@ -51,7 +51,6 @@ Stop and ask only for what the user alone can decide. Bugs of the engine go into
 
 ## Steps
 
-- [ ] CMake with clang (`tools/build.py clang`, the clang-cl of Visual Studio): the errors it reports are mostly the next step's; then the game runs like the reference
 - [ ] AddressSanitizer and `/RTC1` runs of the MSVC build: first a planted error that has to show in the log, then both key sessions and all levels; what they report is fixed before the next step
 - [ ] MSVC `/W4 /WX /permissive-` and `/analyze`, warning by warning
 - [ ] names, file by file from the table

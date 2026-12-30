@@ -24,7 +24,7 @@ Processor Pack, the retail `Rayman3.exe` (GOG) and a clone of the decompilation.
 
 | Command | Purpose |
 |---|---|
-| `python -I tools/build.py [NAME] ["-DR3_OPTIMIZE=..."]` | the port with the current MSVC and CMake: `build/NAME/Rayman3.exe` (default `msvc`) |
+| `python -I tools/build.py [NAME] ["-DR3_OPTIMIZE=..."]` | the port with the current MSVC and CMake: `build/NAME/Rayman3.exe` (default `msvc`; a NAME starting with `clang` uses clang) |
 | `python -I tools/ref/link.py` | builds the import with the original compiler, lists what is undefined |
 | `python -I tools/ref/missing.py DECOMP [SIBLING]` | sorts that list by cause |
 | `python -I tools/ref/symbols.py` | retail address of every symbol, read from the byte-exact functions |
@@ -47,7 +47,8 @@ Processor Pack, the retail `Rayman3.exe` (GOG) and a clone of the decompilation.
 | `python -I tools/reciprocal.py` | divisions by a constant, which retail does as a multiplication |
 | `python -I tools/ref/listing.py FUNCTION ..` | floating-point code of the original compiler |
 | `python -I tools/mathtest.py [FUNCTION]` | arithmetic, SSE against the code of the retail program, bit for bit |
-| `python -I tools/syntax.py` | every source file through the current MSVC, errors counted by kind |
+| `python -I tools/syntax.py [clang] [PART ...]` | every source file, or those with PART in their path, through the current MSVC or clang, errors counted by kind |
+| `python -I tools/types.py [TYPE]` | types defined more than once, or in a source file although a header names them |
 | `python -I tools/prototypes.py` | prototypes in headers that contradict the definition |
 
 ## Legal
