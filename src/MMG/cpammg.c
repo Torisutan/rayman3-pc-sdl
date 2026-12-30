@@ -17,6 +17,18 @@ struct tdstInformationHeaderOfBolckWithoutFree_{
 
 #define C_ucMallocFooterSize (0)
 
+#ifdef R3_SANITIZE      /* AddressSanitizer knows only the whole blocks: it is told of every allocation inside them */
+#include <sanitizer/asan_interface.h>
+#define Mmg_M_vCloseMemory(p, ulSize) __asan_poison_memory_region(p, ulSize)
+#define Mmg_M_vOpenMemory(p, ulSize) __asan_unpoison_memory_region(p, ulSize)
+#define Mmg_C_ulGap 32          /* closed bytes behind every allocation */
+#define Mmg_M_ulAllocatedSize(p) ((((unitAlloc *)(p))[-1] - C_ucMallocHeaderSize) << C_uwShiftAllocSize)
+#else
+#define Mmg_C_ulGap 0
+#define Mmg_M_vCloseMemory(p, ulSize)
+#define Mmg_M_vOpenMemory(p, ulSize)
+#endif
+
 struct tdstGeneralChannelsInfo_{
 	unsigned char ucNbchannelUsed;
 	unsigned char ucMAxNbChannel;
@@ -107,6 +119,9 @@ void Mmg_fn_vInitSpecificBlock (unsigned char _ucBlockId, unsigned char _ucModul
 #endif
 #endif
 
+#ifdef R3_SANITIZE
+		_ulSize += _ulSize / 2;		/* room for the gaps */
+#endif
 		if (!(_ucMode & C_BlockWithoutFreeFlag)){
 			ucAlignment = C_uwAllocSize;
 		}
@@ -293,6 +308,7 @@ void Mmg_fn_vInitSpecificBlock (unsigned char _ucBlockId, unsigned char _ucModul
 		}
 #endif
 
+		Mmg_M_vCloseMemory(p_stMyBlockInfo->p_cBeginBlock, p_stMyBlockInfo->p_cEndBlock - p_stMyBlockInfo->p_cBeginBlock + 1);
 #endif
 
 }
@@ -325,6 +341,7 @@ void Mmg_fn_vDeleteBlock (unsigned char ucBlockId, unsigned char ucModuleId, str
 #endif
 #endif
 
+		Mmg_M_vOpenMemory(p_stMyBlockInfo->p_cBeginBlock, p_stMyBlockInfo->p_cEndBlock - p_stMyBlockInfo->p_cBeginBlock + 1);
 		CPA_FREE (p_stMyBlockInfo->p_cBeginBlock);
 #ifdef __DEBUG_MALLOC_MODE__
 		CPA_FREE (p_stMyBlockInfo->d_stMallocInfo);
@@ -1933,7 +1950,12 @@ void * fn_p_vStaRealloc (void *p_vMemBlock, unsigned long ulSize, unsigned char 
 void* fn_p_vGenAlloc(unsigned int ulSize, unsigned char ucChannel)
 {
         if (Mmg_M_ucIsStaticMode(ucChannel))
-                return (fn_p_vStaAlloc (ulSize, ucChannel));
+        {
+                void *p_vMemBlock = fn_p_vStaAlloc (ulSize ? ulSize + Mmg_C_ulGap : 0, ucChannel);
+
+                Mmg_M_vOpenMemory(p_vMemBlock, p_vMemBlock ? ulSize : 0);
+                return p_vMemBlock;
+        }
         else
                 return (fn_p_vDynAlloc (ulSize, ucChannel));
 }
@@ -1941,13 +1963,29 @@ void* fn_p_vGenAlloc(unsigned int ulSize, unsigned char ucChannel)
 void fn_vGenFree(void* p_vMemBlock, unsigned char ucChannel)
 {
         if (Mmg_M_ucIsStaticMode(ucChannel))
+        {
+                Mmg_M_vCloseMemory(p_vMemBlock, p_vMemBlock ? Mmg_M_ulAllocatedSize(p_vMemBlock) : 0);
                 fn_vStaFree (p_vMemBlock, ucChannel);
+        }
         else
                 fn_vDynFree (p_vMemBlock, ucChannel);
 }
 
 void* fn_p_vGenRealloc(void* p_vMemBlock, unsigned long ulSize, unsigned char ucChannel)
 {
+#ifdef R3_SANITIZE      /* always somewhere else, so that the old place can be closed */
+        if (Mmg_M_ucIsStaticMode(ucChannel) && p_vMemBlock && ulSize)
+        {
+                void *p_vNew = fn_p_vGenAlloc (ulSize, ucChannel);
+
+                if (p_vNew)
+                {
+                        memcpy (p_vNew, p_vMemBlock, ulSize < Mmg_M_ulAllocatedSize(p_vMemBlock) - Mmg_C_ulGap ? ulSize : Mmg_M_ulAllocatedSize(p_vMemBlock) - Mmg_C_ulGap);
+                        fn_vGenFree (p_vMemBlock, ucChannel);
+                }
+                return p_vNew;
+        }
+#endif
         if (Mmg_M_ucIsStaticMode(ucChannel))
                 return (fn_p_vStaRealloc (p_vMemBlock, ulSize, ucChannel));
         else
