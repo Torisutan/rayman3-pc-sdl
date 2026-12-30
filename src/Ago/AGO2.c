@@ -344,8 +344,6 @@ void AGO2_vFirstInitAndRegisterAGO2Types(void)
 
 struct AGO2_Part_ *AGO2_vCreatePart(unsigned int ulParticleType, struct AGO_V4D_ *Position, struct AGO_V4D_ *Direction, struct AGO_V4D_ *Vector1, struct AGO_V4D_ *Vector2, struct AGO_V4D_ *Vector3, struct AGO_V4D_ *Vector4, void *pMaterial1, void *pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_ *pLaunchingCharacter, unsigned int ParticleNumber)
 {
-    float *p2;
-    float *p1;
     struct AGO2_Part_ *p;
     unsigned char (*pCreation)(unsigned int ulParticleType, struct AGO2_Part_ *p, struct AGO_V4D_ *Position, struct AGO_V4D_ *Direction, struct AGO_V4D_ *Vector1, struct AGO_V4D_ *Vector2, struct AGO_V4D_ *Vector3, struct AGO_V4D_ *Vector4, void *pMaterial1, void *pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_ *pLaunchingCharacter, unsigned int ParticleNumber);
 
@@ -360,10 +358,8 @@ struct AGO2_Part_ *AGO2_vCreatePart(unsigned int ulParticleType, struct AGO_V4D_
     p->AnimTime = (long)g_ffFrameTime;
     p->fAnimTimeScale = 1.0f;
     p->ulBaseID = ulParticleType;
-    p1 = (float *)&p->Position; p2 = (float *)Position;
-    *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++;
-    p1 = (float *)&p->Direction; p2 = (float *)Direction;
-    *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++;
+    MTH3D_M_vCopyVector(&p->Position, Position); p->Position.xW = 0.0f;      /* FIX(BUGS.md#21) */
+    MTH3D_M_vCopyVector(&p->Direction, Direction); p->Direction.xW = 0.0f;
     p->pMaterial1 = (long)pMaterial1;
     p->pMaterial2 = (long)pMaterial2;
     p->pDisplayFnct = g_pAGO2Types[ulParticleType].pDisplayFunction;
@@ -815,13 +811,9 @@ unsigned char AGO2_CreateSerialCameraParticleRain(unsigned int ulParticleType, s
     float RandomValueX;
     float RandomValueY;
     struct AGO2_RainParticle_ *pParticleArray;
-    float *p1;
-    float *p2;
 
-    p1 = (float *)&AGO_g_CameraCoordinatesForRain; p2 = (float *)Position;
-    *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++;
-    p1 = (float *)&AGO_g_CameraDirectionForRain; p2 = (float *)Direction;
-    *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++;
+    MTH3D_M_vCopyVector(&AGO_g_CameraCoordinatesForRain, Position); AGO_g_CameraCoordinatesForRain.xW = 0.0f;      /* FIX(BUGS.md#21) */
+    MTH3D_M_vCopyVector(&AGO_g_CameraDirectionForRain, Direction); AGO_g_CameraDirectionForRain.xW = 0.0f;
     if (AGO2_bIsTypeAlreadyExists(ulParticleType))
         return 0;
     p->GroupNumber = ParticleNumber;
@@ -1002,16 +994,12 @@ unsigned char AGO2_CreateSerialCameraParticleSnow(unsigned int ulParticleType, s
     float RandomValueX;
     float RandomValueY;
     struct AGO2_RainParticle_ *pParticleArray;
-    float *p1;
-    float *p2;
 
     if (ParticleNumber > 200)
         ParticleNumber = 200;
 
-    p1 = (float *)&AGO_g_CameraCoordinatesForRain; p2 = (float *)Position;
-    *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++;
-    p1 = (float *)&AGO_g_CameraDirectionForRain; p2 = (float *)Direction;
-    *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++;
+    MTH3D_M_vCopyVector(&AGO_g_CameraCoordinatesForRain, Position); AGO_g_CameraCoordinatesForRain.xW = 0.0f;      /* FIX(BUGS.md#21) */
+    MTH3D_M_vCopyVector(&AGO_g_CameraDirectionForRain, Direction); AGO_g_CameraDirectionForRain.xW = 0.0f;
     if (AGO2_bIsTypeAlreadyExists(ulParticleType))
         return 0;
     p->GroupNumber = ParticleNumber;
@@ -1122,13 +1110,9 @@ unsigned char AGO2_CreateSerialCameraParticleLeaves(unsigned int ulParticleType,
     float RandomValueY;
     struct AGO2_LeavesParticle_ *pParticleArray;
     struct MTH3D_tdstVector_ V2;
-    float *p1;
-    float *p2;
 
-    p1 = (float *)&AGO_g_CameraCoordinatesForRain; p2 = (float *)Position;
-    *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++;
-    p1 = (float *)&AGO_g_CameraDirectionForRain; p2 = (float *)Direction;
-    *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++;
+    MTH3D_M_vCopyVector(&AGO_g_CameraCoordinatesForRain, Position); AGO_g_CameraCoordinatesForRain.xW = 0.0f;      /* FIX(BUGS.md#21) */
+    MTH3D_M_vCopyVector(&AGO_g_CameraDirectionForRain, Direction); AGO_g_CameraDirectionForRain.xW = 0.0f;
     if (AGO2_bIsTypeAlreadyExists(ulParticleType))
         return 0;
     p->GroupNumber = ParticleNumber;
@@ -1331,12 +1315,9 @@ unsigned char AGO2_CreateBees(unsigned int ulParticleType, struct AGO2_Part_ *p,
     float RandomValueY;
     float RandomValueZ;
     struct AGO2_BeeParticle_ *pParticleArray;
-    float *p1;
-    float *p2;
 
     Position->xZ += 1.0f;
-    p1 = (float *)&AGO_g_BeeTargetPosition; p2 = (float *)Position;
-    *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++;
+    MTH3D_M_vCopyVector(&AGO_g_BeeTargetPosition, Position); AGO_g_BeeTargetPosition.xW = 0.0f;      /* FIX(BUGS.md#21) */
     if (AGO2_bIsTypeAlreadyExists(ulParticleType))
         return 0;
     p->GroupNumber = ParticleNumber;

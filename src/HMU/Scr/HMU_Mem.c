@@ -73,7 +73,7 @@ void HMU_fn_vFree(void** p_vPointer, unsigned char bTempMalloc)
     enum e_ucHMUStaticBlocks eMemoryBlockUse;
 
     HMU_fn_vEnterCriticalSection();
-    if (!HMU_fn_bIsInitialized())
+    if (!HMU_fn_bIsInitialized() || *p_vPointer == NULL)     /* FIX(BUGS.md#22): nothing to free */
     {
         HMU_fn_vLeaveCriticalSection();
         return;

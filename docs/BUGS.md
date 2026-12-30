@@ -28,6 +28,8 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 18 | `FUN_00494fb0` (`GLI/Specif/PC_DrawList.c`) | None seen: Direct3D gets lights with a random highlight colour, which it does not use. | The structure is a local that is never cleared; the fields a kind of light does not need keep what lay on the stack (retail: picture 287 of the title screen differs from run to run). | Cleared. |
 | 19 | `CUnknownWav4::fv_bUnknown48` (`SND/sndcpcstaticsample.cpp`) | None in retail. Another compiler may reuse the memory: a sound is then read with a wrong sample size. | The block to fill keeps the address of a format that is a temporary and gone after the line (retail: 0x00428c33). | A local variable. |
 | 20 | `CUnknownAdpcm1::FUN_00426410` (`SND/sndcunknownadpcm1.cpp`) | None in retail. Another C library may damage streamed sound. | The samples left over move to the front of their buffer with `memcpy`, the ranges overlap (retail: 0x00426be7); the branch before uses `memmove`. | `memmove`. |
+| 21 | `AGO2_vCreatePart` and the creation of rain and snow (`Ago/AGO2.c`) | None seen; a random number in a field nobody reads. | Position and direction come as vectors of three numbers, cast to four; the fourth is what lies behind them on the stack. | Three are copied, the fourth is 0. |
+| 22 | `HMU_fn_vFree` (`HMU/Scr/HMU_Mem.c`), called with an empty entry by `FUN_00487170` (`GLI/Specif/PC_DrawBuf.c`, retail: 0x004871fc) | None in retail, Windows refuses it. Another system crashes. | NULL is freed: the header in front of it, 0xfffffffc, goes to the system. | NULL is ignored. |
 
 ## Open: a fix would change what the player sees, decided when the game runs
 
