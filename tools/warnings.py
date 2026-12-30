@@ -13,7 +13,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build  # noqa: E402
 
-PLACE = re.compile(r"(?m)^(.+?)\((\d+)(?:,\d+)?\): (?:warning|error) (C\d+): (.*)$")
+PLACE = re.compile(r"(?m)^(.+?)\((\d+)(?:,\d+)?\) ?: (?:warning|error) (C\d+): (.*)$")
 
 
 def main():
@@ -26,7 +26,10 @@ def main():
     def run(job):
         command = re.sub(r"\s[/-](Fo|Fd)\S+|\s[/-]W[0-4]\b", "", job["command"])
         command += " /permissive- /W4 /Zs" if not analyze else " /permissive- /W0 /analyze:only"
-        return subprocess.run(command, cwd=job["directory"], env=env, capture_output=True, text=True, errors="replace").stdout
+        done = subprocess.run(command, cwd=job["directory"], env=env, capture_output=True, text=True, errors="replace")
+        if done.returncode:
+            print("failed: %s: %s" % (job["file"], (done.stdout + done.stderr).strip()[-200:]))
+        return done.stdout
 
     found = set()
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
