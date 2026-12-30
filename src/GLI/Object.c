@@ -25,7 +25,7 @@ MTH_tdxReal GLI_vGetGlobalAlpha(void)
     return GLI_BIG_GLOBALS->xGlobalAlpha * 255.0f;
 }
 
-float FUN_0047cd00(void)
+float GLI_xGetGlobalAlpha(void)
 {
     return GLI_BIG_GLOBALS->xGlobalAlpha;
 }

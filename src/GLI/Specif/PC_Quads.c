@@ -65,9 +65,9 @@ unsigned long            DAT_00637dcc;
 
 unsigned long            DAT_005bfb10 = 10000;
 unsigned long            DAT_00637db0;
-unsigned long            DAT_00637dbc;
-IDirect3DVertexBuffer8  *DAT_00637dc0;
-IDirect3DIndexBuffer8   *DAT_00637dc4;
+unsigned long            GLI_g_ulNbQuadVertices;
+IDirect3DVertexBuffer8  *GLI_g_p_stQuadVertexBuffer;
+IDirect3DIndexBuffer8   *GLI_g_p_stQuadIndexBuffer;
 struct GLI_tdstMaterial_ *DAT_00637dc8;
 GLI_tdstSpriteVertex    *DAT_007e6410;
 GLI_tdstSpriteVertex    *DAT_007e6414;
@@ -81,10 +81,10 @@ void FUN_0048cb60(void *p_vUnused, float xSizeX, float xSizeY, struct GLD_tdstVi
 {
     struct MAT_tdstTransformation_ stInverse;
 
-    if (DAT_00637dc0 == NULL)
-        DAT_00637dc0 = FUN_0048efc0(C_Quads);
-    if (DAT_00637dc4 == NULL)
-        DAT_00637dc4 = FUN_0048f020(C_Quads);
+    if (GLI_g_p_stQuadVertexBuffer == NULL)
+        GLI_g_p_stQuadVertexBuffer = GLI_p_stCreateQuadVertexBuffer(C_Quads);
+    if (GLI_g_p_stQuadIndexBuffer == NULL)
+        GLI_g_p_stQuadIndexBuffer = GLI_p_stCreateQuadIndexBuffer(C_Quads);
     if (DAT_00637dc8 == NULL)
         GLI_xCreateMaterial(&DAT_00637dc8);
     *DAT_00637dc8 = *GLI_BIG_GLOBALS->hCurrentMaterial;
@@ -92,7 +92,7 @@ void FUN_0048cb60(void *p_vUnused, float xSizeX, float xSizeY, struct GLD_tdstVi
     DAT_00637dc8->a_stMultiMaterial[0].a2_fDynamicTrans[1] = 0.0f;
     GLI_BIG_GLOBALS->hCurrentMaterial = DAT_00637dc8;
     GLI_BIG_GLOBALS->p_vLightMapCoordinates = NULL;
-    FUN_0047fe10();
+    GLI_vSetMaterialStatesOfWorldSprites();
     GLI_g_p_stCurrentCam = ((struct GLI_tdstSpecificAttributesFor3D_ *)p_stVpt->p_vSpecificToXD)->p_stCam;
     MAT_fn_vCompose(&stInverse, &GLI_g_p_stCurrentCam->stMatrix, GLI_BIG_GLOBALS->gs_st_CurrentMatrix);
     MAT_fn_vFastInvert(&stInverse, &stInverse);
@@ -102,7 +102,7 @@ void FUN_0048cb60(void *p_vUnused, float xSizeX, float xSizeY, struct GLD_tdstVi
     GLI_g_stYVect.xX = stInverse.stTransformMatrix.stCol_1.xX * xSizeY;
     GLI_g_stYVect.xY = stInverse.stTransformMatrix.stCol_1.xY * xSizeY;
     GLI_g_stYVect.xZ = stInverse.stTransformMatrix.stCol_1.xZ * xSizeY;
-    if (DAT_00637dc0 != NULL && SUCCEEDED(DAT_00637dc0->lpVtbl->Lock(DAT_00637dc0, 0, 0, (BYTE **)&DAT_007e6414, D3DLOCK_DISCARD)))
+    if (GLI_g_p_stQuadVertexBuffer != NULL && SUCCEEDED(GLI_g_p_stQuadVertexBuffer->lpVtbl->Lock(GLI_g_p_stQuadVertexBuffer, 0, 0, (BYTE **)&DAT_007e6414, D3DLOCK_DISCARD)))
         DAT_007e6410 = DAT_007e6414;
     else
         DAT_007e6414 = NULL;
@@ -150,19 +150,19 @@ __inline void GLI_fn_vAddQuad(struct MTH3D_tdstVector_ *p_stCenter, struct GEO_t
         DAT_007e6410[3].xV = 1.0f;
         DAT_007e6410 += 4;
         DAT_007e6414 += 4;
-        DAT_00637dbc += 4;
+        GLI_g_ulNbQuadVertices += 4;
     }
-    if (DAT_00637dbc >= C_Quads - 4)
+    if (GLI_g_ulNbQuadVertices >= C_Quads - 4)
     {
-        DAT_00637dc0->lpVtbl->Unlock(DAT_00637dc0);
-        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, DAT_00637dc0, sizeof(struct GLI_tdstSpriteVertex_));
-        GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, DAT_00637dc4, 0);
+        GLI_g_p_stQuadVertexBuffer->lpVtbl->Unlock(GLI_g_p_stQuadVertexBuffer);
+        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stQuadVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
+        GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, 0);
         GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
-        GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, DAT_00637dbc, 0, DAT_00637dbc >> 1);
-        if (FAILED(DAT_00637dc0->lpVtbl->Lock(DAT_00637dc0, 0, 0, (BYTE **)&DAT_007e6414, D3DLOCK_DISCARD)))
+        GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, GLI_g_ulNbQuadVertices, 0, GLI_g_ulNbQuadVertices >> 1);
+        if (FAILED(GLI_g_p_stQuadVertexBuffer->lpVtbl->Lock(GLI_g_p_stQuadVertexBuffer, 0, 0, (BYTE **)&DAT_007e6414, D3DLOCK_DISCARD)))
             DAT_007e6414 = NULL;
         DAT_007e6410 = DAT_007e6414;
-        DAT_00637dbc = 0;
+        GLI_g_ulNbQuadVertices = 0;
     }
 }
 
@@ -293,18 +293,18 @@ void FUN_0048d280(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
         DAT_007e6410[3].xV = xV;
         DAT_007e6410 += 4;
         DAT_007e6414 += 4;
-        DAT_00637dbc += 4;
-        if (DAT_00637dbc >= C_Quads - 4)
+        GLI_g_ulNbQuadVertices += 4;
+        if (GLI_g_ulNbQuadVertices >= C_Quads - 4)
         {
-            DAT_00637dc0->lpVtbl->Unlock(DAT_00637dc0);
-            GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, DAT_00637dc0, sizeof(struct GLI_tdstSpriteVertex_));
-            GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, DAT_00637dc4, 0);
+            GLI_g_p_stQuadVertexBuffer->lpVtbl->Unlock(GLI_g_p_stQuadVertexBuffer);
+            GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stQuadVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
+            GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, 0);
             GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
-            GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, DAT_00637dbc, 0, DAT_00637dbc >> 1);
-            if (FAILED(DAT_00637dc0->lpVtbl->Lock(DAT_00637dc0, 0, 0, (BYTE **)&DAT_007e6414, D3DLOCK_DISCARD)))
+            GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, GLI_g_ulNbQuadVertices, 0, GLI_g_ulNbQuadVertices >> 1);
+            if (FAILED(GLI_g_p_stQuadVertexBuffer->lpVtbl->Lock(GLI_g_p_stQuadVertexBuffer, 0, 0, (BYTE **)&DAT_007e6414, D3DLOCK_DISCARD)))
                 DAT_007e6414 = NULL;
             DAT_007e6410 = DAT_007e6414;
-            DAT_00637dbc = 0;
+            GLI_g_ulNbQuadVertices = 0;
         }
     }
     GLI_v_StopDrawingRain(NULL);
@@ -384,18 +384,18 @@ void FUN_0048d760(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
                 DAT_007e6410[3].xV = 1.0f;
                 DAT_007e6410 += 4;
                 DAT_007e6414 += 4;
-                DAT_00637dbc += 4;
-                if (DAT_00637dbc >= C_Quads - 4)
+                GLI_g_ulNbQuadVertices += 4;
+                if (GLI_g_ulNbQuadVertices >= C_Quads - 4)
                 {
-                    DAT_00637dc0->lpVtbl->Unlock(DAT_00637dc0);
-                    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, DAT_00637dc0, sizeof(struct GLI_tdstSpriteVertex_));
-                    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, DAT_00637dc4, 0);
+                    GLI_g_p_stQuadVertexBuffer->lpVtbl->Unlock(GLI_g_p_stQuadVertexBuffer);
+                    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stQuadVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
+                    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, 0);
                     GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
-                    GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, DAT_00637dbc, 0, DAT_00637dbc >> 1);
-                    if (FAILED(DAT_00637dc0->lpVtbl->Lock(DAT_00637dc0, 0, 0, (BYTE **)&DAT_007e6414, D3DLOCK_DISCARD)))
+                    GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, GLI_g_ulNbQuadVertices, 0, GLI_g_ulNbQuadVertices >> 1);
+                    if (FAILED(GLI_g_p_stQuadVertexBuffer->lpVtbl->Lock(GLI_g_p_stQuadVertexBuffer, 0, 0, (BYTE **)&DAT_007e6414, D3DLOCK_DISCARD)))
                         DAT_007e6414 = NULL;
                     DAT_007e6410 = DAT_007e6414;
-                    DAT_00637dbc = 0;
+                    GLI_g_ulNbQuadVertices = 0;
                 }
             }
             for (j = i + 1; j <= i + ulStep; j++)
@@ -504,18 +504,18 @@ void FUN_0048dbc0(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
             DAT_007e6410[3].xV = xV;
             DAT_007e6410 += 4;
             DAT_007e6414 += 4;
-            DAT_00637dbc += 4;
-            if (DAT_00637dbc >= C_Quads - 4)
+            GLI_g_ulNbQuadVertices += 4;
+            if (GLI_g_ulNbQuadVertices >= C_Quads - 4)
             {
-                DAT_00637dc0->lpVtbl->Unlock(DAT_00637dc0);
-                GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, DAT_00637dc0, sizeof(struct GLI_tdstSpriteVertex_));
-                GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, DAT_00637dc4, 0);
+                GLI_g_p_stQuadVertexBuffer->lpVtbl->Unlock(GLI_g_p_stQuadVertexBuffer);
+                GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stQuadVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
+                GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, 0);
                 GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
-                GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, DAT_00637dbc, 0, DAT_00637dbc >> 1);
-                if (FAILED(DAT_00637dc0->lpVtbl->Lock(DAT_00637dc0, 0, 0, (BYTE **)&DAT_007e6414, D3DLOCK_DISCARD)))
+                GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, GLI_g_ulNbQuadVertices, 0, GLI_g_ulNbQuadVertices >> 1);
+                if (FAILED(GLI_g_p_stQuadVertexBuffer->lpVtbl->Lock(GLI_g_p_stQuadVertexBuffer, 0, 0, (BYTE **)&DAT_007e6414, D3DLOCK_DISCARD)))
                     DAT_007e6414 = NULL;
                 DAT_007e6410 = DAT_007e6414;
-                DAT_00637dbc = 0;
+                GLI_g_ulNbQuadVertices = 0;
             }
         }
         for (j = i + 1; j <= i + ulStep; j++)
@@ -709,7 +709,7 @@ void GLI_vDrawHatchedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
     GLI_g_bLightingIsOff = FALSE;
 }
 
-IDirect3DVertexBuffer8 *FUN_0048efc0(long lNbVertices)
+IDirect3DVertexBuffer8 *GLI_p_stCreateQuadVertexBuffer(long lNbVertices)
 {
     IDirect3DVertexBuffer8 *p_stVertexBuffer;
     struct _D3DVERTEXBUFFER_DESC stDesc;
@@ -730,7 +730,7 @@ IDirect3DVertexBuffer8 *FUN_0048efc0(long lNbVertices)
     return p_stVertexBuffer;
 }
 
-IDirect3DIndexBuffer8 *FUN_0048f020(long lNbQuads)
+IDirect3DIndexBuffer8 *GLI_p_stCreateQuadIndexBuffer(long lNbQuads)
 {
     IDirect3DIndexBuffer8 *p_stIndexBuffer;
     unsigned short *p_uwIndex = NULL;

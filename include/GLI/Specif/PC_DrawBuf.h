@@ -29,13 +29,13 @@ extern unsigned char *GLI_g_d_ucObjectIsInTransition;
 extern unsigned char *GLI_g_d_ucLastObjectIsInTransition;
 extern long GLI_g_lNbLastObjectsWithBuffers;
 extern ACP_tdxHandleOfObject *GLI_g_d_hLastObjectsWithBuffers;
-extern void *DAT_007e7d70[2];
-extern IDirect3DVertexBuffer8 *DAT_007e7d78[2];
+extern void *GLI_g_a2_p_vVertexCopies[2];
+extern IDirect3DVertexBuffer8 *GLI_g_a2_p_stObjectVertexBuffers[2];
 extern IDirect3DVertexBuffer8 *GLI_g_a2_p_stVertexBuffers[][2];
 extern signed char GLI_g_cCurrentVertexBuffers;
 extern long GLI_g_lNbVertexBuffers;
 extern float GLI_g_a_xLightMap[512];
-extern unsigned char DAT_007d7c58;
+extern unsigned char GLI_g_ucVertexBufferLockFlags;
 
 long FUN_00488f80(ACP_tdxHandleOfObject hObject, short xElement);
 long FUN_00488210(ACP_tdxHandleOfObject hObject, void* p_vUnknown1, void* p_vUnknown2, void* p_vUnknown3);
@@ -58,14 +58,14 @@ long FUN_00489500(ACP_tdxHandleOfObject hObject);
 void FUN_00489aa0(ACP_tdxHandleOfObject hObject);
 long FUN_004894f0(ACP_tdxHandleOfObject hObject);
 
-extern unsigned long DAT_007e7d04;
-extern long DAT_007e7d08;
-extern long DAT_007e7d0c;
-extern unsigned long DAT_007e7d18[2];
-extern unsigned long DAT_007e7d20;
-extern long DAT_007e7d24;
-extern long DAT_007e7d28;
-extern long DAT_007e7d2c;
+extern unsigned long GLI_g_ulObjectFVF;
+extern long GLI_g_lColorsHaveOwnStream;
+extern long GLI_g_lNbColorBuffers;
+extern unsigned long GLI_g_a2_ulMaxObjectVertices[2];
+extern unsigned long GLI_g_ulNbObjectVertices;
+extern long GLI_g_lNbObjectColors;
+extern long GLI_g_lNbObjectFloats;
+extern long GLI_g_lNbFloatsPerVertex;
 extern unsigned long GLI_g_ulNumberOfVisualMaterials;
 
 #endif

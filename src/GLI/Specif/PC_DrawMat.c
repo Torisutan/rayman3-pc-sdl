@@ -35,7 +35,7 @@ unsigned char            DAT_005bfa11 = 0xFF;
 
 void GLI_vSetMaterialStates(void);
 
-BOOL DAT_005f5e30 = 0;
+BOOL GLI_g_bTextureTransformIsOff = 0;
 unsigned char DAT_005f5e3a = 0;
 
 void GLI_vPrepareHatchedMaterial(void)
@@ -322,7 +322,7 @@ void GLI_vSetMaterialStates(void)
             p_stGlobals->xTextureDontAcceptFog = 1;
         return;
     }
-    if (p_stGlobals->p_stObj && p_stGlobals->p_stObj->d_dfVertexTransparency && !p_stGlobals->p_stObj->ucUnknown0C && p_stGlobals->p_stObj->d_dfVertexTransparency[GLI_g_p_stCurrentMultiMaterial->ulSetMaterialFunction]
+    if (p_stGlobals->p_stObj && p_stGlobals->p_stObj->d_dfVertexTransparency && !p_stGlobals->p_stObj->ucTransparencyIsDeformed && p_stGlobals->p_stObj->d_dfVertexTransparency[GLI_g_p_stCurrentMultiMaterial->ulSetMaterialFunction]
         && p_stGlobals->p_stObj->d_xListOfElementsTypes[0] == GEO_C_xElementIndexedTriangles)
     {
         p_stGlobals->lClippingModeMask |= 0x8000;
@@ -504,7 +504,7 @@ void GLI_vSetMaterialStates(void)
             GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, D3DRS_ZWRITEENABLE, TRUE);
             break;
         }
-        if (GLI_BIG_GLOBALS->p_stObj && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && !GLI_BIG_GLOBALS->p_stObj->ucUnknown0C && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[GLI_g_p_stCurrentMultiMaterial->ulSetMaterialFunction])
+        if (GLI_BIG_GLOBALS->p_stObj && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && !GLI_BIG_GLOBALS->p_stObj->ucTransparencyIsDeformed && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[GLI_g_p_stCurrentMultiMaterial->ulSetMaterialFunction])
         {
             GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, D3DRS_ZWRITEENABLE, FALSE);
             GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
@@ -814,7 +814,7 @@ void GLI_vSetMaterialStatesOfSortedElement(void)
                 GLI_g_a_stTextureStages[0].p_stTexture = (IDirect3DTexture8 *)GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam;
             }
             GLI_vSetTextureTransform(0, GLI_g_p_stCurrentMultiMaterial);
-            if (ucAdditive && GLI_BIG_GLOBALS->p_stObj && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && !GLI_BIG_GLOBALS->p_stObj->ucUnknown0C && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[GLI_g_p_stCurrentMultiMaterial->ulSetMaterialFunction])
+            if (ucAdditive && GLI_BIG_GLOBALS->p_stObj && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && !GLI_BIG_GLOBALS->p_stObj->ucTransparencyIsDeformed && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[GLI_g_p_stCurrentMultiMaterial->ulSetMaterialFunction])
             {
                 GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
                 GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaBlendEnable, D3DRS_ALPHABLENDENABLE, TRUE);
@@ -857,7 +857,7 @@ void GLI_vSetMaterialStatesOfSortedElement(void)
     }
 }
 
-void FUN_0047fe10(void)
+void GLI_vSetMaterialStatesOfWorldSprites(void)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
 
@@ -1023,10 +1023,10 @@ void FUN_0047fe10(void)
     }
 }
 
-void FUN_00480bd0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long *d_lUnknown)
+void GLI_vSelectMultiTextureFunctionWithRLI(struct GEO_tdstElementIndexedTriangles_ *p_stElement, float **d_dfVertexTransparency)
 {
     if (p_stElement->hVisualMaterial->ulNbTextureStages < 2
-        && (d_lUnknown == NULL || d_lUnknown[p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulSetMaterialFunction] == 0)
+        && (d_dfVertexTransparency == NULL || d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulSetMaterialFunction] == NULL)
         && p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != 3
         && p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != 8
         && p_stElement->hVisualMaterial->a_stMultiMaterial[0].pst_Texture
@@ -1036,7 +1036,7 @@ void FUN_00480bd0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long *d_
         p_stElement->ulMultiTextureFunction = 0;
 }
 
-void FUN_00480c20(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
+void GLI_vSelectMultiTextureFunctionWithoutRLI(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
 {
     if (p_stElement->hVisualMaterial->ulNbTextureStages < 2)
     {
@@ -1185,14 +1185,14 @@ void FUN_00482420(void)
     GLI_g_stTextureMatrix.m[2][1] = 0.0f;
     GLI_g_stTextureMatrix.m[0][1] = 0.0f;
     GLI_g_stTextureMatrix.m[1][0] = 0.0f;
-    if (!DAT_005f5e30)
+    if (!GLI_g_bTextureTransformIsOff)
     {
         if (GLI_g_a_stTextureStages[1].xTextureTransformFlags != 0.0f)
         {
             GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 1, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE);
             GLI_g_a_stTextureStages[1].xTextureTransformFlags = 0.0f;
         }
-        DAT_005f5e30 = TRUE;
+        GLI_g_bTextureTransformIsOff = TRUE;
     }
     GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_TEXTURE1, &GLI_g_stTextureMatrix);
     GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[1].ulAddressU, 1, D3DTSS_ADDRESSU, D3DTADDRESS_CLAMP);
@@ -1237,7 +1237,7 @@ void GLI_vSetMultiTextureStates(unsigned long ulFunction)
             p_stGlobals->xTextureDontAcceptFog = 1;
         return;
     }
-    if (p_stGlobals->p_stObj && p_stGlobals->p_stObj->d_dfVertexTransparency && !p_stGlobals->p_stObj->ucUnknown0C && p_stGlobals->p_stObj->d_dfVertexTransparency[GLI_g_p_stCurrentMultiMaterial->ulSetMaterialFunction]
+    if (p_stGlobals->p_stObj && p_stGlobals->p_stObj->d_dfVertexTransparency && !p_stGlobals->p_stObj->ucTransparencyIsDeformed && p_stGlobals->p_stObj->d_dfVertexTransparency[GLI_g_p_stCurrentMultiMaterial->ulSetMaterialFunction]
         && p_stGlobals->p_stObj->d_xListOfElementsTypes[0] == GEO_C_xElementIndexedTriangles)
     {
         p_stGlobals->lClippingModeMask |= 0x8000;
@@ -1463,7 +1463,7 @@ long GLI_lSetNextTextureStage(long *p_lStage, struct GLI_tdstElementBuffers_ *p_
                 GLI_M_vSetRenderState(GLI_g_stRenderStates.ulSrcBlend, D3DRS_SRCBLEND, D3DBLEND_ONE);
                 GLI_M_vSetRenderState(GLI_g_stRenderStates.ulDestBlend, D3DRS_DESTBLEND, D3DBLEND_ZERO);
             }
-            if (GLI_BIG_GLOBALS->p_stObj != NULL && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency != 0 && !GLI_BIG_GLOBALS->p_stObj->ucUnknown0C
+            if (GLI_BIG_GLOBALS->p_stObj != NULL && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency != 0 && !GLI_BIG_GLOBALS->p_stObj->ucTransparencyIsDeformed
                 && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[GLI_g_p_stCurrentMultiMaterial->ulSetMaterialFunction] != NULL)
                 bTransparency = 1;
             else
@@ -1662,14 +1662,14 @@ long GLI_lSetNextTextureStage(long *p_lStage, struct GLI_tdstElementBuffers_ *p_
         GLI_g_stTextureMatrix.m[2][1] = 0.0f;
         GLI_g_stTextureMatrix.m[0][1] = 0.0f;
         GLI_g_stTextureMatrix.m[1][0] = 0.0f;
-        if (!DAT_005f5e30)
+        if (!GLI_g_bTextureTransformIsOff)
         {
             if (GLI_g_a_stTextureStages[0].xTextureTransformFlags != 0.0f)
             {
                 GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE);
                 GLI_g_a_stTextureStages[0].xTextureTransformFlags = 0.0f;
             }
-            DAT_005f5e30 = TRUE;
+            GLI_g_bTextureTransformIsOff = TRUE;
         }
         GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_TEXTURE0, &GLI_g_stTextureMatrix);
         GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressU, 0, D3DTSS_ADDRESSU, D3DTADDRESS_CLAMP);

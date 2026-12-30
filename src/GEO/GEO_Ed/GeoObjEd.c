@@ -26,8 +26,8 @@ struct GEO_tdstGeometricObject_* GEO_hAllocTMPGeometricObject(short xNbPoints, s
     memset(p_stLocalObject->d_stListOfPointsNormals, 0, xNbPoints * sizeof(struct MTH3D_tdstVector_));
     p_stLocalObject->d_dfVertexTransparency = NULL;
     p_stLocalObject->d_stListOfEdges = NULL;
-    p_stLocalObject->ucUnknown0C = 0;
-    p_stLocalObject->ucUnknown0D = 0;
+    p_stLocalObject->ucTransparencyIsDeformed = 0;
+    p_stLocalObject->ucIsDeformed = 0;
     p_stLocalObject->bIsStatic = 0;
     return p_stLocalObject;
 }

@@ -778,7 +778,7 @@ void GLI_vDrawIndexedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
             GLI_vDrawWaterCircles();
         else
         {
-            if (!GLI_g_stCaps.ulMaxStreams && GLI_BIG_GLOBALS->p_stObj && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && !GLI_BIG_GLOBALS->p_stObj->ucUnknown0C)
+            if (!GLI_g_stCaps.ulMaxStreams && GLI_BIG_GLOBALS->p_stObj && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && !GLI_BIG_GLOBALS->p_stObj->ucTransparencyIsDeformed)
             {
                 if (p_stBuffers->ulFVF & D3DFVF_DIFFUSE)
                 {

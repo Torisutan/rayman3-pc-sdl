@@ -3546,7 +3546,7 @@ void AGO_vAddParticleContd(unsigned int PartType, struct MTH3D_tdstVector_ *p_st
     case 261:
         break;
     case 262:
-        FUN_0047b550(Pos[0] == 0.0f ? FALSE : TRUE, (struct GEO_tdstColor_ *)p_stDirection, parameter);
+        GLI_vBeginFade(Pos[0] == 0.0f ? FALSE : TRUE, (struct GEO_tdstColor_ *)p_stDirection, parameter);
         break;
     case 300:
         break;

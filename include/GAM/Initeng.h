@@ -48,6 +48,6 @@ void fn_vCreateVertexBuffersOfSectors(long _lPass);
 
 void fn_vVerifySomeProgramVariables(void);
 
-extern unsigned char DAT_007db015;
+extern unsigned char g_ucCreatesBuffersOfFamilies;
 
 #endif

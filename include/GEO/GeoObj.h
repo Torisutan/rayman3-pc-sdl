@@ -14,8 +14,8 @@ struct GEO_tdstGeometricObject_ {
     struct MTH3D_tdstVector_* d_stListOfPoints;
     struct MTH3D_tdstVector_* d_stListOfPointsNormals;
     float** d_dfVertexTransparency;
-    unsigned char ucUnknown0C;
-    unsigned char ucUnknown0D;
+    unsigned char ucTransparencyIsDeformed;
+    unsigned char ucIsDeformed;
     short* d_xListOfElementsTypes;
     void** d_stListOfElements;
     struct GEO_tdstEdge_* d_stListOfEdges;

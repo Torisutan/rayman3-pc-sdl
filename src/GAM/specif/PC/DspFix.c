@@ -43,7 +43,7 @@ void fn_vDisplayFix(unsigned char _ucVPIndex)
         }
         HIE_fn_bSendSPOToFixViewport(&g_stEngineStructure.a_stFixViewportAttr[_ucVPIndex], g_stEngineStructure.ulDisplayMode);
         if (g_bCinemascopeOn)
-            FUN_0047a6e0(&g_stEngineStructure.a_stFixViewportAttr[_ucVPIndex], g_a2_ulPos[1], g_a2_ulSize[1]);
+            GLI_vDrawCinemascopeBands(&g_stEngineStructure.a_stFixViewportAttr[_ucVPIndex], g_a2_ulPos[1], g_a2_ulSize[1]);
         AGO_vDisplayGAUGES(&g_stEngineStructure.a_stFixViewportAttr[_ucVPIndex]);
         AGO_fn_vDisplayBitmaps(&g_stEngineStructure.a_stFixViewportAttr[_ucVPIndex]);
         if (g_InGameMenu2DActivated)
@@ -53,7 +53,7 @@ void fn_vDisplayFix(unsigned char _ucVPIndex)
         {
             M_GameFatalError(E_uwGameCantWriteToViewPortFinished);
         }
-        FUN_0047b600(&g_stEngineStructure.a_stFixViewportAttr[_ucVPIndex]);
+        GLI_vDrawFade(&g_stEngineStructure.a_stFixViewportAttr[_ucVPIndex]);
     }
 }
 

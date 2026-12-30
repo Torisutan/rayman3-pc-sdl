@@ -64,10 +64,10 @@ unsigned char g_bFrozenWhenStart = 0;
 unsigned long DAT_005d2690 = 0;
 int g_bMinimalLoading = 0;
 union _SND_tduRefEvt g_stBeginMapSoundEvent;
-unsigned char DAT_007db015;
-void* DAT_007db020[512];
-void* DAT_007db820[512];
-struct GEO_tdstGeometricObject_* DAT_007dc020[512];
+unsigned char g_ucCreatesBuffersOfFamilies;
+void* g_a512_pvBufferedTransitions[512];
+void* g_a512_hBufferedRadiosities[512];
+struct GEO_tdstGeometricObject_* g_a512_hBufferedObjects[512];
 
 void FUN_00442e20(struct HIE_tdstSuperObject_* _hSuperObject)
 {
@@ -139,15 +139,15 @@ void fn_vCreateVertexBuffersOfFamilies(long _lPass)
     unsigned long ulObject;
 
     lNbObjects = 0;
-    DAT_007db015 = 1;
+    g_ucCreatesBuffersOfFamilies = 1;
     LST2_M_DynamicForEachMovingElementOf(&g_stEngineStructure.hFamilyList, hFamily, hNextFamily, lFamily)
     {
         lNbObjects = 0;
-        FUN_004fb380(hFamily, NULL, DAT_007dc020, DAT_007db020, &lNbObjects, 512);
-        if ((_lPass && DAT_007db020[0] != NULL) || (!_lPass && DAT_007db020[0] == NULL))
+        GLI_vAddObjectsOfFamilyToTable(hFamily, NULL, g_a512_hBufferedObjects, g_a512_pvBufferedTransitions, &lNbObjects, 512);
+        if ((_lPass && g_a512_pvBufferedTransitions[0] != NULL) || (!_lPass && g_a512_pvBufferedTransitions[0] == NULL))
         {
             for (i = 0; i < lNbObjects; i++)
-                DAT_007db820[i] = NULL;
+                g_a512_hBufferedRadiosities[i] = NULL;
             for (hTable = hFamily->hForObjectsTablesList.hFirstElementSLk; hTable; hTable = hTable->hNextBrotherSLk)
             {
                 for (i = 0; i < hTable->wNumberOfElement; i++)
@@ -167,10 +167,10 @@ void fn_vCreateVertexBuffersOfFamilies(long _lPass)
             }
             for (i = 0; i < lNbObjects; i++)
             {
-                FUN_00486a30(&DAT_007dc020[i], &DAT_007db820[i], &DAT_007db020[i], 1, DAT_007db020[0], 0);
-                if ((void*)_lPass == DAT_007db020[i])
-                    FUN_00488210(DAT_007dc020[i], DAT_007db820[i], DAT_007db020[i], (void*)1);
-                FUN_004870e0();
+                GLI_lCreateObjectVertexBuffers(&g_a512_hBufferedObjects[i], &g_a512_hBufferedRadiosities[i], &g_a512_pvBufferedTransitions[i], 1, g_a512_pvBufferedTransitions[0], 0);
+                if ((void*)_lPass == g_a512_pvBufferedTransitions[i])
+                    FUN_00488210(g_a512_hBufferedObjects[i], g_a512_hBufferedRadiosities[i], g_a512_pvBufferedTransitions[i], (void*)1);
+                GLI_vCopyObjectVertexBuffers();
             }
         }
     }
@@ -185,33 +185,33 @@ void fn_vCreateVertexBuffersOfSectors(long _lPass)
     lNbObjects = 0;
     if (SECT_g_hFatherSector == NULL)
         return;
-    DAT_007db015 = 0;
+    g_ucCreatesBuffersOfFamilies = 0;
     LST2_M_DynamicForEachElementOf(SECT_g_hFatherSector, hChild, i)
-        FUN_004fb410(hChild, DAT_007dc020, DAT_007db820, DAT_007db020, &lNbObjects, 512);
+        GLI_vAddObjectsOfHierarchyToTable(hChild, g_a512_hBufferedObjects, g_a512_hBufferedRadiosities, g_a512_pvBufferedTransitions, &lNbObjects, 512);
     if (_lPass == 0)
     {
-        FUN_00486a30(DAT_007dc020, DAT_007db820, DAT_007db020, lNbObjects, NULL, 0);
+        GLI_lCreateObjectVertexBuffers(g_a512_hBufferedObjects, g_a512_hBufferedRadiosities, g_a512_pvBufferedTransitions, lNbObjects, NULL, 0);
         for (i = 0; i < lNbObjects; i++)
         {
-            if (DAT_007db020[i] == NULL && !DAT_007dc020[i]->ucUnknown0C && !DAT_007dc020[i]->ucUnknown0D)
-                FUN_00488210(DAT_007dc020[i], DAT_007db820[i], DAT_007db020[i], NULL);
+            if (g_a512_pvBufferedTransitions[i] == NULL && !g_a512_hBufferedObjects[i]->ucTransparencyIsDeformed && !g_a512_hBufferedObjects[i]->ucIsDeformed)
+                FUN_00488210(g_a512_hBufferedObjects[i], g_a512_hBufferedRadiosities[i], g_a512_pvBufferedTransitions[i], NULL);
         }
         for (i = 0; i < lNbObjects; i++)
         {
-            if (DAT_007db020[i] == NULL && (DAT_007dc020[i]->ucUnknown0C || DAT_007dc020[i]->ucUnknown0D))
+            if (g_a512_pvBufferedTransitions[i] == NULL && (g_a512_hBufferedObjects[i]->ucTransparencyIsDeformed || g_a512_hBufferedObjects[i]->ucIsDeformed))
             {
-                FUN_00486a30(&DAT_007dc020[i], &DAT_007db820[i], &DAT_007db020[i], 1, NULL, 1);
-                FUN_00488210(DAT_007dc020[i], DAT_007db820[i], DAT_007db020[i], NULL);
+                GLI_lCreateObjectVertexBuffers(&g_a512_hBufferedObjects[i], &g_a512_hBufferedRadiosities[i], &g_a512_pvBufferedTransitions[i], 1, NULL, 1);
+                FUN_00488210(g_a512_hBufferedObjects[i], g_a512_hBufferedRadiosities[i], g_a512_pvBufferedTransitions[i], NULL);
             }
         }
     }
     else
     {
-        FUN_00486a30(DAT_007dc020, DAT_007db820, DAT_007db020, lNbObjects, (void*)1, 0);
+        GLI_lCreateObjectVertexBuffers(g_a512_hBufferedObjects, g_a512_hBufferedRadiosities, g_a512_pvBufferedTransitions, lNbObjects, (void*)1, 0);
         for (i = 0; i < lNbObjects; i++)
         {
-            if (DAT_007db020[i] != NULL)
-                FUN_00488210(DAT_007dc020[i], DAT_007db820[i], DAT_007db020[i], NULL);
+            if (g_a512_pvBufferedTransitions[i] != NULL)
+                FUN_00488210(g_a512_hBufferedObjects[i], g_a512_hBufferedRadiosities[i], g_a512_pvBufferedTransitions[i], NULL);
         }
     }
 }

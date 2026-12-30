@@ -29,16 +29,16 @@
 unsigned char            GLI_g_a2_bVertexBufferLocked[2];
 long                     GLI_g_lCurrentVertexBuffer;
 IDirect3DVertexBuffer8  *GLI_g_p_stDynamicVertexBuffer;
-unsigned long            DAT_005bf810 = 1;
+unsigned long            GLI_g_ulSavedZEnable = 1;
 
 unsigned long            GLI_g_ulNbDelayedSprites;
 unsigned long            GLI_g_LifeBarIsInit;
 unsigned long            GLI_g_BigBossLifeBarIsInit;
-float                    DAT_005f5e10;
-float                    DAT_005f5e14;
-float                    DAT_005f5e18;
-float                    DAT_005f5e1c;
-unsigned long            DAT_007eb198;
+float                    GLI_g_xFadeFirstAlpha;
+float                    GLI_g_xFadeStartTime;
+float                    GLI_g_xFadeAlpha;
+float                    GLI_g_xFadeSpeed;
+unsigned long            GLI_g_ulFadeColor;
 float                    g_BaseTimeForParticleAnimation;
 unsigned char            g_bHasTextureAnimationFinished;
 unsigned char            g_bTakeCareOfAnimationCoordination;
@@ -55,104 +55,98 @@ typedef struct GLI_tdstScreenVertex_ {
     float xU;
     float xV;
 } GLI_tdstScreenVertex;
-struct GLI_tdstMaterial_ *DAT_005f5de4;
-struct GLI_tdstTexture_  *DAT_005f5de8;
-unsigned long            DAT_005f5dec;
-GLI_tdstSpriteVertex    *DAT_007eb1ec;
-unsigned long            DAT_007eb1f0;
-IDirect3DVertexBuffer8  *DAT_005f5df8[2];
-void                    *DAT_007eb1dc;
-GLI_tdstScreenVertex    *DAT_007eb1e0;
-unsigned long            DAT_007eb1e4;
-unsigned long            DAT_007eb1e8;
+struct GLI_tdstMaterial_ *GLI_g_hWorldSpriteMaterial;
+struct GLI_tdstTexture_  *GLI_g_hWorldSpriteTexture;
+unsigned long            GLI_g_ulFirstSpriteVertex;
+GLI_tdstSpriteVertex    *GLI_g_d_stSpriteVertices;
+unsigned long            GLI_g_ulNextSpriteVertex;
+IDirect3DVertexBuffer8  *GLI_g_a2_p_stScreenVertexBuffers[2];
+void                    *GLI_g_d_vLifeBarVertices;
+GLI_tdstScreenVertex    *GLI_g_d_stScreenVertices;
+unsigned long            GLI_g_ulNextLifeBarVertex;
+unsigned long            GLI_g_ulNextScreenVertex;
 
-BOOL                     DAT_005f5e0c;
-struct GLI_tdstMaterial_ DAT_005e6c58;
+BOOL                     GLI_g_bCinemascopeMaterialIsInit;
+struct GLI_tdstMaterial_ GLI_g_stCinemascopeMaterial;
 
 #define GLI_M_vTestSpriteVertices(_lNb) \
-    if (((DAT_007eb1f0 + (_lNb)) & ~3) >= C_SpriteVertices) \
+    if (((GLI_g_ulNextSpriteVertex + (_lNb)) & ~3) >= C_SpriteVertices) \
     { \
-        DAT_007eb1f0 = 0; \
-        DAT_005f5dec = 0; \
+        GLI_g_ulNextSpriteVertex = 0; \
+        GLI_g_ulFirstSpriteVertex = 0; \
     }
 
 #define GLI_M_vLockSpriteVertices(_lNb) \
-    if (((DAT_007eb1f0 + (_lNb)) & ~3) <= C_SpriteVertices) \
+    if (((GLI_g_ulNextSpriteVertex + (_lNb)) & ~3) <= C_SpriteVertices) \
     { \
-        if (FAILED(GLI_g_p_stDynamicVertexBuffer->lpVtbl->Lock(GLI_g_p_stDynamicVertexBuffer, 0, 0, (BYTE **)&DAT_007eb1ec, D3DLOCK_NOOVERWRITE))) \
+        if (FAILED(GLI_g_p_stDynamicVertexBuffer->lpVtbl->Lock(GLI_g_p_stDynamicVertexBuffer, 0, 0, (BYTE **)&GLI_g_d_stSpriteVertices, D3DLOCK_NOOVERWRITE))) \
         { \
-            DAT_007eb1ec = NULL; \
+            GLI_g_d_stSpriteVertices = NULL; \
             return; \
         } \
     } \
     else \
     { \
         GLI_g_lCurrentVertexBuffer = 1 - GLI_g_lCurrentVertexBuffer; \
-        if (FAILED(GLI_g_p_stDynamicVertexBuffer->lpVtbl->Lock(GLI_g_p_stDynamicVertexBuffer, 0, 0, (BYTE **)&DAT_007eb1ec, D3DLOCK_DISCARD))) \
+        if (FAILED(GLI_g_p_stDynamicVertexBuffer->lpVtbl->Lock(GLI_g_p_stDynamicVertexBuffer, 0, 0, (BYTE **)&GLI_g_d_stSpriteVertices, D3DLOCK_DISCARD))) \
         { \
-            DAT_007eb1ec = NULL; \
+            GLI_g_d_stSpriteVertices = NULL; \
             return; \
         } \
-        DAT_007eb1f0 = 0; \
-        DAT_005f5dec = 0; \
+        GLI_g_ulNextSpriteVertex = 0; \
+        GLI_g_ulFirstSpriteVertex = 0; \
     }
 
 #define GLI_M_vResetTextureTransform() \
-    if (DAT_005f5e30) \
+    if (GLI_g_bTextureTransformIsOff) \
     { \
         if (GLI_g_a_stTextureStages[0].xTextureTransformFlags != 0.0f) \
         { \
             GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE); \
             GLI_g_a_stTextureStages[0].xTextureTransformFlags = 0.0f; \
         } \
-        DAT_005f5e30 = FALSE; \
+        GLI_g_bTextureTransformIsOff = FALSE; \
     }
 
 #define GLI_M_vDrawSpriteQuad() \
-    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, DAT_00637dc4, DAT_007eb1f0); \
+    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextSpriteVertex); \
     GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stDynamicVertexBuffer, sizeof(GLI_tdstSpriteVertex)); \
     GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1); \
     GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, 4, 0, 2); \
-    DAT_007eb1f0 += 4; \
-    DAT_005f5dec += 4
+    GLI_g_ulNextSpriteVertex += 4; \
+    GLI_g_ulFirstSpriteVertex += 4
 
 #define GLI_M_vLockScreenVertices(_lNb) \
-    if (DAT_007eb1e8 + (_lNb) <= C_ScreenVertices) \
+    if (GLI_g_ulNextScreenVertex + (_lNb) <= C_ScreenVertices) \
     { \
-        if (FAILED(DAT_005f5df8[0]->lpVtbl->Lock(DAT_005f5df8[0], 0, 0, (BYTE **)&DAT_007eb1e0, D3DLOCK_NOOVERWRITE))) \
+        if (FAILED(GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Lock(GLI_g_a2_p_stScreenVertexBuffers[0], 0, 0, (BYTE **)&GLI_g_d_stScreenVertices, D3DLOCK_NOOVERWRITE))) \
         { \
-            DAT_007eb1e0 = NULL; \
+            GLI_g_d_stScreenVertices = NULL; \
             return; \
         } \
     } \
     else \
     { \
         long lVertex; \
-        if (FAILED(DAT_005f5df8[0]->lpVtbl->Lock(DAT_005f5df8[0], 0, 0, (BYTE **)&DAT_007eb1e0, D3DLOCK_DISCARD))) \
+        if (FAILED(GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Lock(GLI_g_a2_p_stScreenVertexBuffers[0], 0, 0, (BYTE **)&GLI_g_d_stScreenVertices, D3DLOCK_DISCARD))) \
         { \
-            DAT_007eb1e0 = NULL; \
+            GLI_g_d_stScreenVertices = NULL; \
             return; \
         } \
         for (lVertex = 0; lVertex < C_ScreenVertices; lVertex++) \
         { \
-            DAT_007eb1e0[lVertex].xZ = 0.0f; \
-            DAT_007eb1e0[lVertex].xRHW = 0.99999f; \
+            GLI_g_d_stScreenVertices[lVertex].xZ = 0.0f; \
+            GLI_g_d_stScreenVertices[lVertex].xRHW = 0.99999f; \
         } \
-        DAT_007eb1e8 = 0; \
+        GLI_g_ulNextScreenVertex = 0; \
     }
 
 #define GLI_M_vDrawScreenQuad() \
-    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, DAT_00637dc4, DAT_007eb1e8); \
-    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, DAT_005f5df8[0], sizeof(GLI_tdstScreenVertex)); \
+    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextScreenVertex); \
+    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_a2_p_stScreenVertexBuffers[0], sizeof(GLI_tdstScreenVertex)); \
     GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1); \
     GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, 4, 0, 2); \
-    DAT_007eb1e8 += 4
-
-struct GLI_tdstDrawSprite_
-{
-    struct { unsigned long a5_ulUnknown[5]; struct GLI_tdstMaterial_ **p_hMaterial; } *p_stElement;
-    unsigned long a10_ulUnknown[10];
-};
+    GLI_g_ulNextScreenVertex += 4
 
 typedef struct LifeBarStruct_ {
     float PosRightX;
@@ -208,20 +202,20 @@ float LB_LifePosition[4] = { 0.875f, 0.11328125f, 0.9140625f, 0.05078125f };
 float LB_LowerCorner[4] = { 0.390625f, 0.29296875f, 0.55078125f, 0.15625f };
 
 void GLI_vEndWorldSprites(void);
-void FUN_004732b0(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, void *p_vViewport, long lColor);
-void FUN_00473590(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, void *p_vViewport, long lColor);
-void FUN_004739e0(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, void *p_vViewport, long lColor);
-void FUN_00474130(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, void *p_vViewport, long lColor, struct MTH3D_tdstVector_ *p_stAxisX, struct MTH3D_tdstVector_ *p_stAxisZ);
-void FUN_004745a0(struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct MTH3D_tdstVector_ *p_stC, struct MTH3D_tdstVector_ *p_stD, long lColor);
+void GLI_vAddLookatSprite(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, void *p_vViewport, long lColor);
+void GLI_vAddLookatSpriteWithColor(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, void *p_vViewport, long lColor);
+void GLI_vDrawPlanarSprite(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, void *p_vViewport, long lColor);
+void GLI_vDrawOrientedSprite(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, void *p_vViewport, long lColor, struct MTH3D_tdstVector_ *p_stAxisX, struct MTH3D_tdstVector_ *p_stAxisZ);
+void GLI_vDrawQuad(struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct MTH3D_tdstVector_ *p_stC, struct MTH3D_tdstVector_ *p_stD, long lColor);
 
-unsigned char DAT_007e3a8c[3];
+unsigned char GLI_g_a3_ucForcedColor[3];
 unsigned char GLI_g_bLightingIsOff;
-unsigned long DAT_007e7d68[2];
+unsigned long GLI_g_a2_ulVertexCopySizes[2];
 
 void GLI_vDisableDepthTest(void)
 {
     GLI_vEndWorldSprites();
-    GLI_g_p_stD3DDevice->lpVtbl->GetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZENABLE, &DAT_005bf810);
+    GLI_g_p_stD3DDevice->lpVtbl->GetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZENABLE, &GLI_g_ulSavedZEnable);
     if (GLI_g_stRenderStates.ulZEnable != 0)
     {
         GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZENABLE, 0);
@@ -232,25 +226,25 @@ void GLI_vDisableDepthTest(void)
 void GLI_vEnableDepthTest(void)
 {
     GLI_vEndWorldSprites();
-    if (GLI_g_stRenderStates.ulZEnable != DAT_005bf810)
+    if (GLI_g_stRenderStates.ulZEnable != GLI_g_ulSavedZEnable)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZENABLE, DAT_005bf810);
-        GLI_g_stRenderStates.ulZEnable = DAT_005bf810;
+        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZENABLE, GLI_g_ulSavedZEnable);
+        GLI_g_stRenderStates.ulZEnable = GLI_g_ulSavedZEnable;
     }
 }
 
-void FUN_00472310(unsigned long ulNbVertices)
+void GLI_vLockSpriteVertices(unsigned long ulNbVertices)
 {
-    if (DAT_007eb1f0 + ulNbVertices < C_SpriteVertices)
+    if (GLI_g_ulNextSpriteVertex + ulNbVertices < C_SpriteVertices)
     {
-        if (DAT_005f5de8 == GLI_BIG_GLOBALS->hCurrentMaterial->a_stMultiMaterial[0].pst_Texture)
+        if (GLI_g_hWorldSpriteTexture == GLI_BIG_GLOBALS->hCurrentMaterial->a_stMultiMaterial[0].pst_Texture)
             return;
         GLI_vEndWorldSprites();
-        DAT_005f5de4 = GLI_BIG_GLOBALS->hCurrentMaterial;
-        DAT_005f5de8 = GLI_BIG_GLOBALS->hCurrentMaterial->a_stMultiMaterial[0].pst_Texture;
-        if (FAILED(GLI_g_p_stDynamicVertexBuffer->lpVtbl->Lock(GLI_g_p_stDynamicVertexBuffer, 0, 0, (BYTE **)&DAT_007eb1ec, D3DLOCK_NOOVERWRITE)))
+        GLI_g_hWorldSpriteMaterial = GLI_BIG_GLOBALS->hCurrentMaterial;
+        GLI_g_hWorldSpriteTexture = GLI_BIG_GLOBALS->hCurrentMaterial->a_stMultiMaterial[0].pst_Texture;
+        if (FAILED(GLI_g_p_stDynamicVertexBuffer->lpVtbl->Lock(GLI_g_p_stDynamicVertexBuffer, 0, 0, (BYTE **)&GLI_g_d_stSpriteVertices, D3DLOCK_NOOVERWRITE)))
         {
-            DAT_007eb1ec = NULL;
+            GLI_g_d_stSpriteVertices = NULL;
             return;
         }
         GLI_g_a2_bVertexBufferLocked[GLI_g_lCurrentVertexBuffer] = TRUE;
@@ -258,18 +252,18 @@ void FUN_00472310(unsigned long ulNbVertices)
     else
     {
         GLI_vEndWorldSprites();
-        if (FAILED(GLI_g_p_stDynamicVertexBuffer->lpVtbl->Lock(GLI_g_p_stDynamicVertexBuffer, 0, 0, (BYTE **)&DAT_007eb1ec, D3DLOCK_DISCARD)))
+        if (FAILED(GLI_g_p_stDynamicVertexBuffer->lpVtbl->Lock(GLI_g_p_stDynamicVertexBuffer, 0, 0, (BYTE **)&GLI_g_d_stSpriteVertices, D3DLOCK_DISCARD)))
         {
-            DAT_007eb1ec = NULL;
+            GLI_g_d_stSpriteVertices = NULL;
             return;
         }
-        DAT_007eb1f0 = 0;
-        DAT_005f5dec = 0;
+        GLI_g_ulNextSpriteVertex = 0;
+        GLI_g_ulFirstSpriteVertex = 0;
         GLI_g_a2_bVertexBufferLocked[GLI_g_lCurrentVertexBuffer] = TRUE;
     }
 }
 
-void FUN_004723f0(void)
+void GLI_vUnlockSpriteVertices(void)
 {
     if (GLI_g_a2_bVertexBufferLocked[GLI_g_lCurrentVertexBuffer])
         GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
@@ -281,7 +275,7 @@ void GLI_vResetDelayedSprites(void)
     GLI_g_ulNbDelayedSprites = 0;
 }
 
-void FUN_00472430(void)
+void GLI_vCreateDynamicBuffers(void)
 {
     DWORD   ulUsage = D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY;
     HRESULT hr;
@@ -295,77 +289,77 @@ void FUN_00472430(void)
         GLI_vReportD3DError(hr);
         return;
     }
-    hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, 4 * C_ScreenVertices * sizeof(struct GLI_tdstScreenVertex_), ulUsage, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1, D3DPOOL_DEFAULT, &DAT_005f5df8[0]);
+    hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, 4 * C_ScreenVertices * sizeof(struct GLI_tdstScreenVertex_), ulUsage, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1, D3DPOOL_DEFAULT, &GLI_g_a2_p_stScreenVertexBuffers[0]);
     if (FAILED(hr))
     {
         GLI_vReportD3DError(hr);
         return;
     }
-    hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, 64 * sizeof(struct GLI_tdstScreenVertex_), ulUsage, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1, D3DPOOL_DEFAULT, &DAT_005f5df8[1]);
+    hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, 64 * sizeof(struct GLI_tdstScreenVertex_), ulUsage, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1, D3DPOOL_DEFAULT, &GLI_g_a2_p_stScreenVertexBuffers[1]);
     if (FAILED(hr))
     {
         GLI_vReportD3DError(hr);
         return;
     }
-    DAT_007eb1f0 = 0;
-    DAT_007eb1e8 = 0;
-    DAT_007eb1e4 = 0;
-    DAT_005f5dec = 0;
-    if (DAT_005f5df8[0] != NULL && SUCCEEDED(DAT_005f5df8[0]->lpVtbl->Lock(DAT_005f5df8[0], 0, 0, (BYTE **)&DAT_007eb1e0, D3DLOCK_NOOVERWRITE)))
+    GLI_g_ulNextSpriteVertex = 0;
+    GLI_g_ulNextScreenVertex = 0;
+    GLI_g_ulNextLifeBarVertex = 0;
+    GLI_g_ulFirstSpriteVertex = 0;
+    if (GLI_g_a2_p_stScreenVertexBuffers[0] != NULL && SUCCEEDED(GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Lock(GLI_g_a2_p_stScreenVertexBuffers[0], 0, 0, (BYTE **)&GLI_g_d_stScreenVertices, D3DLOCK_NOOVERWRITE)))
     {
         for (i = 0; i < C_ScreenVertices; i++)
         {
-            DAT_007eb1e0[i].xZ = 0.0f;
-            DAT_007eb1e0[i].xRHW = 0.99999f;
+            GLI_g_d_stScreenVertices[i].xZ = 0.0f;
+            GLI_g_d_stScreenVertices[i].xRHW = 0.99999f;
         }
-        DAT_005f5df8[0]->lpVtbl->Unlock(DAT_005f5df8[0]);
-        if (DAT_005f5df8[1] != NULL)
+        GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
+        if (GLI_g_a2_p_stScreenVertexBuffers[1] != NULL)
         {
-            if (FAILED(DAT_005f5df8[1]->lpVtbl->Lock(DAT_005f5df8[1], 0, 0, (BYTE **)&DAT_007eb1dc, D3DLOCK_DISCARD)))
+            if (FAILED(GLI_g_a2_p_stScreenVertexBuffers[1]->lpVtbl->Lock(GLI_g_a2_p_stScreenVertexBuffers[1], 0, 0, (BYTE **)&GLI_g_d_vLifeBarVertices, D3DLOCK_DISCARD)))
             {
-                DAT_007eb1dc = NULL;
+                GLI_g_d_vLifeBarVertices = NULL;
                 return;
             }
-            DAT_005f5df8[1]->lpVtbl->Unlock(DAT_005f5df8[1]);
+            GLI_g_a2_p_stScreenVertexBuffers[1]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[1]);
         }
         else
         {
-            DAT_007eb1dc = NULL;
+            GLI_g_d_vLifeBarVertices = NULL;
             return;
         }
-        if (DAT_00637dc4 == NULL)
-            DAT_00637dc4 = FUN_0048f020(C_SpriteVertices / 4);
+        if (GLI_g_p_stQuadIndexBuffer == NULL)
+            GLI_g_p_stQuadIndexBuffer = GLI_p_stCreateQuadIndexBuffer(C_SpriteVertices / 4);
 
         return;
     }
-    DAT_007eb1e0 = NULL;
+    GLI_g_d_stScreenVertices = NULL;
 }
 
 void GLI_vReleaseDynamicBuffers(void)
 {
-    DAT_005f5df8[0]->lpVtbl->Release(DAT_005f5df8[0]);
-    DAT_007eb1e0 = NULL;
-    DAT_005f5df8[1]->lpVtbl->Release(DAT_005f5df8[1]);
-    DAT_007eb1dc = NULL;
+    GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Release(GLI_g_a2_p_stScreenVertexBuffers[0]);
+    GLI_g_d_stScreenVertices = NULL;
+    GLI_g_a2_p_stScreenVertexBuffers[1]->lpVtbl->Release(GLI_g_a2_p_stScreenVertexBuffers[1]);
+    GLI_g_d_vLifeBarVertices = NULL;
     GLI_g_p_stDynamicVertexBuffer->lpVtbl->Release(GLI_g_p_stDynamicVertexBuffer);
-    DAT_007eb1ec = NULL;
-    if (DAT_00637dc0 != NULL)
+    GLI_g_d_stSpriteVertices = NULL;
+    if (GLI_g_p_stQuadVertexBuffer != NULL)
     {
-        DAT_00637dc0->lpVtbl->Release(DAT_00637dc0);
-        DAT_00637dc0 = NULL;
+        GLI_g_p_stQuadVertexBuffer->lpVtbl->Release(GLI_g_p_stQuadVertexBuffer);
+        GLI_g_p_stQuadVertexBuffer = NULL;
     }
-    if (DAT_00637dc4 != NULL)
+    if (GLI_g_p_stQuadIndexBuffer != NULL)
     {
-        while (DAT_00637dc4->lpVtbl->Release(DAT_00637dc4) != 0)
+        while (GLI_g_p_stQuadIndexBuffer->lpVtbl->Release(GLI_g_p_stQuadIndexBuffer) != 0)
             ;
-        DAT_00637dc4 = NULL;
+        GLI_g_p_stQuadIndexBuffer = NULL;
     }
-    DAT_007eb1f0 = 0;
-    DAT_007eb1e8 = 0;
-    DAT_005f5dec = 0;
-    DAT_00637dbc = 0;
-    DAT_005f5de4 = NULL;
-    DAT_005f5de8 = NULL;
+    GLI_g_ulNextSpriteVertex = 0;
+    GLI_g_ulNextScreenVertex = 0;
+    GLI_g_ulFirstSpriteVertex = 0;
+    GLI_g_ulNbQuadVertices = 0;
+    GLI_g_hWorldSpriteMaterial = NULL;
+    GLI_g_hWorldSpriteTexture = NULL;
 }
 
 void GLI_vDrawDelayedSprite(GLI_tdstSpriteToDraw *p_stSprite)
@@ -381,23 +375,23 @@ void GLI_vDrawDelayedSprite(GLI_tdstSpriteToDraw *p_stSprite)
     GLI_vSetMaterialStatesOfSortedElement();
     switch (p_stSprite->cType)
     {
-        case 0:
-            FUN_004732b0(&p_stSprite->stCenter, p_stSprite->u.stSize.xSizeX, p_stSprite->u.stSize.xSizeY, p_stGlobals->p_stVpt, p_stSprite->lColor);
+        case GLI_C_cSpriteLookat:
+            GLI_vAddLookatSprite(&p_stSprite->stCenter, p_stSprite->u.stSize.xSizeX, p_stSprite->u.stSize.xSizeY, p_stGlobals->p_stVpt, p_stSprite->lColor);
             break;
-        case 1:
-            FUN_004739e0(&p_stSprite->stCenter, p_stSprite->u.stSize.xSizeX, p_stSprite->u.stSize.xSizeY, p_stGlobals->p_stVpt, p_stSprite->lColor);
+        case GLI_C_cSpritePlanar:
+            GLI_vDrawPlanarSprite(&p_stSprite->stCenter, p_stSprite->u.stSize.xSizeX, p_stSprite->u.stSize.xSizeY, p_stGlobals->p_stVpt, p_stSprite->lColor);
             break;
-        case 2:
-            FUN_00474130(&p_stSprite->stCenter, p_stSprite->u.stSize.xSizeX, p_stSprite->u.stSize.xSizeY, p_stGlobals->p_stVpt, p_stSprite->lColor, &p_stSprite->u.stSize.stAxisX, &p_stSprite->u.stSize.stAxisZ);
+        case GLI_C_cSpriteOriented:
+            GLI_vDrawOrientedSprite(&p_stSprite->stCenter, p_stSprite->u.stSize.xSizeX, p_stSprite->u.stSize.xSizeY, p_stGlobals->p_stVpt, p_stSprite->lColor, &p_stSprite->u.stSize.stAxisX, &p_stSprite->u.stSize.stAxisZ);
             break;
-        case 3:
-            FUN_004745a0(&p_stSprite->stCenter, &p_stSprite->u.a3_stCorner[0], &p_stSprite->u.a3_stCorner[1], &p_stSprite->u.a3_stCorner[2], p_stSprite->lColor);
+        case GLI_C_cSpriteQuad:
+            GLI_vDrawQuad(&p_stSprite->stCenter, &p_stSprite->u.a3_stCorner[0], &p_stSprite->u.a3_stCorner[1], &p_stSprite->u.a3_stCorner[2], p_stSprite->lColor);
             break;
     }
     p_stGlobals->hCurrentMaterial->ulMaterialType = ulMaterialType;
 }
 
-static __inline void GLI_fn_vTransformVertexUnknownInlined(struct MTH3D_tdstVector_ *_p_stVertex, struct MTH4D_tdstMatrix_ *_p_stMatrix, struct MTH3D_tdstVector_ *_p_stDest)
+static __inline void GLI_fn_vTransformSpriteCenter(struct MTH3D_tdstVector_ *_p_stVertex, struct MTH4D_tdstMatrix_ *_p_stMatrix, struct MTH3D_tdstVector_ *_p_stDest)
 {
     _p_stDest->xX = MTH_M_xAdd(MTH_M_xMulAddMulAddMul(_p_stVertex->xX, _p_stMatrix->stCol_0.xX, _p_stVertex->xY, _p_stMatrix->stCol_1.xX, _p_stVertex->xZ, _p_stMatrix->stCol_2.xX), _p_stMatrix->stCol_3.xX);
     _p_stDest->xY = MTH_M_xAdd(MTH_M_xMulAddMulAddMul(_p_stVertex->xX, _p_stMatrix->stCol_0.xY, _p_stVertex->xY, _p_stMatrix->stCol_1.xY, _p_stVertex->xZ, _p_stMatrix->stCol_2.xY), _p_stMatrix->stCol_3.xY);
@@ -413,31 +407,31 @@ void GLI_vDrawSpriteOfObject(struct GLD_tdstViewportAttributes_ *p_stVpt, struct
         GLI_vEndWorldSprites();
         GLI_vSetMaterialStatesOfSortedElement();
         GLI_M_vTestSpriteVertices(4);
-        GLI_fn_vTransformVertexUnknownInlined(&p_stObj->d_stListOfPoints[p_stSprite->xCenterPoint], p_stWorld, (struct MTH3D_tdstVector_ *)p_stMatrix->a4_a4_f[3]);
+        GLI_fn_vTransformSpriteCenter(&p_stObj->d_stListOfPoints[p_stSprite->xCenterPoint], p_stWorld, (struct MTH3D_tdstVector_ *)p_stMatrix->a4_a4_f[3]);
         GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, (D3DMATRIX *)p_stMatrix);
         GLI_M_vLockSpriteVertices(4);
-        DAT_007eb1ec[DAT_007eb1f0].stPosition.xX = DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xX = -(DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xX = DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xX = p_stSprite->hSprite->d_xSizeOfSprite->xX);
-        DAT_007eb1ec[DAT_007eb1f0].stPosition.xZ = DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xZ = -(DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xZ = DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xZ = p_stSprite->hSprite->d_xSizeOfSprite->xY);
-        DAT_007eb1ec[DAT_007eb1f0].stPosition.xY = DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xY = DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xY = DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xY = 0.0f;
-        DAT_007eb1ec[DAT_007eb1f0].xU = 1.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 1].xU = 0.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 2].xU = 0.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 3].xU = 1.0f;
-        DAT_007eb1ec[DAT_007eb1f0].xV = 0.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 1].xV = 0.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 2].xV = 1.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 3].xV = 1.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xX = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xX = -(GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xX = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xX = p_stSprite->hSprite->d_xSizeOfSprite->xX);
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xZ = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xZ = -(GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xZ = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xZ = p_stSprite->hSprite->d_xSizeOfSprite->xY);
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xY = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xY = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xY = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xY = 0.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xU = 1.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xU = 0.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xU = 0.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xU = 1.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xV = 0.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xV = 0.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xV = 1.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xV = 1.0f;
         if (p_stSprite->hSprite->d_xSpriteDrawMode[0] & GEO_C_lSpriteDrawMode2DScaled)
-            DAT_007eb1ec[DAT_007eb1f0].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 1].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 2].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 3].ulColor = 0xFFFFFFFF;
+            GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].ulColor = 0xFFFFFFFF;
         else
-            DAT_007eb1ec[DAT_007eb1f0].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 1].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 2].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 3].ulColor = GLI_BIG_GLOBALS->ulColorInitForSprite;
+            GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].ulColor = GLI_BIG_GLOBALS->ulColorInitForSprite;
         GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
         GLI_M_vResetTextureTransform();
         GLI_M_vDrawSpriteQuad();
     }
 }
 
-void FUN_00472ba0(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *a3_stPoint, struct GLI_tdst2DUVValues_ *a3_stUV, struct GLI_tdstMaterial_ *hMaterial)
+void GLI_vDrawWorldTriangleWithUVs(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *a3_stPoint, struct GLI_tdst2DUVValues_ *a3_stUV, struct GLI_tdstMaterial_ *hMaterial)
 {
     long lDrawModeMask;
     long i;
@@ -457,36 +451,36 @@ void FUN_00472ba0(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdst
     GLI_M_vLockSpriteVertices(3);
     for (i = 0; i < 3; i++)
     {
-        DAT_007eb1ec[DAT_007eb1f0 + i].stPosition.xX = a3_stPoint[i].xX;
-        DAT_007eb1ec[DAT_007eb1f0 + i].stPosition.xY = a3_stPoint[i].xY;
-        DAT_007eb1ec[DAT_007eb1f0 + i].stPosition.xZ = a3_stPoint[i].xZ;
-        DAT_007eb1ec[DAT_007eb1f0 + i].ulColor = 0xFFFFFFFF;
-        DAT_007eb1ec[DAT_007eb1f0 + i].xU = a3_stUV[i].xU;
-        DAT_007eb1ec[DAT_007eb1f0 + i].xV = a3_stUV[i].xV;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + i].stPosition.xX = a3_stPoint[i].xX;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + i].stPosition.xY = a3_stPoint[i].xY;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + i].stPosition.xZ = a3_stPoint[i].xZ;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + i].ulColor = 0xFFFFFFFF;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + i].xU = a3_stUV[i].xU;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + i].xV = a3_stUV[i].xV;
     }
     GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
     GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stDynamicVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
     GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
-    GLI_g_p_stD3DDevice->lpVtbl->DrawPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, DAT_007eb1f0, 1);
+    GLI_g_p_stD3DDevice->lpVtbl->DrawPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, GLI_g_ulNextSpriteVertex, 1);
     GLI_M_vResetTextureTransform();
     GLI_BIG_GLOBALS->lDrawModeMask = lDrawModeMask;
-    DAT_007eb1f0 += 3;
-    DAT_005f5dec += 3;
+    GLI_g_ulNextSpriteVertex += 3;
+    GLI_g_ulFirstSpriteVertex += 3;
 }
 
-GLI_tdstSpriteToDraw DAT_005e6de0[1024];
+GLI_tdstSpriteToDraw GLI_g_a_stDelayedSprites[GLI_C_ulNbDelayedSprites];
 static __inline void GLI_fn_vAddWorldQuad(struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct MTH3D_tdstVector_ *p_stC, struct MTH3D_tdstVector_ *p_stD, struct GLI_tdstMaterial_ *hMaterial, unsigned long ulColor)
 {
     GLI_tdstSpriteToDraw *p_stSprite;
 
-    if (GLI_g_ulNbDelayedSprites == 1024)
+    if (GLI_g_ulNbDelayedSprites == GLI_C_ulNbDelayedSprites)
     {
         Erm_M_vBreak();
     }
     else
     {
-        p_stSprite = &DAT_005e6de0[GLI_g_ulNbDelayedSprites++];
-        p_stSprite->cType = 3;
+        p_stSprite = &GLI_g_a_stDelayedSprites[GLI_g_ulNbDelayedSprites++];
+        p_stSprite->cType = GLI_C_cSpriteQuad;
         p_stSprite->stCenter = *p_stA;
         p_stSprite->u.a3_stCorner[0] = *p_stB;
         p_stSprite->u.a3_stCorner[1] = *p_stC;
@@ -517,11 +511,11 @@ void GLI_vDrawWorldQuadOpt(struct GLD_tdstViewportAttributes_ *p_stVpt, struct M
         {
             GLI_vBeginDrawState();
             GLI_vSetMaterialStatesOfSortedElement();
-            FUN_004745a0(p_stA, p_stB, p_stC, p_stD, p_stGlobals->ulColorInitForSprite);
+            GLI_vDrawQuad(p_stA, p_stB, p_stC, p_stD, p_stGlobals->ulColorInitForSprite);
         }
     }
     else
-        FUN_004745a0(p_stA, p_stB, p_stC, p_stD, p_stGlobals->ulColorInitForSprite);
+        GLI_vDrawQuad(p_stA, p_stB, p_stC, p_stD, p_stGlobals->ulColorInitForSprite);
     g_bTakeCareOfAnimationCoordination = 0;
     g_bOneShotAnim = 0;
 }
@@ -539,9 +533,9 @@ long GLI_vDrawWorldSpriteOpt(struct MTH3D_tdstVector_ *p_stCenter, struct GLI_td
     GLI_BIG_GLOBALS->lDrawModeMask = 0xFFFFFBF7;
     GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
     if (GLI_BIG_GLOBALS->lClippingModeMask & 0x8000)
-        FUN_004732b0(p_stCenter, xSizeX, xSizeY, p_stVpt, -1);
+        GLI_vAddLookatSprite(p_stCenter, xSizeX, xSizeY, p_stVpt, -1);
     else
-        FUN_004732b0(p_stCenter, xSizeX, xSizeY, p_stVpt, -1);
+        GLI_vAddLookatSprite(p_stCenter, xSizeX, xSizeY, p_stVpt, -1);
     GLI_BIG_GLOBALS->xWaterPlaneDistance = 0;
     GLI_BIG_GLOBALS->lDrawModeMask = lDrawModeMask;
     g_bTakeCareOfAnimationCoordination = 0;
@@ -562,9 +556,9 @@ long GLI_vDrawWorldSpriteColor(struct MTH3D_tdstVector_ *p_stCenter, struct GLI_
     GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType;
     GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
     if (GLI_BIG_GLOBALS->lClippingModeMask & 0x8000)
-        FUN_00473590(p_stCenter, xSizeX, xSizeY, p_vViewport, lColor);
+        GLI_vAddLookatSpriteWithColor(p_stCenter, xSizeX, xSizeY, p_vViewport, lColor);
     else
-        FUN_00473590(p_stCenter, xSizeX, xSizeY, p_vViewport, lColor);
+        GLI_vAddLookatSpriteWithColor(p_stCenter, xSizeX, xSizeY, p_vViewport, lColor);
     GLI_BIG_GLOBALS->xWaterPlaneDistance = 0;
     GLI_BIG_GLOBALS->lDrawModeMask = lDrawModeMask;
     g_bTakeCareOfAnimationCoordination = 0;
@@ -577,41 +571,41 @@ void GLI_vEndWorldSprites(void)
     struct GLI_tdstMaterial_ *hSavedMaterial;
     unsigned long ulNbVertices;
 
-    if (DAT_005f5de4 == NULL)
+    if (GLI_g_hWorldSpriteMaterial == NULL)
     {
-        FUN_004723f0();
-        DAT_005f5dec = DAT_007eb1f0;
+        GLI_vUnlockSpriteVertices();
+        GLI_g_ulFirstSpriteVertex = GLI_g_ulNextSpriteVertex;
         return;
     }
-    if (DAT_007eb1f0 - DAT_005f5dec != 0)
+    if (GLI_g_ulNextSpriteVertex - GLI_g_ulFirstSpriteVertex != 0)
     {
         hSavedMaterial = GLI_BIG_GLOBALS->hCurrentMaterial;
-        GLI_BIG_GLOBALS->hCurrentMaterial = DAT_005f5de4;
+        GLI_BIG_GLOBALS->hCurrentMaterial = GLI_g_hWorldSpriteMaterial;
         GLI_g_bLightingIsOff = TRUE;
-        GLI_xRefreshAnimatedTexture(DAT_005f5de4);
+        GLI_xRefreshAnimatedTexture(GLI_g_hWorldSpriteMaterial);
         GLI_vBeginDrawState();
-        FUN_0047fe10();
+        GLI_vSetMaterialStatesOfWorldSprites();
         GLI_BIG_GLOBALS->hCurrentMaterial = hSavedMaterial;
         if (SUCCEEDED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &GLI_g_stIdentityMatrix)))
         {
-            FUN_004723f0();
-            GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, DAT_00637dc4, DAT_005f5dec);
+            GLI_vUnlockSpriteVertices();
+            GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, GLI_g_ulFirstSpriteVertex);
             GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stDynamicVertexBuffer, 24);
             GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
-            ulNbVertices = DAT_007eb1f0 - DAT_005f5dec;
+            ulNbVertices = GLI_g_ulNextSpriteVertex - GLI_g_ulFirstSpriteVertex;
             GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, ulNbVertices, 0, ulNbVertices / 2);
             GLI_g_bLightingIsOff = FALSE;
-            DAT_005f5dec = DAT_007eb1f0;
-            if (((DAT_007eb1f0 + 4) & ~3) >= C_SpriteVertices)
+            GLI_g_ulFirstSpriteVertex = GLI_g_ulNextSpriteVertex;
+            if (((GLI_g_ulNextSpriteVertex + 4) & ~3) >= C_SpriteVertices)
             {
-                DAT_007eb1f0 = 0;
-                DAT_005f5dec = 0;
+                GLI_g_ulNextSpriteVertex = 0;
+                GLI_g_ulFirstSpriteVertex = 0;
             }
         }
     }
 }
 
-void FUN_004732b0(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, void *p_vViewport, long lColor)
+void GLI_vAddLookatSprite(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, void *p_vViewport, long lColor)
 {
     struct MTH3D_tdstVector_ stX;
     struct MTH3D_tdstVector_ stY;
@@ -623,32 +617,32 @@ void FUN_004732b0(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSiz
     stY.xX = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_1.xX * xSizeY;
     stY.xY = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_1.xY * xSizeY;
     stY.xZ = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_1.xZ * xSizeY;
-    FUN_00472310(4);
-    DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xX = stY.xX + p_stCenter->xX + stX.xX;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xX = p_stCenter->xX + stX.xX - stY.xX;
-    DAT_007eb1ec[DAT_007eb1f0].stPosition.xX = p_stCenter->xX - stX.xX + stY.xX;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xX = p_stCenter->xX - stX.xX - stY.xX;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xZ = p_stCenter->xZ + stX.xZ - stY.xZ;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xZ = p_stCenter->xZ - stX.xZ - stY.xZ;
-    DAT_007eb1ec[DAT_007eb1f0].stPosition.xZ = p_stCenter->xZ - stX.xZ + stY.xZ;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xZ = stY.xZ + p_stCenter->xZ + stX.xZ;
-    DAT_007eb1ec[DAT_007eb1f0].stPosition.xY = p_stCenter->xY - stX.xY + stY.xY;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xY = stY.xY + stX.xY + p_stCenter->xY;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xY = p_stCenter->xY + stX.xY - stY.xY;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xY = p_stCenter->xY - stX.xY - stY.xY;
-    DAT_007eb1ec[DAT_007eb1f0].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 1].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 2].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 3].ulColor = ulColor;
-    DAT_007eb1ec[DAT_007eb1f0].xU = 0.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].xU = 1.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].xU = 1.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].xU = 0.0f;
-    DAT_007eb1ec[DAT_007eb1f0].xV = 1.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].xV = 1.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].xV = 0.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].xV = 0.0f;
-    DAT_007eb1f0 += 4;
+    GLI_vLockSpriteVertices(4);
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xX = stY.xX + p_stCenter->xX + stX.xX;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xX = p_stCenter->xX + stX.xX - stY.xX;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xX = p_stCenter->xX - stX.xX + stY.xX;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xX = p_stCenter->xX - stX.xX - stY.xX;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xZ = p_stCenter->xZ + stX.xZ - stY.xZ;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xZ = p_stCenter->xZ - stX.xZ - stY.xZ;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xZ = p_stCenter->xZ - stX.xZ + stY.xZ;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xZ = stY.xZ + p_stCenter->xZ + stX.xZ;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xY = p_stCenter->xY - stX.xY + stY.xY;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xY = stY.xY + stX.xY + p_stCenter->xY;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xY = p_stCenter->xY + stX.xY - stY.xY;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xY = p_stCenter->xY - stX.xY - stY.xY;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].ulColor = ulColor;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xU = 0.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xU = 1.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xU = 1.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xU = 0.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xV = 1.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xV = 1.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xV = 0.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xV = 0.0f;
+    GLI_g_ulNextSpriteVertex += 4;
 }
 
-void FUN_00473590(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, void *p_vViewport, long lColor)
+void GLI_vAddLookatSpriteWithColor(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, void *p_vViewport, long lColor)
 {
     struct MTH3D_tdstVector_ stX;
     struct MTH3D_tdstVector_ stY;
@@ -659,43 +653,43 @@ void FUN_00473590(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSiz
     stY.xX = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_1.xX * xSizeY;
     stY.xY = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_1.xY * xSizeY;
     stY.xZ = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_1.xZ * xSizeY;
-    FUN_00472310(4);
-    DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xX = stY.xX + p_stCenter->xX + stX.xX;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xX = p_stCenter->xX + stX.xX - stY.xX;
-    DAT_007eb1ec[DAT_007eb1f0].stPosition.xX = p_stCenter->xX - stX.xX + stY.xX;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xX = p_stCenter->xX - stX.xX - stY.xX;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xZ = p_stCenter->xZ + stX.xZ - stY.xZ;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xZ = p_stCenter->xZ - stX.xZ - stY.xZ;
-    DAT_007eb1ec[DAT_007eb1f0].stPosition.xZ = p_stCenter->xZ - stX.xZ + stY.xZ;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xZ = stY.xZ + p_stCenter->xZ + stX.xZ;
-    DAT_007eb1ec[DAT_007eb1f0].stPosition.xY = p_stCenter->xY - stX.xY + stY.xY;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xY = stY.xY + stX.xY + p_stCenter->xY;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xY = p_stCenter->xY + stX.xY - stY.xY;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xY = p_stCenter->xY - stX.xY - stY.xY;
-    DAT_007eb1ec[DAT_007eb1f0].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 1].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 2].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 3].ulColor = lColor;
-    DAT_007eb1ec[DAT_007eb1f0].xU = 0.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].xU = 1.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].xU = 1.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].xU = 0.0f;
-    DAT_007eb1ec[DAT_007eb1f0].xV = 1.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].xV = 1.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].xV = 0.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].xV = 0.0f;
-    DAT_007eb1f0 += 4;
+    GLI_vLockSpriteVertices(4);
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xX = stY.xX + p_stCenter->xX + stX.xX;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xX = p_stCenter->xX + stX.xX - stY.xX;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xX = p_stCenter->xX - stX.xX + stY.xX;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xX = p_stCenter->xX - stX.xX - stY.xX;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xZ = p_stCenter->xZ + stX.xZ - stY.xZ;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xZ = p_stCenter->xZ - stX.xZ - stY.xZ;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xZ = p_stCenter->xZ - stX.xZ + stY.xZ;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xZ = stY.xZ + p_stCenter->xZ + stX.xZ;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xY = p_stCenter->xY - stX.xY + stY.xY;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xY = stY.xY + stX.xY + p_stCenter->xY;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xY = p_stCenter->xY + stX.xY - stY.xY;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xY = p_stCenter->xY - stX.xY - stY.xY;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].ulColor = lColor;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xU = 0.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xU = 1.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xU = 1.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xU = 0.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xV = 1.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xV = 1.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xV = 0.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xV = 0.0f;
+    GLI_g_ulNextSpriteVertex += 4;
 }
 
 static __inline void GLI_fn_vAddPlanarSprite(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, struct GLI_tdstMaterial_ *hMaterial, unsigned long ulColor)
 {
     GLI_tdstSpriteToDraw *p_stSprite;
 
-    if (GLI_g_ulNbDelayedSprites == 1024)
+    if (GLI_g_ulNbDelayedSprites == GLI_C_ulNbDelayedSprites)
     {
         Erm_M_vBreak();
     }
     else
     {
-        p_stSprite = &DAT_005e6de0[GLI_g_ulNbDelayedSprites++];
-        p_stSprite->cType = 1;
+        p_stSprite = &GLI_g_a_stDelayedSprites[GLI_g_ulNbDelayedSprites++];
+        p_stSprite->cType = GLI_C_cSpritePlanar;
         p_stSprite->stCenter = *p_stCenter;
         p_stSprite->hMaterial = hMaterial;
         p_stSprite->u.stSize.xSizeX = xSizeX;
@@ -728,11 +722,11 @@ long GLI_vDrawWorldPlanarSprite(struct MTH3D_tdstVector_ *p_stCenter, struct GLI
         {
             GLI_vBeginDrawState();
             GLI_vSetMaterialStatesOfSortedElement();
-            FUN_004739e0(p_stCenter, xSizeX, xSizeY, p_stVpt, GLI_BIG_GLOBALS->ulColorInitForSprite);
+            GLI_vDrawPlanarSprite(p_stCenter, xSizeX, xSizeY, p_stVpt, GLI_BIG_GLOBALS->ulColorInitForSprite);
         }
     }
     else
-        FUN_004739e0(p_stCenter, xSizeX, xSizeY, p_stVpt, GLI_BIG_GLOBALS->ulColorInitForSprite);
+        GLI_vDrawPlanarSprite(p_stCenter, xSizeX, xSizeY, p_stVpt, GLI_BIG_GLOBALS->ulColorInitForSprite);
     GLI_BIG_GLOBALS->xWaterPlaneDistance = 0;
     GLI_BIG_GLOBALS->lDrawModeMask = lDrawModeMask;
     g_bTakeCareOfAnimationCoordination = 0;
@@ -740,7 +734,7 @@ long GLI_vDrawWorldPlanarSprite(struct MTH3D_tdstVector_ *p_stCenter, struct GLI
     return g_bHasTextureAnimationFinished;
 }
 
-void FUN_004739e0(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, void *p_vViewport, long lColor)
+void GLI_vDrawPlanarSprite(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, void *p_vViewport, long lColor)
 {
     GLI_BIG_GLOBALS->p_stObj = NULL;
     if (GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &GLI_g_stIdentityMatrix) < 0)
@@ -750,20 +744,20 @@ void FUN_004739e0(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSiz
     GLI_vSetMaterialStatesOfSortedElement();
     GLI_M_vTestSpriteVertices(4);
     GLI_M_vLockSpriteVertices(4);
-    DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xX = DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xX = MTH_M_xAdd(p_stCenter->xX, xSizeX);
-    DAT_007eb1ec[DAT_007eb1f0].stPosition.xX = DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xX = MTH_M_xSub(p_stCenter->xX, xSizeX);
-    DAT_007eb1ec[DAT_007eb1f0].stPosition.xY = DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xY = MTH_M_xAdd(p_stCenter->xY, xSizeY);
-    DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xY = DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xY = MTH_M_xSub(p_stCenter->xY, xSizeY);
-    DAT_007eb1ec[DAT_007eb1f0].stPosition.xZ = DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xZ = DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xZ = DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xZ = p_stCenter->xZ;
-    DAT_007eb1ec[DAT_007eb1f0].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 1].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 2].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 3].ulColor = lColor;
-    DAT_007eb1ec[DAT_007eb1f0].xU = 1.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].xU = 0.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].xU = 0.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].xU = 1.0f;
-    DAT_007eb1ec[DAT_007eb1f0].xV = 0.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].xV = 0.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].xV = 1.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].xV = 1.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xX = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xX = MTH_M_xAdd(p_stCenter->xX, xSizeX);
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xX = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xX = MTH_M_xSub(p_stCenter->xX, xSizeX);
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xY = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xY = MTH_M_xAdd(p_stCenter->xY, xSizeY);
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xY = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xY = MTH_M_xSub(p_stCenter->xY, xSizeY);
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xZ = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xZ = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xZ = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xZ = p_stCenter->xZ;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].ulColor = lColor;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xU = 1.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xU = 0.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xU = 0.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xU = 1.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xV = 0.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xV = 0.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xV = 1.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xV = 1.0f;
     GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
     GLI_M_vResetTextureTransform();
     GLI_M_vDrawSpriteQuad();
@@ -773,14 +767,14 @@ static __inline void GLI_fn_vAddOrthoPlanarSprite(struct MTH3D_tdstVector_ *p_st
 {
     GLI_tdstSpriteToDraw *p_stSprite;
 
-    if (GLI_g_ulNbDelayedSprites == 1024)
+    if (GLI_g_ulNbDelayedSprites == GLI_C_ulNbDelayedSprites)
     {
         Erm_M_vBreak();
     }
     else
     {
-        p_stSprite = &DAT_005e6de0[GLI_g_ulNbDelayedSprites++];
-        p_stSprite->cType = 2;
+        p_stSprite = &GLI_g_a_stDelayedSprites[GLI_g_ulNbDelayedSprites++];
+        p_stSprite->cType = GLI_C_cSpriteOriented;
         p_stSprite->stCenter = *p_stCenter;
         p_stSprite->hMaterial = hMaterial;
         p_stSprite->u.stSize.xSizeX = xSizeX;
@@ -816,11 +810,11 @@ long GLI_vDrawWorldOrthoPlanarSprite(struct MTH3D_tdstVector_ *p_stCenter, struc
             GLI_vBeginDrawState();
             GLI_vSetZWriteOfMaterial();
             GLI_vSetMaterialStatesOfSortedElement();
-            FUN_00474130(p_stCenter, xSizeX, xSizeY, p_stVpt, GLI_BIG_GLOBALS->ulColorInitForSprite, p_stAxisX, p_stAxisZ);
+            GLI_vDrawOrientedSprite(p_stCenter, xSizeX, xSizeY, p_stVpt, GLI_BIG_GLOBALS->ulColorInitForSprite, p_stAxisX, p_stAxisZ);
         }
     }
     else
-        FUN_00474130(p_stCenter, xSizeX, xSizeY, p_stVpt, GLI_BIG_GLOBALS->ulColorInitForSprite, p_stAxisX, p_stAxisZ);
+        GLI_vDrawOrientedSprite(p_stCenter, xSizeX, xSizeY, p_stVpt, GLI_BIG_GLOBALS->ulColorInitForSprite, p_stAxisX, p_stAxisZ);
     GLI_BIG_GLOBALS->xWaterPlaneDistance = 0;
     GLI_BIG_GLOBALS->lDrawModeMask = lDrawModeMask;
     g_bTakeCareOfAnimationCoordination = 0;
@@ -852,11 +846,11 @@ long GLI_vDrawWorldOrthoPlanarSpriteColor(struct MTH3D_tdstVector_ *p_stCenter, 
             GLI_vBeginDrawState();
             GLI_vSetZWriteOfMaterial();
             GLI_vSetMaterialStatesOfSortedElement();
-            FUN_00474130(p_stCenter, xSizeX, xSizeY, p_stVpt, ulColor, p_stAxisX, p_stAxisZ);
+            GLI_vDrawOrientedSprite(p_stCenter, xSizeX, xSizeY, p_stVpt, ulColor, p_stAxisX, p_stAxisZ);
         }
     }
     else
-        FUN_00474130(p_stCenter, xSizeX, xSizeY, p_stVpt, ulColor, p_stAxisX, p_stAxisZ);
+        GLI_vDrawOrientedSprite(p_stCenter, xSizeX, xSizeY, p_stVpt, ulColor, p_stAxisX, p_stAxisZ);
     GLI_BIG_GLOBALS->xWaterPlaneDistance = 0;
     GLI_BIG_GLOBALS->lDrawModeMask = lDrawModeMask;
     g_bTakeCareOfAnimationCoordination = 0;
@@ -864,7 +858,7 @@ long GLI_vDrawWorldOrthoPlanarSpriteColor(struct MTH3D_tdstVector_ *p_stCenter, 
     return g_bHasTextureAnimationFinished;
 }
 
-void FUN_00474130(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, void *p_vViewport, long lColor, struct MTH3D_tdstVector_ *p_stAxisX, struct MTH3D_tdstVector_ *p_stAxisZ)
+void GLI_vDrawOrientedSprite(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSizeY, void *p_vViewport, long lColor, struct MTH3D_tdstVector_ *p_stAxisX, struct MTH3D_tdstVector_ *p_stAxisZ)
 {
     D3DMATRIX *p_stMatrix = (D3DMATRIX *)GLI_BIG_GLOBALS->a4_a4_fSpriteWorldMatrix;
     struct MTH3D_tdstVector_ stAxisY;
@@ -893,28 +887,28 @@ void FUN_00474130(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSiz
     if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, (D3DMATRIX *)p_stMatrix)))
         return;
     GLI_M_vLockSpriteVertices(4);
-    DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xX = DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xX = -xSizeX;
-    DAT_007eb1ec[DAT_007eb1f0].stPosition.xX = DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xX = xSizeX;
-    DAT_007eb1ec[DAT_007eb1f0].stPosition.xY = DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xY = -xSizeY;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xY = DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xY = xSizeY;
-    DAT_007eb1ec[DAT_007eb1f0].stPosition.xZ = DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xZ = 0.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xZ = DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xZ = 0.0f;
-    DAT_007eb1ec[DAT_007eb1f0].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 1].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 2].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 3].ulColor = lColor;
-    DAT_007eb1ec[DAT_007eb1f0].xU = 1.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].xU = 0.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].xU = 0.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].xU = 1.0f;
-    DAT_007eb1ec[DAT_007eb1f0].xV = 0.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].xV = 0.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].xV = 1.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].xV = 1.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xX = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xX = -xSizeX;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xX = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xX = xSizeX;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xY = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xY = -xSizeY;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xY = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xY = xSizeY;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xZ = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xZ = 0.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xZ = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xZ = 0.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].ulColor = lColor;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xU = 1.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xU = 0.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xU = 0.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xU = 1.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xV = 0.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xV = 0.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xV = 1.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xV = 1.0f;
     GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
     GLI_M_vResetTextureTransform();
     GLI_M_vDrawSpriteQuad();
     GLI_g_bLightingIsOff = FALSE;
 }
 
-void FUN_004745a0(struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct MTH3D_tdstVector_ *p_stC, struct MTH3D_tdstVector_ *p_stD, long lColor)
+void GLI_vDrawQuad(struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct MTH3D_tdstVector_ *p_stC, struct MTH3D_tdstVector_ *p_stD, long lColor)
 {
     GLI_vEndWorldSprites();
     GLI_vSetMaterialStatesOfSortedElement();
@@ -923,19 +917,19 @@ void FUN_004745a0(struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_s
         return;
     GLI_M_vLockSpriteVertices(4);
     GLI_BIG_GLOBALS->p_stObj = NULL;
-    DAT_007eb1ec[DAT_007eb1f0].stPosition = *p_stA;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition = *p_stB;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition = *p_stC;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition = *p_stD;
-    DAT_007eb1ec[DAT_007eb1f0].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 1].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 2].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 3].ulColor = lColor;
-    DAT_007eb1ec[DAT_007eb1f0].xU = 1.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].xU = 0.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].xU = 0.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].xU = 1.0f;
-    DAT_007eb1ec[DAT_007eb1f0].xV = 0.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].xV = 0.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].xV = 1.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].xV = 1.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition = *p_stA;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition = *p_stB;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition = *p_stC;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition = *p_stD;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].ulColor = lColor;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xU = 1.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xU = 0.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xU = 0.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xU = 1.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xV = 0.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xV = 0.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xV = 1.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xV = 1.0f;
     GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
     GLI_M_vResetTextureTransform();
     GLI_M_vDrawSpriteQuad();
@@ -948,21 +942,21 @@ void GLI_vDrawWorldQuadWithUVsOpt(struct GLD_tdstViewportAttributes_ *p_stVpt, s
     lDrawModeMask = GLI_BIG_GLOBALS->lDrawModeMask;
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
     GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = 0xFFFFFBFF;
-    FUN_00472310(4);
-    DAT_007eb1ec[DAT_007eb1f0].stPosition = *p_stA;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition = *p_stB;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition = *p_stC;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition = *p_stD;
-    DAT_007eb1ec[DAT_007eb1f0].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 1].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 2].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 3].ulColor = ((unsigned long)(long)(GLI_BIG_GLOBALS->xGlobalAlpha * 255.0f) << 24) | 0xFFFFFF;
-    DAT_007eb1ec[DAT_007eb1f0].xU = xU0;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].xU = xU1;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].xU = xU1;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].xU = xU0;
-    DAT_007eb1ec[DAT_007eb1f0].xV = xV0;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].xV = xV0;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].xV = xV1;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].xV = xV1;
-    DAT_007eb1f0 += 4;
+    GLI_vLockSpriteVertices(4);
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition = *p_stA;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition = *p_stB;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition = *p_stC;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition = *p_stD;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].ulColor = ((unsigned long)(long)(GLI_BIG_GLOBALS->xGlobalAlpha * 255.0f) << 24) | 0xFFFFFF;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xU = xU0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xU = xU1;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xU = xU1;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xU = xU0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xV = xV0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xV = xV0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xV = xV1;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xV = xV1;
+    GLI_g_ulNextSpriteVertex += 4;
     GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = lDrawModeMask;
 }
 
@@ -973,24 +967,24 @@ void GLI_vDrawWorldQuadWithUVsAndAlpha(struct GLD_tdstViewportAttributes_ *p_stV
     lDrawModeMask = GLI_BIG_GLOBALS->lDrawModeMask;
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
     GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = 0xFFFFFBFF;
-    FUN_00472310(4);
-    DAT_007eb1ec[DAT_007eb1f0].stPosition = *p_stA;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition = *p_stB;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition = *p_stC;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition = *p_stD;
-    DAT_007eb1ec[DAT_007eb1f0].ulColor = ((unsigned long)(long)(xAlphaA * 255.0f) << 24) | 0xFFFFFF;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].ulColor = ((unsigned long)(long)(xAlphaB * 255.0f) << 24) | 0xFFFFFF;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].ulColor = ((unsigned long)(long)(xAlphaC * 255.0f) << 24) | 0xFFFFFF;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].ulColor = ((unsigned long)(long)(xAlphaD * 255.0f) << 24) | 0xFFFFFF;
-    DAT_007eb1ec[DAT_007eb1f0].xU = xU0;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].xU = xU1;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].xU = xU1;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].xU = xU0;
-    DAT_007eb1ec[DAT_007eb1f0].xV = xV0;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].xV = xV0;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].xV = xV1;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].xV = xV1;
-    DAT_007eb1f0 += 4;
+    GLI_vLockSpriteVertices(4);
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition = *p_stA;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition = *p_stB;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition = *p_stC;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition = *p_stD;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].ulColor = ((unsigned long)(long)(xAlphaA * 255.0f) << 24) | 0xFFFFFF;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].ulColor = ((unsigned long)(long)(xAlphaB * 255.0f) << 24) | 0xFFFFFF;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].ulColor = ((unsigned long)(long)(xAlphaC * 255.0f) << 24) | 0xFFFFFF;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].ulColor = ((unsigned long)(long)(xAlphaD * 255.0f) << 24) | 0xFFFFFF;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xU = xU0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xU = xU1;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xU = xU1;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xU = xU0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xV = xV0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xV = xV0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xV = xV1;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xV = xV1;
+    GLI_g_ulNextSpriteVertex += 4;
     GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = lDrawModeMask;
 }
 
@@ -1025,49 +1019,49 @@ void GLI_vDrawWorldQuadWithUVsAndFade(struct GLD_tdstViewportAttributes_ *p_stVp
     xDelta = (xV1 - xV0) * xFade;
     xV2 = xV0 + xDelta;
     xV3 = xV1 - xDelta;
-    FUN_00472310(12);
-    DAT_007eb1ec[DAT_007eb1f0].stPosition = *p_stA;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition = *p_stB;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition = stE;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition = stG;
-    DAT_007eb1ec[DAT_007eb1f0 + 4].stPosition = stG;
-    DAT_007eb1ec[DAT_007eb1f0 + 5].stPosition = stE;
-    DAT_007eb1ec[DAT_007eb1f0 + 6].stPosition = stF;
-    DAT_007eb1ec[DAT_007eb1f0 + 7].stPosition = stH;
-    DAT_007eb1ec[DAT_007eb1f0 + 8].stPosition = stH;
-    DAT_007eb1ec[DAT_007eb1f0 + 9].stPosition = stF;
-    DAT_007eb1ec[DAT_007eb1f0 + 10].stPosition = *p_stC;
-    DAT_007eb1ec[DAT_007eb1f0 + 11].stPosition = *p_stD;
-    DAT_007eb1ec[DAT_007eb1f0].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 1].ulColor = 0;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 2].ulColor = ulColor;
-    DAT_007eb1ec[DAT_007eb1f0 + 4].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 5].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 6].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 7].ulColor = ulColor;
-    DAT_007eb1ec[DAT_007eb1f0 + 8].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 9].ulColor = ulColor;
-    DAT_007eb1ec[DAT_007eb1f0 + 10].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 11].ulColor = 0;
-    DAT_007eb1ec[DAT_007eb1f0].xU = xU0;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].xU = xU1;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].xU = xU1;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].xU = xU0;
-    DAT_007eb1ec[DAT_007eb1f0 + 4].xU = xU0;
-    DAT_007eb1ec[DAT_007eb1f0 + 5].xU = xU1;
-    DAT_007eb1ec[DAT_007eb1f0 + 6].xU = xU1;
-    DAT_007eb1ec[DAT_007eb1f0 + 7].xU = xU0;
-    DAT_007eb1ec[DAT_007eb1f0 + 8].xU = xU0;
-    DAT_007eb1ec[DAT_007eb1f0 + 9].xU = xU1;
-    DAT_007eb1ec[DAT_007eb1f0 + 10].xU = xU1;
-    DAT_007eb1ec[DAT_007eb1f0 + 11].xU = xU0;
-    DAT_007eb1ec[DAT_007eb1f0].xV = xV0;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].xV = xV0;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].xV = xV2;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].xV = xV2;
-    DAT_007eb1ec[DAT_007eb1f0 + 4].xV = xV2;
-    DAT_007eb1ec[DAT_007eb1f0 + 5].xV = xV2;
-    DAT_007eb1ec[DAT_007eb1f0 + 6].xV = xV3;
-    DAT_007eb1ec[DAT_007eb1f0 + 7].xV = xV3;
-    DAT_007eb1ec[DAT_007eb1f0 + 8].xV = xV3;
-    DAT_007eb1ec[DAT_007eb1f0 + 9].xV = xV3;
-    DAT_007eb1ec[DAT_007eb1f0 + 10].xV = xV1;
-    DAT_007eb1ec[DAT_007eb1f0 + 11].xV = xV1;
-    DAT_007eb1f0 += 12;
+    GLI_vLockSpriteVertices(12);
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition = *p_stA;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition = *p_stB;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition = stE;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition = stG;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].stPosition = stG;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].stPosition = stE;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 6].stPosition = stF;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 7].stPosition = stH;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 8].stPosition = stH;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 9].stPosition = stF;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 10].stPosition = *p_stC;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 11].stPosition = *p_stD;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].ulColor = 0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].ulColor = ulColor;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 6].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 7].ulColor = ulColor;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 8].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 9].ulColor = ulColor;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 10].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 11].ulColor = 0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xU = xU0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xU = xU1;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xU = xU1;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xU = xU0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].xU = xU0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].xU = xU1;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 6].xU = xU1;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 7].xU = xU0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 8].xU = xU0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 9].xU = xU1;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 10].xU = xU1;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 11].xU = xU0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xV = xV0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xV = xV0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xV = xV2;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xV = xV2;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].xV = xV2;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].xV = xV2;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 6].xV = xV3;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 7].xV = xV3;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 8].xV = xV3;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 9].xV = xV3;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 10].xV = xV1;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 11].xV = xV1;
+    GLI_g_ulNextSpriteVertex += 12;
     GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = lDrawModeMask;
 }
 
@@ -1089,32 +1083,32 @@ void GLI_vDrawWorldTwoTrianglesWithUVs(struct GLD_tdstViewportAttributes_ *p_stV
         return;
     GLI_BIG_GLOBALS->p_stObj = NULL;
     GLI_M_vLockSpriteVertices(6);
-    DAT_007eb1ec[DAT_007eb1f0].stPosition = *p_stA;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition = *p_stB;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition = *p_stC;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition = *p_stD;
-    DAT_007eb1ec[DAT_007eb1f0 + 4].stPosition = *p_stE;
-    DAT_007eb1ec[DAT_007eb1f0 + 5].stPosition = *p_stF;
-    DAT_007eb1ec[DAT_007eb1f0].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 1].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 2].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 3].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 4].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 5].ulColor = ((unsigned long)(long)(GLI_BIG_GLOBALS->xGlobalAlpha * 255.0f) << 24) | 0xFFFFFF;
-    DAT_007eb1ec[DAT_007eb1f0].xU = xU0;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].xU = xU1;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].xU = xU1;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].xU = xU2;
-    DAT_007eb1ec[DAT_007eb1f0 + 4].xU = xU3;
-    DAT_007eb1ec[DAT_007eb1f0 + 5].xU = xU3;
-    DAT_007eb1ec[DAT_007eb1f0].xV = xV0;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].xV = xV0;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].xV = xV1;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].xV = xV2;
-    DAT_007eb1ec[DAT_007eb1f0 + 4].xV = xV2;
-    DAT_007eb1ec[DAT_007eb1f0 + 5].xV = xV3;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition = *p_stA;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition = *p_stB;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition = *p_stC;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition = *p_stD;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].stPosition = *p_stE;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].stPosition = *p_stF;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].ulColor = ((unsigned long)(long)(GLI_BIG_GLOBALS->xGlobalAlpha * 255.0f) << 24) | 0xFFFFFF;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xU = xU0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xU = xU1;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xU = xU1;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xU = xU2;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].xU = xU3;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].xU = xU3;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xV = xV0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xV = xV0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xV = xV1;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xV = xV2;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].xV = xV2;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].xV = xV3;
     GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
     GLI_M_vResetTextureTransform();
     GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stDynamicVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
     GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
-    GLI_g_p_stD3DDevice->lpVtbl->DrawPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, DAT_007eb1f0, 2);
-    DAT_007eb1f0 += 6;
-    DAT_005f5dec += 6;
+    GLI_g_p_stD3DDevice->lpVtbl->DrawPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, GLI_g_ulNextSpriteVertex, 2);
+    GLI_g_ulNextSpriteVertex += 6;
+    GLI_g_ulFirstSpriteVertex += 6;
 }
 
 void GLI_vDraw2DSpriteWithUVWithOptimization(struct GLD_tdstViewportAttributes_ *p_stVpt, float xLeft, float xRight, float xTop, float xBottom, float xU0, float xU1, float xV0, float xV1, struct GLI_tdstMaterial_ *hMaterial)
@@ -1137,16 +1131,16 @@ void GLI_vDraw2DSpriteWithUVWithOptimization(struct GLD_tdstViewportAttributes_ 
         GLI_vSetMaterialStatesOfSortedElement();
     }
     GLI_M_vLockScreenVertices(4);
-    DAT_007eb1e0[DAT_007eb1e8 + 1].xX = DAT_007eb1e0[DAT_007eb1e8 + 2].xX = xRight;
-    DAT_007eb1e0[DAT_007eb1e8].xX = DAT_007eb1e0[DAT_007eb1e8 + 3].xX = xLeft;
-    DAT_007eb1e0[DAT_007eb1e8].xY = DAT_007eb1e0[DAT_007eb1e8 + 1].xY = xTop;
-    DAT_007eb1e0[DAT_007eb1e8 + 2].xY = DAT_007eb1e0[DAT_007eb1e8 + 3].xY = xBottom;
-    DAT_007eb1e0[DAT_007eb1e8].ulColor = DAT_007eb1e0[DAT_007eb1e8 + 1].ulColor = DAT_007eb1e0[DAT_007eb1e8 + 2].ulColor = DAT_007eb1e0[DAT_007eb1e8 + 3].ulColor = GLI_M_ulColorOfBytes((unsigned char)(MTH_tdllInteger)(FUN_0047cd00() * hMaterial->stAmbient.xA * 255.0f), hMaterial->stAmbient.xR * 255.0f, hMaterial->stAmbient.xG * 255.0f, hMaterial->stAmbient.xB * 255.0f);
-    DAT_007eb1e0[DAT_007eb1e8].xU = DAT_007eb1e0[DAT_007eb1e8 + 3].xU = xU1;
-    DAT_007eb1e0[DAT_007eb1e8 + 1].xU = DAT_007eb1e0[DAT_007eb1e8 + 2].xU = xU0;
-    DAT_007eb1e0[DAT_007eb1e8].xV = DAT_007eb1e0[DAT_007eb1e8 + 1].xV = xV1;
-    DAT_007eb1e0[DAT_007eb1e8 + 2].xV = DAT_007eb1e0[DAT_007eb1e8 + 3].xV = xV0;
-    DAT_005f5df8[0]->lpVtbl->Unlock(DAT_005f5df8[0]);
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xX = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xX = xRight;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xX = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xX = xLeft;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xY = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xY = xTop;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xY = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xY = xBottom;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].ulColor = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].ulColor = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].ulColor = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].ulColor = GLI_M_ulColorOfBytes((unsigned char)(MTH_tdllInteger)(GLI_xGetGlobalAlpha() * hMaterial->stAmbient.xA * 255.0f), hMaterial->stAmbient.xR * 255.0f, hMaterial->stAmbient.xG * 255.0f, hMaterial->stAmbient.xB * 255.0f);
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xU = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xU = xU1;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xU = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xU = xU0;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xV = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xV = xV1;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xV = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xV = xV0;
+    GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
     GLI_M_vResetTextureTransform();
     lFogIsOn = GLI_BIG_GLOBALS->xFogIsOn;
     GLI_vFogOff();
@@ -1202,132 +1196,132 @@ void GLI_vDrawWorldSemiLookatSprite(struct MTH3D_tdstVector_ *p_stA, struct MTH3
     if (bFading)
     {
         GLI_M_vLockSpriteVertices(12);
-        DAT_007eb1ec[DAT_007eb1f0].stPosition.xX = stCentre.xX - stAxisX.xX - stAxisZ.xX;
-        DAT_007eb1ec[DAT_007eb1f0].stPosition.xY = stCentre.xY - stAxisX.xY - stAxisZ.xY;
-        DAT_007eb1ec[DAT_007eb1f0].stPosition.xZ = stCentre.xZ - stAxisX.xZ - stAxisZ.xZ;
-        DAT_007eb1ec[DAT_007eb1f0].xU = 0.0f;
-        DAT_007eb1ec[DAT_007eb1f0].xV = 0.0f;
-        DAT_007eb1ec[DAT_007eb1f0].ulColor = 0x00FFFFFF;
-        DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xX = stCentre.xX + stAxisX.xX - stAxisZ.xX;
-        DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xY = stCentre.xY + stAxisX.xY - stAxisZ.xY;
-        DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xZ = stCentre.xZ + stAxisX.xZ - stAxisZ.xZ;
-        DAT_007eb1ec[DAT_007eb1f0 + 1].xU = 1.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 1].xV = 0.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 1].ulColor = 0x00FFFFFF;
-        DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xX = stCentre.xX + stAxisX.xX;
-        DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xY = stCentre.xY + stAxisX.xY;
-        DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xZ = stCentre.xZ + stAxisX.xZ;
-        DAT_007eb1ec[DAT_007eb1f0 + 2].xU = 1.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 2].xV = 0.5f;
-        DAT_007eb1ec[DAT_007eb1f0 + 2].ulColor = 0xFFFFFFFF;
-        DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xX = stCentre.xX - stAxisX.xX - stAxisZ.xX;
-        DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xY = stCentre.xY - stAxisX.xY - stAxisZ.xY;
-        DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xZ = stCentre.xZ - stAxisX.xZ - stAxisZ.xZ;
-        DAT_007eb1ec[DAT_007eb1f0 + 3].xU = 0.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 3].xV = 0.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 3].ulColor = 0x00FFFFFF;
-        DAT_007eb1ec[DAT_007eb1f0 + 4].stPosition.xX = stCentre.xX + stAxisX.xX;
-        DAT_007eb1ec[DAT_007eb1f0 + 4].stPosition.xY = stCentre.xY + stAxisX.xY;
-        DAT_007eb1ec[DAT_007eb1f0 + 4].stPosition.xZ = stCentre.xZ + stAxisX.xZ;
-        DAT_007eb1ec[DAT_007eb1f0 + 4].xU = 1.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 4].xV = 0.5f;
-        DAT_007eb1ec[DAT_007eb1f0 + 4].ulColor = 0xFFFFFFFF;
-        DAT_007eb1ec[DAT_007eb1f0 + 5].stPosition.xX = stCentre.xX - stAxisX.xX;
-        DAT_007eb1ec[DAT_007eb1f0 + 5].stPosition.xY = stCentre.xY - stAxisX.xY;
-        DAT_007eb1ec[DAT_007eb1f0 + 5].stPosition.xZ = stCentre.xZ - stAxisX.xZ;
-        DAT_007eb1ec[DAT_007eb1f0 + 5].xU = 0.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 5].xV = 0.5f;
-        DAT_007eb1ec[DAT_007eb1f0 + 5].ulColor = 0xFFFFFFFF;
-        DAT_007eb1ec[DAT_007eb1f0 + 6].stPosition.xX = stCentre.xX - stAxisX.xX;
-        DAT_007eb1ec[DAT_007eb1f0 + 6].stPosition.xY = stCentre.xY - stAxisX.xY;
-        DAT_007eb1ec[DAT_007eb1f0 + 6].stPosition.xZ = stCentre.xZ - stAxisX.xZ;
-        DAT_007eb1ec[DAT_007eb1f0 + 6].xU = 0.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 6].xV = 0.5f;
-        DAT_007eb1ec[DAT_007eb1f0 + 6].ulColor = 0xFFFFFFFF;
-        DAT_007eb1ec[DAT_007eb1f0 + 7].stPosition.xX = stCentre.xX + stAxisX.xX;
-        DAT_007eb1ec[DAT_007eb1f0 + 7].stPosition.xY = stCentre.xY + stAxisX.xY;
-        DAT_007eb1ec[DAT_007eb1f0 + 7].stPosition.xZ = stCentre.xZ + stAxisX.xZ;
-        DAT_007eb1ec[DAT_007eb1f0 + 7].xU = 1.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 7].xV = 0.5f;
-        DAT_007eb1ec[DAT_007eb1f0 + 7].ulColor = 0xFFFFFFFF;
-        DAT_007eb1ec[DAT_007eb1f0 + 8].stPosition.xX = stCentre.xX + stAxisX.xX + stAxisZ.xX;
-        DAT_007eb1ec[DAT_007eb1f0 + 8].stPosition.xY = stCentre.xY + stAxisX.xY + stAxisZ.xY;
-        DAT_007eb1ec[DAT_007eb1f0 + 8].stPosition.xZ = stCentre.xZ + stAxisX.xZ + stAxisZ.xZ;
-        DAT_007eb1ec[DAT_007eb1f0 + 8].xU = 1.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 8].xV = 1.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 8].ulColor = 0x00FFFFFF;
-        DAT_007eb1ec[DAT_007eb1f0 + 9].stPosition.xX = stCentre.xX - stAxisX.xX;
-        DAT_007eb1ec[DAT_007eb1f0 + 9].stPosition.xY = stCentre.xY - stAxisX.xY;
-        DAT_007eb1ec[DAT_007eb1f0 + 9].stPosition.xZ = stCentre.xZ - stAxisX.xZ;
-        DAT_007eb1ec[DAT_007eb1f0 + 9].xU = 0.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 9].xV = 0.5f;
-        DAT_007eb1ec[DAT_007eb1f0 + 9].ulColor = 0xFFFFFFFF;
-        DAT_007eb1ec[DAT_007eb1f0 + 10].stPosition.xX = stCentre.xX + stAxisX.xX + stAxisZ.xX;
-        DAT_007eb1ec[DAT_007eb1f0 + 10].stPosition.xY = stCentre.xY + stAxisX.xY + stAxisZ.xY;
-        DAT_007eb1ec[DAT_007eb1f0 + 10].stPosition.xZ = stCentre.xZ + stAxisX.xZ + stAxisZ.xZ;
-        DAT_007eb1ec[DAT_007eb1f0 + 10].xU = 1.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 10].xV = 1.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 10].ulColor = 0x00FFFFFF;
-        DAT_007eb1ec[DAT_007eb1f0 + 11].stPosition.xX = stCentre.xX - stAxisX.xX + stAxisZ.xX;
-        DAT_007eb1ec[DAT_007eb1f0 + 11].stPosition.xY = stCentre.xY - stAxisX.xY + stAxisZ.xY;
-        DAT_007eb1ec[DAT_007eb1f0 + 11].stPosition.xZ = stCentre.xZ - stAxisX.xZ + stAxisZ.xZ;
-        DAT_007eb1ec[DAT_007eb1f0 + 11].xU = 0.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 11].xV = 1.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 11].ulColor = 0x00FFFFFF;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xX = stCentre.xX - stAxisX.xX - stAxisZ.xX;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xY = stCentre.xY - stAxisX.xY - stAxisZ.xY;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xZ = stCentre.xZ - stAxisX.xZ - stAxisZ.xZ;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xU = 0.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xV = 0.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].ulColor = 0x00FFFFFF;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xX = stCentre.xX + stAxisX.xX - stAxisZ.xX;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xY = stCentre.xY + stAxisX.xY - stAxisZ.xY;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xZ = stCentre.xZ + stAxisX.xZ - stAxisZ.xZ;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xU = 1.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xV = 0.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].ulColor = 0x00FFFFFF;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xX = stCentre.xX + stAxisX.xX;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xY = stCentre.xY + stAxisX.xY;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xZ = stCentre.xZ + stAxisX.xZ;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xU = 1.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xV = 0.5f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].ulColor = 0xFFFFFFFF;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xX = stCentre.xX - stAxisX.xX - stAxisZ.xX;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xY = stCentre.xY - stAxisX.xY - stAxisZ.xY;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xZ = stCentre.xZ - stAxisX.xZ - stAxisZ.xZ;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xU = 0.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xV = 0.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].ulColor = 0x00FFFFFF;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].stPosition.xX = stCentre.xX + stAxisX.xX;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].stPosition.xY = stCentre.xY + stAxisX.xY;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].stPosition.xZ = stCentre.xZ + stAxisX.xZ;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].xU = 1.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].xV = 0.5f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].ulColor = 0xFFFFFFFF;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].stPosition.xX = stCentre.xX - stAxisX.xX;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].stPosition.xY = stCentre.xY - stAxisX.xY;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].stPosition.xZ = stCentre.xZ - stAxisX.xZ;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].xU = 0.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].xV = 0.5f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].ulColor = 0xFFFFFFFF;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 6].stPosition.xX = stCentre.xX - stAxisX.xX;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 6].stPosition.xY = stCentre.xY - stAxisX.xY;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 6].stPosition.xZ = stCentre.xZ - stAxisX.xZ;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 6].xU = 0.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 6].xV = 0.5f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 6].ulColor = 0xFFFFFFFF;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 7].stPosition.xX = stCentre.xX + stAxisX.xX;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 7].stPosition.xY = stCentre.xY + stAxisX.xY;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 7].stPosition.xZ = stCentre.xZ + stAxisX.xZ;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 7].xU = 1.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 7].xV = 0.5f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 7].ulColor = 0xFFFFFFFF;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 8].stPosition.xX = stCentre.xX + stAxisX.xX + stAxisZ.xX;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 8].stPosition.xY = stCentre.xY + stAxisX.xY + stAxisZ.xY;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 8].stPosition.xZ = stCentre.xZ + stAxisX.xZ + stAxisZ.xZ;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 8].xU = 1.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 8].xV = 1.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 8].ulColor = 0x00FFFFFF;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 9].stPosition.xX = stCentre.xX - stAxisX.xX;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 9].stPosition.xY = stCentre.xY - stAxisX.xY;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 9].stPosition.xZ = stCentre.xZ - stAxisX.xZ;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 9].xU = 0.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 9].xV = 0.5f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 9].ulColor = 0xFFFFFFFF;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 10].stPosition.xX = stCentre.xX + stAxisX.xX + stAxisZ.xX;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 10].stPosition.xY = stCentre.xY + stAxisX.xY + stAxisZ.xY;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 10].stPosition.xZ = stCentre.xZ + stAxisX.xZ + stAxisZ.xZ;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 10].xU = 1.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 10].xV = 1.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 10].ulColor = 0x00FFFFFF;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 11].stPosition.xX = stCentre.xX - stAxisX.xX + stAxisZ.xX;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 11].stPosition.xY = stCentre.xY - stAxisX.xY + stAxisZ.xY;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 11].stPosition.xZ = stCentre.xZ - stAxisX.xZ + stAxisZ.xZ;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 11].xU = 0.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 11].xV = 1.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 11].ulColor = 0x00FFFFFF;
         GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
         GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stDynamicVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
         GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
-        GLI_g_p_stD3DDevice->lpVtbl->DrawPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, DAT_007eb1f0, 4);
-        DAT_007eb1f0 += 12;
-        DAT_005f5dec += 12;
+        GLI_g_p_stD3DDevice->lpVtbl->DrawPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, GLI_g_ulNextSpriteVertex, 4);
+        GLI_g_ulNextSpriteVertex += 12;
+        GLI_g_ulFirstSpriteVertex += 12;
     }
     else
     {
         xAlphaA *= 1.0f / 255.0f;
         xAlphaB *= 1.0f / 255.0f;
         GLI_M_vLockSpriteVertices(6);
-        DAT_007eb1ec[DAT_007eb1f0].stPosition.xX = stCentre.xX - stAxisX.xX - stAxisZ.xX;
-        DAT_007eb1ec[DAT_007eb1f0].stPosition.xY = stCentre.xY - stAxisX.xY - stAxisZ.xY;
-        DAT_007eb1ec[DAT_007eb1f0].stPosition.xZ = stCentre.xZ - stAxisX.xZ - stAxisZ.xZ;
-        DAT_007eb1ec[DAT_007eb1f0].xU = 0.0f;
-        DAT_007eb1ec[DAT_007eb1f0].xV = 0.0f;
-        DAT_007eb1ec[DAT_007eb1f0].ulColor = GLI_M_ulColorOfBytes((unsigned char)(long)(xAlphaA * 255.0f), 255, 255, 255);
-        DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xX = stCentre.xX + stAxisX.xX - stAxisZ.xX;
-        DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xY = stCentre.xY + stAxisX.xY - stAxisZ.xY;
-        DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xZ = stCentre.xZ + stAxisX.xZ - stAxisZ.xZ;
-        DAT_007eb1ec[DAT_007eb1f0 + 1].xU = 1.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 1].xV = 0.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 1].ulColor = GLI_M_ulColorOfBytes((unsigned char)(long)(xAlphaA * 255.0f), 255, 255, 255);
-        DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xX = stCentre.xX + stAxisX.xX + stAxisZ.xX;
-        DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xY = stCentre.xY + stAxisX.xY + stAxisZ.xY;
-        DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xZ = stCentre.xZ + stAxisX.xZ + stAxisZ.xZ;
-        DAT_007eb1ec[DAT_007eb1f0 + 2].xU = 1.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 2].xV = 1.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 2].ulColor = GLI_M_ulColorOfBytes((unsigned char)(long)(xAlphaB * 255.0f), 255, 255, 255);
-        DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xX = stCentre.xX - stAxisX.xX - stAxisZ.xX;
-        DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xY = stCentre.xY - stAxisX.xY - stAxisZ.xY;
-        DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xZ = stCentre.xZ - stAxisX.xZ - stAxisZ.xZ;
-        DAT_007eb1ec[DAT_007eb1f0 + 3].xU = 0.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 3].xV = 0.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 3].ulColor = GLI_M_ulColorOfBytes((unsigned char)(long)(xAlphaA * 255.0f), 255, 255, 255);
-        DAT_007eb1ec[DAT_007eb1f0 + 4].stPosition.xX = stCentre.xX + stAxisX.xX + stAxisZ.xX;
-        DAT_007eb1ec[DAT_007eb1f0 + 4].stPosition.xY = stCentre.xY + stAxisX.xY + stAxisZ.xY;
-        DAT_007eb1ec[DAT_007eb1f0 + 4].stPosition.xZ = stCentre.xZ + stAxisX.xZ + stAxisZ.xZ;
-        DAT_007eb1ec[DAT_007eb1f0 + 4].xU = 1.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 4].xV = 1.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 4].ulColor = GLI_M_ulColorOfBytes((unsigned char)(long)(xAlphaB * 255.0f), 255, 255, 255);
-        DAT_007eb1ec[DAT_007eb1f0 + 5].stPosition.xX = stCentre.xX - stAxisX.xX + stAxisZ.xX;
-        DAT_007eb1ec[DAT_007eb1f0 + 5].stPosition.xY = stCentre.xY - stAxisX.xY + stAxisZ.xY;
-        DAT_007eb1ec[DAT_007eb1f0 + 5].stPosition.xZ = stCentre.xZ - stAxisX.xZ + stAxisZ.xZ;
-        DAT_007eb1ec[DAT_007eb1f0 + 5].xU = 0.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 5].xV = 1.0f;
-        DAT_007eb1ec[DAT_007eb1f0 + 5].ulColor = GLI_M_ulColorOfBytes((unsigned char)(long)(xAlphaB * 255.0f), 255, 255, 255);
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xX = stCentre.xX - stAxisX.xX - stAxisZ.xX;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xY = stCentre.xY - stAxisX.xY - stAxisZ.xY;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xZ = stCentre.xZ - stAxisX.xZ - stAxisZ.xZ;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xU = 0.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xV = 0.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].ulColor = GLI_M_ulColorOfBytes((unsigned char)(long)(xAlphaA * 255.0f), 255, 255, 255);
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xX = stCentre.xX + stAxisX.xX - stAxisZ.xX;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xY = stCentre.xY + stAxisX.xY - stAxisZ.xY;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xZ = stCentre.xZ + stAxisX.xZ - stAxisZ.xZ;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xU = 1.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xV = 0.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].ulColor = GLI_M_ulColorOfBytes((unsigned char)(long)(xAlphaA * 255.0f), 255, 255, 255);
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xX = stCentre.xX + stAxisX.xX + stAxisZ.xX;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xY = stCentre.xY + stAxisX.xY + stAxisZ.xY;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xZ = stCentre.xZ + stAxisX.xZ + stAxisZ.xZ;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xU = 1.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xV = 1.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].ulColor = GLI_M_ulColorOfBytes((unsigned char)(long)(xAlphaB * 255.0f), 255, 255, 255);
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xX = stCentre.xX - stAxisX.xX - stAxisZ.xX;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xY = stCentre.xY - stAxisX.xY - stAxisZ.xY;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xZ = stCentre.xZ - stAxisX.xZ - stAxisZ.xZ;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xU = 0.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xV = 0.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].ulColor = GLI_M_ulColorOfBytes((unsigned char)(long)(xAlphaA * 255.0f), 255, 255, 255);
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].stPosition.xX = stCentre.xX + stAxisX.xX + stAxisZ.xX;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].stPosition.xY = stCentre.xY + stAxisX.xY + stAxisZ.xY;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].stPosition.xZ = stCentre.xZ + stAxisX.xZ + stAxisZ.xZ;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].xU = 1.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].xV = 1.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].ulColor = GLI_M_ulColorOfBytes((unsigned char)(long)(xAlphaB * 255.0f), 255, 255, 255);
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].stPosition.xX = stCentre.xX - stAxisX.xX + stAxisZ.xX;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].stPosition.xY = stCentre.xY - stAxisX.xY + stAxisZ.xY;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].stPosition.xZ = stCentre.xZ - stAxisX.xZ + stAxisZ.xZ;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].xU = 0.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].xV = 1.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].ulColor = GLI_M_ulColorOfBytes((unsigned char)(long)(xAlphaB * 255.0f), 255, 255, 255);
         GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
         GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stDynamicVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
         GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
-        GLI_g_p_stD3DDevice->lpVtbl->DrawPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, DAT_007eb1f0, 2);
-        DAT_007eb1f0 += 6;
-        DAT_005f5dec += 6;
+        GLI_g_p_stD3DDevice->lpVtbl->DrawPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, GLI_g_ulNextSpriteVertex, 2);
+        GLI_g_ulNextSpriteVertex += 6;
+        GLI_g_ulFirstSpriteVertex += 6;
     }
     GLI_BIG_GLOBALS->lDrawModeMask = lSavedMask;
     g_bTakeCareOfAnimationCoordination = 0;
@@ -1379,54 +1373,54 @@ void GLI_vDrawWorldSemiLookatSpriteWithUVs(struct MTH3D_tdstVector_ *p_stA, stru
     }
     GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &GLI_g_stIdentityMatrix);
     GLI_M_vLockSpriteVertices(6);
-    DAT_007eb1ec[DAT_007eb1f0].stPosition.xX = stCentre.xX - stAxisX.xX - stAxisZ.xX;
-    DAT_007eb1ec[DAT_007eb1f0].stPosition.xY = stCentre.xY - stAxisX.xY - stAxisZ.xY;
-    DAT_007eb1ec[DAT_007eb1f0].stPosition.xZ = stCentre.xZ - stAxisX.xZ - stAxisZ.xZ;
-    DAT_007eb1ec[DAT_007eb1f0].xU = xU0;
-    DAT_007eb1ec[DAT_007eb1f0].xV = xV0;
-    DAT_007eb1ec[DAT_007eb1f0].ulColor = 0xFFFFFFFF;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xX = stCentre.xX + stAxisX.xX - stAxisZ.xX;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xY = stCentre.xY + stAxisX.xY - stAxisZ.xY;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xZ = stCentre.xZ + stAxisX.xZ - stAxisZ.xZ;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].xU = xU1;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].xV = xV0;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].ulColor = 0xFFFFFFFF;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xX = stCentre.xX + stAxisX.xX + stAxisZ.xX;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xY = stCentre.xY + stAxisX.xY + stAxisZ.xY;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xZ = stCentre.xZ + stAxisX.xZ + stAxisZ.xZ;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].xU = xU1;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].xV = xV1;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].ulColor = 0xFFFFFFFF;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xX = stCentre.xX - stAxisX.xX - stAxisZ.xX;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xY = stCentre.xY - stAxisX.xY - stAxisZ.xY;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xZ = stCentre.xZ - stAxisX.xZ - stAxisZ.xZ;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].xU = xU0;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].xV = xV0;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].ulColor = 0xFFFFFFFF;
-    DAT_007eb1ec[DAT_007eb1f0 + 4].stPosition.xX = stCentre.xX + stAxisX.xX + stAxisZ.xX;
-    DAT_007eb1ec[DAT_007eb1f0 + 4].stPosition.xY = stCentre.xY + stAxisX.xY + stAxisZ.xY;
-    DAT_007eb1ec[DAT_007eb1f0 + 4].stPosition.xZ = stCentre.xZ + stAxisX.xZ + stAxisZ.xZ;
-    DAT_007eb1ec[DAT_007eb1f0 + 4].xU = xU1;
-    DAT_007eb1ec[DAT_007eb1f0 + 4].xV = xV1;
-    DAT_007eb1ec[DAT_007eb1f0 + 4].ulColor = 0xFFFFFFFF;
-    DAT_007eb1ec[DAT_007eb1f0 + 5].stPosition.xX = stCentre.xX - stAxisX.xX + stAxisZ.xX;
-    DAT_007eb1ec[DAT_007eb1f0 + 5].stPosition.xY = stCentre.xY - stAxisX.xY + stAxisZ.xY;
-    DAT_007eb1ec[DAT_007eb1f0 + 5].stPosition.xZ = stCentre.xZ - stAxisX.xZ + stAxisZ.xZ;
-    DAT_007eb1ec[DAT_007eb1f0 + 5].xU = xU0;
-    DAT_007eb1ec[DAT_007eb1f0 + 5].xV = xV1;
-    DAT_007eb1ec[DAT_007eb1f0 + 5].ulColor = 0xFFFFFFFF;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xX = stCentre.xX - stAxisX.xX - stAxisZ.xX;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xY = stCentre.xY - stAxisX.xY - stAxisZ.xY;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xZ = stCentre.xZ - stAxisX.xZ - stAxisZ.xZ;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xU = xU0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xV = xV0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].ulColor = 0xFFFFFFFF;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xX = stCentre.xX + stAxisX.xX - stAxisZ.xX;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xY = stCentre.xY + stAxisX.xY - stAxisZ.xY;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xZ = stCentre.xZ + stAxisX.xZ - stAxisZ.xZ;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xU = xU1;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xV = xV0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].ulColor = 0xFFFFFFFF;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xX = stCentre.xX + stAxisX.xX + stAxisZ.xX;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xY = stCentre.xY + stAxisX.xY + stAxisZ.xY;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xZ = stCentre.xZ + stAxisX.xZ + stAxisZ.xZ;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xU = xU1;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xV = xV1;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].ulColor = 0xFFFFFFFF;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xX = stCentre.xX - stAxisX.xX - stAxisZ.xX;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xY = stCentre.xY - stAxisX.xY - stAxisZ.xY;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xZ = stCentre.xZ - stAxisX.xZ - stAxisZ.xZ;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xU = xU0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xV = xV0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].ulColor = 0xFFFFFFFF;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].stPosition.xX = stCentre.xX + stAxisX.xX + stAxisZ.xX;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].stPosition.xY = stCentre.xY + stAxisX.xY + stAxisZ.xY;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].stPosition.xZ = stCentre.xZ + stAxisX.xZ + stAxisZ.xZ;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].xU = xU1;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].xV = xV1;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].ulColor = 0xFFFFFFFF;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].stPosition.xX = stCentre.xX - stAxisX.xX + stAxisZ.xX;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].stPosition.xY = stCentre.xY - stAxisX.xY + stAxisZ.xY;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].stPosition.xZ = stCentre.xZ - stAxisX.xZ + stAxisZ.xZ;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].xU = xU0;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].xV = xV1;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].ulColor = 0xFFFFFFFF;
     GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
     GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stDynamicVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
     GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
-    GLI_g_p_stD3DDevice->lpVtbl->DrawPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, DAT_007eb1f0, 2);
-    DAT_007eb1f0 += 6;
-    DAT_005f5dec += 6;
+    GLI_g_p_stD3DDevice->lpVtbl->DrawPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, GLI_g_ulNextSpriteVertex, 2);
+    GLI_g_ulNextSpriteVertex += 6;
+    GLI_g_ulFirstSpriteVertex += 6;
     GLI_BIG_GLOBALS->lDrawModeMask = lSavedMask;
     g_bTakeCareOfAnimationCoordination = 0;
     g_bOneShotAnim = 0;
 }
 
-void FUN_00477190(struct GLD_tdstViewportAttributes_ *p_stVpt, float *p_xLeft, float *p_xTop, float *p_xRight, float *p_xBottom, struct GLI_tdstMaterial_ *hMaterial)
+void GLI_vBegin2DSpriteWithPercent(struct GLD_tdstViewportAttributes_ *p_stVpt, float *p_xLeft, float *p_xTop, float *p_xRight, float *p_xBottom, struct GLI_tdstMaterial_ *hMaterial)
 {
     float xRatio;
 
@@ -1452,44 +1446,44 @@ void FUN_00477190(struct GLD_tdstViewportAttributes_ *p_stVpt, float *p_xLeft, f
     if (g_GLI_bForceAAAColor)
     {
         unsigned long ulAlpha = GLI_BIG_GLOBALS->ulColorInitForSprite & 0xFF000000;
-        unsigned long ulColor = (((DAT_007e3a8c[0] << 8) | DAT_007e3a8c[1]) << 8) | DAT_007e3a8c[2] | ulAlpha;
+        unsigned long ulColor = (((GLI_g_a3_ucForcedColor[0] << 8) | GLI_g_a3_ucForcedColor[1]) << 8) | GLI_g_a3_ucForcedColor[2] | ulAlpha;
 
-        DAT_007eb1e0[DAT_007eb1e8].ulColor = DAT_007eb1e0[DAT_007eb1e8 + 1].ulColor = ulAlpha | 0xFFFFFF;
-        DAT_007eb1e0[DAT_007eb1e8 + 2].ulColor = DAT_007eb1e0[DAT_007eb1e8 + 3].ulColor = ulColor;
+        GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].ulColor = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].ulColor = ulAlpha | 0xFFFFFF;
+        GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].ulColor = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].ulColor = ulColor;
     }
     else
-        DAT_007eb1e0[DAT_007eb1e8].ulColor = DAT_007eb1e0[DAT_007eb1e8 + 1].ulColor = DAT_007eb1e0[DAT_007eb1e8 + 2].ulColor = DAT_007eb1e0[DAT_007eb1e8 + 3].ulColor = GLI_BIG_GLOBALS->ulColorInitForSprite;
+        GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].ulColor = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].ulColor = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].ulColor = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].ulColor = GLI_BIG_GLOBALS->ulColorInitForSprite;
 }
 
 void GLI_vDraw2DSpriteWithPercent(struct GLD_tdstViewportAttributes_ *p_stVpt, float xLeft, float xTop, float xRight, float xBottom, struct GLI_tdstMaterial_ *hMaterial)
 {
     long xFogIsOn;
 
-    FUN_00477190(p_stVpt, &xLeft, &xTop, &xRight, &xBottom, hMaterial);
-    DAT_007eb1e0[DAT_007eb1e8 + 2].xX = xRight;
-    DAT_007eb1e0[DAT_007eb1e8 + 1].xX = xRight;
-    DAT_007eb1e0[DAT_007eb1e8 + 3].xX = xLeft;
-    DAT_007eb1e0[DAT_007eb1e8].xX = xLeft;
-    DAT_007eb1e0[DAT_007eb1e8 + 1].xY = xTop;
-    DAT_007eb1e0[DAT_007eb1e8].xY = xTop;
-    DAT_007eb1e0[DAT_007eb1e8 + 3].xY = xBottom;
-    DAT_007eb1e0[DAT_007eb1e8 + 2].xY = xBottom;
-    DAT_007eb1e0[DAT_007eb1e8].xU = 0.0f;
-    DAT_007eb1e0[DAT_007eb1e8 + 1].xU = 1.0f;
-    DAT_007eb1e0[DAT_007eb1e8 + 2].xU = 1.0f;
-    DAT_007eb1e0[DAT_007eb1e8 + 3].xU = 0.0f;
-    DAT_007eb1e0[DAT_007eb1e8].xV = 1.0f;
-    DAT_007eb1e0[DAT_007eb1e8 + 1].xV = 1.0f;
-    DAT_007eb1e0[DAT_007eb1e8 + 2].xV = 0.0f;
-    DAT_007eb1e0[DAT_007eb1e8 + 3].xV = 0.0f;
-    DAT_005f5df8[0]->lpVtbl->Unlock(DAT_005f5df8[0]);
+    GLI_vBegin2DSpriteWithPercent(p_stVpt, &xLeft, &xTop, &xRight, &xBottom, hMaterial);
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xX = xRight;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xX = xRight;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xX = xLeft;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xX = xLeft;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xY = xTop;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xY = xTop;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xY = xBottom;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xY = xBottom;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xU = 0.0f;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xU = 1.0f;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xU = 1.0f;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xU = 0.0f;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xV = 1.0f;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xV = 1.0f;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xV = 0.0f;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xV = 0.0f;
+    GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
     xFogIsOn = GLI_BIG_GLOBALS->xFogIsOn;
     GLI_vFogOff();
-    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, DAT_00637dc4, DAT_007eb1e8);
-    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, DAT_005f5df8[0], sizeof(struct GLI_tdstScreenVertex_));
+    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextScreenVertex);
+    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_a2_p_stScreenVertexBuffers[0], sizeof(struct GLI_tdstScreenVertex_));
     GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
     GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, 4, 0, 2);
-    DAT_007eb1e8 += 4;
+    GLI_g_ulNextScreenVertex += 4;
     if (xFogIsOn == 1)
         GLI_vFogOn();
 }
@@ -1498,31 +1492,31 @@ void GLI_vDraw2DSpriteWithPercentAndUVs(struct GLD_tdstViewportAttributes_ *p_st
 {
     long xFogIsOn;
 
-    FUN_00477190(p_stVpt, &xLeft, &xTop, &xRight, &xBottom, hMaterial);
-    DAT_007eb1e0[DAT_007eb1e8 + 2].xX = xRight;
-    DAT_007eb1e0[DAT_007eb1e8 + 1].xX = xRight;
-    DAT_007eb1e0[DAT_007eb1e8 + 3].xX = xLeft;
-    DAT_007eb1e0[DAT_007eb1e8].xX = xLeft;
-    DAT_007eb1e0[DAT_007eb1e8 + 1].xY = xTop;
-    DAT_007eb1e0[DAT_007eb1e8].xY = xTop;
-    DAT_007eb1e0[DAT_007eb1e8 + 3].xY = xBottom;
-    DAT_007eb1e0[DAT_007eb1e8 + 2].xY = xBottom;
-    DAT_007eb1e0[DAT_007eb1e8].xU = xULeft;
-    DAT_007eb1e0[DAT_007eb1e8 + 1].xU = xURight;
-    DAT_007eb1e0[DAT_007eb1e8 + 2].xU = xURight;
-    DAT_007eb1e0[DAT_007eb1e8 + 3].xU = xULeft;
-    DAT_007eb1e0[DAT_007eb1e8].xV = 1.0f - xVTop;
-    DAT_007eb1e0[DAT_007eb1e8 + 1].xV = 1.0f - xVTop;
-    DAT_007eb1e0[DAT_007eb1e8 + 2].xV = 1.0f - xVBottom;
-    DAT_007eb1e0[DAT_007eb1e8 + 3].xV = 1.0f - xVBottom;
-    DAT_005f5df8[0]->lpVtbl->Unlock(DAT_005f5df8[0]);
+    GLI_vBegin2DSpriteWithPercent(p_stVpt, &xLeft, &xTop, &xRight, &xBottom, hMaterial);
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xX = xRight;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xX = xRight;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xX = xLeft;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xX = xLeft;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xY = xTop;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xY = xTop;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xY = xBottom;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xY = xBottom;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xU = xULeft;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xU = xURight;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xU = xURight;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xU = xULeft;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xV = 1.0f - xVTop;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xV = 1.0f - xVTop;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xV = 1.0f - xVBottom;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xV = 1.0f - xVBottom;
+    GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
     xFogIsOn = GLI_BIG_GLOBALS->xFogIsOn;
     GLI_vFogOff();
-    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, DAT_00637dc4, DAT_007eb1e8);
-    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, DAT_005f5df8[0], sizeof(struct GLI_tdstScreenVertex_));
+    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextScreenVertex);
+    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_a2_p_stScreenVertexBuffers[0], sizeof(struct GLI_tdstScreenVertex_));
     GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
     GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, 4, 0, 2);
-    DAT_007eb1e8 += 4;
+    GLI_g_ulNextScreenVertex += 4;
     if (xFogIsOn == 1)
         GLI_vFogOn();
 }
@@ -1533,7 +1527,7 @@ void GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(struct GLD_tdstViewportAttribut
     float xWidth, xHeight, xCorner;
     double xDiagonal;
 
-    FUN_00477190(p_stVpt, &xLeft, &xTop, &xRight, &xBottom, hMaterial);
+    GLI_vBegin2DSpriteWithPercent(p_stVpt, &xLeft, &xTop, &xRight, &xBottom, hMaterial);
     xWidth = xRight - xLeft;
     xHeight = xBottom - xTop;
     xRight = MTH_M_xSqrt(xWidth * xWidth + xHeight * xHeight) * 0.5f;
@@ -1541,25 +1535,25 @@ void GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(struct GLD_tdstViewportAttribut
     xTop = xTop + xHeight * 0.5f;
     xDiagonal = atan(xHeight / xWidth);
     xAngle = -xAngle;
-    DAT_007eb1e0[DAT_007eb1e8].xX = (float)(xRight * MTH_M_xCos((float)(MTH_M_xAdd(xAngle, 3.1416f) - xDiagonal))) + xLeft;
-    DAT_007eb1e0[DAT_007eb1e8].xY = (float)(xRight * MTH_M_xSin((float)(MTH_M_xAdd(xAngle, 3.1416f) - xDiagonal))) + xTop;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xX = (float)(xRight * MTH_M_xCos((float)(MTH_M_xAdd(xAngle, 3.1416f) - xDiagonal))) + xLeft;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xY = (float)(xRight * MTH_M_xSin((float)(MTH_M_xAdd(xAngle, 3.1416f) - xDiagonal))) + xTop;
     xBottom = xAngle + xDiagonal;
-    DAT_007eb1e0[DAT_007eb1e8 + 1].xX = (float)(xRight * MTH_M_xCos(xBottom)) + xLeft;
-    DAT_007eb1e0[DAT_007eb1e8 + 1].xY = (float)(xRight * MTH_M_xSin(xBottom)) + xTop;
-    DAT_007eb1e0[DAT_007eb1e8 + 2].xX = (float)(xRight * MTH_M_xCos((float)(xAngle - xDiagonal))) + xLeft;
-    DAT_007eb1e0[DAT_007eb1e8 + 2].xY = (float)(xRight * MTH_M_xSin((float)(xAngle - xDiagonal))) + xTop;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xX = (float)(xRight * MTH_M_xCos(xBottom)) + xLeft;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xY = (float)(xRight * MTH_M_xSin(xBottom)) + xTop;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xX = (float)(xRight * MTH_M_xCos((float)(xAngle - xDiagonal))) + xLeft;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xY = (float)(xRight * MTH_M_xSin((float)(xAngle - xDiagonal))) + xTop;
     xCorner = MTH_M_xAdd(xBottom, 3.1416f);
-    DAT_007eb1e0[DAT_007eb1e8 + 3].xX = (float)(xRight * MTH_M_xCos(xCorner)) + xLeft;
-    DAT_007eb1e0[DAT_007eb1e8 + 3].xY = (float)(xRight * MTH_M_xSin(xCorner)) + xTop;
-    DAT_007eb1e0[DAT_007eb1e8 + 3].xU = xULeft;
-    DAT_007eb1e0[DAT_007eb1e8 + 2].xU = xURight;
-    DAT_007eb1e0[DAT_007eb1e8 + 1].xU = xURight;
-    DAT_007eb1e0[DAT_007eb1e8].xU = xULeft;
-    DAT_007eb1e0[DAT_007eb1e8 + 3].xV = 1.0f - xVTop;
-    DAT_007eb1e0[DAT_007eb1e8 + 2].xV = 1.0f - xVTop;
-    DAT_007eb1e0[DAT_007eb1e8 + 1].xV = 1.0f - xVBottom;
-    DAT_007eb1e0[DAT_007eb1e8].xV = 1.0f - xVBottom;
-    DAT_005f5df8[0]->lpVtbl->Unlock(DAT_005f5df8[0]);
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xX = (float)(xRight * MTH_M_xCos(xCorner)) + xLeft;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xY = (float)(xRight * MTH_M_xSin(xCorner)) + xTop;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xU = xULeft;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xU = xURight;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xU = xURight;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xU = xULeft;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xV = 1.0f - xVTop;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xV = 1.0f - xVTop;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xV = 1.0f - xVBottom;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xV = 1.0f - xVBottom;
+    GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
     xFogIsOn = GLI_BIG_GLOBALS->xFogIsOn;
     GLI_vFogOff();
     GLI_M_vDrawScreenQuad();
@@ -1572,20 +1566,20 @@ void GLI_vDraw2DRectangleWithColor(float xLeft, float xRight, float xTop, float 
     long lFogIsOn;
 
     GLI_M_vLockScreenVertices(4);
-    DAT_007eb1e0[DAT_007eb1e8].ulColor = DAT_007eb1e0[DAT_007eb1e8 + 1].ulColor = DAT_007eb1e0[DAT_007eb1e8 + 2].ulColor = DAT_007eb1e0[DAT_007eb1e8 + 3].ulColor = ulColor;
-    DAT_007eb1e0[DAT_007eb1e8].xX = DAT_007eb1e0[DAT_007eb1e8 + 3].xX = (float)(long)xLeft;
-    DAT_007eb1e0[DAT_007eb1e8].xY = DAT_007eb1e0[DAT_007eb1e8 + 1].xY = (float)(long)xTop;
-    DAT_007eb1e0[DAT_007eb1e8 + 1].xX = DAT_007eb1e0[DAT_007eb1e8 + 2].xX = (float)(long)xRight;
-    DAT_007eb1e0[DAT_007eb1e8 + 2].xY = DAT_007eb1e0[DAT_007eb1e8 + 3].xY = (float)(long)xBottom;
-    DAT_007eb1e0[DAT_007eb1e8].xU = 1.0f;
-    DAT_007eb1e0[DAT_007eb1e8 + 1].xU = 0.0f;
-    DAT_007eb1e0[DAT_007eb1e8 + 2].xU = 0.0f;
-    DAT_007eb1e0[DAT_007eb1e8 + 3].xU = 1.0f;
-    DAT_007eb1e0[DAT_007eb1e8].xV = 0.0f;
-    DAT_007eb1e0[DAT_007eb1e8 + 1].xV = 0.0f;
-    DAT_007eb1e0[DAT_007eb1e8 + 2].xV = 1.0f;
-    DAT_007eb1e0[DAT_007eb1e8 + 3].xV = 1.0f;
-    DAT_005f5df8[0]->lpVtbl->Unlock(DAT_005f5df8[0]);
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].ulColor = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].ulColor = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].ulColor = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].ulColor = ulColor;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xX = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xX = (float)(long)xLeft;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xY = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xY = (float)(long)xTop;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xX = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xX = (float)(long)xRight;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xY = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xY = (float)(long)xBottom;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xU = 1.0f;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xU = 0.0f;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xU = 0.0f;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xU = 1.0f;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xV = 0.0f;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xV = 0.0f;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xV = 1.0f;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xV = 1.0f;
+    GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
     GLI_vBeginDrawState();
     GLI_BIG_GLOBALS->p_stObj = NULL;
@@ -1628,35 +1622,35 @@ void GLI_vDraw2DRectangleWithColor(float xLeft, float xRight, float xTop, float 
         GLI_vFogOn();
 }
 
-void FUN_004782e0(float (*d_a4_xCorner)[4], float (*d_a2_xUV)[2])
+void GLI_vDrawScreenQuadWithUVs(float (*d_a4_xCorner)[4], float (*d_a2_xUV)[2])
 {
     GLI_M_vLockScreenVertices(4);
     GLI_BIG_GLOBALS->p_stObj = NULL;
-    DAT_007eb1e0[DAT_007eb1e8].ulColor = DAT_007eb1e0[DAT_007eb1e8 + 1].ulColor = DAT_007eb1e0[DAT_007eb1e8 + 2].ulColor = DAT_007eb1e0[DAT_007eb1e8 + 3].ulColor = 0xFFFFFFFF;
-    DAT_007eb1e0[DAT_007eb1e8].xX = d_a4_xCorner[0][0];
-    DAT_007eb1e0[DAT_007eb1e8].xY = d_a4_xCorner[0][1];
-    DAT_007eb1e0[DAT_007eb1e8 + 1].xX = d_a4_xCorner[1][0];
-    DAT_007eb1e0[DAT_007eb1e8 + 1].xY = d_a4_xCorner[1][1];
-    DAT_007eb1e0[DAT_007eb1e8 + 2].xX = d_a4_xCorner[2][0];
-    DAT_007eb1e0[DAT_007eb1e8 + 2].xY = d_a4_xCorner[2][1];
-    DAT_007eb1e0[DAT_007eb1e8 + 3].xX = d_a4_xCorner[3][0];
-    DAT_007eb1e0[DAT_007eb1e8 + 3].xY = d_a4_xCorner[3][1];
-    DAT_007eb1e0[DAT_007eb1e8].xZ = DAT_007eb1e0[DAT_007eb1e8 + 1].xZ = DAT_007eb1e0[DAT_007eb1e8 + 2].xZ = DAT_007eb1e0[DAT_007eb1e8 + 3].xZ = 1.0f;
-    DAT_007eb1e0[DAT_007eb1e8 + 2].xU = d_a2_xUV[0][0];
-    DAT_007eb1e0[DAT_007eb1e8 + 2].xV = d_a2_xUV[0][1];
-    DAT_007eb1e0[DAT_007eb1e8 + 3].xU = d_a2_xUV[1][0];
-    DAT_007eb1e0[DAT_007eb1e8 + 3].xV = d_a2_xUV[1][1];
-    DAT_007eb1e0[DAT_007eb1e8].xU = d_a2_xUV[2][0];
-    DAT_007eb1e0[DAT_007eb1e8].xV = d_a2_xUV[2][1];
-    DAT_007eb1e0[DAT_007eb1e8 + 1].xU = d_a2_xUV[3][0];
-    DAT_007eb1e0[DAT_007eb1e8 + 1].xV = d_a2_xUV[3][1];
-    DAT_005f5df8[0]->lpVtbl->Unlock(DAT_005f5df8[0]);
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].ulColor = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].ulColor = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].ulColor = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].ulColor = 0xFFFFFFFF;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xX = d_a4_xCorner[0][0];
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xY = d_a4_xCorner[0][1];
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xX = d_a4_xCorner[1][0];
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xY = d_a4_xCorner[1][1];
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xX = d_a4_xCorner[2][0];
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xY = d_a4_xCorner[2][1];
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xX = d_a4_xCorner[3][0];
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xY = d_a4_xCorner[3][1];
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xZ = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xZ = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xZ = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xZ = 1.0f;
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xU = d_a2_xUV[0][0];
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xV = d_a2_xUV[0][1];
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xU = d_a2_xUV[1][0];
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xV = d_a2_xUV[1][1];
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xU = d_a2_xUV[2][0];
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xV = d_a2_xUV[2][1];
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xU = d_a2_xUV[3][0];
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xV = d_a2_xUV[3][1];
+    GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, D3DRS_ZWRITEENABLE, FALSE);
     GLI_M_vDrawScreenQuad();
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, D3DRS_ZWRITEENABLE, TRUE);
     GLI_M_vLockScreenVertices(0);
-    DAT_007eb1e0[DAT_007eb1e8].xZ = DAT_007eb1e0[DAT_007eb1e8 + 1].xZ = DAT_007eb1e0[DAT_007eb1e8 + 2].xZ = DAT_007eb1e0[DAT_007eb1e8 + 3].xZ = 0.0f;
-    DAT_005f5df8[0]->lpVtbl->Unlock(DAT_005f5df8[0]);
+    GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xZ = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xZ = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xZ = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xZ = 0.0f;
+    GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
 }
 
 void GLI_vAddLifeBars(float PosRightX, float PosBottomY, float CirclePerCent, float CurrentLife, float MaxLife, float CenterIcon, struct GLI_tdstMaterial_ *pMat, float fAlpha)
@@ -1776,10 +1770,10 @@ void GLI_vDisplayLifeBars(void)
         fTexRadiusY = LB_CircleCenter[1] - LB_Circle[3];
         fCos1 = (float)cos(fCurrAngle);
         fSin1 = (float)sin(fCurrAngle);
-        p_stVertex = (struct GLI_tdstScreenVertex_ *)DAT_007eb1dc;
-        if (FAILED(DAT_005f5df8[1]->lpVtbl->Lock(DAT_005f5df8[1], 0, 0, (BYTE **)&DAT_007eb1dc, D3DLOCK_DISCARD)))
+        p_stVertex = (struct GLI_tdstScreenVertex_ *)GLI_g_d_vLifeBarVertices;
+        if (FAILED(GLI_g_a2_p_stScreenVertexBuffers[1]->lpVtbl->Lock(GLI_g_a2_p_stScreenVertexBuffers[1], 0, 0, (BYTE **)&GLI_g_d_vLifeBarVertices, D3DLOCK_DISCARD)))
         {
-            DAT_007eb1dc = NULL;
+            GLI_g_d_vLifeBarVertices = NULL;
             return;
         }
         p_stVertex->xX = fCenterX;
@@ -1823,18 +1817,18 @@ void GLI_vDisplayLifeBars(void)
             p_stVertex++;
             ulNbTriangles++;
         }
-        DAT_005f5df8[1]->lpVtbl->Unlock(DAT_005f5df8[1]);
-        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, DAT_005f5df8[1], sizeof(struct GLI_tdstScreenVertex_));
+        GLI_g_a2_p_stScreenVertexBuffers[1]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[1]);
+        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_a2_p_stScreenVertexBuffers[1], sizeof(struct GLI_tdstScreenVertex_));
         GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
         GLI_g_p_stD3DDevice->lpVtbl->DrawPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLEFAN, 0, ulNbTriangles);
     }
 
     GLI_M_vLockScreenVertices(ulNbVertices);
     GLI_M_vResetTextureTransform();
-    p_stVertex = &DAT_007eb1e0[DAT_007eb1e8];
+    p_stVertex = &GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex];
     for (i = 0; i < ulNbVertices; i++)
         p_stVertex[i].ulColor = ulColor;
-    p_stVertex = &DAT_007eb1e0[DAT_007eb1e8];
+    p_stVertex = &GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex];
     p_stVertex->xX = fXLeft;
     p_stVertex->xY = fYTop;
     p_stVertex->xU = LB_MainPart[0];
@@ -1930,12 +1924,12 @@ void GLI_vDisplayLifeBars(void)
         p_stVertex->xV = LB_Icon[1];
         p_stVertex++;
     }
-    DAT_005f5df8[0]->lpVtbl->Unlock(DAT_005f5df8[0]);
-    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, DAT_00637dc4, DAT_007eb1e8);
-    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, DAT_005f5df8[0], sizeof(struct GLI_tdstScreenVertex_));
+    GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
+    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextScreenVertex);
+    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_a2_p_stScreenVertexBuffers[0], sizeof(struct GLI_tdstScreenVertex_));
     GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
     GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, ulNbVertices, 0, ulNbVertices / 2);
-    DAT_007eb1e8 += 16;
+    GLI_g_ulNextScreenVertex += 16;
 
     ulNbLifeVertices = 0;
     a3_b[0] = FALSE;
@@ -1967,10 +1961,10 @@ void GLI_vDisplayLifeBars(void)
         a3_fU[1] = LB_BarMiddle[0];
     }
     GLI_M_vLockScreenVertices(ulNbLifeVertices);
-    p_stVertex = &DAT_007eb1e0[DAT_007eb1e8];
+    p_stVertex = &GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex];
     for (i = 0; i < ulNbLifeVertices; i++)
         p_stVertex[i].ulColor = ulColor;
-    p_stVertex = &DAT_007eb1e0[DAT_007eb1e8];
+    p_stVertex = &GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex];
     if (a3_b[0])
     {
         p_stVertex->xX = a3_fX[0];
@@ -2040,15 +2034,15 @@ void GLI_vDisplayLifeBars(void)
         p_stVertex->xV = LB_BarLeft[1];
         p_stVertex++;
     }
-    DAT_005f5df8[0]->lpVtbl->Unlock(DAT_005f5df8[0]);
+    GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
     if (ulNbLifeVertices)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, DAT_00637dc4, DAT_007eb1e8);
-        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, DAT_005f5df8[0], sizeof(struct GLI_tdstScreenVertex_));
+        GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextScreenVertex);
+        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_a2_p_stScreenVertexBuffers[0], sizeof(struct GLI_tdstScreenVertex_));
         GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
         GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, ulNbLifeVertices, 0, ulNbLifeVertices / 2);
     }
-    DAT_007eb1e8 += ulNbLifeVertices;
+    GLI_g_ulNextScreenVertex += ulNbLifeVertices;
     if (bFogIsOn == TRUE)
         GLI_vFogOn();
 }
@@ -2108,10 +2102,10 @@ void GLI_vDisplayBigBossLifeBars(void)
 
     GLI_M_vLockScreenVertices(ulNbVertices);
     GLI_M_vResetTextureTransform();
-    p_stVertex = &DAT_007eb1e0[DAT_007eb1e8];
+    p_stVertex = &GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex];
     for (i = 0; i < ulNbVertices; i++)
         p_stVertex[i].ulColor = ulColor;
-    p_stVertex = &DAT_007eb1e0[DAT_007eb1e8];
+    p_stVertex = &GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex];
     p_stVertex->xX = fXLeft;
     p_stVertex->xY = fYTop;
     p_stVertex->xU = BBLB_MainPart[0];
@@ -2202,12 +2196,12 @@ void GLI_vDisplayBigBossLifeBars(void)
         p_stVertex->xV = BBLB_Icones[iCurrentIcon][1];
         p_stVertex++;
     }
-    DAT_005f5df8[0]->lpVtbl->Unlock(DAT_005f5df8[0]);
-    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, DAT_00637dc4, DAT_007eb1e8);
-    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, DAT_005f5df8[0], sizeof(struct GLI_tdstScreenVertex_));
+    GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
+    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextScreenVertex);
+    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_a2_p_stScreenVertexBuffers[0], sizeof(struct GLI_tdstScreenVertex_));
     GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
     GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, ulNbVertices, 0, ulNbVertices / 2);
-    DAT_007eb1e8 += ulNbVertices;
+    GLI_g_ulNextScreenVertex += ulNbVertices;
 
     ulNbLifeVertices = 0;
     a3_b[0] = FALSE;
@@ -2239,10 +2233,10 @@ void GLI_vDisplayBigBossLifeBars(void)
         a3_fU[1] = BBLB_BarMiddle[0];
     }
     GLI_M_vLockScreenVertices(ulNbLifeVertices);
-    p_stVertex = &DAT_007eb1e0[DAT_007eb1e8];
+    p_stVertex = &GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex];
     for (i = 0; i < ulNbLifeVertices; i++)
         p_stVertex[i].ulColor = ulColor;
-    p_stVertex = &DAT_007eb1e0[DAT_007eb1e8];
+    p_stVertex = &GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex];
     if (a3_b[0])
     {
         p_stVertex->xX = a3_fX[0];
@@ -2312,33 +2306,33 @@ void GLI_vDisplayBigBossLifeBars(void)
         p_stVertex->xV = BBLB_BarLeft[1];
         p_stVertex++;
     }
-    DAT_005f5df8[0]->lpVtbl->Unlock(DAT_005f5df8[0]);
+    GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
     if (ulNbLifeVertices)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, DAT_00637dc4, DAT_007eb1e8);
-        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, DAT_005f5df8[0], sizeof(struct GLI_tdstScreenVertex_));
+        GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextScreenVertex);
+        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_a2_p_stScreenVertexBuffers[0], sizeof(struct GLI_tdstScreenVertex_));
         GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
         GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, ulNbLifeVertices, 0, ulNbLifeVertices / 2);
     }
-    DAT_007eb1e8 += ulNbLifeVertices;
+    GLI_g_ulNextScreenVertex += ulNbLifeVertices;
     if (bFogIsOn == TRUE)
         GLI_vFogOn();
 }
 
-void FUN_0047a6e0(struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulTopInPercent, unsigned long ulHeightInPercent)
+void GLI_vDrawCinemascopeBands(struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulTopInPercent, unsigned long ulHeightInPercent)
 {
     long lTop, lBottom;
 
-    if (!DAT_005f5e0c)
+    if (!GLI_g_bCinemascopeMaterialIsInit)
     {
-        memset(&DAT_005e6c58, 0, sizeof(DAT_005e6c58));
-        GLI_Material_fn_vInitMultiTexturePart(&DAT_005e6c58);
-        DAT_005f5e0c = TRUE;
+        memset(&GLI_g_stCinemascopeMaterial, 0, sizeof(GLI_g_stCinemascopeMaterial));
+        GLI_Material_fn_vInitMultiTexturePart(&GLI_g_stCinemascopeMaterial);
+        GLI_g_bCinemascopeMaterialIsInit = TRUE;
     }
     lTop = p_stVpt->dwInitialHeight * ulTopInPercent / 100 + 1;
     lBottom = p_stVpt->dwInitialHeight * ulHeightInPercent / 100 + lTop - 1;
-    GLI_vDraw2DRectangleWithColor(0.0f, (float)p_stVpt->dwWidth, 0.0f, (float)lTop, &DAT_005e6c58, 0);
-    GLI_vDraw2DRectangleWithColor(0.0f, (float)p_stVpt->dwWidth, (float)lBottom, (float)p_stVpt->dwInitialHeight, &DAT_005e6c58, 0);
+    GLI_vDraw2DRectangleWithColor(0.0f, (float)p_stVpt->dwWidth, 0.0f, (float)lTop, &GLI_g_stCinemascopeMaterial, 0);
+    GLI_vDraw2DRectangleWithColor(0.0f, (float)p_stVpt->dwWidth, (float)lBottom, (float)p_stVpt->dwInitialHeight, &GLI_g_stCinemascopeMaterial, 0);
 }
 
 void GLI_vDrawWorldOrthoPlanarOrientedSprite(struct MTH3D_tdstVector_ *p_stCenter, struct GLI_tdstMaterial_ *hMaterial, float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stAxisX, struct MTH3D_tdstVector_ *p_stAxisZ, float xAngle)
@@ -2388,23 +2382,23 @@ void GLI_vDrawWorldOrthoPlanarOrientedSprite(struct MTH3D_tdstVector_ *p_stCente
     stCorner.xX = MTH_M_xCos(xAngle) * xSizeX;
     stCorner.xY = MTH_M_xSin(xAngle) * xSizeY;
     GLI_M_vLockSpriteVertices(4);
-    DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xX = stCorner.xX;
-    DAT_007eb1ec[DAT_007eb1f0].stPosition.xY = stCorner.xX;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xX = DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xY = -stCorner.xX;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xY = stCorner.xY;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xX = stCorner.xY;
-    DAT_007eb1ec[DAT_007eb1f0].stPosition.xX = DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xY = -stCorner.xY;
-    DAT_007eb1ec[DAT_007eb1f0].stPosition.xZ = DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xZ = 0.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xZ = DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xZ = 0.0f;
-    DAT_007eb1ec[DAT_007eb1f0].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 1].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 2].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 3].ulColor = ((unsigned long)(unsigned char)(long)(GLI_BIG_GLOBALS->xGlobalAlpha * 255.0f) << 24) | 0xFFFFFF;
-    DAT_007eb1ec[DAT_007eb1f0].xU = 1.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].xU = 0.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].xU = 0.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].xU = 1.0f;
-    DAT_007eb1ec[DAT_007eb1f0].xV = 0.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 1].xV = 0.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 2].xV = 1.0f;
-    DAT_007eb1ec[DAT_007eb1f0 + 3].xV = 1.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xX = stCorner.xX;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xY = stCorner.xX;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xX = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xY = -stCorner.xX;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xY = stCorner.xY;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xX = stCorner.xY;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xX = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xY = -stCorner.xY;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xZ = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xZ = 0.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xZ = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xZ = 0.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].ulColor = ((unsigned long)(unsigned char)(long)(GLI_BIG_GLOBALS->xGlobalAlpha * 255.0f) << 24) | 0xFFFFFF;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xU = 1.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xU = 0.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xU = 0.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xU = 1.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].xV = 0.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xV = 0.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xV = 1.0f;
+    GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xV = 1.0f;
     GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
     GLI_M_vResetTextureTransform();
     GLI_M_vDrawSpriteQuad();
@@ -2413,21 +2407,21 @@ void GLI_vDrawWorldOrthoPlanarOrientedSprite(struct MTH3D_tdstVector_ *p_stCente
     g_bOneShotAnim = 0;
 }
 
-void FUN_0047b550(BOOL bInvert, struct GEO_tdstColor_ *p_stColor, float xDepth)
+void GLI_vBeginFade(BOOL bInvert, struct GEO_tdstColor_ *p_stColor, float xDepth)
 {
     if (bInvert)
     {
-        DAT_005f5e18 = 0.0f;
-        DAT_005f5e1c = 1.0f / xDepth;
+        GLI_g_xFadeAlpha = 0.0f;
+        GLI_g_xFadeSpeed = 1.0f / xDepth;
     }
     else
     {
-        DAT_005f5e18 = 1.0f;
-        DAT_005f5e1c = -1.0f / xDepth;
+        GLI_g_xFadeAlpha = 1.0f;
+        GLI_g_xFadeSpeed = -1.0f / xDepth;
     }
-    DAT_005f5e10 = DAT_005f5e18;
-    DAT_005f5e14 = g_ffFrameTime;
-    DAT_007eb198 = D3DCOLOR_ARGB((unsigned char)(long)(DAT_005f5e18 * 255.0f), (unsigned char)(long)(p_stColor->xR * 255.0f), (unsigned char)(long)(p_stColor->xG * 255.0f), (unsigned char)(long)(p_stColor->xB * 255.0f));
+    GLI_g_xFadeFirstAlpha = GLI_g_xFadeAlpha;
+    GLI_g_xFadeStartTime = g_ffFrameTime;
+    GLI_g_ulFadeColor = D3DCOLOR_ARGB((unsigned char)(long)(GLI_g_xFadeAlpha * 255.0f), (unsigned char)(long)(p_stColor->xR * 255.0f), (unsigned char)(long)(p_stColor->xG * 255.0f), (unsigned char)(long)(p_stColor->xB * 255.0f));
 }
 
 __inline unsigned char GLI_fn_bIsScaledMatrix(struct MAT_tdstTransformation_ *p)
@@ -2435,7 +2429,7 @@ __inline unsigned char GLI_fn_bIsScaledMatrix(struct MAT_tdstTransformation_ *p)
     return (unsigned char)((p->eType == 4 || p->eType == 3 || p->eType == 7 || p->eType == 6 || p->eType == 8) ? 1 : 0);
 }
 
-void FUN_0047b600(struct GLD_tdstViewportAttributes_ *p_stVpt)
+void GLI_vDrawFade(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     BOOL bEndOfFade;
     struct GLI_tdstScreenVertex_ *p_stVertex;
@@ -2443,45 +2437,45 @@ void FUN_0047b600(struct GLD_tdstViewportAttributes_ *p_stVpt)
     if (g_InGameMenu2DActivated != 0)
         return;
     bEndOfFade = g_stEngineStructure.stEngineTimer.ulTrameNumber < 3;
-    if (DAT_005f5e18 >= 0.0f || bEndOfFade)
+    if (GLI_g_xFadeAlpha >= 0.0f || bEndOfFade)
     {
-        if (DAT_005f5e14 > g_ffFrameTime)
-            DAT_005f5e14 = g_ffFrameTime;
+        if (GLI_g_xFadeStartTime > g_ffFrameTime)
+            GLI_g_xFadeStartTime = g_ffFrameTime;
         if (bEndOfFade)
-            DAT_005f5e18 = 1.0f;
+            GLI_g_xFadeAlpha = 1.0f;
         else
         {
-            DAT_005f5e18 = (g_ffFrameTime - DAT_005f5e14) * DAT_005f5e1c + DAT_005f5e10;
-            if (DAT_005f5e18 > 1.0f && DAT_005f5e1c > 0.0f)
-                DAT_005f5e18 = 1.0f;
+            GLI_g_xFadeAlpha = (g_ffFrameTime - GLI_g_xFadeStartTime) * GLI_g_xFadeSpeed + GLI_g_xFadeFirstAlpha;
+            if (GLI_g_xFadeAlpha > 1.0f && GLI_g_xFadeSpeed > 0.0f)
+                GLI_g_xFadeAlpha = 1.0f;
         }
-        if (DAT_005f5e18 <= 1.0f && DAT_005f5e18 > 0.0f)
+        if (GLI_g_xFadeAlpha <= 1.0f && GLI_g_xFadeAlpha > 0.0f)
         {
-            DAT_007eb198 = ((unsigned long)(unsigned char)(long)(DAT_005f5e18 * 255.0f) << 24) | (DAT_007eb198 & 0xFFFFFF);
+            GLI_g_ulFadeColor = ((unsigned long)(unsigned char)(long)(GLI_g_xFadeAlpha * 255.0f) << 24) | (GLI_g_ulFadeColor & 0xFFFFFF);
             GLI_M_vLockScreenVertices(4);
-            p_stVertex = &DAT_007eb1e0[DAT_007eb1e8];
+            p_stVertex = &GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex];
             p_stVertex->xX = 0.0f;
             p_stVertex->xY = (float)p_stVpt->dwHeight;
             p_stVertex->xZ = 0.0f;
-            p_stVertex->ulColor = DAT_007eb198;
+            p_stVertex->ulColor = GLI_g_ulFadeColor;
             p_stVertex++;
             p_stVertex->xX = 0.0f;
             p_stVertex->xY = 0.0f;
             p_stVertex->xZ = 0.0f;
-            p_stVertex->ulColor = DAT_007eb198;
+            p_stVertex->ulColor = GLI_g_ulFadeColor;
             p_stVertex++;
             p_stVertex->xX = (float)p_stVpt->dwWidth;
             p_stVertex->xY = 0.0f;
             p_stVertex->xZ = 0.0f;
-            p_stVertex->ulColor = DAT_007eb198;
+            p_stVertex->ulColor = GLI_g_ulFadeColor;
             p_stVertex++;
             p_stVertex->xX = (float)p_stVpt->dwWidth;
             p_stVertex->xY = (float)p_stVpt->dwHeight;
             p_stVertex->xZ = 0.0f;
-            p_stVertex->ulColor = DAT_007eb198;
-            DAT_005f5df8[0]->lpVtbl->Unlock(DAT_005f5df8[0]);
-            GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, DAT_00637dc4, DAT_007eb1e8);
-            GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, DAT_005f5df8[0], sizeof(struct GLI_tdstScreenVertex_));
+            p_stVertex->ulColor = GLI_g_ulFadeColor;
+            GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
+            GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextScreenVertex);
+            GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_a2_p_stScreenVertexBuffers[0], sizeof(struct GLI_tdstScreenVertex_));
             GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
             GLI_vFogOff();
             if (GLI_g_a_stTextureStages[0].p_stTexture != NULL)
@@ -2506,17 +2500,17 @@ void FUN_0047b600(struct GLD_tdstViewportAttributes_ *p_stVpt)
             GLI_M_vSetRenderState(GLI_g_stRenderStates.ulDestBlend, D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
             GLI_M_vResetTextureTransform();
             GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, 4, 0, 2);
-            DAT_007eb1e8 += 4;
+            GLI_g_ulNextScreenVertex += 4;
         }
-        else if (DAT_005f5e18 != 0.0f)
+        else if (GLI_g_xFadeAlpha != 0.0f)
             bEndOfFade = TRUE;
         if (bEndOfFade)
-            DAT_005f5e18 = -1.0f;
+            GLI_g_xFadeAlpha = -1.0f;
     }
     AGO3_DisplayTransitionMessage(p_stVpt);
 }
 
-void FUN_00486710(void)
+void GLI_vReleaseColorBuffers(void)
 {
     long i;
 
@@ -2527,7 +2521,7 @@ void FUN_00486710(void)
     }
 }
 
-void FUN_00486750(DWORD *d_ulDeclaration, long lNb)
+void GLI_vCreateVertexShader(DWORD *d_ulDeclaration, long lNb)
 {
     DWORD a10_ulDeclaration[10];
     HRESULT hResult;
@@ -2547,7 +2541,7 @@ void FUN_00486750(DWORD *d_ulDeclaration, long lNb)
     }
 }
 
-void FUN_004867e0(void)
+void GLI_vDeleteVertexShader(void)
 {
     if (GLI_g_ulVertexShader)
     {
@@ -2556,7 +2550,7 @@ void FUN_004867e0(void)
     }
 }
 
-unsigned long FUN_00486810(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
+unsigned long GLI_ulComputeNbVerticesOfElement(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
 {
     short *d_xPoints = (short *)p_stElement->d_stListOfFacesTripled;
     short *d_xUVs = (short *)p_stElement->d_stListOfFacesTripledIndexUV;
@@ -2599,19 +2593,19 @@ unsigned long FUN_00486810(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
     return ulNbVertices;
 }
 
-BOOL FUN_004869b0(struct GEO_tdstGeometricObject_ **d_hObjects, long lNbObjects)
+BOOL GLI_bHaveObjectsVertexTransparency(struct GEO_tdstGeometricObject_ **d_hObjects, long lNbObjects)
 {
     long i;
 
     for (i = 0; i < lNbObjects; i++)
     {
-        if (d_hObjects[i] != NULL && d_hObjects[i]->d_dfVertexTransparency != NULL && !d_hObjects[i]->ucUnknown0C)
+        if (d_hObjects[i] != NULL && d_hObjects[i]->d_dfVertexTransparency != NULL && !d_hObjects[i]->ucTransparencyIsDeformed)
             return TRUE;
     }
     return FALSE;
 }
 
-long FUN_004869f0(struct GEO_tdstGeometricObject_ *p_stObj)
+long GLI_lHasObjectOnlyTriangles(struct GEO_tdstGeometricObject_ *p_stObj)
 {
     long i;
 
@@ -2631,9 +2625,9 @@ long FUN_004869f0(struct GEO_tdstGeometricObject_ *p_stObj)
 #define D3DVSDE_TEXCOORD1   8
 #define D3DVSDE_TEXCOORD2   9
 #define D3DVSDE_TEXCOORD3   10
-unsigned long FUN_00486810(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
+unsigned long GLI_ulComputeNbVerticesOfElement(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
 
-long FUN_00486a30(struct GEO_tdstGeometricObject_ **d_hObjects, void **d_hRadiosities, void **d_pvUnknown, long lNbObjects, void *pvUnknown, long lUnknown)
+long GLI_lCreateObjectVertexBuffers(struct GEO_tdstGeometricObject_ **d_hObjects, void **d_hRadiosities, void **d_pvTransitions, long lNbObjects, void *pvTransition, long lDeformed)
 {
     long lNbUV = 1;
     long lNbBuffers = 1;
@@ -2655,7 +2649,7 @@ long FUN_00486a30(struct GEO_tdstGeometricObject_ **d_hObjects, void **d_hRadios
 
     if (!GLI_g_stCaps.ulMaxStreams)
         return 0;
-    DAT_007e7d2c = 0;
+    GLI_g_lNbFloatsPerVertex = 0;
     stDesc.Usage = D3DUSAGE_DYNAMIC;
     if (!GLI_bIsTnL())
         stDesc.Usage |= D3DUSAGE_SOFTWAREPROCESSING;
@@ -2664,13 +2658,13 @@ long FUN_00486a30(struct GEO_tdstGeometricObject_ **d_hObjects, void **d_hRadios
         stColorDesc.Usage |= D3DUSAGE_SOFTWAREPROCESSING;
     stColorDesc.Size = 0;
     stDesc.FVF = D3DFVF_XYZ | D3DFVF_NORMAL;
-    DAT_007e7d2c += 6;
-    if (DAT_007db015)
-        DAT_007e7d08 = FALSE;
+    GLI_g_lNbFloatsPerVertex += 6;
+    if (g_ucCreatesBuffersOfFamilies)
+        GLI_g_lColorsHaveOwnStream = FALSE;
     else
     {
-        DAT_007e7d08 = FUN_004869b0(d_hObjects, lNbObjects);
-        if (DAT_007e7d08)
+        GLI_g_lColorsHaveOwnStream = GLI_bHaveObjectsVertexTransparency(d_hObjects, lNbObjects);
+        if (GLI_g_lColorsHaveOwnStream)
         {
             a7_ulDeclaration[0] = D3DVSD_REG(D3DVSDE_POSITION, D3DVSDT_FLOAT3);
             a7_ulDeclaration[1] = D3DVSD_REG(D3DVSDE_NORMAL, D3DVSDT_FLOAT3);
@@ -2683,17 +2677,17 @@ long FUN_00486a30(struct GEO_tdstGeometricObject_ **d_hObjects, void **d_hRadios
 
         if (hRadiosity != NULL && !bRadiosity)
             bRadiosity = TRUE;
-        if (d_pvUnknown[i] != pvUnknown)
+        if (d_pvTransitions[i] != pvTransition)
             continue;
         p_stObj = d_hObjects[i];
-        if (lUnknown)
+        if (lDeformed)
         {
-            if (!p_stObj->ucUnknown0C && !p_stObj->ucUnknown0D)
+            if (!p_stObj->ucTransparencyIsDeformed && !p_stObj->ucIsDeformed)
                 continue;
         }
-        else if (p_stObj->ucUnknown0C || p_stObj->ucUnknown0D)
+        else if (p_stObj->ucTransparencyIsDeformed || p_stObj->ucIsDeformed)
             continue;
-        if (!FUN_004869f0(p_stObj))
+        if (!GLI_lHasObjectOnlyTriangles(p_stObj))
             continue;
         for (j = 0; j < p_stObj->xNbElements; j++)
         {
@@ -2704,9 +2698,9 @@ long FUN_00486a30(struct GEO_tdstGeometricObject_ **d_hObjects, void **d_hRadios
                 if (!GLI_lIsHatchedMaterial(p_stElement->hVisualMaterial))
                 {
                     if (hRadiosity != NULL)
-                        FUN_00480bd0(p_stElement, p_stObj->ucUnknown0C ? NULL : (long *)p_stObj->d_dfVertexTransparency);
+                        GLI_vSelectMultiTextureFunctionWithRLI(p_stElement, p_stObj->ucTransparencyIsDeformed ? NULL : p_stObj->d_dfVertexTransparency);
                     else
-                        FUN_00480c20(p_stElement);
+                        GLI_vSelectMultiTextureFunctionWithoutRLI(p_stElement);
                     lNb = -1;
                     do
                     {
@@ -2729,12 +2723,12 @@ long FUN_00486a30(struct GEO_tdstGeometricObject_ **d_hObjects, void **d_hRadios
             }
         }
     }
-    DAT_007e7d0c = lMaxStages;
-    if (pvUnknown == NULL && !lUnknown)
+    GLI_g_lNbColorBuffers = lMaxStages;
+    if (pvTransition == NULL && !lDeformed)
         GLI_g_lNbVertexBuffers = lNbUV;
     else if (lNbUV <= GLI_g_lNbVertexBuffers)
         lNbUV = GLI_g_lNbVertexBuffers;
-    else if (pvUnknown != NULL)
+    else if (pvTransition != NULL)
         MessageBox(NULL, "The objects in transition have more uv layers than the objects of the map", "ERROR", MB_ICONHAND);
     else
         MessageBox(NULL, "The deformable objects have more uv layers than the objects of the map", "ERROR", MB_ICONHAND);
@@ -2771,25 +2765,25 @@ long FUN_00486a30(struct GEO_tdstGeometricObject_ **d_hObjects, void **d_hRadios
         lSize += 2;
     if (lSize > lUVSize)
         lUVSize = lSize;
-    if (DAT_007e7d08)
-        DAT_007e7d2c += lUVSize;
+    if (GLI_g_lColorsHaveOwnStream)
+        GLI_g_lNbFloatsPerVertex += lUVSize;
     else
     {
         if (bRadiosity)
             stDesc.FVF |= D3DFVF_DIFFUSE;
-        DAT_007e7d2c += lUVSize + bRadiosity;
+        GLI_g_lNbFloatsPerVertex += lUVSize + bRadiosity;
     }
     for (i = 0; i < lNbObjects; i++)
     {
         p_stObj = d_hObjects[i];
-        if (d_pvUnknown[i] != pvUnknown)
+        if (d_pvTransitions[i] != pvTransition)
             continue;
-        if (lUnknown)
+        if (lDeformed)
         {
-            if (!p_stObj->ucUnknown0C && !p_stObj->ucUnknown0D)
+            if (!p_stObj->ucTransparencyIsDeformed && !p_stObj->ucIsDeformed)
                 continue;
         }
-        else if (p_stObj->ucUnknown0C || p_stObj->ucUnknown0D)
+        else if (p_stObj->ucTransparencyIsDeformed || p_stObj->ucIsDeformed)
             continue;
         for (j = 0; j < p_stObj->xNbElements; j++)
         {
@@ -2804,7 +2798,7 @@ long FUN_00486a30(struct GEO_tdstGeometricObject_ **d_hObjects, void **d_hRadios
                     if (p_stElement->xNbOptimizedVertices != 0)
                         ulNbPoints = p_stElement->xNbOptimizedVertices;
                     else
-                        ulNbPoints = FUN_00486810(p_stElement);
+                        ulNbPoints = GLI_ulComputeNbVerticesOfElement(p_stElement);
                     a2_ulNbVertices[lNbBuffers - 1] += ulNbPoints;
                     if (a2_ulNbVertices[lNbBuffers - 1] > 0xFFFF)
                     {
@@ -2822,89 +2816,89 @@ long FUN_00486a30(struct GEO_tdstGeometricObject_ **d_hObjects, void **d_hRadios
     }
     for (i = 0; i < lNbBuffers; i++)
     {
-        stDesc.Size = a2_ulNbVertices[i] * DAT_007e7d2c * 4;
+        stDesc.Size = a2_ulNbVertices[i] * GLI_g_lNbFloatsPerVertex * 4;
         if (stDesc.Size == 0)
             break;
-        DAT_007e7d18[i] = a2_ulNbVertices[i];
-        if (DAT_007e7d08)
+        GLI_g_a2_ulMaxObjectVertices[i] = a2_ulNbVertices[i];
+        if (GLI_g_lColorsHaveOwnStream)
             stColorDesc.Size = a2_ulNbVertices[i] * 4;
-        while (DAT_007d7c58 & 1)
+        while (GLI_g_ucVertexBufferLockFlags & 1)
             ;
-        DAT_007d7c58 |= 2;
-        hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, stDesc.Size, stDesc.Usage, stDesc.FVF, D3DPOOL_DEFAULT, &DAT_007e7d78[i]);
+        GLI_g_ucVertexBufferLockFlags |= 2;
+        hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, stDesc.Size, stDesc.Usage, stDesc.FVF, D3DPOOL_DEFAULT, &GLI_g_a2_p_stObjectVertexBuffers[i]);
         if (FAILED(hr))
         {
-            DAT_007d7c58 &= ~2;
+            GLI_g_ucVertexBufferLockFlags &= ~2;
             GLI_vReportD3DError(hr);
             return 0;
         }
-        if (DAT_007db015)
+        if (g_ucCreatesBuffersOfFamilies)
         {
-            if (pvUnknown != NULL)
+            if (pvTransition != NULL)
             {
-                long bUnknown = FALSE;
+                long bWasInLevelMode = FALSE;
 
                 if (!GAM_fn_bIsEngineInFixMode())
                 {
                     GAM_fn_vSetEngineInFixMode();
-                    bUnknown = TRUE;
+                    bWasInLevelMode = TRUE;
                 }
-                DAT_007e7d70[i] = HMU_fn_p_vMalloc(stDesc.Size, 1);
-                if (bUnknown)
+                GLI_g_a2_p_vVertexCopies[i] = HMU_fn_p_vMalloc(stDesc.Size, 1);
+                if (bWasInLevelMode)
                     GAM_fn_vSetEngineInLevelMode();
             }
             else
-                DAT_007e7d70[i] = HMU_fn_p_vMalloc(stDesc.Size, 1);
-            DAT_007e7d68[i] = stDesc.Size;
+                GLI_g_a2_p_vVertexCopies[i] = HMU_fn_p_vMalloc(stDesc.Size, 1);
+            GLI_g_a2_ulVertexCopySizes[i] = stDesc.Size;
         }
         else
-            DAT_007e7d70[i] = NULL;
-        if (DAT_007e7d08)
+            GLI_g_a2_p_vVertexCopies[i] = NULL;
+        if (GLI_g_lColorsHaveOwnStream)
         {
-            for (j = 0; j < DAT_007e7d0c; j++)
+            for (j = 0; j < GLI_g_lNbColorBuffers; j++)
             {
                 hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, stColorDesc.Size, stColorDesc.Usage, 0, D3DPOOL_DEFAULT, &GLI_g_a2_p_stVertexBuffers[j][i]);
                 if (FAILED(hr))
                 {
-                    DAT_007d7c58 &= ~2;
+                    GLI_g_ucVertexBufferLockFlags &= ~2;
                     GLI_vReportD3DError(hr);
                     return 0;
                 }
             }
-            for (j = DAT_007e7d0c; j < 5; j++)
+            for (j = GLI_g_lNbColorBuffers; j < 5; j++)
                 GLI_g_a2_p_stVertexBuffers[j][i] = NULL;
         }
     }
-    DAT_007e7d04 = stDesc.FVF;
-    DAT_007e7d28 = 0;
-    DAT_007e7d20 = 0;
+    GLI_g_ulObjectFVF = stDesc.FVF;
+    GLI_g_lNbObjectFloats = 0;
+    GLI_g_ulNbObjectVertices = 0;
     GLI_g_cCurrentVertexBuffers = 0;
-    DAT_007e7d24 = 0;
-    if (DAT_007e7d08)
+    GLI_g_lNbObjectColors = 0;
+    if (GLI_g_lColorsHaveOwnStream)
     {
-        FUN_004867e0();
-        FUN_00486750(a7_ulDeclaration, lNbDeclarations);
+        GLI_vDeleteVertexShader();
+        GLI_vCreateVertexShader(a7_ulDeclaration, lNbDeclarations);
     }
     return 1;
 }
 
-void FUN_004870e0(void)
+void GLI_vCopyObjectVertexBuffers(void)
 {
     long  i;
     BYTE *p_ucVertex;
     HRESULT hr;
 
-    if (DAT_007e7d78[GLI_g_cCurrentVertexBuffers])
+    if (GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers])
     {
         for (i = 0; i < 2; i++)
         {
-            if (DAT_007e7d70[i])
+            if (GLI_g_a2_p_vVertexCopies[i])
             {
-                hr = DAT_007e7d78[i]->lpVtbl->Lock(DAT_007e7d78[i], 0, 0, &p_ucVertex, D3DLOCK_DISCARD);
+                hr = GLI_g_a2_p_stObjectVertexBuffers[i]->lpVtbl->Lock(GLI_g_a2_p_stObjectVertexBuffers[i], 0, 0, &p_ucVertex, D3DLOCK_DISCARD);
                 if (FAILED(hr))
                     GLI_vReportD3DError(hr);
-                memcpy(DAT_007e7d70[i], p_ucVertex, DAT_007e7d68[i]);
-                hr = DAT_007e7d78[i]->lpVtbl->Unlock(DAT_007e7d78[i]);
+                memcpy(GLI_g_a2_p_vVertexCopies[i], p_ucVertex, GLI_g_a2_ulVertexCopySizes[i]);
+                hr = GLI_g_a2_p_stObjectVertexBuffers[i]->lpVtbl->Unlock(GLI_g_a2_p_stObjectVertexBuffers[i]);
                 if (FAILED(hr))
                     GLI_vReportD3DError(hr);
             }
@@ -2915,7 +2909,7 @@ void FUN_004870e0(void)
 void GLI_vDrawSpriteList(struct GLI_tdstDrawSpriteList_ *p_stList)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
-    struct GLI_tdstDrawSprite_ *p_stSprite, *p_stEnd;
+    struct GEO_tdstIndexedSprite_ *p_stSprite, *p_stEnd;
     struct GLI_tdstDrawMatrix_ stMatrix;
     struct MAT_tdstTransformation_ *p_stCamMatrix;
     unsigned char bFirst = 1;
@@ -2925,11 +2919,11 @@ void GLI_vDrawSpriteList(struct GLI_tdstDrawSpriteList_ *p_stList)
     p_stGlobals->p_stObj = p_stList->p_stObj;
     lSavedMask = p_stGlobals->lDrawModeMask;
     p_stGlobals->lDrawModeMask &= ~0x400;
-    p_stSprite = (struct GLI_tdstDrawSprite_ *)p_stList->d_stSprite;
+    p_stSprite = p_stList->d_stSprite;
     p_stEnd = p_stSprite + p_stList->xNbSprites;
     for (; p_stSprite != p_stEnd; p_stSprite++)
     {
-        p_stGlobals->hCurrentMaterial = *p_stSprite->p_stElement->p_hMaterial;
+        p_stGlobals->hCurrentMaterial = *p_stSprite->hSprite->d_hVisualMaterial;
         GLI_vBeginDrawState();
         GLI_vPrepareMaterial();
         if (p_stGlobals->lClippingModeMask & 0x8000)
@@ -2965,13 +2959,13 @@ void GLI_vDrawSpriteList(struct GLI_tdstDrawSpriteList_ *p_stList)
                 stMatrix.a4_a4_f[3][3] = 1.0f;
                 bFirst = 0;
             }
-            GLI_vDrawSpriteOfObject(p_stGlobals->p_stVpt, p_stGlobals->p_stObj, (struct GEO_tdstIndexedSprite_ *)p_stSprite, &stMatrix);
+            GLI_vDrawSpriteOfObject(p_stGlobals->p_stVpt, p_stGlobals->p_stObj, p_stSprite, &stMatrix);
         }
     }
     p_stGlobals->lDrawModeMask = lSavedMask;
 }
 
-void FUN_004fb330(ACP_tdxHandleOfObject hObject, void *p_vUnknown, ACP_tdxHandleOfObject *d_hObjects, void **d_pvUnknown, long *p_lNbObjects, long lMaxObjects)
+void GLI_vAddObjectToTable(ACP_tdxHandleOfObject hObject, void *p_vNotUsed, ACP_tdxHandleOfObject *d_hObjects, void **d_pvTransitions, long *p_lNbObjects, long lMaxObjects)
 {
     long i;
 
@@ -2987,13 +2981,13 @@ void FUN_004fb330(ACP_tdxHandleOfObject hObject, void *p_vUnknown, ACP_tdxHandle
                 return;
         }
         d_hObjects[*p_lNbObjects] = hObject;
-        if (d_pvUnknown != NULL)
-            d_pvUnknown[*p_lNbObjects] = (void *)GLI_ulIsObjectInTransition(hObject);
+        if (d_pvTransitions != NULL)
+            d_pvTransitions[*p_lNbObjects] = (void *)GLI_ulIsObjectInTransition(hObject);
         (*p_lNbObjects)++;
     }
 }
 
-void FUN_004fb380(struct tdstFamilyList_ *hFamily, void *p_vUnknown, ACP_tdxHandleOfObject *d_hObjects, void **d_pvUnknown, long *p_lNbObjects, long lMaxObjects)
+void GLI_vAddObjectsOfFamilyToTable(struct tdstFamilyList_ *hFamily, void *p_vNotUsed, ACP_tdxHandleOfObject *d_hObjects, void **d_pvTransitions, long *p_lNbObjects, long lMaxObjects)
 {
     struct tdstObjectsTablesList_* hList;
     struct PO_tdstPhysicalObject_* hPhysicalObject;
@@ -3008,13 +3002,13 @@ void FUN_004fb380(struct tdstFamilyList_ *hFamily, void *p_vUnknown, ACP_tdxHand
             if (hList->d_stObjectsTable[i].wTypeOfTarget == C_wTdO_PhysicalObject || hList->d_stObjectsTable[i].wTypeOfTarget == C_wTdO_Mirror)
             {
                 hPhysicalObject = hList->d_stObjectsTable[i].h_Target;
-                FUN_004fb330(GLI_hGetVisualSetGeometricForADistance(PO_fn_hGetVisualSet(hPhysicalObject), 0), p_vUnknown, d_hObjects, d_pvUnknown, p_lNbObjects, lMaxObjects);
+                GLI_vAddObjectToTable(GLI_hGetVisualSetGeometricForADistance(PO_fn_hGetVisualSet(hPhysicalObject), 0), p_vNotUsed, d_hObjects, d_pvTransitions, p_lNbObjects, lMaxObjects);
             }
         }
     }
 }
 
-void FUN_004fb410(struct HIE_tdstSuperObject_ *hSprObj, ACP_tdxHandleOfObject *d_hObjects, void **d_hRadiosities, void **d_pvUnknown, long *p_lNbObjects, long lMaxObjects)
+void GLI_vAddObjectsOfHierarchyToTable(struct HIE_tdstSuperObject_ *hSprObj, ACP_tdxHandleOfObject *d_hObjects, void **d_hRadiosities, void **d_pvTransitions, long *p_lNbObjects, long lMaxObjects)
 {
     struct HIE_tdstSuperObject_ *hChild;
 
@@ -3023,8 +3017,8 @@ void FUN_004fb410(struct HIE_tdstSuperObject_ *hSprObj, ACP_tdxHandleOfObject *d
         if (hChild->ulTypeOfLinkedObject & (HIE_C_ulIPO | HIE_C_ulIPO_Mirror))
         {
             d_hRadiosities[*p_lNbObjects] = IPO_fn_hGetRadiosity((struct IPO_tdstInstanciatedPhysicalObject_*)HIE_fn_hGetSuperObjectObject(hChild));
-            FUN_004fb330(GLI_hGetVisualSetGeometricForADistance(PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject((struct IPO_tdstInstanciatedPhysicalObject_*)HIE_fn_hGetSuperObjectObject(hChild))), 0), NULL, d_hObjects, d_pvUnknown, p_lNbObjects, lMaxObjects);
+            GLI_vAddObjectToTable(GLI_hGetVisualSetGeometricForADistance(PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject((struct IPO_tdstInstanciatedPhysicalObject_*)HIE_fn_hGetSuperObjectObject(hChild))), 0), NULL, d_hObjects, d_pvTransitions, p_lNbObjects, lMaxObjects);
         }
-        FUN_004fb410(hChild, d_hObjects, d_hRadiosities, d_pvUnknown, p_lNbObjects, lMaxObjects);
+        GLI_vAddObjectsOfHierarchyToTable(hChild, d_hObjects, d_hRadiosities, d_pvTransitions, p_lNbObjects, lMaxObjects);
     }
 }

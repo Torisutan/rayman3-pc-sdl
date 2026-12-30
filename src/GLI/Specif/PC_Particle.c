@@ -119,35 +119,35 @@ void FUN_00590af0(float *p_fDest, float *p_fA, float fScale)
 
 
 #define GLI_M_vLockSpriteVertices(_lNb) \
-    if (((DAT_007eb1f0 + (_lNb)) & ~3) <= C_SpriteVertices) \
+    if (((GLI_g_ulNextSpriteVertex + (_lNb)) & ~3) <= C_SpriteVertices) \
     { \
-        if (FAILED(GLI_g_p_stDynamicVertexBuffer->lpVtbl->Lock(GLI_g_p_stDynamicVertexBuffer, 0, 0, (BYTE **)&DAT_007eb1ec, D3DLOCK_NOOVERWRITE))) \
+        if (FAILED(GLI_g_p_stDynamicVertexBuffer->lpVtbl->Lock(GLI_g_p_stDynamicVertexBuffer, 0, 0, (BYTE **)&GLI_g_d_stSpriteVertices, D3DLOCK_NOOVERWRITE))) \
         { \
-            DAT_007eb1ec = NULL; \
+            GLI_g_d_stSpriteVertices = NULL; \
             return; \
         } \
     } \
     else \
     { \
         GLI_g_lCurrentVertexBuffer = 1 - GLI_g_lCurrentVertexBuffer; \
-        if (FAILED(GLI_g_p_stDynamicVertexBuffer->lpVtbl->Lock(GLI_g_p_stDynamicVertexBuffer, 0, 0, (BYTE **)&DAT_007eb1ec, D3DLOCK_DISCARD))) \
+        if (FAILED(GLI_g_p_stDynamicVertexBuffer->lpVtbl->Lock(GLI_g_p_stDynamicVertexBuffer, 0, 0, (BYTE **)&GLI_g_d_stSpriteVertices, D3DLOCK_DISCARD))) \
         { \
-            DAT_007eb1ec = NULL; \
+            GLI_g_d_stSpriteVertices = NULL; \
             return; \
         } \
-        DAT_007eb1f0 = 0; \
-        DAT_005f5dec = 0; \
+        GLI_g_ulNextSpriteVertex = 0; \
+        GLI_g_ulFirstSpriteVertex = 0; \
     }
 
 #define GLI_M_vResetTextureTransform() \
-    if (DAT_005f5e30) \
+    if (GLI_g_bTextureTransformIsOff) \
     { \
         if (GLI_g_a_stTextureStages[0].xTextureTransformFlags != 0.0f) \
         { \
             GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE); \
             GLI_g_a_stTextureStages[0].xTextureTransformFlags = 0.0f; \
         } \
-        DAT_005f5e30 = FALSE; \
+        GLI_g_bTextureTransformIsOff = FALSE; \
     }
 
 #define TOBY_M_vAddVertex(_xX, _xY, _xZ, _xU, _xV, _ulColor) \
@@ -176,7 +176,7 @@ void FUN_00590b20(struct _Toby_Part_ *p_stSegment)
     fU0 = fTime - (float)(unsigned long)(MTH_tdllInteger)fTime;
     fU1 = fU0 + fLength;
     GLI_M_vLockSpriteVertices(4000);
-    p_stVertex = &DAT_007eb1ec[DAT_007eb1f0];
+    p_stVertex = &GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex];
     TOBY_M_vAddVertex(p_stSegment->pStart[0], p_stSegment->pStart[1], p_stSegment->pStart[2] - 1.0f, fU0, 0.75f, 0x30101010);
     TOBY_M_vAddVertex(p_stSegment->pStart[0], p_stSegment->pStart[1], p_stSegment->pStart[2] + 1.0f, fU0, 1.0f, 0x30101010);
     TOBY_M_vAddVertex(p_stSegment->pEnd[0], p_stSegment->pEnd[1], p_stSegment->pEnd[2] + 1.0f, fU1, 1.0f, 0x30101010);
@@ -367,7 +367,7 @@ void FUN_00590b20(struct _Toby_Part_ *p_stSegment)
     GLI_M_vResetTextureTransform();
     GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stDynamicVertexBuffer, sizeof(GLI_tdstSpriteVertex));
     GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
-    GLI_g_p_stD3DDevice->lpVtbl->DrawPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, DAT_007eb1f0, ulNbTriangles);
-    DAT_007eb1f0 += 3 * ulNbTriangles;
-    DAT_005f5dec += 3 * ulNbTriangles;
+    GLI_g_p_stD3DDevice->lpVtbl->DrawPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, GLI_g_ulNextSpriteVertex, ulNbTriangles);
+    GLI_g_ulNextSpriteVertex += 3 * ulNbTriangles;
+    GLI_g_ulFirstSpriteVertex += 3 * ulNbTriangles;
 }

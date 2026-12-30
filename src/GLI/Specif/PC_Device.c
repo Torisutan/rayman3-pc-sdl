@@ -115,7 +115,7 @@ void GLI_vCreateDevice(HWND hWnd, long bFullScreen, unsigned long ulWidth, unsig
     SetFocus(GLI_g_hWindow);
     hWnd = 0;
     SystemParametersInfoA(97, TRUE, &hWnd, 0);
-    FUN_00472430();
+    GLI_vCreateDynamicBuffers();
     stViewport.MinZ = 0.0f;
     stViewport.MaxZ = 1.0f;
     stViewport.X = 0;
@@ -587,7 +587,7 @@ unsigned char __cdecl GLI_bIsTnL(void)
 
 void GLI_vDisplayWorldTriangle(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *a3_stPoint, struct GLI_tdst2DUVValues_ *a3_stUV, struct GLI_tdstMaterial_ *hMaterial)
 {
-    FUN_00472ba0(p_stVpt, a3_stPoint, a3_stUV, hMaterial);
+    GLI_vDrawWorldTriangleWithUVs(p_stVpt, a3_stPoint, a3_stUV, hMaterial);
 }
 
 BOOL GLI_bGetFrontBuffer(unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer)

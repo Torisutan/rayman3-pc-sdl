@@ -272,7 +272,7 @@ void fn_vEndTransition(void)
     FUN_00447af0();
     memset(g_a_hSOCurrentMainSector, 0, sizeof(g_a_hSOCurrentMainSector));
     GLI_vFreeVertexBuffersOfLastTransition();
-    FUN_004867e0();
+    GLI_vDeleteVertexShader();
     fn_vRemoveAllMicros();
 
     for (hCharacter = gp_stDynamicWorld->hFirstElementDyn, hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter);

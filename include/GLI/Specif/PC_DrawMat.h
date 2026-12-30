@@ -14,7 +14,7 @@ void GLI_vRefreshFog(void);
 long GLI_DRV_bBeginScene(void);
 void GLI_vSetZWriteOfMaterial(void);
 void GLI_vSetMaterialStatesOfSortedElement(void);
-void FUN_0047fe10(void);
+void GLI_vSetMaterialStatesOfWorldSprites(void);
 void GLI_vPrepareMultiTextureMaterial(unsigned long ulFunction);
 long GLI_lSetNextTextureStage(long *p_lStage, struct GLI_tdstElementBuffers_ *p_stBuffers, unsigned long ulFunction);
 
@@ -25,12 +25,12 @@ void FUN_00482420(void);
 void FUN_00482d60(void);
 
 struct GEO_tdstElementIndexedTriangles_;
-void FUN_00480bd0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long *d_lUnknown);
-void FUN_00480c20(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
+void GLI_vSelectMultiTextureFunctionWithRLI(struct GEO_tdstElementIndexedTriangles_ *p_stElement, float **d_dfVertexTransparency);
+void GLI_vSelectMultiTextureFunctionWithoutRLI(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
 
 void GLI_vSetMaterialStates(void);
 
 extern float GLI_g_xAddedBrightness;
-extern int DAT_005f5e30;
+extern int GLI_g_bTextureTransformIsOff;
 
 #endif

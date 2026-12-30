@@ -349,7 +349,7 @@ void FUN_00471720(unsigned char ucChannel, int bReload)
 {
     FUN_004716a0(ucChannel);
     GLI_g_ulNumberOfLoadedTexture = 0;
-    FUN_00471e10(ucChannel, 0, GLI_lGetTextureMode(), bReload, &DAT_007d7c58);
+    FUN_00471e10(ucChannel, 0, GLI_lGetTextureMode(), bReload, &GLI_g_ucVertexBufferLockFlags);
     GLI_vUnAllocLoadingBloc();
 }
 

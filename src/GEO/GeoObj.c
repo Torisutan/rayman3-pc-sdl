@@ -197,8 +197,8 @@ void GEO_vInitGeometricObject(struct GEO_tdstGeometricObject_* p_stObjectToCreat
     p_stObjectToCreate->d_stListOfParallelBoxes = NULL;
     p_stObjectToCreate->ulType = 0;
     p_stObjectToCreate->d_dfVertexTransparency = NULL;
-    p_stObjectToCreate->ucUnknown0C = 0;
-    p_stObjectToCreate->ucUnknown0D = 0;
+    p_stObjectToCreate->ucTransparencyIsDeformed = 0;
+    p_stObjectToCreate->ucIsDeformed = 0;
     p_stObjectToCreate->bUsedForShadowDrawing = 1;
     p_stObjectToCreate->bUsedForShadowCreating = 1;
     p_stObjectToCreate->ulSpecialDrawFlags = 0;
