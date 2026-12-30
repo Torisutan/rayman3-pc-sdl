@@ -2,7 +2,7 @@
 
 using namespace usnd;
 
-extern "C" void *FUN_0040e000(void *pv_Dest, const void *pv_Src, unsigned int uiSize);
+extern "C" void *usnd_memmove(void *pv_Dest, const void *pv_Src, unsigned int uiSize);
 extern "C" void *FUN_0040e030(void *pvPtr, unsigned int uiSize);
 
 usnd::CUnknownAdpcm1::CUnknownAdpcm1(CUnknownAdpcm0 *po_Reader)
@@ -382,7 +382,7 @@ int usnd::CUnknownAdpcm1::FUN_00426470(sUnknownAdpcm3 *p_stDest, unsigned int *p
                 {
                     usnd_memcpy((char *)p_stDest->m_pvData + (p_stDest->m_uiNb - uiNb) * m_uiNbSampleBytes, (short *)m_pvSamples + m_iNbSkip, uiNb * m_uiNbSampleBytes);
                     m_uiPos += m_iNbSkip + uiNb;
-                    FUN_0040e000(m_pvSamples, (char *)m_pvSamples + (m_iNbSkip + uiNb) * m_uiNbSampleBytes, (m_uiNbSamples - m_iNbSkip - uiNb) * m_uiNbSampleBytes);
+                    usnd_memmove(m_pvSamples, (char *)m_pvSamples + (m_iNbSkip + uiNb) * m_uiNbSampleBytes, (m_uiNbSamples - m_iNbSkip - uiNb) * m_uiNbSampleBytes);
                     m_uiNbSamples -= m_iNbSkip + uiNb;
                     uiNb = 0;
                     m_iNbSkip = 0;
@@ -407,7 +407,8 @@ int usnd::CUnknownAdpcm1::FUN_00426470(sUnknownAdpcm3 *p_stDest, unsigned int *p
         usnd_memcpy((char *)p_stDest->m_pvData + (p_stDest->m_uiNb - uiNb) * m_uiNbSampleBytes, m_pvSamples, uiNb * m_uiNbSampleBytes);
         m_uiPos += uiNb;
         *p_uiNbDone = p_stDest->m_uiNb;
-        usnd_memcpy(m_pvSamples, (char *)m_pvSamples + uiNb * m_uiNbSampleBytes, (m_uiNbSamples - uiNb) * m_uiNbSampleBytes);
+        /* FIX(BUGS.md#20) */
+        usnd_memmove(m_pvSamples, (char *)m_pvSamples + uiNb * m_uiNbSampleBytes, (m_uiNbSamples - uiNb) * m_uiNbSampleBytes);
         m_uiNbSamples -= uiNb;
         uiNb = 0;
         if (m_uiNbSamples == 0 && m_iUnknownC0 == 4)

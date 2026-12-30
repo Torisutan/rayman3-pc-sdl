@@ -135,3 +135,4 @@ FUN_00485320	GLI_ucCreateVideoTexture	use
 FUN_00485390	GLI_vReleaseVideoTexture	use
 FUN_0051a900	SHW_fn_vCloseShadow	use
 FUN_0049e1b0	AGO_fn_vSetBitmap	use
+FUN_0040e000	usnd_memmove	use

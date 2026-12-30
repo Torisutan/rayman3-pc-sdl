@@ -36,7 +36,8 @@ bool usnd::CUnknownWav4::fv_bUnknown48(void)
     if (!pvData)
         return false;
 
-    CWaveBlock stData(pvData, m_poSamples->f_oGetFormat(), m_poSamples->f_uiGetNbSamples());
+    const sUnknownWav0 stFormat = m_poSamples->f_oGetFormat();         /* FIX(BUGS.md#19) */
+    CWaveBlock stData(pvData, stFormat, m_poSamples->f_uiGetNbSamples());
     int iEnd = 0;
 
     m_poSource->fv_vPull(stData, m_uiUnknown4, &iEnd);

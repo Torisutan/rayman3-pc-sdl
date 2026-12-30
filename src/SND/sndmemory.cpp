@@ -30,7 +30,7 @@ extern "C" int usnd_memcmp(const void *pv_A, const void *pv_B, unsigned int uiSi
     return memcmp(pv_A, pv_B, uiSize);
 }
 
-extern "C" void *FUN_0040e000(void *pv_Dest, const void *pv_Src, unsigned int uiSize)
+extern "C" void *usnd_memmove(void *pv_Dest, const void *pv_Src, unsigned int uiSize)
 {
     return memmove(pv_Dest, pv_Src, uiSize);
 }
