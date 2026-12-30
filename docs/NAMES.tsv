@@ -956,3 +956,16 @@ FUN_004581e0	PLA_fn_p_stAllocSwapInfo	use
 FUN_00458360	PLA_fn_vDeformObject	use
 DAT_005d2ce0	gs_a_stDeformationMatrices	use
 FUN_0058ab20	MAT_fn_vSetTransformation	use
+FUN_0041c090	f_vSetVolumeOfSource	use
+FUN_0041c0b0	f_fGetVolumeOfSource	use
+FUN_0041c0c0	f_vSetPitchOfSource	use
+FUN_0041c0f0	f_fGetPitchOfSource	use
+FUN_0041c100	f_uiGetVolumeModifier	use
+FUN_0041c150	f_vReleaseVolumeModifier	use
+FUN_0041c1a0	f_uiGetPitchModifier	use
+FUN_0041c1f0	f_vReleasePitchModifier	use
+FUN_0041c2f0	f_vSetVolumeSourceUsed	use
+FUN_0041c330	f_bIsVolumeSourceUsed	use
+FUN_0041c350	f_vSetPitchSourceUsed	use
+FUN_0041c390	f_bIsPitchSourceUsed	use
+m_uiUnknown28	m_uiFileVersion	use

@@ -18,7 +18,7 @@ CRTTIClass *usnd::CWaveFileIdObj::fs_poCreateObj(void)
     return new CWaveFileIdObj;
 }
 
-usnd::CWaveFileIdObj::CWaveFileIdObj(void) : m_fUnknown10(0.0f), m_uiFilePos(0), m_uiUnknown18(0), m_poEdiWaveFile(NULL)
+usnd::CWaveFileIdObj::CWaveFileIdObj(void) : m_fVolume(0.0f), m_uiFilePos(0), m_uiFileSize(0), m_poEdiWaveFile(NULL)
 {
     m_ucFileFlags = E_ExternalFile;
 }
@@ -42,11 +42,11 @@ CEdiWaveFile *usnd::CWaveFileIdObj::f_poGetEdiWaveFile(void)
 void usnd::CWaveFileIdObj::fv_vReadFromFlow(CSrcFlow &ro_Flow)
 {
     CRefIdObj::fv_vReadFromFlow(ro_Flow);
-    ReadFromFlow(ro_Flow, m_uiUnknown28);
-    ReadFromFlow(ro_Flow, m_fUnknown10);
-    if (m_fUnknown10 > 0.0f)
-        m_fUnknown10 = 0.0f;
-    if (m_uiUnknown28 < 3)
+    ReadFromFlow(ro_Flow, m_uiFileVersion);
+    ReadFromFlow(ro_Flow, m_fVolume);
+    if (m_fVolume > 0.0f)
+        m_fVolume = 0.0f;
+    if (m_uiFileVersion < 3)
     {
         bool bValue;
 
@@ -65,7 +65,7 @@ void usnd::CWaveFileIdObj::fv_vReadFromFlow(CSrcFlow &ro_Flow)
         char cz_Path[256];
 
         ReadFromFlow(ro_Flow, m_oRelativeName);
-        if (m_uiUnknown28 < 2)
+        if (m_uiFileVersion < 2)
             ReadFromFlow(ro_Flow, m_uiFilePos);
         usnd_uiComputeAbsolutePath(po_Context->m_oName.c_str(), m_oRelativeName.c_str(), cz_Path, 0xFF);
         m_oFileName = cz_Path;
@@ -160,7 +160,7 @@ void usnd::CWaveFileIdObj::fv_vWriteToFlow(CDestFlow &ro_Flow)
 {
     CRefIdObj::fv_vWriteToFlow(ro_Flow);
     WriteToFlow(ro_Flow, fs_roGetPrivateClassInfo().m_uiVersion);
-    WriteToFlow(ro_Flow, m_fUnknown10);
+    WriteToFlow(ro_Flow, m_fVolume);
     WriteToFlow(ro_Flow, (char)m_ucFileFlags);
     if (m_ucFileFlags & E_ExternalFile)
     {
@@ -186,6 +186,6 @@ void usnd::CWaveFileIdObj::fv_vWriteToFlow(CDestFlow &ro_Flow)
 
         m_uiFilePos = uiPos + uiUnknown;
         m_poEdiWaveFile->fv_vWriteToFlow(ro_Flow);
-        m_uiUnknown18 = ro_Flow.fv_uiGetPos() - uiPos;
+        m_uiFileSize = ro_Flow.fv_uiGetPos() - uiPos;
     }
 }

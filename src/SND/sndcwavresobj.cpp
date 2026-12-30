@@ -1,17 +1,18 @@
 #include <math.h>
 #include "SND/sndcwavresdata.hpp"
 #include "SND/sndclink.hpp"
+#include "SND/sndcresobjstate.hpp"
 
 using namespace usnd;
 
-usnd::CWavResObj::CWavResObj(CWavResData &ro_ResData)
-    : CResObj(ro_ResData, CWavResType::fs_roGetInst()), m_uiChannel(0), m_poSample(NULL), m_uwNbVolumes(1), m_uwNbPitches(1), m_uwUsedSlots(0x101)
-{
-    unsigned int i;
+#define C_dVolumeUnit 0.15          /* the volumes of the sounds are exponents of e in this unit */
 
-    m_a3_fVolume[0] = 0.0f;
-    m_a3_fPitch[0] = 1.0f;
-    for (i = 1; i < 3; i++)
+usnd::CWavResObj::CWavResObj(CWavResData &ro_ResData)
+    : CResObj(ro_ResData, CWavResType::fs_roGetInst()), m_uiChannel(0), m_poSample(NULL), m_uwNbVolumes(1), m_uwNbPitches(1), m_uwUsedSources(0)
+{
+    f_vSetVolumeSourceUsed(E_SourceDirect, true);
+    f_vSetPitchSourceUsed(E_SourceDirect, true);
+    for (unsigned int i = 0; i < E_NbSources; i++)
     {
         m_a3_fVolume[i] = 0.0f;
         m_a3_fPitch[i] = 1.0f;
@@ -65,42 +66,34 @@ void usnd::CWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
         ((CBoolRefParam *)pv_Param)->f_vSetValue(fv_bIsPlaying());
         break;
     case E_CmdSetVolume:
-    {
-        float fValue = *(float *)pv_Param;
-
-        FUN_0041c090(0, fValue);
+        f_vSetVolumeOfSource(E_SourceDirect, *(float *)pv_Param);
         break;
-    }
     case E_CmdGetVolume:
-        *(float *)pv_Param = FUN_0041c0b0(0);
+        *(float *)pv_Param = f_fGetVolumeOfSource(E_SourceDirect);
         break;
     case E_CmdGetVolumeModifier:
-        *(unsigned int *)pv_Param = FUN_0041c100();
+        *(unsigned int *)pv_Param = f_uiGetVolumeModifier();
         break;
     case E_CmdReleaseVolumeModifier:
-        FUN_0041c150(*(unsigned int *)pv_Param);
+        f_vReleaseVolumeModifier(*(unsigned int *)pv_Param);
         break;
     case E_CmdSetVolumeEx:
-        FUN_0041c090(((sUnknownWav1 *)pv_Param)->m_uiSlot, ((sUnknownWav1 *)pv_Param)->m_fValue);
+        f_vSetVolumeOfSource(((tdstValueCmd *)pv_Param)->m_iSource, ((tdstValueCmd *)pv_Param)->m_fValue);
         break;
     case E_CmdSetPitch:
-    {
-        float fValue = *(float *)pv_Param;
-
-        FUN_0041c0c0(0, fValue);
+        f_vSetPitchOfSource(E_SourceDirect, *(float *)pv_Param);
         break;
-    }
     case E_CmdGetPitch:
-        *(float *)pv_Param = FUN_0041c0f0(0);
+        *(float *)pv_Param = f_fGetPitchOfSource(E_SourceDirect);
         break;
     case E_CmdGetPitchModifier:
-        *(unsigned int *)pv_Param = FUN_0041c1a0();
+        *(unsigned int *)pv_Param = f_uiGetPitchModifier();
         break;
     case E_CmdReleasePitchModifier:
-        FUN_0041c1f0(*(unsigned int *)pv_Param);
+        f_vReleasePitchModifier(*(unsigned int *)pv_Param);
         break;
     case E_CmdSetPitchEx:
-        FUN_0041c0c0(((sUnknownWav1 *)pv_Param)->m_uiSlot, ((sUnknownWav1 *)pv_Param)->m_fValue);
+        f_vSetPitchOfSource(((tdstValueCmd *)pv_Param)->m_iSource, ((tdstValueCmd *)pv_Param)->m_fValue);
         break;
     case E_CmdSetPan:
     {
@@ -133,7 +126,7 @@ void usnd::CWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
         ((CBoolRefParam *)pv_Param)->f_vSetValue(false);
         break;
     case E_CmdUses2DParams:
-        ((CBoolRefParam *)pv_Param)->f_vSetValue(((ro_ResData.m_ucWavFlags & CWavResData::E_Use2DVolume) || (ro_ResData.m_ucWavFlags & CWavResData::E_Use2DPan)) ? 1 : 0);
+        ((CBoolRefParam *)pv_Param)->f_vSetValue(((ro_ResData.m_ucWavFlags & CWavResData::E_Use2DVolume) || (ro_ResData.m_ucWavFlags & CWavResData::E_Use2DPan)));
         break;
     }
 }
@@ -160,7 +153,7 @@ void usnd::CWavResObj::fv_vSetVol(float f_Volume)
     {
         CWaveFileIdObj *po_File = ro_ResData.m_oWaveFile;
 
-        m_poSample->fv_vSetVol((float)exp((po_File->m_fUnknown10 + ro_ResData.m_fUnknown18 + f_Volume) * 0.15), m_uiChannel);
+        m_poSample->fv_vSetVol((float)exp((po_File->m_fVolume + ro_ResData.m_fVolume + f_Volume) * C_dVolumeUnit), m_uiChannel);
     }
 }
 
@@ -168,10 +161,10 @@ void usnd::CWavResObj::f_vSet2DParams(const C2DParams &ro_Params)
 {
     m_o2DParams = ro_Params;
     if (((CWavResData &)f_roGetResData()).m_ucWavFlags & CWavResData::E_Use2DVolume)
-        FUN_0041c090(1, ro_Params.m_fVol);
+        f_vSetVolumeOfSource(E_Source3D, ro_Params.m_fVol);
     else
         f_vUpdateVolume();
-    FUN_0041c0c0(1, ro_Params.m_fPitch);
+    f_vSetPitchOfSource(E_Source3D, ro_Params.m_fPitch);
     if (m_uiChannel && (((CWavResData &)f_roGetResData()).m_ucWavFlags & CWavResData::E_Use2DPan))
     {
         m_poSample->fv_vSetPan(ro_Params.m_fPan, m_uiChannel);
@@ -179,83 +172,83 @@ void usnd::CWavResObj::f_vSet2DParams(const C2DParams &ro_Params)
     }
 }
 
-void usnd::CWavResObj::FUN_0041c090(unsigned int uiSlot, float f_Volume)
+void usnd::CWavResObj::f_vSetVolumeOfSource(unsigned int uiSource, float f_Volume)
 {
-    m_a3_fVolume[uiSlot] = f_Volume;
+    m_a3_fVolume[uiSource] = f_Volume;
     f_vUpdateVolume();
 }
 
-float usnd::CWavResObj::FUN_0041c0b0(unsigned int uiSlot)
+float usnd::CWavResObj::f_fGetVolumeOfSource(unsigned int uiSource)
 {
-    return m_a3_fVolume[uiSlot];
+    return m_a3_fVolume[uiSource];
 }
 
-void usnd::CWavResObj::FUN_0041c0c0(unsigned int uiSlot, float f_Pitch)
+void usnd::CWavResObj::f_vSetPitchOfSource(unsigned int uiSource, float f_Pitch)
 {
-    if ((((CWavResData &)f_roGetResData()).m_ucWavFlags & CWavResData::E_Use2DPitch) || uiSlot != 1)
+    if ((((CWavResData &)f_roGetResData()).m_ucWavFlags & CWavResData::E_Use2DPitch) || uiSource != E_Source3D)
     {
-        m_a3_fPitch[uiSlot] = f_Pitch;
+        m_a3_fPitch[uiSource] = f_Pitch;
         f_vUpdatePitch();
     }
 }
 
-float usnd::CWavResObj::FUN_0041c0f0(unsigned int uiSlot)
+float usnd::CWavResObj::f_fGetPitchOfSource(unsigned int uiSource)
 {
-    return m_a3_fPitch[uiSlot];
+    return m_a3_fPitch[uiSource];
 }
 
-unsigned int usnd::CWavResObj::FUN_0041c100(void)
+unsigned int usnd::CWavResObj::f_uiGetVolumeModifier(void)
 {
-    for (unsigned int i = 0; i < 3; i++)
+    for (unsigned int i = 0; i < E_NbSources; i++)
     {
-        if (!FUN_0041c330(i))
+        if (!f_bIsVolumeSourceUsed(i))
         {
-            FUN_0041c2f0(i, true);
+            f_vSetVolumeSourceUsed(i, true);
             m_a3_fVolume[i] = 0.0f;
             if (m_uwNbVolumes <= i)
                 m_uwNbVolumes = i + 1;
             return i;
         }
     }
-    return 0xFFFF;
+    return E_NoSource;
 }
 
-void usnd::CWavResObj::FUN_0041c150(unsigned int uiSlot)
+void usnd::CWavResObj::f_vReleaseVolumeModifier(unsigned int uiSource)
 {
-    FUN_0041c2f0(uiSlot, false);
-    if (uiSlot == m_uwNbVolumes - 1u)
+    f_vSetVolumeSourceUsed(uiSource, false);
+    if (uiSource == m_uwNbVolumes - 1u)
         m_uwNbVolumes--;
-    if (m_a3_fVolume[uiSlot] != 0.0f)
+    if (m_a3_fVolume[uiSource] != 0.0f)
     {
-        m_a3_fVolume[uiSlot] = 0.0f;
+        m_a3_fVolume[uiSource] = 0.0f;
         f_vUpdateVolume();
     }
 }
 
-unsigned int usnd::CWavResObj::FUN_0041c1a0(void)
+unsigned int usnd::CWavResObj::f_uiGetPitchModifier(void)
 {
-    for (unsigned int i = 0; i < 3; i++)
+    for (unsigned int i = 0; i < E_NbSources; i++)
     {
-        if (!FUN_0041c390(i))
+        if (!f_bIsPitchSourceUsed(i))
         {
-            FUN_0041c350(i, true);
+            f_vSetPitchSourceUsed(i, true);
             m_a3_fPitch[i] = 1.0f;
             if (m_uwNbPitches <= i)
                 m_uwNbPitches = i + 1;
             return i;
         }
     }
-    return 0xFFFF;
+    return E_NoSource;
 }
 
-void usnd::CWavResObj::FUN_0041c1f0(unsigned int uiSlot)
+void usnd::CWavResObj::f_vReleasePitchModifier(unsigned int uiSource)
 {
-    FUN_0041c350(uiSlot, false);
-    if (uiSlot == m_uwNbPitches - 1u)
+    f_vSetPitchSourceUsed(uiSource, false);
+    if (uiSource == m_uwNbPitches - 1u)
         m_uwNbPitches--;
-    if (m_a3_fPitch[uiSlot] != 1.0f)
+    if (m_a3_fPitch[uiSource] != 1.0f)
     {
-        m_a3_fPitch[uiSlot] = 1.0f;
+        m_a3_fPitch[uiSource] = 1.0f;
         f_vUpdatePitch();
     }
 }
@@ -265,7 +258,7 @@ void usnd::CWavResObj::f_vUpdateVolume(void)
     m_o2DParams.m_fVol = m_a3_fVolume[0];
     for (unsigned int i = 1; i < m_uwNbVolumes; i++)
     {
-        if (FUN_0041c330(i))
+        if (f_bIsVolumeSourceUsed(i))
             m_o2DParams.m_fVol += m_a3_fVolume[i];
     }
     fv_vSetVol(m_o2DParams.m_fVol);
@@ -276,41 +269,33 @@ void usnd::CWavResObj::f_vUpdatePitch(void)
     m_o2DParams.m_fPitch = m_a3_fPitch[0];
     for (unsigned int i = 1; i < m_uwNbPitches; i++)
     {
-        if (FUN_0041c390(i))
+        if (f_bIsPitchSourceUsed(i))
             m_o2DParams.m_fPitch *= m_a3_fPitch[i];
     }
     if (m_uiChannel)
         m_poSample->fv_vSetPitch(m_o2DParams.m_fPitch, m_uiChannel);
 }
 
-void usnd::CWavResObj::FUN_0041c2f0(unsigned int uiSlot, bool bUsed)
-{
-    unsigned int uiMask = 1 << uiSlot;
-    unsigned int uiOthers = ~uiMask;
+/* m_uwUsedSources: a bit for each source, those of the volume in the low byte and those of the pitch in the high one */
+#define M_uwVolumeBit(uiSource) (1 << (uiSource))
+#define M_uwPitchBit(uiSource)  (0x100 << (uiSource))
 
-    if (bUsed)
-        m_uwUsedSlots = (m_uwUsedSlots & uiOthers) | uiMask;
-    else
-        m_uwUsedSlots &= uiOthers;
+void usnd::CWavResObj::f_vSetVolumeSourceUsed(unsigned int uiSource, bool bUsed)
+{
+    m_uwUsedSources = (m_uwUsedSources & ~M_uwVolumeBit(uiSource)) | (bUsed ? M_uwVolumeBit(uiSource) : 0);
 }
 
-bool usnd::CWavResObj::FUN_0041c330(unsigned int uiSlot)
+bool usnd::CWavResObj::f_bIsVolumeSourceUsed(unsigned int uiSource)
 {
-    return (m_uwUsedSlots & (unsigned short)(1 << uiSlot)) != 0;
+    return (m_uwUsedSources & M_uwVolumeBit(uiSource)) != 0;
 }
 
-void usnd::CWavResObj::FUN_0041c350(unsigned int uiSlot, bool bUsed)
+void usnd::CWavResObj::f_vSetPitchSourceUsed(unsigned int uiSource, bool bUsed)
 {
-    unsigned int uiMask = 0x100 << uiSlot;
-    unsigned int uiOthers = ~uiMask;
-
-    if (bUsed)
-        m_uwUsedSlots = (m_uwUsedSlots & uiOthers) | uiMask;
-    else
-        m_uwUsedSlots &= uiOthers;
+    m_uwUsedSources = (m_uwUsedSources & ~M_uwPitchBit(uiSource)) | (bUsed ? M_uwPitchBit(uiSource) : 0);
 }
 
-bool usnd::CWavResObj::FUN_0041c390(unsigned int uiSlot)
+bool usnd::CWavResObj::f_bIsPitchSourceUsed(unsigned int uiSource)
 {
-    return (m_uwUsedSlots & (0x100 << uiSlot)) != 0;
+    return (m_uwUsedSources & M_uwPitchBit(uiSource)) != 0;
 }

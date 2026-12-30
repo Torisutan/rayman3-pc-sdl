@@ -106,7 +106,7 @@ void CActorResObj::f_vRefreshObjState(CResObjState &ro_State, bool bForce)
     {
         tdstValueCmd stValue;
 
-        stValue.m_iSource = 2;
+        stValue.m_iSource = E_SourceModifiers;
         stValue.m_fValue = m_oVolModifier.f_fGetValue();
         ro_State.f_vExecCmd(E_CmdSetVolumeEx, &stValue);
         stValue.m_fValue = m_oPitchModifier.f_fGetValue();
@@ -137,7 +137,7 @@ void CActorResObj::f_vRefreshObjState(CResObjState &ro_State, bool bForce)
                 float &rf_Space = m_o2DParams.m_fSpace;
 
                 ro_State.f_vExecCmd(E_CmdSetSpace, &rf_Space);
-                stValue.m_iSource = 1;
+                stValue.m_iSource = E_Source3D;
                 stValue.m_fValue = m_o2DParams.m_fVol;
                 ro_State.f_vExecCmd(E_CmdSetVolumeEx, &stValue);
                 stValue.m_fValue = m_o2DParams.m_fPitch;

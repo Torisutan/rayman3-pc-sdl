@@ -104,6 +104,16 @@ public:
     sstring      m_oUnknown14;
 };
 
+/* where the volume and the pitch of a sound come from: the volumes are added, the pitches multiplied */
+enum ESOURCE
+{
+    E_SourceDirect = 0,         /* E_CmdSetVolume, E_CmdSetPitch */
+    E_Source3D = 1,             /* the position of the actor, E_CmdSet2DParams */
+    E_SourceModifiers = 2,      /* CActorModifiers */
+    E_NbSources = 3,
+    E_NoSource = 0xFFFF
+};
+
 /* what CResObj::fv_vExecCmd is asked to do: the commands of all sounds, then those of a wave */
 enum ECMD
 {

@@ -58,13 +58,13 @@ public:
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
     static CClassInfo ms_oClassInfo;
     static CRTTIClass *fs_poCreateObj(void);
-    float         m_fUnknown10;
+    float         m_fVolume;                  /* 0 is the loudest */
     unsigned int  m_uiFilePos;
-    unsigned int  m_uiUnknown18;
+    unsigned int  m_uiFileSize;
     CEdiWaveFile *m_poEdiWaveFile;
     sstring       m_oFileName;
     sstring       m_oRelativeName;
-    unsigned int  m_uiUnknown28;
+    unsigned int  m_uiFileVersion;
     unsigned char m_ucFileFlags;
 };
 
@@ -93,11 +93,11 @@ public:
     bool f_bGetFlag(unsigned int uiFlag) const { return (m_ucWavFlags & uiFlag) != 0; }
     void f_vSetFlag(unsigned int uiFlag, bool bValue);
     void f_vSetUse2DParams(bool bValue) { f_vSetFlag(E_Use2DPan, bValue); f_vSetFlag(E_Use2DVolume, bValue); }
-    float         m_fUnknown18;
-    float         m_fUnknown1C;
+    float         m_fVolume;
+    float         m_fPitch;
     CUUID         m_oWaveFileId;
     smap<unsigned int, CUUID, less<unsigned int> > m_oWaveFileIds;
-    float         m_fUnknown38;
+    float         m_fPan;
     unsigned char m_ucWavFlags;
     CIdObjPtr<CWaveFileIdObj> m_oWaveFile;
 };
@@ -649,12 +649,6 @@ public:
     float m_fSpace;
 };
 
-struct sUnknownWav1
-{
-    unsigned int m_uiSlot;
-    float        m_fValue;
-};
-
 class CWavResObj : public CResObj
 {
 public:
@@ -665,29 +659,29 @@ public:
     virtual bool fv_bIsPlaying(void);
     void fv_vSetVol(float f_Volume);
     void f_vSet2DParams(const C2DParams &ro_Params);
-    void FUN_0041c090(unsigned int uiSlot, float f_Volume);
-    float FUN_0041c0b0(unsigned int uiSlot);
-    void FUN_0041c0c0(unsigned int uiSlot, float f_Pitch);
-    float FUN_0041c0f0(unsigned int uiSlot);
-    unsigned int FUN_0041c100(void);
-    void FUN_0041c150(unsigned int uiSlot);
-    unsigned int FUN_0041c1a0(void);
-    void FUN_0041c1f0(unsigned int uiSlot);
+    void f_vSetVolumeOfSource(unsigned int uiSource, float f_Volume);
+    float f_fGetVolumeOfSource(unsigned int uiSource);
+    void f_vSetPitchOfSource(unsigned int uiSource, float f_Pitch);
+    float f_fGetPitchOfSource(unsigned int uiSource);
+    unsigned int f_uiGetVolumeModifier(void);
+    void f_vReleaseVolumeModifier(unsigned int uiSource);
+    unsigned int f_uiGetPitchModifier(void);
+    void f_vReleasePitchModifier(unsigned int uiSource);
     void f_vUpdateVolume(void);
     void f_vUpdatePitch(void);
-    void FUN_0041c2f0(unsigned int uiSlot, bool bUsed);
-    bool FUN_0041c330(unsigned int uiSlot);
-    void FUN_0041c350(unsigned int uiSlot, bool bUsed);
-    bool FUN_0041c390(unsigned int uiSlot);
+    void f_vSetVolumeSourceUsed(unsigned int uiSource, bool bUsed);
+    bool f_bIsVolumeSourceUsed(unsigned int uiSource);
+    void f_vSetPitchSourceUsed(unsigned int uiSource, bool bUsed);
+    bool f_bIsPitchSourceUsed(unsigned int uiSource);
     C2DParams      m_o2DParams;
     unsigned int           m_uiChannel;
     C2DRenderer  *m_poSample;
 
-    float          m_a3_fVolume[3];
+    float          m_a3_fVolume[E_NbSources];
     unsigned short m_uwNbVolumes;
-    float          m_a3_fPitch[3];
+    float          m_a3_fPitch[E_NbSources];
     unsigned short m_uwNbPitches;
-    unsigned short m_uwUsedSlots;
+    unsigned short m_uwUsedSources;
 };
 
 class CUnknownWav5 : public CWavResObj

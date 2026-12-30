@@ -32,6 +32,7 @@ struct tdstProgHandlerCall
     bool        m_bUnknown08;
 };
 
+/* E_CmdSetVolumeEx, E_CmdSetPitchEx */
 struct tdstValueCmd
 {
     int   m_iSource;

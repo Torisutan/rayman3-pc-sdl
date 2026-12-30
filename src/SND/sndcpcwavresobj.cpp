@@ -7,7 +7,7 @@ usnd::CUnknownWav8::CUnknownWav8(CPCWavResData &ro_ResData) : CUnknownWav5(ro_Re
 {
     m_uiChannel = m_poSample->fv_uiOpenChannel();
     fv_vSetVol(m_o2DParams.m_fVol);
-    m_poSample->fv_vSetPitch(ro_ResData.m_fUnknown1C, m_uiChannel);
+    m_poSample->fv_vSetPitch(ro_ResData.m_fPitch, m_uiChannel);
 }
 
 usnd::CUnknownWav8::~CUnknownWav8()

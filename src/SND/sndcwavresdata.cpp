@@ -11,7 +11,7 @@ const CClassInfo &usnd::CWavResData::fs_roGetPrivateClassInfo(void)
 }
 
 usnd::CWavResData::CWavResData(void)
-    : m_fUnknown18(0.0f), m_fUnknown1C(1.0f), m_fUnknown38(0.5f)
+    : m_fVolume(0.0f), m_fPitch(1.0f), m_fPan(0.5f)
 {
     m_ucWavFlags = E_CanBeStopped | E_Use2DVolume | E_Use2DPan;
 }
@@ -35,9 +35,9 @@ void usnd::CWavResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
         ReadFromFlow(ro_Flow, o_Unknown);
         m_oUnknown14 = o_Unknown.c_str();
     }
-    ReadFromFlow(ro_Flow, m_fUnknown18);
-    ReadFromFlow(ro_Flow, m_fUnknown38);
-    ReadFromFlow(ro_Flow, m_fUnknown1C);
+    ReadFromFlow(ro_Flow, m_fVolume);
+    ReadFromFlow(ro_Flow, m_fPan);
+    ReadFromFlow(ro_Flow, m_fPitch);
     if (m_uiVersion < 3)
     {
         bool bValue;
@@ -139,9 +139,9 @@ void usnd::CWavResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
     CResData::fv_vWriteToFlow(ro_Flow);
     if (fv_roGetClassInfo().m_uiVersion > 1)
         WriteToFlow(ro_Flow, m_oUnknown14.c_str());
-    WriteToFlow(ro_Flow, m_fUnknown18);
-    WriteToFlow(ro_Flow, m_fUnknown38);
-    WriteToFlow(ro_Flow, m_fUnknown1C);
+    WriteToFlow(ro_Flow, m_fVolume);
+    WriteToFlow(ro_Flow, m_fPan);
+    WriteToFlow(ro_Flow, m_fPitch);
     WriteToFlow(ro_Flow, (char)m_ucWavFlags);
     WriteToFlow(ro_Flow, m_oWaveFileId);
     if (f_bGetFlag(E_MultiLanguage))
