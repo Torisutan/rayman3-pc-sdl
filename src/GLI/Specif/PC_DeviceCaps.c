@@ -30,7 +30,7 @@ long FUN_00496ac0(void)
     GLI_g_p_stD3D->lpVtbl->GetDeviceCaps(GLI_g_p_stD3D, GLI_g_ulAdapter, D3DDEVTYPE_HAL, &stCaps);
     GLI_g_stCaps.ulMaxStreams = stCaps.MaxStreams;
     if (stCaps.TextureCaps & D3DPTEXTURECAPS_PERSPECTIVE)
-        GLI_g_stCaps.ulTextureCaps |= 4;
+        GLI_g_stCaps.ulTextureCaps |= GLI_C_ulCapsMipMapping;
     if (!GLI_bIsWaterEffectSupported(&stCaps))
         GLI_vActivateEffects(GLI_C_lEffectWaterCircles, FALSE);
     if (!FUN_00496a90(&stCaps))

@@ -56,7 +56,7 @@ void GLI_vPrepareHatchedMaterial(void)
         || (!(p_stGlobals->lCurrentDrawMask & GLI_C_lIsNotGrided) && p_stGlobals->xGlobalAlpha < 0.98f))
     {
         p_stGlobals->lClippingModeMask |= 0x8000;
-        if (bAlpha && !(p_stGlobals->hCurrentMaterial->a_stMultiMaterial[0].pst_Texture->ulTextureCaps & 8))
+        if (bAlpha && !(p_stGlobals->hCurrentMaterial->a_stMultiMaterial[0].pst_Texture->ulTextureCaps & GLI_C_ulTextureIsTransparent))
             p_stGlobals->xTextureDontAcceptFog = TRUE;
     }
 }
@@ -318,7 +318,7 @@ void GLI_vSetMaterialStates(void)
         || (!(p_stGlobals->lCurrentDrawMask & 8) && p_stGlobals->xGlobalAlpha < 0.98f))
     {
         p_stGlobals->lClippingModeMask |= 0x8000;
-        if (bAlpha && !(GLI_g_p_stCurrentMultiMaterial->pst_Texture->ulTextureCaps & 8))
+        if (bAlpha && !(GLI_g_p_stCurrentMultiMaterial->pst_Texture->ulTextureCaps & GLI_C_ulTextureIsTransparent))
             p_stGlobals->xTextureDontAcceptFog = 1;
         return;
     }
@@ -326,7 +326,7 @@ void GLI_vSetMaterialStates(void)
         && p_stGlobals->p_stObj->d_xListOfElementsTypes[0] == GEO_C_xElementIndexedTriangles)
     {
         p_stGlobals->lClippingModeMask |= 0x8000;
-        if (bAlpha && !(GLI_g_p_stCurrentMultiMaterial->pst_Texture->ulTextureCaps & 8))
+        if (bAlpha && !(GLI_g_p_stCurrentMultiMaterial->pst_Texture->ulTextureCaps & GLI_C_ulTextureIsTransparent))
             p_stGlobals->xTextureDontAcceptFog = 1;
         return;
     }
@@ -1030,7 +1030,7 @@ void GLI_vSelectMultiTextureFunctionWithRLI(struct GEO_tdstElementIndexedTriangl
         && p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != 3
         && p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != 8
         && p_stElement->hVisualMaterial->a_stMultiMaterial[0].pst_Texture
-        && !(p_stElement->hVisualMaterial->a_stMultiMaterial[0].pst_Texture->ulTextureCaps & 0x100))
+        && !(p_stElement->hVisualMaterial->a_stMultiMaterial[0].pst_Texture->ulTextureCaps & GLI_C_ulTextureIsChromaKeyed))
         p_stElement->ulMultiTextureFunction = 6;
     else
         p_stElement->ulMultiTextureFunction = 0;
@@ -1043,7 +1043,7 @@ void GLI_vSelectMultiTextureFunctionWithoutRLI(struct GEO_tdstElementIndexedTria
         if (p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != 3
             && p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != 8
             && p_stElement->hVisualMaterial->a_stMultiMaterial[0].pst_Texture
-            && !(p_stElement->hVisualMaterial->a_stMultiMaterial[0].pst_Texture->ulTextureCaps & 0x100))
+            && !(p_stElement->hVisualMaterial->a_stMultiMaterial[0].pst_Texture->ulTextureCaps & GLI_C_ulTextureIsChromaKeyed))
             p_stElement->ulMultiTextureFunction = 7;
         else
             p_stElement->ulMultiTextureFunction = 0;
@@ -1233,7 +1233,7 @@ void GLI_vSetMultiTextureStates(unsigned long ulFunction)
         || (!(p_stGlobals->lCurrentDrawMask & 8) && p_stGlobals->xGlobalAlpha < 0.98f))
     {
         p_stGlobals->lClippingModeMask |= 0x8000;
-        if (bAlpha && !(GLI_g_p_stCurrentMultiMaterial->pst_Texture->ulTextureCaps & 8))
+        if (bAlpha && !(GLI_g_p_stCurrentMultiMaterial->pst_Texture->ulTextureCaps & GLI_C_ulTextureIsTransparent))
             p_stGlobals->xTextureDontAcceptFog = 1;
         return;
     }
@@ -1241,7 +1241,7 @@ void GLI_vSetMultiTextureStates(unsigned long ulFunction)
         && p_stGlobals->p_stObj->d_xListOfElementsTypes[0] == GEO_C_xElementIndexedTriangles)
     {
         p_stGlobals->lClippingModeMask |= 0x8000;
-        if (bAlpha && !(GLI_g_p_stCurrentMultiMaterial->pst_Texture->ulTextureCaps & 8))
+        if (bAlpha && !(GLI_g_p_stCurrentMultiMaterial->pst_Texture->ulTextureCaps & GLI_C_ulTextureIsTransparent))
             p_stGlobals->xTextureDontAcceptFog = 1;
         return;
     }

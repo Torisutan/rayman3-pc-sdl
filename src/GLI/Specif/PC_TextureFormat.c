@@ -5,10 +5,10 @@
 #include "GLI/Specif/textu_st.h"
 #include "GLI/Specif/PC_TextureFormat.h"
 
-char DAT_007e7c00[256];
+char GLI_gs_szTexturesPath[256];
 
-struct GLI_tdstMaterial_ *DAT_007e7800[320];
-struct GLI_tdstMaterial_ **GLI_g_pArrayOfVisualMaterial = DAT_007e7800;
+struct GLI_tdstMaterial_ *GLI_gs_a_hVisualMaterials[320];
+struct GLI_tdstMaterial_ **GLI_g_pArrayOfVisualMaterial = GLI_gs_a_hVisualMaterials;
 
 long __cdecl TEX_fn_lGetTextureRealHeight(struct GLI_tdstTexture_ *p_stTexture)
 {
@@ -69,9 +69,9 @@ void __cdecl FUN_00485940(struct GLI_tdstTexture_ *p_stTexture, unsigned char uc
     p_stTexture->ucUnknown6 = ucValue;
 }
 
-char *FUN_00489fd0(void)
+char *GLI_fn_p_szGetTexturesPath(void)
 {
-    return DAT_007e7c00;
+    return GLI_gs_szTexturesPath;
 }
 
 struct GLI_tdstMaterial_ *fn_hGetVisualMaterialFromIndex(unsigned short uwIndex)
@@ -111,7 +111,7 @@ long GLI_lComputeTexturesSize(unsigned char ucChannel)
     for (i = 0; i < GLI_C_lNbMaxTextures; i++)
     {
         if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] == ucChannel && GLI_gs_aDEFTableOfTextureAlreadyRead[i] != NULL)
-            lSize += FUN_00471880(GLI_gs_aDEFTableOfTextureAlreadyRead[i], GLI_gs_aDEFTableOfTextureAlreadyRead[i]->bIsAvailable);
+            lSize += GLI_DRV_lGetTextureSize(GLI_gs_aDEFTableOfTextureAlreadyRead[i], GLI_gs_aDEFTableOfTextureAlreadyRead[i]->bIsAvailable);
     }
     return lSize;
 }
@@ -133,7 +133,7 @@ long GLI_lGetBigestSizeOfTexture(void)
     return lBiggest;
 }
 
-long FUN_00499960(unsigned char ucChannel)
+long GLI_lGetBigestSizeOfTextureInChannel(unsigned char ucChannel)
 {
     int  i;
     long lSize, lBiggest = 0;

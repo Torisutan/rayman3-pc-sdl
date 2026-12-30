@@ -129,7 +129,7 @@ void __cdecl GLI_xSetMaterialTexture( ACP_tdxHandleOfMaterial hMaterial, struct 
 			hMaterial->a_stMultiMaterial[0].c_Operator = 5;
 			return;
 		}
-		if (p_stTexture->ulTextureCaps & 8)
+		if (p_stTexture->ulTextureCaps & GLI_C_ulTextureIsTransparent)
 		{
 			hMaterial->a_stMultiMaterial[0].c_Operator = 3;
 			return;
@@ -449,7 +449,7 @@ void GLI_Material_fn_vInitMultiTexturePart(ACP_tdxHandleOfMaterial _hVisualMat)
 	}
 }
 
-long __cdecl FUN_00486270(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex, struct GLI_tdstTexture_ *_p_stTexture)
+long __cdecl GLI_Material_fn_lSetTexture(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex, struct GLI_tdstTexture_ *_p_stTexture)
 {
 	long i;
 
@@ -474,7 +474,7 @@ long __cdecl FUN_00486270(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex, str
 	return 0;
 }
 
-struct GLI_tdstTexture_ *__cdecl FUN_00486300(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex)
+struct GLI_tdstTexture_ *__cdecl GLI_Material_fn_hGetTexture(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex)
 {
 	return _hVisualMat->a_stMultiMaterial[_lIndex].pst_Texture;
 }
@@ -510,7 +510,7 @@ long __cdecl GLI_lIsHatchedMaterial(ACP_tdxHandleOfMaterial _hMaterial)
 	return 0;
 }
 
-unsigned long __cdecl FUN_004863c0(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex)
+unsigned long __cdecl GLI_Material_fn_ulGetTextureOp(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex)
 {
 	return _hVisualMat->a_stMultiMaterial[_lIndex].c_Operator;
 }

@@ -1,6 +1,12 @@
 #ifndef __GLI_SPECIF_TEXTU_ST_H__
 #define __GLI_SPECIF_TEXTU_ST_H__
 
+/* ulTextureCaps */
+#define GLI_C_ulTextureIsTransparent  0x00000008
+#define GLI_C_ulTextureIsChromaKeyed  0x00000100    /* one bit of alpha */
+#define GLI_C_ulTextureIsInFile       0x00008000
+#define GLI_C_ulTextureIsGradient     0x00020000    /* the file holds one line, the square is computed from it */
+
 struct GLI_tdstTexture_ {
     int bIsAvailable;
     unsigned char ucIsLoaded;

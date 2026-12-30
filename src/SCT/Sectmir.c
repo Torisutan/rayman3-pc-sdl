@@ -374,8 +374,8 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p
                     hVisualSet = PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(hMirrorIPO));
                     GLI_vGetVisualSetLOD(hVisualSet, 0, &xThreshold, &hObject);
                     hMaterial = FUN_004fdaf0(hObject, 0, 0);
-                    p_stTexture = FUN_00486300(hMaterial, 0);
-                    ulTextureOp = FUN_004863c0(hMaterial, 0);
+                    p_stTexture = GLI_Material_fn_hGetTexture(hMaterial, 0);
+                    ulTextureOp = GLI_Material_fn_ulGetTextureOp(hMaterial, 0);
                     GLI_xSetMaterialTexture(hMaterial, GLI_p_stGetRenderTexture());
                     GLI_Material_fn_lSetTextureOp(hMaterial, 0, 2);
                     fn_vSendOneModuleToViewPort(_p_stVpt, hHandleOfMirror[i], _lDrawMask & 0xF7FFFFFF);
