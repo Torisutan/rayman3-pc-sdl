@@ -255,7 +255,7 @@ void FUN_0048d280(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
     ulStep = DAT_00637da0;
     for (i = 0; i < ulNbParticles; i += ulStep)
     {
-        if (d_stParticles[i].ucType == 2)
+        if (d_stParticles[i].ucType == GLI_C_ucHatchDoubled)
             continue;
         xX = d_stParticles[i].a4_xPoint[0];
         xY = d_stParticles[i].a4_xPoint[1];
@@ -352,7 +352,7 @@ void FUN_0048d760(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
                 xDiffY = GLI_g_stXVect.xY - GLI_g_stYVect.xY;
                 xDiffZ = GLI_g_stXVect.xZ - GLI_g_stYVect.xZ;
             }
-            if (d_stParticles[i].ucType != 2)
+            if (d_stParticles[i].ucType != GLI_C_ucHatchDoubled)
             {
                 xX = d_stParticles[i].a4_xPoint[0];
                 xY = d_stParticles[i].a4_xPoint[1];
@@ -466,7 +466,7 @@ void FUN_0048dbc0(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
             xDiffY = GLI_g_stXVect.xY - GLI_g_stYVect.xY;
             xDiffZ = GLI_g_stXVect.xZ - GLI_g_stYVect.xZ;
         }
-        if (d_stParticles[i].ucType != 2)
+        if (d_stParticles[i].ucType != GLI_C_ucHatchDoubled)
         {
             xX = d_stParticles[i].a4_xPoint[0];
             xY = d_stParticles[i].a4_xPoint[1];
@@ -666,11 +666,11 @@ void GLI_vDrawHatchedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
             stTriangle.a3_stUV[1].xY = d_stUV[p_stFaceUV->a3_xIndex[1]].xV + xTransV;
             stTriangle.a3_stUV[2].xX = d_stUV[p_stFaceUV->a3_xIndex[2]].xU + xTransU;
             stTriangle.a3_stUV[2].xY = d_stUV[p_stFaceUV->a3_xIndex[2]].xV + xTransV;
-            ulNbLines += FUN_0049a650(&d_stLines[ulNbLines], C_HatchLines - 1 - ulNbLines, &stTriangle, xStepU, xStepV, xNoiseU, xNoiseV);
+            ulNbLines += GLI_ulComputeHatchLines(&d_stLines[ulNbLines], C_HatchLines - 1 - ulNbLines, &stTriangle, xStepU, xStepV, xNoiseU, xNoiseV);
             p_stFace++;
             p_stFaceUV++;
         }
-        FUN_0049a5f0(d_stLines, ulNbLines);
+        GLI_vMarkDoubledHatchLines(d_stLines, ulNbLines);
         if (bStatic)
         {
             d_stLines = (struct tdstHatchLine_ *)(p_lBuffer + 4);

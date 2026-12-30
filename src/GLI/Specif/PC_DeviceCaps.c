@@ -35,6 +35,6 @@ long FUN_00496ac0(void)
         GLI_vActivateEffects(GLI_C_lEffectWaterCircles, FALSE);
     if (!FUN_00496a90(&stCaps))
         GLI_vActivateEffects(GLI_C_lEffectLightReflection, FALSE);
-    FUN_00499fe0(&stCaps);
+    GLI_bIsHeatFxSupported(&stCaps);
     return 0;
 }

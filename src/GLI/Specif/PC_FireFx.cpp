@@ -23,53 +23,53 @@ struct tdstFireParticle
     float    fAlpha;
     float    fAlphaSpeed;
     float    fSize;
-    float    fUnknown2C;
+    float    fNotUsed;
 };
 
-class CUnknownFireBase
+class CFireFxBase
 {
 public:
-    virtual ~CUnknownFireBase() {}
+    virtual ~CFireFxBase() {}
 };
 
-class CUnknownFire : public CUnknownFireBase
+class CFireFx : public CFireFxBase
 {
 public:
-    CUnknownFire(GEO_tdstElementIndexedTriangles_ *hKey);
-    virtual ~CUnknownFire();
-    void FUN_004970d0(MTH3D_tdstVector_ *p_stPosition, GLI_tdstMaterial_ *p_stMaterial);
-    void FUN_00497150(tdstFireParticle *p_stParticle);
-    void FUN_00497290(float fTime);
-    void FUN_00497400(GLD_tdstViewportAttributes_ *p_stViewport, GLI_tdstMaterial_ *p_stMaterial);
+    CFireFx(GEO_tdstElementIndexedTriangles_ *hKey);
+    virtual ~CFireFx();
+    void StartFire(MTH3D_tdstVector_ *p_stPosition, GLI_tdstMaterial_ *p_stMaterial);
+    void InitFireParticle(tdstFireParticle *p_stParticle);
+    void MoveFireParticles(float fTime);
+    void DrawFireParticles(GLD_tdstViewportAttributes_ *p_stViewport, GLI_tdstMaterial_ *p_stMaterial);
 
     GEO_tdstElementIndexedTriangles_ *m_hKey;
     C_Vector                          m_stPosition;
-    float                             m_fUnknown18;
+    float                             m_fNotUsed;
     tdstFireParticle                 *m_d_stParticles;
     unsigned long                     m_ulNbParticles;
     BOOL                              m_bFirst;
     float                             m_fLastTime;
 };
 
-class CUnknownFireList
+class CFireFxList
 {
 public:
     struct Node
     {
-        CUnknownFire *m_pItem;
+        CFireFx *m_pItem;
         Node         *m_pNext;
     };
 
-    CUnknownFireList(void);
-    ~CUnknownFireList();
+    CFireFxList(void);
+    ~CFireFxList();
     void Clear(void);
-    void Add(CUnknownFire *pItem);
-    CUnknownFire *Find(GEO_tdstElementIndexedTriangles_ *hKey);
+    void Add(CFireFx *pItem);
+    CFireFx *Find(GEO_tdstElementIndexedTriangles_ *hKey);
 
     Node *m_pFirst;
 };
 
-CUnknownFire::CUnknownFire(GEO_tdstElementIndexedTriangles_ *hKey)
+CFireFx::CFireFx(GEO_tdstElementIndexedTriangles_ *hKey)
 {
     m_ulNbParticles = 30;
     m_hKey = hKey;
@@ -78,7 +78,7 @@ CUnknownFire::CUnknownFire(GEO_tdstElementIndexedTriangles_ *hKey)
     m_fLastTime = (float)g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
 }
 
-CUnknownFire::~CUnknownFire()
+CFireFx::~CFireFx()
 {
     if (m_d_stParticles != NULL)
     {
@@ -87,7 +87,7 @@ CUnknownFire::~CUnknownFire()
     }
 }
 
-void CUnknownFire::FUN_004970d0(MTH3D_tdstVector_ *p_stPosition, GLI_tdstMaterial_ *p_stMaterial)
+void CFireFx::StartFire(MTH3D_tdstVector_ *p_stPosition, GLI_tdstMaterial_ *p_stMaterial)
 {
     unsigned long i, ulNb;
 
@@ -96,13 +96,13 @@ void CUnknownFire::FUN_004970d0(MTH3D_tdstVector_ *p_stPosition, GLI_tdstMateria
         p_stMaterial->a_stMultiMaterial[0].a2_fDynamicTrans[0] = p_stMaterial->a_stMultiMaterial[0].a2_fDynamicTrans[1] = 0.0f;
     ulNb = m_ulNbParticles;
     for (i = 0; i != ulNb; i++)
-        FUN_00497150(&m_d_stParticles[i]);
+        InitFireParticle(&m_d_stParticles[i]);
     for (i = 0; i < 100; i++)
-        FUN_00497290(0.016f);
+        MoveFireParticles(0.016f);
     m_bFirst = FALSE;
 }
 
-void CUnknownFire::FUN_00497150(tdstFireParticle *p_stParticle)
+void CFireFx::InitFireParticle(tdstFireParticle *p_stParticle)
 {
     C_Vector *p_stSpeed = &p_stParticle->stSpeed;
 
@@ -118,7 +118,7 @@ void CUnknownFire::FUN_00497150(tdstFireParticle *p_stParticle)
     p_stParticle->fSize = FLOAT_RANGED_RANDOM(0.6f, 0.85f);
 }
 
-void CUnknownFire::FUN_00497290(float fTime)
+void CFireFx::MoveFireParticles(float fTime)
 {
     tdstFireParticle *d_stParticles;
     C_Vector          stMove;
@@ -151,11 +151,11 @@ void CUnknownFire::FUN_00497290(float fTime)
         d_stParticles[i].fAlpha -= d_stParticles[i].fAlphaSpeed * fTime;
         d_stParticles[i].fSize -= fShrink;
         if (d_stParticles[i].fAlpha <= 0.0f || d_stParticles[i].fSize <= 0.0f)
-            FUN_00497150(&d_stParticles[i]);
+            InitFireParticle(&d_stParticles[i]);
     }
 }
 
-void CUnknownFire::FUN_00497400(GLD_tdstViewportAttributes_ *p_stViewport, GLI_tdstMaterial_ *p_stMaterial)
+void CFireFx::DrawFireParticles(GLD_tdstViewportAttributes_ *p_stViewport, GLI_tdstMaterial_ *p_stMaterial)
 {
     tdstFireParticle *d_stParticles = m_d_stParticles, *p = d_stParticles;
     unsigned long     i, ulNb;
@@ -170,17 +170,17 @@ void CUnknownFire::FUN_00497400(GLD_tdstViewportAttributes_ *p_stViewport, GLI_t
     GLI_vEndWorldSprites();
 }
 
-CUnknownFireList::CUnknownFireList(void)
+CFireFxList::CFireFxList(void)
 {
     m_pFirst = NULL;
 }
 
-CUnknownFireList::~CUnknownFireList()
+CFireFxList::~CFireFxList()
 {
     Clear();
 }
 
-void CUnknownFireList::Clear(void)
+void CFireFxList::Clear(void)
 {
     Node *pNode = m_pFirst;
     Node *pNext;
@@ -195,7 +195,7 @@ void CUnknownFireList::Clear(void)
     m_pFirst = NULL;
 }
 
-void CUnknownFireList::Add(CUnknownFire *pItem)
+void CFireFxList::Add(CFireFx *pItem)
 {
     Node *pNode = (Node *)HMU_fn_p_vMalloc(sizeof(Node), 1);
     Node *pLast;
@@ -213,7 +213,7 @@ void CUnknownFireList::Add(CUnknownFire *pItem)
     }
 }
 
-CUnknownFire *CUnknownFireList::Find(GEO_tdstElementIndexedTriangles_ *hKey)
+CFireFx *CFireFxList::Find(GEO_tdstElementIndexedTriangles_ *hKey)
 {
     Node *pNode = m_pFirst;
 
@@ -224,32 +224,32 @@ CUnknownFire *CUnknownFireList::Find(GEO_tdstElementIndexedTriangles_ *hKey)
     return NULL;
 }
 
-CUnknownFireList DAT_0063be58;
-CUnknownFireList DAT_0063be54;
+CFireFxList GLI_g_oFireFxList;
+CFireFxList GLI_g_oFireFxListNotUsed;
 
 extern "C" void GLI_vDrawFire(GLD_tdstViewportAttributes_ *p_stViewport, MTH3D_tdstVector_ *p_stPosition, GEO_tdstElementIndexedTriangles_ *p_stElement, GLI_tdstMaterial_ *p_stMaterial)
 {
-    CUnknownFire *pFire = DAT_0063be58.Find(p_stElement);
+    CFireFx *pFire = GLI_g_oFireFxList.Find(p_stElement);
 
     if (pFire != NULL)
     {
         if (pFire->m_bFirst)
-            pFire->FUN_004970d0(p_stPosition, p_stMaterial);
-        pFire->FUN_00497290(((float)g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - pFire->m_fLastTime) * 0.001f);
-        pFire->FUN_00497400(p_stViewport, p_stMaterial);
+            pFire->StartFire(p_stPosition, p_stMaterial);
+        pFire->MoveFireParticles(((float)g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - pFire->m_fLastTime) * 0.001f);
+        pFire->DrawFireParticles(p_stViewport, p_stMaterial);
         pFire->m_fLastTime = (float)g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
     }
 }
 
-extern "C" void FUN_00497580(void)
+extern "C" void GLI_vClearFireFx(void)
 {
-    DAT_0063be58.Clear();
+    GLI_g_oFireFxList.Clear();
 }
 
 extern "C" void GLI_vAddFireFx(GEO_tdstElementIndexedTriangles_ *p_stElement)
 {
-    if (DAT_0063be58.Find(p_stElement) == NULL)
-        DAT_0063be58.Add(new CUnknownFire(p_stElement));
+    if (GLI_g_oFireFxList.Find(p_stElement) == NULL)
+        GLI_g_oFireFxList.Add(new CFireFx(p_stElement));
 }
 
 extern "C" long GLI_lIsFireFxElement(struct GEO_tdstElementIndexedTriangles_* p_stElement)

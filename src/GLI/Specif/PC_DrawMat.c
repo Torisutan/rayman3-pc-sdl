@@ -1625,7 +1625,7 @@ long GLI_lSetNextTextureStage(long *p_lStage, struct GLI_tdstElementBuffers_ *p_
     {
         if (GLI_g_p_stCurrentMultiMaterial->c_Operator == 8 && !DAT_005f5e3a)
         {
-            if (FUN_00497aa0())
+            if (GLI_bIsGrassDrawn())
             {
                 GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZFunc, D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
                 DAT_005f5e3a = FALSE;

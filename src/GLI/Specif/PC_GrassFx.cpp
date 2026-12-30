@@ -13,18 +13,24 @@ extern "C" {
 #include "GLI/Specif/textu_st.h"
 #include "GLI/Specif/mater_st.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DeviceState.h"
 }
 
-class CUnknownGrass
+#define GLI_C_lNbGrassLayers     4
+#define GLI_C_fGrassHeight       0.25f
+#define GLI_C_fGrassLayerHeight  0.05f
+#define GLI_C_ulUsualAlphaRef    0xC0
+
+class CGrassFx
 {
 public:
-    CUnknownGrass(void);
-    ~CUnknownGrass();
-    void FUN_00419300(GEO_tdstElementIndexedTriangles_ *hKey);
-    void FUN_00497660(D3DMATRIX *p_stMatrix);
-    BOOL FUN_004976e0(void);
-    void FUN_004977f0(void);
+    CGrassFx(void);
+    ~CGrassFx();
+    void SetElement(GEO_tdstElementIndexedTriangles_ *hKey);
+    void BeginGrassLayers(D3DMATRIX *p_stMatrix);
+    BOOL NextGrassLayer(void);
+    void EndGrassLayers(void);
 
     GEO_tdstElementIndexedTriangles_ *m_hKey;
     long                              m_lLayer;
@@ -34,45 +40,41 @@ public:
     unsigned long                     m_ulZWrite;
 };
 
-class CUnknownGrassList
+class CGrassFxList
 {
 public:
     struct Node
     {
-        CUnknownGrass *m_pItem;
+        CGrassFx *m_pItem;
         Node          *m_pNext;
     };
 
-    CUnknownGrassList(void);
-    ~CUnknownGrassList();
+    CGrassFxList(void);
+    ~CGrassFxList();
     void Clear(void);
-    void Add(CUnknownGrass *pItem);
-    CUnknownGrass *Find(GEO_tdstElementIndexedTriangles_ *hKey);
+    void Add(CGrassFx *pItem);
+    CGrassFx *Find(GEO_tdstElementIndexedTriangles_ *hKey);
 
     Node *m_pFirst;
 };
 
-extern "C" {
-extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
-}
-
-CUnknownGrass::CUnknownGrass(void)
+CGrassFx::CGrassFx(void)
 {
     m_hKey = NULL;
     m_bLast = FALSE;
 }
 
-CUnknownGrass::~CUnknownGrass()
+CGrassFx::~CGrassFx()
 {
     m_hKey = NULL;
 }
 
-void CUnknownGrass::FUN_00419300(GEO_tdstElementIndexedTriangles_ *hKey)
+void CGrassFx::SetElement(GEO_tdstElementIndexedTriangles_ *hKey)
 {
     m_hKey = hKey;
 }
 
-void CUnknownGrass::FUN_00497660(D3DMATRIX *p_stMatrix)
+void CGrassFx::BeginGrassLayers(D3DMATRIX *p_stMatrix)
 {
     if (m_bLast)
     {
@@ -85,14 +87,14 @@ void CUnknownGrass::FUN_00497660(D3DMATRIX *p_stMatrix)
     }
     else
     {
-        m_lLayer = 4;
+        m_lLayer = GLI_C_lNbGrassLayers;
         m_stMatrix = *p_stMatrix;
         m_stLayerMatrix = *p_stMatrix;
         GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ALPHAREF, 0);
     }
 }
 
-BOOL CUnknownGrass::FUN_004976e0(void)
+BOOL CGrassFx::NextGrassLayer(void)
 {
     BOOL bMore;
 
@@ -106,43 +108,43 @@ BOOL CUnknownGrass::FUN_004976e0(void)
         return FALSE;
     }
     bMore = m_lLayer > 0;
-    if (m_lLayer == 4)
-        m_stLayerMatrix.m[3][2] += 0.25f;
+    if (m_lLayer == GLI_C_lNbGrassLayers)
+        m_stLayerMatrix.m[3][2] += GLI_C_fGrassHeight;
     m_lLayer--;
     if (bMore)
     {
-        m_stLayerMatrix.m[3][2] -= 0.05f;
+        m_stLayerMatrix.m[3][2] -= GLI_C_fGrassLayerHeight;
         GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &m_stLayerMatrix);
         GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ALPHAREF, (unsigned long)(MTH_tdllInteger)(m_lLayer * 57.5f + 10.0f));
     }
     else
     {
-        m_stLayerMatrix.m[3][2] = m_stMatrix.m[3][2] + 0.25f;
+        m_stLayerMatrix.m[3][2] = m_stMatrix.m[3][2] + GLI_C_fGrassHeight;
         GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &m_stLayerMatrix);
-        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ALPHAREF, 0xC0);
+        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ALPHAREF, GLI_C_ulUsualAlphaRef);
         m_bLast = TRUE;
     }
     return bMore;
 }
 
-void CUnknownGrass::FUN_004977f0(void)
+void CGrassFx::EndGrassLayers(void)
 {
     GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &m_stMatrix);
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ALPHAREF, 0xC0);
+    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ALPHAREF, GLI_C_ulUsualAlphaRef);
     m_bLast = FALSE;
 }
 
-CUnknownGrassList::CUnknownGrassList(void)
+CGrassFxList::CGrassFxList(void)
 {
     m_pFirst = NULL;
 }
 
-CUnknownGrassList::~CUnknownGrassList()
+CGrassFxList::~CGrassFxList()
 {
     Clear();
 }
 
-void CUnknownGrassList::Clear(void)
+void CGrassFxList::Clear(void)
 {
     Node *pNode = m_pFirst;
     Node *pNext;
@@ -157,7 +159,7 @@ void CUnknownGrassList::Clear(void)
     m_pFirst = NULL;
 }
 
-void CUnknownGrassList::Add(CUnknownGrass *pItem)
+void CGrassFxList::Add(CGrassFx *pItem)
 {
     Node *pNode = (Node *)HMU_fn_p_vMalloc(sizeof(Node), 1);
     Node *pLast;
@@ -175,7 +177,7 @@ void CUnknownGrassList::Add(CUnknownGrass *pItem)
     }
 }
 
-CUnknownGrass *CUnknownGrassList::Find(GEO_tdstElementIndexedTriangles_ *hKey)
+CGrassFx *CGrassFxList::Find(GEO_tdstElementIndexedTriangles_ *hKey)
 {
     Node *pNode = m_pFirst;
 
@@ -186,77 +188,77 @@ CUnknownGrass *CUnknownGrassList::Find(GEO_tdstElementIndexedTriangles_ *hKey)
     return NULL;
 }
 
-CUnknownGrassList DAT_0063be5c;
-CUnknownGrassList DAT_0063be60;
-CUnknownGrass    *DAT_0063be64;
-BOOL              DAT_0063be68;
-BOOL              DAT_0063be6c;
-BOOL              DAT_005c04a4 = TRUE;
+CGrassFxList GLI_g_oGrassFxList;
+CGrassFxList GLI_g_oGrassFxListNotUsed;
+CGrassFx    *GLI_g_p_oCurrentGrass;
+BOOL              GLI_g_bGrassIsDrawn;
+BOOL              GLI_g_bGrassLayersAreDone;
+BOOL              GLI_g_bGrassFxIsActive = TRUE;
 
 extern "C" void GLI_vAddGrassFx(GEO_tdstElementIndexedTriangles_ *p_stElement)
 {
-    CUnknownGrass *pGrass;
+    CGrassFx *pGrass;
 
-    if (DAT_0063be5c.Find(p_stElement) == NULL)
+    if (GLI_g_oGrassFxList.Find(p_stElement) == NULL)
     {
-        pGrass = new CUnknownGrass;
-        pGrass->FUN_00419300(p_stElement);
-        DAT_0063be5c.Add(pGrass);
+        pGrass = new CGrassFx;
+        pGrass->SetElement(p_stElement);
+        GLI_g_oGrassFxList.Add(pGrass);
     }
 }
 
 extern "C" void GLI_vSelectGrass(GEO_tdstElementIndexedTriangles_ *p_stElement)
 {
-    CUnknownGrass *pGrass;
+    CGrassFx *pGrass;
 
-    if (DAT_005c04a4)
+    if (GLI_g_bGrassFxIsActive)
     {
-        pGrass = DAT_0063be5c.Find(p_stElement);
+        pGrass = GLI_g_oGrassFxList.Find(p_stElement);
         if (pGrass != NULL)
-            DAT_0063be64 = pGrass;
+            GLI_g_p_oCurrentGrass = pGrass;
     }
 }
 
 extern "C" void GLI_vBeginGrass(D3DMATRIX *p_stMatrix)
 {
-    if (DAT_0063be64 != NULL)
+    if (GLI_g_p_oCurrentGrass != NULL)
     {
-        DAT_0063be64->FUN_00497660(p_stMatrix);
-        DAT_0063be68 = TRUE;
-        DAT_0063be6c = FALSE;
+        GLI_g_p_oCurrentGrass->BeginGrassLayers(p_stMatrix);
+        GLI_g_bGrassIsDrawn = TRUE;
+        GLI_g_bGrassLayersAreDone = FALSE;
     }
 }
 
 extern "C" BOOL GLI_bNextGrassPass(void)
 {
-    if (DAT_0063be64 != NULL)
+    if (GLI_g_p_oCurrentGrass != NULL)
     {
-        if (DAT_0063be64->FUN_004976e0())
+        if (GLI_g_p_oCurrentGrass->NextGrassLayer())
             return TRUE;
-        DAT_0063be6c = TRUE;
+        GLI_g_bGrassLayersAreDone = TRUE;
     }
     return FALSE;
 }
 
 extern "C" void GLI_vEndGrass(void)
 {
-    if (DAT_0063be64 != NULL)
+    if (GLI_g_p_oCurrentGrass != NULL)
     {
-        DAT_0063be64->FUN_004977f0();
-        DAT_0063be64 = NULL;
-        DAT_0063be6c = FALSE;
-        DAT_0063be68 = FALSE;
+        GLI_g_p_oCurrentGrass->EndGrassLayers();
+        GLI_g_p_oCurrentGrass = NULL;
+        GLI_g_bGrassLayersAreDone = FALSE;
+        GLI_g_bGrassIsDrawn = FALSE;
     }
 }
 
-extern "C" BOOL FUN_00497aa0(void)
+extern "C" BOOL GLI_bIsGrassDrawn(void)
 {
-    return DAT_0063be68;
+    return GLI_g_bGrassIsDrawn;
 }
 
-extern "C" void FUN_00497ab0(void)
+extern "C" void GLI_vClearGrassFx(void)
 {
-    DAT_0063be5c.Clear();
+    GLI_g_oGrassFxList.Clear();
 }
 
 extern "C" long GLI_lIsGrassFxElement(struct GEO_tdstElementIndexedTriangles_* p_stElement)

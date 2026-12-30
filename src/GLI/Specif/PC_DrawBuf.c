@@ -769,7 +769,7 @@ long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short 
     if (GLI_M_bIsEffectActive(GLI_C_lEffectHeat) && GLI_lIsHeatFxElement(p_stElement))
     {
         GLI_vSetHeatFxSize(p_stElement->hVisualMaterial->a_stMultiMaterial[GLI_g_ulHeatFxStage].pst_Texture->uwRealWidth);
-        GLI_bCreateHeatFx((unsigned long)p_stElement->hVisualMaterial);
+        GLI_bCreateHeatFx(p_stElement->hVisualMaterial);
     }
     if (hRLI != NULL && bWithLightMap)
         p_stBuffers->ulLightMapUVStage = p_stElement->xNbUVStages;

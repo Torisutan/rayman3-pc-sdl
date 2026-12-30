@@ -12,142 +12,142 @@
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_HeatFx.h"
 
-BOOL                      DAT_0063be8c;
-BOOL                      DAT_0063be90;
-BOOL                      DAT_0063be94;
-IDirect3DTexture8        *DAT_0063be98;
-PALETTEENTRY             *DAT_0063be9c;
-unsigned long             DAT_0063bea0;
-unsigned long             DAT_0063bea4;
-signed char              *DAT_0063bea8;
-unsigned long             DAT_0063beac;
-unsigned long             DAT_0063be88;
+BOOL                      GLI_g_bHeatFxSupportIsKnown;
+BOOL                      GLI_g_bHeatFxIsSupported;
+BOOL                      GLI_g_bHeatFxIsCreated;
+IDirect3DTexture8        *GLI_g_p_stHeatTexture;
+PALETTEENTRY             *GLI_g_d_stHeatPalette;
+unsigned long             GLI_g_ulHeatTime;
+unsigned long             GLI_g_ulHeatPeriod;
+signed char              *GLI_g_d_cHeatSteps;
+unsigned long             GLI_g_ulNbHeatSteps;
+unsigned long             GLI_g_ulHeatFxNotUsed;
 unsigned long             GLI_g_ulHeatFxStage;
-unsigned long             DAT_007e3a84;
-signed char              *DAT_007e3a88;
-unsigned long             DAT_005c0514 = 32;
+struct GLI_tdstMaterial_ *GLI_g_hHeatMaterial;
+signed char              *GLI_g_d_cHeatTexels;
+unsigned long             GLI_g_ulHeatTextureSize = 32;
 
-void FUN_0049a150(void);
+void GLI_vFillHeatTexture(void);
 
 void GLI_vSetHeatFxSize(unsigned long ulSize)
 {
-    DAT_005c0514 = ulSize / 4;
+    GLI_g_ulHeatTextureSize = ulSize / 4;
 }
 
-BOOL FUN_00499fe0(D3DCAPS8 *p_stCaps)
+BOOL GLI_bIsHeatFxSupported(D3DCAPS8 *p_stCaps)
 {
-    if (!DAT_0063be8c && p_stCaps != NULL)
+    if (!GLI_g_bHeatFxSupportIsKnown && p_stCaps != NULL)
     {
-        DAT_0063be90 = p_stCaps->TextureOpCaps & D3DTEXOPCAPS_DISABLE;
-        DAT_0063be8c = TRUE;
+        GLI_g_bHeatFxIsSupported = p_stCaps->TextureOpCaps & D3DTEXOPCAPS_DISABLE;
+        GLI_g_bHeatFxSupportIsKnown = TRUE;
     }
-    return DAT_0063be90;
+    return GLI_g_bHeatFxIsSupported;
 }
 
-BOOL GLI_bCreateHeatFx(unsigned long ulParam)
+BOOL GLI_bCreateHeatFx(struct GLI_tdstMaterial_ *hMaterial)
 {
     long i;
     long lColor;
 
-    if (!DAT_0063be94)
+    if (!GLI_g_bHeatFxIsCreated)
     {
-        DAT_007e3a84 = ulParam;
-        DAT_0063bea4 = (long)(g_stEngineStructure.stEngineTimer.xFrameLength * 1000.0f) * 3;
-        if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->CreateTexture(GLI_g_p_stD3DDevice, DAT_005c0514, DAT_005c0514, 1, 0, D3DFMT_P8, D3DPOOL_MANAGED, &DAT_0063be98)))
+        GLI_g_hHeatMaterial = hMaterial;
+        GLI_g_ulHeatPeriod = (long)(g_stEngineStructure.stEngineTimer.xFrameLength * 1000.0f) * 3;
+        if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->CreateTexture(GLI_g_p_stD3DDevice, GLI_g_ulHeatTextureSize, GLI_g_ulHeatTextureSize, 1, 0, D3DFMT_P8, D3DPOOL_MANAGED, &GLI_g_p_stHeatTexture)))
             return FALSE;
-        DAT_0063bea8 = (signed char *)HMU_fn_p_vMalloc(DAT_005c0514 * DAT_005c0514, 1);
-        FUN_0049a150();
-        DAT_0063be9c = (PALETTEENTRY *)HMU_fn_p_vMalloc(256 * sizeof(PALETTEENTRY), 1);
+        GLI_g_d_cHeatSteps = (signed char *)HMU_fn_p_vMalloc(GLI_g_ulHeatTextureSize * GLI_g_ulHeatTextureSize, 1);
+        GLI_vFillHeatTexture();
+        GLI_g_d_stHeatPalette = (PALETTEENTRY *)HMU_fn_p_vMalloc(256 * sizeof(PALETTEENTRY), 1);
         for (i = 0; i < 127; i++)
         {
             lColor = i * 2;
-            DAT_0063be9c[i].peRed = (BYTE)lColor;
-            DAT_0063be9c[i].peGreen = (BYTE)lColor;
-            DAT_0063be9c[i].peBlue = (BYTE)lColor;
-            DAT_0063be9c[i].peFlags = (BYTE)lColor;
+            GLI_g_d_stHeatPalette[i].peRed = (BYTE)lColor;
+            GLI_g_d_stHeatPalette[i].peGreen = (BYTE)lColor;
+            GLI_g_d_stHeatPalette[i].peBlue = (BYTE)lColor;
+            GLI_g_d_stHeatPalette[i].peFlags = (BYTE)lColor;
         }
         for (i = 127; i < 256; i++)
         {
             lColor = (255 - i) * 2;
-            DAT_0063be9c[i].peRed = (BYTE)lColor;
-            DAT_0063be9c[i].peGreen = (BYTE)lColor;
-            DAT_0063be9c[i].peBlue = (BYTE)lColor;
-            DAT_0063be9c[i].peFlags = (BYTE)lColor;
+            GLI_g_d_stHeatPalette[i].peRed = (BYTE)lColor;
+            GLI_g_d_stHeatPalette[i].peGreen = (BYTE)lColor;
+            GLI_g_d_stHeatPalette[i].peBlue = (BYTE)lColor;
+            GLI_g_d_stHeatPalette[i].peFlags = (BYTE)lColor;
         }
-        if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetPaletteEntries(GLI_g_p_stD3DDevice, 2, DAT_0063be9c)))
+        if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetPaletteEntries(GLI_g_p_stD3DDevice, GLI_C_ulHeatPalette, GLI_g_d_stHeatPalette)))
         {
             GLI_vReleaseHeatFx();
             return FALSE;
         }
         GLI_g_ulHeatFxStage = 0;
-        DAT_0063be94 = TRUE;
+        GLI_g_bHeatFxIsCreated = TRUE;
     }
     return TRUE;
 }
 
-void FUN_0049a150(void)
+void GLI_vFillHeatTexture(void)
 {
     struct _D3DLOCKED_RECT stRect;
     unsigned long  i;
     HRESULT        hr;
 
-    hr = DAT_0063be98->lpVtbl->LockRect(DAT_0063be98, 0, &stRect, NULL, 0);
+    hr = GLI_g_p_stHeatTexture->lpVtbl->LockRect(GLI_g_p_stHeatTexture, 0, &stRect, NULL, 0);
     if (SUCCEEDED(hr))
     {
-        DAT_007e3a88 = (signed char *)stRect.pBits;
-        for (i = 0; i < DAT_005c0514 * DAT_005c0514; i++)
-            DAT_007e3a88[i] = (signed char)FLOAT_RANGED_RANDOM(-10.0f, 10.0f);
-        hr = DAT_0063be98->lpVtbl->UnlockRect(DAT_0063be98, 0);
+        GLI_g_d_cHeatTexels = (signed char *)stRect.pBits;
+        for (i = 0; i < GLI_g_ulHeatTextureSize * GLI_g_ulHeatTextureSize; i++)
+            GLI_g_d_cHeatTexels[i] = (signed char)FLOAT_RANGED_RANDOM(-10.0f, 10.0f);
+        hr = GLI_g_p_stHeatTexture->lpVtbl->UnlockRect(GLI_g_p_stHeatTexture, 0);
     }
     if (FAILED(hr))
     {
         GLI_vReleaseHeatFx();
         return;
     }
-    DAT_007e3a88 = NULL;
-    for (i = 0; i < DAT_005c0514 * DAT_005c0514; i++)
-        DAT_0063bea8[i] = (FLOAT_RANGED_RANDOM(-1.0f, 1.0f) > 0.0f) ? 1 : -1;
+    GLI_g_d_cHeatTexels = NULL;
+    for (i = 0; i < GLI_g_ulHeatTextureSize * GLI_g_ulHeatTextureSize; i++)
+        GLI_g_d_cHeatSteps[i] = (FLOAT_RANGED_RANDOM(-1.0f, 1.0f) > 0.0f) ? 1 : -1;
 }
 
 void GLI_vReleaseHeatFx(void)
 {
-    if (DAT_0063bea8 != NULL)
+    if (GLI_g_d_cHeatSteps != NULL)
     {
-        HMU_fn_vFree((void **)&DAT_0063bea8, 1);
-        DAT_0063bea8 = NULL;
+        HMU_fn_vFree((void **)&GLI_g_d_cHeatSteps, 1);
+        GLI_g_d_cHeatSteps = NULL;
     }
-    if (DAT_0063be9c != NULL)
+    if (GLI_g_d_stHeatPalette != NULL)
     {
-        HMU_fn_vFree((void **)&DAT_0063be9c, 1);
-        DAT_0063be9c = NULL;
+        HMU_fn_vFree((void **)&GLI_g_d_stHeatPalette, 1);
+        GLI_g_d_stHeatPalette = NULL;
     }
-    if (DAT_0063be98 != NULL)
+    if (GLI_g_p_stHeatTexture != NULL)
     {
-        DAT_0063be98->lpVtbl->Release(DAT_0063be98);
-        DAT_0063be98 = NULL;
+        GLI_g_p_stHeatTexture->lpVtbl->Release(GLI_g_p_stHeatTexture);
+        GLI_g_p_stHeatTexture = NULL;
     }
-    DAT_0063be94 = FALSE;
-    DAT_0063be88 = 0;
-    DAT_0063bea0 = 0;
+    GLI_g_bHeatFxIsCreated = FALSE;
+    GLI_g_ulHeatFxNotUsed = 0;
+    GLI_g_ulHeatTime = 0;
 }
 
-BOOL FUN_0049a2c0(void)
+BOOL GLI_bLockHeatTexture(void)
 {
     struct _D3DLOCKED_RECT stRect;
 
-    if (DAT_007e3a88 == NULL && DAT_0063be98 != NULL)
+    if (GLI_g_d_cHeatTexels == NULL && GLI_g_p_stHeatTexture != NULL)
     {
-        DAT_0063be98->lpVtbl->LockRect(DAT_0063be98, 0, &stRect, NULL, 0);
-        DAT_007e3a88 = (signed char *)stRect.pBits;
+        GLI_g_p_stHeatTexture->lpVtbl->LockRect(GLI_g_p_stHeatTexture, 0, &stRect, NULL, 0);
+        GLI_g_d_cHeatTexels = (signed char *)stRect.pBits;
         return TRUE;
     }
     return FALSE;
 }
 
-void FUN_0049a300(void)
+void GLI_vUnlockHeatTexture(void)
 {
-    DAT_0063be98->lpVtbl->UnlockRect(DAT_0063be98, 0);
-    DAT_007e3a88 = NULL;
+    GLI_g_p_stHeatTexture->lpVtbl->UnlockRect(GLI_g_p_stHeatTexture, 0);
+    GLI_g_d_cHeatTexels = NULL;
 }
 
 void GLI_vAnimateHeatTexture(void)
@@ -159,17 +159,17 @@ void GLI_vAnimateHeatTexture(void)
     unsigned long  i;
     unsigned long  ulTime;
 
-    if (FUN_0049a2c0())
+    if (GLI_bLockHeatTexture())
     {
         ulTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
-        if (!DAT_0063bea0 || DAT_0063bea0 > ulTime)
-            DAT_0063bea0 = ulTime;
-        while (DAT_0063bea0 < g_stEngineStructure.stEngineTimer.ulCurrentTimerCount)
+        if (!GLI_g_ulHeatTime || GLI_g_ulHeatTime > ulTime)
+            GLI_g_ulHeatTime = ulTime;
+        while (GLI_g_ulHeatTime < g_stEngineStructure.stEngineTimer.ulCurrentTimerCount)
         {
-            DAT_0063beac++;
-            p_cStep = DAT_0063bea8;
-            p_cTexel = DAT_007e3a88;
-            for (i = DAT_005c0514 * DAT_005c0514; i != 0; i--)
+            GLI_g_ulNbHeatSteps++;
+            p_cStep = GLI_g_d_cHeatSteps;
+            p_cTexel = GLI_g_d_cHeatTexels;
+            for (i = GLI_g_ulHeatTextureSize * GLI_g_ulHeatTextureSize; i != 0; i--)
             {
                 cTexel = *p_cTexel;
                 cStep = *p_cStep;
@@ -182,9 +182,9 @@ void GLI_vAnimateHeatTexture(void)
                 p_cTexel++;
                 p_cStep++;
             }
-            DAT_0063bea0 += DAT_0063bea4;
+            GLI_g_ulHeatTime += GLI_g_ulHeatPeriod;
         }
-        FUN_0049a300();
+        GLI_vUnlockHeatTexture();
     }
 }
 
@@ -213,6 +213,6 @@ long GLI_lIsHeatFxElement(struct GEO_tdstElementIndexedTriangles_* p_stElement)
 
 void GLI_vSetHeatTexture(void)
 {
-    GLI_g_p_stD3DDevice->lpVtbl->SetCurrentTexturePalette(GLI_g_p_stD3DDevice, 2);
-    GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, DAT_0063be98);
+    GLI_g_p_stD3DDevice->lpVtbl->SetCurrentTexturePalette(GLI_g_p_stD3DDevice, GLI_C_ulHeatPalette);
+    GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, GLI_g_p_stHeatTexture);
 }

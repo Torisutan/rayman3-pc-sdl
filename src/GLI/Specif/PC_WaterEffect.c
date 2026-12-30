@@ -104,7 +104,7 @@ BOOL GLI_bInitWaterEffect(void)
         GLI_g_d_stWaterLightPalette[i].peBlue = (BYTE)lColor;
         GLI_g_d_stWaterLightPalette[i].peFlags = (BYTE)lColor;
     }
-    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetPaletteEntries(GLI_g_p_stD3DDevice, 0, GLI_g_d_stWaterLightPalette)) || FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetPaletteEntries(GLI_g_p_stD3DDevice, 1, GLI_g_d_stWaterDarkPalette)))
+    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetPaletteEntries(GLI_g_p_stD3DDevice, GLI_C_ulWaterLightPalette, GLI_g_d_stWaterLightPalette)) || FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetPaletteEntries(GLI_g_p_stD3DDevice, GLI_C_ulWaterDarkPalette, GLI_g_d_stWaterDarkPalette)))
     {
         GLI_vReleaseWaterEffect();
         return FALSE;
@@ -404,7 +404,7 @@ void GLI_vDrawWaterCircles(void)
         GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressU, 0, D3DTSS_ADDRESSU, D3DTADDRESS_WRAP);
         GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressV, 0, D3DTSS_ADDRESSV, D3DTADDRESS_WRAP);
         GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, GLI_g_p_stCurrentWaterTexture);
-        GLI_g_p_stD3DDevice->lpVtbl->SetCurrentTexturePalette(GLI_g_p_stD3DDevice, 0);
+        GLI_g_p_stD3DDevice->lpVtbl->SetCurrentTexturePalette(GLI_g_p_stD3DDevice, GLI_C_ulWaterLightPalette);
         GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
         GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
         GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
@@ -426,7 +426,7 @@ void GLI_vDrawWaterCircles(void)
 
         GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_BLENDOP, D3DBLENDOP_REVSUBTRACT);
         GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, GLI_g_p_stCurrentWaterTexture);
-        GLI_g_p_stD3DDevice->lpVtbl->SetCurrentTexturePalette(GLI_g_p_stD3DDevice, 1);
+        GLI_g_p_stD3DDevice->lpVtbl->SetCurrentTexturePalette(GLI_g_p_stD3DDevice, GLI_C_ulWaterDarkPalette);
         GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
         GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
         GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);

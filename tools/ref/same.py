@@ -91,7 +91,7 @@ def main():
     def new_name(s):
         for w in re.findall(r"(?:FUN|DAT)_[0-9a-f]{8}|\w+", s):
             # a class in a C++ name follows the letter of its kind: PAVCUnknownWater
-            at = next((i for i in range(len(w)) if w[i:] in names and (i < 2 or w[i - 1] in "TUV")), None)
+            at = next((i for i in range(len(w)) if w[i:] in names and (i < 2 or i == 2 and w[0] == "_" or w[i - 1] in "TUV")), None)
             s = s if at is None else s.replace(w[at:], names[w[at:]])
         return s
     old, new = tree(old_root), tree(r.ROOT)

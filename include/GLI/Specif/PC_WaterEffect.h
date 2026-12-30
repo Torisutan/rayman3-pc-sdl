@@ -6,6 +6,10 @@
 struct GEO_tdstElementIndexedTriangles_;
 struct MTH3D_tdstVector_;
 
+/* numbers of the palettes; 2 belongs to the heat effect */
+#define GLI_C_ulWaterLightPalette 0
+#define GLI_C_ulWaterDarkPalette  1
+
 extern BOOL GLI_g_bWaterEffectMustBeComputed;
 
 void GLI_vReleaseWaterEffect(void);

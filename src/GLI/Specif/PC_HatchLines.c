@@ -20,70 +20,70 @@ typedef struct tdstHatchEnd_
 
 #define C_HatchNoiseSize 2052
 
-float        *DAT_0063beb0;
-float         DAT_0063beb4;
-float         DAT_0063beb8;
+float        *GLI_g_d_xHatchNoise;
+float         GLI_g_xHatchNoiseXY;
+float         GLI_g_xHatchNoiseZ;
 unsigned char GLI_g_ucOutlineIsOn;
 unsigned long GLI_g_ulOutlineColor = 0xFFFF0000;
 float         GLI_g_xOutlineWidth = 1.5f;
 
-void FUN_0049aac0(tdstHatchLine *p_stLine, tdstHatchEnd *p_stEnd1, tdstHatchEnd *p_stEnd2, float xV);
-void FUN_0049abc0(tdstHatchTriangle *p_stTriangle, tdstHatchEnd *p_stEnd, long lEdge, float xU);
+void GLI_vComputeHatchLine(tdstHatchLine *p_stLine, tdstHatchEnd *p_stEnd1, tdstHatchEnd *p_stEnd2, float xV);
+void GLI_vComputeHatchEnd(tdstHatchTriangle *p_stTriangle, tdstHatchEnd *p_stEnd, long lEdge, float xU);
 
-void FUN_0049a470(void)
+void GLI_vCreateHatchNoise(void)
 {
     long i;
 
     GAM_fn_vPushAllocMode(0);
-    DAT_0063beb0 = (float *)HMU_fn_p_vMalloc(C_HatchNoiseSize * sizeof(float), 1);
+    GLI_g_d_xHatchNoise = (float *)HMU_fn_p_vMalloc(C_HatchNoiseSize * sizeof(float), 1);
     for (i = 0; i < C_HatchNoiseSize; i++)
-        DAT_0063beb0[i] = (float)rand() * (10.0f / RAND_MAX) - 5.0f;
+        GLI_g_d_xHatchNoise[i] = (float)rand() * (10.0f / RAND_MAX) - 5.0f;
     GAM_fn_vPopAllocMode();
 }
 
-long FUN_0049a4d0(float xU, float xV)
+long GLI_lGetHatchNoiseIndex(float xU, float xV)
 {
     return (long)((xU * 1.5f + xV * 3.0f) * 1024.0f) & 0x7ff;
 }
 
-unsigned char FUN_0049a500(float xV, struct MTH2D_tdstVector_ *p_stUV1, struct MTH2D_tdstVector_ *p_stUV2)
+unsigned char GLI_ucIsHatchCrossingEdge(float xU, struct MTH2D_tdstVector_ *p_stUV1, struct MTH2D_tdstVector_ *p_stUV2)
 {
-    if (xV == p_stUV1->xX && xV == p_stUV2->xX)
+    if (xU == p_stUV1->xX && xU == p_stUV2->xX)
         return FALSE;
-    if ((xV >= p_stUV1->xX && xV <= p_stUV2->xX) || (xV >= p_stUV2->xX && xV <= p_stUV1->xX))
+    if ((xU >= p_stUV1->xX && xU <= p_stUV2->xX) || (xU >= p_stUV2->xX && xU <= p_stUV1->xX))
         return TRUE;
     return FALSE;
 }
 
-float FUN_0049a560(float xValue)
+float GLI_xAbsoluteValue(float xValue)
 {
     if (xValue < 0.0f)
         return -xValue;
     return xValue;
 }
 
-BOOL FUN_0049a580(float *p_xPoint1, float *p_xPoint2)
+BOOL GLI_bAreHatchPointsEqual(float *p_xPoint1, float *p_xPoint2)
 {
-    if (FUN_0049a560(p_xPoint1[0] - p_xPoint2[0]) < 0.0000001f
-        && FUN_0049a560(p_xPoint1[1] - p_xPoint2[1]) < 0.0000001f
-        && FUN_0049a560(p_xPoint1[2] - p_xPoint2[2]) < 0.0000001f)
+    if (GLI_xAbsoluteValue(p_xPoint1[0] - p_xPoint2[0]) < 0.0000001f
+        && GLI_xAbsoluteValue(p_xPoint1[1] - p_xPoint2[1]) < 0.0000001f
+        && GLI_xAbsoluteValue(p_xPoint1[2] - p_xPoint2[2]) < 0.0000001f)
         return TRUE;
     return FALSE;
 }
 
-void FUN_0049a5f0(tdstHatchLine *a_stLine, unsigned long ulNumberOfLines)
+void GLI_vMarkDoubledHatchLines(tdstHatchLine *a_stLine, unsigned long ulNumberOfLines)
 {
     unsigned long i;
     unsigned long j;
 
     for (i = 0; i < ulNumberOfLines; i++)
     {
-        if (a_stLine[i].ucType == 1)
+        if (a_stLine[i].ucType == GLI_C_ucHatchAtEdge)
         {
             for (j = i + 1; j < ulNumberOfLines; j++)
             {
-                if (a_stLine[j].ucType == 1 && FUN_0049a580(a_stLine[j].a4_xPoint, a_stLine[i].a4_xPoint))
-                    a_stLine[j].ucType = 2;
+                if (a_stLine[j].ucType == GLI_C_ucHatchAtEdge && GLI_bAreHatchPointsEqual(a_stLine[j].a4_xPoint, a_stLine[i].a4_xPoint))
+                    a_stLine[j].ucType = GLI_C_ucHatchDoubled;
             }
         }
     }
@@ -95,14 +95,14 @@ __inline void MTH4D_vMulScalarVector(struct MTH4D_tdstVector_ *_p_stDest, float 
     _p_stDest->xW = 1.0f;
 }
 
-static __inline float fn_xUnknownInlinedFirst(float xMin, float xStep, float xInvStep)
+static __inline float GLI_xGetFirstHatchStep(float xMin, float xStep, float xInvStep)
 {
     float x = (long)(xMin * xInvStep) * xStep;
 
     return (x < xMin) ? x + xStep : x;
 }
 
-static __inline float fn_xUnknownInlinedLast(float xStart, float xMax, float xStep)
+static __inline float GLI_xGetLastHatchStep(float xStart, float xMax, float xStep)
 {
     float x = xStart;
 
@@ -111,7 +111,7 @@ static __inline float fn_xUnknownInlinedLast(float xStart, float xMax, float xSt
     return x + xStep * 0.5f;
 }
 
-unsigned long FUN_0049a650(tdstHatchLine *a_stLine, unsigned long ulMaxLines, tdstHatchTriangle *p_stTriangle, float xStepU, float xStepV, float xNoise, float xNoiseZ)
+unsigned long GLI_ulComputeHatchLines(tdstHatchLine *a_stLine, unsigned long ulMaxLines, tdstHatchTriangle *p_stTriangle, float xStepU, float xStepV, float xNoise, float xNoiseZ)
 {
     tdstHatchEnd stEnd1, stEnd2;
     tdstHatchEnd *p_stFirst, *p_stLast;
@@ -131,8 +131,8 @@ unsigned long FUN_0049a650(tdstHatchLine *a_stLine, unsigned long ulMaxLines, td
     xInvV = 1.0f / xStepV;
     ulNumberOfLines = 0;
     ucFirst = TRUE;
-    if (!DAT_0063beb0)
-        FUN_0049a470();
+    if (!GLI_g_d_xHatchNoise)
+        GLI_vCreateHatchNoise();
     stEdge1.xX = p_stTriangle->a3_xPoint[1][0] - p_stTriangle->a3_xPoint[0][0];
     stEdge1.xY = p_stTriangle->a3_xPoint[1][1] - p_stTriangle->a3_xPoint[0][1];
     stEdge1.xZ = p_stTriangle->a3_xPoint[1][2] - p_stTriangle->a3_xPoint[0][2];
@@ -147,8 +147,8 @@ unsigned long FUN_0049a650(tdstHatchLine *a_stLine, unsigned long ulMaxLines, td
         return 0;
     xLength = 1.0f / (float)sqrt(xLength);
     MTH4D_vMulScalarVector(&stNormal, xLength, &stCross);
-    DAT_0063beb4 = xNoise;
-    DAT_0063beb8 = xNoiseZ;
+    GLI_g_xHatchNoiseXY = xNoise;
+    GLI_g_xHatchNoiseZ = xNoiseZ;
     xMinU = p_stTriangle->a3_stUV[0].xX;
     xMaxU = p_stTriangle->a3_stUV[0].xX;
     for (i = 1; i < 3; i++)
@@ -160,25 +160,25 @@ unsigned long FUN_0049a650(tdstHatchLine *a_stLine, unsigned long ulMaxLines, td
     }
     xOldMinU = xMinU;
     xOldMaxU = xMaxU;
-    xMinU = fn_xUnknownInlinedFirst(xMinU, xStepU, xInvU);
-    xMaxU = fn_xUnknownInlinedLast(xMinU, xMaxU, xStepU);
+    xMinU = GLI_xGetFirstHatchStep(xMinU, xStepU, xInvU);
+    xMaxU = GLI_xGetLastHatchStep(xMinU, xMaxU, xStepU);
     if (xMinU > xOldMaxU || xMaxU < xOldMinU)
         return 0;
     for (xU = xMinU; xU <= xMaxU && ulNumberOfLines < ulMaxLines; xU += xStepU)
     {
         lNumberOfEdges = 0;
-        if (FUN_0049a500(xU, &p_stTriangle->a3_stUV[0], &p_stTriangle->a3_stUV[1]))
+        if (GLI_ucIsHatchCrossingEdge(xU, &p_stTriangle->a3_stUV[0], &p_stTriangle->a3_stUV[1]))
             a3_cEdge[lNumberOfEdges++] = 0;
-        if (FUN_0049a500(xU, &p_stTriangle->a3_stUV[1], &p_stTriangle->a3_stUV[2]))
+        if (GLI_ucIsHatchCrossingEdge(xU, &p_stTriangle->a3_stUV[1], &p_stTriangle->a3_stUV[2]))
             a3_cEdge[lNumberOfEdges++] = 1;
-        if (FUN_0049a500(xU, &p_stTriangle->a3_stUV[2], &p_stTriangle->a3_stUV[0]))
+        if (GLI_ucIsHatchCrossingEdge(xU, &p_stTriangle->a3_stUV[2], &p_stTriangle->a3_stUV[0]))
             a3_cEdge[lNumberOfEdges++] = 2;
         if (lNumberOfEdges == 3)
             continue;
         if (lNumberOfEdges == 2)
         {
-            FUN_0049abc0(p_stTriangle, &stEnd1, a3_cEdge[0], xU);
-            FUN_0049abc0(p_stTriangle, &stEnd2, a3_cEdge[1], xU);
+            GLI_vComputeHatchEnd(p_stTriangle, &stEnd1, a3_cEdge[0], xU);
+            GLI_vComputeHatchEnd(p_stTriangle, &stEnd2, a3_cEdge[1], xU);
             if (stEnd1.xV < stEnd2.xV)
             {
                 p_stFirst = &stEnd1;
@@ -193,8 +193,8 @@ unsigned long FUN_0049a650(tdstHatchLine *a_stLine, unsigned long ulMaxLines, td
             xOldMinV = xMinV;
             xMaxV = p_stLast->xV;
             xOldMaxV = xMaxV;
-            xMinV = fn_xUnknownInlinedFirst(xMinV, xStepV, xInvV);
-            xMaxV = fn_xUnknownInlinedLast(xMinV, xMaxV, xStepV);
+            xMinV = GLI_xGetFirstHatchStep(xMinV, xStepV, xInvV);
+            xMaxV = GLI_xGetLastHatchStep(xMinV, xMaxV, xStepV);
             if (xMinV <= xOldMaxV && xMaxV >= xOldMinV)
             {
                 for (xV = xMinV; xV <= xMaxV && ulNumberOfLines < ulMaxLines; xV += xStepV)
@@ -204,7 +204,7 @@ unsigned long FUN_0049a650(tdstHatchLine *a_stLine, unsigned long ulMaxLines, td
                     a_stLine[ulNumberOfLines].stAxis.xY = stNormal.xY;
                     a_stLine[ulNumberOfLines].stAxis.xZ = stNormal.xZ;
                     ucFirst = FALSE;
-                    FUN_0049aac0(&a_stLine[ulNumberOfLines++], p_stFirst, p_stLast, xV);
+                    GLI_vComputeHatchLine(&a_stLine[ulNumberOfLines++], p_stFirst, p_stLast, xV);
                 }
             }
         }
@@ -212,7 +212,7 @@ unsigned long FUN_0049a650(tdstHatchLine *a_stLine, unsigned long ulMaxLines, td
     return ulNumberOfLines;
 }
 
-void FUN_0049aac0(tdstHatchLine *p_stLine, tdstHatchEnd *p_stEnd1, tdstHatchEnd *p_stEnd2, float xV)
+void GLI_vComputeHatchLine(tdstHatchLine *p_stLine, tdstHatchEnd *p_stEnd1, tdstHatchEnd *p_stEnd2, float xV)
 {
     unsigned long i;
     long  lNoise;
@@ -226,19 +226,19 @@ void FUN_0049aac0(tdstHatchLine *p_stLine, tdstHatchEnd *p_stEnd1, tdstHatchEnd 
     else
         xT = 1.0f;
     xInvT = 1.0f - xT;
-    lNoise = FUN_0049a4d0(p_stEnd1->xU, xV);
-    if (FUN_0049a560(xInvT) < 0.0000001f || FUN_0049a560(xT) < 0.0000001f)
-        p_stLine->ucType = 1;
+    lNoise = GLI_lGetHatchNoiseIndex(p_stEnd1->xU, xV);
+    if (GLI_xAbsoluteValue(xInvT) < 0.0000001f || GLI_xAbsoluteValue(xT) < 0.0000001f)
+        p_stLine->ucType = GLI_C_ucHatchAtEdge;
     else
-        p_stLine->ucType = 0;
+        p_stLine->ucType = GLI_C_ucHatchInside;
     for (i = 0; i < 4; i++)
     {
-        p_stLine->a4_xPoint[i] = xInvT * p_stEnd1->a4_xPoint[i] + xT * p_stEnd2->a4_xPoint[i] + DAT_0063beb0[lNoise + i] * ((i == 2) ? DAT_0063beb8 : DAT_0063beb4);
+        p_stLine->a4_xPoint[i] = xInvT * p_stEnd1->a4_xPoint[i] + xT * p_stEnd2->a4_xPoint[i] + GLI_g_d_xHatchNoise[lNoise + i] * ((i == 2) ? GLI_g_xHatchNoiseZ : GLI_g_xHatchNoiseXY);
         p_stLine->a4_xColor[i] = xInvT * p_stEnd1->a4_xColor[i] + xT * p_stEnd2->a4_xColor[i];
     }
 }
 
-void FUN_0049abc0(tdstHatchTriangle *p_stTriangle, tdstHatchEnd *p_stEnd, long lEdge, float xU)
+void GLI_vComputeHatchEnd(tdstHatchTriangle *p_stTriangle, tdstHatchEnd *p_stEnd, long lEdge, float xU)
 {
     unsigned long i;
     long  lPoint1;
