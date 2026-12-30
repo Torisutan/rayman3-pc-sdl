@@ -25,10 +25,10 @@
 #include "ISI.h"
 #include "GLI/Specif/PC_DrawList.h"
 #include "GLI/Specif/PC_HatchLines.h"
+#include "GLI/AgoLight.h"
+#include "GLI/Specif/PC_DrawBuf.h"
 
-void GLI_lSendVisualSetToViewportBV2(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstVisualSet_ *p_stVisualSet, struct MTH3D_tdstVector_ *p_xCenter, float xRadiusOfSphere, int lDrawModeMask);
 void GLI_vSetLensFlareRef(struct HIE_tdstSuperObject_ *hSprObj);
-struct GEO_tdstBoundingSphere_* PO_fn_hGetBoundingVolume(struct PO_tdstPhysicalObject_* _hPhysicalObject);
 
 #define HIE_C_Flag_ulCheckVisibleChildren		0x00000800
 struct HIE_tdstSuperObject_ *g_hFakeInstance;
@@ -61,8 +61,6 @@ struct HIE_tdstSuperObject_ *g_hFakeInstance;
 #define HIE_M_MustBeDisplayed(_lDrawMask)  \
   (( (_lDrawMask&GLI_C_lIsNotVisibleInRealWorld)     &&   (_lDrawMask&GLI_C_lIsNotDrawingInMirror) ) || \
    ( (_lDrawMask&GLI_C_lIsNotVisibleInSymetricWorld) &&  !(_lDrawMask&GLI_C_lIsNotDrawingInMirror) ))
-void HIE_fn_vPopMatrix (void);
-void HIE_fn_vPopOnCameraMatrixStack();
 
 void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt, struct HIE_tdstSuperObject_ *_hSprObj , long _lDrawMask);
 
@@ -113,7 +111,6 @@ __inline void HIE_fn_vSendCharacterModuleToViewPortPS2(struct GLD_tdstViewportAt
     }
 }
 
-MTH_tdxReal COL_fn_xGetRadiusOfBoundingSphere(struct COL_tdstBoundingSphere_ *_hBoundingSphere);
 static __inline ACP_tdxBool HIE_fn_SO_bHasABoxBoundingVolume(struct HIE_tdstSuperObject_ *_hSO)
 {
 	return (ACP_tdxBool)(_hSO->ulFlags & HIE_C_Flag_ulTypeOfBoundingVolume);
@@ -387,7 +384,6 @@ void FUN_0051c300(GLD_tdxHandleToViewportAttributes hVpt, struct HIE_tdstSuperOb
     }
 }
 
-void FUN_00592150(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct MTH3D_tdstVector_ *_p_stAmbientColor, struct MTH3D_tdstVector_ *_p_stDirection, struct MTH3D_tdstVector_ *_p_stColor);
 void HIE_fn_vSendCharacterToViewport(struct GLD_tdstViewportAttributes_ *_hVpt, struct HIE_tdstSuperObject_ *_hSprObj, long _DrawMask, long _lCullingResult)
 {
     void* pvTmp;

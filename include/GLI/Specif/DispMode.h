@@ -18,4 +18,12 @@ void GLI_fn_vDoCompleteFadeOut(unsigned long ulNumberOfFrame);
 void GLI_fn_vDoCompleteFadeIn(unsigned long ulNumberOfFrame);
 void GLI_fn_vInitInstantFadeIn(unsigned int ulNumberOfFrame);
 
+long GLI_fn_iSaveCurrentDisplayMode(void);
+long GLI_fn_lGetBrightness(void);
+long GLI_fn_lGetCurrentDisplayMode(void);
+long GLI_fn_lGetDisplayModeDescription(long lMode, char *szName);
+long GLI_fn_lGetNumberOfDisplayModes(void);
+long GLI_lIsDisplayModeAvailable(long lSlot);
+long GLI_fn_lRequestNewDisplayMode(long lSlot);
+
 #endif

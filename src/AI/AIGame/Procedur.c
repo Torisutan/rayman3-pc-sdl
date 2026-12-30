@@ -30,6 +30,7 @@
 #include "ago/Tobies.h"
 #include "GLI/Specif/Init_Gli.h"
 #include "GLI/Specif/PC_WaterEffect.h"
+#include "GLI/Specif/PC_Device.h"
 
 #define CHEAT_CODE_DELTA_TIME	1
 #define CHEAT_CODE_INVERT_PAD	2

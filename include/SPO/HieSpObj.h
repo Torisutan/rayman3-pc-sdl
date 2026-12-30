@@ -172,4 +172,6 @@ __inline float MAT_M_xGetMaxScale(struct MAT_tdstTransformation_* _hTransform)
 
 void HIE_fn_vPushOnCameraMatrixStack(struct HIE_tdstSuperObject_ *_hSprObj);
 
+void HIE_fn_vComputeNewRelativeScaleMatrix(struct HIE_tdstSuperObject_* _hSprObj);
+
 #endif

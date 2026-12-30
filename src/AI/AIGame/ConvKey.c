@@ -1,6 +1,5 @@
 #include "AI.h"
 
-typedef struct tdstNodeInterpret_ *(*tdp_fn_p_stKeyWordFunctionPtr)(struct HIE_tdstSuperObject_ *, struct tdstNodeInterpret_ *, struct tdstGetSetParam_ *);
 
 struct tdstKeyWordEntry_ {
     tdp_fn_p_stKeyWordFunctionPtr p_fn_p_stKeyWordFunction;

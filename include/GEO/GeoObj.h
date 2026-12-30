@@ -64,4 +64,8 @@ void GEO_xComputeObjectNormals(struct GEO_tdstGeometricObject_* p_stObj);
 #define C_lMaxVertexPerObject 5000
 #define GEO_C_xNoParallelBox	((ACP_tdxIndex)-1)
 
+void GEO_xComputeNormalWeightedBySurf( struct MTH3D_tdstVector_ *p_stPResult, struct MTH3D_tdstVector_ *p_stPA, struct MTH3D_tdstVector_ *p_stPB, struct MTH3D_tdstVector_ *p_stPC);
+void GEO_xComputeObjectSphereBox(ACP_tdxHandleOfObject hObject, struct MTH3D_tdstVector_* p_stCenter, float* p_xRadius);
+ACP_tdxHandleOfMaterial FUN_004fdaf0(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xElement, ACP_tdxIndex xIndex);
+
 #endif

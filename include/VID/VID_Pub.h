@@ -30,4 +30,7 @@ void VID_fn_vPlayVideoNow(void);
 void VID_fn_vSetVideoQuality(unsigned char ucBPP, unsigned char ucVideoQuality);
 void VID_fn_vSetVideoSoundVolume(unsigned int ulVideoSoundVolume);
 
+void FUN_00442cc0(void);
+void FUN_00442de0(char *p_szFileName, unsigned char bCanBeInterrupt, unsigned char bLoop, unsigned char bStopSound, long lVolume);
+
 #endif

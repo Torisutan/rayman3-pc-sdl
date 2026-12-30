@@ -42,4 +42,6 @@ void __cdecl GLI_xDeleteMaterial( ACP_tdxHandleOfMaterial hMaterial );
 void FUN_004863e0(struct GLI_tdstMaterial_ *p_stMaterial);
 long FUN_00485bd0(void);
 
+unsigned long __cdecl FUN_004863c0(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex);
+
 #endif

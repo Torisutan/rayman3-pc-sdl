@@ -12,6 +12,8 @@
 #include "FIL/Specif/PC_ConcatFile.h"
 #include "FIL/Specif/PC_Directory.h"
 #include "FIL/Specif/PC_File.h"
+#include "GAM/specif/PC/LoadGame.h"
+#include "GLI/texture.h"
 
 struct FIL_tdstJPGError_
 {
@@ -1002,7 +1004,7 @@ FILE * __cdecl fn_p_stExtendedFopenForCNTinAVI(char *szSectionAtPath, long *p_lO
     _strupr(szSection);
     _strupr(szExtension);
 
-    pFile = s_fopen(szFilePath, "rb");
+    pFile = fopen(szFilePath, "rb");
     if (pFile != NULL) {
         lOffset = fn_lCheckForFileinAVI(pFile, szSection, szExtension);
         *p_lOffset = lOffset;

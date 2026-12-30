@@ -14,6 +14,7 @@ decompilation at 95a8445 (rows 1 to 6 are still in it); every row is looked at a
 | 6 | `AI/AIGame/Procedu1.c`, `Procedur.c`, `GAM/Clock.c` | `PRF_C_lMaxNbCheatCodeVariable` is 3, in `GAM/Input.c` 4; entry 3 is used. | `a_p_fnCheatCodeFonction`, 0x005be6f4 | corrected |
 | 7 | `SND/maplay.hpp`, `Obuffer` | `append(channel, sample)` is missing: retail has it inline in `compute_pcm_samples`. It stores `float` without clipping, positions in bytes. With the library's own header the sound would be cut to 16 bits. | 0x0043b540 | in `tools/ref/libs.py` |
 | 8 | `SPO/HieDraw.c`, `HIE_fn_vSendCharacterToViewport` (draft) | `MAT_fn_xGetMaxScale` is called without a declaration: its `float` is taken for an `int`, the radius for choosing a character's lights is rubbish. | 0x0051c916 multiplies the returned float | corrected (declared in the header) |
+| 9 | `Ipt/ipt_main.c`, `IPT_fn_vPauseAllConstantFFBEffectForAllDevices` | Calls `INO_fn_vPauseAllFFBEffectForAllDevice` without the time it takes. | 0x00505f90 is a jump: the argument is still in its place | corrected |
 
 Lists the tools write, not repeated here: symbols under another name (`build/ref/missing.txt`, `conflicts.txt`), retail data the source
 has no variable for (`build/ref/gaps.txt`).

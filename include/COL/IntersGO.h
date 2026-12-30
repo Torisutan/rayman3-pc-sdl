@@ -55,4 +55,6 @@ unsigned char INT_fn_bIntersectSegmentWithFaceOfCollideObject(struct MTH3D_tdstV
 ACP_tdxBool INT_fn_bIntersectSegmentWithFaceOfGeometricObject(struct MTH3D_tdstVector_* p_stVertexA, struct MTH3D_tdstVector_* p_stVertexB, struct MTH3D_tdstVector_* p_stVectAB, struct GEO_tdstGeometricObject_* p_stGeomObj, ACP_tdxIndex xNbMaxElements, short* p_xNbElements, struct GLI_tdstDataOfElement_* d_stDataOfElement);
 void INT_fn_vViewAndAddFaceElementInList(ACP_tdxIndex xNbMaxElements, short* p_xNbElements, struct GLI_tdstDataOfElement_* d_stDataOfElement, struct MTH3D_tdstVector_* p_stVertexA, ACP_tdxBool bBack, struct MTH3D_tdstVector_* p_stHit, ACP_tdxIndex xElements, ACP_tdxIndex xDataElementIndex);
 
+ACP_tdxBool INT_fn_bGetInclusionPointInGeometricObject(struct MTH3D_tdstVector_ *p_stPoint, struct COL_tdstCollideObject_ *p_stGeomObj);
+
 #endif

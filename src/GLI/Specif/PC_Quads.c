@@ -22,6 +22,7 @@
 #include "GLI/Specif/PC_Quads.h"
 #include "GLI/Specif/PC_DrawBuf.h"
 #include "ago/AGO_pub.h"
+#include "COL/CsSphElt.h"
 
 #define C_HatchLines 8192
 #define GLI_M_vGetVertexColor(_i) \

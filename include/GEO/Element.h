@@ -175,4 +175,8 @@ struct GEO_tdstElementSpheres_ *GEO_p_stAllocElementSpheres(ACP_tdxIndex xNbSphe
 struct GEO_tdstElementAlignedBoxes_ *GEO_p_stAllocElementAlignedBoxes(ACP_tdxIndex xNbAlignedBoxes);
 void GEO_vGetVisualMaterialOfIndexedTriangles( ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, struct GLI_tdstMaterial_* *p_hMaterial);
 
+struct GMT_tdstGameMaterial_;
+void GEO_vGetGameMaterialOfIndexedTriangles(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, struct GMT_tdstGameMaterial_* *p_hMaterial);
+void GEO_vSetGameMaterialOfIndexedCone(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xNumberOfCone, struct GMT_tdstGameMaterial_* hMaterial);
+
 #endif

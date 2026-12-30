@@ -14,6 +14,7 @@
 #include "SCT.h"
 #include "PLD.h"
 #include "AI/AIBase/AIMacros.h"
+#include "SND/sound3D.h"
 
 struct tdstNodeInterpret_* fn_p_stOptionGetHandle(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {

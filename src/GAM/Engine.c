@@ -24,6 +24,13 @@
 #include "SVG.h"
 #include "ago.h"
 #include "GAM/TTrouble/Specif/DspFix.h"
+#include "GAM/specif/PC/Initeng.h"
+#include "GAM/specif/PC/LoadGame.h"
+#include "GLI/Specif/PC_DisplayMode.h"
+#include "GLI/texture.h"
+#include "VIG/Specif/PC_Vignette.h"
+#include "IPT/Specif/PC_ipt.h"
+#include "RM3/Specif/PC_gameitf.h"
 
 void FUN_00401100(unsigned char);
 void __stdcall SND_fn_vPurgeDataDirectory(void);

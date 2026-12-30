@@ -24,6 +24,7 @@
 #include "GLI/Specif/PC_Stencil.h"
 #include "GLI/Specif/PC_WaterEffect.h"
 #include "ago/AGO.h"
+#include "GLI/Specif/PC_HeatFx.h"
 
 #define GLI_M_vDrawElement(_p_stBuffers, _lStage, _eType, _lFirstIndex, _lNbPrimitives) \
     if ((_p_stBuffers)->a5_p_stUVBuffer[_lStage]) \

@@ -18,7 +18,6 @@
 
 #define CAM_C_MaxDNMNormals 5
 #define	MYH_C_PiMinusPiBy6		   MTH_M_xSub(MTH_C_Pi, MTH_C_PiBy6)
-void POS_fn_vSetRotationMatrix ( struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stI , struct MTH3D_tdstVector_ *_p_stJ , struct MTH3D_tdstVector_ *_p_stK );
 MTH_tdxReal CAM_fn_xComputeHorizontalAngle(
 	struct MTH3D_tdstVector_	*_p_stOrgVector,
 	struct MTH3D_tdstVector_	*_p_stDestVector,

@@ -144,7 +144,7 @@ states, vertex and index buffers, two small vertex shaders). These calls go behi
 - **Work goes on by [LOOP.md](LOOP.md)**: its steps, counts that may only fall, strict compiler settings and when they start.
 - Still open from Phase 0: run the reference. It reads `UbiSoft/Ubi.ini` in the Windows folder and starts the setup program without it: give it its own
   folder at link time, do not write into Windows. The 209 draft functions are the first suspects of any fault.
-- 12 bugs of the engine fixed, 3 open; 8 errors of the decompilation, 5 corrected. No fix has been seen running yet.
+- 12 bugs of the engine fixed, 3 open; 9 errors of the decompilation, 6 corrected. No fix has been seen running yet.
 - `tools/bugscan.py`: run it again when more files compile.
 - `tools/ref/listing.py FUNCTION`: the original compiler's floating-point code of a function, to read the order of a sum.
 - `MTH_M_xSin` no longer rounds. Its other uses (about 40, most in `Ago/AGO.c`) are not checked yet; `MTH_M_xCos` still rounds.

@@ -53,4 +53,6 @@ __inline float MTH_fn_fInvSquareRootOpt(float f)
                 ( (float) sqrt((double) (A)) )
 #define MTH_M_xSqrtOpt MTH_M_xSqrtMedium
 
+void MTH_fn_vInit(void);
+
 #endif

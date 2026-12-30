@@ -20,4 +20,6 @@ float MAT_fn_xGetYScale(struct MAT_tdstTransformation_* _hTransform);
 
 float MAT_fn_xGetMaxScale(struct MAT_tdstTransformation_* _hTransform);
 
+void FUN_00588120(void);
+
 #endif

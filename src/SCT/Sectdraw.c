@@ -19,6 +19,7 @@
 #include "SPO.h"
 #include "ago.h"
 #include "GLI/Specif/PC_ShadowVol.h"
+#include "GLI/AgoLight.h"
 
 #define HIE_C_Flag_ulCheckVisibleChildren		0x00000800
 #define SCT_PC_C_xBorderEpsilon 0.01f

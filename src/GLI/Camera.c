@@ -6,6 +6,7 @@
 #include "MTH.h"
 #include "AI.h"
 #include "GLI/Specif/PC_LinearOp.h"
+#include "COL/CsSphElt.h"
 
 
 static struct GLI_tdstCamera_ *p_stCamAntiBug;

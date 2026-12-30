@@ -11,9 +11,6 @@
 #include "GLI/Specif/PC_Surface.h"
 #include "ago/AGO.h"
 
-void GLD_vBitmapConvert24bTo16bPixelFormat(unsigned char *p_ucDst, unsigned char *p_ucSrc, long lWidth, long lHeight);
-void GLD_vSetDefinedPixelFormat(struct GLD_stPixelFormat *p_stPixelFormat, short xFormatNumber);
-void GLD_vBitmapConvert16bPixelFormat(struct GLD_stPixelFormat *p_stDst, struct GLD_stPixelFormat *p_stSrc, unsigned char *p_ucBitMap, long lSize);
 
 unsigned char GAM_fn_bLoadBitmapForAGO(int lNum, char *p_szPicture, unsigned char ucType, int lViewport, struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stSize)
 {
@@ -82,10 +79,10 @@ unsigned char GAM_fn_bLoadBitmapForAGO(int lNum, char *p_szPicture, unsigned cha
         FUN_00491400(p_ucBuffer, p_ucBitMap, ulWidth, stGF.ulHeight);
     else if (ucSurfaceBitsPerPixel == 16 && ucBitsPerPixel == 24)
     {
-        GLD_vBitmapConvert24bTo16bPixelFormat(p_ucBuffer, p_ucBitMap, ulWidth, stGF.ulHeight);
+        GLD_vBitmapConvert24bTo16bPixelFormat((unsigned short *)p_ucBuffer, p_ucBitMap, ulWidth, stGF.ulHeight);
         GLD_vSetDefinedPixelFormat(&stFormat, 12);
         FUN_00485020(p_stSurface, &stSurfaceFormat);
-        GLD_vBitmapConvert16bPixelFormat(&stSurfaceFormat, &stFormat, p_ucBuffer, stGF.ulHeight * ulWidth * 2);
+        GLD_vBitmapConvert16bPixelFormat(&stSurfaceFormat, &stFormat, (unsigned short *)p_ucBuffer, stGF.ulHeight * ulWidth * 2);
     }
     else
     {

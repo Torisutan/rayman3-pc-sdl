@@ -14,15 +14,16 @@ in a pass goes into the rules here, a finished step out of the list: this file i
 A function that `same.py` reports is looked into before the change is kept: `a + b` turned into `b + a` is the compiler's choice, a
 different load or conversion is a finding.
 
+A call without a declaration is taken for `int`: a float comes back as rubbish (DECOMP_ERRORS.md 8), arguments are not checked. Only the
+calls of `FUN_00401100` are left; no new one may come in.
+
 Nothing goes into BUGS.md before the retail program shows the same: the 209 functions that came as drafts have mistakes of their own.
 
 Stop and ask only for what the user alone can decide. Bugs of the engine go into BUGS.md, errors of the decompilation into DECOMP_ERRORS.md.
 
 ## Steps
 
-- [ ] functions called without a declaration (list: C4013 in `build/syntax.txt`): include or write the declaration. The compiler takes
-      them for `int`: a float comes back as rubbish (DECOMP_ERRORS.md 8), a `char` flag with rubbish above it
-- [ ] what `tools/headers.py` leaves (`build/headers.txt`): 31 contradictions by reading, 95 homeless need a header, 104 variables
+- [ ] what `tools/headers.py` leaves (`build/headers.txt`): contradictions by reading, platform types into `Specif` headers, variables
 - [ ] the calls of the folded empty function, each to the function that is meant; calls into nothing disappear
 - [ ] the reference runs: its own folder instead of the Windows folder, a window instead of full screen
 - [ ] scripted input, virtual clock, fixed random seed, state hash per frame; two runs give the same
@@ -49,19 +50,19 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 <!-- counts -->
 | What | Start | Now |
 |---|---|---|
-| generic names | 1303 | 1302 |
-| prototypes of other files' functions in .c files | 384 | 212 |
+| generic names | 1303 | 1301 |
+| prototypes of other files' functions in .c files | 384 | 134 |
 | variables of other files declared in .c files | 102 | 89 |
-| types defined in .c files | 191 | 191 |
-| declarations inside functions | 36 | 36 |
+| types defined in .c files | 191 | 190 |
+| declarations inside functions | 36 | 35 |
 | calls of the folded empty function | 39 | 39 |
 | inline assembly | 21 | 21 |
 | volatile, register | 43 | 43 |
 | files outside Specif that use Windows | 21 | 21 |
-| files the current MSVC refuses | 260 | 260 |
-| distinct errors of the current MSVC | 801 | 782 |
+| files the current MSVC refuses | 260 | 189 |
+| distinct errors of the current MSVC | 801 | 526 |
 | maths functions that differ from the original | 0 | 0 |
-| functions called without a declaration | 194 | 194 |
+| functions called without a declaration | 194 | 1 |
 <!-- end -->
 
 ## Next files
@@ -70,11 +71,11 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 | File | Left | Most of it |
 |---|---|---|
 | `src/GLI/Specif/PC_DrawList.c` | 122 | 103 generic, 7 prototypes of other files' functions in .c files |
-| `src/GLI/Specif/PC_DrawObj.c` | 118 | 93 generic, 11 variables of other files declared in .c files |
-| `src/GLI/Specif/PC_DrawBuf.c` | 93 | 79 generic, 10 prototypes of other files' functions in .c files |
-| `src/GAM/GameMenu2D/DisplayMenu2D.c` | 59 | 54 generic, 4 prototypes of other files' functions in .c files |
-| `src/GAM/specif/PC/Initeng.c` | 55 | 39 generic, 10 prototypes of other files' functions in .c files |
-| `src/GAM/GameMenu2D/DefineMenu2D.c` | 49 | 42 generic, 4 variables of other files declared in .c files |
+| `src/GLI/Specif/PC_DrawObj.c` | 117 | 93 generic, 11 variables of other files declared in .c files |
+| `src/GLI/Specif/PC_DrawBuf.c` | 89 | 79 generic, 6 prototypes of other files' functions in .c files |
+| `src/GAM/GameMenu2D/DisplayMenu2D.c` | 56 | 54 generic, 1 prototypes of other files' functions in .c files |
+| `src/GAM/specif/PC/Initeng.c` | 51 | 39 generic, 6 prototypes of other files' functions in .c files |
+| `src/GAM/GameMenu2D/DefineMenu2D.c` | 47 | 42 generic, 4 variables of other files declared in .c files |
 | `src/GLI/Specif/PC_ShadowVol.c` | 47 | 44 generic, 3 types defined in .c files |
 | `src/GLI/Specif/PC_WaterEffect.c` | 46 | 46 generic |
 | `src/GLI/Specif/PC_WaterFx.cpp` | 46 | 29 generic, 11 declarations inside functions |

@@ -27,6 +27,7 @@
 #include "GLI/Specif/PC_DrawList.h"
 #include "GLI/Specif/PC_ShadowVol.h"
 #include "GLI/Specif/PC_WaterEffect.h"
+#include "RM3/gameitf.h"
 
 unsigned char fn_bDisplaySky(struct HIE_tdstSuperObject_ *hSector, struct HIE_tdstSuperObject_ *hCamera, struct GLD_tdstViewportAttributes_ *p_stVpt);
 #define GAM_PC_M_bReleaseDrawSemaphore(hSemaphore) ReleaseSemaphore((hSemaphore), 1, 0)

@@ -142,4 +142,6 @@ void GLI_vEndWorldSprites(void);
 
 void AGO_fn_vSetBitmap(int NumeroVp, int Num, MTH_tdxReal *V1, MTH_tdxReal *V2, struct IDirect3DSurface8 *p_stSurface, unsigned long ulWidth, unsigned long ulHeight);
 
+unsigned int AGO3_dwGetLastHandle(void);
+
 #endif

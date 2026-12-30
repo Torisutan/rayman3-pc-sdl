@@ -20,4 +20,8 @@ extern void SND_fn_vKillObjectSound2(struct HIE_tdstSuperObject_* p_stSuperObjec
 void SND_fn_vSynchroSound(void);
 int SND_fn_lAddObjectTypeSound2(struct _tdstAllRetObjectSound* pst_IActor, int s32_LineId);
 
+long SND_fn_hGetCurrentSoundHandle(void);
+long SND_fn_iDesInitSound(void);
+void SND_fn_vSetSwitchMaterial(int iNB);
+
 #endif

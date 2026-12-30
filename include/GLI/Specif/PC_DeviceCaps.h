@@ -8,4 +8,6 @@ extern struct tdstGliCaps_ GLI_g_stCaps;
 
 BOOL FUN_00496a90(D3DCAPS8 *p_stCaps);
 
+long FUN_00496ac0(void);
+
 #endif

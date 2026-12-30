@@ -1,6 +1,8 @@
 #ifndef __AI_AIGAME_CAM_BASE_H__
 #define __AI_AIGAME_CAM_BASE_H__
 
+#include <math.h>
+
 #include "MTH/MTH3d.h"
 
 struct DNM_stDynamics;
@@ -68,6 +70,12 @@ void CAM_fn_vConstraintMoveAfterVisFailure(struct CAM_tdstUpdateCamera_* _p_stSt
 void CAM_fn_vConstraintMoveCutAngles(struct CAM_tdstUpdateCamera_* _p_stStruct);
 void CAM_fn_vRotateCameraAxis(struct MTH3D_tdstVector_* _p_stCameraAxis, float _xHorAngle, float _xVerAngle, struct MTH3D_tdstVector_* _p_stRefAxisZ);
 void CAM_fn_vUpdateGeneralCamera(struct CAM_tdstUpdateCamera_* _p_stStruct);
+
+#define CAM_MTH_SQR3_TO(_result, _x, _y, _z) \
+    _result = _x * _x + _y * _y + _z * _z;
+
+#define CAM_MTH_SQRT_TO(_result, _value) \
+    _result = (float)sqrt((double)(_value));
 
 __inline float CAM_xNorm3(float _x, float _y, float _z)
 {

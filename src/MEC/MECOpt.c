@@ -13,7 +13,6 @@
 #include "POS.h"
 #include "SPO.h"
 
-void POS_fn_vRotateVector ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource );
 
 #define MTH3D_AddVector(a, b, c) { \
     (a)->xX = (b)->xX + (c)->xX; \

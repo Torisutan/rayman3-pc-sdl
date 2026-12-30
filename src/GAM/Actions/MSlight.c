@@ -14,7 +14,6 @@
 #include "SPO.h"
 #include "TXT.h"
 
-void GEO_vSetGameMaterialOfIndexedCone( ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xNumberOfCone, struct GMT_tdstGameMaterial_* hMaterial);
 
 #define C_Light_SAIInitFlags ((SAI_tdeFlags)0x32)
 
@@ -324,8 +323,8 @@ void fn_vMSLightSetTypeOfLight(struct tdstMSLight_* h_MSLight, long lTypeOfLight
 
 unsigned char fn_ucMSLightGetOnOff(struct tdstMSLight_* h_MSLight)
 {
-    int lOnOff;
-    GLI_xGetLightState(fn_p_stMSLightGetLight(h_MSLight), (unsigned char*)&lOnOff);
+    long lOnOff;
+    GLI_xGetLightState(fn_p_stMSLightGetLight(h_MSLight), &lOnOff);
     return lOnOff;
 }
 

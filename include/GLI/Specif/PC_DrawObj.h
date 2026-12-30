@@ -4,6 +4,7 @@
 #include "GLI/Specif/PC_DrawList.h"
 #include "GLI/Specif/d3d8.h"
 #include "HDL.h"
+#include "MTH/MTH3d.h"
 
 struct GEO_tdstColor_;
 struct GEO_tdstElementIndexedTriangles_;
@@ -14,6 +15,22 @@ struct GLI_tdstDrawMatrix_;
 struct GLI_tdstMaterial_;
 struct HIE_tdstSuperObject_;
 struct MTH3D_tdstVector_;
+
+typedef struct GLI_tdstSpriteToDraw_ {
+    char  cType;
+    struct GLI_tdstMaterial_ *hMaterial;
+    struct MTH3D_tdstVector_ stCenter;
+    union {
+        struct {
+            float xSizeX;
+            float xSizeY;
+            struct MTH3D_tdstVector_ stAxisX;
+            struct MTH3D_tdstVector_ stAxisZ;
+        } stSize;
+        struct MTH3D_tdstVector_ a3_stCorner[3];
+    } u;
+    long  lColor;
+} GLI_tdstSpriteToDraw;
 
 extern GLI_tdstSpriteVertex *DAT_007eb1ec;
 extern unsigned long DAT_00637dbc;
@@ -40,5 +57,12 @@ void FUN_004fb380(struct tdstFamilyList_ *hFamily, void *p_vUnknown, ACP_tdxHand
 void FUN_004fb410(struct HIE_tdstSuperObject_ *hSprObj, ACP_tdxHandleOfObject *d_hObjects, void **d_hRadiosities, void **d_pvUnknown, long *p_lNbObjects, long lMaxObjects);
 
 void GLI_vDraw2DSpriteWithUVWithOptimization(struct GLD_tdstViewportAttributes_ *p_stVpt, float xLeft, float xRight, float xTop, float xBottom, float xU0, float xU1, float xV0, float xV1, struct GLI_tdstMaterial_ *hMaterial);
+
+struct GLI_tdst2DUVValues_;
+struct GLI_tdstDrawSpriteList_;
+void FUN_004867e0(void);
+void FUN_00472ba0(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *a3_stPoint, struct GLI_tdst2DUVValues_ *a3_stUV, struct GLI_tdstMaterial_ *hMaterial);
+void FUN_00472640(GLI_tdstSpriteToDraw *p_stSprite);
+void FUN_00494200(struct GLI_tdstDrawSpriteList_ *p_stList);
 
 #endif

@@ -7,6 +7,8 @@
 #include "GLI/Specif/PC_DrawList.h"
 #include "MTH.h"
 #include "GLI/Specif/PC_HatchLines.h"
+#include "COL/CsSphElt.h"
+#include "SAI/SAI_Pub.h"
 
 __inline long GLI_fn_bLightTouchesObject(struct GLI_tdstLight_ *p_stLight);
 

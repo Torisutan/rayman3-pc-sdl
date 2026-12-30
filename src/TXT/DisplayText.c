@@ -16,6 +16,8 @@
 #include "LDR/Specif/u_script.h"
 #include "LDR/Specif/u_string.h"
 #include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/PC_DrawMat.h"
+#include "GLI/material.h"
 
 struct _JFFTXT_ {
     int pString;
@@ -67,7 +69,7 @@ void TXT_vReinitStates(void);
 int TXT_g_GettingExtents = 0;
 float g_fOOTexWidth = 0.0f;
 float g_fOOTexHeight = 0.0f;
-int g_hMaterialForText = NULL;
+struct GLI_tdstMaterial_ *g_hMaterialForText = NULL;
 int TXT_g_WeirdThing = 0;
 float TXT_Time = 0.0f;
 unsigned char g_NbFont = 0;
@@ -83,7 +85,7 @@ unsigned char g_ucCurrentNumTextureFont;
 unsigned char g_szTmpStringToDisplay[300];
 struct GLD_tdstViewportAttributes_* g_p_stVpt;
 struct GEO_tdstColor_ g_stColor;
-int g_p_TextData;
+struct GLI_tdstTexture_ *g_p_TextData;
 unsigned int TXT_g_ulDefaultColor;
 float TXT_g_StringExtents[4];
 
@@ -484,7 +486,7 @@ float fn_fDrawAChar(float fX, float fY, unsigned char cChar)
     if (stDefC.ucRefToFontBitmap != g_ucCurrentNumTextureFont)
     {
         g_ucCurrentNumTextureFont = stDefC.ucRefToFontBitmap;
-        g_p_TextData = (int)g_TabBitmapFont[stDefC.ucRefToFontBitmap].p_TextureData;
+        g_p_TextData = g_TabBitmapFont[stDefC.ucRefToFontBitmap].p_TextureData;
         TEX_fn_vSetTextureCaps(g_p_TextData, TEX_fn_lGetTextureCaps(g_p_TextData) | 0x200);
         GLI_xSetMaterialAmbientCoef(g_hMaterialForText, &g_stColor);
         GLI_xSetMaterialTexture(g_hMaterialForText, g_p_TextData);

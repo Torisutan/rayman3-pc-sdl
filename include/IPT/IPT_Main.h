@@ -103,4 +103,7 @@ struct IPT_tdstEntryElement_ *__cdecl IPT_fn_hGetEntryActionHandleForOptions(cha
 short FUN_00505770(struct IPT_tdstEntryElement_* _hElement);
 void FUN_005057a0(struct IPT_tdstEntryElement_* _hElement, short _swValue);
 
+char IPT_fn_cGetValidAsciiKey(char *p_szValideKey);
+void __cdecl IPT_fn_vDesactivateAllEntryElements(void);
+
 #endif

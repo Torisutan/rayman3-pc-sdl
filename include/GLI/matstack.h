@@ -11,4 +11,6 @@ extern int g_lNbMatrixInStack;
 
 #define GLI_C_lMaxMatrixInStack 100
 
+void GLI_xInitMatrixStack( void );
+
 #endif

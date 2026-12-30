@@ -19,9 +19,6 @@
 #include "GLI/Specif/PC_WaterEffect.h"
 #include "GLI/Specif/PC_DrawList.h"
 
-void FUN_00587860(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap);
-void FUN_00587b40(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fTable);
-
 
 long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, long lNbPoints, unsigned char bShared);
 void FUN_00497590(struct GEO_tdstElementIndexedTriangles_* p_stElement);
@@ -524,8 +521,6 @@ long FUN_00488210(ACP_tdxHandleOfObject hObject, void* p_vUnknown1, void* p_vUnk
 #include "ISI.h"
 extern long              DAT_007e639c;
 extern long              DAT_007e3a80;
-void FUN_00587730(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap);
-void FUN_00587b40(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fTable);
 
 long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, long lNbPoints, unsigned char bUnknown)
 {

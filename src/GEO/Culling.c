@@ -6,9 +6,9 @@
 #include "GEO.h"
 #include "GLI.h"
 #include "IPT.h"
+#include "POS/PosProto.h"
+#include "SPO/HieDraw.h"
 
-void POS_fn_vMulMatrixVertex ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource ) ;
-MTH_tdxReal POS_fn_xGetMaxScale(struct MAT_tdstTransformation_* _hMatrix );
 
 struct MTH3D_tdstVector_ gs_stCameraPosInGlobal = { 0 };
 static struct MTH3D_tdstVector_ gs_stGlobalNormPlaneNear;

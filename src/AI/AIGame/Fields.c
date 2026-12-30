@@ -15,7 +15,6 @@
 #include "AI/AIBase/Specif/ActTable.h"
 #include "POS.h"
 
-void POS_fn_vMulMatrixVertex ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource ) ;
 
 struct SYSTEMTIME_ {
     unsigned short wYear;

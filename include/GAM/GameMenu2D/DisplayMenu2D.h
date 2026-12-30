@@ -109,4 +109,7 @@ void FUN_00466cd0(int lControl, short wValue);
 void FUN_00466710(void);
 void FUN_00468580(void);
 
+void FUN_00466d10(void);
+void FUN_00466d60(void);
+
 #endif

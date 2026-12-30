@@ -11,10 +11,9 @@
 #include "LDR/Specif/u_string.h"
 
 #include "ERM.h"
+#include "GAM/specif/PC/LoadGame.h"
 
 extern long GAM_g_bCompleteInstall;
-int GAM_fn_iGetCDOfCurrentLevel(void);
-char *GAM_fn_szGetCDVolumeName(void);
 void FUN_004fefa0(char *szName);
 extern char g_szCDRomPath[];
 

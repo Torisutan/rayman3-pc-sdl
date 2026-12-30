@@ -20,6 +20,7 @@
 #include "LDR/Specif/u_string.h"
 #include "PCS.h"
 #include "POS.h"
+#include "GLI/Specif/DispMode.h"
 
 #define CHEAT_CODE_INVERT_PAD	2
 #define CHEAT_CODE_RANDOM_PAD	3

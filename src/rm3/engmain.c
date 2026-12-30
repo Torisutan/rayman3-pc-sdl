@@ -7,6 +7,7 @@
 #include "MMG.h"
 #include "RM3.h"
 #include "GLD.h"
+#include "GAM/specif/PC/Initeng.h"
 
 int GAM_PC_g_bFullScreen;
 int GAM_PC_g_bApplicationActive;

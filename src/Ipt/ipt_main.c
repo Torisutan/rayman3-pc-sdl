@@ -16,8 +16,8 @@
 
 #include "RM3.h"
 #include "ERM.h"
+#include "INO/INO.h"
 
-short __cdecl INO_PC_wInitMouseState(struct stDevice *pDevice, short hDev);
 extern int IPT_PC_g_bMouseEnabled;
 
 char *IPT_g_p_szValidKeyForChat = " ,.;:?/-+&!";
@@ -1059,7 +1059,7 @@ signed char IPT_fn_cStopFFBEffectWithFade(unsigned int ulCurrentTime, unsigned c
 
 void IPT_fn_vPauseAllConstantFFBEffectForAllDevices(unsigned int ulCurrentTime)
 {
-    INO_fn_vPauseAllFFBEffectForAllDevice();
+    INO_fn_vPauseAllFFBEffectForAllDevice(ulCurrentTime);
 }
 
 void IPT_fn_vResumeAllConstantFFBEffectForAllDevices(unsigned int ulCurrentTime)

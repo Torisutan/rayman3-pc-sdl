@@ -14,11 +14,9 @@
 #include "GLI/Specif/mater_st.h"
 #include "LDR/Specif/u_script.h"
 #include "LDR/Specif/u_string.h"
+#include "GAM/SnapShot.h"
 
-long FUN_00464db0(char* p_szFileName, int bSame);
-long FUN_00464e40(char* p_szFileName, int bSame);
 BOOL FUN_004717b0(char* p_szFileName, ACP_tdxHandleOfMaterial* p_hMaterial);
-void FUN_00471770(ACP_tdxHandleOfMaterial hMaterial);
 
 #define M2D_C_ulTextColor     0xFFF5E9CF
 #define M2D_C_ulSelectedColor 0xFFFFDA00

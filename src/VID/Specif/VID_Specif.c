@@ -11,6 +11,9 @@
 #include "VID/Specif/bink.h"
 #include "GLI/Specif/PC_DisplayMode.h"
 #include "GLI/Specif/PC_Surface.h"
+#include "DPT/DPT.h"
+#include "GLI/Specif/DispMode.h"
+#include "GLI/Specif/PC_DllInterface.h"
 
 #define BINKSURFACE32		3
 #define BINKSURFACE565		10

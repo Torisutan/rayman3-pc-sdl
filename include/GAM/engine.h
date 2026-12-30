@@ -23,4 +23,6 @@ extern void (*p_fn_vDisplayAll)(unsigned char);
 extern void (*p_fn_vEngine)(int);
 extern void (*p_fn_vReadInput)(void);
 
+int FUN_00444810(void);
+
 #endif

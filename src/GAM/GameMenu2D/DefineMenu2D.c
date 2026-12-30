@@ -28,6 +28,8 @@
 #include "FIL/Specif/PC_File.h"
 #include "GLI/Specif/PC_Device.h"
 #include "DPT/DPT.h"
+#include "GAM/SnapShot.h"
+#include <direct.h>
 
 extern struct IPT_tdstEntryElement_* DAT_005e6a24;
 extern struct IPT_tdstEntryElement_* DAT_005e6a28;
@@ -35,10 +37,6 @@ extern struct IPT_tdstEntryElement_* DAT_005e6a28;
 extern int DAT_007a7914;
 extern int DAT_005e6a6c;
 
-int FUN_00464c40(char* p_szLevelName, char* p_szSnapShotName);
-
-
-long FUN_00464ce0(void);
 
 void FUN_00459450(char* szLevelName);
 void FUN_004595b0(void);

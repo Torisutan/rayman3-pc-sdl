@@ -30,4 +30,10 @@ long FUN_00496b90(char cPixelSize, char cNumberOfLod, long lHeight, long lWidth)
 void GLI_fn_vFreeSurfaceForBlit(IDirect3DSurface8 **pp_stSurface);
 void __cdecl GLI_fn_vBlitSurfaceForBlitInBackBuffer(IDirect3DSurface8 *p_stSurface, long lWidth, long lHeight, long lLeft, long lTop, long lRight, long lBottom, long lParam);
 
+struct GLI_tdstTexture_;
+long __cdecl FUN_00484ea0(D3DFORMAT eFormat);
+void __cdecl FUN_004855c0(void);
+void __cdecl FUN_004857b0(void);
+struct GLI_tdstTexture_ *__cdecl FUN_004857f0(void);
+
 #endif

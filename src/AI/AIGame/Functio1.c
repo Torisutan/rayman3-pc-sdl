@@ -18,6 +18,8 @@
 #include "AI/AIGame/Specif/AITools.h"
 #include "LDR/Specif/u_script.h"
 #include "PCS.h"
+#include "DPT/DPT.h"
+#include "GLI/Specif/DispMode.h"
 
 #define AI_VPAX_xEpsilon (1.0e-4f)
 

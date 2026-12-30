@@ -35,7 +35,7 @@ struct _tdstFont {
 };
 
 extern char g_bCanResize2DSpriteWithPercentAccordingToViewportRatio;
-extern int g_hMaterialForText;
+extern struct GLI_tdstMaterial_ *g_hMaterialForText;
 extern unsigned char g_NbFont;
 extern struct _tdstBitmapFont g_TabBitmapFont[50];
 extern unsigned char g_ucNbFontBitmap;
@@ -55,7 +55,7 @@ extern float g_fInterLetterRatio;
 extern float g_fLetterHeightMax;
 extern float g_fOOTexHeight;
 extern float g_fOOTexWidth;
-extern int g_p_TextData;
+extern struct GLI_tdstTexture_ *g_p_TextData;
 extern struct GEO_tdstColor_ g_stColor;
 extern unsigned char g_szTmpStringToDisplay[300];
 extern unsigned char g_ucCurrentNumFont;
@@ -64,14 +64,14 @@ extern unsigned char g_ucPreviousChar;
 
 void GLI_vEnd2DSpritesWithUVs(void);
 void ComputePixelWidthAndHeightOfString(unsigned char* szText, float* W, float* H);
-void GLI_vDraw2DSpriteWithUVWithOptimization(struct GLD_tdstViewportAttributes_* p_stVpt, float xXMin, float xXMax, float xYMin, float xYMax, float xUMin, float xUMax, float xVMin, float xVMax, int hMaterial);
+void GLI_vDraw2DSpriteWithUVWithOptimization(struct GLD_tdstViewportAttributes_* p_stVpt, float xXMin, float xXMax, float xYMin, float xYMax, float xUMin, float xUMax, float xVMin, float xVMax, struct GLI_tdstMaterial_ *hMaterial);
 void GLI_xSetMaterialTextureForTXT(int hMaterial, int p_stTexture);
 void MJ_JFFTXT_vAddText(int ViewportNumber, int StringNumber, struct MTH3D_tdstVector_* p_stPosition, unsigned char* pszString, unsigned char ucParameter);
 void MJ_JFFTXT_vAddText3D(int ViewportNumber, int StringNumber, struct MTH3D_tdstVector_* p_stPosition, float xSize, unsigned char* pszString, unsigned char ucParameter);
-int TEX_fn_lGetTextureCaps(int p_stTexture);
-int TEX_fn_lGetTextureRealHeight(int p_stTexture);
-int TEX_fn_lGetTextureRealWidth(int p_stTexture);
-void TEX_fn_vSetTextureCaps(int p_stTexture, int _lTextureCaps);
+long __cdecl TEX_fn_lGetTextureCaps(struct GLI_tdstTexture_ *p_stTexture);
+long __cdecl TEX_fn_lGetTextureRealHeight(struct GLI_tdstTexture_ *p_stTexture);
+long __cdecl TEX_fn_lGetTextureRealWidth(struct GLI_tdstTexture_ *p_stTexture);
+void __cdecl TEX_fn_vSetTextureCaps(struct GLI_tdstTexture_ *p_stTexture, long _lTextureCaps);
 void TXT_ChangeDefaultColor(float xR, float xG, float xB);
 void TXT_GetBoundingBox(int Index, int* x1, int* y1f, int* x2, int* y2);
 void TXT_GetBoundingBox2(struct GLD_tdstViewportAttributes_* p_stVpt, unsigned char* String, int* x1, int* y1f, int* x2, int* y2, int XPosText, int YPosText);

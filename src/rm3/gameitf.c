@@ -20,6 +20,7 @@
 #include "SHW/ShadDraw.h"
 #include "SHW/ShwFunct.h"
 #include "VID/Specif/VID_Specif.h"
+#include "RM3/Specif/PC_gameitf.h"
 
 void Erm_fn_vSetWndHdl4Request(HWND hWin);
 LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uiMsg, WPARAM wParam, LPARAM lParam);
@@ -43,8 +44,6 @@ extern int GAM_PC_g_bApplicationRunning;
 extern int VID_g_bIsPlaying;
 
 void FUN_00401100(unsigned char);
-void GLI_vReleaseAllD3DTextures(void);
-void GLI_vDownLoadAllTextures(void);
 unsigned char fn_eGetEngineMode(void);
 int GLD_bCreateDevice(struct GLD_tdstDeviceAttributes_ *_p_stAttrib, short *_p_hDevice);
 

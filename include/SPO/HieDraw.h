@@ -46,4 +46,8 @@ void HIE_vSetCharactereRLI(unsigned char ucNbRLI, unsigned char ucIndex1, unsign
 
 void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt, struct HIE_tdstSuperObject_ *_hSprObj , long _lDrawMask);
 
+struct MAT_tdstTransformation_;
+struct MAT_tdstTransformation_* HIE_hRetrieveCurrentMatrix(void);
+void HIE_fn_vSendCharacterToViewport(struct GLD_tdstViewportAttributes_ *_hVpt, struct HIE_tdstSuperObject_ *_hSprObj, long _DrawMask, long _lCullingResult);
+
 #endif

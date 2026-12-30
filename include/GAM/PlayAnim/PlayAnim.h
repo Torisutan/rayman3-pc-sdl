@@ -126,4 +126,6 @@ int memcmp(const void* s1, const void* s2, unsigned int n);
 #define __PLA_LIM_SUPOBJ_ALLOC__	512L
 #define __PLA_NB_MAX_SUPOBJ__		1024L
 
+void FUN_004545c0(void);
+
 #endif

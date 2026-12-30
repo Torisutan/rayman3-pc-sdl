@@ -7,6 +7,8 @@
 #include "MTH.h"
 #include "GLI/Specif/PC_HatchLines.h"
 #include "GLI/Specif/PC_DrawList.h"
+#include "GLI/Specif/PC_DrawBuf.h"
+#include "GLI/Specif/PC_ShadowVol.h"
 
 typedef struct tdstHatchTriangle_
 {

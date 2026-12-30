@@ -8,10 +8,9 @@
 #include "AI/AIGame/Specif/AITools.h"
 
 #include "SPO.h"
+#include "AI/AIGame/ConvVar.h"
 
-typedef unsigned char (*tdp_fn_ucGetDsgVarFunctionPtr)(void *,unsigned char,struct tdstGetSetParam_ *);
 
-typedef unsigned char (*tdp_fn_ucSetDsgVarFunctionPtr)(void *,unsigned char,struct tdstGetSetParam_ *);
 
 #define DSG_VAR_INFO_FIELD(mind, id, field, type) \
     (*(type*)((char*)&(*(mind)->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo->field + (id) * (int)sizeof(struct tdstDsgVarInfo_)))

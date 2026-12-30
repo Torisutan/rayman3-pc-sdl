@@ -8,4 +8,7 @@ struct tdstPhysicalCollSet_;
 struct tdstPhysicalCollSet_* PO_fn_hGetCollideSet(struct PO_tdstPhysicalObject_* _hPhysicalObject);
 struct GEO_tdstVisualSet_* PO_fn_hGetVisualSet(struct PO_tdstPhysicalObject_* _hPhysicalObject);
 
+struct GEO_tdstBoundingSphere_;
+struct GEO_tdstBoundingSphere_* PO_fn_hGetBoundingVolume(struct PO_tdstPhysicalObject_* _hPhysicalObject);
+
 #endif

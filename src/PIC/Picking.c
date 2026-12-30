@@ -3,8 +3,8 @@
 #include "MTH.h"
 #include "COL.h"
 #include "GLI.h"
+#include "POS/PosProto.h"
 
-void POS_fn_vMulMatrixVertex ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource ) ;
 
 int PIC_bIntersectSegmentWithGeometricObject(struct MTH3D_tdstVector_ *p_stCameraPos,
                                               struct MTH3D_tdstVector_ *p_stVertex12,

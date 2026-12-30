@@ -4,7 +4,6 @@
 #include <stddef.h>
 #include "GLI/Specif/PC_DllInterface.h"
 
-void GLI_TEX_vSignalCurrentMemoryChannel(unsigned char ucCurrentChannel);
 
 void FUN_00470ed0(struct GLI_tdstTexture_ *p_stTexture)
 {

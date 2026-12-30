@@ -40,4 +40,6 @@ void fn_vDynamSetDynamics(struct tdstDynam_* h_Dynam, struct DNM_stDynamics* p_s
 
 typedef struct tdstDynam_ *MS_tdxHandleToDynam;
 
+void fn_vDynamSetParsingDatas(struct tdstDynam_* h_Dynam, struct DNM_stParsingDatas* p_stParsingDatas);
+
 #endif

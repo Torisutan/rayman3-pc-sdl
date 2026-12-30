@@ -128,4 +128,9 @@ struct _stat;
 unsigned char FUN_0044ace0(char* p_szSaveName, struct SAV2_tdstHeader_* p_stHeader, struct _stat* p_stStat);
 void FUN_0044b150(void);
 
+void FUN_00449710(void);
+void FUN_0045d2e0(void);
+
+int FUN_0044a570(char* p_szPath, unsigned long ulSize);
+
 #endif

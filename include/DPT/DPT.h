@@ -35,4 +35,9 @@ void fn_vSetVignettesDataPath(char* _p_szPath);
 void fn_vSetWorldDataPath(char* _p_szPath);
 void fn_vComputeTempDataPath(void);
 
+unsigned char FUN_0055ac80(char *_p_szStartPath, char *_p_szFileName);
+void FUN_0055a9e0(char* _p_szPath);
+char* FUN_0055aa00(void);
+char* fn_szGetVignettesDataPath(void);
+
 #endif

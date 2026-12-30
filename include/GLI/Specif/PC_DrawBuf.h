@@ -48,4 +48,14 @@ void FUN_00489e80(IDirect3DVertexBuffer8 *p_stVertexBuffer);
 struct IPO_tdstInstanciatedPhysicalObject_;
 void GLI_vResetVertexColorsForIPO(struct IPO_tdstInstanciatedPhysicalObject_ *p_stIPO);
 
+struct MTH3D_tdstVector_;
+IDirect3DVertexBuffer8 *FUN_00489e30(long lNbVertices);
+void FUN_00489ea0(IDirect3DVertexBuffer8 *p_stVertexBuffer, struct MTH3D_tdstVector_ *d_stVertices, unsigned long ulNbVertices);
+IDirect3DIndexBuffer8 *FUN_00489f20(long lNbFaces);
+void FUN_00489f70(IDirect3DIndexBuffer8 *p_stIndexBuffer, short *d_xIndex, long lNbFaces);
+long FUN_00489280(ACP_tdxHandleOfObject hDestObject, ACP_tdxHandleOfObject hObject);
+long FUN_00489500(ACP_tdxHandleOfObject hObject);
+void FUN_00489aa0(ACP_tdxHandleOfObject hObject);
+long FUN_004894f0(ACP_tdxHandleOfObject hObject);
+
 #endif

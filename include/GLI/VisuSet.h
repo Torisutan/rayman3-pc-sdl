@@ -18,4 +18,6 @@ void GLI_lSendVisualSetToViewport2(struct GLD_tdstViewportAttributes_* p_stVpt, 
 
 struct GEO_tdstGeometricObject_* GLI_hGetVisualSetGeometricForADistance(struct GEO_tdstVisualSet_* p_stVSE, MTH_tdxReal xThreshold);
 
+void GLI_lSendVisualSetToViewportBV2(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstVisualSet_ *p_stVisualSet, struct MTH3D_tdstVector_ *p_xCenter, float xRadiusOfSphere, int lDrawModeMask);
+
 #endif

@@ -12,7 +12,6 @@
 #include "SPO.h"
 #include "POS.h"
 
-void POS_fn_vRotateVector ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource );
 
 #define MEC_M_vPfmSubVector(_d, _a, _b) { MTH3D_M_vSubVector((_d), (_a), (_b)); }
 

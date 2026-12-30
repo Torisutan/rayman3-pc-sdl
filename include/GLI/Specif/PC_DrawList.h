@@ -167,4 +167,7 @@ void FUN_00495940(struct MTH4D_tdstMatrix_ *p_stMatrix, struct MTH3D_tdstVector_
 
 void FUN_00494fb0(void);
 
+void FUN_00495930(void);
+void FUN_00495a30(void);
+
 #endif

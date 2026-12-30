@@ -14,4 +14,7 @@ int GAM_fn_iPauseApplication(int _iReason);
 int GAM_fn_iRestoreApplication(int _iReason);
 void *fn_hGetDrawSemaphore(void);
 
+void GAM_fn_vActivateClipCursor(void);
+char *GAM_PC_fn_szGetCmdLine(void);
+
 #endif

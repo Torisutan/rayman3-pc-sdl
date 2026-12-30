@@ -11,7 +11,6 @@
 #include "GLI/Specif/PC_TextureFormat.h"
 #include "GLI/Specif/PC_DrawObj.h"
 
-struct GLI_tdstTexture_ *__cdecl FUN_00471210(unsigned short uwHeight, unsigned short uwWidth);
 IDirect3DSurface8        *GLI_g_p_stRenderDepthStencil;
 IDirect3DSurface8        *GLI_g_p_stRenderSurface;
 struct GLI_tdstTexture_          *GLI_g_p_stRenderTexture;

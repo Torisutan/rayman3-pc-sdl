@@ -12,10 +12,12 @@
 #include "SCT.h"
 #include "MEC.h"
 #include "SPO.h"
+#include "GLI/VisuSet.h"
+#include "PCS/PCS_Prt.h"
+#include "PIC/Picking.h"
 
 #define HIE_M_hGetGeoOfVisualSet(_hVisualSet) (GLI_vGetVisualSetLOD(_hVisualSet, 0, &VoidReal, &GeoHandle), GeoHandle)
 
-MTH_tdxReal COL_fn_xGetRadiusOfBoundingSphere(struct COL_tdstBoundingSphere_ *_hBoundingSphere);
 
 unsigned int g_ulSpoMask = 0;
 struct GEO_tdstGeometricObject_* GeoHandle;

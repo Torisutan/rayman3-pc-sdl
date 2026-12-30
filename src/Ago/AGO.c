@@ -16,6 +16,9 @@
 #include "LDR/Specif/u_string.h"
 #include "GLI.h"
 #include "GLI/Specif/PC_DrawObj.h"
+#include "GLI/AgoLight.h"
+#include "GLI/Specif/DispMode.h"
+#include "GLI/Specif/PC_Device.h"
 
 __inline void AGO_vCrossProductVector4D(struct MTH4D_tdstVector_* p_stDst, struct MTH4D_tdstVector_* p_stA, struct MTH4D_tdstVector_* p_stB);
 __inline float AGO_xDotProductVector4D(struct MTH4D_tdstVector_* p_stA, struct MTH4D_tdstVector_* p_stB);
@@ -26,7 +29,6 @@ void __stdcall SND_fn_vSetNearestMicro(long bNearest);
 void FUN_00499690(struct MTH3D_tdstVector_ *p_stPosition, float parameter);
 void FUN_004996c0(struct MTH3D_tdstVector_ *p_stPosition, int lValue, float parameter);
 void FUN_00499700(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stDirection);
-void TestAddAGOLight(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct MTH3D_tdstVector_ *_p_stPosition, struct GEO_tdstColor_ *_p_stColor, float _xFar);
 
 #define MAX_GAUGES 40
 #define MAX_ICONES 200
@@ -4389,9 +4391,9 @@ void AGO_vDisplayTriangles(struct GLD_tdstViewportAttributes_ *p_stVpt)
 
         GLI_vDisplayWorldTriangle(
             p_stVpt,
-            p->c,
-            p->uv,
-            p->VisualMaterial);
+            (struct MTH3D_tdstVector_ *)p->c,
+            (struct GLI_tdst2DUVValues_ *)p->uv,
+            (struct GLI_tdstMaterial_ *)p->VisualMaterial);
 
         if (g_AGO_NbEngineFramesSinceStart-p->CreationTime>=p->DelayTime)
         {

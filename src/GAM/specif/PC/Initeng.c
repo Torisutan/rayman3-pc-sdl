@@ -24,6 +24,15 @@
 #include "GLI/Specif/PC_Surface.h"
 #include "VIG/Specif/PC_Vignette.h"
 #include "COL/CollElts.h"
+#include "GAM/specif/PC/Demos.h"
+#include "GAM/specif/PC/LoadGame.h"
+#include "GLI/DevVpt.h"
+#include "GLI/Specif/PC_ShadowVol.h"
+#include "MEC/MecBase.h"
+#include "MTH/MTH_fopt.h"
+#include <direct.h>
+#include "IPT/Specif/PC_ipt.h"
+#include "RM3/Specif/PC_gameitf.h"
 
 HWND GAM_fn_hGetMainWindow(void);
 
@@ -32,7 +41,6 @@ long __stdcall SND_fn_bAddDataDirectory(const char *czDir);
 void __stdcall FUN_0043a5a0(void *);
 void SND_fn_iInitSound(void *);
 void fn_vInitSoundStruct(void *p_vSndInit);
-void GLI_fn_vOpenBigFileTextures(char *p_szFileName);
 enum tdeDisplayFixMode_
 {
  DFM_DisplayAll       = 0xff,
@@ -48,10 +56,7 @@ enum tdeInputMode_
  IM_NumberOfMode
 };
 void FUN_00401100(long);
-void __cdecl GLD_PC_fn_vRestartFrameTimer(void);
-void GLI_vComputeTextures(unsigned char ucMemoryChannel);
 extern char DAT_005d2b50[];
-void GAM_fn_vReadUbiIniFileForGame(void);
 
 char gs_szApplicationName[] = "Rayman3";
 unsigned char DAT_005bd8c4 = 1;

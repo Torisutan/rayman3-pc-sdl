@@ -185,12 +185,6 @@ void Erm_fn_vSetWndHdl4Request(HWND hWin)
     FUN_0043e620((int)hWin);
 }
 
-void FUN_0044e900(void)
-{
-    void DEMO_fn_vDesInitGame(void);
-    DEMO_fn_vDesInitGame();
-}
-
 void FUN_0045dc00(void *p_vBlock)
 {
     TMP_M_Free(p_vBlock);
@@ -339,11 +333,6 @@ MTH_tdxReal POS_fn_xGetMaxScale(struct MAT_tdstTransformation_* _hMatrix)
 char* Strchr(char* p_cString, int cChar)
 {
     return strchr(p_cString, cChar);
-}
-
-FILE* s_fopen(const char* szFileName, const char* szMode)
-{
-    return fopen(szFileName, szMode);
 }
 
 #ifdef _WIN32

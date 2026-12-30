@@ -29,10 +29,10 @@
 #include "GLI/GLI_BigGlobals.h"
 #include "GLI/Specif/PC_DeviceCaps.h"
 #include "GLI/Specif/PC_WaterEffect.h"
+#include "GLI/material.h"
+#include "ago/AGO.h"
 
 extern char g_szCDRomPath[];
-
-void POS_fn_vMulMatrixVector ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource );
 
 
 #define C_DISTANCE_X   1

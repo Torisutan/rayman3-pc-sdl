@@ -3,6 +3,8 @@
 #include "MTH.h"
 #include "MEC.h"
 #include "SCT.h"
+#include "MAT/matspscl.h"
+#include "Mat/MatPriv.h"
 
 void MC_fn_vSetCharacterInMainCharacterNode(struct tdstNodeMainCharacter_* hMainCharNode, struct HIE_tdstSuperObject_* hCharacter)
 {

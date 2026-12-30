@@ -4,7 +4,8 @@ same      an included header says the same: the line goes
 include   a header says the same but is not included: the line goes, the header is included
 owner     no header has it, the file that defines it has a header: the declaration goes there
 platform type   its declaration needs Windows or DirectX types: waits for the move to Specif
-homeless  no header has it and the defining file has none
+undeclared  called without any declaration (from build/syntax.txt, so tools/syntax.py first): declared and included the same way
+homeless  no header has it and the defining file has none: one is made
 contradiction   it differs from the header or the definition: to be read by hand
 Without --write only the counts and build/headers.txt. --write [KIND ...] does the kinds named (default: same)."""
 import collections
@@ -22,6 +23,7 @@ VARIABLE = re.compile(r"(?m)^extern (?!\"C\")([^\n;(){}=]*?)\b([A-Za-z_]\w*)[ \t
 BUILTIN = set("void char short int long float double unsigned signed const struct union enum volatile".split())
 
 
+PLATFORM = r"\b(?:H[A-Z]{3,}|LP\w+|D3D\w+|IDirect3D\w+|RECT|DWORD|BOOL|HDC)\b"
 ALIAS = {}
 
 
@@ -56,6 +58,37 @@ def kind(result, parameters):
 def line_of(text, match):
     """line of a match found in the text without comments"""
     return trim.bare(text)[:match.start()].count("\n") if match else text.count("\n") + 1
+
+
+FOLDED = (("PCS_", "PCS/PCS_Prt.h"), ("PO_", "PO/POProto.h"), ("IPO_fn", "IPO/IPO_RLI.h"), ("fn_xMSSound", "GAM/Actions/MSSound.h"),
+          ("fn_vMSSound", "GAM/Actions/MSSound.h"), ("fn_vDynam", "GAM/Actions/Dynam.h"), ("GLI_fn_xFog", "GLI/light.h"), ("fn_vLight", "GAM/Actions/MSlight.h"),
+          ("GLI_xGetLight", "GLI/light.h"), ("GLI_xSetMaterial", "GLI/material.h"), ("COL_fn_pGetCenter", "COL/CollObj.h"),
+          ("COL_fn_xGetRadius", "COL/CollObj.h"), ("ISI_", "ISI/ISI.h"), ("GEO_x", "GEO/GeoObj.h"), ("GEO_v", "GEO/Element.h"),
+          ("HIE_fn_vCompute", "SPO/HieSpObj.h"), ("HIE_fn_vPop", "SPO/HieMtStk.h"), ("INT_", "COL/IntersGO.h"), ("POS_", "POS/PosProto.h"),
+          ("fn_vFreeMorph", "GAM/ChanList.h"), ("fn_vInsertDsgvar", "AI/AIBase/DsgMem.h"), ("FUN_0055ac80", "DPT/DPT.h"),
+          ("GLI_fn_", "GLI/Specif/DispMode.h"), ("GLI_lIsDisplay", "GLI/Specif/DispMode.h"))
+
+
+OTHER_NAME = {"src/GLI/Tex.c": "GLI/texture.h", "src/GLI/VisuaSet.c": "GLI/VisuSet.h", "src/ISI/ISI_Func.c": "ISI/ISI.h"}
+
+
+def home_of(path, name):
+    """header a function's declaration belongs into; functions the linker folded into one go by their module"""
+    if "/folded/" in path:
+        return next(("include/" + h for start, h in FOLDED if name.startswith(start)), None)
+    if path.endswith(".cpp"):
+        return None
+    return "include/" + (OTHER_NAME.get(path) or os.path.splitext(path[4:])[0] + ".h")
+
+
+def undeclared(lower):
+    """(file, function) of every call the current MSVC found no declaration for"""
+    out = set()
+    for x in open(os.path.join(names.ROOT, "build", "syntax.txt"), encoding="utf-8"):
+        m = re.search(r"^(.*?)\(\d+\).*C4013: '(\w+)'", x)
+        if m and m[1].replace("\\", "/").lower() in lower:
+            out.add((lower[m[1].replace("\\", "/").lower()], m[2]))
+    return sorted(out)
 
 
 def main():
@@ -98,6 +131,18 @@ def main():
         near = plain[home] + "".join(plain[q] for q in includes(home, set()))
         return re.sub(r"\w+", lambda m: " ".join(ALIAS[m[0]]) if m[0] in ALIAS and m[0][:4] not in ("ACP_", "MTH_")
                       and not re.search(r"\b%s\b" % m[0], near) else m[0], line)
+
+    folders = {os.path.dirname(p).lower(): os.path.dirname(p) for p in texts}
+
+    def place(home):
+        """path of a header as it is written on disk; made when there is none"""
+        if home.lower() not in lower:
+            d, f = os.path.split(home)
+            home = folders.get(d.lower(), d) + "/" + f
+            guard = "__%s__" % re.sub(r"\W", "_", home[8:]).upper()
+            lower[home.lower()] = home
+            texts[home] = plain[home] = '#ifndef %s\n#define %s\n\n#include "acp_base.h"\n#endif\n' % (guard, guard)
+        return lower[home.lower()]
     write = "--write" in sys.argv
     wanted = [a for a in sys.argv[1:] if a[:1] != "-"] or ["same"]
     tally, log, gone = collections.Counter(), [], collections.defaultdict(list)
@@ -125,21 +170,43 @@ def main():
                 what = "undefined or variable"
             else:
                 q = defined[n][0][0]
-                own = "include/" + os.path.splitext(q[4:])[0] + ".h"
-                what = "owner" if own.lower() in lower else "homeless"
-                if re.search(r"\b(?:H[A-Z]{3,}|LP\w+|D3D\w+|RECT|DWORD)\b", written[n]):
+                own = home_of(q, n)
+                what = "no module" if not own else "owner" if own.lower() in lower else "homeless"
+                if re.search(PLATFORM, written[n]):
                     what = "platform type"
             tally[what] += 1
             log.append("%s\t%s\t%s\t%s" % (what, p, " ".join(m[0].split()), (here + truth)[:1] if what == "contradiction" else ""))
             if what in wanted:
                 gone[p].append(m[0])
-                home = other[0][0] if what == "include" else own if what == "owner" else None
+                home = other[0][0] if what == "include" else own if what in ("owner", "homeless") else None
                 if home:
-                    home = lower[home.lower()]
+                    home = place(home)
                     if home not in seen:
                         needed[p].add(home)
-                    if what == "owner":
+                    if what != "include":
                         added[home].setdefault(n, visible(home, written[n]))
+    for p, n in undeclared(lower):
+        seen = includes(p, set())
+        homes = [q for q, _ in header[n] if q.endswith(".h")]
+        at = [q for q, _ in defined[n] if q.endswith(".c")]
+        what, home, line = "undeclared", None, None
+        if homes:
+            home = homes[0]
+        elif at and home_of(at[0], n):
+            home, line = home_of(at[0], n), written[n]
+            if re.search(PLATFORM, line) and not re.search(PLATFORM, plain.get(lower.get(home.lower()), "")):
+                what, home = "undeclared, platform type", None
+        else:
+            what = "undeclared, by hand"
+        tally[what] += 1
+        log.append("%s\t%s\t%s\t%s" % (what, p, n, at))
+        if home and what in wanted:
+            home = place(home)
+            if home not in seen:
+                needed[p].add(home)
+            if line:
+                added[home].setdefault(n, visible(home, line))
+            gone[p] += []
     open(os.path.join(root, "build", "headers.txt"), "w", encoding="utf-8").write("\n".join(sorted(log)))
     print(", ".join("%s %d" % x for x in tally.most_common()))
     if not write:
@@ -163,6 +230,7 @@ def main():
             tags = sorted({x for line in added[p].values() for x in re.findall(r"\bstruct (\w+)", line)})
             t = t[:at] + "".join("struct %s;\n" % x for x in tags if not re.search(r"\bstruct %s\b" % x, t)) + "".join(x + "\n" for x in added[p].values()) + "\n" + t[at:]
         t = re.sub(r"\n{4,}", "\n\n\n", t)
+        os.makedirs(os.path.dirname(os.path.join(root, p)), exist_ok=True)
         open(os.path.join(root, p), "w", encoding="latin1", newline="").write(t.replace("\n", "\r\n") if crlf else t)
     print("%d lines moved out of %d files, %d headers extended" % (n, len(gone), len(added)))
 

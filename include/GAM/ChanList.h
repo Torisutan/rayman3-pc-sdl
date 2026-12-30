@@ -42,4 +42,6 @@ struct HIE_tdstSuperObject_ *fn_hGetZoomSuperObjectInChannel(struct tdstAChannel
 	return (hChannelArray) ? hChannelArray[uwChannelNumber].hZoomSupObject : NULL;
 }
 
+void fn_vFreeMorphListElement(void *p_stMorphList);
+
 #endif

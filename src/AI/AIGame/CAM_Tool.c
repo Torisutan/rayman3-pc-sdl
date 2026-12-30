@@ -12,7 +12,6 @@
 #include "SPO.h"
 #include "POS.h"
 
-void POS_fn_vSetRotationMatrix ( struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stI , struct MTH3D_tdstVector_ *_p_stJ , struct MTH3D_tdstVector_ *_p_stK );
 
 #define MTH_M_xDiv( A, B) ((A) / (B))
 

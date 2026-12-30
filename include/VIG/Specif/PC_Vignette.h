@@ -15,4 +15,8 @@ void GLI_RefreshUiSurfaceUnsynchronized(void);
 void VIG_fn_vAddToProgressBar(long lIncrement);
 void VIG_fn_vLoadVignetteInStructure(char *p_szName);
 
+void __cdecl GLI_PC_fn_vSetOverlayDevice(unsigned short p_uArg1, unsigned short p_uArg2, void *h_pGdiHandle);
+void VIG_fn_vFirstInit(void);
+void __cdecl VIG_fn_vInitVignette(void);
+
 #endif

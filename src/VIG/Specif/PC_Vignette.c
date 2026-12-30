@@ -12,6 +12,11 @@
 #include "FIL/Specif/PC_File.h"
 #include "GLI/Specif/PC_Surface.h"
 #include "VIG/Specif/PC_Vignette.h"
+#include "DPT/DPT.h"
+#include "GLI/Specif/DispMode.h"
+#include "RM3/engmain.h"
+#include "RM3/gameitf.h"
+#include <time.h>
 
 BOOL GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev,enum Synchro eSynchro);
 

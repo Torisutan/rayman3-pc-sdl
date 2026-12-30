@@ -5,11 +5,13 @@
 
 #include "INO.h"
 #include "GLI/Specif/PC_Device.h"
+#include "GLI/material.h"
+#include "GLI/texture.h"
+#include "RM3/gameitf.h"
 
 extern long GAM_g_lSoundOnHD;
 extern long GAM_g_lComplete;
 void FUN_00401100();
-void GLI_PC_fn_vParseTexturesMemIni(char *p_szTexturesMem);
 
 
 char *GAM_fn_szGetCDVolumeName(void);

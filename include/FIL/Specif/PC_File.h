@@ -14,4 +14,8 @@ void FUN_0055af40(struct FIL_tdstGF_ *p_stGF);
 void FUN_0055b0a0(struct FIL_tdstGF_ *p_stGF);
 void FUN_0055b8c0(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, unsigned long ulFormat);
 
+unsigned char __cdecl FIL_fn_bValidatePath(char *_p_szStartPath, char *_p_szFileName);
+unsigned long __cdecl FIL_fn_ulGetFileSize(char *szFileName);
+void FIL_fn_vDestroySearchedFile(struct FIL_tdstFileNameList_* _hFileNameList);
+
 #endif

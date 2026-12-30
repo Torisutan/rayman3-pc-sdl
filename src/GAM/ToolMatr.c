@@ -1,11 +1,9 @@
 #include "GAM.h"
 
 #include "MTH.h"
+#include "POS/PosProto.h"
 
 #define CAM_C_xAngleEpsilon  ((MTH_tdxReal)1.0e-4f)
-void POS_fn_vMulMatrixMatrix ( struct MAT_tdstTransformation_* _hDest , struct MAT_tdstTransformation_* _hA , struct MAT_tdstTransformation_* _hB ) ;
-void POS_fn_vSetIdentityMatrix ( struct MAT_tdstTransformation_* _hMatrix );
-void POS_fn_vSetRotationMatrix ( struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stI , struct MTH3D_tdstVector_ *_p_stJ , struct MTH3D_tdstVector_ *_p_stK );
 
 void fn_vTurnMatrixX(struct MAT_tdstTransformation_ *_p_stMatrix, MTH_tdxReal _xAngle)
 {

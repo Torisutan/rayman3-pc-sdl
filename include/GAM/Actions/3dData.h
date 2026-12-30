@@ -297,4 +297,6 @@ float fn_x3dDataGetShadowScaleY(struct tdst3dData_* _h3dData)
 
 ACP_tdxBool fn_b3dDataCanComputeLight(struct HIE_tdstSuperObject_* hSprObj);
 
+void fn_v3dDataUpdateLightCounter(struct HIE_tdstSuperObject_* hSprObj);
+
 #endif

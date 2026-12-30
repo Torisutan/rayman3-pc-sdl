@@ -32,4 +32,6 @@ unsigned int fn_ulMSSoundSizeOf(void);
 
 typedef struct tdstMSSound_ *MS_tdxHandleToMSSound;
 
+void fn_vMSSoundSavedValueSAI(struct tdstMSSound_* h_MSSound);
+
 #endif

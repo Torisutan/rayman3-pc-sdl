@@ -10,4 +10,7 @@ struct tdstNodeInterpret_;
 struct tdstNodeInterpret_* fn_p_stEvalCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 unsigned char fn_ucGetConditionUltraOperator(enum tdeCondId_ eCondId);
 
+typedef struct tdstNodeInterpret_ *(*tdp_fn_p_stConditionFunctionPtr)(struct HIE_tdstSuperObject_ *, struct tdstNodeInterpret_ *, long *);
+tdp_fn_p_stConditionFunctionPtr fn_p_fn_pGetConditionFunctionPtr(enum tdeCondId_ eCondId);
+
 #endif

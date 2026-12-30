@@ -1,6 +1,8 @@
 #ifndef __AI_AIBASE_DSGMEM_H__
 #define __AI_AIBASE_DSGMEM_H__
 
+#include "SAI/SAI_Enum.h"
+
 #include "AI/AIGame/EnumVar.h"
 #include "GAM/InitEnum.h"
 
@@ -95,5 +97,7 @@ unsigned int fn_ulSizeOfDsgVar(enum tdeDsgVarTypeId_ eDsgVarTypeId, unsigned cha
 #define M_GetDsgVarSaveType(p_stMind,ucId) (M_GetDsgVarInfo(p_stMind,ucId)->eSaveType)
 #define M_GetDsgVarType(p_stMind,ucId)     (M_GetDsgVarInfo(p_stMind,ucId)->eDsgVarTypeId)
 #define M_GetNbDsgVar(p_stMind)                (AI_M_GetDsgVarModel(p_stMind)->ucNbDsgVar)
+
+void __cdecl fn_vInsertDsgvarOneDsgVarInSAI(char *p_MyVarAddr, enum tdeDsgVarTypeId_ eDsgVarType, SAI_tdeFlags eFlags);
 
 #endif

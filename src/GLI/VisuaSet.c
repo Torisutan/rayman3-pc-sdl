@@ -7,8 +7,9 @@
 
 #include "TMP.h"
 #include "GLI/Specif/PC_DrawList.h"
+#include "COL/CsSphElt.h"
+#include "HMU/Scr/HMU_Public.h"
 
-ACP_tdxIndex ISI_fn_xGetNbLOD(ACP_tdxHandleToRadiosity hRLI);
 
 struct GEO_tdstVisualSet_* GLI_p_stCreateTMPVisualSet(long lNbLOD)
 {

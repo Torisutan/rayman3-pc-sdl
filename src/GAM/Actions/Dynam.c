@@ -268,7 +268,6 @@ void __cdecl fn_vDynamCopyClone(struct tdstEngineObject_ *_p_stObjectDest,
     hDest->eUsedMechanics = hSrc->eUsedMechanics;
 
 
-
     DNM_M_vDynamicsSetAlways(hDest->p_stDynamics, bAlways);
 }
 

@@ -1,6 +1,8 @@
 #ifndef __ISI_ISI_H__
 #define __ISI_ISI_H__
 
+#include "HDL.h"
+
 struct ISI_tdstColor_;
 
 struct ISI_tdstISI_ {
@@ -19,5 +21,12 @@ short ISI_fn_xGetNbVertexRLILOD(void* _hISI, short _xNumISILOD);
 
 short ISI_fn_xGetNbVertexRLI(void* _hISI);
 float* FUN_005874e0(void* _hISI, short _xNumISILOD, short _xNbVertexRLI);
+
+void FUN_00587860(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap);
+void FUN_00587b40(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fTable);
+void FUN_00587730(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap);
+ACP_tdxIndex ISI_fn_xGetNbLOD(ACP_tdxHandleToRadiosity hRLI);
+void ISI_ColGEOToISI(short *psDst, const float *pfSrc, long lCount);
+void ISI_ColISIToGEO(float *pfDst, const short *psSrc, long lCount);
 
 #endif

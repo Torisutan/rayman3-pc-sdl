@@ -165,7 +165,6 @@ ACP_tdxBool fn_bIsCharacterInZdd(struct COL_tdstCollideObject_ *_hGeoObj,struct 
 	   return FALSE;
 
 
-
    POS_fn_vInvertMatrix(&stMatrix,_p_stMatrix);
    POS_fn_vMulMatrixVertex(&stPosition,&stMatrix,POS_fn_p_stGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(_hCharacter)));
 
@@ -382,7 +381,6 @@ void fn_vGetAllCharacterInContactWithThisGeoObj(
     int bNoCollisionWithProjectile = fn_bCollSetGetCharacterNoCollisionZdeWithProjectile(M_GetMSHandle(_hSuperObj,CollSet));
 
 
-
     SECT_M_ForEachCharListInSector(fn_h_SectInfoGetCurrentSector(M_GetMSHandle(_hSuperObj,SectInfo)),hCharacterList,ulI)
     {
         if( *_p_lCurrentNumberOfObjects < _lMaxNumberOfObjects )
@@ -511,7 +509,6 @@ ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(struct COL_tdstCollideOb
         return FALSE;
 
 
-
     hStaticGeoObj = NULL;
     hPhysical = NULL;
     hPhyCollSet = NULL;
@@ -583,7 +580,6 @@ ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(struct COL_tdstCollideOb
     }
 
 
-
     {
         struct tdstObjectsTablesList_* hObjectTable;
         if ((hObjectTable = fn_h3dDataGetCurrentObjectsTable(M_GetMSHandle(_hCharacter, 3dData))) == NULL ||
@@ -592,7 +588,6 @@ ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(struct COL_tdstCollideOb
             return FALSE;
         }
     }
-
 
 
     hChannel = fn_h3dDataGetFirstActiveChannel(M_GetMSHandle(_hCharacter, 3dData));
@@ -1028,7 +1023,6 @@ void fn_vDetectAllObjectsInThisModule(
 	struct SECT_tdstListOfSOSectorsInActivityInteraction_* hActivityList;
 	long i,j;
 	struct HIE_tdstSuperObject_ *hCharInList;
-
 
 
 	SECT_M_ForEachCharListInSector(fn_h_SectInfoGetCurrentSector(M_GetMSHandle(_hCharacter,SectInfo)),hCharacterList,i)

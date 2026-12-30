@@ -8,11 +8,13 @@
 
 #include "SND.h"
 #include "SPO.h"
+#include "GAM/SnapShot.h"
+#include "VIG/Specif/PC_Vignette.h"
+#include "GAM/specif/PC/Demos.h"
 
 extern unsigned char DAT_00754e51;
 extern char DAT_007d9e80[150][30];
 extern unsigned char DAT_007db014;
-void FUN_00464a20(void);
 extern unsigned char g_ucDisplayWaypoints;
 
 unsigned char g_ucDebugCamera = 0;
@@ -46,7 +48,7 @@ void fn_vLastDesinitEngine(void)
 
     fn_vLastDesinitFamilyStructure();
 
-    FUN_0044e900();
+    DEMO_fn_vDesInitGame();
 
     FUN_00449710();
 }

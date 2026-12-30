@@ -24,6 +24,7 @@
 #include "LDR/Specif/u_script.h"
 #include "LDR/Specif/u_string.h"
 #include "POS.h"
+#include "RAY/Specif/PC_Light.h"
 
 tdstExtendDatas4Ray stExtendDatas4Ray;
 

@@ -66,4 +66,6 @@ float fn_xComputeAngleOfPerso(struct HIE_tdstSuperObject_* p_SuperObjPerso);
 
 typedef struct tdstMSLight_ *MS_tdxHandleToMSLight;
 
+void fn_vLightSavedValueSAI(struct tdstMSLight_* h_MSLight);
+
 #endif

@@ -69,21 +69,6 @@ extern struct MAT_tdstTransformation_ GLI_g_stInvertedCameraMatrix;
 
 BOOL                     DAT_005f5e0c;
 struct GLI_tdstMaterial_ DAT_005e6c58;
-typedef struct GLI_tdstSpriteToDraw_ {
-    char  cType;
-    struct GLI_tdstMaterial_ *hMaterial;
-    struct MTH3D_tdstVector_ stCenter;
-    union {
-        struct {
-            float xSizeX;
-            float xSizeY;
-            struct MTH3D_tdstVector_ stAxisX;
-            struct MTH3D_tdstVector_ stAxisZ;
-        } stSize;
-        struct MTH3D_tdstVector_ a3_stCorner[3];
-    } u;
-    long  lColor;
-} GLI_tdstSpriteToDraw;
 extern BOOL              DAT_005f5e30;
 
 #define GLI_M_vTestSpriteVertices(_lNb) \

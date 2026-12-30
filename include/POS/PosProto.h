@@ -60,4 +60,15 @@ void POS_fn_vSetZTranslationInlined( struct MAT_tdstTransformation_* _hMatrix, M
 	_hMatrix->stTransformMatrix.stCol_3.xZ = _xZ;
 }
 
+void POS_fn_vInvertIsoMatrix(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTransformation_* _hSource);
+void POS_fn_vMulMatrixVector(struct MTH3D_tdstVector_ *_p_stDest, struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stSource);
+void POS_fn_vRotateVector(struct MTH3D_tdstVector_ *_p_stDest, struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stSource);
+void POS_fn_vSetRotationMatrix(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stI, struct MTH3D_tdstVector_ *_p_stJ, struct MTH3D_tdstVector_ *_p_stK);
+void POS_fn_vMulMatrixVertex(struct MTH3D_tdstVector_ *_p_stDest, struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stSource);
+void POS_fn_vMulMatrixMatrix(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTransformation_* _hA, struct MAT_tdstTransformation_* _hB);
+void POS_fn_vSetIdentityMatrix(struct MAT_tdstTransformation_* _hMatrix);
+MTH_tdxReal POS_fn_xGetMaxScale(struct MAT_tdstTransformation_* _hMatrix);
+void POS_fn_vRotatePositionAroundAxis(struct MAT_tdstTransformation_* _hPos, struct MTH3D_tdstVector_* _p_stAxisVector, MTH_tdxReal _xAngle);
+void POS_fn_vGetRotationMatrix(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_ *_p_stI, struct MTH3D_tdstVector_ *_p_stJ, struct MTH3D_tdstVector_ *_p_stK);
+
 #endif

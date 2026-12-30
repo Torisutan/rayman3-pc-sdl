@@ -52,4 +52,8 @@ short COL_xGetCollideObjectNumberOfPoints(struct COL_tdstCollideObject_* hObject
 short COL_xGetElementType(struct COL_tdstCollideObject_* hObject, short xElement);
 short COL_xGetParallelBoxIndexOfElement(struct COL_tdstCollideObject_* hObject, short xIndexElement);
 
+struct COL_tdstBoundingSphere_;
+struct MTH3D_tdstVector_ *COL_fn_pGetCenterPointOfBoundingSphere(struct COL_tdstBoundingSphere_ *_hBoundingSphere);
+MTH_tdxReal COL_fn_xGetRadiusOfBoundingSphere(struct COL_tdstBoundingSphere_ *_hBoundingSphere);
+
 #endif

@@ -10,6 +10,7 @@
 #include "FIL/Specif/PC_File.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_Surface.h"
+#include "GAM/specif/PC/LoadGame.h"
 
 #define C_SnapShotPath "SnapShot\\"
 #define C_MaxSnapShot 100
@@ -21,7 +22,6 @@ unsigned long DAT_005e6a04;
 
 extern int DAT_007a77d8;
 
-void GAM_fn_vReadUbiIniString(char *szSection, char *szKey, long lSize, char *szValue);
 
 void FUN_00464a20(void)
 {

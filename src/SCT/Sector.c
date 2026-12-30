@@ -22,9 +22,6 @@ struct SCT_tdstCommonVertices_ {
 
 #define MTH3D_M_vMiddleVector(_d, _a, _b) { MTH3D_M_vAddVector((_d), (_a), (_b)); (_d)->xX /= 2.0f; (_d)->xY /= 2.0f; (_d)->xZ /= 2.0f; }
 
-void POS_fn_vMulMatrixMatrix ( struct MAT_tdstTransformation_* _hDest , struct MAT_tdstTransformation_* _hA , struct MAT_tdstTransformation_* _hB ) ;
-void POS_fn_vSetIdentityMatrix ( struct MAT_tdstTransformation_* _hMatrix );
-void POS_fn_vSetRotationMatrix ( struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stI , struct MTH3D_tdstVector_ *_p_stJ , struct MTH3D_tdstVector_ *_p_stK );
 
 unsigned char g_ucSCTModuleId = C_ucModuleNotInitialized;
 __inline int SECT_M_bIsInBorderBox(struct MTH3D_tdstVector_* _p_stPosition, struct SECT_tdstSector_* _hSector)

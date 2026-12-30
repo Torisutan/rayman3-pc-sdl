@@ -4,6 +4,7 @@
 #include "GEO.h"
 #include "ago.h"
 #include "MTH.h"
+#include "HMU/Scr/HMU_Mem.h"
 
 char GLI_g_a50_szTextureName[50][255];
 unsigned long GLI_g_ulNbTextureNames;

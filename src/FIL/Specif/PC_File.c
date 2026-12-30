@@ -8,6 +8,7 @@
 #include "acp_base.h"
 #include "FIL/Specif/PC_File.h"
 #include "FMN/filemng.h"
+#include <direct.h>
 
 struct FIL_tdstPixel_
 {

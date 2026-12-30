@@ -27,4 +27,9 @@ ACP_tdxBool HIE_fn_bPopMatrix(void);
 
 ACP_tdxBool HIE_fn_bPopOnCameraMatrixStack(void);
 
+void HIE_fn_vPopMatrix(void);
+void HIE_fn_vPopOnCameraMatrixStack();
+ACP_tdxBool HIE_fn_bPushOnCameraMatrixStack( GEO_tdxHandleToMatrix _hMatrix );
+ACP_tdxBool HIE_fn_bStoreMatrix( GEO_tdxHandleToMatrix _hMatrix );
+
 #endif

@@ -69,4 +69,9 @@ void FUN_00496290(struct GLI_tdstLight_ **d_p_stLights, struct GEO_tdstGeometric
 void __cdecl GLI_vSetLightActivityForChar(int iNum, unsigned char ucState);
 unsigned char GLI_bDoesLightAffectBV(struct GLI_tdstLight_ *p_stLight, struct MTH3D_tdstVector_ *p_stCenter, MTH_tdxReal xRadius);
 
+void GLI_vGetLightNearFar(struct GLI_tdstLight_* p_stLight, float* p_xNear, float* p_xFar);
+void GLI_vSetLightType(struct GLI_tdstLight_* p_stLight, unsigned short lNewType);
+void GLI_xGetLightState(struct GLI_tdstLight_ *p_stLight, long *pb_lOnOff);
+void GLI_vSetObjectLighted(struct GLI_tdstLight_ *p_stLight, unsigned char ucObjectLighted);
+
 #endif

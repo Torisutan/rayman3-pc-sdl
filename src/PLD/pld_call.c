@@ -52,8 +52,8 @@
 #include "GLI/Specif/PC_TextureFormat.h"
 #include "SHW/ShadDraw.h"
 #include "SHW/ShwFunct.h"
+#include "GAM/specif/PC/LoadGame.h"
 void PLD_fn_vLoadFix(void);
-void GAM_fn_vReadUbiIniString(char *szSection, char *szKey, long lSize, char *szValue);
 void SND_fn_iSetNbMusicMarkerSlots(int iNbSlots);
 void SND_fn_p_stSetMusicMarkerSlots(struct stMusicMarkerSlot *p_stSlots);
 void FUN_00401100(void);

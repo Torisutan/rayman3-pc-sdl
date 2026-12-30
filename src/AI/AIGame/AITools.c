@@ -25,8 +25,6 @@
 #define C_DISTANCE_Z   4
 #define C_DISTANCE_MASK C_DISTANCE_XYZ
 #define DISTANCE_TO_CENTER_OF_BOUNDING_VOLUME 0x80
-void POS_fn_vInvertIsoMatrix ( struct MAT_tdstTransformation_* _hDest , struct MAT_tdstTransformation_* _hSource ) ;
-void POS_fn_vMulMatrixVector ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource );
 
 char* fn_szGetStringFromTextOrStringParam(struct tdstGetSetParam_* p_stValue)
 {

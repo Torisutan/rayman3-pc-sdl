@@ -6,6 +6,7 @@
 #include "IPO.h"
 #include "IPT.h"
 #include "PO.h"
+#include "GLI/Specif/PC_DrawBuf.h"
 
 ACP_tdxHandleToRadiosity ISI_fn_hCreateISI(ACP_tdxIndex xNbLOD);
 struct ISI_tdstColor_ *ISI_fn_hCreateISILOD(ACP_tdxHandleToRadiosity hRLI, ACP_tdxIndex xLOD, ACP_tdxIndex xNbVertices);

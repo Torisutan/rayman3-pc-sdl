@@ -8,6 +8,8 @@
 
 #include "FIL.h"
 #include "FIL/Specif/PC_File.h"
+#include "DPT/DPT.h"
+#include "AI/AIGame/Specif/AITools.h"
 
 unsigned char g_ucSAV2ModuleId = 0xFF;
 unsigned long DAT_005d2c60;

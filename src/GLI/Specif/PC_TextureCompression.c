@@ -10,8 +10,6 @@
 #include "GLI/Specif/PC_TextureFormat.h"
 
 
-long FUN_00471880(struct GLI_tdstTexture_ *p_stTexture, long lFormat);
-
 long GLI_lCompressTexturesSizeInX(struct GLI_tdstTexture_ *hTexture, long lFormat)
 {
     long lSizeBefore;

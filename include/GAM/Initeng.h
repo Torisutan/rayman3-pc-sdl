@@ -31,4 +31,6 @@ void FUN_00442e80(void);
 void fn_vCreateVertexBuffersOfFamilies(long _lPass);
 void fn_vCreateVertexBuffersOfSectors(long _lPass);
 
+void fn_vVerifySomeProgramVariables(void);
+
 #endif

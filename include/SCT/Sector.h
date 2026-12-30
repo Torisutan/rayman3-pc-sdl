@@ -606,4 +606,6 @@ static __inline struct SECT_tdstListOfSOSectorsInSoundInteraction_* SECT_fn_hGet
   return(LST2_M_StaticGetNextElement( _hSoundNode));
 }
 
+void FUN_00500570(void);
+
 #endif

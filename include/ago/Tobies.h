@@ -32,4 +32,6 @@ void Toby_Destroy(unsigned int IDNumber);
 void Toby_SetMaterial(void* unused, struct GLI_tdstMaterial_* hVisualMaterial);
 void Toby_SetTransparency(unsigned int IDNumber, float fAlphaValue);
 
+void Toby_DestroyAll(void);
+
 #endif

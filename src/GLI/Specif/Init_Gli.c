@@ -14,7 +14,6 @@
 #include "GLI/Specif/PC_TextureFormat.h"
 #include "GLI/Specif/PC_DrawBuf.h"
 
-long GLI_lReadTextureFile(struct GLI_tdstTexture_ *p_stTexture, char *szFileName, void *p_vBuffer);
 
 long                     g_lGliInit;
 long                     GLI_g_lFirstInit = 1;
@@ -23,7 +22,6 @@ extern struct GLI_tdstTexture_ *GLI_g_p_stLightMapTexture;
 
 HWND GAM_fn_hGetMainWindow(void);
 void FUN_00401100(void);
-void GLI_vResetTextures(void);
 
 struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
 float GLI_g_a_xLightMap[512];

@@ -1,7 +1,6 @@
 #include "AI.h"
 #include "SCT.h"
 
-typedef struct tdstNodeInterpret_ *(*tdp_fn_p_stConditionFunctionPtr)(struct HIE_tdstSuperObject_ *, struct tdstNodeInterpret_ *, long *);
 
 struct tdstConditionEntry_ {
     struct tdstNodeInterpret_* (*p_fn_p_stConditionFunction)(struct HIE_tdstSuperObject_*, struct tdstNodeInterpret_*, int*);

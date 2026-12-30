@@ -11,6 +11,7 @@
 #include "IPT.h"
 #include "ago.h"
 #include "LDR/Specif/u_memory.h"
+#include "GEO/GeoObj2.h"
 
 void GEO_vComputeObjectListOfParallelBox(ACP_tdxHandleOfObject hObject);
 

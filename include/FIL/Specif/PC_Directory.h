@@ -7,4 +7,6 @@ void FUN_0055e1c0(struct FIL_tdstPictureFile_ *p_stFile, char *p_szName, char *p
 void FUN_0055e200(struct FIL_tdstPictureFile_ *p_stFile);
 unsigned long FIL_fn_ulReadPictureFile(void *p_vBuffer, unsigned long ulSize, unsigned long ulNumber, struct FIL_tdstPictureFile_ *p_stFile);
 
+void FUN_0055e2c0(struct FIL_tdstPictureFile_ *p_stFile, long lOffset);
+
 #endif

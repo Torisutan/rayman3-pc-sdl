@@ -2,6 +2,7 @@
 #include "IPT.h"
 #include "MTH.h"
 #include "AI/AIGame/Specif/AITools.h"
+#include "AI/AIGame/ConvFild.h"
 
 typedef unsigned char (*tdp_fn_cGetFunctionPtr)(struct HIE_tdstSuperObject_*, struct tdstGetSetParam_ *);
 typedef void (*tdp_fn_vGetTypeFunctionPtr)(struct tdstGetSetParam_ *);

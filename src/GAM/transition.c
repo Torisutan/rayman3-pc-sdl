@@ -18,6 +18,10 @@
 #include "SCT.h"
 #include "SPO.h"
 #include "PLD.h"
+#include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/PC_DllInterface.h"
+#include "GLI/Specif/PC_DrawObj.h"
+#include "SND/sndlock.h"
 
 extern char DAT_005d2b50[];
 

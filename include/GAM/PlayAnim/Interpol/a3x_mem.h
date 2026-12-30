@@ -26,4 +26,7 @@ void fn_v_InterpolBetweenKeys(struct tdstKeyFrame_* _p_stKey1, struct tdstKeyFra
 
 void FUN_00454510(void);
 
+void FUN_004543e0(void);
+void FUN_004544e0(long lBank, unsigned short uwType, unsigned long ulNumber);
+
 #endif

@@ -1,5 +1,6 @@
 #include "GAM.h"
 #include "SND.h"
+#include "VID/VID_Pub.h"
 
 struct tdstGameOptions_ g_stGameOptions;
 

@@ -99,7 +99,6 @@ void fn_vMicroAlloc(struct tdstEngineObject_ *p_stObject)
 	p_stObject->h_Micro = fn_h_MicroRealAlloc();
 
 
-
 	MTH3D_M_vSetVectorElements(&stJ, MTH_C_MinusONE, MTH_C_ZERO, MTH_C_ZERO);
 	MTH3D_M_vSetBaseKVector(&stK);
 	if (p_stObject -> h_Cineinfo != NULL)

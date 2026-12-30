@@ -5,6 +5,7 @@
 #include "HMU.h"
 #include "IPT.h"
 #include "SPO.h"
+#include "POS/PosProto.h"
 
 #define HIE_M_vUpdateStack()\
 {\

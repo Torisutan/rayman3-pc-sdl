@@ -30,12 +30,6 @@
 #define min(a,b)            (((a) < (b)) ? (a) : (b))
 #define CONSTANT_CUT_COL		(CAM_g_stCameraConstants.wFlags & 0x0001)
 
-#define CAM_MTH_SQR3_TO(_result, _x, _y, _z) \
-    _result = _x * _x + _y * _y + _z * _z;
-
-#define CAM_MTH_SQRT_TO(_result, _value) \
-    _result = (float)sqrt((double)(_value));
-
 #define CAM_MTH_NORM3_TO(_result, _vector) \
     do { \
         float _mthX = (_vector)->xX; \
@@ -85,7 +79,6 @@
         _xAngle = CAM_fn_xSetAngleInInterval02Pi((_p_stStruct)->xAngleAlphaCut + _xAngle); \
     } while (0)
 
-void POS_fn_vRotateVector ( struct MTH3D_tdstVector_ *_p_stDest , struct MAT_tdstTransformation_* _hMatrix , struct MTH3D_tdstVector_ *_p_stSource );
 
 char cCanTestStatic = 1;
 char cJustBetterPos = 0;

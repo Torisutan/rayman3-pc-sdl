@@ -15,6 +15,8 @@
 
 #include "GLI.h"
 #include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/PC_DrawBuf.h"
+#include "GLI/Specif/PC_DrawList.h"
 
 #define SHW_C_xMinZValueForShadowedFace  MTH_M_xConstFloatToReal(0.5f)
 

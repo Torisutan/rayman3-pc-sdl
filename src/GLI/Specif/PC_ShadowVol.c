@@ -115,7 +115,7 @@ void FUN_0048b1d0(GLI_tdstShadowVolume *p_stVolume)
     MAT_fn_vInvert(&stInvCamera, GLI_BIG_GLOBALS->gs_st_CameraMatrix);
     MAT_fn_vInvert(&stInvObject, p_stVolume->p_stTransformation);
     MAT_fn_vApplyOnVector(&stNormal, &stInvObject, (struct MTH3D_tdstVector_ *)&stInvCamera.stTransformMatrix.stCol_2);
-    MTH4D_M_vMulMatrixVertexWithoutBufferASM(&stCenter, &stInvObject.stTransformMatrix, (struct MTH3D_tdstVector_ *)&stInvCamera.stTransformMatrix.stCol_3);
+    MTH4D_M_vMulMatrixVertexWithoutBuffer(&stCenter, &stInvObject.stTransformMatrix, (struct MTH3D_tdstVector_ *)&stInvCamera.stTransformMatrix.stCol_3);
     xDist = GLI_BIG_GLOBALS->p_stCurrentCamera->xNear + 0.005f;
     MTH3D_M_vMulAddVector(&stCenter, xDist, &stNormal, &stCenter);
     xDist = -MTH3D_M_xDotProductVector(&stNormal, &stCenter);

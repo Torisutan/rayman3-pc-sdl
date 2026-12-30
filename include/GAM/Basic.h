@@ -59,4 +59,8 @@ extern struct stLoadingLevelProperty GAM_g_a_stLoadingLevel_Properties[2];
 
 void FUN_00444720(void);
 
+void GAM_fn_vCreateListOfLevel(void);
+void fn_vSetDefaultGameDataPath(void);
+void fn_vSetFirstLevelName(char *_szName);
+
 #endif

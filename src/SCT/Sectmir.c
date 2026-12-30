@@ -17,6 +17,9 @@
 #include "ago.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DrawList.h"
+#include "COL/CsSphElt.h"
+#include "GLI/DevVpt.h"
+#include "GLI/Specif/PC_Surface.h"
 
 
 static int bNotCreateDefaultMaterial;

@@ -1,6 +1,8 @@
 #ifndef __IPO_IPO_RLI_H__
 #define __IPO_IPO_RLI_H__
 
+#include "HDL.h"
+
 #include "GLI/GLI_Defn.h"
 
 struct HIE_tdstSuperObject_;
@@ -52,5 +54,7 @@ void IPO_fn_vSetRadiosityFromIndex(struct IPO_tdstInstanciatedPhysicalObject_* _
 void IPO_fn_vUpdateAllIPOAfterTransition(struct HIE_tdstSuperObject_* _hSO);
 
 unsigned char FUN_00504dd0(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO, unsigned char _ucIndex);
+
+void IPO_fn_vSetRadiosity(struct IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject, ACP_tdxHandleToRadiosity _hRadiosity);
 
 #endif
