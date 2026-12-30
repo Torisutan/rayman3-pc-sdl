@@ -59,6 +59,9 @@ struct tdstLipsSynchValue_ {
     float xZ;
 };
 
+/* ucProperties: its animations are in a file of their own */
+#define GAM_C_ucFamilyOwnsAnimBank 1
+
 unsigned char fn_bGetFamilyProperty(struct tdstFamilyList_* h_Family, unsigned char ucPropertyMask);
 struct tdstObjectsTablesList_* fn_hGetObjectsTableOfFamilyByIndex(struct tdstFamilyList_* _hFamily, ACP_tdxIndex _xIndex);
 void fn_vDesinitFamilyStructureForPriority(unsigned char ucPriority);

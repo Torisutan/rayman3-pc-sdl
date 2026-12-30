@@ -457,6 +457,10 @@ struct tdstMorphChannelList_ {
     short MorphListIndex;
 };
 
+/* ucOptional: the sounds of the actor */
+#define GAM_C_ucLoadActorBank   1
+#define GAM_C_ucUnloadActorBank 2
+
 struct tdstStandardGame_ {
     int otObjectFamilyType;
     int otObjectModelType;

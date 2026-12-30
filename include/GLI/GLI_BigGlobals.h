@@ -49,7 +49,7 @@ struct GLI_tdstInternalGlobalValuesFor3dEngine_ {
     void* p_vLightMapCoordinates;
     struct GLI_tdstTexture_* p_stLightMapTexture;
     int lLightMapIsDrawn;
-    void* pvUnknown_5A594;
+    struct GLI_tdstTexture_* p_stOverLightTexture;
     struct MAT_tdstTransformation_* gs_st_CameraMatrix;
     struct MAT_tdstTransformation_* gs_st_CurrentMatrix;
     struct MAT_tdstTransformation_ gs_st_CurrentMatrixInverted;

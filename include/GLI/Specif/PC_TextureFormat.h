@@ -4,8 +4,11 @@
 struct GLI_tdstMaterial_;
 struct GLI_tdstTexture_;
 
-extern struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
-extern unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
+#define GLI_C_lNbMaxTextures 1024
+#define GLI_C_ulNoMemoryChannel 0xC0DE0005
+
+extern struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[GLI_C_lNbMaxTextures];
+extern unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[GLI_C_lNbMaxTextures];
 extern struct GLI_tdstMaterial_ **GLI_g_pArrayOfVisualMaterial;
 
 void TEX_vSetTextureQualityLevel(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue);

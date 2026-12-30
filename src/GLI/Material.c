@@ -515,7 +515,7 @@ unsigned long __cdecl FUN_004863c0(ACP_tdxHandleOfMaterial _hVisualMat, long _lI
 	return _hVisualMat->a_stMultiMaterial[_lIndex].c_Operator;
 }
 
-void FUN_004863e0(struct GLI_tdstMaterial_ *p_stMaterial)
+void GLI_vInitMaterialAnimation(struct GLI_tdstMaterial_ *p_stMaterial)
 {
     long i;
     struct GLI_tdstMultiMaterial_ *p_stStage;

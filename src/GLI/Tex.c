@@ -45,8 +45,8 @@ void FUN_00471aa0(long lNumber, long lTextureMode, int bReload);
 void FUN_00471e10(unsigned char ucChannel, long lNumber, long lTextureMode, int bReload, unsigned char *p_ucState);
 void FUN_00472210(unsigned char ucChannel);
 
-unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
-struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
+unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[GLI_C_lNbMaxTextures];
+struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[GLI_C_lNbMaxTextures];
 
 void __cdecl GLI_PC_fn_vParseTexturesMemIni(char *szValue)
 {
@@ -296,7 +296,7 @@ void TEX_fn_vComputeLODForAllTextures(unsigned char ucChannel)
 {
     long lIdx;
 
-    for (lIdx = 0; lIdx < 1024; lIdx++)
+    for (lIdx = 0; lIdx < GLI_C_lNbMaxTextures; lIdx++)
     {
         if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] == ucChannel &&
             GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->lNumberOfLod != 0)
@@ -539,9 +539,9 @@ void FUN_00471aa0(long lNumber, long lTextureMode, int bReload)
     unsigned long ulMaterial;
     struct GLI_tdstMaterial_ *p_stMaterial;
 
-    for (i = 0; i < 0x400; i++)
+    for (i = 0; i < GLI_C_lNbMaxTextures; i++)
     {
-        if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] != 0xc0de0005 && GLI_gs_aDEFTableOfTextureAlreadyRead[i] != NULL)
+        if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] != GLI_C_ulNoMemoryChannel && GLI_gs_aDEFTableOfTextureAlreadyRead[i] != NULL)
         {
             p_stTexture = GLI_gs_aDEFTableOfTextureAlreadyRead[i];
             if (!lMipMapping || p_stTexture->lNumberOfLod == 0)
@@ -610,7 +610,7 @@ void FUN_00471e10(unsigned char ucChannel, long lNumber, long lTextureMode, int 
     HRESULT hr;
 
     i = 0;
-    while (i < 0x400)
+    while (i < GLI_C_lNbMaxTextures)
     {
         if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] == ucChannel && GLI_gs_aDEFTableOfTextureAlreadyRead[i] != NULL)
         {
@@ -674,9 +674,9 @@ void GLI_vReleaseAllD3DTextures(void)
         GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 1, NULL);
         GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 2, NULL);
     }
-    for (i = 0; i < 1024; i++)
+    for (i = 0; i < GLI_C_lNbMaxTextures; i++)
     {
-        if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] == 0xC0DE0005)
+        if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] == GLI_C_ulNoMemoryChannel)
             continue;
         p_stTexture = GLI_gs_aDEFTableOfTextureAlreadyRead[i];
         if (p_stTexture != NULL && p_stTexture->ucIsLoaded)
@@ -707,7 +707,7 @@ void FUN_00472210(unsigned char ucChannel)
         GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, NULL);
     fn_vLeaveOneTrameCriticalSection();
 
-    for (i = 0; i < 0x400; i++)
+    for (i = 0; i < GLI_C_lNbMaxTextures; i++)
     {
         if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] == ucChannel)
         {

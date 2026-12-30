@@ -276,6 +276,42 @@ struct _stSPOLinks {
     struct HIE_tdstSuperObject_* hFatherDyn;
 };
 
+struct stStructDef_ {
+    unsigned short u32ActualSize;
+};
+
+struct stCharSettings {
+    struct HIE_tdstSuperObject_* hCharacter;
+    struct MAT_tdstTransformation_ tdstMatrix;
+    unsigned long ulFlags;
+    unsigned char ucTransparency;
+};
+
+/* the structures of the binary files whose size is taken from g_stStructArray */
+enum
+{
+    eStructFamilyList = 0x50,
+    eStructEntryActions = 0x6A,
+    eStructInputStructure = 0x6B,
+    eStructChar = 0x6F,
+    eStructStackInfos = 0xB9,
+    eStructAlways = 0xC0,
+    eStructObjectTypes = 0xC3,
+    eStructFontGeneral = 0xC8,
+    eStructNotUsedList = 0xD0,
+    eStructAlwaysActiveCharactersList = 0xD2,
+    eStructMainCharacterList = 0xD4,
+    eStructRandomStructure = 0xD7,
+    eStructSaiStructure = 0xDA,
+    eStructMatrix = 0xE2,
+    eStructFont = 0xE5,
+    eStructGeneralVideos = 0xE6,
+    eStructDataForMenu = 0xF1,
+    eNbStruct = 242
+};
+
+#define PLD_C_lSizeOfTimeStamp 40
+
 extern int COL_g_lMaxNumberOfTaggedFaces;
 extern struct HIE_tdstSuperObject_ *g_hCharacterLauchingSoundEvents;
 extern char szLastFixLoaded[256];
@@ -288,6 +324,9 @@ extern int g_iNbPersoOfFixInDynamicHierarchy;
 extern struct _tdstFixInfo g_stFixInfo;
 
 #define C_NbAnimBanks 100
+#define C_FixAnimBank 0
+#define C_FirstLvlAnimBank 1
+#define C_FirstFamilyAnimBank 5
 
 /* second index of g_tdstStackInfos */
 enum

@@ -83,9 +83,9 @@ void __cdecl GLI_fn_vUnallocTextureInChannel(unsigned char ucChannel)
 {
     int i;
 
-    for (i = 0; i < 0x400; i++) {
+    for (i = 0; i < GLI_C_lNbMaxTextures; i++) {
         if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] == ucChannel) {
-            GLI_gs_aDEFTableOfTextureMemoryChannels[i] = 0xc0de0005;
+            GLI_gs_aDEFTableOfTextureMemoryChannels[i] = GLI_C_ulNoMemoryChannel;
             GLI_gs_aDEFTableOfTextureAlreadyRead[i] = NULL;
         }
     }
@@ -95,11 +95,11 @@ void __cdecl GLI_fn_vUnallocAllTextures(void)
 {
     int i;
 
-    for (i = 0; i < 0x400; i++) {
+    for (i = 0; i < GLI_C_lNbMaxTextures; i++) {
         GLI_gs_aDEFTableOfTextureAlreadyRead[i] = NULL;
     }
-    for (i = 0; i < 0x400; i++) {
-        GLI_gs_aDEFTableOfTextureMemoryChannels[i] = 0xc0de0005;
+    for (i = 0; i < GLI_C_lNbMaxTextures; i++) {
+        GLI_gs_aDEFTableOfTextureMemoryChannels[i] = GLI_C_ulNoMemoryChannel;
     }
 }
 
@@ -108,7 +108,7 @@ long GLI_lComputeTexturesSize(unsigned char ucChannel)
     int  i;
     long lSize = 0;
 
-    for (i = 0; i < 0x400; i++)
+    for (i = 0; i < GLI_C_lNbMaxTextures; i++)
     {
         if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] == ucChannel && GLI_gs_aDEFTableOfTextureAlreadyRead[i] != NULL)
             lSize += FUN_00471880(GLI_gs_aDEFTableOfTextureAlreadyRead[i], GLI_gs_aDEFTableOfTextureAlreadyRead[i]->bIsAvailable);
@@ -121,9 +121,9 @@ long GLI_lGetBigestSizeOfTexture(void)
     int  i;
     long lSize, lBiggest = 0;
 
-    for (i = 0; i < 0x400; i++)
+    for (i = 0; i < GLI_C_lNbMaxTextures; i++)
     {
-        if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] != 0xc0de0005 && GLI_gs_aDEFTableOfTextureAlreadyRead[i] != NULL)
+        if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] != GLI_C_ulNoMemoryChannel && GLI_gs_aDEFTableOfTextureAlreadyRead[i] != NULL)
         {
             lSize = GLI_gs_aDEFTableOfTextureAlreadyRead[i]->uwRealWidth * GLI_gs_aDEFTableOfTextureAlreadyRead[i]->uwRealHeight * 8;
             if (lBiggest < lSize)
@@ -138,7 +138,7 @@ long FUN_00499960(unsigned char ucChannel)
     int  i;
     long lSize, lBiggest = 0;
 
-    for (i = 0; i < 0x400; i++)
+    for (i = 0; i < GLI_C_lNbMaxTextures; i++)
     {
         if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] == ucChannel && GLI_gs_aDEFTableOfTextureAlreadyRead[i] != NULL)
         {

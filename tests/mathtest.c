@@ -122,7 +122,7 @@ void fn_vTurnMatrixZ(F *, F);
 void MEC_vTurnAroundZAxis(F *, F);
 void GLI_vSetLightAlphas(F *, F, F);
 void GLI_xAdjustCameraToViewport2(F *, F *, F *);
-void FUN_004863e0(F *);         /* the animated texture stages of a material */
+void GLI_vInitMaterialAnimation(F *);         /* the animated texture stages of a material */
 void FUN_004b2990(void);        /* builds AGO2_g_pfCosTable */
 /* retail returns these on the FPU stack without rounding them */
 double POS_fn_xGetMaxScale(F *);
@@ -232,7 +232,7 @@ static unsigned int uiSeed;
     X(GLI_xAdjustCameraToViewport2, "..tt..ii..........iiii....ii..........................tt", \
         (((long *)v)[32] = 103, v[2] = v[2] ? v[2] : 1, v[3] = v[3] ? v[3] : 1, GLI_xAdjustCameraToViewport2(v, v + 4, v + 32))) \
     /* a material, its four texture stages of 18 words from word 26 */ \
-    X(FUN_004863e0, "...............................cctt..tt.........cctt..tt.........cctt..tt.........cctt..tt", (GLI_g_stCaps[14] = 60.0f, FUN_004863e0(v))) \
+    X(GLI_vInitMaterialAnimation, "...............................cctt..tt.........cctt..tt.........cctt..tt.........cctt..tt", (GLI_g_stCaps[14] = 60.0f, GLI_vInitMaterialAnimation(v))) \
     X(acos, "u", f = (F)(M_dACos(v[0]) * 57.29578f)) \
     X(pow, "pc", f = (F)M_dPow(v[0], v[1]))
 

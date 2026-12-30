@@ -1,6 +1,6 @@
 """names.py [DIR] : gives the generic names of the decompilation (FUN_, DAT_, ...) the names of docs/NAMES.tsv
 
-Whole words in src and include (of DIR, by default this tree). Refuses a new name the tree already uses, two old names for one
+Whole words in src, include and tests (of DIR, by default this tree). Refuses a new name the tree already uses, two old names for one
 new one and names that break the engine's form. Prints what is still generic. take_over.py applies the same table to
 every import, so that a merge sees the port's names. Check a run with tools/ref/same.py: no function's code may change."""
 import collections
@@ -50,6 +50,12 @@ def main():
             open(p, "w", encoding="latin1", newline="").write(new)
             changed += 1
         texts[p] = new
+    tests = os.path.join(root, "tests")
+    for f in os.listdir(tests) if os.path.isdir(tests) else ():
+        p = os.path.join(tests, f)
+        t = open(p, encoding="latin1", newline="").read()
+        if f.endswith((".c", ".cpp", ".h")) and rename(t, names) != t:
+            open(p, "w", encoding="latin1", newline="").write(rename(t, names))
     left = {w for t in texts.values() for w in GENERIC.findall(t)}
     print("%d names, %d files changed; %d generic names left" % (sum(o in words for o in names), changed, len(left)))
 

@@ -17,6 +17,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, "ref")]
 import link as ref  # noqa: E402
+import names as port  # noqa: E402
 
 ROOT = ref.ROOT
 RETAIL = json.load(open(os.path.join(ROOT, "local.json")))["retail"]
@@ -46,7 +47,7 @@ def build_x87():
     if os.path.exists(exe) and os.path.getmtime(exe) > os.path.getmtime(TEST):
         return exe
     obj = os.path.join(OUT, "x87_test.obj")
-    subprocess.run([os.path.join(ref.BIN, "CL.EXE")] + ref.FLAGS + ["/Fo" + obj, TEST], env=ref.ENV, check=True, stdout=subprocess.DEVNULL)
+    subprocess.run([os.path.join(ref.BIN, "CL.EXE")] + ref.FLAGS + ["/D%s=%s" % x for x in old_names().items()] + ["/Fo" + obj, TEST], env=ref.ENV, check=True, stdout=subprocess.DEVNULL)
     link(os.path.join(ref.BIN, "LINK.EXE"), ref.ENV, exe, [o for src, o, _ in ref.objects() if o and src.endswith(".c")] + [obj],
          ["/nodefaultlib:msvcrt"] + [n + ".lib" for n in ref.SYSLIBS])
     return exe
@@ -109,6 +110,12 @@ void fn_vLoadRetail(void)
 """
 
 
+def old_names():
+    """defines for the test in the programs that have the decompilation's names: retail (symbols.tsv) and the untouched import"""
+    used = set(re.findall(r"\w+", open(TEST).read()))
+    return {new: old for old, new in port.table().items() if new in used}
+
+
 def build_retail():
     exe = os.path.join(OUT, "retail.exe")
     if os.path.exists(exe) and os.path.getmtime(exe) > max(os.path.getmtime(TEST), os.path.getmtime(os.path.abspath(__file__))):
@@ -118,6 +125,8 @@ def build_retail():
         x = x.split("\t")
         where.setdefault(x[2][1:], int(x[0], 16))
     names = set(re.findall(r"^    X\((\w+),", open(TEST).read(), re.M)) - {"acos", "pow"} | {"MTH_fn_vInit", "fn_v_InitSinTab", "FUN_004b2990"}
+    old = old_names()
+    names = {old.get(n, n) for n in names}
     if names - where.keys():
         sys.exit("no address in retail: " + " ".join(sorted(names - where.keys())))
     src = os.path.join(OUT, "retail.c")
@@ -125,7 +134,7 @@ def build_retail():
     open(src, "w").write(RETAIL_C % fields + "".join("__declspec(naked) void %s(void) { __asm { __asm push 0x%08x __asm ret } }\n" % (n, where[n])
                                                      for n in sorted(names)))
     objs = []
-    for c, more in ((src, []), (TEST, ["/DRETAIL"])):
+    for c, more in ((src, []), (TEST, ["/DRETAIL"] + ["/D%s=%s" % x for x in old.items()])):
         objs.append(os.path.join(OUT, "retail_" + os.path.basename(c)[:-2] + ".obj"))
         p = subprocess.run([os.path.join(ref.BIN, "CL.EXE"), "/nologo", "/c", "/O2", "/W1"] + more + ["/Fo" + objs[-1], c], env=ref.ENV, capture_output=True, text=True)
         if p.returncode:

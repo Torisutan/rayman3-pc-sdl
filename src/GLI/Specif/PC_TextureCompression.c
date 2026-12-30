@@ -65,7 +65,7 @@ long TEX_lComputeCompression(unsigned char ucChannel)
 
     if (!(GLI_g_stCaps.ulTextureCaps & 2))
     {
-        for (lIdx = 0; lIdx < 1024; lIdx++)
+        for (lIdx = 0; lIdx < GLI_C_lNbMaxTextures; lIdx++)
         {
             if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] == ucChannel)
             {
@@ -83,13 +83,13 @@ long TEX_lComputeCompression(unsigned char ucChannel)
     }
     else
     {
-        for (lIdx = 0; lIdx < 1024; lIdx++)
+        for (lIdx = 0; lIdx < GLI_C_lNbMaxTextures; lIdx++)
         {
             if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] == ucChannel)
                 while (GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->uwWidth > ulMaxSize)
                     lSize -= GLI_lCompressTexturesSizeInX(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx], GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->bIsAvailable);
         }
-        for (lIdx = 0; lIdx < 1024; lIdx++)
+        for (lIdx = 0; lIdx < GLI_C_lNbMaxTextures; lIdx++)
         {
             if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] == ucChannel)
                 while (GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->uwHeight > ulMaxSize)
@@ -117,12 +117,12 @@ long TEX_lComputeCompression(unsigned char ucChannel)
                     }
                 }
             }
-            for (lIdx = 0; lIdx < 1024 && lSize > lLimit; lIdx++)
+            for (lIdx = 0; lIdx < GLI_C_lNbMaxTextures && lSize > lLimit; lIdx++)
             {
                 if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] == ucChannel && TEX_ucGetTextureQualityLevel(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) != TEX_C_QLOW && TEX_ucGetTextureQualityLevel(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) != TEX_C_QHIGH)
                     lSize -= GLI_lCompressTextureSize(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx], GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->bIsAvailable);
             }
-            for (lIdx = 0; lIdx < 1024 && lSize > lLimit; lIdx++)
+            for (lIdx = 0; lIdx < GLI_C_lNbMaxTextures && lSize > lLimit; lIdx++)
             {
                 if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] == ucChannel && TEX_ucGetTextureQualityLevel(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]) == TEX_C_QHIGH)
                     lSize -= GLI_lCompressTextureSize(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx], GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->bIsAvailable);

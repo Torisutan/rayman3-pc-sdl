@@ -27,6 +27,7 @@ decompilation at 95a8445 (rows 1 to 6 are still in it); every row is looked at a
 | 19 | `fn_p_GetEventsAddress`, `fn_p_GetA3dGENERAL`, `MJ_JFFTXT_vAddText3D`, `CAM_fn_cSendSegmentInDynamicWorld`, `SECT_fn_xSendStaticLightsToViewportForChar`, `fn_vComputeFinalFrameMatrixForInterAnim` | The last parameters, which the functions do not read, are missing; every caller passes them. | the calls, `tools/ref/calls.py` | added |
 | 20 | `Mat/MatPriv.h`, `MTH4D_fn_vSpecializedMulMatrixMatrixWithoutBuffer` | A second version of the product in `matsp.c` under the same name, column 2 summed in another order. Retail has one; which one a call gets depends on compiler and linker. | 0x00589b30, called by the rotations, too | one version, in the header |
 | 21 | `fmn/filemng.c`, `FMN_SCE_ConvertPath2DVD` | A second copy of `fn_vFreeTransitionAllocatedMemory` under a name of the PS2 version; without a caller, and it returns nothing where a text is declared. | 0x0045d940 has both names; its only call, 0x004446ec, frees the transition | removed |
+| 22 | `DAT_005AF33C` (`PLD/pld_call.c`), now `gs_szActorBankName` | Has the 2 bytes of its text "I"; the number of the actor is written behind it, up to 5 bytes in all, over the next variable. | 0x005c08e8, 8 bytes free | 8 bytes |
 
 Lists the tools write, not repeated here: symbols under another name (`build/ref/missing.txt`, `conflicts.txt`), retail data the source
 has no variable for (`build/ref/gaps.txt`).
