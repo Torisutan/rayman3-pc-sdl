@@ -20,7 +20,7 @@ struct _tdstCheapCharacter {
     struct MTH3D_tdstVector_ stPosition;
     struct MTH3D_tdstVector_ stDirection;
     unsigned int lTakenTime;
-    char cActivity;
+    signed char cActivity;
 };
 
 struct _tdstCheapCharacterList {
@@ -44,7 +44,7 @@ struct _tdstCheapCharacterList {
     unsigned int SDL;
     struct MTH4D_tdstMatrix_* pMatrixList;
     unsigned int NbMatrices;
-    char cTestMode;
+    signed char cTestMode;
 };
 
 extern int iNumLoop;

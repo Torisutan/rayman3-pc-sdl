@@ -17,7 +17,7 @@
 #include "GLI/Specif/PC_DrawObj.h"
 #include "GLI/Specif/Init_Gli.h"
 
-char g_GLI_bForceAAAColor = 0;
+signed char g_GLI_bForceAAAColor = 0;
 
 
 unsigned char fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_stVpt)

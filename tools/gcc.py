@@ -1,5 +1,6 @@
 """gcc.py [clang] [-fanalyzer] [-W...] : every C file through gcc or clang on Linux, 32 bits, with the Windows headers of Wine; warnings counted by kind
 
+`char` is unsigned here as on ARM: a number that may be negative is a `signed char`.
 Until the platform code is replaced by SDL. Needs gcc with 32-bit support and Wine's headers (WINE_INCLUDE: /usr/include/wine).
 All warnings with their places: build/gcc.txt, build/clang.txt. Errors are shown, exit code 1. Any option for gcc can be given."""
 import collections
@@ -13,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WINE = os.environ.get("WINE_INCLUDE", "/usr/include/wine")
 # the wine headers do not know these words for gcc in C
 WORDS = ["-D__%s=__attribute__((%s))" % (w, w) for w in ("cdecl", "stdcall", "fastcall")]
-OPTIONS = ["-m32", "-std=gnu11", "-fms-extensions", "-fshort-wchar", "-fno-strict-aliasing", "-DWIN32", "-D_WIN32", *WORDS, "-Iinclude", "-Isrc",
+OPTIONS = ["-m32", "-std=gnu11", "-fms-extensions", "-fshort-wchar", "-fno-strict-aliasing", "-funsigned-char", "-DWIN32", "-D_WIN32", *WORDS, "-Iinclude", "-Isrc",
            "-I%s/msvcrt" % WINE, "-I%s/windows" % WINE, "-c", "-o", "/dev/null"]
 CLANG = "clang" in sys.argv[1:]
 # what clang knows and gcc does not; the headers of Wine are not ours

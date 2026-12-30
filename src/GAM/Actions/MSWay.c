@@ -133,7 +133,7 @@ void MSWay_fn_vDesinitPath(struct tdstMSWay_* hWay)
     }
 }
 
-void MSWay_fn_vSetPath(struct tdstMSWay_* hWay, struct WP_tdstGraph_* hPath, char _bIsCircular)
+void MSWay_fn_vSetPath(struct tdstMSWay_* hWay, struct WP_tdstGraph_* hPath, signed char _bIsCircular)
 {
     if ((hWay != 0) && (hPath != 0)) {
         if (hWay->m_hPath != 0) {

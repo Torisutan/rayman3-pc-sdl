@@ -80,10 +80,10 @@
     } while (0)
 
 
-char cCanTestStatic = 1;
-char cJustBetterPos = 0;
-char cNoDynChangeTheta;
-char cRefAxisIsAlreadyComputed;
+signed char cCanTestStatic = 1;
+signed char cJustBetterPos = 0;
+signed char cNoDynChangeTheta;
+signed char cRefAxisIsAlreadyComputed;
 __inline float CAM_xSqr3(float _x, float _y, float _z)
 {
     float _s;
@@ -419,7 +419,7 @@ void CAM_fn_vComputeRealWantedPos(struct CAM_tdstUpdateCamera_ *_p_stStruct)
     MTH3D_M_vCopyVector(&_p_stStruct->stRealWantedCameraPos, &stTempStruct.stWantedCameraPos);
 }
 
-char CAM_fn_cDynChangeTheta(struct CAM_tdstUpdateCamera_ *_p_stStruct, struct MTH3D_tdstVector_ *_p_stTestedPos)
+signed char CAM_fn_cDynChangeTheta(struct CAM_tdstUpdateCamera_ *_p_stStruct, struct MTH3D_tdstVector_ *_p_stTestedPos)
 {
 
 	struct MTH3D_tdstVector_		stMove, stRef, stSightAxis;
@@ -717,12 +717,12 @@ void CAM_fn_vConstraintMoveAfterVisFailure(struct CAM_tdstUpdateCamera_ *_p_stSt
 	MTH3D_M_vCopyVector(&_p_stStruct->hCineinfo->stLastFailedWanted, &_p_stStruct->stWantedCameraPos);
 }
 
-char CAM_fn_cConstraintMoveCutTestAngle(struct CAM_tdstUpdateCamera_ *_p_stStruct, MTH_tdxReal _xAngle)
+signed char CAM_fn_cConstraintMoveCutTestAngle(struct CAM_tdstUpdateCamera_ *_p_stStruct, MTH_tdxReal _xAngle)
 {
 
 	struct tdstInternalStructurCineinfo_	stTemp;
 	struct CAM_tdstUpdateCamera_					stStruct;
-	char									cMode;
+	signed char									cMode;
 	struct MTH3D_tdstVector_						stTempVector, stTempVector1;
 
 	stTemp = *_p_stStruct->hCineinfoWork;
@@ -776,7 +776,7 @@ void CAM_fn_vConstraintMoveCutAngles(struct CAM_tdstUpdateCamera_ *_p_stStruct)
 {
 
 	MTH_tdxReal		xNewAngle;
-	char			cWantedSens;
+	signed char			cWantedSens;
 
 	if(_p_stStruct->hCineinfo->cLastCutAngleSens == -2)
 		return;

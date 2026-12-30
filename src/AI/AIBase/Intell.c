@@ -669,12 +669,12 @@ ACP_tdxBool __cdecl fn_bIntelligenceEngine(struct HIE_tdstSuperObject_ *p_SuperO
 unsigned char __cdecl fn_ucIntelligenceRulesEngine(struct HIE_tdstSuperObject_ *p_SuperObjPerso,
                                                     struct tdstIntelligence_ *p_stIntelligence)
 {
-    char                  cNRule;
+    signed char                  cNRule;
     unsigned char         ucIndTabAction;
     struct tdstGetSetParam_    stValue;
     unsigned char         ucReturn;
     struct tdstNodeInterpret_ *p_stTree;
-    char                  cNIntelligenceRule;
+    signed char                  cNIntelligenceRule;
     unsigned char         ucTableNbEntries;
 
     g_p_stIntelligence = p_stIntelligence;

@@ -259,7 +259,7 @@ struct HIE_tdstSuperObject_* CAM_fn_hCineInfoGetSuperObjectTargeted(struct tdstI
     return _hIntCineinfo->hSuperObjectTargeted;
 }
 
-char CAM_fn_cCineInfoGetChannel(struct tdstInternalStructurCineinfo_* _hIntCineinfo)
+signed char CAM_fn_cCineInfoGetChannel(struct tdstInternalStructurCineinfo_* _hIntCineinfo)
 {
     return _hIntCineinfo->cChannel;
 }

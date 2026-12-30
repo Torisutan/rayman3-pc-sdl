@@ -546,7 +546,7 @@ struct tdstNodeInterpret_* CAM_fn_p_stChangeChannel(struct HIE_tdstSuperObject_*
     struct tdstInternalStructurCineinfo_* hCineInfoCurrent;
     int lChangingMode;
     int lTypeOfChange;
-    char cChannelNumber;
+    signed char cChannelNumber;
     struct tdstGetSetParam_ stValue;
     struct HIE_tdstSuperObject_* hCamera;
     enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
@@ -1176,7 +1176,7 @@ struct tdstNodeInterpret_ *CAM_fn_p_stForceMovingOnRail(struct HIE_tdstSuperObje
 
 	MTH_tdxReal					xDistMin, xDistMax, xDistCurrent, xDistWanted = 0;
 	MTH_tdxReal					xDist1, xDist2, xDist3;
-	char						cCas = 0;
+	signed char						cCas = 0;
 	ACP_tdxBool					bWantedPositionIsAlreadyComputed = FALSE;
 	enum tdeProcedureId_		eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 

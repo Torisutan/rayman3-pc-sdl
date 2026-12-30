@@ -22,7 +22,7 @@ extern struct {
     int lFileSize;
     int p_lEntries;
 } FMN_ax_stFiles[8];
-extern char g_cCDResetEnable;
+extern signed char g_cCDResetEnable;
 extern unsigned char g_ucFMNModuleId;
 
 #endif

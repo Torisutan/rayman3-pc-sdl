@@ -50,7 +50,7 @@ struct _JFFTXT_ {
     unsigned char ucDrawThisStringDuringSaveGame;
 };
 
-extern char g_bCanResize2DSpriteWithPercentAccordingToViewportRatio;
+extern signed char g_bCanResize2DSpriteWithPercentAccordingToViewportRatio;
 extern struct GLI_tdstMaterial_ *g_hMaterialForText;
 extern unsigned char g_NbFont;
 extern struct _tdstBitmapFont g_TabBitmapFont[50];
@@ -63,7 +63,7 @@ extern unsigned char TXT_g_EndCode[2];
 extern int TXT_g_GettingExtents;
 extern float TXT_g_StringExtents[4];
 extern int TXT_g_WeirdThing;
-extern char g_GLI_bForceAAAColor;
+extern signed char g_GLI_bForceAAAColor;
 #define TXT_C_ucNbMaxFonts 10
 extern struct _tdstFont g_ListOfFonts[TXT_C_ucNbMaxFonts];
 extern float g_fCurrentSizeFontH;

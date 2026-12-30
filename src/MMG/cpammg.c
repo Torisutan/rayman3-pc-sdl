@@ -79,7 +79,7 @@ void Mmg_fn_vWriteOverflowCheckKey (char * p_cTarget){
 		}
 }
 
-char Mmg_fn_b_cIsItEqualToOverflowCheckKey (char * p_cTarget){
+signed char Mmg_fn_b_cIsItEqualToOverflowCheckKey (char * p_cTarget){
 		char * p_cScan;
 		char * p_cSource;
 		unsigned long ulOverflowCheckKey = C_ulOverflowCheckKey;

@@ -80,7 +80,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stAddHitPointsMax( struct HIE_tdstSuperO
 struct tdstNodeInterpret_ *__cdecl fn_p_stSubHitPointsMax( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstEngineObject_ *p_stObject);
 
 unsigned char g_DoAutoSaveWhenChangeMap = 1;
-char TEXT_gc_ViewportFixed = 1;
+signed char TEXT_gc_ViewportFixed = 1;
 unsigned int g_ulMode = 0xFFFFFFFF;
 unsigned int g_ulOverRideRayTraceSpoMask = HIE_C_Flag_ulNotHitByRayTrace;
 int GLI_g_50_or_60_HzMode = 50;
@@ -1146,7 +1146,7 @@ struct tdstNodeInterpret_* fn_p_stFogProcedure(struct HIE_tdstSuperObject_* p_Su
     enum tdeProcedureId_  eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
     struct tdstGetSetParam_    stParam;
 
-    static char           cGlobalFogIsOn;
+    static signed char           cGlobalFogIsOn;
     switch(eProcedureId)
     {
     case eProc_FogActivate:
@@ -2202,8 +2202,8 @@ struct tdstNodeInterpret_* fn_p_st_SinusEffect_SetState(struct HIE_tdstSuperObje
 {
 
 	struct tdstGetSetParam_ stParam;
-	char			cState;
-	char			cFlag;
+	signed char			cState;
+	signed char			cFlag;
 
 	M_EvalNextParameter(&stParam);
 	cState = (ACP_tdxIndex) M_GetSetParam_lValue(&stParam);
@@ -3127,8 +3127,8 @@ struct tdstNodeInterpret_* fn_p_stVideoProcedure(struct HIE_tdstSuperObject_* p_
 {
     enum tdeProcedureId_ eProcedureId;
     char* p_szVideoName;
-    char cCanInterrupt;
-    char cParam2;
+    signed char cCanInterrupt;
+    signed char cParam2;
     struct tdstGetSetParam_ stParam;
 
     eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
@@ -3266,7 +3266,7 @@ struct tdstNodeInterpret_* fn_p_stLoadingLevel(struct HIE_tdstSuperObject_* p_Su
 {
     struct tdstGetSetParam_ stParam;
     enum tdeProcedureId_ eProcedureId;
-    char cLevel;
+    signed char cLevel;
     eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
 
     if (eProcedureId != eProc_SkipLoading_SetLoadingLevel) return p_stTree;

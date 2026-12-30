@@ -16,9 +16,9 @@ unsigned char IPO_g_ucRadiosityIndexToAdd = 0;
 float IPO_g_fAddWantedRatio = 0.0f;
 struct ISI_tdstColor_ IPO_g_tdstBlack = { 0 };
 unsigned char IPO_g_ucNumberOfRLITables = 0;
-char IPO_g_cChangeMode = 0;
+signed char IPO_g_cChangeMode = 0;
 unsigned int IPO_g_ulCurrentTransitionID = 0;
-char IPO_g_cTransitionInProgress = 0;
+signed char IPO_g_cTransitionInProgress = 0;
 unsigned int IPO_g_ulChangeDuration = 0;
 unsigned int IPO_g_ulCurrentTime = 0;
 float IPO_g_fCurrentIncrementRatio = 0.0f;
@@ -29,7 +29,7 @@ float IPO_g_fIncrementByMilliSecond = 0.0f;
 static unsigned char IPO_fn_bIsUpToDate(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO);
 static float IPO_fn_fGetPreviousRatio(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO);
 
-char IPO_g_cBlockingTransitions = 1;
+signed char IPO_g_cBlockingTransitions = 1;
 char* IPO_g_a_szAdditionnalRLITables[10];
 
 struct PO_tdstPhysicalObject_* IPO_fn_hGetPhysicalObject(struct IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject)
@@ -110,17 +110,17 @@ unsigned char IPO_fn_ucGetRLITableIndex(char* _szRLITableName)
     return 0xff;
 }
 
-char IPO_fn_bRLITransitionInProgress(void)
+signed char IPO_fn_bRLITransitionInProgress(void)
 {
     return IPO_g_cTransitionInProgress;
 }
 
-void IPO_fn_vSetRLITransitionsBlocking(char _cBlocking)
+void IPO_fn_vSetRLITransitionsBlocking(signed char _cBlocking)
 {
     IPO_g_cBlockingTransitions = _cBlocking;
 }
 
-void IPO_fn_vSetChangeOfRLITable(char _cIndexToReach, unsigned int _ulChangeDuration, char _cIncrementOrJump)
+void IPO_fn_vSetChangeOfRLITable(signed char _cIndexToReach, unsigned int _ulChangeDuration, signed char _cIncrementOrJump)
 {
     if (IPO_g_ucNumberOfRLITables == 0)
         return;
@@ -167,7 +167,7 @@ void IPO_fn_vSetChangeOfRLITable(char _cIndexToReach, unsigned int _ulChangeDura
     IPO_g_ulCurrentTransitionID++;
 }
 
-void IPO_fn_vSetAddRLITable(char _cIndexToReach, unsigned int _ulChangeDuration, float _fFinalRatio)
+void IPO_fn_vSetAddRLITable(signed char _cIndexToReach, unsigned int _ulChangeDuration, float _fFinalRatio)
 {
     if (IPO_g_ucNumberOfRLITables == 0)
         return;
@@ -248,7 +248,7 @@ void IPO_fn_vFrameInitForRLITables(void)
 
 void IPO_fn_vFrameEndForRLITables(void)
 {
-    char cMustEndTransition;
+    signed char cMustEndTransition;
 
     if (IPO_g_cTransitionInProgress)
     {
@@ -481,7 +481,7 @@ static float IPO_fn_fGetPreviousRatio(struct IPO_tdstInstanciatedPhysicalObject_
     return 0.0f;
 }
 
-void IPO_fn_vSetRadiosityFromIndex(struct IPO_tdstInstanciatedPhysicalObject_ *_hInstanciatedPhysicalObject, char _cRadiosityIndex)
+void IPO_fn_vSetRadiosityFromIndex(struct IPO_tdstInstanciatedPhysicalObject_ *_hInstanciatedPhysicalObject, signed char _cRadiosityIndex)
 {
     struct ISI_tdstColor_ *p_tdstColor;
     float *p_fLMU;

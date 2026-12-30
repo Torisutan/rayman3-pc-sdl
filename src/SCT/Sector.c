@@ -120,8 +120,8 @@ struct HIE_tdstSuperObject_* SECT_fn_hResearchInWhatSectorIAm(struct HIE_tdstSup
     MTH_tdxReal xNearDistance;
     MTH_tdxReal xCurrentDistance;
     MTH_tdxReal xVirtualDistance;
-    char cCurrentPriority;
-    char cVirtualPriority;
+    signed char cCurrentPriority;
+    signed char cVirtualPriority;
 
     cCurrentPriority = C_SectorMinPriority;
     cVirtualPriority = C_SectorMinPriority;
@@ -249,12 +249,12 @@ ACP_tdxBool SECT_fn_bIsThisSectorVirtual(struct HIE_tdstSuperObject_* _hSprObjSe
     return ((struct SECT_tdstSector_ *)_hSprObjSector->hLinkedObject.p_stSector)->xVirtual;
 }
 
-char fn_cGetSectorCameraType(struct HIE_tdstSuperObject_* _hSprObjSector)
+signed char fn_cGetSectorCameraType(struct HIE_tdstSuperObject_* _hSprObjSector)
 {
     return ((struct SECT_tdstSector_ *)_hSprObjSector->hLinkedObject.p_stSector)->cCameraType;
 }
 
-int SECT_fn_cSetWantedActivity(struct HIE_tdstSuperObject_* _hSectorObject, char _cWantedActivity)
+int SECT_fn_cSetWantedActivity(struct HIE_tdstSuperObject_* _hSectorObject, signed char _cWantedActivity)
 {
     struct SECT_tdstSector_* hSector;
 

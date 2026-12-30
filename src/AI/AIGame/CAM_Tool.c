@@ -529,7 +529,7 @@ void Cam_fn_vComputeMovingOnRail
 	MTH_tdxReal					xActualNorm;
 	MTH_tdxReal					xSqrNorm;
 	MTH_tdxReal					xDistWanted;
-	char						cCameraIsOnWp = 0;
+	signed char						cCameraIsOnWp = 0;
 
 	CAM_fn_vComputeReferencePoint(_p_stStruct);
 	MTH3D_M_vSubVector(&stCameraNextWp, _p_stWpPosition, &_p_stStruct->stCurrentCameraPos);

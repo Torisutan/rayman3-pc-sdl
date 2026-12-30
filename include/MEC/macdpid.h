@@ -19,7 +19,7 @@ struct stMACDPID {
         float m_xAngle;
         struct MTH3D_tdstVector_ m_stAxis;
     } m_stData7;
-    char m_cData8;
+    signed char m_cData8;
     unsigned short m_uwData9;
     struct MTH3D_tdstVector_ m_stData10;
     float m_xData11;

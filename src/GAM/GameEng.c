@@ -37,12 +37,12 @@ void GAM_fn_vAddAlwaysActiveActors(unsigned char _bIsAnInit);
 
 struct HIE_tdstSuperObject_* g_a_hSOCurrentMainSector[4];
 
-__inline int GAM_bCounterDiffers(struct HIE_tdstSuperObject_* hSector, char cCounter)
+__inline int GAM_bCounterDiffers(struct HIE_tdstSuperObject_* hSector, signed char cCounter)
 {
     return cCounter != hSector->hLinkedObject.p_stSector->cCounter;
 }
 
-__inline void GAM_vSetSectorActivity(struct HIE_tdstSuperObject_* hSector, char cActivity)
+__inline void GAM_vSetSectorActivity(struct HIE_tdstSuperObject_* hSector, signed char cActivity)
 {
     int i;
     struct SECT_tdstListOfSOSectorsInActivityInteraction_* hActivityList;
@@ -623,7 +623,7 @@ unsigned char GAM_fn_bIsCharacterActive(struct HIE_tdstSuperObject_* hSuperObj)
 
 void fn_vClearDynamicHierarchy(struct HIE_tdstSuperObject_* _hSOCurrentSector)
 {
-    char cCounter;
+    signed char cCounter;
     struct HIE_tdstSuperObject_* hNextCharacter;
     int i;
     struct SECT_tdstListOfSOSectorsInActivityInteraction_* param0;
@@ -856,7 +856,7 @@ void GAM_fn_vAddActorsFromNewlyActiveSectors(void)
 void GAM_fn_vAddAlwaysActiveActors(unsigned char _bIsAnInit)
 {
     struct HIE_tdstSuperObject_* hFixSPO;
-    char cCounter;
+    signed char cCounter;
     unsigned char bNewSector;
     short xIndex;
     short xFixIndex;

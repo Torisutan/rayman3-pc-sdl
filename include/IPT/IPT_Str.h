@@ -1,6 +1,8 @@
 #ifndef __IPT_IPT_STR_H__
 #define __IPT_IPT_STR_H__
 
+#define IPT_C_cNoSearchedCommand ((char)-1)       /* in szSearchedLineCommand[0]: no command is being searched */
+
 #include "IPT/IPT_Main.h"
 
 struct IPT_tdstCommandElement_ {

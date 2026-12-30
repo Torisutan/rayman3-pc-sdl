@@ -90,7 +90,7 @@ struct GEO_tdstElementSprite_ {
     struct GEO_tdstIndexedSprite_* d_stListOfSprites;
     short xNbSprites;
     short xIndexOfParallelBox;
-    char cFastDraw;
+    signed char cFastDraw;
     int p_stOwnerObject;
 };
 

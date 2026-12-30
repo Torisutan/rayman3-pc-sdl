@@ -21,7 +21,7 @@ struct tdstDynam_ {
     int eUsedMechanics;
 };
 
-extern char g_cInitializingTransitionSPO;
+extern signed char g_cInitializingTransitionSPO;
 
 struct DNM_stDynamics* fn_p_stDynamGetDynamics(struct tdstDynam_* h_Dynam);
 struct DNM_stDynamics* fn_p_stDynamGetDynamicsSO(struct HIE_tdstSuperObject_* hSupObj);

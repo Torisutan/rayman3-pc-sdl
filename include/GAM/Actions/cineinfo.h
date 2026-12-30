@@ -92,7 +92,7 @@ struct tdstCineinfo_ {
     float xCounter4;
     unsigned char ucVolIAFlags;
     unsigned char ucPerIAFlags;
-    char cLastCutAngleSens;
+    signed char cLastCutAngleSens;
     struct tdstAveragePosition_ AveragePosition;
     struct tdstSightAxisSystem_ stSightAxisSystem;
     unsigned char bCanDoBestPos;
@@ -133,7 +133,7 @@ struct tdstInternalStructurCineinfo_ {
     unsigned short uwDNMFlags;
     unsigned short uwIAFlags;
     enum e_ucListViewport_ eTypeOfViewport;
-    char cChannel;
+    signed char cChannel;
     unsigned char bIsActive;
     unsigned char bDebugCamera;
 };
@@ -145,7 +145,7 @@ void CAM_fn_vLoadCameraConstants(void);
 unsigned char CAM_fn_bCineInfoGetIsDebugCamera(struct tdstInternalStructurCineinfo_* _hIntCineinfo);
 unsigned char CAM_fn_bGetLightComputation(struct tdstCineinfo_* _hCineinfo);
 unsigned char CAM_fn_bGetMirrorFlag(struct tdstCineinfo_* _hCineinfo);
-char CAM_fn_cCineInfoGetChannel(struct tdstInternalStructurCineinfo_* _hIntCineinfo);
+signed char CAM_fn_cCineInfoGetChannel(struct tdstInternalStructurCineinfo_* _hIntCineinfo);
 struct HIE_tdstSuperObject_* CAM_fn_hCineInfoGetSuperObjectTargeted(struct tdstInternalStructurCineinfo_* _hIntCineinfo);
 unsigned char CAM_fn_ucGetTransparencyFlag(struct tdstCineinfo_* _hCineinfo);
 unsigned int CAM_fn_ulCineinfoSizeOf(void);

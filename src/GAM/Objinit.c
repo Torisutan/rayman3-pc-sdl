@@ -38,7 +38,7 @@ void fn_vDesinitOneObject(struct tdstEngineObject_* p_stObject, enum tdeObjectTr
 void __cdecl fn_vKillEngineObjectNotAlways(struct tdstEngineObject_ *p_stObject);
 void fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, struct HIE_tdstSuperObject_* p_stSupObject);
 
-char g_cInitializingTransitionSPO = 0;
+signed char g_cInitializingTransitionSPO = 0;
 
 static __inline unsigned char fn_ucGetInitFlagWhenDeadOrTaken(struct tdstStandardGame_* h_StdGame)
 {

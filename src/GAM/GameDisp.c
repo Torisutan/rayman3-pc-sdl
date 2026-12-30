@@ -92,12 +92,12 @@ void fn_vDisplayAll(unsigned char _ucViewPortIndex)
     GAM_PC_M_bReleaseDrawSemaphore(g_stEngineStructure.hDrawSem);
 }
 
-char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex)
+signed char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex)
 {
     struct MTH3D_tdstVector_ stAbsolutePositionOfCamera;
     int bWriteEnabled;
     struct MTH3D_tdstVector_ *p_stTranslation;
-    char cReturn;
+    signed char cReturn;
     struct HIE_tdstSuperObject_ *hSprObjCamera;
     struct HIE_tdstSuperObject_ *hCamCurrentSector;
 

@@ -5,8 +5,8 @@ struct HIE_tdstSuperObject_;
 struct tdstGetSetParam_;
 struct tdstNodeInterpret_;
 
-extern char gcSimulateNotU64;
-extern char gcSimulateRelease;
+extern signed char gcSimulateNotU64;
+extern signed char gcSimulateRelease;
 extern int iNumWhile;
 
 struct tdstNodeInterpret_* fn_p_stBeginWhileKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);

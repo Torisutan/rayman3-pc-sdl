@@ -893,7 +893,7 @@ struct tdstNodeInterpret_* fn_p_stGraphToWayFunction(struct HIE_tdstSuperObject_
     struct tdstMSWay_* h_MSWay;
     struct WP_tdstGraph_* hGraph;
     int lValue;
-    char bIsCircular;
+    signed char bIsCircular;
     struct WP_tdstGraph_* hPath;
     struct WP_tdstWayPoint_* hWayPoint1;
     struct WP_tdstWayPoint_* hWayPoint2;

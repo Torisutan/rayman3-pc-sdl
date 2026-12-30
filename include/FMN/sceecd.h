@@ -3,7 +3,7 @@
 
 struct SectorCache_ {
     unsigned long SectorNumber;
-    char bValid;
+    signed char bValid;
     unsigned long lastaccess;
 };
 

@@ -16,7 +16,7 @@
 #include "SPO.h"
 #include "PLD.h"
 
-char gcGlobAleat = 0;
+signed char gcGlobAleat = 0;
 
 INLINE
 tdObjectType fn_otStandardGameGetFamilyType (struct tdstStandardGame_* h_StdGame)

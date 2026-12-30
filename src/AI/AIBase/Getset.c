@@ -127,7 +127,7 @@ unsigned char fn_ucGetFieldValue(enum tdeFieldId_ eFieldId, struct HIE_tdstSuper
     enum tdeFieldTypeId_ eFieldType=fn_eGetEngineFieldType(eFieldId);
 	tdp_fn_cGetFunctionPtr p_fn_cGetFieldFunction=fn_p_fn_pGetFieldGetFunctionPtr(eFieldId);
     tdp_fn_vGetTypeFunctionPtr p_fn_vGetFieldTypeFunction=fn_p_fn_pGetFieldTypeGetFunctionPtr(eFieldType);
-    char                  ret                        = C_INVALID_SET;
+    signed char                  ret                        = C_INVALID_SET;
 
     M_GetSetParam_Clear(p_stGetSetParam);
 

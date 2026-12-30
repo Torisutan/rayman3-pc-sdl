@@ -5,7 +5,7 @@ struct HIE_tdstSuperObject_;
 struct tdstGetSetParam_;
 struct tdstNodeInterpret_;
 
-extern char gcGlobAleat;
+extern signed char gcGlobAleat;
 
 struct tdstNodeInterpret_* fn_p_stEvalVector(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 

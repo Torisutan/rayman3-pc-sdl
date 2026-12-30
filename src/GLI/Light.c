@@ -19,7 +19,7 @@ unsigned char g_ucTableOfActiveLightsForChar[C_lMaxLightInViewport];
 int gs_CurrentNumberOfLightInViewport;
 struct GLI_tdstLight_* gs_aDEF_p_CurrentListOfLight[300];
 
-void GLI_vResetTableOfActiveLightsForChar(char _cValue)
+void GLI_vResetTableOfActiveLightsForChar(signed char _cValue)
 {
     memset((void *)g_ucTableOfActiveLightsForChar, (int)_cValue, C_lMaxLightInViewport);
 }

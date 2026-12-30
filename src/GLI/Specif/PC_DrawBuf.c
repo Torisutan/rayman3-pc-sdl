@@ -30,7 +30,7 @@ void FUN_00489850(ACP_tdxHandleOfObject hObject, unsigned char bUnknown);
 
 long FUN_00489020(ACP_tdxHandleOfObject hObject, short xElement);
 
-char GLI_g_cCurrentVertexBuffers = 0;
+signed char GLI_g_cCurrentVertexBuffers = 0;
 unsigned long GLI_g_ulVertexShader = 0;
 ACP_tdxHandleOfObject *GLI_g_d_hObjectsWithBuffers = NULL;
 long GLI_g_lNbObjectsWithBuffers = 0;

@@ -9,8 +9,8 @@ MTH_tdxReal			a3_xSinEffectBase[3];
 float a3_xSinEffectBaseRLI[3];
 float a3_xSinEffectBaseRLISaved[3];
 MTH_tdxReal			a3_xSinEffectBaseSaved[3];
-char				g_cSinusEffectFlagSaved;
-char				g_cSinusEffectStateSaved;
+signed char				g_cSinusEffectFlagSaved;
+signed char				g_cSinusEffectStateSaved;
 struct MTH3D_tdstVector_	stSinEffectAmpSaved;
 struct MTH3D_tdstVector_	stSinEffectVector;
 struct MTH3D_tdstVector_	stSinEffectVectorSaved;
@@ -24,35 +24,35 @@ float g_xSinusSizeMulx = 1.0f;
 float g_xSinusSizeMuly = 1.0f;
 float g_xSinusSizeMulz = 1.0f;
 
-char g_cSinusEffectFlag;
+signed char g_cSinusEffectFlag;
 
 long  a3_lSinEffectFreq[3];
 
-char g_cSinusEffectState;
+signed char g_cSinusEffectState;
 struct MTH3D_tdstVector_ stSinEffectAmp;
 int a3_lSinEffectFreqRLI[3];
 
-void GLI_fn_SinusEffect_vSetState(char _cState)
+void GLI_fn_SinusEffect_vSetState(signed char _cState)
 {
     g_cSinusEffectState = _cState;
 }
 
-char GLI_fn_SinusEffect_vGetState(void)
+signed char GLI_fn_SinusEffect_vGetState(void)
 {
     return g_cSinusEffectState;
 }
 
-void GLI_fn_SinusEffect_vSetFlag(char _cFlag)
+void GLI_fn_SinusEffect_vSetFlag(signed char _cFlag)
 {
     g_cSinusEffectFlag = _cFlag;
 }
 
-char GLI_fn_SinusEffect_vGetFlag(void)
+signed char GLI_fn_SinusEffect_vGetFlag(void)
 {
     return g_cSinusEffectFlag;
 }
 
-char GLI_fn_SinusEffect_cIsSecondViewportAffected(void)
+signed char GLI_fn_SinusEffect_cIsSecondViewportAffected(void)
 {
     return g_cSinusEffectFlag & 1;
 }

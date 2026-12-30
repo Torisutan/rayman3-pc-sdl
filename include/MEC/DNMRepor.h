@@ -27,7 +27,7 @@ struct DNM_stReport {
     struct MTH_stMove m_stAbsoluteCurrSpeed;
     struct MTH_stMove m_stAbsolutePrevPosition;
     struct MTH_stMove m_stAbsoluteCurrPosition;
-    char m_cBitField;
+    signed char m_cBitField;
 };
 
 extern struct DNM_stMecReport g_stReport;

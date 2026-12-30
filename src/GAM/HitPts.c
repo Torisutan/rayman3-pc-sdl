@@ -4,13 +4,13 @@
 #include "MEC.h"
 
 struct tdst3DOSLinkTable_ {
-    char cNotEmpty;
+    signed char cNotEmpty;
 };
 
 struct tdst3DOSLinkTable_ g_st3DOSLinkTable;
 
-char g_cIsLevelOk;
-char g_cChooseLevel;
+signed char g_cIsLevelOk;
+signed char g_cChooseLevel;
 
 void fn_vSetHitPointsInit(struct tdstEngineObject_* _p_stObject, unsigned char _ucValue)
 {

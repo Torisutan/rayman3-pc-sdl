@@ -309,7 +309,7 @@ struct SECT_tdstListOfSOSectorsInCollisionInteraction_ {
 
 struct SECT_tdstListOfSOSectorsInGraphicInteraction_ {
     short wLevelOfDetail;
-    char cDisplayMode;
+    signed char cDisplayMode;
     struct HIE_tdstSuperObject_* hPointerOfSectorSO;
     struct SECT_tdstListOfSOSectorsInGraphicInteraction_* hNextBrotherSLk;
 };
@@ -337,17 +337,17 @@ struct SECT_tdstSector_ {
     struct MTH3D_tdstVector_ stMinMaxPoints[2];
     float xZFar;
     unsigned char xVirtual;
-    char cCameraType;
-    char cCounter;
-    char cPriority;
+    signed char cCameraType;
+    signed char cCounter;
+    signed char cPriority;
     void* pSkyVisualMaterial;
     unsigned char FogIntensity;
     struct HIE_tdstSuperObject_* h_PreviousSectorInList;
     struct HIE_tdstSuperObject_* h_NextSectorInList;
     int lModifierMulIntensity;
     int lModifierAddIntensity;
-    char cCurrentActivity;
-    char cWantedActivity;
+    signed char cCurrentActivity;
+    signed char cWantedActivity;
     unsigned char ucInList;
     int xTransition;
     union _SND_tduRefEvt hTransitionSoundEvent;
@@ -400,7 +400,7 @@ struct tdst3dData_ {
     unsigned char bAnimMatrixChanged;
     unsigned char ucUserEventFlags;
     unsigned char ucBrainComputationFrequency;
-    char cBrainCounter;
+    signed char cBrainCounter;
     unsigned short uwBrainMainCounter;
     unsigned char ucTransparency;
     unsigned char bDiscreetSpeed;
@@ -408,7 +408,7 @@ struct tdst3dData_ {
     unsigned char ucIsShadowClosed;
     unsigned char ucShadowRecLevel;
     unsigned char ucLightComputationFrequency;
-    char cLightCounter;
+    signed char cLightCounter;
     struct MTH3D_tdstVector_ stSHWDeformationVector;
     float xSHWHeight;
     float xDistNoInterpol;
@@ -527,7 +527,7 @@ struct tdstZoneSetList_ {
 void SCT_fn_vGetSymMatrixOfCameraInMirror(struct MAT_tdstTransformation_* hMatrixOfCamera, struct MAT_tdstTransformation_* hMatrixOfSymCamera, struct MTH3D_tdstVector_* pstGlobalPositionOfSymCamera, struct MTH3D_tdstVector_* pstGlobalNormalOfMirror, struct MTH3D_tdstVector_* pstGlobalPointOfMirror);
 int SECT_fn_bIsSectorNewlyActive(struct HIE_tdstSuperObject_* _hSectorObject);
 int SECT_fn_bIsSectorNewlyInactive(struct HIE_tdstSuperObject_* _hSectorObject);
-int SECT_fn_cSetWantedActivity(struct HIE_tdstSuperObject_* _hSectorObject, char _cWantedActivity);
+int SECT_fn_cSetWantedActivity(struct HIE_tdstSuperObject_* _hSectorObject, signed char _cWantedActivity);
 struct SECT_tdstListOfSOCharacters_* SECT_fn_hCreateElementLstCharacter(void);
 struct HIE_tdstSuperObject_* SECT_fn_hResolveSectorNextActivity(struct HIE_tdstSuperObject_* _hSectorObject);
 void SECT_fn_vAddHeadCharListNode(struct HIE_tdstSuperObject_* hSector, struct SECT_tdstListOfSOCharacters_* hNode);

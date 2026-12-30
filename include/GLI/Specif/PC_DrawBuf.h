@@ -32,7 +32,7 @@ extern ACP_tdxHandleOfObject *GLI_g_d_hLastObjectsWithBuffers;
 extern void *DAT_007e7d70[2];
 extern IDirect3DVertexBuffer8 *DAT_007e7d78[2];
 extern IDirect3DVertexBuffer8 *GLI_g_a2_p_stVertexBuffers[][2];
-extern char GLI_g_cCurrentVertexBuffers;
+extern signed char GLI_g_cCurrentVertexBuffers;
 extern long GLI_g_lNbVertexBuffers;
 extern float GLI_g_a_xLightMap[512];
 extern unsigned char DAT_007d7c58;

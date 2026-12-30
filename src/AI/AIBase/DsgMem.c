@@ -167,7 +167,7 @@ unsigned char fn_ucGetDsgVarList(void* pMyVarAddr, unsigned char ucIndex, struct
 
 unsigned char fn_ucGetDsgVarBoolean(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
-    char value = *(char*)pMyVarAddr;
+    signed char value = *(signed char*)pMyVarAddr;
     p_stGetSetParam->uDummy.uParam.lValue = value;
 
     p_stGetSetParam->eType = E_vt_Integer;
@@ -176,7 +176,7 @@ unsigned char fn_ucGetDsgVarBoolean(void* pMyVarAddr, unsigned char ucIndex, str
 
 unsigned char fn_ucGetDsgVar_128To127(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
-    p_stGetSetParam->uDummy.uParam.lValue = *(char*)pMyVarAddr;
+    p_stGetSetParam->uDummy.uParam.lValue = *(signed char*)pMyVarAddr;
     p_stGetSetParam->eType = E_vt_Integer;
     return 1;
 }
@@ -401,14 +401,14 @@ unsigned char fn_ucSetDsgVarList(void* pMyVarAddr, unsigned char ucIndex, struct
 unsigned char fn_ucSetDsgVarBoolean(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam);
-    *(char*)pMyVarAddr = p_stGetSetParam->uDummy.uParam.cValue;
+    *(signed char*)pMyVarAddr = p_stGetSetParam->uDummy.uParam.cValue;
     return 1;
 }
 
 unsigned char fn_ucSetDsgVar_128To127(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
     fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam);
-    *(char*)pMyVarAddr = p_stGetSetParam->uDummy.uParam.cValue;
+    *(signed char*)pMyVarAddr = p_stGetSetParam->uDummy.uParam.cValue;
     return 1;
 }
 

@@ -54,7 +54,7 @@ extern int g_IsIncreaseSelectedTextSize;
 extern int g_IsUpdateSelectedTextSize;
 extern int g_NumStepAnimeStamp;
 extern float g_ScaleStamp;
-extern char g_SignStepShake;
+extern signed char g_SignStepShake;
 extern float g_StepShake;
 extern float g_XCenterStamp;
 extern float g_YButtonText;

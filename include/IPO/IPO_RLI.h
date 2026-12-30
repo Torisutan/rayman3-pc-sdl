@@ -18,10 +18,10 @@ struct IPO_tdstInstanciatedPhysicalObject_ {
 };
 
 extern char* IPO_g_a_szAdditionnalRLITables[10];
-extern char IPO_g_cTransitionInProgress;
+extern signed char IPO_g_cTransitionInProgress;
 extern struct ISI_tdstColor_ IPO_g_tdstBlack;
-extern char IPO_g_cBlockingTransitions;
-extern char IPO_g_cChangeMode;
+extern signed char IPO_g_cBlockingTransitions;
+extern signed char IPO_g_cChangeMode;
 extern float IPO_g_fAddWantedRatio;
 extern float IPO_g_fCurrentGlobalRatio;
 extern float IPO_g_fCurrentIncrementRatio;
@@ -36,7 +36,7 @@ extern unsigned int IPO_g_ulChangeDuration;
 extern unsigned int IPO_g_ulCurrentTime;
 extern unsigned int IPO_g_ulCurrentTransitionID;
 
-char IPO_fn_bRLITransitionInProgress(void);
+signed char IPO_fn_bRLITransitionInProgress(void);
 struct PO_tdstPhysicalObject_* IPO_fn_hGetPhysicalObject(struct IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject);
 unsigned char IPO_fn_ucGetRLITableIndex(char* _szRLITableName);
 void IPO_fn_vComputeRadiosity(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO);
@@ -47,10 +47,10 @@ void IPO_fn_vInternalComputeRLI_Add(struct IPO_tdstInstanciatedPhysicalObject_* 
 void IPO_fn_vInternalComputeRLI_Normal(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO, float _fRatio);
 void IPO_fn_vLevelReInitRLI(void);
 void IPO_fn_vReInitIPO(struct HIE_tdstSuperObject_* _hSO);
-void IPO_fn_vSetAddRLITable(char _cIndexToReach, unsigned int _ulChangeDuration, float _fFinalRatio);
-void IPO_fn_vSetChangeOfRLITable(char _cIndexToReach, unsigned int _ulChangeDuration, char _cIncrementOrJump);
-void IPO_fn_vSetRLITransitionsBlocking(char _cBlocking);
-void IPO_fn_vSetRadiosityFromIndex(struct IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject, char _cRadiosityIndex);
+void IPO_fn_vSetAddRLITable(signed char _cIndexToReach, unsigned int _ulChangeDuration, float _fFinalRatio);
+void IPO_fn_vSetChangeOfRLITable(signed char _cIndexToReach, unsigned int _ulChangeDuration, signed char _cIncrementOrJump);
+void IPO_fn_vSetRLITransitionsBlocking(signed char _cBlocking);
+void IPO_fn_vSetRadiosityFromIndex(struct IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject, signed char _cRadiosityIndex);
 void IPO_fn_vUpdateAllIPOAfterTransition(struct HIE_tdstSuperObject_* _hSO);
 
 unsigned char FUN_00504dd0(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO, unsigned char _ucIndex);

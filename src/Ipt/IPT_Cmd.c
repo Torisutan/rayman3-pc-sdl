@@ -18,16 +18,16 @@ struct IPT_tdstLineCommand_ IPT_g_hLineCommand;
 
 void IPT_fn_vDecomposeCommandLine(void);
 void IPT_fn_vCleanString(char *szString);
-char IPT_fn_cSearchCommandInCommandList(void);
+signed char IPT_fn_cSearchCommandInCommandList(void);
 void IPT_fn_vSearchValidCommandByLetters(void);
 void IPT_fn_vAddCommandLineInHistoric(char *szCommand);
 char *IPT_fn_szFindPreviousCommandInHistoric(void);
 char *IPT_fn_szFindNextCommandInHistoric(void);
 
-char IPT_fn_cReadCommand(void)
+signed char IPT_fn_cReadCommand(void)
 {
     struct stDevice*         hDevice = IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle;
-    char                  cReturn = 0;
+    signed char                  cReturn = 0;
     char                  cKey;
     unsigned long         i;
 
@@ -42,7 +42,7 @@ char IPT_fn_cReadCommand(void)
         {
             strcpy(IPT_g_hInputStructure.szLineCommand, IPT_g_hInputStructure.szInternLineCommand);
             IPT_g_hInputStructure.szInternLineCommand[0] = 0;
-            IPT_g_hInputStructure.szSearchedLineCommand[0] = -1;
+            IPT_g_hInputStructure.szSearchedLineCommand[0] = IPT_C_cNoSearchedCommand;
             IPT_g_hInputStructure.hSearchedCommand = NULL;
             IPT_fn_vAddCommandLineInHistoric(IPT_g_hInputStructure.szLineCommand);
             IPT_fn_vDecomposeCommandLine();
@@ -54,13 +54,13 @@ char IPT_fn_cReadCommand(void)
             strcpy(IPT_g_hInputStructure.szInternLineCommand, IPT_fn_szFindNextCommandInHistoric());
         else if (INO_PC_M_bKeyJustPressed(INO_PC_M_pKeyboardState(hDevice), 15))
         {
-            if (IPT_g_hInputStructure.szSearchedLineCommand[0] == -1)
+            if (IPT_g_hInputStructure.szSearchedLineCommand[0] == IPT_C_cNoSearchedCommand)
                 strcpy(IPT_g_hInputStructure.szSearchedLineCommand, IPT_g_hInputStructure.szInternLineCommand);
             IPT_fn_vSearchValidCommandByLetters();
         }
         else if (INO_PC_M_bKeyJustPressed(INO_PC_M_pKeyboardState(hDevice), 14))
         {
-            IPT_g_hInputStructure.szSearchedLineCommand[0] = -1;
+            IPT_g_hInputStructure.szSearchedLineCommand[0] = IPT_C_cNoSearchedCommand;
             IPT_g_hInputStructure.hSearchedCommand = NULL;
             if (strlen(IPT_g_hInputStructure.szInternLineCommand))
                 IPT_g_hInputStructure.szInternLineCommand[strlen(IPT_g_hInputStructure.szInternLineCommand) - 1] = 0;
@@ -70,7 +70,7 @@ char IPT_fn_cReadCommand(void)
             cKey = IPT_fn_cGetValidAsciiKey(" ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz1234567890-+*/.=$^%!:_[]{}()");
             if (cKey)
             {
-                IPT_g_hInputStructure.szSearchedLineCommand[0] = -1;
+                IPT_g_hInputStructure.szSearchedLineCommand[0] = IPT_C_cNoSearchedCommand;
                 IPT_g_hInputStructure.hSearchedCommand = NULL;
                 i = strlen(IPT_g_hInputStructure.szInternLineCommand);
                 if (i < IPT_C_lCommandLineLength - 1)
@@ -91,7 +91,7 @@ void IPT_fn_vInitCommandLines(void)
 
     IPT_g_hInputStructure.szLineCommand[0] = 0;
     IPT_g_hInputStructure.szInternLineCommand[0] = 0;
-    IPT_g_hInputStructure.szSearchedLineCommand[0] = -1;
+    IPT_g_hInputStructure.szSearchedLineCommand[0] = IPT_C_cNoSearchedCommand;
     IPT_g_hInputStructure.hSearchedCommand = NULL;
     IPT_g_hInputStructure.lIndexInHistoricCommand = 0;
     IPT_g_hInputStructure.hSwapCommandMode = NULL;
@@ -205,9 +205,9 @@ void IPT_fn_vCleanString(char *szString)
         }
 }
 
-char IPT_fn_cSearchCommandInCommandList(void)
+signed char IPT_fn_cSearchCommandInCommandList(void)
 {
-    char          cReturn = -1;
+    signed char          cReturn = -1;
     unsigned long i;
 
     for (i = 0; i < IPT_g_hInputStructure.ulNumberOfCommandElement; i++)

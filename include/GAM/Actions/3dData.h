@@ -154,13 +154,13 @@ unsigned short fn_uw3dDataGetCurrentFrame(struct tdst3dData_* h_3dData)
 }
 
 static __inline
-void fn_v3dDataAddEventActivationByIndex(struct tdst3dData_* h_3dData,unsigned long ulIndex,char _cValue)
+void fn_v3dDataAddEventActivationByIndex(struct tdst3dData_* h_3dData,unsigned long ulIndex,signed char _cValue)
 {
 	h_3dData->d_ucEventActivation[ulIndex] = (unsigned char)((long)(h_3dData->d_ucEventActivation[ulIndex])+(long)_cValue);
 }
 
 static __inline
-void fn_v3dDataAddNextEvent(struct tdst3dData_* h_3dData,char _cNextEvent)
+void fn_v3dDataAddNextEvent(struct tdst3dData_* h_3dData,signed char _cNextEvent)
 {
 	h_3dData->ucNextEvent = (unsigned char)((long)(h_3dData->ucNextEvent)+(long)_cNextEvent);
 }

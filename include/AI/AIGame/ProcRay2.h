@@ -13,7 +13,7 @@ struct tdstSuperObjectLinks_;
 
 extern float TEXT_gaf_FloatParameters[10];
 extern int TEXT_gai_IntParameters[10];
-extern char TEXT_gc_ViewportFixed;
+extern signed char TEXT_gc_ViewportFixed;
 
 void DEMO_fn_vAllocateMemory(void);
 void DEMO_fn_vAskToLoadDemo(char*);

@@ -171,7 +171,7 @@ extern unsigned int g_SAV2_ActiveMemoryCard;
 extern struct tdstBlockInfo_ g_a_stSAV2BlocksInfo[1];
 extern int no_optim;
 extern int bDisplayCenterInitIsDone;
-extern char gc_EraseBackground;
+extern signed char gc_EraseBackground;
 extern unsigned char ucIsInitDone4Gendoors;
 extern unsigned int g_SCR_a9MemTable[9];
 extern unsigned int g_NbSaveFile;

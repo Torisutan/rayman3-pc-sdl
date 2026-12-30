@@ -449,7 +449,7 @@ void GAM_fn_vPopAllocMode(void)
 
 void GAM_fn_vSetLoadingLevel(char* _szLevelTag)
 {
-    char cI;
+    signed char cI;
     unsigned short uwMask;
 
     GAM_g_uwLoadingLevel = 0;

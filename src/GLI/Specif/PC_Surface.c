@@ -390,10 +390,10 @@ unsigned char __cdecl FUN_00496b60(D3DFORMAT eFormat)
     return GLI_g_p_stD3D->lpVtbl->CheckDeviceFormat(GLI_g_p_stD3D, GLI_g_ulAdapter, D3DDEVTYPE_HAL, GLI_g_eAdapterFormat, 0, D3DRTYPE_TEXTURE, eFormat) == 0;
 }
 
-long FUN_00496b90(char cPixelSize, char cNumberOfLod, long lHeight, long lWidth)
+long FUN_00496b90(signed char cPixelSize, signed char cNumberOfLod, long lHeight, long lWidth)
 {
     long lSize = 0;
-    char i;
+    signed char i;
 
     for (i = 0; i < cNumberOfLod; i++)
     {

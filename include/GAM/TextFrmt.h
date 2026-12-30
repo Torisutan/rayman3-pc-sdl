@@ -37,7 +37,7 @@ struct stTfmtStatus_ {
     float xCurCharZoom;
     float xCurCharWidth;
     struct tdstObjectsTablesList_* hSourceObjectTable;
-    char cJustificationMode;
+    signed char cJustificationMode;
 };
 
 extern struct stInfoTextAffiche_ g_stInfoTextAffiche[30];

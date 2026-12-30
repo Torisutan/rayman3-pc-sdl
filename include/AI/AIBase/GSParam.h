@@ -39,7 +39,7 @@ union tduGetSetParam_ {
     unsigned int ulValue;
     short wValue;
     unsigned short uwValue;
-    char cValue;
+    signed char cValue;
     unsigned char ucValue;
 
     struct MTH3D_tdstVector_ vValue;
@@ -92,7 +92,7 @@ union tduGetSetParamForNode_ {
     unsigned int ulValue;
     short wValue;
     unsigned short uwValue;
-    char cValue;
+    signed char cValue;
     unsigned char ucValue;
     union RGBAStruct_ ColorValue;
     char *szString;

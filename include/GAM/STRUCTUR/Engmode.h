@@ -90,7 +90,7 @@ struct tdstEngineStructure_ {
     unsigned char ucNbLanguages;
     unsigned char bEngineFrozen;
     unsigned char bResurection;
-    char cCameraMode;
+    signed char cCameraMode;
     unsigned char ucCurrentImportance;
     unsigned int ulNumberOfSOLAllocated;
     unsigned int ulNumberOfSOLLoaded;
@@ -106,7 +106,7 @@ struct tdstLanguageStructure_ {
 };
 
 extern struct tdstEngineStructure_ g_stEngineStructure;
-extern char g_cIsLevelOk;
+extern signed char g_cIsLevelOk;
 
 enum tdeEngineMode_
 {

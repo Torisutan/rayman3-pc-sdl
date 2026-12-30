@@ -43,8 +43,8 @@ struct tdst_WhileInfo_ a_stWhileInfo[50];
 
 struct tdstNodeInterpret_ *__cdecl fn_p_stSkipThenElseParameter(struct tdstNodeInterpret_ *p_stTree, struct tdstNodeInterpret_ *p_stTreeInit);
 
-char gcSimulateRelease = 1;
-char gcSimulateNotU64 = 0;
+signed char gcSimulateRelease = 1;
+signed char gcSimulateNotU64 = 0;
 int iNumWhile = 0;
 unsigned char g_ucNRule;
 struct tdstIntelligence_* g_p_stIntelligence;
@@ -230,8 +230,8 @@ struct tdstNodeInterpret_ *fn_p_stIfNotU64(struct HIE_tdstSuperObject_ *p_SuperO
 struct tdstNodeInterpret_* fn_p_stIfKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     struct tdstNodeInterpret_	*p_stTreeInit=p_stTree-1;
-    char				cMax;
-    char				cInvert = 0;
+    signed char				cMax;
+    signed char				cInvert = 0;
 
     if(M_eKeyWordIdInterpret(p_stTreeInit) == eKeyWord_If)
     {

@@ -31,7 +31,7 @@ struct DNM_stDynamicsAdvancedBlock {
     struct MTH3D_tdstVector_ m_stInertiaTranslation;
     struct MTH3D_tdstVector_ m_stGroundNormal;
     struct MTH3D_tdstVector_ m_stWallNormal;
-    char m_cCollideCounter;
+    signed char m_cCollideCounter;
 };
 
 struct DNM_stDynamicsBaseBlock {

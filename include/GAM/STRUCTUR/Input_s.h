@@ -73,7 +73,7 @@ struct tdst_EntryActions_ {
     struct IPT_tdstEntryElement_* hDemoLaunch;
 };
 
-extern char g_cChooseLevel;
+extern signed char g_cChooseLevel;
 extern struct tdst_EntryActions_ g_st_3DOS_EntryActions;
 extern unsigned char g_ucSCTDisplaySectors;
 

@@ -57,12 +57,17 @@ Nothing goes into BUGS.md before the retail program shows the same: the 209 func
 No raw values: a parameter or field that takes one of several values has an enum type, defined in the module's header if there is none, and
 the callers write its members. Not a byte or an `int` with `254` in the call.
 
+`char` is for text. A number or flag of 8 bits is `signed char` or `unsigned char`: a plain `char` is unsigned on ARM, and `tools/gcc.py` compiles that way.
+
+MSVC `/W4 /permissive-` and `/analyze` were read to the end on 2026-12-30 (`tools/warnings.py`, `tools/warnings.py C4018` shows the places); a kind at 0
+is in `ERRORS` of `tools/syntax.py`. Left on purpose: C4100 (functions of a table share their parameters), C4244 (settled with the CPA types), C4201 (standard
+since C11), C5205 (maplay, will be replaced), C28251 (`WinMain`, goes with SDL), and of `/analyze` the pattern "report the error, go on". A new kind is a finding.
+
 Stop and ask only for what the user alone can decide. Bugs of the engine go into BUGS.md, errors of the decompilation into DECOMP_ERRORS.md.
 
 ## Steps
 
-- [ ] MSVC `/W4 /WX /permissive-` and `/analyze`, warning by warning: `tools/warnings.py` counts them, `tools/warnings.py C4018` shows the places. A kind that is at 0 goes into `ERRORS` of `tools/syntax.py`. `/permissive-` is on. Left on purpose: C4201 (standard since C11), C5205 (maplay, will be replaced), C28251 (`WinMain` without annotations, goes with SDL). `/analyze`: 274 places on 2026-12-30; the uninitialized variables, bounds and bit operations were read (bugs 28 to 33), of the possible null pointers the unusual ones; most are the pattern "report the error, go on", which stays. C4100 stays (functions of a table share their parameters), C4244 is settled with the CPA types (looked through by pattern, about 130 of 378 lines read: all meant); the libraries in `build/ref/lib` do not count
-- [ ] gcc and clang on Linux, `tools/gcc.py`, `tools/gcc.py clang`: 0 errors. All kinds were read on 2026-12-30 except `unused-parameter`, `unused-but-set`, `char-subscripts` and `missing-braces` (bugs 34 to 37). Left on purpose: `bitwise-instead-of-logical` (both sides read their parameters), the conditions of the open bugs. Undefined behaviour while the game runs: `tools/build.py clang-ubsan -DR3_UBSAN=ON`, then `tools/ref/sanitize.py` with `R3_PORT=clang-ubsan`. Its result over all levels is `build/ref/clang-ubsan.txt`; left on purpose: the macros of DirectX 8, `a_stMatrix - 1` in `PC_DrawList.c`, the flat water in `PC_WaterFx.cpp`
+- [ ] gcc and clang on Linux, `tools/gcc.py`, `tools/gcc.py clang`: 0 errors. Next: the C++ files, which it does not compile yet, also for plain `char`; then `-Wconversion` where the level loader reads. All kinds were read on 2026-12-30 (bugs 34 to 37); the variables that are set and never used are the programmers' own. Left on purpose: `bitwise-instead-of-logical` (both sides read their parameters), the conditions of the open bugs. Undefined behaviour while the game runs: `tools/build.py clang-ubsan -DR3_UBSAN=ON`, then `tools/ref/sanitize.py` with `R3_PORT=clang-ubsan`. Its result over all levels is `build/ref/clang-ubsan.txt`; left on purpose: the macros of DirectX 8, `a_stMatrix - 1` in `PC_DrawList.c`, the flat water in `PC_WaterFx.cpp`
 - [ ] names, file by file from the table
 - [ ] CPA's basic types in place of the decompiler's `int`, `long`, `float`, `unsigned char`: `MTH_tdxReal`, `ACP_tdxBool`, `ACP_tdxIndex`, the handles; module by module, by tool, `same.py` proves that no code changes
 - [ ] no raw values: numbers that stand for something become members of an enum or named constants, flags get names, offsets into bytes become struct fields; where the enum is missing, it is defined (rule of the user, 2026-12-30). `tools/trim.py` counts what is left

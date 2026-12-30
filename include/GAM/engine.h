@@ -4,8 +4,8 @@
 extern int bChangedGamedataDirectory;
 extern unsigned char g_a4_ucSectorDisplayPriority[4];
 extern unsigned char g_bSectorDisplayPriorityFixed;
-extern char GLI_g_AfterEffect;
-extern char GLI_g_StereoVisionMode;
+extern signed char GLI_g_AfterEffect;
+extern signed char GLI_g_StereoVisionMode;
 
 void DEMO_fn_vCloseFirstInit(void);
 void ENG_vClearCop0Register24(void);

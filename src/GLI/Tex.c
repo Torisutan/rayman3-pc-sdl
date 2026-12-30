@@ -412,8 +412,8 @@ BOOL FUN_004717b0(char *p_szFileName, ACP_tdxHandleOfMaterial *p_hMaterial)
 
 long FUN_00471880(struct GLI_tdstTexture_ *p_stTexture, long lFormat)
 {
-    char cPixelSize = 0;
-    char cNumberOfLod;
+    signed char cPixelSize = 0;
+    signed char cNumberOfLod;
 
     if (lFormat == 8)
         cPixelSize = 1;

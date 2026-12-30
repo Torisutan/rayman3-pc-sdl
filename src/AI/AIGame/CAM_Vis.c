@@ -51,7 +51,7 @@ __inline float MTH3D_xVectorGap(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_t
     return MTH_xSqrt(xResult);
 }
 
-char CAM_fn_cIsSectorInCollisionList(struct HIE_tdstSuperObject_*	_hFirstSector, struct HIE_tdstSuperObject_* _hTestSector)
+signed char CAM_fn_cIsSectorInCollisionList(struct HIE_tdstSuperObject_*	_hFirstSector, struct HIE_tdstSuperObject_* _hTestSector)
 {
 
 	int												i;
@@ -65,7 +65,7 @@ char CAM_fn_cIsSectorInCollisionList(struct HIE_tdstSuperObject_*	_hFirstSector,
 	return 0;
 }
 
-char CAM_fn_cSendSegmentInDynamicWorld
+signed char CAM_fn_cSendSegmentInDynamicWorld
 (
 	struct MTH3D_tdstVector_			*_p_stSource,
 	struct MTH3D_tdstVector_			*_p_stDest,
@@ -118,7 +118,7 @@ char CAM_fn_cSendSegmentInDynamicWorld
 	return 0;
 }
 
-char CAM_fn_cSendSegment
+signed char CAM_fn_cSendSegment
 (
 	struct CAM_tdstUpdateCamera_	*_p_stStruct,
 	struct MTH3D_tdstVector_		*_p_stSource,
@@ -138,7 +138,7 @@ char CAM_fn_cSendSegment
 	struct HIE_tdstSuperObject_*						hCurrentSectorPerso;
 	struct HIE_tdstSuperObject_*						hCurrentSectorCamera;
 	struct HIE_tdstSuperObject_*						hSectorInCollision;
-	char											cVisibilityWithDynWorld;
+	signed char											cVisibilityWithDynWorld;
 
 	if(MTH3D_M_bEqualVector(_p_stSource, _p_stDest))
 		return 0;
@@ -322,7 +322,7 @@ char CAM_fn_cSendSegment
 	return 0;
 }
 
-char CAM_fn_cSendMultiSegment
+signed char CAM_fn_cSendMultiSegment
 (
 struct CAM_tdstUpdateCamera_	*_p_stStruct,
 struct MTH3D_tdstVector_		*_p_stSourcePos,
@@ -395,7 +395,7 @@ struct tdstCineinfo_*	_hCineinfo
     return 0;
 }
 
-char CAM_fn_cCameraCantGo
+signed char CAM_fn_cCameraCantGo
 (
 	struct CAM_tdstUpdateCamera_	*_p_stStruct,
 	struct MTH3D_tdstVector_		*_p_stSourcePos,
@@ -414,7 +414,7 @@ char CAM_fn_cCameraCantGo
 	);
 }
 
-char CAM_fn_cCameraCantGoFailure
+signed char CAM_fn_cCameraCantGoFailure
 (
 struct CAM_tdstUpdateCamera_	*_p_stStruct,
 struct MTH3D_tdstVector_		*_p_stSourcePos,
@@ -444,7 +444,7 @@ struct MTH3D_tdstVector_		*_p_stTargetPos
     );
 }
 
-char CAM_fn_cCameraCantSee(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stSourcePos, struct MTH3D_tdstVector_* _p_stTargetPos)
+signed char CAM_fn_cCameraCantSee(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stSourcePos, struct MTH3D_tdstVector_* _p_stTargetPos)
 {
     if (cCanTestStatic)
     {
@@ -453,16 +453,16 @@ char CAM_fn_cCameraCantSee(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH
     return CAM_fn_cSendMultiSegment(_p_stStruct, _p_stSourcePos, _p_stTargetPos, CAM_g_stCameraConstants.xRayCameraSphereToSee1, CAM_g_stCameraConstants.xRayCameraSphereToSee2, CAM_g_stCameraConstants.xNumRayCameraCanSee, _p_stStruct->hCineinfo);
 }
 
-char CAM_fn_cIsWantedPosIncorrect
+signed char CAM_fn_cIsWantedPosIncorrect
 (
 	struct CAM_tdstUpdateCamera_	*_p_stStruct,
 	struct MTH3D_tdstVector_		*_p_stWantedPos,
-	char					_cMode
+	signed char					_cMode
 )
 {
 
 	struct MTH3D_tdstVector_	stTempVector;
-	char				cCant;
+	signed char				cCant;
 
 	MTH3D_M_vSubVector(&stTempVector, _p_stWantedPos, &_p_stStruct->stTargetedPersoRealPos);
 	if(MTH_M_bLess(MTH3D_M_xNormVector(&stTempVector), CAM_C_xMinDistPersoToComputePos))
@@ -488,12 +488,12 @@ char CAM_fn_cIsWantedPosIncorrect
 	return 0;
 }
 
-char CAM_fn_cFindCorrectPosWithDir
+signed char CAM_fn_cFindCorrectPosWithDir
 (
 	struct CAM_tdstUpdateCamera_	*_p_stStruct,
 	struct MTH3D_tdstVector_		*_p_stDir,
 	struct MTH3D_tdstVector_		*_p_stCompute,
-	char					_cMode
+	signed char					_cMode
 )
 {
 
@@ -558,13 +558,13 @@ float CAM_fnx_ComputePosPound(struct CAM_tdstUpdateCamera_* _pst_Struct, struct 
     return x_Pound;
 }
 
-char CAM_fnc_IsDirectionCorrect
+signed char CAM_fnc_IsDirectionCorrect
 (
 	struct CAM_tdstUpdateCamera_	*_p_stStruct,
 	struct MTH3D_tdstVector_		*_pst_Dir,
 	MTH_tdxReal				_x_Pound,
 	MTH_tdxReal				_x_PoundRef,
-	char					_c_Mode
+	signed char					_c_Mode
 )
 {
 
@@ -625,7 +625,7 @@ int CAM_fni_ComparePositions(const void * _pv_Elem1, const void * _pv_Elem2)
     return (xPound2 > xPound1) ? -1 : ((xPound2 == xPound1) ? 0 : 1);
 }
 
-void CAM_fn_vFillVectorArray(struct CAM_tdstUpdateCamera_ *_p_stStruct, char _cMode)
+void CAM_fn_vFillVectorArray(struct CAM_tdstUpdateCamera_ *_p_stStruct, signed char _cMode)
 {
 
 	struct MTH3D_tdstVector_						stAxis, stTempVector, *p_stDir;
@@ -728,11 +728,11 @@ void CAM_fn_vFillVectorArray(struct CAM_tdstUpdateCamera_ *_p_stStruct, char _cM
 	stStruct.hCineinfo->eState = eState;
 }
 
-char CAM_fn_cFindNewGoodIdealPos
+signed char CAM_fn_cFindNewGoodIdealPos
 (
 	struct CAM_tdstUpdateCamera_ *_p_stStruct,
 	struct MTH3D_tdstVector_ 	*_p_stComputeVector,
-	char					_cMode
+	signed char					_cMode
 )
 {
 	unsigned long		ulCounter;
@@ -801,7 +801,7 @@ void CAM_fn_vForceFailureVisibility(struct CAM_tdstUpdateCamera_ *_p_stStruct)
 {
 
 	struct MTH3D_tdstVector_	stComputeVector, stTempVector;
-	char				cMode;
+	signed char				cMode;
 
 	cMode = C_mode_MUSTSEE|C_mode_FAILURE;
 	if(CONSTANT_FORCEBESTPOS)
@@ -831,7 +831,7 @@ void CAM_fn_vTestBadDistance(struct CAM_tdstUpdateCamera_ *_p_stStruct)
 {
 
 	struct MTH3D_tdstVector_	stTempVector, stComputeVector;
-	char				cMode;
+	signed char				cMode;
 
 	if
 	(
@@ -976,7 +976,7 @@ void CAM_fn_vTestBadVisibility(struct CAM_tdstUpdateCamera_	*_p_stStruct)
 
 void CAM_fn_vTestOppositeCollision(struct CAM_tdstUpdateCamera_* _p_stStruct)
 {
-    char cMode;
+    signed char cMode;
     struct MTH3D_tdstVector_ stCameraMove;
 
     if ((_p_stStruct->hCineinfo->eState != CAM_e_State_GoToOptimal) && (_p_stStruct->hCineinfo->eState != CAM_e_State_GoToComputedOptimal))
@@ -1067,7 +1067,7 @@ void CAM_fn_vMakeAsNewIdealPosition(struct CAM_tdstUpdateCamera_* _p_stStruct, s
     MTH3D_M_vCopyVector(&_p_stStruct->hCineinfo->stLastFailedWanted, _p_stPosition);
 }
 
-char CAM_fn_cCanResetConstraintMoveVisFailure(struct CAM_tdstUpdateCamera_ *_p_stStruct, struct MTH3D_tdstVector_ *_p_stWanted)
+signed char CAM_fn_cCanResetConstraintMoveVisFailure(struct CAM_tdstUpdateCamera_ *_p_stStruct, struct MTH3D_tdstVector_ *_p_stWanted)
 {
 
 	struct MTH3D_tdstVector_	stTempVector, stTempVector1;
@@ -1122,7 +1122,7 @@ void CAM_fn_vCheckForABetterPos(struct CAM_tdstUpdateCamera_ *_p_stStruct)
 {
 
     struct MTH3D_tdstVector_	stComputeVector;
-    char				cRes;
+    signed char				cRes;
 
         _p_stStruct->hCineinfo->xCounter1 = MTH_M_xAdd(_p_stStruct->hCineinfo->xCounter1,g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime);
 

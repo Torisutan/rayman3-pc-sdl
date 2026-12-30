@@ -80,7 +80,7 @@ void fn_vInsertPersoAtPositionInList(struct tdstList_* p_List, struct HIE_tdstSu
         fn_vOnAIErm_M_UpdateLastError(14, NULL);
 }
 
-char fn_bFindPersoInList(struct tdstList_* p_List, struct HIE_tdstSuperObject_* p_Perso)
+signed char fn_bFindPersoInList(struct tdstList_* p_List, struct HIE_tdstSuperObject_* p_Perso)
 {
     unsigned char ucPosition;
 
@@ -91,7 +91,7 @@ char fn_bFindPersoInList(struct tdstList_* p_List, struct HIE_tdstSuperObject_* 
     return (char)(ucPosition < p_List->ucNbElt);
 }
 
-char fn_bFindModelInList(struct tdstList_* p_List, struct AI_tdstAIModel_* _p_stModel)
+signed char fn_bFindModelInList(struct tdstList_* p_List, struct AI_tdstAIModel_* _p_stModel)
 {
     unsigned char ucPosition;
 
@@ -102,7 +102,7 @@ char fn_bFindModelInList(struct tdstList_* p_List, struct AI_tdstAIModel_* _p_st
     return (char)(ucPosition < p_List->ucNbElt);
 }
 
-char fn_bFindFamilyInList(struct tdstList_* p_List, struct tdstFamilyList_* hFamily)
+signed char fn_bFindFamilyInList(struct tdstList_* p_List, struct tdstFamilyList_* hFamily)
 {
     unsigned char ucPosition;
 
@@ -113,7 +113,7 @@ char fn_bFindFamilyInList(struct tdstList_* p_List, struct tdstFamilyList_* hFam
     return (char)(ucPosition < p_List->ucNbElt);
 }
 
-char fn_bFindPersoAndDeleteInList(struct tdstList_* p_List, struct HIE_tdstSuperObject_* p_Perso)
+signed char fn_bFindPersoAndDeleteInList(struct tdstList_* p_List, struct HIE_tdstSuperObject_* p_Perso)
 {
     unsigned char ucPosition;
     unsigned char ucI;
@@ -354,12 +354,12 @@ struct HIE_tdstSuperObject_* fn_p_stGetPersoInList(struct tdstList_* p_List, uns
         return p_List->p_hTabElt[ucPosition];
 }
 
-struct tdstNodeInterpret_ * fn_p_stListSelect(struct tdstList_ * p_List, char b_cInverse, struct tdstNodeInterpret_ *p_stTree)
+struct tdstNodeInterpret_ * fn_p_stListSelect(struct tdstList_ * p_List, signed char b_cInverse, struct tdstNodeInterpret_ *p_stTree)
 {
     struct HIE_tdstSuperObject_* *p_p_stPerso;
     struct tdstList_ stWorkList;
     struct HIE_tdstSuperObject_* a_hWorkElt[UCHAR_MAX];
-    char b_cCondResult;
+    signed char b_cCondResult;
     struct tdstNodeInterpret_ * p_stTreeSv = p_stTree;
     struct tdstGetSetParam_ stParam;
 
@@ -385,7 +385,7 @@ struct tdstNodeInterpret_ * fn_p_stListSelect(struct tdstList_ * p_List, char b_
     return (p_stTree);
 }
 
-struct tdstNodeInterpret_* fn_p_stListSort(struct tdstList_* p_List, unsigned char ucWantedNbElt, char b_cIncrease, struct tdstNodeInterpret_* p_stTree)
+struct tdstNodeInterpret_* fn_p_stListSort(struct tdstList_* p_List, unsigned char ucWantedNbElt, signed char b_cIncrease, struct tdstNodeInterpret_* p_stTree)
 {
     struct HIE_tdstSuperObject_** p_p_stPerso;
     struct HIE_tdstSuperObject_* p_stPerso;

@@ -839,8 +839,8 @@ ACP_tdxBool HIE_fn_bSendSPOToFixViewport(struct GLD_tdstViewportAttributes_* p_s
 {
     short xI;
     struct HIE_tdstSuperObject_** hSPO;
-    char cSaveSinusEffectState;
-    char cSaveGlobalFog;
+    signed char cSaveSinusEffectState;
+    signed char cSaveGlobalFog;
 
     cSaveGlobalFog = GLI_cGlobalFogIsOn;
     GLI_cGlobalFogIsOn = 0;

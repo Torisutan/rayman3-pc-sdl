@@ -25,10 +25,10 @@ struct LST2_tdstAnchorToSAV2_tdxHandleToElementDyn {
 struct SAV2_MenuOptionHeader_ {
     float fCenteringX;
     float fCenteringY;
-    char bWideScreen;
-    char bVibration;
-    char bInversionHor;
-    char bInversionVert;
+    signed char bWideScreen;
+    signed char bVibration;
+    signed char bInversionHor;
+    signed char bInversionVert;
     short a13_wUnknown0C[13];
     short a13_wUnknown26[13];
 };

@@ -53,7 +53,7 @@ void __cdecl WPARCLST_fn_vAdd(struct WP_tdstListOfArc_* hListOfArc, struct WP_td
                               long lWeight, unsigned long ulCapability)
 {
     struct WP_tdstArc_* hNewArc;
-    char bOK = 0;
+    signed char bOK = 0;
     int i;
     struct WP_tdstArc_* hElement;
 

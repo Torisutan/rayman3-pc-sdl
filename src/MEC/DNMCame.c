@@ -166,7 +166,7 @@ void __cdecl DNM_fn_vDynamicsTakeCareOfLastMove (struct MTH3D_tdstVector_ *_p_st
 
 void __cdecl DNM_fn_vDynamicsCameraPositionParsing (
 	MTH_tdxReal _xSpeed, MTH_tdxReal _xIncSpeed, MTH_tdxReal _xDecSpeed, MTH_tdxReal _xLastNorm,
-	char _cIgnoreParsing, char _cIgnoreInertia,
+	signed char _cIgnoreParsing, signed char _cIgnoreInertia,
 	struct MTH3D_tdstVector_ *_p_stActualPos, struct MTH3D_tdstVector_ *_p_stShiftingSrc,
 	struct MTH3D_tdstVector_ *_p_stDestPos, struct MTH3D_tdstVector_ *_p_stShiftingResult)
 {
@@ -239,7 +239,7 @@ void __cdecl DNM_fn_vDynamicsCameraPositionParsing (
 	MTH3D_M_vAddVector(_p_stDestPos, _p_stActualPos, _p_stShiftingResult);
 }
 
-float DNM_fn_xDynamicsCameraAngleParsing(float _xSpeed, float _xIncSpeed, float _xDecSpeed, float _xRequestAngle, float _xLastAngle, char _cIgnoreParsing, char _cIgnoreInertia)
+float DNM_fn_xDynamicsCameraAngleParsing(float _xSpeed, float _xIncSpeed, float _xDecSpeed, float _xRequestAngle, float _xLastAngle, signed char _cIgnoreParsing, signed char _cIgnoreInertia)
 {
     float xAngle;
     float xRetAngle;
@@ -432,7 +432,7 @@ long CAM_lHaveITakeSThgIntoTheMug(
 	struct GMT_tdstCollideMaterial_* hCollMat;
 	GMT_tdxMask xCollMask;
 	ACP_tdxBool bWater;
-	char bLessDetected = 0;
+	signed char bLessDetected = 0;
 	struct MTH3D_tdstVector_ stStartVec, stTempVec;
 
 	POS_fn_vGetTranslationVector(_p_stStartPosition, &stStartVec);
@@ -504,7 +504,7 @@ ACP_tdxBool CAM_fn_bVectorIsNull(struct MTH3D_tdstVector_ *_p_stVector, MTH_tdxR
 	return (MTH_M_bIsNullWithEpsilon(xVal,_xEpsilon));
 }
 
-char __cdecl MTH_bCompareVectors (struct MTH3D_tdstVector_ *_p_stFirst, struct MTH3D_tdstVector_ *_p_stSecond, MTH_tdxReal _xEpsilon)
+signed char __cdecl MTH_bCompareVectors (struct MTH3D_tdstVector_ *_p_stFirst, struct MTH3D_tdstVector_ *_p_stSecond, MTH_tdxReal _xEpsilon)
 {
 	struct MTH3D_tdstVector_ stTempPoint;
 
@@ -513,7 +513,7 @@ char __cdecl MTH_bCompareVectors (struct MTH3D_tdstVector_ *_p_stFirst, struct M
 	return CAM_fn_bVectorIsNull(&stTempPoint, _xEpsilon);
 }
 
-char __cdecl CAM_fn_cNormalHere (struct MTH3D_tdstVector_ *_p_stArray, struct MTH3D_tdstVector_ *_p_stVector, unsigned int uiNum)
+signed char __cdecl CAM_fn_cNormalHere (struct MTH3D_tdstVector_ *_p_stArray, struct MTH3D_tdstVector_ *_p_stVector, unsigned int uiNum)
 {
 	unsigned int uiIndex;
 
@@ -542,7 +542,7 @@ struct DNM_stMecObstacle * __cdecl DNM_p_stObstacleCameraObstacle (
 	struct MTH3D_tdstVector_ a_stNormals[CAM_C_MaxDNMNormals];
 	struct MTH3D_tdstVector_ a_stCross[CAM_C_MaxDNMNormals];
 	unsigned int uiNumNormals = 0, uiNumCross = 0;
-	char cWantSecond, cNormalHere;
+	signed char cWantSecond, cNormalHere;
 
 	struct MTH3D_tdstVector_ a_stVectors[11];
 	struct MTH3D_tdstVector_ *p_stObstacleNorm = a_stVectors;

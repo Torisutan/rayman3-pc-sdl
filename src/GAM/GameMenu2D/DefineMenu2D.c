@@ -1054,7 +1054,7 @@ void FUN_0045a740(void)
     }
 }
 
-void fn_vChangeCurrentValue(char Value)
+void fn_vChangeCurrentValue(signed char Value)
 {
     if (aMenu2DPages[g_CurrentMenu2DPage].aValue[g_CurrentSelection] != Value)
     {

@@ -25,7 +25,7 @@ void FUN_00485800(void);
 void FUN_00491400(unsigned char *p_ucDst, unsigned char *p_ucSrc, long lWidth, long lHeight);
 BOOL FUN_004914b0(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer);
 BOOL FUN_004914d0(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer);
-long FUN_00496b90(char cPixelSize, char cNumberOfLod, long lHeight, long lWidth);
+long FUN_00496b90(signed char cPixelSize, signed char cNumberOfLod, long lHeight, long lWidth);
 
 void GLI_fn_vFreeSurfaceForBlit(IDirect3DSurface8 **pp_stSurface);
 void __cdecl GLI_fn_vBlitSurfaceForBlitInBackBuffer(IDirect3DSurface8 *p_stSurface, long lWidth, long lHeight, long lLeft, long lTop, long lRight, long lBottom, long lParam);

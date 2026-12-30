@@ -268,7 +268,7 @@ void fn_vPlayLastEventsBeforeRestart(struct HIE_tdstSuperObject_ *p_stSuperObjec
     struct tdstState_ * h_State;
     struct tdstAnim3d_ *p_stAnim;
     struct tdstEvent_ *p_stEvent;
-    char i;
+    signed char i;
 
     h_3dData = M_GetMSHandle(p_stSuperObject, 3dData);
     h_State = fn_h3dDataGetCurrentState(h_3dData);

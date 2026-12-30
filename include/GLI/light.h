@@ -17,7 +17,7 @@ struct tdstFogParams_ {
     struct GEO_tdstColor_ stColor;
 };
 
-extern char GLI_cGlobalFogIsOn;
+extern signed char GLI_cGlobalFogIsOn;
 extern unsigned char GLI_g_bSaveFog;
 extern struct tdstFogParams_ GLI_g_stSaveFog;
 extern struct GEO_tdstColor_ GLI_stFogColor;
@@ -50,7 +50,7 @@ void GLI_vClearListOfLightInViewport(struct GLD_tdstViewportAttributes_ *p_stVpt
 void GLI_vFogOff(void);
 void GLI_vFogOn(void);
 void GLI_vPopLightsInViewport(struct GLD_tdstViewportAttributes_ *p_stVpt , unsigned long lNbLightsToPop);
-void GLI_vResetTableOfActiveLightsForChar(char _cValue);
+void GLI_vResetTableOfActiveLightsForChar(signed char _cValue);
 void GLI_vSetFog2(MTH_tdxReal xBlendStart, MTH_tdxReal xDepthStart, MTH_tdxReal xBlendEnd, MTH_tdxReal xDepthEnd, MTH_tdxReal xInfinite, struct GEO_tdstColor_ *p_stFogColor);
 void GLI_xGetLightColor(struct GLI_tdstLight_* p_stLight, struct GEO_tdstColor_* p_stColor);
 void GLI_xSetViewportLightsOnOff(unsigned char bOnOff);
