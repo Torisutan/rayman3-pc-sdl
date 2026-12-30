@@ -1334,7 +1334,7 @@ void FUN_004ecfb0(struct CAM_Shooter_* pcs)
                 xDist = MTH3D_M_xNormVector(&vDiff);
                 for (i = 0; i < pcs->iNumberOfMainActors; i++)
                 {
-                    MTH3D_M_vAddVector(&vCenter, &pcs->apMainActors[i]->hGlobalMatrix->stTransformMatrix.stCol_3, &vVectorZ);
+                    MTH3D_M_vAddVector(&vCenter, (struct MTH3D_tdstVector_ *)&pcs->apMainActors[i]->hGlobalMatrix->stTransformMatrix.stCol_3, &vVectorZ);
                     if (INT_fn_bIntersectSemiAxeWithSphere(&vOrigin, &vDir, &vCenter, 2.0f, &bBack, &xT, &vIntersect, &vNormal))
                     {
                         MTH3D_M_vSubVector(&vDiff, &vOrigin, &vIntersect);
@@ -2277,7 +2277,7 @@ __inline void fn_InitStrafeLockMode(struct CAM_Shooter_* pcs)
         pcs->pLockedActor = *pcs->apExternDsgVarPerso[0];
         if (fn_bIsValidObject(pcs->pLockedActor))
         {
-            MTH3D_M_vSubVector(&vTemp1, pcs->pTargetActor_position, &pcs->pLockedActor->hGlobalMatrix->stTransformMatrix.stCol_3);
+            MTH3D_M_vSubVector(&vTemp1, pcs->pTargetActor_position, (struct MTH3D_tdstVector_ *)&pcs->pLockedActor->hGlobalMatrix->stTransformMatrix.stCol_3);
             vTemp1.xZ = 0.0f;
             if (MTH3D_M_bIsNullVector(&vTemp1))
                 fn_GetPersoNegativeSighting(&pcs->vRefAxis, pcs->pTargetActor);
@@ -2318,7 +2318,7 @@ unsigned char fn_StrafeLockMode(struct CAM_Shooter_* pcs)
         pcs->pLockedActor = *pcs->apExternDsgVarPerso[0];
         if (fn_bIsValidObject(pcs->pLockedActor))
         {
-            MTH3D_M_vSubVector(&vTemp1, pcs->pTargetActor_position, &pcs->pLockedActor->hGlobalMatrix->stTransformMatrix.stCol_3);
+            MTH3D_M_vSubVector(&vTemp1, pcs->pTargetActor_position, (struct MTH3D_tdstVector_ *)&pcs->pLockedActor->hGlobalMatrix->stTransformMatrix.stCol_3);
             vTemp2.xX = vTemp1.xX;
             vTemp2.xY = vTemp1.xY;
             vTemp2.xZ = 0.0f;

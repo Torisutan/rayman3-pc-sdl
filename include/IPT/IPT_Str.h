@@ -4,9 +4,9 @@
 #include "IPT/IPT_Main.h"
 
 struct IPT_tdstCommandElement_ {
-    int p_szCommandName;
-    int p_szCommand;
-    int p_szHelpLine;
+    char *p_szCommandName;
+    char *p_szCommand;
+    char *p_szHelpLine;
     unsigned char ucNumberOfParamMin;
     unsigned char ucNumberOfParamMax;
     unsigned char ucState;
@@ -15,8 +15,8 @@ struct IPT_tdstCommandElement_ {
 struct IPT_tdstEntryElement_ {
     unsigned int ulNumberOfKeyWordElement;
     struct IPT_tdstKeyWordElement_* d_stKeyWordElementArray;
-    int p_szActionName;
-    int p_szEntryName;
+    char *p_szActionName;
+    char *p_szEntryName;
     int lState;
     float xAnalogicValue;
     unsigned char bIsActivate;

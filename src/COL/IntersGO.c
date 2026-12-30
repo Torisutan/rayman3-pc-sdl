@@ -11,7 +11,6 @@
 #include "MTH.h"
 #include "POS.h"
 
-typedef struct MTH3D_tdstVector_ COL_tda8st8VerticesBox[COL_C_xNbVerticesPerBox];
 
 
 unsigned int g_xMask = 0;
@@ -109,7 +108,7 @@ ACP_tdxBool INT_fn_bIntersectSegmentWithFaceOfCollideObject ( struct MTH3D_tdstV
 			case GEO_C_xElementIndexedTriangles :
 				if ( g_xMask != 0 )
 				{
-					GEO_vGetGameMaterialOfIndexedTriangles( p_stGeomObj, xElementIndex, &hMaterial );
+					GEO_vGetGameMaterialOfIndexedTriangles( (ACP_tdxHandleOfObject)p_stGeomObj, xElementIndex, &hMaterial );
 					if ( hMaterial != NULL )
 					{
 						hCM = GMT_fn_hGetCollideMaterial( hMaterial );
@@ -255,7 +254,7 @@ ACP_tdxBool INT_fn_bIntersectSegmentWithFaceOfCollideObject ( struct MTH3D_tdstV
 					case GEO_C_xElementIndexedTriangles :
 						if (g_xMask != 0)
 						{
-							GEO_vGetGameMaterialOfIndexedTriangles( p_stGeomObj, xElementIndex, &hMaterial );
+							GEO_vGetGameMaterialOfIndexedTriangles( (ACP_tdxHandleOfObject)p_stGeomObj, xElementIndex, &hMaterial );
 							if ( hMaterial != NULL)
 							{
 								hCM = GMT_fn_hGetCollideMaterial( hMaterial );

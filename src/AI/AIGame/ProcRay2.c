@@ -1327,7 +1327,7 @@ struct tdstNodeInterpret_* fn_p_stSaveSinusEffectContext(struct HIE_tdstSuperObj
 
 struct tdstNodeInterpret_* fn_v_TranslateObjectsLinkedToSpos(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stParam, struct MTH3D_tdstVector_* _p_stTranslation, struct HIE_tdstSuperObject_* _hSpo, unsigned char _ucNbArrays)
 {
-    int TreatedObjects[1020];
+    void *TreatedObjects[1020];
     int NbOfTreatedObjects;
     struct tdstArray_* p_stArray;
     unsigned char ucVarId;
@@ -1344,7 +1344,7 @@ struct tdstNodeInterpret_* fn_v_TranslateObjectsLinkedToSpos(struct HIE_tdstSupe
     struct HIE_tdstSuperObject_* hPerso;
 
     NbOfTreatedObjects = 0;
-    TreatedObjects[NbOfTreatedObjects] = (int)_hSpo;
+    TreatedObjects[NbOfTreatedObjects] = _hSpo;
     NbOfTreatedObjects++;
     for (uc = 0; uc < _ucNbArrays; uc++)
     {
@@ -1363,7 +1363,7 @@ struct tdstNodeInterpret_* fn_v_TranslateObjectsLinkedToSpos(struct HIE_tdstSupe
                     hLinkedSpo = M_GetSetParam_SuperObjectValue(p_stParam);
                     if ((hLinkedSpo != NULL) && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hLinkedSpo))
                     {
-                        TreatedObjects[NbOfTreatedObjects] = (int)hLinkedSpo;
+                        TreatedObjects[NbOfTreatedObjects] = hLinkedSpo;
                         NbOfTreatedObjects++;
                         fn_v_TranslateOneSpoImmediateTeleportation(hLinkedSpo, _p_stTranslation);
                     }
@@ -1372,7 +1372,7 @@ struct tdstNodeInterpret_* fn_v_TranslateObjectsLinkedToSpos(struct HIE_tdstSupe
                     hWP = M_GetSetParam_WayPointValue(p_stParam);
                     if ((hWP != NULL) && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hWP))
                     {
-                        TreatedObjects[NbOfTreatedObjects] = (int)hWP;
+                        TreatedObjects[NbOfTreatedObjects] = hWP;
                         NbOfTreatedObjects++;
                         fn_v_TranslateOneWaypointImmediateTeleportation(hWP, _p_stTranslation);
                     }
@@ -1381,7 +1381,7 @@ struct tdstNodeInterpret_* fn_v_TranslateObjectsLinkedToSpos(struct HIE_tdstSupe
                     hGraph = M_GetSetParam_GraphValue(p_stParam);
                     if ((hGraph != NULL) && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hGraph))
                     {
-                        TreatedObjects[NbOfTreatedObjects] = (int)hGraph;
+                        TreatedObjects[NbOfTreatedObjects] = hGraph;
                         NbOfTreatedObjects++;
                         ulNumberOfWP = WPG_fn_lNumberOfWaypointOfGraph(hGraph);
                         for (nb = 0; nb < ulNumberOfWP; nb++)
@@ -1396,7 +1396,7 @@ struct tdstNodeInterpret_* fn_v_TranslateObjectsLinkedToSpos(struct HIE_tdstSupe
                     hPerso = fn_h_StandardGameGetSuperObject((M_GetSetParam_p_stEngineObjValue(p_stParam))->h_StandardGame);
                     if ((hPerso != NULL) && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hPerso))
                     {
-                        TreatedObjects[NbOfTreatedObjects] = (int)hPerso;
+                        TreatedObjects[NbOfTreatedObjects] = hPerso;
                         NbOfTreatedObjects++;
                         fn_v_TranslateOneCharacterImmediateTeleportation(hPerso, _p_stTranslation);
                     }
@@ -1410,7 +1410,7 @@ struct tdstNodeInterpret_* fn_v_TranslateObjectsLinkedToSpos(struct HIE_tdstSupe
 
 struct tdstNodeInterpret_* fn_v_RotateObjectsLinkedToSpos(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stParam, struct MAT_tdstTransformation_* p_stLocalSPORotation, struct HIE_tdstSuperObject_* _hSpo, unsigned char _ucNbArrays)
 {
-    int TreatedObjects[1020];
+    void *TreatedObjects[1020];
     int NbOfTreatedObjects;
     struct tdstArray_* p_stArray;
     unsigned char ucVarId;
@@ -1436,7 +1436,7 @@ struct tdstNodeInterpret_* fn_v_RotateObjectsLinkedToSpos(struct HIE_tdstSuperOb
         MAT_fn_vNormalize(&Transformation);
     }
     NbOfTreatedObjects = 0;
-    TreatedObjects[NbOfTreatedObjects] = (int)_hSpo;
+    TreatedObjects[NbOfTreatedObjects] = _hSpo;
     NbOfTreatedObjects++;
     for (uc = 0; uc < _ucNbArrays; uc++)
     {
@@ -1455,7 +1455,7 @@ struct tdstNodeInterpret_* fn_v_RotateObjectsLinkedToSpos(struct HIE_tdstSuperOb
                     hLinkedSpo = M_GetSetParam_SuperObjectValue(p_stParam);
                     if ((hLinkedSpo != NULL) && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hLinkedSpo))
                     {
-                        TreatedObjects[NbOfTreatedObjects] = (int)hLinkedSpo;
+                        TreatedObjects[NbOfTreatedObjects] = hLinkedSpo;
                         NbOfTreatedObjects++;
                         fn_v_RotateOneSpoLinkedToOneSPO(hLinkedSpo, &Transformation);
                     }
@@ -1464,7 +1464,7 @@ struct tdstNodeInterpret_* fn_v_RotateObjectsLinkedToSpos(struct HIE_tdstSuperOb
                     hWP = M_GetSetParam_WayPointValue(p_stParam);
                     if ((hWP != NULL) && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hWP))
                     {
-                        TreatedObjects[NbOfTreatedObjects] = (int)hWP;
+                        TreatedObjects[NbOfTreatedObjects] = hWP;
                         NbOfTreatedObjects++;
                         fn_v_RotateOneWayPointLinkedToOneSPO(hWP, &Transformation);
                     }
@@ -1473,7 +1473,7 @@ struct tdstNodeInterpret_* fn_v_RotateObjectsLinkedToSpos(struct HIE_tdstSuperOb
                     hGraph = M_GetSetParam_GraphValue(p_stParam);
                     if ((hGraph != NULL) && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hGraph))
                     {
-                        TreatedObjects[NbOfTreatedObjects] = (int)hGraph;
+                        TreatedObjects[NbOfTreatedObjects] = hGraph;
                         NbOfTreatedObjects++;
                         ulNumberOfWP = WPG_fn_lNumberOfWaypointOfGraph(hGraph);
                         for (nb = 0; nb < ulNumberOfWP; nb++)
@@ -1488,7 +1488,7 @@ struct tdstNodeInterpret_* fn_v_RotateObjectsLinkedToSpos(struct HIE_tdstSuperOb
                     hPerso = fn_h_StandardGameGetSuperObject((M_GetSetParam_p_stEngineObjValue(p_stParam))->h_StandardGame);
                     if ((hPerso != NULL) && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hPerso))
                     {
-                        TreatedObjects[NbOfTreatedObjects] = (int)hPerso;
+                        TreatedObjects[NbOfTreatedObjects] = hPerso;
                         NbOfTreatedObjects++;
                         fn_v_RotateOneCharacterLinkedToOneSPO(hPerso, &Transformation);
                     }

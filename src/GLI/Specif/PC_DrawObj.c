@@ -417,7 +417,7 @@ void FUN_00472740(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGe
         FUN_0047ea10();
         GLI_M_vTestSpriteVertices(4);
         GLI_fn_vTransformVertexUnknownInlined(&p_stObj->d_stListOfPoints[p_stSprite->xCenterPoint], p_stWorld, (struct MTH3D_tdstVector_ *)p_stMatrix->a4_a4_f[3]);
-        GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, p_stMatrix);
+        GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, (D3DMATRIX *)p_stMatrix);
         GLI_M_vLockSpriteVertices(4);
         DAT_007eb1ec[DAT_007eb1f0].stPosition.xX = DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xX = -(DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xX = DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xX = p_stSprite->hSprite->d_xSizeOfSprite->xX);
         DAT_007eb1ec[DAT_007eb1f0].stPosition.xZ = DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xZ = -(DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xZ = DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xZ = p_stSprite->hSprite->d_xSizeOfSprite->xY);
@@ -893,7 +893,7 @@ void FUN_00474130(struct MTH3D_tdstVector_ *p_stCenter, float xSizeX, float xSiz
     p_stMatrix->m[3][1] = p_stCenter->xY;
     p_stMatrix->m[3][2] = p_stCenter->xZ;
     p_stMatrix->m[3][3] = 1.0f;
-    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, p_stMatrix)))
+    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, (D3DMATRIX *)p_stMatrix)))
         return;
     GLI_M_vLockSpriteVertices(4);
     DAT_007eb1ec[DAT_007eb1f0 + 1].stPosition.xX = DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xX = -xSizeX;
@@ -2384,7 +2384,7 @@ void GLI_vDrawWorldOrthoPlanarOrientedSprite(struct MTH3D_tdstVector_ *p_stCente
     p_stMatrix->m[3][1] = p_stCenter->xY;
     p_stMatrix->m[3][2] = p_stCenter->xZ;
     p_stMatrix->m[3][3] = 1.0f;
-    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, p_stMatrix)))
+    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, (D3DMATRIX *)p_stMatrix)))
         return;
     stCorner.xX = MTH_M_xCos(xAngle) * xSizeX;
     stCorner.xY = MTH_M_xSin(xAngle) * xSizeY;
@@ -2926,7 +2926,7 @@ void FUN_00494200(struct GLI_tdstDrawSpriteList_ *p_stList)
     p_stGlobals->p_stObj = p_stList->p_stObj;
     lSavedMask = p_stGlobals->lDrawModeMask;
     p_stGlobals->lDrawModeMask &= ~0x400;
-    p_stSprite = p_stList->d_stSprite;
+    p_stSprite = (struct GLI_tdstDrawSprite_ *)p_stList->d_stSprite;
     p_stEnd = p_stSprite + p_stList->xNbSprites;
     for (; p_stSprite != p_stEnd; p_stSprite++)
     {
@@ -2966,7 +2966,7 @@ void FUN_00494200(struct GLI_tdstDrawSpriteList_ *p_stList)
                 stMatrix.a4_a4_f[3][3] = 1.0f;
                 bFirst = 0;
             }
-            FUN_00472740(p_stGlobals->p_stVpt, p_stGlobals->p_stObj, p_stSprite, &stMatrix);
+            FUN_00472740(p_stGlobals->p_stVpt, p_stGlobals->p_stObj, (struct GEO_tdstIndexedSprite_ *)p_stSprite, &stMatrix);
         }
     }
     p_stGlobals->lDrawModeMask = lSavedMask;

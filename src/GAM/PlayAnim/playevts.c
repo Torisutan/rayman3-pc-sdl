@@ -337,7 +337,7 @@ void fn_vPlayEvent(struct tdstEvent_* p_stEvent, unsigned char ucMode, struct HI
 			}
 			else
 				lChannel = -1;
-			SoundEvt.Id=GAM_fn_p_xGetEventOfEvent(p_stEvent);
+			SoundEvt.Id=(unsigned int)GAM_fn_p_xGetEventOfEvent(p_stEvent);
 			switch( FUN_0046e400(p_stEvent) )
 			{
 			case 1 :
@@ -368,7 +368,7 @@ void fn_vPlayEvent(struct tdstEvent_* p_stEvent, unsigned char ucMode, struct HI
 			struct tdst3dData_* h3dData = M_GetMSHandle(p_stSuperObject,3dData);
 
 			if (h3dData->h_CurrentCineActor && h3dData->h_CurrentCineActor->pCine)
-				h3dData->h_CurrentCineActor->pCine->lGenerateEvent = GAM_fn_p_xGetEventOfEvent(p_stEvent);
+				h3dData->h_CurrentCineActor->pCine->lGenerateEvent = (int)GAM_fn_p_xGetEventOfEvent(p_stEvent);
 		}
 		break;
 	case C_ucGENERIC_EVENT :
@@ -377,7 +377,7 @@ void fn_vPlayEvent(struct tdstEvent_* p_stEvent, unsigned char ucMode, struct HI
 			unsigned char ucTypeOfEvent;
 			struct HIE_tdstSuperObject_ *hSupObjTakenObject;
 
-			lEvent=GAM_fn_p_xGetEventOfEvent(p_stEvent);
+			lEvent=(int)GAM_fn_p_xGetEventOfEvent(p_stEvent);
 			ucTypeOfEvent=(unsigned char)(lEvent&0xff);
 
 			if ( (ucTypeOfEvent >= C_ucEvent_User0) && (ucTypeOfEvent <= C_ucEvent_User7) )

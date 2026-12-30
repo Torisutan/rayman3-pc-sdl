@@ -3,6 +3,6 @@
 
 struct GEO_tdstGeometricObject_;
 
-void GLI_DRV_vFreeVertexBuffersForElementsInObject(struct GEO_tdstGeometricObject_* pObj, int lFlag);
+void GLI_DRV_vFreeVertexBuffersForElementsInObject(struct GEO_tdstGeometricObject_* hObject, long lDrawMask);
 
 #endif

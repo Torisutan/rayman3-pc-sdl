@@ -2,7 +2,6 @@
 
 #include "MTH.h"
 
-typedef struct MTH3D_tdstVector_ COL_tda8st8VerticesBox[COL_C_xNbVerticesPerBox];
 
 struct MTH3D_tdstVector_ COL_g_a6_stBoxSidesNormal[COL_C_xNbSidesPerBox] =
 {

@@ -55,7 +55,6 @@
 #include "GAM/specif/PC/LoadGame.h"
 #include "GAM/specif/PC/Initeng.h"
 void PLD_fn_vLoadFix(void);
-__declspec(dllimport) int __stdcall MessageBoxA(void *hWnd, char *szText, char *szCaption, unsigned int uiType);
 struct GLI_PC_stProgressUi
 {
     char                szName[0x208];
@@ -88,7 +87,7 @@ void FUN_0049b9a0(long lType, long lNumber, char **p_pSource, void *p_vDest);
 #define PLD_M_vReadBank(_a_lTable, _iStack) \
     if (g_tdstStackInfos[i][_iStack].ulMaxPos > 0) \
     { \
-        _a_lTable[i] = *(long *)*_ppcCMBAddress; \
+        _a_lTable[i] = *(void **)*_ppcCMBAddress; \
         *_ppcCMBAddress += 4; \
     }
 
@@ -200,18 +199,18 @@ int g_iNbPersoOfFixInDynamicHierarchy = 0;
 int COL_g_lMaxNumberOfTaggedFaces;
 unsigned long DAT_0078f694;
 struct FON_tdstGeneral_ FON_g_stGeneral;
-int g_ax_pDeformations[100];
-int g_ax_pMorphData[100];
-int g_ax_pEvents[100];
-int g_ax_pKeyFrames[100];
-int g_ax_pFramesKFIndex[100];
-int g_ax_pFramesNumOfNTTO[100];
-int g_ax_pChannels[100];
-int g_ax_pOnlyFrames[100];
-int g_ax_pNTTO[100];
-int g_ax_pHierarchies[100];
-int g_ax_pQuaternions[100];
-int g_ax_pVectors[100];
+struct tdstPLA_DeformationLink_ *g_ax_pDeformations[100];
+struct stMorphData *g_ax_pMorphData[100];
+struct tdstEvent_ *g_ax_pEvents[100];
+struct tdstKeyFrame_ *g_ax_pKeyFrames[100];
+int *g_ax_pFramesKFIndex[100];
+unsigned short *g_ax_pFramesNumOfNTTO[100];
+struct tdstChannel_ *g_ax_pChannels[100];
+struct tdstOnlyFrame_ *g_ax_pOnlyFrames[100];
+struct tdstNTTO_ *g_ax_pNTTO[100];
+struct tdstCouple_ *g_ax_pHierarchies[100];
+short (*g_ax_pQuaternions[100])[4];
+struct MTH3D_tdstVector_ *g_ax_pVectors[100];
 struct tdstA3dGENERAL_* g_ax_pA3dGENERAL[100];
 struct tdstStackInfos_ g_tdstStackInfos[100][13];
 struct CINE_Manager_* g_stNewCineManager;
@@ -376,7 +375,7 @@ void PLD_fn_vLoadFix(void)
         g_a_LinksOfSuperObjectInFix = NULL;
     for (i = 0; i < g_stFixInfo.ulNbObject; i++)
     {
-        PLD_M_vRead(int, g_stFixInfo.a20_stObjects[i]);
+        PLD_M_vRead(void *, g_stFixInfo.a20_stObjects[i]);
         hSuperObject = ((struct tdstEngineObject_ *)g_stFixInfo.a20_stObjects[i])->h_StandardGame->h_SuperObject;
         if (hSuperObject)
             memcpy(&g_a_LinksOfSuperObjectInFix[i], &hSuperObject->hFirstElementDyn, sizeof(struct _stSPOLinks));
@@ -721,7 +720,7 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
     FUN_0049b9a0(0xC0, 1, &p_cAddress, &g_stAlways);
     FUN_0049b9a0(0xC3, 1, &p_cAddress, &g_stObjectTypes);
     PLD_M_vRead(int, gp_stLight);
-    PLD_M_vRead(int, g_hCharacterLauchingSoundEvents);
+    PLD_M_vRead(struct HIE_tdstSuperObject_ *, g_hCharacterLauchingSoundEvents);
     PLD_M_vRead(int, g_hCollisionGeoObj);
     PLD_M_vRead(int, g_hStaticCollisionGeoObj);
     if (!fn_bLevelHasTransitionMemory())

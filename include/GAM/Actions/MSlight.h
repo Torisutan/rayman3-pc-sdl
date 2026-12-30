@@ -39,7 +39,7 @@ unsigned char fn_bMSLightGetGiroPhare(struct tdstMSLight_* h_MSLight);
 unsigned char fn_bMSLightGetLocalLight(struct tdstMSLight_* h_MSLight);
 unsigned char fn_bMSLightGetOnlyLocalLight(struct tdstMSLight_* h_MSLight);
 unsigned char fn_bMSLightGetPulse(struct tdstMSLight_* h_MSLight);
-int fn_hMSLightGetLightNodeInSector(struct tdstMSLight_* _hMSLight);
+struct SECT_tdstListOfDNMLights_ *fn_hMSLightGetLightNodeInSector(struct tdstMSLight_* _hMSLight);
 struct GEO_tdstGeometricObject_* fn_pCreateCone(float xS, float yS, float zS, float xRadius);
 struct GLI_tdstLight_* fn_p_stMSLightGetLight(struct tdstMSLight_* h_MSLight);
 unsigned char fn_ucGetNumberOfRLIFromCharacter(struct HIE_tdstSuperObject_* hSprObj, unsigned char* p_ucIndex1, unsigned char* p_ucIndex2, float* p_xPercent);

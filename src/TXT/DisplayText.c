@@ -156,7 +156,7 @@ void MJ_JFFTXT_vAddText(int ViewportNumber, int StringNumber, struct MTH3D_tdstV
     }
 }
 
-void MJ_JFFTXT_vAddText3D(int ViewportNumber, int StringNumber, struct MTH3D_tdstVector_* p_stPosition, float xSize, unsigned char* pszString, unsigned char ucParameter)
+void MJ_JFFTXT_vAddText3D(int ViewportNumber, int StringNumber, struct MTH3D_tdstVector_* p_stPosition, float xSize, unsigned char* pszString, unsigned char ucParameter, struct MTH3D_tdstVector_* p_stOffset)
 {
     struct _JFFTXT_* p;
     if (StringNumber < 200)
@@ -915,7 +915,7 @@ void TXT_vDrawString(struct GLD_tdstViewportAttributes_* p_stVpt, struct _JFFTXT
 
     TXT_Time += 0.016f;
 
-    g_p_stVpt = (int)p_stVpt;
+    g_p_stVpt = p_stVpt;
     g_ucCurrentNumFont = 0;
     g_fCurrentSizeFontW = 1.0f;
     g_fCurrentSizeFontH = 1.0f;
@@ -1036,7 +1036,7 @@ void TXT_GetBoundingBox2(struct GLD_tdstViewportAttributes_* p_stVpt, unsigned c
     {
         TXT_g_CurrentWidthRatio = 1.0f;
         TXT_g_CurrentHeightRatio = 1.0f;
-        g_p_stVpt = (int)p_stVpt;
+        g_p_stVpt = p_stVpt;
         fRatioVpt = (float)p_stVpt->dwHeight / (float)p_stVpt->dwWidth;
         if (fRatioVpt > 0.75f)
         {

@@ -26,7 +26,7 @@ void GMT_fn_vResetEntireMask(unsigned short* p_xMask);
 ACP_tdxBool GMT_fn_xMultipleTestCollideIdentifier(struct GMT_tdstCollideMaterial_* hCollideMaterial, unsigned short xMask);
 ACP_tdxBool GMT_fn_xMultipleTestCollideIdentifierFromGameMaterial(struct GMT_tdstGameMaterial_* hGameMat, unsigned short xMask);
 ACP_tdxBool GMT_fn_xTestCollideIdentifierTypeOfGameMaterial(struct GMT_tdstGameMaterial_* hGameMat, short wType);
-ACP_tdxBool GMT_fn_xTestCollideMaterialTypeOfIdentifier(struct GMT_tdstCollideMaterial_* hCollideMaterial, short wType);
+ACP_tdxBool GMT_fn_xTestCollideMaterialTypeOfIdentifier(struct GMT_tdstCollideMaterial_* _hCollideMat, unsigned short _uwType);
 
 #define GMT_C_ulInvalidHandle (struct GMT_tdstGameMaterial_*)(0xcdcdcdcd)
 

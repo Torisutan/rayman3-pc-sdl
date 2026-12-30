@@ -19,7 +19,7 @@ extern unsigned int GAM_g_dwOldLeft;
 extern unsigned int GAM_g_dwOldRight;
 extern unsigned int GAM_g_dwOldTop;
 
-struct MAT_tdstTransformation_* GAM_fn_hGetSubMapPosition(int _lSubMapNumber, int _lEntryNumber);
+struct MAT_tdstTransformation_ *GAM_fn_hGetSubMapPosition(long lSubMap, long lEntry);
 void GAM_fn_vClipFixObject(struct GLD_tdstViewportAttributes_* _p_stFixViewportAttr);
 void GAM_fn_vResetClipFixObject(struct GLD_tdstViewportAttributes_* _p_stFixViewportAttr);
 void GAM_fn_vSetFixClippingCoordinates(int _lTop, int _lLeft, int _lBottom, int _lRight);

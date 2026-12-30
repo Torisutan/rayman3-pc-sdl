@@ -27,7 +27,7 @@ void fn_vGetAllCharacterInContactWithThisGeoObj( struct HIE_tdstSuperObject_ *_h
 void fn_vGetAllCharactersInContactWithThisModuleZde( struct HIE_tdstSuperObject_ *_hSuperObj, unsigned char _ucChannelNumber, struct HIE_tdstSuperObject_ **_hSuperObjTable, GMT_tdxMask _wMaterialMask, long _lMaxNumberOfObjects, long *_p_lCurrentNumberofObjects);
 ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(struct COL_tdstCollideObject_ *_hGeoObj, struct MAT_tdstTransformation_ *_hMatrix, struct HIE_tdstSuperObject_ *_hCharacter, GMT_tdxMask _wMaterialMask);
 ACP_tdxBool fn_bThisTypeFromOneVsThisTypeFromTwo( struct HIE_tdstSuperObject_ *_hCharacterONE, GMT_tdxMask _wMaterialMaskOfONE, struct HIE_tdstSuperObject_ *_hCharacterTWO, GMT_tdxMask _wMaterialMaskOfTWO);
-void fn_vDetectAllObjectsInThisModule( struct HIE_tdstSuperObject_ *_hCharacter, ACP_tdxHandleOfObject _hModule, struct MAT_tdstTransformation_ * _p_stMatrix, struct HIE_tdstSuperObject_ * * _p_hSuperObjTable, long _lMaxNumberOfObjects, long * _lCurrentNumberOfObjects);
+void fn_vDetectAllObjectsInThisModule( struct HIE_tdstSuperObject_ *_hCharacter, struct COL_tdstCollideObject_ *_hModule, struct MAT_tdstTransformation_ * _p_stMatrix, struct HIE_tdstSuperObject_ * * _p_hSuperObjTable, long _lMaxNumberOfObjects, long * _lCurrentNumberOfObjects);
 struct COL_tdstCollideObject_ *fn_hMakeOneObjectFromManyOthers(unsigned char _ucZoneType, struct HIE_tdstSuperObject_* _hCharacter, struct COL_tdstCollideObject_ *_hTargetObject);
 unsigned char fn_eGetPrivilegedActivationZoneOfCharacter(unsigned char ucZoneType, void *hCharacter, short xIndex);
 ACP_tdxBool fn_bIsAllDefaultPrivilegedActivationZoneOfCharacter(unsigned char ucZoneType, void *hCharacter);
@@ -701,7 +701,7 @@ ACP_tdxBool fn_bThisZdeFromOneVsThisZdeFromTwo(
             unsigned char _ucChannelNumberForTWO)
 {
    struct MAT_tdstTransformation_ *p_stMatrix1,*p_stMatrix2;
-   ACP_tdxHandleOfObject hGeoObj1,hGeoObj2;
+   struct COL_tdstCollideObject_ *hGeoObj1, *hGeoObj2;
    struct GMT_tdstGameMaterial_ *hMat1, *hMat2;
 
    hGeoObj1 = ZDX_fn_hGetGeoObjOfTypeAndMatrixFromZdxInfos(_hCharacterONE,C_ucTypeZde,_ucModuleOrCharacterForONE,_ucChannelNumberForONE,&p_stMatrix1);
@@ -890,7 +890,7 @@ ACP_tdxBool fn_bIsCharacterTWODetectedByThisZddOfCharacterOne(
             struct HIE_tdstSuperObject_ *_hCharacterTWO)
 {
    struct MAT_tdstTransformation_ * p_stMatrix;
-   ACP_tdxHandleOfObject hGeoObj;
+   struct COL_tdstCollideObject_ *hGeoObj;
 
    hGeoObj = ZDX_fn_hGetGeoObjOfTypeAndMatrixFromZdxInfos(_hCharacterONE,C_ucTypeZdd,_ucModuleOrCharacter,_ucChannelNumber,&p_stMatrix);
    if( !hGeoObj )
@@ -1013,7 +1013,7 @@ void fn_vGetAllObjectsInModuleZdd(
 
 void fn_vDetectAllObjectsInThisModule(
    struct HIE_tdstSuperObject_ *_hCharacter,
-   ACP_tdxHandleOfObject _hModule,
+   struct COL_tdstCollideObject_ *_hModule,
    struct MAT_tdstTransformation_ * _p_stMatrix,
    struct HIE_tdstSuperObject_ * * _p_hSuperObjTable,
    long _lMaxNumberOfObjects,

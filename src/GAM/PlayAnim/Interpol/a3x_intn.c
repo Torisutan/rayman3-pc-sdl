@@ -35,7 +35,7 @@ __inline void MAT_fn_vSetTranslationSub(struct MAT_tdstTransformation_* _hMatrix
     MAT_M_vSetTranslation(_hMatrix, &stTranslation);
 }
 
-struct tdstEvent_* fn_p_GetEventsAddress(struct tdstAnim3d_* _p_stAnim3d)
+struct tdstEvent_* fn_p_GetEventsAddress(struct tdstAnim3d_* _p_stAnim3d, int _lFrame, struct tdstObjectsTablesList_* _hObjectsTable)
 {
     return _p_stAnim3d->d_stAnimEvent;
 }
@@ -949,13 +949,13 @@ int fn_v_MergePositions(struct tdstChannel_* p_stChannel, struct tdstAChannel_* 
     unsigned char i;
 
     if (p_stCurrentChannel->ucNbInterpolatedPositions == 1)
-        MAT_fn_vInitTransformationWithNormQuaternion(p_stCurrentChannel->hSupObject->hLocalMatrix, p_stCurrentChannel->ax_InterpolatedPositions[0].stRot);
+        MAT_fn_vInitTransformationWithNormQuaternion(p_stCurrentChannel->hSupObject->hLocalMatrix, (struct MTH4D_tdstVector_ *)p_stCurrentChannel->ax_InterpolatedPositions[0].stRot);
     else if (p_stCurrentChannel->ax_InterpolatedPositions[0].xPercent == 0.0f)
-        MAT_fn_vInitTransformationWithNormQuaternion(p_stCurrentChannel->hSupObject->hLocalMatrix, p_stCurrentChannel->ax_InterpolatedPositions[1].stRot);
+        MAT_fn_vInitTransformationWithNormQuaternion(p_stCurrentChannel->hSupObject->hLocalMatrix, (struct MTH4D_tdstVector_ *)p_stCurrentChannel->ax_InterpolatedPositions[1].stRot);
     else
     {
         fn_v_QuatSlerp(a4_xQuat, p_stCurrentChannel->ax_InterpolatedPositions[0].stRot, p_stCurrentChannel->ax_InterpolatedPositions[1].stRot, p_stCurrentChannel->ax_InterpolatedPositions[1].xPercent);
-        MAT_fn_vInitTransformationWithNormQuaternion(p_stCurrentChannel->hSupObject->hLocalMatrix, a4_xQuat);
+        MAT_fn_vInitTransformationWithNormQuaternion(p_stCurrentChannel->hSupObject->hLocalMatrix, (struct MTH4D_tdstVector_ *)a4_xQuat);
     }
 
     if (p_stCurrentChannel->ucNbInterpolatedPositions == 1)
@@ -968,7 +968,7 @@ int fn_v_MergePositions(struct tdstChannel_* p_stChannel, struct tdstAChannel_* 
                 MAT_fn_vSetScale(p_stCurrentChannel->hSupObject->hLocalMatrix, &p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca);
             else
             {
-                MAT_fn_vInitTransformationWithNonDiagonalScale(&stTempTransform, &p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca, p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca);
+                MAT_fn_vInitTransformationWithNonDiagonalScale(&stTempTransform, &p_stCurrentChannel->ax_InterpolatedPositions[0].stVecSca, (struct MTH4D_tdstVector_ *)p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca);
                 MAT_fn_vCompose(p_stCurrentChannel->hSupObject->hLocalMatrix, p_stCurrentChannel->hSupObject->hLocalMatrix, &stTempTransform);
             }
         }
@@ -983,7 +983,7 @@ int fn_v_MergePositions(struct tdstChannel_* p_stChannel, struct tdstAChannel_* 
                 MAT_fn_vSetScale(p_stCurrentChannel->hSupObject->hLocalMatrix, &p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca);
             else
             {
-                MAT_fn_vInitTransformationWithNonDiagonalScale(&stTempTransform, &p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca, p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca);
+                MAT_fn_vInitTransformationWithNonDiagonalScale(&stTempTransform, &p_stCurrentChannel->ax_InterpolatedPositions[1].stVecSca, (struct MTH4D_tdstVector_ *)p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca);
                 MAT_fn_vCompose(p_stCurrentChannel->hSupObject->hLocalMatrix, p_stCurrentChannel->hSupObject->hLocalMatrix, &stTempTransform);
             }
         }
@@ -1003,7 +1003,7 @@ int fn_v_MergePositions(struct tdstChannel_* p_stChannel, struct tdstAChannel_* 
             else
             {
                 fn_v_QuatSlerp(a4_xQuat, p_stCurrentChannel->ax_InterpolatedPositions[0].stRotSca, p_stCurrentChannel->ax_InterpolatedPositions[1].stRotSca, p_stCurrentChannel->ax_InterpolatedPositions[1].xPercent);
-                MAT_fn_vInitTransformationWithNonDiagonalScale(&stTempTransform, &stVector, a4_xQuat);
+                MAT_fn_vInitTransformationWithNonDiagonalScale(&stTempTransform, &stVector, (struct MTH4D_tdstVector_ *)a4_xQuat);
                 MAT_fn_vCompose(p_stCurrentChannel->hSupObject->hLocalMatrix, p_stCurrentChannel->hSupObject->hLocalMatrix, &stTempTransform);
             }
         }
@@ -1043,8 +1043,6 @@ void fn_vComputeFinalFrameMatrix(struct HIE_tdstSuperObject_* p_stSuperObject, s
     unsigned short uwT_NTTO;
     unsigned char bHierarchized;
 
-    extern void fn_vComputeFinalFrameMatrixForInterAnim(struct HIE_tdstSuperObject_*, struct tdstAnim3d_*, float);
-
     uwT_NTTO = (unsigned short)fn_ulFrameFromFloat(_xFrame);
     if (uwT_NTTO >= _p_stAnim3d->uwNumberOfFrames)
         return;
@@ -1073,7 +1071,7 @@ void fn_vComputeFinalFrameMatrix(struct HIE_tdstSuperObject_* p_stSuperObject, s
         p_stCurrentChannel++;
     }
 }
-void fn_vComputeFinalFrameMatrixForInterAnim(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstAnim3d_* _p_stAnim3d)
+void fn_vComputeFinalFrameMatrixForInterAnim(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstAnim3d_* _p_stAnim3d, float _xFrame)
 {
     struct tdstA3dGENERAL_ForTransitions_* p_stA3dGENERAL;
     struct tdstA3dGENERAL_* p_stPreviousA3dGeneral;

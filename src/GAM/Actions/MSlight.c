@@ -157,7 +157,7 @@ struct GEO_tdstGeometricObject_ *__cdecl fn_pCreateCone(MTH_tdxReal xS, MTH_tdxR
     GLI_xSetMaterialColor(hMaterial, &stColor);
 
     GLI_xSetMaterialType(hMaterial, 2042);
-    GEO_vSetGameMaterialOfIndexedCone(p_stSphere, hElement, 0, hMaterial);
+    GEO_vSetGameMaterialOfIndexedCone(p_stSphere, hElement, 0, (struct GMT_tdstGameMaterial_ *)hMaterial);
     GEO_vEndModifyObject(p_stSphere);
     return p_stSphere;
 }
@@ -306,9 +306,9 @@ void __cdecl fn_vLightCopyClone(struct tdstEngineObject_ *_p_stObjectDest, struc
     fn_vMSLightSetLightNodeInSector(_p_stObjectDest->h_MSLight, hLightInSector);
 }
 
-int fn_hMSLightGetLightNodeInSector(struct tdstMSLight_* _hMSLight)
+struct SECT_tdstListOfDNMLights_ *fn_hMSLightGetLightNodeInSector(struct tdstMSLight_* _hMSLight)
 {
-    return (int)_hMSLight->hLightInSector;
+    return _hMSLight->hLightInSector;
 }
 
 void fn_vMSLightSetLightNodeInSector(struct tdstMSLight_* _hMSLight,struct SECT_tdstListOfDNMLights_* _hLightNode)

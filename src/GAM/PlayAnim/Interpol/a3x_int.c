@@ -132,7 +132,7 @@ void fn_v_QuatSlerp(float* _a4_xQuatD, float* _a4_xQuatS1, float* _a4_xQuatS2, f
     _a4_xQuatD[3] = xCoef1 * _a4_xQuatS1[3] + xCoef2 * _a4_xQuatS2[3];
 }
 
-struct tdstA3dGENERAL_* fn_p_GetA3dGENERAL(unsigned short _uwNumOfA3dGENERAL)
+struct tdstA3dGENERAL_* fn_p_GetA3dGENERAL(unsigned short _uwNumOfA3dGENERAL, int _lFrame)
 {
     return gp_stA3dGENERAL + _uwNumOfA3dGENERAL;
 }

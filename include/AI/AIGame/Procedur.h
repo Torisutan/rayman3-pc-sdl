@@ -58,7 +58,9 @@ extern unsigned char g_DoAutoSaveWhenChangeMap;
 extern int g_GameHasNotStartedTheFirstBootCheck;
 extern int g_PauseStringNumber;
 extern struct _tdstCheapCharacterList g_aListOfCheapCharacterList[10];
-extern int AGO_g_SuperObjectForAGOs;
+extern struct HIE_tdstSuperObject_ *AGO_g_SuperObjectForAGOs;
+
+struct tdstEngineObject_;
 
 void AGO3_ReInit(unsigned int dwHandle, unsigned int dwPartNumber, struct MTH3D_tdstVector_* pPosition, struct MTH3D_tdstVector_* pDirection, struct GLI_tdstMaterial_* pMat1, float fParameter);
 void AGO3_vKill(int iHandle);
@@ -179,7 +181,7 @@ void fn_vFillListWithAllPersoOfAFamilly(struct tdstList_* _p_stList, struct HIE_
 void fn_vFillListWithAllPersoOfAModel(struct tdstList_* _p_stList, struct HIE_tdstSuperObject_* _hFather, struct AI_tdstAIModel_* _p_stModel);
 void fn_vInternalChangeComportProcedure(struct tdstIntelligence_* p_stAimedPersoIntelligenceOrReflex, struct tdstComport_* p_stComport, ACP_tdxBool _bContinueExecution);
 void fn_vSetMenuPausePad(void);
-void fn_vSetUnusedTextures(int bUnused);
+void fn_vSetUnusedTextures(struct tdstEngineObject_ *hPerso);
 void fn_vTXTAffichePause(int _lVMSOrPad, int DeconenctedPadId);
 void fn_vUpdateCharacterSkinList(struct tdst3dData_* h_3dData, struct GLI_tdstMaterial_* hMaterial, short _xSkinIndex);
 void GAM_fn_vAskToChangeLevelWithTransition(char* szNewLevelName);

@@ -9,6 +9,6 @@ struct tdstDisplayVignetteDuringPlaying_ {
 extern struct tdstDisplayVignetteDuringPlaying_ g_stDisplayVignetteDuringPlaying;
 
 void fn_vDisplayFix(unsigned char ucIndex);
-void fn_vAskToDisplayVignette(void);
+void fn_vAskToDisplayVignette(char *_szName);
 
 #endif

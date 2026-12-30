@@ -1,4 +1,5 @@
 #include "GLI.h"
+#include "HMU/Scr/HMU_Mem.h"
 #include "TEX.H"
 #include "GAM.h"
 #include "GLI/Specif/d3d8.h"
@@ -356,7 +357,7 @@ void __cdecl FUN_00485800(void)
         {
             p_stTexture->lpVtbl->Release(p_stTexture);
         }
-        fn_h_TmpStateFree(GLI_g_p_stRenderTexture);
+        HMU_fn_vFree((void **)&GLI_g_p_stRenderTexture, 1);
         GLI_g_p_stRenderTexture = NULL;
     }
 }

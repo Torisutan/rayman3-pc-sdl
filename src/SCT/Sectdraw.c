@@ -83,8 +83,6 @@ void SECT_fn_vSendDynamicLightsOfASector(struct GLD_tdstViewportAttributes_ *_p_
         ucLighted = GLI_ucGetObjectLighted(hElement->hDNMLights);
         if (ucLighted & 2)
             GLI_vAddLightToViewport(_p_stVpt, hElement->hDNMLights);
-        if (ucLighted & 4)
-            fn_vReinitEngineClock(hElement->hDNMLights);
     }
 }
 
@@ -111,7 +109,7 @@ void SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(struct GLD_tdstViewportAtt
 	}
 }
 
-short SECT_fn_xSendStaticLightsToViewportForChar(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct HIE_tdstSuperObject_ *_hSprObjSector)
+short SECT_fn_xSendStaticLightsToViewportForChar(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct HIE_tdstSuperObject_ *_hSprObjSector, long _lCullingResult)
 {
     short xNotAdd = 0;
     struct SECT_tdstSector_* hSectorObject = (struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
@@ -129,8 +127,6 @@ short SECT_fn_xSendStaticLightsToViewportForChar(struct GLD_tdstViewportAttribut
             GLI_vAddLightToViewport(_p_stVpt, hStaticLight);
             xNotAdd++;
         }
-        if (ucLighted & 4)
-            fn_vReinitEngineClock(hStaticLight);
     }
     return xNotAdd;
 }

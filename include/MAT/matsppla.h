@@ -3,7 +3,9 @@
 
 struct MAT_tdstTransformation_;
 
-void MAT_fn_vInitTransformationWithNormQuaternion(struct MAT_tdstTransformation_* _hTransform, float* _a_xQuaternion);
+struct MTH4D_tdstVector_;
+
+void MAT_fn_vInitTransformationWithNormQuaternion(struct MAT_tdstTransformation_* _hTransform, struct MTH4D_tdstVector_* _p_stQuat);
 float MTH_fn_xSqrAddSqrAddSqrOpt2(float a, float b, float c);
 
 #endif

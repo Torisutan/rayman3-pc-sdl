@@ -157,7 +157,7 @@ void DNM_fn_vChangeIdCard(struct DNM_stDynamics* _p_stDynamics, DNM_tdxHandleToM
     struct DNM_stMecBaseIdCard* pIdCard = (struct DNM_stMecBaseIdCard*)_hNewIdCard;
     if (pIdCard->m_eIdentity == 1)
         DNM_fn_vInitDynamic(_p_stDynamics, _hNewIdCard);
-    _p_stDynamics->m_tdstDynamicsBaseBlock.m_pCurrentIdCard = (int)_hNewIdCard;
+    _p_stDynamics->m_tdstDynamicsBaseBlock.m_pCurrentIdCard = _hNewIdCard;
 }
 
 void DNM_fn_vDynamicsCopyClone(struct DNM_stDynamics* _p_stDst, struct DNM_stDynamics* _p_stSrc)

@@ -5,6 +5,6 @@ struct tdstA3dGENERAL_;
 
 extern int p_uwLastA3dGENERAL;
 
-struct tdstA3dGENERAL_* fn_p_GetA3dGENERAL(unsigned short _uwNumOfA3dGENERAL);
+struct tdstA3dGENERAL_* fn_p_GetA3dGENERAL(unsigned short _uwNumOfA3dGENERAL, int _lFrame);
 
 #endif

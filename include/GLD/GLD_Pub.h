@@ -20,7 +20,7 @@ struct GLD_tdstDeviceAttributes_ {
     unsigned int dwWidth;
     float xPixelDimensionX;
     float xPixelDimensionY;
-    int p_cVirtualScreen;
+    char *p_cVirtualScreen;
     int lPitch;
     int p_sZBuffer;
     unsigned int dwFullScreenModeX;
@@ -60,9 +60,9 @@ struct GLD_tdstViewportAttributes_ {
     unsigned int dwClipRightInPerMille;
     int iOffsetPosX;
     int iOffsetPosY;
-    int p_cVirtualScreen;
+    char *p_cVirtualScreen;
     int lPitch;
-    int* p_vSpecificToXD;
+    void *p_vSpecificToXD;
     short hDevice;
     short hViewport;
 };

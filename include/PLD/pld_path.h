@@ -14,7 +14,7 @@ char* PLD_szFixName(void);
 char* PLD_szKeyFramesName(char* szName);
 char* PLD_szLanguageName(char* szName);
 char* PLD_szLevelName(char* szName);
-char* PLD_szLocationFromAreaId(enum _tdeAreaName eAreaId, char* szName);
+char *PLD_szLocationFromAreaId(long lType, char *szName);
 char* PLD_szLvlKeyFramesName(char* szName);
 char* PLD_szPrependGamedataName(char* szName);
 char* PLD_szTransitionName(char* szName);

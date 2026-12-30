@@ -1,5 +1,14 @@
 #ifndef __PLD_PLD_CALL_H__
 #define __PLD_PLD_CALL_H__
+struct tdstPLA_DeformationLink_;
+struct stMorphData;
+struct tdstEvent_;
+struct tdstKeyFrame_;
+struct tdstChannel_;
+struct tdstOnlyFrame_;
+struct tdstNTTO_;
+struct tdstCouple_;
+struct MTH3D_tdstVector_;
 
 #include "GAM/MainChar.h"
 #include "GAM/PlayAnim/Interpol/a3x_glob.h"
@@ -255,11 +264,11 @@ struct VID_tdstNextVideoToPlay_ {
 
 struct _tdstFixInfo {
     unsigned int ulNbObject;
-    int a20_stObjects[20];
+    void *a20_stObjects[20];
 };
 
 extern int COL_g_lMaxNumberOfTaggedFaces;
-extern int g_hCharacterLauchingSoundEvents;
+extern struct HIE_tdstSuperObject_ *g_hCharacterLauchingSoundEvents;
 extern char szLastFixLoaded[256];
 extern struct HIE_tdstSuperObject_* SECT_hNewFatherSector;
 extern struct HIE_tdstSuperObject_* gp_stNewActualWorld;
@@ -269,18 +278,18 @@ extern int g_iLinkNumberA;
 extern int g_iNbPersoOfFixInDynamicHierarchy;
 extern struct _tdstFixInfo g_stFixInfo;
 extern struct tdstA3dGENERAL_* g_ax_pA3dGENERAL[100];
-extern int g_ax_pChannels[100];
-extern int g_ax_pDeformations[100];
-extern int g_ax_pEvents[100];
-extern int g_ax_pFramesKFIndex[100];
-extern int g_ax_pFramesNumOfNTTO[100];
-extern int g_ax_pHierarchies[100];
-extern int g_ax_pKeyFrames[100];
-extern int g_ax_pMorphData[100];
-extern int g_ax_pNTTO[100];
-extern int g_ax_pOnlyFrames[100];
-extern int g_ax_pQuaternions[100];
-extern int g_ax_pVectors[100];
+extern struct tdstChannel_ *g_ax_pChannels[100];
+extern struct tdstPLA_DeformationLink_ *g_ax_pDeformations[100];
+extern struct tdstEvent_ *g_ax_pEvents[100];
+extern int *g_ax_pFramesKFIndex[100];
+extern unsigned short *g_ax_pFramesNumOfNTTO[100];
+extern struct tdstCouple_ *g_ax_pHierarchies[100];
+extern struct tdstKeyFrame_ *g_ax_pKeyFrames[100];
+extern struct stMorphData *g_ax_pMorphData[100];
+extern struct tdstNTTO_ *g_ax_pNTTO[100];
+extern struct tdstOnlyFrame_ *g_ax_pOnlyFrames[100];
+extern short (*g_ax_pQuaternions[100])[4];
+extern struct MTH3D_tdstVector_ *g_ax_pVectors[100];
 extern struct tdstStackInfos_ g_tdstStackInfos[100][13];
 extern struct tdstSubMapPosition_* gs_hFirstSubMapPosition;
 extern struct tdstViewportManagement_* g_pstBinaryViewport;

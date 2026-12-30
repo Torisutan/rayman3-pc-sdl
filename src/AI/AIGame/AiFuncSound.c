@@ -127,7 +127,7 @@ struct tdstNodeInterpret_* fn_p_stMusicMarkerSlotControlFunction(struct HIE_tdst
             if (lSlotId < SND_fn_iGetNbMusicMarkerSlots() && lSlotId >= 0)
             {
                 p_stMarkerSlots = SND_fn_p_stGetMusicMarkerSlots();
-                p_stValue->uDummy.uParam.szString = *(int*)((char*)&p_stMarkerSlots[0].szBuffer + lSlotId * 40); p_stValue->eType = E_vt_String;
+                p_stValue->uDummy.uParam.szString = p_stMarkerSlots[lSlotId].szBuffer; p_stValue->eType = E_vt_String;
 
             }
             break;

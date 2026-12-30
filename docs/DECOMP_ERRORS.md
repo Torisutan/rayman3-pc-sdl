@@ -23,6 +23,8 @@ decompilation at 95a8445 (rows 1 to 6 are still in it); every row is looked at a
 | 15 | `DAT_007d83a8` (`GLI/Specif/PC_DisplayMode.c`) | It is `g_stEngineStructure.hDrawSem`; the wait is for a semaphore that does not exist. | inside 0x007d7dc0 | the field |
 | 16 | `DAT_007a86c8` (`GAM/GameMenu2D/DefineMenu2D.c`) | It is `g_aBinDataForMenu[106].hText`; the text is always number 0. | inside 0x007a8520 | the element |
 | 17 | `INO_PC_ucShiftDown`, `ucCtrlDown`, `ucAltDown`, `ucCapsOn` (`Ino/INO.c`) | They are elements `VK_SHIFT` to `VK_CAPITAL` of `INO_PC_aucToAsciiKeyState`; typing never sees shift. | 0x00782890 to 0x00782894 | the elements |
+| 18 | `Ipt/ipt_main.c`, `IPT_fn_vStopAllConstantFFBEffectForAllDevices` | As 9: calls `INO_fn_vStopAllFFBEffectForAllDevice` without the time. | 0x00505f40 is a jump: the argument is still in its place | corrected |
+| 19 | `fn_p_GetEventsAddress`, `fn_p_GetA3dGENERAL`, `MJ_JFFTXT_vAddText3D`, `CAM_fn_cSendSegmentInDynamicWorld`, `SECT_fn_xSendStaticLightsToViewportForChar`, `fn_vComputeFinalFrameMatrixForInterAnim` | The last parameters, which the functions do not read, are missing; every caller passes them. | the calls, `tools/ref/calls.py` | added |
 
 Lists the tools write, not repeated here: symbols under another name (`build/ref/missing.txt`, `conflicts.txt`), retail data the source
 has no variable for (`build/ref/gaps.txt`).

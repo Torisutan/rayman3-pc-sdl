@@ -564,7 +564,7 @@ void FUN_0048e1f0(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
     long lPoint1, lPoint2, lPoint3;
 
     if (DAT_00841670)
-        hISI = GMT_fn_hGetCollideMaterial(DAT_00841670);
+        hISI = GMT_fn_hGetCollideMaterial((struct GMT_tdstGameMaterial_ *)DAT_00841670);
     else
         hISI = NULL;
     xDistance = FUN_0048e150(&GLI_BIG_GLOBALS->p_stObj->xBoudingSphereCenter, GLI_BIG_GLOBALS->p_stObj->xBoudingSphereRadius);

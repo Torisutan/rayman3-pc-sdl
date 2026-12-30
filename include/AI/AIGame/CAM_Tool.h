@@ -1,5 +1,6 @@
 #ifndef __AI_AIGAME_CAM_TOOL_H__
 #define __AI_AIGAME_CAM_TOOL_H__
+struct tdstInternalStructurCineinfo_;
 
 #include "MTH/MTH3d.h"
 #include "acp_base.h"
@@ -16,7 +17,7 @@ ACP_tdxBool CAM_fn_bPersoIsMoving(struct CAM_tdstUpdateCamera_* _p_stStruct, str
 ACP_tdxBool CAM_fn_bPersoIsTurning(struct HIE_tdstSuperObject_* _h_SuperObjPerso, float* _p_xAngularSpeed);
 ACP_tdxBool CAM_fn_bPersoOnFace(struct HIE_tdstSuperObject_* _h_SuperObjPerso, struct MTH3D_tdstVector_* _p_stNormal);
 struct HIE_tdstSuperObject_* CAM_fn_hGetFather(struct HIE_tdstSuperObject_* _h_SuperObjPerso);
-void CAM_fn_vComputeAnglesBetweenTwoVectors(struct MTH3D_tdstVector_* _p_stUnusedVector, struct MTH3D_tdstVector_* _p_stOrgVector, struct MTH3D_tdstVector_* _p_stDestVector, float* _p_xHorizontalAngle, float* _p_xVerticalAngle, struct MTH3D_tdstVector_* _p_stRefAxisZ);
+void CAM_fn_vComputeAnglesBetweenTwoVectors(struct tdstInternalStructurCineinfo_* _hCineinfoWork, struct MTH3D_tdstVector_* _p_stOrgVector, struct MTH3D_tdstVector_* _p_stDestVector, float* _p_xHorizontalAngle, float* _p_xVerticalAngle, struct MTH3D_tdstVector_* _p_stRefAxisZ);
 void CAM_fn_vComputeProjection(struct MTH3D_tdstVector_* _p_sDestVector, struct MTH3D_tdstVector_* _p_sSrcVector, struct MTH3D_tdstVector_* _p_sNormVector);
 void CAM_fn_vForceBestPosition(struct HIE_tdstSuperObject_* _hCamera);
 void CAM_fn_vForceCameraPos(struct HIE_tdstSuperObject_* _hSuperObjCamera, struct MTH3D_tdstVector_* _p_stPosition);

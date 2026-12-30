@@ -3,7 +3,7 @@
 
 void VIDSPE_fn_vPlayVideoNow(char* p_szDirectFileName, unsigned char bStopSound, long lVolume);
 void VIDSPE_fn_vSetVideoQuality(unsigned char ucBPP, unsigned char ucVideoQuality);
-void VIDSPE_fn_vSetVideoSoundVolume(unsigned int ulVideoSoundVolume);
+void VIDSPE_fn_vSetVideoSoundVolume(unsigned long ulVideoSoundVolume);
 
 void FUN_00441e40(void);
 void FUN_00442070(void);

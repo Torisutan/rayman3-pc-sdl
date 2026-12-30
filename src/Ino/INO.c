@@ -1,12 +1,10 @@
 
-#define __ERROR_STRINGS__
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
 #include "ERM.h"
 #include "GLI/DevVpt.h"
-#define __DeclareGlobalVariableErrINO_h__
 #include "INO.h"
 #include "IPT.h"
 #include "INO/Specif/dinput.h"
@@ -131,7 +129,6 @@ int __cdecl INO_PC_lGetStoredValue(void)
 
 void INO_fn_vUpdateLastError(unsigned short uwErrorCode)
 {
-#line 132 ".\\InoMain.c"
     Erm_M_UpdateLastError(INO, C_ucErmDefaultChannel, uwErrorCode, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
 }
 
@@ -143,7 +140,6 @@ void * __cdecl FUN_00584000(unsigned long ulSize)
     p_vMem = Mmg_fn_p_vAlloc4Ch(ulSize, 0);
     if (Erm_M_uwCheckError(Mmg, C_ucErmDefaultChannel))
     {
-#line 147 ".\\InoMain.c"
         Erm_M_ClearLastError(C_ucErmDefaultChannel);
         INO_fn_vUpdateLastError(E_uwINO_FatalFailedAllocationMem);
         return NULL;
@@ -157,7 +153,6 @@ void __cdecl FUN_00584060(void *p_vMem)
     Mmg_fn_vFree4Ch(p_vMem, 0);
     if (Erm_M_uwCheckError(Mmg, C_ucErmDefaultChannel))
     {
-#line 157 ".\\InoMain.c"
         Erm_M_ClearLastError(C_ucErmDefaultChannel);
     }
 }
@@ -181,7 +176,6 @@ short __cdecl INO_fn_wInit(HINSTANCE hInstance, HWND hWindow)
     {
         if (!INO_PC_g_bErmInited)
         {
-#line 194 ".\\InoMain.c"
             Erm_M_InitErrMsg(INO)
             INO_PC_g_bErmInited = 1;
         }
@@ -377,7 +371,6 @@ short __cdecl INO_fn_wReadAllDevices(unsigned short uwType, short wMode)
             }
             if ((INO_PC_g_a_hDevices[i]->m_p_stState->m_ucStatus & INO_C_ucConnected) != 0)
                 sResult &= INO_M_wReadDevice(INO_PC_g_a_hDevices[i]);
-#line 501 ".\\InoMain.c"
             if (Erm_M_uwCheckError(INO, C_ucErmDefaultChannel)) Erm_M_ClearLastError(C_ucErmDefaultChannel);
         }
     }
@@ -1110,7 +1103,6 @@ short __cdecl INO_PC_wInitMouseState(struct stDevice *pDevice, short hDev)
         SetCursorPos(0, 0);
         return 1;
     }
-#line 119 ".\\P5\\MouseDI.c"
     if (Erm_M_uwCheckError(GLD, C_ucErmDefaultChannel)) Erm_M_ClearLastError(C_ucErmDefaultChannel);
     INO_fn_vUpdateLastError(E_uwINO_Mouse_FailedGettingDeviceAttributes);
     return 0;
@@ -1309,7 +1301,6 @@ void __cdecl INO_PC_fn_vAccumulateMouseAxes(struct stDevice *pDevice)
         }
         else
         {
-#line 539 ".\\P5\\MouseDI.c"
             if (Erm_M_uwCheckError(GLD, C_ucErmDefaultChannel)) Erm_M_ClearLastError(C_ucErmDefaultChannel);
             INO_fn_vUpdateLastError(E_uwINO_Mouse_FailedGettingDeviceAttributes);
         }

@@ -16,7 +16,7 @@ void __cdecl FUN_00485df0(ACP_tdxHandleOfMaterial _hMaterial, long bSwitch);
 void GLI_Material_fn_vInitMultiTexturePart(ACP_tdxHandleOfMaterial _hVisualMat);
 
 float gs_fCoefOfMultiplicationForAnimatedTexture = MTH_C_ZERO;
-int g_AlphabetCharacterPointer = NULL;
+int g_AlphabetCharacterPointer = 0;
 float DAT_007eaf54;
 
 void FUN_00485870(ACP_tdxHandleOfMaterial hMaterial)

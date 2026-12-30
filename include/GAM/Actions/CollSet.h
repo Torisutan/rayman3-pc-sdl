@@ -1,5 +1,6 @@
 #ifndef __GAM_ACTIONS_COLLSET_H__
 #define __GAM_ACTIONS_COLLSET_H__
+typedef unsigned char tdeCollSetPrivilegedActivation;
 
 #include "GAM/InitEnum.h"
 #include "MTH/MTH3d.h"
@@ -50,7 +51,7 @@ struct tdstZdxList_* CS_fn_hGetZdxList(unsigned char ucZoneType, struct HIE_tdst
 unsigned char CS_fn_ucGetCharacterPriority(struct tdstCollSet_* _hCollSet);
 unsigned int CS_fn_ulGetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet);
 void CS_fn_vSetCharacterPriority(struct tdstCollSet_* hCollSet, unsigned char _ucPriority);
-void CS_fn_vSetPrivilegedActivationZone(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet, short _wIndex, unsigned char _ePrivilege);
+void CS_fn_vSetPrivilegedActivationZone(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet, short _wIndex, tdeCollSetPrivilegedActivation _ePrivilege);
 ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithMainCharacter(struct tdstCollSet_* _hCollSet);
 ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithMap(struct tdstCollSet_* _hCollSet);
 ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithOtherSectors(struct tdstCollSet_* _hCollSet);
@@ -100,6 +101,5 @@ enum tdeCollSetPrivilegedActivation_
  edmPriviligedDisactivated	= 0x02,
  edmNumberOfPrivilegedActivation
 };
-typedef unsigned char tdeCollSetPrivilegedActivation;
 
 #endif

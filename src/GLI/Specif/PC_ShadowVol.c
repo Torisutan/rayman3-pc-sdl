@@ -64,7 +64,7 @@ unsigned short FUN_0048c710(short xPoint1, short xPoint2, unsigned long *p_ulNbE
 
 unsigned char DAT_00637d8c = 0;
 unsigned long DAT_00637da0 = 0;
-int GLI_g_AnimatedTextureToUse = NULL;
+int GLI_g_AnimatedTextureToUse = 0;
 unsigned char GLI_g_bDeviceHasStencil = 0;
 
 void GLI_vSetModifierIntensity(long lParam1, long lParam2)

@@ -503,7 +503,7 @@ void MAT_fn_vTranslate(struct MAT_tdstTransformation_* _hTransform, struct MTH3D
     case MAT_eTransform_RotationZoom:
     case MAT_eTransform_RotationScale:
     case MAT_eTransform_ComplexRotationScale:
-        MTH3D_M_vAddVector(&_hTransform->stTransformMatrix.stCol_3, &_hTransform->stTransformMatrix.stCol_3, _p_stTranslation);
+        MTH3D_M_vAddVector((struct MTH3D_tdstVector_ *)&_hTransform->stTransformMatrix.stCol_3, (struct MTH3D_tdstVector_ *)&_hTransform->stTransformMatrix.stCol_3, _p_stTranslation);
         break;
     }
 }

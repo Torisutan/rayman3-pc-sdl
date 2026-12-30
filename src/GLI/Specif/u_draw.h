@@ -5,8 +5,8 @@ struct GLD_tdstViewportAttributes_;
 struct GLI_tdstMaterial_;
 struct MTH3D_tdstVector_;
 
-extern void GLI_vDisplayFrame(float* a3_fPosition, float* a3_fDirection, float fTransparency, struct GLD_tdstViewportAttributes_* p_stVpt);
-extern int GLI_vDrawWorldOrthoPlanarSprite(struct MTH3D_tdstVector_* param0, struct GLI_tdstMaterial_* hVisualMaterial, float SizeX, float SizeY, struct GLD_tdstViewportAttributes_* _p_stViewport, unsigned int AnimTime, struct MTH3D_tdstVector_* p_stV1, struct MTH3D_tdstVector_* p_stV2, int param8);
-extern int GLI_vDrawWorldPlanarSprite(struct MTH3D_tdstVector_* p_stPos, struct GLI_tdstMaterial_* hMaterial, float SizeX, float SizeY, struct GLD_tdstViewportAttributes_* p_stVpt, unsigned int AnimTime);
+extern void GLI_vDisplayFrame(struct MTH3D_tdstVector_ *pPosition, struct MTH3D_tdstVector_ *pDirection, float Transparency, struct GLD_tdstViewportAttributes_ *_p_stViewport);
+extern long GLI_vDrawWorldOrthoPlanarSprite(struct MTH3D_tdstVector_ *p_stCenter, struct GLI_tdstMaterial_ *hMaterial, float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulDepth, struct MTH3D_tdstVector_ *p_stAxisX, struct MTH3D_tdstVector_ *p_stAxisZ);
+extern long GLI_vDrawWorldPlanarSprite(struct MTH3D_tdstVector_ *p_stCenter, struct GLI_tdstMaterial_ *hMaterial, float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulDepth);
 
 #endif

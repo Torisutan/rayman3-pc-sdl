@@ -25,7 +25,7 @@ unsigned int INT_fn_ulGetPositionPointWithBox(struct MTH3D_tdstVector_* p_stPoin
 float INT_fn_xDistancePointToLine(struct MTH3D_tdstVector_* p_stPoint, struct MTH3D_tdstVector_* p_stVertexA, struct MTH3D_tdstVector_* p_stVectAB, float* p_xT, struct MTH3D_tdstVector_* p_stHit);
 ACP_tdxIndex INT_fn_xTrinomeResolution(float xA, float xB, float xC, float* p_xT1, float* p_xT2);
 unsigned char ucPlaneCrossingdetect(struct MTH3D_tdstVector_* p_stVertex1, struct MTH3D_tdstVector_* p_stVect12, struct MTH3D_tdstVector_* p_stMinPoint, struct MTH3D_tdstVector_* p_stMaxPoint, float xT, char cFace);
-ACP_tdxBool INT_fn_bIntersectSemiAxeWithSphere(struct MTH3D_tdstVector_* p_stVertex1, struct MTH3D_tdstVector_* p_stVect12, struct MTH3D_tdstVector_* p_stSphereCenter, float xSphereRadius, unsigned char* bBack, float* p_xT, struct MTH3D_tdstVector_* p_stHit, struct MTH3D_tdstVector_* p_stNormal);
+ACP_tdxBool INT_fn_bIntersectSemiAxeWithSphere(struct MTH3D_tdstVector_ *p_stVertex1, struct MTH3D_tdstVector_ *p_stVect12, struct MTH3D_tdstVector_ *p_stSphereCenter, float xSphereRadius, ACP_tdxBool *p_bBack, float *p_xT, struct MTH3D_tdstVector_ *p_stHit, struct MTH3D_tdstVector_ *p_stNormal);
 
 #define INT_C_xNoSolution   0
 #define INT_C_xOneSolution  1

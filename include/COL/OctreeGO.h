@@ -32,7 +32,7 @@ extern short COL_g_xNodeCounter;
 void COL_fn_vExploreOctreeWithBox(struct COL_tdstOctree_* p_stOctree, struct MTH3D_tdstVector_* p_stMinPoint, struct MTH3D_tdstVector_* p_stMaxPoint, struct COL_tdstOctreeNode_** d_pstSelectedNode, short* p_xNumberOfSelectedNodes);
 void COL_fn_vExploreOctreeWithSegment(struct COL_tdstOctree_* p_stOctree, struct MTH3D_tdstVector_* p_stVertexA, struct MTH3D_tdstVector_* p_stVectAB, struct COL_tdstOctreeNode_** d_pstSelectedNode, float* d_xSelectedT, short* p_xNumberOfSelectedNodes);
 void COL_fn_vExploreRecursiveOctreeWithBox(struct COL_tdstOctreeNode_* p_stNodeToBeExplored, struct MTH3D_tdstVector_* p_stMinSituation, struct MTH3D_tdstVector_* p_stMaxSituation, struct COL_tdstOctreeNode_** d_pstSelectedNode, short* p_xNumberOfSelectedNodes);
-void COL_fn_vExploreRecursiveOctreeWithSegment(struct COL_tdstOctreeNode_* p_stNodeToBeExplored, struct MTH3D_tdstVector_* p_stVertexA, struct MTH3D_tdstVector_* p_stVectAB, struct COL_tdstOctreeNode_** d_pstSelectedNode, float* d_xSelectedT, short* p_xNumberOfSelectedNodes);
+void COL_fn_vExploreRecursiveOctreeWithSegment(struct COL_tdstOctreeNode_* p_stNodeToBeExplored, struct MTH3D_tdstVector_ *p_stVertexA, struct MTH3D_tdstVector_ *p_stVectAB, struct COL_tdstOctreeNode_* *d_pstSelectedNode, float *d_xSelectedT, signed short *p_xNumberOfSelectedNodes);
 
 typedef unsigned char COL_tdxFaceIndex;
 typedef unsigned short COL_tdxFaceIndexDouble;

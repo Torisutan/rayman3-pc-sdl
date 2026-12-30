@@ -81,7 +81,7 @@ __inline void HIE_fn_vFastPS2PopMatrix(void)
         struct MAT_tdstTransformation_* p_stMatrix;
 
         p_stMatrix = &PS2_MatStack[--PS2_MatStackIndex];
-        HIE_g_hCurrentMatrix = (int)p_stMatrix; g_p_stCurrentMatrix = (int)p_stMatrix;
+        HIE_g_hCurrentMatrix = p_stMatrix; g_p_stCurrentMatrix = p_stMatrix;
     }
 }
 

@@ -22,7 +22,7 @@ struct tdstAlwaysActiveCharacter_ {
 extern int GROS_ANTIBUG_DE_LA_MORT_QUI_TUE;
 
 ACP_tdxBool fn_bGetIfCharacterIsInAlwaysActiveCharacterList(struct HIE_tdstSuperObject_* hCharacter);
-unsigned char fn_bGetIfCharacterIsInAlwaysActiveCharacterListAndDynamicallyActived(struct HIE_tdstSuperObject_* hCharacter);
+ACP_tdxBool fn_bGetIfCharacterIsInAlwaysActiveCharacterListAndDynamicallyActived(struct HIE_tdstSuperObject_* hCharacter);
 struct tdstAlwaysActiveCharacter_* fn_hGetFirstAlwaysActiveCharNode(void);
 struct tdstAlwaysActiveCharacter_* fn_hGetNextAlwaysActiveCharNode(struct tdstAlwaysActiveCharacter_* hCharNode, unsigned char bTestDynamicAlwaysActive);
 void fn_vChangeDynamicAlwaysActiveState(struct HIE_tdstSuperObject_* hCharacter, unsigned char bNewState);

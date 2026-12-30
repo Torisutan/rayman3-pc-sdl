@@ -420,7 +420,7 @@ void FUN_00492090(void)
         GLI_M_vSetRenderState(GLI_g_stRenderStates.ulDestBlend, D3DRS_DESTBLEND, D3DBLEND_ONE);
         GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, DAT_0063be14, sizeof(struct GLI_tdstSpriteVertex_));
         GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, DAT_005c0324);
-        GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, DAT_0063be18, 0);
+        GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, (IDirect3DIndexBuffer8 *)DAT_0063be18, 0);
         GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, DAT_007e63b0, 0, DAT_007e63a8, 0, DAT_007e63ac);
 
         GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_BLENDOP, D3DBLENDOP_REVSUBTRACT);

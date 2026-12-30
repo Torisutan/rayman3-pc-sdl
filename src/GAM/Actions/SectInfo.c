@@ -16,18 +16,12 @@
 #include "SPO.h"
 #include "PLD.h"
 #include "POS.h"
-
-struct GAM_PC_tdstMapLinkPos_
-{
-    long                                 lSubMapNumber;
-    struct MAT_tdstTransformation_    *p_stPosition;
-    struct GAM_PC_tdstMapLinkPos_       *p_stNext;
-};
+#include "GAM/specif/PC/DspFix.h"
 
 struct tdstSectInfo_* __cdecl fn_h_SectInfoRealAlloc(void);
 
 struct tdstSubMapPosition_* gs_hFirstSubMapPosition;
-int g_hCharacterLauchingSoundEvents;
+struct HIE_tdstSuperObject_ *g_hCharacterLauchingSoundEvents;
 
 unsigned int fn_ulMicroSizeOf(void)
 {
@@ -318,13 +312,13 @@ void GAM_fn_vSetObjectSectorSynchro(struct HIE_tdstSuperObject_* hCharacter, str
 struct MAT_tdstTransformation_ *__cdecl GAM_fn_hGetSubMapPosition(long lSubMap, long lEntry)
 {
     long lSubMapNumber;
-    struct GAM_PC_tdstMapLinkPos_ *p_stLink;
+    struct tdstSubMapPosition_ *p_stLink;
 
     lSubMapNumber = GAM_M_MakeSubMapNumber(lSubMap, lEntry);
-    for (p_stLink = gs_hFirstSubMapPosition; p_stLink != NULL; p_stLink = p_stLink->p_stNext)
+    for (p_stLink = gs_hFirstSubMapPosition; p_stLink != NULL; p_stLink = p_stLink->p_stNextPosition)
     {
-        if (p_stLink->lSubMapNumber == lSubMapNumber)
-            return p_stLink->p_stPosition;
+        if (p_stLink->lSubMap == lSubMapNumber)
+            return p_stLink->hPosition;
     }
     return NULL;
 }

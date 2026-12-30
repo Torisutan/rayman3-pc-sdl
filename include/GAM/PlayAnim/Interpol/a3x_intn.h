@@ -49,7 +49,7 @@ struct MTH3D_tdstVector_* fn_p_stGetLinearSpeedVector(struct tdstAnim3d_* _p_stA
 struct MTH3D_tdstVector_* fn_p_stGetLinearSpeedVectorForInterAnim(struct tdstAnim3d_* _p_stAnim3d, unsigned short _uwFrame);
 unsigned short fn_uwGetFrameInNextAnimForIntermAnim(struct tdstAnim3d_* p_stTempoAnim);
 void fn_vComputeFinalFrameMatrix(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstAnim3d_* _p_stAnim3d, float _xFrame);
-void fn_vComputeFinalFrameMatrixForInterAnim(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstAnim3d_* _p_stAnim3d);
+void fn_vComputeFinalFrameMatrixForInterAnim(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstAnim3d_* _p_stAnim3d, float _xFrame);
 void fn_vDeleteIntermediateAnimation(struct tdstAnim3d_* p_stTempoAnim);
 void fn_vUpdateFrame(void* _p_stSuperObject, struct tdstFrame3d_* _p_stFrame, struct tdstAnim3d_* _p_stAnim3d, unsigned short _uwFrame);
 void fn_vUpdateFrameForInterAnim(void* _p_stSuperObject, struct tdstFrame3d_* _p_stFrame, struct tdstAnim3d_* _p_stAnim3d, unsigned short _uwFrame);

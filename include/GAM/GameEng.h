@@ -19,7 +19,7 @@ extern struct HIE_tdstSuperObject_* gp_stActualWorld;
 void fn_vDisplayAll(unsigned char _ucViewPortIndex);
 unsigned char DEMO_fn_bUpdateDynamicHierarchy(void);
 unsigned char GAM_fn_bIsCharacterActive(struct HIE_tdstSuperObject_* hSuperObj);
-int GAM_fn_lGetNbPersoActive(void);
+long GAM_fn_lGetNbPersoActive(void);
 void GAM_fn_vAddActorsFromNewlyActiveSectors(void);
 void GAM_fn_vAddAlwaysActiveActors(unsigned char _bIsAnInit);
 void GAM_fn_vRemoveActorsFromNewlyInactiveSectors(void);

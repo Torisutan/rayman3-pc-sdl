@@ -36,7 +36,7 @@ struct DNM_stDynamicsAdvancedBlock {
 
 struct DNM_stDynamicsBaseBlock {
     int m_lObjectType;
-    int m_pCurrentIdCard;
+    void *m_pCurrentIdCard;
     unsigned int ulFlags;
     unsigned int ulEndFlags;
     float m_xGravity;

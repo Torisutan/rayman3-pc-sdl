@@ -145,8 +145,8 @@ struct GEO_tdstIndexedSprite_ {
 extern unsigned char g_ucGEOModuleId;
 
 struct GEO_tdstElementIndexedTriangles_* GEO_p_stAllocElementIndexedTriangles(ACP_tdxIndex xNbFaces, ACP_tdxIndex xNbElementUV, short xNbUVStages);
-void GEO_vCreateElementCones(ACP_tdxHandleOfObject hObject, short* p_hElement, ACP_tdxIndex xNbCones);
-void GEO_vCreateElementSpheres(ACP_tdxHandleOfObject hObject, short* p_hElement, ACP_tdxIndex xNbSpheres);
+void GEO_vCreateElementCones(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement *p_hElement, ACP_tdxIndex xNbCones);
+void GEO_vCreateElementSpheres(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement *p_hElement, ACP_tdxIndex xNbSpheres);
 void GEO_vSetCenterPointOfIndexedSphere(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xNumberOfSphere, ACP_tdxIndex xIndexOfPoint);
 void GEO_vSetPointsOfIndexedCone(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xNumberOfCone, ACP_tdxIndex xTopPoint, ACP_tdxIndex xBasePoint);
 void GEO_vSetRadiusOfIndexedCone(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xNumberOfCone, float xRadius);

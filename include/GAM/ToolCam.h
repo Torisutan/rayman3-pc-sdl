@@ -23,8 +23,8 @@ struct tdstViewportManagement_ {
 
 void GLI_fn_vSetCameraMirrorMode(struct GLI_tdstCamera_* p_stCam, unsigned char _bMirrorMode);
 ACP_tdxBool CAM_fn_bSuperObjectIsACamera(struct HIE_tdstSuperObject_* _h_SprObj);
-void CAM_fn_vActualizeAViewport(int _lViewport);
-void CAM_fn_vAssignCameraToAViewport(int _lViewportNumber, struct HIE_tdstSuperObject_* _hCamera);
+void CAM_fn_vActualizeAViewport(long _lViewport);
+void CAM_fn_vAssignCameraToAViewport(long _lViewportNumber, void *_hCamera);
 void CAM_fn_vCameraManagement(void);
 void CAM_fn_vInitCameras(void);
 void CAM_fn_vInvalidateViewports(void);
@@ -32,7 +32,7 @@ void CAM_fn_vReInitCameras(void);
 void CAM_vDisplayInfo(void);
 struct HIE_tdstSuperObject_* fn_hGetDebugCamera(int index);
 unsigned char fn_ucToTableElement(int _n);
-struct HIE_tdstSuperObject_* CAM_fn_hGetActiveCamera(int _lViewportNumber);
+struct HIE_tdstSuperObject_ *CAM_fn_hGetActiveCamera(long _lViewportNumber);
 
 #define CAM_Nb_Viewport	2
 

@@ -173,7 +173,7 @@ int fn_s32ObjectTypeAnimationSwitch(int s32_ObjectId, int s32_InfoId)
     struct DNM_stReport *pst_Report;
     struct DNM_stObstacle *pst_Obstacle;
     unsigned long u32_State;
-    struct MS_tdstMSSound_ *h_Sound;
+    struct tdstMSSound_ *h_Sound;
     struct tdstDynam_ *h_Dynam;
 
     s32_Answer = 0;

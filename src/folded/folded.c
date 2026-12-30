@@ -50,8 +50,8 @@ void fn_vSecondPassOfMindLoading(struct AI_tdstMind_* p_stMind, ACP_tdxBool _bPe
 int fn_s32RetObjectCoordinateNull(void) { return 0; }
 long GLI_fn_lGetCurrentDisplayMode(void) { return 0; }
 struct _SND_tdstBlockEvent* SND_fn_pstGetLastEventForObjectTypeSound(int s32_TypeId) { return NULL; }
-int fn_bBbStartMonitoring(void) { return 0; }
-int fn_bBbStopMonitoring(void) { return 0; }
+int fn_bBbStartMonitoring(long lChannel) { return 0; }
+int fn_bBbStopMonitoring(long lChannel) { return 0; }
 long GLI_DRV_bEndScene(void) { return 1; }
 long GLI_fn_iSaveCurrentDisplayMode(void) { return 1; }
 long GLI_fn_lGetDisplayModeDescription(long lMode, char *szName) { return 1; }
@@ -96,9 +96,9 @@ struct GEO_tdstBoundingSphere_* PO_fn_hGetBoundingVolume(struct PO_tdstPhysicalO
     return (struct GEO_tdstBoundingSphere_*)_hPhysicalObject->_hVisualBoundingVolume;
 }
 
-int IPO_fn_hGetRadiosity(struct IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject)
+ACP_tdxHandleToRadiosity IPO_fn_hGetRadiosity(struct IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject)
 {
-    return (int)_hInstanciatedPhysicalObject->_hCurrentRadiosity;
+    return (ACP_tdxHandleToRadiosity)_hInstanciatedPhysicalObject->_hCurrentRadiosity;
 }
 
 void IPO_fn_vSetRadiosity(struct IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject, ACP_tdxHandleToRadiosity _hRadiosity)

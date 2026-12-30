@@ -69,7 +69,7 @@ int COL_lHaveITakeSThgIntoTheMug(struct DNM_stMecObstacle* _a_stResultObstacle, 
 
 void fn_vCollideStaticCharacterWithStaticPhysicals(
     struct HIE_tdstSuperObject_      *_hDynamicCharacter,
-    ACP_tdxHandleOfObject     _hDynamicGeoCol,
+    struct COL_tdstCollideObject_ *_hDynamicGeoCol,
     struct HIE_tdstSuperObject_      *_hModule,
     struct MAT_tdstTransformation_ *p_stStartMatrix,
     struct MAT_tdstTransformation_ *p_stEndMatrix)
@@ -78,7 +78,7 @@ void fn_vCollideStaticCharacterWithStaticPhysicals(
 
     if (hStaticCollSet)
     {
-		struct GEO_tdstGeometricObject_ * p_stStaticGeoColl = PCS_fn_hGetGeoObjOfPhysicalCollSet ( C_ucTypeZdr , hStaticCollSet ) ;
+		struct COL_tdstCollideObject_ *p_stStaticGeoColl = PCS_fn_hGetGeoObjOfPhysicalCollSet ( C_ucTypeZdr , hStaticCollSet ) ;
 
         if (p_stStaticGeoColl)
         {
@@ -198,7 +198,7 @@ void __cdecl COL_fn_vNewStaticCollisionForCharacter(struct HIE_tdstSuperObject_ 
     struct tdstCollSet_* hCollSet;
     struct SECT_tdstListOfSOCharacters_* hCharacterList;
     struct SECT_tdstListOfSOSectorsInCollisionInteraction_* hCollisionList;
-    ACP_tdxHandleOfObject hDynamicZDM;
+    struct COL_tdstCollideObject_ *hDynamicZDM;
     struct HIE_tdstSuperObject_ *hStaticCharacter;
     struct GEO_tdstParallelBox_* hParallelBoxStatic = NULL;
     struct GEO_tdstBoundingSphere_* hBoundingSphereStatic = NULL;
@@ -313,7 +313,7 @@ void __cdecl COL_fn_vNewStaticCollisionForCharacter(struct HIE_tdstSuperObject_ 
 
 void __cdecl COL_fn_vStaticCollisionWithPartOfTreeForSector(struct HIE_tdstSuperObject_ *_p_stEngineObj,
                                                             struct HIE_tdstSuperObject_ *_p_stSuperObj,
-                                                            ACP_tdxHandleOfObject _p_stDynamicGeoColl,
+                                                            struct COL_tdstCollideObject_ *_p_stDynamicGeoColl,
                                                             struct MAT_tdstTransformation_ *_p_stStartMatrix,
                                                             struct MAT_tdstTransformation_ *_p_stEndMatrix)
 {
@@ -347,7 +347,7 @@ void __cdecl COL_fn_vStaticCollisionWithPartOfTreeForSector(struct HIE_tdstSuper
 
   if (hBoundingVolumeCharacter && hBoundingVolumeStatic)
   {
-      if (! COL_fn_bDetectCollisionStaticGeomObjWithStaticGeomObj(hBoundingVolumeCharacter, _p_stEndMatrix,
+      if (! COL_fn_bDetectCollisionStaticGeomObjWithStaticGeomObj((struct COL_tdstBoundingSphere_ *)hBoundingVolumeCharacter, _p_stEndMatrix,
                  hBoundingVolumeStatic, HIE_fn_hGetSuperObjectGlobalMatrix(_p_stSuperObj),
                  (ACP_tdxBool) HIE_fn_SO_bHasNoTransformationMatrix(_p_stSuperObj),
                  (ACP_tdxBool) HIE_fn_SO_bHasZoomInsteadOfScale(_p_stEngineObj),
@@ -376,7 +376,7 @@ void __cdecl COL_fn_vStaticCollisionWithPartOfTreeForSector(struct HIE_tdstSuper
       {
           p_stStaticGeoColl = PCS_fn_hGetZdrGeoObjOfPhysicalCollSet(hPhyCollSet);
           COL_fn_vCollideStaticGeomObj1WithStaticGeomObj2(_p_stDynamicGeoColl, _p_stStartMatrix, _p_stEndMatrix,
-              (ACP_tdxHandleOfObject)p_stStaticGeoColl, HIE_fn_hGetSuperObjectGlobalMatrix(_p_stSuperObj),
+              p_stStaticGeoColl, HIE_fn_hGetSuperObjectGlobalMatrix(_p_stSuperObj),
               (void *) _p_stSuperObj, COL_PC_C_wStaticObject,
               (ACP_tdxBool) HIE_fn_SO_bHasNoTransformationMatrix(_p_stSuperObj),
               (ACP_tdxBool) HIE_fn_SO_bHasZoomInsteadOfScale(_p_stEngineObj));

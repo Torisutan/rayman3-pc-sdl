@@ -31,7 +31,7 @@ static const long gs_a129_lPan[129] =
     4636, 4904, 5214, 5580, 6027, 6603, 7414, 8801, 9999
 };
 
-static IDirectSound       *gs_p_stDirectSound = NULL;
+static IDirectSound8      *gs_p_stDirectSound = NULL;
 static IDirectSoundBuffer *gs_p_stPrimaryBuffer = NULL;
 static DSCAPS              gs_stCaps;
 unsigned int               g_uiFrequency = 44100;

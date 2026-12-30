@@ -742,7 +742,7 @@ unsigned char fn_ucIntelligenceScheduleEngine(struct HIE_tdstSuperObject_* p_Sup
     unsigned char ucIndTabAction;
     struct tdstNodeInterpret_* p_stTree;
 
-    g_p_stIntelligence = (int)p_stIntelligence;
+    g_p_stIntelligence = p_stIntelligence;
     ucIsInSchedule = 1;
 
     p_stTree = p_stIntelligence->p_stCurrentSchedule;

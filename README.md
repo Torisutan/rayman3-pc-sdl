@@ -42,6 +42,7 @@ Processor Pack, the retail `Rayman3.exe` (GOG) and a clone of the decompilation.
 | `python -I tools/ref/listing.py FUNCTION ..` | floating-point code of the original compiler |
 | `python -I tools/mathtest.py [FUNCTION]` | arithmetic, SSE against the code of the retail program, bit for bit |
 | `python -I tools/syntax.py` | every source file through the current MSVC, errors counted by kind |
+| `python -I tools/prototypes.py` | prototypes in headers that contradict the definition |
 
 ## Legal
 

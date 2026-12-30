@@ -1203,7 +1203,7 @@ struct tdstNodeInterpret_* fn_p_stGetCloserNetwork(struct HIE_tdstSuperObject_* 
     switch (eFuncId) {
     case eFunc_GetCloserNetwork:
         hGraph = WPG_fn_hGetNearestGraph(&stPos);
-        p_stValue->uDummy.uParam.lValue = hGraph; p_stValue->eType = E_vt_Graph;
+        p_stValue->uDummy.uParam.hGraph = hGraph; p_stValue->eType = E_vt_Graph;
         return p_stTree;
     default:
         fn_vOnAIErm_M_UpdateLastError(39, NULL);
@@ -2016,7 +2016,7 @@ void fn_vInternGetZDxCenter(
 )
 {
     long lI, lMax;
-    ACP_tdxHandleOfObject hGeoObj;
+    struct COL_tdstCollideObject_ *hGeoObj;
     ACP_tdxBool bFoundOne = 0;
 
     lMax = fn_lGetZdxListNumberOfElements(_ucZoneType, _hCharacter);
@@ -2467,7 +2467,7 @@ struct tdstNodeInterpret_* fn_p_stEmptyText(struct HIE_tdstSuperObject_* p_Super
 
     eFuncId = M_eFuncIdInterpret(p_stTree - 1);
     if (eFuncId == eFunc_EmptyString) {
-        p_stValue->uDummy.uParam.lValue = szString;
+        p_stValue->uDummy.uParam.szString = szString;
         p_stValue->eType = E_vt_String;
     }
     return p_stTree;

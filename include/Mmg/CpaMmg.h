@@ -6,7 +6,7 @@
 #include <stdlib.h>
 
 struct tdstBlockInfo_ {
-    int p_cBeginBlock;
+    char *p_cBeginBlock;
     int p_cEndBlock;
     int p_cFirstFree;
     int p_cMaxMem;
@@ -27,13 +27,13 @@ void Mmg_fn_vDeleteBlock(unsigned char ucBlockId, unsigned char ucMode, struct t
 void Mmg_fn_vDisableAllocationError(void);
 void Mmg_fn_vEnableAllocationError(void);
 void Mmg_fn_vFirstInitMmgModule(unsigned char ucMaxNbChannel);
-void Mmg_fn_vInitSpecificBlock(unsigned char _ucBlockId, unsigned char _ucModuleId, struct tdstBlockInfoPriv_* _p_stMyBlocksInfo, unsigned int _ulSize, unsigned int _ulMaxNbOfMalloc, unsigned char _ucAlignment, unsigned char _ucMode);
+void Mmg_fn_vInitSpecificBlock(unsigned char _ucBlockId, unsigned char _ucModuleId, struct tdstBlockInfoPriv_ *_p_stMyBlocksInfo, unsigned long _ulSize, unsigned long _ulMaxNbStaticMalloc, unsigned char _ucAlignment, unsigned char _ucMode);
 void Mmg_fn_vWhereIs(void* p_vPtr, unsigned short* p_uwModuleBlockId, void** pp_vBeginAdr);
-void Mmg_fn_v_InitMmg(unsigned char ucModuleId, unsigned char ucMaxBlocksNb);
+void Mmg_fn_v_InitMmg(unsigned char ucModuleId, unsigned char ucMaxBlocksNb, unsigned long ulMaxNbDynamicMalloc);
 void Mmg_fn_v_SetModeAlloc(unsigned char ucModuleId, unsigned char ucNewMode, unsigned char ucChannel);
 void* fn_p_vDynAlloc(unsigned long ulSize, unsigned char ucChannel);
 void* fn_p_vGenAlloc(unsigned int ulSize, unsigned char ucChannel);
-void* fn_p_vStaAlloc(unsigned int ulSize, unsigned char ucChannel);
+void *fn_p_vStaAlloc(unsigned long ulSize, unsigned char ucChannel);
 void fn_vGenFree(void* p_vMemBlock, unsigned char ucChannel);
 void fn_vStaFree(void* p_vMemBlock, unsigned char ucChannel);
 

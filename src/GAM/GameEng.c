@@ -21,7 +21,7 @@
 
 #include "GLI.h"
 
-static __inline int fn_hGetFixedCamera(void);
+static __inline struct HIE_tdstSuperObject_ *fn_hGetFixedCamera(void);
 
 #define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
 
@@ -115,13 +115,13 @@ __inline float GAM_xAbs(float x)
     return r;
 }
 
-static __inline int fn_hGetFixedCamera(void)
+static __inline struct HIE_tdstSuperObject_ *fn_hGetFixedCamera(void)
 {
-    int hCamera;
+    struct HIE_tdstSuperObject_ *hCamera;
     if (g_stEngineStructure.stCineManager == NULL)
-        hCamera = 0;
+        hCamera = NULL;
     else
-        hCamera = (int)g_stEngineStructure.stCineManager->gp_stSPOHandleCamera;
+        hCamera = g_stEngineStructure.stCineManager->gp_stSPOHandleCamera;
     return hCamera;
 }
 

@@ -14,7 +14,7 @@ struct VID_tdstGeneral_ {
 
 struct VID_tdstVideoDescription_ {
     int p_szVideoName;
-    int p_szVideoFileName;
+    char *p_szVideoFileName;
 };
 
 struct VID_tdstVideoLanguageDescription_ {

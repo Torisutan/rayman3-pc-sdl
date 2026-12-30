@@ -550,7 +550,7 @@ BOOL GLD_bDeleteDevice(GLD_tdhDevice hDev)
 
 BOOL GLD_bGiveSpecificAttributesToViewport(GLD_tdhDevice hNotUsed,
                                                     GLD_tdhViewport hVP,
-                                                    void          *p_vSpecAttrib)
+                                                    struct GLI_tdstSpecificAttributesFor3D_ *p_vSpecAttrib)
 {
     GLD_tdhDevice   hDev;
     GLD_tdhViewport hOldVP;

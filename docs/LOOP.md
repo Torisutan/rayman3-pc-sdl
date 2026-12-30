@@ -17,6 +17,10 @@ different load or conversion is a finding.
 A call without a declaration is taken for `int`: a float comes back as rubbish (DECOMP_ERRORS.md 8), arguments are not checked. Only the
 calls of `FUN_00401100` are left; no new one may come in.
 
+Every file compiles with the current MSVC, a call against its declaration being an error: `tools/syntax.py` has to stay at 0. It checks again
+only the files whose headers changed. `tools/prototypes.py` shows prototypes in headers that say something else than the definition
+(`--write` corrects them); after it `same.py`, since a prototype decides about conversions.
+
 Is an argument passed, is a result one byte or a float: `tools/ref/calls.py FUNCTION` shows every call in the retail program.
 
 What a run shows: `tools/ref/run.py [retail] SECONDS SHOTS` logs faults with their callers, takes pictures, and with
@@ -36,7 +40,6 @@ Stop and ask only for what the user alone can decide. Bugs of the engine go into
 ## Steps
 
 - [ ] walk, jump and hit in the first level with scripted keys, equal to retail (the start is: 630 pictures, `python tools/ref/both.py 1300 0 "$(cat docs/keys-intro.txt)"`); in the runs of the MSVC build too
-- [ ] every file compiles with the current MSVC
 - [ ] every engine function of `build/ref/angles.txt` (`tools/ref/floats.py`) is in the maths test and equals retail in SSE
 - [ ] CMake: MSVC, then clang; the game runs like the reference
 - [ ] types defined twice: one definition in the module's header
@@ -63,14 +66,14 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 | generic names | 1303 | 1290 |
 | prototypes of other files' functions in .c files | 384 | 60 |
 | variables of other files declared in .c files | 102 | 9 |
-| types defined in .c files | 191 | 186 |
-| declarations inside functions | 36 | 31 |
+| types defined in .c files | 191 | 185 |
+| declarations inside functions | 36 | 29 |
 | calls of the folded empty function | 39 | 0 |
 | inline assembly | 21 | 21 |
 | volatile, register | 43 | 43 |
 | files outside Specif that use Windows | 21 | 21 |
-| files the current MSVC refuses | 260 | 185 |
-| distinct errors of the current MSVC | 801 | 498 |
+| files the current MSVC refuses | 260 | 0 |
+| distinct errors of the current MSVC | 801 | 0 |
 | maths functions that differ from the original | 0 | 0 |
 | functions called without a declaration | 194 | 0 |
 <!-- end -->

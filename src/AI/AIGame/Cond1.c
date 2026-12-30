@@ -196,7 +196,7 @@ struct tdstNodeInterpret_* fn_p_stCheckAnimEnd(struct HIE_tdstSuperObject_* p_Su
         return p_stTree;
     case eCond_IsInAction:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-        *p_lValue = PLA_fn_bTestCurrentAction(hNewSuperObjPerso, stParam.uDummy.uParam.lValue);
+        *p_lValue = PLA_fn_bTestCurrentAction(hNewSuperObjPerso, stParam.uDummy.uParam.tdxstHandleToState);
         return p_stTree;
     default:
         fn_vOnAIErm_M_UpdateLastError(43, 0);

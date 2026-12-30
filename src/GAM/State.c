@@ -46,7 +46,7 @@ void fn_vSetSpeedInState(struct tdstState_* h_State, signed char scSpeedAnim)
     h_State->scSpeedAnim = scSpeedAnim;
 }
 
-int fn_hGetStateMechanicsIdCard(struct tdstState_* h_State)
+void *fn_hGetStateMechanicsIdCard(struct tdstState_* h_State)
 {
     return h_State->h_LinkedMechanicsIdCard;
 }
@@ -121,8 +121,7 @@ int fn_hIfExistProhibitedState(struct tdstState_* h_State, struct tdstState_* h_
 
 void fn_h_TmpStateFree(struct tdstState_* h_State)
 {
-    extern void HMU_fn_vFree(void*, int);
-    HMU_fn_vFree(&h_State, 1);
+    HMU_fn_vFree((void **)&h_State, 1);
 }
 
 void fn_vFirstInitObjectTypeStructure(void)

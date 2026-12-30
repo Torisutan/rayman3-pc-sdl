@@ -333,7 +333,7 @@ static __inline void GLI_vDrawSprites(ACP_tdxIndex xElement)
                 stMatrix.m[3][3] = 1.0f;
                 bFirst = 0;
             }
-            FUN_00472740(p_stGlobals->p_stVpt, p_stGlobals->p_stObj, p_stSprite, &stMatrix);
+            FUN_00472740(p_stGlobals->p_stVpt, p_stGlobals->p_stObj, p_stSprite, (struct GLI_tdstDrawMatrix_ *)&stMatrix);
         }
     }
     p_stGlobals->lDrawModeMask = lSavedMask;

@@ -1646,7 +1646,7 @@ void AGO3_SpriteZoom::Display(GLD_tdstViewportAttributes_* hVp)
 void AGO3_ScrollMatUV::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fDuration)
 {
     float fAcceleration;
-    int iSwitch;
+    long iSwitch;
     m_Finished = 0;
     m_Position = *pPosition;
     m_pMat1 = pMat1;
@@ -4080,7 +4080,7 @@ void AGO3_OrientedTarget::Display(GLD_tdstViewportAttributes_* hVp)
     m_a_fSpriteVertex[3][1] = m_Position.Vector[1] - stX.xY - stY.xY;
     GLI_vSetGlobalAlpha(255.0f);
     GLI_vDisableDepthTest();
-    GLI_vDrawWorldQuadWithUVsOpt(hVp, m_a_fSpriteVertex[0], m_a_fSpriteVertex[1], m_a_fSpriteVertex[2], m_a_fSpriteVertex[3], 0.0f, 1.0f, 1.0f, 0.0f, m_pMat1);
+    GLI_vDrawWorldQuadWithUVsOpt(hVp, (MTH3D_tdstVector_ *)m_a_fSpriteVertex[0], (MTH3D_tdstVector_ *)m_a_fSpriteVertex[1], (MTH3D_tdstVector_ *)m_a_fSpriteVertex[2], (MTH3D_tdstVector_ *)m_a_fSpriteVertex[3], 0.0f, 1.0f, 1.0f, 0.0f, m_pMat1);
     GLI_vEnableDepthTest();
 }
 
@@ -4387,7 +4387,7 @@ void AGO3_LinkChainComputing::Display(GLD_tdstViewportAttributes_* hVp)
     {
         if (m_ulNbLightnings && m_ulNbLinks)
         {
-            MAT_fn_vInvert(&TempMatrix, &((GLI_tdstCamera_*)*(int*)hVp->p_vSpecificToXD)->stMatrix);
+            MAT_fn_vInvert(&TempMatrix, &(*(GLI_tdstCamera_**)hVp->p_vSpecificToXD)->stMatrix);
 
             v1.xX = m_a_stLLinkPos[0].xX;
             v1.xY = m_a_stLLinkPos[0].xY;

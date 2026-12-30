@@ -96,8 +96,8 @@ in retail at 53 bits: open whether game state depends on it.
   linker folded into one), 94 are code without a body, 33 belong to libraries. Only 3 names have two addresses (`build/ref/conflicts.txt`).
 - `tools/ref/data.py`: of 1784 variables with a known address 1770 have retail's initial value. 12 of the other 14 are tables the copy
   protection encrypted, 2 are errors of the source ([DECOMP_ERRORS.md](DECOMP_ERRORS.md)). 60 variables have no known address yet.
-- Current MSVC, calls against their declarations as errors: 149 of 406 files clean, 759 distinct errors, nearly all missing or
-  contradicting declarations.
+- Current MSVC, calls against their declarations as errors: all 411 files are clean (at the start 149, with 759 distinct errors, nearly
+  all missing or contradicting declarations).
 
 ## Phases
 
@@ -149,7 +149,7 @@ states, vertex and index buffers, two small vertex shaders). These calls go behi
   name of a new game are equal, every Direct3D call to the last bit; the first level (630 pictures) has the same calls in every
   picture and differs in rounding only, where VC6 orders the sums of our portable C differently
   (`tools/ref/both.py`).
-- 15 bugs of the engine fixed, 3 open; 17 errors of the decompilation, 14 corrected. The fixes have been compared with retail up to the
+- 15 bugs of the engine fixed, 3 open; 19 errors of the decompilation, 16 corrected. The fixes have been compared with retail up to the
   start of the first level.
 - `tools/bugscan.py`: run it again when more files compile.
 - `tools/ref/listing.py FUNCTION`: the original compiler's floating-point code of a function, to read the order of a sum.

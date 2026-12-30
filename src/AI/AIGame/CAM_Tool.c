@@ -378,7 +378,7 @@ ACP_tdxBool CAM_fn_bEqualVectorWithEpsilon(struct MTH3D_tdstVector_* _p_stVector
     return 1;
 }
 
-void CAM_fn_vCheckValidityOfComputedAngles(struct MTH3D_tdstVector_* _p_stUnusedVector, MTH_tdxReal* _p_xHorizontalAngle, MTH_tdxReal* _p_xVerticalAngle)
+void CAM_fn_vCheckValidityOfComputedAngles(struct tdstInternalStructurCineinfo_* _hCineinfoWork, MTH_tdxReal* _p_xHorizontalAngle, MTH_tdxReal* _p_xVerticalAngle)
 {
     MTH_tdxReal xAbsHorizontalAngle, xAbsVerticalAngle;
 
@@ -398,12 +398,12 @@ void CAM_fn_vCheckValidityOfComputedAngles(struct MTH3D_tdstVector_* _p_stUnused
     *_p_xVerticalAngle = CAM_fn_xSetAngleInInterval02Pi(*_p_xVerticalAngle);
 }
 
-void CAM_fn_vComputeAnglesBetweenTwoVectors(struct MTH3D_tdstVector_* _p_stUnusedVector, struct MTH3D_tdstVector_* _p_stOrgVector, struct MTH3D_tdstVector_* _p_stDestVector, float* _p_xHorizontalAngle, float* _p_xVerticalAngle, struct MTH3D_tdstVector_* _p_stRefAxisZ)
+void CAM_fn_vComputeAnglesBetweenTwoVectors(struct tdstInternalStructurCineinfo_* _hCineinfoWork, struct MTH3D_tdstVector_* _p_stOrgVector, struct MTH3D_tdstVector_* _p_stDestVector, float* _p_xHorizontalAngle, float* _p_xVerticalAngle, struct MTH3D_tdstVector_* _p_stRefAxisZ)
 {
     *_p_xHorizontalAngle = CAM_fn_xComputeHorizontalAngle(_p_stOrgVector, _p_stDestVector, _p_stRefAxisZ);
     *_p_xVerticalAngle = CAM_fn_xComputeVerticalAngle(_p_stOrgVector, _p_stDestVector, _p_stRefAxisZ);
 
-    CAM_fn_vCheckValidityOfComputedAngles(_p_stUnusedVector, _p_xHorizontalAngle, _p_xVerticalAngle);
+    CAM_fn_vCheckValidityOfComputedAngles(_hCineinfoWork, _p_xHorizontalAngle, _p_xVerticalAngle);
 }
 
 float CAM_fn_xSetAngleInIntervalPiPi(float _xAngle)

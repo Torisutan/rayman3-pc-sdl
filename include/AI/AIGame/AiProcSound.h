@@ -9,7 +9,7 @@ struct tdstNodeInterpret_;
 
 struct stMusicMarkerSlot {
     char szName[32];
-    int szBuffer;
+    char *szBuffer;
     int iBufferSize;
 };
 

@@ -84,10 +84,10 @@ void GLI_vApplyChangesToObjectVertices(struct GEO_tdstGeometricObject_* p_stObje
 void GLI_vCleanDispTemporaryDataSPO(struct HIE_tdstSuperObject_* h_SuperObject);
 unsigned char PLA_bCheckDistForDEnv(struct HIE_tdstSuperObject_* p_stActorSO);
 unsigned char PLA_bCheckDistForMorph(struct HIE_tdstSuperObject_* p_stActorSO);
-ACP_tdxBool PLA_fn_bDoAnimPlayerForCharacter(struct HIE_tdstSuperObject_* p_stSuperObject, ACP_tdxBool bNoDisplay, ACP_tdxBool _bHandleSkippedEventsIfRelevant);
-ACP_tdxBool PLA_fn_bSetNewState(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstState_* h_WantedState, ACP_tdxBool _bForce, ACP_tdxBool _bHandleSkippedEventsIfRelevant, unsigned char _bIgnoreTransitions, unsigned int ulNbFrameForIntermAnim, float xNLParameter, unsigned char bProportionnal);
+unsigned char PLA_fn_bDoAnimPlayerForCharacter(struct HIE_tdstSuperObject_* p_stSuperObject, unsigned char bNoDisplay, unsigned char _bHandleSkippedEventsIfRelevant);
+unsigned char PLA_fn_bSetNewState(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstState_* h_WantedState, unsigned char _bForce, unsigned char _bHandleSkippedEventsIfRelevant, unsigned char _bIgnoreTransitions, unsigned int ulNbFrameForIntermAnim, float xNLParameter, unsigned char bProportionnal);
 ACP_tdxBool PLA_fn_bSetNewStateWithRandom(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstState_* h_WantedState);
-ACP_tdxBool PLA_fn_bSkipCurrentFrame(struct HIE_tdstSuperObject_* p_stSuperObject);
+unsigned char PLA_fn_bSkipCurrentFrame(struct HIE_tdstSuperObject_* p_stSuperObject);
 int PLA_fn_bTestCurrentAction(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstState_* h_FirstStateOfAction);
 int PLA_fn_bTestIfActorIsInSmoothAnim(struct HIE_tdstSuperObject_* p_stSuperObject);
 int PLA_fn_bTestIfEndOfAction(struct HIE_tdstSuperObject_* p_stSuperObject);

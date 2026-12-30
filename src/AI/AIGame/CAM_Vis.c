@@ -70,7 +70,8 @@ char CAM_fn_cSendSegmentInDynamicWorld
 	struct MTH3D_tdstVector_			*_p_stSource,
 	struct MTH3D_tdstVector_			*_p_stDest,
 	struct HIE_tdstSuperObject_*  _hSector,
-	struct HIE_tdstSuperObject_*  _hCamera
+	struct HIE_tdstSuperObject_*  _hCamera,
+	struct tdstCineinfo_*  _hCineinfo
 )
 {
 

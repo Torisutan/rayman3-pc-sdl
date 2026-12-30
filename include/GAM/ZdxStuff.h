@@ -12,9 +12,11 @@ struct tdstCsaList_;
 extern int g_hCollisionGeoObj;
 extern int g_hStaticCollisionGeoObj;
 
+struct GEO_tdstGeometricObject_;
+
 ACP_tdxBool fn_bThisZdeFromOneVsThisZdeFromTwo(struct HIE_tdstSuperObject_* _hCharacterONE, unsigned char _ucModuleOrCharacterForONE, unsigned char _ucChannelNumberForONE, struct HIE_tdstSuperObject_* _hCharacterTWO, unsigned char _ucModuleOrCharacterForTWO, unsigned char _ucChannelNumberForTWO);
 struct COL_tdstCollideObject_* ZDX_fn_hGetGeoObjOfTypeAndMatrixFromZdxInfos(struct HIE_tdstSuperObject_* _hCharacter, unsigned char _ucZoneType, unsigned char _ucModuleOrCharacter, unsigned char _ucChannelNumber, struct MAT_tdstTransformation_** _p_hMatrix);
-int fn_bHadToCorrectActivationList(struct tdstCsaList_* _p_stCsaList);
+long fn_bHadToCorrectActivationList(struct tdstCsaList_ *_p_stCsaList, long _lNumberOfState);
 ACP_tdxBool fn_bIsCharacterTWODetectedByCharacterOne(struct HIE_tdstSuperObject_* _hCharacterONE, struct HIE_tdstSuperObject_* _hCharacterTWO);
 ACP_tdxBool fn_bIsCharacterTWODetectedByThisZddOfCharacterOne(struct HIE_tdstSuperObject_* _hCharacterONE, unsigned char _ucModuleOrCharacter, unsigned char _ucChannelNumber, struct HIE_tdstSuperObject_* _hCharacterTWO);
 ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(struct COL_tdstCollideObject_* _hGeoObj, struct MAT_tdstTransformation_* _hMatrix, struct HIE_tdstSuperObject_* _hCharacter, unsigned short _wMaterialMask);
@@ -27,10 +29,10 @@ struct COL_tdstCollideObject_* fn_hMakeOneObjectFromManyZdx(unsigned char _ucZon
 struct COL_tdstCollideObject_* fn_hStaticMakeOneObjectFromManyZdx(unsigned char _ucZoneType, struct HIE_tdstSuperObject_* _hCharacter);
 int fn_iCmpZoneSetIndex(void* p_stZSE1, void* p_stZSE2);
 int fn_lGetZdxListNumberOfElements(unsigned char ucZoneType, struct HIE_tdstSuperObject_* hSuperObj);
-void fn_vDetectAllObjectsInThisModule(struct HIE_tdstSuperObject_* _hCharacter, struct COL_tdstCollideObject_* _hModule, struct MAT_tdstTransformation_* _p_stMatrix, struct HIE_tdstSuperObject_** _p_hSuperObjTable, int _lMaxNumberOfObjects, int* _lCurrentNumberOfObjects);
+void fn_vDetectAllObjectsInThisModule(struct HIE_tdstSuperObject_ *_hCharacter, struct COL_tdstCollideObject_ *_hModule, struct MAT_tdstTransformation_ * _p_stMatrix, struct HIE_tdstSuperObject_ * * _p_hSuperObjTable, long _lMaxNumberOfObjects, long * _lCurrentNumberOfObjects);
 void fn_vFirstTimeInitCollisionGeometricObject(void);
-void fn_vGetAllCharacterInContactWithThisGeoObj(struct HIE_tdstSuperObject_* _hSuperObj, struct COL_tdstCollideObject_* _hGeoObj, struct MAT_tdstTransformation_* _hMatrix, struct HIE_tdstSuperObject_** _hSuperObjTable, unsigned short _wMaterialMask, int _lMaxNumberOfObjects, int* _p_lCurrentNumberOfObjects);
-void fn_vGetAllCharactersInContactWithThisModuleZde(struct HIE_tdstSuperObject_* _hSuperObj, unsigned char _ucChannelNumber, struct HIE_tdstSuperObject_** _hSuperObjTable, unsigned short _wMaterialMask, int _lMaxNumberOfObjects, int* _p_lCurrentNumberofObjects);
+void fn_vGetAllCharacterInContactWithThisGeoObj(struct HIE_tdstSuperObject_ *_hSuperObj, struct COL_tdstCollideObject_ *_hGeoObj, struct MAT_tdstTransformation_ *_hMatrix, struct HIE_tdstSuperObject_ **_hSuperObjTable, unsigned short _wMaterialMask, long _lMaxNumberOfObjects, long *_p_lCurrentNumberOfObjects);
+void fn_vGetAllCharactersInContactWithThisModuleZde(struct HIE_tdstSuperObject_ *_hSuperObj, unsigned char _ucChannelNumber, struct HIE_tdstSuperObject_ **_hSuperObjTable, unsigned short _wMaterialMask, long _lMaxNumberOfObjects, long *_p_lCurrentNumberofObjects);
 void fn_vGetAllCharactersInContactWithThisZde(struct HIE_tdstSuperObject_* _hSuperObj, unsigned char _ucModuleOrCharacter, unsigned char _ucChannelNumber, struct HIE_tdstSuperObject_** _hSuperObjTable, unsigned short* _p_uwNumber, unsigned short _wMaterialMask);
 void fn_vThisTypeVsThisType(struct HIE_tdstSuperObject_* _hCharacter, unsigned short _wCharacterMask, unsigned short _wOthersMask, struct HIE_tdstSuperObject_** _p_hObjectTable, unsigned short* _p_uwNumber);
 void fn_vUpdateCurrentActivationForCharacter(struct HIE_tdstSuperObject_* _hCharacter);

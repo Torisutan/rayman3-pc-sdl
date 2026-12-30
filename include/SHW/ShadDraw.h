@@ -17,7 +17,7 @@ void SHW_fn_vGlobalInitShadowCounter(void);
 void SHW_fn_vSentToViewPort(struct GLD_tdstViewportAttributes_* _p_stVpt, struct HIE_tdstSuperObject_* _hHandleOfCharacter, void* _p_vUnused, int _lSectorDrawmask, ACP_tdxHandleOfObject _hHandleOfGeometricShadowObject);
 void SHW_vClearCop0Register24(void);
 void SHW_vClearCop0Register24Sync(void);
-void shw_fn_vInternalDrawShadow(struct GLD_tdstViewportAttributes_* _p_stVpt, struct HIE_tdstSuperObject_* _hHandleOfCharacter, struct HIE_tdstSuperObject_* _hSprObjSector, int _lSectorDrawmask);
+void shw_fn_vInternalDrawShadow(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct HIE_tdstSuperObject_* _hHandleOfCharacter, struct HIE_tdstSuperObject_* _hSprObjSector, long _lSectorDrawmask);
 
 void SHW_fn_vCloseShadow(short hDevice);
 

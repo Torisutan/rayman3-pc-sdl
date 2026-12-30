@@ -21,7 +21,7 @@ int PIC_bIntersectSegmentWithGeometricObject(struct MTH3D_tdstVector_ *p_stCamer
     bTest = INT_fn_bIntersectSegmentWithFaceOfCollideObject(p_stCameraPos,
 		&stSouris3D,
 		p_stVertex12,
-		p_stObject,
+		(struct COL_tdstCollideObject_ *)p_stObject,
 		PIC_C_DepthPickingElements,
 		&xNbElements,
 		p_stPickedObject->aDEF_stDataOfElement);

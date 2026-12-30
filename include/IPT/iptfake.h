@@ -5,6 +5,6 @@
 
 extern struct IPT_tdstConvertValue_ IPT_g_ConvertAZERTYtoQWERTY[];
 
-short IPT_fn_swConvertAZERTYtoQWERTY(short swAZERTY);
+signed short IPT_fn_swConvertAZERTYtoQWERTY(signed short _swKeyValue);
 
 #endif

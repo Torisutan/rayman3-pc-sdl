@@ -14,7 +14,7 @@ extern float GEO_g_xZFarTransparencyZone;
 extern struct MTH3D_tdstVector_ gs_stCameraPosInGlobal;
 
 void GEO_fn_vComputeCameraParametersForCulling(struct GLD_tdstViewportAttributes_* p_stVpt, float _xZFar);
-int GEO_lCullingBox(struct GLD_tdstViewportAttributes_* p_stVpt, struct MTH3D_tdstVector_* p_stMin, struct MTH3D_tdstVector_* p_stMax, int _lCullingResult);
+long GEO_lCullingBox(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stMin, struct MTH3D_tdstVector_ *p_stMax, long _lCullingResult);
 void GEO_vSetZFar(float _xZ);
 void GEO_vSetZFarTransparencyZone(float _xZ);
 float GEO_xGetZFarTransparencyLevel(void);

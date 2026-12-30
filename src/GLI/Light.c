@@ -278,7 +278,7 @@ __inline long GLI_fn_bLightTouchesObject(struct GLI_tdstLight_ *p_stLight)
 
     if (p_stGlobals->stRadiusOfCurrentBoundingSphere == 0.0f)
         return 1;
-    MTH3D_M_vSubVector(&stVector, &p_stLight->stMatrix.stTransformMatrix.stCol_3, &p_stGlobals->stCenterOfCurrentBoundingSphere);
+    MTH3D_M_vSubVector(&stVector, (struct MTH3D_tdstVector_ *)&p_stLight->stMatrix.stTransformMatrix.stCol_3, &p_stGlobals->stCenterOfCurrentBoundingSphere);
     if (MTH3D_M_xNormVector(&stVector) - p_stGlobals->stRadiusOfCurrentBoundingSphere > p_stLight->xFar)
         return 0;
     return 1;

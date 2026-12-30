@@ -9,7 +9,7 @@
 #include "HMU.h"
 #include "AIMacros.h"
 
-int g_a_hPersoInZone[256];
+struct HIE_tdstSuperObject_ *g_a_hPersoInZone[256];
 
 static __inline struct HIE_tdstSuperObject_* fn_p_stGetPersoInListInline(struct tdstList_* p_List, unsigned char ucPosition)
 {

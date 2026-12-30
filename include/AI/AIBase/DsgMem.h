@@ -11,8 +11,8 @@ struct tdstGetSetParam_;
 
 struct tdstDsgMem_ {
     struct tdstDsgVar_** p_p_stDsgVar;
-    int p_cDsgMemBufferInit;
-    int p_cDsgMemBuffer;
+    char *p_cDsgMemBufferInit;
+    char *p_cDsgMemBuffer;
 };
 
 struct tdstDsgVarInfo_ {
@@ -23,7 +23,7 @@ struct tdstDsgVarInfo_ {
 };
 
 struct tdstDsgVar_ {
-    int p_cDsgMemDefaultInit;
+    char *p_cDsgMemDefaultInit;
     struct tdstDsgVarInfo_* p_stDsgVarInfo;
     unsigned int ulSize;
     unsigned char ucNbDsgVar;

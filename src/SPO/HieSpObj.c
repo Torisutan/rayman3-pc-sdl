@@ -18,7 +18,7 @@ unsigned char g_ucContext = 0;
 int HIE_g_lNbMatrixInStack = 0;
 short g_xFixIndex = 0;
 short g_xFixIndexSave = 0;
-int gd_hFixSPOSave[32];
+struct HIE_tdstSuperObject_ *gd_hFixSPOSave[32];
 int HIE_gs_lCurrentFrame;
 struct MAT_tdstTransformation_* g_pstMatrix;
 unsigned char gd_ucContextOfSPOSave[32];
@@ -61,7 +61,7 @@ void HIE_fn_SO_vSetSuperimposedFlag(struct HIE_tdstSuperObject_* _hSO)
     if ((_hSO->ulFlags & 0x20) != 0x20) {
         _hSO->ulFlags |= 0x21;
         if (g_xFixIndex < 0x20) {
-            gd_hFixSPO[g_xFixIndex] = (int)_hSO;
+            gd_hFixSPO[g_xFixIndex] = _hSO;
             g_xFixIndex++;
         }
     }

@@ -97,7 +97,7 @@ void FUN_004437b0(void)
 
     fn_vInitSoundStruct(a3_lSndInit);
     SND_fn_iInitSound((struct SND_tdstInitStruct *)a3_lSndInit);
-    fn_vReinitEngineClock(0);
+    SND_fn_vSetDopplerFactorSound(0);
     SND_fn_bInitDataLoadSnd(gs_szApplicationName);
 }
 
@@ -424,7 +424,7 @@ void fn_vInitLevelLoop(void)
     GLD_bSetBackgroundColorForDevice(fn_hGetGLDDevice(0), 0);
     g_AlphabetCharacterPointer = 0;
     g_bInGameMenu = 0;
-    fn_vSetDisplayFlag(NULL, 1);
+    fn_vSetDisplayFlag(0, 1);
     if (!fn_bLevelHasTransitionMemory())
         memset(g_a_hSOCurrentMainSector, 0, sizeof(g_a_hSOCurrentMainSector));
     LST2_M_DynamicInitAnchor(&g_stEngineStructure.hCameraList);

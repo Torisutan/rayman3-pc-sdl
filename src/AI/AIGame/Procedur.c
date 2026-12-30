@@ -89,7 +89,7 @@ unsigned int g_bNoInterpolationForThisSPOMove = 0;
 unsigned int g_lNbListOfCheapCharacterList = 0;
 unsigned char g_bNoSpeedForIntermAnim = 0;
 int iNumLoop = 0;
-int AGO_g_SuperObjectForAGOs = NULL;
+struct HIE_tdstSuperObject_ *AGO_g_SuperObjectForAGOs = NULL;
 unsigned char g_bInGameMenu = FALSE;
 char SAV2_g_LevelNameToSave[20];
 unsigned char g_a4_ucSectorDisplayPriority[4];
@@ -1873,7 +1873,7 @@ void fn_vUpdateCharacterSkinList(struct tdst3dData_* h_3dData, struct GLI_tdstMa
 
     for (i = 0; i < h_3dData->NbSkinMaterials; i++)
     {
-        if (h_3dData->hSkinMaterial[i] == (int)hMaterial)
+        if (h_3dData->hSkinMaterial[i] == hMaterial)
         {
             h_3dData->xSkinIndex[i] = _xSkinIndex;
             return;
@@ -1881,7 +1881,7 @@ void fn_vUpdateCharacterSkinList(struct tdst3dData_* h_3dData, struct GLI_tdstMa
     }
     if (i != 4)
     {
-        h_3dData->hSkinMaterial[i] = (int)hMaterial;
+        h_3dData->hSkinMaterial[i] = hMaterial;
         h_3dData->xSkinIndex[i] = _xSkinIndex;
         h_3dData->NbSkinMaterials++;
     }
@@ -3345,7 +3345,7 @@ struct tdstNodeInterpret_* fn_p_stDoNotLoadTextures(struct HIE_tdstSuperObject_*
     switch (eProcedureId)
     {
     case eProc_DoNotLoadTextures:
-        fn_vSetUnusedTextures(stValue.uDummy.uParam.lValue);
+        fn_vSetUnusedTextures(stValue.uDummy.uParam.p_stEngObjValue);
         break;
     }
 

@@ -27,7 +27,6 @@
 #define C_ucPlanyOz 1
 #define C_ucPlanzOx 2
 
-typedef unsigned char tdeCollSetPrivilegedActivation;
 
 struct SECT_tdstCharElement_ {
     struct HIE_tdstSuperObject_* hSuperObject;
@@ -602,9 +601,9 @@ struct tdstNodeInterpret_* fn_p_stCollideCommunicationFunc(struct HIE_tdstSuperO
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         wIndex = (short)p_stValue->uDummy.uParam.lValue;
         if (_hCollSet) {
-            p_stValue->uDummy.uParam.lValue = (fn_stCollSetGetColliderActor(_hCollSet, wIndex) == NULL) ? NULL : ((fn_stCollSetGetColliderActor(_hCollSet, wIndex)->ulTypeOfLinkedObject != 2) ? NULL : (void*)fn_stCollSetGetColliderActor(_hCollSet, wIndex)->hLinkedObject.p_stCharacter); p_stValue->eType = E_vt_Perso;
+            p_stValue->uDummy.uParam.p_stEngObjValue = (fn_stCollSetGetColliderActor(_hCollSet, wIndex) == NULL) ? NULL : ((fn_stCollSetGetColliderActor(_hCollSet, wIndex)->ulTypeOfLinkedObject != 2) ? NULL : (void*)fn_stCollSetGetColliderActor(_hCollSet, wIndex)->hLinkedObject.p_stCharacter); p_stValue->eType = E_vt_Perso;
         } else {
-            p_stValue->uDummy.uParam.lValue = NULL; p_stValue->eType = E_vt_Perso;
+            p_stValue->uDummy.uParam.p_stEngObjValue = NULL; p_stValue->eType = E_vt_Perso;
         }
         break;
     case eFunc_GetColliderVector:
@@ -1092,7 +1091,7 @@ struct tdstNodeInterpret_* fn_p_stGetLastCollisionActor(struct HIE_tdstSuperObje
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         p_SuperObjPersoTreated = fn_h_StandardGameGetSuperObject((stParam.uDummy.uParam.p_stEngObjValue)->h_StandardGame);
         p_SuperObjCollidedActor = fn_hSuperObjectGetLastCollidedCharacter(p_SuperObjPersoTreated);
-        p_stValue->uDummy.uParam.lValue = (p_SuperObjCollidedActor == NULL) ? NULL : ((p_SuperObjCollidedActor->ulTypeOfLinkedObject != 2) ? NULL : (void*)p_SuperObjCollidedActor->hLinkedObject.p_stCharacter);
+        p_stValue->uDummy.uParam.p_stEngObjValue = (p_SuperObjCollidedActor == NULL) ? NULL : ((p_SuperObjCollidedActor->ulTypeOfLinkedObject != 2) ? NULL : (void*)p_SuperObjCollidedActor->hLinkedObject.p_stCharacter);
         p_stValue->eType = E_vt_Perso;
         return p_stTree;
     }
@@ -1656,7 +1655,7 @@ struct tdstNodeInterpret_* fn_p_GetCollidedSPO(struct HIE_tdstSuperObject_* p_Su
             break;
         }
     }
-    p_stValue->uDummy.uParam.lValue = p_CollidedSPO;
+    p_stValue->uDummy.uParam.hSuperObject = p_CollidedSPO;
     p_stValue->eType = E_vt_SuperObject;
     return p_stTree;
 }
@@ -1680,7 +1679,7 @@ struct tdstNodeInterpret_* fn_p_GetHierarchyLink(struct HIE_tdstSuperObject_* p_
         do {
             hFather = hFather->hFatherDyn;
         } while (hFather != NULL && hFather->ulTypeOfLinkedObject != 2);
-        p_stValue->uDummy.uParam.lValue = (hFather == NULL) ? NULL : ((hFather->ulTypeOfLinkedObject != 2) ? NULL : (void*)hFather->hLinkedObject.p_stCharacter);
+        p_stValue->uDummy.uParam.p_stEngObjValue = (hFather == NULL) ? NULL : ((hFather->ulTypeOfLinkedObject != 2) ? NULL : (void*)hFather->hLinkedObject.p_stCharacter);
         p_stValue->eType = E_vt_Perso;
         return p_stTree;
     default:
@@ -1987,7 +1986,7 @@ struct tdstNodeInterpret_* fn_p_stGetButtonName(struct HIE_tdstSuperObject_* p_S
 {
     struct tdstGetSetParam_ stParam;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    p_stValue->uDummy.uParam.lValue = IPT_fn_szGetStringOf((struct IPT_tdstEntryElement_*)stParam.uDummy.uParam.lValue); p_stValue->eType = E_vt_String;
+    p_stValue->uDummy.uParam.szString = IPT_fn_szGetStringOf((struct IPT_tdstEntryElement_*)stParam.uDummy.uParam.lValue); p_stValue->eType = E_vt_String;
     return p_stTree;
 }
 
@@ -2013,7 +2012,7 @@ struct tdstNodeInterpret_* fn_p_stGetLanguageText(struct HIE_tdstSuperObject_* p
 {
     struct tdstGetSetParam_ stParam;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    p_stValue->uDummy.uParam.lValue = g_stEngineStructure.p_stLanguageTable[stParam.uDummy.uParam.lValue].szLanguageText; p_stValue->eType = E_vt_String;
+    p_stValue->uDummy.uParam.szString = g_stEngineStructure.p_stLanguageTable[stParam.uDummy.uParam.lValue].szLanguageText; p_stValue->eType = E_vt_String;
     return p_stTree;
 }
 

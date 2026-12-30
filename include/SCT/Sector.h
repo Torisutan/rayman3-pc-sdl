@@ -416,7 +416,7 @@ struct tdst3dData_ {
     float xDistNoDEnv;
     struct LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn hForSubAnimInUseArray;
     struct CINE_tdstCineActor_* h_CurrentCineActor;
-    int hSkinMaterial[4];
+    ACP_tdxHandleOfMaterial hSkinMaterial[4];
     unsigned int NbSkinMaterials;
     short xSkinIndex[4];
 };

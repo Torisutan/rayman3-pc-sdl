@@ -29,7 +29,7 @@ void MAT_fn_vCompose(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTran
 void MAT_fn_vComposeWithoutTranslation(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTransformation_* _hA, struct MAT_tdstTransformation_* _hB);
 void MAT_fn_vFastInvert(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTransformation_* _hSource);
 void MAT_fn_vInitTransformationAndType(struct MAT_tdstTransformation_* _hTransform, enum MAT_tdeTranformationType_ _eType, struct MTH3D_tdstVector_* _p_stI, struct MTH3D_tdstVector_* _p_stJ, struct MTH3D_tdstVector_* _p_stK, struct MTH3D_tdstVector_* _p_stTranslation);
-void MAT_fn_vInitTransformationWithNonDiagonalScale(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stScale, float* _a_xQuaternion);
+void MAT_fn_vInitTransformationWithNonDiagonalScale(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stScale, struct MTH4D_tdstVector_* _p_stQuat);
 void MAT_fn_vInvert(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTransformation_* _hSource);
 void MAT_fn_vMulScaleTranspose(struct MTH4D_tdstMatrix_* _p_stDest, struct MTH4D_tdstMatrix_* _p_stSrc, struct MTH4D_tdstVector_* _p_stScale);
 void MAT_fn_vRotateVector(struct MTH3D_tdstVector_* _p_stDest, struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stSource);

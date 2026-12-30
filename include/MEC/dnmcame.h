@@ -15,7 +15,7 @@ struct MTH3D_tdstVector_;
 
 void CAM_fn_vComputeCameraSystemAxis(struct DNM_stDynamics* _p_stDynamics, struct HIE_tdstSuperObject_* _h_SupObj, struct MTH3D_tdstVector_* _p_stNewPosition, struct MTH3D_tdstVector_* _p_stNewTarget, struct MTH3D_tdstVector_* _p_stAxisX, struct MTH3D_tdstVector_* _p_stAxisY, struct MTH3D_tdstVector_* _p_stAxisZ);
 float CAM_fn_xComputeVerticalAngle(struct MTH3D_tdstVector_* _p_stOrgVector, struct MTH3D_tdstVector_* _p_stDestVector, struct MTH3D_tdstVector_* _p_stAxisZ);
-int CAM_lHaveITakeSThgIntoTheMug(struct DNM_stMecObstacle* _p_stResultObstacle, struct HIE_tdstSuperObject_* _p_stSupObj, struct MAT_tdstTransformation_* _p_stStartPosition, struct MAT_tdstTransformation_* _p_stEndPosition);
+long CAM_lHaveITakeSThgIntoTheMug(struct DNM_stMecObstacle *_p_stResultObstacle, struct HIE_tdstSuperObject_ *_p_stSupObj, struct MAT_tdstTransformation_ *_p_stStartPosition, struct MAT_tdstTransformation_ *_p_stEndPosition);
 void DNM_fn_vDynamicsCameraPositionParsing(float _xSpeed, float _xIncSpeed, float _xDecSpeed, float _xLastNorm, char _cIgnoreParsing, char _cIgnoreInertia, struct MTH3D_tdstVector_* _p_stActualPos, struct MTH3D_tdstVector_* _p_stShiftingSrc, struct MTH3D_tdstVector_* _p_stDestPos, struct MTH3D_tdstVector_* _p_stShiftingResult);
 void DNM_fn_vDynamicsTakeCareOfLastMove(struct MTH3D_tdstVector_* _p_stShiftingResult, struct MTH3D_tdstVector_* _p_stLastShifting, float _xCutAngleFactor);
 float DNM_fn_xDynamicsCameraAngleParsing(float _xSpeed, float _xIncSpeed, float _xDecSpeed, float _xRequestAngle, float _xLastAngle, char _cIgnoreParsing, char _cIgnoreInertia);

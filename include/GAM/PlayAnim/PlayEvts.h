@@ -10,7 +10,7 @@ struct tdstSubAnimInUse_;
 extern unsigned short g_DEMO_AutoPlay;
 
 void fn_vInitAllEvents(struct HIE_tdstSuperObject_* p_stSuperObject, unsigned short uwFirstFrame);
-struct tdstEvent_* fn_p_GetEventsAddress(struct tdstAnim3d_* _p_stAnim3d);
+struct tdstEvent_* fn_p_GetEventsAddress(struct tdstAnim3d_* _p_stAnim3d, int _lFrame, struct tdstObjectsTablesList_* _hObjectsTable);
 unsigned char GAM_fn_ucGetFirstCallOfEvent(struct tdstEvent_* _p_stEvent);
 unsigned char GAM_fn_ucGetTypeOfEvent(struct tdstEvent_* _p_stEvent);
 unsigned short fn_uwGetNbEngineFrameSinceLastMechEvent(struct HIE_tdstSuperObject_* p_stSuperObject);

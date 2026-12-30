@@ -47,7 +47,7 @@ void FUN_00425250(void *pv_Param)
         for (CUnknownWav13 *po_Sound = CUnknownWav13::ms_poFirst; po_Sound; )
         {
             CUnknownWav13 *po_Next = po_Sound->m_poNextSound;
-            if (InterlockedCompareExchange((void **)&po_Sound->m_lState, (void *)0x20, (void *)0x20) == (void *)0x20)
+            if (PC_fn_lCompareExchange(&po_Sound->m_lState, 0x20, 0x20) == 0x20)
             {
                 if (po_Sound->m_bUnknown10)
                 {
@@ -64,29 +64,29 @@ void FUN_00425250(void *pv_Param)
             else
             {
                 po_Prev = po_Sound;
-                if (InterlockedCompareExchange((void **)&po_Sound->m_lState, (void *)2, (void *)2) == (void *)2)
+                if (PC_fn_lCompareExchange(&po_Sound->m_lState, 2, 2) == 2)
                 {
                     po_Sound->m_poNextWork = po_ToUpdate;
                     po_ToUpdate = po_Sound;
                 }
-                else if (InterlockedCompareExchange((void **)&po_Sound->m_lState, (void *)2, (void *)1) == (void *)1)
+                else if (PC_fn_lCompareExchange(&po_Sound->m_lState, 2, 1) == 1)
                 {
                     po_Sound->m_poNextWork = po_ToStart;
                     po_ToStart = po_Sound;
                 }
-                else if (InterlockedCompareExchange((void **)&po_Sound->m_lState, (void *)0x10, (void *)0x10) == (void *)0x10)
+                else if (PC_fn_lCompareExchange(&po_Sound->m_lState, 0x10, 0x10) == 0x10)
                 {
                     po_Sound->f_vReleaseProc();
                     po_Sound->m_poNextWork = po_ToStop;
                     po_ToStop = po_Sound;
                 }
-                else if (InterlockedCompareExchange((void **)&po_Sound->m_lState, (void *)4, (void *)4) == (void *)4)
+                else if (PC_fn_lCompareExchange(&po_Sound->m_lState, 4, 4) == 4)
                 {
                     po_Sound->m_poNextWork = po_ToPause;
                     po_ToPause = po_Sound;
                 }
                 else
-                    InterlockedCompareExchange((void **)&po_Sound->m_lState, (void *)8, (void *)8);
+                    PC_fn_lCompareExchange(&po_Sound->m_lState, 8, 8);
             }
             po_Sound = po_Next;
         }

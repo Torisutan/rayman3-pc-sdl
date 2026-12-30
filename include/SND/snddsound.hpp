@@ -17,7 +17,10 @@ struct tdstBufferDesc
 
 extern "C" const GUID IID_IDirectSoundBuffer8;
 extern "C" const GUID DS3DALG_NO_VIRTUALIZATION;
-extern "C" HRESULT WINAPI DirectSoundCreate8(const GUID *p_stGuidDevice, IDirectSound **ppDS8, LPUNKNOWN pUnkOuter);
+#if !defined(DIRECTSOUND_VERSION) || DIRECTSOUND_VERSION < 0x0800    /* a header older than DirectX 8 */
+typedef IDirectSound IDirectSound8;
+extern "C" HRESULT WINAPI DirectSoundCreate8(const GUID *p_stGuidDevice, IDirectSound8 **ppDS8, LPUNKNOWN pUnkOuter);
+#endif
 
 namespace usnd
 {

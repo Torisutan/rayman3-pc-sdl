@@ -37,7 +37,7 @@ unsigned int TFMT_ga_ulNbScale = 0;
 float TFMT_ga_fLetterScale[50];
 float TFMT_ga_fLetterSpacing[256];
 int g_bFreeTextAfficheBlocs[30];
-int gp_SuperObjPersoGenerated[30];
+struct HIE_tdstSuperObject_ *gp_SuperObjPersoGenerated[30];
 struct stInfoTextAffiche_ g_stInfoTextAffiche[30];
 
 __inline void TFMT_vInitStatus(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, float _xScreenWidth)
@@ -887,7 +887,7 @@ unsigned char TFMT_ucNumberOfCurrentTextAffiche(struct HIE_tdstSuperObject_* p_S
 
     for (i = 0; i < 30; i++)
     {
-        if ((int)p_SuperObjPersoTreated == gp_SuperObjPersoGenerated[i])
+        if (p_SuperObjPersoTreated == gp_SuperObjPersoGenerated[i])
             return i;
     }
     return i;
@@ -914,7 +914,7 @@ void TFMT_ucClearNumberOfCurrentTextAffiche(struct HIE_tdstSuperObject_* p_Super
 
     for (i = 0; i < 30; i++)
     {
-        if ((int)p_SuperObjPersoTreated == gp_SuperObjPersoGenerated[i])
+        if (p_SuperObjPersoTreated == gp_SuperObjPersoGenerated[i])
         {
             g_bFreeTextAfficheBlocs[i] = 1;
             gp_SuperObjPersoGenerated[i] = 0;

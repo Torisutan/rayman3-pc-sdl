@@ -13,6 +13,16 @@
 #include "SND/sndsampledata.hpp"
 #include "SND/snddsound.hpp"
 
+/* the SDK of the time has the exchange for pointers only */
+inline long PC_fn_lCompareExchange(long *p_lValue, long lNew, long lOld)
+{
+#if _MSC_VER < 1300
+    return (long)InterlockedCompareExchange((void **)p_lValue, (void *)lNew, (void *)lOld);
+#else
+    return InterlockedCompareExchange(p_lValue, lNew, lOld);
+#endif
+}
+
 namespace usnd
 {
 
@@ -322,7 +332,7 @@ public:
     virtual unsigned int fv_uiGetFlags(void) { return DAT_005d2230 | (DSBCAPS_CTRLVOLUME | DSBCAPS_CTRLFREQUENCY); }
     bool f_bChangeState(int iFrom, int iTo)
     {
-        return InterlockedCompareExchange((void **)&m_lState, (void *)iTo, (void *)iFrom) == (void *)iFrom ? true : false;
+        return PC_fn_lCompareExchange(&m_lState, iTo, iFrom) == iFrom ? true : false;
     }
     void f_vSetState(int iState) { InterlockedExchange(&m_lState, iState); }
     void f_vStop(void)

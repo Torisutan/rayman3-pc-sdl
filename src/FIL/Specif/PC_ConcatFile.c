@@ -667,7 +667,7 @@ void FUN_0055cb70(char *p_szFileName, struct FIL_tdstGF_ *p_stGF)
         png_write_image(stPNG.hPng, stPNG.d_p_ucLine);
         png_write_end(stPNG.hPng, stPNG.hInfo);
         fclose(pFile);
-        HMU_fn_vFree(&stPNG.d_p_ucLine, 1);
+        HMU_fn_vFree((void **)&stPNG.d_p_ucLine, 1);
         png_destroy_write_struct(&stPNG.hPng, &stPNG.hInfo);
         FUN_0055b0a0(p_stGF);
     }
@@ -725,7 +725,7 @@ void FUN_0055ccc0(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF
                 stPNG.d_p_ucLine[i] = stPNG.p_ucBitMap + i * stPNG.ulBytesPerLine;
             png_read_image(stPNG.hPng, stPNG.d_p_ucLine);
             png_read_end(stPNG.hPng, NULL);
-            HMU_fn_vFree(&stPNG.d_p_ucLine, 1);
+            HMU_fn_vFree((void **)&stPNG.d_p_ucLine, 1);
             p_stGF->p_ucBitMap = stPNG.p_ucBitMap;
             p_stGF->ucBytesPerPixel = (unsigned char)stPNG.ulBytesPerPixel;
             p_stGF->ulWidth = stPNG.ulWidth;

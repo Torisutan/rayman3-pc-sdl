@@ -1,5 +1,6 @@
 #ifndef __AGO_H__
 #define __AGO_H__
+struct GLI_tdstMaterial_;
 
 #include "ago/AGO.h"
 #include "ago/AGO2.h"
@@ -9,8 +10,8 @@
 
 extern int AGO_g_DisplayingAuraCharacter;
 extern int AGO_g_OldMovieMaterial;
-extern int AGO_g_SuperObjectForAuras;
-extern int AGO_g_VisualMaterialForAuras;
+extern struct HIE_tdstSuperObject_ *AGO_g_SuperObjectForAuras;
+extern struct GLI_tdstMaterial_ *AGO_g_VisualMaterialForAuras;
 extern float GLI_g_FarValue;
 extern float GLI_g_MotionBlurIntensity;
 extern unsigned int GLI_g_MustBlocIn30FPS;

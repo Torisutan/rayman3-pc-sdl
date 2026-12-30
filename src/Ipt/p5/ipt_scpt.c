@@ -1,5 +1,4 @@
 
-#define __ERROR_STRINGS__
 #include <string.h>
 #include "ERM.h"
 #include "IPT.h"
@@ -24,7 +23,6 @@ signed short IPT_fn_swGetKeyValue(char *_szKeyName, struct IPT_tdstScriptValue_*
     for (i = 0; _hScriptValue[i].swKeyValue != -1 && strcmp(_szKeyName, _hScriptValue[i].zsKeyName); i++);
     if (_hScriptValue[i].swKeyValue == -1)
     {
-#line 712 ".\\P5\\IPT_Scpt.c"
         M_IPTFatalError(E_uwIPT_UnknownKeyValue);
     }
     else
@@ -40,7 +38,6 @@ char *IPT_fn_szGetKeyName(signed short _swKeyValue, struct IPT_tdstScriptValue_*
     for (i = 0; _hScriptValue[i].swKeyValue != -1 && _hScriptValue[i].swKeyValue != _swKeyValue; i++);
     if (_hScriptValue[i].swKeyValue == -1)
     {
-#line 731 ".\\P5\\IPT_Scpt.c"
         M_IPTFatalError(E_uwIPT_UnknownKeyValue);
     }
     else

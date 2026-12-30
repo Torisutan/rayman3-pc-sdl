@@ -51,7 +51,7 @@ union tduGetSetParam_ {
     unsigned char bf2Value : 2;
     unsigned char bf1Value : 1;
     union RGBAStruct_ ColorValue;
-    int szString;
+    char *szString;
     struct tdstEngineObject_* p_stEngObjValue;
     struct tdstState_* tdxstHandleToState;
     struct HIE_tdstSuperObject_* hSuperObject;
@@ -95,7 +95,7 @@ union tduGetSetParamForNode_ {
     char cValue;
     unsigned char ucValue;
     union RGBAStruct_ ColorValue;
-    int szString;
+    char *szString;
     struct tdstEngineObject_* p_stEngObjValue;
     struct tdstState_* tdxstHandleToState;
     struct HIE_tdstSuperObject_* hSuperObject;

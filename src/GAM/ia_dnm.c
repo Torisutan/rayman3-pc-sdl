@@ -179,7 +179,7 @@ void InitArrayOfDynamicFunction(struct DNM_stDynamics* (**p_fnDynamicFunction)(s
     p_fnDynamicFunction[1] = MEC_p_stDynamicsBaseMechanics;
 }
 
-int fn_h_GetCurrentDNMIdCard(struct HIE_tdstSuperObject_* p_SuperObjPerso)
+void *fn_h_GetCurrentDNMIdCard(struct HIE_tdstSuperObject_* p_SuperObjPerso)
 {
     struct tdstState_* h_State;
 

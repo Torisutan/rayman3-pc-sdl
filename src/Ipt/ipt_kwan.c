@@ -1,5 +1,4 @@
 
-#define __ERROR_STRINGS__
 #include "ERM.h"
 #include "IPT.h"
 #include "IPT/ErrIPT.h"
@@ -101,7 +100,6 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid(struct IPT_tdstKeyWordElement_ *_hK
         ucReturn = p_fn_bFunction(_hKeyWordElement);
     else
     {
-#line 70 "IPT_Kwan.c"
         M_IPTFatalError(E_uwIPT_UnknownActionAnalysis);
     }
     return ucReturn;

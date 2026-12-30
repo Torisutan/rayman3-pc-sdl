@@ -53,14 +53,10 @@ extern unsigned char g_bHighSpeed;
 extern int g_lCallCounter;
 
 float ceilf(float f);
-int MEC_fn_lComputeCall(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, float xDT, float xCoef);
+long MEC_fn_lComputeCall(struct DNM_stDynamics *p_stDynamic, struct HIE_tdstSuperObject_ *hSupObj, float xDT, float xCoef);
 void MEC_fn_vBaseObstacleManagement(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, float xDT);
 void MEC_fn_vClimbObstacleManagement(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, float xDT);
-void MEC_fn_vCollideBaseMechanic(struct DNM_stDynamics* p_stDynamic,
-                                 struct HIE_tdstSuperObject_* hSupObj,
-                                 int lObstacle,
-                                 struct DNM_stMecObstacle* a_stObstacle,
-                                 float xDT);
+void MEC_fn_vCollideBaseMechanic(struct DNM_stDynamics *p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, long lObstacle, struct DNM_stMecObstacle *a_stObstacle, float xDT);
 void MEC_fn_vGiObstacleManagement(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, float xDT);
 void MEC_fn_vGroundGuess(struct DNM_stDynamics* p_stDynamic, float xDT);
 void MEC_fn_vGroundObstacleManagement(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, float xDT);

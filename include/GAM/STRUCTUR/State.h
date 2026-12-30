@@ -26,7 +26,7 @@ struct tdstState_ {
     struct LST2_tdstAnchorTotdxHandleToTransitionOpt hForTransitionArray;
     struct LST2_tdstAnchorTotdxHandleToProhibitOpt hForProhibitArray;
     struct tdstState_* h_NextState;
-    int h_LinkedMechanicsIdCard;
+    void *h_LinkedMechanicsIdCard;
     int szLevelList;
     int szAnimationSectionName;
     unsigned char ucRepeatAnimation;
@@ -43,7 +43,7 @@ struct tdstTransition_ {
 };
 
 struct tdstState_* fn_hGetNextStateInState(struct tdstState_* h_State);
-int fn_hGetStateMechanicsIdCard(struct tdstState_* h_State);
+void *fn_hGetStateMechanicsIdCard(struct tdstState_* h_State);
 struct tdstState_* fn_hGetStateToGoInTransition(struct tdstTransition_* h_Transition);
 int fn_hIfExistProhibitedState(struct tdstState_* h_State, struct tdstState_* h_TargetState);
 struct tdstTransition_* fn_hIfExistTransitionalWithTargetState(struct tdstState_* h_State, struct tdstState_* h_TargetState);

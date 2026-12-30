@@ -5,7 +5,7 @@ struct FIL_tdstFileNameListElement_ {
     struct FIL_tdstFileNameListElement_* hNextBrotherDyn;
     struct FIL_tdstFileNameListElement_* hPrevBrotherDyn;
     struct LST2_tdstAnchorToFIL_tdxHandleToFileNameListElementDyn* hFatherDyn;
-    int szFileName;
+    char *szFileName;
 };
 
 struct LST2_tdstAnchorToFIL_tdxHandleToFileNameListElementDyn {

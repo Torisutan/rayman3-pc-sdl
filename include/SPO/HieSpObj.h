@@ -23,7 +23,7 @@ extern short g_xFixIndex;
 extern unsigned char SHW_g_bCurrentlyDrawingShadow;
 extern struct MAT_tdstTransformation_ PS2_MatStack[51];
 extern unsigned int PS2_MatStackIndex;
-extern int gd_hFixSPOSave[32];
+extern struct HIE_tdstSuperObject_ *gd_hFixSPOSave[32];
 extern struct MAT_tdstTransformation_* g_pstMatrix;
 extern unsigned char gd_ucContextOfSPOSave[32];
 extern struct HIE_tdstSuperObject_* gd_hFixSPO[32];

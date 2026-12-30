@@ -24,7 +24,7 @@ struct GLD_stPixelFormat
     unsigned long ulAlphaMask;
 };
 
-ACP_tdxBool __cdecl GLD_bGetPixelFormatOfDevice(struct GLD_stPixelFormat* p_stDstPixelFormat, GLD_tdhDevice hDevice, GLD_tdhViewport hViewport);
+ACP_tdxBool __cdecl GLD_bGetPixelFormatOfDevice(struct GLD_stPixelFormat* p_stDstPixelFormat, short hDev, short hVP);
 
 void __cdecl GLD_vBitmapConvert16bPixelFormat(struct GLD_stPixelFormat* p_stDstPixelFormat, struct GLD_stPixelFormat* p_stSrcPixelFormat, unsigned short *p_usBuffer, long lBufferSize);
 void __cdecl GLD_vBitmapConvert24bTo16bPixelFormat(unsigned short *p_usDstBuffer, unsigned char *p_ucSrcBuffer, long lWidth, long lHeight);

@@ -33,7 +33,7 @@ struct tdstCouple_ {
 };
 
 struct tdstEventInTable_ {
-    int p_xEvent;
+    void *p_xEvent;
     unsigned char ucTypeOfEvent;
     unsigned char ucPriority;
     unsigned char ucFirstCall;

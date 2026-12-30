@@ -77,7 +77,7 @@ void fn_CollisionRayCastLnKProc(struct LinkActorType_* p_link, struct MTH3D_tdst
 int fn_CrunchLink(struct LinkActorType_* p_link);
 void fn_DeleteCutPoint(struct LinkActorType_* p_link, unsigned char uiStart, unsigned char uiEnd);
 int fn_DeleteLoops(struct LinkActorType_* p_link);
-void fn_DisplayLink(struct LinkActorType_* p_link, enum LinkDisplayMode_ displayMode);
+void fn_DisplayLink(struct LinkActorType_* p_link, int displayMode);
 void fn_InsertCutPoint(struct LinkActorType_* p_link, struct MTH3D_tdstVector_* p_vPosition, struct MTH3D_tdstVector_* p_vNormal, struct MTH3D_tdstVector_* p_vSpeed, int uc_index);
 unsigned char fn_Launch(struct LinkActorType_* p_link);
 void fn_Mechanics(struct LinkActorType_* p_link);

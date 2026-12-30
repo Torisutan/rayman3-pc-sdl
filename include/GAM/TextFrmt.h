@@ -40,7 +40,7 @@ struct stTfmtStatus_ {
 };
 
 extern struct stInfoTextAffiche_ g_stInfoTextAffiche[30];
-extern int gp_SuperObjPersoGenerated[30];
+extern struct HIE_tdstSuperObject_ *gp_SuperObjPersoGenerated[30];
 extern int OffsetObjectTable;
 extern float TFMT_ga_fLetterScale[50];
 extern float TFMT_ga_fLetterSpacing[256];
@@ -48,7 +48,7 @@ extern unsigned int TFMT_ga_ulNbScale;
 extern int g_bFreeTextAfficheBlocs[30];
 
 void TEXT_vComputeLengthOgString(char* p_szString, struct stTfmtStatus_* p_stStatus);
-int TFMT_lProcessFormater(struct stTfmtStatus_* p_stStatus, char* szString, unsigned char* p_bLineBreak, unsigned char* p_bStartLine);
+long TFMT_lProcessFormater(struct stTfmtStatus_ *p_stStatus, char *szString, unsigned char *p_bLineBreak, unsigned char *p_bStartLine);
 char* TFMT_pszReadNextChar(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, char* _pszCurrentChar, unsigned char* _p_ucReturnedChar, unsigned char* _p_bLineBreak);
 char* TFMT_pszReadNextChar2(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, char* _pszCurrentChar, unsigned char* _p_ucReturnedChar, unsigned char* _p_bLineBreak, int bDisplayFullString, short* wCurrentChar, unsigned int* ulEvent, unsigned int** ulDelay, short* wCurrentChar4Channels, unsigned short* p_uwIndexOfChar);
 void TFMT_ucClearNumberOfCurrentTextAffiche(struct HIE_tdstSuperObject_* p_SuperObjPersoTreated);

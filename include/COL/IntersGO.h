@@ -50,7 +50,7 @@ extern unsigned int g_xMask;
 
 ACP_tdxBool INT_fn_bDetectIntersectGeomObjWithGeomObj(struct COL_tdstCollideObject_* p_stGeomObj1, struct MAT_tdstTransformation_* _p_stMatrix1, struct COL_tdstCollideObject_* p_stGeomObj2, struct MAT_tdstTransformation_* _p_stMatrix2, struct GMT_tdstGameMaterial_** _p_hMat1, struct GMT_tdstGameMaterial_** _p_hMat2);
 unsigned char INT_fn_bDetectIntersectSegmentWithFaceOfCollideObject(struct MTH3D_tdstVector_* p_stVertexA, struct MTH3D_tdstVector_* p_stVectAB, struct COL_tdstCollideObject_* p_stGeomObj);
-unsigned char INT_fn_bGetInclusionPointInCollideObject(struct MTH3D_tdstVector_* p_stPoint, struct COL_tdstCollideObject_* p_stGeomObj);
+ACP_tdxBool INT_fn_bGetInclusionPointInCollideObject(struct MTH3D_tdstVector_ *p_stPoint, struct COL_tdstCollideObject_ *p_stGeomObj);
 unsigned char INT_fn_bIntersectSegmentWithFaceOfCollideObject(struct MTH3D_tdstVector_* p_stVertexA, struct MTH3D_tdstVector_* p_stVertexB, struct MTH3D_tdstVector_* p_stVectAB, struct COL_tdstCollideObject_* p_stGeomObj, short xNbMaxElements, short* p_xNbElements, struct GLI_tdstDataOfElement_* d_stDataOfElement);
 ACP_tdxBool INT_fn_bIntersectSegmentWithFaceOfGeometricObject(struct MTH3D_tdstVector_* p_stVertexA, struct MTH3D_tdstVector_* p_stVertexB, struct MTH3D_tdstVector_* p_stVectAB, struct GEO_tdstGeometricObject_* p_stGeomObj, ACP_tdxIndex xNbMaxElements, short* p_xNbElements, struct GLI_tdstDataOfElement_* d_stDataOfElement);
 void INT_fn_vViewAndAddFaceElementInList(ACP_tdxIndex xNbMaxElements, short* p_xNbElements, struct GLI_tdstDataOfElement_* d_stDataOfElement, struct MTH3D_tdstVector_* p_stVertexA, ACP_tdxBool bBack, struct MTH3D_tdstVector_* p_stHit, ACP_tdxIndex xElements, ACP_tdxIndex xDataElementIndex);

@@ -29,7 +29,7 @@ unsigned int fn_ul3dDataSizeOf(void);
 void fn_v3dDataAlloc(struct tdstEngineObject_ *p_stObject);
 void fn_v3dDataCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdstEngineObject_* _p_stObjectSrc);
 void fn_v3dDataDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);
-void fn_v3dDataFactorFrameRate(struct tdst3dData_* _h3dData, unsigned int _ulFactor100);
+void fn_v3dDataFactorFrameRate(struct tdst3dData_* _h3dData, unsigned long _ulFactor100);
 void fn_v3dDataFree(struct tdstEngineObject_* p_stObject);
 void fn_v3dDataInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);
 void fn_v3dDataInitValueSAI(struct tdst3dData_* h_3dData);

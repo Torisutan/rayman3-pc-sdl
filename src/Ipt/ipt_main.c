@@ -1,5 +1,4 @@
 
-#define __ERROR_STRINGS__
 #define D_IPT_Input_VariableDefine
 #include <stddef.h>
 #include <string.h>
@@ -278,7 +277,6 @@ struct IPT_tdstKeyAndPadDefine_* IPT_gd_hKeyAndPadDefine;
 
 void __cdecl IPT_fn_vFirstInitInput(void)
 {
-#line 42 ".\\IPT_Main.c"
     Erm_M_InitErrMsg(IPT);
 }
 
@@ -1048,7 +1046,7 @@ void IPT_fn_vStopAllConstantFFBEffectForDevice(unsigned int ulCurrentTime, unsig
 
 void IPT_fn_vStopAllConstantFFBEffectForAllDevices(unsigned int ulCurrentTime)
 {
-    INO_fn_vStopAllFFBEffectForAllDevice();
+    INO_fn_vStopAllFFBEffectForAllDevice(ulCurrentTime);
 }
 
 signed char IPT_fn_cStopFFBEffectWithFade(unsigned int ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber, float xFadeOutStopValue, float xFadeOutTime)
