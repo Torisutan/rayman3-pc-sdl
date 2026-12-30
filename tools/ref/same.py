@@ -1,7 +1,7 @@
-"""same.py [COMMIT] : functions whose machine code differs between COMMIT (default HEAD) and the working tree
+"""same.py [COMMIT] [OLD=NEW ...] : functions whose machine code differs between COMMIT (default HEAD) and the working tree
 
 Both are compiled with the original's compiler. For changes that must not change the program: names, headers, order of
-declarations. Names go through docs/NAMES.tsv. Also lists files that stop compiling and functions that come or go."""
+declarations. Names go through docs/NAMES.tsv; OLD=NEW is for one that is no name of its own (`i` elsewhere) and cannot stand there. Also lists files that stop compiling and functions that come or go."""
 import collections
 import concurrent.futures as cf
 import hashlib
@@ -80,13 +80,13 @@ def compile_tree(root):
 
 def main():
     os.makedirs(CACHE, exist_ok=True)
-    commit = subprocess.run(["git", "-C", r.ROOT, "rev-parse", "--short", sys.argv[1] if len(sys.argv) > 1 else "HEAD"],
+    commit = subprocess.run(["git", "-C", r.ROOT, "rev-parse", "--short", next((a for a in sys.argv[1:] if "=" not in a), "HEAD")],
                             capture_output=True, text=True, check=True).stdout.strip()
     old_root = os.path.join(r.REF, "tree-" + commit)
     if not os.path.isdir(old_root):
         tar = subprocess.run(["git", "-C", r.ROOT, "archive", commit, "src", "include"], capture_output=True, check=True)
         tarfile.open(fileobj=io.BytesIO(tar.stdout)).extractall(old_root, filter="data")
-    names = n.table()
+    names = dict(n.table(), **dict(a.split("=") for a in sys.argv[1:] if "=" in a))
 
     def new_name(s):
         for w in re.findall(r"(?:FUN|DAT)_[0-9a-f]{8}|\w+", s):

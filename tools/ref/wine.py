@@ -8,6 +8,7 @@ A few pictures that differ once and not in a second run are no finding. wine.py 
 import concurrent.futures as cf
 import json
 import os
+import queue
 import re
 import shutil
 import subprocess
@@ -43,8 +44,20 @@ def environment():
     env = {k: v for k, v in os.environ.items() if k not in ("DISPLAY", "WAYLAND_DISPLAY", "DBUS_SESSION_BUS_ADDRESS")}
     env.update(WINEPREFIX=prefix, WINEDEBUG="-all", WINEDLLOVERRIDES="mscoree,mshtml=;winemenubuilder.exe=d", ALSA_CONFIG_PATH=sound, LIBGL_ALWAYS_SOFTWARE="1", LP_NUM_THREADS="1")
     if not os.path.isdir(prefix):
-        subprocess.run(["wineboot", "-i"], env=dict(env, XDG_RUNTIME_DIR=HERE), capture_output=True)
+        subprocess.run(["wineboot", "-i"], env=dict(env, XDG_RUNTIME_DIR=HERE), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.run(["wineserver", "-w"], env=env)
     return env
+
+
+def prefixes(env, jobs):
+    """a Wine of its own for each game that runs at the same time: in a common one they share the desktop, and it goes with the game that made it"""
+    free = queue.Queue()
+    for i in range(jobs):
+        path = "%s-%d" % (env["WINEPREFIX"], i)
+        if not os.path.isdir(path):
+            shutil.copytree(env["WINEPREFIX"], path, symlinks=True)
+        free.put(path)
+    return free
 
 
 def play(game, env, config, label, program, level):
@@ -70,10 +83,12 @@ def play(game, env, config, label, program, level):
     env = dict(env, DISPLAY=":" + display, XDG_RUNTIME_DIR=os.path.join(folder, "xdg"), R3_SKIP="1", R3_FRAMES="1910" if moves else "1000", R3_SHOTS="0", R3_WHERE=str(SECONDS - 1),
                R3_LEVEL=config["level"][program] + ":" + ("Intro_20" if moves else level), R3_KEYS=config["keys"]["moves"] if moves else config["keys"]["intro"] + "," + WALK,
                R3_HOME=windows(folder + "/home"), COE_LOG_FILE=windows(folder + "/report.txt"), ASAN_OPTIONS="continue_on_error=1")
+    said = os.path.join(folder, "out.txt")          # not a pipe: the services of Wine that the first game starts keep it open
     try:
-        p = subprocess.run(["nice", "wine", "run.exe", str(SECONDS), windows(folder + "/run.dll"), windows(folder + "/%s.exe" % program)], cwd=folder, env=env,
-                           capture_output=True, text=True, errors="replace", timeout=SECONDS + 30)
-        end = ([x for x in p.stdout.splitlines() if x.strip()] or ["no start"])[-1].strip()
+        with open(said, "w") as out:
+            subprocess.run(["nice", "wine", "run.exe", str(SECONDS), windows(folder + "/run.dll"), windows(folder + "/%s.exe" % program)], cwd=folder, env=env,
+                           stdout=out, stderr=subprocess.DEVNULL, timeout=SECONDS + 30)
+        end = ([x for x in open(said, errors="replace").read().splitlines() if x.strip()] or ["no start"])[-1].strip()
     except subprocess.TimeoutExpired:
         end = "hangs"
     screen.terminate()
@@ -98,9 +113,12 @@ def main():
     data = os.path.join(game, "Gamedatabin")
     levels = args or ["moves"] + sorted(d for d in os.listdir(data) if os.path.isdir(os.path.join(data, d)) and any(f.lower() == d.lower() + ".lvl" for f in os.listdir(os.path.join(data, d))))
 
+    free = prefixes(env, jobs)
+
     def pair(level):
-        start = time.time()
-        (x, a), (y, b) = (play(game, env, config, "%s_%d" % (level, i), p, level) for i, p in enumerate((first, "Rayman3")))
+        start, prefix = time.time(), free.get()
+        (x, a), (y, b) = (play(game, dict(env, WINEPREFIX=prefix), config, "%s_%d" % (level, i), p, level) for i, p in enumerate((first, "Rayman3")))
+        free.put(prefix)
         off = [i for i in x if x[i] != y.get(i)]
         return "%-10s %4d %4d pictures, %d differ%s, %ds %s" % (level, len(x), len(y), len(off), " from " + off[0] if off else "", time.time() - start,
                                                               " ".join("%s: %s" % (n, "; ".join(t)) for n, t in ((first, a), ("Rayman3", b)) if t))
