@@ -140,7 +140,7 @@ struct tdstNodeInterpret_* fn_p_stCode4FormateTexte(struct HIE_tdstSuperObject_*
 			{
 				if (((p_szStringModif[1] == 'y') || (p_szStringModif[1] == 'Y')) && ((p_szStringModif[2] == 'y') || (p_szStringModif[2] == 'Y')) && ((p_szStringModif[3] == 'y') || (p_szStringModif[3] == 'Y')))
 				{
-					sprintf(szTempString, "%04d", ulYear);
+					sprintf(szTempString, "%04lu", ulYear);
 					p_szStringModif[0] = szTempString[0];
 					p_szStringModif[1] = szTempString[1];
 					p_szStringModif[2] = szTempString[2];
@@ -148,37 +148,37 @@ struct tdstNodeInterpret_* fn_p_stCode4FormateTexte(struct HIE_tdstSuperObject_*
 				}
 				if ((p_szStringModif[1] == 'y') || (p_szStringModif[1] == 'Y'))
 				{
-					sprintf(szTempString, "%04d", ulYear);
+					sprintf(szTempString, "%04lu", ulYear);
 					p_szStringModif[0] = szTempString[2];
 					p_szStringModif[1] = szTempString[3];
 				}
 				else if ((p_szStringModif[1] == 'n') || (p_szStringModif[1] == 'N'))
 				{
-					sprintf(szTempString, "%02d", ulMounth);
+					sprintf(szTempString, "%02lu", ulMounth);
 					p_szStringModif[0] = szTempString[0];
 					p_szStringModif[1] = szTempString[1];
 				}
 				else if ((p_szStringModif[1] == 'd') || (p_szStringModif[1] == 'D'))
 				{
-					sprintf(szTempString, "%02d", ulDay);
+					sprintf(szTempString, "%02lu", ulDay);
 					p_szStringModif[0] = szTempString[0];
 					p_szStringModif[1] = szTempString[1];
 				}
 				else if ((p_szStringModif[1] == 'h') || (p_szStringModif[1] == 'H'))
 				{
-					sprintf(szTempString, "%02d", ulHour);
+					sprintf(szTempString, "%02lu", ulHour);
 					p_szStringModif[0] = szTempString[0];
 					p_szStringModif[1] = szTempString[1];
 				}
 				else if ((p_szStringModif[1] == 'm') || (p_szStringModif[1] == 'M'))
 				{
-					sprintf(szTempString, "%02d", ulMinute);
+					sprintf(szTempString, "%02lu", ulMinute);
 					p_szStringModif[0] = szTempString[0];
 					p_szStringModif[1] = szTempString[1];
 				}
 				else if ((p_szStringModif[1] == 's') || (p_szStringModif[1] == 'S'))
 				{
-					sprintf(szTempString, "%02d", ulSecond);
+					sprintf(szTempString, "%02lu", ulSecond);
 					p_szStringModif[0] = szTempString[0];
 					p_szStringModif[1] = szTempString[1];
 				}
@@ -186,14 +186,14 @@ struct tdstNodeInterpret_* fn_p_stCode4FormateTexte(struct HIE_tdstSuperObject_*
 				{
 					if (((p_szStringModif[1] == 'i') || (p_szStringModif[1] == 'I')) && ((p_szStringModif[2] == 'i') || (p_szStringModif[2] == 'I')))
 					{
-						sprintf(szTempString, "%03d", ulMilliSecond);
+						sprintf(szTempString, "%03lu", ulMilliSecond);
 						p_szStringModif[0] = szTempString[0];
 						p_szStringModif[1] = szTempString[1];
 						p_szStringModif[2] = szTempString[2];
 					}
 					else if ((p_szStringModif[1] == 'i') || (p_szStringModif[1] == 'I'))
 					{
-						sprintf(szTempString, "%02d", ulMilliSecond);
+						sprintf(szTempString, "%02lu", ulMilliSecond);
 						p_szStringModif[0] = szTempString[0];
 						p_szStringModif[1] = szTempString[1];
 					}

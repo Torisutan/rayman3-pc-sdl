@@ -40,16 +40,16 @@ void FUN_00464a20(void)
     while (!bFree && DAT_005e6a04 < 10000)
     {
         bFree = 1;
-        sprintf(szFileName, "SnapShot\\Snap%04d.bmp", DAT_005e6a04);
+        sprintf(szFileName, "SnapShot\\Snap%04lu.bmp", DAT_005e6a04);
         if (FIL_fn_bIsFileExist(szFileName))
             bFree = 0;
-        sprintf(szFileName, "SnapShot\\Snap%04d.jpg", DAT_005e6a04);
+        sprintf(szFileName, "SnapShot\\Snap%04lu.jpg", DAT_005e6a04);
         if (FIL_fn_bIsFileExist(szFileName))
             bFree = 0;
-        sprintf(szFileName, "SnapShot\\Snap%04d.png", DAT_005e6a04);
+        sprintf(szFileName, "SnapShot\\Snap%04lu.png", DAT_005e6a04);
         if (FIL_fn_bIsFileExist(szFileName))
             bFree = 0;
-        sprintf(szFileName, "SnapShot\\Snap%04d.gf", DAT_005e6a04);
+        sprintf(szFileName, "SnapShot\\Snap%04lu.gf", DAT_005e6a04);
         if (FIL_fn_bIsFileExist(szFileName))
             bFree = 0;
         DAT_005e6a04++;
@@ -58,7 +58,7 @@ void FUN_00464a20(void)
 
     strcpy(szFormat, "Bmp");
     GAM_fn_vReadUbiIniString("Rayman3", "SnapShotFormat", sizeof(szFormat), szFormat);
-    sprintf(szFileName, "SnapShot\\Snap%04d.%s", DAT_005e6a04, szFormat);
+    sprintf(szFileName, "SnapShot\\Snap%04lu.%s", DAT_005e6a04, szFormat);
     if (!_stricmp(szFormat, "Bmp"))
         FUN_0055c850(szFileName, &stGF);
     else if (!_stricmp(szFormat, "Jpg"))
@@ -77,12 +77,12 @@ int FUN_00464c40(char *p_szLevelName, char *p_szSnapShotName)
     unsigned long i;
 
     i = 0;
-    sprintf(szFileName, "%s%s%02d.bmp", C_SnapShotPath, p_szLevelName, i);
+    sprintf(szFileName, "%s%s%02lu.bmp", C_SnapShotPath, p_szLevelName, i);
     p_szNumber = szFileName + strlen(p_szLevelName) + strlen(C_SnapShotPath);
     while (FIL_fn_bIsFileExist(szFileName) && i < C_MaxSnapShot)
     {
         i++;
-        sprintf(p_szNumber, "%02d.bmp", i);
+        sprintf(p_szNumber, "%02lu.bmp", i);
     }
     if (i < C_MaxSnapShot)
     {

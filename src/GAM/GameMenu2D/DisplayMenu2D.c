@@ -352,7 +352,7 @@ void FUN_00465810(void)
         fn_vDrawSelectedText(280.0f, 10.0f * g_YButtonText + 20.0f, szTmp);
     }
 
-    sprintf(szTmp, "\\jc\\z250:%s\\l\\l%s %d/%d\\l\\l%s\\l%d", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[29].hText),
+    sprintf(szTmp, "\\jc\\z250:%s\\l\\l%s %u/%d\\l\\l%s\\l%u", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[29].hText),
         FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[42].hText), fn_ulR3GetEnvNbCage(g_CurrentMenu2DPage + 1), DAT_005bf1d0[g_CurrentMenu2DPage],
         FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[28].hText), fn_ulR3GetEnvScore(g_CurrentMenu2DPage + 1));
     FUN_004650b0(10.0f * g_XText, 450.0f, szTmp, M2D_C_ulTextColor);
@@ -999,7 +999,7 @@ void FUN_00467840(void)
             FUN_00464ff0(g_XText - 25.0f, g_XText + 23.0f, 31 + 18 * i, 42 + 18 * i, 0x8000AA88);
         sprintf(szMsg, "\\jc%s - %s", g_aFileEntryArray[j].Name, g_aFileEntryArray[j].DateTime);
         FUN_004650b0(10.0f * g_XText, 360 + 180 * i, szMsg, M2D_C_ulTextColor);
-        sprintf(szMsg, "\\jc%s : %d - %s : %d", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[59].hText), g_aFileEntryArray[j].ulScore,
+        sprintf(szMsg, "\\jc%s : %u - %s : %u", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[59].hText), g_aFileEntryArray[j].ulScore,
             FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[60].hText), g_aFileEntryArray[j].ulNbCage);
         FUN_004650b0(10.0f * g_XText, 410 + 180 * i, szMsg, M2D_C_ulTextColor);
     }
@@ -1317,47 +1317,47 @@ void fn_vDrawGlobalInfo(void)
     ulScore = fn_ulR3GetEnvScore(0);
 
     ulValue = ulScore / 100000;
-    sprintf(szTmp1, "\\jc\\z%d:%d", 250, ulValue);
+    sprintf(szTmp1, "\\jc\\z%d:%u", 250, ulValue);
     FUN_004650b0(XChar, 334.0f, szTmp1, M2D_C_ulInfoColor);
     XChar += 29.0f;
 
     ulScore -= ulValue * 100000;
     ulValue = ulScore / 10000;
-    sprintf(szTmp1, "\\jc\\z%d:%d", 250, ulValue);
+    sprintf(szTmp1, "\\jc\\z%d:%u", 250, ulValue);
     FUN_004650b0(XChar, 334.0f, szTmp1, M2D_C_ulInfoColor);
     XChar += 29.0f;
 
     ulScore -= ulValue * 10000;
     ulValue = ulScore / 1000;
-    sprintf(szTmp1, "\\jc\\z%d:%d", 250, ulValue);
+    sprintf(szTmp1, "\\jc\\z%d:%u", 250, ulValue);
     FUN_004650b0(XChar, 334.0f, szTmp1, M2D_C_ulInfoColor);
     XChar += 29.0f;
 
     ulScore -= ulValue * 1000;
     ulValue = ulScore / 100;
-    sprintf(szTmp1, "\\jc\\z%d:%d", 250, ulValue);
+    sprintf(szTmp1, "\\jc\\z%d:%u", 250, ulValue);
     FUN_004650b0(XChar, 334.0f, szTmp1, M2D_C_ulInfoColor);
     XChar += 29.0f;
 
     ulScore -= ulValue * 100;
     ulValue = ulScore / 10;
-    sprintf(szTmp1, "\\jc\\z%d:%d", 250, ulValue);
+    sprintf(szTmp1, "\\jc\\z%d:%u", 250, ulValue);
     FUN_004650b0(XChar, 334.0f, szTmp1, M2D_C_ulInfoColor);
     XChar += 29.0f;
 
     ulScore -= ulValue * 10;
-    sprintf(szTmp1, "\\jc\\z%d:%d", 250, ulScore);
+    sprintf(szTmp1, "\\jc\\z%d:%u", 250, ulScore);
     FUN_004650b0(XChar, 334.0f, szTmp1, M2D_C_ulInfoColor);
 
     ulNbCage = fn_ulR3GetEnvNbCage(0);
     FUN_004650b0(782.0f, 420.0f, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[42].hText), M2D_C_ulInfoColor);
 
     ulValue = ulNbCage / 10;
-    sprintf(szTmp1, "\\jc\\z%d:%d", 250, ulValue);
+    sprintf(szTmp1, "\\jc\\z%d:%u", 250, ulValue);
     FUN_004650b0(861.0f, 422.0f, szTmp1, M2D_C_ulInfoColor);
 
     ulNbCage -= ulValue * 10;
-    sprintf(szTmp1, "\\jc\\z%d:%d", 250, ulNbCage);
+    sprintf(szTmp1, "\\jc\\z%d:%u", 250, ulNbCage);
     FUN_004650b0(890.0f, 422.0f, szTmp1, M2D_C_ulInfoColor);
 
     FUN_00468600();

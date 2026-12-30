@@ -55,7 +55,8 @@ struct tdstStructureHandleFunction_ g_a_stStructureHandleFunction[12] =
     { fn_vSectInfoCopyClone, fn_ulSectInfoSizeOf, fn_vSectInfoAlloc, fn_vSectInfoFree, fn_vSectInfoInit, fn_vSectInfoDesinit },
     { fn_vMicroCopyClone, fn_ulMicroSizeOf, fn_vMicroAlloc, fn_vMicroFree, fn_vMicroInit, fn_vMicroDesinit },
     { fn_vMSSoundCopyClone, fn_ulMSSoundSizeOf, fn_vMSSoundAlloc, fn_vMSSoundFree, fn_vMSSoundInit, fn_vMSSoundDesinit },
-    { (void*)1, (void*)2, (void*)3, (void*)4, (void*)5, (void*)6 }
+    /* end mark, see fn_vVerifySomeProgramVariables */
+    { (td_p_fn_vCopyCloneMSFunction)1, (td_p_fn_ulSizeOfFunction)2, (td_p_fn_vAllocFunction)3, (td_p_fn_vFreeFunction)4, (td_p_fn_vInitFunction)5, (td_p_fn_vDesinitFunction)6 }
 };
 struct HIE_tdstSuperObject_* g_hLoadedSuperObjectRoot = NULL;
 unsigned char g_bBeginMapSoundEventFlag = FALSE;
@@ -386,12 +387,12 @@ void fn_vReinitTheStaticHierarchie(struct HIE_tdstSuperObject_* hSuperObject)
 
 void fn_vVerifySomeProgramVariables(void)
 {
-    if (g_a_stStructureHandleFunction[sizeof(struct tdstEngineObject_) / sizeof(void*)].p_fn_vCopyCloneMSFunction != (void*)1
-     || g_a_stStructureHandleFunction[sizeof(struct tdstEngineObject_) / sizeof(void*)].p_fn_ulSizeOfFunction != (void*)2
-     || g_a_stStructureHandleFunction[sizeof(struct tdstEngineObject_) / sizeof(void*)].p_fn_vAllocFunction != (void*)3
-     || g_a_stStructureHandleFunction[sizeof(struct tdstEngineObject_) / sizeof(void*)].p_fn_vFreeFunction != (void*)4
-     || g_a_stStructureHandleFunction[sizeof(struct tdstEngineObject_) / sizeof(void*)].p_fn_vInitFunction != (void*)5
-     || g_a_stStructureHandleFunction[sizeof(struct tdstEngineObject_) / sizeof(void*)].p_fn_vDesinitFunction != (void*)6)
+    if (g_a_stStructureHandleFunction[sizeof(struct tdstEngineObject_) / sizeof(void*)].p_fn_vCopyCloneMSFunction != (td_p_fn_vCopyCloneMSFunction)1
+     || g_a_stStructureHandleFunction[sizeof(struct tdstEngineObject_) / sizeof(void*)].p_fn_ulSizeOfFunction != (td_p_fn_ulSizeOfFunction)2
+     || g_a_stStructureHandleFunction[sizeof(struct tdstEngineObject_) / sizeof(void*)].p_fn_vAllocFunction != (td_p_fn_vAllocFunction)3
+     || g_a_stStructureHandleFunction[sizeof(struct tdstEngineObject_) / sizeof(void*)].p_fn_vFreeFunction != (td_p_fn_vFreeFunction)4
+     || g_a_stStructureHandleFunction[sizeof(struct tdstEngineObject_) / sizeof(void*)].p_fn_vInitFunction != (td_p_fn_vInitFunction)5
+     || g_a_stStructureHandleFunction[sizeof(struct tdstEngineObject_) / sizeof(void*)].p_fn_vDesinitFunction != (td_p_fn_vDesinitFunction)6)
     {
         Erm_fn_ClearLastError(0);
         Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0x15, -1, 0xFF, 0xFF, NULL);

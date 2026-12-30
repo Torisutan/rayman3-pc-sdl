@@ -326,7 +326,7 @@ struct tdstNodeInterpret_* fn_p_stRealToText(struct HIE_tdstSuperObject_* p_Supe
     xValue = (stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     lPrecision = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue;
-    sprintf(cFormater, "%%.%uf", lPrecision);
+    sprintf(cFormater, "%%.%luf", (unsigned long)lPrecision);
     sprintf(pszString, cFormater, xValue);
     return p_stTree;
 }

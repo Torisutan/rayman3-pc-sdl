@@ -342,7 +342,7 @@ char *DEMO_fn_pcBuildDemoPath(char *szFilename)
     if (lSubMapNumber == 0)
         sprintf(szFilename, "Demos\\%s\\", fn_p_szGetLevelName());
     else
-        sprintf(szFilename, "Demos\\%s\\%02d\\", fn_p_szGetLevelName(), lSubMapNumber);
+        sprintf(szFilename, "Demos\\%s\\%02u\\", fn_p_szGetLevelName(), lSubMapNumber);
     return szFilename + strlen(szFilename);
 }
 
@@ -1406,13 +1406,13 @@ void DEMO_fn_vGetACompleteCharacterPosition(struct HIE_tdstSuperObject_ *hSO)
         }
         if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_NEW_ENGINE_FRAME))
         {
-            char szOutputMsg[8];
+            char szOutputMsg[16]; /* FIX(BUGS.md#38) */
 
             memcpy(&uwDelta, gp_DEMO_CurrentPosInMemory, 2);
             gp_DEMO_CurrentPosInMemory += 2;
             g_ulDEMO_ElapsedDemoTimerCount += uwDelta;
             gl_DEMO_CurrentFrame++;
-            sprintf(szOutputMsg, "CF:%4d\n", gl_DEMO_CurrentFrame);
+            sprintf(szOutputMsg, "CF:%4lu\n", gl_DEMO_CurrentFrame);
             OutputDebugStringA(szOutputMsg);
         }
         if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_TRANSLATION_COMPLETE))

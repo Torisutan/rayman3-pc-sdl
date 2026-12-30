@@ -29,13 +29,20 @@ struct tdstEngineObject_ {
     struct tdstMSSound_* h_MSSound;
 };
 
+typedef void (*td_p_fn_vCopyCloneMSFunction)(struct tdstEngineObject_*, struct tdstEngineObject_*);
+typedef unsigned int (*td_p_fn_ulSizeOfFunction)(void);
+typedef void (*td_p_fn_vAllocFunction)(struct tdstEngineObject_*);
+typedef void (*td_p_fn_vFreeFunction)(struct tdstEngineObject_*);
+typedef void (*td_p_fn_vInitFunction)(struct tdstEngineObject_*, enum tdeObjectTreeInit_);
+typedef void (*td_p_fn_vDesinitFunction)(struct tdstEngineObject_*, enum tdeObjectTreeInit_);
+
 struct tdstStructureHandleFunction_ {
-    void (*p_fn_vCopyCloneMSFunction)(struct tdstEngineObject_*, struct tdstEngineObject_*);
-    unsigned int (*p_fn_ulSizeOfFunction)(void);
-    void (*p_fn_vAllocFunction)(struct tdstEngineObject_*);
-    void (*p_fn_vFreeFunction)(struct tdstEngineObject_*);
-    void (*p_fn_vInitFunction)(struct tdstEngineObject_*, enum tdeObjectTreeInit_);
-    void (*p_fn_vDesinitFunction)(struct tdstEngineObject_*, enum tdeObjectTreeInit_);
+    td_p_fn_vCopyCloneMSFunction p_fn_vCopyCloneMSFunction;
+    td_p_fn_ulSizeOfFunction p_fn_ulSizeOfFunction;
+    td_p_fn_vAllocFunction p_fn_vAllocFunction;
+    td_p_fn_vFreeFunction p_fn_vFreeFunction;
+    td_p_fn_vInitFunction p_fn_vInitFunction;
+    td_p_fn_vDesinitFunction p_fn_vDesinitFunction;
 };
 
 #endif

@@ -12,7 +12,7 @@ usnd::CUnknownMpeg4::CUnknownMpeg4(CSrcFlow *po_Flow, const sUnknownWav0 &ro_For
 {
     char a256_cText[256];
 
-    sprintf(a256_cText, "Offset = %i, Size = %i\n", uiSkip, uiNbSamples);
+    sprintf(a256_cText, "Offset = %u, Size = %u\n", uiSkip, uiNbSamples);
     m_oBlocks.f_vConnect(&m_oSkip);
     m_oSkip.f_vConnect(&m_oBuffer);
     m_oBuffer.f_vConnect(&m_oMpeg);

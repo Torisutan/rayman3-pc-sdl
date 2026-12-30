@@ -41,6 +41,7 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 31 | `PostponedPlay::fs_pPopLast` (`SND/sndpostponedplay.hpp`, retail: 0x0040da6a) | None in retail. A sound that waits may lose its last command when playing it lets another wait; another compiler may drop its data. | The entry is freed before it is used. | Freed after. |
 | 33 | `FUN_0048b1d0` (`GLI/Specif/PC_ShadowVol.c`, retail: 0x0048b1d0) | Crash or damaged stack when an object with more than 500 points throws a shadow volume. | One distance per point goes into a table for 500, without a test. | A table for the points of the object. |
 | 34 | `fn_p_stSetCinemascopeRatio` (`AI/AIGame/ProcRay2.c`, retail: 0x004c9226) | None seen; every call by a script reports an error. | The `break` before `default` is missing. | It is there. |
+| 38 | `DEMO_fn_vGetACompleteCharacterPosition` (`GAM/specif/PC/Demos.c`, retail: 0x0044df70+0xda) | None in retail; another compiler may lay something else behind the text. | While a demo plays, `CF:%4d` and a line feed, 9 bytes with the 0, go into a text of 8. In retail the ninth is the first byte of `stTranslation`, which is written afterwards. | Room for 16. |
 
 ## Open: a fix would change what the player sees, decided when the game runs
 
