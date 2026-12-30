@@ -653,7 +653,7 @@ struct tdstNodeInterpret_ *fn_p_stSPOSuperimpoed(struct HIE_tdstSuperObject_ *p_
 {
 	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 	struct tdstGetSetParam_ stParam;
-	unsigned char DestinationViewport = 0xff;
+	unsigned char DestinationViewport = AGO_C_ucWholeScreen;
 	unsigned char ViewportIndex = 4;
 	struct HIE_tdstSuperObject_ *hNewSuperObjPerso;
 
@@ -672,7 +672,7 @@ struct tdstNodeInterpret_ *fn_p_stSPOSuperimpoed(struct HIE_tdstSuperObject_ *p_
 		DestinationViewport = M_GetSetParam_ucValue(&stParam);
 		if (DestinationViewport == 0)
 		{
-			DestinationViewport = 0xff;
+			DestinationViewport = AGO_C_ucWholeScreen;
 			ViewportIndex = 4;
 		}
 		else

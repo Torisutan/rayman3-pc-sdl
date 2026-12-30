@@ -239,7 +239,7 @@ void fn_vOneTrame(void)
                     p_fn_vDisplayAll(uc_ViewPortIndex);
                 }
             }
-            g_ucCurrentViewport = 255;
+            g_ucCurrentViewport = AGO_C_ucWholeScreen;
             CAM_fn_vActualizeAViewport(4);
             HIE_fn_vInitMatrixStack();
             HIE_fn_bInitCameraMatrixStack(&g_stEngineStructure.a_stViewportAttr[4]);

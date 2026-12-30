@@ -131,7 +131,7 @@ void MJ_JFFTXT_vAddText(int ViewportNumber, int StringNumber, struct MTH3D_tdstV
         p->bOther = 0;
         if (ViewportNumber == 0)
         {
-            p->DestinationViewport = 0xff;
+            p->DestinationViewport = AGO_C_ucWholeScreen;
         }
         else
         {
@@ -158,7 +158,7 @@ void MJ_JFFTXT_vAddText3D(int ViewportNumber, int StringNumber, struct MTH3D_tds
         p->bOther = 0x60;
         if (ViewportNumber == 0)
         {
-            p->DestinationViewport = 0xff;
+            p->DestinationViewport = AGO_C_ucWholeScreen;
         }
         else
         {

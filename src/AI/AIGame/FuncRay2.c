@@ -25,6 +25,7 @@
 #include "LDR/Specif/u_script.h"
 #include "LDR/Specif/u_string.h"
 #include "MNC/load/loadarea.h"
+#include "ago.h"
 
 #define AI_FR2_xNormEpsilon (1.0e-9f)
 
@@ -121,7 +122,7 @@ struct tdstNodeInterpret_ *fn_p_stCode4TextAffiche(
     unsigned char         ucPersoId, ucNumberOfCurrentTextAffiche = 0, ucDelayId;
     short                 wPositionInString = 0;
     ACP_tdxBool bFirstTime  = TRUE ;
-    unsigned char ucDestinationViewport = 0xFF;
+    unsigned char ucDestinationViewport = AGO_C_ucWholeScreen;
     unsigned char ucViewPortIndex = 4;
     if (M_eFuncIdInterpret(p_stTree-1) == eFunc_MJTextAffiche)
     {
@@ -129,7 +130,7 @@ struct tdstNodeInterpret_ *fn_p_stCode4TextAffiche(
         ucDestinationViewport = M_GetSetParam_ucValue(&stParam);
         if (ucDestinationViewport == 0)
         {
-            ucDestinationViewport = 0xFF;
+            ucDestinationViewport = AGO_C_ucWholeScreen;
             ucViewPortIndex = 4;
         }
         else

@@ -39,6 +39,55 @@ struct AGO_Part_ {
     unsigned int Channel;
 };
 
+struct tdstFootStep_ {
+    struct MTH4D_tdstVector_ Position;
+    struct MTH4D_tdstVector_ Direction1;
+    struct MTH4D_tdstVector_ Direction2;
+    struct GLI_tdstMaterial_ *hVisualMaterial;
+    float fAlpha;
+};
+
+struct AGO_Triangles_ {
+    float c[3][3];
+    float uv[3][2];
+    struct GLI_tdstMaterial_ *VisualMaterial;
+    unsigned int DelayTime;
+    unsigned int type;
+    float fTransparency;
+    unsigned int CreationTime;
+};
+
+struct AGO_Gauge_ {
+    float Coords[4];
+    struct GLI_tdstMaterial_ *EmptyMaterial;
+    struct GLI_tdstMaterial_ *FullMaterial;
+    float Position;
+    int Transparency;
+    unsigned char DestinationViewport;
+};
+
+struct AGO_Icone_ {
+    float Coords[4];
+    float fZ;
+    struct GLI_tdstMaterial_ *Material;
+    int Transparency;
+    unsigned char DestinationViewport;
+    float UVs[2][2];
+};
+
+struct AGO_Bitmap_ {
+    float a_fCoords[4];
+    unsigned long ulWidth;
+    unsigned long ulHeight;
+    struct IDirect3DSurface8 *p_stBitmapSurface;
+    unsigned char ucDestinationViewport;
+};
+
+#define LUM_C_MaxNumberOfLums 150
+
+/* a viewport that is none: what is drawn once over the whole screen */
+#define AGO_C_ucWholeScreen 0xFF
+
 extern struct GLI_tdstMaterial_* LNK_g_a3_hVisualMaterial[3];
 extern unsigned char g_bInGameMenu;
 extern unsigned int AGO_G_CurrentVU1Frame;
@@ -67,8 +116,8 @@ extern struct MTH3D_tdstVector_ AGO_g_stMainCharacterPreviousPosition;
 extern int GLI_g_AnimatedTextureToUse;
 extern unsigned int GLI_g_DontRefreshAnimated;
 extern int HasAGO2BeenInit;
-extern char LUM_g_LumActivity[150];
-extern float LUM_g_LumPositions[150][4];
+extern char LUM_g_LumActivity[LUM_C_MaxNumberOfLums];
+extern float LUM_g_LumPositions[LUM_C_MaxNumberOfLums][4];
 extern unsigned int LUM_g_NumberOfActiveLums;
 extern unsigned int LUM_g_NumberOfLums;
 extern float LUM_g_fSquaredDistance;

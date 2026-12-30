@@ -938,3 +938,11 @@ FUN_00442b60	VIDSPE_fn_vDisplayFrame	use
 FUN_00444810	fn_iGetCurrentLanguage	use
 FUN_00401180	fn_vCheckIfApplicationIsActive	use
 FUN_0047c000	GLI_fn_vDoInstantFadeIn	use
+FUN_004a7c30	LUM_vDisplayLums	use
+FUN_004a7f50	AGO_vDisplayFootSteps	use
+FUN_0049dde0	InitBitmaps	use
+FUN_004a7ca0	AGO_vFootStepsInit	use
+FUN_004a7f00	AGO_vProcessFootSteps	use
+FUN_004a1580	CreateType2021AGO	use
+FUN_004a2430	CreateType4AGO	use
+FUN_004a2790	CreateType14AGO	use
