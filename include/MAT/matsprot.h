@@ -1,6 +1,8 @@
 #ifndef __MAT_MATSPROT_H__
 #define __MAT_MATSPROT_H__
 
+#include "MTH.h"
+
 #include "MAT/matsp.h"
 
 struct MTH3D_tdstMatrix_;
@@ -12,6 +14,12 @@ struct MTH4D_tdstVector_ {
     float xZ;
     float xW;
 };
+
+static __inline void MTH4D_fn_vCopy3DTo4DVector(struct MTH4D_tdstVector_ *_p_stDest, struct MTH3D_tdstVector_ *_p_stVector)
+{
+    MTH3D_M_vCopyVector(_p_stDest, _p_stVector);
+    _p_stDest->xW = 1.0f;
+}
 
 struct MTH4D_tdstMatrix_ {
     struct MTH4D_tdstVector_ stCol_0;
@@ -27,7 +35,6 @@ struct MAT_tdstTransformation_ {
 };
 
 float cosf(float x);
-float sinf(float x);
 void MTH4D_fn_vMulMatrixVectorWithoutBuffer(struct MTH4D_tdstVector_* _p_stResult, struct MTH4D_tdstMatrix_* _p_stMatrix, struct MTH4D_tdstVector_* _p_stVector);
 void MTH4D_fn_vSpecializedMulMatrixMatrixWithoutBuffer(struct MTH4D_tdstMatrix_* _p_stResult,
                                                        struct MTH4D_tdstMatrix_* _p_stA,

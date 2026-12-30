@@ -19,7 +19,8 @@ calls of `FUN_00401100` are left; no new one may come in.
 
 Every file compiles with the current MSVC and with clang, a call against its declaration being an error: `tools/syntax.py` and
 `tools/syntax.py clang` have to stay at 0 (with parts of paths behind it, only those files). A type has one definition, in its module's header: `tools/types.py`. It checks again
-only the files whose headers changed. `tools/prototypes.py` shows prototypes in headers that say something else than the definition
+only the files whose headers changed. On a Linux machine `tools/gcc.py` compiles every C file: no errors,
+and no warning of the kinds `-Wsequence-point`, `-Warray-bounds`, `-Wuninitialized`. `tools/prototypes.py` shows prototypes in headers that say something else than the definition
 (`--write` corrects them); after it `same.py`, since a prototype decides about conversions.
 
 Is an argument passed, is a result one byte or a float: `tools/ref/calls.py FUNCTION` shows every call in the retail program.

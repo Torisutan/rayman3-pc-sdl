@@ -35,12 +35,6 @@ struct CAM_tdstCameraConstants_ CAM_g_stCameraConstants;
         ((int*)(_d))[1] = _iY; \
     }
 
-static __inline void MTH4D_fn_vCopy3DTo4DVector(struct MTH4D_tdstVector_* _p_stDest, struct MTH3D_tdstVector_* _p_stVector)
-{
-    MTH3D_M_vCopyVector((struct MTH3D_tdstVector_ *)_p_stDest, _p_stVector);
-    _p_stDest->xW = 1.0f;
-}
-
 #define min(a,b)            (((a) < (b)) ? (a) : (b))
 __inline float CAM_xAbs(float _xValue)
 {

@@ -48,8 +48,11 @@ Processor Pack, the retail `Rayman3.exe` (GOG) and a clone of the decompilation.
 | `python -I tools/ref/listing.py FUNCTION ..` | floating-point code of the original compiler |
 | `python -I tools/mathtest.py [FUNCTION]` | arithmetic, SSE against the code of the retail program, bit for bit |
 | `python -I tools/build.py asan "-DR3_SANITIZE=ON"` | the port with AddressSanitizer; played with `R3_PORT=asan` and `both.py ... msvc`, reports in `build/ref/run/msvc.asan.txt` |
+| `python -I tools/build.py rtc "-DR3_RTC=ON"` | the same with the runtime checks of MSVC (`/RTC1`), played with `R3_PORT=rtc` |
 | `python -I tools/ref/sanitize.py [LEVEL ...]` | a new game in every level with that build, every error once: `build/ref/asan.txt` |
 | `python -I tools/syntax.py [clang] [PART ...]` | every source file, or those with PART in their path, through the current MSVC or clang, errors counted by kind |
+| `python3 -I tools/gcc.py [-fanalyzer]` | on Linux: every C file through gcc with the headers of Wine, warnings by kind |
+| `python -I tools/case.py [fix]` | include names spelled unlike the file |
 | `python -I tools/types.py [TYPE]` | types defined more than once, or in a source file although a header names them |
 | `python -I tools/prototypes.py` | prototypes in headers that contradict the definition |
 

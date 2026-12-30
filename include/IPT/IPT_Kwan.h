@@ -55,7 +55,6 @@ unsigned char IPT_fn_bIsKeyWordValid_PadReleased(struct IPT_tdstKeyWordElement_*
 unsigned char IPT_fn_bIsKeyWordValid_Sequence(struct IPT_tdstKeyWordElement_* _hKeyWordElement);
 unsigned char IPT_fn_bIsKeyWordValid_SequencePad(struct IPT_tdstKeyWordElement_* _hKeyWordElement);
 unsigned char IPT_fn_bIsKeyWordValid_SequencePadEnd(struct IPT_tdstKeyWordElement_* _hKeyWordElement);
-float atan2f(float y, float x);
 
 unsigned char IPT_fn_bIsKeyWordValid(struct IPT_tdstKeyWordElement_* _hKeyWordElement);
 unsigned char IPT_fn_bIsKeyWordValid_And(struct IPT_tdstKeyWordElement_* _hKeyWordElement);
