@@ -26,6 +26,8 @@ set(CMAKE_CXX_FLAGS_RELEASE "${R3_OPTIMIZE}")
 # Every operation rounds to `float` as on the original's FPU at 24 bits (docs/PLAN.md, "Arithmetic")
 add_compile_options(/arch:SSE2 /fp:precise /Gy)
 if(CMAKE_C_COMPILER_ID STREQUAL "Clang")
+    # lld makes a wrong import table of the DirectX SDK's old libraries: the first call of Direct3D goes nowhere
+    set(CMAKE_LINKER "${CMAKE_LINKER_LINK}")
     add_compile_options(-ffp-contract=off -fno-strict-aliasing)
 endif()
 add_compile_definitions(WIN32 _CRT_SECURE_NO_WARNINGS _CRT_NONSTDC_NO_WARNINGS)
