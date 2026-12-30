@@ -27,12 +27,14 @@
 
 void Erm_fn_v_PrintErrMsg(char* p_cTxt1, char* p_cTxt2) {}
 void Erm_fn_v_PrintErrMsgWithPersonalMsg(char* p_cTxt1, char* p_cTxt2, char* p_cTxt3) {}
-void FUN_00401100() {}
 void GLI_vRemoveLights(void) {}
-void GLI_vRemoveScissors(void) {}
-void GLI_vSetLensFlareRef(struct HIE_tdstSuperObject_ *hSprObj) {}
-void GLI_xComputeLightForObject(struct GEO_tdstGeometricObject_ *p_stObj, struct GEO_tdstColor_ *Tab_stColor, long bShadows) {}
-void GLI_xGetMaterialSpecularCoef(ACP_tdxHandleOfMaterial hMaterial, int* p_lSpecularExponent, struct GEO_tdstColor_* p_stColor) {}
+/* no highlights on the PC: what is asked for is none */
+void GLI_xGetMaterialSpecularCoef(ACP_tdxHandleOfMaterial hMaterial, int* p_lSpecularExponent, struct GEO_tdstColor_* p_stColor)    /* FIX(BUGS.md#17) */
+{
+    *p_lSpecularExponent = 0;
+    p_stColor->xR = p_stColor->xG = p_stColor->xB = p_stColor->xA = 0.0f;
+}
+
 void GLI_xSetMaterialSpecularCoef(ACP_tdxHandleOfMaterial hMaterial, int lSpecularExponent, struct GEO_tdstColor_* p_stColor) {}
 void Mmg_fn_cCheckAlignmentValidity(void) {}
 void PLA_fn_vCleanMorphTargets(struct tdstEngineObject_* p_stObject) {}
@@ -44,7 +46,6 @@ void SND_fn_vSetStereoSound(int iStereo) {}
 void fn_vLightSavedValueSAI(struct tdstMSLight_* h_MSLight) {}
 void fn_vMSSoundSavedValueSAI(struct tdstMSSound_* h_MSSound) {}
 void fn_vSecondPassOfMindLoading(struct AI_tdstMind_* p_stMind, ACP_tdxBool _bPersoInFix, enum tdeObjectTreeInit_ _eObjectInit) {}
-void __stdcall FUN_0043a5a0(void *p_vUnknown) {}
 
 int fn_s32RetObjectCoordinateNull(void) { return 0; }
 long GLI_fn_lGetCurrentDisplayMode(void) { return 0; }
@@ -179,17 +180,6 @@ int fn_bObjectPositionNull(int s32_ObjectId, int s32_ChannelId, struct _stVector
     return b_Answer;
 }
 
-void Erm_fn_vSetWndHdl4Request(HWND hWin)
-{
-    void FUN_0043e620(int _lValue);
-    FUN_0043e620((int)hWin);
-}
-
-void FUN_0045dc00(void *p_vBlock)
-{
-    TMP_M_Free(p_vBlock);
-}
-
 void fn_vFreeMorphListElement(void *p_stMorphList)
 {
     TMP_M_Free(p_stMorphList);
@@ -260,12 +250,6 @@ ACP_tdxBool INT_fn_bGetInclusionPointInGeometricObject(struct MTH3D_tdstVector_ 
 {
     ACP_tdxBool INT_fn_bGetInclusionPointInCollideObject(struct MTH3D_tdstVector_ *p_stPoint, struct COL_tdstCollideObject_ *p_stGeomObj);
     return INT_fn_bGetInclusionPointInCollideObject(p_stPoint, p_stGeomObj);
-}
-
-void __cdecl FIL_PC_fn_vSearchOneDirectory(struct FIL_tdstFileNameList_* hFileNameList, char *szPattern, unsigned long ulAttrib)
-{
-    void __cdecl FIL_fn_vSearchInFile(struct FIL_tdstFileNameList_* hFileNameList, char *szPattern, unsigned long ulAttrib);
-    FIL_fn_vSearchInFile(hFileNameList, szPattern, ulAttrib);
 }
 
 void POS_fn_vSetIdentityMatrix(struct MAT_tdstTransformation_* _hMatrix)

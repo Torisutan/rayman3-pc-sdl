@@ -9,7 +9,6 @@
 #include "GLI/texture.h"
 #include "RM3/gameitf.h"
 
-void FUN_00401100();
 
 
 char *GAM_fn_szGetCDVolumeName(void);
@@ -345,7 +344,6 @@ void GAM_fn_vReadUbiIniFileForGame(void)
     char szSection[256];
     char szIniFile[260];
     char szValue[256];
-    long lDynamicShadows;
 
     strcpy(szSection, "Rayman3");
     GetWindowsDirectoryA(szIniFile, sizeof(szIniFile));
@@ -358,9 +356,6 @@ void GAM_fn_vReadUbiIniFileForGame(void)
     GLI_vSetTexturesCompressed(GetPrivateProfileIntA(szSection, "TexturesCompressed", 0, szIniFile));
     GLI_vSetTnL(GetPrivateProfileIntA(szSection, "TnL", 0, szIniFile));
     GLI_vSetTrilinear(GetPrivateProfileIntA(szSection, "TriLinear", 0, szIniFile));
-    lDynamicShadows = GetPrivateProfileIntA(szSection, "DynamicShadows", 0, szIniFile);
-    FUN_00401100(lDynamicShadows, GetPrivateProfileIntA(szSection, "StaticShadows", 0, szIniFile));
-    FUN_00401100(GetPrivateProfileIntA(szSection, "Outline", 0, szIniFile));
     GetPrivateProfileStringA(szSection, "TexturesMem", "Agp", szValue, 255, szIniFile);
     GLI_PC_fn_vParseTexturesMemIni(szValue);
     GetPrivateProfileStringA(szSection, "SoundOnHD", "0", szValue, 255, szIniFile);   /* FIX(BUGS.md#11) */

@@ -1,6 +1,7 @@
 #include <windows.h>
 #include <string.h>
 #include "GLI.h"
+#include "TMP.h"
 #include "TEX.H"
 #include "MTH.h"
 #include "GLI/Specif/textu_st.h"
@@ -36,7 +37,6 @@ long                  DAT_007e3a90;
 
 long g_lTextureMode = 6;
 
-void FUN_0045dc00(void *p_vBlock);
 
 void GLI_vUnloadTexture(unsigned char ucChannel);
 void FUN_00471720(unsigned char ucChannel, int bReload);
@@ -370,7 +370,7 @@ void FUN_00471770(ACP_tdxHandleOfMaterial hMaterial)
             ((IDirect3DTexture8 *)p_stTexture->p_stSpecParam)->lpVtbl->Release((IDirect3DTexture8 *)p_stTexture->p_stSpecParam);
             p_stTexture->p_stSpecParam = NULL;
         }
-        FUN_0045dc00(p_stTexture);
+        TMP_M_Free(p_stTexture);
     }
     GLI_xDeleteMaterial(hMaterial);
 }
@@ -392,7 +392,7 @@ BOOL FUN_004717b0(char *p_szFileName, ACP_tdxHandleOfMaterial *p_hMaterial)
             {
                 ((IDirect3DTexture8 *)p_stTexture->p_stSpecParam)->lpVtbl->Release((IDirect3DTexture8 *)p_stTexture->p_stSpecParam);
                 p_stTexture->p_stSpecParam = NULL;
-                FUN_0045dc00(p_stTexture);
+                TMP_M_Free(p_stTexture);
             }
         }
         p_stD3DTexture->lpVtbl->GetLevelDesc(p_stD3DTexture, 0, &stDesc);
@@ -485,9 +485,9 @@ void FUN_00471a40(struct GLI_tdstTexture_ *p_stTexture, long lError, char *szTex
 
     sprintf(szMessage, "texture.c :%s : %X -> ", szText, lError);
     if (p_stTexture)
-        FUN_00401100(szMessage, p_stTexture->szFileName);
+        Erm_fn_v_PrintErrMsg(szMessage, p_stTexture->szFileName);
     else
-        FUN_00401100(szMessage, "Unknown texture name");
+        Erm_fn_v_PrintErrMsg(szMessage, "Unknown texture name");
 }
 
 static __inline void GLI_fn_vGetPixelFormat(long lFormat, D3DFORMAT *p_eFormat)

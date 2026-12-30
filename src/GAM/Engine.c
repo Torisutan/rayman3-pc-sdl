@@ -34,12 +34,13 @@
 #include "GLI/DevVpt.h"
 #include "SND/sound3D.h"
 
-void FUN_00401100(unsigned char);
-
+/* the engine and the picture until a level runs, and the picture while the program rests */
+void fn_vNoEngine(int lUnused) {}
+void fn_vNoDisplay(unsigned char ucViewport) {}
 
 void (*p_fn_vReadInput)(void) = fn_vEngineReadInput;
-void (*p_fn_vEngine)(int) = FUN_00401100;
-void (*p_fn_vDisplayAll)(unsigned char) = FUN_00401100;
+void (*p_fn_vEngine)(int) = fn_vNoEngine;
+void (*p_fn_vDisplayAll)(unsigned char) = fn_vNoDisplay;
 int bChangedGamedataDirectory = 0;
 unsigned char g_ucCurrentViewport = 0;
 unsigned char g_bSectorDisplayPriorityFixed = 0;
@@ -104,7 +105,7 @@ void fn_vChooseTheGoodInit(void)
         if (!fn_bIsEngineInPause())
             p_fn_vDisplayAll = fn_vDisplayAll;
         else
-            p_fn_vDisplayAll = FUN_00401100;
+            p_fn_vDisplayAll = fn_vNoDisplay;
         fn_vChangeEngineMode(9);
         fn_vValidateAllOption();
         fn_vFreeNextLevelName();
@@ -146,7 +147,7 @@ void fn_vChooseTheGoodInit(void)
         if (!fn_bIsEngineInPause())
             p_fn_vDisplayAll = fn_vDisplayAll;
         else
-            p_fn_vDisplayAll = FUN_00401100;
+            p_fn_vDisplayAll = fn_vNoDisplay;
         fn_vInitLevelLoop();
         fn_vChangeEngineMode(9);
         fn_vValidateAllOption();

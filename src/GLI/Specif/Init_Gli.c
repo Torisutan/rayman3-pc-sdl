@@ -1,4 +1,5 @@
 #include "GLI.h"
+#include "ERM.h"
 #include "GLI/GLI_BigGlobals.h"
 #include "GLI/Init_Gli.h"
 #include "HMU.h"
@@ -20,8 +21,6 @@
 long                     g_lGliInit;
 long                     GLI_g_lFirstInit = 1;
 unsigned long            GLI_g_ulFrameLength;
-
-void FUN_00401100(void);
 
 struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
 float GLI_g_a_xLightMap[512];
@@ -74,7 +73,6 @@ void GLI_xInitGli(void)
             GLI_Material_fn_lSetTextureOp(gs_hDefaultMaterial, 0, 2);
             GLI_vResetTextures();
             GLI_vInitWaterplaneModule();
-            FUN_00401100();
             GLI_xInitMatrixStack();
             FUN_00470b60(-1, TRUE);
             FUN_00470ba0(-1, TRUE);
@@ -123,7 +121,7 @@ void GLI_vInitLightMap(struct GLI_tdstTexture_ *p_stTexture)
             }
         }
         else
-            FUN_00401100("Missing light map texture ...\n");
+            Erm_fn_v_PrintErrMsg("Missing light map texture ...", "");
         for (i = 0; i < lNbValues; i++)
         {
             float xValue;

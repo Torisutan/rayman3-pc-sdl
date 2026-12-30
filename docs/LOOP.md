@@ -25,8 +25,6 @@ Stop and ask only for what the user alone can decide. Bugs of the engine go into
 
 ## Steps
 
-- [ ] the calls of the folded empty function, each to the function that is meant; calls into nothing disappear, with them the empty
-      functions `tools/headers.py` lists as "no module"
 - [ ] the reference runs: its own folder instead of the Windows folder, a window instead of full screen
 - [ ] scripted input, virtual clock, fixed random seed, state hash per frame; two runs give the same
 - [ ] every file compiles with the current MSVC
@@ -52,19 +50,19 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 <!-- counts -->
 | What | Start | Now |
 |---|---|---|
-| generic names | 1303 | 1299 |
-| prototypes of other files' functions in .c files | 384 | 74 |
+| generic names | 1303 | 1295 |
+| prototypes of other files' functions in .c files | 384 | 60 |
 | variables of other files declared in .c files | 102 | 9 |
 | types defined in .c files | 191 | 186 |
-| declarations inside functions | 36 | 35 |
-| calls of the folded empty function | 39 | 39 |
+| declarations inside functions | 36 | 31 |
+| calls of the folded empty function | 39 | 0 |
 | inline assembly | 21 | 21 |
 | volatile, register | 43 | 43 |
 | files outside Specif that use Windows | 21 | 21 |
-| files the current MSVC refuses | 260 | 187 |
-| distinct errors of the current MSVC | 801 | 506 |
+| files the current MSVC refuses | 260 | 185 |
+| distinct errors of the current MSVC | 801 | 498 |
 | maths functions that differ from the original | 0 | 0 |
-| functions called without a declaration | 194 | 1 |
+| functions called without a declaration | 194 | 0 |
 <!-- end -->
 
 ## Next files
@@ -79,9 +77,9 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 | `src/GLI/Specif/PC_ShadowVol.c` | 47 | 44 generic, 3 types defined in .c files |
 | `src/GLI/Specif/PC_WaterEffect.c` | 46 | 46 generic |
 | `src/GLI/Specif/PC_WaterFx.cpp` | 46 | 29 generic, 11 declarations inside functions |
-| `src/GAM/specif/PC/Initeng.c` | 45 | 39 generic, 2 prototypes of other files' functions in .c files |
 | `src/SND/sndcunknownadpcm1.cpp` | 44 | 42 generic, 2 prototypes of other files' functions in .c files |
 | `src/GAM/GameMenu2D/DefineMenu2D.c` | 43 | 42 generic, 1 types defined in .c files |
 | `src/GLI/Specif/PC_DrawMat.c` | 43 | 42 generic, 1 inline assembly |
-| `src/GAM/GamSave2.c` | 39 | 37 generic, 1 calls of the folded empty function |
+| `src/GAM/specif/PC/Initeng.c` | 39 | 37 generic, 2 types defined in .c files |
+| `src/FIL/Specif/PC_ConcatFile.c` | 38 | 30 generic, 8 types defined in .c files |
 <!-- end -->

@@ -11,7 +11,6 @@
 #include "MTH.h"
 
 static struct GEO_tdstColor_ gs_a_stTabColor[10000];
-void GLI_xComputeLightForObject(struct GEO_tdstGeometricObject_ *p_stObj, struct GEO_tdstColor_ *Tab_stColor, long bShadows);
 
 void RAY_vComputeAllSector(struct HIE_tdstSuperObject_ *p_stSuperObj, long bShadows);
 
@@ -113,7 +112,6 @@ void RAY_vComputeAllIPOInSector(struct HIE_tdstSuperObject_ *p_stNode, long bSha
         for (sLOD = 0; sLOD < lNbLOD; sLOD++)
         {
             GLI_vGetVisualSetLOD(hVisualSet, sLOD, &xThreshold, &hObject);
-            GLI_xComputeLightForObject(hObject, gs_a_stTabColor, bShadows);
             xNbVertex = ISI_fn_xGetNbVertexRLILOD(hRLI, sLOD);
             p_fLightMap = (float *)ISI_fn_dGetVertexRLILODLightMapU(hRLI, sLOD);
             for (i = 0; i < xNbVertex; i++)

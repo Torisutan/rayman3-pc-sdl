@@ -9,4 +9,7 @@ unsigned long FIL_fn_ulReadPictureFile(void *p_vBuffer, unsigned long ulSize, un
 
 void FUN_0055e2c0(struct FIL_tdstPictureFile_ *p_stFile, long lOffset);
 
+struct FIL_tdstFileNameList_;
+void __cdecl FIL_fn_vSearchInFile(struct FIL_tdstFileNameList_* hFileNameList, char *szPattern, unsigned long ulAttrib);
+
 #endif

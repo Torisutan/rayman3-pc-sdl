@@ -42,8 +42,6 @@ HWND GAM_PC_g_hMessageBoxWindow = NULL;
 HBITMAP GAM_PC_g_hRestoreBitmap = NULL;
 int GAM_PC_g_bFullScreenBeforePause;
 
-void FUN_00401100(unsigned char);
-
 HWND GAM_fn_hGetWindowHandle(void);
 BOOL fn_bCreateMainDisplayScreen(void);
 HBITMAP GAM_fn_hLoadRestoreBitmap(HWND hWnd);
@@ -163,7 +161,7 @@ int GAM_fn_iPauseApplication(int _iReason)
     if (GAM_PC_g_bApplicationRunning)
     {
         GLI_vResetCurrentCamera();
-        p_fn_vDisplayAll = FUN_00401100;
+        p_fn_vDisplayAll = fn_vNoDisplay;
         p_fn_vReadInput = fn_v_EngMain_EmptyFunction__Fv;
         IPT_fn_vResetInputEntry();
         IPT_fn_vDesactivateAllEntryElements();
@@ -191,7 +189,7 @@ int GAM_fn_iRestoreApplication(int _iReason)
         SetWindowText(hWnd, GAM_PC_g_szRestoreTitle);
         UpdateWindow(hWnd);
         SetForegroundWindow(hWnd);
-        if (p_fn_vDisplayAll == FUN_00401100)
+        if (p_fn_vDisplayAll == fn_vNoDisplay)
             p_fn_vDisplayAll = fn_vDisplayAll;
         if (p_fn_vReadInput == fn_v_EngMain_EmptyFunction__Fv)
         {

@@ -28,7 +28,6 @@
 #include "GLI/AgoLight.h"
 #include "GLI/Specif/PC_DrawBuf.h"
 
-void GLI_vSetLensFlareRef(struct HIE_tdstSuperObject_ *hSprObj);
 
 #define HIE_C_Flag_ulCheckVisibleChildren		0x00000800
 struct HIE_tdstSuperObject_ *g_hFakeInstance;
@@ -931,7 +930,6 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
     struct IPO_tdstInstanciatedPhysicalObject_ *hIPO;
     void * hRLI;
 
-    GLI_vSetLensFlareRef(_hSprObj);
     DAT_00841670 = NULL;
     g_lDisplayPriority = 0;
     fGlobalAlphaTemp = GLI_vGetGlobalAlpha();

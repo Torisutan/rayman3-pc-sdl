@@ -1,4 +1,5 @@
 #include "GLI.h"
+#include "GLI/Specif/PC_DllInterface.h"
 #include "acp_base.h"
 #include "GLD.h"
 #include <stddef.h>
@@ -54,7 +55,6 @@ struct GLD_stDevice
 struct GLD_stDevice* g_pstGLDDevices[ C_NB_MAX_DEVICES ];
 
 
-long GLI_DRV_bEndScene(void);
 
 BOOL GLD_bClearDeviceWithChoice(GLD_tdhDevice hDev, short sChoice);
 long __cdecl GLD_PC_lFindFreeDeviceHandle(short *p_hDev);

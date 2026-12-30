@@ -3,8 +3,6 @@
 
 using namespace usnd;
 
-extern "C" void FUN_00401100(void);
-
 usnd::sUnknownDS2::sUnknownDS2(HWND hWnd)
     : m_hWnd(hWnd), m_iFormat(1), m_uiNbChannels(2), m_uiFrequency(44100), m_ucNbBits(16), m_uwNbBlockBytes(4)
 {
@@ -13,7 +11,6 @@ usnd::sUnknownDS2::sUnknownDS2(HWND hWnd)
 bool usnd::FUN_00412470(sUnknownDS2 *p_stParams)
 {
     usnd_uiInitTimers();
-    FUN_00401100();
     CUnknownSmp8::FUN_0041a1a0();
 
     sUnknownDS0 st_Params;
@@ -31,7 +28,6 @@ void usnd::FUN_004124e0(void)
 {
     FUN_00419cb0();
     CUnknownSmp8::FUN_0041a1b0();
-    FUN_00401100();
     usnd_uiDesinitTimers();
 }
 

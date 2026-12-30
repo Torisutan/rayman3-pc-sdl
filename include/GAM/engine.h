@@ -19,6 +19,8 @@ void fn_vChooseTheGoodDesInit(void);
 void fn_vChooseTheGoodInit(void);
 void fn_vOneTrame(void);
 
+void fn_vNoEngine(int lUnused);
+void fn_vNoDisplay(unsigned char ucViewport);
 extern void (*p_fn_vDisplayAll)(unsigned char);
 extern void (*p_fn_vEngine)(int);
 extern void (*p_fn_vReadInput)(void);

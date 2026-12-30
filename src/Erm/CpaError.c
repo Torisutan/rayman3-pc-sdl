@@ -18,7 +18,7 @@ struct tdstLastErrorInfo_ {
 };
 
 struct tdstLastErrorInfo_ g_stErmTheLastErrorInfo[3];
-int DAT_005d2640;
+HWND DAT_005d2640;
 unsigned char g_ucErmModuleId = C_ucModuleNotInitialized;
 static int DAT_005bd454 = 204;
 static int DAT_005bd458 = TRUE;
@@ -222,7 +222,7 @@ int Erm_fn_iMessageBox(char *_szText, char *_szTitle, unsigned int _uiStyle)
     return MessageBox(GAM_PC_g_hMessageBoxWindow, _szText, _szTitle, _uiStyle | MB_SETFOREGROUND);
 }
 
-void FUN_0043e620(int _lValue)
+void Erm_fn_vSetWndHdl4Request(HWND hWin)
 {
-    DAT_005d2640 = _lValue;
+    DAT_005d2640 = hWin;
 }

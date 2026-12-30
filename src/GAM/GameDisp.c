@@ -127,15 +127,12 @@ char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex)
             hCamCurrentSector = fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hSprObjCamera, SectInfo));
             CAM_fn_vApplyTransparencyOnSuperObject(M_GetMSHandle(hSprObjCamera, Cineinfo));
             fn_vSendBackGroundColor(hCamCurrentSector);
-            FUN_00401100(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
             IPO_fn_vFrameInitForRLITables();
             SHW_fn_vInitShadowCounter();
             SCT_fn_vSendSectorWhereIAmToViewportWithMirror(&stAbsolutePositionOfCamera, g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucIndex], &g_stEngineStructure.a_stViewportAttr[_ucIndex], hCamCurrentSector, g_stEngineStructure.ulDisplayMode);
             IPO_fn_vFrameEndForRLITables();
             CAM_fn_vRestoreTransparencyOnSuperObject(M_GetMSHandle(hSprObjCamera, Cineinfo));
-            if (g_bInGameMenu)
-                FUN_00401100(&g_stEngineStructure.a_stFixViewportAttr[_ucIndex]);
-            else
+            if (!g_bInGameMenu)
                 fn_bDisplaySky(hCamCurrentSector, hSprObjCamera, &g_stEngineStructure.a_stViewportAttr[_ucIndex]);
             GLI_xSendListToViewport(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
             FUN_00494a30();
@@ -187,7 +184,6 @@ void GAM_MultiVP_fn_vDisplayAllInOneViewPort(unsigned char _ucIndex)
         AGO_vReDisplayAllParts(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
     SCT_g_ulDisplayingAgos = 0;
     GLI_xSendListToViewport(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
-    FUN_00401100();
     if (g_cChooseLevel > -1)
     {
         if (DAT_007d9e80[g_cChooseLevel][0] == 0)

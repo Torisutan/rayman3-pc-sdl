@@ -358,7 +358,6 @@ void AGO_vInit(void)
     g_DoSmallPlouf = 0;
     g_pHeatSFXMaterial = 0;
     AGO_g_MainCharacterPreviousPositionIsValid = 0;
-    FUN_00401100();
     FUN_004a7ca0();
     InitGauges();
     InitIcones();
@@ -367,7 +366,6 @@ void AGO_vInit(void)
     AGO2_vReInit();
     AGO_vTrianglesInit();
     LUM_vInit();
-    FUN_00401100();
     GLI_vDesinitLifeBars();
     GLI_vDesinitBigBossLifeBars();
 }
@@ -961,10 +959,7 @@ void AGO_vProcessAllParts(struct GLD_tdstViewportAttributes_ *_p_stViewport)
     AGO3_vProcessAll();
     GLI_g_AnimatedTextureToUse = 0;
     AGO3_vDisplayAll(_p_stViewport);
-    FUN_00401100();
-    FUN_00401100(_p_stViewport);
     GLI_v_DisplayTobies(_p_stViewport);
-    FUN_00401100(_p_stViewport);
     FUN_004a7c30(_p_stViewport);
 
     if (g_ulNumberOfAgos == 0)
@@ -1104,9 +1099,7 @@ void AGO_vReDisplayAllParts(struct GLD_tdstViewportAttributes_ *_p_stViewport)
     GLI_g_AnimatedTextureToUse = 0;
     AGO2_vDisplayAllParts(_p_stViewport);
     AGO3_vDisplayAll(_p_stViewport);
-    FUN_00401100(_p_stViewport);
     GLI_v_DisplayTobies(_p_stViewport);
-    FUN_00401100(_p_stViewport);
     FUN_004a7c30(_p_stViewport);
 
     if (g_ulNumberOfAgos == 0)
@@ -3694,12 +3687,7 @@ void AGO_vAddParticleContd(unsigned int PartType, struct MTH3D_tdstVector_ *p_st
         }
     }
     break;
-    case 2024:
-    {
-        int FUN_00401100(unsigned long, float *, void *, float, float);
-
-        FUN_00401100((unsigned long)parameter, Pos, hVisualMaterial, p_stDirection->xY, p_stDirection->xX);
-    }
+    case 2024:     /* nothing on the PC */
     break;
     case 2025:
         AGO_vCreatePart(0x19 | 0xF000, (struct MTH3D_tdstVector_ *)Pos, (struct MTH3D_tdstVector_ *)Direction, 1.0f, parameter, parameter, hVisualMaterial);
@@ -4130,12 +4118,7 @@ void AGO_vAddParticleContd(unsigned int PartType, struct MTH3D_tdstVector_ *p_st
     case 4602:
         GLI_fn_vDoCompleteFadeOut(10);
         break;
-    case 4603:
-    {
-        int FUN_00401100(struct MTH3D_tdstVector_ *, void *, long);
-
-        FUN_00401100((struct MTH3D_tdstVector_ *)Pos, hVisualMaterial, (long)parameter);
-    }
+    case 4603:     /* nothing on the PC */
     break;
     case 4604:
         g_AGO_PloufMaterial = (int)hVisualMaterial;

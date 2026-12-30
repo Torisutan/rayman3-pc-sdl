@@ -16,7 +16,6 @@
 #include "RM3/gameitf.h"
 
 
-void GLI_vRemoveScissors(void);
 
 unsigned int GAM_g_dwClipping_Top = 0;
 unsigned int GAM_g_dwClipping_Left = 0;
@@ -105,5 +104,4 @@ void GAM_fn_vResetClipFixObject(struct GLD_tdstViewportAttributes_* _p_stFixView
     _p_stFixViewportAttr->dwClipLeftInPix = GAM_g_dwOldLeft;
     _p_stFixViewportAttr->dwClipBottomInPix = GAM_g_dwOldBottom;
     _p_stFixViewportAttr->dwClipRightInPix = GAM_g_dwOldRight;
-    GLI_vRemoveScissors();
 }

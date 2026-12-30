@@ -35,7 +35,6 @@
 #include "RM3/Specif/PC_gameitf.h"
 
 
-void __stdcall FUN_0043a5a0(void *);
 enum tdeDisplayFixMode_
 {
  DFM_DisplayAll       = 0xff,
@@ -50,7 +49,6 @@ enum tdeInputMode_
  IM_Commands,
  IM_NumberOfMode
 };
-void FUN_00401100(long);
 
 char gs_szApplicationName[] = "Rayman3";
 unsigned char DAT_005bd8c4 = 1;
@@ -97,7 +95,6 @@ void FUN_004437b0(void)
 {
     long a3_lSndInit[3];
 
-    FUN_0043a5a0(fn_szGetEngineDLLPath());
     fn_vInitSoundStruct(a3_lSndInit);
     SND_fn_iInitSound((struct SND_tdstInitStruct *)a3_lSndInit);
     fn_vReinitEngineClock(0);
@@ -519,7 +516,6 @@ void fn_vDesInitLevelLoop(void)
     GLI_vFreeVertexBuffersOfAllObjects();
     Toby_DestroyAll();
     DAT_00637dc8 = NULL;
-    FUN_00401100(0);
     fn_vDesInitDeadLoop();
     if (!fn_bLevelHasTransitionMemory())
         fn_vStopEngineClock();

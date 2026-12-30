@@ -55,7 +55,6 @@
 #include "GAM/specif/PC/LoadGame.h"
 #include "GAM/specif/PC/Initeng.h"
 void PLD_fn_vLoadFix(void);
-void FUN_00401100(void);
 __declspec(dllimport) int __stdcall MessageBoxA(void *hWnd, char *szText, char *szCaption, unsigned int uiType);
 struct GLI_PC_stProgressUi
 {
@@ -352,7 +351,6 @@ void PLD_fn_vLoadFix(void)
     FUN_0049b9a0(0x6F, 30, &p_cAddress, szUnused);
     FUN_0049b9a0(0x6F, 30, &p_cAddress, g_stEngineStructure.szNextLevelName);
     FUN_0049b9a0(0x6F, 30, &p_cAddress, g_stEngineStructure.szFirstLevelName);
-    FUN_00401100();
     p_cAddress += 4 - ((unsigned long)p_cAddress & 3);
     PLD_M_vRead(unsigned char, g_stEngineStructure.ucNbLanguages);
     PLD_M_vRead(struct tdstLanguageStructure_ *, g_stEngineStructure.p_stLanguageTable);

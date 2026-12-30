@@ -8,4 +8,7 @@ HWND GAM_fn_hGetMainWindow(void);
 HINSTANCE GAM_PC_fn_hGetAppInstance(void);
 BOOL GAM_fn_bCreateMainWindow(HINSTANCE hInstance, int iShowCmd, BOOL bFullScreen);
 
+/* Erm/CpaError.c: owner of the message boxes */
+void Erm_fn_vSetWndHdl4Request(HWND hWin);
+
 #endif

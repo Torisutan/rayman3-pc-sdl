@@ -2,6 +2,7 @@
 #include <io.h>
 #include <stdio.h>
 #include "FIL.h"
+#include "FIL/Specif/PC_Directory.h"
 #include "HMU.h"
 #include "LST.h"
 #include "FIL/Specif/PC_Pict.h"
@@ -16,7 +17,6 @@ struct FIL_tdstPixel_
     union { unsigned long ulValue; float fValue; } a4_uComponent[4];
 };
 
-void __cdecl FIL_PC_fn_vSearchOneDirectory(struct FIL_tdstFileNameList_* hFileNameList, char *szPattern, unsigned long ulAttrib);
 
 struct FIL_tdstInternalGeneral_ g_stInternalGeneral;
 
@@ -29,7 +29,7 @@ struct FIL_tdstFileNameList_* FIL_fn_hSearchFile(char *_szFileName, unsigned lon
     hFileNameList = (struct FIL_tdstFileNameList_*)HMU_fn_p_vMalloc(sizeof(struct FIL_tdstFileNameList_), 1);
     LST2_M_DynamicInitAnchor(&hFileNameList->hFileNameListAnchor);
 
-    FIL_PC_fn_vSearchOneDirectory(hFileNameList, _szFileName, ulAttrib);
+    FIL_fn_vSearchInFile(hFileNameList, _szFileName, ulAttrib);
     return hFileNameList;
 }
 
