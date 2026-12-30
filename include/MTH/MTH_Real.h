@@ -1,5 +1,6 @@
 #ifndef __MTH_MTH_REAL_H__
 #define __MTH_MTH_REAL_H__
+#include <math.h>
 
 __inline int MTH_M_xRealToLong(float _xValue);
 
@@ -34,12 +35,7 @@ typedef float MTH_tdxReal;
 
 __inline float MTH_M_xNegOpt(float xA)
 {
-    unsigned long xNeg;
-    unsigned long* pA = (unsigned long*)&xA;
-
-    xNeg = (*pA) + 0x80000000;
-
-    return MTH_M_xInterpretLongAsFloat(xNeg);
+    return -xA;
 }
 
 #define MTH_M_xNeg(a) (MTH_M_xNegOpt(a))
@@ -78,35 +74,20 @@ static __inline unsigned char MTH_M_bGreaterEqualZero( float A)
 
 __inline MTH_tdxReal MTH_M_xSign( MTH_tdxReal x)
 {
-    register long*  px=(long*)&x;
-    long            xSign;
-    if (((*px)&0x7FFFFFFF)==0) return MTH_C_ZERO;
-    else
-        {
-            xSign=*px;
-            xSign&=0x80000000;
-            xSign|=0x3f800000;
-            return  MTH_M_xInterpretLongAsFloat(xSign) ;
-        }
+    if (x == MTH_C_ZERO) return MTH_C_ZERO;
+    return (x < MTH_C_ZERO) ? MTH_C_MinusONE : MTH_C_ONE;
 }
 
 __inline MTH_tdxReal MTH_M_xAbs( MTH_tdxReal x)
 {
-    register long*  px=(long*)&x;
-    long            xAbs;
-    xAbs=(*px)&0x7FFFFFFF;
-    return MTH_M_xInterpretLongAsFloat(xAbs);
+    return (MTH_tdxReal)fabs(x);
 }
 
 __inline MTH_tdxReal MTH_M_xNegAbs( MTH_tdxReal x)
 {
-    register long*  px=(long*)&x;
-    long            xNegAbs;
-    xNegAbs=(*px)|0x80000000;
-    return MTH_M_xInterpretLongAsFloat(xNegAbs);
+    return -(MTH_tdxReal)fabs(x);
 }
 
-#include <math.h>
 #define MTH_M_xATan(X) atan(X)
 #define MTH_M_xACos( X )                       \
                 MTH_fn_dACos(X)

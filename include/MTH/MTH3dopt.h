@@ -8,12 +8,11 @@
         {       (VectDest)->xX = MTH_M_xMul((a), (VectA)->xX);                  \
                 (VectDest)->xY = MTH_M_xMul((a), (VectA)->xY);                  \
                 (VectDest)->xZ = MTH_M_xMul((a), (VectA)->xZ); }
-#define MTH3D_M_vNegVectorC( VectDest, VectA)                                        \
-		{		long register NegMask=0x80000000;								     \
-				*((long*) &((VectDest)->xX)) = *((long*) &((VectA)->xX )) ^ NegMask; \
-				*((long*) &((VectDest)->xY)) = *((long*) &((VectA)->xY )) ^ NegMask; \
-				*((long*) &((VectDest)->xZ)) = *((long*) &((VectA)->xZ )) ^ NegMask; \
-		}
+#define MTH3D_M_vNegVectorC( VectDest, VectA)                           \
+        {       (VectDest)->xX = MTH_M_xNeg( (VectA)->xX);              \
+                (VectDest)->xY = MTH_M_xNeg( (VectA)->xY);              \
+                (VectDest)->xZ = MTH_M_xNeg( (VectA)->xZ);              \
+        }
 #define MTH3D_M_vScaleVectorORG( VectDest, VectA, VectB )               \
         {       (VectDest)->xX = MTH_M_xMul( (VectA)->xX, (VectB)->xX); \
                 (VectDest)->xY = MTH_M_xMul( (VectA)->xY, (VectB)->xY); \
