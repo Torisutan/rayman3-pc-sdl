@@ -1379,7 +1379,7 @@ struct tdstNodeInterpret_ *fn_p_stInputFunction(struct HIE_tdstSuperObject_ *p_S
 	case eFunc_InputAnalogicValueV:
 	case eFunc_InputRealAnalogicValueV:
 		M_EvalNextParameter(p_stValue);
-		IPT_fn_vGetJoystickAxesForPadNumber2((unsigned char)M_ReturnParam_xValue(p_stValue), &hJoystickAxeX, &hJoystickAxeY);
+		IPT_fn_vGetJoystickAxesForPadNumber2((unsigned char)(MTH_tdllInteger)M_ReturnParam_xValue(p_stValue), &hJoystickAxeX, &hJoystickAxeY);
 		if (eFuncId == eFunc_InputAnalogicValueV)
 		{
 			M_GetSetParam_lValue(p_stValue) = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(hJoystickAxeX));
@@ -1394,7 +1394,7 @@ struct tdstNodeInterpret_ *fn_p_stInputFunction(struct HIE_tdstSuperObject_ *p_S
 	case eFunc_InputAnalogicValueZ:
 	case eFunc_InputRealAnalogicValueZ:
 		M_EvalNextParameter(p_stValue);
-		IPT_fn_vGetJoystickAxesForPadNumber2((unsigned char)M_ReturnParam_xValue(p_stValue), &hJoystickAxeX, &hJoystickAxeY);
+		IPT_fn_vGetJoystickAxesForPadNumber2((unsigned char)(MTH_tdllInteger)M_ReturnParam_xValue(p_stValue), &hJoystickAxeX, &hJoystickAxeY);
 		if (eFuncId == eFunc_InputAnalogicValueZ)
 		{
 			M_GetSetParam_lValue(p_stValue) = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(hJoystickAxeY));
@@ -1408,12 +1408,12 @@ struct tdstNodeInterpret_ *fn_p_stInputFunction(struct HIE_tdstSuperObject_ *p_S
 		break;
 	case eFunc_InputAnalogicValue2:
 		M_EvalNextParameter(p_stValue);
-		IPT_fn_vGetJoystickAxesForPadNumber2((unsigned char)M_ReturnParam_xValue(p_stValue), &hJoystickAxeX, &hJoystickAxeY);
+		IPT_fn_vGetJoystickAxesForPadNumber2((unsigned char)(MTH_tdllInteger)M_ReturnParam_xValue(p_stValue), &hJoystickAxeX, &hJoystickAxeY);
 		break;
 	case eFunc_InputAnalogicValueX:
 	case eFunc_InputRealAnalogicValueX:
 		M_EvalNextParameter(p_stValue);
-		IPT_fn_vGetJoystickAxesForPadNumber((unsigned char)M_ReturnParam_xValue(p_stValue), &hJoystickAxeX, &hJoystickAxeY);
+		IPT_fn_vGetJoystickAxesForPadNumber((unsigned char)(MTH_tdllInteger)M_ReturnParam_xValue(p_stValue), &hJoystickAxeX, &hJoystickAxeY);
 		if (eFuncId == eFunc_InputAnalogicValueX)
 		{
 			M_GetSetParam_lValue(p_stValue) = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(hJoystickAxeX));
@@ -1428,7 +1428,7 @@ struct tdstNodeInterpret_ *fn_p_stInputFunction(struct HIE_tdstSuperObject_ *p_S
 	case eFunc_InputAnalogicValueY:
 	case eFunc_InputRealAnalogicValueY:
 		M_EvalNextParameter(p_stValue);
-		IPT_fn_vGetJoystickAxesForPadNumber((unsigned char)M_ReturnParam_xValue(p_stValue), &hJoystickAxeX, &hJoystickAxeY);
+		IPT_fn_vGetJoystickAxesForPadNumber((unsigned char)(MTH_tdllInteger)M_ReturnParam_xValue(p_stValue), &hJoystickAxeX, &hJoystickAxeY);
 		if (eFuncId == eFunc_InputAnalogicValueY)
 		{
 			M_GetSetParam_lValue(p_stValue) = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(hJoystickAxeY));

@@ -107,7 +107,7 @@ void fn_vDesInitAllEvents(struct HIE_tdstSuperObject_ *p_stSuperObject,struct td
 	p_stAnim = fn_p_stGetAnimInState(h_State);
 	if ((p_stAnim)&&(p_stAnim->ucNumberOfEvents!=0))
 	{
-		uwFrameNumber=h_3dData->xCurrentFrame;
+		uwFrameNumber=(unsigned short)(MTH_tdllInteger)h_3dData->xCurrentFrame;
 		if ( uwFrameNumber >= p_stAnim -> uwNumberOfFrames )
 			uwFrameNumber = ( unsigned short ) ( p_stAnim -> uwNumberOfFrames - 1 );
 

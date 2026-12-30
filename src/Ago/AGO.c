@@ -419,7 +419,7 @@ struct AGO_Part_ *AGO_vCreatePart(unsigned long parm_ulType, struct MTH3D_tdstVe
     p->CreationFrame   = AGO_g_CurrentFrame;
     p->LimitParam.fTimeLimit      = TimeLimit;
     p->VisualMaterial  = pVisualMaterial;
-    p->AnimTime        = (unsigned long)((float)(long)gs_fCoefOfMultiplicationForAnimatedTexture + g_AGO_AnimTimeLag);
+    p->AnimTime        = (unsigned long)(MTH_tdllInteger)((float)(long)gs_fCoefOfMultiplicationForAnimatedTexture + g_AGO_AnimTimeLag);
     p->fAnimTimeScale  = g_AGO_AnimTimeScale;
     p->Transparency    = MTH_M_xLongToReal(255);
     if ((parm_ulType == AGO_RAYMAN_PLOUF) && (pDirection != NULL))
@@ -1215,7 +1215,7 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, struct GLD_tdstViewportAttribut
             MTH3D_M_vMulScalarVector(&vDir, 0.1f, &vDir);
             MTH3D_M_vCopyVector(&OldRegularPos, (struct MTH3D_tdstVector_ *)p->a3_fPosition);
             Time = g_ffFrameTime * 50.0f;
-            dPos = (float)(unsigned long)Time;
+            dPos = (float)(unsigned long)(MTH_tdllInteger)Time;
             dPos = Time - dPos;
             OldRegularPos.xX += vDir.xX * dPos;
             OldRegularPos.xY += vDir.xY * dPos;
@@ -2475,7 +2475,7 @@ void CreateType3AGO(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVec
         AGO_gExtraMaterial = NULL;
         AGO_gExtraFloatParameter = 3.0f;
     }
-    ulCpt = (unsigned int)parameter;
+    ulCpt = (unsigned int)(MTH_tdllInteger)parameter;
     for (; ulCpt != 0; ulCpt--)
     {
         Copy_a3f_Array(Pos, p_stPosition);
@@ -2544,7 +2544,7 @@ void CreateType6AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVec
         AGO_gExtraParameter2[2] = 1.0f;
     }
 
-    ulCpt = (unsigned int)parameter;
+    ulCpt = (unsigned int)(MTH_tdllInteger)parameter;
     while (ulCpt--)
     {
         Direction[0] = p_stDirection->xX;
@@ -2641,7 +2641,7 @@ void CreateType17AGO(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVe
     Direction2 = *p_stDirection;
     MTH3D_M_vNormalizeVector(&Direction2, &Direction2);
     g_AGO_AnimTimeScale = AGO_gExtraParameter2[2];
-    ulCpt = (unsigned int)parameter;
+    ulCpt = (unsigned int)(MTH_tdllInteger)parameter;
     for (; ulCpt != 0; ulCpt--)
     {
         fPosAlea = FLOAT_RANGED_RANDOM(-AGO_gExtraParameter1[0], AGO_gExtraParameter1[0]);
@@ -2722,7 +2722,7 @@ void CreateType22AGO(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVe
         AGO_gExtraParameter2[0] = 100.0f;
         AGO_gExtraParameter2[1] = 255.0f;
     }
-    ulCpt = (unsigned int)parameter;
+    ulCpt = (unsigned int)(MTH_tdllInteger)parameter;
     for (; ulCpt != 0; ulCpt--)
     {
         Direction[0] = FLOAT_RANGED_RANDOM(-AGO_gExtraParameter1[0], AGO_gExtraParameter1[0]);
@@ -2762,7 +2762,7 @@ void CreateType24AGO(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVe
 
     g_AGO_AnimTimeScale = AGO_gExtraFloatParameter;
 
-    for (ulCpt = (unsigned int)parameter; ulCpt; ulCpt--)
+    for (ulCpt = (unsigned int)(MTH_tdllInteger)parameter; ulCpt; ulCpt--)
     {
         Direction[0] = p_stDirection->xX;
         Direction[1] = p_stDirection->xY;
@@ -2803,7 +2803,7 @@ void CreateType25AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVe
         AGO_gExtraFloatParameter = 0.0f;
     }
 
-    ulCpt = (unsigned int)parameter;
+    ulCpt = (unsigned int)(MTH_tdllInteger)parameter;
     while (ulCpt--)
     {
         p1 = (float*)&Pos; p1[0] = p_stPosition->xX; p1[1] = p_stPosition->xY; p1[2] = p_stPosition->xZ;
@@ -3552,7 +3552,7 @@ void AGO_vAddParticleContd(unsigned int PartType, struct MTH3D_tdstVector_ *p_st
         break;
     case 500:
     {
-        unsigned long IntParam = (unsigned long)parameter;
+        unsigned long IntParam = (unsigned long)(MTH_tdllInteger)parameter;
         AGO_vCreateTriangle(
             AGO_gExtraParameter1,
             AGO_gExtraParameter2,
@@ -3603,7 +3603,7 @@ void AGO_vAddParticleContd(unsigned int PartType, struct MTH3D_tdstVector_ *p_st
         struct AGO_Part_ *p;
         unsigned int Limit;
         unsigned int ulAgo;
-        Limit = (unsigned int)Direction[0];
+        Limit = (unsigned int)(MTH_tdllInteger)Direction[0];
         g_AGO_AnimTimeScale = 10.0f;
         p = AGO_vCreatePart(AGO_STILL | AGO_TIMELIMITED | AGO_LOOPANIM, (struct MTH3D_tdstVector_ *)Pos, (struct MTH3D_tdstVector_ *)Direction, 0.15f, FLOAT_RANGED_RANDOM(parameter, 2.0f * parameter), FLOAT_RANGED_RANDOM(parameter, 2.0f * parameter), hVisualMaterial);
         if (p)
@@ -3630,14 +3630,14 @@ void AGO_vAddParticleContd(unsigned int PartType, struct MTH3D_tdstVector_ *p_st
         struct AGO_V4D_ Vector1, Vector2, Vector3, Vector4;
         struct AGO2_Part_ * p;
         unsigned int can;
-        can = (unsigned int)p_stDirection->xX;
+        can = (unsigned int)(MTH_tdllInteger)p_stDirection->xX;
         p_stDirection->xX = 500.0f;
         p_stDirection->xY = 1.0f;
         p_stDirection->xZ = 10.0f;
         AGO_gExtraParameter1[0] = FLOAT_RANGED_RANDOM(0.4f, 0.4f);
         AGO_gExtraParameter1[1] = 1.0f;
         AGO2_vClearParticlesOfThatTypeWithChannel(15, can);
-        p = AGO2_vCreatePart(15, (struct AGO_V4D_ *)p_stPosition, (struct AGO_V4D_ *)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, (unsigned int)p_stDirection->xX);
+        p = AGO2_vCreatePart(15, (struct AGO_V4D_ *)p_stPosition, (struct AGO_V4D_ *)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, (unsigned int)(MTH_tdllInteger)p_stDirection->xX);
         if (p)
         {
             p->Channel = can;
@@ -3659,14 +3659,14 @@ void AGO_vAddParticleContd(unsigned int PartType, struct MTH3D_tdstVector_ *p_st
         struct AGO_V4D_ Vector1, Vector2, Vector3, Vector4;
         struct AGO2_Part_ * p;
         unsigned int can;
-        can = (unsigned int)p_stDirection->xX;
+        can = (unsigned int)(MTH_tdllInteger)p_stDirection->xX;
         p_stDirection->xX = 500.0f;
         p_stDirection->xY = 1.0f;
         p_stDirection->xZ = 10.0f;
         AGO_gExtraParameter1[0] = FLOAT_RANGED_RANDOM(0.4f, 0.4f);
         AGO_gExtraParameter1[1] = 1.0f;
         AGO2_vClearParticlesOfThatTypeWithChannel(16, can);
-        p = AGO2_vCreatePart(16, (struct AGO_V4D_ *)p_stPosition, (struct AGO_V4D_ *)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, (unsigned int)p_stDirection->xX);
+        p = AGO2_vCreatePart(16, (struct AGO_V4D_ *)p_stPosition, (struct AGO_V4D_ *)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, (unsigned int)(MTH_tdllInteger)p_stDirection->xX);
         if (p)
         {
             p->Channel = can;
@@ -3773,7 +3773,7 @@ void AGO_vAddParticleContd(unsigned int PartType, struct MTH3D_tdstVector_ *p_st
             AGO2_vClearParticlesOfThatType(2);
             break;
         }
-        AGO2_vCreatePart(2, &NPosition, &NDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
+        AGO2_vCreatePart(2, &NPosition, &NDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)(MTH_tdllInteger)parameter);
     }
     break;
     case 3002:
@@ -3797,13 +3797,13 @@ void AGO_vAddParticleContd(unsigned int PartType, struct MTH3D_tdstVector_ *p_st
     case 3004:
     {
         struct AGO_V4D_ Vector1, Vector2, Vector3, Vector4;
-        AGO2_vCreatePart(4, (struct AGO_V4D_ *)p_stPosition, (struct AGO_V4D_ *)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
+        AGO2_vCreatePart(4, (struct AGO_V4D_ *)p_stPosition, (struct AGO_V4D_ *)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)(MTH_tdllInteger)parameter);
     }
     break;
     case 3005:
     {
         struct AGO_V4D_ Vector1, Vector2, Vector3, Vector4;
-        AGO2_vCreatePart(5, (struct AGO_V4D_ *)p_stPosition, (struct AGO_V4D_ *)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
+        AGO2_vCreatePart(5, (struct AGO_V4D_ *)p_stPosition, (struct AGO_V4D_ *)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)(MTH_tdllInteger)parameter);
     }
     break;
     case 3006:
@@ -3814,7 +3814,7 @@ void AGO_vAddParticleContd(unsigned int PartType, struct MTH3D_tdstVector_ *p_st
             AGO2_vClearParticlesOfThatType(6);
             break;
         }
-        AGO2_vCreatePart(6, (struct AGO_V4D_ *)p_stPosition, (struct AGO_V4D_ *)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
+        AGO2_vCreatePart(6, (struct AGO_V4D_ *)p_stPosition, (struct AGO_V4D_ *)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)(MTH_tdllInteger)parameter);
     }
     break;
     case 3007:
@@ -3825,7 +3825,7 @@ void AGO_vAddParticleContd(unsigned int PartType, struct MTH3D_tdstVector_ *p_st
             AGO2_vClearParticlesOfThatType(7);
             break;
         }
-        AGO2_vCreatePart(7, (struct AGO_V4D_ *)p_stPosition, (struct AGO_V4D_ *)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
+        AGO2_vCreatePart(7, (struct AGO_V4D_ *)p_stPosition, (struct AGO_V4D_ *)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)(MTH_tdllInteger)parameter);
     }
     break;
     case 3100:
@@ -3861,7 +3861,7 @@ void AGO_vAddParticleContd(unsigned int PartType, struct MTH3D_tdstVector_ *p_st
             AGO_gExtraParameter1[2] = 5.0f;
             if (!AGO2_bIsTypeAlreadyExists(15))
             {
-                can = (unsigned int)p_stDirection->xX;
+                can = (unsigned int)(MTH_tdllInteger)p_stDirection->xX;
                 AGO2_vCreatePart(15, (struct AGO_V4D_ *)p_stPosition, (struct AGO_V4D_ *)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 1.2f, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, can);
             }
         }
@@ -3878,7 +3878,7 @@ void AGO_vAddParticleContd(unsigned int PartType, struct MTH3D_tdstVector_ *p_st
         struct AGO_V4D_ Vector1, Vector2, Vector3, Vector4;
         if (AGO_bPrevAGOWasExtraParam)
         {
-            AGO2_vCreatePart(15, (struct AGO_V4D_ *)p_stPosition, (struct AGO_V4D_ *)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, (unsigned int)p_stDirection->xX);
+            AGO2_vCreatePart(15, (struct AGO_V4D_ *)p_stPosition, (struct AGO_V4D_ *)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, (unsigned int)(MTH_tdllInteger)p_stDirection->xX);
         }
     }
     break;
@@ -3889,7 +3889,7 @@ void AGO_vAddParticleContd(unsigned int PartType, struct MTH3D_tdstVector_ *p_st
         {
             if (AGO_gExtraMaterial != hVisualMaterial)
                 AGO_vCreatePart(AGO_STILL | AGO_TIMELIMITED, p_stPosition, NULL, 2.0f, 1.5f * parameter, 1.5f * parameter, (void *)AGO_gExtraMaterial);
-            AGO2_vCreatePart(14, (struct AGO_V4D_ *)p_stPosition, (struct AGO_V4D_ *)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, (unsigned int)p_stDirection->xX);
+            AGO2_vCreatePart(14, (struct AGO_V4D_ *)p_stPosition, (struct AGO_V4D_ *)p_stDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, parameter, AGO_gExtraParameter1[0], AGO_gExtraParameter1[1], AGO_gExtraParameter1[2], NULL, (unsigned int)(MTH_tdllInteger)p_stDirection->xX);
         }
     }
     break;
@@ -4032,7 +4032,7 @@ void AGO_vAddParticleContd(unsigned int PartType, struct MTH3D_tdstVector_ *p_st
             AGO2_vClearParticlesOfThatType(19);
             break;
         }
-        AGO2_vCreatePart(19, &NPosition, &NDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)parameter);
+        AGO2_vCreatePart(19, &NPosition, &NDirection, &Vector1, &Vector2, &Vector3, &Vector4, hVisualMaterial, NULL, 0.0f, 0.0f, 0.0f, 0.0f, NULL, (unsigned int)(MTH_tdllInteger)parameter);
     }
     break;
     case 4000:
@@ -4301,7 +4301,7 @@ void AGO_vCreateTriangle(float* c1, float* c2, float* c3, void* VisualMat, float
 
     p->fTransparency = 255.0f;
     p->VisualMaterial = VisualMat;
-    p->DelayTime = (unsigned int)DelayTime;
+    p->DelayTime = (unsigned int)(MTH_tdllInteger)DelayTime;
 
     p->type = 0;
     if (Parameter & 0x02)

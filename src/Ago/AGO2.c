@@ -13,7 +13,7 @@
 #include "GLI/Specif/PC_DrawObj.h"
 
 #define COS(a) AGO2_g_pfCosTable[(int)((a) * 81.48733f) & 511]
-#define FRAC(a) (float)(unsigned int)(a)
+#define FRAC(a) (float)(unsigned int)(MTH_tdllInteger)(a)
 #define SIN(a) AGO2_g_pfCosTable[(128 - (int)((a) * -81.48733f)) & 511]
 
 struct AGO2_MiniStruct_Sprite_ {

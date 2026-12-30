@@ -857,7 +857,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
             p_szString = szTableString;
         }
         if ((hText == -1 || hText >= 20000) && strcmp(p_szString, "\\f3:a") != 0)
-            JFFTXT_vAddText(iStringNumber, &stPosition, (unsigned char*)p_szString, xParameter);
+            JFFTXT_vAddText(iStringNumber, &stPosition, (unsigned char*)p_szString, (unsigned char)(MTH_tdllInteger)xParameter);
         break;
     }
     case 17:

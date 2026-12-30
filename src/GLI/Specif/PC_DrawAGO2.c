@@ -122,7 +122,7 @@ void GLI_vDisplaySerialParticleRain(struct GLD_tdstViewportAttributes_ *pViewpor
     {
         if (!pParticleArray->Flags)
         {
-            ulColor = ((unsigned char)pParticleArray->xTransparency << 24) | 0xffffff;
+            ulColor = ((unsigned char)(MTH_tdllInteger)pParticleArray->xTransparency << 24) | 0xffffff;
             xX = pParticleArray->Position.xX;
             xY = pParticleArray->Position.xY;
             xZ = pParticleArray->Position.xZ;
@@ -193,7 +193,7 @@ void GLI_vDisplaySerialFlow(struct GLD_tdstViewportAttributes_ *pViewport, struc
         {
             if (!pParticleArray->Flags)
             {
-                ulColor = ((unsigned char)pParticleArray->xTransparency << 24) | 0xffffff;
+                ulColor = ((unsigned char)(MTH_tdllInteger)pParticleArray->xTransparency << 24) | 0xffffff;
                 xX = pParticleArray->Position.xX;
                 xY = pParticleArray->Position.xY;
                 xZ = pParticleArray->Position.xZ;
@@ -294,8 +294,8 @@ void GLI_v_DisplayLightning(struct GLD_tdstViewportAttributes_ *pViewport, struc
     MTH3D_M_vCopyVector(&PosCurrent, pSource);
     xAlpha = FLOAT_RANGED_RANDOM(0.0f, 255.0f);
     GLI_BIG_GLOBALS->xGlobalAlpha = xAlpha * (1.0f / 255.0f);
-    ulColor = ((unsigned char)xAlpha << 24) | 0xffffff;
-    ulBranchColor = ((unsigned char)(xAlpha * 0.1f) << 24) | 0xffffff;
+    ulColor = ((unsigned char)(MTH_tdllInteger)xAlpha << 24) | 0xffffff;
+    ulBranchColor = ((unsigned char)(MTH_tdllInteger)(xAlpha * 0.1f) << 24) | 0xffffff;
     for (i = 0; i < 7; i++)
     {
         MTH3D_M_vAddVector(&Pos2, &PosCurrent, &DirectionStep);
@@ -410,7 +410,7 @@ void GLI_vDisplaySerialLeaves(struct GLD_tdstViewportAttributes_ *pViewport, str
     {
         if (!pParticleArray->Flags)
         {
-            ulColor = ((unsigned char)pParticleArray->xTransparency << 24) | 0xffffff;
+            ulColor = ((unsigned char)(MTH_tdllInteger)pParticleArray->xTransparency << 24) | 0xffffff;
             xX = pParticleArray->Position.xX;
             xY = pParticleArray->Position.xY;
             xZ = pParticleArray->Position.xZ;

@@ -25,7 +25,7 @@ struct MTH3D_tdstVector_ g_stTempoVector;
 
 __inline unsigned int fn_ulFrameFromFloat(float xFrame)
 {
-    return (unsigned int)xFrame;
+    return (unsigned int)(MTH_tdllInteger)xFrame;
 }
 
 __inline void MAT_fn_vSetTranslationSub(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
@@ -505,7 +505,7 @@ void fn_vUpdateFrameMatrixForInterAnim(void *_p_stSuperObject, struct tdstFrame3
     float xDT;
     unsigned short uwNumOfA3dGENERAL;
     struct tdstAChannel_ *p_stAChannel;
-    fn_vUpdateFrameForInterAnim(_p_stSuperObject, _p_stFrame, _p_stAnim3d, (unsigned short)_xFrame);
+    fn_vUpdateFrameForInterAnim(_p_stSuperObject, _p_stFrame, _p_stAnim3d, (unsigned short)(MTH_tdllInteger)_xFrame);
     if (_p_stFrame->ucMatrixUpdated && !ucForceUpdate)
         return;
     _p_stFrame->ucMatrixUpdated = 1;

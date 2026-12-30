@@ -111,7 +111,7 @@ typedef struct GLI_tdstDrawList_
 #define GLI_DRAW_LIST ((GLI_tdstDrawList *)GLI_BIG_GLOBALS->pvUnknown_5A668)
 
 #define GLI_M_ulColorOfBytes(_A, _R, _G, _B) \
-    ((((((((unsigned long)(_A) << 8) | (unsigned char)(_R)) << 8) | (unsigned char)(_G)) << 8) | (unsigned char)(_B)))
+    ((((((((unsigned long)(_A) << 8) | (unsigned char)(MTH_tdllInteger)(_R)) << 8) | (unsigned char)(MTH_tdllInteger)(_G)) << 8) | (unsigned char)(MTH_tdllInteger)(_B)))
 
 #define GLI_M_vSetRenderState( _ulCurrent, _eState, _ulValue ) \
     if ((_ulCurrent) != (_ulValue)) \

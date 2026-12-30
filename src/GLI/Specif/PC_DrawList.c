@@ -1061,7 +1061,7 @@ void FUN_00494f90(unsigned long ulColor)
 #include "GLI/Specif/light_st.h"
 #define D3DCOLOR_RGBA(r,g,b,a) D3DCOLOR_ARGB(a,r,g,b)
 #define D3DCOLOR_COLORVALUE(r,g,b,a) \
-    D3DCOLOR_RGBA((DWORD)((r)*255.f),(DWORD)((g)*255.f),(DWORD)((b)*255.f),(DWORD)((a)*255.f))
+    D3DCOLOR_RGBA((DWORD)(MTH_tdllInteger)((r)*255.f),(DWORD)(MTH_tdllInteger)((g)*255.f),(DWORD)(MTH_tdllInteger)((b)*255.f),(DWORD)(MTH_tdllInteger)((a)*255.f))
 #define D3DLIGHT_POINT          1
 #define D3DLIGHT_SPOT           2
 #define D3DLIGHT_DIRECTIONAL    3

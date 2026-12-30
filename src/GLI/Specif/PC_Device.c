@@ -680,7 +680,7 @@ BOOL GLI_bGetReducedBackBuffer(unsigned long ulWidth, unsigned long ulHeight, un
         p_stSurface->lpVtbl->Release(p_stSurface);
         return FALSE;
     }
-    ulBorder = (unsigned long)((float)ulHeight - (float)gs_lDeviceHeight / (float)gs_lDeviceWidth * (float)ulHeight);
+    ulBorder = (unsigned long)(MTH_tdllInteger)((float)ulHeight - (float)gs_lDeviceHeight / (float)gs_lDeviceWidth * (float)ulHeight);
     stRect.left = 0;
     stRect.right = ulWidth - 1;
     stRect.top = ulBorder / 2;

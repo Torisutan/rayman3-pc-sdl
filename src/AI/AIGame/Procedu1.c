@@ -3291,7 +3291,7 @@ struct tdstNodeInterpret_* fn_p_stSetAnalogJoystickAxes(struct HIE_tdstSuperObje
 	{
 	case eProc_CancelKeyboardInertia:
 		M_EvalNextParameter(&stParam);
-			ucPadNumber = (unsigned char)(M_GetSetParam_Type(&stParam) == E_vt_Float ? M_GetSetParam_xValue(&stParam) : (float)M_GetSetParam_lValue(&stParam));
+			ucPadNumber = (unsigned char)(MTH_tdllInteger)(M_GetSetParam_Type(&stParam) == E_vt_Float ? M_GetSetParam_xValue(&stParam) : (float)M_GetSetParam_lValue(&stParam));
 			if (ucPadNumber > 15)
 				ucPadNumber = 0;
 		IPT_fn_vSetKeyboardCancelInertiaForPadNumber(ucPadNumber, 1);
@@ -3304,7 +3304,7 @@ struct tdstNodeInterpret_* fn_p_stSetAnalogJoystickAxes(struct HIE_tdstSuperObje
 			unsigned long ulBounds;
 
 			M_EvalNextParameter(&stParam);
-			ucPadNumber = (unsigned char)(M_GetSetParam_Type(&stParam) == E_vt_Float ? M_GetSetParam_xValue(&stParam) : (float)M_GetSetParam_lValue(&stParam));
+			ucPadNumber = (unsigned char)(MTH_tdllInteger)(M_GetSetParam_Type(&stParam) == E_vt_Float ? M_GetSetParam_xValue(&stParam) : (float)M_GetSetParam_lValue(&stParam));
 			if (ucPadNumber > 15)
 				ucPadNumber = 0;
 			IPT_fn_vGetMinMaxAxeXForPadNumber(ucPadNumber, &cJoystickXmin, &cJoystickXmax);
@@ -3326,7 +3326,7 @@ struct tdstNodeInterpret_* fn_p_stSetAnalogJoystickAxes(struct HIE_tdstSuperObje
 			unsigned short uwCenter;
 
 			M_EvalNextParameter(&stParam);
-			ucPadNumber = (unsigned char)(M_GetSetParam_Type(&stParam) == E_vt_Float ? M_GetSetParam_xValue(&stParam) : (float)M_GetSetParam_lValue(&stParam));
+			ucPadNumber = (unsigned char)(MTH_tdllInteger)(M_GetSetParam_Type(&stParam) == E_vt_Float ? M_GetSetParam_xValue(&stParam) : (float)M_GetSetParam_lValue(&stParam));
 			if (ucPadNumber > 15)
 				ucPadNumber = 0;
 			M_EvalNextParameter(&stParam);
@@ -3365,7 +3365,7 @@ struct tdstNodeInterpret_* fn_p_stSetAnalogJoystickAxes(struct HIE_tdstSuperObje
 			struct IPT_tdstEntryElement_ *hJoystickAxeX, *hJoystickAxeY;
 
 			M_EvalNextParameter(&stParam);
-			ucPadNumber = (unsigned char)(M_GetSetParam_Type(&stParam) == E_vt_Float ? M_GetSetParam_xValue(&stParam) : (float)M_GetSetParam_lValue(&stParam));
+			ucPadNumber = (unsigned char)(MTH_tdllInteger)(M_GetSetParam_Type(&stParam) == E_vt_Float ? M_GetSetParam_xValue(&stParam) : (float)M_GetSetParam_lValue(&stParam));
 			if (ucPadNumber > 15)
 				ucPadNumber = 0;
 			M_EvalNextParameter(&stParam);
@@ -3396,7 +3396,7 @@ struct tdstNodeInterpret_* fn_p_stInitKeyBoardDirections(struct HIE_tdstSuperObj
     struct IPT_tdstEntryElement_* hKeyLeft;
     struct IPT_tdstEntryElement_* hKeyRight;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    ucPadNumber = (unsigned char)((stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue);
+    ucPadNumber = (unsigned char)(MTH_tdllInteger)((stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue);
     if (ucPadNumber > 15) ucPadNumber = 0;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     hKeyUp = (struct IPT_tdstEntryElement_*)stParam.uDummy.uParam.lValue;
@@ -3418,10 +3418,10 @@ struct tdstNodeInterpret_* fn_p_stInitKeyBoardPadButton(struct HIE_tdstSuperObje
     unsigned char ucButtonNumber;
     struct IPT_tdstEntryElement_* hPadButton;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    ucPadNumber = (unsigned char)((stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue);
+    ucPadNumber = (unsigned char)(MTH_tdllInteger)((stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue);
     if (ucPadNumber > 15) ucPadNumber = 0;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    ucButtonNumber = (unsigned char)((stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue);
+    ucButtonNumber = (unsigned char)(MTH_tdllInteger)((stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue);
     if (ucButtonNumber > 16) ucButtonNumber = 0;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     hPadButton = (struct IPT_tdstEntryElement_*)stParam.uDummy.uParam.lValue;
@@ -3445,7 +3445,7 @@ struct tdstNodeInterpret_* fn_p_stSetCenterPosition(struct HIE_tdstSuperObject_*
     int lX;
     int lY;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    ucPadNumber = (unsigned char)((stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue);
+    ucPadNumber = (unsigned char)(MTH_tdllInteger)((stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue);
     if (ucPadNumber > 15) ucPadNumber = 0;
     IPT_fn_vGetJoystickAxesForPadNumber(ucPadNumber, &hJoystickAxeX, &hJoystickAxeY);
     IPT_fn_vGetMinMaxAxeXForPadNumber(ucPadNumber, &cJoystickXmin, &cJoystickXmax);
@@ -3473,7 +3473,7 @@ struct tdstNodeInterpret_ *fn_p_stSetMaximalValues(struct HIE_tdstSuperObject_ *
 	long lX, lY;
 
 	M_EvalNextParameter(&stParam);
-	ucPadNumber = (unsigned char)(M_GetSetParam_Type(&stParam) == E_vt_Float ? M_GetSetParam_xValue(&stParam) : (float)M_GetSetParam_lValue(&stParam));
+	ucPadNumber = (unsigned char)(MTH_tdllInteger)(M_GetSetParam_Type(&stParam) == E_vt_Float ? M_GetSetParam_xValue(&stParam) : (float)M_GetSetParam_lValue(&stParam));
 	if (ucPadNumber > 15)
 		ucPadNumber = 0;
 	IPT_fn_vGetJoystickAxesForPadNumber(ucPadNumber, &hJoystickAxeX, &hJoystickAxeY);
@@ -3761,7 +3761,7 @@ struct tdstNodeInterpret_* fn_p_stSetAnalogJoystickAxes2(struct HIE_tdstSuperObj
 	struct IPT_tdstEntryElement_ *hJoystickAxeX, *hJoystickAxeY, *hJoystickAxeZ;
 
 	M_EvalNextParameter(&stParam);
-	ucPadNumber = (unsigned char)(M_GetSetParam_Type(&stParam) == E_vt_Float ? M_GetSetParam_xValue(&stParam) : (float)M_GetSetParam_lValue(&stParam));
+	ucPadNumber = (unsigned char)(MTH_tdllInteger)(M_GetSetParam_Type(&stParam) == E_vt_Float ? M_GetSetParam_xValue(&stParam) : (float)M_GetSetParam_lValue(&stParam));
 	if (ucPadNumber > 15)
 		ucPadNumber = 0;
 	M_EvalNextParameter(&stParam);

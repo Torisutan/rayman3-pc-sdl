@@ -799,7 +799,7 @@ unsigned char PLA_fn_bDoAnimPlayerForCharacter(struct HIE_tdstSuperObject_* p_st
                 xAddFrames2 = h_Current3dData->xCurrentFrame + 1.0f;
             else
                 xAddFrames2 = 0.001f * (float)(h_Current3dData->ucFrameRate * h_Current3dData->ulTimeDelay);
-            ulAnimLength = (unsigned int)xAddFrames2;
+            ulAnimLength = (unsigned int)(MTH_tdllInteger)xAddFrames2;
             xAddFrames2 = (float)(ulAnimLength % p_stCurrentAnim->uwNumberOfFrames) + xAddFrames2 - (float)ulAnimLength;
             lValue = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - (int)(1000.0f * xAddFrames2 / (float)h_Current3dData->ucFrameRate);
             if (lValue < 0)
@@ -914,7 +914,7 @@ unsigned char PLA_fn_bDoAnimPlayerForCharacter(struct HIE_tdstSuperObject_* p_st
             {
                 if (xAddFrames2 > 0.0f)
                 {
-                    ulAnimLength = (unsigned int)xAddFrames2;
+                    ulAnimLength = (unsigned int)(MTH_tdllInteger)xAddFrames2;
                     xAddFrames2 = (float)(ulAnimLength % p_stCurrentAnim->uwNumberOfFrames) + xAddFrames2 - (float)ulAnimLength;
                 }
                 if (xAddFrames2 >= (float)p_stCurrentAnim->uwNumberOfFrames)
@@ -1505,7 +1505,7 @@ void PLA_fn_vRefreshGlobalMatrixUnderCharacter(struct HIE_tdstSuperObject_* _hSp
 
 __inline unsigned int PLA_fn_ulFrameTime(unsigned int ulStartTime, float xFrame, struct tdstState_* h_State)
 {
-    return (unsigned int)((float)ulStartTime + 1000.0f * xFrame / (float)fn_scGetSpeedInState(h_State));
+    return (unsigned int)(MTH_tdllInteger)((float)ulStartTime + 1000.0f * xFrame / (float)fn_scGetSpeedInState(h_State));
 }
 
 unsigned char PLA_fn_bSetNewState(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstState_* h_WantedState, unsigned char _bForce, unsigned char _bHandleSkippedEventsIfRelevant, unsigned char _bIgnoreTransitions, unsigned int ulNbFrameForIntermAnim, float xNLParameter, unsigned char bProportionnal)
@@ -1922,7 +1922,7 @@ struct MTH3D_tdstMatrix_* PLA_fn_stGetAngularSpeedMatrix(struct HIE_tdstSuperObj
     struct MTH3D_tdstMatrix_ stMatrix;
 
     bSpeedMatrix = 0;
-    uwLastFrame = (unsigned short)xLastFrame;
+    uwLastFrame = (unsigned short)(MTH_tdllInteger)xLastFrame;
 
     h_Current3dData = p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData;
 

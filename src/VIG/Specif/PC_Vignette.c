@@ -147,9 +147,9 @@ void __cdecl VIG_fn_vSetPointToMemoryBuffer(long lX, long lY, float *a_xColor)
             a_xResult[0] = (float)(p_ucPixel[0] * (1.0 / 255.0)) * a_xColor[3] + a_xColor[0] * (1.0f - a_xColor[3]);
             a_xResult[1] = (float)(p_ucPixel[1] * (1.0 / 255.0)) * a_xColor[3] + a_xColor[1] * (1.0f - a_xColor[3]);
             a_xResult[2] = (float)(p_ucPixel[2] * (1.0 / 255.0)) * a_xColor[3] + a_xColor[2] * (1.0f - a_xColor[3]);
-            VIG_g_stActualVignette.p_ucBuffer[(lY * VIG_g_stActualVignette.lBufferDimC + lX) * 4] = (unsigned char)(a_xResult[0] * 255.0f);
-            VIG_g_stActualVignette.p_ucBuffer[(lY * VIG_g_stActualVignette.lBufferDimC + lX) * 4 + 1] = (unsigned char)(a_xResult[1] * 255.0f);
-            VIG_g_stActualVignette.p_ucBuffer[(lY * VIG_g_stActualVignette.lBufferDimC + lX) * 4 + 2] = (unsigned char)(a_xResult[2] * 255.0f);
+            VIG_g_stActualVignette.p_ucBuffer[(lY * VIG_g_stActualVignette.lBufferDimC + lX) * 4] = (unsigned char)(MTH_tdllInteger)(a_xResult[0] * 255.0f);
+            VIG_g_stActualVignette.p_ucBuffer[(lY * VIG_g_stActualVignette.lBufferDimC + lX) * 4 + 1] = (unsigned char)(MTH_tdllInteger)(a_xResult[1] * 255.0f);
+            VIG_g_stActualVignette.p_ucBuffer[(lY * VIG_g_stActualVignette.lBufferDimC + lX) * 4 + 2] = (unsigned char)(MTH_tdllInteger)(a_xResult[2] * 255.0f);
         }
         else if (VIG_g_stActualVignette.ucBitsPerPixel == 16)
         {
@@ -173,11 +173,11 @@ a_xResult[1] = (unsigned short)((unsigned short)(uwPixel & stPixelFormat.ulGreen
 a_xResult[1] = a_xResult[1] * a_xColor[3] + a_xColor[1] * (1.0f - a_xColor[3]) * 255.0f;
 a_xResult[2] = (unsigned short)((unsigned short)(uwPixel & stPixelFormat.ulBlueMask) >> stPixelFormat.lBlueShift << lBlueLoss);
 a_xResult[2] = a_xResult[2] * a_xColor[3] + a_xColor[2] * (1.0f - a_xColor[3]) * 255.0f;
-            uwColor = (unsigned char)a_xResult[0] >> lRedLoss;
+            uwColor = (unsigned char)(MTH_tdllInteger)a_xResult[0] >> lRedLoss;
             uwPixel = uwColor << stPixelFormat.lRedShift;
-            uwColor = (unsigned char)a_xResult[1] >> lGreenLoss;
+            uwColor = (unsigned char)(MTH_tdllInteger)a_xResult[1] >> lGreenLoss;
             uwPixel |= uwColor << stPixelFormat.lGreenShift;
-            uwColor = (unsigned char)a_xResult[2] >> lBlueLoss;
+            uwColor = (unsigned char)(MTH_tdllInteger)a_xResult[2] >> lBlueLoss;
             uwPixel |= uwColor << stPixelFormat.lBlueShift;
             *p_uwPixel = uwPixel;
 }        }

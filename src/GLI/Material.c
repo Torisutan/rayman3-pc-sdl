@@ -531,10 +531,10 @@ void FUN_004863e0(struct GLI_tdstMaterial_ *p_stMaterial)
     for (i = 0; i < 4; i++, p_stStage++)
     {
         fUSpeed = p_stStage->a2_fSpeedTrans[0];
-        ulU = (unsigned long)p_stStage->a2_fDynamicTrans[0];
+        ulU = (unsigned long)(MTH_tdllInteger)p_stStage->a2_fDynamicTrans[0];
         fVSpeed = p_stStage->a2_fSpeedTrans[1];
-        ulV = (unsigned long)p_stStage->a2_fDynamicTrans[1];
-        ulR = (unsigned long)p_stStage->a2_fSpeedRot[0];
+        ulV = (unsigned long)(MTH_tdllInteger)p_stStage->a2_fDynamicTrans[1];
+        ulR = (unsigned long)(MTH_tdllInteger)p_stStage->a2_fSpeedRot[0];
         fAngle = p_stStage->a2_fSpeedRot[1];
         p_stStage->a2_fSpeedTrans[0] = 0.0f;
         p_stStage->a2_fDynamicTrans[0] = 0.0f;

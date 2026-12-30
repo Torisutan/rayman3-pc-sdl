@@ -75,7 +75,7 @@ struct DIDEVCAPS     INO_PC_stDevCapsDX5;
 #define INO_PC_M_xFFBValue(xValue)      (((xValue) >= 2.0f) ? (xValue) - 2.0 : (xValue))
 #define min(a,b)            (((a) < (b)) ? (a) : (b))
 #define INO_PC_M_vDemoInput(lInput, lMin, lMax)                                             \
-    ucDraw = (unsigned char)INO_PC_M_xRangedRandom(0, 130);                                 \
+    ucDraw = (unsigned char)(MTH_tdllInteger)INO_PC_M_xRangedRandom(0, 130);                                 \
     if (ucDraw > 125)                                                                       \
         (lInput) = (long)INO_PC_M_xRangedRandom(lMin, lMax);                                \
     else if (ucDraw > 122)                                                                  \
@@ -746,8 +746,8 @@ signed char __cdecl INO_fn_cPreCreateConstantFFBEffect(struct stDevice* hDev, fl
     p_stUsedForceFeedBack->m_stConstantForce.lMagnitude = (long)(xConstantValue * (float)DI_FFNOMINALMAX);
     if (xFadeInTime != 0.0f || xFadeOutTime != 0.0f)
     {
-        p_stUsedForceFeedBack->m_stEnvelope.dwAttackLevel = (unsigned long)(xFadeInStartValue * (float)DI_FFNOMINALMAX);
-        p_stUsedForceFeedBack->m_stEnvelope.dwAttackTime = (unsigned long)(xFadeInTime * (float)DI_SECONDS);
+        p_stUsedForceFeedBack->m_stEnvelope.dwAttackLevel = (unsigned long)(MTH_tdllInteger)(xFadeInStartValue * (float)DI_FFNOMINALMAX);
+        p_stUsedForceFeedBack->m_stEnvelope.dwAttackTime = (unsigned long)(MTH_tdllInteger)(xFadeInTime * (float)DI_SECONDS);
         if (xConstantTime < 0.0f)
         {
             p_stUsedForceFeedBack->m_stEnvelope.dwFadeLevel = 0;
@@ -755,14 +755,14 @@ signed char __cdecl INO_fn_cPreCreateConstantFFBEffect(struct stDevice* hDev, fl
         }
         else
         {
-            p_stUsedForceFeedBack->m_stEnvelope.dwFadeLevel = (unsigned long)(xFadeOutStopValue * (float)DI_FFNOMINALMAX);
-            p_stUsedForceFeedBack->m_stEnvelope.dwFadeTime = (unsigned long)(xFadeOutTime * (float)DI_SECONDS);
+            p_stUsedForceFeedBack->m_stEnvelope.dwFadeLevel = (unsigned long)(MTH_tdllInteger)(xFadeOutStopValue * (float)DI_FFNOMINALMAX);
+            p_stUsedForceFeedBack->m_stEnvelope.dwFadeTime = (unsigned long)(MTH_tdllInteger)(xFadeOutTime * (float)DI_SECONDS);
         }
     }
     if (xConstantTime < 0.0f)
         p_stUsedForceFeedBack->m_stEffect.dwDuration = INFINITE;
     else
-        p_stUsedForceFeedBack->m_stEffect.dwDuration = (unsigned long)((xFadeInTime + xConstantTime + xFadeOutTime) * (float)DI_SECONDS);
+        p_stUsedForceFeedBack->m_stEffect.dwDuration = (unsigned long)(MTH_tdllInteger)((xFadeInTime + xConstantTime + xFadeOutTime) * (float)DI_SECONDS);
     if (xFadeInTime == 0.0f && xFadeOutTime == 0.0f)
         p_stUsedForceFeedBack->m_stEffect.lpEnvelope = NULL;
     else
@@ -915,7 +915,7 @@ signed char __cdecl INO_fn_cCreateAndLaunchConstantFFBEffect(unsigned long ulCur
     if (xConstantTime < 0.0f)
         p_stUsedForceFeedBack->m_ulInUseUntil = 0xFFFFFFFF;
     else
-        p_stUsedForceFeedBack->m_ulInUseUntil = (unsigned long)(ulCurrentTime + (xFadeInTime + xConstantTime + xFadeOutTime) * 1000.0f);
+        p_stUsedForceFeedBack->m_ulInUseUntil = (unsigned long)(MTH_tdllInteger)(ulCurrentTime + (xFadeInTime + xConstantTime + xFadeOutTime) * 1000.0f);
 
     if (p_stUsedForceFeedBack->m_lpDIEffect)
     {
@@ -925,8 +925,8 @@ signed char __cdecl INO_fn_cCreateAndLaunchConstantFFBEffect(unsigned long ulCur
     p_stUsedForceFeedBack->m_stConstantForce.lMagnitude = (long)(xConstantValue * (float)DI_FFNOMINALMAX);
     if (xFadeInTime != 0.0f || xFadeOutTime != 0.0f)
     {
-        p_stUsedForceFeedBack->m_stEnvelope.dwAttackLevel = (unsigned long)(xFadeInStartValue * (float)DI_FFNOMINALMAX);
-        p_stUsedForceFeedBack->m_stEnvelope.dwAttackTime = (unsigned long)(xFadeInTime * (float)DI_SECONDS);
+        p_stUsedForceFeedBack->m_stEnvelope.dwAttackLevel = (unsigned long)(MTH_tdllInteger)(xFadeInStartValue * (float)DI_FFNOMINALMAX);
+        p_stUsedForceFeedBack->m_stEnvelope.dwAttackTime = (unsigned long)(MTH_tdllInteger)(xFadeInTime * (float)DI_SECONDS);
         if (xConstantTime < 0.0f)
         {
             p_stUsedForceFeedBack->m_stEnvelope.dwFadeLevel = 0;
@@ -934,14 +934,14 @@ signed char __cdecl INO_fn_cCreateAndLaunchConstantFFBEffect(unsigned long ulCur
         }
         else
         {
-            p_stUsedForceFeedBack->m_stEnvelope.dwFadeLevel = (unsigned long)(xFadeOutStopValue * (float)DI_FFNOMINALMAX);
-            p_stUsedForceFeedBack->m_stEnvelope.dwFadeTime = (unsigned long)(xFadeOutTime * (float)DI_SECONDS);
+            p_stUsedForceFeedBack->m_stEnvelope.dwFadeLevel = (unsigned long)(MTH_tdllInteger)(xFadeOutStopValue * (float)DI_FFNOMINALMAX);
+            p_stUsedForceFeedBack->m_stEnvelope.dwFadeTime = (unsigned long)(MTH_tdllInteger)(xFadeOutTime * (float)DI_SECONDS);
         }
     }
     if (xConstantTime < 0.0f)
         p_stUsedForceFeedBack->m_stEffect.dwDuration = INFINITE;
     else
-        p_stUsedForceFeedBack->m_stEffect.dwDuration = (unsigned long)((xFadeInTime + xConstantTime + xFadeOutTime) * (float)DI_SECONDS);
+        p_stUsedForceFeedBack->m_stEffect.dwDuration = (unsigned long)(MTH_tdllInteger)((xFadeInTime + xConstantTime + xFadeOutTime) * (float)DI_SECONDS);
     if (xFadeInTime == 0.0f && xFadeOutTime == 0.0f)
         p_stUsedForceFeedBack->m_stEffect.lpEnvelope = NULL;
     else

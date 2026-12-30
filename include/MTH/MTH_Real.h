@@ -6,6 +6,10 @@ __inline int MTH_M_xRealToLong(float _xValue);
 
 typedef float MTH_tdxReal;
 
+/* A real becomes an unsigned number through this type, as the original did it: a negative one wraps around.
+   Converted directly it is 0 on ARM. */
+typedef __int64 MTH_tdllInteger;
+
 #define MTH_C_Pi                (float)  3.141592653589793
 #define MTH_C_2Pi               (float)  6.283185307179586
 #define MTH_C_PiBy2             (float)  1.570796326794896

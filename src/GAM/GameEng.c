@@ -130,7 +130,7 @@ void FUN_00447130(void)
 {
     if (g_bCinemascopeOn)
     {
-        g_a2_ulSize[1] = (unsigned int)((float)g_a2_ulSize[1] - (float)((float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime * g_bCinemascopeOn * 0.1));
+        g_a2_ulSize[1] = (unsigned int)(MTH_tdllInteger)((float)g_a2_ulSize[1] - (float)((float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime * g_bCinemascopeOn * 0.1));
         if (g_a2_ulSize[1] < g_ulMinSize)
             g_a2_ulSize[1] = g_ulMinSize;
         if (g_a2_ulSize[1] > 100)

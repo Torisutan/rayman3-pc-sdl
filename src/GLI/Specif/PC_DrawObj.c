@@ -1141,7 +1141,7 @@ void GLI_vDraw2DSpriteWithUVWithOptimization(struct GLD_tdstViewportAttributes_ 
     DAT_007eb1e0[DAT_007eb1e8].xX = DAT_007eb1e0[DAT_007eb1e8 + 3].xX = xLeft;
     DAT_007eb1e0[DAT_007eb1e8].xY = DAT_007eb1e0[DAT_007eb1e8 + 1].xY = xTop;
     DAT_007eb1e0[DAT_007eb1e8 + 2].xY = DAT_007eb1e0[DAT_007eb1e8 + 3].xY = xBottom;
-    DAT_007eb1e0[DAT_007eb1e8].ulColor = DAT_007eb1e0[DAT_007eb1e8 + 1].ulColor = DAT_007eb1e0[DAT_007eb1e8 + 2].ulColor = DAT_007eb1e0[DAT_007eb1e8 + 3].ulColor = GLI_M_ulColorOfBytes((unsigned char)(FUN_0047cd00() * hMaterial->stAmbient.xA * 255.0f), hMaterial->stAmbient.xR * 255.0f, hMaterial->stAmbient.xG * 255.0f, hMaterial->stAmbient.xB * 255.0f);
+    DAT_007eb1e0[DAT_007eb1e8].ulColor = DAT_007eb1e0[DAT_007eb1e8 + 1].ulColor = DAT_007eb1e0[DAT_007eb1e8 + 2].ulColor = DAT_007eb1e0[DAT_007eb1e8 + 3].ulColor = GLI_M_ulColorOfBytes((unsigned char)(MTH_tdllInteger)(FUN_0047cd00() * hMaterial->stAmbient.xA * 255.0f), hMaterial->stAmbient.xR * 255.0f, hMaterial->stAmbient.xG * 255.0f, hMaterial->stAmbient.xB * 255.0f);
     DAT_007eb1e0[DAT_007eb1e8].xU = DAT_007eb1e0[DAT_007eb1e8 + 3].xU = xU1;
     DAT_007eb1e0[DAT_007eb1e8 + 1].xU = DAT_007eb1e0[DAT_007eb1e8 + 2].xU = xU0;
     DAT_007eb1e0[DAT_007eb1e8].xV = DAT_007eb1e0[DAT_007eb1e8 + 1].xV = xV1;

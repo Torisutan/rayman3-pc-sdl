@@ -297,9 +297,9 @@ void fn_vConvertParamToColor(struct tdstGetSetParam_* p_stParam, struct GEO_tdst
 
 void fn_vConvertColorToParam(struct GEO_tdstColor_* p_stColor, struct tdstGetSetParam_* p_stParam)
 {
-    p_stParam->uDummy.uParam.ColorValue.Component.Red = (unsigned int)(100.0f * p_stColor->xR);
-    p_stParam->uDummy.uParam.ColorValue.Component.Green = (unsigned int)(100.0f * p_stColor->xG);
-    p_stParam->uDummy.uParam.ColorValue.Component.Blue = (unsigned int)(100.0f * p_stColor->xB);
-    p_stParam->uDummy.uParam.ColorValue.Component.Alpha = (unsigned int)(100.0f * p_stColor->xA);
+    p_stParam->uDummy.uParam.ColorValue.Component.Red = (unsigned int)(MTH_tdllInteger)(100.0f * p_stColor->xR);
+    p_stParam->uDummy.uParam.ColorValue.Component.Green = (unsigned int)(MTH_tdllInteger)(100.0f * p_stColor->xG);
+    p_stParam->uDummy.uParam.ColorValue.Component.Blue = (unsigned int)(MTH_tdllInteger)(100.0f * p_stColor->xB);
+    p_stParam->uDummy.uParam.ColorValue.Component.Alpha = (unsigned int)(MTH_tdllInteger)(100.0f * p_stColor->xA);
     p_stParam->eType = E_vt_Color;
 }

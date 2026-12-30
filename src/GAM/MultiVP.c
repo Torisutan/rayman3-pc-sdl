@@ -158,18 +158,18 @@ void GAM_MultiVP_fn_vAdjustViewPortSizeAndPosition(unsigned char _ucNumberOfPlay
 
     if (g_stEngineStructure.ucMiniScreenRatioInMultiMode == 1)
     {
-        uwColumnSizePercentage = (unsigned short)(100.0f / _ucNumberOfColumns);
-        uwLineSizePercentage = (unsigned short)(100.0f / ucNumberOfLines);
+        uwColumnSizePercentage = (unsigned short)(MTH_tdllInteger)(100.0f / _ucNumberOfColumns);
+        uwLineSizePercentage = (unsigned short)(MTH_tdllInteger)(100.0f / ucNumberOfLines);
     }
     else if (ucNumberOfLines > _ucNumberOfColumns)
     {
-        uwLineSizePercentage = (unsigned short)(100.0f / ucNumberOfLines);
+        uwLineSizePercentage = (unsigned short)(MTH_tdllInteger)(100.0f / ucNumberOfLines);
         uwColumnSizePercentage = uwLineSizePercentage;
         uwColumnPercentInit = (100 - uwLineSizePercentage * _ucNumberOfColumns) / 2;
     }
     else
     {
-        uwColumnSizePercentage = (unsigned short)(100.0f / _ucNumberOfColumns);
+        uwColumnSizePercentage = (unsigned short)(MTH_tdllInteger)(100.0f / _ucNumberOfColumns);
         uwLineSizePercentage = uwColumnSizePercentage;
         uwLinePercentInit = (100 - uwColumnSizePercentage * ucNumberOfLines) / 2;
     }

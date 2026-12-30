@@ -170,10 +170,10 @@ void FUN_00590b20(struct _Toby_Part_ *p_stSegment)
     fLength = FUN_00590a40(vV1, vV1);
     if (fLength > 0.0f)
         fLength = MTH_M_xSqrt(fLength) * 0.05f;
-    fLength = (float)(unsigned long)(fLength + 1.0f);
+    fLength = (float)(unsigned long)(MTH_tdllInteger)(fLength + 1.0f);
 
     fTime = (float)fabs(g_ffFrameTime);
-    fU0 = fTime - (float)(unsigned long)fTime;
+    fU0 = fTime - (float)(unsigned long)(MTH_tdllInteger)fTime;
     fU1 = fU0 + fLength;
     GLI_M_vLockSpriteVertices(4000);
     p_stVertex = &DAT_007eb1ec[DAT_007eb1f0];
@@ -197,7 +197,7 @@ void FUN_00590b20(struct _Toby_Part_ *p_stSegment)
     TOBY_M_vAddVertex(p_stSegment->pEnd[0] - 1.0f, p_stSegment->pEnd[1], p_stSegment->pEnd[2], fU1, 0.75f, 0x30101010);
 
     fTime = fabs(g_ffFrameTime) * 0.8f;
-    fU0 = fTime - (unsigned long)fTime;
+    fU0 = fTime - (unsigned long)(MTH_tdllInteger)fTime;
     fU1 = fLength + fU0;
     TOBY_M_vAddVertex(p_stSegment->pStart[0], p_stSegment->pStart[1], p_stSegment->pStart[2] - 0.7f, fU0, 0.5f, 0x30101010);
     TOBY_M_vAddVertex(p_stSegment->pStart[0], p_stSegment->pStart[1], p_stSegment->pStart[2] + 0.7f, fU0, 0.75f, 0x30101010);
@@ -219,7 +219,7 @@ void FUN_00590b20(struct _Toby_Part_ *p_stSegment)
     TOBY_M_vAddVertex(p_stSegment->pEnd[0] - 0.7f, p_stSegment->pEnd[1], p_stSegment->pEnd[2], fU1, 0.5f, 0x30101010);
 
     fTime = fabs(g_ffFrameTime) * 1.5f;
-    fU0 = fTime - (unsigned long)fTime;
+    fU0 = fTime - (unsigned long)(MTH_tdllInteger)fTime;
     fU1 = fLength + fU0;
     TOBY_M_vAddVertex(p_stSegment->pStart[0], p_stSegment->pStart[1], p_stSegment->pStart[2] - 0.8f, fU0, 0.25f, 0x30101010);
     TOBY_M_vAddVertex(p_stSegment->pStart[0], p_stSegment->pStart[1], p_stSegment->pStart[2] + 0.8f, fU0, 0.5f, 0x30101010);
@@ -245,8 +245,8 @@ void FUN_00590b20(struct _Toby_Part_ *p_stSegment)
         float fNb, f;
 
         fTime = fabs(g_ffFrameTime) * 1.5f;
-        fTime = fTime - (unsigned long)fTime;
-        fU0 = fTime - (float)(unsigned long)(fTime * (1.0f / 0.2f)) * 0.2f;
+        fTime = fTime - (unsigned long)(MTH_tdllInteger)fTime;
+        fU0 = fTime - (float)(unsigned long)(MTH_tdllInteger)(fTime * (1.0f / 0.2f)) * 0.2f;
         fU1 = fU0 + fLength;
         fNb = (fLength * (1.0f / 0.2f));
         FUN_005909e0(vSide2, p_stSegment->pEnd, p_stSegment->pStart);
@@ -281,8 +281,8 @@ void FUN_00590b20(struct _Toby_Part_ *p_stSegment)
         float fNb, f, fAngle;
 
         fTime = fabs(g_ffFrameTime) * 0.5f;
-        fTime = fTime - (unsigned long)fTime + 0.213333f;
-        fU0 = (fTime - (float)(unsigned long)(fTime * (1.0f / 0.3f)) * 0.3f);
+        fTime = fTime - (unsigned long)(MTH_tdllInteger)fTime + 0.213333f;
+        fU0 = (fTime - (float)(unsigned long)(MTH_tdllInteger)(fTime * (1.0f / 0.3f)) * 0.3f);
         fU1 = fU0 + fLength;
         fNb = (fLength * (1.0f / 0.3f));
         FUN_005909e0(vV2, p_stSegment->pEnd, p_stSegment->pStart);
@@ -324,8 +324,8 @@ void FUN_00590b20(struct _Toby_Part_ *p_stSegment)
         float fNb, f, fAngle;
 
         fTime = fabs(g_ffFrameTime) * 0.3f;
-        fTime = fTime - (unsigned long)fTime + 0.13333f;
-        fU0 = (fTime - (float)(unsigned long)(fTime / 0.25f) * 0.25f);
+        fTime = fTime - (unsigned long)(MTH_tdllInteger)fTime + 0.13333f;
+        fU0 = (fTime - (float)(unsigned long)(MTH_tdllInteger)(fTime / 0.25f) * 0.25f);
         fU1 = fU0 + fLength;
         fNb = (fLength / 0.25f);
         FUN_005909e0(vV2, p_stSegment->pEnd, p_stSegment->pStart);

@@ -221,7 +221,7 @@ void FUN_0048d280(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
     float xX, xY, xZ;
 
     GLI_xGetMaterialDiffuseCoef(hMaterial, &stDiffuse);
-    ulFrames = (unsigned long)stDiffuse.xB;
+    ulFrames = (unsigned long)(MTH_tdllInteger)stDiffuse.xB;
     ulNbColumns = ulFrames & 0xff;
     ulNbRows = (ulFrames >> 8) & 0xff;
     ulNbFrames = (ulFrames >> 16) & 0xff;
@@ -235,7 +235,7 @@ void FUN_0048d280(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
     xStepV = 1.0f / (float)ulNbRows;
     if (ulNbParticles == 0)
         return;
-    ulFrame = (unsigned long)(g_ffFrameTime * 20.0f) % ulNbFrames;
+    ulFrame = (unsigned long)(MTH_tdllInteger)(g_ffFrameTime * 20.0f) % ulNbFrames;
     xSizeX = hMaterial->stAmbient.xR * 10.0f;
     xSizeY = hMaterial->stAmbient.xG * 10.0f;
     if (xSizeX <= 0.0f)
@@ -420,7 +420,7 @@ void FUN_0048dbc0(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
     BOOL bNewAxis;
 
     GLI_xGetMaterialDiffuseCoef(hMaterial, &stDiffuse);
-    ulFrames = (unsigned long)stDiffuse.xB;
+    ulFrames = (unsigned long)(MTH_tdllInteger)stDiffuse.xB;
     ulNbColumns = ulFrames & 0xff;
     ulNbRows = (ulFrames >> 8) & 0xff;
     ulNbFrames = (ulFrames >> 16) & 0xff;
@@ -434,7 +434,7 @@ void FUN_0048dbc0(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
     xStepV = 1.0f / (float)ulNbRows;
     if (ulNbParticles == 0)
         return;
-    ulFrame = (unsigned long)(g_ffFrameTime * 20.0f) % ulNbFrames;
+    ulFrame = (unsigned long)(MTH_tdllInteger)(g_ffFrameTime * 20.0f) % ulNbFrames;
     xSizeX = hMaterial->stAmbient.xR * 10.0f;
     xSizeY = hMaterial->stAmbient.xG * 10.0f;
     if (xSizeX <= 0.0f)
@@ -681,7 +681,7 @@ void FUN_0048e1f0(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
     if (xDistance <= 30.0f)
         DAT_00637db0 = ulNbLines;
     else
-        DAT_00637db0 = (unsigned long)((float)ulNbLines * (1.0f - (xDistance - 30.0f) * 0.025f));
+        DAT_00637db0 = (unsigned long)(MTH_tdllInteger)((float)ulNbLines * (1.0f - (xDistance - 30.0f) * 0.025f));
     DAT_00637da0 = p_stElement->hVisualMaterial->uwNumberOfDisplayNode ? p_stElement->hVisualMaterial->uwNumberOfDisplayNode : 1;
     DAT_007e6418 = TRUE;
     for (DAT_00637da4 = 0; DAT_00637da4 < DAT_00637da0; DAT_00637da4++)

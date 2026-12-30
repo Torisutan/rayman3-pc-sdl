@@ -327,7 +327,7 @@ void fn_v3dDataCopyClone(struct tdstEngineObject_ * _p_stObjectDest,struct tdstE
 void fn_v3dDataSetFrameRate(struct tdst3dData_* h_3dData, unsigned char ucFrameRate)
 {
     unsigned char ucFrameRate2;
-    ucFrameRate2 = ucFrameRate * g_fGlobalAccelerationFactorForAnims;
+    ucFrameRate2 = (unsigned char)(MTH_tdllInteger)(ucFrameRate * g_fGlobalAccelerationFactorForAnims);
     if (ucFrameRate > 1) {
         h_3dData->ulStartTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount -
             (h_3dData->ucFrameRate * (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - h_3dData->ulStartTime)) / ucFrameRate2;

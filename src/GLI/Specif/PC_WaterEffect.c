@@ -283,8 +283,8 @@ void FUN_00491c00(struct MTH3D_tdstVector_ *p_stPosition)
     {
         FUN_00491b60();
         fSize = (float)DAT_005c031c;
-        ulX = (unsigned long)((p_stPosition->xX - DAT_007e63c0.xX) / (DAT_007e63d8.xX - DAT_007e63c0.xX) * fSize);
-        ulY = (unsigned long)((p_stPosition->xY - DAT_007e63c0.xY) / (DAT_007e63d8.xY - DAT_007e63c0.xY) * fSize);
+        ulX = (unsigned long)(MTH_tdllInteger)((p_stPosition->xX - DAT_007e63c0.xX) / (DAT_007e63d8.xX - DAT_007e63c0.xX) * fSize);
+        ulY = (unsigned long)(MTH_tdllInteger)((p_stPosition->xY - DAT_007e63c0.xY) / (DAT_007e63d8.xY - DAT_007e63c0.xY) * fSize);
         if (ulX >= 5 && ulX < DAT_005c031c - 5 && ulY >= 5 && ulY < DAT_005c031c - 5)
             ((signed char *)DAT_007e6400)[ulY * DAT_005c031c + ulX] = (signed char)(GLI_M_fRandom() * 112.0f + 48.0f);
     }
@@ -297,8 +297,8 @@ void FUN_00491ce0(void)
     if (DAT_0063bdf0 && FUN_00491550())
     {
         FUN_00491b60();
-        ulX = (unsigned long)(GLI_M_fRandom() * (DAT_005c031c - 1));
-        ulY = (unsigned long)(GLI_M_fRandom() * (DAT_005c031c - 1));
+        ulX = (unsigned long)(MTH_tdllInteger)(GLI_M_fRandom() * (DAT_005c031c - 1));
+        ulY = (unsigned long)(MTH_tdllInteger)(GLI_M_fRandom() * (DAT_005c031c - 1));
         ((signed char *)DAT_007e6400)[ulY * DAT_005c031c + ulX] = (signed char)(GLI_M_fRandom() * 112.0f + 48.0f);
     }
 }

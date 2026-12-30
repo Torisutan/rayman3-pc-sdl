@@ -193,17 +193,17 @@ int GLI_vDrawWorldSpriteWithUVAnimation(struct GLI_tdstMaterial_ *hMaterial, str
     DAT_007eb1ec[DAT_007eb1f0 + 2].stPosition.xY = p_stCenter->xY + stX.xY - stY.xY;
     DAT_007eb1ec[DAT_007eb1f0 + 3].stPosition.xY = p_stCenter->xY - stX.xY - stY.xY;
     DAT_007eb1ec[DAT_007eb1f0].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 1].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 2].ulColor = DAT_007eb1ec[DAT_007eb1f0 + 3].ulColor = ulColor;
-    ulNbFrames = (unsigned long)hMaterial->stDiffuse.xR;
+    ulNbFrames = (unsigned long)(MTH_tdllInteger)hMaterial->stDiffuse.xR;
     xSpeed = hMaterial->stDiffuse.xG;
     if (xSpeed == 0.0f)
         xSpeed = 0.05f;
-    xFrame = (float)(unsigned long)((gs_fCoefOfMultiplicationForAnimatedTexture - AnimTime) / (g_AGO_AnimTimeScale * xSpeed) * 0.001f);
+    xFrame = (float)(unsigned long)(MTH_tdllInteger)((gs_fCoefOfMultiplicationForAnimatedTexture - AnimTime) / (g_AGO_AnimTimeScale * xSpeed) * 0.001f);
     if (xFrame >= (float)ulNbFrames)
         xFrame = (float)(ulNbFrames - 1);
-    ulRow = (unsigned long)(xFrame * 0.25f);
+    ulRow = (unsigned long)(MTH_tdllInteger)(xFrame * 0.25f);
     xV0 = ulRow * 0.25f;
     xV1 = xV0 + 0.25f;
-    xU0 = ((unsigned long)xFrame - ulRow * 4) * 0.25f;
+    xU0 = ((unsigned long)(MTH_tdllInteger)xFrame - ulRow * 4) * 0.25f;
     xU1 = xU0 + 0.25f;
     xV0 = 1.0f - xV0;
     xV1 = 1.0f - xV1;

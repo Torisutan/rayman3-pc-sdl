@@ -150,7 +150,7 @@ unsigned char fn_uc3dDataGetNextEvent(struct tdst3dData_* h_3dData)
 static __inline
 unsigned short fn_uw3dDataGetCurrentFrame(struct tdst3dData_* h_3dData)
 {
-	return((unsigned short)h_3dData->xCurrentFrame);
+	return((unsigned short)(MTH_tdllInteger)h_3dData->xCurrentFrame);
 }
 
 static __inline

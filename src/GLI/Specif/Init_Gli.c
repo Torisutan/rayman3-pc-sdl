@@ -85,7 +85,7 @@ void GLI_xInitGli(void)
             GLI_g_stCaps.fRefreshRate = 60.0f;
             GLI_g_stCaps.ulDriverCaps |= 0x40;
         }
-        GLI_g_ulFrameLength = (unsigned long)(fn_ulTimerTickPerSecond(1) / GLI_g_stCaps.fRefreshRate);
+        GLI_g_ulFrameLength = (unsigned long)(MTH_tdllInteger)(fn_ulTimerTickPerSecond(1) / GLI_g_stCaps.fRefreshRate);
         fn_vInitFrameLenght();
         g_lGliInit = 1;
         GLI_vCreateBlitTexture();
