@@ -301,7 +301,7 @@ void MEC_fn_vCollideBaseMechanic ( struct DNM_stDynamics *p_stDynamic, struct HI
 				}
 				else
 				{
-					struct MTH3D_tdstVector_ stU, stV, stN, stVector;
+					struct MTH3D_tdstVector_ stU, stV, stN;
 					MTH_tdxReal xU, xV, xN;
 					MTH3D_M_vCopyVector ( &stN, p_stNormal );
 					MTH3D_M_vCrossProductVector ( &stU, &stVerticalVector, &stN );

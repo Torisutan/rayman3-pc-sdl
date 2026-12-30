@@ -123,7 +123,7 @@ struct IPT_tdstScriptValue_ {
 
 enum IPT_E_KeyWord_
 {
- IPT_E_KeyWord_And = ((signed short)0xf001),
+ IPT_E_KeyWord_And = -0xfff,
  IPT_E_KeyWord_Or,
  IPT_E_KeyWord_Not,
  IPT_E_KeyWord_KeyJustPressed,

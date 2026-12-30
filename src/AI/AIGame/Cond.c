@@ -701,7 +701,7 @@ struct tdstNodeInterpret_* fn_p_stTimeCondition(struct HIE_tdstSuperObject_* p_S
     ulSavedTime = stParam.uDummy.uParam.ulValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     ulLimitDeltaTime = stParam.uDummy.uParam.ulValue;
-    *p_lValue = (ulCurrentTime >= ulSavedTime ? ulCurrentTime - ulSavedTime : -(ulCurrentTime - ulSavedTime)) >= ulLimitDeltaTime;
+    *p_lValue = (ulCurrentTime >= ulSavedTime ? ulCurrentTime - ulSavedTime : ulSavedTime - ulCurrentTime) >= ulLimitDeltaTime;
     return p_stTree;
 }
 

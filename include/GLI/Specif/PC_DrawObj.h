@@ -58,6 +58,7 @@ void FUN_00486710(void);
 unsigned long FUN_00486810(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
 long FUN_004869f0(struct GEO_tdstGeometricObject_ *p_stObj);
 void FUN_004870e0(void);
+struct tdstFamilyList_;
 void FUN_004fb380(struct tdstFamilyList_ *hFamily, void *p_vUnknown, ACP_tdxHandleOfObject *d_hObjects, void **d_pvUnknown, long *p_lNbObjects, long lMaxObjects);
 void FUN_004fb410(struct HIE_tdstSuperObject_ *hSprObj, ACP_tdxHandleOfObject *d_hObjects, void **d_hRadiosities, void **d_pvUnknown, long *p_lNbObjects, long lMaxObjects);
 

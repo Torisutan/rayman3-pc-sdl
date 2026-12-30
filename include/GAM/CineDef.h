@@ -10,6 +10,7 @@ struct tdstDemoCompressedTransform_ {
     short a_sCoef[20];
 };
 
+unsigned char CINE_bCheckEndAllActors(struct CINE_tdstCine_* hCine);
 void CINE_CheckEndCineActor(struct CINE_tdstCineActor_* hCineActor);
 void CINE_SendRequestsBeginSounds(struct CINE_tdstCineActor_* hElement);
 void CINE_SendRequestsEndSounds(struct CINE_tdstCineActor_* hElement);

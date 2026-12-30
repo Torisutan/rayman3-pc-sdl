@@ -2569,7 +2569,6 @@ struct tdstNodeInterpret_* fn_p_stAGOProcedure(struct HIE_tdstSuperObject_* p_Su
 		return p_stTree;
 	case eProc_AGO_Kill:
 	{
-		struct tdstGetSetParam_ stParam;
 		M_EvalNextParameter(&stParam);
 		AGO3_vKill((stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(M_GetSetParam_xValue(&stParam)) : M_GetSetParam_lValue(&stParam));
 		return p_stTree;
@@ -2578,8 +2577,6 @@ struct tdstNodeInterpret_* fn_p_stAGOProcedure(struct HIE_tdstSuperObject_* p_Su
 	{
 		unsigned int dwHandle;
 		unsigned int dwPartNumber;
-		struct MTH3D_tdstVector_ stPosition;
-		struct MTH3D_tdstVector_ stDirection;
 		struct GLI_tdstMaterial_ *hVisualMaterial;
 		M_EvalNextParameter(&stParam);
 		dwHandle = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(M_GetSetParam_xValue(&stParam)) : M_GetSetParam_lValue(&stParam);

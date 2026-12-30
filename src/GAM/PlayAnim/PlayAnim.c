@@ -962,7 +962,6 @@ unsigned char PLA_fn_bDoAnimPlayerForCharacter(struct HIE_tdstSuperObject_* p_st
                 fn_vPlayLastSubEventsBeforeRestart(p_stSuperObject, hSubAnimInUse);
                 if (hSubAnimInUse->ulLoop == 0)
                 {
-                    unsigned char bBTLevel;
 
                     LST2_M_DynamicIsolate(hSubAnimInUse);
                     bBTLevel = 0;

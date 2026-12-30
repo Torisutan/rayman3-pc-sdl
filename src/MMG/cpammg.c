@@ -7,7 +7,7 @@
 
 #define C_FirstFreeValueForBlockWithoutFree ((char *)0XFFFFFFFF)
 #define C_uaCleanKey (0XAAAAAAAA)
-#define C_uaCleanKeyForBlockWithoutFree (0XAA)
+#define C_uaCleanKeyForBlockWithoutFree '\xAA'
 #define C_ucFreeHeaderSize (2)
 struct tdstInformationHeaderOfBolckWithoutFree_{
         unsigned char ucBoundededHeaderSize;
@@ -282,7 +282,7 @@ void Mmg_fn_vInitSpecificBlock (unsigned char _ucBlockId, unsigned char _ucModul
 
 				if (_ucMode & C_FillTheBlockWithCleanKeyFlag){
 					for (p_cBegin = p_stMyBlockInfo->p_cMaxMem+1; p_cBegin <= p_stMyBlockInfo->p_cEndBlock; p_cBegin++){
-							*p_cBegin = (char)C_uaCleanKeyForBlockWithoutFree;
+							*p_cBegin = C_uaCleanKeyForBlockWithoutFree;
 					}
 				}
 
@@ -750,7 +750,7 @@ void *__cdecl fn_p_vStaAlloc (unsigned long ulSize, unsigned char ucChannel){
 						(p_cTmp <= p_stMyBlockInfo->p_cMaxMem+sizeof(C_TypeOfOverflowCheckKeyForBlockWithoutFree)) &&
 							(p_cTmp <= p_stMyBlockInfo->p_cEndBlock);
 						p_cTmp++){
-						*p_cTmp = (char)C_uaCleanKeyForBlockWithoutFree;
+						*p_cTmp = C_uaCleanKeyForBlockWithoutFree;
 				}
 			}
 

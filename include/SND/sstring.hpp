@@ -28,7 +28,7 @@ struct sstring
     unsigned short length(void) const
     {
         if (m_pcData)
-            return strlen(m_pcData);
+            return (unsigned short)strlen(m_pcData);
         else
             return 0;
     }

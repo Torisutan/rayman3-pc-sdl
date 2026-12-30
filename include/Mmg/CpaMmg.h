@@ -35,7 +35,6 @@ extern int g_d_p_stMmgModuleDynInfo;
 extern struct tdstCurrentModeInfo_* g_d_stCurrentModeInfo;
 
 void Mmg_fn_cCheckAlignmentValidity(void);
-void* malloc(size_t size);
 void Mmg_fn_vDeleteBlock(unsigned char ucBlockId, unsigned char ucMode, struct tdstBlockInfoPriv_* p_stMyBlocksInfo);
 void Mmg_fn_vDisableAllocationError(void);
 void Mmg_fn_vEnableAllocationError(void);

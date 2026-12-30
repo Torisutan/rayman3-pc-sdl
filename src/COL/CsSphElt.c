@@ -307,7 +307,6 @@ ACP_tdxBool COL_fn_bCollideStaticSphereWithStaticIndexedTriangle(struct COL_tdst
             MTH_tdxReal      xDistance;
             struct MTH3D_tdstVector_ stTempDistance;
             struct MTH3D_tdstVector_ stTempHit;
-            struct MTH3D_tdstVector_ stTempNormal;
             struct MTH3D_tdstVector_ stEndPosition;
 
             MTH3D_M_vSubVector(&stT0AVector, p_stVertex1, &p_stGV->stDinST0Point);
@@ -354,7 +353,6 @@ ACP_tdxBool COL_fn_bCollideStaticSphereWithStaticIndexedTriangle(struct COL_tdst
                                                       p_stNormal, xDPlan, xDotProduct, &xT, &stHit))
             {
                 struct MTH3D_tdstVector_ stTempHit;
-                struct MTH3D_tdstVector_ stTempNormal;
                 struct MTH3D_tdstVector_ stTempDistance;
                 struct MTH3D_tdstVector_ stEndPosition;
 

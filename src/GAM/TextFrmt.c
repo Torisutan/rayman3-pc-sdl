@@ -543,7 +543,7 @@ char* TFMT_pszReadNextChar2(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSu
     {
         i = 0;
         bStartLine = 1;
-        uwLenString = strlen(_pszCurrentChar);
+        uwLenString = (unsigned short)strlen(_pszCurrentChar);
         ucChar = _pszCurrentChar[*wCurrentChar];
 
         if (*ulEvent)
@@ -591,7 +591,7 @@ char* TFMT_pszReadNextChar2(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSu
             {
                 **ulDelay = atoi(_pszCurrentChar + ++(*wCurrentChar));
                 if (ucChar == 'P' || ucChar == 'p')
-                    **ulDelay = -**ulDelay;
+                    **ulDelay = -(long)**ulDelay;
                 while (_pszCurrentChar[(*wCurrentChar)++] != ':')
                     ;
                 *_p_ucReturnedChar = 0;
@@ -652,7 +652,7 @@ char* TFMT_pszReadNextChar2(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSu
     else
     {
         bStartLine = 0;
-        uwLenString = strlen(_pszCurrentChar);
+        uwLenString = (unsigned short)strlen(_pszCurrentChar);
         lNbChar = *p_uwIndexOfChar;
 
         while (*_pszCurrentChar++ == '/')

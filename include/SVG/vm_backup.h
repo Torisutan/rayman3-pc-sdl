@@ -14,7 +14,8 @@ extern char VMS_ax_cFilenameList[160][33];
 extern int VMS_lFilenameListSize;
 extern int VMS_lInitOk;
 
-void free(void* ptr);
+struct tdstSaveBuffer_;
+
 int BCDToInt100(int val);
 int Int100ToBCD(int val);
 int VMS_fn_bFclose(struct tdstSaveBuffer_* _p_stBuffer);

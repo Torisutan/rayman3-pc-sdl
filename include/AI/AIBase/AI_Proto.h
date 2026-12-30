@@ -2,12 +2,15 @@
 #define __AI_AIBASE_AI_PROTO_H__
 
 #include "GAM/InitEnum.h"
+#include "SAI/SAI_Enum.h"
+#include "AI/AIGame/EnumVar.h"
 #include "acp_base.h"
 
 struct AI_tdstMind_;
 struct HIE_tdstSuperObject_;
 struct tdstActionTable_;
 
+void fn_vInsertOneDsgVarInSAI(void *p_vAddr, enum tdeDsgVarTypeId_ eDsgVarType, SAI_tdeFlags eFlags);
 void AI_fn_vFirstInit(void);
 void AI_fn_vInsertDsgVarInSAI(struct AI_tdstMind_* p_stMind);
 void ReinitDesignerVariables(struct AI_tdstMind_* p_stMind);

@@ -266,7 +266,7 @@ struct tdstNodeInterpret_ *fn_p_stCode4TextAffiche(
                     {
                         wPositionInString = -1;
                         ulEvent = TFMT_wPositionModulesAccordingToText2(&stStatus, p_SuperObjPersoGenerated, p_szString, lStart, lEnd, &bFirstTime, &wPositionInString, &ulDelay);
-                        wPositionInString = strlen(p_szString);
+                        wPositionInString = (short)strlen(p_szString);
                     }
                     else
                     {
@@ -1166,7 +1166,6 @@ struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTre
 
     case eFunc_NetworkForceWPToCurrent:
         {
-            long lIndex;
 
             struct WP_tdstWayPoint_* hWayPoint;
             M_EvalNextParameter( p_stValue );

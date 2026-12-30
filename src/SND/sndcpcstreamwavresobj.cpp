@@ -142,27 +142,27 @@ void usnd::CPCStreamWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
             m_poEndTarget->fv_vRelease();
             m_poEndTarget = NULL;
         }
-        for (tdoTimers::iterator o_It = m_oTimers.begin(); o_It != m_oTimers.end(); o_It++)
-            (*o_It)->f_vKill();
+        for (tdoTimers::iterator o_Timer = m_oTimers.begin(); o_Timer != m_oTimers.end(); o_Timer++)
+            (*o_Timer)->f_vKill();
         CWavResObj::fv_vExecCmd(uiCmd, pv_Param);
         break;
     }
     case 2:
     {
-        for (tdoTimers::iterator o_It = m_oTimers.begin(); o_It != m_oTimers.end(); o_It++)
+        for (tdoTimers::iterator o_Timer = m_oTimers.begin(); o_Timer != m_oTimers.end(); o_Timer++)
         {
-            if ((*o_It)->f_bIsSet())
-                (*o_It)->f_vPause();
+            if ((*o_Timer)->f_bIsSet())
+                (*o_Timer)->f_vPause();
         }
         CWavResObj::fv_vExecCmd(uiCmd, pv_Param);
         break;
     }
     case 3:
     {
-        for (tdoTimers::iterator o_It = m_oTimers.begin(); o_It != m_oTimers.end(); o_It++)
+        for (tdoTimers::iterator o_Timer = m_oTimers.begin(); o_Timer != m_oTimers.end(); o_Timer++)
         {
-            if ((*o_It)->f_bIsSet())
-                (*o_It)->f_vResume();
+            if ((*o_Timer)->f_bIsSet())
+                (*o_Timer)->f_vResume();
         }
         CWavResObj::fv_vExecCmd(uiCmd, pv_Param);
         break;

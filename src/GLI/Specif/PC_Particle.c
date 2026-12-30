@@ -242,7 +242,7 @@ void FUN_00590b20(struct _Toby_Part_ *p_stSegment)
     ulNbTriangles = 18;
 
     {
-        float fTime, fU0, fU1, fNb, f;
+        float fNb, f;
 
         fTime = fabs(g_ffFrameTime) * 1.5f;
         fTime = fTime - (unsigned long)fTime;
@@ -278,7 +278,7 @@ void FUN_00590b20(struct _Toby_Part_ *p_stSegment)
     }
 
     {
-        float fTime, fU0, fU1, fNb, f, fAngle;
+        float fNb, f, fAngle;
 
         fTime = fabs(g_ffFrameTime) * 0.5f;
         fTime = fTime - (unsigned long)fTime + 0.213333f;
@@ -321,7 +321,7 @@ void FUN_00590b20(struct _Toby_Part_ *p_stSegment)
     }
 
     {
-        float fTime, fU0, fU1, fNb, f, fAngle;
+        float fNb, f, fAngle;
 
         fTime = fabs(g_ffFrameTime) * 0.3f;
         fTime = fTime - (unsigned long)fTime + 0.13333f;

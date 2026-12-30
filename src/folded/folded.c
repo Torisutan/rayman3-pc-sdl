@@ -5,6 +5,7 @@
 #include "COL.h"
 #include "ERM.h"
 #include "FIL.h"
+#include "FIL/Specif/PC_File.h"
 #include "GAM.h"
 #include "GEO.h"
 #include "GLI.h"
@@ -187,13 +188,11 @@ void fn_vFreeMorphListElement(void *p_stMorphList)
 
 unsigned char FUN_0055ac80(char *_p_szStartPath, char *_p_szFileName)
 {
-    unsigned char __cdecl FIL_fn_bValidatePath(char *_p_szStartPath, char *_p_szFileName);
     return FIL_fn_bValidatePath(_p_szStartPath, _p_szFileName);
 }
 
 struct COL_tdstCollideObject_* fn_hGetCollideZdxOfTypeAtIndex(unsigned char ucZoneType, unsigned short uwIndex, struct HIE_tdstSuperObject_* hSuperObj)
 {
-    struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucZoneType,unsigned short uwIndex,struct HIE_tdstSuperObject_ * hSuperObj);
     return fn_hGetGeometricZdxOfTypeAtIndex(ucZoneType, uwIndex, hSuperObj);
 }
 
@@ -204,19 +203,16 @@ ACP_tdxBool fn_bIsInFix(struct tdstEngineObject_* p_stObject)
 
 unsigned char CINE_fn_bIsCinePlaying(struct CINE_tdstCine_* hCine)
 {
-    unsigned char CINE_bCheckEndAllActors(struct CINE_tdstCine_* hCine);
     return CINE_bCheckEndAllActors(hCine);
 }
 
 void GLI_fn_SinusEffect_vSetFreqMesh(int _lXFreq, int _lYFreq, int _lZFreq)
 {
-    void GLI_fn_SinusEffect_vSetFreq(long _lXFreq, long _lYFreq, long _lZFreq);
     GLI_fn_SinusEffect_vSetFreq(_lXFreq, _lYFreq, _lZFreq);
 }
 
 void __cdecl fn_vInsertDsgvarOneDsgVarInSAI(char *p_MyVarAddr, enum tdeDsgVarTypeId_ eDsgVarType, SAI_tdeFlags eFlags)
 {
-    void fn_vInsertOneDsgVarInSAI(void *p_vAddr, enum tdeDsgVarTypeId_ eDsgVarType, SAI_tdeFlags eFlags);
     fn_vInsertOneDsgVarInSAI(p_MyVarAddr, eDsgVarType, eFlags);
 }
 
@@ -294,7 +290,6 @@ void POS_fn_vMulMatrixMatrix(struct MAT_tdstTransformation_* _hDest, struct MAT_
 
 void POS_fn_vRotatePositionAroundAxis(struct MAT_tdstTransformation_* _hPos, struct MTH3D_tdstVector_* _p_stAxisVector, MTH_tdxReal _xAngle)
 {
-    void MAT_fn_vRotateAroundAxis(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stAxisVector, float _xAngle);
     MAT_fn_vRotateAroundAxis(_hPos, _p_stAxisVector, _xAngle);
 }
 

@@ -1324,7 +1324,7 @@ struct tdstNodeInterpret_* fn_p_stTimeFunction(struct HIE_tdstSuperObject_* p_Su
         if (ulCurrentTime >= ulSavedTime)
             ulCurrentTime = ulCurrentTime - ulSavedTime;
         else
-            ulCurrentTime = -(ulCurrentTime - ulSavedTime);
+            ulCurrentTime = ulSavedTime - ulCurrentTime;
         break;
     }
 

@@ -222,7 +222,7 @@ bool usnd::CEdiWaveFile::fv_bReadFromFlow(CSrcFlow &ro_Flow, bool bLoad)
 
                 for (int i = st_Chunk.m_uiSize - 4; i > 0; i--, pcChar++)
                 {
-                    if (*pcChar == (char)0xA0)
+                    if (*pcChar == '\xA0')
                         *pcChar = ' ';
                 }
                 ro_Cue.m_strName = gs_a1024_cName;
