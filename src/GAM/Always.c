@@ -345,11 +345,11 @@ unsigned int fn_ulGetNumberOfAlwaysBelongingToMe(struct HIE_tdstSuperObject_* _h
 {
     struct tdstEngineObject_* hAlwaysObject;
     unsigned int ulReturn;
-    int i;
+    unsigned long i;
 
     ulReturn = 0;
 
-    for (i = 0; (int)i < g_stAlways.ulMaxNumberOfAlways; i++)
+    for (i = 0; i < g_stAlways.ulMaxNumberOfAlways; i++)
     {
 
         hAlwaysObject = g_stAlways.d_stAlwaysSuperObject[(unsigned int)i].hLinkedObject.p_stCharacter;

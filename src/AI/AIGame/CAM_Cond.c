@@ -45,7 +45,7 @@ struct tdstNodeInterpret_* CAM_fn_p_stIs(struct HIE_tdstSuperObject_* p_SuperObj
         return p_stTree;
     case eCond_Cam_IsViewportOwner:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-        *p_lValue = (stValue.uDummy.uParam.ulValue == hIntCineInfo->eTypeOfViewport);
+        *p_lValue = (stValue.uDummy.uParam.lValue == (long)hIntCineInfo->eTypeOfViewport);
         return p_stTree;
     case eCond_Cam_IsFlagNoDynamicTarget:
         *p_lValue = hIntCineInfo->uwIAFlags & 0x1;

@@ -58,7 +58,7 @@ Stop and ask only for what the user alone can decide. Bugs of the engine go into
 
 ## Steps
 
-- [ ] MSVC `/W4 /WX /permissive-` and `/analyze`, warning by warning: `tools/warnings.py` counts them, `tools/warnings.py C4018` shows the places. A kind that is at 0 goes into `ERRORS` of `tools/syntax.py`. `/permissive-` is on. Next: C4018, C4389, C4245, C4057 (one type on both sides; `same.py` stays at 0), then C4244; the libraries in `build/ref/lib` do not count
+- [ ] MSVC `/W4 /WX /permissive-` and `/analyze`, warning by warning: `tools/warnings.py` counts them, `tools/warnings.py C4018` shows the places. A kind that is at 0 goes into `ERRORS` of `tools/syntax.py`. `/permissive-` is on. Next: C4459 (seven globals without `g_`), C4456, the single ones, then `/analyze`. C4100 stays (functions of a table share their parameters), C4244 is settled with the CPA types: all were looked at, all are meant; the libraries in `build/ref/lib` do not count
 - [ ] names, file by file from the table
 - [ ] CPA's basic types in place of the decompiler's `int`, `long`, `float`, `unsigned char`: `MTH_tdxReal`, `ACP_tdxBool`, `ACP_tdxIndex`, the handles; module by module, by tool, `same.py` proves that no code changes
 - [ ] no raw values: numbers that stand for something become members of an enum or named constants, flags get names, offsets into bytes become struct fields; where the enum is missing, it is defined (rule of the user, 2026-12-30). `tools/trim.py` counts what is left

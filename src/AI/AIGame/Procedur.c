@@ -2707,7 +2707,7 @@ struct tdstNodeInterpret_* fn_p_stJFFTXTProcedure(struct HIE_tdstSuperObject_* p
 		pszString = fn_szGetStringFromTextOrStringParam(&stParam);
 		M_EvalNextParameter(&stParam);
 		xParameter = (stParam.eType == E_vt_Float) ? M_GetSetParam_xValue(&stParam) : (float)M_GetSetParam_lValue(&stParam);
-		MJ_JFFTXT_vAddText(NumeroVp, StringNumber, &stPosition, pszString, xParameter);
+		MJ_JFFTXT_vAddText(NumeroVp, StringNumber, &stPosition, (unsigned char*)pszString, xParameter);
 		return p_stTree;
 
 	}
@@ -2737,7 +2737,7 @@ struct tdstNodeInterpret_* fn_p_stJFFTXTProcedure(struct HIE_tdstSuperObject_* p
 		stOffset.xX = stParam.uDummy.uParam.stVectorValue.xX;
 		stOffset.xY = stParam.uDummy.uParam.stVectorValue.xY;
 		stOffset.xZ = stParam.uDummy.uParam.stVectorValue.xZ;
-		MJ_JFFTXT_vAddText3D(NumeroVp, StringNumber, &stPosition, xSize, pszString, xParameter, &stOffset);
+		MJ_JFFTXT_vAddText3D(NumeroVp, StringNumber, &stPosition, xSize, (unsigned char*)pszString, xParameter, &stOffset);
 		return p_stTree;
 
 	}
@@ -2790,9 +2790,9 @@ struct tdstNodeInterpret_* fn_p_stJFFTXTProcedure(struct HIE_tdstSuperObject_* p
 			xSqDistance = xDeltaX * xDeltaX + xDeltaY * xDeltaY + xDeltaZ * xDeltaZ;
 		}
 		if (xSqDistance >= xFar)
-			MJ_JFFTXT_vAddText3D(NumeroVp, StringNumber, &stPosition, 1.0f, pszString, 0, &stOffset);
+			MJ_JFFTXT_vAddText3D(NumeroVp, StringNumber, &stPosition, 1.0f, (unsigned char*)pszString, 0, &stOffset);
 		else if (xSqDistance <= xNear)
-			MJ_JFFTXT_vAddText3D(NumeroVp, StringNumber, &stPosition, xSize, pszString, xParameter, &stOffset);
+			MJ_JFFTXT_vAddText3D(NumeroVp, StringNumber, &stPosition, xSize, (unsigned char*)pszString, xParameter, &stOffset);
 		else
 		{
 			xRatio = xSqDistance - xNear;
@@ -2802,7 +2802,7 @@ struct tdstNodeInterpret_* fn_p_stJFFTXTProcedure(struct HIE_tdstSuperObject_* p
 			xRatio = xRatio / xRange;
 			xSize = xSize - (xSize - 1.0f) * xRatio;
 			xParameter = xParameter - xParameter * xRatio;
-			MJ_JFFTXT_vAddText3D(NumeroVp, StringNumber, &stPosition, xSize, pszString, xParameter, &stOffset);
+			MJ_JFFTXT_vAddText3D(NumeroVp, StringNumber, &stPosition, xSize, (unsigned char*)pszString, xParameter, &stOffset);
 		}
 		return p_stTree;
 	}
@@ -2903,7 +2903,7 @@ struct tdstNodeInterpret_* fn_p_stJFFTXTProcedure(struct HIE_tdstSuperObject_* p
 		pszString = fn_szGetStringFromTextOrStringParam(&stParam);
 		M_EvalNextParameter(&stParam);
 		xParameter = (stParam.eType == E_vt_Float) ? M_GetSetParam_xValue(&stParam) : (float)M_GetSetParam_lValue(&stParam);
-		JFFTXT_vAddText(StringNumber, &stPosition, pszString, xParameter);
+		JFFTXT_vAddText(StringNumber, &stPosition, (unsigned char*)pszString, xParameter);
 		return p_stTree;
 
 	case eProc_JffTxt_Extend:

@@ -223,7 +223,7 @@ unsigned int usnd::CWavResObj::FUN_0041c100(void)
 void usnd::CWavResObj::FUN_0041c150(unsigned int uiSlot)
 {
     FUN_0041c2f0(uiSlot, false);
-    if (uiSlot == m_uwNbVolumes - 1)
+    if (uiSlot == m_uwNbVolumes - 1u)
         m_uwNbVolumes--;
     if (m_a3_fVolume[uiSlot] != 0.0f)
     {
@@ -251,7 +251,7 @@ unsigned int usnd::CWavResObj::FUN_0041c1a0(void)
 void usnd::CWavResObj::FUN_0041c1f0(unsigned int uiSlot)
 {
     FUN_0041c350(uiSlot, false);
-    if (uiSlot == m_uwNbPitches - 1)
+    if (uiSlot == m_uwNbPitches - 1u)
         m_uwNbPitches--;
     if (m_a3_fPitch[uiSlot] != 1.0f)
     {

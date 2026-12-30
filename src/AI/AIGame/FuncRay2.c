@@ -826,7 +826,6 @@ struct tdstNodeInterpret_* fn_p_stGraphFunction(struct HIE_tdstSuperObject_* p_S
     struct WP_tdstWayPoint_* hWayPoint2;
     unsigned int ulNewCaps;
     long lWeight;
-    int lValue;
     unsigned long ulCaps;
     eFuncId = M_eFuncIdInterpret(p_stTree - 1);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);

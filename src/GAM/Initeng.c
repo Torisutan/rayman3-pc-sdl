@@ -157,9 +157,9 @@ void fn_vCreateVertexBuffersOfFamilies(long _lPass)
                         hVisualSet = PO_fn_hGetVisualSet(hPhysicalObject);
                         GLI_vGetVisualSetLOD(hVisualSet, 0, &xThreshold, &hObject);
                         for (ulObject = 0;       /* FIX(BUGS.md#27) */
-                             ulObject < GLI_g_lNbObjectsWithBuffers && hObject != GLI_g_d_hObjectsWithBuffers[ulObject]; ulObject++)
+                             ulObject < (unsigned long)GLI_g_lNbObjectsWithBuffers && hObject != GLI_g_d_hObjectsWithBuffers[ulObject]; ulObject++)
                             ;
-                        if (ulObject != GLI_g_lNbObjectsWithBuffers)
+                        if (ulObject != (unsigned long)GLI_g_lNbObjectsWithBuffers)
                             GLI_g_d_hRLIsOfObjectsWithBuffers[ulObject] = GLI_hGetRLI(hVisualSet, 0);
                     }
                 }

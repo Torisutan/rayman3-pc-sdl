@@ -156,9 +156,6 @@ void __cdecl VIG_fn_vSetPointToMemoryBuffer(long lX, long lY, float *a_xColor)
             struct GLD_stPixelFormat stPixelFormat;
             unsigned short *p_uwPixel;
             unsigned short uwPixel;
-            unsigned short uwRed;
-            unsigned short uwGreen;
-            unsigned short uwBlue;
             unsigned short uwColor;
             long lRedLoss;
             long lGreenLoss;

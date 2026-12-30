@@ -383,8 +383,6 @@ ACP_tdxBool COL_fn_bCollideStaticSphereWithStaticIndexedTriangle(struct COL_tdst
 
 void COL_fn_vCollideStaticElementSpheresWithStaticElementIndexedTriangles(struct COL_tdstGVForCollision_* p_stGV)
 {
-    struct MTH3D_tdstVector_* p_stCenter;
-    int* pSrc;
     struct MTH3D_tdstVector_* p_stEdgeNormal;
     short xDynamicIndexedSphereIndex;
     short xStaticEdgeIndex;

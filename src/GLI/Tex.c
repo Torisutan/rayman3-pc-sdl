@@ -174,7 +174,7 @@ long GLI_lReadTextureFile(struct GLI_tdstTexture_ *p_stTexture, char *szFileName
     long lLod;
     unsigned long ulWidth, ulHeight, ulSize, ulNumberOfPixels, x, y, ulValue;
     unsigned char *p_ucBuffer;
-    unsigned long *p_ulSource, *p_ulDest;
+    unsigned long *p_ulDest;
 
     if (p_stTexture->ulTextureCaps & 0x20000)
         p_stTexture->uwRealHeight = p_stTexture->uwHeight = 1;
@@ -560,7 +560,7 @@ void FUN_00471aa0(long lNumber, long lTextureMode, int bReload)
             p_ucBitMap = p_stTexture->p_vBitMap;
             ulWidth = p_stTexture->uwRealWidth;
             ulHeight = p_stTexture->uwRealHeight;
-            for (lLod = 0; lLod < p_stTexture->lNumberOfLod; lLod++)
+            for (lLod = 0; lLod < (unsigned long)p_stTexture->lNumberOfLod; lLod++)
             {
                 if (!FUN_00471910(p_ucBitMap, p_stD3DTexture, lFormat, lLod))
                     FUN_00471a40(p_stTexture, 5, "Copy bitmap failed");

@@ -1127,7 +1127,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseAxeValue(struct IPT_tdstKeyWor
     unsigned char ucReturn;
     struct stDevice *hDevice;
     long lAxis, lMinValue, lMaxValue;
-    float dfPosition = MTH_C_ZERO, dfTest;
+    float dfPosition = MTH_C_ZERO;
     long lTest;
     struct INO_PC_tdstMouseState_ *p_stMouse;
 

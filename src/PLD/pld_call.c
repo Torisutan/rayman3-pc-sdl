@@ -172,7 +172,6 @@ unsigned char PLD_fn_bIsInFix(void* Ptr)
 {
     unsigned int ulI;
     unsigned int ulNbObject;
-    unsigned int ulOffset;
 
     ulNbObject = g_stFixInfo.ulNbObject;
     for (ulI = 0; ulI < ulNbObject; ulI++)
@@ -469,7 +468,7 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
     gp_stNewActualWorld = NULL;
     gp_stNewDynamicWorld = NULL;
     gp_stNewInactiveDynamicWorld = NULL;
-    GLI_g_d_cLastObjectIsInTransition = GLI_g_d_ucObjectIsInTransition;
+    GLI_g_d_ucLastObjectIsInTransition = GLI_g_d_ucObjectIsInTransition;
     GLI_g_d_hLastObjectsWithBuffers = GLI_g_d_hObjectsWithBuffers;
     GLI_g_lNbLastObjectsWithBuffers = GLI_g_lNbObjectsWithBuffers;
     p_cAddress = p_cTransitStart = PLD_fn_pcLoadArea(E_TransitionArea, _szLevelName);

@@ -312,7 +312,6 @@ float fn_xStandardGameGetCustomFloatSO(struct HIE_tdstSuperObject_* _hSO, long _
 
 void fn_vStandardGameSetCustomFloatSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex, float _xValue)
 {
-    struct tdstEngineObject_* p_stObject;
     struct tdstStandardGame_* p_stStandardGame;
     if ((_lIndex < 2) && (_lIndex >= 0))
     {
@@ -330,7 +329,6 @@ int fn_lStandardGameGetCustomLongSO(struct HIE_tdstSuperObject_* _hSO, long _lIn
 
 void fn_vStandardGameSetCustomLongSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex, int _lValue)
 {
-    struct tdstEngineObject_* p_stObject;
     struct tdstStandardGame_* p_stStandardGame;
     if ((_lIndex < 2) && (_lIndex >= 0))
     {

@@ -835,7 +835,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         {
             memcpy(&ulStringLen, gp_DEMO_CurrentPosInMemory, 4);
             gp_DEMO_CurrentPosInMemory += 4;
-            p_szString = gp_DEMO_CurrentPosInMemory;
+            p_szString = (char*)gp_DEMO_CurrentPosInMemory;
             gp_DEMO_CurrentPosInMemory += ulStringLen;
         }
         else if (Demo_Flag == 16)
@@ -850,14 +850,14 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
             gp_DEMO_CurrentPosInMemory += 4;
             memcpy(&ulStringLen, gp_DEMO_CurrentPosInMemory, 4);
             gp_DEMO_CurrentPosInMemory += 4;
-            p_szString = gp_DEMO_CurrentPosInMemory;
+            p_szString = (char*)gp_DEMO_CurrentPosInMemory;
             gp_DEMO_CurrentPosInMemory += ulStringLen;
             szTableString = FON_fn_szGetTextPointerForHandle(hText);
             strcpy(szTableString, p_szString);
             p_szString = szTableString;
         }
         if ((hText == -1 || hText >= 20000) && strcmp(p_szString, "\\f3:a") != 0)
-            JFFTXT_vAddText(iStringNumber, &stPosition, p_szString, xParameter);
+            JFFTXT_vAddText(iStringNumber, &stPosition, (unsigned char*)p_szString, xParameter);
         break;
     }
     case 17:

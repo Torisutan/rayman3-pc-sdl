@@ -524,7 +524,7 @@ void fn_vRemoveSubAnimation(struct HIE_tdstSuperObject_* _hCharacter, long ulNum
     int i;
 
     h3dData = _hCharacter->hLinkedObject.p_stCharacter->h_3dData;
-    if (ulNumberOfSubAnim < (unsigned int)h3dData->h_Family->hForSubAnimArray.lNumberOfElementsSLk)
+    if ((unsigned long)ulNumberOfSubAnim < (unsigned long)h3dData->h_Family->hForSubAnimArray.lNumberOfElementsSLk)
     {
         fn_vPushAllocModeAccordingToObject(_hCharacter);
         for (i = 0, hSubAnimInFamily = h3dData->h_Family->hForSubAnimArray.hFirstElementSLk; i < ulNumberOfSubAnim; i++, hSubAnimInFamily = hSubAnimInFamily->hNextBrotherSLk);

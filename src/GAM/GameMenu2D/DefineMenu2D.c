@@ -346,9 +346,9 @@ void fn_vR3StoreInitScore(void)
     {
         g_RevisitEnvScoreAtBeginingOfLevel = g_RevisitCurrentEnvScore;
         g_RevisitGlobalScoreAtBeginingOfLevel = g_RevisitCurrentGlobalScore;
-        if (g_RevisitEnvScoreAtBeginingOfLevel > fn_ulR3GetEnvScore(g_IndCurrentEnv))
+        if ((unsigned int)g_RevisitEnvScoreAtBeginingOfLevel > fn_ulR3GetEnvScore(g_IndCurrentEnv))
             FUN_00458e40(g_IndCurrentEnv, g_RevisitEnvScoreAtBeginingOfLevel);
-        if (g_RevisitGlobalScoreAtBeginingOfLevel > fn_ulR3GetEnvScore(0))
+        if ((unsigned int)g_RevisitGlobalScoreAtBeginingOfLevel > fn_ulR3GetEnvScore(0))
             FUN_00458e40(0, g_RevisitGlobalScoreAtBeginingOfLevel);
     }
     g_GlobalScoreAtBeginingOfLevel = fn_ulR3GetEnvScore(0);
@@ -608,7 +608,6 @@ void DesinitGameMenu2D(void)
 void fn_vInitMenuPages(void)
 {
     int IndSubMenuPage;
-    int i;
     int j;
 
     srand(time(NULL));

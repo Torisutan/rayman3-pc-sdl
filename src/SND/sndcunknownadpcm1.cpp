@@ -236,7 +236,7 @@ int usnd::CUnknownAdpcm1::FUN_00426470(sUnknownAdpcm3 *p_stDest, unsigned int *p
             iBlock--;
         uiPos = (m_p_stParams->m_uiNbBits * m_p_stParams->m_uiNbBlockValues / 8 + 1) * iBlock + iBlock / m_p_stParams->m_uiNbStateBlocks * m_p_stParams->m_uiNbChannels * sizeof(sUnknownAdpcm6) + sizeof(m_stHeader);
         m_uiBlock = iBlock;
-        if (iBlock >= m_stHeader.m_uiNbBlocks)
+        if (m_uiBlock >= m_stHeader.m_uiNbBlocks)
             m_uiBlock = m_stHeader.m_uiNbBlocks - 2;
         if (iBlock - iBlock / m_p_stParams->m_uiNbStateBlocks * m_p_stParams->m_uiNbStateBlocks)
             uiPos -= m_p_stParams->m_uiNbBits * m_p_stParams->m_uiNbBlockValues / 8 + 1;

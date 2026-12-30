@@ -26,7 +26,7 @@ extern ACP_tdxHandleOfObject *GLI_g_d_hObjectsWithBuffers;
 extern long GLI_g_lNbObjectsWithBuffers;
 extern void **GLI_g_d_hRLIsOfObjectsWithBuffers;
 extern unsigned char *GLI_g_d_ucObjectIsInTransition;
-extern char *GLI_g_d_cLastObjectIsInTransition;
+extern unsigned char *GLI_g_d_ucLastObjectIsInTransition;
 extern long GLI_g_lNbLastObjectsWithBuffers;
 extern ACP_tdxHandleOfObject *GLI_g_d_hLastObjectsWithBuffers;
 extern void *DAT_007e7d70[2];

@@ -327,7 +327,6 @@ void TXT_vAffiche(struct GLD_tdstViewportAttributes_* p_stVpt, float fFrameLengh
 {
     struct _JFFTXT_* p;
     int i;
-    unsigned char ucDrawThisString;
     int trsp;
     struct MTH3D_tdstVector_ x1;
     struct MTH3D_tdstVector_ x2;
@@ -551,7 +550,6 @@ void TXT_vDrawAStringOnLine(float fX, float fY, unsigned char* szText, struct _J
     unsigned short L;
     unsigned short i;
     double sintime;
-    char Str[100];
 
     fCurX = fX;
 

@@ -32,7 +32,7 @@ def check_clang(f):
     x=(p.stdout+p.stderr).splitlines(); uses=sorted({u for l in x for u in [used(l)] if u})
     return [(f,uses,int(any(re.search(r'error:',l) for l in x)),'\n'.join(l for l in x if used(l) is None)+'\n')]
 # warnings that count as errors: calls against the declaration, and every kind of /W4 of which none is left
-ERRORS=[4013,4020,4024,4028,4029,4047,4133, 4005,4474,4477,5287]
+ERRORS=[4013,4020,4024,4028,4029,4047,4133, 4005,4018,4057,4101,4189,4245,4305,4389,4474,4477,5287]
 def check(group):
     """one compiler for several files: it prints each file's name before its messages"""
     p=subprocess.run(['cl','/nologo','/Zs','/showIncludes','/W0','/DWIN32','/D_CRT_SECURE_NO_WARNINGS','/D_CRT_NONSTDC_NO_WARNINGS','/permissive-',*('/we%d'%w for w in ERRORS),'/Iinclude','/Isrc',*group],env=env,capture_output=True,text=True,errors='replace')

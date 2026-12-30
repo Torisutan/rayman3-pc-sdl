@@ -265,7 +265,7 @@ void __cdecl GLI_vSetCurrentAnimatedTextureNumber(ACP_tdxHandleOfMaterial hMater
         p_Node = p_Node->p_stNextDisplayNode;
     }
     hMaterial->p_stActualAnimatedTExtureNode = p_Node ? p_Node : hMaterial->p_stFistAnimatedTExtureNode;
-    GLI_xGetMaterialType(hMaterial, &lNumber);
+    GLI_xGetMaterialType(hMaterial, (unsigned long*)&lNumber);
     GLI_xSetMaterialTexture(hMaterial, hMaterial->p_stActualAnimatedTExtureNode->p_stTexture);
     GLI_xSetMaterialType(hMaterial, lNumber);
 }
@@ -629,7 +629,7 @@ void fn_vSetUnusedTextures(struct tdstEngineObject_ *hPerso)
     if (hPhysicalObject != NULL)
     {
         GLI_vGetVisualSetLOD(hPhysicalObject->_hVisualSet, 0, &xThreshold, &hObject);
-        for (j = 0; j < hObject->xNbElements; j++)
+        for (j = 0; j < (unsigned long)hObject->xNbElements; j++)
             fn_RemoveTextureFromMaterial(((struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[j])->hVisualMaterial);
     }
 }

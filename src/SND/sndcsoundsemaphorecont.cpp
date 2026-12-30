@@ -39,7 +39,7 @@ CSoundSemaphore *CSoundSemaphoreCont::mfn_poAddSoundSemaphore(int s32_ChannelId,
         po_Answer = mfn_poFindSoundSemaphore(s32_ChannelId);
         if (po_Answer)
         {
-            if (po_Answer->mu32ChannelSize != s32_ChannelSize)
+            if (po_Answer->mu32ChannelSize != (unsigned int)s32_ChannelSize)
                 po_Answer->mu32ChannelSize = s32_ChannelSize;
         }
         else

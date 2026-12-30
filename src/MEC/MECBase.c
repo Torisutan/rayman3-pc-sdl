@@ -535,7 +535,6 @@ void MEC_vImposeRotationMatrix(struct DNM_stDynamics* p_stDynamic, struct MAT_td
 {
     typedef union { struct MTH3D_tdstVector_ v; unsigned int auWords[3]; } UV3;
     UV3 stDelta;
-    unsigned int ulFlags;
     if (p_stDynamic != NULL)
     {
         if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x80) ? 1 : 0))

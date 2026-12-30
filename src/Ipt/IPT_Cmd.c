@@ -27,7 +27,6 @@ char *IPT_fn_szFindNextCommandInHistoric(void);
 char IPT_fn_cReadCommand(void)
 {
     struct stDevice*         hDevice = IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle;
-    struct INO_tdstKeyboardState_ *p_stState;
     char                  cReturn = 0;
     char                  cKey;
     unsigned long         i;

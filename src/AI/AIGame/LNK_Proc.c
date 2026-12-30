@@ -892,7 +892,6 @@ void fn_DeleteCutPoint(struct LinkActorType_* p_link, unsigned char uiStart, uns
 void fn_CheckNewCutPoint(struct LinkActorType_* p_link, unsigned short k)
 {
     struct MTH3D_tdstVector_* p_stPoint1;
-    struct MTH3D_tdstVector_* p_stPoint2;
     struct MTH3D_tdstVector_ p_Direction;
     struct MTH3D_tdstVector_ p_stCollidedPoint1;
     struct MTH3D_tdstVector_ p_stCollidedPoint2;

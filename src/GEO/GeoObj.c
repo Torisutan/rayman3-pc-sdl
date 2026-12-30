@@ -298,10 +298,8 @@ unsigned char GEO_vGetFaceSurfaceSpeed(ACP_tdxHandleOfObject hObject, ACP_tdxInd
     struct ACP_tdst2DUVValues_ *p_uvA, *p_uvB, *p_uvC;
     long bScrollMode;
     MTH_tdxReal xUSpeed, xVSpeed;
-    MTH_tdxReal xNewU, xNewV;
     struct MTH2D_tdstVector_ vNewUV;
     struct GEO_tdstTripledIndex_ *p_stTripled;
-    struct MTH3D_tdstVector_ vAB, vAC, vUV;
 
     MTH3D_M_vNullVector(p_vSpeed);
     if (hObject->d_xListOfElementsTypes[xElement] != 1)

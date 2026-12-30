@@ -2045,7 +2045,6 @@ void CreateType8AGO(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVec
 void CreateType72AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter)
 {
     float f;
-    float* p1;
     float* p2;
     float scale;
     int i;
@@ -2801,7 +2800,6 @@ void CreateType24AGO(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVe
 
 void CreateType25AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter)
 {
-    float* p2;
     float* p1;
     unsigned int ulCpt;
     struct AGO_Part_* p;
@@ -4332,7 +4330,7 @@ void AGO_vCreateTriangle(float* c1, float* c2, float* c3, void* VisualMat, float
 void AGO_vDisplayTriangles(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     struct AGO_Triangles_ *p;
-    int i;
+    unsigned int i;
 
     g_AGO_NbEngineFramesSinceStart++;
 
@@ -4366,7 +4364,7 @@ void AGO_vDisplayTriangles(struct GLD_tdstViewportAttributes_ *p_stVpt)
 
         if (p->type & 0x80000000)
         {
-            int j;
+            unsigned int j;
             struct AGO_Triangles_ *p1;
             struct AGO_Triangles_ *p2;
 

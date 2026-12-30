@@ -760,7 +760,7 @@ struct DNM_stMecObstacle * __cdecl DNM_p_stObstacleCameraObstacle (
 
 void __cdecl CAM_fn_vComputeCameraSystemAxis (struct DNM_stDynamics *_p_stDynamics, struct HIE_tdstSuperObject_* _h_SupObj, struct MTH3D_tdstVector_ *_p_stNewPosition, struct MTH3D_tdstVector_ *_p_stNewTarget, struct MTH3D_tdstVector_ *_p_stAxisX, struct MTH3D_tdstVector_ *_p_stAxisY, struct MTH3D_tdstVector_ *_p_stAxisZ)
 {
-    struct MTH3D_tdstVector_ stXVector, stYVector;
+    struct MTH3D_tdstVector_ stYVector;
 
     MTH3D_M_vSubVector(_p_stAxisY, _p_stNewPosition, _p_stNewTarget);
     SAF_M_AssertWithMsg(!MEC_fn_bIsNullVector(_p_stAxisY), "Position = Target impossible !");

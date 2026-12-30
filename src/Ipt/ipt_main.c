@@ -870,7 +870,7 @@ unsigned long IPT_fn_ulGetUniqueValueForHandle(struct IPT_tdstEntryElement_* _hE
     struct IPT_tdstKeyWordElement_* hNextElement;
 
     if (_hElement == NULL)
-        return -1;
+        return (unsigned long)-1;
     hNextElement = _hElement->d_stKeyWordElementArray;
     if (hNextElement->u_ElementUnion.swKeyWord == IPT_E_KeyWord_PadJustPressed ||
         hNextElement->u_ElementUnion.swKeyWord == IPT_E_KeyWord_PadJustReleased ||
@@ -902,7 +902,7 @@ unsigned long IPT_fn_ulGetUniqueValueForHandle(struct IPT_tdstEntryElement_* _hE
         ulReturn |= hNextElement->u_ElementUnion.swKey;
         return ulReturn;
     }
-    return -1;
+    return (unsigned long)-1;
 }
 
 void IPT_fn_vSetUniqueValueForHandle(struct IPT_tdstEntryElement_* _hElement, unsigned long _ulValue)
@@ -995,7 +995,7 @@ unsigned char IPT_fn_ucGetLastKeyPressedForChat(void)
     if (ucKey == 27 || ucKey == 13 || ucKey == 8 || (ucKey >= 'a' && ucKey <= 'z') || ucKey <= 9 || (ucKey >= 'A' && ucKey <= 'Z'))
         return ucKey;
     if (strchr(IPT_g_p_szValidKeyForChat, ucKey) == NULL)
-        return -1;
+        return (unsigned char)-1;
     return ucKey;
 }
 

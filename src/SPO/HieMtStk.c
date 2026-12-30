@@ -38,8 +38,6 @@ void HIE_fn_vInitMatrixStack(void)
 
 ACP_tdxBool HIE_fn_bLoadIdentity(void)
 {
-    unsigned int uIndex;
-    struct MAT_tdstTransformation_* p_stMatrix;
     if (HIE_g_lNbMatrixInStack == 50) return 0;
 
     HIE_g_a_hMatrixStack[HIE_g_lNbMatrixInStack] = HIE_g_a_hMatrixStack[0];

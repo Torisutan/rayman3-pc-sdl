@@ -142,7 +142,6 @@ static __inline void AGO2_vNormalizeVector3(struct MTH3D_tdstVector_* p_stVector
 
 static __inline void AGO2_vNormalizeV4D(struct AGO_V4D_* p_stVector)
 {
-    float* d = (float*)p_stVector;
     float xNorm = AGO2_xNorm3(p_stVector->xX, p_stVector->xY, p_stVector->xZ);
     if (xNorm != 0.0f)
         MTH3D_M_vMulScalarVector(p_stVector, 1.0f / xNorm, p_stVector);
@@ -150,8 +149,6 @@ static __inline void AGO2_vNormalizeV4D(struct AGO_V4D_* p_stVector)
 
 static __inline void AGO2_vCrossProductVector(struct MTH3D_tdstVector_* p_stDst, struct MTH3D_tdstVector_* p_stA, struct MTH3D_tdstVector_* p_stB)
 {
-    float* d = (float*)p_stDst;
-    float* b = (float*)p_stB;
     AGO2_M_vCrossProductVector(p_stDst, p_stA, p_stB);
 }
 

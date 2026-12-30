@@ -219,7 +219,6 @@ void fn_vUpdateFrameMatrix(void* _p_stSuperObject, struct tdstFrame3d_* _p_stFra
     struct tdstChannel_* p_stCurrentChannel;
     unsigned short uwNumOfSavedFrame;
     unsigned short uwFrameOffset;
-    unsigned short uwT_NTTO;
     unsigned short uwCnt1;
     unsigned char bHierarchized;
     float xNoInterpol;
@@ -687,7 +686,7 @@ unsigned short fn_uwGetFrameInNextAnimForIntermAnim(struct tdstAnim3d_* p_stTemp
 
 int fn_bTestSamePosition(struct tdstAnim3d_* p_stPreviousAnim, struct tdstAnim3d_* p_stNextAnim, unsigned short uwPreviousFrame, unsigned short uwNextFrame)
 {
-    unsigned int* p_stCurrentFrameKF;
+    int* p_stCurrentFrameKF;
     struct tdstA3dGENERAL_* p_stPreviousA3dGeneral;
     struct tdstA3dGENERAL_* p_stNextA3dGeneral;
     struct tdstChannel_* p_stPreviousChannel;

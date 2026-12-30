@@ -132,7 +132,6 @@ void usnd::CPCStreamWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
     CUnknownMutexUser o_User(m_oMutex);
     unsigned char ucFlags = 0;
     tdoMarkers::iterator o_It;
-    CPCWavResData &ro_ResData = (CPCWavResData &)f_roGetResData();
 
     switch (uiCmd)
     {

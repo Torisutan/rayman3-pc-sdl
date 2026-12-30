@@ -118,7 +118,7 @@ int FUN_0046abc0(unsigned char* _LastKey, int _LastKeyLength, unsigned char* _Ne
     return iLength;
 }
 
-void FUN_0046abf0(char* szKey, unsigned char* p_ucKey, int length)
+void FUN_0046abf0(unsigned char* szKey, unsigned char* p_ucKey, int length)
 {
     int i = 0;
     int j = 0;

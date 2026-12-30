@@ -50,7 +50,7 @@ unsigned long GLI_g_ulAdapter;
 unsigned char GLI_g_bTnL;
 unsigned char GLI_g_bTexturesCompressed;
 unsigned char GLI_g_bTrilinear;
-char *GLI_g_d_cLastObjectIsInTransition;
+unsigned char *GLI_g_d_ucLastObjectIsInTransition;
 long GLI_g_lNbLastObjectsWithBuffers;
 ACP_tdxHandleOfObject *GLI_g_d_hLastObjectsWithBuffers;
 static struct _stTimerCount  gs_stLastFrameCount;
@@ -519,7 +519,7 @@ void GLI_vFreeVertexBuffersOfLastTransition(void)
     p_hLast = p_hObject + GLI_g_lNbLastObjectsWithBuffers;
     for (; p_hObject < p_hLast; p_hObject++, i++)
     {
-        if (GLI_g_d_cLastObjectIsInTransition[i] && *p_hObject != NULL)
+        if (GLI_g_d_ucLastObjectIsInTransition[i] && *p_hObject != NULL)
             GLI_DRV_vFreeVertexBuffersForElementsInObject(*p_hObject, 1);
     }
 }

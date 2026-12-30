@@ -378,7 +378,6 @@ void fn_vStopEngineCinematics(struct CINE_tdstCine_* hCine)
     struct AI_tdstMind_* p_stMind;
     struct tdstSubAnimInUse_* hNextSubAnimInUse;
     struct tdstSubAnimInUse_* hSubAnimInUse;
-    unsigned char bContinue;
     long i;
 
     if (!CINE_bCheckEndAllActors(hCine))

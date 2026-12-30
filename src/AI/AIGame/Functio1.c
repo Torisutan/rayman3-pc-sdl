@@ -2246,11 +2246,11 @@ struct tdstNodeInterpret_ *fn_p_stCreditsManagementFunctions(struct HIE_tdstSupe
     case eFunc_CreditsBegin:
         {
             FILE *pCreditsFile;
-            unsigned int header = 1;
+            int header = 1;
             char buffer[101];
-            unsigned int caract;
+            int caract;
             unsigned int r;
-            unsigned int i;
+            int i;
 
             strcpy(g_CreditsPath, fn_szGetGameDataPath());
             strcat(g_CreditsPath, "\\Credits.txt");
@@ -2259,7 +2259,7 @@ struct tdstNodeInterpret_ *fn_p_stCreditsManagementFunctions(struct HIE_tdstSupe
 
             while ((r = fread(buffer, 1, 100, pCreditsFile)) > 10)
             {
-                for (caract = 0; caract < r - 10; caract++)
+                for (caract = 0; caract < (int)r - 10; caract++)
                 {
                     if (buffer[caract] == '\\' && atoi(&buffer[caract + 1]) == header)
                     {
@@ -2289,15 +2289,15 @@ struct tdstNodeInterpret_ *fn_p_stCreditsManagementFunctions(struct HIE_tdstSupe
             FILE *pCreditsFile;
             char buffer[101];
             char *hText;
-            unsigned int lChapter;
-            unsigned int lLanguage;
+            int lChapter;
+            int lLanguage;
             int begin = 0;
             int end = 0;
-            unsigned int ligne;
-            unsigned int pages;
-            unsigned int header;
-            unsigned int i;
-            unsigned int caract;
+            int ligne;
+            int pages;
+            int header;
+            int i;
+            int caract;
             long offset;
             int r;
             int c;
@@ -2395,12 +2395,12 @@ struct tdstNodeInterpret_ *fn_p_stCreditsManagementFunctions(struct HIE_tdstSupe
         {
             struct tdstGetSetParam_ stParam;
             char *hText;
-            unsigned int lPage;
-            unsigned int lLanguage;
-            unsigned int lIndex;
-            unsigned int NbNames;
-            unsigned int i;
-            unsigned int caract;
+            int lPage;
+            int lLanguage;
+            int lIndex;
+            int NbNames;
+            int i;
+            int caract;
             int begin = 0;
 
             M_EvalNextParameter(&stParam);

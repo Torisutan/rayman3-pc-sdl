@@ -7,7 +7,6 @@ bool usnd::CResIdPtr::f_bWriteAccess(void)
 {
     CVarAccess *poAccess;
     const char *czName;
-    tdstOutParam *p_stParam;
     int         iOffset;
     bool        bReturn;
 

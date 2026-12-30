@@ -170,7 +170,7 @@ void FUN_004650e0(float X, float Y, float fWidthMax, char* szText, unsigned long
         FUN_00464ee0(szFirst, &fWidth, &fHeight);
         DAT_005e6a08 += i;
         DAT_005e6a0c -= fWidth * 10.0f;
-        if (DAT_005e6a08 > strlen(szText))
+        if (DAT_005e6a08 > (int)strlen(szText))
         {
             DAT_005e6a08 = 0;
             DAT_005e6a0c = -fWidthMax;
@@ -925,7 +925,7 @@ void fn_vDrawSavePage(void)
 
     for (j = 0; j < strlen(g_CurrentNameForSavePage); j++)
     {
-        if (j == g_NbCharForSaveName - 1)
+        if ((int)j == g_NbCharForSaveName - 1)
         {
             sprintf(szChar, "%c", g_CurrentNameForSavePage[j]);
             fn_vDrawSelectedText(10.0f * g_XText + 49.0f * j + fL, 250.0f, szChar);
@@ -1125,7 +1125,7 @@ void FUN_00468040(void)
     char szMsg[20];
     unsigned int i;
 
-    fn_vEncodeKey(g_szHallOfFameKeyString, fn_ulR3GetEnvScore(0), fn_ulR3GetEnvNbCage(0), g_aForKeyAlgo[3]);
+    fn_vEncodeKey((unsigned char*)g_szHallOfFameKeyString, fn_ulR3GetEnvScore(0), fn_ulR3GetEnvNbCage(0), g_aForKeyAlgo[3]);
     for (i = 0; i < strlen(g_szHallOfFameKeyString); i++)
     {
         if (g_szHallOfFameKeyString[i] == '-')
@@ -1142,7 +1142,7 @@ void fn_vDrawRecapPage(void)
     unsigned int i;
     char szTmp[2048];
 
-    fn_vEncodeKey(g_szHallOfFameKeyString, fn_ulR3GetEnvScore(0), fn_ulR3GetEnvNbCage(0), g_aForKeyAlgo[3]);
+    fn_vEncodeKey((unsigned char*)g_szHallOfFameKeyString, fn_ulR3GetEnvScore(0), fn_ulR3GetEnvNbCage(0), g_aForKeyAlgo[3]);
     for (i = 0; i < strlen(g_szHallOfFameKeyString); i++)
     {
         if (g_szHallOfFameKeyString[i] == '-')
@@ -1452,8 +1452,8 @@ void DrawTitle(void)
             sprintf(szTitle2, "\\jc\\z300:%s", szTitle1);
             sprintf(szTitle1, "\\jc\\z300:%s", szTmp + 2);
 
-            TXT_GetBoundingBox2(g_p_stVpt, szTitle2, &x1, &y1f, &x2, &y2, 35, (int)(g_YTitle + 10.0f));
-            TXT_GetBoundingBox2(g_p_stVpt, szTitle1, &_x1, &_y1, &_x2, &_y2, 40, (int)(g_YTitle + 16.0f));
+            TXT_GetBoundingBox2(g_p_stVpt, (unsigned char*)szTitle2, &x1, &y1f, &x2, &y2, 35, (int)(g_YTitle + 10.0f));
+            TXT_GetBoundingBox2(g_p_stVpt, (unsigned char*)szTitle1, &_x1, &_y1, &_x2, &_y2, 40, (int)(g_YTitle + 16.0f));
 
             D1 = x2 - x1;
             D2 = _x2 - _x1;
@@ -1475,7 +1475,7 @@ void DrawTitle(void)
         {
             sprintf(szTitle1, "\\z300:%s", aMenu2DPages[g_CurrentMenu2DPage].Title);
 
-            TXT_GetBoundingBox2(g_p_stVpt, szTitle1, &x1, &y1f, &x2, &y2, 37, (int)(g_YTitle + 10.0f));
+            TXT_GetBoundingBox2(g_p_stVpt, (unsigned char*)szTitle1, &x1, &y1f, &x2, &y2, 37, (int)(g_YTitle + 10.0f));
             D = (x2 - x1 + 13) / 2;
 
             fn_vDrawTitleFrame(35 - D, g_YTitle, D + 43, y2 + 4);

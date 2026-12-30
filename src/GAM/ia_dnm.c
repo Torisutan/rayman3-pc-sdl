@@ -217,7 +217,6 @@ void fn_vTransferSpeedInformationPLA_DNM(struct HIE_tdstSuperObject_* p_SuperObj
 
 void fn_vMakeCharacterThink(struct HIE_tdstSuperObject_* p_stSuperObj)
 {
-    struct AI_tdstAIModel_* p_stAIModel;
     struct tdstBrain_* h_Brain;
     struct AI_tdstMind_* p_stMind;
 

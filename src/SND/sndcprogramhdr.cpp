@@ -27,21 +27,21 @@ void usnd::CProgramHdr::f_vSetDefaultValues(void)
     m_uiHdlrNb = 0;
     m_uiLocalFnNb = 0;
     m_uiProgVarSize = 0;
-    m_uiConstVarPos = -1;
+    m_uiConstVarPos = (unsigned int)-1;
     m_uiConstVarSize = 0;
-    m_uiDestrCodePos = -1;
+    m_uiDestrCodePos = (unsigned int)-1;
     m_uiDestrCodeSize = 0;
-    m_uiInitCodePos = -1;
+    m_uiInitCodePos = (unsigned int)-1;
     m_uiInitCodeSize = 0;
-    m_uiMainPos = -1;
+    m_uiMainPos = (unsigned int)-1;
     m_uiMainSize = 0;
-    m_uiFnDescrPos = -1;
+    m_uiFnDescrPos = (unsigned int)-1;
     m_uiFnDescrSize = 0;
-    m_uiPrivCodePos = -1;
+    m_uiPrivCodePos = (unsigned int)-1;
     m_uiPrivCodeSize = 0;
-    m_uiVarDescrPos = -1;
+    m_uiVarDescrPos = (unsigned int)-1;
     m_uiVarDescrSize = 0;
-    m_uiPreDestrCodePos = -1;
+    m_uiPreDestrCodePos = (unsigned int)-1;
     m_uiPreDestrCodeSize = 0;
     m_uiObjectVarNb = 0;
 }
@@ -92,11 +92,11 @@ void usnd::CProgramHdr::f_vInitHandlers(unsigned char *p_ucProgram)
                 uiHandler = f_uiGetHandlerId(strOnIsPlaying);
                 break;
             default:
-                uiHandler = -1;
+                uiHandler = (unsigned int)-1;
                 break;
             }
             if (uiHandler == f_uiGetNbHandlers())
-                uiHandler = -1;
+                uiHandler = (unsigned int)-1;
             m_aiStdHandlerIds[ui] = uiHandler;
         }
     }

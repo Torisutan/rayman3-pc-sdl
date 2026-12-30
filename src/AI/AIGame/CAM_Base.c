@@ -468,7 +468,6 @@ char CAM_fn_cDynChangeTheta(struct CAM_tdstUpdateCamera_ *_p_stStruct, struct MT
 
 void CAM_fn_vTakeCareOfCameraAltitude(struct tdstCineinfo_* _hCineinfo, struct MTH3D_tdstVector_ *_p_stNewCameraPosition)
 {
-	struct tdstInternalStructurCineinfo_ *pWork = _hCineinfo->hWork;
 	MTH_tdxReal		xZCamera;
 
 	xZCamera = _p_stNewCameraPosition->xZ;

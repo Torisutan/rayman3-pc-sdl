@@ -85,7 +85,7 @@ void IPO_fn_vReInitIPO(struct HIE_tdstSuperObject_* _hSO)
         {
             IPO_fn_vSetRadiosityFromIndex(hIPO, 0);
             hIPO->fLastRatioUsed = 0.0f;
-            hIPO->ulLastTransitionID = -1;
+            hIPO->ulLastTransitionID = (unsigned long)-1;
         }
 
         GLI_vResetVertexColorsForIPO(hIPO);

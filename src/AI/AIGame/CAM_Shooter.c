@@ -2192,7 +2192,6 @@ __inline void fn_InitStrafeLockMode(struct CAM_Shooter_* pcs)
 
 unsigned char fn_StrafeLockMode(struct CAM_Shooter_* pcs)
 {
-    float xNorm;
     float xD2r;
     float xTheta;
     float xAlpha;

@@ -75,8 +75,8 @@ void GLI_xInitGli(void)
             GLI_vResetTextures();
             GLI_vInitWaterplaneModule();
             GLI_xInitMatrixStack();
-            FUN_00470b60(-1, TRUE);
-            FUN_00470ba0(-1, TRUE);
+            FUN_00470b60(0xFFFFFFFF, TRUE);
+            FUN_00470ba0(0xFFFFFFFF, TRUE);
         }
         GLI_vCreateDevice(GAM_fn_hGetMainWindow(), GLI_fn_lIsFullScreenMode(), GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight(), GLI_fn_lDisplayModeBPP());
         GLI_g_lFirstInit = 0;

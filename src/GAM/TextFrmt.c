@@ -133,7 +133,6 @@ char* TFMT_pszReadNextChar(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSup
     unsigned char ucChar;
     int lValue;
     float xZoom;
-    unsigned char ucTemp;
 
     *_p_bLineBreak = 0;
     if (_pszCurrentChar != NULL && (ucChar = *_pszCurrentChar++) != 0)

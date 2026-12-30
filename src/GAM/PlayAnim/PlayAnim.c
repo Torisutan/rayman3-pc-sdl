@@ -1270,7 +1270,6 @@ void PLA_fn_vInitAllChildInHeapNewAnim( struct HIE_tdstSuperObject_* p_stSuperOb
     if (p_stOldCouples != p_stNewCouples)
     {
         unsigned long   i;
-        struct tdstCouple_*  p_stBackupOldCouples=p_stOldCouples;
         bHieChanged = 1;
         if (p_stOldCouples)
         {

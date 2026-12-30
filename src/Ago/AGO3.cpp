@@ -542,10 +542,6 @@ void AGO3_Smoke::Process(void)
 
 void AGO3_Smoke::Display(GLD_tdstViewportAttributes_* hVp)
 {
-    float v2;
-    float v1;
-    float u2;
-    float u1;
     unsigned int i;
     AGO3Smoke_InternalData_* p;
     p = m_Sprites;
@@ -646,7 +642,6 @@ void AGO3_WaveEnvelopedFist::Process(void)
 {
     unsigned int ulFist;
     unsigned int ulNbAGOs;
-    unsigned int ulFirstEntry;
     unsigned int ulEntry;
     AGO3_WEF_SpriteData* pSpriteData;
     MTH3D_tdstVector_* pPreviousSpritePosition;
@@ -3932,7 +3927,7 @@ void AGO3_CustomRipple::Process(void)
     if (bGenerateNewSprite)
     {
         m_fTime -= m_fTimeToReachNextLevel;
-        m_ulFirstSprite += -1;
+        m_ulFirstSprite -= 1;
         if ((int)m_ulFirstSprite < 0)
             m_ulFirstSprite = m_dwNumRipples - 1;
         pSpriteData = &m_a_stSprite[m_ulFirstSprite];
@@ -4172,8 +4167,8 @@ void AGO3_Transition::DisplayLoadingMessage(GLD_tdstViewportAttributes_* hVp)
             m_fThreeDotsPosition[0] = 900.0f - fThreeDotsLength;
             m_fThreeDotsPosition[1] = 900.0f;
             m_fMessagePosition[1] = 900.0f;
-            TXT_vAfficheSimpleWithColor(hVp, m_szLoadingMessage, m_fMessagePosition[0], m_fMessagePosition[1], 0.0f, -1);
-            TXT_vAfficheSimpleWithColor(hVp, m_szDots, m_fThreeDotsPosition[0], m_fThreeDotsPosition[1], 0.0f, -1);
+            TXT_vAfficheSimpleWithColor(hVp, m_szLoadingMessage, m_fMessagePosition[0], m_fMessagePosition[1], 0.0f, 0xFFFFFFFF);
+            TXT_vAfficheSimpleWithColor(hVp, m_szDots, m_fThreeDotsPosition[0], m_fThreeDotsPosition[1], 0.0f, 0xFFFFFFFF);
         }
     }
 }
@@ -4911,7 +4906,7 @@ extern "C" void AGO3_vKill(int iHandle)
 
     for (i = 0; i < 2048; i++)
     {
-        if (AGO3_g_Parts[i] == iHandle)
+        if (AGO3_g_Parts[i] == (unsigned int)iHandle)
         {
             pPart = (AGO3_Part*)AGO2_MEM_GetPointerFromHandle(AGO3_g_Parts[i]);
             if (pPart && pPart->Kill_Enabled())
