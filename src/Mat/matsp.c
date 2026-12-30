@@ -3,6 +3,7 @@
 #include "MTH.h"
 #include "MAT.h"
 #include "GAM.h"
+#include "MatPriv.h"
 
 static __inline void MTH4D_vMulTransposedMatrixMatrix(struct MTH4D_tdstMatrix_* _p_stDest, struct MTH4D_tdstMatrix_* _p_stA, struct MTH4D_tdstMatrix_* _p_stB)
 {
@@ -29,17 +30,6 @@ static __inline void MTH4D_vScaleVector(struct MTH4D_tdstVector_* _p_stDest, str
     (_p_stDest)->xZ = _xZ; \
     (_p_stDest)->xY = _xY; \
     (_p_stDest)->xW = _xW; }
-static __inline float MTH4D_fn_xSqrVector(struct MTH4D_tdstVector_ *_p_stVector)
-{
-    return MTH3D_M_xSqrVector(_p_stVector);
-}
-static __inline void MTH4D_vSetVector(struct MTH4D_tdstVector_ *_p_stDest, float _xX, float _xY, float _xZ, float _xW)
-{
-    _p_stDest->xX = _xX;
-    _p_stDest->xY = _xY;
-    _p_stDest->xZ = _xZ;
-    _p_stDest->xW = _xW;
-}
 __inline int MTH4D_bEqualVectorWithEpsilon(struct MTH4D_tdstVector_* _p_stA, struct MTH4D_tdstVector_* _p_stB, float _xEps)
 {
     return MTH_M_bEqualWithEpsilon(_p_stA->xX, _p_stB->xX, _xEps) &&
@@ -195,13 +185,6 @@ __inline void MTH4D_M_vSetVectorElements(struct MTH4D_tdstVector_ *VectDest, flo
     VectDest->xW = xW;
 }
 
-static __inline void MTH4D_fn_vCopy3DTo4DVector(struct MTH4D_tdstVector_* VectDest, struct MTH3D_tdstVector_* VectA)
-{
-    ((union MTH_tduVectorWords*)VectDest)->auWords[0] = ((union MTH_tduVectorWords*)VectA)->auWords[0];
-    ((union MTH_tduVectorWords*)VectDest)->auWords[1] = ((union MTH_tduVectorWords*)VectA)->auWords[1];
-    ((union MTH_tduVectorWords*)VectDest)->auWords[2] = ((union MTH_tduVectorWords*)VectA)->auWords[2];
-    VectDest->xW = 1.0f;
-}
 
 __inline void MAT_vSetS(struct MTH4D_tdstVector_* d, float x, float y, float z) { d->xX=x; d->xY=y; d->xZ=z; d->xW=1.0f; }
 
@@ -440,13 +423,6 @@ void FUN_00588d50(struct MTH4D_tdstVector_ *VectDest, float Coef, struct MTH4D_t
     VectDest->xW = 1.0f;
 }
 
-__inline void MTH4D_fn_vMulMatrixVectorWithoutBuffer(struct MTH4D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH4D_tdstVector_ *VectA)
-{
-    VectDest->xX = MTH_M_xAdd3(MTH_M_xMul(MatA->stCol_0.xX, VectA->xX), MTH_M_xMul(MatA->stCol_1.xX, VectA->xY), MTH_M_xMul(MatA->stCol_2.xX, VectA->xZ));
-    VectDest->xY = MTH_M_xAdd3(MTH_M_xMul(MatA->stCol_0.xY, VectA->xX), MTH_M_xMul(MatA->stCol_1.xY, VectA->xY), MTH_M_xMul(MatA->stCol_2.xY, VectA->xZ));
-    VectDest->xZ = MTH_M_xAdd3(MTH_M_xMul(MatA->stCol_0.xZ, VectA->xX), MTH_M_xMul(MatA->stCol_1.xZ, VectA->xY), MTH_M_xMul(MatA->stCol_2.xZ, VectA->xZ));
-    VectDest->xW = 1.0f;
-}
 
 void FUN_00589020(struct MTH4D_tdstMatrix_ *Mat)
 {
@@ -463,28 +439,6 @@ void FUN_00589020(struct MTH4D_tdstMatrix_ *Mat)
     Mat->stCol_2.xY = xTemp;
 }
 
-__inline void MTH4D_fn_vSpecializedMulMatrixMatrixWithoutBuffer(struct MTH4D_tdstMatrix_ *_p_stDest, struct MTH4D_tdstMatrix_ *_p_stA, struct MTH4D_tdstMatrix_ *_p_stB)
-{
-    _p_stDest->stCol_0.xX = MTH_M_xMulAddMulAddMul(_p_stA->stCol_0.xX, _p_stB->stCol_0.xX, _p_stA->stCol_1.xX, _p_stB->stCol_0.xY, _p_stA->stCol_2.xX, _p_stB->stCol_0.xZ);
-    _p_stDest->stCol_0.xY = MTH_M_xMulAddMulAddMul(_p_stA->stCol_0.xY, _p_stB->stCol_0.xX, _p_stA->stCol_1.xY, _p_stB->stCol_0.xY, _p_stA->stCol_2.xY, _p_stB->stCol_0.xZ);
-    _p_stDest->stCol_0.xZ = MTH_M_xMulAddMulAddMul(_p_stA->stCol_0.xZ, _p_stB->stCol_0.xX, _p_stA->stCol_1.xZ, _p_stB->stCol_0.xY, _p_stA->stCol_2.xZ, _p_stB->stCol_0.xZ);
-    _p_stDest->stCol_0.xW = 0.0f;
-    _p_stDest->stCol_1.xX = MTH_M_xMulAddMulAddMul(_p_stA->stCol_0.xX, _p_stB->stCol_1.xX, _p_stA->stCol_1.xX, _p_stB->stCol_1.xY, _p_stA->stCol_2.xX, _p_stB->stCol_1.xZ);
-    _p_stDest->stCol_1.xY = _p_stA->stCol_0.xY * _p_stB->stCol_1.xX + _p_stA->stCol_1.xY * _p_stB->stCol_1.xY + _p_stA->stCol_2.xY * _p_stB->stCol_1.xZ;
-    _p_stDest->stCol_1.xZ = _p_stA->stCol_0.xZ * _p_stB->stCol_1.xX + _p_stA->stCol_1.xZ * _p_stB->stCol_1.xY + _p_stA->stCol_2.xZ * _p_stB->stCol_1.xZ;
-    _p_stDest->stCol_1.xW = 0.0f;
-    _p_stDest->stCol_2.xX = MTH_M_xMulAddMulAddMul(_p_stA->stCol_0.xX, _p_stB->stCol_2.xX, _p_stA->stCol_1.xX, _p_stB->stCol_2.xY, _p_stA->stCol_2.xX, _p_stB->stCol_2.xZ);
-    _p_stDest->stCol_2.xY = _p_stA->stCol_0.xY * _p_stB->stCol_2.xX + _p_stA->stCol_2.xY * _p_stB->stCol_2.xZ + _p_stA->stCol_1.xY * _p_stB->stCol_2.xY;
-    _p_stDest->stCol_2.xZ = _p_stA->stCol_0.xZ * _p_stB->stCol_2.xX + _p_stA->stCol_2.xZ * _p_stB->stCol_2.xZ + _p_stA->stCol_1.xZ * _p_stB->stCol_2.xY;
-    _p_stDest->stCol_2.xW = 0.0f;
-    _p_stDest->stCol_3.xX = MTH_M_xMulAddMulAddMul(_p_stA->stCol_0.xX, _p_stB->stCol_3.xX, _p_stA->stCol_1.xX, _p_stB->stCol_3.xY, _p_stA->stCol_2.xX, _p_stB->stCol_3.xZ);
-    _p_stDest->stCol_3.xY = _p_stA->stCol_0.xY * _p_stB->stCol_3.xX + _p_stA->stCol_1.xY * _p_stB->stCol_3.xY + _p_stA->stCol_2.xY * _p_stB->stCol_3.xZ;
-    _p_stDest->stCol_3.xZ = _p_stA->stCol_0.xZ * _p_stB->stCol_3.xX + _p_stA->stCol_1.xZ * _p_stB->stCol_3.xY + _p_stA->stCol_2.xZ * _p_stB->stCol_3.xZ;
-    _p_stDest->stCol_3.xX += _p_stA->stCol_3.xX;
-    _p_stDest->stCol_3.xY += _p_stA->stCol_3.xY;
-    _p_stDest->stCol_3.xZ += _p_stA->stCol_3.xZ;
-    _p_stDest->stCol_3.xW = 1.0f;
-}
 
 void MAT_fn_vTranslate(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stTranslation)
 {
@@ -934,12 +888,6 @@ void MTH4D_fn_vMulMatrixVertexWithoutBuffer(struct MTH4D_tdstVector_ *_p_stResul
     _p_stResult->xW = MTH_M_xAdd(MTH_M_xAdd3(MTH_M_xMul(_p_stMatrix->stCol_3.xW, _p_stVertex->xW), MTH_M_xMul(_p_stMatrix->stCol_1.xW, _p_stVertex->xY), MTH_M_xMul(_p_stMatrix->stCol_2.xW, _p_stVertex->xZ)), MTH_M_xMul(_p_stMatrix->stCol_0.xW, _p_stVertex->xX));
 }
 
-__inline void MAT_vSetIdentityRotation(struct MAT_tdstTransformation_* _hTransform)
-{
-    MTH4D_vSetVector(&_hTransform->stTransformMatrix.stCol_0, 1.0f, 0.0f, 0.0f, 0.0f);
-    MTH4D_vSetVector(&_hTransform->stTransformMatrix.stCol_1, 0.0f, 1.0f, 0.0f, 0.0f);
-    MTH4D_vSetVector(&_hTransform->stTransformMatrix.stCol_2, 0.0f, 0.0f, 1.0f, 0.0f);
-}
 
 __inline void MTH4D_vSetScaleAndGet(struct MTH4D_tdstVector_* _p_stDest, float* _p_xX, float* _p_xY, float* _p_xZ, float _xX, float _xY, float _xZ)
 {
