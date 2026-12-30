@@ -212,7 +212,7 @@ void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound,
         if (gs_hBink == NULL)
         {
             sprintf(szFileName, "%s\\%s\\%s", g_szCDRomPath, FUN_0055aa00(), VID_g_stGeneralVideos.p_stVideos[ucVideoNumber].p_szVideoFileName);
-            if (FUN_00442130(_strlwr(VID_g_stGeneralVideos.p_stVideos[ucVideoNumber].p_szVideoFileName)))
+            if (FUN_00442130(_strlwr(szFileName)))
                 gs_hBink = FUN_00442240(szFileName, BINKNOSKIP | BINKPRELOADALL);
             else
                 gs_hBink = FUN_00442240(szFileName, BINKNOSKIP | BINKPRELOADALL | BINKSNDTRACK);
@@ -230,7 +230,7 @@ void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound,
         if (gs_hBink == NULL && g_szCDRomPath[0])
         {
             sprintf(szFileName, "%s\\%s\\%s", g_szCDRomPath, "Videos", p_szDirectFileName);
-            if (FUN_00442130(_strlwr(p_szDirectFileName)))
+            if (FUN_00442130(_strlwr(szFileName)))
                 gs_hBink = FUN_00442240(szFileName, BINKNOSKIP | BINKPRELOADALL);
             else
                 gs_hBink = FUN_00442240(szFileName, BINKNOSKIP | BINKPRELOADALL | BINKSNDTRACK);

@@ -98,21 +98,21 @@ int GAM_fn_iGetCDOfLevel(char *szLevelName)
     while (GAM_g_a_szLevelsOnCD1[i])
     {
         szCDLevelName = GAM_g_a_szLevelsOnCD1[i++];
-        if (strcmp(_strlwr(szCDLevelName), _strlwr(szLevelName)) == 0)
+        if (_stricmp(szCDLevelName, szLevelName) == 0)
             return 0;
     }
     i = 0;
     while (GAM_g_a_szLevelsOnCD2[i])
     {
         szCDLevelName = GAM_g_a_szLevelsOnCD2[i++];
-        if (strcmp(_strlwr(szCDLevelName), _strlwr(szLevelName)) == 0)
+        if (_stricmp(szCDLevelName, szLevelName) == 0)
             return 1;
     }
     i = 0;
     while (GAM_g_a_szLevelsOnCD3[i])
     {
         szCDLevelName = GAM_g_a_szLevelsOnCD3[i++];
-        if (strcmp(_strlwr(szCDLevelName), _strlwr(szLevelName)) == 0)
+        if (_stricmp(szCDLevelName, szLevelName) == 0)
             return 2;
     }
     return 3;
@@ -138,21 +138,21 @@ int GAM_fn_iGetCDOfVideo(char *szVideoName)
     while (GAM_g_a_szVideosOnCD1[i])
     {
         szCDVideoName = GAM_g_a_szVideosOnCD1[i++];
-        if (strcmp(_strlwr(szCDVideoName), _strlwr(szVideoName)) == 0)
+        if (_stricmp(szCDVideoName, szVideoName) == 0)
             return 0;
     }
     i = 0;
     while (GAM_g_a_szVideosOnCD2[i])
     {
         szCDVideoName = GAM_g_a_szVideosOnCD2[i++];
-        if (strcmp(_strlwr(szCDVideoName), _strlwr(szVideoName)) == 0)
+        if (_stricmp(szCDVideoName, szVideoName) == 0)
             return 1;
     }
     i = 0;
     while (GAM_g_a_szVideosOnCD3[i])
     {
         szCDVideoName = GAM_g_a_szVideosOnCD3[i++];
-        if (strcmp(_strlwr(szCDVideoName), _strlwr(szVideoName)) == 0)
+        if (_stricmp(szCDVideoName, szVideoName) == 0)
             return 2;
     }
     return 3;

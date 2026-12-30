@@ -170,7 +170,6 @@ struct streebase
     unsigned int _Size;
 };
 
-#ifndef _MT
 inline void streebase::base_insert(sTreeLink *_X, sTreeLink *_Y, sTreeLink *_Z)
 {
     std::_Lockit _Lk;
@@ -358,7 +357,6 @@ inline streebase::sTreeLink *streebase::base_erase(sTreeLink *_Y)
     return _Y;
 }
 
-#endif
 
 template <class IT> inline void _Distance(IT o_First, IT o_Last, unsigned int &ro_uiCount)
 {

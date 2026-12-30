@@ -197,7 +197,7 @@ __inline void MTH4D_M_vSetVectorElements(struct MTH4D_tdstVector_ *VectDest, flo
     VectDest->xW = xW;
 }
 
-__inline void MTH4D_fn_vCopy3DTo4DVector(struct MTH4D_tdstVector_* VectDest, struct MTH3D_tdstVector_* VectA)
+static __inline void MTH4D_fn_vCopy3DTo4DVector(struct MTH4D_tdstVector_* VectDest, struct MTH3D_tdstVector_* VectA)
 {
     ((union MTH_tduVectorWords*)VectDest)->auWords[0] = ((union MTH_tduVectorWords*)VectA)->auWords[0];
     ((union MTH_tduVectorWords*)VectDest)->auWords[1] = ((union MTH_tduVectorWords*)VectA)->auWords[1];
@@ -1228,7 +1228,7 @@ void FUN_0058a480(struct MAT_tdstTransformation_* _hTransform)
         else if (MTH_M_bEqualWithEpsilon(MTH_M_xAbs(p_stMatrix->stCol_0.xX), MTH_M_xAbs(p_stMatrix->stCol_1.xY), 0.0001f) && MTH_M_bEqualWithEpsilon(MTH_M_xAbs(p_stMatrix->stCol_1.xY), MTH_M_xAbs(p_stMatrix->stCol_2.xZ), 0.0001f))
         {
             xMax = MTH_M_xAbs(p_stMatrix->stCol_0.xX);
-            if (p_stMatrix->stCol_0.xX * p_stMatrix->stCol_1.xY * p_stMatrix->stCol_2.xZ > 0.0f)
+            if (p_stMatrix->stCol_2.xZ * p_stMatrix->stCol_0.xX * p_stMatrix->stCol_1.xY > 0.0f)
             {
                 if (!MTH_M_bEqualWithEpsilon(xMax, 1.0f, 0.0001f))
                 {
