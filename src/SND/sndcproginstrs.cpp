@@ -1400,7 +1400,7 @@ void usnd::CProgInstrs::fs_vProgHandlerCall(CProgExecContext &ro_Context)
         stCall.m_szName = czName;
         stCall.m_bUnknown08 = false;
         if (poObj != ro_Context.m_poResObj)
-            poObj->fv_vExecCmd(0x3EF, &stCall);
+            poObj->fv_vExecCmd(E_CmdCallHandlerOfOther, &stCall);
         else
             poObj->fv_vExecCmd(E_CmdCallHandler, &stCall);
     }

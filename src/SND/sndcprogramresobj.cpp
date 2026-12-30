@@ -1,7 +1,18 @@
 #include "SND/sndproginstrs.hpp"
 #include "SND/sndcresobjstate.hpp"
+#include "SND/sndcwavresdata.hpp"
 
 using namespace usnd;
+
+/* by ECMD, for the debugger */
+static const char *gs_a_szStdHandlerNames[] =
+{
+    "OnPlay()<Std>", "OnStop()<Std>", "OnPause<Std>", "OnResume<Std>", "OnIsPlaying<Std>", 0,
+    "OnSetVol<Std>", 0, 0, 0, 0, 0,
+    "OnSetPitch<Std>", 0, 0, 0, 0, 0,
+    "OnSetPan<Std>", 0, 0, 0,       /* FIX(BUGS.md#84) */
+    "OnSet2DParams<Std>"
+};
 
 usnd::CTimers::CTimers(void) : m_uiNextId(1)
 {
@@ -11,7 +22,7 @@ usnd::CTimers::~CTimers()
 {
 }
 
-unsigned int usnd::CTimers::FUN_0042a140(unsigned int uiDelay, CNotifTarget *po_Target)
+unsigned int usnd::CTimers::f_uiSetTimer(unsigned int uiDelay, CNotifTarget *po_Target)
 {
     unsigned int uiId = m_uiNextId;
     spair<CTimerMap::iterator, bool> oResult;
@@ -25,34 +36,25 @@ unsigned int usnd::CTimers::FUN_0042a140(unsigned int uiDelay, CNotifTarget *po_
     return uiId;
 }
 
-static const char *DAT_005ba4c8[] =
-{
-    "OnPlay()<Std>", "OnStop()<Std>", "OnPause<Std>", "OnResume<Std>", "OnIsPlaying<Std>", 0,
-    "OnSetVol<Std>", 0, 0, 0, 0, 0,
-    "OnSetPitch<Std>", 0, 0, 0, 0, 0,
-    0, "OnSetPan<Std>", 0, 0,
-    0, "OnSet2DParams<Std>"
-};
-
-void usnd::CTimers::FUN_0042a220(void)
+void usnd::CTimers::f_vKillAll(void)
 {
     for (CTimerMap::iterator it = m_oTimers.begin(); it != m_oTimers.end(); it++)
         (*it).second.f_vKill();
 }
 
-void usnd::CTimers::FUN_0042a250(void)
+void usnd::CTimers::f_vPauseAll(void)
 {
     for (CTimerMap::iterator it = m_oTimers.begin(); it != m_oTimers.end(); it++)
         (*it).second.f_vPause();
 }
 
-void usnd::CTimers::FUN_0042a280(void)
+void usnd::CTimers::f_vResumeAll(void)
 {
     for (CTimerMap::iterator it = m_oTimers.begin(); it != m_oTimers.end(); it++)
         (*it).second.f_vResume();
 }
 
-bool usnd::CTimers::FUN_0042a2b0(void)
+bool usnd::CTimers::f_bIsOneSet(void)
 {
     for (CTimerMap::iterator it = m_oTimers.begin(); it != m_oTimers.end(); it++)
         if ((*it).second.f_bIsSet())
@@ -60,7 +62,7 @@ bool usnd::CTimers::FUN_0042a2b0(void)
     return false;
 }
 
-void usnd::CTimers::FUN_00429ff0(unsigned int uiId)
+void usnd::CTimers::f_vKillTimer(unsigned int uiId)
 {
     m_oTimers.erase(uiId);
 }
@@ -91,7 +93,7 @@ usnd::CProgramResObj::~CProgramResObj()
     }
 }
 
-void usnd::CProgramResObj::FUN_0042a410(CProgramContext *po_Context)
+void usnd::CProgramResObj::f_vConstruct(CProgramContext *po_Context)
 {
     m_poContext = po_Context;
     m_bInitialised = true;
@@ -99,9 +101,9 @@ void usnd::CProgramResObj::FUN_0042a410(CProgramContext *po_Context)
     f_bInterpretConstr(m_poContext, ((CProgramResData &)f_roGetResData()).m_oHdr);
 }
 
-bool usnd::CProgramResObj::FUN_0042a440(const char *sz_Name, void *pv_Params)
+bool usnd::CProgramResObj::f_bCallHandler(const char *sz_Name, void *pv_Params)
 {
-    CProgHdlr *po_Handler = FUN_0042ae00().m_oHdlrMgr.fv_poGetHdlr(sz_Name);
+    CProgHdlr *po_Handler = f_roGetGlobals().m_oHdlrMgr.fv_poGetHdlr(sz_Name);
 
     if (!po_Handler)
         return false;
@@ -109,166 +111,166 @@ bool usnd::CProgramResObj::FUN_0042a440(const char *sz_Name, void *pv_Params)
     return true;
 }
 
+bool usnd::CProgramResObj::f_bCallStdHandler(unsigned int uiCmd, void *pv_Params)
+{
+    CProgHdlr *po_Handler = f_roGetGlobals().m_oHdlrMgr.f_poGetCmdHdlr(uiCmd);
+
+    if (!po_Handler)
+        return false;
+    f_vInterpretHdlr(*po_Handler, pv_Params, gs_a_szStdHandlerNames[uiCmd]);
+    return true;
+}
+
+/* is one of the sounds in the variables of the program playing, or a timer running? */
+void usnd::CProgramResObj::f_vAreObjectsPlaying(CBoolRefParam &ro_Playing)
+{
+    CProgramResData &ro_Data = (CProgramResData &)f_roGetResData();
+
+    ro_Playing.f_vSetValue(false);
+    for (unsigned int ui = 0; ui < ro_Data.m_oHdr.m_uiObjectVarNb; ui++)
+    {
+        CResObj *po_Obj = *(CResObj **)&f_roGetGlobals().m_p_ucGlobals[ro_Data.m_p_uwObjectVars[ui]];
+
+        if (po_Obj)
+        {
+            po_Obj->fv_vExecCmd(E_CmdIsPlaying, &ro_Playing);
+            if (ro_Playing.f_bGetValue())
+                return;
+        }
+    }
+    if (m_oTimers.f_bIsOneSet())
+        ro_Playing.f_vSetValue(true);
+}
+
 void usnd::CProgramResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
 {
     CProgramResData &ro_Data = (CProgramResData &)f_roGetResData();
-    CProgHdlr *po_Handler;
 
     switch (uiCmd)
     {
     case E_CmdPause:
-        m_oTimers.FUN_0042a250();
-        po_Handler = FUN_0042ae00().m_oHdlrMgr.f_poGetCmdHdlr(2);
-        if (po_Handler)
-            f_vInterpretHdlr(*po_Handler, pv_Param, DAT_005ba4c8[2]);
+        m_oTimers.f_vPauseAll();
+        f_bCallStdHandler(E_CmdPause, pv_Param);
         break;
     case E_CmdResume:
-        m_oTimers.FUN_0042a280();
-        po_Handler = FUN_0042ae00().m_oHdlrMgr.f_poGetCmdHdlr(3);
-        if (po_Handler)
-            f_vInterpretHdlr(*po_Handler, pv_Param, DAT_005ba4c8[3]);
+        m_oTimers.f_vResumeAll();
+        f_bCallStdHandler(E_CmdResume, pv_Param);
         break;
     case E_CmdIsPlaying:
-        if (!m_bInitialised)
         {
-            ((CBoolRefParam *)pv_Param)->f_vSetValue(false);
-            break;
-        }
-        switch (((CProgramResData &)f_roGetResData()).m_uiFlags & 7)
-        {
-        case 0:
-            po_Handler = FUN_0042ae00().m_oHdlrMgr.f_poGetCmdHdlr(4);
-            if (po_Handler)
-                f_vInterpretHdlr(*po_Handler, pv_Param, DAT_005ba4c8[4]);
-            else
-                ((CBoolRefParam *)pv_Param)->f_vSetValue(true);
-            break;
-        case 2:
+            CBoolRefParam &ro_Playing = *(CBoolRefParam *)pv_Param;
+
+            if (!m_bInitialised)
             {
-                CProgramResData &ro_ResData = (CProgramResData &)f_roGetResData();
-
-                ((CBoolRefParam *)pv_Param)->f_vSetValue(false);
-
-                unsigned int uiNb = ro_ResData.m_oHdr.m_uiObjectVarNb;
-
-                for (unsigned int ui = 0; ui < uiNb; ui++)
-                {
-                    unsigned short uwPos = ro_ResData.m_p_uwObjectVars[ui];
-                    CResObj *po_Obj = *(CResObj **)&FUN_0042ae00().m_p_ucGlobals[uwPos];
-
-                    if (po_Obj)
-                    {
-                        po_Obj->fv_vExecCmd(E_CmdIsPlaying, pv_Param);
-                        if (((CBoolRefParam *)pv_Param)->f_bGetValue() == true)
-                            return;
-                    }
-                }
-                if (m_oTimers.FUN_0042a2b0())
-                    ((CBoolRefParam *)pv_Param)->f_vSetValue(true);
+                ro_Playing.f_vSetValue(false);
+                break;
             }
-            break;
-        case 1:
-            ((CBoolRefParam *)pv_Param)->f_vSetValue(true);
-            break;
-        case 3:
-            ((CBoolRefParam *)pv_Param)->f_vSetValue(!m_bPlayed);
-            break;
-        case 4:
-            ((CBoolRefParam *)pv_Param)->f_vSetValue(false);
-            break;
+            switch (ro_Data.m_uiFlags & CProgramResData::E_PlayingMask)
+            {
+            case CProgramResData::E_PlayingByHandler:
+                if (!f_bCallStdHandler(E_CmdIsPlaying, pv_Param))
+                    ro_Playing.f_vSetValue(true);
+                break;
+            case CProgramResData::E_PlayingAlways:
+                ro_Playing.f_vSetValue(true);
+                break;
+            case CProgramResData::E_PlayingByObjects:
+                f_vAreObjectsPlaying(ro_Playing);
+                break;
+            case CProgramResData::E_PlayingUntilPlayed:
+                ro_Playing.f_vSetValue(!m_bPlayed);
+                break;
+            case CProgramResData::E_PlayingNever:
+                ro_Playing.f_vSetValue(false);
+                break;
+            }
         }
         break;
     case E_CmdSendEvent:
-        m_oMutex.f_vEnter();
-        FUN_0042a440(((tdstHandlerCall *)pv_Param)->m_poName->c_str(), ((tdstHandlerCall *)pv_Param)->m_pvParams);
-        m_oMutex.f_vLeave();
+        {
+            CMutexUser o_User(m_oMutex);
+            tdstHandlerCall *p_stCall = (tdstHandlerCall *)pv_Param;
+
+            f_bCallHandler(p_stCall->m_poName->c_str(), p_stCall->m_pvParams);
+        }
         break;
     case E_CmdPlay:
+        f_bCallStdHandler(E_CmdPlay, pv_Param);
+        m_bPlayed = true;
+        break;
     case E_CmdStop:
     case E_CmdSetVolume:
     case E_CmdSetPitch:
-        po_Handler = FUN_0042ae00().m_oHdlrMgr.f_poGetCmdHdlr(uiCmd);
-        if (po_Handler)
-            f_vInterpretHdlr(*po_Handler, pv_Param, DAT_005ba4c8[uiCmd]);
-        if (uiCmd == 0)
-            m_bPlayed = true;
+        f_bCallStdHandler(uiCmd, pv_Param);
         break;
     case E_CmdSetProgramContext:
-        m_oMutex.f_vEnter();
-        FUN_0042a410((CProgramContext *)pv_Param);
-        FUN_0042aad0(m_poContext, ro_Data.m_oHdr);
-        m_oMutex.f_vLeave();
+        {
+            CMutexUser o_User(m_oMutex);
+
+            f_vConstruct((CProgramContext *)pv_Param);
+            f_bInterpretMain(m_poContext, ro_Data.m_oHdr);
+        }
         break;
     case E_CmdSet2DParams:
-        po_Handler = FUN_0042ae00().m_oHdlrMgr.f_poGetCmdHdlr(22);
-        if (po_Handler)
-            f_vInterpretHdlr(*po_Handler, pv_Param, DAT_005ba4c8[22]);
-        else
+        if (!f_bCallStdHandler(E_CmdSet2DParams, pv_Param))
         {
-            float *p_fParams = (float *)pv_Param;
+            C2DParams *po_Params = (C2DParams *)pv_Param;
 
-            po_Handler = FUN_0042ae00().m_oHdlrMgr.f_poGetCmdHdlr(6);
-            if (po_Handler)
-                f_vInterpretHdlr(*po_Handler, &p_fParams[2], DAT_005ba4c8[6]);
-            po_Handler = FUN_0042ae00().m_oHdlrMgr.f_poGetCmdHdlr(12);
-            if (po_Handler)
-                f_vInterpretHdlr(*po_Handler, &p_fParams[1], DAT_005ba4c8[12]);
-            po_Handler = FUN_0042ae00().m_oHdlrMgr.f_poGetCmdHdlr(18);
-            if (po_Handler)
-                f_vInterpretHdlr(*po_Handler, p_fParams, DAT_005ba4c8[18]);
+            f_bCallStdHandler(E_CmdSetVolume, &po_Params->m_fVol);
+            f_bCallStdHandler(E_CmdSetPitch, &po_Params->m_fPitch);
+            f_bCallStdHandler(E_CmdSetPan, &po_Params->m_fPan);
         }
         break;
     case E_CmdHasHandler:
         {
             tdstParentCmd *p_stCmd = (tdstParentCmd *)pv_Param;
-            unsigned int uiQuery = *p_stCmd->m_p_uiCmd;
-            CBoolRefParam *po_Done = (CBoolRefParam *)p_stCmd->m_pvParam;
 
-            po_Done->f_vSetValue(FUN_0042ae00().m_oHdlrMgr.f_poGetCmdHdlr(uiQuery) != 0);
+            ((CBoolRefParam *)p_stCmd->m_pvParam)->f_vSetValue(f_roGetGlobals().m_oHdlrMgr.f_poGetCmdHdlr(*p_stCmd->m_p_uiCmd) != 0);
         }
         break;
-    case 0x3EA:
-        m_oMutex.f_vEnter();
-        m_poContext->fv_vAddRunningObjRef(*this);
-        m_oMutex.f_vLeave();
+    case E_CmdAddRef:
+        {
+            CMutexUser o_User(m_oMutex);
+
+            m_poContext->fv_vAddRunningObjRef(*this);
+        }
         break;
-    case 0x3EB:
-        m_oMutex.f_vEnter();
-        m_poContext->fv_vReleaseRunningObjRef(*this);
-        m_oMutex.f_vLeave();
+    case E_CmdRelease:
+        {
+            CMutexUser o_User(m_oMutex);
+
+            m_poContext->fv_vReleaseRunningObjRef(*this);
+        }
         break;
     case E_CmdCallHandler:
-    case 0x3EF:
-        FUN_0042a440(((tdstNamedHandlerCall *)pv_Param)->m_szName, ((tdstNamedHandlerCall *)pv_Param)->m_pvParams);
+    case E_CmdCallHandlerOfOther:
+        f_bCallHandler(((tdstNamedHandlerCall *)pv_Param)->m_szName, ((tdstNamedHandlerCall *)pv_Param)->m_pvParams);
         break;
-    case 0x3EE:
-        m_oMutex.f_vEnter();
-        m_oTimers.FUN_0042a220();
-        f_bInterpretDestr(m_poContext, ro_Data.m_oHdr);
-        m_oMutex.f_vLeave();
-        break;
-    case 0x3EC:
+    case E_CmdDestruct:
         {
-            m_oMutex.f_vEnter();
+            CMutexUser o_User(m_oMutex);
 
-            tdstStartTimer *p_stStart = (tdstStartTimer *)pv_Param;
-            unsigned int *p_uiId = p_stStart->m_p_uiId;
-            unsigned int uiDelay = p_stStart->m_uiDelay;
-            CNotifTarget *po_Target = p_stStart->m_poTarget;
-
-            if (!po_Target)
-            {
-                *p_uiId = 0xFFFF;
-                return;
-            }
-            *p_uiId = m_oTimers.FUN_0042a140(uiDelay, po_Target);
-            m_oMutex.f_vLeave();
+            m_oTimers.f_vKillAll();
+            f_bInterpretDestr(m_poContext, ro_Data.m_oHdr);
         }
         break;
-    case 0x3ED:
-        m_oMutex.f_vEnter();
-        m_oTimers.FUN_00429ff0(*(unsigned int *)pv_Param);
-        m_oMutex.f_vLeave();
+    case E_CmdSetTimer:
+        {
+            CMutexUser o_User(m_oMutex);
+            tdstStartTimer *p_stStart = (tdstStartTimer *)pv_Param;
+
+            if (p_stStart->m_poTarget)
+                *p_stStart->m_p_uiId = m_oTimers.f_uiSetTimer(p_stStart->m_uiDelay, p_stStart->m_poTarget);
+            else
+                *p_stStart->m_p_uiId = CTimers::E_NoTimer;
+        }
+        break;
+    case E_CmdKillTimer:
+        {
+            CMutexUser o_User(m_oMutex);
+
+            m_oTimers.f_vKillTimer(*(unsigned int *)pv_Param);
+        }
         break;
     }
 }
@@ -280,18 +282,18 @@ void usnd::CProgramResObj::f_vInterpretHdlr(CHandler &ro_Handler, void *pv_Param
 
     if (ro_Handler.m_poResObj == this && oContext.f_bInit(ro_Data.m_oHdr, ro_Data.f_pcGetDataPtr(), m_oGlobals, (unsigned char *)pv_Params))
     {
-        oContext.FUN_0048E060(*m_poContext);
+        oContext.f_vSetProgramContext(*m_poContext);
         if (oContext.f_bSetForHdlr(ro_Handler))
         {
             CPrgDbgCtrl &ro_Ctrl = CPrgDbgCtrl::fs_roGetInst();
 
             ro_Ctrl.f_roGetInterf().fv_vHdlrCall(oContext, sz_Name);
-            FUN_0042add0(oContext);
+            f_bInterpret(oContext);
         }
     }
 }
 
-bool usnd::CProgramResObj::FUN_0042aad0(CProgramContext *po_Context, CProgramHdr &ro_Hdr)
+bool usnd::CProgramResObj::f_bInterpretMain(CProgramContext *po_Context, CProgramHdr &ro_Hdr)
 {
     bool bOk = true;
     CProgExecContext oContext(*this, m_pfnGetFn);
@@ -299,10 +301,10 @@ bool usnd::CProgramResObj::FUN_0042aad0(CProgramContext *po_Context, CProgramHdr
 
     if (!oContext.f_bInit(ro_Data.m_oHdr, ro_Data.f_pcGetDataPtr(), m_oGlobals, 0))
         return false;
-    oContext.FUN_0048E060(*po_Context);
+    oContext.f_vSetProgramContext(*po_Context);
     if (oContext.f_bSetForMain(ro_Hdr))
     {
-        if (!FUN_0042add0(oContext))
+        if (!f_bInterpret(oContext))
             bOk = false;
     }
     return bOk;
@@ -315,11 +317,11 @@ bool usnd::CProgramResObj::f_bInterpretConstr(CProgramContext *po_Context, CProg
 
     if (!oContext.f_bInit(ro_Data.m_oHdr, ro_Data.f_pcGetDataPtr(), m_oGlobals, 0))
         return false;
-    oContext.FUN_0048E060(*po_Context);
+    oContext.f_vSetProgramContext(*po_Context);
     if (!oContext.f_bSetForConstr(ro_Hdr))
         return false;
     *(CProgramResObj **)oContext.m_p_ucGlobals = this;
-    m_bInitialised = FUN_0042add0(oContext);
+    m_bInitialised = f_bInterpret(oContext);
     return m_bInitialised;
 }
 
@@ -331,31 +333,27 @@ bool usnd::CProgramResObj::f_bInterpretDestr(CProgramContext *po_Context, CProgr
 
     if (!oContext.f_bInit(ro_Data.m_oHdr, ro_Data.f_pcGetDataPtr(), m_oGlobals, 0))
         return false;
-    oContext.FUN_0048E060(*po_Context);
+    oContext.f_vSetProgramContext(*po_Context);
     *(CProgramResObj **)oContext.m_p_ucGlobals = 0;
     if (!oContext.f_bSetForDestr(ro_Hdr))
         return false;
-    bOk = FUN_0042add0(oContext);
+    bOk = f_bInterpret(oContext);
     m_bInitialised = false;
     return bOk;
 }
 
-bool usnd::CProgramResObj::FUN_0042add0(CProgExecContext &ro_Context)
+bool usnd::CProgramResObj::f_bInterpret(CProgExecContext &ro_Context)
 {
-    while (true)
+    while (ro_Context.m_uiCodePos < ro_Context.m_uiCodeSize)
     {
-        if (ro_Context.m_uiCodePos >= ro_Context.m_uiCodeSize)
-            break;
-
         unsigned short uwInstr = *(unsigned short *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos];
-        tdpfn_vProgInstr pfn_vInstr = ro_Context.m_ro_pfnGetFn(uwInstr);
 
-        pfn_vInstr(ro_Context);
+        ro_Context.m_ro_pfnGetFn(uwInstr)(ro_Context);
     }
     return true;
 }
 
-CProgGlobals &usnd::CProgramResObj::FUN_0042ae00(void)
+CProgGlobals &usnd::CProgramResObj::f_roGetGlobals(void)
 {
     return m_oGlobals;
 }

@@ -12,8 +12,8 @@ usnd::CProgramResType::CProgramResType(void) : CResType("CProgramResData", "Prog
     m_oInterface.f_vInsertInterface(*po_Interface);
     po_Interface = CStdCmdInterfaces::fs_roGetInst().f_poGetInterface("EventTarget");
     m_oInterface.f_vInsertInterface(*po_Interface);
-    m_oInterface.f_vAddCommand(1004, "int iSetTimer(int,tdpfnVoidHandler)", false);
-    m_oInterface.f_vAddCommand(1005, "void KillTimer(int)", false);
+    m_oInterface.f_vAddCommand(E_CmdSetTimer, "int iSetTimer(int,tdpfnVoidHandler)", false);
+    m_oInterface.f_vAddCommand(E_CmdKillTimer, "void KillTimer(int)", false);
     m_b2D = true;
     m_b3D = false;
     m_bPlayable = true;

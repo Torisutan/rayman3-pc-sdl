@@ -163,6 +163,16 @@ public:
     CProgramHdr             m_oHdr;
     slist< CIdObjPtr<CResData> > m_oUnknown118;
     unsigned char          *m_p_ucData;
+    /* m_uiFlags: what E_CmdIsPlaying answers */
+    enum
+    {
+        E_PlayingByHandler = 0,     /* what OnIsPlaying says, yes without one */
+        E_PlayingAlways = 1,
+        E_PlayingByObjects = 2,     /* while one of its sounds plays or a timer runs */
+        E_PlayingUntilPlayed = 3,   /* until OnPlay has returned */
+        E_PlayingNever = 4,
+        E_PlayingMask = 7
+    };
     unsigned int            m_uiFlags;
 };
 

@@ -13,10 +13,10 @@ void usnd::CProgHdlr::fv_vNotify(void *pv_Sender, void *pv_Param)
 
 void usnd::CProgHdlr::fv_vRelease(void)
 {
-    m_poResObj->fv_vExecCmd(0x3EB, 0);
+    m_poResObj->fv_vExecCmd(E_CmdRelease, 0);
 }
 
 void usnd::CProgHdlr::fv_vAddRef(void)
 {
-    m_poResObj->fv_vExecCmd(0x3EA, 0);
+    m_poResObj->fv_vExecCmd(E_CmdAddRef, 0);
 }

@@ -977,3 +977,16 @@ DAT_00754f2c	g_lCDCheckSize	use
 DAT_00754f34	gs_pCDCheckFile	use
 DAT_0083bf20	gs_szCDCheckFile	use
 DAT_005c4f04	gs_lSizeOfCDCheckFile	use
+FUN_0042a140	f_uiSetTimer	use
+FUN_00429ff0	f_vKillTimer	use
+FUN_0042a220	f_vKillAll	use
+FUN_0042a250	f_vPauseAll	use
+FUN_0042a280	f_vResumeAll	use
+FUN_0042a2b0	f_bIsOneSet	use
+FUN_0042a410	f_vConstruct	use
+FUN_0042a440	f_bCallHandler	use
+FUN_0042aad0	f_bInterpretMain	use
+FUN_0042add0	f_bInterpret	use
+FUN_0042ae00	f_roGetGlobals	use
+FUN_0048E060	f_vSetProgramContext	use
+DAT_005ba4c8	gs_a_szStdHandlerNames	use

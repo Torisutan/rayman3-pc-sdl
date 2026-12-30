@@ -21,7 +21,7 @@ usnd::CActorProgramContext::~CActorProgramContext()
     {
         if (po_State->m_poResObj->f_roGetResData().fv_roGetClassInfo().f_bIs(sroProgramResDataClassInfo))
         {
-            po_State->m_poResObj->fv_vExecCmd(1006, NULL);
+            po_State->m_poResObj->fv_vExecCmd(E_CmdDestruct, NULL);
             if (po_State->m_bResident)
                 po_State->m_uiLockCount--;
         }
@@ -319,7 +319,7 @@ void usnd::CActorProgramContext::f_vKill(void)
         CResObj *po_Obj = po_State->m_poResObj;
 
         if (!strcmp(po_Obj->m_roResType.m_czResDataClassName, gs_czProgramResData))
-            po_Obj->fv_vExecCmd(1006, NULL);
+            po_Obj->fv_vExecCmd(E_CmdDestruct, NULL);
     }
 
     unsigned int uiNbLeft = 10000;

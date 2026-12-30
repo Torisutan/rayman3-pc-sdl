@@ -67,28 +67,31 @@ void usnd::CProgramHdr::f_vInitHandlers(unsigned char *p_ucProgram)
 
             switch (ui)
             {
-            case 0:
+            case E_CmdPlay:
                 uiHandler = f_uiGetHandlerId(strOnPlay);
                 break;
-            case 1:
+            case E_CmdStop:
                 uiHandler = f_uiGetHandlerId(strOnStop);
                 break;
-            case 0x16:
+            case E_CmdSet2DParams:
                 uiHandler = f_uiGetHandlerId(strOnSet2DParams);
                 break;
-            case 6:
+            case E_CmdSetVolume:
                 uiHandler = f_uiGetHandlerId(strOnSetVol);
                 break;
-            case 0xC:
+            case E_CmdSetPitch:
                 uiHandler = f_uiGetHandlerId(strOnSetPitch);
                 break;
-            case 2:
+            case E_CmdSetPan:           /* FIX(BUGS.md#84) */
+                uiHandler = f_uiGetHandlerId(strOnSetPan);
+                break;
+            case E_CmdPause:
                 uiHandler = f_uiGetHandlerId(strOnPause);
                 break;
-            case 3:
+            case E_CmdResume:
                 uiHandler = f_uiGetHandlerId(strOnResume);
                 break;
-            case 4:
+            case E_CmdIsPlaying:
                 uiHandler = f_uiGetHandlerId(strOnIsPlaying);
                 break;
             default:

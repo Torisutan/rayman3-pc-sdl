@@ -1,6 +1,7 @@
 #ifndef SND_SNDCPROGRAMRESOBJ_HPP
 #define SND_SNDCPROGRAMRESOBJ_HPP
 
+#include "SND/sndcboolrefparam.hpp"
 #include "SND/sndcprogramhdr.hpp"
 #include "SND/sndcprogramcontext.hpp"
 #include "SND/sndrestype.hpp"
@@ -124,14 +125,15 @@ struct CTimerMap : public smap<unsigned int, CTimer, less<unsigned int> >
 class CTimers
 {
 public:
+    enum { E_NoTimer = 0xFFFF };
     CTimers(void);
     ~CTimers();
-    void FUN_00429ff0(unsigned int uiId);
-    unsigned int FUN_0042a140(unsigned int uiDelay, CNotifTarget *po_Target);
-    void FUN_0042a220(void);
-    void FUN_0042a250(void);
-    void FUN_0042a280(void);
-    bool FUN_0042a2b0(void);
+    void f_vKillTimer(unsigned int uiId);
+    unsigned int f_uiSetTimer(unsigned int uiDelay, CNotifTarget *po_Target);
+    void f_vKillAll(void);
+    void f_vPauseAll(void);
+    void f_vResumeAll(void);
+    bool f_bIsOneSet(void);
     unsigned int m_uiNextId;
     CTimerMap    m_oTimers;
 };
@@ -150,14 +152,16 @@ public:
     CProgramResObj(CProgramResData &ro_ResData);
     virtual ~CProgramResObj();
     virtual void fv_vExecCmd(unsigned int uiCmd, void *pv_Param);
-    void FUN_0042a410(CProgramContext *po_Context);
-    bool FUN_0042a440(const char *sz_Name, void *pv_Params);
+    void f_vConstruct(CProgramContext *po_Context);
+    bool f_bCallHandler(const char *sz_Name, void *pv_Params);
+    bool f_bCallStdHandler(unsigned int uiCmd, void *pv_Params);
+    void f_vAreObjectsPlaying(CBoolRefParam &ro_Playing);
     void f_vInterpretHdlr(CHandler &ro_Handler, void *pv_Params, const char *sz_Name);
-    bool FUN_0042aad0(CProgramContext *po_Context, CProgramHdr &ro_Hdr);
+    bool f_bInterpretMain(CProgramContext *po_Context, CProgramHdr &ro_Hdr);
     bool f_bInterpretConstr(CProgramContext *po_Context, CProgramHdr &ro_Hdr);
     bool f_bInterpretDestr(CProgramContext *po_Context, CProgramHdr &ro_Hdr);
-    bool FUN_0042add0(CProgExecContext &ro_Context);
-    CProgGlobals &FUN_0042ae00(void);
+    bool f_bInterpret(CProgExecContext &ro_Context);
+    CProgGlobals &f_roGetGlobals(void);
     CTimers          m_oTimers;
     CMutex    m_oMutex;
     CProgGlobals     m_oGlobals;

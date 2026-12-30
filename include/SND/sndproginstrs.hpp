@@ -73,7 +73,7 @@ public:
     bool f_bSetForConstr(CProgramHdr &ro_Hdr);
     bool f_bSetForDestr(CProgramHdr &ro_Hdr);
     void f_vRelease(void);
-    void FUN_0048E060(CProgramContext &ro_Context)
+    void f_vSetProgramContext(CProgramContext &ro_Context)
     {
         m_poContext = &ro_Context;
         m_poVarAccess50 = ro_Context.m_poOwnerVarAcc;

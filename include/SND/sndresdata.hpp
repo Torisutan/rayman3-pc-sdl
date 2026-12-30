@@ -154,6 +154,17 @@ enum ECMD
     E_CmdCallHandler = 1001,
 };
 
+/* those of a program */
+enum EPROGCMD
+{
+    E_CmdAddRef = 1002,
+    E_CmdRelease = 1003,
+    E_CmdSetTimer = 1004,               /* called by the programs themselves, as iSetTimer */
+    E_CmdKillTimer = 1005,
+    E_CmdDestruct = 1006,
+    E_CmdCallHandlerOfOther = 1007,     /* E_CmdCallHandler from another program */
+};
+
 enum EWAVECMD
 {
     E_CmdDoTransition = 1002,
