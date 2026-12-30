@@ -32,17 +32,53 @@ struct FIL_tdstConcatFile_
     struct FIL_tdstConcatFileElement_ *d_stConcatFileElement;
 };
 
-void FUN_0055c070(struct FIL_tdstConcatFile_ *hConcatFile, char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0055b900(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0055bd70(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
+struct FIL_tdstFileInConcatFile_
+{
+    unsigned char bUseConcatFile;
+    unsigned char bTestCheckSum;
+    unsigned char bCacheIsEmpty;
+    FILE *p_stFile;
+
+    unsigned long ulFileLength;
+    unsigned long ulFileBeginSeek;
+    unsigned long ulFileCurrentSeek;
+    unsigned long ulFileActualSeek;
+    unsigned long ulFileEndSeek;
+    unsigned long ulFileXorCode;
+    unsigned long ulFileCheckSum;
+
+    unsigned long ulCacheSeek;
+    unsigned long ulCacheSize;
+    unsigned long ulCacheCheckSum;
+    unsigned char *p_ucCache;
+};
+
+#define FIL_C_ulCacheSize 0x40000
+
+/* an AVI file with a .CNT inside */
+struct FIL_tdstRiffChunk_
+{
+    char a4_cId[4];
+    long lSize;
+};
+
+struct FIL_tdstRiffHeader_
+{
+    struct FIL_tdstRiffChunk_ stChunk;
+    char a4_cType[4];
+};
+
+void FIL_fn_vLoadGFFromConcatFile(struct FIL_tdstConcatFile_ *hConcatFile, char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
+void FIL_fn_vSaveGF(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
+void FIL_fn_vLoadGFWithoutInvertPicture(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 void FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(struct FIL_tdstConcatFile_ *hConcatFile, char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0055c280(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0055c850(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0055c960(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0055cb70(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0055ccc0(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0055cfd0(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FUN_0055d140(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
+void FIL_fn_vLoadTGAWithoutInvertPicture(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
+void FIL_fn_vSaveBMP(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
+void FIL_fn_vLoadBMPWithoutInvertPicture(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
+void FIL_fn_vSavePNG(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
+void FIL_fn_vLoadPNG(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
+void FIL_fn_vSaveJPG(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
+void FIL_fn_vLoadJPG(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 struct FIL_tdstConcatFile_* FIL_fn_vOpenConcatFile(char *p_szFilename);
 void FIL_fn_vCloseConcatFile(struct FIL_tdstConcatFile_* *hConcatFile);
 

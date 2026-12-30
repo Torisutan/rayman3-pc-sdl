@@ -8,11 +8,11 @@ struct FIL_tdstGF_;
 void FIL_fn_vDestroyOnElementInFileNameList(struct FIL_tdstFileNameListElement_* hFileNameListElement);
 struct FIL_tdstFileNameList_* FIL_fn_hSearchFile(char *_szFileName, unsigned long ulAttrib);
 unsigned char FIL_fn_bIsFileExist(char *_szFileName);
-unsigned long FUN_0055aec0(struct FIL_tdstGF_ *p_stGF);
-void FUN_0055af10(struct FIL_tdstGF_ *p_stGF);
-void FUN_0055af40(struct FIL_tdstGF_ *p_stGF);
-void FUN_0055b0a0(struct FIL_tdstGF_ *p_stGF);
-void FUN_0055b8c0(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, unsigned long ulFormat);
+unsigned long FIL_fn_ulGetNumberOfPixels(struct FIL_tdstGF_ *p_stGF);
+void FIL_fn_vFreePicture(struct FIL_tdstGF_ *p_stGF);
+void FIL_fn_vInvertPicture(struct FIL_tdstGF_ *p_stGF);
+void FIL_fn_vSwapRedAndBlue(struct FIL_tdstGF_ *p_stGF);
+void FIL_fn_vHalvePicture(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, unsigned long ulFormat);
 
 unsigned char __cdecl FIL_fn_bValidatePath(char *_p_szStartPath, char *_p_szFileName);
 unsigned long __cdecl FIL_fn_ulGetFileSize(char *szFileName);

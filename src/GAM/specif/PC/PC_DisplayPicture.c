@@ -45,15 +45,15 @@ unsigned char GAM_fn_bLoadBitmapForAGO(int lNum, char *p_szPicture, unsigned cha
         p_szFileName = szFileName;
     }
 
-    FUN_0055d140(p_szPath, p_szFileName, &stGF);
+    FIL_fn_vLoadJPG(p_szPath, p_szFileName, &stGF);
     if (stGF.p_ucBitMap == NULL)
-        FUN_0055ccc0(p_szPath, p_szFileName, &stGF);
+        FIL_fn_vLoadPNG(p_szPath, p_szFileName, &stGF);
     if (stGF.p_ucBitMap == NULL)
-        FUN_0055c960(p_szPath, p_szFileName, &stGF);
+        FIL_fn_vLoadBMPWithoutInvertPicture(p_szPath, p_szFileName, &stGF);
     if (stGF.p_ucBitMap == NULL)
-        FUN_0055c280(p_szPath, p_szFileName, &stGF);
+        FIL_fn_vLoadTGAWithoutInvertPicture(p_szPath, p_szFileName, &stGF);
     if (stGF.p_ucBitMap == NULL)
-        FUN_0055bd70(p_szPath, p_szFileName, &stGF);
+        FIL_fn_vLoadGFWithoutInvertPicture(p_szPath, p_szFileName, &stGF);
     if (stGF.p_ucBitMap == NULL)
         return 0;
 
@@ -88,13 +88,13 @@ unsigned char GAM_fn_bLoadBitmapForAGO(int lNum, char *p_szPicture, unsigned cha
     {
         if (p_ucBitMap != stGF.p_ucBitMap && p_ucBitMap != NULL)
             TMP_M_Free(p_ucBitMap);
-        FUN_0055af10(&stGF);
+        FIL_fn_vFreePicture(&stGF);
         GLI_fn_vFreeSurfaceForBlit(&p_stSurface);
         return 0;
     }
 
     FUN_00485000(p_stSurface, &p_ucBuffer);
     AGO_fn_vSetBitmap(lViewport, lNum, &p_stPosition->xX, &p_stSize->xX, p_stSurface, ulWidth, stGF.ulHeight);
-    FUN_0055af10(&stGF);
+    FIL_fn_vFreePicture(&stGF);
     return 1;
 }

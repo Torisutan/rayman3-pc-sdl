@@ -181,13 +181,13 @@ long GLI_lReadTextureFile(struct GLI_tdstTexture_ *p_stTexture, char *szFileName
 
     strcpy(szName, szFileName);
     strcpy(strrchr(szName, '.'), ".gf");
-    FUN_0055c070(GLI_g_hConcatTexturesFile, FUN_00489fd0(), szName, &stGF);
+    FIL_fn_vLoadGFFromConcatFile(GLI_g_hConcatTexturesFile, FUN_00489fd0(), szName, &stGF);
     if (stGF.ucBytesPerPixel == 0)
         return 0;
 
     p_stTexture->uwRealWidth = p_stTexture->uwWidth = (unsigned short)stGF.ulWidth;
     p_stTexture->uwRealHeight = p_stTexture->uwHeight = (unsigned short)stGF.ulHeight;
-    ulNumberOfPixels = FUN_0055aec0(&stGF);
+    ulNumberOfPixels = FIL_fn_ulGetNumberOfPixels(&stGF);
     p_ucBuffer = (unsigned char *)p_vBuffer;
     memcpy(p_ucBuffer, stGF.p_ucBitMap, stGF.ucBytesPerPixel * ulNumberOfPixels);
 
@@ -207,12 +207,12 @@ long GLI_lReadTextureFile(struct GLI_tdstTexture_ *p_stTexture, char *szFileName
                     if (ulHeight != 1)
                         ulHeight /= 2;
                     if (p_stTexture->ulTextureCaps & 0x100)
-                        FUN_0055b8c0(&stReduced, &stGF, 1555);
+                        FIL_fn_vHalvePicture(&stReduced, &stGF, FIL_C_ulFormat1555);
                     else
-                        FUN_0055b8c0(&stReduced, &stGF, 0);
+                        FIL_fn_vHalvePicture(&stReduced, &stGF, 0);
                     memcpy(p_ucBuffer, stReduced.p_ucBitMap, stReduced.ucBytesPerPixel * stReduced.ulHeight * stReduced.ulWidth);
                     p_ucBuffer += stReduced.ucBytesPerPixel * ulHeight * ulWidth;
-                    FUN_0055af10(&stGF);
+                    FIL_fn_vFreePicture(&stGF);
                     stGF = stReduced;
                 }
             }
@@ -225,7 +225,7 @@ long GLI_lReadTextureFile(struct GLI_tdstTexture_ *p_stTexture, char *szFileName
     {
         p_stTexture->uwRealHeight = p_stTexture->uwRealWidth;
         p_stTexture->uwHeight = p_stTexture->uwWidth;
-        if (stGF.ulFormat == 888 || stGF.ulFormat == 8888)
+        if (stGF.ulFormat == FIL_C_ulFormat888 || stGF.ulFormat == FIL_C_ulFormat8888)
         {
             ulSize = p_stTexture->uwRealWidth;
             p_ulDest = ((unsigned long *)p_vBuffer) + ulSize;
@@ -245,19 +245,19 @@ long GLI_lReadTextureFile(struct GLI_tdstTexture_ *p_stTexture, char *szFileName
     p_stTexture->bIsAvailable = stGF.ulFormat;
     switch (stGF.ulFormat)
     {
-    case 1555:
-    case 1888:
+    case FIL_C_ulFormat1555:
+    case FIL_C_ulFormat1888:
         p_stTexture->ulTextureCaps &= ~8;
         p_stTexture->ulTextureCaps |= 0x100;
         break;
-    case 4444:
-    case 8888:
+    case FIL_C_ulFormat4444:
+    case FIL_C_ulFormat8888:
         if (!(p_stTexture->ulTextureCaps & 0x100))
             p_stTexture->ulTextureCaps |= 8;
         break;
     }
     lFormat = stGF.ulFormat;
-    FUN_0055af10(&stGF);
+    FIL_fn_vFreePicture(&stGF);
     return lFormat;
 }
 
@@ -417,7 +417,7 @@ long FUN_00471880(struct GLI_tdstTexture_ *p_stTexture, long lFormat)
 
     if (lFormat == 8)
         cPixelSize = 1;
-    else if (lFormat == 1888 || lFormat == 8888 || lFormat == 4444 || lFormat == 1555 || lFormat == 888 || lFormat == 565)
+    else if (lFormat == FIL_C_ulFormat1888 || lFormat == FIL_C_ulFormat8888 || lFormat == FIL_C_ulFormat4444 || lFormat == FIL_C_ulFormat1555 || lFormat == FIL_C_ulFormat888 || lFormat == FIL_C_ulFormat565)
         cPixelSize = 2;
     else
         FUN_00471a40(p_stTexture, 0, "GLI_DRV_lGetTextureSize : Invalid format");
@@ -444,27 +444,27 @@ int FUN_00471910(void *p_vBitMap, IDirect3DTexture8 *p_stD3DTexture, long lForma
     stRect.right = stDesc.Width;
     stRect.bottom = stDesc.Height;
 
-    if (lFormat == 888)
+    if (lFormat == FIL_C_ulFormat888)
     {
         eFormat = D3DFMT_R8G8B8;
         lPixelSize = 3;
     }
-    else if (lFormat == 8888 || lFormat == 1888)
+    else if (lFormat == FIL_C_ulFormat8888 || lFormat == FIL_C_ulFormat1888)
     {
         eFormat = D3DFMT_A8R8G8B8;
         lPixelSize = 4;
     }
-    else if (lFormat == 565)
+    else if (lFormat == FIL_C_ulFormat565)
     {
         eFormat = D3DFMT_R5G6B5;
         lPixelSize = 2;
     }
-    else if (lFormat == 1555)
+    else if (lFormat == FIL_C_ulFormat1555)
     {
         eFormat = D3DFMT_A1R5G5B5;
         lPixelSize = 2;
     }
-    else if (lFormat == 4444)
+    else if (lFormat == FIL_C_ulFormat4444)
     {
         eFormat = D3DFMT_A4R4G4B4;
         lPixelSize = 2;
@@ -494,29 +494,29 @@ static __inline void GLI_fn_vGetPixelFormat(long lFormat, D3DFORMAT *p_eFormat)
 {
     if (GLI_g_bTexturesCompressed && FUN_00496b60(D3DFMT_DXT3) && FUN_00496b60(D3DFMT_DXT1))
     {
-        if (lFormat == 8888 || lFormat == 1888 || lFormat == 4444 || lFormat == 1555)
+        if (lFormat == FIL_C_ulFormat8888 || lFormat == FIL_C_ulFormat1888 || lFormat == FIL_C_ulFormat4444 || lFormat == FIL_C_ulFormat1555)
             *p_eFormat = D3DFMT_DXT3;
-        else if (lFormat == 888 || lFormat == 565)
+        else if (lFormat == FIL_C_ulFormat888 || lFormat == FIL_C_ulFormat565)
             *p_eFormat = D3DFMT_DXT1;
         else
             FUN_00471a40(NULL, 0, "GLI_fn_vGetPixelFormat : Invalid format");
     }
     else
     {
-        if (lFormat == 8888 || lFormat == 1888)
+        if (lFormat == FIL_C_ulFormat8888 || lFormat == FIL_C_ulFormat1888)
             *p_eFormat = FUN_00496b60(D3DFMT_A8R8G8B8) ? D3DFMT_A8R8G8B8 : D3DFMT_A4R4G4B4;
-        else if (lFormat == 4444)
+        else if (lFormat == FIL_C_ulFormat4444)
             *p_eFormat = D3DFMT_A4R4G4B4;
-        else if (lFormat == 1555)
+        else if (lFormat == FIL_C_ulFormat1555)
             *p_eFormat = D3DFMT_A1R5G5B5;
-        else if (lFormat == 888)
+        else if (lFormat == FIL_C_ulFormat888)
         {
             if (FUN_00496b60(D3DFMT_R8G8B8))
                 *p_eFormat = D3DFMT_R8G8B8;
             else
                 *p_eFormat = FUN_00496b60(D3DFMT_A8R8G8B8) ? D3DFMT_A8R8G8B8 : D3DFMT_R5G6B5;
         }
-        else if (lFormat == 565)
+        else if (lFormat == FIL_C_ulFormat565)
             *p_eFormat = D3DFMT_R5G6B5;
         else
             FUN_00471a40(NULL, 0, "GLI_fn_vGetPixelFormat : Invalid format");
@@ -566,11 +566,11 @@ void FUN_00471aa0(long lNumber, long lTextureMode, int bReload)
                     FUN_00471a40(p_stTexture, 5, "Copy bitmap failed");
                 else
                 {
-                    if (p_stTexture->bIsAvailable == 565 || p_stTexture->bIsAvailable == 1555 || p_stTexture->bIsAvailable == 4444)
+                    if (p_stTexture->bIsAvailable == FIL_C_ulFormat565 || p_stTexture->bIsAvailable == FIL_C_ulFormat1555 || p_stTexture->bIsAvailable == FIL_C_ulFormat4444)
                         p_ucBitMap += ulWidth * ulHeight * 2;
-                    else if (p_stTexture->bIsAvailable == 888)
+                    else if (p_stTexture->bIsAvailable == FIL_C_ulFormat888)
                         p_ucBitMap += ulWidth * ulHeight * 3;
-                    else if (p_stTexture->bIsAvailable == 8888 || p_stTexture->bIsAvailable == 1888)
+                    else if (p_stTexture->bIsAvailable == FIL_C_ulFormat8888 || p_stTexture->bIsAvailable == FIL_C_ulFormat1888)
                         p_ucBitMap += ulWidth * ulHeight * 4;
                     if (ulWidth != 1)
                         ulWidth /= 2;
@@ -589,7 +589,7 @@ void FUN_00471aa0(long lNumber, long lTextureMode, int bReload)
     {
         p_stMaterial = GLI_g_pArrayOfVisualMaterial[ulMaterial];
         if ((p_stMaterial->ulNbTextureStages == 0 || p_stMaterial->ulNbTextureStages == 1) && p_stMaterial->a_stMultiMaterial[0].pst_Texture != NULL
-            && (p_stMaterial->a_stMultiMaterial[0].pst_Texture->bIsAvailable == 1555 || p_stMaterial->a_stMultiMaterial[0].pst_Texture->bIsAvailable == 1888)
+            && (p_stMaterial->a_stMultiMaterial[0].pst_Texture->bIsAvailable == FIL_C_ulFormat1555 || p_stMaterial->a_stMultiMaterial[0].pst_Texture->bIsAvailable == FIL_C_ulFormat1888)
             && p_stMaterial->a_stMultiMaterial[0].c_Operator == 3)
             p_stMaterial->a_stMultiMaterial[0].c_Operator = 8;
     }
@@ -638,11 +638,11 @@ void FUN_00471e10(unsigned char ucChannel, long lNumber, long lTextureMode, int 
                     FUN_00471a40(p_stTexture, 5, "Copy bitmap failed");
                 else
                 {
-                    if (p_stTexture->bIsAvailable == 565 || p_stTexture->bIsAvailable == 1555 || p_stTexture->bIsAvailable == 4444)
+                    if (p_stTexture->bIsAvailable == FIL_C_ulFormat565 || p_stTexture->bIsAvailable == FIL_C_ulFormat1555 || p_stTexture->bIsAvailable == FIL_C_ulFormat4444)
                         p_ucBitMap += ulWidth * ulHeight * 2;
-                    else if (p_stTexture->bIsAvailable == 888)
+                    else if (p_stTexture->bIsAvailable == FIL_C_ulFormat888)
                         p_ucBitMap += ulWidth * ulHeight * 3;
-                    else if (p_stTexture->bIsAvailable == 8888 || p_stTexture->bIsAvailable == 1888)
+                    else if (p_stTexture->bIsAvailable == FIL_C_ulFormat8888 || p_stTexture->bIsAvailable == FIL_C_ulFormat1888)
                         p_ucBitMap += ulWidth * ulHeight * 4;
                     if (ulWidth != 1)
                         ulWidth /= 2;

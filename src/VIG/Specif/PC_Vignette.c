@@ -293,19 +293,19 @@ void __cdecl VIG_fn_vLoadBMPVignette(char *p_szName)
     if (stGF.p_ucBitMap == NULL)
     {
         strcpy(strrchr(szFile, '.'), ".tga");
-        FUN_0055c280(VIG_gs_szVignettesPath, szFile, &stGF);
+        FIL_fn_vLoadTGAWithoutInvertPicture(VIG_gs_szVignettesPath, szFile, &stGF);
         if (stGF.p_ucBitMap == NULL)
         {
             strcpy(strrchr(szFile, '.'), ".jpg");
-            FUN_0055d140(VIG_gs_szVignettesPath, szFile, &stGF);
+            FIL_fn_vLoadJPG(VIG_gs_szVignettesPath, szFile, &stGF);
             if (stGF.p_ucBitMap == NULL)
             {
                 strcpy(strrchr(szFile, '.'), ".png");
-                FUN_0055ccc0(VIG_gs_szVignettesPath, szFile, &stGF);
+                FIL_fn_vLoadPNG(VIG_gs_szVignettesPath, szFile, &stGF);
                 if (stGF.p_ucBitMap == NULL)
                 {
                     strcpy(strrchr(szFile, '.'), ".bmp");
-                    FUN_0055c960(VIG_gs_szVignettesPath, szFile, &stGF);
+                    FIL_fn_vLoadBMPWithoutInvertPicture(VIG_gs_szVignettesPath, szFile, &stGF);
                     if (stGF.p_ucBitMap == NULL)
                     {
                         Erm_fn_ClearLastError(0);
@@ -341,7 +341,7 @@ void __cdecl VIG_fn_vLoadBMPVignette(char *p_szName)
         Erm_fn_v_UpdateLastError(10, DAT_005c4b0c, 0, 5, -1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
     }
     FUN_00485000(VIG_g_stActualVignette.p_stSurface, &VIG_g_stActualVignette.p_ucBuffer);
-    FUN_0055af10(&stGF);
+    FIL_fn_vFreePicture(&stGF);
 }
 
 char *FUN_004fb290(char *p_szString, char *p_szSearched)

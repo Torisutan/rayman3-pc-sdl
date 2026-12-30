@@ -32,7 +32,7 @@ void fn_vSaveSnapShot(void)
     stGF.ulHeight = g_stEngineStructure.a_stViewportAttr[4].dwHeight;
     stGF.ucNumberOfLod = 0;
     stGF.ucBytesPerPixel = 3;
-    stGF.ulFormat = 888;
+    stGF.ulFormat = FIL_C_ulFormat888;
     stGF.p_ucBitMap = HMU_fn_p_vMalloc(stGF.ulWidth * stGF.ulHeight * 3, 1);
     FUN_004914b0(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[4], stGF.ulWidth, stGF.ulHeight, stGF.p_ucBitMap);
 
@@ -60,13 +60,13 @@ void fn_vSaveSnapShot(void)
     GAM_fn_vReadUbiIniString("Rayman3", "SnapShotFormat", sizeof(szFormat), szFormat);
     sprintf(szFileName, "SnapShot\\Snap%04lu.%s", g_ulNextSnapShot, szFormat);
     if (!_stricmp(szFormat, "Bmp"))
-        FUN_0055c850(szFileName, &stGF);
+        FIL_fn_vSaveBMP(szFileName, &stGF);
     else if (!_stricmp(szFormat, "Jpg"))
-        FUN_0055cfd0(szFileName, &stGF);
+        FIL_fn_vSaveJPG(szFileName, &stGF);
     else if (!_stricmp(szFormat, "Png"))
-        FUN_0055cb70(szFileName, &stGF);
+        FIL_fn_vSavePNG(szFileName, &stGF);
     else if (!_stricmp(szFormat, "Gf"))
-        FUN_0055b900(szFileName, &stGF);
+        FIL_fn_vSaveGF(szFileName, &stGF);
     TMP_M_Free(stGF.p_ucBitMap);
 }
 

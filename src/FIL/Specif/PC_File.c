@@ -11,12 +11,6 @@
 #include "FMN/filemng.h"
 #include <direct.h>
 
-struct FIL_tdstPixel_
-{
-    long lType;
-    union { unsigned long ulValue; float fValue; } a4_uComponent[4];
-};
-
 
 struct FIL_tdstInternalGeneral_ g_stInternalGeneral;
 
@@ -149,7 +143,7 @@ unsigned long __cdecl FIL_fn_ulGetFileSize(char *szFileName)
     return (unsigned long)lLength;
 }
 
-unsigned long FUN_0055aec0(struct FIL_tdstGF_ *p_stGF)
+unsigned long FIL_fn_ulGetNumberOfPixels(struct FIL_tdstGF_ *p_stGF)
 {
     unsigned long ulSize;
     unsigned long ulWidth = p_stGF->ulWidth;
@@ -172,7 +166,7 @@ unsigned long FUN_0055aec0(struct FIL_tdstGF_ *p_stGF)
     return ulSize;
 }
 
-void FUN_0055af10(struct FIL_tdstGF_ *p_stGF)
+void FIL_fn_vFreePicture(struct FIL_tdstGF_ *p_stGF)
 {
     if (p_stGF->p_ucBitMap != NULL)
         HMU_fn_vFree((void **)&p_stGF->p_ucBitMap, 1);
@@ -184,7 +178,7 @@ void FUN_0055af10(struct FIL_tdstGF_ *p_stGF)
     p_stGF->ulWidth = 0;
 }
 
-void FUN_0055af40(struct FIL_tdstGF_ *p_stGF)
+void FIL_fn_vInvertPicture(struct FIL_tdstGF_ *p_stGF)
 {
     unsigned long ulWidth = p_stGF->ulWidth;
     unsigned long ulHeight = p_stGF->ulHeight;
@@ -195,7 +189,7 @@ void FUN_0055af40(struct FIL_tdstGF_ *p_stGF)
     p_ucLine = (unsigned char *)HMU_fn_p_vMalloc(ulWidth * p_stGF->ucBytesPerPixel, 1);
     p_ucBitMap = p_stGF->p_ucBitMap;
     if (p_stGF->ucBytesPerPixel == 1)
-        p_ucBitMap += 0x400;
+        p_ucBitMap += FIL_C_ulPaletteSize;
     ulNumberOfLod = p_stGF->ucNumberOfLod ? p_stGF->ucNumberOfLod : 1;
 
     for (ulLod = 0; ulLod < ulNumberOfLod; ulLod++)
@@ -215,7 +209,7 @@ void FUN_0055af40(struct FIL_tdstGF_ *p_stGF)
     HMU_fn_vFree((void **)&p_ucLine, 1);
 }
 
-void FUN_0055b0a0(struct FIL_tdstGF_ *p_stGF)
+void FIL_fn_vSwapRedAndBlue(struct FIL_tdstGF_ *p_stGF)
 {
     unsigned long i;
     unsigned char ucTemp;
@@ -231,19 +225,19 @@ void FUN_0055b0a0(struct FIL_tdstGF_ *p_stGF)
     }
 }
 
-void FUN_0055b0f0(struct FIL_tdstPixel_ *p_stColor, struct FIL_tdstPixel_ *p_stAdd)
+void FIL_fn_vAddPixel(struct FIL_tdstPixel_ *p_stColor, struct FIL_tdstPixel_ *p_stAdd)
 {
     if (p_stColor->lType != p_stAdd->lType)
         return;
     switch (p_stColor->lType)
     {
-    case 0:
+    case FIL_C_lPixelInteger:
         p_stColor->a4_uComponent[2].ulValue += p_stAdd->a4_uComponent[2].ulValue;
         p_stColor->a4_uComponent[1].ulValue += p_stAdd->a4_uComponent[1].ulValue;
         p_stColor->a4_uComponent[0].ulValue += p_stAdd->a4_uComponent[0].ulValue;
         p_stColor->a4_uComponent[3].ulValue += p_stAdd->a4_uComponent[3].ulValue;
         break;
-    case 1:
+    case FIL_C_lPixelFloat:
         p_stColor->a4_uComponent[0].fValue += p_stAdd->a4_uComponent[0].fValue;
         p_stColor->a4_uComponent[1].fValue += p_stAdd->a4_uComponent[1].fValue;
         p_stColor->a4_uComponent[2].fValue += p_stAdd->a4_uComponent[2].fValue;
@@ -252,17 +246,17 @@ void FUN_0055b0f0(struct FIL_tdstPixel_ *p_stColor, struct FIL_tdstPixel_ *p_stA
     }
 }
 
-void FUN_0055b160(struct FIL_tdstPixel_ *p_stColor, float fDivisor)
+void FIL_fn_vDividePixel(struct FIL_tdstPixel_ *p_stColor, float fDivisor)
 {
     switch (p_stColor->lType)
     {
-    case 0:
+    case FIL_C_lPixelInteger:
         p_stColor->a4_uComponent[2].ulValue *= 1.0f / fDivisor;
         p_stColor->a4_uComponent[1].ulValue *= 1.0f / fDivisor;
         p_stColor->a4_uComponent[0].ulValue *= 1.0f / fDivisor;
         p_stColor->a4_uComponent[3].ulValue *= 1.0f / fDivisor;
         break;
-    case 1:
+    case FIL_C_lPixelFloat:
         p_stColor->a4_uComponent[0].fValue /= fDivisor;
         p_stColor->a4_uComponent[1].fValue /= fDivisor;
         p_stColor->a4_uComponent[2].fValue /= fDivisor;
@@ -271,7 +265,7 @@ void FUN_0055b160(struct FIL_tdstPixel_ *p_stColor, float fDivisor)
     }
 }
 
-void FUN_0055b220(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, unsigned long ulFormat)
+void FIL_fn_vHalvePictureWidth(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, unsigned long ulFormat)
 {
     unsigned long ulWidth, ulHeight;
     unsigned char *p_ucDst, *p_ucSrc, *p_ucEnd;
@@ -305,22 +299,22 @@ void FUN_0055b220(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, 
     p_ucSrc = (unsigned char *)p_ulSrc;
     p_ucDst = (unsigned char *)p_ulDst;
     p_ucEnd = p_ucDst + p_stSource->ucBytesPerPixel * ulHeight * ulWidth;
-    if (p_stSource->ulFormat == 888)
+    if (p_stSource->ulFormat == FIL_C_ulFormat888)
     {
         while (p_ucDst < p_ucEnd)
         {
-            stColor1.lType = 0;
+            stColor1.lType = FIL_C_lPixelInteger;
             stColor1.a4_uComponent[2].ulValue = p_ucSrc[0];
             stColor1.a4_uComponent[1].ulValue = p_ucSrc[1];
             stColor1.a4_uComponent[0].ulValue = p_ucSrc[2];
             stColor1.a4_uComponent[3].ulValue = 0;
-            stColor2.lType = 0;
+            stColor2.lType = FIL_C_lPixelInteger;
             stColor2.a4_uComponent[2].ulValue = p_ucSrc[3];
             stColor2.a4_uComponent[1].ulValue = p_ucSrc[4];
             stColor2.a4_uComponent[0].ulValue = p_ucSrc[5];
             stColor2.a4_uComponent[3].ulValue = 0;
-            FUN_0055b0f0(&stColor1, &stColor2);
-            FUN_0055b160(&stColor1, 2.0f);
+            FIL_fn_vAddPixel(&stColor1, &stColor2);
+            FIL_fn_vDividePixel(&stColor1, 2.0f);
             p_ucDst[0] = (unsigned char)stColor1.a4_uComponent[2].ulValue;
             p_ucDst[1] = (unsigned char)stColor1.a4_uComponent[1].ulValue;
             p_ucDst[2] = (unsigned char)stColor1.a4_uComponent[0].ulValue;
@@ -328,11 +322,11 @@ void FUN_0055b220(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, 
             p_ucSrc += 6;
         }
     }
-    else if (p_stSource->ulFormat == 8888)
+    else if (p_stSource->ulFormat == FIL_C_ulFormat8888)
     {
         while (p_ulDst < p_ulEnd)
         {
-            if (ulFormat == 1555)
+            if (ulFormat == FIL_C_ulFormat1555)
             {
                 ulAlpha = ((p_ulSrc[0] & 0xFF000000) == 0xFF000000 && (p_ulSrc[1] & 0xFF000000) == 0xFF000000) ? 0xFF000000 : 0;
                 *p_ulDst = (((p_ulSrc[1] >> 1) & 0x7F7F7F) + ((p_ulSrc[0] >> 1) & 0x7F7F7F)) | ulAlpha;
@@ -343,7 +337,7 @@ void FUN_0055b220(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, 
             p_ulSrc += 2;
         }
     }
-    else if (p_stSource->ulFormat == 565)
+    else if (p_stSource->ulFormat == FIL_C_ulFormat565)
     {
         while (p_uwDst < p_uwEnd)
         {
@@ -352,7 +346,7 @@ void FUN_0055b220(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, 
             p_uwSrc += 2;
         }
     }
-    else if (p_stSource->ulFormat == 4444)
+    else if (p_stSource->ulFormat == FIL_C_ulFormat4444)
     {
         while (p_uwDst < p_uwEnd)
         {
@@ -361,7 +355,7 @@ void FUN_0055b220(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, 
             p_uwSrc += 2;
         }
     }
-    else if (p_stSource->ulFormat == 1555)
+    else if (p_stSource->ulFormat == FIL_C_ulFormat1555)
     {
         while (p_uwDst < p_uwEnd)
         {
@@ -372,7 +366,7 @@ void FUN_0055b220(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, 
     }
 }
 
-void FUN_0055b510(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, unsigned long ulFormat)
+void FIL_fn_vHalvePictureHeight(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, unsigned long ulFormat)
 {
     unsigned long ulWidth, ulHeight;
     long x, y;
@@ -404,24 +398,24 @@ void FUN_0055b510(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, 
     p_uwDst = (unsigned short *)p_ulDst;
     p_ucSrc = (unsigned char *)p_ulSrc;
     p_ucDst = (unsigned char *)p_ulDst;
-    if (p_stSource->ulFormat == 888)
+    if (p_stSource->ulFormat == FIL_C_ulFormat888)
     {
         for (y = 0; y < (long)ulHeight; y++)
         {
             for (x = 0; x < (long)ulWidth; x++)
             {
-                stColor1.lType = 0;
+                stColor1.lType = FIL_C_lPixelInteger;
                 stColor1.a4_uComponent[2].ulValue = p_ucSrc[0];
                 stColor1.a4_uComponent[1].ulValue = p_ucSrc[1];
                 stColor1.a4_uComponent[0].ulValue = p_ucSrc[2];
                 stColor1.a4_uComponent[3].ulValue = 0;
-                stColor2.lType = 0;
+                stColor2.lType = FIL_C_lPixelInteger;
                 stColor2.a4_uComponent[2].ulValue = p_ucSrc[p_stSource->ulWidth * 3];
                 stColor2.a4_uComponent[1].ulValue = p_ucSrc[p_stSource->ulWidth * 3 + 1];
                 stColor2.a4_uComponent[0].ulValue = p_ucSrc[p_stSource->ulWidth * 3 + 2];
                 stColor2.a4_uComponent[3].ulValue = 0;
-                FUN_0055b0f0(&stColor1, &stColor2);
-                FUN_0055b160(&stColor1, 2.0f);
+                FIL_fn_vAddPixel(&stColor1, &stColor2);
+                FIL_fn_vDividePixel(&stColor1, 2.0f);
                 p_ucDst[0] = (unsigned char)stColor1.a4_uComponent[2].ulValue;
                 p_ucDst[1] = (unsigned char)stColor1.a4_uComponent[1].ulValue;
                 p_ucDst[2] = (unsigned char)stColor1.a4_uComponent[0].ulValue;
@@ -431,13 +425,13 @@ void FUN_0055b510(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, 
             p_ucSrc += p_stSource->ulWidth * 3;
         }
     }
-    if (p_stSource->ulFormat == 8888)
+    if (p_stSource->ulFormat == FIL_C_ulFormat8888)
     {
         for (y = 0; y < (long)ulHeight; y++)
         {
             for (x = 0; x < (long)ulWidth; x++)
             {
-                if (ulFormat == 1555)
+                if (ulFormat == FIL_C_ulFormat1555)
                 {
                     ulAlpha = ((p_ulSrc[0] & 0xFF000000) == 0xFF000000 && (p_ulSrc[p_stSource->ulWidth] & 0xFF000000) == 0xFF000000) ? 0xFF000000 : 0;
                     *p_ulDst = (((p_ulSrc[p_stSource->ulWidth] >> 1) & 0x7F7F7F) + ((p_ulSrc[0] >> 1) & 0x7F7F7F)) | ulAlpha;
@@ -450,7 +444,7 @@ void FUN_0055b510(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, 
             p_ulSrc += p_stSource->ulWidth;
         }
     }
-    else if (p_stSource->ulFormat == 565)
+    else if (p_stSource->ulFormat == FIL_C_ulFormat565)
     {
         for (y = 0; y < (long)ulHeight; y++)
         {
@@ -463,7 +457,7 @@ void FUN_0055b510(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, 
             p_uwSrc += p_stSource->ulWidth;
         }
     }
-    else if (p_stSource->ulFormat == 4444)
+    else if (p_stSource->ulFormat == FIL_C_ulFormat4444)
     {
         for (y = 0; y < (long)ulHeight; y++)
         {
@@ -476,7 +470,7 @@ void FUN_0055b510(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, 
             p_uwSrc += p_stSource->ulWidth;
         }
     }
-    else if (p_stSource->ulFormat == 1555)
+    else if (p_stSource->ulFormat == FIL_C_ulFormat1555)
     {
         for (y = 0; y < (long)ulHeight; y++)
         {
@@ -491,11 +485,11 @@ void FUN_0055b510(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, 
     }
 }
 
-void FUN_0055b8c0(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, unsigned long ulFormat)
+void FIL_fn_vHalvePicture(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, unsigned long ulFormat)
 {
     struct FIL_tdstGF_ stTemp;
 
-    FUN_0055b220(&stTemp, p_stSource, ulFormat);
-    FUN_0055b510(p_stDest, &stTemp, ulFormat);
-    FUN_0055af10(&stTemp);
+    FIL_fn_vHalvePictureWidth(&stTemp, p_stSource, ulFormat);
+    FIL_fn_vHalvePictureHeight(p_stDest, &stTemp, ulFormat);
+    FIL_fn_vFreePicture(&stTemp);
 }

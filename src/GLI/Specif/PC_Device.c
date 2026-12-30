@@ -709,7 +709,7 @@ void GLI_vAskToTakePicture(void)
     GLI_g_stSnapShot.ulHeight = 512;
     GLI_g_stSnapShot.ucNumberOfLod = 0;
     GLI_g_stSnapShot.ucBytesPerPixel = 3;
-    GLI_g_stSnapShot.ulFormat = 888;
+    GLI_g_stSnapShot.ulFormat = FIL_C_ulFormat888;
     GLI_g_stSnapShot.p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(512 * 512 * 3, 1);
     FUN_004914d0(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[4], GLI_g_stSnapShot.ulWidth, GLI_g_stSnapShot.ulHeight, GLI_g_stSnapShot.p_ucBitMap);
 }
@@ -728,13 +728,13 @@ void GLI_vSaveSnapShot(char *p_szName)
 
     sprintf(szPath, "%s%s.%s", "SnapShot\\", p_szName, GLI_g_szSnapShotFormat);
     if (!_stricmp(GLI_g_szSnapShotFormat, "Bmp"))
-        FUN_0055c850(szPath, &GLI_g_stSnapShot);
+        FIL_fn_vSaveBMP(szPath, &GLI_g_stSnapShot);
     else if (!_stricmp(GLI_g_szSnapShotFormat, "Jpg"))
-        FUN_0055cfd0(szPath, &GLI_g_stSnapShot);
+        FIL_fn_vSaveJPG(szPath, &GLI_g_stSnapShot);
     else if (!_stricmp(GLI_g_szSnapShotFormat, "Png"))
-        FUN_0055cb70(szPath, &GLI_g_stSnapShot);
+        FIL_fn_vSavePNG(szPath, &GLI_g_stSnapShot);
     else if (!_stricmp(GLI_g_szSnapShotFormat, "Gf"))
-        FUN_0055b900(szPath, &GLI_g_stSnapShot);
+        FIL_fn_vSaveGF(szPath, &GLI_g_stSnapShot);
 }
 
 void GLI_vFreeSnapShot(void)

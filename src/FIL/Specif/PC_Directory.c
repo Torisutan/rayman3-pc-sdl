@@ -53,7 +53,7 @@ void __cdecl FIL_fn_vSearchInFile(struct FIL_tdstFileNameList_* hFileNameList,
     }
 }
 
-void FUN_0055e1c0(struct FIL_tdstPictureFile_ *p_stFile, char *p_szName, char *p_szMode, unsigned char bInMemory)
+void FIL_fn_vOpenPictureFile(struct FIL_tdstPictureFile_ *p_stFile, char *p_szName, char *p_szMode, unsigned char bInMemory)
 {
     if (!bInMemory)
     {
@@ -69,7 +69,7 @@ void FUN_0055e1c0(struct FIL_tdstPictureFile_ *p_stFile, char *p_szName, char *p
     }
 }
 
-void FUN_0055e200(struct FIL_tdstPictureFile_ *p_stFile)
+void FIL_fn_vClosePictureFile(struct FIL_tdstPictureFile_ *p_stFile)
 {
     if (!p_stFile->bInMemory)
         fclose((FILE *)p_stFile->p_cData);
@@ -93,7 +93,7 @@ unsigned long FIL_fn_ulWritePictureFile(void *p_vBuffer, unsigned long ulSize, u
     return ulSize * ulNumber;
 }
 
-void FUN_0055e2c0(struct FIL_tdstPictureFile_ *p_stFile, long lOffset)
+void FIL_fn_vSeekPictureFile(struct FIL_tdstPictureFile_ *p_stFile, long lOffset)
 {
     if (!p_stFile->bInMemory)
         fseek((FILE *)p_stFile->p_cData, lOffset, SEEK_SET);
