@@ -11,6 +11,11 @@ extern "C" {
 #include "SCT.h"
 #include "TXT.h"
 #include "ago.h"
+#include "GLI/u_Draw.h"
+#include "GLI/Specif/PC_DrawAGO2.h"
+#include "GLI/Specif/PC_DrawObj.h"
+#include "GLI/Specif/PC_Quads.h"
+#include "GLI/Specif/u_draw.h"
 }
 #include "ago/AGO3.h"
 
@@ -19,7 +24,7 @@ inline void* operator new(size_t, void* p)
     return p;
 }
 
-unsigned int AGO3_g_Parts[2048];
+unsigned int AGO3_g_Parts[AGO3_C_NbParts];
 unsigned int g_hLastAllocatedAGO3;
 int g_bReInitAGO;
 unsigned int g_dwAGOHandle;
@@ -42,43 +47,25 @@ static const int AGO3_C_HUShape[25] =
     53, 57, 62, 67, 74, 80, 87, 95, 106, 118
 };
 
-extern "C" void FUN_00485870(ACP_tdxHandleOfMaterial hMaterial);
-extern "C" void GLI_vDrawWorldQuadWithUVsAndFade(GLD_tdstViewportAttributes_* hVp, MTH3D_tdstVector_* p_stP1, MTH3D_tdstVector_* p_stP2, MTH3D_tdstVector_* p_stP3, MTH3D_tdstVector_* p_stP4, float fU0, float fV0, float fU1, float fV1, GLI_tdstMaterial_* hMaterial, float fAlpha, float fFade);
-extern "C" int GLI_vDrawWorldSpriteWithUVsOrientedOpt(MTH3D_tdstVector_* param0, GLI_tdstMaterial_* hVisualMaterial, float SizeX, float SizeY, float U1, float V1, float U2, float V2, GLD_tdstViewportAttributes_* _p_stViewport, unsigned int AnimTime, float fAngle);
-extern "C" void GLI_vDrawWorldQuadWithUVsAndAlpha(GLD_tdstViewportAttributes_* hVp, float* x1, float* x2, float* x3, float* x4, float U1, float V1, float U2, float V2, float fAlpha1, float fAlpha2, float fAlpha3, float fAlpha4, GLI_tdstMaterial_* pMaterial);
-extern "C" void GLI_v_CalculateVectorsFor3DRain(MAT_tdstTransformation_* pInvertedCam, MTH3D_tdstVector_* pDirection, float sx, float sy);
-extern "C" MTH3D_tdstVector_ GLI_g_stXVect;
-extern "C" MTH3D_tdstVector_ GLI_g_stYVect;
-extern "C" void GLI_vDrawWorldOrthoPlanarOrientedSprite(float* param0, void* pMaterial, float fscaleX, float fscaleY, GLD_tdstViewportAttributes_* _p_stViewport, MTH3D_tdstVector_* p_stV1, MTH3D_tdstVector_* p_stV2, float fAngle);
-extern "C" int GLI_vDrawWorldSpriteColor(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY, GLD_tdstViewportAttributes_* _p_stViewport, unsigned int AnimTime, unsigned int ulColor);
-extern "C" int GLI_vDrawWorldOrthoPlanarSpriteColor(MTH3D_tdstVector_* param0, GLI_tdstMaterial_* hVisualMaterial, float SizeX, float SizeY, GLD_tdstViewportAttributes_* _p_stViewport, unsigned int AnimTime, MTH3D_tdstVector_* p_stV1, MTH3D_tdstVector_* p_stV2, unsigned int ulColor);
 
-extern "C" float AGO2_g_pfCosTable[];
 extern "C" float* p_fCosTable = AGO2_g_pfCosTable;
+
+/* the table has 512 values for 2 pi */
+#define AGO3_C_xAngleToIndex 81.48733f
 
 inline float AGO3_xFastSin(float xAngle)
 {
-    return p_fCosTable[(int)(xAngle * 81.48733f) & 0x1ff];
+    return p_fCosTable[(int)(xAngle * AGO3_C_xAngleToIndex) & 0x1ff];
 }
 
 inline float AGO3_xFastCos(float xAngle)
 {
-    return p_fCosTable[((int)(xAngle * 81.48733f) + 0x80) & 0x1ff];
+    return p_fCosTable[((int)(xAngle * AGO3_C_xAngleToIndex) + 0x80) & 0x1ff];
 }
 
-extern "C" void GLI_vEnableDepthTest(void);
-extern "C" void GLI_vDisableDepthTest(void);
-extern "C" int GLI_g_UseAlphaTest;
-extern "C" int GLI_vDrawWorldOrthoPlanarSprite(MTH3D_tdstVector_* p_stPosition, GLI_tdstMaterial_* hVisualMaterial, float SizeX, float SizeY, GLD_tdstViewportAttributes_* p_stViewport, unsigned int AnimTime, MTH3D_tdstVector_* p_stV1, MTH3D_tdstVector_* p_stV2);
-extern "C" void GLI_vDrawWorldSemiLookatSpriteWithUVs(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector_* p_stDirection, GLI_tdstMaterial_* hMaterial, float fSize, GLD_tdstViewportAttributes_* hVp, float fU0, float fV0, float fU1, float fV1);
 
-extern "C" void FUN_004a8350(void);
-extern "C" unsigned int AGO3_dwGetLastHandle(void);
-extern "C" void AGO3_DisplayTransitionMessage(GLD_tdstViewportAttributes_* hVp);
 
 int AGO3_LinkChainComputing::m_hHandle;
-
-extern unsigned int AGO_G_CurrentVU1Frame;
 
 int AGO3_FistSmoke::m_hHandle;
 
@@ -184,21 +171,21 @@ void AGO3_Transition::Display(GLD_tdstViewportAttributes_* hVp)
 
 void AGO3_vInit(void)
 {
-    FUN_004a8350();
+    AGO3_vRemoveAllParts();
     memset(AGO3_g_Parts, 0, sizeof(AGO3_g_Parts));
 }
 
-static unsigned int DAT_005c1098 = 0xFFFFFFFF;
+static unsigned int gs_ulLastProcessedTrame = 0xFFFFFFFF;
 
 void AGO3_vProcessAll(void)
 {
     unsigned int i;
     unsigned int* p = AGO3_g_Parts;
 
-    if (DAT_005c1098 == g_stEngineStructure.stEngineTimer.ulTrameNumber)
+    if (gs_ulLastProcessedTrame == g_stEngineStructure.stEngineTimer.ulTrameNumber)
         return;
-    DAT_005c1098 = g_stEngineStructure.stEngineTimer.ulTrameNumber;
-    for (i = 2048; i != 0; i--, p++)
+    gs_ulLastProcessedTrame = g_stEngineStructure.stEngineTimer.ulTrameNumber;
+    for (i = AGO3_C_NbParts; i != 0; i--, p++)
     {
         if (*p)
             ((AGO3_Part*)AGO2_MEM_GetPointerFromHandle(*p))->Process();
@@ -211,7 +198,7 @@ void AGO3_vDisplayAll(GLD_tdstViewportAttributes_* hVp)
     unsigned int i;
 
     xAlphaTemp = GLI_vGetGlobalAlpha();
-    for (i = 0; i < 2048; i++)
+    for (i = 0; i < AGO3_C_NbParts; i++)
     {
         if (AGO3_g_Parts[i])
         {
@@ -232,7 +219,7 @@ void AGO3_vBurryDiedParts(void)
 
     if (AGO_g_WasDisplayedInMirror_DoNOT_Burry || fn_bIsEngineInPause() || EngineIsFrozen())
         return;
-    for (i = 0; i < 2048; i++)
+    for (i = 0; i < AGO3_C_NbParts; i++)
     {
         if (AGO3_g_Parts[i])
         {
@@ -248,12 +235,12 @@ void AGO3_vBurryDiedParts(void)
     }
 }
 
-void FUN_004a8350(void)
+void AGO3_vRemoveAllParts(void)
 {
     unsigned int i;
     AGO3_Part* pPart;
 
-    for (i = 0; i < 2048; i++)
+    for (i = 0; i < AGO3_C_NbParts; i++)
     {
         if (AGO3_g_Parts[i])
         {
@@ -621,7 +608,7 @@ void AGO3_WaveEnvelopedFist::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector
         m_Position = *pPosition;
         m_pMat1 = pMat1;
         m_fCreationTime = g_ffFrameTime;
-        FUN_00485870(m_pMat1);
+        GLI_vMakeMaterialOfFist(m_pMat1);
     }
     pSpriteData = &m_stSprite[ulFist][m_a_ulFirstFree[ulFist]];
     fOneMinusColor = 1.0f - fColor;
@@ -818,7 +805,7 @@ void AGO3_WaveEnvelopedFist2::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVecto
         m_Position = *pPosition;
         m_pMat1 = pMat1;
         m_fCreationTime = g_ffFrameTime;
-        FUN_00485870(m_pMat1);
+        GLI_vMakeMaterialOfFist(m_pMat1);
     }
     pSpriteData = &m_stSprite[ulFist][m_a_ulFirstFree[ulFist]];
     fOneMinusColor = 1.0f - fColor;
@@ -2022,7 +2009,7 @@ void AGO3_HurricaneUpper::Display(GLD_tdstViewportAttributes_* hVp)
             Position.xZ = pSpriteData->fPositionZ;
             if (pSpriteData->fTransparency >= 0.0f) {
                 GLI_vSetGlobalAlpha(pSpriteData->fTransparency);
-                GLI_vDrawWorldOrthoPlanarOrientedSprite((float*)&Position, m_pMat1, pSpriteData->fSize, pSpriteData->fSize, hVp, pSpriteData->pstInitialPosition, pSpriteData->pstAdditionnalVector, fAngle);
+                GLI_vDrawWorldOrthoPlanarOrientedSprite((MTH3D_tdstVector_*)&Position, m_pMat1, pSpriteData->fSize, pSpriteData->fSize, hVp, pSpriteData->pstInitialPosition, pSpriteData->pstAdditionnalVector, fAngle);
             }
             fAngle += 0.34906585f;
             pSpriteData++;
@@ -2032,13 +2019,13 @@ void AGO3_HurricaneUpper::Display(GLD_tdstViewportAttributes_* hVp)
     }
 }
 
-static const float DAT_005aa3cc = 1.0f;
-static const float DAT_005aa3d0 = 2.0f;
-static const float DAT_005aa3d4 = 0.5f;
-static const float DAT_005aa3d8 = 85.0f;
-static const float DAT_005aa3dc = 0.4f;
-static const float DAT_0063e0f0 = DAT_005aa3cc / 3.0f;
-static const float DAT_0063e1a0 = DAT_005aa3d0 / 3.0f;
+static const float AGO3_C_xRippleLength = 1.0f;
+static const float AGO3_C_xRippleGrowth = 2.0f;
+static const float AGO3_C_xRippleDuration = 0.5f;
+static const float AGO3_C_xRippleFade = 85.0f;
+static const float AGO3_C_xRippleGap = 0.4f;
+static const float AGO3_C_xRippleLengthStep = AGO3_C_xRippleLength / 3.0f;
+static const float AGO3_C_xRippleGrowthStep = AGO3_C_xRippleGrowth / 3.0f;
 
 AGO3_CanRipple::AGO3_CanRipple(void)
 {
@@ -2053,7 +2040,7 @@ AGO3_CanRipple::AGO3_CanRipple(void)
     pSpriteData = m_a_stSprite;
     for (ulSprite = 0; ulSprite < 4; ulSprite++)
     {
-        pSpriteData->ulType = ulSprite ? 1 : 0;
+        pSpriteData->ulType = ulSprite ? AGO3_C_ulRippleIsShown : AGO3_C_ulRippleFadesIn;
         pSpriteData++;
     }
 }
@@ -2082,7 +2069,7 @@ void AGO3_CanRipple::Init(MTH3D_tdstVector_* p_stStartingPosition, MTH3D_tdstVec
         pSpriteData = &m_a_stSprite[m_ulFirstSprite];
         for (ulSprite = 0; ulSprite < 4; ulSprite++)
         {
-            pSpriteData->ulType = (ulSprite == 0) ? 0 : 2;
+            pSpriteData->ulType = (ulSprite == 0) ? AGO3_C_ulRippleFadesIn : AGO3_C_ulRippleIsHidden;
             pSpriteData++;
         }
     }
@@ -2100,60 +2087,60 @@ void AGO3_CanRipple::Process(void)
     unsigned int ulSprite;
     AGO3_CR_SpriteData* pSpriteData;
     m_fTime += g_fTimeDifference;
-    if (m_fTime >= DAT_005aa3d4)
+    if (m_fTime >= AGO3_C_xRippleDuration)
         bGenerateNewSprite = 1;
     else
         bGenerateNewSprite = 0;
-    fPercentage = m_fTime / DAT_005aa3d4;
+    fPercentage = m_fTime / AGO3_C_xRippleDuration;
     if (!m_bRegeneration)
     {
         m_fTime2 += g_fTimeDifference;
-        ulSpriteLimit = m_fTime2 > 0.0f ? (unsigned int)(MTH_tdllInteger)(m_fTime2 / DAT_005aa3d4) : 0;
+        ulSpriteLimit = m_fTime2 > 0.0f ? (unsigned int)(MTH_tdllInteger)(m_fTime2 / AGO3_C_xRippleDuration) : 0;
         if (ulSpriteLimit >= 3)
             m_Finished = 1;
     }
-    fMultiplier = 1.0f + DAT_0063e1a0 * fPercentage;
-    fTransparency = 255.0f + DAT_005aa3d8 - DAT_005aa3d8 * fPercentage;
-    fPosition = DAT_0063e0f0 * fPercentage;
+    fMultiplier = 1.0f + AGO3_C_xRippleGrowthStep * fPercentage;
+    fTransparency = 255.0f + AGO3_C_xRippleFade - AGO3_C_xRippleFade * fPercentage;
+    fPosition = AGO3_C_xRippleLengthStep * fPercentage;
     ulSprite = m_ulFirstSprite;
     pSpriteData = &m_a_stSprite[ulSprite];
     for (ulSprite2 = 0; ulSprite2 < 4; ulSprite2++)
     {
-        if (pSpriteData->ulType == 0)
+        if (pSpriteData->ulType == AGO3_C_ulRippleFadesIn)
         {
             if (bGenerateNewSprite)
-                pSpriteData->ulType = 1;
+                pSpriteData->ulType = AGO3_C_ulRippleIsShown;
             else
                 pSpriteData->fTransparency = 255.0f * fPercentage;
         }
-        if (pSpriteData->ulType == 1)
+        if (pSpriteData->ulType == AGO3_C_ulRippleIsShown)
             pSpriteData->fTransparency = fTransparency;
         pSpriteData->fSize = m_fMainSize * fMultiplier;
         pSpriteData->fPosition = fPosition;
-        fMultiplier += DAT_0063e1a0;
-        fTransparency -= DAT_005aa3d8;
-        fPosition += DAT_0063e0f0;
+        fMultiplier += AGO3_C_xRippleGrowthStep;
+        fTransparency -= AGO3_C_xRippleFade;
+        fPosition += AGO3_C_xRippleLengthStep;
         ulSprite++;
         ulSprite &= 3;
         pSpriteData = &m_a_stSprite[ulSprite];
     }
     if (bGenerateNewSprite)
     {
-        m_fTime -= DAT_005aa3d4;
+        m_fTime -= AGO3_C_xRippleDuration;
         m_ulFirstSprite = (m_ulFirstSprite + 3) & 3;
         pSpriteData = &m_a_stSprite[m_ulFirstSprite];
         if (m_bRegeneration)
         {
-            fPercentage = m_fTime / DAT_005aa3d4;
-            pSpriteData->fSize = m_fMainSize * (1.0f + DAT_0063e1a0 * fPercentage);
+            fPercentage = m_fTime / AGO3_C_xRippleDuration;
+            pSpriteData->fSize = m_fMainSize * (1.0f + AGO3_C_xRippleGrowthStep * fPercentage);
             pSpriteData->fTransparency = 255.0f * fPercentage;
-            pSpriteData->fPosition = DAT_0063e0f0 * fPercentage + m_Position.Vector[m_ulDirection];
-            pSpriteData->ulType = 0;
+            pSpriteData->fPosition = AGO3_C_xRippleLengthStep * fPercentage + m_Position.Vector[m_ulDirection];
+            pSpriteData->ulType = AGO3_C_ulRippleFadesIn;
         }
         else
         {
             pSpriteData->fTransparency = 0.0f;
-            pSpriteData->ulType = 2;
+            pSpriteData->ulType = AGO3_C_ulRippleIsHidden;
         }
     }
 }
@@ -2177,7 +2164,7 @@ void AGO3_CanRipple::Display(GLD_tdstViewportAttributes_* hVp)
     fWay = 1.0f;
     while (ulNumRipples--)
     {
-        fFirstPosition = m_Position.Vector[m_ulDirection] + fWay * (DAT_005aa3dc * 0.5f);
+        fFirstPosition = m_Position.Vector[m_ulDirection] + fWay * (AGO3_C_xRippleGap * 0.5f);
         for (ulSprite2 = 0; ulSprite2 < 4; ulSprite2++)
         {
             stposition.xZ = fFirstPosition + pSpriteData->fPosition * fWay;
@@ -2901,7 +2888,7 @@ void AGO3_DisplayDigitalScore(GLD_tdstViewportAttributes_* hVp)
         ((AGO3_DigitalScoreDisplay*)AGO2_MEM_GetPointerFromHandle(AGO3_DigitalScoreDisplay::m_a_hHandle[1]))->DisplayScore(hVp);
 }
 
-static const float DAT_005aa618 = 0.09375f;
+static const float AGO3_C_xDigitHeight = 0.09375f;
 const float AGO3_DigitalScoreDisplay::m_a_fDigitUV[10][2] =
 {
     { 0.9140625f, 0.84375f }, { 0.9140625f, 0.75f }, { 0.9140625f, 0.65625f }, { 0.9140625f, 0.5625f }, { 0.9140625f, 0.46875f },
@@ -2926,7 +2913,7 @@ int AGO3_DigitalScoreDisplay::m_bVisible[2] = { 1, 0 };
 float AGO3_DigitalScoreDisplay::m_a_fVibrationRange[4] = { 0.0f, 0.5f, 0.7f, 1.0f };
 float AGO3_DigitalScoreDisplay::m_a_fVibrationDelay[2] = { 2.0f, 4.0f };
 unsigned int AGO3_DigitalScoreDisplay::m_dwComboID = 1;
-float AGO3_DigitalScoreDisplay::m_fHeightDifference = 0.5f * (m_a_fDigitSize[1] - DAT_005aa618);
+float AGO3_DigitalScoreDisplay::m_fHeightDifference = 0.5f * (m_a_fDigitSize[1] - AGO3_C_xDigitHeight);
 int AGO3_DigitalScoreDisplay::m_a_hHandle[2];
 float AGO3_DigitalScoreDisplay::m_fSpinningTime[2];
 float AGO3_DigitalScoreDisplay::m_fSpinningBaseTime[2];
@@ -3017,7 +3004,7 @@ void AGO3_DigitalScoreDisplay::DesInit(void)
     m_bVisible[0] = 1;
     m_bVisible[1] = 0;
     m_fComboTime = 0;
-    m_dwComboStatus = 0;
+    m_dwComboStatus = AGO3_C_dwComboIsHidden;
     m_a_fComboPositionOnScreen[2][1] = m_a_fComboPositionOnScreen[0][1];
     m_fSpinningTime[m_hHandleID] = 0;
     m_fSpinningBaseTime[m_hHandleID] = 0;
@@ -3025,10 +3012,10 @@ void AGO3_DigitalScoreDisplay::DesInit(void)
     m_a_fScoreToAddPerSec[m_hHandleID] = 0;
 }
 
-static const float DAT_005aa6d0 = 1.0f;
-static const float DAT_005aa6d4 = 0.1f;
+static const float AGO3_C_xComboImpulse = 1.0f;
+static const float AGO3_C_xComboBlinkDuration = 0.1f;
 
-void AGO3_DigitalScoreDisplay::FUN_004ae000(void)
+void AGO3_DigitalScoreDisplay::ResetScore(void)
 {
     unsigned int i;
 
@@ -3041,13 +3028,13 @@ void AGO3_DigitalScoreDisplay::FUN_004ae000(void)
     }
 }
 
-void AGO3_DigitalScoreDisplay::FUN_004ae040(void)
+void AGO3_DigitalScoreDisplay::ResetDisplay(void)
 {
     m_a_hHandle[m_hHandleID] = 0;
     m_bVisible[0] = 1;
     m_bVisible[1] = 0;
     m_fComboTime = 0.0f;
-    m_dwComboStatus = 0;
+    m_dwComboStatus = AGO3_C_dwComboIsHidden;
     m_a_fComboPositionOnScreen[2][1] = m_a_fComboPositionOnScreen[0][1];
     m_fSpinningTime[m_hHandleID] = 0.0f;
     m_fSpinningBaseTime[m_hHandleID] = 0.0f;
@@ -3077,7 +3064,7 @@ void AGO3_DigitalScoreDisplay::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVect
     }
     if (m_bFirstTime)
     {
-        FUN_004ae000();
+        ResetScore();
         m_bFirstTime = 0;
         m_a_fVibrationDisplacement[m_hHandleID] = 0;
     }
@@ -3090,26 +3077,26 @@ void AGO3_DigitalScoreDisplay::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVect
     }
     if (pDirection->xX == 1.0f)
     {
-        FUN_004ae000();
+        ResetScore();
     }
     else if (pDirection->xX == 0.0f)
     {
         if (m_hHandleID == 1)
         {
-            if (m_dwComboStatus == 3)
+            if (m_dwComboStatus == AGO3_C_dwComboLeaves)
             {
                 if (m_fComboSpeed == -1.0f)
                 {
                     m_bVisible[1] = 1;
-                    m_dwComboStatus = 2;
+                    m_dwComboStatus = AGO3_C_dwComboIsShown;
                     m_a_fComboPositionOnScreen[2][1] = m_a_fComboPositionOnScreen[1][1];
                     m_fComboSpeed = 0.0f;
-                    m_fImpulse = DAT_005aa6d0;
+                    m_fImpulse = AGO3_C_xComboImpulse;
                 }
                 else
                 {
                     m_fComboTime = m_fComboSpeed - m_fComboTime;
-                    m_dwComboStatus = 1;
+                    m_dwComboStatus = AGO3_C_dwComboEnters;
                 }
             }
             else if (!m_bVisible[1])
@@ -3117,14 +3104,14 @@ void AGO3_DigitalScoreDisplay::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVect
                 if (m_fComboSpeed == -1.0f)
                 {
                     m_bVisible[1] = 1;
-                    m_dwComboStatus = 2;
+                    m_dwComboStatus = AGO3_C_dwComboIsShown;
                     m_a_fComboPositionOnScreen[2][1] = m_a_fComboPositionOnScreen[1][1];
                     m_fComboSpeed = 0.0f;
-                    m_fImpulse = DAT_005aa6d0;
+                    m_fImpulse = AGO3_C_xComboImpulse;
                 }
                 else
                 {
-                    m_dwComboStatus = 1;
+                    m_dwComboStatus = AGO3_C_dwComboEnters;
                 }
             }
         }
@@ -3137,20 +3124,20 @@ void AGO3_DigitalScoreDisplay::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVect
     {
         if (m_hHandleID == 1)
         {
-            if (m_dwComboStatus == 1)
+            if (m_dwComboStatus == AGO3_C_dwComboEnters)
             {
                 if (m_fComboSpeed == -1.0f)
                 {
                     m_a_fComboPositionOnScreen[2][1] = m_a_fComboPositionOnScreen[0][1];
                     m_bVisible[1] = 0;
-                    m_dwComboStatus = 0;
+                    m_dwComboStatus = AGO3_C_dwComboIsHidden;
                     m_fComboSpeed = 0.0f;
-                    m_fImpulse = -DAT_005aa6d0;
+                    m_fImpulse = -AGO3_C_xComboImpulse;
                 }
                 else
                 {
                     m_fComboTime = m_fComboSpeed - m_fComboTime;
-                    m_dwComboStatus = 3;
+                    m_dwComboStatus = AGO3_C_dwComboLeaves;
                 }
             }
             else if (m_bVisible[1] == 1)
@@ -3159,13 +3146,13 @@ void AGO3_DigitalScoreDisplay::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVect
                 {
                     m_a_fComboPositionOnScreen[2][1] = m_a_fComboPositionOnScreen[0][1];
                     m_bVisible[1] = 0;
-                    m_dwComboStatus = 0;
+                    m_dwComboStatus = AGO3_C_dwComboIsHidden;
                     m_fComboSpeed = 0.0f;
-                    m_fImpulse = -DAT_005aa6d0;
+                    m_fImpulse = -AGO3_C_xComboImpulse;
                 }
                 else
                 {
-                    m_dwComboStatus = 3;
+                    m_dwComboStatus = AGO3_C_dwComboLeaves;
                 }
             }
         }
@@ -3270,24 +3257,24 @@ void AGO3_DigitalScoreDisplay::Process(void)
     {
         if (m_hHandleID == 1)
         {
-            if (m_dwComboStatus == 1)
+            if (m_dwComboStatus == AGO3_C_dwComboEnters)
             {
                 m_fComboTime += g_fTimeDifference;
                 if (m_fComboTime >= m_fComboSpeed)
                 {
                     m_fComboTime = m_fComboSpeed;
-                    m_dwComboStatus = 2;
+                    m_dwComboStatus = AGO3_C_dwComboIsShown;
                 }
                 fPercentage = m_fComboTime * m_fInvComboSpeed;
                 m_a_fComboPositionOnScreen[2][1] = (1.0f - fPercentage) * m_a_fComboPositionOnScreen[0][1] + fPercentage * m_a_fComboPositionOnScreen[1][1];
             }
-            else if (m_dwComboStatus == 3)
+            else if (m_dwComboStatus == AGO3_C_dwComboLeaves)
             {
                 m_fComboTime += g_fTimeDifference;
                 if (m_fComboTime >= m_fComboSpeed)
                 {
                     m_fComboTime = m_fComboSpeed;
-                    m_dwComboStatus = 0;
+                    m_dwComboStatus = AGO3_C_dwComboIsHidden;
                     m_bVisible[1] = 0;
                 }
                 fPercentage = m_fComboTime * m_fInvComboSpeed;
@@ -3379,9 +3366,9 @@ void AGO3_DigitalScoreDisplay::Process(void)
             m_a_fVibrationDisplacement[m_hHandleID] = AGO3_xFastCos(fVibrationPos) * m_a_fVibrationRange[m_dwVibrationType];
             if (m_hHandleID == 1 && m_dwVibrationType >= 3)
             {
-                if (m_fComboBlinkTime >= DAT_005aa6d4)
+                if (m_fComboBlinkTime >= AGO3_C_xComboBlinkDuration)
                 {
-                    m_fComboBlinkTime -= DAT_005aa6d4;
+                    m_fComboBlinkTime -= AGO3_C_xComboBlinkDuration;
                     m_dwComboID ^= 3;
                 }
                 m_fComboBlinkTime += g_fTimeDifference;
@@ -3415,7 +3402,7 @@ void AGO3_DigitalScoreDisplay::Process(void)
     }
 }
 
-void AGO3_DigitalScoreDisplay::FUN_004aebc0(GLD_tdstViewportAttributes_* hVp)
+void AGO3_DigitalScoreDisplay::DisplayGlow(GLD_tdstViewportAttributes_* hVp)
 {
     GLI_vDraw2DSpriteWithPercentAndUVs(hVp, m_a_fGlowingPos[0], m_a_fGlowingPos[1], m_a_fGlowingPos[2], m_a_fGlowingPos[3], m_a_fGlowing[0], m_a_fGlowing[2], m_a_fGlowing[1], m_a_fGlowing[3], m_pMat1);
 }
@@ -3441,7 +3428,7 @@ void AGO3_DigitalScoreDisplay::DisplayScore(GLD_tdstViewportAttributes_* hVp)
         fBaseY = m_Position.Vector[1];
         GLI_vSetGlobalAlpha(255.0f);
         if (m_dwVibrationType >= 3)
-            FUN_004aebc0(hVp);
+            DisplayGlow(hVp);
         for (iScoreID = 1; iScoreID >= 0; iScoreID--)
         {
             if (iScoreID == 1)
@@ -3468,12 +3455,12 @@ void AGO3_DigitalScoreDisplay::DisplayScore(GLD_tdstViewportAttributes_* hVp)
                     fPercentage = fDigit - dwDigit;
                     if (dwDigit != 9)
                     {
-                        fV = fPercentage * DAT_005aa618;
+                        fV = fPercentage * AGO3_C_xDigitHeight;
                         GLI_vDraw2DSpriteWithPercentAndUVs(hVp, fX + m_a_fDigitScreenXY[iScoreID][i][0], fLoopY + m_a_fDigitScreenXY[iScoreID][i][1], fX + m_a_fDigitScreenXY[iScoreID][i][0] + m_a_fDigitSizeOnScreen[iScoreID * 2], fLoopY + m_a_fDigitSizeOnScreen[iScoreID * 2 + 1] + m_a_fDigitScreenXY[iScoreID][i][1], m_a_fDigitUV[dwDigit][0], m_a_fDigitSize[0] + m_a_fDigitUV[dwDigit][0], m_a_fDigitUV[dwDigit][1] - fV, m_a_fDigitSize[1] + m_a_fDigitUV[dwDigit][1] - fV, m_pMat1);
                     }
                     else
                     {
-                        fV = (1.0f - fPercentage) * DAT_005aa618;
+                        fV = (1.0f - fPercentage) * AGO3_C_xDigitHeight;
                         fCutY = fPercentage * m_a_fDigitSizeOnScreen[iScoreID * 2 + 1];
                         GLI_vDraw2DSpriteWithPercentAndUVs(hVp, fX + m_a_fDigitScreenXY[iScoreID][i][0], fLoopY + m_a_fDigitScreenXY[iScoreID][i][1], fX + m_a_fDigitScreenXY[iScoreID][i][0] + m_a_fDigitSizeOnScreen[iScoreID * 2], fCutY + fLoopY + m_a_fDigitScreenXY[iScoreID][i][1], m_a_fDigitUV[0][0], m_a_fDigitUV[0][0] + m_a_fDigitSize[0], m_a_fDigitUV[0][1] + fV, m_a_fDigitUV[0][1] + m_a_fDigitSize[1] - m_fHeightDifference, m_pMat1);
                         GLI_vDraw2DSpriteWithPercentAndUVs(hVp, fX + m_a_fDigitScreenXY[iScoreID][i][0], fCutY + fLoopY + m_a_fDigitScreenXY[iScoreID][i][1], fX + m_a_fDigitScreenXY[iScoreID][i][0] + m_a_fDigitSizeOnScreen[iScoreID * 2], fLoopY + m_a_fDigitSizeOnScreen[iScoreID * 2 + 1] + m_a_fDigitScreenXY[iScoreID][i][1], m_a_fDigitUV[9][0], m_a_fDigitUV[9][0] + m_a_fDigitSize[0], m_a_fDigitUV[9][1], m_a_fDigitUV[9][1] + m_fHeightDifference + fV, m_pMat1);
@@ -3844,7 +3831,7 @@ void AGO3_CustomRipple::Init(MTH3D_tdstVector_* p_stStartingPosition, MTH3D_tdst
         pSpriteData = &m_a_stSprite[m_ulFirstSprite];
         for (ulSprite = 0; ulSprite < m_dwNumRipples; ulSprite++)
         {
-            pSpriteData->ulType = ulSprite == 0 ? 0 : 2;
+            pSpriteData->ulType = ulSprite == 0 ? AGO3_C_ulRippleFadesIn : AGO3_C_ulRippleIsHidden;
             pSpriteData++;
         }
     }
@@ -3895,13 +3882,13 @@ void AGO3_CustomRipple::Process(void)
 
     for (ulSprite = 0; ulSprite < m_dwNumRipples; ulSprite++)
     {
-        if (!pSpriteData->ulType)
+        if (pSpriteData->ulType == AGO3_C_ulRippleFadesIn)
         {
             if (bGenerateNewSprite)
-                pSpriteData->ulType = 1;
+                pSpriteData->ulType = AGO3_C_ulRippleIsShown;
         }
 
-        if (pSpriteData->ulType != 2)
+        if (pSpriteData->ulType != AGO3_C_ulRippleIsHidden)
         {
             if (fPosition < m_fRippleFadeInDistance)
                 pSpriteData->fTransparency = fPosition * (255.0f / m_fRippleFadeInDistance);
@@ -3940,7 +3927,7 @@ void AGO3_CustomRipple::Process(void)
             pSpriteData->stPosition.xX = m_Position.Vector[0] + m_stDirection.xX * fPosition;
             pSpriteData->stPosition.xY = m_Position.Vector[1] + m_stDirection.xY * fPosition;
             pSpriteData->stPosition.xZ = m_Position.Vector[2] + m_stDirection.xZ * fPosition;
-            pSpriteData->ulType = 0;
+            pSpriteData->ulType = AGO3_C_ulRippleFadesIn;
             if (fPosition < m_fRippleFadeInDistance)
                 pSpriteData->fTransparency = fPosition * (255.0f / m_fRippleFadeInDistance);
             else if (fPosition > m_fRippleFadeOutDistance)
@@ -3951,7 +3938,7 @@ void AGO3_CustomRipple::Process(void)
         else
         {
             pSpriteData->fTransparency = 0.0f;
-            pSpriteData->ulType = 2;
+            pSpriteData->ulType = AGO3_C_ulRippleIsHidden;
         }
     }
 }
@@ -4432,7 +4419,7 @@ void AGO3_LinkChainComputing::Display(GLD_tdstViewportAttributes_* hVp)
                     x2[2] = stMiddle.xZ + stXVect.xZ - stYVect.xZ;
 
                     if (ulSpriteType == 1)
-                        GLI_vDrawWorldQuadWithUVsAndAlpha(hVp, x4, x3, x2, x1, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, m_pLightningMat);
+                        GLI_vDrawWorldQuadWithUVsAndAlpha(hVp, (MTH3D_tdstVector_*)x4, (MTH3D_tdstVector_*)x3, (MTH3D_tdstVector_*)x2, (MTH3D_tdstVector_*)x1, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, m_pLightningMat);
 
                     x3[0] = stYVect.xX + stXVect.xX + stMiddle.xX;
                     x3[1] = stYVect.xY + stXVect.xY + stMiddle.xY;
@@ -4451,7 +4438,7 @@ void AGO3_LinkChainComputing::Display(GLD_tdstViewportAttributes_* hVp)
                         ulSpriteType = 1;
                     }
 
-                    GLI_vDrawWorldQuadWithUVsAndAlpha(hVp, x1, x2, x3, x4, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, m_pLightningMat);
+                    GLI_vDrawWorldQuadWithUVsAndAlpha(hVp, (MTH3D_tdstVector_*)x1, (MTH3D_tdstVector_*)x2, (MTH3D_tdstVector_*)x3, (MTH3D_tdstVector_*)x4, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, m_pLightningMat);
                 }
 
                 v1.xX = v2.xX;
@@ -4492,16 +4479,16 @@ void AGO3_SphericalRadiance::DesInit(void)
         p = (Class*)AGO2_MEM_GetPointerFromHandle(hParticle); \
     }
 
-int FUN_004b13f0(void)
+int AGO3_iGetFreePart(void)
 {
     unsigned int i;
 
-    for (i = 0; i < 2048; i++)
+    for (i = 0; i < AGO3_C_NbParts; i++)
     {
         if (!AGO3_g_Parts[i])
             break;
     }
-    if (i < 2048)
+    if (i < AGO3_C_NbParts)
         return i;
     return -1;
 }
@@ -4511,7 +4498,7 @@ extern "C" void AGO3_vAddPart(unsigned int PartNumber, MTH3D_tdstVector_* pPosit
     int i;
     unsigned int hParticle;
 
-    i = FUN_004b13f0();
+    i = AGO3_iGetFreePart();
     if (i == -1)
         return;
     switch (PartNumber)
@@ -4904,7 +4891,7 @@ extern "C" void AGO3_vKill(int iHandle)
     AGO3_Part* pPart;
     int i;
 
-    for (i = 0; i < 2048; i++)
+    for (i = 0; i < AGO3_C_NbParts; i++)
     {
         if (AGO3_g_Parts[i] == (unsigned int)iHandle)
         {
@@ -4921,7 +4908,7 @@ extern "C" void AGO3_ReInit(unsigned int dwHandle, unsigned int dwPartNumber, MT
     int i;
 
     g_dwAGOHandle = 0;
-    for (i = 0; i < 2048; i++)
+    for (i = 0; i < AGO3_C_NbParts; i++)
     {
         if (AGO3_g_Parts[i] == dwHandle)
         {

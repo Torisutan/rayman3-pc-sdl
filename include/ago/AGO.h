@@ -96,6 +96,7 @@ void AGO3_vAddPart(unsigned int PartNumber, struct MTH3D_tdstVector_* pPosition,
 extern void AGO3_vBurryDiedParts(void);
 extern void AGO3_vDisplayAll(struct GLD_tdstViewportAttributes_* p_stViewport);
 extern void AGO3_vInit(void);
+void AGO3_vRemoveAllParts(void);
 extern void AGO3_vProcessAll(void);
 void AGO_Define_OrthogonalVectors(struct MTH3D_tdstVector_* p_stDirection, struct MTH3D_tdstVector_* p_stV1, struct MTH3D_tdstVector_* p_stV2);
 void AGO_Define_OrthogonalVectorsV1Flat(struct MTH3D_tdstVector_* p_stDirection, struct MTH3D_tdstVector_* p_stV1, struct MTH3D_tdstVector_* p_stV2);

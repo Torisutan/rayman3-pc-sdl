@@ -71,6 +71,8 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 49 | `CWaterFx::GenerateTrail` (`GLI/Specif/PC_WaterFx.cpp`, retail: 0x00498ddc) | The colours are read from the vertex buffer through the pointer of a lock that has ended. Our own drivers must keep that memory, or the colours need a copy. |
 | 53 | `CMpegSource::fv_uiSetPos` (`SND/sndcsamplereaders.cpp`, retail: `fdivp` at 0x0041a7d7) | An MPEG sound set to a position goes on near its start. | The number of frames is divided by the bytes per second instead of multiplied by the bytes per frame, so the place in the file is almost always 0. | Not fixed; whether the game has such sounds is not known. |
 | 54 | `CAdpcmDecoder::f_iDecodeSamples` (`SND/sndcunknownadpcm1.cpp`, retail: 0x00426abb) | Crash when a sound file ends inside a state block. | The bytes read so far go to `m_p_ucPart`, which nothing ever allocates. | Not fixed; the files of the game are whole. |
+| 56 | `AGO3_CanRipple::Display` (`Ago/AGO3.cpp`, retail: 0x004ac485) | The coordinate along the direction is computed, but always written to Z: ripples along X or Y would be at the wrong height and would not move apart. Whether the game has any is not known. |
+| 57 | `AGO3_CanRipple::Process` (`Ago/AGO3.cpp`, retail: 0x004ac3f6) | The position of the effect is added to the distance of a new sprite, and `Display` adds it again: for one picture every new ripple is at the wrong place, almost transparent. Tried in `tower_20`: storing only the distance changes every 30th picture from 701 on and no other. |
 
 ## Compared with Rayman 2 and not present
 

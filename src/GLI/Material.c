@@ -19,7 +19,7 @@ float gs_fCoefOfMultiplicationForAnimatedTexture = MTH_C_ZERO;
 int g_AlphabetCharacterPointer = 0;
 float DAT_007eaf54;
 
-void FUN_00485870(ACP_tdxHandleOfMaterial hMaterial)
+void GLI_vMakeMaterialOfFist(ACP_tdxHandleOfMaterial hMaterial)
 {
     hMaterial->a_stMultiMaterial[0].c_Operator = 11;
     hMaterial->a_stMultiMaterial[0].pst_Texture->ulTextureCaps &= ~0x40;

@@ -3,6 +3,19 @@
 
 #include "ago/C_Vector.h"
 
+#define AGO3_C_NbParts 2048
+
+/* ulType of a ripple */
+#define AGO3_C_ulRippleFadesIn  0
+#define AGO3_C_ulRippleIsShown  1
+#define AGO3_C_ulRippleIsHidden 2
+
+/* m_dwComboStatus */
+#define AGO3_C_dwComboIsHidden 0
+#define AGO3_C_dwComboEnters   1
+#define AGO3_C_dwComboIsShown  2
+#define AGO3_C_dwComboLeaves   3
+
 struct AGO3_Part {
     ~AGO3_Part(void) {}
     float m_fCreationTime;
@@ -357,9 +370,9 @@ struct AGO3_DigitalScoreDisplay : AGO3_Part {
     void Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fScoreToAdd);
     void DesInit(void);
     void SetSizes(float fContainerWidthPercentage);
-    void FUN_004ae000(void);
-    void FUN_004ae040(void);
-    void FUN_004aebc0(GLD_tdstViewportAttributes_* hVp);
+    void ResetScore(void);
+    void ResetDisplay(void);
+    void DisplayGlow(GLD_tdstViewportAttributes_* hVp);
     AGO3_DigitalScoreDisplay(void);
     void Display(GLD_tdstViewportAttributes_* hVp);
 };
