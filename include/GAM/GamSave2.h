@@ -16,6 +16,19 @@ enum SAV2_tdeDataType_ {
     SAV2_eNbType = 7,
 };
 
+/* ucDataInformation: a SAV2_tdeDataType_ and these */
+#define SAV2_C_ucTypeMask 0x0F
+#define SAV2_C_ucStatic   0x10
+#define SAV2_C_ucForSave  0x20
+
+/* a saved game: the key, then runs of zeros or data, encrypted; a run is its length and, if it is data, the bytes */
+#define SAV2_C_ulKeyMask     0xA55AA55A
+#define SAV2_C_ucRunOfData   0x80
+#define SAV2_C_ucMaxRun      0x7F
+#define SAV2_C_ulSizeOfBlock 0x400
+
+#define SAV2_C_NbControls 13
+
 struct LST2_tdstAnchorToSAV2_tdxHandleToElementDyn {
     struct SAV2_tdstElement_* hFirstElementDyn;
     struct SAV2_tdstElement_* hLastElementDyn;
@@ -29,8 +42,8 @@ struct SAV2_MenuOptionHeader_ {
     signed char bVibration;
     signed char bInversionHor;
     signed char bInversionVert;
-    short a13_wKeyOfControl[13];
-    short a13_wPadActionOfControl[13];
+    short a13_wKeyOfControl[SAV2_C_NbControls];
+    short a13_wPadActionOfControl[SAV2_C_NbControls];
 };
 
 union SAV2_tduData_ {
@@ -128,7 +141,7 @@ struct _stat;
 unsigned char SAV2_fn_bReadHeaderFromDisk(char* p_szSaveName, struct SAV2_tdstHeader_* p_stHeader, struct _stat* p_stStat);
 void SAV2_fn_vFreeListOfExistingSaves(void);
 
-void FUN_00449710(void);
+void SAV2_fn_vLastDesInit(void);
 void fn_vInitLoadingLevelProperties(void);
 
 int SAV2_fn_bIsEnoughSpaceOnDisk(char* p_szPath, unsigned long ulSize);

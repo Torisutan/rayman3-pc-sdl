@@ -5,6 +5,10 @@ struct FIL_tdstFileNameListElement_;
 struct FIL_tdstFileNameList_;
 struct FIL_tdstGF_;
 
+/* ulAttrib of FIL_fn_hSearchFile */
+#define FIL_C_ulAttribDirectory 0x10
+#define FIL_C_ulAttribArchive   0x20
+
 void FIL_fn_vDestroyOnElementInFileNameList(struct FIL_tdstFileNameListElement_* hFileNameListElement);
 struct FIL_tdstFileNameList_* FIL_fn_hSearchFile(char *_szFileName, unsigned long ulAttrib);
 unsigned char FIL_fn_bIsFileExist(char *_szFileName);

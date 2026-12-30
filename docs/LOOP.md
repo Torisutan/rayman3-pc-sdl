@@ -11,7 +11,7 @@ in a pass goes into the rules here, a finished step out of the list: this file i
 4. Edits of headers together, then one check (each recompiles everything, 1 to 2 minutes): `tools/ref/same.py` for changes that must not change code, else the maths test and the runs that exist by then.
 5. After it, not beside it (`same.py` beside `syntax.py` takes 3 minutes; what runs on the Linux machine may run beside): `tools/trim.py --full`: no count may rise. Commit, one concern each. Update this file and the state in PLAN.md.
 
-A function that `same.py` reports is looked into before the change is kept: `a + b` turned into `b + a` is the compiler's choice, a
+A function that `same.py` reports is looked into before the change is kept: `a + b` turned into `b + a` is the compiler's choice (even in a file nobody touched, after new declarations in a header), a
 different load or conversion is a finding.
 
 A call without a declaration is taken for `int`: a float comes back as rubbish (DECOMP_ERRORS.md 8), arguments are not checked. Only the
@@ -50,9 +50,6 @@ then (`menu_00`, `fact_22`) and match in the next run: a difference is repeated 
 `menu_00` strayed in 2 of 12 runs on 2026-12-30 (from 720 or 770 on, about 100 to 160 pictures, the same number of calls), on both machines; in the third case (163 pictures from 720 on) it was retail, ours was the same as five more runs of each; for the first two it is not known:
 keep the trace (`R3_TRACE=700-900`) when it happens again. "0 differ" counts only with all pictures (1000, `moves` 1910): `R3_SECONDS=200` for `levels.py`, and nothing beside it on the same machine.
 
-`same.py` can name a function of a file nobody touched: new declarations in a header shift the numbers the old compiler gives to symbols, and it may then
-load the two operands of a sum in the other order (`GLI_vLockSpriteVertices` in `PC_DrawObj.c`, 2026-12-30). Compare the instructions before accepting it.
-
 After larger changes the builds `asan` and `rtc` play every level again (`tools/ref/sanitize.py`); on 2026-12-30 both had no reports in any level.
 
 Nothing goes into BUGS.md before the retail program shows the same: the 209 functions that came as drafts have mistakes of their own.
@@ -71,7 +68,7 @@ Stop and ask only for what the user alone can decide. Bugs of the engine go into
 ## Steps
 
 - [ ] gcc and clang on Linux, `tools/gcc.py`, `tools/gcc.py clang`: 0 errors. C and C++. The `char` of the sound scripts was read: every instruction takes it as `unsigned char`, the sign matters nowhere (bugs 42 and 43 came of it). `-Wconversion` was read where the level is loaded and saved (`FIL`, `PLD`, `MMG`, `SCT`, `GamSave2.c`, `LoadGame.c`, `Initeng.c`; of the sign changes only the kinds): nothing is lost. A saved field holds up to 255 entries, its count is one byte in the file too. All kinds were read on 2026-12-30 (bugs 34 to 37) except `unused-parameter`, which is C4100; the variables that are set and never used are the programmers' own. Left on purpose: `bitwise-instead-of-logical` (both sides read their parameters), the conditions of the open bugs. Undefined behaviour while the game runs: `tools/build.py clang-ubsan -DR3_UBSAN=ON`, then `tools/ref/sanitize.py` with `R3_PORT=clang-ubsan`. Its result over all levels is `build/ref/clang-ubsan.txt`; left on purpose: the macros of DirectX 8, `a_stMatrix - 1` in `PC_DrawList.c`, the flat water in `PC_WaterFx.cpp`
-- [ ] names, file by file from the table. Done: `PC_DrawList.c`, `PC_DrawObj.c`, `PC_DrawBuf.c`, `DisplayMenu2D.c`, `SnapShot.c`, `PC_WaterEffect.c`, `PC_WaterFx.cpp`, `PC_FireFx.cpp`, `PC_GrassFx.cpp`, `PC_HeatFx.c`, `PC_HatchLines.c`, `PC_ShadowVol.c`, `PC_Stencil.c`, `sndcunknownadpcm1.cpp`, `sndcunknownadpcm2.cpp`, `sndcsamplereaders.cpp`, `PC_ConcatFile.c`, `PC_File.c`, `PC_Directory.c`, `Initeng.c` (both), `transition.c`, `AGO3.cpp`, `CAM_Shooter.c`, `DefineMenu2D.c`. `FUN_00419300` is one address for several classes: rename it by hand per class and give `same.py` `FUN_00419300=NEW`. Before a name is made up, look in the module's header for a declaration without a definition: it may be Ubisoft's own (`fn_vDisplayScrollTextMenu2D`). `ucTransparencyIsDeformed` and `ucIsDeformed` of the object are named after the message "The deformable objects have more uv layers"; the data sets them, what tells the two apart is a guess. `GLI_g_xAddedBrightness` is never written, `ulSpecialDrawFlags` come from the texture names (`_reflect1`, `_reflect2`, `_heatfx`)
+- [ ] names, file by file from the table. Done: `PC_DrawList.c`, `PC_DrawObj.c`, `PC_DrawBuf.c`, `DisplayMenu2D.c`, `SnapShot.c`, `PC_WaterEffect.c`, `PC_WaterFx.cpp`, `PC_FireFx.cpp`, `PC_GrassFx.cpp`, `PC_HeatFx.c`, `PC_HatchLines.c`, `PC_ShadowVol.c`, `PC_Stencil.c`, `sndcunknownadpcm1.cpp`, `sndcunknownadpcm2.cpp`, `sndcsamplereaders.cpp`, `PC_ConcatFile.c`, `PC_File.c`, `PC_Directory.c`, `Initeng.c` (both), `transition.c`, `AGO3.cpp`, `CAM_Shooter.c`, `DefineMenu2D.c`, `GamSave2.c`. `FUN_00419300` is one address for several classes: rename it by hand per class and give `same.py` `FUN_00419300=NEW`. Before a name is made up, look in the module's header for a declaration without a definition: it may be Ubisoft's own (`fn_vDisplayScrollTextMenu2D`). `ucTransparencyIsDeformed` and `ucIsDeformed` of the object are named after the message "The deformable objects have more uv layers"; the data sets them, what tells the two apart is a guess. `GLI_g_xAddedBrightness` is never written, `ulSpecialDrawFlags` come from the texture names (`_reflect1`, `_reflect2`, `_heatfx`)
 - [ ] CPA's basic types in place of the decompiler's `int`, `long`, `float`, `unsigned char`: `MTH_tdxReal`, `ACP_tdxBool`, `ACP_tdxIndex`, the handles; module by module, by tool, `same.py` proves that no code changes
 - [ ] no raw values: numbers that stand for something become members of an enum or named constants, flags get names, offsets into bytes become struct fields; where the enum is missing, it is defined (rule of the user, 2026-12-30). `tools/trim.py` counts what is left
 - [ ] platform code into `<MODULE>/Specif`
@@ -93,7 +90,7 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 <!-- counts -->
 | What | Start | Now |
 |---|---|---|
-| generic names | 1303 | 609 |
+| generic names | 1303 | 587 |
 | prototypes of other files' functions in .c files | 384 | 44 |
 | variables of other files declared in .c files | 102 | 6 |
 | types defined in .c files | 191 | 116 |
@@ -101,7 +98,7 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 | calls of the folded empty function | 39 | 0 |
 | inline assembly | 21 | 5 |
 | volatile, register | 43 | 39 |
-| files outside Specif that use Windows | 21 | 21 |
+| files outside Specif that use Windows | 21 | 20 |
 | files the current MSVC refuses | 260 | 0 |
 | distinct errors of the current MSVC | 801 | 0 |
 | maths functions that differ from the original | 0 | 0 |
@@ -114,7 +111,6 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 | File | Left | Most of it |
 |---|---|---|
 | `src/SND/sndcpcstreamwavresobj.cpp` | 24 | 24 generic |
-| `src/GAM/GamSave2.c` | 23 | 22 generic, 1 files outside Specif that use Windows |
 | `src/PLD/pld_call.c` | 23 | 17 generic, 3 types defined in .c files |
 | `src/GLI/Specif/PC_Surface.c` | 20 | 20 generic |
 | `src/SND/sndcpcstaticsound.cpp` | 20 | 18 generic, 1 volatile, register |
@@ -125,4 +121,5 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 | `src/SND/sndcwavresobj.cpp` | 16 | 16 generic |
 | `src/Ago/AGO.c` | 15 | 8 generic, 5 types defined in .c files |
 | `src/GAM/PlayAnim/PlayAnim.c` | 15 | 12 generic, 2 types defined in .c files |
+| `src/SND/sndcpcstreamsound.cpp` | 15 | 14 generic, 1 files outside Specif that use Windows |
 <!-- end -->

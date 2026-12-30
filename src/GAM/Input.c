@@ -44,7 +44,7 @@ void fn_vLastDesinitEngine(void)
 
     DEMO_fn_vDesInitGame();
 
-    FUN_00449710();
+    SAV2_fn_vLastDesInit();
 }
 
 void __cdecl fnInvertPad(void)

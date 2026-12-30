@@ -35,7 +35,7 @@ void fn_vSetVignettesDataPath(char* _p_szPath);
 void fn_vSetWorldDataPath(char* _p_szPath);
 void fn_vComputeTempDataPath(void);
 
-unsigned char FUN_0055ac80(char *_p_szStartPath, char *_p_szFileName);
+unsigned char DPT_fn_bValidatePath(char *_p_szStartPath, char *_p_szFileName);
 void fn_vSetVideosDataPath(char* _p_szPath);
 char* fn_szGetVideosDataPath(void);
 char* fn_szGetVignettesDataPath(void);

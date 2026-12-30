@@ -49,6 +49,9 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 51 | `CAdpcmReader::f_uiReadData` (`SND/sndcsamplereaders.cpp`, retail: 0x00426077) | None seen; the end of a sound file that is cut off is noise, and if it is cut in the header the decoder is damaged. | What could not be read is cleared from the wrong place: the number of missing bytes is taken as the start. | Cleared from behind the bytes read. |
 | 52 | `CAdpcmDecoder::f_iDecodeSamples` (`SND/sndcunknownadpcm1.cpp`, retail: 0x004269b9, 0x00426a08) | A compressed stereo sound that goes on from a position starts a little too early, and with an odd distance left and right are swapped for that part. | The samples to skip in the block are counted as `short`, a stereo sample has two. | Counted in samples. |
 | 55 | `FIL_fn_vLoadTGA` (`FIL/Specif/PC_ConcatFile.c`, retail: 0x0055c3b4) | None seen; every TGA picture of a kind the game cannot read leaves a file open. | The file is only closed when the header is accepted. | Closed in both cases. |
+| 60 | `SAV2_fn_vLoadBuffer` (`GAM/GamSave2.c`, retail: 0x0044a4c1) | Heap overrun when a saved game with more than 1024 bytes of data is read. | The buffer grows when a game is saved, not when it is read. | It grows there, too. |
+| 61 | `SAV2_fn_bSaveAllOnDisk`, `SAV2_fn_bReadAllFromDisk` (`GAM/GamSave2.c`, retail: 0x0044abd7, 0x0044affe) | Heap overrun when a saved game with an array of vectors is read. | Each vector is written and read with the number of vectors as its count. | One vector is read, the others are skipped; the file stays as it was. |
+| 63 | `SAV2_fn_vSaveBuffer` (`GAM/GamSave2.c`, retail: 0x0044a6e3) | One byte behind the buffer is read when a saved game fills it exactly. | The byte is looked at before its position is checked. | The position is checked first. |
 
 ## Open: a fix would change what the player sees, decided when the game runs
 
@@ -75,6 +78,7 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 57 | `AGO3_CanRipple::Process` (`Ago/AGO3.cpp`, retail: 0x004ac3f6) | The position of the effect is added to the distance of a new sprite, and `Display` adds it again: for one picture every new ripple is at the wrong place, almost transparent. Tried in `tower_20`: storing only the distance changes every 30th picture from 701 on and no other. |
 | 58 | `fn_p_RemoveMainActor` (`AI/AIGame/CAM_Shooter.c`, retail: 0x004eafc9) | The actors behind the removed one move up, but all the skins do, also those before it, and even if the actor is not in the list. After that the camera takes the skin of an actor for that of another one, or for none, when it looks for the actor that is aimed at. |
 | 59 | `M2D_fn_vListSaveFiles`, `fn_vUpdatePlayerGameName` (`GAM/GameMenu2D/DefineMenu2D.c`, retail: 0x00458b73), `fn_vDrawLoadPage` (`DisplayMenu2D.c`) | The list of the saved games has 8 characters for a name and copies the name of any `*.sav` file to it, `g_CurrentSaveName` has 8, too, and the line on the screen 50. The game itself takes 6 characters at most, but a file that was given a longer name shows no right date, and a very long one runs over the stack. |
+| 62 | `SAV2_fn_bSaveAllOnDisk` (`GAM/GamSave2.c`, retail: 0x0044ac14) | A text or a vector that a script declares for the saved game but never sets is a null pointer: the game crashes when it saves. Whether a script does this is not known. |
 
 ## Compared with Rayman 2 and not present
 

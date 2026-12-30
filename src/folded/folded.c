@@ -186,7 +186,7 @@ void fn_vFreeMorphListElement(void *p_stMorphList)
     TMP_M_Free(p_stMorphList);
 }
 
-unsigned char FUN_0055ac80(char *_p_szStartPath, char *_p_szFileName)
+unsigned char DPT_fn_bValidatePath(char *_p_szStartPath, char *_p_szFileName)
 {
     return FIL_fn_bValidatePath(_p_szStartPath, _p_szFileName);
 }

@@ -84,7 +84,7 @@ void GAM_fn_vCreateListOfLevel(void)
     long i;
 
     sprintf(szPath, "%s/*", fn_szGetLevelsDataPath());
-    hFileNameList = FIL_fn_hSearchFile(szPath, 0x10);
+    hFileNameList = FIL_fn_hSearchFile(szPath, FIL_C_ulAttribDirectory);
     g_stEngineStructure.hLevelNameList = hFileNameList;
     if (LST2_M_DynamicGetNumberOfElements(&hFileNameList->hFileNameListAnchor) != 0)
     {
@@ -98,7 +98,7 @@ void GAM_fn_vCreateListOfLevel(void)
     else
     {
         sprintf(szPath, "%s\\%s/*", g_szCDRomPath, fn_szGetLevelsDataPath());
-        hFileNameList = FIL_fn_hSearchFile(szPath, 0x10);
+        hFileNameList = FIL_fn_hSearchFile(szPath, FIL_C_ulAttribDirectory);
         g_stEngineStructure.hLevelNameList = hFileNameList;
         LST2_M_DynamicForEachMovingElementOf(&hFileNameList->hFileNameListAnchor, hFileNameListElement, hNextFileNameListElement, i)
         {
