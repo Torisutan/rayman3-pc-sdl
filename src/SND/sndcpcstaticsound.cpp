@@ -2,8 +2,8 @@
 
 using namespace usnd;
 
-const int usnd::CUnknownWav13::ms_iUnknown1 = 1;
-const int usnd::CUnknownWav13::ms_iUnknown2 = 2;
+const int usnd::CUnknownWav13::ms_iFormatPcm = 1;
+const int usnd::CUnknownWav13::ms_iFormatAdpcm = 2;
 const int usnd::CUnknownWav13::ms_iUnknown4 = 4;
 const int usnd::CUnknownWav13::ms_iUnknown8 = 8;
 const int usnd::CUnknownWav13::ms_iUnknown10 = 0x10;

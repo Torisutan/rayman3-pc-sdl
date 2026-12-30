@@ -7,7 +7,7 @@ unsigned int  usnd::CUnknownSmp8::ms_uiCritSect;
 CUnknownSmp8 *usnd::CUnknownSmp8::ms_poNew = NULL;
 CUnknownSmp8 *usnd::CUnknownSmp8::ms_poFirst = NULL;
 
-usnd::CUnknownSmp8::CUnknownSmp8(const sUnknownWav0 &ro_Format, unsigned int uiNbSamples)
+usnd::CUnknownSmp8::CUnknownSmp8(const sSampleFormat &ro_Format, unsigned int uiNbSamples)
     : m_uiUnknown8(0xFFFFFFFF), m_p_ucBuffer((unsigned char *)usnd_malloc(ro_Format.m_uwNbBlockBytes * uiNbSamples)),
       m_p_ucEnd(m_p_ucBuffer + ro_Format.m_uwNbBlockBytes * uiNbSamples), m_p_ucRead(m_p_ucBuffer), m_p_ucWrite(m_p_ucBuffer), m_uiNbBytes(0),
       m_bEnd(false), m_bToDelete(false), m_uiCritSect(usnd_uiCreateCritSect()), m_oFormat(ro_Format), m_poSource(NULL), m_poNext(NULL)

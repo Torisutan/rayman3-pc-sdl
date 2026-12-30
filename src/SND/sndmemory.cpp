@@ -5,9 +5,9 @@
 
 extern "C" void *HMU_fn_pvSndMalloc(unsigned long ulSize);
 extern "C" void HMU_fn_vSndFree(void **p_pvPtr);
-extern "C" void *FUN_0049b2a0(void *pvPtr, unsigned int uiSize);
+extern "C" void *HMU_fn_pvSndRealloc(void *pvPtr, unsigned int uiSize);
 
-void FUN_0040df30(const char *czMessage, const char *czFile, int iLine)
+void fn_vShowSoundError(const char *czMessage, const char *czFile, int iLine)
 {
     char cz_Title[512];
 
@@ -45,7 +45,7 @@ extern "C" void usnd_free(void *pvPtr)
     HMU_fn_vSndFree(&pvPtr);
 }
 
-extern "C" void *FUN_0040e030(void *pvPtr, unsigned int uiSize)
+extern "C" void *usnd_realloc(void *pvPtr, unsigned int uiSize)
 {
-    return FUN_0049b2a0(pvPtr, uiSize);
+    return HMU_fn_pvSndRealloc(pvPtr, uiSize);
 }

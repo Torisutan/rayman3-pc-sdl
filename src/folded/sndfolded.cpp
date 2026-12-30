@@ -21,7 +21,7 @@ usnd::CUnknownMutex::~CUnknownMutex() {}
 void usnd::CUnknownMutex::f_vEnter(void) {}
 void usnd::CUnknownMutex::f_vLeave(void) {}
 
-usnd::CUnknownAdpcm0::~CUnknownAdpcm0() {}
+usnd::CAdpcmReader::~CAdpcmReader() {}
 Ibitstream::~Ibitstream() {}
 void Obuffer::write_buffer(int fd) {}
 

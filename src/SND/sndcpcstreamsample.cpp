@@ -2,7 +2,7 @@
 
 using namespace usnd;
 
-usnd::CUnknownWav15::CUnknownWav15(const sUnknownWav0 &ro_Format, unsigned int uiMilliSeconds)
+usnd::CUnknownWav15::CUnknownWav15(const sSampleFormat &ro_Format, unsigned int uiMilliSeconds)
     : m_oFormat(ro_Format), m_uiUnknown14(0xFFFFFFFF), m_uiNbSamples(ro_Format.m_uiFrequency * uiMilliSeconds / 1000), m_poSound(NULL), m_poSamples(NULL)
 {
 }

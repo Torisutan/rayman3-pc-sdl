@@ -1,10 +1,9 @@
+#include "SND/smap.hpp"
 #include "SND/sndsampledata.hpp"
 
 using namespace usnd;
 
-extern "C" void *FUN_0040e030(void *pvPtr, unsigned int uiSize);
-
-typedef int (*tdfn_iDecode)(int iValue, sUnknownAdpcm6 *p_stState);
+typedef int (*tdfn_iDecode)(int iValue, sAdpcmState *p_stState);
 
 static int gs_a8_iLog4[8] =
 {
@@ -59,10 +58,10 @@ static int fn_iNextStep(int iStep, int iAdd)
     return fn_iClamp((iAdd + (short)iStep * 246) >> 8, 271, 2560);
 }
 
-static int FUN_0042bf90(int iValue, sUnknownAdpcm6 *p_stState)
+static int fs_iDecode4Bits(int iValue, sAdpcmState *p_stState)
 {
-    short *p_wReconstructed = p_stState->m_a4_wUnknown20;
-    short *p_wDifference = p_stState->m_a5_wUnknown28;
+    short *p_wReconstructed = p_stState->m_a4_wReconstructed;
+    short *p_wDifference = p_stState->m_a5_wDifference;
     int    iZeros, iPoles, iDifference, iSample, iNew, iSign, iSign1, iSign2;
     int    iCoef1, iCoef2, iTemp, i;
     bool   bNegative;
@@ -71,56 +70,56 @@ static int FUN_0042bf90(int iValue, sUnknownAdpcm6 *p_stState)
     bNegative = iValue < 0;
     if (bNegative)
         iValue = -iValue;
-    iPoles = (p_stState->m_wUnknown10 * p_wReconstructed[0] + p_stState->m_wUnknown12 * p_wReconstructed[1]) >> 10;
+    iPoles = (p_stState->m_wPoleCoef1 * p_wReconstructed[0] + p_stState->m_wPoleCoef2 * p_wReconstructed[1]) >> 10;
     iZeros = 0;
     for (i = 0; i < 4; i++)
-        iZeros += p_stState->m_a4_wUnknown18[i] * p_wDifference[i];
+        iZeros += p_stState->m_a4_wZeroCoef[i] * p_wDifference[i];
     iZeros >>= 10;
-    iDifference = fn_iDifference(gs_a8_iLog4[iValue] + p_stState->m_iUnknown4, bNegative);
+    iDifference = fn_iDifference(gs_a8_iLog4[iValue] + p_stState->m_iStep, bNegative);
     iSample = iZeros + iDifference + iPoles;
 
     iNew = (short)(iZeros + iDifference);
     if (iNew != 0)
     {
         iSign = fn_iSign(iNew);
-        iSign1 = iSign * fn_iSign(fn_iClamp(p_wDifference[0] + fn_iClamp(p_stState->m_iUnknown8, -32768, 32767), -32768, 32767));
-        iSign2 = iSign * fn_iSign(fn_iClamp(p_wDifference[1] + fn_iClamp(p_stState->m_iUnknownC, -32768, 32767), -32768, 32767));
-        iCoef1 = (short)((3072 * iSign1 + 255 * p_stState->m_wUnknown10) >> 8);
+        iSign1 = iSign * fn_iSign(fn_iClamp(p_wDifference[0] + fn_iClamp(p_stState->m_iLastZeros, -32768, 32767), -32768, 32767));
+        iSign2 = iSign * fn_iSign(fn_iClamp(p_wDifference[1] + fn_iClamp(p_stState->m_iLastZeros2, -32768, 32767), -32768, 32767));
+        iCoef1 = (short)((3072 * iSign1 + 255 * p_stState->m_wPoleCoef1) >> 8);
         iTemp = fn_iClamp((short)(iCoef1 * 4), -2048, 2048);
-        iCoef2 = (254 * p_stState->m_wUnknown12 + 2 * (1024 * iSign2 - iTemp * iSign1)) >> 8;
+        iCoef2 = (254 * p_stState->m_wPoleCoef2 + 2 * (1024 * iSign2 - iTemp * iSign1)) >> 8;
     }
     else
     {
-        iCoef1 = (255 * p_stState->m_wUnknown10) >> 8;
-        iCoef2 = (254 * p_stState->m_wUnknown12) >> 8;
+        iCoef1 = (255 * p_stState->m_wPoleCoef1) >> 8;
+        iCoef2 = (254 * p_stState->m_wPoleCoef2) >> 8;
     }
     if (iCoef1 > 960 - iCoef2)
         iCoef1 = 960 - iCoef2;
     iCoef2 = fn_iClamp(iCoef2, -768, 768);
     iCoef1 = fn_iClamp(iCoef1, -(960 - iCoef2), 960 - iCoef2);
-    p_stState->m_wUnknown10 = (short)iCoef1;
-    p_stState->m_wUnknown12 = (short)iCoef2;
+    p_stState->m_wPoleCoef1 = (short)iCoef1;
+    p_stState->m_wPoleCoef2 = (short)iCoef2;
 
     for (i = 0; i < 4; i++)
     {
-        iTemp = (short)(255 * p_stState->m_a4_wUnknown18[i]) + 2048 * fn_iSign((short)iDifference) * fn_iSign(p_wDifference[i]);
-        p_stState->m_a4_wUnknown18[i] = (short)(fn_iClamp(iTemp, -32768, 32767) >> 8);
+        iTemp = (short)(255 * p_stState->m_a4_wZeroCoef[i]) + 2048 * fn_iSign((short)iDifference) * fn_iSign(p_wDifference[i]);
+        p_stState->m_a4_wZeroCoef[i] = (short)(fn_iClamp(iTemp, -32768, 32767) >> 8);
     }
     for (i = 4; i > 0; i--)
         p_wDifference[i] = p_wDifference[i - 1];
     p_wDifference[0] = (short)iDifference;
     p_wReconstructed[1] = p_wReconstructed[0];
     p_wReconstructed[0] = (short)iSample;
-    p_stState->m_iUnknownC = p_stState->m_iUnknown8;
-    p_stState->m_iUnknown8 = iZeros;
-    p_stState->m_iUnknown4 = fn_iNextStep(p_stState->m_iUnknown4, gs_a8_iStep4[iValue]);
+    p_stState->m_iLastZeros2 = p_stState->m_iLastZeros;
+    p_stState->m_iLastZeros = iZeros;
+    p_stState->m_iStep = fn_iNextStep(p_stState->m_iStep, gs_a8_iStep4[iValue]);
     return iSample;
 }
 
-static int FUN_0042c380(int iValue, sUnknownAdpcm6 *p_stState)
+static int fs_iDecode6Bits(int iValue, sAdpcmState *p_stState)
 {
-    int *p_iSample = (int *)p_stState->m_a4_wUnknown20;
-    int *p_iDifference = (int *)p_stState->m_a5_wUnknown28;
+    int *p_iSample = (int *)p_stState->m_a4_wReconstructed;
+    int *p_iDifference = (int *)p_stState->m_a5_wDifference;
     int  iDifference;
     bool bNegative;
 
@@ -128,10 +127,10 @@ static int FUN_0042c380(int iValue, sUnknownAdpcm6 *p_stState)
     bNegative = iValue < 0;
     if (bNegative)
         iValue = -iValue;
-    iDifference = fn_iDifference(gs_a32_iLog6[iValue] + p_stState->m_iUnknown4, bNegative);
+    iDifference = fn_iDifference(gs_a32_iLog6[iValue] + p_stState->m_iStep, bNegative);
     *p_iSample += *p_iDifference + iDifference;
     *p_iDifference = iDifference;
-    p_stState->m_iUnknown4 = fn_iNextStep(p_stState->m_iUnknown4, gs_a32_iStep6[iValue]);
+    p_stState->m_iStep = fn_iNextStep(p_stState->m_iStep, gs_a32_iStep6[iValue]);
     return *p_iSample;
 }
 
@@ -160,9 +159,9 @@ static void fn_vUnpack(const unsigned int *p_uiSource, unsigned int *d_uiValues,
     }
 }
 
-bool usnd::CUnknownAdpcm1::FUN_0042c550(unsigned int uiSize)
+bool usnd::CAdpcmDecoder::f_bDecodeBlock(unsigned int uiSize)
 {
-    tdfn_iDecode  pfn_iDecode = m_p_stParams->m_uiType == 1 ? FUN_0042bf90 : FUN_0042c380;
+    tdfn_iDecode  pfn_iDecode = m_p_stParams->m_uiType == E_4Bits ? fs_iDecode4Bits : fs_iDecode6Bits;
     unsigned int  uiNbValues = m_p_stParams->m_uiNbValues;
     unsigned int  uiNbChannels = m_p_stParams->m_uiNbChannels;
     unsigned int  uiNbGrouped, i, j;
@@ -170,31 +169,31 @@ bool usnd::CUnknownAdpcm1::FUN_0042c550(unsigned int uiSize)
     short        *d_wSamples = (short *)m_pvSamples;
     short        *d_wParts;
 
-    if (m_uiUnknown68 < uiNbValues * 4)
+    if (m_uiCodesSize < uiNbValues * 4)
     {
-        m_pvUnknown64 = m_uiUnknown68 ? FUN_0040e030(m_pvUnknown64, uiNbValues * 4) : usnd_malloc(uiNbValues * 4);
-        m_uiUnknown68 = uiNbValues * 4;
-        if (!m_pvUnknown64)
+        m_pvCodes = m_uiCodesSize ? usnd_realloc(m_pvCodes, uiNbValues * 4) : usnd_malloc(uiNbValues * 4);
+        m_uiCodesSize = uiNbValues * 4;
+        if (!m_pvCodes)
             return false;
     }
-    if (m_uiUnknown60 < uiNbValues * 4)
+    if (m_uiDecodedSize < uiNbValues * 4)
     {
-        m_pvUnknown5C = m_uiUnknown60 ? FUN_0040e030(m_pvUnknown5C, uiNbValues * 4) : usnd_malloc(uiNbValues * 4);
-        m_uiUnknown60 = uiNbValues * 4;
-        if (!m_pvUnknown5C)
+        m_pvDecoded = m_uiDecodedSize ? usnd_realloc(m_pvDecoded, uiNbValues * 4) : usnd_malloc(uiNbValues * 4);
+        m_uiDecodedSize = uiNbValues * 4;
+        if (!m_pvDecoded)
             return false;
     }
-    d_uiValues = (unsigned int *)m_pvUnknown64;
-    d_wParts = (short *)m_pvUnknown5C;
+    d_uiValues = (unsigned int *)m_pvCodes;
+    d_wParts = (short *)m_pvDecoded;
 
     switch (uiNbChannels)
     {
     case 1:
     case 4:
     case 6:
-        fn_vUnpack((unsigned int *)m_stBlock.m_pvData, d_uiValues, m_p_stParams->m_uiType == 1 ? 4 : 6, uiNbValues);
+        fn_vUnpack((unsigned int *)m_stBlock.m_pvData, d_uiValues, m_p_stParams->m_uiType == E_4Bits ? 4 : 6, uiNbValues);
         uiNbGrouped = uiNbValues & ~1;
-        if (m_p_stParams->m_uiType == 1)
+        if (m_p_stParams->m_uiType == E_4Bits)
         {
             for (i = 0; i < uiNbGrouped; i += uiNbChannels)
                 for (j = 0; j < uiNbChannels; j++)
@@ -212,7 +211,7 @@ bool usnd::CUnknownAdpcm1::FUN_0042c550(unsigned int uiSize)
         break;
 
     case 2:
-        fn_vUnpack((unsigned int *)m_stBlock.m_pvData, d_uiValues, m_p_stParams->m_uiType == 1 ? 4 : 6, uiNbValues);
+        fn_vUnpack((unsigned int *)m_stBlock.m_pvData, d_uiValues, m_p_stParams->m_uiType == E_4Bits ? 4 : 6, uiNbValues);
 
         uiNbGrouped = uiNbValues & ~7;
         for (i = 0; i < uiNbGrouped; i += 8)
@@ -225,7 +224,7 @@ bool usnd::CUnknownAdpcm1::FUN_0042c550(unsigned int uiSize)
         for (i = uiNbGrouped; i < uiNbValues; i++)
             d_wParts[i] = (short)pfn_iDecode(d_uiValues[i], &m_p_stStates[0]);
 
-        if (m_p_stParams->m_uiUnknown10 == 1)
+        if (m_p_stParams->m_uiStereoMode == E_SumDifference)
         {
 
             for (i = 0; i < uiNbValues; i += 8, d_wParts += 8)

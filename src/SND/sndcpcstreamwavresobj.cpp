@@ -63,28 +63,28 @@ usnd::CPCStreamWavResObj::CPCStreamWavResObj(CPCWavResData &ro_ResData)
     }
 
     const WAVEFORMATEX *p_stFormat = po_Edi->m_p_stFormat;
-    sUnknownWav0        st_Format(sUnknownWav0::ms_iUnknown1, (unsigned char)p_stFormat->nChannels, p_stFormat->nSamplesPerSec, (unsigned char)p_stFormat->wBitsPerSample, p_stFormat->wBitsPerSample / 8 * p_stFormat->nChannels);
+    sSampleFormat        st_Format(sSampleFormat::ms_iFormatPcm, (unsigned char)p_stFormat->nChannels, p_stFormat->nSamplesPerSec, (unsigned char)p_stFormat->wBitsPerSample, p_stFormat->wBitsPerSample / 8 * p_stFormat->nChannels);
     CBaseSource       *po_Source = NULL;
 
-    if (po_Edi->m_p_stFormat->wFormatTag == sUnknownWav0::ms_iUnknown1)
+    if (po_Edi->m_p_stFormat->wFormatTag == sSampleFormat::ms_iFormatPcm)
     {
         unsigned int uiNbSamples = po_Edi->m_uiSize / st_Format.m_uwNbBlockBytes;
 
-        po_Source = new CUnknownSmp5(st_Format, po_Flow, uiNbSamples, 0);
+        po_Source = new CPcmSource(st_Format, po_Flow, uiNbSamples, 0);
     }
-    else if (po_Edi->m_p_stFormat->wFormatTag == sUnknownWav0::ms_iUnknown2)
+    else if (po_Edi->m_p_stFormat->wFormatTag == sSampleFormat::ms_iFormatAdpcm)
     {
         unsigned int uiNbSamples = po_Edi->m_p_stMpegInfo->m_uiNbSamples;
         unsigned int uiSize = po_Edi->m_p_stMpegInfo->m_uiOffset;
 
-        po_Source = new CUnknownSmp6(st_Format, po_Flow, uiNbSamples, uiSize, -1);
+        po_Source = new CAdpcmSource(st_Format, po_Flow, uiNbSamples, uiSize, -1);
     }
-    else if (po_Edi->m_p_stFormat->wFormatTag == sUnknownWav0::ms_iUnknown6)
+    else if (po_Edi->m_p_stFormat->wFormatTag == sSampleFormat::ms_iFormatMpeg)
     {
         unsigned int uiNbSamples = po_Edi->m_p_stMpegInfo->m_uiNbSamples;
         unsigned int uiSkip = po_Edi->m_p_stMpegInfo->m_uiOffset;
 
-        po_Source = new CUnknownSmp7(st_Format, po_Flow, uiNbSamples, 0, uiSkip);
+        po_Source = new CMpegSource(st_Format, po_Flow, uiNbSamples, 0, uiSkip);
     }
     m_poSource = new CUnknownSmp12(st_Format, DAT_005b9c14 * st_Format.m_uiFrequency / 1000, po_Source);
 }

@@ -11,7 +11,7 @@ bool          usnd::CUnknownSmp9::ms_bThread = false;
 
 DWORD WINAPI FUN_0041a460(void *pv_Param);
 
-usnd::CUnknownSmp9::CUnknownSmp9(const sUnknownWav0 &ro_Format, unsigned int uiNbSamples, CBaseSource *po_Source)
+usnd::CUnknownSmp9::CUnknownSmp9(const sSampleFormat &ro_Format, unsigned int uiNbSamples, CBaseSource *po_Source)
     : m_uiCritSect(usnd_uiCreateCritSect()), m_p_ucBuffer((unsigned char *)usnd_malloc(ro_Format.m_uwNbBlockBytes * uiNbSamples)),
       m_p_ucEnd(m_p_ucBuffer + ro_Format.m_uwNbBlockBytes * uiNbSamples), m_p_ucRead(m_p_ucBuffer), m_p_ucWrite(m_p_ucBuffer), m_uiNbBytes(0),
       m_bEnd(false), m_bToDelete(false), m_uiPos(0xFFFFFFFF), m_poSource(po_Source), m_oFormat(ro_Format), m_poNext(NULL)
@@ -80,7 +80,7 @@ unsigned int usnd::CUnknownSmp9::fv_uiSetPos(unsigned int uiPos)
     return uiPos;
 }
 
-const sUnknownWav0 &usnd::CUnknownSmp9::FUN_0041a450(void)
+const sSampleFormat &usnd::CUnknownSmp9::FUN_0041a450(void)
 {
     return m_oFormat;
 }

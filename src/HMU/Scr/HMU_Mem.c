@@ -189,7 +189,7 @@ void HMU_fn_vSndFree(void** p_vPointer)
     HMU_fn_vLeaveCriticalSection();
 }
 
-void* FUN_0049b2a0(void* p_vPointer, unsigned int u32Size)
+void* HMU_fn_pvSndRealloc(void* p_vPointer, unsigned int u32Size)
 {
     unsigned int i;
     unsigned char ucOldHMUTempBloc;

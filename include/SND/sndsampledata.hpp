@@ -8,15 +8,15 @@ namespace usnd
 {
 class CNotifTarget;
 
-struct sUnknownWav0
+struct sSampleFormat
 {
-    sUnknownWav0(void) : m_iUnknown0(0), m_uiNbChannels(0), m_uiFrequency(0), m_ucNbBits(0), m_uwNbBlockBytes(0) {}
-    sUnknownWav0(int iFormat, unsigned char ucNbChannels, unsigned int uiFrequency, unsigned char ucNbBits, unsigned short uwNbBlockBytes)
-        : m_iUnknown0(iFormat), m_uiNbChannels(ucNbChannels), m_uiFrequency(uiFrequency), m_ucNbBits(ucNbBits), m_uwNbBlockBytes(uwNbBlockBytes) {}
-    static const int ms_iUnknown1;
-    static const int ms_iUnknown2;
-    static const int ms_iUnknown6;
-    int            m_iUnknown0;
+    sSampleFormat(void) : m_iFormat(0), m_uiNbChannels(0), m_uiFrequency(0), m_ucNbBits(0), m_uwNbBlockBytes(0) {}
+    sSampleFormat(int iFormat, unsigned char ucNbChannels, unsigned int uiFrequency, unsigned char ucNbBits, unsigned short uwNbBlockBytes)
+        : m_iFormat(iFormat), m_uiNbChannels(ucNbChannels), m_uiFrequency(uiFrequency), m_ucNbBits(ucNbBits), m_uwNbBlockBytes(uwNbBlockBytes) {}
+    static const int ms_iFormatPcm;
+    static const int ms_iFormatAdpcm;
+    static const int ms_iFormatMpeg;
+    int            m_iFormat;
     unsigned int   m_uiNbChannels;
     unsigned int   m_uiFrequency;
     unsigned char  m_ucNbBits;
@@ -30,11 +30,11 @@ struct CWaveBlock
     unsigned int f_uiGet(void) { return m_uiNbSamples; }
     void *f_pvGetData(void) const { return m_pvData; }
     void *f_pvGetSample(unsigned int uiSample) const { return (unsigned char *)m_pvData + m_p_stFormat->m_uwNbBlockBytes * uiSample; }
-    const sUnknownWav0 &f_roGetFormat(void) const { return *m_p_stFormat; }
+    const sSampleFormat &f_roGetFormat(void) const { return *m_p_stFormat; }
     CWaveBlock(void) {}
-    CWaveBlock(void *pv_Data, const sUnknownWav0 &ro_Format, unsigned int uiNbSamples)
+    CWaveBlock(void *pv_Data, const sSampleFormat &ro_Format, unsigned int uiNbSamples)
         : m_pvData(pv_Data), m_uiNbSamples(uiNbSamples), m_p_stFormat(&ro_Format) {}
-    const sUnknownWav0 *m_p_stFormat;
+    const sSampleFormat *m_p_stFormat;
 };
 
 class CPulledBox
@@ -84,7 +84,7 @@ public:
 class CUnknownSmp3 : public CPulledBox, public CPullingBox
 {
 public:
-    CUnknownSmp3(const sUnknownWav0 &ro_Format, unsigned int uiNbSamples, unsigned int uiNbBlocks);
+    CUnknownSmp3(const sSampleFormat &ro_Format, unsigned int uiNbSamples, unsigned int uiNbBlocks);
     ~CUnknownSmp3();
     virtual void fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End);
     virtual void fv_vConnectIn(CPulledBox *po_Source, unsigned int uiUnknown, unsigned int uiUnknown2);
@@ -107,7 +107,7 @@ public:
     unsigned char    *m_p_ucWrite;
     unsigned int      m_uiNbBytes;
     bool              m_bEnd;
-    sUnknownWav0  m_oFormat;
+    sSampleFormat  m_oFormat;
     CPulledBox *m_poSource;
 };
 
@@ -157,7 +157,7 @@ class CUnknownMpeg3 : public CPulledBox
 {
 public:
     SND_M_UsndNewDelete
-    CUnknownMpeg3(CSrcFlow *po_Flow, const sUnknownWav0 &ro_Format, unsigned int uiNbSamples);
+    CUnknownMpeg3(CSrcFlow *po_Flow, const sSampleFormat &ro_Format, unsigned int uiNbSamples);
     virtual ~CUnknownMpeg3();
     void FUN_0042bc80(CSrcFlow *po_Flow, unsigned int uiNbSamples);
     virtual void fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End);
@@ -175,125 +175,152 @@ public:
     virtual unsigned int fv_uiSetPos(unsigned int uiPos) { return 0; }
 };
 
-class CUnknownSmp5 : public CBaseSource
+class CPcmSource : public CBaseSource
 {
 public:
-    CUnknownSmp5(const sUnknownWav0 &ro_Format, CSrcFlow *po_Flow, unsigned int uiNbSamples, unsigned int uiPos);
-    virtual ~CUnknownSmp5();
+    CPcmSource(const sSampleFormat &ro_Format, CSrcFlow *po_Flow, unsigned int uiNbSamples, unsigned int uiPos);
+    virtual ~CPcmSource();
     virtual void fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End);
     virtual unsigned int fv_uiSetPos(unsigned int uiPos);
     unsigned int m_uiNbSamples;
     unsigned int m_uiPos;
-    sUnknownWav0 m_oFormat;
+    sSampleFormat m_oFormat;
     CSrcFlow    *m_poFlow;
 };
 
-class CUnknownAdpcm0
+class CAdpcmReader
 {
 public:
     SND_M_UsndNewDelete
-    CUnknownAdpcm0(CSrcFlow *po_Flow, unsigned int uiSize);
-    ~CUnknownAdpcm0();
-    unsigned int FUN_00426040(void *pv_Data, unsigned int uiSize);
-    unsigned int FUN_004260a0(void);
-    unsigned int FUN_004260b0(void);
-    unsigned int FUN_004260c0(unsigned int uiPos);
+    CAdpcmReader(CSrcFlow *po_Flow, unsigned int uiSize);
+    ~CAdpcmReader();
+    unsigned int f_uiReadData(void *pv_Data, unsigned int uiSize);
+    unsigned int f_uiGetDataSize(void);
+    unsigned int f_uiGetDataPos(void);
+    unsigned int f_uiSetDataPos(unsigned int uiPos);
     CSrcFlow    *m_poFlow;
     unsigned int m_uiStart;
     unsigned int m_uiSize;
     unsigned int m_uiPos;
 };
 
-struct sUnknownAdpcm2
+struct sAdpcmFormat
 {
     unsigned short m_uwNbBits;
     unsigned short m_uwNbChannels;
     unsigned int   m_uiFrequency;
 };
 
-struct sUnknownAdpcm3
+struct sAdpcmSamples
 {
     unsigned int m_uiNb;
     void        *m_pvData;
 };
 
-struct sUnknownAdpcm4
+struct sAdpcmHeader
 {
-    unsigned int m_uiUnknown0;
-    unsigned int m_uiUnknown4;
+    unsigned int m_uiVersion;
+    unsigned int m_uiNbSamples;
     unsigned int m_uiNbBlocks;
     unsigned int m_uiNbLastValues;
     unsigned int m_uiNbBlockValues;
     unsigned int m_uiNbStateBlocks;
-    unsigned int m_uiUnknown18;
-    unsigned int m_uiUnknown1C;
-    unsigned int m_uiUnknown20;
+    unsigned int m_uiFrequency;
+    unsigned int m_uiStereoMode;
+    unsigned int m_uiNotUsed;
     unsigned int m_uiNbBits;
     unsigned int m_uiType;
     unsigned int m_uiNbChannels;
 };
 
-struct sUnknownAdpcm5
+struct sAdpcmParams
 {
-    unsigned int m_uiUnknown0;
+    unsigned int m_uiVersion;
     unsigned int m_uiType;
     unsigned int m_uiNbValues;
     unsigned int m_uiNbChannels;
-    unsigned int m_uiUnknown10;
+    unsigned int m_uiStereoMode;
     unsigned int m_uiNbBits;
     unsigned int m_uiNbBlockValues;
     unsigned int m_uiNbStateBlocks;
 };
 
-struct sUnknownAdpcm6
+struct sAdpcmState
 {
-    int   m_iUnknown0;
-    int   m_iUnknown4;
-    int   m_iUnknown8;
-    int   m_iUnknownC;
-    short m_wUnknown10;
-    short m_wUnknown12;
-    int   m_iUnknown14;
-    short m_a4_wUnknown18[4];
-    short m_a4_wUnknown20[4];
-    short m_a5_wUnknown28[5];
+    int   m_iNotUsed0;
+    int   m_iStep;
+    int   m_iLastZeros;
+    int   m_iLastZeros2;
+    short m_wPoleCoef1;
+    short m_wPoleCoef2;
+    int   m_iNotUsed14;
+    short m_a4_wZeroCoef[4];
+    short m_a4_wReconstructed[4];
+    short m_a5_wDifference[5];
 };
 
-struct sUnknownAdpcm7
+struct sAdpcmBlock
 {
     unsigned int m_uiSize;
     void        *m_pvData;
 };
 
-class CUnknownAdpcm1
+class CAdpcmDecoder
 {
 public:
+    /* what f_iReadBlock and f_iDecodeSamples return; m_iState is E_Ok, E_Paused or E_Finished */
+    enum eResult
+    {
+        E_Error = -1,
+        E_Ok = 0,
+        E_Paused = 1,
+        E_Finished = 2,
+        E_End = 4,
+        E_NearEnd = 5,
+        E_NoData = 6
+    };
+    /* m_uiType */
+    enum eType
+    {
+        E_4Bits = 1,
+        E_6Bits = 3
+    };
+    /* m_uiStereoMode */
+    enum eStereoMode
+    {
+        E_LeftRight = 0,
+        E_SumDifference = 1
+    };
+    enum
+    {
+        E_Version = 8
+    };
     SND_M_UsndNewDelete
-    CUnknownAdpcm1(CUnknownAdpcm0 *po_Reader);
-    ~CUnknownAdpcm1();
-    bool FUN_004261e0(sUnknownAdpcm2 *p_stFormat);
-    void FUN_00426240(void);
-    bool FUN_00426280(void);
-    void FUN_004263a0(unsigned int uiPos);
-    unsigned int FUN_004263e0(void);
-    unsigned int FUN_00426400(unsigned int uiPos);
-    int FUN_00426410(sUnknownAdpcm7 *p_stDest, unsigned int *p_uiNbRead, void *pv_Unknown);
-    int FUN_00426470(sUnknownAdpcm3 *p_stDest, unsigned int *p_uiNbDone, int iUnknown);
-    bool FUN_0042c550(unsigned int uiSize);
-    CUnknownAdpcm0 *m_poReader;
-    sUnknownAdpcm4  m_stHeader;
-    sUnknownAdpcm5 *m_p_stParams;
-    sUnknownAdpcm6 *m_p_stStates;
-    bool            m_bUnknown3C;
-    sUnknownAdpcm7  m_stBlock;
+    CAdpcmDecoder(CAdpcmReader *po_Reader);
+    ~CAdpcmDecoder();
+    bool f_bSetFormat(sAdpcmFormat *p_stFormat);
+    void f_vResetDecoder(void);
+    bool f_bStartDecoding(void);
+    void f_vSetSamplePos(unsigned int uiPos);
+    unsigned int f_uiGetSamplePos(void);
+    unsigned int f_uiSetBytePos(unsigned int uiPos);
+    int f_iReadBlock(sAdpcmBlock *p_stDest, unsigned int *p_uiNbRead, void *pv_NotUsed);
+    int f_iDecodeSamples(sAdpcmSamples *p_stDest, unsigned int *p_uiNbDone, int iNotUsed);
+    bool f_bDecodeBlock(unsigned int uiSize);
+    CAdpcmReader *m_poReader;
+    sAdpcmHeader  m_stHeader;
+    sAdpcmParams *m_p_stParams;
+    sAdpcmState *m_p_stStates;
+    bool            m_bNotUsed;
+    sAdpcmBlock  m_stBlock;
     unsigned int    m_uiNbSamples;
     void           *m_pvSamples;
     int             m_iState;
-    sUnknownAdpcm2  m_stFormat;
-    void           *m_pvUnknown5C;
-    unsigned int    m_uiUnknown60;
-    void           *m_pvUnknown64;
-    unsigned int    m_uiUnknown68;
+    sAdpcmFormat  m_stFormat;
+    void           *m_pvDecoded;
+    unsigned int    m_uiDecodedSize;
+    void           *m_pvCodes;
+    unsigned int    m_uiCodesSize;
     unsigned int    m_uiNbPartBytes;
     unsigned char  *m_p_ucPart;
     unsigned int    m_uiNbSampleBytes;
@@ -301,32 +328,32 @@ public:
     bool            m_bStateRead;
     unsigned int    m_uiBlock;
     unsigned int    m_uiStateBlock;
-    char            m_a48_cUnknown84[48];
+    char            m_a48_cNotUsed[48];
     unsigned int    m_uiPos;
     bool            m_bPosSet;
     int             m_iNbSkip;
-    int             m_iUnknownC0;
+    int             m_iResultAtEnd;
 };
 
-class CUnknownSmp6 : public CBaseSource
+class CAdpcmSource : public CBaseSource
 {
 public:
-    CUnknownSmp6(const sUnknownWav0 &ro_Format, CSrcFlow *po_Flow, unsigned int uiNbSamples, unsigned int uiSize, int iUnknown);
-    virtual ~CUnknownSmp6();
+    CAdpcmSource(const sSampleFormat &ro_Format, CSrcFlow *po_Flow, unsigned int uiNbSamples, unsigned int uiNotUsed, int iDataSize);
+    virtual ~CAdpcmSource();
     virtual void fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End);
     virtual unsigned int fv_uiSetPos(unsigned int uiPos);
-    CUnknownAdpcm1 *m_poDecoder;
+    CAdpcmDecoder *m_poDecoder;
     unsigned int    m_uiNbSamples;
     unsigned int    m_uiPos;
-    sUnknownWav0    m_oFormat;
-    CUnknownAdpcm0 *m_poReader;
+    sSampleFormat    m_oFormat;
+    CAdpcmReader *m_poReader;
     CSrcFlow       *m_poFlow;
 };
 
 class CUnknownMpeg4 : public CBaseSource
 {
 public:
-    CUnknownMpeg4(CSrcFlow *po_Flow, const sUnknownWav0 &ro_Format, unsigned int uiNbSamples, unsigned int uiSkip);
+    CUnknownMpeg4(CSrcFlow *po_Flow, const sSampleFormat &ro_Format, unsigned int uiNbSamples, unsigned int uiSkip);
     virtual ~CUnknownMpeg4();
     virtual void fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End);
     virtual unsigned int fv_uiSetPos(unsigned int uiPos);
@@ -340,18 +367,18 @@ public:
     CSrcFlow     *m_poFlow;
 };
 
-class CUnknownSmp7 : public CBaseSource
+class CMpegSource : public CBaseSource
 {
 public:
-    CUnknownSmp7(const sUnknownWav0 &ro_Format, CSrcFlow *po_Flow, unsigned int uiNbSamples, unsigned int uiPos, unsigned int uiSkip);
-    virtual ~CUnknownSmp7();
+    CMpegSource(const sSampleFormat &ro_Format, CSrcFlow *po_Flow, unsigned int uiNbSamples, unsigned int uiPos, unsigned int uiSkip);
+    virtual ~CMpegSource();
     virtual void fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End);
     virtual unsigned int fv_uiSetPos(unsigned int uiPos);
     unsigned int   m_uiNbSamples;
     unsigned int   m_uiSkip;
     unsigned int   m_uiPos;
     CSrcFlow      *m_poFlow;
-    sUnknownWav0   m_oFormat;
+    sSampleFormat   m_oFormat;
     CUnknownMpeg4 *m_poDecoder;
 };
 
@@ -359,7 +386,7 @@ class CUnknownSmp8 : public CPullingBox, public CPulledBox
 {
 public:
     SND_M_UsndNewDelete
-    CUnknownSmp8(const sUnknownWav0 &ro_Format, unsigned int uiNbSamples);
+    CUnknownSmp8(const sSampleFormat &ro_Format, unsigned int uiNbSamples);
     ~CUnknownSmp8();
     virtual void fv_vConnectIn(CPulledBox *po_Source, unsigned int uiUnknown, unsigned int uiUnknown2);
     virtual void fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End);
@@ -381,7 +408,7 @@ public:
     bool           m_bEnd;
     bool           m_bToDelete;
     unsigned int   m_uiCritSect;
-    sUnknownWav0   m_oFormat;
+    sSampleFormat   m_oFormat;
     CPulledBox  *m_poSource;
     CUnknownSmp8  *m_poNext;
     static unsigned int  ms_uiCritSect;
@@ -392,12 +419,12 @@ public:
 class CUnknownSmp9 : public CBaseSource
 {
 public:
-    CUnknownSmp9(const sUnknownWav0 &ro_Format, unsigned int uiNbSamples, CBaseSource *po_Source);
+    CUnknownSmp9(const sSampleFormat &ro_Format, unsigned int uiNbSamples, CBaseSource *po_Source);
     virtual void fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End);
     virtual ~CUnknownSmp9();
     virtual unsigned int fv_uiSetPos(unsigned int uiPos);
     void FUN_0041a350(void);
-    const sUnknownWav0 &FUN_0041a450(void);
+    const sSampleFormat &FUN_0041a450(void);
     bool FUN_0041a520(void);
     void FUN_0041a550(unsigned char *p_ucDest, unsigned int uiSize);
     void FUN_0041a5b0(unsigned int uiSize);
@@ -411,7 +438,7 @@ public:
     bool           m_bToDelete;
     unsigned int   m_uiPos;
     CBaseSource  *m_poSource;
-    sUnknownWav0   m_oFormat;
+    sSampleFormat   m_oFormat;
     CUnknownSmp9  *m_poNext;
     static unsigned int  ms_uiCritSect;
     static CUnknownSmp9 *ms_poNew;
@@ -448,7 +475,7 @@ class CUnknownSmp11 : public CPullingBox, public CPulledBox
 public:
     unsigned int f_uiUnknownNbSamples(void) { return m_poBuffer->FUN_0041a000(); }
     SND_M_UsndNewDelete
-    CUnknownSmp11(const sUnknownWav0 &ro_Format, unsigned int uiNbSamples) : m_poBuffer(new CUnknownSmp8(ro_Format, uiNbSamples)) {}
+    CUnknownSmp11(const sSampleFormat &ro_Format, unsigned int uiNbSamples) : m_poBuffer(new CUnknownSmp8(ro_Format, uiNbSamples)) {}
     ~CUnknownSmp11() { m_poBuffer->FUN_00419ee0(); }
     virtual void fv_vConnectIn(CPulledBox *po_Source, unsigned int uiUnknown, unsigned int uiUnknown2) { m_poBuffer->fv_vConnectIn(po_Source, uiUnknown, uiUnknown2); }
     virtual void fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End) { m_poBuffer->fv_vPull(ro_Data, uiUnknown, pi_End); }
@@ -458,11 +485,11 @@ public:
 class CUnknownSmp12 : public CBaseSource
 {
 public:
-    CUnknownSmp12(const sUnknownWav0 &ro_Format, unsigned int uiNbSamples, CBaseSource *po_Source) : m_poBuffer(new CUnknownSmp9(ro_Format, uiNbSamples, po_Source)) {}
+    CUnknownSmp12(const sSampleFormat &ro_Format, unsigned int uiNbSamples, CBaseSource *po_Source) : m_poBuffer(new CUnknownSmp9(ro_Format, uiNbSamples, po_Source)) {}
     virtual ~CUnknownSmp12() { m_poBuffer->FUN_0041a350(); }
     virtual void fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End) { m_poBuffer->fv_vPull(ro_Data, uiUnknown, pi_End); }
     virtual unsigned int fv_uiSetPos(unsigned int uiPos) { return m_poBuffer->fv_uiSetPos(uiPos); }
-    const sUnknownWav0 &f_roGetFormat(void) { return m_poBuffer->FUN_0041a450(); }
+    const sSampleFormat &f_roGetFormat(void) { return m_poBuffer->FUN_0041a450(); }
     CUnknownSmp9 *m_poBuffer;
 };
 

@@ -8,6 +8,8 @@ extern "C" void *usnd_malloc(unsigned int uiSize);
 extern "C" void usnd_free(void *pvPtr);
 extern "C" void *usnd_memcpy(void *pv_Dest, const void *pv_Src, unsigned int uiSize);
 extern "C" void *usnd_memset(void *pv_Dest, int iValue, unsigned int uiSize);
+extern "C" void *usnd_memmove(void *pv_Dest, const void *pv_Src, unsigned int uiSize);
+extern "C" void *usnd_realloc(void *pvPtr, unsigned int uiSize);
 extern "C" int usnd_memcmp(const void *pv_A, const void *pv_B, unsigned int uiSize);
 
 namespace usnd

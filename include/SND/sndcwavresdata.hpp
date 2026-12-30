@@ -197,7 +197,7 @@ class CUnknownWav11
 {
 public:
     SND_M_UsndNewDelete
-    CUnknownWav11(unsigned int uiNbSamples, const sUnknownWav0 &ro_Format, bool bLoop)
+    CUnknownWav11(unsigned int uiNbSamples, const sSampleFormat &ro_Format, bool bLoop)
         : m_lNbUsers(0), m_p_ucData(NULL), m_uiNbSamples(uiNbSamples), m_bLoop(bLoop), m_poBuffers(NULL)
     {
         memset(&m_stFormat, 0, sizeof(m_stFormat));
@@ -270,9 +270,9 @@ public:
         }
         return p_stBuffer;
     }
-    sUnknownWav0 f_oGetFormat(void)
+    sSampleFormat f_oGetFormat(void)
     {
-        sUnknownWav0 o_Format(sUnknownWav0::ms_iUnknown1, (unsigned char)m_stFormat.nChannels, m_stFormat.nSamplesPerSec, (unsigned char)m_stFormat.wBitsPerSample, m_stFormat.nBlockAlign);
+        sSampleFormat o_Format(sSampleFormat::ms_iFormatPcm, (unsigned char)m_stFormat.nChannels, m_stFormat.nSamplesPerSec, (unsigned char)m_stFormat.wBitsPerSample, m_stFormat.nBlockAlign);
 
         return o_Format;
     }
@@ -304,8 +304,8 @@ public:
 class CUnknownWav13
 {
 public:
-    static const int ms_iUnknown1;
-    static const int ms_iUnknown2;
+    static const int ms_iFormatPcm;
+    static const int ms_iFormatAdpcm;
     static const int ms_iUnknown4;
     static const int ms_iUnknown8;
     static const int ms_iUnknown10;
@@ -337,9 +337,9 @@ public:
     void f_vSetState(int iState) { InterlockedExchange(&m_lState, iState); }
     void f_vStop(void)
     {
-        if (f_bChangeState(ms_iUnknown20, ms_iUnknown20) || f_bChangeState(ms_iUnknown2, ms_iUnknown10) || f_bChangeState(ms_iUnknown4, ms_iUnknown10))
+        if (f_bChangeState(ms_iUnknown20, ms_iUnknown20) || f_bChangeState(ms_iFormatAdpcm, ms_iUnknown10) || f_bChangeState(ms_iUnknown4, ms_iUnknown10))
             return;
-        if (f_bChangeState(ms_iUnknown1, ms_iUnknown20) || f_bChangeState(ms_iUnknown8, ms_iUnknown20))
+        if (f_bChangeState(ms_iFormatPcm, ms_iUnknown20) || f_bChangeState(ms_iUnknown8, ms_iUnknown20))
         {
             if (m_poProc)
                 m_poProc->f_vCall();
@@ -347,7 +347,7 @@ public:
     }
     bool f_bStart(void)
     {
-        if (f_bChangeState(ms_iUnknown20, ms_iUnknown1))
+        if (f_bChangeState(ms_iUnknown20, ms_iFormatPcm))
             return true;
         return false;
     }
@@ -485,7 +485,7 @@ public:
         m_poStream = po_Stream;
         m_bSecondHalf = true;
         LeaveCriticalSection(&m_stCritSect);
-        return f_bChangeState(ms_iUnknown20, ms_iUnknown1);
+        return f_bChangeState(ms_iUnknown20, ms_iFormatPcm);
     }
     void f_vSetStream(CUnknownWav15 *po_Stream)
     {
@@ -495,7 +495,7 @@ public:
     }
     void f_vStop(void)
     {
-        if (f_bChangeState(ms_iUnknown1, ms_iUnknown20))
+        if (f_bChangeState(ms_iFormatPcm, ms_iUnknown20))
         {
             if (m_poProc)
                 m_poProc->f_vCall();
@@ -522,7 +522,7 @@ public:
 class CUnknownWav15 : public C2DRenderer
 {
 public:
-    CUnknownWav15(const sUnknownWav0 &ro_Format, unsigned int uiMilliSeconds);
+    CUnknownWav15(const sSampleFormat &ro_Format, unsigned int uiMilliSeconds);
     virtual void fv_vConnectIn(CPulledBox *po_Source, unsigned int uiUnknown, unsigned int uiUnknown2);
     virtual ~CUnknownWav15();
     virtual unsigned int fv_uiOpenChannel(void);
@@ -540,7 +540,7 @@ public:
     virtual void fv_vSetPan(float f_Pan, unsigned int uiChannel);
     virtual float fv_fGetPan(unsigned int uiChannel);
     unsigned int FUN_0041c940(void *pv_Data);
-    sUnknownWav0   m_oFormat;
+    sSampleFormat   m_oFormat;
     unsigned int   m_uiUnknown14;
     unsigned int   m_uiNbSamples;
     CUnknownWav14 *m_poSound;
@@ -551,7 +551,7 @@ public:
 class CUnknownWav4 : public C2DRenderer
 {
 public:
-    CUnknownWav4(unsigned int uiNbSamples, const sUnknownWav0 &ro_Format, bool bLoop);
+    CUnknownWav4(unsigned int uiNbSamples, const sSampleFormat &ro_Format, bool bLoop);
     virtual void fv_vConnectIn(CPulledBox *po_Source, unsigned int uiUnknown, unsigned int uiUnknown2);
     virtual ~CUnknownWav4();
     virtual unsigned int fv_uiOpenChannel(void);

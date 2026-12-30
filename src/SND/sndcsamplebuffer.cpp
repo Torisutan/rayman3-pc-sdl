@@ -2,7 +2,7 @@
 
 using namespace usnd;
 
-usnd::CUnknownSmp3::CUnknownSmp3(const sUnknownWav0 &ro_Format, unsigned int uiNbSamples, unsigned int uiNbBlocks)
+usnd::CUnknownSmp3::CUnknownSmp3(const sSampleFormat &ro_Format, unsigned int uiNbSamples, unsigned int uiNbBlocks)
     : m_uiUnknown8(0xFFFFFFFF), m_uiNbSamples(uiNbSamples), m_uiNbBlocks(uiNbBlocks), m_p_ucBuffer(NULL), m_p_ucEnd(NULL), m_p_ucRead(NULL),
       m_p_ucWrite(NULL), m_uiNbBytes(0), m_bEnd(false), m_oFormat(ro_Format), m_poSource(NULL)
 {

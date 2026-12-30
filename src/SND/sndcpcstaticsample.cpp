@@ -2,7 +2,7 @@
 
 using namespace usnd;
 
-usnd::CUnknownWav4::CUnknownWav4(unsigned int uiNbSamples, const sUnknownWav0 &ro_Format, bool bLoop)
+usnd::CUnknownWav4::CUnknownWav4(unsigned int uiNbSamples, const sSampleFormat &ro_Format, bool bLoop)
     : m_uiUnknown4(0xFFFFFFFF), m_poSource(NULL), m_poSamples(NULL), m_poSounds(NULL)
 {
     m_poSamples = new CUnknownWav11(uiNbSamples, ro_Format, bLoop);
@@ -36,7 +36,7 @@ bool usnd::CUnknownWav4::fv_bUnknown48(void)
     if (!pvData)
         return false;
 
-    const sUnknownWav0 stFormat = m_poSamples->f_oGetFormat();         /* FIX(BUGS.md#19) */
+    const sSampleFormat stFormat = m_poSamples->f_oGetFormat();         /* FIX(BUGS.md#19) */
     CWaveBlock stData(pvData, stFormat, m_poSamples->f_uiGetNbSamples());
     int iEnd = 0;
 
@@ -99,18 +99,18 @@ void usnd::CUnknownWav4::fv_vPause(unsigned int uiChannel)
 {
     CUnknownWav3 *poSound = (CUnknownWav3 *)uiChannel;
 
-    if (poSound->f_bChangeState(CUnknownWav3::ms_iUnknown2, CUnknownWav3::ms_iUnknown4))
+    if (poSound->f_bChangeState(CUnknownWav3::ms_iFormatAdpcm, CUnknownWav3::ms_iUnknown4))
         return;
-    poSound->f_bChangeState(CUnknownWav3::ms_iUnknown1, CUnknownWav3::ms_iUnknown8);
+    poSound->f_bChangeState(CUnknownWav3::ms_iFormatPcm, CUnknownWav3::ms_iUnknown8);
 }
 
 void usnd::CUnknownWav4::fv_vResume(unsigned int uiChannel)
 {
     CUnknownWav3 *poSound = (CUnknownWav3 *)uiChannel;
 
-    if (poSound->f_bChangeState(CUnknownWav3::ms_iUnknown8, CUnknownWav3::ms_iUnknown1))
+    if (poSound->f_bChangeState(CUnknownWav3::ms_iUnknown8, CUnknownWav3::ms_iFormatPcm))
         return;
-    poSound->f_bChangeState(CUnknownWav3::ms_iUnknown4, CUnknownWav3::ms_iUnknown2);
+    poSound->f_bChangeState(CUnknownWav3::ms_iUnknown4, CUnknownWav3::ms_iFormatAdpcm);
 }
 
 bool usnd::CUnknownWav4::fv_bIsPlaying(unsigned int uiChannel)

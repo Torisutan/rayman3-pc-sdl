@@ -21,7 +21,7 @@ static int  g_bInStereo = 1;
 static int  gs_bNearestMicro = 1;
 static char gs_czTargetLabel[] = "SNDHARMONX";
 
-void FUN_0040df30(const char *czMessage, const char *czFile, int iLine);
+void fn_vShowSoundError(const char *czMessage, const char *czFile, int iLine);
 
 extern "C" void __stdcall SND_fn_vStoreCurrentTheme(SND_tduRefEvt u_RefEvt)
 {
@@ -473,5 +473,5 @@ extern "C" void SND_fn_vGetTargetLabelSound(char *czLabel, int iSize)
 
 extern "C" void __stdcall SND_fn_vDisplayError(long lError, const char *czMessage)
 {
-    FUN_0040df30(czMessage, "..\\..\\..\\src\\snd3d.cpp", 1085);
+    fn_vShowSoundError(czMessage, "..\\..\\..\\src\\snd3d.cpp", 1085);
 }

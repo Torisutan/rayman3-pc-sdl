@@ -3,7 +3,7 @@
 using namespace usnd;
 
 usnd::sUnknownDS0::sUnknownDS0(void)
-    : m_iFormat(sUnknownWav0::ms_iUnknown1), m_uiNbChannels(2), m_uiFrequency(44100), m_ucNbBits(16), m_uwNbBlockBytes(4), m_uiBufferFlags(DSBCAPS_GLOBALFOCUS)
+    : m_iFormat(sSampleFormat::ms_iFormatPcm), m_uiNbChannels(2), m_uiFrequency(44100), m_ucNbBits(16), m_uwNbBlockBytes(4), m_uiBufferFlags(DSBCAPS_GLOBALFOCUS)
 {
 }
 

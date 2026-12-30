@@ -50,29 +50,29 @@ void usnd::CPCWaveFileIdObj::FUN_0041d590(void)
         CBaseSource *po_Source = NULL;
         CUnknownWav4 *po_Sample = NULL;
 
-        if (p_stFormat->wFormatTag == sUnknownWav0::ms_iUnknown1)
+        if (p_stFormat->wFormatTag == sSampleFormat::ms_iFormatPcm)
         {
-            sUnknownWav0 st_Format(sUnknownWav0::ms_iUnknown1, (unsigned char)p_stFormat->nChannels, p_stFormat->nSamplesPerSec, (unsigned char)p_stFormat->wBitsPerSample, p_stFormat->nBlockAlign);
+            sSampleFormat st_Format(sSampleFormat::ms_iFormatPcm, (unsigned char)p_stFormat->nChannels, p_stFormat->nSamplesPerSec, (unsigned char)p_stFormat->wBitsPerSample, p_stFormat->nBlockAlign);
             unsigned int uiNbSamples = po_File->m_uiSize / st_Format.m_uwNbBlockBytes;
 
-            po_Source = new CUnknownSmp5(st_Format, po_Flow, uiNbSamples, 0);
+            po_Source = new CPcmSource(st_Format, po_Flow, uiNbSamples, 0);
             po_Sample = new CUnknownWav4(uiNbSamples, st_Format, false);
         }
-        else if (p_stFormat->wFormatTag == sUnknownWav0::ms_iUnknown2)
+        else if (p_stFormat->wFormatTag == sSampleFormat::ms_iFormatAdpcm)
         {
-            sUnknownWav0 st_Format(sUnknownWav0::ms_iUnknown1, (unsigned char)p_stFormat->nChannels, p_stFormat->nSamplesPerSec, (unsigned char)p_stFormat->wBitsPerSample, p_stFormat->nBlockAlign);
+            sSampleFormat st_Format(sSampleFormat::ms_iFormatPcm, (unsigned char)p_stFormat->nChannels, p_stFormat->nSamplesPerSec, (unsigned char)p_stFormat->wBitsPerSample, p_stFormat->nBlockAlign);
             unsigned int uiNbSamples = po_File->m_p_stMpegInfo->m_uiNbSamples;
             unsigned int uiSize = po_File->m_p_stMpegInfo->m_uiOffset;
 
-            po_Source = new CUnknownSmp6(st_Format, po_Flow, uiNbSamples, uiSize, -1);
+            po_Source = new CAdpcmSource(st_Format, po_Flow, uiNbSamples, uiSize, -1);
             po_Sample = new CUnknownWav4(uiNbSamples, st_Format, false);
         }
-        else if (p_stFormat->wFormatTag == sUnknownWav0::ms_iUnknown6)
+        else if (p_stFormat->wFormatTag == sSampleFormat::ms_iFormatMpeg)
         {
-            sUnknownWav0 st_Format(sUnknownWav0::ms_iUnknown1, (unsigned char)p_stFormat->nChannels, p_stFormat->nSamplesPerSec, (unsigned char)p_stFormat->wBitsPerSample, p_stFormat->nBlockAlign);
+            sSampleFormat st_Format(sSampleFormat::ms_iFormatPcm, (unsigned char)p_stFormat->nChannels, p_stFormat->nSamplesPerSec, (unsigned char)p_stFormat->wBitsPerSample, p_stFormat->nBlockAlign);
             unsigned int uiNbSamples = po_File->m_p_stMpegInfo->m_uiNbSamples;
 
-            po_Source = new CUnknownSmp7(st_Format, po_Flow, uiNbSamples, 0, po_File->m_p_stMpegInfo->m_uiOffset);
+            po_Source = new CMpegSource(st_Format, po_Flow, uiNbSamples, 0, po_File->m_p_stMpegInfo->m_uiOffset);
             po_Sample = new CUnknownWav4(uiNbSamples, st_Format, false);
         }
         po_Sample->fv_vConnectIn(po_Source, 0, 0);

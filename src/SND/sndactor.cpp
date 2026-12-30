@@ -32,7 +32,7 @@ extern "C" int SND_fn_iInitSound(SND_tdstInitStruct *pInitStruct)
     {
         sUnknownDS1 st_Params(pInitStruct->hMainWindow);
 
-        st_Params.m_iFormat = usnd::sUnknownWav0::ms_iUnknown1;
+        st_Params.m_iFormat = usnd::sSampleFormat::ms_iFormatPcm;
         st_Params.m_uiNbChannels = 2;
         st_Params.m_uiFrequency = 44100;
         st_Params.m_ucNbBits = 16;

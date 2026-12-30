@@ -2,21 +2,21 @@
 
 using namespace usnd;
 
-static unsigned int DAT_005b9f68 = 1152;
-static float        DAT_005b9f6c = 16.0f;
+static unsigned int gs_uiNbMpegFrameSamples = 1152;
+static float        gs_fMpegCompression = 16.0f;
 
 static inline unsigned int fs_uiRead(CSrcFlow *po_Flow, void *pv_Data, unsigned short uwNbBlockBytes, unsigned int uiNbBlocks)
 {
     return po_Flow->fv_uiRead(pv_Data, uwNbBlockBytes, uiNbBlocks);
 }
 
-usnd::CUnknownSmp7::CUnknownSmp7(const sUnknownWav0 &ro_Format, CSrcFlow *po_Flow, unsigned int uiNbSamples, unsigned int uiPos, unsigned int uiSkip)
+usnd::CMpegSource::CMpegSource(const sSampleFormat &ro_Format, CSrcFlow *po_Flow, unsigned int uiNbSamples, unsigned int uiPos, unsigned int uiSkip)
     : m_uiNbSamples(uiNbSamples), m_uiSkip(uiSkip), m_uiPos(0), m_poFlow(po_Flow), m_oFormat(ro_Format), m_poDecoder(NULL)
 {
     fv_uiSetPos(uiPos);
 }
 
-usnd::CUnknownSmp7::~CUnknownSmp7()
+usnd::CMpegSource::~CMpegSource()
 {
     if (m_poDecoder)
         delete m_poDecoder;
@@ -24,7 +24,7 @@ usnd::CUnknownSmp7::~CUnknownSmp7()
         delete m_poFlow;
 }
 
-void usnd::CUnknownSmp7::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End)
+void usnd::CMpegSource::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End)
 {
     if (m_poDecoder)
         m_poDecoder->fv_vPull(ro_Data, uiUnknown, pi_End);
@@ -36,15 +36,15 @@ void usnd::CUnknownSmp7::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, i
     }
 }
 
-unsigned int usnd::CUnknownSmp7::fv_uiSetPos(unsigned int uiPos)
+unsigned int usnd::CMpegSource::fv_uiSetPos(unsigned int uiPos)
 {
     CSrcFlow *po_Flow = m_poFlow;
 
     if (po_Flow)
     {
-        unsigned int uiNbFrames = (uiPos + m_uiSkip) / DAT_005b9f68;
-        unsigned int uiOffset = (unsigned int)(__int64)(uiNbFrames / (m_oFormat.m_uwNbBlockBytes * m_oFormat.m_uiFrequency / DAT_005b9f6c));
-        unsigned int uiSkip = m_uiSkip - uiNbFrames * DAT_005b9f68 + uiPos;
+        unsigned int uiNbFrames = (uiPos + m_uiSkip) / gs_uiNbMpegFrameSamples;
+        unsigned int uiOffset = (unsigned int)(__int64)(uiNbFrames / (m_oFormat.m_uwNbBlockBytes * m_oFormat.m_uiFrequency / gs_fMpegCompression));
+        unsigned int uiSkip = m_uiSkip - uiNbFrames * gs_uiNbMpegFrameSamples + uiPos;
         unsigned int uiResult = po_Flow->fv_uiSetPos(uiOffset, CFlow::E_Begin);
 
         if (m_poDecoder)
@@ -60,19 +60,19 @@ unsigned int usnd::CUnknownSmp7::fv_uiSetPos(unsigned int uiPos)
     return m_uiPos;
 }
 
-usnd::CUnknownSmp6::CUnknownSmp6(const sUnknownWav0 &ro_Format, CSrcFlow *po_Flow, unsigned int uiNbSamples, unsigned int uiSize, int iUnknown)
+usnd::CAdpcmSource::CAdpcmSource(const sSampleFormat &ro_Format, CSrcFlow *po_Flow, unsigned int uiNbSamples, unsigned int uiNotUsed, int iDataSize)
     : m_poDecoder(NULL), m_uiNbSamples(uiNbSamples), m_uiPos(0), m_oFormat(ro_Format), m_poReader(NULL), m_poFlow(po_Flow)
 {
-    m_poReader = new CUnknownAdpcm0(m_poFlow, iUnknown);
-    m_poDecoder = new CUnknownAdpcm1(m_poReader);
-    m_poDecoder->FUN_00426240();
+    m_poReader = new CAdpcmReader(m_poFlow, iDataSize);
+    m_poDecoder = new CAdpcmDecoder(m_poReader);
+    m_poDecoder->f_vResetDecoder();
 
-    sUnknownAdpcm2 st_Format;
+    sAdpcmFormat st_Format;
 
     st_Format.m_uiFrequency = m_oFormat.m_uiFrequency;
     st_Format.m_uwNbChannels = (unsigned short)m_oFormat.m_uiNbChannels;
     st_Format.m_uwNbBits = m_oFormat.m_ucNbBits;
-    if (!m_poDecoder->FUN_004261e0(&st_Format))
+    if (!m_poDecoder->f_bSetFormat(&st_Format))
     {
         delete m_poDecoder;
         m_poDecoder = NULL;
@@ -81,7 +81,7 @@ usnd::CUnknownSmp6::CUnknownSmp6(const sUnknownWav0 &ro_Format, CSrcFlow *po_Flo
     }
 }
 
-usnd::CUnknownSmp6::~CUnknownSmp6()
+usnd::CAdpcmSource::~CAdpcmSource()
 {
     if (m_poDecoder)
     {
@@ -92,7 +92,7 @@ usnd::CUnknownSmp6::~CUnknownSmp6()
         delete m_poFlow;
 }
 
-void usnd::CUnknownSmp6::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End)
+void usnd::CAdpcmSource::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End)
 {
     unsigned int uiNbDone = 0;
 
@@ -107,16 +107,16 @@ void usnd::CUnknownSmp6::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, i
             uiNbSamples = uiRest;
         while (!bEnd && uiNbDone < uiNbSamples)
         {
-            sUnknownAdpcm3 st_Dest;
+            sAdpcmSamples st_Dest;
             unsigned int uiNb;
 
             st_Dest.m_pvData = p_ucData + m_oFormat.m_uwNbBlockBytes * uiNbDone;
             st_Dest.m_uiNb = uiNbDone + 1536 < uiNbSamples ? 1536 : uiNbSamples - uiNbDone;
 
-            int iResult = m_poDecoder->FUN_00426470(&st_Dest, &uiNb, 0);
+            int iResult = m_poDecoder->f_iDecodeSamples(&st_Dest, &uiNb, 0);
 
             m_uiPos += uiNb;
-            bEnd = iResult == 4 || m_uiPos == m_uiNbSamples;
+            bEnd = iResult == CAdpcmDecoder::E_End || m_uiPos == m_uiNbSamples;
             if (pi_End)
                 *pi_End = bEnd ? 1 : 0;
             uiNbDone += uiNb;
@@ -131,26 +131,26 @@ void usnd::CUnknownSmp6::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, i
     }
 }
 
-unsigned int usnd::CUnknownSmp6::fv_uiSetPos(unsigned int uiPos)
+unsigned int usnd::CAdpcmSource::fv_uiSetPos(unsigned int uiPos)
 {
-    m_poDecoder->FUN_004263a0(uiPos);
-    m_uiPos = m_poDecoder->FUN_004263e0();
+    m_poDecoder->f_vSetSamplePos(uiPos);
+    m_uiPos = m_poDecoder->f_uiGetSamplePos();
     return m_uiPos;
 }
 
-usnd::CUnknownSmp5::CUnknownSmp5(const sUnknownWav0 &ro_Format, CSrcFlow *po_Flow, unsigned int uiNbSamples, unsigned int uiPos)
+usnd::CPcmSource::CPcmSource(const sSampleFormat &ro_Format, CSrcFlow *po_Flow, unsigned int uiNbSamples, unsigned int uiPos)
     : m_uiNbSamples(uiNbSamples), m_uiPos(0), m_oFormat(ro_Format), m_poFlow(po_Flow)
 {
     fv_uiSetPos(uiPos);
 }
 
-usnd::CUnknownSmp5::~CUnknownSmp5()
+usnd::CPcmSource::~CPcmSource()
 {
     if (m_poFlow)
         delete m_poFlow;
 }
 
-void usnd::CUnknownSmp5::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End)
+void usnd::CPcmSource::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, int *pi_End)
 {
     unsigned int uiNb = 0;
     unsigned int uiRest = m_uiNbSamples - m_uiPos;
@@ -166,7 +166,7 @@ void usnd::CUnknownSmp5::fv_vPull(CWaveBlock &ro_Data, unsigned int uiUnknown, i
     ro_Data.m_uiNbSamples = uiNb;
 }
 
-unsigned int usnd::CUnknownSmp5::fv_uiSetPos(unsigned int uiPos)
+unsigned int usnd::CPcmSource::fv_uiSetPos(unsigned int uiPos)
 {
     if (m_poFlow && m_poFlow->fv_uiSetPos(m_oFormat.m_uwNbBlockBytes * uiPos, CFlow::E_Begin) != 0xFFFFFFFF)
     {
@@ -177,12 +177,12 @@ unsigned int usnd::CUnknownSmp5::fv_uiSetPos(unsigned int uiPos)
     return m_uiPos;
 }
 
-usnd::CUnknownAdpcm0::CUnknownAdpcm0(CSrcFlow *po_Flow, unsigned int uiSize) : m_poFlow(po_Flow), m_uiStart(0), m_uiSize(uiSize), m_uiPos(0)
+usnd::CAdpcmReader::CAdpcmReader(CSrcFlow *po_Flow, unsigned int uiSize) : m_poFlow(po_Flow), m_uiStart(0), m_uiSize(uiSize), m_uiPos(0)
 {
     m_uiStart = m_poFlow->fv_uiGetPos();
 }
 
-unsigned int usnd::CUnknownAdpcm0::FUN_00426040(void *pv_Data, unsigned int uiSize)
+unsigned int usnd::CAdpcmReader::f_uiReadData(void *pv_Data, unsigned int uiSize)
 {
     if (m_uiPos >= m_uiSize)
         return 0;
@@ -194,22 +194,23 @@ unsigned int usnd::CUnknownAdpcm0::FUN_00426040(void *pv_Data, unsigned int uiSi
 
     unsigned int uiNbRead = m_poFlow->fv_uiRead(pv_Data, 1, uiPart);
 
-    usnd_memset((unsigned char *)pv_Data + (uiSize - uiNbRead), 0, uiSize - uiNbRead);
+    /* FIX(BUGS.md#51) */
+    usnd_memset((unsigned char *)pv_Data + uiNbRead, 0, uiSize - uiNbRead);
     m_uiPos += uiNbRead;
     return uiNbRead;
 }
 
-unsigned int usnd::CUnknownAdpcm0::FUN_004260a0(void)
+unsigned int usnd::CAdpcmReader::f_uiGetDataSize(void)
 {
     return m_uiSize;
 }
 
-unsigned int usnd::CUnknownAdpcm0::FUN_004260b0(void)
+unsigned int usnd::CAdpcmReader::f_uiGetDataPos(void)
 {
     return m_uiPos;
 }
 
-unsigned int usnd::CUnknownAdpcm0::FUN_004260c0(unsigned int uiPos)
+unsigned int usnd::CAdpcmReader::f_uiSetDataPos(unsigned int uiPos)
 {
     m_poFlow->fv_uiSetPos(m_uiStart + uiPos, CFlow::E_Begin);
     m_uiPos = uiPos;

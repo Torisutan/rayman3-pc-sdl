@@ -3,11 +3,11 @@
 
 using namespace usnd;
 
-const int usnd::sUnknownWav0::ms_iUnknown1 = 1;
-const int usnd::sUnknownWav0::ms_iUnknown2 = 2;
-const int usnd::sUnknownWav0::ms_iUnknown6 = 0x55;
+const int usnd::sSampleFormat::ms_iFormatPcm = 1;
+const int usnd::sSampleFormat::ms_iFormatAdpcm = 2;
+const int usnd::sSampleFormat::ms_iFormatMpeg = 0x55;
 
-usnd::CUnknownMpeg4::CUnknownMpeg4(CSrcFlow *po_Flow, const sUnknownWav0 &ro_Format, unsigned int uiNbSamples, unsigned int uiSkip)
+usnd::CUnknownMpeg4::CUnknownMpeg4(CSrcFlow *po_Flow, const sSampleFormat &ro_Format, unsigned int uiNbSamples, unsigned int uiSkip)
     : m_uiNbSamples(uiNbSamples), m_uiSkip(uiSkip), m_uiStart(po_Flow->fv_uiGetPos()), m_oBuffer(ro_Format, 1152, 2), m_oSkip(uiSkip), m_oBlocks(1152), m_oMpeg(po_Flow, ro_Format, uiNbSamples + uiSkip), m_poFlow(po_Flow)
 {
     char a256_cText[256];

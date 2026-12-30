@@ -12,7 +12,7 @@ unsigned int usnd::CUnknownMpeg1::fv_uiRead(void *pv_Data, unsigned int uiSize)
     return m_poFlow->fv_uiRead(pv_Data, 1, uiSize) ? uiSize : 0;
 }
 
-usnd::CUnknownMpeg3::CUnknownMpeg3(CSrcFlow *po_Flow, const sUnknownWav0 &ro_Format, unsigned int uiNbSamples)
+usnd::CUnknownMpeg3::CUnknownMpeg3(CSrcFlow *po_Flow, const sSampleFormat &ro_Format, unsigned int uiNbSamples)
     : m_poDecoder(NULL), m_poReader(NULL), m_uiNbSamples(uiNbSamples), m_uiPos(0)
 {
     m_poDecoder = new CUnknownMpeg2;
