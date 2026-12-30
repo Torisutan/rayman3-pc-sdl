@@ -76,7 +76,8 @@ extern unsigned int PLA_g_ulMaxOccupationOfChannels;
 extern unsigned int PLA_g_ulMaxOccupationOfSupObjHeap;
 extern unsigned int g_Randomhandle;
 extern int g_bAnimConstantSpeed;
-extern struct MTH3D_tdstVector_ stVectorStack[11000];
+#define PLA_C_ulSizeOfVectorStack 11000
+extern struct MTH3D_tdstVector_ stVectorStack[PLA_C_ulSizeOfVectorStack];
 
 void fn_vComputeDeformationPS2(struct GEO_tdstGeometricObject_* p_stGeoObj, unsigned int ulNbVertices, unsigned int ulChannelNumber, struct tdstPLA_Deformation_* p_stDeformation, struct GEO_tdstElementDeformationSetInfo_* p_stDeformationSetInfo);
 void FastPS2Copy(void* pDest_, void* pSrc_, unsigned int NbChars);

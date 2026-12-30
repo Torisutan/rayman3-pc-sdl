@@ -7,13 +7,15 @@ struct MTH3D_tdstMatrix_;
 struct MTH3D_tdstVector_;
 struct tdstElement3d_;
 
+#define MOR_C_ucMaxTargets 10
+
 struct stMorphData {
     unsigned short uwChannelNumber;
     unsigned short uwFrameNumber;
     unsigned char ucNbTarget;
     unsigned char ucAlign[3];
-    short a_xIndexTargetMT[10];
-    unsigned char a_ucMorphingAmountMT[10];
+    short a_xIndexTargetMT[MOR_C_ucMaxTargets];
+    unsigned char a_ucMorphingAmountMT[MOR_C_ucMaxTargets];
 };
 
 struct tdstAnim3d_ {

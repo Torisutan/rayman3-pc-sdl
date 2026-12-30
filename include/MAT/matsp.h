@@ -55,6 +55,6 @@ __inline float MTH_xMulSubMul(float _a, float _b, float _c, float _d)
 }
 
 struct MTH3D_tdstMatrix_;
-void FUN_0058ab20(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstMatrix_* _p_stMatrix, struct MTH3D_tdstVector_* _p_stTranslation);
+void MAT_fn_vSetTransformation(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstMatrix_* _p_stMatrix, struct MTH3D_tdstVector_* _p_stTranslation);
 
 #endif

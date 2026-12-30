@@ -25,37 +25,16 @@
 #include "GLI/Specif/VisuS_st.h"
 
 #include "POS.h"
+#include "GAM/PlayAnim/Deform.h"
 
 static __inline struct tdstState_* fn_h3dDataGetFirstStateOfAction(struct tdst3dData_* h_3dData);
 void PLA_fn_vCreateAndInitHeaps(void);
-
-struct stSwapInfo_ {
-    struct GEO_tdstGeometricObject_ stGeoObjTemp;
-    struct GEO_tdstGeometricObject_ stGeoObjTempSHW;
-    union GEO_tduVSObject_ ax_pstGeoObjTemp[2];
-    struct PO_tdstPhysicalObject_** pp_stPhysicalObject;
-    struct PO_tdstPhysicalObject_* p_stPhysicalObject;
-    struct PO_tdstPhysicalObject_ stPhysicalObject;
-    struct GEO_tdstVisualSet_ stVisualSet;
-    struct HIE_tdstSuperObject_* p_stSuperObject;
-};
-
-struct stDeformationMatricesInfo_ {
-    unsigned char bUsed;
-    struct MAT_tdstTransformation_ stMatrix;
-    struct MAT_tdstTransformation_ stMatrixForNormalsInverted;
-    struct MAT_tdstTransformation_ stMatrixForNormals;
-};
-
-static struct HIE_tdstSuperObject_* gp_stActorSO;
-
-static unsigned int gulNumberOfChannels;
 
 static unsigned int gulSwapAllocationIndex;
 
 static unsigned int gulVectorAllocationIndex;
 
-static struct stSwapInfo_ gax_stSwapInfo[256];
+static struct stSwapInfo_ gax_stSwapInfo[PLA_C_ulMaxSwapInfos];
 
 static struct MAT_tdstTransformation_* PLA_g_d_stMatrixHeap;
 
@@ -63,7 +42,7 @@ static unsigned int PLA_g_ulNbAllocInSupObjHeap;
 
 static unsigned int PLA_g_ulCurrentPosInSupObjHeap;
 
-static unsigned short PLA_g_a_wStateOfSupObjHeap[1024];
+static unsigned short PLA_g_a_wStateOfSupObjHeap[__PLA_NB_MAX_SUPOBJ__];
 
 static struct HIE_tdstSuperObject_* PLA_g_d_stSupObjHeap;
 int g_bAnimConstantSpeed = FALSE;
@@ -80,7 +59,7 @@ struct tdst3dData_* gh_st3dData = NULL;
 #define PLA_M_hGetChannelMatrix(_uwChannel) \
     (gh_st3dData->hArrayOfChannels[_uwChannel].hZoomSupObject ? gh_st3dData->hArrayOfChannels[_uwChannel].hZoomSupObject->hGlobalMatrix : gh_st3dData->hArrayOfChannels[_uwChannel].hSupObject->hGlobalMatrix)
 
-static struct stDeformationMatricesInfo_ DAT_005d2ce0[256];
+static struct stDeformationMatricesInfo_ gs_a_stDeformationMatrices[PLA_C_ulMaxDeformationLinks];
 
 void PLA_fn_vComputeNextFrame(struct HIE_tdstSuperObject_* p_stSuperObject);
 void PLA_fn_vCreateAndInitHeaps(void);
@@ -89,10 +68,10 @@ void __cdecl PLA_fn_vReleaseSuperObjectInHeap(struct HIE_tdstSuperObject_* _hSup
 void PLA_fn_vInitAllChildInHeapNewAnim( struct HIE_tdstSuperObject_* p_stSuperObject , struct tdstAnim3d_* p_stCurrentAnim, unsigned short _uwFrameNumber);
 void PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy(struct HIE_tdstSuperObject_* _hSprObj);
 void PLA_fn_vRefreshGlobalMatrixUnderCharacter(struct HIE_tdstSuperObject_* _hSprObj);
-unsigned char FUN_00457c40(struct HIE_tdstSuperObject_* p_stSuperObject);
+unsigned char PLA_fn_bHasDeformation(struct HIE_tdstSuperObject_* p_stSuperObject);
 struct tdstState_* fn_hMergeAnimForInterpolation(struct tdstAnim3d_* p_stPreviousAnim, unsigned short uwPreviousFrame, struct tdstState_* h_WantedState, unsigned short uwFirstFrameInWantedState, struct HIE_tdstSuperObject_* p_stSuperObject, unsigned int ulNbFramesForIntermAnim, float xNLParameter);
 
-struct MTH3D_tdstVector_ stVectorStack[11000];
+struct MTH3D_tdstVector_ stVectorStack[PLA_C_ulSizeOfVectorStack];
 unsigned int PLA_g_ulMaxOccupationOfChannels;
 unsigned int PLA_g_ulMaxOccupationOfSupObjHeap;
 unsigned int g_Randomhandle;
@@ -137,7 +116,7 @@ void PLA_fn_vInitStateOfSupObjHeap(void)
     memset(PLA_g_a_wStateOfSupObjHeap, 0, sizeof(PLA_g_a_wStateOfSupObjHeap));
 }
 
-float FUN_004545e0(struct HIE_tdstSuperObject_* p_stSuperObject1, struct HIE_tdstSuperObject_* p_stSuperObject2)
+static float PLA_fn_xGetDistance(struct HIE_tdstSuperObject_* p_stSuperObject1, struct HIE_tdstSuperObject_* p_stSuperObject2)
 {
     struct MTH3D_tdstVector_* p_stPosition;
     struct MTH3D_tdstVector_ stPosition1;
@@ -151,58 +130,34 @@ float FUN_004545e0(struct HIE_tdstSuperObject_* p_stSuperObject1, struct HIE_tds
     return (float)sqrt((double)(MTH_M_xAdd(MTH_M_xAdd(MTH_M_xSqr(stPosition1.xX), MTH_M_xSqr(stPosition1.xY)), MTH_M_xSqr(stPosition1.xZ))));
 }
 
-unsigned char PLA_bCheckDistForMorph(struct HIE_tdstSuperObject_* p_stActorSO)
+static float PLA_fn_xGetDistanceOfNearestCamera(struct HIE_tdstSuperObject_* p_stActorSO)
 {
     unsigned char i;
-    float xResult;
+    float xResult = 3.402822e38f;
     float xNorm;
-    struct tdst3dData_* h_Current3dData;
 
-    xResult = 3.402822e38f;
-    h_Current3dData = p_stActorSO->hLinkedObject.p_stCharacter->h_3dData;
     for (i = 0; i < g_stEngineStructure.ucNumberOfPlayersInMultiMode; i++)
     {
-        xNorm = FUN_004545e0(p_stActorSO, CAM_fn_hGetActiveCamera(i));
+        xNorm = PLA_fn_xGetDistance(p_stActorSO, CAM_fn_hGetActiveCamera(i));
         if (xNorm < xResult)
             xResult = xNorm;
     }
-    return (h_Current3dData->xDistNoMorphing > xResult);
+    return xResult;
+}
+
+unsigned char PLA_bCheckDistForMorph(struct HIE_tdstSuperObject_* p_stActorSO)
+{
+    return p_stActorSO->hLinkedObject.p_stCharacter->h_3dData->xDistNoMorphing > PLA_fn_xGetDistanceOfNearestCamera(p_stActorSO);
 }
 
 unsigned char PLA_bCheckDistForDEnv(struct HIE_tdstSuperObject_* p_stActorSO)
 {
-    unsigned char i;
-    float xResult;
-    float xNorm;
-    struct tdst3dData_* h_Current3dData;
-
-    xResult = 3.402822e38f;
-    h_Current3dData = p_stActorSO->hLinkedObject.p_stCharacter->h_3dData;
-    for (i = 0; i < g_stEngineStructure.ucNumberOfPlayersInMultiMode; i++)
-    {
-        xNorm = FUN_004545e0(p_stActorSO, CAM_fn_hGetActiveCamera(i));
-        if (xNorm < xResult)
-            xResult = xNorm;
-    }
-    return (h_Current3dData->xDistNoDEnv > xResult);
+    return p_stActorSO->hLinkedObject.p_stCharacter->h_3dData->xDistNoDEnv > PLA_fn_xGetDistanceOfNearestCamera(p_stActorSO);
 }
 
 unsigned char PLA_bCheckDistForInterpol(struct HIE_tdstSuperObject_* p_stActorSO)
 {
-    unsigned char i;
-    float xResult;
-    float xNorm;
-    struct tdst3dData_* h_Current3dData;
-
-    xResult = 3.402822e38f;
-    h_Current3dData = p_stActorSO->hLinkedObject.p_stCharacter->h_3dData;
-    for (i = 0; i < g_stEngineStructure.ucNumberOfPlayersInMultiMode; i++)
-    {
-        xNorm = FUN_004545e0(p_stActorSO, CAM_fn_hGetActiveCamera(i));
-        if (xNorm < xResult)
-            xResult = xNorm;
-    }
-    return (h_Current3dData->xDistNoInterpol > xResult);
+    return p_stActorSO->hLinkedObject.p_stCharacter->h_3dData->xDistNoInterpol > PLA_fn_xGetDistanceOfNearestCamera(p_stActorSO);
 }
 
 int fn_iCompareMorphData(struct stMorphData* p_stFirstElement, struct stMorphData* p_stSecondElement)
@@ -239,6 +194,29 @@ struct stMorphData* PLA_fn_p_stGetMorphData(struct tdstAnim3d_* p_stAnim, int uw
             return &p_stAnim->d_stMorphDataArray[i];
     }
     return NULL;
+}
+
+/* what every target of _p_stKF1 counts between this key frame and the next one, which may be missing */
+static void PLA_fn_vGetMorphRatios(float* _a_xRatio, struct stMorphData* _p_stKF1, struct stMorphData* _p_stKF2, float _xInterpolation)
+{
+    unsigned char ucTarget;
+    unsigned char ucNextTarget;
+    unsigned char ucNextAmount;
+
+    for (ucTarget = 0; ucTarget < _p_stKF1->ucNbTarget; ucTarget++)
+    {
+        ucNextAmount = 0;
+        for (ucNextTarget = 0; _p_stKF2 && ucNextTarget < _p_stKF2->ucNbTarget; ucNextTarget++)
+        {
+            if (_p_stKF1->a_xIndexTargetMT[ucTarget] == _p_stKF2->a_xIndexTargetMT[ucNextTarget])
+            {
+                ucNextAmount = _p_stKF2->a_ucMorphingAmountMT[ucNextTarget];
+                break;
+            }
+        }
+        _a_xRatio[ucTarget] = ((float)_p_stKF1->a_ucMorphingAmountMT[ucTarget] * (1.0f / 100.0f)) * (1.0f - _xInterpolation);
+        _a_xRatio[ucTarget] += ((float)ucNextAmount * (1.0f / 100.0f)) * _xInterpolation;
+    }
 }
 
 void PLA_fn_vStopCurrentMorphAnim(struct HIE_tdstSuperObject_* p_stSuperObject)
@@ -349,11 +327,11 @@ void PLA_fn_vDoFrame(struct tdstAnim3d_* p_stCurrentAnim, float xCurrentFrame, s
 
         p_stTargetSO = p_stChannel->hSupObject;
 
-        if (p_stElt3d->eTypeOfElement == 0 && p_stElt3d->bf1ActiveStatus)
+        if (p_stElt3d->eTypeOfElement == TE_GraphicObject && p_stElt3d->bf1ActiveStatus)
         {
             wElement = p_stElt3d->wElement;
             p_stCurrentObjectsTableElement = d_stCurrentObjectsTable + wElement;
-            if (p_stCurrentObjectsTableElement->wTypeOfTarget != 0xFFFF)
+            if (p_stCurrentObjectsTableElement->wTypeOfTarget != C_wTdO_None)
             {
                 if (p_stCurrentObjectsTableElement->p_stCustomZoom)
                 {
@@ -371,7 +349,7 @@ void PLA_fn_vDoFrame(struct tdstAnim3d_* p_stCurrentAnim, float xCurrentFrame, s
                     MAT_fn_vSetScale(p_stSO_Child->hLocalMatrix, p_stCurrentObjectsTableElement->p_stCustomZoom);
                     if (MTH_M_bLessZero(p_stCurrentObjectsTableElement->p_stCustomZoom->xX * (p_stCurrentObjectsTableElement->p_stCustomZoom->xY * p_stCurrentObjectsTableElement->p_stCustomZoom->xZ)))
                     {
-                        p_stSO_Child->lDrawModeMask &= ~0x80000;
+                        p_stSO_Child->lDrawModeMask &= ~GLI_C_lNotInvertBackfaces;
                     }
                     p_stTargetSO = p_stSO_Child;
                 }
@@ -386,7 +364,7 @@ void PLA_fn_vDoFrame(struct tdstAnim3d_* p_stCurrentAnim, float xCurrentFrame, s
                 {
                     if (p_stElt3d->ucAnimLevel)
                         MOR_fn_xStopMorph(p_stSuperObject, p_stElt3d->ucChannelNumber);
-                    if (p_stCurrentObjectsTableElement->wTypeOfTarget == 0)
+                    if (p_stCurrentObjectsTableElement->wTypeOfTarget == C_wTdO_PhysicalObject)
                     {
                         hPhysicalObject = fn_hGetMorphedObjectInChannel(fn_h3dDataGetMorphChannelList(h_Current3dData), p_stElt3d->ucChannelNumber);
                         if (!hPhysicalObject)
@@ -394,7 +372,7 @@ void PLA_fn_vDoFrame(struct tdstAnim3d_* p_stCurrentAnim, float xCurrentFrame, s
                         p_stTargetSO->ulTypeOfLinkedObject = hPhysicalObject ? HIE_C_ulPO : HIE_C_ulSuperObject;
                         p_stTargetSO->hLinkedObject.p_stPhysicalObject = hPhysicalObject;
                     }
-                    else if (p_stCurrentObjectsTableElement->wTypeOfTarget == 4)
+                    else if (p_stCurrentObjectsTableElement->wTypeOfTarget == C_wTdO_Mirror)
                     {
                         p_stTargetSO->ulTypeOfLinkedObject = p_stCurrentObjectsTableElement->h_Target ? HIE_C_ulPO_Mirror : HIE_C_ulSuperObject;
                         p_stTargetSO->hLinkedObject.p_Void = p_stCurrentObjectsTableElement->h_Target;
@@ -402,7 +380,7 @@ void PLA_fn_vDoFrame(struct tdstAnim3d_* p_stCurrentAnim, float xCurrentFrame, s
                 }
                 else
                 {
-                    if (p_stCurrentObjectsTableElement->wTypeOfTarget == 0)
+                    if (p_stCurrentObjectsTableElement->wTypeOfTarget == C_wTdO_PhysicalObject)
                     {
                         p_stMorphDataKF1 = PLA_fn_p_stGetMorphData(p_stActualAnim, p_stElt3d->ucChannelNumber, uwActualFrame);
                         if (uwActualFrame + 1 < p_stActualAnim->uwNumberOfFrames)
@@ -418,36 +396,11 @@ void PLA_fn_vDoFrame(struct tdstAnim3d_* p_stCurrentAnim, float xCurrentFrame, s
                         }
                         else if (((struct PO_tdstPhysicalObject_*)d_stCurrentObjectsTable[p_stMorphDataKF1->a_xIndexTargetMT[0]].h_Target)->_hVisualSet->xType == 0)
                         {
-                            if ((p_stMorphDataKF1 && p_stMorphDataKF1->a_ucMorphingAmountMT[0] < 100) || (p_stMorphDataKF2 && p_stMorphDataKF2->a_ucMorphingAmountMT[0] < 100) || p_stMorphDataKF1->ucNbTarget > 1)
+                            if (p_stMorphDataKF1->a_ucMorphingAmountMT[0] < 100 || (p_stMorphDataKF2 && p_stMorphDataKF2->a_ucMorphingAmountMT[0] < 100) || p_stMorphDataKF1->ucNbTarget > 1)
                             {
-                                unsigned char uc;
-                                float axRatio[10];
-                                float xMorphingInterpolationRatio;
-                                unsigned char ucAmount1;
-                                unsigned char ucAmount2;
-                                unsigned char uc2;
-                                int bFound;
+                                float axRatio[MOR_C_ucMaxTargets];
 
-                                xMorphingInterpolationRatio = xCurrentFrameForMorph - (float)uwActualFrame;
-                                for (uc = 0; uc < p_stMorphDataKF1->ucNbTarget; uc++)
-                                {
-                                    bFound = 0;
-                                    for (uc2 = 0; p_stMorphDataKF2 && uc2 < p_stMorphDataKF2->ucNbTarget; uc2++)
-                                    {
-                                        if (p_stMorphDataKF1->a_xIndexTargetMT[uc] == p_stMorphDataKF2->a_xIndexTargetMT[uc2])
-                                        {
-                                            bFound = 1;
-                                            break;
-                                        }
-                                    }
-                                    ucAmount1 = p_stMorphDataKF1 ? p_stMorphDataKF1->a_ucMorphingAmountMT[uc] : 0;
-                                    if (bFound && p_stMorphDataKF2)
-                                        ucAmount2 = p_stMorphDataKF2->a_ucMorphingAmountMT[uc2];
-                                    else
-                                        ucAmount2 = 0;
-                                    axRatio[uc] = ((float)ucAmount1 * (1.0f / 100.0f)) * (1.0f - xMorphingInterpolationRatio);
-                                    axRatio[uc] += ((float)ucAmount2 * (1.0f / 100.0f)) * xMorphingInterpolationRatio;
-                                }
+                                PLA_fn_vGetMorphRatios(axRatio, p_stMorphDataKF1, p_stMorphDataKF2, xCurrentFrameForMorph - (float)uwActualFrame);
                                 xMorphTaskIndex = MOR_fn_xMorphing(p_stSuperObject, wElement, p_stMorphDataKF1->a_xIndexTargetMT, p_stMorphDataKF1->ucNbTarget, axRatio, p_stElt3d->ucChannelNumber, 4);
                                 if (xMorphTaskIndex != -1)
                                 {
@@ -471,40 +424,15 @@ void PLA_fn_vDoFrame(struct tdstAnim3d_* p_stCurrentAnim, float xCurrentFrame, s
                         }
                         else
                         {
-                            unsigned char uc;
-                            float axRatio[10];
-                            float xMorphingInterpolationRatio;
-                            unsigned char ucAmount1;
-                            unsigned char ucAmount2;
-                            unsigned char uc2;
-                            int bFound;
+                            float axRatio[MOR_C_ucMaxTargets];
 
-                            xMorphingInterpolationRatio = xCurrentFrameForMorph - (float)uwActualFrame;
-                            for (uc = 0; uc < p_stMorphDataKF1->ucNbTarget; uc++)
-                            {
-                                bFound = 0;
-                                for (uc2 = 0; p_stMorphDataKF2 && uc2 < p_stMorphDataKF2->ucNbTarget; uc2++)
-                                {
-                                    if (p_stMorphDataKF1->a_xIndexTargetMT[uc] == p_stMorphDataKF2->a_xIndexTargetMT[uc2])
-                                    {
-                                        bFound = 1;
-                                        break;
-                                    }
-                                }
-                                ucAmount1 = p_stMorphDataKF1 ? p_stMorphDataKF1->a_ucMorphingAmountMT[uc] : 0;
-                                if (bFound && p_stMorphDataKF2)
-                                    ucAmount2 = p_stMorphDataKF2->a_ucMorphingAmountMT[uc2];
-                                else
-                                    ucAmount2 = 0;
-                                axRatio[uc] = ((float)ucAmount1 * (1.0f / 100.0f)) * (1.0f - xMorphingInterpolationRatio);
-                                axRatio[uc] += ((float)ucAmount2 * (1.0f / 100.0f)) * xMorphingInterpolationRatio;
-                            }
+                            PLA_fn_vGetMorphRatios(axRatio, p_stMorphDataKF1, p_stMorphDataKF2, xCurrentFrameForMorph - (float)uwActualFrame);
                             MOR_fn_xMorphing2(p_stSuperObject, wElement, p_stMorphDataKF1->a_xIndexTargetMT, p_stMorphDataKF1->ucNbTarget, axRatio, p_stElt3d->ucChannelNumber, 5);
                             p_stTargetSO->ulTypeOfLinkedObject = p_stCurrentObjectsTableElement->h_Target ? HIE_C_ulPO : HIE_C_ulSuperObject;
                             p_stTargetSO->hLinkedObject.p_Void = p_stCurrentObjectsTableElement->h_Target;
                         }
                     }
-                    else if (p_stCurrentObjectsTableElement->wTypeOfTarget == 4)
+                    else if (p_stCurrentObjectsTableElement->wTypeOfTarget == C_wTdO_Mirror)
                     {
                         p_stTargetSO->ulTypeOfLinkedObject = p_stCurrentObjectsTableElement->h_Target ? HIE_C_ulPO_Mirror : HIE_C_ulSuperObject;
                         p_stTargetSO->hLinkedObject.p_Void = p_stCurrentObjectsTableElement->h_Target;
@@ -519,14 +447,14 @@ void PLA_fn_vDoFrame(struct tdstAnim3d_* p_stCurrentAnim, float xCurrentFrame, s
                 p_stTargetSO->hLinkedObject.p_stSuperObject = NULL;
             }
         }
-        else if (p_stElt3d->eTypeOfElement == 6)
+        else if (p_stElt3d->eTypeOfElement == TE_Camera)
         {
             p_stTargetSO->ulTypeOfLinkedObject = HIE_C_ulSuperObject;
             p_stTargetSO->hLinkedObject.p_stSuperObject = NULL;
             iCameraChannel = p_stElt3d->ucChannelNumber;
         }
 
-        if (p_stElt3d->eTypeOfElement == 2 || p_stElt3d->eTypeOfElement == 3 || p_stElt3d->eTypeOfElement == 5 || !p_stElt3d->bf1ActiveStatus)
+        if (p_stElt3d->eTypeOfElement == TE_EmptyObject || p_stElt3d->eTypeOfElement == TE_Event || p_stElt3d->eTypeOfElement == TE_Fake || !p_stElt3d->bf1ActiveStatus)
         {
             if (p_stChannel->hZoomSupObject)
             {
@@ -539,17 +467,17 @@ void PLA_fn_vDoFrame(struct tdstAnim3d_* p_stCurrentAnim, float xCurrentFrame, s
         }
         else if ((p_stTargetSO->ulFlags & HIE_C_Flag_ModuleTransparency) != HIE_C_Flag_ModuleTransparency)
         {
-            if ((p_stSuperObject->lDrawModeMask & 8) == 8)
+            if (p_stSuperObject->lDrawModeMask & GLI_C_lIsNotGrided)
             {
                 if (p_stElt3d->ucTransparency == 0xFF)
                 {
                     p_stTargetSO->fTransparenceLevel = xTransparency;
-                    p_stTargetSO->lDrawModeMask |= 8;
+                    p_stTargetSO->lDrawModeMask |= GLI_C_lIsNotGrided;
                 }
                 else
                 {
                     p_stTargetSO->fTransparenceLevel = (float)p_stElt3d->ucTransparency;
-                    p_stTargetSO->lDrawModeMask &= ~8;
+                    p_stTargetSO->lDrawModeMask &= ~GLI_C_lIsNotGrided;
                 }
             }
             else
@@ -619,7 +547,7 @@ void PLA_fn_vDoFrame(struct tdstAnim3d_* p_stCurrentAnim, float xCurrentFrame, s
         g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.stTransformMatrix.stCol_0.xX /= g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.stScaleVector.xX;
         g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.stTransformMatrix.stCol_0.xY /= g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.stScaleVector.xX;
         g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.stTransformMatrix.stCol_0.xZ /= g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.stScaleVector.xX;
-        g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.eType = 5;
+        g_stEngineStructure.stCineManager->gp_stFixedCameraMatrix.eType = MAT_eTransform_Rotation;
         g_stEngineStructure.stCineManager->gp_stSPOHandleCamera = p_stSuperObject;
     }
     else
@@ -1145,16 +1073,16 @@ struct HIE_tdstSuperObject_* PLA_fn_hFindNextFreeSupObj(void)
 
     PLA_g_ulNbAllocInSupObjHeap++;
 
-    if (PLA_g_ulNbAllocInSupObjHeap >= 1024L)
+    if (PLA_g_ulNbAllocInSupObjHeap >= __PLA_NB_MAX_SUPOBJ__)
     {
-        p_stSO_Child = PLA_g_d_stSupObjHeap + 1024;
+        p_stSO_Child = PLA_g_d_stSupObjHeap + __PLA_NB_MAX_SUPOBJ__;
     }
     else
     {
         while (PLA_g_a_wStateOfSupObjHeap[PLA_g_ulCurrentPosInSupObjHeap] != 0)
         {
             PLA_g_ulCurrentPosInSupObjHeap++;
-            if (PLA_g_ulCurrentPosInSupObjHeap == 1024L)
+            if (PLA_g_ulCurrentPosInSupObjHeap == __PLA_NB_MAX_SUPOBJ__)
                 PLA_g_ulCurrentPosInSupObjHeap = 0;
         }
         PLA_g_a_wStateOfSupObjHeap[PLA_g_ulCurrentPosInSupObjHeap] = 1;
@@ -1168,7 +1096,8 @@ struct HIE_tdstSuperObject_* PLA_fn_hFindNextFreeSupObj(void)
         PLA_g_ulMaxOccupationOfSupObjHeap++;
 
     LST2_M_DynamicIsolate(p_stSO_Child);
-    p_stSO_Child->ulTypeOfLinkedObject = 1; p_stSO_Child->hLinkedObject.p_stSuperObject = NULL;
+    p_stSO_Child->ulTypeOfLinkedObject = HIE_C_ulSuperObject;
+    p_stSO_Child->hLinkedObject.p_stSuperObject = NULL;
 
     return p_stSO_Child;
 }
@@ -1477,7 +1406,7 @@ void PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy(struct HIE_tdstSuperObject_* _h
 {
     struct HIE_tdstSuperObject_* hChild;
 
-    if ((_hSprObj->ulTypeOfLinkedObject & 0x19) == 0) { return; }
+    if ((_hSprObj->ulTypeOfLinkedObject & (HIE_C_ulSuperObject | HIE_C_ulPO | HIE_C_ulPO_Mirror)) == 0) { return; }
     MAT_fn_vCompose(_hSprObj->hGlobalMatrix, _hSprObj->hFatherDyn->hGlobalMatrix, _hSprObj->hLocalMatrix);
     for (hChild = _hSprObj->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn) {
         hChild->hFatherDyn = _hSprObj;
@@ -1491,9 +1420,8 @@ void PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy(struct HIE_tdstSuperObject_* _h
 
 void PLA_fn_vRefreshGlobalMatrixUnderCharacter(struct HIE_tdstSuperObject_* _hSprObj)
 {
-    unsigned int lResult;
     struct HIE_tdstSuperObject_* hChild;
-    if ((lResult = fn_ulStandardGameGetCustomBitsSO(_hSprObj) & 2) || FUN_00457c40(_hSprObj)) {
+    if ((fn_ulStandardGameGetCustomBitsSO(_hSprObj) & GAM_C_CustBitNeedModuleMatrices) || PLA_fn_bHasDeformation(_hSprObj)) {
         hChild = _hSprObj->hFirstElementDyn;
         while (hChild != NULL) {
             hChild->hFatherDyn = _hSprObj;
@@ -1768,7 +1696,7 @@ int PLA_fn_vInitNewState(struct HIE_tdstSuperObject_* p_stSuperObject, struct td
     if (h_State->p_stAnim != NULL)
     {
         bBTLevel = 0;
-        if (fn_bIsInFix(p_stSuperObject->ulTypeOfLinkedObject != 2 ? NULL : p_stSuperObject->hLinkedObject.p_stCharacter) && !GAM_fn_bIsEngineInFixMode())
+        if (fn_bIsInFix(M_GetEngineObject(p_stSuperObject)) && !GAM_fn_bIsEngineInFixMode())
         {
             GAM_fn_vSetEngineInFixMode();
             bBTLevel = 1;
@@ -1969,19 +1897,16 @@ int PLA_fn_bTestIfActorIsInSmoothAnim(struct HIE_tdstSuperObject_* p_stSuperObje
     return pState->p_stAnim->ucFlagMergeAnim;
 }
 
-unsigned char FUN_00457c40(struct HIE_tdstSuperObject_* p_stSuperObject)
+unsigned char PLA_fn_bHasDeformation(struct HIE_tdstSuperObject_* p_stSuperObject)
 {
     if (p_stSuperObject->ulTypeOfLinkedObject == HIE_C_ulActor)
-        {
-        unsigned char bMorph = M_GetMSHandle(p_stSuperObject,3dData)->stFrame3d.stDeformation.ulNbOfDeformationLinks != 0;
-        return bMorph;
-    }
+        return M_GetMSHandle(p_stSuperObject,3dData)->stFrame3d.stDeformation.ulNbOfDeformationLinks != 0;
     return 0;
 }
 
-void FUN_00457c60(struct GEO_tdstGeometricObject_* p_stGeoObj, char* a_cModifiedPoint)
+void PLA_fn_vComputeNormals(struct GEO_tdstGeometricObject_* p_stGeoObj, char* a_cModifiedPoint)
 {
-    char a_cComputedNormal[5000];
+    char a_cComputedNormal[PLA_C_ulMaxDeformedPoints];
     struct MTH3D_tdstVector_* p_stNormal;
     struct MTH3D_tdstVector_* p_stEndNormal;
     struct MTH3D_tdstVector_* d_stNormals = p_stGeoObj->d_stListOfPointsNormals;
@@ -2075,7 +2000,7 @@ void FUN_00457c60(struct GEO_tdstGeometricObject_* p_stGeoObj, char* a_cModified
     }
 }
 
-void FUN_00458090(struct stSwapInfo_* p_stSwapInfo, struct PO_tdstPhysicalObject_** pp_stPhysicalObject, struct HIE_tdstSuperObject_* p_stSuperObject)
+void PLA_fn_vInitSwapInfo(struct stSwapInfo_* p_stSwapInfo, struct PO_tdstPhysicalObject_** pp_stPhysicalObject, struct HIE_tdstSuperObject_* p_stSuperObject)
 {
     p_stSwapInfo->pp_stPhysicalObject = pp_stPhysicalObject;
     p_stSwapInfo->p_stPhysicalObject = *pp_stPhysicalObject;
@@ -2091,44 +2016,52 @@ void FUN_00458090(struct stSwapInfo_* p_stSwapInfo, struct PO_tdstPhysicalObject
     *pp_stPhysicalObject = &p_stSwapInfo->stPhysicalObject;
 }
 
-void FUN_00458120(struct stSwapInfo_* p_stSwapInfo, unsigned int ulNbVertices, int bWithShadow)
+void PLA_fn_vCopyPointsInSwapInfo(struct stSwapInfo_* p_stSwapInfo, unsigned int ulNbVertices, int bWithNormals)
 {
-    memcpy(p_stSwapInfo->stGeoObjTemp.d_stListOfPoints, p_stSwapInfo->p_stPhysicalObject->_hVisualSet->d_p_stLodDefinitions[0].p_stGeometricObject->d_stListOfPoints, ulNbVertices * sizeof(struct MTH3D_tdstVector_));
-    if (bWithShadow)
-        memcpy(p_stSwapInfo->stGeoObjTemp.d_stListOfPointsNormals, p_stSwapInfo->p_stPhysicalObject->_hVisualSet->d_p_stLodDefinitions[0].p_stGeometricObject->d_stListOfPointsNormals, ulNbVertices * sizeof(struct MTH3D_tdstVector_));
+    struct GEO_tdstGeometricObject_* p_stOld = p_stSwapInfo->p_stPhysicalObject->_hVisualSet->d_p_stLodDefinitions[0].p_stGeometricObject;
+
+    memcpy(p_stSwapInfo->stGeoObjTemp.d_stListOfPoints, p_stOld->d_stListOfPoints, ulNbVertices * sizeof(struct MTH3D_tdstVector_));
+    if (bWithNormals)
+        memcpy(p_stSwapInfo->stGeoObjTemp.d_stListOfPointsNormals, p_stOld->d_stListOfPointsNormals, ulNbVertices * sizeof(struct MTH3D_tdstVector_));
 }
 
-void FUN_00458190(unsigned int ulNbVertices, struct MTH3D_tdstVector_** d_stListOfPoints, struct MTH3D_tdstVector_** d_stListOfPointsNormals, int bWithShadow)
+void PLA_fn_vAllocVectors(unsigned int ulNbVertices, struct MTH3D_tdstVector_** d_stListOfPoints, struct MTH3D_tdstVector_** d_stListOfPointsNormals, int bWithNormals)
 {
     *d_stListOfPoints = &stVectorStack[gulVectorAllocationIndex];
     gulVectorAllocationIndex += ulNbVertices;
-    if (bWithShadow)
+    if (bWithNormals)
     {
         *d_stListOfPointsNormals = &stVectorStack[gulVectorAllocationIndex];
         gulVectorAllocationIndex += ulNbVertices;
     }
 }
 
-struct stSwapInfo_* FUN_004581e0(void)
+struct stSwapInfo_* PLA_fn_p_stAllocSwapInfo(void)
 {
     return &gax_stSwapInfo[gulSwapAllocationIndex++];
 }
 
-void FUN_00458200(struct stSwapInfo_* p_stSwapInfo, struct PO_tdstPhysicalObject_** pp_stPhysicalObject)
+/* FIX(BUGS.md#81) */
+static BOOL PLA_fn_bIsRoomForSwapInfo(unsigned int ulNbVertices, int bWithNormals)
 {
-    *pp_stPhysicalObject = &p_stSwapInfo->stPhysicalObject;
+    return gulSwapAllocationIndex < PLA_C_ulMaxSwapInfos && ulNbVertices <= PLA_C_ulMaxDeformedPoints
+        && gulVectorAllocationIndex + (bWithNormals ? 2 : 1) * ulNbVertices <= PLA_C_ulSizeOfVectorStack;
 }
 
 void fn_vPutBackOldGeometricObjectsBeforeAnimPlayer(void)
 {
-    unsigned int ulCount;
+    struct stSwapInfo_* p_stSwapInfo;
+    struct GEO_tdstGeometricObject_* p_stOld;
+    struct GEO_tdstGeometricObject_* p_stTemp;
 
-    for (ulCount = 0; ulCount < gulSwapAllocationIndex; ulCount++)
+    for (p_stSwapInfo = gax_stSwapInfo; p_stSwapInfo < gax_stSwapInfo + gulSwapAllocationIndex; p_stSwapInfo++)
     {
-        gax_stSwapInfo[ulCount].p_stPhysicalObject->_hVisualSet->d_p_stLodDefinitions[0].p_stGeometricObject->d_stListOfEdgesDI = gax_stSwapInfo[ulCount].stVisualSet.d_p_stLodDefinitions[0].p_stGeometricObject->d_stListOfEdgesDI;
-        gax_stSwapInfo[ulCount].p_stPhysicalObject->_hVisualSet->d_p_stLodDefinitions[0].p_stGeometricObject->xNbEdgesDI = gax_stSwapInfo[ulCount].stVisualSet.d_p_stLodDefinitions[0].p_stGeometricObject->xNbEdgesDI;
-        gax_stSwapInfo[ulCount].p_stPhysicalObject->_hVisualSet->d_p_stLodDefinitions[0].p_stGeometricObject->bIsStatic = gax_stSwapInfo[ulCount].stVisualSet.d_p_stLodDefinitions[0].p_stGeometricObject->bIsStatic;
-        *gax_stSwapInfo[ulCount].pp_stPhysicalObject = gax_stSwapInfo[ulCount].p_stPhysicalObject;
+        p_stOld = p_stSwapInfo->p_stPhysicalObject->_hVisualSet->d_p_stLodDefinitions[0].p_stGeometricObject;
+        p_stTemp = p_stSwapInfo->stVisualSet.d_p_stLodDefinitions[0].p_stGeometricObject;
+        p_stOld->d_stListOfEdgesDI = p_stTemp->d_stListOfEdgesDI;
+        p_stOld->xNbEdgesDI = p_stTemp->xNbEdgesDI;
+        p_stOld->bIsStatic = p_stTemp->bIsStatic;
+        *p_stSwapInfo->pp_stPhysicalObject = p_stSwapInfo->p_stPhysicalObject;
     }
 }
 
@@ -2144,7 +2077,7 @@ struct GEO_tdstElementDeformationSetInfo_* PLA_fn_hGetDeformationSetInfo(struct 
 
     for (xIndex = 0; xIndex < p_stGeoObj->xNbElements; xIndex++)
     {
-        if (p_stGeoObj->d_xListOfElementsTypes[xIndex] == 13)
+        if (p_stGeoObj->d_xListOfElementsTypes[xIndex] == GEO_C_xElementDeformationSetInfo)
             return ((struct GEO_tdstElementDeformationSetInfo_**)p_stGeoObj->d_stListOfElements)[xIndex];
     }
     return NULL;
@@ -2178,9 +2111,9 @@ void fn_vGetDeformationInfoForChannel(unsigned int ulChannelNumber, struct tdstP
     }
 }
 
-void FUN_00458360(struct GEO_tdstGeometricObject_* p_stGeoObj, unsigned int ulNbVertices, unsigned short uwChannel, struct tdstPLA_Deformation_* p_stDeformation, struct GEO_tdstElementDeformationSetInfo_* p_stDeformationSetInfo, int bWithShadow)
+void PLA_fn_vDeformObject(struct GEO_tdstGeometricObject_* p_stGeoObj, unsigned int ulNbVertices, unsigned short uwChannel, struct tdstPLA_Deformation_* p_stDeformation, struct GEO_tdstElementDeformationSetInfo_* p_stDeformationSetInfo, int bWithNormals)
 {
-    char a_cModifiedPoint[5000];
+    char a_cModifiedPoint[PLA_C_ulMaxDeformedPoints];
     struct MAT_tdstTransformation_ stInvMatrix;
     struct MAT_tdstTransformation_ stNeutralMatrix;
     struct MTH3D_tdstVector_ stSum;
@@ -2203,23 +2136,23 @@ void FUN_00458360(struct GEO_tdstGeometricObject_* p_stGeoObj, unsigned int ulNb
     ulLink = 0;
     for (i = 0; i < p_stDeformationSetInfo->ucNumberOfLinks; i++)
     {
-        MAT_fn_vSetIdentity(&DAT_005d2ce0[i].stMatrix);
+        MAT_fn_vSetIdentity(&gs_a_stDeformationMatrices[i].stMatrix);
         if (p_stDeformation->d_stDeformationLinks[p_stDeformation->ulNbOfDeformationLinks - 1].wBorder1 < i)
         {
-            DAT_005d2ce0[i].bUsed = 0;
+            gs_a_stDeformationMatrices[i].bUsed = 0;
         }
         else if (p_stDeformation->d_stDeformationLinks[ulLink].wBorder1 != i)
         {
-            DAT_005d2ce0[i].bUsed = 0;
+            gs_a_stDeformationMatrices[i].bUsed = 0;
         }
         else
         {
-            MAT_fn_vCompose(&DAT_005d2ce0[i].stMatrixForNormals, &stInvMatrix, PLA_M_hGetChannelMatrix(p_stDeformation->d_stDeformationLinks[ulLink].wChannel2));
+            MAT_fn_vCompose(&gs_a_stDeformationMatrices[i].stMatrixForNormals, &stInvMatrix, PLA_M_hGetChannelMatrix(p_stDeformation->d_stDeformationLinks[ulLink].wChannel2));
             if (p_stDeformationSetInfo->p_stBorderTable[i].uwNumberOfVertices > 0)
-                MAT_fn_vFastInvert(&DAT_005d2ce0[i].stMatrixForNormalsInverted, &DAT_005d2ce0[i].stMatrixForNormals);
-            FUN_0058ab20(&stNeutralMatrix, &p_stDeformationSetInfo->p_stBorderTable[i].stLinkNeutralOrientation, &p_stDeformationSetInfo->p_stBorderTable[i].stLinkNeutralPosition);
-            MAT_fn_vCompose(&DAT_005d2ce0[i].stMatrix, &DAT_005d2ce0[i].stMatrixForNormals, &stNeutralMatrix);
-            DAT_005d2ce0[i].bUsed = 1;
+                MAT_fn_vFastInvert(&gs_a_stDeformationMatrices[i].stMatrixForNormalsInverted, &gs_a_stDeformationMatrices[i].stMatrixForNormals);
+            MAT_fn_vSetTransformation(&stNeutralMatrix, &p_stDeformationSetInfo->p_stBorderTable[i].stLinkNeutralOrientation, &p_stDeformationSetInfo->p_stBorderTable[i].stLinkNeutralPosition);
+            MAT_fn_vCompose(&gs_a_stDeformationMatrices[i].stMatrix, &gs_a_stDeformationMatrices[i].stMatrixForNormals, &stNeutralMatrix);
+            gs_a_stDeformationMatrices[i].bUsed = 1;
             ulLink++;
         }
     }
@@ -2231,140 +2164,118 @@ void FUN_00458360(struct GEO_tdstGeometricObject_* p_stGeoObj, unsigned int ulNb
             break;
         a_cModifiedPoint[p_stVertex->xVertexIndex] = 1;
         p_stPoint = &p_stGeoObj->d_stListOfPoints[p_stVertex->xVertexIndex];
-        if (p_stVertex->ucNumberOfInfluences == 1 && p_stVertex->p_stInfluenceTable->uwInfluence == 0xFFFF)
+        if (p_stVertex->ucNumberOfInfluences == 1 && p_stVertex->p_stInfluenceTable->uwInfluence == PLA_C_uwWholeInfluence)
         {
             ulMatrix = p_stVertex->p_stInfluenceTable->ucLinkNumber - 1;
-            if (DAT_005d2ce0[ulMatrix].bUsed)
-                MAT_fn_vApplyOnVertex(p_stPoint, &DAT_005d2ce0[ulMatrix].stMatrix, p_stPoint);
+            if (gs_a_stDeformationMatrices[ulMatrix].bUsed)
+                MAT_fn_vApplyOnVertex(p_stPoint, &gs_a_stDeformationMatrices[ulMatrix].stMatrix, p_stPoint);
         }
         else
         {
             MTH3D_M_vFillVector(p_stSum, MTH_C_ZERO);
-            lRemainingInfluence = 0xFFFF;
+            lRemainingInfluence = PLA_C_uwWholeInfluence;
             for (j = 0; j < p_stVertex->ucNumberOfInfluences; j++)
             {
                 p_stInfluence = &p_stVertex->p_stInfluenceTable[j];
                 ulMatrix = p_stInfluence->ucLinkNumber - 1;
-                if (DAT_005d2ce0[ulMatrix].bUsed)
+                if (gs_a_stDeformationMatrices[ulMatrix].bUsed)
                 {
                     lRemainingInfluence -= p_stInfluence->uwInfluence;
-                    MAT_fn_vApplyOnVertex(&stPoint, &DAT_005d2ce0[ulMatrix].stMatrix, p_stPoint);
-                    xInfluence = MTH_M_xLongToReal(p_stInfluence->uwInfluence) * (1.0f / 65535.0f);
+                    MAT_fn_vApplyOnVertex(&stPoint, &gs_a_stDeformationMatrices[ulMatrix].stMatrix, p_stPoint);
+                    xInfluence = MTH_M_xLongToReal(p_stInfluence->uwInfluence) * (1.0f / PLA_C_uwWholeInfluence);
                     MTH3D_M_vMulAddVector(p_stSum, xInfluence, p_stTemp, p_stSum);
                 }
             }
-            xInfluence = MTH_M_xLongToReal(lRemainingInfluence) * (1.0f / 65535.0f);
+            xInfluence = MTH_M_xLongToReal(lRemainingInfluence) * (1.0f / PLA_C_uwWholeInfluence);
             MTH3D_M_vMulAddVector(p_stPoint, xInfluence, p_stPoint, p_stSum);
         }
     }
 
-    if (bWithShadow)
-        FUN_00457c60(p_stGeoObj, a_cModifiedPoint);
+    if (bWithNormals)
+        PLA_fn_vComputeNormals(p_stGeoObj, a_cModifiedPoint);
 }
 
 void fn_vComputeGeometricJobs(struct HIE_tdstSuperObject_* p_stActorSO)
 {
     struct GEO_tdstElementDeformationSetInfo_* p_stDeformationSetInfo;
-    unsigned char bWithShadow;
+    unsigned char bWithNormals;
     struct HIE_tdstSuperObject_* p_stWorkSO;
     struct PO_tdstPhysicalObject_** pp_stPhysicalObject;
     unsigned int ulNbVertices;
     unsigned short uwCurrentChannel;
     unsigned char bDeformationInAnim;
     short xMorphTask;
+    struct GEO_tdstGeometricObject_* p_stGeoObj;
     struct GEO_tdstGeometricObject_* p_GeoObjToChange;
     struct PO_tdstPhysicalObject_* hPhysicalObject;
     unsigned int index;
-    unsigned int Found;
     struct tdstPLA_Deformation_ stDeformation;
     struct stSwapInfo_* p_stSwapInfo;
 
-    uwCurrentChannel = 0;
-    bWithShadow = (p_stActorSO->ulFlags & 0x200000) ? 1 : 0;
-    gp_stActorSO = p_stActorSO;
+    bWithNormals = (p_stActorSO->ulFlags & HIE_C_Flag_ulRecomputeNormals) ? 1 : 0;
     gh_st3dData = p_stActorSO->hLinkedObject.p_stCharacter->h_3dData;
-    gulNumberOfChannels = gh_st3dData->ulNumberOfChannels;
 
-    if (gh_st3dData->stFrame3d.stDeformation.ulNbOfDeformationLinks && PLA_bCheckDistForDEnv(p_stActorSO))
-        bDeformationInAnim = 1;
-    else
-        bDeformationInAnim = 0;
+    bDeformationInAnim = gh_st3dData->stFrame3d.stDeformation.ulNbOfDeformationLinks && PLA_bCheckDistForDEnv(p_stActorSO);
+    if (!MOR_fn_bIsCharacterMorphed(p_stActorSO) && !bDeformationInAnim)
+        return;
 
-    if (MOR_fn_bIsCharacterMorphed(p_stActorSO) || bDeformationInAnim)
+    for (uwCurrentChannel = 0; uwCurrentChannel < gh_st3dData->ulNumberOfChannels; uwCurrentChannel++)
     {
-        while (1)
+        p_GeoObjToChange = NULL;
+        if (gh_st3dData->hArrayOfChannels[uwCurrentChannel].hZoomSupObject)
+            p_stWorkSO = gh_st3dData->hArrayOfChannels[uwCurrentChannel].hZoomSupObject;
+        else if (gh_st3dData->hArrayOfChannels[uwCurrentChannel].hSupObject)
+            p_stWorkSO = gh_st3dData->hArrayOfChannels[uwCurrentChannel].hSupObject;
+        else
+            continue;
+
+        xMorphTask = MOR_fn_xGetMorphTaskIndex(p_stActorSO, uwCurrentChannel);
+        if (xMorphTask != -1)
         {
-            p_GeoObjToChange = NULL;
-            if (uwCurrentChannel >= gulNumberOfChannels)
-                break;
-            if (gh_st3dData->hArrayOfChannels[uwCurrentChannel].hZoomSupObject)
-                p_stWorkSO = gh_st3dData->hArrayOfChannels[uwCurrentChannel].hZoomSupObject;
-            else if (gh_st3dData->hArrayOfChannels[uwCurrentChannel].hSupObject)
-                p_stWorkSO = gh_st3dData->hArrayOfChannels[uwCurrentChannel].hSupObject;
-            else
-            {
-                uwCurrentChannel++;
-                continue;
-            }
-
-            xMorphTask = MOR_fn_xGetMorphTaskIndex(p_stActorSO, uwCurrentChannel);
-            if (xMorphTask != -1)
-            {
-                MOR_fn_vDoMorph(xMorphTask);
-                hPhysicalObject = MOR_fn_hGetMorphedObject(xMorphTask);
-                p_stWorkSO->hLinkedObject.p_stPhysicalObject = hPhysicalObject;
-                p_stWorkSO->ulTypeOfLinkedObject = hPhysicalObject ? 8 : 1;
-                p_GeoObjToChange = hPhysicalObject->_hVisualSet->d_p_stLodDefinitions->p_stGeometricObject;
-            }
-
-            if (p_stWorkSO->ulTypeOfLinkedObject != 8)
-            {
-                uwCurrentChannel++;
-                continue;
-            }
-
-            pp_stPhysicalObject = &p_stWorkSO->hLinkedObject.p_stPhysicalObject;
-            Found = 0;
-            index = 0;
-            while (!Found && index < gulSwapAllocationIndex)
-            {
-                if (gax_stSwapInfo[index].p_stSuperObject == p_stActorSO && gax_stSwapInfo[index].pp_stPhysicalObject == pp_stPhysicalObject)
-                    Found++;
-                else
-                    index++;
-            }
-
-            if (Found)
-            {
-                FUN_00458200(&gax_stSwapInfo[index], pp_stPhysicalObject);
-                GLI_vApplyChangesToObjectVertices(&gax_stSwapInfo[index].stGeoObjTemp, bWithShadow);
-                uwCurrentChannel++;
-                continue;
-            }
-
-            ulNbVertices = (*pp_stPhysicalObject)->_hVisualSet->d_p_stLodDefinitions->p_stGeometricObject->xNbPoints;
-            p_stDeformationSetInfo = PLA_fn_hGetDeformationSetInfo((*pp_stPhysicalObject)->_hVisualSet->d_p_stLodDefinitions->p_stGeometricObject);
-
-            if (p_stDeformationSetInfo)
-            {
-                fn_vGetDeformationInfoForChannel(uwCurrentChannel, &stDeformation);
-                if (stDeformation.ulNbOfDeformationLinks)
-                {
-                    p_stSwapInfo = FUN_004581e0();
-                    FUN_00458090(p_stSwapInfo, pp_stPhysicalObject, p_stActorSO);
-                    FUN_00458190(ulNbVertices, &p_stSwapInfo->stGeoObjTemp.d_stListOfPoints, &p_stSwapInfo->stGeoObjTemp.d_stListOfPointsNormals, bWithShadow);
-                    FUN_00458120(p_stSwapInfo, ulNbVertices, bWithShadow);
-                    FUN_00458360(&p_stSwapInfo->stGeoObjTemp, ulNbVertices, uwCurrentChannel, &stDeformation, p_stDeformationSetInfo, bWithShadow);
-                    p_GeoObjToChange = &p_stSwapInfo->stGeoObjTemp;
-                }
-            }
-
-            if (p_GeoObjToChange)
-                GLI_vApplyChangesToObjectVertices(p_GeoObjToChange, bWithShadow);
-            uwCurrentChannel++;
+            MOR_fn_vDoMorph(xMorphTask);
+            hPhysicalObject = MOR_fn_hGetMorphedObject(xMorphTask);
+            p_stWorkSO->hLinkedObject.p_stPhysicalObject = hPhysicalObject;
+            p_stWorkSO->ulTypeOfLinkedObject = hPhysicalObject ? HIE_C_ulPO : HIE_C_ulSuperObject;
+            p_GeoObjToChange = hPhysicalObject->_hVisualSet->d_p_stLodDefinitions->p_stGeometricObject;
         }
-    }
 
+        if (p_stWorkSO->ulTypeOfLinkedObject != HIE_C_ulPO)
+            continue;
+
+        /* an object that was deformed for this picture already */
+        pp_stPhysicalObject = &p_stWorkSO->hLinkedObject.p_stPhysicalObject;
+        for (index = 0; index < gulSwapAllocationIndex; index++)
+        {
+            if (gax_stSwapInfo[index].p_stSuperObject == p_stActorSO && gax_stSwapInfo[index].pp_stPhysicalObject == pp_stPhysicalObject)
+                break;
+        }
+        if (index < gulSwapAllocationIndex)
+        {
+            *pp_stPhysicalObject = &gax_stSwapInfo[index].stPhysicalObject;
+            GLI_vApplyChangesToObjectVertices(&gax_stSwapInfo[index].stGeoObjTemp, bWithNormals);
+            continue;
+        }
+
+        p_stGeoObj = (*pp_stPhysicalObject)->_hVisualSet->d_p_stLodDefinitions->p_stGeometricObject;
+        ulNbVertices = p_stGeoObj->xNbPoints;
+        p_stDeformationSetInfo = PLA_fn_hGetDeformationSetInfo(p_stGeoObj);
+        if (p_stDeformationSetInfo)
+        {
+            fn_vGetDeformationInfoForChannel(uwCurrentChannel, &stDeformation);
+            if (stDeformation.ulNbOfDeformationLinks && PLA_fn_bIsRoomForSwapInfo(ulNbVertices, bWithNormals))
+            {
+                p_stSwapInfo = PLA_fn_p_stAllocSwapInfo();
+                PLA_fn_vInitSwapInfo(p_stSwapInfo, pp_stPhysicalObject, p_stActorSO);
+                PLA_fn_vAllocVectors(ulNbVertices, &p_stSwapInfo->stGeoObjTemp.d_stListOfPoints, &p_stSwapInfo->stGeoObjTemp.d_stListOfPointsNormals, bWithNormals);
+                PLA_fn_vCopyPointsInSwapInfo(p_stSwapInfo, ulNbVertices, bWithNormals);
+                PLA_fn_vDeformObject(&p_stSwapInfo->stGeoObjTemp, ulNbVertices, uwCurrentChannel, &stDeformation, p_stDeformationSetInfo, bWithNormals);
+                p_GeoObjToChange = &p_stSwapInfo->stGeoObjTemp;
+            }
+        }
+
+        if (p_GeoObjToChange)
+            GLI_vApplyChangesToObjectVertices(p_GeoObjToChange, bWithNormals);
+    }
 }
 
 struct tdstState_* fn_hMergeAnimForInterpolation(struct tdstAnim3d_* p_stPreviousAnim, unsigned short uwPreviousFrame, struct tdstState_* h_WantedState, unsigned short uwFirstFrameInWantedState, struct HIE_tdstSuperObject_* p_stSuperObject, unsigned int ulNbFramesForIntermAnim, float xNLParameter)
@@ -2420,7 +2331,7 @@ struct tdstState_* fn_hMergeAnimForInterpolation(struct tdstAnim3d_* p_stPreviou
     }
 
     bBTLevel = 0;
-    if (fn_bIsInFix(p_stSuperObject->ulTypeOfLinkedObject != 2 ? NULL : p_stSuperObject->hLinkedObject.p_stCharacter) && !GAM_fn_bIsEngineInFixMode())
+    if (fn_bIsInFix(M_GetEngineObject(p_stSuperObject)) && !GAM_fn_bIsEngineInFixMode())
     {
         GAM_fn_vSetEngineInFixMode();
         bBTLevel = 1;
@@ -2436,7 +2347,7 @@ struct tdstState_* fn_hMergeAnimForInterpolation(struct tdstAnim3d_* p_stPreviou
     }
 
     bBTLevel = 0;
-    if (fn_bIsInFix(p_stSuperObject->ulTypeOfLinkedObject != 2 ? NULL : p_stSuperObject->hLinkedObject.p_stCharacter) && !GAM_fn_bIsEngineInFixMode())
+    if (fn_bIsInFix(M_GetEngineObject(p_stSuperObject)) && !GAM_fn_bIsEngineInFixMode())
     {
         GAM_fn_vSetEngineInFixMode();
         bBTLevel = 1;

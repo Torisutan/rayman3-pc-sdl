@@ -34,5 +34,6 @@ void fn_vReInitObjectTable(struct tdstObjectsTablesList_* param0);
 
 #define C_wTdO_Mirror           4
 #define C_wTdO_PhysicalObject   0
+#define C_wTdO_None             0xFFFF
 
 #endif

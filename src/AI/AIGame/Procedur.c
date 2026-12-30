@@ -3970,9 +3970,9 @@ struct tdstNodeInterpret_* fn_p_stAllowNormalsRecomputing(struct HIE_tdstSuperOb
 
     if (lValue == 0)
 
-        p_SuperObjPerso->ulFlags &= ~0x200000;
+        p_SuperObjPerso->ulFlags &= ~HIE_C_Flag_ulRecomputeNormals;
 
     else
-        p_SuperObjPerso->ulFlags |= 0x200000;
+        p_SuperObjPerso->ulFlags |= HIE_C_Flag_ulRecomputeNormals;
     return p_stTree;
 }

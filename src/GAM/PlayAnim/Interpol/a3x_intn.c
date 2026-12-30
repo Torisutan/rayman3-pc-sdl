@@ -203,7 +203,7 @@ void fn_vUpdateFrame(void* _p_stSuperObject, struct tdstFrame3d_* _p_stFrame, st
             p_stCurrentElement3d->wElement = C_uwNoElement;
             p_stCurrentElement3d->ucChannelNumber = p_stCurrentChannel->uwChannelNumber;
             p_stCurrentElement3d->bf1ActiveStatus = 1;
-            p_stCurrentElement3d->eTypeOfElement = 2;
+            p_stCurrentElement3d->eTypeOfElement = TE_EmptyObject;
             p_stCurrentElement3d->ucTransparency = 0;
             p_stCurrentElement3d->ucAnimLevel = 0xFF;
         }
@@ -476,7 +476,7 @@ void fn_vUpdateFrameForInterAnim(void* _p_stSuperObject, struct tdstFrame3d_* _p
             p_stCurrentElement3d->wElement = C_uwNoElement;
             p_stCurrentElement3d->ucChannelNumber = p_stCurrentChannel->uwChannelNumber;
             p_stCurrentElement3d->bf1ActiveStatus = 1;
-            p_stCurrentElement3d->eTypeOfElement = 2;
+            p_stCurrentElement3d->eTypeOfElement = TE_EmptyObject;
             p_stCurrentElement3d->ucTransparency = 0;
             p_stCurrentElement3d->ucAnimLevel = 0xFF;
         }
@@ -799,7 +799,7 @@ void fn_vUpdateFrameForSubAnim(void* _p_stSuperObject, struct tdstFrame3d_* _p_s
                     p_stCurrentElement3d->wElement = C_uwNoElement;
                     p_stCurrentElement3d->ucChannelNumber = p_stCurrentChannel->uwChannelNumber;
                     p_stCurrentElement3d->bf1ActiveStatus = 1;
-                    p_stCurrentElement3d->eTypeOfElement = 2;
+                    p_stCurrentElement3d->eTypeOfElement = TE_EmptyObject;
                     p_stCurrentElement3d->ucTransparency = 0;
                     p_stCurrentElement3d->ucAnimLevel = 0xFF;
                 }

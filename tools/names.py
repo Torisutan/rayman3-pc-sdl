@@ -9,7 +9,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GENERIC = re.compile(r"\b(?:FUN|DAT|PTR|LAB)_[0-9a-fA-F]{8}\b|\b\w*[Uu]nk(?:nown)?[0-9A-F]\w*\b|\b\w*Unknown\w*\b")
+GENERIC = re.compile(r"\b(?:FUN|DAT|PTR|LAB)_[0-9a-fA-F]{8}\b|\b(?!C_ucUnknownChannel\b)(?:\w*[Uu]nk(?:nown)?[0-9A-F]\w*|\w*Unknown\w*)\b")      # C_ucUnknownChannel is Ubisoft's
 WORD = re.compile(r"\b[A-Za-z_]\w*\b")
 
 

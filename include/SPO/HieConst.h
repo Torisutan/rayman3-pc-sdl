@@ -10,6 +10,7 @@
 #define HIE_C_Flag_ulNotHitByRayTrace			0x00000040
 #define HIE_C_Flag_ulNotPickable				0x00000001
 #define HIE_C_Flag_ulRenderOnNearPlane			0x00000400
+#define HIE_C_Flag_ulRecomputeNormals			0x00200000
 #define HIE_C_Flag_ulSuperimposed				0x00000020
 #define HIE_C_Flag_ulTypeOfBoundingVolume		0x00000010
 #define HIE_C_Flag_ulZoomInsteadOfScale			0x00000008

@@ -946,3 +946,13 @@ FUN_004a7f00	AGO_vProcessFootSteps	use
 FUN_004a1580	CreateType2021AGO	use
 FUN_004a2430	CreateType4AGO	use
 FUN_004a2790	CreateType14AGO	use
+FUN_004545e0	PLA_fn_xGetDistance	use
+FUN_00457c40	PLA_fn_bHasDeformation	use
+FUN_00457c60	PLA_fn_vComputeNormals	use
+FUN_00458090	PLA_fn_vInitSwapInfo	use
+FUN_00458120	PLA_fn_vCopyPointsInSwapInfo	use
+FUN_00458190	PLA_fn_vAllocVectors	use
+FUN_004581e0	PLA_fn_p_stAllocSwapInfo	use
+FUN_00458360	PLA_fn_vDeformObject	use
+DAT_005d2ce0	gs_a_stDeformationMatrices	use
+FUN_0058ab20	MAT_fn_vSetTransformation	use
