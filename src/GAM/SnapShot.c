@@ -102,7 +102,7 @@ long FUN_00464ce0(void)
     i = -1;
     DAT_007a77d8 = 1;
     DAT_005bf0d4 = -1;
-    strcpy(DAT_005bf0d8 + strlen(C_SnapShotPath "Snap%04d."), GLI_g_szSnapShotFormat);
+    strcpy(DAT_005bf0d8 + strlen(C_SnapShotPath "*."), GLI_g_szSnapShotFormat);        /* FIX(BUGS.md#23) */
     hFind = _findfirst(DAT_005bf0d8, &stFindData);
     if (hFind != -1)
     {

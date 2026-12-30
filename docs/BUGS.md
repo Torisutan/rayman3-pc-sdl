@@ -30,6 +30,10 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 20 | `CUnknownAdpcm1::FUN_00426410` (`SND/sndcunknownadpcm1.cpp`) | None in retail. Another C library may damage streamed sound. | The samples left over move to the front of their buffer with `memcpy`, the ranges overlap (retail: 0x00426be7); the branch before uses `memmove`. | `memmove`. |
 | 21 | `AGO2_vCreatePart` and the creation of rain and snow (`Ago/AGO2.c`) | None seen; a random number in a field nobody reads. | Position and direction come as vectors of three numbers, cast to four; the fourth is what lies behind them on the stack. | Three are copied, the fourth is 0. |
 | 22 | `HMU_fn_vFree` (`HMU/Scr/HMU_Mem.c`), called with an empty entry by `FUN_00487170` (`GLI/Specif/PC_DrawBuf.c`, retail: 0x004871fc) | None in retail, Windows refuses it. Another system crashes. | NULL is freed: the header in front of it, 0xfffffffc, goes to the system. | NULL is ignored. |
+| 23 | `FUN_00464ce0` (`GAM/SnapShot.c`, retail: 0x00464d02) | None seen; letters of the picture format names in memory are overwritten. | The extension goes to the place it has in `SnapShot\Snap%04d.`, but the text is the shorter `SnapShot\*.`. | The place behind `*.`. |
+| 24 | `CAM_fn_p_stComputeTargetWithTgtPerso` (`AI/AIGame/CAM_Fnct.c`, retail: 0x004f471e) | Crash when a script asks for the target of a camera that has none. | The answer is copied from address 0. | The zero vector. |
+| 25 | `SCT_fn_vSendSectorWhereIAmToViewport` (`SCT/Sectdraw.c`, retail: 0x005022cc) | None seen; in the menu lights and characters are sorted out by a random number. | The culling results are only calculated outside the menu, but used in it as well. | "Partly visible": every object is tested. |
+| 26 | `FUN_005051a0` (`Ipt/ipt_main.c`, retail: 0x005051f0) | None seen; the state of the first key is cleared at the start. | The loop over the pads and the mouse counts to 18, but starts at entry 2 of 19. | To the end of the array. |
 
 ## Open: a fix would change what the player sees, decided when the game runs
 

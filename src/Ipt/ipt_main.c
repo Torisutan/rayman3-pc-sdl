@@ -405,8 +405,8 @@ void __cdecl FUN_005051a0(HINSTANCE hInstance, HWND hWindow, long lParam)
             IPT_g_hInputStructure.ucKeyboardType = (unsigned char)(INO_PC_M_pKeyboardCaps(hDevice)->wIsAzerty ? 1 : 2);
         }
         IPT_g_hInputStructure.ucOnePadActivate = IPT_C_ValideDevice;
-        for (i = 0; i < IPT_E_MouseDeviceEvent; i++)
-            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].ucValideAndActiveDevice = 0;
+        for (i = IPT_E_Pad00DeviceEvent; i < IPT_E_NumberOfDeviceEvent; i++)        /* FIX(BUGS.md#26) */
+            IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice = 0;
         for (i = 0; i < INO_fn_wGetNbDevices(INO_C_uwJoystick); i++)
             FUN_005050c0(i, FALSE);
         IPT_PC_g_bMouseEnabled = 1;

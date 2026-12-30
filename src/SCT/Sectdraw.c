@@ -296,6 +296,10 @@ void SCT_fn_vSendSectorWhereIAmToViewport(struct MTH3D_tdstVector_ *_p_stAbsolut
 
 	a_lCullingResultArray = alloca(sizeof(long) * (LST2_M_StaticGetNumberOfElements(&(hSectorObject->stListOfSectorsInGraphicInteraction)) +1 ));
 
+	/* FIX(BUGS.md#25): the menu does not cull the sectors, so every object is tested */
+	for (xI = 0; xI <= LST2_M_StaticGetNumberOfElements(&(hSectorObject->stListOfSectorsInGraphicInteraction)); xI++)
+		a_lCullingResultArray[xI] = GEO_C_lCullingIntersect;
+
 	SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(_p_stVpt, _hSprObjSector);
 	HIE_fn_bInitCameraMatrixStack(_p_stVpt);
 
