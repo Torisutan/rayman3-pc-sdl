@@ -6,6 +6,7 @@ GAME: a folder with the game's data, only read. Default levels: `moves` (docs/ke
 cores busy, JOBS is a quarter of them unless given. One line a level: pictures, the first that differs and how many do, faults, reports.
 A few pictures that differ once and not in a second run are no finding. wine.py GAME JOBS twice LEVEL ... plays retail beside retail."""
 import concurrent.futures as cf
+import itertools
 import json
 import os
 import queue
@@ -19,6 +20,7 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 WALK = "800:200:40,850:203:30,890:46:10,910:200:60"
 SECONDS = 200
+SCREENS = itertools.count(90)
 
 
 def pack(name="msvc"):
@@ -42,7 +44,8 @@ def environment():
     sound = os.path.join(HERE, "asound.conf")
     open(sound, "w").write("pcm.!default { type null }\nctl.!default { type null }\n")
     env = {k: v for k, v in os.environ.items() if k not in ("DISPLAY", "WAYLAND_DISPLAY", "DBUS_SESSION_BUS_ADDRESS")}
-    env.update(WINEPREFIX=prefix, WINEDEBUG="-all", WINEDLLOVERRIDES="mscoree,mshtml=;winemenubuilder.exe=d", ALSA_CONFIG_PATH=sound, LIBGL_ALWAYS_SOFTWARE="1", LP_NUM_THREADS="1")
+    env.update(WINEPREFIX=prefix, WINEDEBUG="-all", WINEDLLOVERRIDES="mscoree,mshtml=;winemenubuilder.exe=d", ALSA_CONFIG_PATH=sound, LIBGL_ALWAYS_SOFTWARE="1", LP_NUM_THREADS="1",
+               GALLIUM_NOOP="1")        # Mesa draws nothing: the calls of the games are compared, not the pixels
     if not os.path.isdir(prefix):
         subprocess.run(["wineboot", "-i"], env=dict(env, XDG_RUNTIME_DIR=HERE), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         subprocess.run(["wineserver", "-w"], env=env)
@@ -71,11 +74,15 @@ def play(game, env, config, label, program, level):
     for d in ("Gamedatabin", "videos", "Drivers"):
         os.symlink(os.path.join(game, d), os.path.join(folder, "home", d))
         os.symlink(os.path.join(game, d), os.path.join(folder, d))
-    r, w = os.pipe()
-    screen = subprocess.Popen(["Xvfb", "-displayfd", str(w), "-screen", "0", "1024x768x24", "-nolisten", "tcp"], pass_fds=[w], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    os.close(w)
-    with os.fdopen(r) as f:
-        display = f.readline().strip()
+    for number in SCREENS:          # a number that is taken gives no answer; chosen by Xvfb itself, WSL never gets one
+        r, w = os.pipe()
+        screen = subprocess.Popen(["Xvfb", ":%d" % number, "-displayfd", str(w), "-screen", "0", "1024x768x24", "-nolisten", "tcp"], pass_fds=[w], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        os.close(w)
+        with os.fdopen(r) as f:
+            display = f.readline().strip()
+        if display:
+            break
+        screen.wait()
 
     def windows(path):
         return "Z:" + path.replace("/", "\\")

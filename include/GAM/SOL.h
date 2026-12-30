@@ -11,6 +11,8 @@ struct MTH3D_tdstVector_;
 struct MTH4D_tdstVector_;
 struct WP_tdstWayPoint_;
 
+#define GAM_C_ucMaxMovedOnes 150     /* super-objects a script moves in one picture */
+
 enum tdeSOL_ObjPersistence_ {
     eSOL_UnknownPersistence = 0,
     eSOL_Persistent = 1,
@@ -24,20 +26,22 @@ enum tdeSOL_ObjType_ {
     eSOL_Waypoint = 3,
 };
 
+/* The objects that move together with a super-object: other super-objects, characters and way points.
+ * No script of Rayman 3 uses the links themselves; platforms move and turn what stands on them with the functions for one object. */
 struct tdstSuperObjectLinks_ {
     struct HIE_tdstSuperObject_* h_SPORef;
     struct MAT_tdstTransformation_ POS_SPO_Init;
     unsigned int ulNbLinkedObjects;
     unsigned int ulNbLinksAllocated;
-    int LinkedObj;
+    void** LinkedObj;
     enum tdeSOL_ObjType_* eTypeOfLinkedObj;
     struct MAT_tdstTransformation_* POS_InitOfLinkedObj;
     enum tdeSOL_ObjPersistence_* ePersistenceOfLinkedObj;
 };
 
 extern unsigned int g_bNoInterpolationForThisSPOMove;
-extern int GAM_a_hSolTableOfMovedOnesInTrame[150];
-extern struct MTH3D_tdstVector_ GAM_a_stSolTableOfMoves[150];
+extern struct HIE_tdstSuperObject_* GAM_a_hSolTableOfMovedOnesInTrame[GAM_C_ucMaxMovedOnes];
+extern struct MTH3D_tdstVector_ GAM_a_stSolTableOfMoves[GAM_C_ucMaxMovedOnes];
 extern unsigned char GAM_g_ucNbMovedOnes;
 
 void GLIPS2_vSetNoInterpolationForSPO(struct HIE_tdstSuperObject_*);
@@ -68,7 +72,7 @@ void fn_v_TranslateSOL(struct tdstSuperObjectLinks_* _hSOL, struct MTH3D_tdstVec
 
 __inline void MAT_M_vGetTranslation(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stTrans)
 {
-    ((int*)_p_stTrans)[0] = *(int*)&((struct MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xX; ((int*)_p_stTrans)[1] = *(int*)&((struct MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xY; ((int*)_p_stTrans)[2] = *(int*)&((struct MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3)->xZ;
+    MTH3D_M_vCopyVector(_p_stTrans, &_hMatrix->stTransformMatrix.stCol_3);
 }
 
 #endif
