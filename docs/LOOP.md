@@ -17,7 +17,8 @@ different load or conversion is a finding.
 A call without a declaration is taken for `int`: a float comes back as rubbish (DECOMP_ERRORS.md 8), arguments are not checked. Only the
 calls of `FUN_00401100` are left; no new one may come in.
 
-Every file compiles with the current MSVC, a call against its declaration being an error: `tools/syntax.py` has to stay at 0. It checks again
+Every file compiles with the current MSVC and with clang, a call against its declaration being an error: `tools/syntax.py` and
+`tools/syntax.py clang` have to stay at 0 (with parts of paths behind it, only those files). A type has one definition, in its module's header: `tools/types.py`. It checks again
 only the files whose headers changed. `tools/prototypes.py` shows prototypes in headers that say something else than the definition
 (`--write` corrects them); after it `same.py`, since a prototype decides about conversions.
 
@@ -43,13 +44,19 @@ play position is the suspect), so differences there count only beyond that.
 
 Nothing goes into BUGS.md before the retail program shows the same: the 209 functions that came as drafts have mistakes of their own.
 
+No raw values: a parameter or field that takes one of several values has an enum type, defined in the module's header if there is none, and
+the callers write its members. Not a byte or an `int` with `254` in the call.
+
 Stop and ask only for what the user alone can decide. Bugs of the engine go into BUGS.md, errors of the decompilation into DECOMP_ERRORS.md.
 
 ## Steps
 
 - [ ] CMake with clang (`tools/build.py clang`, the clang-cl of Visual Studio): the errors it reports are mostly the next step's; then the game runs like the reference
-- [ ] types defined twice: one definition in the module's header
+- [ ] AddressSanitizer and `/RTC1` runs of the MSVC build: first a planted error that has to show in the log, then both key sessions and all levels; what they report is fixed before the next step
+- [ ] MSVC `/W4 /WX /permissive-` and `/analyze`, warning by warning
 - [ ] names, file by file from the table
+- [ ] CPA's basic types in place of the decompiler's `int`, `long`, `float`, `unsigned char`: `MTH_tdxReal`, `ACP_tdxBool`, `ACP_tdxIndex`, the handles; module by module, by tool, `same.py` proves that no code changes
+- [ ] no raw values: numbers that stand for something become members of an enum or named constants, flags get names, offsets into bytes become struct fields; where the enum is missing, it is defined (rule of the user, 2026-12-30). `tools/trim.py` counts what is left
 - [ ] platform code into `<MODULE>/Specif`
 
 ## Strict compilers
