@@ -61,6 +61,8 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 74 | `GLI_vDrawAnimatedHatchSprites`, `GLI_vDrawAnimatedAlignedHatchSprites` (`GLI/Specif/PC_Quads.c`, retail: 0x0048d4fd) | Crash when the vertex buffer of the hatch sprites cannot be made or locked. | The other two ways to draw them look whether the lock worked, these write through the null pointer; `GLI_v_StopDrawingRain` unlocks a buffer that does not exist. | All of them test it, also after a full buffer was drawn. |
 | 75 | `GLI_vCreateD3DTexture` (`GLI/Specif/PC_Texture.c`, retail: 0x0047201f) | Crash when Direct3D cannot create a texture, for one without memory. | The error is only reported, the bitmap then copied into whatever the pointer held. | The texture counts as not loaded. |
 | 76 | `GLI_bLoadSnapShotTexture` (`GLI/Specif/PC_Texture.c`, retail: 0x00471832) | None seen: the drawing goes by the coordinates. | Width and height of the picture are handed over the wrong way round. | They are exchanged. |
+| 77 | `VIDSPE_fn_hOpenVideo` (`VID/Specif/VID_Specif.c`, retail: 0x004422f7, 0x00442317) | None in retail. Another C library may crash at the end of a video; a file stays open when Bink cannot read it. | The file of the video stays open beside Bink, is closed at the end and then read ten times more; nobody closes it when `BinkOpen` fails. | It is closed after its start was read, before Bink opens it. |
+| 78 | `VIDSPE_fn_vPlayVideoNow` (`VID/Specif/VID_Specif.c`, retail: 0x004425be) | A video of more than 512 x 512 is not shown and stays open in Bink. | The way out for a missing texture does not close it. | It is closed. |
 
 ## Open: a fix would change what the player sees, decided when the game runs
 
@@ -92,6 +94,7 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 67 | `CPCStreamWavResObj::fv_vPlay` (`SND/sndcpcstreamwavresobj.cpp`, retail: 0x00413180) | A streamed sound that is played again makes a new sample, read ahead buffer and marker source; the old ones are never freed, and the old buffer may still read from the sound. |
 | 70 | `GLI_fn_vGetPixelFormatOfSurfaceForBlit`, `GLI_vGetPixelFormatOfVideoTexture` (`GLI/Specif/PC_Surface.c`, retail: 0x004850e4) | The mask of green in 16 bits is 0xF7E0 instead of 0x07E0 and takes red along: what `VIG` blends over a 16 bit picture gets a wrong green. |
 | 73 | `CPCSound`, the sound thread `fn_vSoundThread` (`SND/sndcpcstaticsound.cpp`, retail: 0x00425250) | The callback for the end of a sound is thrown away without a call when a sound ends by itself or is stopped while it plays; only a sound stopped before its start or in a pause calls it. Whoever asked with `E_CmdSetEndNotif` for the end of a sound in memory waits for ever. No sender of that command is known in the code. |
+| 79 | `VIDSPE_fn_vReadUbiIniFile`, `VIDSPE_fn_vWriteUbiIniFile` (`VID/Specif/VID_Specif.c`), `fn_szGetSaveGamePathOfUbiIni` (`DPT/DPT.c`) | The quality of the videos and the folder of the saved games stand under `Rayman Arena` in `Ubi.ini`, everything else under `Rayman3`. Who has both games shares them: a `SaveDir` of Rayman Arena is used by Rayman 3 too. |
 
 ## Compared with Rayman 2 and not present
 

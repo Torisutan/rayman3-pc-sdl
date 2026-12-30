@@ -928,3 +928,13 @@ DAT_007e7800	GLI_gs_a_hVisualMaterials	use
 FUN_00486270	GLI_Material_fn_lSetTexture	use
 FUN_00486300	GLI_Material_fn_hGetTexture	use
 FUN_004863c0	GLI_Material_fn_ulGetTextureOp	use
+FUN_00441f30	VIDSPE_fn_vWriteUbiIniFile	use
+FUN_004420f0	VIDSPE_fn_vSetSurfaceType	use
+FUN_00442130	VIDSPE_fn_bHasOneSoundTrack	use
+FUN_00442240	VIDSPE_fn_hOpenVideo	use
+FUN_004427a0	VIDSPE_fn_vPlayFrames	use
+FUN_00442900	VIDSPE_fn_vDoFrame	use
+FUN_00442b60	VIDSPE_fn_vDisplayFrame	use
+FUN_00444810	fn_iGetCurrentLanguage	use
+FUN_00401180	fn_vCheckIfApplicationIsActive	use
+FUN_0047c000	GLI_fn_vDoInstantFadeIn	use

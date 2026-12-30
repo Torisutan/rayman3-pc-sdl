@@ -41,6 +41,13 @@ BINKIMPORT void *__stdcall BinkOpenDirectSound(unsigned long ulParam);
 
 #define BINKSURFACE32		3
 #define BINKSURFACE565		10
+/* BinkOpen */
+#define BINKPRELOADALL		0x00002000L
+#define BINKSNDTRACK		0x00004000L
+#define BINKNOSKIP		0x00080000L
+#define BINKIOSIZE		0x01000000L
+
+/* BinkCopyToBuffer */
 #define BINKCOPYALL		0x80000000L
 
 #endif

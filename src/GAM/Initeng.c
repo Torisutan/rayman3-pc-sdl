@@ -30,6 +30,7 @@
 #include "DPT.h"
 #include "GLI/Specif/PC_DrawBuf.h"
 #include "GLI/Specif/PC_DrawObj.h"
+#include "GLI/DevVpt.h"
 
 
 void fn_vInitDeadLoop(void);
@@ -352,7 +353,7 @@ void fn_vReinitTheMap(void)
     AGO_vInit();
 
     for (uc_ViewPortIndex = 0; uc_ViewPortIndex < 4; uc_ViewPortIndex++)
-        GLD_bClearViewportWithChoice(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[uc_ViewPortIndex], 1);
+        GLD_bClearViewportWithChoice(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[uc_ViewPortIndex], GLD_C_sClearPicture);
 
     fn_vStartEngineClock();
     if (g_bFrozenWhenStart)

@@ -76,7 +76,7 @@ unsigned char fn_bEndOfOneStep(void)
     return ucReturn;
 }
 
-int FUN_00444810(void)
+int fn_iGetCurrentLanguage(void)
 {
     return g_stEngineStructure.ucCurrentLanguage;
 }
@@ -212,13 +212,13 @@ void fn_vOneTrame(void)
         {
             if (g_stEngineStructure.eEngineMode != EM_ModePlayerDead)
             {
-                FUN_0047c000();
+                GLI_fn_vDoInstantFadeIn();
                 if (!GLD_bFlipDeviceWithSynchro(g_stEngineStructure.hGLDDevice, C_DefaultSynchro))
                     M_GameFatalError(E_uwGameCantFlipDevice);
             }
             fn_vActualizeEngineClock();
             SHW_fn_vGlobalInitShadowCounter();
-            GLD_bClearViewportWithChoice(g_stEngineStructure.hGLDDevice, 0, 3);
+            GLD_bClearViewportWithChoice(g_stEngineStructure.hGLDDevice, 0, GLD_C_sClearPicture | GLD_C_sClearZBuffer);
             if (g_bSectorDisplayPriorityFixed)
             {
                 for (i = 0; i < 4; i++)

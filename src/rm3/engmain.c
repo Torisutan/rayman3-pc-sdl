@@ -73,7 +73,7 @@ int FUN_00401150(void)
     return fn_bEndOfOneStep();
 }
 
-void FUN_00401180(void)
+void fn_vCheckIfApplicationIsActive(void)
 {
     if (!GAM_PC_g_bApplicationActive)
     {
@@ -98,7 +98,7 @@ void FUN_004011e0(void)
     g_stEngineStructure.hGLDDevice = fn_hGetGLDDevice(0);
     g_stEngineStructure.hDrawSem = fn_hGetDrawSemaphore();
     GAM_fn_vTreatMessages();
-    FUN_00401180();
+    fn_vCheckIfApplicationIsActive();
     if (!g_stEngineStructure.bEngineIsInPaused)
         fn_vOneTrame();
 }

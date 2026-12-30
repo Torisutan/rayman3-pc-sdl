@@ -78,7 +78,7 @@ void GLI_fn_vDoCompleteFadeOut(unsigned long ulNumberOfFrame)
     while (GLI_g_ulFadeCurrentFrameOut < GLI_g_ulFadeNumberOfFrameOut)
     {
         GAM_fn_vTreatMessages();
-        FUN_00401180();
+        fn_vCheckIfApplicationIsActive();
         if (fn_bIsEngineInPause())
         {
             GLI_g_ulFadeCurrentFrameOut = GLI_g_ulFadeNumberOfFrameOut;
@@ -145,14 +145,14 @@ void GLI_fn_vDoCompleteFadeIn(unsigned long ulNumberOfFrame)
     while (GLI_g_ulFadeCurrentFrameIn < GLI_g_ulFadeNumberOfFrameIn)
     {
         GAM_fn_vTreatMessages();
-        FUN_00401180();
+        fn_vCheckIfApplicationIsActive();
         if (fn_bIsEngineInPause())
         {
             GLI_g_ulFadeCurrentFrameIn = GLI_g_ulFadeNumberOfFrameIn;
             break;
         }
         GLI_fn_vBlitSurfaceForBlitInBackBuffer(p_stSurface, stRect.right - stRect.left, stRect.bottom - stRect.top, stRect.left, stRect.top, stRect.right, stRect.bottom, 0);
-        FUN_0047c000();
+        GLI_fn_vDoInstantFadeIn();
         GLD_bFlipDeviceWithSynchro(fn_hGetGLDDevice(0), C_DefaultSynchro);
     }
     GLI_fn_vFreeSurfaceForBlit(&p_stSurface);
@@ -165,7 +165,7 @@ void GLI_fn_vInitInstantFadeIn(unsigned int ulNumberOfFrame)
     GLI_g_ulFadeCurrentFrameIn = 0;
 }
 
-void FUN_0047c000(void)
+void GLI_fn_vDoInstantFadeIn(void)
 {
     struct GLD_tdstViewportAttributes_ stViewAttrib;
 

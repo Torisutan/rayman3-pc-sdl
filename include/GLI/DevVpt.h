@@ -28,6 +28,10 @@ struct GLD_stDevice * __cdecl GLD_pGetDevice(short hDev);
 void FUN_0046f6d0(struct GLD_tdstViewportAttributes_ *pstViewAttrib);
 
 struct GLD_tdstDeviceAttributes_;
+/* GLD_bClearViewportWithChoice */
+#define GLD_C_sClearPicture 1
+#define GLD_C_sClearZBuffer 2
+
 int GLD_bFlipDeviceWithSynchro(short hDev, enum GLD_tdeSynchro_ eSynchro);
 int GLD_bIsDeviceHandleValid(short hDev);
 int GLD_bClearDevice(short hDev);

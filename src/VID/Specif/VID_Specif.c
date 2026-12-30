@@ -16,16 +16,34 @@
 #include "GLI/Specif/PC_DllInterface.h"
 #include "GLI/DevVpt.h"
 
-#define BINKSURFACE32		3
-#define BINKSURFACE565		10
-
 #define GAM_PC_M_bReleaseDrawSemaphore(hSemaphore) ReleaseSemaphore((hSemaphore), 1, 0)
 #define GAM_PC_M_ulWaitDrawSemaphore(hSemaphore)   WaitForSingleObject((hSemaphore), 0xFFFFFFFF)
+
+/* the videos keep their settings, and DPT the folder of the saved games, under the name of the game before */
+#define C_szIniSection       "Rayman Arena"
+
+#define C_ucWorstQuality     4         /* 0 is the best */
+#define C_lVolumeUnit        206       /* of Bink, for one unit of the sound options */
+#define C_lDefaultVolume     -1
+#define C_ulNbFadeFrames     4
+
+#define C_ulServiceTime      2000      /* in ms, between two calls */
+#define C_ulRealtimeTime     250
+
+/* BINKREALTIME.FramesTime: time the frames took, in ms for a second of video */
+#define C_ulFramesTimeMin    800       /* outside of these the value is not used */
+#define C_ulFramesTimeMax    2000
+#define C_ulFramesTimeSlow   990
+#define C_ulFramesTimeFast   960
+#define C_ulMeanTimeFast     975
+#define C_ulNbSlowChecks     3         /* in a row, before the quality changes */
+#define C_ulNbFastChecks     10
+
+#define C_KeyIsDown          0x8000    /* GetAsyncKeyState */
 
 #define min(a,b)            (((a) < (b)) ? (a) : (b))
 
 struct IDirect3DTexture8;
-
 
 HBINK gs_hBink;
 BINKREALTIME gs_stRealtime;
@@ -34,9 +52,6 @@ unsigned long gs_ulLastService;
 unsigned long gs_ulCurrentTime;
 unsigned long gs_ulNbRealtimeChecks;
 unsigned long gs_ulMeanFramesTime;
-unsigned long gs_ulNbFlips;
-unsigned long gs_ulFlipTime;
-unsigned long gs_ulMeanFlipTime;
 unsigned long gs_ulNbSlowChecks;
 unsigned long gs_ulNbFastChecks;
 struct IPT_tdstEntryElement_ *gs_hStopVideo;
@@ -47,27 +62,13 @@ unsigned long gs_ulVideoWidth;
 unsigned long gs_ulVideoHeight;
 RECT gs_stRect;
 unsigned char gs_bStopVideo;
-struct tdstVideoQuality_
-{
-	unsigned char ucBPP;
-	unsigned char ucDisplayBPP;
-	unsigned char ucWantedQuality;
-	unsigned char ucRealQuality;
-	unsigned char bAutoAdjustQuality;
-	long lSurfaceType;
-	unsigned long ulCopyFlags;
-	unsigned long ulNbFramesToDo;
-	unsigned long ulNbFramesLate;
-};
 struct tdstVideoQuality_ g_stVideoQuality;
-char DAT_007a2c60[256];
-long DAT_005d2670 = 0;
 HANDLE gs_hDrawSemaphore = NULL;
-FILE *DAT_005d2678 = NULL;
 unsigned long gs_ulKeySequence = 0;
 
-void FUN_00442900(void);
-void FUN_00442b60(void);
+void VIDSPE_fn_vPlayFrames(void);
+void VIDSPE_fn_vDoFrame(void);
+void VIDSPE_fn_vDisplayFrame(void);
 
 void VIDSPE_fn_vInitSound(void)
 {
@@ -82,13 +83,13 @@ void VIDSPE_fn_vReadUbiIniFile(void)
 
     GetWindowsDirectoryA(szFileName, MAX_PATH);
     strcat(szFileName, "/UbiSoft/Ubi.ini");
-    g_stVideoQuality.ucWantedQuality = GetPrivateProfileIntA("Rayman Arena", "Video_WantedQuality", 0, szFileName);
-    g_stVideoQuality.ucRealQuality = GetPrivateProfileIntA("Rayman Arena", "Video_RealQuality", 0, szFileName);
-    g_stVideoQuality.ucBPP = GetPrivateProfileIntA("Rayman Arena", "Video_BPP", 32, szFileName);
-    g_stVideoQuality.bAutoAdjustQuality = GetPrivateProfileIntA("Rayman Arena", "Video_AutoAdjustQuality", 1, szFileName);
+    g_stVideoQuality.ucWantedQuality = GetPrivateProfileIntA(C_szIniSection, "Video_WantedQuality", 0, szFileName);
+    g_stVideoQuality.ucRealQuality = GetPrivateProfileIntA(C_szIniSection, "Video_RealQuality", 0, szFileName);
+    g_stVideoQuality.ucBPP = GetPrivateProfileIntA(C_szIniSection, "Video_BPP", 32, szFileName);
+    g_stVideoQuality.bAutoAdjustQuality = GetPrivateProfileIntA(C_szIniSection, "Video_AutoAdjustQuality", 1, szFileName);
 }
 
-void FUN_00441f30(void)
+void VIDSPE_fn_vWriteUbiIniFile(void)
 {
     char szFileName[MAX_PATH];
     char szValue[256];
@@ -96,13 +97,13 @@ void FUN_00441f30(void)
     GetWindowsDirectoryA(szFileName, MAX_PATH);
     strcat(szFileName, "/UbiSoft/Ubi.ini");
     sprintf(szValue, "%d", g_stVideoQuality.ucWantedQuality);
-    WritePrivateProfileStringA("Rayman Arena", "Video_WantedQuality", szValue, szFileName);
+    WritePrivateProfileStringA(C_szIniSection, "Video_WantedQuality", szValue, szFileName);
     sprintf(szValue, "%d", g_stVideoQuality.ucRealQuality);
-    WritePrivateProfileStringA("Rayman Arena", "Video_RealQuality", szValue, szFileName);
+    WritePrivateProfileStringA(C_szIniSection, "Video_RealQuality", szValue, szFileName);
     sprintf(szValue, "%d", g_stVideoQuality.ucBPP);
-    WritePrivateProfileStringA("Rayman Arena", "Video_BPP", szValue, szFileName);
+    WritePrivateProfileStringA(C_szIniSection, "Video_BPP", szValue, szFileName);
     sprintf(szValue, "%d", g_stVideoQuality.bAutoAdjustQuality);
-    WritePrivateProfileStringA("Rayman Arena", "Video_AutoAdjustQuality", szValue, szFileName);
+    WritePrivateProfileStringA(C_szIniSection, "Video_AutoAdjustQuality", szValue, szFileName);
 }
 
 void VIDSPE_fn_vFirstInit(void)
@@ -113,24 +114,25 @@ void VIDSPE_fn_vFirstInit(void)
 
 void VIDSPE_fn_vSetVideoQuality(unsigned char ucBPP, unsigned char ucVideoQuality)
 {
-    ucVideoQuality = max(g_stVideoQuality.ucWantedQuality, min(4, ucVideoQuality));
+    ucVideoQuality = max(g_stVideoQuality.ucWantedQuality, min(C_ucWorstQuality, ucVideoQuality));
     g_stVideoQuality.ucRealQuality = ucVideoQuality;
     g_stVideoQuality.ulNbFramesToDo = ucVideoQuality + 1;
     g_stVideoQuality.ucBPP = ucBPP;
     g_stVideoQuality.ulCopyFlags = (g_stVideoQuality.ulNbFramesToDo - 1) ? BINKCOPYALL : 0;
 }
 
-void FUN_004420f0(struct GLD_stPixelFormat *p_stPixelFormat)
+void VIDSPE_fn_vSetSurfaceType(struct GLD_stPixelFormat *p_stPixelFormat)
 {
     g_stVideoQuality.lSurfaceType = p_stPixelFormat->lPixelNbBits == 16 ? BINKSURFACE565 : BINKSURFACE32;
 }
 
 void VIDSPE_fn_vSetVideoSoundVolume(unsigned long ulVideoSoundVolume)
 {
-    gs_lVideoVolume = ulVideoSoundVolume * 206;
+    gs_lVideoVolume = ulVideoSoundVolume * C_lVolumeUnit;
 }
 
-BOOL FUN_00442130(char *p_szFileName)
+/* the others have one for each language */
+BOOL VIDSPE_fn_bHasOneSoundTrack(char *p_szFileName)
 {
     if (strstr(p_szFileName, "ubi.bik")
      || strstr(p_szFileName, "intro.bik")
@@ -149,43 +151,21 @@ BOOL FUN_00442130(char *p_szFileName)
     return FALSE;
 }
 
-struct BINK_* FUN_00442240(char *p_szFileName, unsigned long ulFlags)
+/* p_szFileName is made lower case */
+HBINK VIDSPE_fn_hOpenVideo(char *p_szFileName, unsigned long ulFlags)
 {
-    int i;
+    FILE *p_stFile;
+    char a_cBuffer[2560];
 
-    DAT_005d2678 = fopen(p_szFileName, "rb");
-    if (DAT_005d2678 != NULL)
-    {
-        fseek(DAT_005d2678, 0, SEEK_END);
-        DAT_005d2670 = ftell(DAT_005d2678);
-        fseek(DAT_005d2678, 0, SEEK_SET);
-        for (i = 0; i < 10; i++)
-            fread(DAT_007a2c60, 1, sizeof(DAT_007a2c60), DAT_005d2678);
-        return BinkOpen(p_szFileName, ulFlags);
-    }
-    return NULL;
+    p_stFile = fopen(p_szFileName, "rb");
+    if (p_stFile == NULL)
+        return NULL;
+    fread(a_cBuffer, 1, sizeof(a_cBuffer), p_stFile);
+    fclose(p_stFile);                                                   /* FIX(BUGS.md#77) */
+    if (!VIDSPE_fn_bHasOneSoundTrack(_strlwr(p_szFileName)))
+        ulFlags |= BINKSNDTRACK;
+    return BinkOpen(p_szFileName, ulFlags);
 }
-
-void FUN_004422c0(struct BINK_* hBink)
-{
-    int i;
-
-    fseek(DAT_005d2678, 0, SEEK_END);
-    DAT_005d2670 = ftell(DAT_005d2678);
-    fseek(DAT_005d2678, 0, SEEK_SET);
-    fclose(DAT_005d2678);
-    for (i = 0; i < 10; i++)
-        fread(DAT_007a2c60, 1, sizeof(DAT_007a2c60), DAT_005d2678);
-    BinkClose(hBink);
-}
-
-void FUN_004427a0(void);
-
-#define BINKSNDTRACK    0x00004000
-#define BINKPRELOADALL  0x00002000
-#define BINKNOSKIP      0x00080000
-#define BINKIOSIZE      0x01000000
-unsigned long DAT_005bd62c = 0xFFFFFFFF;
 
 void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound, long lVolume)
 {
@@ -197,25 +177,18 @@ void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound,
     gs_hDrawSemaphore = fn_hGetDrawSemaphore();
     g_stVideoQuality.ucDisplayBPP = (unsigned char)GLI_fn_lDisplayModeBPP();
     gs_hStopVideo = IPT_fn_hGetEntryActionHandle("StopVideo");
-    DAT_005bd62c = ucVideoNumber;
     if (bStopSound)
         SND_fn_vKillAllObjectSound();
     VIDSPE_fn_vSetVideoQuality(g_stVideoQuality.ucBPP, g_stVideoQuality.ucRealQuality);
-    BinkSetSoundTrack(FUN_00444810() + 1);
+    BinkSetSoundTrack(fn_iGetCurrentLanguage() + 1);
     if (p_szDirectFileName == NULL)
     {
         sprintf(szFileName, "%s\\%s", fn_szGetVideosDataPath(), VID_g_stGeneralVideos.p_stVideos[ucVideoNumber].p_szVideoFileName);
-        if (FUN_00442130(_strlwr(szFileName)))
-            gs_hBink = FUN_00442240(szFileName, BINKIOSIZE | BINKNOSKIP);
-        else
-            gs_hBink = FUN_00442240(szFileName, BINKIOSIZE | BINKNOSKIP | BINKSNDTRACK);
+        gs_hBink = VIDSPE_fn_hOpenVideo(szFileName, BINKIOSIZE | BINKNOSKIP);
         if (gs_hBink == NULL)
         {
             sprintf(szFileName, "%s\\%s\\%s", g_szCDRomPath, fn_szGetVideosDataPath(), VID_g_stGeneralVideos.p_stVideos[ucVideoNumber].p_szVideoFileName);
-            if (FUN_00442130(_strlwr(szFileName)))
-                gs_hBink = FUN_00442240(szFileName, BINKNOSKIP | BINKPRELOADALL);
-            else
-                gs_hBink = FUN_00442240(szFileName, BINKNOSKIP | BINKPRELOADALL | BINKSNDTRACK);
+            gs_hBink = VIDSPE_fn_hOpenVideo(szFileName, BINKNOSKIP | BINKPRELOADALL);
             if (gs_hBink == NULL)
                 return;
         }
@@ -223,17 +196,11 @@ void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound,
     else
     {
         sprintf(szFileName, "%s\\%s", "Videos", p_szDirectFileName);
-        if (FUN_00442130(_strlwr(szFileName)))
-            gs_hBink = FUN_00442240(szFileName, BINKIOSIZE | BINKNOSKIP);
-        else
-            gs_hBink = FUN_00442240(szFileName, BINKIOSIZE | BINKNOSKIP | BINKSNDTRACK);
+        gs_hBink = VIDSPE_fn_hOpenVideo(szFileName, BINKIOSIZE | BINKNOSKIP);
         if (gs_hBink == NULL && g_szCDRomPath[0])
         {
             sprintf(szFileName, "%s\\%s\\%s", g_szCDRomPath, "Videos", p_szDirectFileName);
-            if (FUN_00442130(_strlwr(szFileName)))
-                gs_hBink = FUN_00442240(szFileName, BINKNOSKIP | BINKPRELOADALL);
-            else
-                gs_hBink = FUN_00442240(szFileName, BINKNOSKIP | BINKPRELOADALL | BINKSNDTRACK);
+            gs_hBink = VIDSPE_fn_hOpenVideo(szFileName, BINKNOSKIP | BINKPRELOADALL);
             if (gs_hBink == NULL)
                 return;
         }
@@ -243,8 +210,6 @@ void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound,
     gs_ulNbFastChecks = 0;
     gs_ulNbRealtimeChecks = 0;
     gs_ulMeanFramesTime = 0;
-    gs_ulNbFlips = 0;
-    gs_ulMeanFlipTime = 0;
     g_stVideoQuality.ulNbFramesLate = 1;
     if (gs_hBink)
     {
@@ -255,63 +220,68 @@ void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound,
         gs_ulVideoHeight = gs_hBink->Height;
         g_stVideoQuality.ucBPP = GLI_ucCreateVideoTexture(&gs_p_stTexture, gs_hBink->Width, gs_hBink->Height, g_stVideoQuality.ucBPP);
         if (gs_p_stTexture == NULL)
+        {
+            BinkClose(gs_hBink);                                        /* FIX(BUGS.md#78) */
+            gs_hBink = NULL;
             return;
+        }
         VIDSPE_fn_vSetVideoQuality(g_stVideoQuality.ucBPP, g_stVideoQuality.ucRealQuality);
         GLI_vGetPixelFormatOfVideoTexture(gs_p_stTexture, &stPixelFormat);
-        FUN_004420f0(&stPixelFormat);
+        VIDSPE_fn_vSetSurfaceType(&stPixelFormat);
         GLD_bSetBackgroundColorForDevice(fn_hGetGLDDevice(0), 0);
-        GLD_bClearViewportWithChoice(0, 0, 1);
+        GLD_bClearViewportWithChoice(0, 0, GLD_C_sClearPicture);
         GLD_bFlipDeviceWithSynchro(0, C_NoSynchro);
-        GLD_bClearViewportWithChoice(0, 0, 1);
+        GLD_bClearViewportWithChoice(0, 0, GLD_C_sClearPicture);
         GLD_bGetViewportAttributes(0, 0, &stViewAttrib);
         fRatio = (float)((double)stViewAttrib.dwWidth / (double)(gs_ulVideoWidth * 2));
         ulWidth = (unsigned long)(MTH_tdllInteger)(gs_ulVideoWidth * fRatio * 2.0f);
         ulHeight = (unsigned long)(MTH_tdllInteger)(gs_ulVideoHeight * fRatio);
-        gs_stRect.left = (stViewAttrib.dwHeight - ulHeight) / 2;
-        gs_stRect.right = (stViewAttrib.dwWidth - ulWidth) / 2;
-        gs_stRect.top = gs_stRect.left + ulHeight;
-        gs_stRect.bottom = gs_stRect.right + ulWidth;
+        gs_stRect.top = (stViewAttrib.dwHeight - ulHeight) / 2;
+        gs_stRect.left = (stViewAttrib.dwWidth - ulWidth) / 2;
+        gs_stRect.bottom = gs_stRect.top + ulHeight;
+        gs_stRect.right = gs_stRect.left + ulWidth;
         BinkSetSoundOnOff(gs_hBink, 1);
-        if (lVolume == -1)
+        if (lVolume == C_lDefaultVolume)
             BinkSetVolume(gs_hBink, gs_lVideoVolume);
         else
             BinkSetVolume(gs_hBink, lVolume);
-        GLI_fn_vInitInstantFadeIn(4);
+        GLI_fn_vInitInstantFadeIn(C_ulNbFadeFrames);
         GLI_vResetCurrentCamera();
-        FUN_004427a0();
+        VIDSPE_fn_vPlayFrames();
         GLI_vReleaseVideoTexture(&gs_p_stTexture);
         BinkSetSoundOnOff(gs_hBink, 0);
-        FUN_004422c0(gs_hBink);
+        BinkClose(gs_hBink);
         gs_hBink = NULL;
-        FUN_00441f30();
-        GLI_fn_vDoCompleteFadeOut(4);
+        VIDSPE_fn_vWriteUbiIniFile();
+        GLI_fn_vDoCompleteFadeOut(C_ulNbFadeFrames);
         GLD_bSetBackgroundColorForDevice(fn_hGetGLDDevice(0), 0);
-        GLD_bClearViewportWithChoice(0, 0, 3);
+        GLD_bClearViewportWithChoice(0, 0, GLD_C_sClearPicture | GLD_C_sClearZBuffer);
         GLD_bFlipDeviceWithSynchro(0, C_NoSynchro);
-        GLD_bClearViewportWithChoice(0, 0, 3);
+        GLD_bClearViewportWithChoice(0, 0, GLD_C_sClearPicture | GLD_C_sClearZBuffer);
     }
     else
         Erm_fn_v_UpdateLastError(6, g_ucVIDModuleId, 0, 7, -1, 0xFF, 0xFF, szFileName);
 }
 
-void FUN_004427a0(void)
+void VIDSPE_fn_vPlayFrames(void)
 {
     while (!gs_bStopVideo)
     {
         while (!gs_bStopVideo && gs_hBink->FrameNum < gs_hBink->Frames)
         {
             GAM_fn_vTreatMessages();
-            FUN_00401180();
+            fn_vCheckIfApplicationIsActive();
             if (!fn_bIsEngineInPause())
             {
                 if (!BinkWait(gs_hBink))
-                    FUN_00442900();
+                    VIDSPE_fn_vDoFrame();
                 if (VID_g_stGeneralVideos.stNextVideoToPlay.bCanBeInterrupt)
                 {
                     IPT_fn_vReadInput(0);
-                    if ((gs_hStopVideo && IPT_fn_bIsJustValidated(gs_hStopVideo)) || (GetAsyncKeyState(VK_ESCAPE) & 0x8000) || (GetAsyncKeyState(VK_SPACE) & 0x8000))
+                    if ((gs_hStopVideo && IPT_fn_bIsJustValidated(gs_hStopVideo)) || (GetAsyncKeyState(VK_ESCAPE) & C_KeyIsDown) || (GetAsyncKeyState(VK_SPACE) & C_KeyIsDown))
                         gs_bStopVideo = 1;
                 }
+                /* the keys E, S, C one after the other stop any video */
                 if (GetAsyncKeyState('E') && gs_ulKeySequence == 0)
                     gs_ulKeySequence = 1;
                 else if (GetAsyncKeyState('S') && gs_ulKeySequence == 1)
@@ -332,7 +302,7 @@ void FUN_004427a0(void)
     }
 }
 
-void FUN_00442900(void)
+void VIDSPE_fn_vDoFrame(void)
 {
     long lPitch;
     unsigned long ulFlags;
@@ -349,40 +319,40 @@ void FUN_00442900(void)
     BinkCopyToBuffer(gs_hBink, gs_p_vBuffer, lPitch, gs_hBink->Height, 0, 0, ulFlags);
     GLI_vUnlockVideoTexture(gs_p_stTexture, &gs_p_vBuffer);
     GAM_PC_M_bReleaseDrawSemaphore(gs_hDrawSemaphore);
-    FUN_00442b60();
+    VIDSPE_fn_vDisplayFrame();
     g_stVideoQuality.ulNbFramesLate = 1;
     BinkNextFrame(gs_hBink);
     gs_ulCurrentTime = GetTickCount();
-    if (gs_ulCurrentTime - gs_ulLastService > 2000)
+    if (gs_ulCurrentTime - gs_ulLastService > C_ulServiceTime)
     {
         gs_ulLastService = gs_ulCurrentTime;
         BinkService(gs_hBink);
     }
-    if (gs_ulCurrentTime - gs_ulLastRealtimeCheck > 250)
+    if (gs_ulCurrentTime - gs_ulLastRealtimeCheck > C_ulRealtimeTime)
     {
         gs_ulLastRealtimeCheck = gs_ulCurrentTime;
         BinkGetRealtime(gs_hBink, &gs_stRealtime, 0);
-        if (gs_stRealtime.FramesTime > 800 && gs_stRealtime.FramesTime < 2000)
+        if (gs_stRealtime.FramesTime > C_ulFramesTimeMin && gs_stRealtime.FramesTime < C_ulFramesTimeMax)
         {
             gs_ulNbRealtimeChecks++;
             gs_ulMeanFramesTime = ((gs_ulNbRealtimeChecks - 1) * gs_ulMeanFramesTime + gs_stRealtime.FramesTime) / gs_ulNbRealtimeChecks;
-            if (gs_stRealtime.FramesTime > 990)
+            if (gs_stRealtime.FramesTime > C_ulFramesTimeSlow)
             {
                 BinkService(gs_hBink);
                 gs_ulNbFastChecks = 0;
                 gs_ulNbSlowChecks++;
                 g_stVideoQuality.ulNbFramesLate = g_stVideoQuality.ulNbFramesToDo + 1;
-                if (gs_ulNbSlowChecks >= 3 && g_stVideoQuality.bAutoAdjustQuality)
+                if (gs_ulNbSlowChecks >= C_ulNbSlowChecks && g_stVideoQuality.bAutoAdjustQuality)
                 {
                     VIDSPE_fn_vSetVideoQuality(g_stVideoQuality.ucBPP, (unsigned char)(g_stVideoQuality.ucRealQuality + 1));
                     gs_ulNbSlowChecks = 0;
                 }
             }
-            else if (gs_stRealtime.FramesTime <= 960 && gs_ulMeanFramesTime < 975)
+            else if (gs_stRealtime.FramesTime <= C_ulFramesTimeFast && gs_ulMeanFramesTime < C_ulMeanTimeFast)
             {
                 gs_ulNbSlowChecks = 0;
                 gs_ulNbFastChecks++;
-                if (gs_ulNbFastChecks >= 10 && g_stVideoQuality.bAutoAdjustQuality)
+                if (gs_ulNbFastChecks >= C_ulNbFastChecks && g_stVideoQuality.bAutoAdjustQuality)
                 {
                     if (g_stVideoQuality.ucRealQuality > 0)
                     {
@@ -401,20 +371,14 @@ void FUN_00442900(void)
     }
 }
 
-void FUN_00442b60(void)
+void VIDSPE_fn_vDisplayFrame(void)
 {
-    unsigned long ulTime = GetTickCount();
-
     GAM_PC_M_ulWaitDrawSemaphore(gs_hDrawSemaphore);
-    GLD_bClearViewportWithChoice(0, 0, 1);
-    GLI_vDrawVideoTexture(gs_p_stTexture, gs_ulVideoWidth, gs_ulVideoHeight, gs_stRect.right, gs_stRect.left, gs_stRect.bottom, gs_stRect.top, 1);
-    FUN_0047c000();
+    GLD_bClearViewportWithChoice(0, 0, GLD_C_sClearPicture);
+    GLI_vDrawVideoTexture(gs_p_stTexture, gs_ulVideoWidth, gs_ulVideoHeight, gs_stRect.left, gs_stRect.top, gs_stRect.right, gs_stRect.bottom, 1);
+    GLI_fn_vDoInstantFadeIn();
     GLD_bFlipDeviceWithSynchro(0, C_NoSynchro);
     GAM_PC_M_bReleaseDrawSemaphore(gs_hDrawSemaphore);
-    gs_ulNbFlips++;
-    gs_ulFlipTime = GetTickCount() - ulTime;
-    if (gs_ulFlipTime)
-        gs_ulMeanFlipTime = ((gs_ulNbFlips - 1) * gs_ulMeanFlipTime + gs_ulFlipTime) / gs_ulNbFlips;
 }
 
 void VID_fn_vReleaseVideoTexture(void)
@@ -432,8 +396,8 @@ void VID_fn_vRestoreVideoTexture(void)
     {
         g_stVideoQuality.ucBPP = GLI_ucCreateVideoTexture(&gs_p_stTexture, gs_hBink->Width, gs_hBink->Height, g_stVideoQuality.ucBPP);
         GLD_bSetBackgroundColorForDevice(fn_hGetGLDDevice(0), 0);
-        GLD_bClearViewportWithChoice(0, 0, 3);
+        GLD_bClearViewportWithChoice(0, 0, GLD_C_sClearPicture | GLD_C_sClearZBuffer);
         GLD_bFlipDeviceWithSynchro(0, C_NoSynchro);
-        GLD_bClearViewportWithChoice(0, 0, 3);
+        GLD_bClearViewportWithChoice(0, 0, GLD_C_sClearPicture | GLD_C_sClearZBuffer);
     }
 }
