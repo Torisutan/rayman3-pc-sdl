@@ -4,7 +4,7 @@
 #include "SND/sndflow.hpp"
 #include "SND/sstring.hpp"
 
-extern "C" int FUN_00424be0(FILE *p_File, const fpos_t *p_stPos);
+#include "SND/Specif/PC_Files.hpp"
 
 namespace usnd
 {
@@ -24,7 +24,7 @@ public:
             {
                 fpos_t stPos = 0;
 
-                FUN_00424be0(m_pFile, &stPos);
+                SND_fn_iSetFilePos(m_pFile, &stPos);
             }
             m_bStarted = true;
         }
@@ -32,12 +32,12 @@ public:
     unsigned int f_uiSeek(long lOffset, int iFrom)
     {
         f_vStart(iFrom);
-        return FUN_00424bf0(m_pFile, lOffset, iFrom);
+        return SND_fn_iSeekFile(m_pFile, lOffset, iFrom);
     }
     unsigned int f_uiRead(void *pv_Data, unsigned int uiSize, unsigned int uiCount)
     {
         f_vStart(SEEK_SET);
-        return FUN_00424c20(pv_Data, uiSize, uiCount, m_pFile);
+        return SND_fn_uiReadFile(pv_Data, uiSize, uiCount, m_pFile);
     }
     CUnknownFile0 *m_poNext;
     sstring        m_strName;

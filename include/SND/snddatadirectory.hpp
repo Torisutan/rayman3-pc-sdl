@@ -9,73 +9,39 @@
 extern "C"
 {
 SndBool SND_CALL SND_fn_bAddDataDirectory(const char *czDir);
-SndBool SND_CALL SND_fn_bRemoveDataDirectory(const char *czDir);
 SndBool SND_CALL SND_fn_bResolveFileName(const char *czName, char *czPath);
-void SND_CALL SND_fn_vResolveFileName(const char *czName, char *czPath);
 void SND_CALL SND_fn_vPurgeDataDirectory(void);
-int SND_CALL SND_fn_iGetNumberOfDataDirectory(void);
-int SND_CALL SND_fn_iGetIdDataDirectory(const char *czDir);
-SndBool SND_CALL SND_fn_bIsDataDirectory(const char *czDir);
-SndBool SND_CALL SND_fn_bGetCurrentDirectory(char *czDir, int iMaxChar);
 }
 
-class CUnknownDirectory : public usnd::sstring
+/* the name of a folder, with a backslash at its end */
+class CDataDirectory : public usnd::sstring
 {
 public:
     SND_M_UsndNewDelete
-    CUnknownDirectory(const usnd::sstring &ro_Name) : usnd::sstring(ro_Name) {}
+    CDataDirectory(const usnd::sstring &ro_Name) : usnd::sstring(ro_Name) {}
 
-    bool FUN_00410d40(const CUnknownDirectory &ro_Name, CUnknownDirectory &ro_Path) const;
+    bool f_bHasFile(const CDataDirectory &ro_Name, CDataDirectory &ro_Path) const;
 };
 
-bool FUN_00419430(const CUnknownDirectory *po_Directory, const CUnknownDirectory &ro_Name, CUnknownDirectory &ro_Path);
-bool FUN_004194a0(const CUnknownDirectory *po_Directory, const CUnknownDirectory &ro_Name, CUnknownDirectory &ro_Path);
-
-class CUnknownDirectories
+/* the folders in which the sound module looks for its files */
+class CDataDirectories
 {
 public:
+    typedef bool (*tdpfnTest)(const CDataDirectory *po_Directory, const CDataDirectory &ro_Name, CDataDirectory &ro_Path);
+    typedef usnd::slist<CDataDirectory *> tdoList;
 
-    typedef bool (*tdpfnTest)(const CUnknownDirectory *po_Directory, const CUnknownDirectory &ro_Name,
-                              CUnknownDirectory &ro_Path);
-    typedef usnd::slist<CUnknownDirectory *> tdoList;
-
-    CUnknownDirectories(void);
-    ~CUnknownDirectories() { FUN_004199a0(); }
-    bool FUN_00419670(CUnknownDirectory &ro_Path, const CUnknownDirectory &ro_Name, tdpfnTest pfn_Test);
-    bool FUN_004196c0(CUnknownDirectory &ro_Name);
-    void FUN_004199a0(void);
-    bool FUN_00419a10(const CUnknownDirectory &ro_Name);
-
-    bool f_bFindFile(const CUnknownDirectory &ro_Name, CUnknownDirectory &ro_Path)
-    {
-        return FUN_00419670(ro_Path, ro_Name, FUN_004194a0) || m_oCurrent.FUN_00410d40(ro_Name, ro_Path);
-    }
-    bool f_bIsDirectory(const CUnknownDirectory &ro_Name)
-    {
-        CUnknownDirectory o_Path("");
-
-        return FUN_00419670(o_Path, ro_Name, FUN_00419430);
-    }
-    void f_vAddCurrentDirectory(void)
-    {
-        char a256_cDir[256];
-
-        if (SND_fn_bGetCurrentDirectory(a256_cDir, sizeof(a256_cDir)))
-            FUN_004110e0(a256_cDir);
-    }
-
-    bool FUN_004110e0(const char *czName)
-    {
-        CUnknownDirectory o_Name(czName);
-
-        return FUN_004196c0(o_Name);
-    }
-    bool FUN_00411200(const char *czName);
-    bool FUN_00411320(char *czPath, const char *czName);
-    bool FUN_00411580(const char *czName);
+    CDataDirectories(void);
+    ~CDataDirectories() { f_vRemoveAll(); }
+    bool f_bSearch(CDataDirectory &ro_Path, const CDataDirectory &ro_Name, tdpfnTest pfn_Test);
+    bool f_bAdd(const char *czName);
+    void f_vAddCurrentDirectory(void);
+    void f_vRemoveAll(void);
+    bool f_bFindFile(const CDataDirectory &ro_Name, CDataDirectory &ro_Path);
+    bool f_bIsDirectory(const CDataDirectory &ro_Name);
+    bool f_bResolveFileName(char *czPath, const char *czName);
 
     tdoList           m_o_poDirectories;
-    CUnknownDirectory m_oCurrent;
+    CDataDirectory m_oCurrent;
 };
 
 #endif

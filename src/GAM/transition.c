@@ -193,6 +193,11 @@ void fn_vResumeOneTrameThread(void)
     ResumeThread(g_hOneTrameThread);
 }
 
+unsigned char fn_bIsOneTrameThreadIdle(void)
+{
+    return g_bOneTrameThreadIsIdle != 0;
+}
+
 void fn_vSuspendOneTrameThread(void)
 {
     while (!g_bOneTrameThreadIsIdle)

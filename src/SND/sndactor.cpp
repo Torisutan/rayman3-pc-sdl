@@ -11,7 +11,7 @@
 
 usnd::streebase::sTreeLink usnd::streebase::_NilElmt = { NULL, NULL, NULL, usnd::streebase::_Black };
 
-extern "C" int __stdcall SND_fn_bResolveFileName(const char *czName, char *czPath);
+#include "SND/snddatadirectory.hpp"
 extern "C" long SND_fn_iTestInitSound(void);
 #include "SND/sndcwavresdata.hpp"
 extern "C" void SND_fn_vSynchroSound(void);

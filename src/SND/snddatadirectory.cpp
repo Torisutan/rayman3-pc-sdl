@@ -1,119 +1,121 @@
 #include "SND/snddatadirectory.hpp"
+#include "SND/Specif/PC_Files.hpp"
 
-#include <windows.h>
 #include <string.h>
 
 using namespace usnd;
 
-extern "C"
+static CDataDirectories gs_oDirectories;
+
+bool CDataDirectory::f_bHasFile(const CDataDirectory &ro_Name, CDataDirectory &ro_Path) const
 {
-extern int g_bOneTrameThreadIsIdle;
-unsigned char fn_bIsTransitionRunning(void);
-void fn_vEnterOneTrameCriticalSection(void);
-void fn_vLeaveOneTrameCriticalSection(void);
+    if (!SND_fn_bIsFileInDirectory(c_str(), ro_Name.c_str()))
+        return false;
+    if (strstr(c_str(), ro_Name.c_str()))
+        ro_Path = *this;
+    else if (strstr(ro_Name.c_str(), c_str()))
+        ro_Path = ro_Name;
+    else
+    {
+        ro_Path = *this;
+        ro_Path += ro_Name.c_str();
+    }
+    return true;
 }
 
-static CUnknownDirectories gs_oDirectories;
-
-bool CUnknownDirectory::FUN_00410d40(const CUnknownDirectory &ro_Name, CUnknownDirectory &ro_Path) const
+static bool fn_bIsSameDirectory(const CDataDirectory *po_Directory, const CDataDirectory &ro_Name, CDataDirectory &ro_Path)
 {
-    bool bFound;
+    return *po_Directory == ro_Name;
+}
 
-    if (!g_bOneTrameThreadIsIdle && fn_bIsTransitionRunning())
-        fn_vEnterOneTrameCriticalSection();
-    bFound = SearchPath(c_str(), ro_Name.c_str(), NULL, 0, NULL, NULL) > 0;
-    if (!g_bOneTrameThreadIsIdle && fn_bIsTransitionRunning())
-        fn_vLeaveOneTrameCriticalSection();
-    if (bFound)
+static bool fn_bHasDirectoryFile(const CDataDirectory *po_Directory, const CDataDirectory &ro_Name, CDataDirectory &ro_Path)
+{
+    return po_Directory->f_bHasFile(ro_Name, ro_Path);
+}
+
+CDataDirectories::CDataDirectories(void) : m_oCurrent("")
+{
+    f_vAddCurrentDirectory();
+}
+
+bool CDataDirectories::f_bSearch(CDataDirectory &ro_Path, const CDataDirectory &ro_Name, tdpfnTest pfn_Test)
+{
+    for (tdoList::iterator it = m_o_poDirectories.begin(); it != m_o_poDirectories.end(); it++)
+        if (pfn_Test(*it, ro_Name, ro_Path))
+            return true;
+    return false;
+}
+
+bool CDataDirectories::f_bFindFile(const CDataDirectory &ro_Name, CDataDirectory &ro_Path)
+{
+    return f_bSearch(ro_Path, ro_Name, fn_bHasDirectoryFile) || m_oCurrent.f_bHasFile(ro_Name, ro_Path);
+}
+
+bool CDataDirectories::f_bIsDirectory(const CDataDirectory &ro_Name)
+{
+    CDataDirectory o_Path("");
+
+    return f_bSearch(o_Path, ro_Name, fn_bIsSameDirectory);
+}
+
+/* a folder exists if the file "." is found in it */
+bool CDataDirectories::f_bAdd(const char *czName)
+{
+    CDataDirectory o_Name(czName);
+    CDataDirectory o_Path("");
+    char              cLast = o_Name.c_str()[o_Name.length() - 1];
+
+    if (cLast != '.')
     {
-        if (strstr(c_str(), ro_Name.c_str()))
-            ro_Path = *this;
-        else if (strstr(ro_Name.c_str(), c_str()))
-            ro_Path = ro_Name;
-        else
-        {
-            ro_Path = *this;
-            ro_Path += ro_Name.c_str();
-        }
+        if (cLast != '\\')
+            o_Name += "\\";
+        o_Name += ".";
     }
-    return bFound;
+    if (!f_bFindFile(o_Name, o_Path))
+        return false;
+    o_Path.m_pcData[o_Path.length() - 1] = 0;
+    if (!f_bIsDirectory(o_Path))
+        m_o_poDirectories.push_back(new CDataDirectory(o_Path));
+    return true;
+}
+
+void CDataDirectories::f_vAddCurrentDirectory(void)
+{
+    char a256_cDir[256];
+
+    if (SND_fn_bGetCurrentDirectory(a256_cDir, sizeof(a256_cDir)))
+        f_bAdd(a256_cDir);
+}
+
+void CDataDirectories::f_vRemoveAll(void)
+{
+    for (tdoList::iterator it = m_o_poDirectories.begin(); it != m_o_poDirectories.end(); it++)
+        delete *it;
+    m_o_poDirectories.clear();
+}
+
+bool CDataDirectories::f_bResolveFileName(char *czPath, const char *czName)
+{
+    CDataDirectory o_Path("");
+
+    if (!f_bFindFile(CDataDirectory(czName), o_Path))
+        return false;
+    strcpy(czPath, o_Path.c_str());
+    return true;
 }
 
 SndBool SND_CALL SND_fn_bAddDataDirectory(const char *czDir)
 {
-    SndBool bReturn = FALSE;
-
-    if (gs_oDirectories.FUN_004110e0(czDir))
-        bReturn = TRUE;
-    return bReturn;
-}
-
-SndBool SND_CALL SND_fn_bRemoveDataDirectory(const char *czDir)
-{
-    SndBool bReturn = FALSE;
-
-    if (gs_oDirectories.FUN_00411200(czDir))
-        bReturn = TRUE;
-    return bReturn;
-}
-
-bool CUnknownDirectories::FUN_00411200(const char *czName)
-{
-    return FUN_00419a10(CUnknownDirectory(czName));
+    return gs_oDirectories.f_bAdd(czDir);
 }
 
 SndBool SND_CALL SND_fn_bResolveFileName(const char *czName, char *czPath)
 {
-    SndBool bReturn = FALSE;
-
-    if (gs_oDirectories.FUN_00411320(czPath, czName))
-        bReturn = TRUE;
-    return bReturn;
-}
-
-bool CUnknownDirectories::FUN_00411320(char *czPath, const char *czName)
-{
-    CUnknownDirectory o_Path("");
-
-    return f_bFindFile(CUnknownDirectory(czName), o_Path) && strcpy(czPath, o_Path.c_str());
-}
-
-void SND_CALL SND_fn_vResolveFileName(const char *czName, char *czPath)
-{
-    SND_fn_bResolveFileName(czName, czPath);
+    return gs_oDirectories.f_bResolveFileName(czPath, czName);
 }
 
 void SND_CALL SND_fn_vPurgeDataDirectory(void)
 {
-    gs_oDirectories.FUN_004199a0();
+    gs_oDirectories.f_vRemoveAll();
     gs_oDirectories.f_vAddCurrentDirectory();
-}
-
-int SND_CALL SND_fn_iGetNumberOfDataDirectory(void)
-{
-    return gs_oDirectories.m_o_poDirectories.size();
-}
-
-int SND_CALL SND_fn_iGetIdDataDirectory(const char *czDir)
-{
-    return -1;
-}
-
-SndBool SND_CALL SND_fn_bIsDataDirectory(const char *czDir)
-{
-    SndBool bReturn = FALSE;
-
-    if (gs_oDirectories.FUN_00411580(czDir))
-        bReturn = TRUE;
-    return bReturn;
-}
-
-bool CUnknownDirectories::FUN_00411580(const char *czName)
-{
-    return f_bIsDirectory(CUnknownDirectory(czName));
-}
-
-SndBool SND_CALL SND_fn_bGetCurrentDirectory(char *czDir, int iMaxChar)
-{
-    return GetCurrentDirectory(iMaxChar, czDir);
 }

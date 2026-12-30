@@ -15,7 +15,7 @@ usnd::CUnknownFile0::CUnknownFile0(const char *czName, const char *czMode, FILE 
 
 usnd::CUnknownFile0::~CUnknownFile0()
 {
-    FUN_00424bd0(m_pFile);
+    SND_fn_iCloseFile(m_pFile);
 }
 
 CUnknownFile0 *usnd::FUN_00426d60(const char *czName, const char *czMode)
@@ -49,7 +49,7 @@ CUnknownFile0 *usnd::FUN_00426d60(const char *czName, const char *czMode)
     }
     else
     {
-        FILE *p_File = FUN_00424aa0(czName, czMode);
+        FILE *p_File = SND_fn_pOpenFile(czName, czMode);
 
         po_File = p_File ? new CUnknownFile0(czName, czMode, p_File) : NULL;
     }

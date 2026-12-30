@@ -47,6 +47,7 @@ void fn_vSetTransitionBloc(int lBloc);
 void fn_vStopTransition(void);
 
 unsigned char fn_bIsTransitionRunning(void);
+unsigned char fn_bIsOneTrameThreadIdle(void);
 void fn_vSetLoadInProgress(unsigned char bValue);
 void fn_vSetLevelHadTransitionMemory(unsigned char bValue);
 void fn_vEnterOneTrameCriticalSection(void);

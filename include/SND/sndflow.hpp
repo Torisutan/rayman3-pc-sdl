@@ -4,12 +4,7 @@
 #include <stdio.h>
 #include "SND/sndcflowcontext.hpp"
 
-extern "C" FILE *FUN_00424aa0(const char *czName, const char *czMode);
-extern "C" int FUN_00424bd0(FILE *p_File);
-extern "C" int FUN_00424bf0(FILE *p_File, long lOffset, int iFrom);
-extern "C" int FUN_00424c10(FILE *p_File);
-extern "C" unsigned int FUN_00424c20(void *pv_Data, unsigned int uiSize, unsigned int uiCount, FILE *p_File);
-extern "C" int FUN_00424c30(FILE *p_File);
+#include "SND/Specif/PC_Files.hpp"
 extern "C" void *usnd_memcpy(void *pv_Dest, const void *pv_Src, unsigned int uiSize);
 
 namespace usnd
@@ -67,7 +62,7 @@ public:
     {
         if (m_pFile)
         {
-            FUN_00424bd0(m_pFile);
+            SND_fn_iCloseFile(m_pFile);
             m_pFile = NULL;
         }
     }
