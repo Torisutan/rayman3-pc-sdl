@@ -1,8 +1,36 @@
 #ifndef __FIL_SPECIF_PC_CONCATFILE_H__
 #define __FIL_SPECIF_PC_CONCATFILE_H__
 
+#include <stdio.h>
+
 struct FIL_tdstConcatFile_;
 struct FIL_tdstGF_;
+
+struct FIL_tdstConcatFileElement_
+{
+    char *p_szFileName;
+    long lPathNumber;
+    long lOffset;
+    unsigned long ulFileLength;
+    unsigned long ulXorCode;
+    unsigned long ulCheckSum;
+};
+
+struct FIL_tdstConcatFile_
+{
+    FILE *p_stFile;
+
+    unsigned long ulNumberOfPath;
+    unsigned long ulNumberOfFile;
+    unsigned char bUseXorCode;
+    unsigned char bUseCheckSum;
+
+    unsigned char ucPathXorCode;
+    unsigned char ucPathCheckSum;
+    char **d_szPathList;
+
+    struct FIL_tdstConcatFileElement_ *d_stConcatFileElement;
+};
 
 void FUN_0055c070(struct FIL_tdstConcatFile_ *hConcatFile, char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 void FUN_0055b900(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);

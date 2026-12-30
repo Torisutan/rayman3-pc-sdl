@@ -296,7 +296,7 @@ unsigned char GEO_vGetFaceSurfaceSpeed(ACP_tdxHandleOfObject hObject, ACP_tdxInd
     struct GEO_tdstElementIndexedTriangles_ *p_stElement;
     struct MTH3D_tdstVector_ *p_vA, *p_vB, *p_vC;
     struct ACP_tdst2DUVValues_ *p_uvA, *p_uvB, *p_uvC;
-    int bScrollMode;
+    long bScrollMode;
     MTH_tdxReal xUSpeed, xVSpeed;
     MTH_tdxReal xNewU, xNewV;
     struct MTH2D_tdstVector_ vNewUV;

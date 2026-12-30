@@ -280,7 +280,7 @@ void __cdecl fn_vLightFreeInitValueSAI(struct tdstMSLight_* _h_MSLight)
     SAI_fn_bRemoveValueFromTable((void *)&_h_MSLight->xGiroAngle, C_Light_SAIInitFlags);
 }
 
-void fn_vLightDesinit(struct tdstEngineObject_* p_stObject)
+void fn_vLightDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     if (!p_stObject) {
         Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);

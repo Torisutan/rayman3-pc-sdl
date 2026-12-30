@@ -12,22 +12,6 @@
 
 #include "MEC.h"
 
-struct DNM_stAdvancedDynamics
-{
-	struct DNM_stDynamicsBaseBlock m_tdstDynamicsBaseBlock;
-	struct DNM_stDynamicsAdvancedBlock m_tdstDynamicsAdvancedBlock;
-};
-struct DNM_stBaseDynamics
-{
-	struct DNM_stDynamicsBaseBlock m_tdstDynamicsBaseBlock;
-};
-struct DNM_stComplexDynamics
-{
-	struct DNM_stDynamicsBaseBlock m_tdstDynamicsBaseBlock;
-	struct DNM_stDynamicsAdvancedBlock m_tdstDynamicsAdvancedBlock;
-	struct DNM_stDynamicsComplexBlock m_tdstDynamicsComplexBlock;
-};
-
 struct DNM_stMecBaseIdCard {
     int m_eIdentity;
     unsigned int ulFlags;

@@ -1,10 +1,7 @@
 #ifndef __GAM_GAMEMENU2D_SOUNDMENU2D_H__
 #define __GAM_GAMEMENU2D_SOUNDMENU2D_H__
 
-union _SND_tduRefEvt {
-    unsigned int Id;
-    struct _SND_tdstBlockEvent* pstPtr;
-};
+#include "SND/sndtype.h"
 
 extern struct _SND_tdstBlockEvent* g_aSoundEvent[11];
 

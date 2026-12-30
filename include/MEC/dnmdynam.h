@@ -78,6 +78,24 @@ struct DNM_stDynamics {
     struct DNM_stDynamicsComplexBlock m_tdstDynamicsComplexBlock;
 };
 
+struct DNM_stBaseDynamics
+{
+	struct DNM_stDynamicsBaseBlock m_tdstDynamicsBaseBlock;
+};
+
+struct DNM_stAdvancedDynamics
+{
+	struct DNM_stDynamicsBaseBlock m_tdstDynamicsBaseBlock;
+	struct DNM_stDynamicsAdvancedBlock m_tdstDynamicsAdvancedBlock;
+};
+
+struct DNM_stComplexDynamics
+{
+	struct DNM_stDynamicsBaseBlock m_tdstDynamicsBaseBlock;
+	struct DNM_stDynamicsAdvancedBlock m_tdstDynamicsAdvancedBlock;
+	struct DNM_stDynamicsComplexBlock m_tdstDynamicsComplexBlock;
+};
+
 void DNM_fn_vChangeIdCard(struct DNM_stDynamics* _p_stDynamics, DNM_tdxHandleToMecIdentityCard _hNewIdCard);
 void DNM_fn_vDynamicsCopyClone(struct DNM_stDynamics* _p_stDst, struct DNM_stDynamics* _p_stSrc);
 void DNM_fn_vInitBaseMechanic(struct DNM_stDynamics* p_stDynamic);

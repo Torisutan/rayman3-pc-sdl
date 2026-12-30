@@ -144,7 +144,7 @@ void fn_vCollSetInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeIni
     }
 }
 
-void fn_vCollSetDesinit(struct tdstEngineObject_* p_stObject)
+void fn_vCollSetDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     if (!p_stObject) {
         Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);

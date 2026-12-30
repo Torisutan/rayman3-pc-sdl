@@ -1058,14 +1058,6 @@ void FUN_00494f90(unsigned long ulColor)
 #include <math.h>
 #include <float.h>
 #include "GLI/Specif/light_st.h"
-typedef struct _D3DVECTOR { float x, y, z; } D3DVECTOR;
-struct _D3DLIGHT8
-{
-    DWORD Type;
-    D3DCOLORVALUE Diffuse, Specular, Ambient;
-    D3DVECTOR Position, Direction;
-    float Range, Falloff, Attenuation0, Attenuation1, Attenuation2, Theta, Phi;
-};
 #define D3DCOLOR_RGBA(r,g,b,a) D3DCOLOR_ARGB(a,r,g,b)
 #define D3DCOLOR_COLORVALUE(r,g,b,a) \
     D3DCOLOR_RGBA((DWORD)((r)*255.f),(DWORD)((g)*255.f),(DWORD)((b)*255.f),(DWORD)((a)*255.f))

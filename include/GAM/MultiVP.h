@@ -19,7 +19,7 @@ void GAM_MultiVP_fn_vSetNumberOfPlayers(unsigned char _ucNumberOfPlayers, unsign
 void GAM_MultiVP_fn_vSetPlayerForViewPort(unsigned char _ucViewPortIndex, struct HIE_tdstSuperObject_* hCameraTargetSO);
 int GLD_bDeleteViewport(short hDev, short hVP);
 int GLD_bGetViewportAttributes(short hDev, short hVP, struct GLD_tdstViewportAttributes_* p_stAttrib);
-int fn_s32RetObjectCoordinateNull(void);
+long fn_s32RetObjectCoordinateNull(long s32_ObjectId);
 void fn_vCreateGameViewPort(unsigned char _ucIndex);
 void fn_vCreateViewPort(unsigned char _ucIndex);
 void fn_vInitCameraMatrix(struct GLI_tdstCamera_* _p_tdstCamera);

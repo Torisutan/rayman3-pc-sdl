@@ -56,7 +56,7 @@ void CAM_fn_vTestBadDistance(struct CAM_tdstUpdateCamera_* _p_stStruct);
 void CAM_fn_vTestBadVisibility(struct CAM_tdstUpdateCamera_* _p_stStruct);
 void CAM_fn_vTestOppositeCollision(struct CAM_tdstUpdateCamera_* _p_stStruct);
 char CAM_fnc_IsDirectionCorrect(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _pst_Dir, float _x_Pound, float _x_PoundRef, char _c_Mode);
-int CAM_fni_ComparePositions(void* _pv_Elem1, void* _pv_Elem2);
+int CAM_fni_ComparePositions(const void * _pv_Elem1, const void * _pv_Elem2);
 float CAM_fnx_ComputePosPound(struct CAM_tdstUpdateCamera_* _pst_Struct, struct MTH3D_tdstVector_* _pst_Dir);
 
 __inline float MTH_xSqrt(float _xValue)

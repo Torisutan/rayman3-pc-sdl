@@ -230,13 +230,6 @@ public:
     tdstAllRetObjectSound  mstIActor;
 };
 
-struct _stVector
-{
-    float f32x;
-    float f32y;
-    float f32z;
-};
-
 class CLinkTypeActorCont : public usnd::smap<int, CLinkTypeActor *, usnd::less<int> >
 {
 public:

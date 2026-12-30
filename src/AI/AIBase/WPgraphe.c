@@ -8,9 +8,9 @@
 #include "LST.h"
 #include "LDR/Specif/u_string.h"
 
-int WPG_fn_lGetArcCapabilities(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, unsigned int* p_ulCapability);
+int WPG_fn_lGetArcCapabilities(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, unsigned long * p_ulCapability);
 int WPG_fn_lChangeArcWeight(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, int lWeight);
-int WPG_fn_lGetArcWeight(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, int* p_lWeight);
+int WPG_fn_lGetArcWeight(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, long * p_lWeight);
 struct WP_tdstGraphNode_* WPG_fn_hCreateNode(struct WP_tdstWayPoint_* hWayPoint, int lTypeOfWP);
 void WPG_fn_vDestroyNode(struct WP_tdstGraphNode_* hNode);
 void WPG_fn_vAddArc(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, unsigned int ulCapability, int lWeight);
@@ -127,7 +127,7 @@ int WPG_fn_lChangeLinkCapabilities(struct WP_tdstGraph_* hGraph, struct WP_tdstW
     return -1;
 }
 
-int WPG_fn_lGetLinkCapabilities(struct WP_tdstGraph_* hGraph, struct WP_tdstWayPoint_* hSrcWayPoint, struct WP_tdstWayPoint_* hDstWayPoint, unsigned int* p_ulCapability)
+int WPG_fn_lGetLinkCapabilities(struct WP_tdstGraph_* hGraph, struct WP_tdstWayPoint_* hSrcWayPoint, struct WP_tdstWayPoint_* hDstWayPoint, unsigned long * p_ulCapability)
 {
     struct WP_tdstGraphNode_* hDstNode;
     struct WP_tdstGraphNode_* hSrcNode;
@@ -185,7 +185,7 @@ int WPG_fn_lChangeLinkWeight(struct WP_tdstGraph_* hGraph, struct WP_tdstWayPoin
     return -1;
 }
 
-int WPG_fn_lGetLinkWeight(struct WP_tdstGraph_* hGraph, struct WP_tdstWayPoint_* hSrcWayPoint, struct WP_tdstWayPoint_* hDstWayPoint, int* p_lWeight)
+int WPG_fn_lGetLinkWeight(struct WP_tdstGraph_* hGraph, struct WP_tdstWayPoint_* hSrcWayPoint, struct WP_tdstWayPoint_* hDstWayPoint, long * p_lWeight)
 {
     struct WP_tdstGraphNode_* hDstNode;
     struct WP_tdstGraphNode_* hSrcNode;
@@ -452,8 +452,8 @@ int WPG_fn_hRecursiveBuildBestOrderedPathFromAtoB(struct WP_tdstGraphNode_* _hSt
     int lSizeOfResultForNextNode;
     int lSizeOfResult;
     int lTmpPonderation;
-    unsigned int ulCapability;
-    int lWeight;
+    unsigned long ulCapability;
+    long lWeight;
     struct WP_tdstGraphNode_** ap_hListOfTmpResultNodes;
     int i;
 
@@ -576,7 +576,7 @@ struct WP_tdstGraph_* FUN_004ce8c0(struct WP_tdstGraph_* _hGraph, struct WP_tdst
     return WPG_fn_hBuildOrderedPathFromAtoB(_hGraph, _hNode, _hNode, bIsRandom);
 }
 
-int WPG_fn_lGetArcCapabilities(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, unsigned int* p_ulCapability)
+int WPG_fn_lGetArcCapabilities(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, unsigned long * p_ulCapability)
 {
     if (hSrcNode && hDstNode)
         return WPARCLST_fn_lGetCapabilities(hSrcNode->m_hListOfArc, hDstNode, p_ulCapability);
@@ -590,7 +590,7 @@ int WPG_fn_lChangeArcWeight(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGr
     return -1;
 }
 
-int WPG_fn_lGetArcWeight(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, int* p_lWeight)
+int WPG_fn_lGetArcWeight(struct WP_tdstGraphNode_* hSrcNode, struct WP_tdstGraphNode_* hDstNode, long * p_lWeight)
 {
     if (hSrcNode && hDstNode)
         return WPARCLST_fn_lGetWeight(hSrcNode->m_hListOfArc, hDstNode, p_lWeight);
@@ -757,7 +757,7 @@ int WPG_fn_lNumberOfWaypointOfGraph(struct WP_tdstGraph_* hGraph)
     return hGraph->m_hListOfNode.lNumberOfElementsDyn;
 }
 
-struct WP_tdstWayPoint_* WPG_fn_hGetWaypointOfGraph(struct WP_tdstGraph_* hGraph, int iIndex, int* _plTypeOfWP)
+struct WP_tdstWayPoint_* WPG_fn_hGetWaypointOfGraph(struct WP_tdstGraph_* hGraph, int iIndex, long * _plTypeOfWP)
 {
     struct WP_tdstGraphNode_* hElement;
     int i;

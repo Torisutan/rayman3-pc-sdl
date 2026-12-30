@@ -32,6 +32,11 @@ typedef struct GLI_tdstSpriteToDraw_ {
     long  lColor;
 } GLI_tdstSpriteToDraw;
 
+struct GLI_tdstDrawMatrix_
+{
+	float a4_a4_f[4][4];
+};
+
 extern GLI_tdstSpriteVertex *DAT_007eb1ec;
 extern unsigned long DAT_00637dbc;
 extern IDirect3DVertexBuffer8 *DAT_00637dc0;

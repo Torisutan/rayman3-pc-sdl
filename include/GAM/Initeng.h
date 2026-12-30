@@ -5,6 +5,22 @@
 
 struct HIE_tdstSuperObject_;
 
+enum tdeDisplayFixMode_
+{
+ DFM_DisplayAll       = 0xff,
+ DFM_DisplayHitPoints = 0x01,
+ DFM_DisplayGameSave  = 0x02,
+ DFM_DisplayNothing   = 0x00,
+ DFM_NumberOfMode
+};
+
+enum tdeInputMode_
+{
+ IM_Normal,
+ IM_Commands,
+ IM_NumberOfMode
+};
+
 extern unsigned char g_bFrozenWhenStart;
 extern struct HIE_tdstSuperObject_* g_a_hSOCurrentMainSector[4];
 extern union _SND_tduRefEvt g_stBeginMapSoundEvent;

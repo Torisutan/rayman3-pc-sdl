@@ -267,6 +267,15 @@ struct _tdstFixInfo {
     void *a20_stObjects[20];
 };
 
+struct _stSPOLinks {
+    struct HIE_tdstSuperObject_* hFirstElementDyn;
+    struct HIE_tdstSuperObject_* hLastElementDyn;
+    int lNumberOfElementsDyn;
+    struct HIE_tdstSuperObject_* hNextBrotherDyn;
+    struct HIE_tdstSuperObject_* hPrevBrotherDyn;
+    struct HIE_tdstSuperObject_* hFatherDyn;
+};
+
 extern int COL_g_lMaxNumberOfTaggedFaces;
 extern struct HIE_tdstSuperObject_ *g_hCharacterLauchingSoundEvents;
 extern char szLastFixLoaded[256];
@@ -297,7 +306,6 @@ extern struct LST2_tdstAnchorToMC_tdxHandleToMainCharacterNodeDyn g_pstMainChara
 extern struct CINE_Manager_* g_stNewCineManager;
 extern unsigned int ChosenLanguage;
 extern int GLI_g_StaticCopyOfArrayOfVisualMaterial[256];
-extern unsigned int GLI_g_ulNumberOfVisualMaterials;
 extern int G_DMM_CurrentAllocMode;
 extern unsigned int G_IsLept15;
 extern struct VID_tdstNextVideoToPlay_ PLD_Saved_stNextVideoToPlay;

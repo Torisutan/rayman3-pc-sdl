@@ -34,6 +34,22 @@ struct _tdstFont {
     unsigned short uwNbKerning;
 };
 
+struct _JFFTXT_ {
+    int pString;
+    float a3_Pos[3];
+    float xTempSize;
+    unsigned int ulColor;
+    unsigned char ucTransparency;
+    unsigned char bFrozenDisplay;
+    unsigned char bOther;
+    int EffectParameter;
+    unsigned char ucForcedColor;
+    unsigned char DestinationViewport;
+    unsigned char ucDrawThisStringDuringPauseGame;
+    unsigned char ucDrawThisStringDuringPauseInventory;
+    unsigned char ucDrawThisStringDuringSaveGame;
+};
+
 extern char g_bCanResize2DSpriteWithPercentAccordingToViewportRatio;
 extern struct GLI_tdstMaterial_ *g_hMaterialForText;
 extern unsigned char g_NbFont;

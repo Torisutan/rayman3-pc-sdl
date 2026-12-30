@@ -2,15 +2,10 @@
 #define __GAM_ACTIONS_MSSOUND_H__
 
 #include "GAM/InitEnum.h"
+#include "SND/sndtype.h"
 
 struct HIE_tdstSuperObject_;
 struct tdstEngineObject_;
-
-struct _RollOffParam {
-    int rDistSatur;
-    int rDistBackGround;
-    unsigned char ucBackgroundVol;
-};
 
 struct tdstMSSound_ {
     struct _RollOffParam stRollOff;
@@ -20,7 +15,7 @@ struct tdstMSSound_ {
 struct HIE_tdstSuperObject_* fn_hMSSoundGetMechaCharacter(struct tdstMSSound_* h_MSSound);
 void fn_vMSSoundAlloc(struct tdstEngineObject_* p_stObject);
 void fn_vMSSoundCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdstEngineObject_* _p_stObjectSrc);
-void fn_vMSSoundDesinit(struct tdstEngineObject_* p_stObject);
+void fn_vMSSoundDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);
 void fn_vMSSoundFree(struct tdstEngineObject_* p_stObject);
 void fn_vMSSoundInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);
 void fn_vMSSoundSetBackGroundDistance(struct tdstMSSound_* h_MSSound, int _xBackGroundDistance);

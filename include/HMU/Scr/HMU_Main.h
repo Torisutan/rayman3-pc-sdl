@@ -22,6 +22,10 @@ typedef struct {
     unsigned long data[14];
 }  sceGsStoreImage;
 
+struct sceGsStoreImage {
+    unsigned char data[0x60];
+};
+
 int sceGsSyncPath(int mode, unsigned short timeout);
 void GLI_vGsStoreFrameBufferInto128x128x16__FPUssiis(unsigned short* _DestinationBuffer, short vram, int WIDTH, int HEIGHT, short CurrentPSM);
 void InvalidDCache(void* start, void* end);

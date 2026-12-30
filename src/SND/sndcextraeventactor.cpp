@@ -6,13 +6,6 @@
 #include "SND/sndcswitchresdata.hpp"
 #include "SND/sndpostponedplay.hpp"
 
-struct stMusicMarkerSlot
-{
-    char  szName[32];
-    char *szBuffer;
-    int   iBufferSize;
-};
-
 class CMusicMarkerNotifTarget : public CVarNotifTarget
 {
 public:
@@ -300,7 +293,9 @@ unsigned char CExtraEventActor::mfn_bApplyRollOff(void)
     {
         if (stRollOff.rDistBackGround != mstRollOff.rDistBackGround || stRollOff.rDistSatur != mstRollOff.rDistSatur)
         {
-            mpoActorObj->fv_vExecCmd(0x44C, &FUN_0040cd80(stRollOff));
+            CRolloffParam oRollOff = FUN_0040cd80(stRollOff);
+
+            mpoActorObj->fv_vExecCmd(0x44C, &oRollOff);
             mstRollOff.rDistBackGround = stRollOff.rDistBackGround;
             mstRollOff.rDistSatur = stRollOff.rDistSatur;
             mstRollOff.ucBackgroundVol = stRollOff.ucBackgroundVol;

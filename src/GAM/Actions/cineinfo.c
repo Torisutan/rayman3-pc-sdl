@@ -239,7 +239,7 @@ void CAM_fn_vCineinfoInit(struct tdstEngineObject_* _p_stObject, enum tdeObjectT
     }
 }
 
-void CAM_fn_vCineinfoDesinit(struct tdstEngineObject_* _p_stObject)
+void CAM_fn_vCineinfoDesinit(struct tdstEngineObject_* _p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     if (!_p_stObject) {
         Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);

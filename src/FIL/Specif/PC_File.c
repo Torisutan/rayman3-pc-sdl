@@ -42,7 +42,7 @@ void FIL_fn_vDestroySearchedFile(struct FIL_tdstFileNameList_* _hFileNameList)
     {
         FIL_fn_vDestroyOnElementInFileNameList(hElement);
     }
-    HMU_fn_vFree(&_hFileNameList, 1);
+    HMU_fn_vFree((void **)&_hFileNameList, 1);
 }
 
 void __cdecl FIL_fn_vDestroyOnElementInFileNameList(struct FIL_tdstFileNameListElement_* hFileNameListElement)
@@ -175,7 +175,7 @@ unsigned long FUN_0055aec0(struct FIL_tdstGF_ *p_stGF)
 void FUN_0055af10(struct FIL_tdstGF_ *p_stGF)
 {
     if (p_stGF->p_ucBitMap != NULL)
-        HMU_fn_vFree(&p_stGF->p_ucBitMap, 1);
+        HMU_fn_vFree((void **)&p_stGF->p_ucBitMap, 1);
     p_stGF->p_ucBitMap = NULL;
     p_stGF->ucBytesPerPixel = 0;
     p_stGF->ucNumberOfLod = 0;
@@ -212,7 +212,7 @@ void FUN_0055af40(struct FIL_tdstGF_ *p_stGF)
         if (ulHeight != 1)
             ulHeight /= 2;
     }
-    HMU_fn_vFree(&p_ucLine, 1);
+    HMU_fn_vFree((void **)&p_ucLine, 1);
 }
 
 void FUN_0055b0a0(struct FIL_tdstGF_ *p_stGF)

@@ -156,7 +156,7 @@ void CAM_fn_vAverageSpeed(struct tdstCineinfo_* _hCineinfo, float xTimeWindow, s
 void CAM_fn_vCineInfoSetSuperObjectTargeted(struct tdstInternalStructurCineinfo_* _hIntCineinfo, struct HIE_tdstSuperObject_* _hSuperObject);
 void CAM_fn_vCineinfoAlloc(struct tdstEngineObject_* _p_stObject);
 void CAM_fn_vCineinfoCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdstEngineObject_* _p_stObjectSrc);
-void CAM_fn_vCineinfoDesinit(struct tdstEngineObject_* _p_stObject);
+void CAM_fn_vCineinfoDesinit(struct tdstEngineObject_* _p_stObject, enum tdeObjectTreeInit_ eObjectInit);
 void CAM_fn_vCineinfoFree(struct tdstEngineObject_* _p_stObject);
 void CAM_fn_vCineinfoInit(struct tdstEngineObject_* _p_stObject, enum tdeObjectTreeInit_ eObjectInit);
 void CAM_fn_vInitCompleteCineinfo(struct tdstCineinfo_* _hCineinfo);

@@ -10,6 +10,12 @@ struct ISI_tdstISI_ {
     struct ISI_tdstISILOD_* d_stISILOD;
 };
 
+struct ISI_tdstISILOD_ {
+    short xNbVertexRLI;
+    struct ISI_tdstColor_* d_stVertexRLI;
+    int d_fLightMapU;
+};
+
 extern struct ISI_tdstColor_* g_p_stRawRLIsForThisObject;
 
 unsigned char IPT_fn_ucGetFirstValidJoystick(void);

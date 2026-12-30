@@ -22,67 +22,6 @@
 #include "ago.h"
 #include "LDR/Specif/u_string.h"
 
-struct LNK_CutPoint_ {
-    struct MTH3D_tdstVector_ Position;
-    struct MTH3D_tdstVector_ Speed;
-    struct MTH3D_tdstVector_ Normal;
-    struct MTH3D_tdstVector_ prevPosition;
-    int isAgainstActor;
-};
-
-struct LinkActorType_ {
-    signed char iLinkID;
-    struct HIE_tdstSuperObject_* p_LinkSPO;
-    struct HIE_tdstSuperObject_* p_GhostLinkSPO;
-    struct HIE_tdstSuperObject_* p_RefFisher;
-    struct HIE_tdstSuperObject_* p_RefFish;
-    int bIsGhost;
-    enum LinkState_ State;
-    unsigned char ui_CutPointNb;
-    unsigned char ui_Material;
-    float xLaunchSpeed;
-    int bStraightLink;
-    float xEnergy;
-    float xRay;
-    float xGaugeSpeedFactor;
-    struct LNK_CutPoint_ a_Cutpoint[100];
-    unsigned char uiLag;
-    unsigned int ulSendDataPeriod;
-    unsigned int ulSendStatusPeriod;
-    unsigned short ulAvailableBand;
-    int ui_BCPTimeRead;
-    int ui_BCPTimeWrite;
-    unsigned int ulInitTime;
-    unsigned int ulPrevFrameTime;
-    unsigned int ulCurrentTime;
-    unsigned int ulLastFrameDuration;
-    unsigned int ulLastSendDataTime;
-    unsigned int ulLastSendStatusTime;
-    int bIsMessageSent;
-};
-
-struct LNK_NetEvent_ {
-    signed char iLinkID;
-    enum LinkNetEventType_ Event;
-    int Time;
-    unsigned char iValue;
-    union {
-        struct MTH3D_tdstVector_ vValue;
-        float fValue;
-    };
-};
-
-struct IntersectionPoint_ {
-    float xDist;
-    struct MTH3D_tdstVector_ Point;
-};
-
-struct EnergyZone_ {
-    unsigned char ui_LowerBound;
-    float ui_CollisionDecrease;
-    float ui_StraightIncrease;
-};
-
 struct EnergyZone_ LinkEnergy_Zone[5];
 
 struct LNK_NetEvent_ a_NetBuffer[1000];

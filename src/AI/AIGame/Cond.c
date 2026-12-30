@@ -198,7 +198,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stComparisonCondition(
     return(p_stTree);
 }
 
-struct tdstNodeInterpret_* fn_p_stBooleanCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+struct tdstNodeInterpret_* fn_p_stBooleanCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
 {
     int l1;
     struct tdstNodeInterpret_* p_stTreeInit;
@@ -253,7 +253,7 @@ struct tdstNodeInterpret_* fn_p_stBooleanCondition(struct HIE_tdstSuperObject_* 
     }
 }
 
-struct tdstNodeInterpret_* fn_p_stButtonCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+struct tdstNodeInterpret_* fn_p_stButtonCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
 {
     unsigned char ucButtonNumber;
     unsigned char ucPadNumber;
@@ -329,7 +329,7 @@ struct tdstNodeInterpret_* fn_p_stButtonCondition(struct HIE_tdstSuperObject_* p
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stZDDCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+struct tdstNodeInterpret_* fn_p_stZDDCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
 {
     struct tdstGetSetParam_ stParam;
     struct HIE_tdstSuperObject_* hCharacter1;
@@ -376,7 +376,7 @@ struct tdstNodeInterpret_* fn_p_stZDDCondition(struct HIE_tdstSuperObject_* p_Su
     }
 }
 
-struct tdstNodeInterpret_* fn_p_stZDECondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+struct tdstNodeInterpret_* fn_p_stZDECondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
 {
     struct tdstGetSetParam_ stParam;
     struct HIE_tdstSuperObject_* hCharacter1 = NULL;
@@ -514,7 +514,7 @@ struct tdstNodeInterpret_* fn_p_stZDECondition(struct HIE_tdstSuperObject_* p_Su
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stReportOnSurfaceCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+struct tdstNodeInterpret_* fn_p_stReportOnSurfaceCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
 {
     unsigned int ulSurfState;
     struct HIE_tdstSuperObject_* hNewSuperObjPerso;
@@ -554,7 +554,7 @@ struct tdstNodeInterpret_* fn_p_stReportOnSurfaceCondition(struct HIE_tdstSuperO
     }
 }
 
-struct tdstNodeInterpret_* fn_p_stReportThisPerso(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+struct tdstNodeInterpret_* fn_p_stReportThisPerso(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
 {
     struct HIE_tdstSuperObject_* hNewSuperObjPerso;
     struct HIE_tdstSuperObject_* hSupObj;
@@ -656,7 +656,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stReportOnZDMSurfaceCondition(
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stListCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+struct tdstNodeInterpret_* fn_p_stListCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
 {
     enum tdeCondId_ eCondId;
     struct tdstGetSetParam_ stParam1;
@@ -689,7 +689,7 @@ struct tdstNodeInterpret_* fn_p_stListCondition(struct HIE_tdstSuperObject_* p_S
     }
 }
 
-struct tdstNodeInterpret_* fn_p_stTimeCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+struct tdstNodeInterpret_* fn_p_stTimeCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
 {
     struct tdstGetSetParam_ stParam;
     unsigned int ulCurrentTime;
@@ -932,7 +932,7 @@ unsigned char fn_bPerso1Point1IntersectPerso2Point2(struct HIE_tdstSuperObject_*
     return 0;
 }
 
-struct tdstNodeInterpret_* fn_p_stSectorCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+struct tdstNodeInterpret_* fn_p_stSectorCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
 {
     struct tdstGetSetParam_ stParam;
     enum tdeCondId_ eCondId;
@@ -959,7 +959,7 @@ struct tdstNodeInterpret_* fn_p_stSectorCondition(struct HIE_tdstSuperObject_* p
     }
 }
 
-struct tdstNodeInterpret_* fn_p_stLightCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+struct tdstNodeInterpret_* fn_p_stLightCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
 {
     struct HIE_tdstSuperObject_* hNewSuperObjPerso;
     enum tdeCondId_ eCondId;
@@ -987,7 +987,7 @@ struct tdstNodeInterpret_* fn_p_stLightCondition(struct HIE_tdstSuperObject_* p_
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_st_ActivationCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+struct tdstNodeInterpret_* fn_p_st_ActivationCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
 {
     struct HIE_tdstSuperObject_* hNewSuperObjPerso;
     enum tdeCondId_ eCondId = (p_stTree - 1)->uDummy.uId.eCondId;
@@ -997,7 +997,7 @@ struct tdstNodeInterpret_* fn_p_st_ActivationCondition(struct HIE_tdstSuperObjec
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_st_HandledCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+struct tdstNodeInterpret_* fn_p_st_HandledCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
 {
     struct tdstGetSetParam_ stParam;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -1005,7 +1005,7 @@ struct tdstNodeInterpret_* fn_p_st_HandledCondition(struct HIE_tdstSuperObject_*
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_st_UserEvent_IsSet(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* _p_lValue)
+struct tdstNodeInterpret_* fn_p_st_UserEvent_IsSet(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * _p_lValue)
 {
     struct tdstGetSetParam_ stParam;
     struct MAT_tdstTransformation_ stGlobalMatrix;
@@ -1062,7 +1062,7 @@ struct tdstNodeInterpret_* fn_p_st_UserEvent_IsSet(struct HIE_tdstSuperObject_* 
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stAlw_IsMine(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+struct tdstNodeInterpret_* fn_p_stAlw_IsMine(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
 {
     struct HIE_tdstSuperObject_ *hNewSuperObjPerso;
     struct tdstGetSetParam_   stParam;
@@ -1082,7 +1082,7 @@ struct tdstNodeInterpret_* fn_p_stAlw_IsMine(struct HIE_tdstSuperObject_* p_Supe
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stRLITransitionCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+struct tdstNodeInterpret_* fn_p_stRLITransitionCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
 {
     enum tdeCondId_ eCondId;
     int lValue;
@@ -1097,7 +1097,7 @@ struct tdstNodeInterpret_* fn_p_stRLITransitionCondition(struct HIE_tdstSuperObj
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stAlwaysActiveCond(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+struct tdstNodeInterpret_* fn_p_stAlwaysActiveCond(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
 {
     enum tdeCondId_ eCondId;
     int lValue;
@@ -1118,7 +1118,7 @@ struct tdstNodeInterpret_* fn_p_stAlwaysActiveCond(struct HIE_tdstSuperObject_* 
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stInputCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+struct tdstNodeInterpret_* fn_p_stInputCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
 {
     enum tdeCondId_ eCondId;
     int lValue;
@@ -1140,7 +1140,7 @@ struct tdstNodeInterpret_* fn_p_stInputCondition(struct HIE_tdstSuperObject_* p_
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stScreenCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+struct tdstNodeInterpret_* fn_p_stScreenCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
 {
     enum tdeCondId_ eCondId;
     int lValue;
@@ -1158,7 +1158,7 @@ struct tdstNodeInterpret_* fn_p_stScreenCondition(struct HIE_tdstSuperObject_* p
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stSAV2Condition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+struct tdstNodeInterpret_* fn_p_stSAV2Condition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
 {
     enum tdeCondId_ eCondId;
     int lValue;
@@ -1178,7 +1178,7 @@ struct tdstNodeInterpret_* fn_p_stSAV2Condition(struct HIE_tdstSuperObject_* p_S
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stComparisonOfObjectsCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+struct tdstNodeInterpret_* fn_p_stComparisonOfObjectsCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
 {
     struct tdstGetSetParam_ stParam1 = {0};
     struct tdstGetSetParam_ stParam2 = {0};
@@ -1188,7 +1188,7 @@ struct tdstNodeInterpret_* fn_p_stComparisonOfObjectsCondition(struct HIE_tdstSu
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stCineIsPlaying(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+struct tdstNodeInterpret_* fn_p_stCineIsPlaying(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
 {
     struct CINE_tdstCine_* hCine;
     struct tdstGetSetParam_ stParam;
@@ -1308,7 +1308,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stNullVector(
   return(p_stTree);
 }
 
-struct tdstNodeInterpret_* fn_p_stDummyCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+struct tdstNodeInterpret_* fn_p_stDummyCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
 {
     *p_lValue = 1;
     return p_stTree;

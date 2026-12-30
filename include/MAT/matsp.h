@@ -22,6 +22,8 @@ enum MAT_tdeTranformationType_ {
 #define MTH_ABS_IN_PLACE(_value) _value = (float)fabs((double)(_value));
 #define MAT_COPY_VECTOR(_stDest, _stSource) (*(struct MAT_v4*)&(_stDest) = *(struct MAT_v4*)&(_stSource))
 
+struct MAT_v4 { float a, b, c, d; };
+
 unsigned char MAT_fn_bAreEquivalent(struct MAT_tdstTransformation_* _hTransform1, struct MAT_tdstTransformation_* _hTransform2);
 unsigned char MAT_fn_bAreEquivalentWithEps(struct MAT_tdstTransformation_* _hTransform1, struct MAT_tdstTransformation_* _hTransform2, float _xEps);
 void MAT_fn_vApplyOnVector(struct MTH3D_tdstVector_* _p_stDest, struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stSource);

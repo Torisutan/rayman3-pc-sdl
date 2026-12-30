@@ -29,7 +29,7 @@ void fn_vMSWayAlloc(struct tdstEngineObject_* p_stObject);
 void fn_vMSWayCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdstEngineObject_* _p_stObjectSrc);
 void fn_vMSWayDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit);
 void fn_vMSWayFree(struct tdstEngineObject_* p_stObject);
-void fn_vMSWayInit(struct tdstEngineObject_* p_stObject);
+void fn_vMSWayInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);
 unsigned int fn_ulMSWaySizeOf(void);
 
 void MSWay_fn_vInitPath(struct tdstMSWay_* hWay);

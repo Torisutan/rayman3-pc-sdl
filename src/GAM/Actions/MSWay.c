@@ -82,7 +82,7 @@ void fn_vMSWayDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeIni
   MSWay_fn_vDesinitPath(hMSWay);
 }
 
-void fn_vMSWayInit(struct tdstEngineObject_* p_stObject)
+void fn_vMSWayInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     struct tdstMSWay_* hMSWay;
 
@@ -289,7 +289,7 @@ struct WP_tdstWayPoint_* MSWay_fn_hGetWayPointOfPath(struct tdstMSWay_* hWay, in
 unsigned int MSWay_fn_ulGetCapsForNextWayPointOfPath(struct tdstMSWay_* hWay, int iIndex)
 {
     int lNbOfElts;
-    unsigned int ulNewCaps;
+    unsigned long ulNewCaps;
     struct WP_tdstWayPoint_* hWayPoint2;
     struct WP_tdstWayPoint_* hWayPoint1;
 
@@ -346,7 +346,7 @@ int MSWay_fn_lChangeCapsForNextWayPointOfPath(struct tdstMSWay_* hWay, int iInde
 int MSWay_fn_lGetWeightForNextWayPointOfPath(struct tdstMSWay_* hWay, int iIndex)
 {
     int lNbOfElts;
-    int lValue;
+    long lValue;
     struct WP_tdstWayPoint_* hWayPoint2;
     struct WP_tdstWayPoint_* hWayPoint1;
 

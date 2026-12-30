@@ -1,6 +1,9 @@
 #ifndef __IPT_IPT_MAIN_H__
 #define __IPT_IPT_MAIN_H__
 
+struct HINSTANCE__;
+struct HWND__;
+
 #include "IPT/IPT_KDef.h"
 #include "MTH/MTH3d.h"
 #include "acp_base.h"

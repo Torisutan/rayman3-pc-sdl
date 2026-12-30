@@ -35,21 +35,6 @@
 #include "RM3/Specif/PC_gameitf.h"
 
 
-enum tdeDisplayFixMode_
-{
- DFM_DisplayAll       = 0xff,
- DFM_DisplayHitPoints = 0x01,
- DFM_DisplayGameSave  = 0x02,
- DFM_DisplayNothing   = 0x00,
- DFM_NumberOfMode
-};
-enum tdeInputMode_
-{
- IM_Normal,
- IM_Commands,
- IM_NumberOfMode
-};
-
 char gs_szApplicationName[] = "Rayman3";
 unsigned char DAT_005bd8c4 = 1;
 unsigned char DAT_005bd8cf = 0;

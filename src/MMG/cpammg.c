@@ -29,19 +29,8 @@ struct tdstChannelInfo_{
 };
 #define CPA_MALLOC(size)	GlobalAlloc(GMEM_FIXED,size)
 CRITICAL_SECTION g_MmgCriticalSection;
-struct tdstCurrentModeInfo_{
-        unsigned char ucModuleId;
-        unsigned char ucMode;
-        void *p_vTdstBlockInfoOrTdstDynInfo;
-};
 
 #define CPA_FREE(ptr)		GlobalFree(ptr)
-struct tdstBlockInfoPriv_{
-        char * p_cBeginBlock;
-        char * p_cEndBlock;
-        char * p_cFirstFree;
-        char * p_cMaxMem;
-};
 
 unsigned char g_ucMmgModuleId = C_ucModuleNotInitialized;
 unsigned char Mmg_g_bAllocationError = 1;

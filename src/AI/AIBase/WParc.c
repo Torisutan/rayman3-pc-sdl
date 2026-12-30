@@ -42,7 +42,7 @@ void WPARCLST_fn_vDestroy(struct WP_tdstListOfArc_ *hList)
                 LST2_M_DynamicIsolate(hElement);
                 WPARC_fn_vDestroyArc(hElement);
             }
-            HMU_fn_vFree(&hList, 1);
+            HMU_fn_vFree((void **)&hList, 1);
             hList = NULL;
         }
         WPG_fn_vClearAllocMode();
@@ -112,7 +112,7 @@ int WPARCLST_fn_lChangeCapabilities(struct WP_tdstListOfArc_* hListOfArc, struct
     return -1;
 }
 
-int WPARCLST_fn_lGetCapabilities(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode, unsigned int* p_ulCapability)
+int WPARCLST_fn_lGetCapabilities(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode, unsigned long * p_ulCapability)
 {
     struct WP_tdstArc_* hElement;
 
@@ -148,7 +148,7 @@ int WPARCLST_fn_lChangeWeight(struct WP_tdstListOfArc_* hListOfArc, struct WP_td
     return -1;
 }
 
-int WPARCLST_fn_lGetWeight(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode, int* p_lWeight)
+int WPARCLST_fn_lGetWeight(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode, long * p_lWeight)
 {
     struct WP_tdstArc_* hElement;
     if (hListOfArc && hNode) {
@@ -191,7 +191,7 @@ void WPARC_fn_vDestroyArc(struct WP_tdstArc_ *hArc)
     WPG_fn_vSetAllocMode();
     if (hArc != NULL)
     {
-        HMU_fn_vFree(&hArc, 1);
+        HMU_fn_vFree((void **)&hArc, 1);
         hArc = NULL;
     }
     WPG_fn_vClearAllocMode();

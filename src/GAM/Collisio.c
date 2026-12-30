@@ -7,15 +7,10 @@
 
 #include "MTH.h"
 #include "SCT.h"
+#include "GEO/GeoBdVol.h"
 
 #define COL_PC_C_wStaticObject         0
 #define COL_PC_C_wMobileObject         1
-
-struct GEO_tdstBoundingSphere_
-{
-	struct MTH3D_tdstVector_	stCenterPoint;
-	MTH_tdxReal			xRadius;
-};
 
 int COL_g_lMaxNumberOfCollisions = COL_C_xMaxNumberOfCollisions;
 static __inline ACP_tdxBool HIE_fn_SO_bHasABoxBoundingVolume(struct HIE_tdstSuperObject_ *_hSO)

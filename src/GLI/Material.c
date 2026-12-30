@@ -51,7 +51,7 @@ void __cdecl GLI_xCreateMaterial( ACP_tdxHandleOfMaterial *hMaterial )
 
 void __cdecl GLI_xDeleteMaterial( ACP_tdxHandleOfMaterial hMaterial )
 {
-    HMU_fn_vFree(&hMaterial, 0);
+    HMU_fn_vFree((void **)&hMaterial, 0);
 }
 
 void __cdecl GLI_xSetMaterialAmbientCoef( ACP_tdxHandleOfMaterial hMaterial, struct GEO_tdstColor_ *p_stColor )

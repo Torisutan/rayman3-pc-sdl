@@ -17,6 +17,23 @@ struct MOR_stMorphVector_ {
     struct MTH3D_tdstVector_ stDeformationVector;
 };
 
+struct MOR_stMorphStruct_ {
+    unsigned char bInUse;
+    struct HIE_tdstSuperObject_* hActorSuperObject;
+    short xStartIndexInObjectTable;
+    short axEndIndexInObjectTable[10];
+    unsigned char ucMorphType;
+    unsigned char ucbMarkedForTermination;
+    int iNbMillisecond;
+    short xChannelIndex;
+    unsigned char ucNbTarget;
+    float axStart[10];
+    float axEnd[10];
+    float axCurrent[10];
+    struct PO_tdstPhysicalObject_* pOriginalPhysicalObject;
+    struct PO_tdstPhysicalObject_* pMorphedPhysicalObject;
+};
+
 void GLI_vSetObjectDeformed(struct GEO_tdstGeometricObject_* pObj);
 void GEO_fn_vMorphAddInMainLoop(void);
 int GLI_fn_vInitGeometricObjectFromArray(struct GEO_tdstGeometricObject_* pObj, int a, int b);

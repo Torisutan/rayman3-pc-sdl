@@ -104,8 +104,6 @@ void FUN_00588de0(struct MTH4D_tdstMatrix_ *MatDest, struct MTH4D_tdstMatrix_ *M
     MTH4D_fn_vMulMatrixVectorWithoutBuffer(&(_hDest)->stTransformMatrix.stCol_3, &(_hDest)->stTransformMatrix, &(_hDest)->stTransformMatrix.stCol_3); \
 } while (0)
 
-struct MAT_v4 { float a, b, c, d; };
-
 union MTH_tduVectorWords {
     struct MTH3D_tdstVector_ stVector;
     unsigned int auWords[3];

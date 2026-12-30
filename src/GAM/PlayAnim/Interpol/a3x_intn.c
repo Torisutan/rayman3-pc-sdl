@@ -153,7 +153,7 @@ void fn_vUpdateFrame(void* _p_stSuperObject, struct tdstFrame3d_* _p_stFrame, st
     if (p_stCurrentOnlyFrame->uwNumOfAngularSpeedQuat == SEB_Invalid)
     {
         if (_p_stFrame->p_stAngularSpeedMatrix != NULL)
-            HMU_fn_vFree(&_p_stFrame->p_stAngularSpeedMatrix, 1);
+            HMU_fn_vFree((void **)&_p_stFrame->p_stAngularSpeedMatrix, 1);
         _p_stFrame->p_stAngularSpeedMatrix = NULL;
     }
     else
@@ -429,7 +429,7 @@ void fn_vUpdateFrameForInterAnim(void* _p_stSuperObject, struct tdstFrame3d_* _p
     if ((p_stCurrentOnlyFrame->uwNumOfAngularSpeedQuat == SEB_Invalid) || (p_stA3dGENERAL->uwNoSpeed != 0))
     {
         if (_p_stFrame->p_stAngularSpeedMatrix != NULL)
-            HMU_fn_vFree(&_p_stFrame->p_stAngularSpeedMatrix, 1);
+            HMU_fn_vFree((void **)&_p_stFrame->p_stAngularSpeedMatrix, 1);
         _p_stFrame->p_stAngularSpeedMatrix = NULL;
     }
     else
@@ -673,8 +673,8 @@ void fn_vDeleteIntermediateAnimation(struct tdstAnim3d_* p_stTempoAnim)
 {
     fn_vReleaseMergeA3dGeneral(p_stTempoAnim->uwNumOfA3dGENERAL);
     if (p_stTempoAnim->d_stMorphDataArray != NULL)
-        HMU_fn_vFree(&p_stTempoAnim->d_stMorphDataArray, 1);
-    HMU_fn_vFree(&p_stTempoAnim, 1);
+        HMU_fn_vFree((void **)&p_stTempoAnim->d_stMorphDataArray, 1);
+    HMU_fn_vFree((void **)&p_stTempoAnim, 1);
 }
 
 unsigned short fn_uwGetFrameInNextAnimForIntermAnim(struct tdstAnim3d_* p_stTempoAnim)

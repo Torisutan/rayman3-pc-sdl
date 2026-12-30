@@ -21,24 +21,6 @@
 #include "SPO.h"
 
 
-struct _tdstAllRetObjectSound {
-    int (*X)(int);
-    int (*Y)(int);
-    int (*Z)(int);
-    int (*VX)(int);
-    int (*VY)(int);
-    int (*VZ)(int);
-    unsigned char (*REVERB)(int);
-    void (*ExtraCoef)(int, union _SND_tduRefEvt, int*, int*, int*);
-    int (*Switch)(int, int);
-    int (*MicroLink)(int, int);
-    int (*pfnPosition)(int, int, struct _stVector*);
-    int (*pfnVelocity)(int, int, struct _stVector*);
-    int (*pfnMicroLink)(int, int, int);
-    int (*pfnRollOff)(int, int, struct _RollOffParam*);
-    int (*pfnInfo)(int, int, char*, int);
-};
-
 int FUN_00448650(int s32_ObjectId, struct _RollOffParam* pst_RollOff);
 
 int g_lSoundObjectTypeAnim = -1;
@@ -73,22 +55,22 @@ __inline struct HIE_tdstSuperObject_* fn_hGetActorInline(int s32_ObjectId)
     return h_Answer;
 }
 
-unsigned char fn_u8RetObjectReverbNull(int s32_ObjectId)
+unsigned char fn_u8RetObjectReverbNull(long s32_ObjectId)
 {
     return 0;
 }
 
-int fn_s32RetObjectSwitchNull(int s32_ObjectId, int s32_InfoId)
+long fn_s32RetObjectSwitchNull(long s32_ObjectId, long s32_InfoId)
 {
     return 0;
 }
 
-int fn_bRetObjectLinkNull(int s32_ObjectId, int s32_MicroId)
+long fn_bRetObjectLinkNull(long s32_ObjectId, long s32_MicroId)
 {
     return 1;
 }
 
-void fn_s32ObjectTypeAnimationExtraCoef(int s32_ObjectId, union _SND_tduRefEvt u_RefEvt, int* pr_Pitch, int* pr_Pan, int* pr_Vol)
+void fn_s32ObjectTypeAnimationExtraCoef(long s32_ObjectId, union _SND_tduRefEvt u_RefEvt, long* pr_Pitch, long* pr_Pan, long* pr_Vol)
 {
     struct DNM_stDynamics *p_stDynamics;
     struct MTH3D_tdstVector_ stVertex;
@@ -165,7 +147,7 @@ void fn_s32ObjectTypeAnimationExtraCoef(int s32_ObjectId, union _SND_tduRefEvt u
     }
 }
 
-int fn_s32ObjectTypeAnimationSwitch(int s32_ObjectId, int s32_InfoId)
+long fn_s32ObjectTypeAnimationSwitch(long s32_ObjectId, long s32_InfoId)
 {
     int s32_Answer;
     struct HIE_tdstSuperObject_ *h_Micro;
@@ -243,7 +225,7 @@ struct HIE_tdstSuperObject_* fn_hGetSuperObjectActorHandle(int s32_ObjectId)
     return h_Answer;
 }
 
-int fn_bObjectTypeAnimationLink(int objet, int micro)
+long fn_bObjectTypeAnimationLink(long objet, long micro)
 {
     struct HIE_tdstSuperObject_ *hMicroSector;
     struct HIE_tdstSuperObject_ *hMainActor;
@@ -411,7 +393,7 @@ int GAM_fn_bInitSoundTypes(void)
     return 1;
 }
 
-void fn_vRetObjectExtraCoefNull(int s32_Unused, union _SND_tduRefEvt u_Unused, int* pr_Pitch, int* pr_Pan, int* pr_Vol)
+void fn_vRetObjectExtraCoefNull(long s32_Unused, union _SND_tduRefEvt u_Unused, long* pr_Pitch, long* pr_Pan, long* pr_Vol)
 {
     if (pr_Pitch != NULL)
         *pr_Pitch = 0x10000;
@@ -496,7 +478,7 @@ int fn_bObjectTypeAnimationVelocity(int s32_ObjectId, int s32_ChannelId, struct 
     return b_Answer;
 }
 
-int fn_s32ObjectTypeAnimationX(int s32_ObjectId)
+long fn_s32ObjectTypeAnimationX(long s32_ObjectId)
 {
     struct _stVector st_Answer;
     int s32_Answer;
@@ -507,7 +489,7 @@ int fn_s32ObjectTypeAnimationX(int s32_ObjectId)
     return s32_Answer;
 }
 
-int fn_s32ObjectTypeAnimationY(int s32_ObjectId)
+long fn_s32ObjectTypeAnimationY(long s32_ObjectId)
 {
     struct _stVector st_Answer;
     int s32_Answer;
@@ -518,7 +500,7 @@ int fn_s32ObjectTypeAnimationY(int s32_ObjectId)
     return s32_Answer;
 }
 
-int fn_s32ObjectTypeAnimationZ(int s32_ObjectId)
+long fn_s32ObjectTypeAnimationZ(long s32_ObjectId)
 {
     struct _stVector st_Answer;
     int s32_Answer;
@@ -529,7 +511,7 @@ int fn_s32ObjectTypeAnimationZ(int s32_ObjectId)
     return s32_Answer;
 }
 
-int fn_s32ObjectTypeAnimationVX(int s32_ObjectId)
+long fn_s32ObjectTypeAnimationVX(long s32_ObjectId)
 {
     struct _stVector st_Answer;
     int s32_Answer;
@@ -540,7 +522,7 @@ int fn_s32ObjectTypeAnimationVX(int s32_ObjectId)
     return s32_Answer;
 }
 
-int fn_s32ObjectTypeAnimationVY(int s32_ObjectId)
+long fn_s32ObjectTypeAnimationVY(long s32_ObjectId)
 {
     struct _stVector st_Answer;
     int s32_Answer;
@@ -551,7 +533,7 @@ int fn_s32ObjectTypeAnimationVY(int s32_ObjectId)
     return s32_Answer;
 }
 
-int fn_s32ObjectTypeAnimationVZ(int s32_ObjectId)
+long fn_s32ObjectTypeAnimationVZ(long s32_ObjectId)
 {
     struct _stVector st_Answer;
     int s32_Answer;

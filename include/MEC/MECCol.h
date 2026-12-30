@@ -22,6 +22,6 @@ void MEC_fn_vEdgeAnalysis(struct DNM_stDynamics *p_stDynamic, long lObstacle, st
 void MEC_fn_vFillCollisionReport(struct DNM_stDynamics* p_stDynamic);
 void MEC_fn_vReportCollideActor(struct HIE_tdstSuperObject_* hCollideSupObj, struct DNM_stMecObstacle* p_stCollideObstacle);
 void MEC_fn_vReportCollision(struct DNM_stDynamics *p_stDynamic, struct HIE_tdstSuperObject_ *hSupObj, long lNbObstacle, struct DNM_stMecObstacle *a_stObstacle, long lObstacle);
-ACP_tdxBool MEC_fn_bCollision(int* p_lObstacle, struct DNM_stMecObstacle* p_stObstacle, struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* p_stSupObj, struct MAT_tdstTransformation_* p_stStartPosition, struct MAT_tdstTransformation_* p_stEndPosition, ACP_tdxBool bBackFace);
+ACP_tdxBool MEC_fn_bCollision(long * p_lObstacle, struct DNM_stMecObstacle* p_stObstacle, struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* p_stSupObj, struct MAT_tdstTransformation_* p_stStartPosition, struct MAT_tdstTransformation_* p_stEndPosition, ACP_tdxBool bBackFace);
 
 #endif

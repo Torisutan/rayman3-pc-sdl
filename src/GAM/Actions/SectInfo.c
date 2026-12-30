@@ -28,7 +28,7 @@ unsigned int fn_ulMicroSizeOf(void)
     return sizeof(struct tdstMicro_);
 }
 
-void fn_vSectInfoCopyClone(void)
+void fn_vSectInfoCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdstEngineObject_* _p_stObjectSrc)
 {
 }
 

@@ -69,7 +69,7 @@ unsigned char fn_ucCollSetGetColliderPriority(struct tdstCollSet_* _hCollSet);
 unsigned char fn_ucCollSetGetColliderType(struct tdstCollSet_* _hCollSet);
 void fn_vCollSetAlloc(struct tdstEngineObject_* p_stObject);
 void fn_vCollSetCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdstEngineObject_* _p_stObjectSrc);
-void fn_vCollSetDesinit(struct tdstEngineObject_* p_stObject);
+void fn_vCollSetDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);
 void fn_vCollSetFree(struct tdstEngineObject_* p_stObject);
 void fn_vCollSetInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);
 void fn_vCollSetSetCharacterNoCollisionWithMainCharacter(struct tdstCollSet_* _hCollSet, ACP_tdxBool _bValue);

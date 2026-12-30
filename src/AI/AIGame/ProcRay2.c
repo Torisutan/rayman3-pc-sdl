@@ -1033,22 +1033,22 @@ struct tdstNodeInterpret_* fn_p_stFixePositionFade(struct HIE_tdstSuperObject_* 
     return p_stTree;
 }
 
-int fni_CompareIntegerLess(void* _pv_Elem1, void* _pv_Elem2)
+int fni_CompareIntegerLess(const void * _pv_Elem1, const void * _pv_Elem2)
 {
     return *(int*)_pv_Elem2 < *(int*)_pv_Elem1 ? -1 : (*(int*)_pv_Elem2 == *(int*)_pv_Elem1 ? 0 : 1);
 }
 
-int fni_CompareIntegerGreater(void* _pv_Elem1, void* _pv_Elem2)
+int fni_CompareIntegerGreater(const void * _pv_Elem1, const void * _pv_Elem2)
 {
     return *(int*)_pv_Elem2 > *(int*)_pv_Elem1 ? -1 : (*(int*)_pv_Elem2 == *(int*)_pv_Elem1 ? 0 : 1);
 }
 
-int fni_CompareFloatGreater(void* _pv_Elem1, void* _pv_Elem2)
+int fni_CompareFloatGreater(const void * _pv_Elem1, const void * _pv_Elem2)
 {
     return *(float*)_pv_Elem2 > *(float*)_pv_Elem1 ? -1 : (*(float*)_pv_Elem2 == *(float*)_pv_Elem1 ? 0 : 1);
 }
 
-int fni_CompareFloatLess(void* _pv_Elem1, void* _pv_Elem2)
+int fni_CompareFloatLess(const void * _pv_Elem1, const void * _pv_Elem2)
 {
     return *(float*)_pv_Elem2 < *(float*)_pv_Elem1 ? -1 : (*(float*)_pv_Elem2 == *(float*)_pv_Elem1 ? 0 : 1);
 }
@@ -1060,7 +1060,7 @@ struct tdstNodeInterpret_* fn_p_stSortArray(struct HIE_tdstSuperObject_* p_Super
     int lNbElements;
     int lType;
     struct tdstDsgMem_* p_stDsgMem;
-    int (*p_fnCompare)(void*, void*);
+    int (*p_fnCompare)(const void*, const void*);
     p_stDsgMem = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stDsgMem;
     p_stArray = (struct tdstArray_*)((char*)p_stDsgMem->p_cDsgMemBuffer + (*p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[p_stTree->uDummy.uParam.ucValue].ulOffsetInDsgMem);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree + 1, &stParam);
@@ -1339,7 +1339,7 @@ struct tdstNodeInterpret_* fn_v_TranslateObjectsLinkedToSpos(struct HIE_tdstSupe
     struct WP_tdstGraph_* hGraph;
     int ulNumberOfWP;
     int nb;
-    int TypeOfWP;
+    long TypeOfWP;
     struct WP_tdstWayPoint_* hWP;
     struct HIE_tdstSuperObject_* hPerso;
 
@@ -1423,7 +1423,7 @@ struct tdstNodeInterpret_* fn_v_RotateObjectsLinkedToSpos(struct HIE_tdstSuperOb
     struct WP_tdstGraph_* hGraph;
     int ulNumberOfWP;
     int nb;
-    int TypeOfWP;
+    long TypeOfWP;
     struct WP_tdstWayPoint_* hWP;
     struct HIE_tdstSuperObject_* hPerso;
 

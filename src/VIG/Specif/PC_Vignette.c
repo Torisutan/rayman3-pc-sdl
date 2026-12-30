@@ -30,45 +30,9 @@ void __cdecl VIG_fn_vLoadBMPVignette(char *p_szName);
 #define GAM_PC_M_bReleaseDrawSemaphore(hSemaphore) ReleaseSemaphore((hSemaphore), 1, 0)
 #define GAM_PC_M_ulWaitDrawSemaphore(hSemaphore)   WaitForSingleObject((hSemaphore), 0xFFFFFFFF)
 
-struct FIL_tdstConcatFile_
-{
-    FILE *p_stFile;
-
-    unsigned long ulNumberOfPath;
-    unsigned long ulNumberOfFile;
-    unsigned char bUseXorCode;
-    unsigned char bUseCheckSum;
-
-    unsigned char ucPathXorCode;
-    unsigned char ucPathCheckSum;
-    char **d_szPathList;
-
-    struct FIL_tdstConcatFileElement_ *d_stConcatFileElement;
-};
 static struct FIL_tdstConcatFile_ *VIG_g_hConcatVignetteFile;
 
 char *FUN_004fb290(char *p_szString, char *p_szSearched);
-struct GLI_PC_stProgressUi
-{
-    char                szName[0x208];
-    unsigned char       ucBitsPerPixel;
-    struct IDirect3DSurface8 *p_stSurface;
-    unsigned char      *p_ucBuffer;
-    long                lBufferDimC;
-    long                lBufferDim8;
-    unsigned char       ucProgressBarEnabled;
-    unsigned long       ulProgressBarDivisor;
-    unsigned long       ulProgressBarAccum;
-    unsigned long       ulProgressBarLastPos;
-    unsigned long       ulProgressBarCurPos;
-    unsigned long       ulBarXStart;
-    unsigned long       ulBarYStart;
-    unsigned long       ulBarXEnd;
-    unsigned long       ulBarYEnd;
-    float               a_xBorderBlend[4];
-    float               a_xBackgroundBlend[4];
-    float               a_xCornerBlend[4][4];
-};
 struct GLI_PC_stProgressUi VIG_g_stActualVignette;
 static char VIG_gs_szVignettesPath[MAX_PATH];
 

@@ -187,7 +187,7 @@ unsigned char fn_ucGetFieldAbsoluteAxisZ(struct HIE_tdstSuperObject_* hSuperObjP
     return 1;
 }
 
-unsigned char fn_ucGetFieldPadGlobalVector(void* p_stContext, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetFieldPadGlobalVector(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     union { struct MTH3D_tdstVector_ stVector; unsigned int a3_ulWord[3]; } uVector;
 
@@ -196,83 +196,83 @@ unsigned char fn_ucGetFieldPadGlobalVector(void* p_stContext, struct tdstGetSetP
     return 1;
 }
 
-unsigned char fn_ucSetFieldPadGlobalVector(void* p_stContext, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetFieldPadGlobalVector(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     IPT_fn_vSetGlobalVectorForPadNumber(AI_g_ucLastMarioPadUsed, (struct MTH3D_tdstVector_*)p_stGetSetParam);
     return 1;
 }
 
-unsigned char fn_ucGetFieldPadHorizontalAxis(void* p_stContext, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetFieldPadHorizontalAxis(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     p_stGetSetParam->uDummy.uParam.lValue = IPT_fn_vGetHAxisForPadNumber(AI_g_ucLastMarioPadUsed); p_stGetSetParam->eType = E_vt_Integer;
     return 1;
 }
 
-unsigned char fn_ucSetFieldPadHorizontalAxis(void* p_stContext, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetFieldPadHorizontalAxis(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     IPT_fn_vSetHAxisForPadNumber(AI_g_ucLastMarioPadUsed, (short)p_stGetSetParam->uDummy.uParam.lValue);
     return 1;
 }
 
-unsigned char fn_ucGetFieldPadVerticalAxis(void* p_stContext, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetFieldPadVerticalAxis(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     p_stGetSetParam->uDummy.uParam.lValue = IPT_fn_wGetVAxisForPadNumber(AI_g_ucLastMarioPadUsed); p_stGetSetParam->eType = E_vt_Integer;
     return 1;
 }
 
-unsigned char fn_ucSetFieldPadVerticalAxis(void* p_stContext, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetFieldPadVerticalAxis(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     IPT_fn_vSetVAxisForPadNumber(AI_g_ucLastMarioPadUsed, (short)p_stGetSetParam->uDummy.uParam.lValue);
     return 1;
 }
 
-unsigned char fn_ucGetFieldPadAnalogForce(void* p_stContext, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetFieldPadAnalogForce(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     *(float*)p_stGetSetParam = IPT_fn_xGetAnalogForceForPadNumber(AI_g_ucLastMarioPadUsed);
     p_stGetSetParam->eType = E_vt_Float;
     return 1;
 }
 
-unsigned char fn_ucSetFieldPadAnalogForce(void* p_stContext, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetFieldPadAnalogForce(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     IPT_fn_vSetAnalogForceForPadNumber(AI_g_ucLastMarioPadUsed, *(float*)p_stGetSetParam);
     return 1;
 }
 
-unsigned char fn_ucGetFieldPadTrueAnalogForce(void* p_stContext, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetFieldPadTrueAnalogForce(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     *(float*)p_stGetSetParam = IPT_fn_xGetTrueAnalogForceForPadNumber(AI_g_ucLastMarioPadUsed);
     p_stGetSetParam->eType = E_vt_Float;
     return 1;
 }
 
-unsigned char fn_ucSetFieldPadTrueAnalogForce(void* p_stContext, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetFieldPadTrueAnalogForce(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     IPT_fn_vSetTrueAnalogForceForPadNumber(AI_g_ucLastMarioPadUsed, *(float*)p_stGetSetParam);
     return 1;
 }
 
-unsigned char fn_ucGetFieldPadRotationAngle(void* p_stContext, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetFieldPadRotationAngle(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     *(float*)p_stGetSetParam = IPT_fn_xGetRotationAngleForPadNumber(AI_g_ucLastMarioPadUsed);
     p_stGetSetParam->eType = E_vt_Float;
     return 1;
 }
 
-unsigned char fn_ucSetFieldPadRotationAngle(void* p_stContext, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetFieldPadRotationAngle(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     IPT_fn_vSetRotationAngleForPadNumber(AI_g_ucLastMarioPadUsed, *(float*)p_stGetSetParam);
     return 1;
 }
 
-unsigned char fn_ucGetFieldPadSector(void* p_stContext, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetFieldPadSector(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     *(int*)p_stGetSetParam = IPT_fn_xGetSectorForPadNumber(AI_g_ucLastMarioPadUsed);
     p_stGetSetParam->eType = E_vt_Integer;
     return 1;
 }
 
-unsigned char fn_ucSetFieldPadSector(void* p_stContext, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetFieldPadSector(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     IPT_fn_vSetSectorForPadNumber(AI_g_ucLastMarioPadUsed, *(int*)p_stGetSetParam);
     return 1;
@@ -288,7 +288,7 @@ unsigned char fn_ucSetFieldSystemTime(struct HIE_tdstSuperObject_* hSuperObjPers
     return 1;
 }
 
-unsigned char fn_ucGetFieldSystemDate(void* p_stContext, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetFieldSystemDate(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     SYSTEMTIME stTime;
 
@@ -298,7 +298,7 @@ unsigned char fn_ucGetFieldSystemDate(void* p_stContext, struct tdstGetSetParam_
     return 1;
 }
 
-unsigned char fn_ucGetFieldSystemTime(void* p_stContext, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetFieldSystemTime(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     SYSTEMTIME stTime;
 

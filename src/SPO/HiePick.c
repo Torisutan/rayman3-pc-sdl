@@ -219,7 +219,7 @@ unsigned char HIE_bIntersectSegmentWithFirstSuperObject(struct MTH3D_tdstVector_
     return 0;
 }
 
-char HIE_cDetectObjectIntersectSegmentWithSuperObject(struct MTH3D_tdstVector_ *p_stVertexA, struct MTH3D_tdstVector_ *p_stVectAB, struct HIE_tdstSuperObject_ *_hSprObj, char cTypeOfSearch, int *a_lHandleOnResult, short *p_NbOfObjectsFound)
+char HIE_cDetectObjectIntersectSegmentWithSuperObject(struct MTH3D_tdstVector_ *p_stVertexA, struct MTH3D_tdstVector_ *p_stVectAB, struct HIE_tdstSuperObject_ *_hSprObj, char cTypeOfSearch, long *a_lHandleOnResult, short *p_NbOfObjectsFound)
 {
     static void *hBoundingSphere;
     static void *hParallelBox;
@@ -236,7 +236,7 @@ char HIE_cDetectObjectIntersectSegmentWithSuperObject(struct MTH3D_tdstVector_ *
     void *hCollSet;
     struct HIE_tdstSuperObject_ *hChild;
     GLI_tdstPickedObject stPickedObject;
-    int a_lTempHandleOnResult[50];
+    long a_lTempHandleOnResult[50];
 
     *p_NbOfObjectsFound = 0;
     hBoundingSphere = NULL;

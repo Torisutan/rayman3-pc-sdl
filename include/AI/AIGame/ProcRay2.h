@@ -76,10 +76,10 @@ void fn_vComputeRotationMatrix(int iProcId, float xRelativeAngle, struct MTH3D_t
 struct tdstNodeInterpret_* fn_v_RotateObjectsLinkedToSpos(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stParam, struct MAT_tdstTransformation_* p_stLocalSPORotation, struct HIE_tdstSuperObject_* _hSpo, unsigned char _ucNbArrays);
 struct tdstNodeInterpret_* fn_v_TranslateObjectsLinkedToSpos(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stParam, struct MTH3D_tdstVector_* _p_stTranslation, struct HIE_tdstSuperObject_* _hSpo, unsigned char _ucNbArrays);
 void fn_v_TranslateSOL_FromWhere(struct tdstSuperObjectLinks_* _hSOL, struct MTH3D_tdstVector_* _p_stCoordinatesAfter, enum tdeProcedureId_ _eProcId);
-int fni_CompareFloatGreater(void* _pv_Elem1, void* _pv_Elem2);
-int fni_CompareFloatLess(void* _pv_Elem1, void* _pv_Elem2);
-int fni_CompareIntegerGreater(void* _pv_Elem1, void* _pv_Elem2);
-int fni_CompareIntegerLess(void* _pv_Elem1, void* _pv_Elem2);
+int fni_CompareFloatGreater(const void * _pv_Elem1, const void * _pv_Elem2);
+int fni_CompareFloatLess(const void * _pv_Elem1, const void * _pv_Elem2);
+int fni_CompareIntegerGreater(const void * _pv_Elem1, const void * _pv_Elem2);
+int fni_CompareIntegerLess(const void * _pv_Elem1, const void * _pv_Elem2);
 void fn_v_RotateOneWayPointLinkedToOneSPO(struct WP_tdstWayPoint_* _hWP, struct MAT_tdstTransformation_* p_Transformation);
 
 __inline float AI_xCrossComponent(float _xA, float _xB, float _xC, float _xD)

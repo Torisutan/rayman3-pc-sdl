@@ -80,7 +80,7 @@ void FUN_005008c0(struct HIE_tdstSuperObject_* _hCamera, float _xX, float _xY, f
     MAT_fn_vCompose(_hCamera->hGlobalMatrix, _hCamera->hFatherDyn->hGlobalMatrix, _hCamera->hLocalMatrix);
 }
 
-int fn_iZCompare(void* arg1, void* arg2)
+int fn_iZCompare(const void * arg1, const void * arg2)
 {
     float x;
     x = ((struct MTH3D_tdstVector_*)arg2)->xZ -

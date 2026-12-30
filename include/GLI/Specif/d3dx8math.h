@@ -1,12 +1,7 @@
 #ifndef __D3DX8MATH_H__
 #define __D3DX8MATH_H__
 
-typedef struct _D3DVECTOR
-{
-    float x;
-    float y;
-    float z;
-} D3DVECTOR;
+#include "GLI/Specif/d3d8.h"
 
 typedef struct D3DXVECTOR3 : public D3DVECTOR
 {

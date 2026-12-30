@@ -59,7 +59,7 @@ void CUnknownDirectories::FUN_004199a0(void)
     m_o_poDirectories.clear();
 }
 
-bool CUnknownDirectories::FUN_00419a10(CUnknownDirectory &ro_Name)
+bool CUnknownDirectories::FUN_00419a10(const CUnknownDirectory &ro_Name)
 {
     CUnknownDirectory o_Path("");
     bool              bReturn = false;

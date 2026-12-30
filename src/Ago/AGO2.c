@@ -16,76 +16,6 @@
 #define FRAC(a) (float)(unsigned int)(a)
 #define SIN(a) AGO2_g_pfCosTable[(128 - (int)((a) * -81.48733f)) & 511]
 
-struct AGO2_WallExplosionPart_ {
-    struct AGO_V4D_ Vertices[8];
-    struct AGO_V4D_ Colors[8];
-    float UVs[8][2];
-    unsigned short Indices[36];
-    unsigned int NbVertices;
-    unsigned int NbIndices;
-    unsigned int Flags;
-};
-
-struct AGO2_WallExplosion_ {
-    int pMaterial;
-    unsigned int NbExplosionParts;
-    int pOriginalSPO;
-    struct AGO2_WallExplosionPart_ Parts[15];
-};
-
-struct AGO2_FlowParticle_ {
-    struct AGO_V4D_ Position;
-    struct AGO_V4D_ Direction;
-    float xTransparency;
-    unsigned int Flags;
-    unsigned int Pads[2];
-    struct AGO_V4D_ PreviousPosition;
-};
-
-struct AGO2_BalloonPart_ {
-    struct MTH3D_tdstVector_ CenterPosition;
-    struct MTH3D_tdstVector_ Points[4];
-    struct MTH3D_tdstVector_ RotationAngles;
-    struct MTH3D_tdstVector_ Direction;
-    float VertexUVs[2][2];
-    float fTransparency;
-    float fTransparencySpeed;
-    unsigned int HasBeenDisplayed;
-    float f_GSpeed;
-};
-
-struct AGO2_LeavesParticle_ {
-    struct AGO_V4D_ Position;
-    struct AGO_V4D_ Direction;
-    struct AGO_V4D_ StillPosition;
-    struct AGO_V4D_ V1;
-    struct AGO_V4D_ V2;
-    struct AGO_V4D_ UsedV1;
-    struct AGO_V4D_ UsedV2;
-    struct AGO_V4D_ Parameters;
-    float xTransparency;
-    unsigned int Flags;
-    float Pads[2];
-};
-
-struct AGO2_RainParticle_ {
-    struct AGO_V4D_ Position;
-    struct AGO_V4D_ Direction;
-    float xTransparency;
-    unsigned int Flags;
-    unsigned int Pads[2];
-};
-
-struct AGO2_BeeParticle_ {
-    struct AGO_V4D_ Position;
-    struct AGO_V4D_ Direction;
-    float xTransparency;
-    unsigned int Flags;
-    int Pads[2];
-    struct AGO_V4D_ PreviousPosition;
-    struct AGO_V4D_ Parameters;
-};
-
 struct AGO2_MiniStruct_Sprite_ {
     struct AGO_V4D_ Position;
     float xTransparency;
@@ -612,7 +542,7 @@ void AGO2_DisplayOrdinarySprite(struct AGO2_Part_* p)
         p->ulType |= 1;
 }
 
-unsigned char AGO2_CreateOrdinaryParticle(void)
+unsigned char AGO2_CreateOrdinaryParticle(unsigned int ulParticleType, struct AGO2_Part_* p, struct AGO_V4D_* Position, struct AGO_V4D_* Direction, struct AGO_V4D_* Vector1, struct AGO_V4D_* Vector2, struct AGO_V4D_* Vector3, struct AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber)
 {
     return 1;
 }
@@ -852,7 +782,7 @@ void AGO2_FadeFire(struct AGO2_Part_* p)
     }
 }
 
-unsigned char AGO2_CreateLightning(unsigned int _unused, struct AGO2_Part_* p)
+unsigned char AGO2_CreateLightning(unsigned int ulParticleType, struct AGO2_Part_* p, struct AGO_V4D_* Position, struct AGO_V4D_* Direction, struct AGO_V4D_* Vector1, struct AGO_V4D_* Vector2, struct AGO_V4D_* Vector3, struct AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber)
 {
     p->xTransparencySpeed = 0.0f;
     p->xSize[0] = 2.5f;
@@ -862,7 +792,7 @@ unsigned char AGO2_CreateLightning(unsigned int _unused, struct AGO2_Part_* p)
     return 1;
 }
 
-void AGO2_ProcessLightning(void)
+void AGO2_ProcessLightning(struct AGO2_Part_* p)
 {
 }
 
@@ -1598,11 +1528,11 @@ void AGO2_ShrinkFire(struct AGO2_Part_* p)
         p->ulType |= 1;
 }
 
-void AGO2_ProcessEmpty(void)
+void AGO2_ProcessEmpty(struct AGO2_Part_* p)
 {
 }
 
-unsigned char AGO2_CreateFireWall(int unused, struct AGO2_Part_* p, struct AGO_V4D_* Position, struct AGO_V4D_* Direction, struct AGO_V4D_* Vector1, struct AGO_V4D_* Vector2, struct AGO_V4D_* Vector3, struct AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber)
+unsigned char AGO2_CreateFireWall(unsigned int ulParticleType, struct AGO2_Part_* p, struct AGO_V4D_* Position, struct AGO_V4D_* Direction, struct AGO_V4D_* Vector1, struct AGO_V4D_* Vector2, struct AGO_V4D_* Vector3, struct AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber)
 {
     float *p2;
     float *p1;
@@ -1749,9 +1679,8 @@ void AGO2_DisplayFireWall2(struct AGO2_Part_ *p)
     p->ulType |= 1;
 }
 
-unsigned char AGO2_CreateFFRing(int unused, struct AGO2_Part_* p, struct AGO_V4D_* Position, struct AGO_V4D_* Direction, struct AGO_V4D_* Vector1, struct AGO_V4D_* Vector2, struct AGO_V4D_* Vector3, struct AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber)
+unsigned char AGO2_CreateFFRing(unsigned int ulParticleType, struct AGO2_Part_* p, struct AGO_V4D_* Position, struct AGO_V4D_* Direction, struct AGO_V4D_* Vector1, struct AGO_V4D_* Vector2, struct AGO_V4D_* Vector3, struct AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber)
 {
-    (void)unused;
     p->xSize[0] = xParam1;
     p->xSize[1] = 1.0f;
     p->xTransparency = 255.0f;
@@ -2263,7 +2192,7 @@ void AGO2_DisplayBalloon(struct AGO2_Part_* p)
     }
 }
 
-unsigned char AGO2_CreateIce(int unused, struct AGO2_Part_* p, struct AGO_V4D_* Position, struct AGO_V4D_* Direction, struct AGO_V4D_* Vector1, struct AGO_V4D_* Vector2, struct AGO_V4D_* Vector3, struct AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber)
+unsigned char AGO2_CreateIce(unsigned int ulParticleType, struct AGO2_Part_* p, struct AGO_V4D_* Position, struct AGO_V4D_* Direction, struct AGO_V4D_* Vector1, struct AGO_V4D_* Vector2, struct AGO_V4D_* Vector3, struct AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber)
 {
     p->Vector1.xX = xParam1;
     return 1;
@@ -2515,7 +2444,7 @@ void AGO2_ProcessForceField(struct AGO2_Part_ *p)
         p->ulType |= 1;
 }
 
-unsigned char AGO2_CreateCylinder(int unused, struct AGO2_Part_* p, struct AGO_V4D_* Position, struct AGO_V4D_* Direction, struct AGO_V4D_* Vector1, struct AGO_V4D_* Vector2, struct AGO_V4D_* Vector3, struct AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber)
+unsigned char AGO2_CreateCylinder(unsigned int ulParticleType, struct AGO2_Part_* p, struct AGO_V4D_* Position, struct AGO_V4D_* Direction, struct AGO_V4D_* Vector1, struct AGO_V4D_* Vector2, struct AGO_V4D_* Vector3, struct AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber)
 {
     p->Vector1.xX = xParam1;
     p->Vector1.xY = xParam2;

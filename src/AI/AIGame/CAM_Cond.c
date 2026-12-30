@@ -4,7 +4,7 @@
 #include "SCT.h"
 #include "AI/AIBase/AIMacros.h"
 
-struct tdstNodeInterpret_* CAM_fn_p_stIs(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+struct tdstNodeInterpret_* CAM_fn_p_stIs(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
 {
     struct HIE_tdstSuperObject_* hCamera;
     struct tdstCineinfo_* hCineInfo;

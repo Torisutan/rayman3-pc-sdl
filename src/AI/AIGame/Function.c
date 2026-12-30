@@ -1755,7 +1755,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stEvalRed(
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stEvalRedOrGreenOrBlueOrAlpha(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* lValue)
+struct tdstNodeInterpret_* fn_p_stEvalRedOrGreenOrBlueOrAlpha(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * lValue)
 {
     struct tdstGetSetParam_ stParam;
 

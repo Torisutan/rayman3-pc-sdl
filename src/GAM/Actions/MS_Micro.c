@@ -19,40 +19,6 @@
 #include "SND.h"
 #include "POS.h"
 
-struct tdstIndexMicros_ {
-    struct tdstIndexMicros_* hNextBrotherDyn;
-    struct tdstIndexMicros_* hPrevBrotherDyn;
-    struct LST2_tdstAnchorToMIC_tdxHandleToMicroDyn* hFatherDyn;
-    int lIndex;
-    struct tdstEngineObject_* hMicroObj;
-};
-
-struct _tdstAllRetMicroSound {
-    int (*X)(int);
-    int (*Y)(int);
-    int (*Z)(int);
-    int (*VX)(int);
-    int (*VY)(int);
-    int (*VZ)(int);
-    int (*DNX)(int);
-    int (*DNY)(int);
-    int (*DNZ)(int);
-    int (*DTX)(int);
-    int (*DTY)(int);
-    int (*DTZ)(int);
-    int (*Filtre)(int);
-    int (*pfnPosition)(int, struct _stVector*);
-    int (*pfnVelocity)(int, struct _stVector*);
-    int (*pfnNormal)(int, struct _stVector*);
-    int (*pfnTangent)(int, struct _stVector*);
-};
-
-struct LST2_tdstAnchorToMIC_tdxHandleToMicroDyn {
-    struct tdstIndexMicros_* hFirstElementDyn;
-    struct tdstIndexMicros_* hLastElementDyn;
-    int lNumberOfElementsDyn;
-};
-
 struct tdstIndexMicrosList_ {
     struct LST2_tdstAnchorToMIC_tdxHandleToMicroDyn hMicrosList;
 };
@@ -148,7 +114,7 @@ void fn_vMicroInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_
     }
 }
 
-void fn_vMicroDesinit(struct tdstEngineObject_* p_stObject)
+void fn_vMicroDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     if (!p_stObject) {
         Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);
@@ -260,7 +226,7 @@ void fn_vInitMicrosFunction(void)
     st_pfnRetMicroSound.DTX = fn_rGetMicroTangentX;
     st_pfnRetMicroSound.DTY = fn_rGetMicroTangentY;
     st_pfnRetMicroSound.DTZ = fn_rGetMicroTangentZ;
-    st_pfnRetMicroSound.Filtre = (int (*)(int))RetMicroSonoreFILTRE;
+    st_pfnRetMicroSound.Filtre = RetMicroSonoreFILTRE;
     st_pfnRetMicroSound.pfnPosition = fn_bGetMicroPosition;
     st_pfnRetMicroSound.pfnVelocity = fn_bGetMicroVelocity;
     st_pfnRetMicroSound.pfnNormal = fn_bGetMicroNormal;
@@ -297,7 +263,7 @@ int fn_bGetMicroPosition(int s32_ObjectId, struct _stVector* pst_Vector)
     return b_Answer;
 }
 
-int fn_rGetMicroCoordinateX(int s32_ObjectId)
+long fn_rGetMicroCoordinateX(long s32_ObjectId)
 {
     struct _stVector st_Vector;
     int r_Answer;
@@ -308,7 +274,7 @@ int fn_rGetMicroCoordinateX(int s32_ObjectId)
     return r_Answer;
 }
 
-int fn_rGetMicroCoordinateY(int s32_ObjectId)
+long fn_rGetMicroCoordinateY(long s32_ObjectId)
 {
     struct _stVector st_Vector;
     int r_Answer;
@@ -319,7 +285,7 @@ int fn_rGetMicroCoordinateY(int s32_ObjectId)
     return r_Answer;
 }
 
-int fn_rGetMicroCoordinateZ(int s32_ObjectId)
+long fn_rGetMicroCoordinateZ(long s32_ObjectId)
 {
     struct _stVector st_Vector;
     int r_Answer;
@@ -382,7 +348,7 @@ int fn_bGetMicroVelocity(int s32_ObjectId, struct _stVector *pst_Vector)
     return b_Answer;
 }
 
-int fn_rGetMicroVelocityX(int s32_ObjectId)
+long fn_rGetMicroVelocityX(long s32_ObjectId)
 {
     struct _stVector st_Vector;
     int r_Answer;
@@ -393,7 +359,7 @@ int fn_rGetMicroVelocityX(int s32_ObjectId)
     return r_Answer;
 }
 
-int fn_rGetMicroVelocityY(int s32_ObjectId)
+long fn_rGetMicroVelocityY(long s32_ObjectId)
 {
     struct _stVector st_Vector;
     int r_Answer;
@@ -404,7 +370,7 @@ int fn_rGetMicroVelocityY(int s32_ObjectId)
     return r_Answer;
 }
 
-int fn_rGetMicroVelocityZ(int s32_ObjectId)
+long fn_rGetMicroVelocityZ(long s32_ObjectId)
 {
     struct _stVector st_Vector;
     int r_Answer;
@@ -461,7 +427,7 @@ int fn_bGetMicroNormal(int s32_ObjectId, struct _stVector* pst_Vector)
     return b_Answer;
 }
 
-int fn_rGetMicroNormalX(int s32_ObjectId)
+long fn_rGetMicroNormalX(long s32_ObjectId)
 {
     struct _stVector st_Vector;
     int r_Answer;
@@ -472,7 +438,7 @@ int fn_rGetMicroNormalX(int s32_ObjectId)
     return r_Answer;
 }
 
-int fn_rGetMicroNormalY(int s32_ObjectId)
+long fn_rGetMicroNormalY(long s32_ObjectId)
 {
     struct _stVector st_Vector;
     int r_Answer;
@@ -483,7 +449,7 @@ int fn_rGetMicroNormalY(int s32_ObjectId)
     return r_Answer;
 }
 
-int fn_rGetMicroNormalZ(int s32_ObjectId)
+long fn_rGetMicroNormalZ(long s32_ObjectId)
 {
     struct _stVector st_Vector;
     int r_Answer;
@@ -540,7 +506,7 @@ int fn_bGetMicroTangent(int s32_ObjectId, struct _stVector* pst_Vector)
     return b_Answer;
 }
 
-int fn_rGetMicroTangentX(int s32_ObjectId)
+long fn_rGetMicroTangentX(long s32_ObjectId)
 {
     struct _stVector st_Vector;
     int r_Answer;
@@ -551,7 +517,7 @@ int fn_rGetMicroTangentX(int s32_ObjectId)
     return r_Answer;
 }
 
-int fn_rGetMicroTangentY(int s32_ObjectId)
+long fn_rGetMicroTangentY(long s32_ObjectId)
 {
     struct _stVector st_Vector;
     int r_Answer;
@@ -563,7 +529,7 @@ int fn_rGetMicroTangentY(int s32_ObjectId)
     return r_Answer;
 }
 
-int fn_rGetMicroTangentZ(int s32_ObjectId)
+long fn_rGetMicroTangentZ(long s32_ObjectId)
 {
     struct _stVector st_Vector;
     int r_Answer;
@@ -575,7 +541,7 @@ int fn_rGetMicroTangentZ(int s32_ObjectId)
     return r_Answer;
 }
 
-int RetMicroSonoreFILTRE(void)
+long RetMicroSonoreFILTRE(long s32_ObjectId)
 {
     return 0;
 }

@@ -14,6 +14,13 @@ typedef union _SND_tduRefEvt SND_tduRefEvt;
 typedef struct _tdstAllRetObjectSound tdstAllRetObjectSound;
 typedef struct _tdstAllRetMicroSound tdstAllRetMicroSound;
 
+struct _stVector
+{
+    float f32x;
+    float f32y;
+    float f32z;
+};
+
 union _SND_tduRefEvt
 {
     tdxId Id;
@@ -66,6 +73,65 @@ struct _tdstAllRetMicroSound
     int (*pfnVelocity)(int, struct _stVector *);
     int (*pfnNormal)(int, struct _stVector *);
     int (*pfnTangent)(int, struct _stVector *);
+};
+
+union _tduRefRes {
+    unsigned int Id;
+    struct _tdstBlockResourceMem* pstPtr;
+};
+
+struct _SND_tdstBlockEvent {
+    unsigned int Id;
+    int eType;
+    union {
+        struct {
+            union _tduRefRes uResource;
+            struct {
+                int rDelta;
+            } stDeTune;
+        } stPlay;
+        struct {
+            union _SND_tduRefEvt uEvt;
+        } stStop;
+        struct {
+            union _SND_tduRefEvt uEvtStop;
+            union _SND_tduRefEvt uEvtGo;
+        } stStopNGo;
+        struct {
+            union _SND_tduRefEvt uEvtStop;
+            union _SND_tduRefEvt uEvtGo;
+            int iTime;
+        } stStopNGoFade;
+        struct {
+            union _tduRefRes uResource;
+            int CoefA;
+            int CoefB;
+            struct {
+                int rDelta;
+            } stDeTune;
+        } stExtraParam;
+        struct {
+            union _tduRefRes uResource;
+            int rtCoefPitch;
+            int rtCoefVol;
+            int rtCoefPan;
+        } stExtraAll;
+        struct {
+            int iIdEffect;
+        } stEffect;
+        struct {
+            int bConcernWithObjectType;
+            int lNewVolume;
+        } stChangeVolume;
+    } uParams;
+    int bStopable : 1;
+    int bDynamic : 1;
+};
+
+struct stMusicMarkerSlot {
+    char szName[32];
+    char *szBuffer;
+    int iBufferSize;
 };
 
 #endif

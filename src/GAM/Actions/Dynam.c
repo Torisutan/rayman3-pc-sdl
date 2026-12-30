@@ -19,22 +19,6 @@
 #include "MEC.h"
 #include "TMP.h"
 
-struct DNM_stAdvancedDynamics
-{
-	struct DNM_stDynamicsBaseBlock m_tdstDynamicsBaseBlock;
-	struct DNM_stDynamicsAdvancedBlock m_tdstDynamicsAdvancedBlock;
-};
-struct DNM_stBaseDynamics
-{
-	struct DNM_stDynamicsBaseBlock m_tdstDynamicsBaseBlock;
-};
-struct DNM_stComplexDynamics
-{
-	struct DNM_stDynamicsBaseBlock m_tdstDynamicsBaseBlock;
-	struct DNM_stDynamicsAdvancedBlock m_tdstDynamicsAdvancedBlock;
-	struct DNM_stDynamicsComplexBlock m_tdstDynamicsComplexBlock;
-};
-
 struct tdstDynam_* __cdecl fn_h_DynamRealAlloc(void);
 void __cdecl fn_v_DynamicAlloc(struct tdstDynam_* h_Dynam, enum eDynamicSize_ eSize, ACP_tdxBool bCollision, ACP_tdxBool bAlways);
 struct DNM_stDynamics* fn_p_stDynamGetDynamics(struct tdstDynam_* h_Dynam);

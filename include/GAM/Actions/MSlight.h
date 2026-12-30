@@ -47,7 +47,7 @@ unsigned char fn_ucMSLightGetOnOff(struct tdstMSLight_* h_MSLight);
 unsigned int fn_ulLightSizeOf(void);
 void fn_vLightAlloc(struct tdstEngineObject_* p_stObject);
 void fn_vLightCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdstEngineObject_* _p_stObjectSrc);
-void fn_vLightDesinit(struct tdstEngineObject_* p_stObject);
+void fn_vLightDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);
 void fn_vLightFree(struct tdstEngineObject_* p_stObject);
 void fn_vLightInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);
 void fn_vMSLightSetBigAlpha(struct tdstMSLight_* h_MSLight, float xBigAlpha);

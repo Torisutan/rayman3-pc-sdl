@@ -80,31 +80,6 @@ struct FIL_tdstFileInConcatFile_
     unsigned char *p_ucCache;
 };
 
-struct FIL_tdstConcatFileElement_
-{
-    char *p_szFileName;
-    long lPathNumber;
-    long lOffset;
-    unsigned long ulFileLength;
-    unsigned long ulXorCode;
-    unsigned long ulCheckSum;
-};
-struct FIL_tdstConcatFile_
-{
-    FILE *p_stFile;
-
-    unsigned long ulNumberOfPath;
-    unsigned long ulNumberOfFile;
-    unsigned char bUseXorCode;
-    unsigned char bUseCheckSum;
-
-    unsigned char ucPathXorCode;
-    unsigned char ucPathCheckSum;
-    char **d_szPathList;
-
-    struct FIL_tdstConcatFileElement_ *d_stConcatFileElement;
-};
-
 void FUN_0055bda0(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 void FUN_0055c2b0(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 void FUN_0055c990(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
@@ -221,7 +196,7 @@ void FUN_0055b900(char *p_szFileName, struct FIL_tdstGF_ *p_stGF)
         if (p_stGF->ucBytesPerPixel == 1)
             stHeader.p_ucBitMap -= ulPaletteSize;
     }
-    HMU_fn_vFree(&stHeader.p_ucBitMap, 1);
+    HMU_fn_vFree((void **)&stHeader.p_ucBitMap, 1);
     p_stGF->p_ucBitMap = p_ucOldBitMap;
 }
 
@@ -458,7 +433,7 @@ void FUN_0055c2b0(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF
                         stTGA.p_ucBitMap[i * 4 + 3] = 0;
                     }
                     FIL_fn_ulReadPictureFile(stTGA.p_ucBitMap + stTGA.stHeader.uwColorMapLength * 4, p_stGF->ucBytesPerPixel, p_stGF->ulWidth * p_stGF->ulHeight, &stFile);
-                    HMU_fn_vFree(&stTGA.p_ucColorMap, 1);
+                    HMU_fn_vFree((void **)&stTGA.p_ucColorMap, 1);
                 }
                 else
                 {
@@ -1256,8 +1231,8 @@ void __cdecl FIL_fn_vCloseFileInConcatFile(struct FIL_tdstFileInConcatFile_ **hH
     }
 
     if ((*hHandleToFile)->p_ucCache != NULL)
-        HMU_fn_vFree(&(*hHandleToFile)->p_ucCache, 1);
-    HMU_fn_vFree(hHandleToFile, 1);
+        HMU_fn_vFree((void **)&(*hHandleToFile)->p_ucCache, 1);
+    HMU_fn_vFree((void **)hHandleToFile, 1);
     *hHandleToFile = NULL;
 }
 

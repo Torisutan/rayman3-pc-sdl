@@ -341,7 +341,7 @@ struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(
 
 void fn_vGetAllCharactersInContactWithThisZde(struct HIE_tdstSuperObject_* _hSuperObj, unsigned char _ucModuleOrCharacter, unsigned char _ucChannelNumber, struct HIE_tdstSuperObject_** _hSuperObjTable, unsigned short* _p_uwNumber, unsigned short _wMaterialMask)
 {
-    int lCurrentNumberOfObjects;
+    long lCurrentNumberOfObjects;
     int lMaxNumberOfObjects;
     struct COL_tdstCollideObject_* hGeoObj;
 

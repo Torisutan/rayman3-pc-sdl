@@ -88,7 +88,7 @@ void __cdecl fn_vMSSoundInit(struct tdstEngineObject_ *p_stObject, enum tdeObjec
     }
 }
 
-void fn_vMSSoundDesinit(struct tdstEngineObject_* p_stObject)
+void fn_vMSSoundDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     if (!p_stObject) {
         Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);

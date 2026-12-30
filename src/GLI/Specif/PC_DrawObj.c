@@ -147,10 +147,6 @@ struct GLI_tdstMaterial_ DAT_005e6c58;
     GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, 4, 0, 2); \
     DAT_007eb1e8 += 4
 
-struct GLI_tdstDrawMatrix_
-{
-	float a4_a4_f[4][4];
-};
 struct GLI_tdstDrawSprite_
 {
     struct { unsigned long a5_ulUnknown[5]; struct GLI_tdstMaterial_ **p_hMaterial; } *p_stElement;

@@ -54,7 +54,7 @@ void __cdecl fn_vFirstInitBrain(MS_tdxHandleToBrain h_Brain)
     h_Brain->bWarnMechanicsFlag = 0;
 }
 
-void fn_vBrainFree(void)
+void fn_vBrainFree(struct tdstEngineObject_* p_stObject)
 {
 }
 
@@ -96,7 +96,7 @@ void fn_vBrainInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ 
     }
 }
 
-void fn_vBrainDesinit(struct tdstEngineObject_* p_stObject)
+void fn_vBrainDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     if (!p_stObject) {
         Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(48, g_ucGameModuleId, 0, 14, -1, 255, 255, NULL);

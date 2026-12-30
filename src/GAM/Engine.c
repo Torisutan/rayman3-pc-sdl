@@ -211,7 +211,7 @@ void fn_vOneTrame(void)
             if (g_stEngineStructure.eEngineMode != 8)
             {
                 FUN_0047c000();
-                if (!GLD_bFlipDeviceWithSynchro(g_stEngineStructure.hGLDDevice, 254))
+                if (!GLD_bFlipDeviceWithSynchro(g_stEngineStructure.hGLDDevice, C_DefaultSynchro))
                     M_GameFatalError(E_uwGameCantFlipDevice);
             }
             fn_vActualizeEngineClock();

@@ -134,31 +134,6 @@ __inline float AGO_xDotProductVector4D(struct MTH4D_tdstVector_* p_stA, struct M
 	*pfDest++ = *pfSrc++; \
 }
 
-struct AGO_Part_ {
-    unsigned int ulType;
-    unsigned int AnimTime;
-    float fCreationTime;
-    float a3_fInitialPosition[4];
-    float a3_fPosition[4];
-    float a3_fDirection[4];
-    float a3_fAdditionnalVector[4];
-    struct GLI_tdstMaterial_ *AdditionnalMaterial;
-    float fScale[2];
-    float fAnimTimeScale;
-    float a2_fScaleSpeed[2];
-    float fShadeSpeed;
-    union {
-        float f_ZLimit;
-        float fTimeLimit;
-    } LimitParam;
-    struct GLI_tdstMaterial_ *VisualMaterial;
-    float Transparency;
-    unsigned int CreationFrame;
-    int pTempTexture;
-    unsigned int Displayed;
-    unsigned int Channel;
-};
-
 struct tdstFootStep_ {
     struct MTH4D_tdstVector_ Position;
     struct MTH4D_tdstVector_ Direction1;

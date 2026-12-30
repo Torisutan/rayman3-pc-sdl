@@ -29,7 +29,7 @@ void Erm_fn_v_PrintErrMsg(char* p_cTxt1, char* p_cTxt2) {}
 void Erm_fn_v_PrintErrMsgWithPersonalMsg(char* p_cTxt1, char* p_cTxt2, char* p_cTxt3) {}
 void GLI_vRemoveLights(void) {}
 /* no highlights on the PC: what is asked for is none */
-void GLI_xGetMaterialSpecularCoef(ACP_tdxHandleOfMaterial hMaterial, int* p_lSpecularExponent, struct GEO_tdstColor_* p_stColor)    /* FIX(BUGS.md#17) */
+void GLI_xGetMaterialSpecularCoef(ACP_tdxHandleOfMaterial hMaterial, long* p_lSpecularExponent, struct GEO_tdstColor_* p_stColor)    /* FIX(BUGS.md#17) */
 {
     *p_lSpecularExponent = 0;
     p_stColor->xR = p_stColor->xG = p_stColor->xB = p_stColor->xA = 0.0f;
@@ -47,7 +47,7 @@ void fn_vLightSavedValueSAI(struct tdstMSLight_* h_MSLight) {}
 void fn_vMSSoundSavedValueSAI(struct tdstMSSound_* h_MSSound) {}
 void fn_vSecondPassOfMindLoading(struct AI_tdstMind_* p_stMind, ACP_tdxBool _bPersoInFix, enum tdeObjectTreeInit_ _eObjectInit) {}
 
-int fn_s32RetObjectCoordinateNull(void) { return 0; }
+long fn_s32RetObjectCoordinateNull(long s32_ObjectId) { return 0; }
 long GLI_fn_lGetCurrentDisplayMode(void) { return 0; }
 struct _SND_tdstBlockEvent* SND_fn_pstGetLastEventForObjectTypeSound(int s32_TypeId) { return NULL; }
 int fn_bBbStartMonitoring(long lChannel) { return 0; }

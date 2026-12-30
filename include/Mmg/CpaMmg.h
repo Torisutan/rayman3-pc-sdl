@@ -12,6 +12,19 @@ struct tdstBlockInfo_ {
     int p_cMaxMem;
 };
 
+struct tdstCurrentModeInfo_{
+        unsigned char ucModuleId;
+        unsigned char ucMode;
+        void *p_vTdstBlockInfoOrTdstDynInfo;
+};
+
+struct tdstBlockInfoPriv_{
+        char * p_cBeginBlock;
+        char * p_cEndBlock;
+        char * p_cFirstFree;
+        char * p_cMaxMem;
+};
+
 extern unsigned char g_ucMmgModuleId;
 extern unsigned char g_ucErmNbOfModule;
 extern struct tdstBlockInfoPriv_* g_a_p_stMmgModuleBlocksInfo[255];

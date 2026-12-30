@@ -468,7 +468,7 @@ void MEC_fn_vBaseObstacleManagement(struct DNM_stDynamics* p_stDynamic, struct H
     struct MAT_tdstTransformation_ stInitialMatrix;
     struct MAT_tdstTransformation_* hInitialMatrix;
     struct MAT_tdstTransformation_* hCurrentMatrix;
-    int lObstacle;
+    long lObstacle;
 
     hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
     p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= 0x10;

@@ -11,6 +11,7 @@
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DrawList.h"
 #include "GLI/Specif/PC_DrawMat.h"
+#include "GLI/DevVpt.h"
 
 typedef int     BOOL;
 
@@ -31,26 +32,12 @@ static unsigned long g_bGLDSwapInProgress = 0;
 #define C_NB_MAX_DEVICES            16
 
 #define M_GLD_ParentDeviceHandle( hViewport ) (GLD_tdhDevice)((hViewport) / C_NB_MAX_VPT_IN_DEV);
-#define C_NB_MAX_VPT_IN_DEV         16
 typedef unsigned long    DWORD;
 
 #define M_GLD_NewViewportHandleFromOld( hDevice, hViewport ) (GLD_tdhViewport)( ((hDevice) * C_NB_MAX_VPT_IN_DEV) + (hViewport) );
 #define M_GLD_OldViewportHandle( hViewport ) (GLD_tdhViewport)( (hViewport) % C_NB_MAX_VPT_IN_DEV );
-struct GLD_stViewport
-{
-    struct GLD_tdstViewportAttributes_ stViewAttrib;
-    BOOL                                bIsLocked;
-};
 
 #define _szPersonalMsg_ "V5.9.0 - August 11th 1997"
-
-struct GLD_stDevice
-{
-    struct GLD_tdstDeviceAttributes_ stDevAttrib;
-    struct GLD_stViewport           *pstViewports[ C_NB_MAX_VPT_IN_DEV ];
-    int                              lWriteInProgress;
-    DWORD                            a7_dwPCReserved[7];
-};
 
 struct GLD_stDevice* g_pstGLDDevices[ C_NB_MAX_DEVICES ];
 
@@ -391,12 +378,12 @@ BOOL GLD_bGetViewportAttributes(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP, str
     return 1;
 }
 
-BOOL GLD_bBeginWriteToDevice(void)
+BOOL GLD_bBeginWriteToDevice(short hDevice)
 {
     return GLI_DRV_bBeginScene();
 }
 
-BOOL GLD_bEndWriteToDevice(void)
+BOOL GLD_bEndWriteToDevice(short hDevice, struct GLD_tdstViewportAttributes_* p_stAttr)
 {
     return GLI_DRV_bEndScene();
 }
@@ -458,7 +445,7 @@ void __cdecl GLD_PC_fn_vRestartFrameTimer(void)
     TMR_fn_wStartTimer((short)GLD_gs_wTimerForSmoothSyncro);
 }
 
-BOOL GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev, enum Synchro eSynchro)
+BOOL GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev, enum GLD_tdeSynchro_ eSynchro)
 {
     DAT_005e6afc++;
     g_bGLDBlockSwaping = 1;

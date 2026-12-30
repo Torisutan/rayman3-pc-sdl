@@ -7,12 +7,6 @@
 
 #include "GLI.h"
 
-struct ISI_tdstISILOD_ {
-    short xNbVertexRLI;
-    struct ISI_tdstColor_* d_stVertexRLI;
-    int d_fLightMapU;
-};
-
 unsigned char IPT_fn_ucGetFirstValidJoystick(void)
 {
     unsigned char ucReturn;

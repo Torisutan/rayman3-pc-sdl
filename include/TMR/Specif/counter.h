@@ -1,8 +1,6 @@
 #ifndef __TMR_SPECIF_COUNTER_H__
 #define __TMR_SPECIF_COUNTER_H__
 
-unsigned int TMR_fn_ulFastGetInternalCounter(void);
-
 #pragma warning(disable:4035)
 static __inline unsigned long TMR_fn_ulFastGetInternalCounter(void)
 {

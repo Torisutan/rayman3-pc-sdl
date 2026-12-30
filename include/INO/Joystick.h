@@ -1,6 +1,9 @@
 #ifndef __INO_JOYSTICK_H__
 #define __INO_JOYSTICK_H__
 
+struct HINSTANCE__;
+struct HWND__;
+
 struct stDevice;
 
 short INO_fn_wIsJoystickConnected(struct stDevice* _hDev);

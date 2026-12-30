@@ -11,6 +11,31 @@ struct MTH3D_tdstVector_;
 
 #define FLOAT_RANGED_RANDOM(x, y) ((x) + ((((float)rand()) * ((y) - (x))) * (1.0f / RAND_MAX)))
 
+struct AGO_Part_ {
+    unsigned int ulType;
+    unsigned int AnimTime;
+    float fCreationTime;
+    float a3_fInitialPosition[4];
+    float a3_fPosition[4];
+    float a3_fDirection[4];
+    float a3_fAdditionnalVector[4];
+    struct GLI_tdstMaterial_ *AdditionnalMaterial;
+    float fScale[2];
+    float fAnimTimeScale;
+    float a2_fScaleSpeed[2];
+    float fShadeSpeed;
+    union {
+        float f_ZLimit;
+        float fTimeLimit;
+    } LimitParam;
+    struct GLI_tdstMaterial_ *VisualMaterial;
+    float Transparency;
+    unsigned int CreationFrame;
+    int pTempTexture;
+    unsigned int Displayed;
+    unsigned int Channel;
+};
+
 extern struct GLI_tdstMaterial_* hVisualMaterial[3];
 extern unsigned char g_bInGameMenu;
 extern unsigned int AGO_G_CurrentVU1Frame;

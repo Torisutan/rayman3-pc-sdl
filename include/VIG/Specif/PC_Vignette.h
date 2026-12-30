@@ -1,6 +1,28 @@
 #ifndef __VIG_SPECIF_PC_VIGNETTE_H__
 #define __VIG_SPECIF_PC_VIGNETTE_H__
 
+struct GLI_PC_stProgressUi
+{
+    char                szName[0x208];
+    unsigned char       ucBitsPerPixel;
+    struct IDirect3DSurface8 *p_stSurface;
+    unsigned char      *p_ucBuffer;
+    long                lBufferDimC;
+    long                lBufferDim8;
+    unsigned char       ucProgressBarEnabled;
+    unsigned long       ulProgressBarDivisor;
+    unsigned long       ulProgressBarAccum;
+    unsigned long       ulProgressBarLastPos;
+    unsigned long       ulProgressBarCurPos;
+    unsigned long       ulBarXStart;
+    unsigned long       ulBarYStart;
+    unsigned long       ulBarXEnd;
+    unsigned long       ulBarYEnd;
+    float               a_xBorderBlend[4];
+    float               a_xBackgroundBlend[4];
+    float               a_xCornerBlend[4][4];
+};
+
 extern struct GLI_PC_stProgressUi VIG_g_stActualVignette;
 
 void VIG_fn_vDisplayVignette(unsigned char bFade);

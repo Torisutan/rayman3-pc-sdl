@@ -157,7 +157,7 @@ struct tdstNodeInterpret_* fn_p_stStopMorph(struct HIE_tdstSuperObject_* p_Super
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stIsMorphing(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue)
+struct tdstNodeInterpret_* fn_p_stIsMorphing(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
 {
     struct HIE_tdstSuperObject_* hNewSuperObjPerso;
     struct tdstGetSetParam_ stValue;

@@ -17,41 +17,6 @@
 #include "GLI/Specif/PC_DrawObj.h"
 #include "GLI/Specif/PC_Quads.h"
 
-struct AGO2_RainParticle_
-{
-    struct AGO_V4D_ Position;
-    struct AGO_V4D_ Direction;
-    float xTransparency;
-    unsigned int Flags;
-    unsigned int Pads[2];
-};
-
-struct AGO2_LeavesParticle_
-{
-    struct AGO_V4D_ Position;
-    struct AGO_V4D_ Direction;
-    struct AGO_V4D_ StillPosition;
-    struct AGO_V4D_ V1;
-    struct AGO_V4D_ V2;
-    struct AGO_V4D_ UsedV1;
-    struct AGO_V4D_ UsedV2;
-    struct AGO_V4D_ Parameters;
-    float xTransparency;
-    unsigned int Flags;
-    float Pads[2];
-};
-
-struct AGO2_BeeParticle_
-{
-    struct AGO_V4D_ Position;
-    struct AGO_V4D_ Direction;
-    float xTransparency;
-    unsigned int Flags;
-    int Pads[2];
-    struct AGO_V4D_ PreviousPosition;
-    struct AGO_V4D_ Parameters;
-};
-
 #define C_Quads 2000
 
 

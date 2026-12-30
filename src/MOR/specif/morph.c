@@ -32,23 +32,6 @@ __inline unsigned int MOR_fn_bIsMorphOver(struct MOR_stMorphStruct_* mp, float* 
 	HIE_M_vSetSuperObjectMember(_hSprObj, hLinkedObject.p_Void, _hObj);\
 }
 
-struct MOR_stMorphStruct_ {
-    unsigned char bInUse;
-    struct HIE_tdstSuperObject_* hActorSuperObject;
-    short xStartIndexInObjectTable;
-    short axEndIndexInObjectTable[10];
-    unsigned char ucMorphType;
-    unsigned char ucbMarkedForTermination;
-    int iNbMillisecond;
-    short xChannelIndex;
-    unsigned char ucNbTarget;
-    float axStart[10];
-    float axEnd[10];
-    float axCurrent[10];
-    struct PO_tdstPhysicalObject_* pOriginalPhysicalObject;
-    struct PO_tdstPhysicalObject_* pMorphedPhysicalObject;
-};
-
 struct MOR_stMorphStruct_ g_MorphTasksList[50];
 
 struct MOR_DEntry_ {

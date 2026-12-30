@@ -44,7 +44,7 @@ public:
     bool FUN_00419670(CUnknownDirectory &ro_Path, const CUnknownDirectory &ro_Name, tdpfnTest pfn_Test);
     bool FUN_004196c0(CUnknownDirectory &ro_Name);
     void FUN_004199a0(void);
-    bool FUN_00419a10(CUnknownDirectory &ro_Name);
+    bool FUN_00419a10(const CUnknownDirectory &ro_Name);
 
     bool f_bFindFile(const CUnknownDirectory &ro_Name, CUnknownDirectory &ro_Path)
     {
@@ -52,7 +52,9 @@ public:
     }
     bool f_bIsDirectory(const CUnknownDirectory &ro_Name)
     {
-        return FUN_00419670(CUnknownDirectory(""), ro_Name, FUN_00419430);
+        CUnknownDirectory o_Path("");
+
+        return FUN_00419670(o_Path, ro_Name, FUN_00419430);
     }
     void f_vAddCurrentDirectory(void)
     {
@@ -62,7 +64,12 @@ public:
             FUN_004110e0(a256_cDir);
     }
 
-    bool FUN_004110e0(const char *czName) { return FUN_004196c0(CUnknownDirectory(czName)); }
+    bool FUN_004110e0(const char *czName)
+    {
+        CUnknownDirectory o_Name(czName);
+
+        return FUN_004196c0(o_Name);
+    }
     bool FUN_00411200(const char *czName);
     bool FUN_00411320(char *czPath, const char *czName);
     bool FUN_00411580(const char *czName);

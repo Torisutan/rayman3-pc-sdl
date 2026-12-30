@@ -437,7 +437,7 @@ void fn_vTreatCameraHierarchy(struct HIE_tdstSuperObject_* hSuperObj, ACP_tdxBoo
     HIE_fn_bPopMatrix();
 }
 
-void fn_vEngine(void)
+void fn_vEngine(int lUnused)
 {
     unsigned char bSectorChange = TRUE;
     float xScale;

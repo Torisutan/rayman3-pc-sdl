@@ -73,7 +73,7 @@ char* (*a_p_fn_szNameFunction[217])(char*) =
 unsigned char bUseMultiPath = 0;
 char PLD_g_szAreaFileName[256];
 
-char* PLD_szFixName(void)
+char* PLD_szFixName(char *_szUnused)
 {
     return strcpy(PLD_g_szAreaFileName, "fix");
 }
@@ -102,7 +102,7 @@ char* PLD_szAnimationName(char* szName)
     return PLD_g_szAreaFileName;
 }
 
-char* PLD_szFixKeyFramesName(void)
+char* PLD_szFixKeyFramesName(char *_szUnused)
 {
     return strcpy(PLD_g_szAreaFileName, "FixKf");
 }

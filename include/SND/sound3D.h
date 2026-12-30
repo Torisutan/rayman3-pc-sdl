@@ -1,6 +1,8 @@
 #ifndef __SND_SOUND3D_H__
 #define __SND_SOUND3D_H__
 
+#include "SND/sndtype.h"
+
 struct HIE_tdstSuperObject_;
 
 int SND_fn_bGetStereoSound(void);
@@ -24,7 +26,6 @@ long SND_fn_hGetCurrentSoundHandle(void);
 long SND_fn_iDesInitSound(void);
 void SND_fn_vSetSwitchMaterial(int iNB);
 
-struct stMusicMarkerSlot;
 void __stdcall SND_fn_vSetNearestMicro(long bNearest);
 void __stdcall SND_fn_vPurgeDataDirectory(void);
 long __stdcall SND_fn_bAddDataDirectory(const char *czDir);

@@ -19,22 +19,6 @@
 #include "GLI/Specif/PC_DrawMat.h"
 #include "GLI/material.h"
 
-struct _JFFTXT_ {
-    int pString;
-    float a3_Pos[3];
-    float xTempSize;
-    unsigned int ulColor;
-    unsigned char ucTransparency;
-    unsigned char bFrozenDisplay;
-    unsigned char bOther;
-    int EffectParameter;
-    unsigned char ucForcedColor;
-    unsigned char DestinationViewport;
-    unsigned char ucDrawThisStringDuringPauseGame;
-    unsigned char ucDrawThisStringDuringPauseInventory;
-    unsigned char ucDrawThisStringDuringSaveGame;
-};
-
 float TXT_g_CurrentHeightRatio = 1.0f;
 float TXT_g_CurrentWidthRatio = 1.0f;
 float g_fInterLetterRatio = 1.0f;

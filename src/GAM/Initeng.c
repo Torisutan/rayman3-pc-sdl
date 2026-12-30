@@ -32,20 +32,6 @@
 #include "GLI/Specif/PC_DrawObj.h"
 
 
-enum tdeDisplayFixMode_
-{
- DFM_DisplayAll       = 0xff,
- DFM_DisplayHitPoints = 0x01,
- DFM_DisplayGameSave  = 0x02,
- DFM_DisplayNothing   = 0x00,
- DFM_NumberOfMode
-};
-enum tdeInputMode_
-{
- IM_Normal,
- IM_Commands,
- IM_NumberOfMode
-};
 void fn_vInitDeadLoop(void);
 
 struct _SND_tdstInitStruct {

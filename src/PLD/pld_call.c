@@ -55,27 +55,6 @@
 #include "GAM/specif/PC/LoadGame.h"
 #include "GAM/specif/PC/Initeng.h"
 void PLD_fn_vLoadFix(void);
-struct GLI_PC_stProgressUi
-{
-    char                szName[0x208];
-    unsigned char       ucBitsPerPixel;
-    struct IDirect3DSurface8 *p_stSurface;
-    unsigned char      *p_ucBuffer;
-    long                lBufferDimC;
-    long                lBufferDim8;
-    unsigned char       ucProgressBarEnabled;
-    unsigned long       ulProgressBarDivisor;
-    unsigned long       ulProgressBarAccum;
-    unsigned long       ulProgressBarLastPos;
-    unsigned long       ulProgressBarCurPos;
-    unsigned long       ulBarXStart;
-    unsigned long       ulBarYStart;
-    unsigned long       ulBarXEnd;
-    unsigned long       ulBarYEnd;
-    float               a_xBorderBlend[4];
-    float               a_xBackgroundBlend[4];
-    float               a_xCornerBlend[4][4];
-};
 
 #define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
 #define PLD_M_vRead(_xType, _xDest) \
@@ -100,68 +79,6 @@ struct stCharSettings {
     struct MAT_tdstTransformation_ tdstMatrix;
     unsigned long ulFlags;
     unsigned char ucTransparency;
-};
-
-union _tduRefRes {
-    unsigned int Id;
-    struct _tdstBlockResourceMem* pstPtr;
-};
-
-struct _SND_tdstBlockEvent {
-    unsigned int Id;
-    int eType;
-    union {
-        struct {
-            union _tduRefRes uResource;
-            struct {
-                int rDelta;
-            } stDeTune;
-        } stPlay;
-        struct {
-            union _SND_tduRefEvt uEvt;
-        } stStop;
-        struct {
-            union _SND_tduRefEvt uEvtStop;
-            union _SND_tduRefEvt uEvtGo;
-        } stStopNGo;
-        struct {
-            union _SND_tduRefEvt uEvtStop;
-            union _SND_tduRefEvt uEvtGo;
-            int iTime;
-        } stStopNGoFade;
-        struct {
-            union _tduRefRes uResource;
-            int CoefA;
-            int CoefB;
-            struct {
-                int rDelta;
-            } stDeTune;
-        } stExtraParam;
-        struct {
-            union _tduRefRes uResource;
-            int rtCoefPitch;
-            int rtCoefVol;
-            int rtCoefPan;
-        } stExtraAll;
-        struct {
-            int iIdEffect;
-        } stEffect;
-        struct {
-            int bConcernWithObjectType;
-            int lNewVolume;
-        } stChangeVolume;
-    } uParams;
-    int bStopable : 1;
-    int bDynamic : 1;
-};
-
-struct _stSPOLinks {
-    struct HIE_tdstSuperObject_* hFirstElementDyn;
-    struct HIE_tdstSuperObject_* hLastElementDyn;
-    int lNumberOfElementsDyn;
-    struct HIE_tdstSuperObject_* hNextBrotherDyn;
-    struct HIE_tdstSuperObject_* hPrevBrotherDyn;
-    struct HIE_tdstSuperObject_* hFatherDyn;
 };
 
 struct stStructDef_ g_stStructArray[242] =

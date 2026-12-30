@@ -442,7 +442,7 @@ char* MNC_fn_pcLoadAreaWithAllocator(char* _szAreaName, unsigned int _u32AreaId,
         *pu32Adr = (unsigned int)(g_a_pcAreaBasePointers[u32Area] + pstLinksTable[i].u32CMBOffset);
     }
 
-    HMU_fn_vFree(&pcPtrFile, 0);
+    HMU_fn_vFree((void **)&pcPtrFile, 0);
     return g_a_pcAreaBasePointers[_u32AreaId];
 }
 

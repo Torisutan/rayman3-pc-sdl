@@ -2,14 +2,33 @@
 #define __GLI_DEVVPT_H__
 
 #include "acp_base.h"
+#include "GLD/GLD_Pu1.h"
+#include "GLD/GLD_Pub.h"
 struct GLD_stDevice;
 struct GLD_tdstViewportAttributes_;
+
+#define C_NB_MAX_VPT_IN_DEV         16
+
+struct GLD_stViewport
+{
+    struct GLD_tdstViewportAttributes_ stViewAttrib;
+    int                                 bIsLocked;
+};
+
+struct GLD_stDevice
+{
+    struct GLD_tdstDeviceAttributes_ stDevAttrib;
+    struct GLD_stViewport           *pstViewports[ C_NB_MAX_VPT_IN_DEV ];
+    int                              lWriteInProgress;
+    unsigned long                    a7_dwPCReserved[7];
+};
+
 void __cdecl GLD_PC_fn_vRestartFrameTimer(void);
 struct GLD_stDevice * __cdecl GLD_pGetDevice(short hDev);
 void FUN_0046f6d0(struct GLD_tdstViewportAttributes_ *pstViewAttrib);
 
 struct GLD_tdstDeviceAttributes_;
-int GLD_bFlipDeviceWithSynchro(short hDev, enum Synchro eSynchro);
+int GLD_bFlipDeviceWithSynchro(short hDev, enum GLD_tdeSynchro_ eSynchro);
 int GLD_bIsDeviceHandleValid(short hDev);
 int GLD_bClearDevice(short hDev);
 int GLD_bCreateDevice(struct GLD_tdstDeviceAttributes_ *pstDevAttrib, short *p_hDev);

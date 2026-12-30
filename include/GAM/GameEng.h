@@ -28,7 +28,7 @@ void GAM_fn_vUpdateTooFarFlag(struct HIE_tdstSuperObject_* _hSO);
 void fn_vClearDynamicHierarchy(struct HIE_tdstSuperObject_* _hSOCurrentSector);
 void fn_vDesinitInactivePerso(void);
 void fn_vDestructAllFatherSonLinks(void);
-void fn_vEngine(void);
+void fn_vEngine(int lUnused);
 void fn_vReputCharacterSuperObjectAtTheWorld(struct HIE_tdstSuperObject_* h_SupObject);
 void fn_vToggleCinemascope(int bValue);
 void fn_vTreatCameraHierarchy(struct HIE_tdstSuperObject_* hSuperObj, ACP_tdxBool bForcedActivity);

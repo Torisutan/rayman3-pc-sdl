@@ -518,7 +518,7 @@ void TEXT_vComputeLengthOgString(char* p_szString, struct stTfmtStatus_* p_stSta
     p_stStatus->xScreenWidth = MTH_M_xMax(p_stStatus->xScreenWidth, xMaxScreenWidth);
 }
 
-char* TFMT_pszReadNextChar2(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, char * _pszCurrentChar, unsigned char* _p_ucReturnedChar, unsigned char* _p_bLineBreak, int bDisplayFullString, short * wCurrentChar, unsigned int* ulEvent, unsigned int** ulDelay, short * wCurrentChar4Channels, unsigned short* p_uwIndexOfChar)
+char* TFMT_pszReadNextChar2(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, char * _pszCurrentChar, unsigned char* _p_ucReturnedChar, unsigned char* _p_bLineBreak, int bDisplayFullString, short * wCurrentChar, unsigned int* ulEvent, unsigned long ** ulDelay, short * wCurrentChar4Channels, unsigned short* p_uwIndexOfChar)
 {
     unsigned char ucChar;
     unsigned short uwLenString;
@@ -757,7 +757,7 @@ void fn_vImplementChannelUpdate(struct HIE_tdstSuperObject_* _hSuperObjPerso, sh
     }
 }
 
-unsigned int TFMT_wPositionModulesAccordingToText2(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, char* _pszText, int _lStart, int _lEnd, unsigned char* bFirstTimeZ, short* pwCurrentChar, unsigned int* ulDelay)
+unsigned int TFMT_wPositionModulesAccordingToText2(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, char* _pszText, int _lStart, int _lEnd, unsigned char* bFirstTimeZ, short* pwCurrentChar, unsigned long * ulDelay)
 {
     struct tdst3dData_* h_Current3dData;
     short wCurrentChar = 0, wCurrentChar4Channels = 0;

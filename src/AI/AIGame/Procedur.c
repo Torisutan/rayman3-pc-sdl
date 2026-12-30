@@ -1994,7 +1994,7 @@ struct tdstNodeInterpret_* fn_p_stVisualMaterialProcedure(struct HIE_tdstSuperOb
     struct GLI_tdstMaterial_* hVisualMaterial;
     struct tdstNodeInterpret_* p_stTreeOrg = p_stTree;
     struct GEO_tdstColor_ stColor;
-    int lValue = 0;
+    long lValue = 0;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     hVisualMaterial = stParam.uDummy.uParam.hVisualMaterial;

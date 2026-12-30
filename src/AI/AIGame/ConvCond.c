@@ -3,7 +3,7 @@
 
 
 struct tdstConditionEntry_ {
-    struct tdstNodeInterpret_* (*p_fn_p_stConditionFunction)(struct HIE_tdstSuperObject_*, struct tdstNodeInterpret_*, int*);
+    tdp_fn_p_stConditionFunctionPtr p_fn_p_stConditionFunction;
     unsigned char bUltraCondtionFlag;
 };
 

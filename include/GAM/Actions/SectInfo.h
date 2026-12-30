@@ -26,7 +26,7 @@ void fn_vInsertLightInSectorList(struct HIE_tdstSuperObject_* hSector, struct HI
 void fn_vInsertObjectInSectorList(struct HIE_tdstSuperObject_* hSector, struct HIE_tdstSuperObject_* hCharacter);
 void fn_vRemoveObjectInSectorList(struct HIE_tdstSuperObject_* hCharacter);
 void fn_vSectInfoAlloc(struct tdstEngineObject_* p_stObject);
-void fn_vSectInfoCopyClone(void);
+void fn_vSectInfoCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdstEngineObject_* _p_stObjectSrc);
 void fn_vSectInfoDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);
 void fn_vSectInfoFree(struct tdstEngineObject_* p_stObject);
 void fn_vSectInfoInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);

@@ -616,7 +616,7 @@ char CAM_fnc_IsDirectionCorrect
 	return 1;
 }
 
-int CAM_fni_ComparePositions(void* _pv_Elem1, void* _pv_Elem2)
+int CAM_fni_ComparePositions(const void * _pv_Elem1, const void * _pv_Elem2)
 {
     float xPound1;
     float xPound2;

@@ -384,7 +384,6 @@ typedef struct _D3DGAMMARAMP
     WORD green[256];
     WORD blue[256];
 } D3DGAMMARAMP;
-typedef struct _D3DLIGHT8 D3DLIGHT8;
 typedef struct _D3DCOLORVALUE
 {
     float r;
@@ -392,6 +391,20 @@ typedef struct _D3DCOLORVALUE
     float b;
     float a;
 } D3DCOLORVALUE;
+typedef struct _D3DVECTOR
+{
+    float x;
+    float y;
+    float z;
+} D3DVECTOR;
+
+typedef struct _D3DLIGHT8
+{
+    DWORD Type;
+    D3DCOLORVALUE Diffuse, Specular, Ambient;
+    D3DVECTOR Position, Direction;
+    float Range, Falloff, Attenuation0, Attenuation1, Attenuation2, Theta, Phi;
+} D3DLIGHT8;
 typedef struct _D3DMATERIAL8
 {
     D3DCOLORVALUE Diffuse;

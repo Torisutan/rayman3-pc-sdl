@@ -340,7 +340,7 @@ void SAV2_fn_vSetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumb
                 case SAV2_eString:
                     p_szString = fn_szGetStringFromTextOrStringParam(p_stParamAI);
                     if (p_stElement->uData.p_szString != 0)
-                        FUN_00449780(p_stElement->uData.p_szString);
+                        FUN_00449780((void*)p_stElement->uData.p_szString);
                     p_stElement->uData.p_szString = (int)SAV2_fn_p_vMalloc(strlen(p_szString) + 1);
                     strcpy((char*)p_stElement->uData.p_szString, p_szString);
 
