@@ -34,6 +34,7 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 24 | `CAM_fn_p_stComputeTargetWithTgtPerso` (`AI/AIGame/CAM_Fnct.c`, retail: 0x004f471e) | Crash when a script asks for the target of a camera that has none. | The answer is copied from address 0. | The zero vector. |
 | 25 | `SCT_fn_vSendSectorWhereIAmToViewport` (`SCT/Sectdraw.c`, retail: 0x005022cc) | None seen; in the menu lights and characters are sorted out by a random number. | The culling results are only calculated outside the menu, but used in it as well. | "Partly visible": every object is tested. |
 | 26 | `FUN_005051a0` (`Ipt/ipt_main.c`, retail: 0x005051f0) | None seen; the state of the first key is cleared at the start. | The loop over the pads and the mouse counts to 18, but starts at entry 2 of 19. | To the end of the array. |
+| 27 | `fn_vCreateVertexBuffersOfFamilies` (`GAM/Initeng.c`, retail: 0x00443057) | None seen; an object that is not in the table reads the word behind it. | The loop compares the entry before it asks whether the table goes on. | The other order. |
 
 ## Open: a fix would change what the player sees, decided when the game runs
 

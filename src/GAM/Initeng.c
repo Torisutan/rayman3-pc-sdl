@@ -34,21 +34,6 @@
 
 void fn_vInitDeadLoop(void);
 
-struct _SND_tdstInitStruct {
-    int iNbIrxPath;
-    int ppchIrxPath;
-    int iNbIrxName;
-    int ppchIrxName;
-    struct _stIDisplay* pstIDisp;
-};
-
-struct _stIDisplay {
-    int (*pfn_iGsInitialize)(unsigned short, unsigned short, unsigned short);
-    void (*pfn_vStartLoop)(void);
-    void (*pfn_vEndLoop)(void);
-    void (*pfn_vTextDisplay)(int, int, char*);
-};
-
 struct stDynSpoInitialPosition {
     struct HIE_tdstSuperObject_* hDynSpo;
     struct MAT_tdstTransformation_ stMatrix;
@@ -171,7 +156,8 @@ void fn_vCreateVertexBuffersOfFamilies(long _lPass)
                         hPhysicalObject = hTable->d_stObjectsTable[i].h_Target;
                         hVisualSet = PO_fn_hGetVisualSet(hPhysicalObject);
                         GLI_vGetVisualSetLOD(hVisualSet, 0, &xThreshold, &hObject);
-                        for (ulObject = 0; hObject != GLI_g_d_hObjectsWithBuffers[ulObject] && ulObject < GLI_g_lNbObjectsWithBuffers; ulObject++)
+                        for (ulObject = 0;       /* FIX(BUGS.md#27) */
+                             ulObject < GLI_g_lNbObjectsWithBuffers && hObject != GLI_g_d_hObjectsWithBuffers[ulObject]; ulObject++)
                             ;
                         if (ulObject != GLI_g_lNbObjectsWithBuffers)
                             GLI_g_d_hRLIsOfObjectsWithBuffers[ulObject] = GLI_hGetRLI(hVisualSet, 0);
