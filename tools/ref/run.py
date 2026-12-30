@@ -5,6 +5,7 @@ is only read) and starts it in a window that is never shown and never takes the 
 It is muted, and videos are skipped.
 R3_WATCH=a variable or an address: every write to it goes to the log.
 SHOTS: a picture every so many frames, as PNG. Addresses in the log get the names of the functions."""
+import _winapi
 import bisect
 import concurrent.futures as cf
 import hashlib
@@ -134,6 +135,21 @@ def addresses(retail):
     return sorted((int(a, 16), s) for s, a in re.findall(r"(?m)^ 000[1-5]:[0-9a-f]{8}\s+(\S+)\s+([0-9a-f]{8}) ", text))
 
 
+def home(name):
+    """the folder a program runs in: links to the data, and saved games of its own, none at the start (R3_SAVES keeps them)"""
+    path = os.path.join(RUN, "home-" + name)
+    os.makedirs(path, exist_ok=True)
+    for d in ("Gamedatabin", "videos", "Drivers"):
+        if not os.path.isdir(os.path.join(path, d)):
+            _winapi.CreateJunction(os.path.join(RUN, d), os.path.join(path, d))
+    saves = os.path.join(path, "GAMEDATA", "SaveGame")
+    if os.path.isdir(saves) and not os.environ.get("R3_SAVES"):
+        for f in os.listdir(saves):
+            os.remove(os.path.join(saves, f))
+        os.rmdir(saves)
+    return path
+
+
 def main():
     args = sys.argv[1:]
     which = next((x for x in args if x in ("ours", "again", "Rayman3")), "Rayman3" if "retail" in args else "ours")
@@ -149,7 +165,7 @@ def main():
     watch = os.environ.get("R3_WATCH")
     if watch and not re.fullmatch("[0-9a-f]{8}", watch):
         os.environ["R3_WATCH"] = "%08x" % next(a for a, s in addresses(retail) if s in (watch, "_" + watch))
-    p = subprocess.run([launcher, numbers[0], dll, exe], env=dict({"R3_SKIP": "1"}, **os.environ, R3_SHOTS=numbers[1], R3_WHERE=str(max(1, int(numbers[0]) - 1))), capture_output=True, text=True)
+    p = subprocess.run([launcher, numbers[0], dll, exe], env=dict({"R3_SKIP": "1"}, **os.environ, R3_HOME=home(base), R3_SHOTS=numbers[1], R3_WHERE=str(max(1, int(numbers[0]) - 1))), capture_output=True, text=True)
     log = os.path.join(RUN, base + ".log")
     text = open(log, errors="replace").read() if os.path.exists(log) else ""
     table = addresses(retail)

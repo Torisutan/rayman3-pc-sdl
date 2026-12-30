@@ -39,9 +39,40 @@ def rounding(p, q):
         return False
 
 
+def pictures(name):
+    out = {}
+    for line in open(os.path.join(run.RUN, name + ".trace"), errors="replace"):
+        out.setdefault(int(line.split(" ", 1)[0]), []).append(line.rstrip("\n"))
+    return out
+
+
+def compare(names):
+    """the traced pictures: which are equal but for rounding, and the calls of the first that is not"""
+    a, b = (pictures(n) for n in names)
+    near, real = 0, []
+    for i in sorted(a.keys() & b.keys()):
+        x, y = a[i], b[i]
+        if len(x) == len(y):
+            same = [p == q or rounding(p, q) for p, q in zip(x, y)]
+            near += sum(p != q for p, q in zip(x, y)) if all(same) else 0
+            if all(same):
+                continue
+            x = [q if s else p for p, q, s in zip(x, y, same)]
+        if not real:
+            diff = list(difflib.unified_diff(y, x, names[1], names[0], n=4, lineterm=""))
+            open(os.path.join(run.RUN, "trace.diff"), "w").write("\n".join(diff))
+        real.append(i)
+    print("%d traced pictures, %d calls differ in rounding only, %d pictures differ: %s" % (len(a.keys() & b.keys()), near, len(real), " ".join(map(str, real[:12]))))
+    if real:
+        print("build/ref/run/trace.diff, picture %d:" % real[0])
+        print("\n".join(z[:200] for z in diff[:60]))
+
+
 def main():
     args = [a for a in sys.argv[1:] if "=" not in a and a != "twice"]
     env = dict(os.environ, R3_FRAMES=args[0], **{"R3_" + k: v for k, v in (a.split("=", 1) for a in sys.argv[1:] if "=" in a)})
+    if args[0] == "0":      # the traces that are there
+        return compare(("ours", "Rayman3"))
     run.folder()
     run.tools()
     run.build()
@@ -51,23 +82,17 @@ def main():
     names = ("ours", "again" if "twice" in sys.argv else "Rayman3")
     me = os.path.join(os.path.dirname(os.path.abspath(__file__)), "run.py")
     with cf.ThreadPoolExecutor(2) as ex:
-        for n, p in zip(names, ex.map(lambda n: subprocess.run([sys.executable, me, n, "75", *args[1:2]], env=env, capture_output=True, text=True), names)):
+        for n, p in zip(names, ex.map(lambda n: subprocess.run([sys.executable, me, n, "250", *args[1:2]], env=env, capture_output=True, text=True), names)):
             print(n + ":", (p.stdout + p.stderr[-600:]).strip())
     a, b = (frames(n) for n in names)
     common = sorted(set(a) & set(b))
     off = [i for i in common if a[i] != b[i]]
     print("%d and %d pictures, %d of %d differ%s" % (len(a), len(b), len(off), len(common), ", first %d: %s | %s" % (off[0], a[off[0]], b[off[0]]) if off else ""))
+    calls = [i for i in off if a[i].split(" hash ")[0] != b[i].split(" hash ")[0]]
+    if off:
+        print("another number of calls in %d%s" % (len(calls), ", first %d: %s | %s" % (calls[0], a[calls[0]], b[calls[0]]) if calls else ""))
     if env.get("R3_TRACE"):
-        x, y = (open(os.path.join(run.RUN, n + ".trace"), errors="replace").read().splitlines() for n in names)
-        near = 0
-        if len(x) == len(y):
-            for i, (p, q) in enumerate(zip(x, y)):
-                if p != q and rounding(p, q):
-                    near, x[i] = near + 1, q
-        diff = list(difflib.unified_diff(y, x, names[1], names[0], n=4, lineterm=""))
-        open(os.path.join(run.RUN, "trace.diff"), "w").write("\n".join(diff))
-        print("%d and %d calls, %d differ in rounding only, build/ref/run/trace.diff:" % (len(x), len(y), near))
-        print("\n".join(z[:200] for z in diff[:60]))
+        compare(names)
 
 
 if __name__ == "__main__":

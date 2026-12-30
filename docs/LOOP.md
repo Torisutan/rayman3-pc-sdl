@@ -35,7 +35,7 @@ Stop and ask only for what the user alone can decide. Bugs of the engine go into
 
 ## Steps
 
-- [ ] the first level equals retail's, picture by picture but for rounding (title screen and menu do: `KEYS=420:1:6,500:28:6,560:28:6`)
+- [ ] walk, jump and hit in the first level with scripted keys, equal to retail (the start is: 630 pictures, `python tools/ref/both.py 1300 0 "$(cat docs/keys-intro.txt)"`); in the runs of the MSVC build too
 - [ ] every file compiles with the current MSVC
 - [ ] every engine function of `build/ref/angles.txt` (`tools/ref/floats.py`) is in the maths test and equals retail in SSE
 - [ ] CMake: MSVC, then clang; the game runs like the reference

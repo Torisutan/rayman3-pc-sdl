@@ -146,10 +146,11 @@ states, vertex and index buffers, two small vertex shaders). These calls go behi
 - `tools/ref/run.py` runs the working tree, built with the original's compiler, and the retail program in the same way, hidden and muted
   (`tools/ref/run.c` answers for the Windows folder, registry, focus, DirectPlay). 2026-12-30: both play the first video with equal
   pictures and reach the title screen; with the virtual clock the title screen (685 pictures) and the menu up to the
-  name of a new game (640) are equal, every Direct3D call to the last bit; after that VC6, not the port, rounds our sums differently
+  name of a new game are equal, every Direct3D call to the last bit; the first level (630 pictures) has the same calls in every
+  picture and differs in rounding only, where VC6 orders the sums of our portable C differently
   (`tools/ref/both.py`).
 - 15 bugs of the engine fixed, 3 open; 17 errors of the decompilation, 14 corrected. The fixes have been compared with retail up to the
-  title screen only.
+  start of the first level.
 - `tools/bugscan.py`: run it again when more files compile.
 - `tools/ref/listing.py FUNCTION`: the original compiler's floating-point code of a function, to read the order of a sum.
 - `MTH_M_xSin` no longer rounds. Its other uses (about 40, most in `Ago/AGO.c`) are not checked yet; `MTH_M_xCos` still rounds.

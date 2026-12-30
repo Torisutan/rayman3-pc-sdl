@@ -244,8 +244,9 @@ static LONG WINAPI h_BinkWaitReal(void *p) { return gs_bVirtual ? h_BinkWait(p) 
 static long gs_lTraceFirst = -1, gs_lTraceLast = -2;
 static DWORD gs_dwHash = 2166136261u, gs_dwDraws, gs_dwCalls;
 static FILE *gs_pTrace, *gs_pFrames;
-static void *gs_a_pvSeen[8192];
-static int gs_iSeen;
+/* textures and buffers: a number at the first use, and what they were made as. An address that is given out again is a new object. */
+static struct { void *pv; int iNumber; char szWhat[28]; } gs_a_stObjects[16384];
+static int gs_iObjects, gs_iUsed;
 
 static DWORD fn_dwHash(DWORD h, const void *pv, UINT n)
 {
@@ -256,18 +257,35 @@ static DWORD fn_dwHash(DWORD h, const void *pv, UINT n)
     return h;
 }
 
-static int fn_iObject(void *pv)
+static void fn_vCreated(HRESULT hr, void **ppv, const char *szFormat, ...)
 {
+    va_list pArgs;
+    int i;
+
+    if (hr < 0 || !ppv || (i = InterlockedIncrement((long *)&gs_iObjects) - 1) >= 16384)
+        return;
+    va_start(pArgs, szFormat);
+    _vsnprintf(gs_a_stObjects[i].szWhat, sizeof(gs_a_stObjects[i].szWhat) - 1, szFormat, pArgs);
+    va_end(pArgs);
+    gs_a_stObjects[i].pv = *ppv;
+}
+
+static const char *fn_szObject(void *pv)
+{
+    static char a_sz[4][48];
+    static int k;
     int i;
 
     if (!pv)
-        return 0;
-    for (i = 0; i < gs_iSeen; i++)
-        if (gs_a_pvSeen[i] == pv)
-            return i + 1;
-    if (gs_iSeen < 8192)
-        gs_a_pvSeen[gs_iSeen++] = pv;
-    return gs_iSeen;
+        return "none";
+    for (i = min(gs_iObjects, 16384) - 1; i >= 0 && gs_a_stObjects[i].pv != pv; i--)     /* the youngest with this address */
+        ;
+    if (i < 0)
+        return "unknown";
+    if (!gs_a_stObjects[i].iNumber)
+        gs_a_stObjects[i].iNumber = ++gs_iUsed;
+    sprintf(a_sz[k = (k + 1) & 3], "#%d:%s", gs_a_stObjects[i].iNumber, gs_a_stObjects[i].szWhat);
+    return a_sz[k];
 }
 
 static long gs_lStackFrame, gs_lStackFirst, gs_lStackCall;     /* R3_STACK=PICTURE:LINE: who made a call and the two after it */
@@ -339,8 +357,29 @@ static void fn_vBuffer(const char *szWhat, UINT a, DWORD b, DWORD c, DWORD *p)
         fn_vLogStack(p);
     }
 }
-M_Hook(23, CreateVertexBuffer, (void *d, UINT n, DWORD u, DWORD f, DWORD p, void **pp), (d, n, u, f, p, pp), fn_vBuffer("vertices", n, u, f, (DWORD *)&d))
-M_Hook(24, CreateIndexBuffer, (void *d, UINT n, DWORD u, DWORD f, DWORD p, void **pp), (d, n, u, f, p, pp), fn_vBuffer("indices", n, u, f, (DWORD *)&d))
+static HRESULT WINAPI t_CreateTexture(void *d, UINT w, UINT h, UINT l, DWORD u, DWORD f, DWORD p, void **pp)
+{
+    HRESULT hr = ((HRESULT (WINAPI *)(void *, UINT, UINT, UINT, DWORD, DWORD, DWORD, void **))gs_a_pvDevice[20])(d, w, h, l, u, f, p, pp);
+
+    fn_vCreated(hr, pp, "%ux%u/%u.%lx", w, h, l, f);
+    return hr;
+}
+static HRESULT WINAPI t_CreateVertexBuffer(void *d, UINT n, DWORD u, DWORD f, DWORD p, void **pp)
+{
+    HRESULT hr = ((HRESULT (WINAPI *)(void *, UINT, DWORD, DWORD, DWORD, void **))gs_a_pvDevice[23])(d, n, u, f, p, pp);
+
+    fn_vBuffer("vertices", n, u, f, (DWORD *)&d);
+    fn_vCreated(hr, pp, "%u.%lx", n, f);
+    return hr;
+}
+static HRESULT WINAPI t_CreateIndexBuffer(void *d, UINT n, DWORD u, DWORD f, DWORD p, void **pp)
+{
+    HRESULT hr = ((HRESULT (WINAPI *)(void *, UINT, DWORD, DWORD, DWORD, void **))gs_a_pvDevice[24])(d, n, u, f, p, pp);
+
+    fn_vBuffer("indices", n, u, f, (DWORD *)&d);
+    fn_vCreated(hr, pp, "%u.%lx", n, f);
+    return hr;
+}
 M_Hook(31, SetRenderTarget, (void *d, void *a, void *b), (d, a, b), fn_vTrace("SetRenderTarget"))
 M_Hook(36, Clear, (void *d, DWORD n, void *r, DWORD f, DWORD c, float z, DWORD s), (d, n, r, f, c, z, s), fn_vTrace("Clear %lu %lx %08lx %g %lu", n, f, c, z, s))
 M_Hook(37, SetTransform, (void *d, DWORD t, const float *m), (d, t, m), fn_vTrace("SetTransform %lu%s", t, fn_szFloats(m, 16)))
@@ -349,7 +388,7 @@ M_Hook(42, SetMaterial, (void *d, const float *m), (d, m), fn_vTrace("SetMateria
 M_Hook(44, SetLight, (void *d, DWORD i, const DWORD *l), (d, i, l), fn_vTrace("SetLight %lu type %lu%s", i, l[0], fn_szLight(l)))
 M_Hook(46, LightEnable, (void *d, DWORD i, BOOL b), (d, i, b), fn_vTrace("LightEnable %lu %d", i, b))
 M_Hook(50, SetRenderState, (void *d, DWORD t, DWORD v), (d, t, v), fn_vTrace("SetRenderState %lu %lx", t, v))
-M_Hook(61, SetTexture, (void *d, DWORD i, void *t), (d, i, t), fn_vTrace("SetTexture %lu #%d", i, fn_iObject(t)))
+M_Hook(61, SetTexture, (void *d, DWORD i, void *t), (d, i, t), fn_vTrace("SetTexture %lu %s", i, fn_szObject(t)))
 M_Hook(63, SetTextureStageState, (void *d, DWORD i, DWORD t, DWORD v), (d, i, t, v), fn_vTrace("SetTextureStageState %lu %lu %lx", i, t, v))
 M_Hook(70, DrawPrimitive, (void *d, DWORD t, UINT f, UINT n), (d, t, f, n), gs_dwDraws++; fn_vTrace("DrawPrimitive %lu %u %u", t, f, n))
 M_Hook(71, DrawIndexedPrimitive, (void *d, DWORD t, UINT m, UINT v, UINT f, UINT n), (d, t, m, v, f, n), gs_dwDraws++; fn_vTrace("DrawIndexedPrimitive %lu %u %u %u %u", t, m, v, f, n))
@@ -358,14 +397,14 @@ M_Hook(73, DrawIndexedPrimitiveUP, (void *d, DWORD t, UINT m, UINT v, UINT n, co
        gs_dwDraws++; fn_vTrace("DrawIndexedPrimitiveUP %lu %u %u %u %u %08lx %08lx", t, m, v, n, s, fn_dwHash(0, x, (f == 101 ? 2 : 4) * fn_uiVertices(t, n)), fn_dwHash(0, (const BYTE *)p + m * s, s * v)))
 M_Hook(76, SetVertexShader, (void *d, DWORD h), (d, h), fn_vTrace("SetVertexShader %lx", h))
 M_Hook(79, SetVertexShaderConstant, (void *d, DWORD r, const float *p, DWORD n), (d, r, p, n), fn_vTrace("SetVertexShaderConstant %lu %lu%s", r, n, fn_szFloats(p, n > 4 ? 16 : n * 4)))
-M_Hook(83, SetStreamSource, (void *d, UINT i, void *b, UINT s), (d, i, b, s), fn_vTrace("SetStreamSource %u #%d %u", i, fn_iObject(b), s))
-M_Hook(85, SetIndices, (void *d, void *b, UINT v), (d, b, v), fn_vTrace("SetIndices #%d %u", fn_iObject(b), v))
+M_Hook(83, SetStreamSource, (void *d, UINT i, void *b, UINT s), (d, i, b, s), fn_vTrace("SetStreamSource %u %s %u", i, fn_szObject(b), s))
+M_Hook(85, SetIndices, (void *d, void *b, UINT v), (d, b, v), fn_vTrace("SetIndices %s %u", fn_szObject(b), v))
 M_Hook(88, SetPixelShader, (void *d, DWORD h), (d, h), fn_vTrace("SetPixelShader %lx", h))
 M_Hook(91, SetPixelShaderConstant, (void *d, DWORD r, const float *p, DWORD n), (d, r, p, n), fn_vTrace("SetPixelShaderConstant %lu %lu%s", r, n, fn_szFloats(p, n > 4 ? 16 : n * 4)))
 
 static struct { int iIndex; void *pvNew; } gs_a_stTrace[] =
 {
-    { 23, t_CreateVertexBuffer }, { 24, t_CreateIndexBuffer }, { 31, t_SetRenderTarget }, { 36, t_Clear }, { 37, t_SetTransform }, { 40, t_SetViewport }, { 42, t_SetMaterial }, { 44, t_SetLight },
+    { 20, t_CreateTexture }, { 23, t_CreateVertexBuffer }, { 24, t_CreateIndexBuffer }, { 31, t_SetRenderTarget }, { 36, t_Clear }, { 37, t_SetTransform }, { 40, t_SetViewport }, { 42, t_SetMaterial }, { 44, t_SetLight },
     { 46, t_LightEnable }, { 50, t_SetRenderState }, { 61, t_SetTexture }, { 63, t_SetTextureStageState }, { 70, t_DrawPrimitive },
     { 71, t_DrawIndexedPrimitive }, { 72, t_DrawPrimitiveUP }, { 73, t_DrawIndexedPrimitiveUP }, { 76, t_SetVertexShader },
     { 79, t_SetVertexShaderConstant }, { 83, t_SetStreamSource }, { 85, t_SetIndices }, { 88, t_SetPixelShader }, { 91, t_SetPixelShaderConstant }
@@ -494,6 +533,14 @@ static void *WINAPI h_Direct3DCreate8(UINT uiVersion)
 }
 
 /* ---- what belongs to the user or to the installation ---- */
+
+static BOOL WINAPI h_SetCurrentDirectoryA(const char *szPath)
+{
+    char szHome[MAX_PATH];
+
+    fn_vLog("folder %s", szPath);
+    return SetCurrentDirectoryA(GetEnvironmentVariableA("R3_HOME", szHome, sizeof(szHome)) && strchr(szPath, ':') ? szHome : szPath);
+}
 
 static UINT WINAPI h_GetWindowsDirectoryA(char *szPath, UINT uiSize)
 {
@@ -658,7 +705,7 @@ static void WINAPI h_OutputDebugStringA(const char *sz) { fn_vLog("debug %s", sz
 
 static struct { const char *szName; void *pvNew; void **p_pvOld; } gs_a_stHook[] =
 {
-    { "GetWindowsDirectoryA", h_GetWindowsDirectoryA }, { "MessageBoxA", h_MessageBoxA }, { "ClipCursor", h_ClipCursor },
+    { "GetWindowsDirectoryA", h_GetWindowsDirectoryA }, { "SetCurrentDirectoryA", h_SetCurrentDirectoryA }, { "MessageBoxA", h_MessageBoxA }, { "ClipCursor", h_ClipCursor },
     { "CreateWindowExA", h_CreateWindowExA }, { "ShowWindow", h_ShowWindow }, { "SetWindowPos", h_SetWindowPos },
     { "QueryPerformanceFrequency", h_QueryPerformanceFrequency }, { "QueryPerformanceCounter", h_QueryPerformanceCounter },
     { "GetTickCount", h_GetTickCount }, { "timeGetTime", h_GetTickCount }, { "GetLocalTime", h_GetLocalTime }, { "GetSystemTime", h_GetSystemTime },
@@ -790,6 +837,8 @@ int main(int argc, char **argv)
     sprintf(szCommand, "\"%s\"", argv[3]);
     strcpy(szFolder, argv[3]);
     *strrchr(szFolder, '\\') = 0;
+    if (getenv("R3_HOME"))
+        strcpy(szFolder, getenv("R3_HOME"));
     if (!CreateProcessA(argv[3], szCommand, NULL, NULL, FALSE, CREATE_SUSPENDED | IDLE_PRIORITY_CLASS, NULL, szFolder, &stStart, &stProcess))
     {
         printf("does not start: %lu\n", GetLastError());
