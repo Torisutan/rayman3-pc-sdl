@@ -252,7 +252,7 @@ void FUN_0048d280(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
     xDiffX = GLI_g_stXVect.xX - GLI_g_stYVect.xX;
     xDiffY = GLI_g_stXVect.xY - GLI_g_stYVect.xY;
     xDiffZ = GLI_g_stXVect.xZ - GLI_g_stYVect.xZ;
-    ulStep = DAT_00637da0;
+    ulStep = GLI_g_ulNbHatchTextures;
     for (i = 0; i < ulNbParticles; i += ulStep)
     {
         if (d_stParticles[i].ucType == GLI_C_ucHatchDoubled)
@@ -336,7 +336,7 @@ void FUN_0048d760(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
     xDiffY = 0.0f;
     xDiffZ = 0.0f;
     bNewAxis = TRUE;
-    ulStep = DAT_00637da0;
+    ulStep = GLI_g_ulNbHatchTextures;
     if (DAT_007e6414 != NULL)
     {
         for (i = 0; i < ulNbParticles; i += ulStep)
@@ -443,7 +443,7 @@ void FUN_0048dbc0(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_
         xSizeY = 0.01f;
     GLI_v_CalculateInverseCamMat(&stInverse, GLI_g_p_stCurrentViewport);
     FUN_0048cb60(hMaterial, xSizeX, xSizeY, GLI_g_p_stCurrentViewport, 1);
-    ulStep = DAT_00637da0;
+    ulStep = GLI_g_ulNbHatchTextures;
     xStepU = -xStepU;
     xStepV = -xStepV;
     xSumX = 0.0f;
@@ -569,7 +569,7 @@ void GLI_vDrawHatchedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
         hISI = NULL;
     xDistance = FUN_0048e150(&GLI_BIG_GLOBALS->p_stObj->xBoudingSphereCenter, GLI_BIG_GLOBALS->p_stObj->xBoudingSphereRadius);
     DAT_00637db4 = 0;
-    DAT_00637da0 = 0;
+    GLI_g_ulNbHatchTextures = 0;
     if (xDistance > 70.0f)
         return;
     DAT_00637db8 = FALSE;
@@ -682,9 +682,9 @@ void GLI_vDrawHatchedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
         DAT_00637db0 = ulNbLines;
     else
         DAT_00637db0 = (unsigned long)(MTH_tdllInteger)((float)ulNbLines * (1.0f - (xDistance - 30.0f) * 0.025f));
-    DAT_00637da0 = p_stElement->hVisualMaterial->uwNumberOfDisplayNode ? p_stElement->hVisualMaterial->uwNumberOfDisplayNode : 1;
+    GLI_g_ulNbHatchTextures = p_stElement->hVisualMaterial->uwNumberOfDisplayNode ? p_stElement->hVisualMaterial->uwNumberOfDisplayNode : 1;
     GLI_g_bLightingIsOff = TRUE;
-    for (DAT_00637da4 = 0; DAT_00637da4 < DAT_00637da0; DAT_00637da4++)
+    for (DAT_00637da4 = 0; DAT_00637da4 < GLI_g_ulNbHatchTextures; DAT_00637da4++)
     {
         if (DAT_005bfb14)
         {

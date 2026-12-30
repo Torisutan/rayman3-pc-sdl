@@ -68,7 +68,7 @@ Stop and ask only for what the user alone can decide. Bugs of the engine go into
 ## Steps
 
 - [ ] gcc and clang on Linux, `tools/gcc.py`, `tools/gcc.py clang`: 0 errors. C and C++. The `char` of the sound scripts was read: every instruction takes it as `unsigned char`, the sign matters nowhere (bugs 42 and 43 came of it). `-Wconversion` was read where the level is loaded and saved (`FIL`, `PLD`, `MMG`, `SCT`, `GamSave2.c`, `LoadGame.c`, `Initeng.c`; of the sign changes only the kinds): nothing is lost. A saved field holds up to 255 entries, its count is one byte in the file too. All kinds were read on 2026-12-30 (bugs 34 to 37) except `unused-parameter`, which is C4100; the variables that are set and never used are the programmers' own. Left on purpose: `bitwise-instead-of-logical` (both sides read their parameters), the conditions of the open bugs. Undefined behaviour while the game runs: `tools/build.py clang-ubsan -DR3_UBSAN=ON`, then `tools/ref/sanitize.py` with `R3_PORT=clang-ubsan`. Its result over all levels is `build/ref/clang-ubsan.txt`; left on purpose: the macros of DirectX 8, `a_stMatrix - 1` in `PC_DrawList.c`, the flat water in `PC_WaterFx.cpp`
-- [ ] names, file by file from the table. Done: `PC_DrawList.c`, `PC_DrawObj.c`, `PC_DrawBuf.c`, `DisplayMenu2D.c`, `SnapShot.c`, `PC_WaterEffect.c`, `PC_WaterFx.cpp`, `PC_FireFx.cpp`, `PC_GrassFx.cpp`, `PC_HeatFx.c`, `PC_HatchLines.c`. `FUN_00419300` is one address for several classes: rename it by hand per class and give `same.py` `FUN_00419300=NEW`. Before a name is made up, look in the module's header for a declaration without a definition: it may be Ubisoft's own (`fn_vDisplayScrollTextMenu2D`). `ucTransparencyIsDeformed` and `ucIsDeformed` of the object are named after the message "The deformable objects have more uv layers"; the data sets them, what tells the two apart is a guess. `GLI_g_xAddedBrightness` is never written, `ulSpecialDrawFlags` come from the texture names (`_reflect1`, `_reflect2`, `_heatfx`)
+- [ ] names, file by file from the table. Done: `PC_DrawList.c`, `PC_DrawObj.c`, `PC_DrawBuf.c`, `DisplayMenu2D.c`, `SnapShot.c`, `PC_WaterEffect.c`, `PC_WaterFx.cpp`, `PC_FireFx.cpp`, `PC_GrassFx.cpp`, `PC_HeatFx.c`, `PC_HatchLines.c`, `PC_ShadowVol.c`, `PC_Stencil.c`. `FUN_00419300` is one address for several classes: rename it by hand per class and give `same.py` `FUN_00419300=NEW`. Before a name is made up, look in the module's header for a declaration without a definition: it may be Ubisoft's own (`fn_vDisplayScrollTextMenu2D`). `ucTransparencyIsDeformed` and `ucIsDeformed` of the object are named after the message "The deformable objects have more uv layers"; the data sets them, what tells the two apart is a guess. `GLI_g_xAddedBrightness` is never written, `ulSpecialDrawFlags` come from the texture names (`_reflect1`, `_reflect2`, `_heatfx`)
 - [ ] CPA's basic types in place of the decompiler's `int`, `long`, `float`, `unsigned char`: `MTH_tdxReal`, `ACP_tdxBool`, `ACP_tdxIndex`, the handles; module by module, by tool, `same.py` proves that no code changes
 - [ ] no raw values: numbers that stand for something become members of an enum or named constants, flags get names, offsets into bytes become struct fields; where the enum is missing, it is defined (rule of the user, 2026-12-30). `tools/trim.py` counts what is left
 - [ ] platform code into `<MODULE>/Specif`
@@ -90,10 +90,10 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 <!-- counts -->
 | What | Start | Now |
 |---|---|---|
-| generic names | 1303 | 863 |
+| generic names | 1303 | 829 |
 | prototypes of other files' functions in .c files | 384 | 59 |
 | variables of other files declared in .c files | 102 | 7 |
-| types defined in .c files | 191 | 125 |
+| types defined in .c files | 191 | 123 |
 | declarations inside functions | 36 | 7 |
 | calls of the folded empty function | 39 | 0 |
 | inline assembly | 21 | 5 |
@@ -111,9 +111,8 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 | File | Left | Most of it |
 |---|---|---|
 | `src/SND/sndcunknownadpcm1.cpp` | 43 | 41 generic, 2 prototypes of other files' functions in .c files |
-| `src/GLI/Specif/PC_ShadowVol.c` | 38 | 35 generic, 3 types defined in .c files |
-| `src/GAM/specif/PC/Initeng.c` | 37 | 37 generic |
 | `src/FIL/Specif/PC_ConcatFile.c` | 36 | 30 generic, 6 types defined in .c files |
+| `src/GAM/specif/PC/Initeng.c` | 36 | 36 generic |
 | `src/SND/sndcpcstreamwavresobj.cpp` | 31 | 31 generic |
 | `src/Ago/AGO3.cpp` | 30 | 17 generic, 12 prototypes of other files' functions in .c files |
 | `src/GAM/GamSave2.c` | 30 | 29 generic, 1 files outside Specif that use Windows |
@@ -122,4 +121,5 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 | `src/GLI/Tex.c` | 25 | 24 generic, 1 files outside Specif that use Windows |
 | `src/VID/Specif/VID_Specif.c` | 24 | 23 generic, 1 types defined in .c files |
 | `src/PLD/pld_call.c` | 23 | 17 generic, 3 types defined in .c files |
+| `src/SND/sndcpcstaticsound.cpp` | 22 | 20 generic, 1 volatile, register |
 <!-- end -->

@@ -75,8 +75,8 @@ struct GLI_tdstInternalGlobalValuesFor3dEngine_ {
     int lDisplayMenuIsDetected;
 
     float xGlobalAlpha;
-    int lUnknown_5A6D4;
-    int lUnknown_5A6D8;
+    int lModifierIntensity1;
+    int lModifierIntensity2;
     short xCurrentElement;
     int lActiveEffects;
     int lAllowedEffects;

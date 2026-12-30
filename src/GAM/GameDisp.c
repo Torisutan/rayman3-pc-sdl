@@ -103,7 +103,7 @@ signed char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex)
 
     cReturn = 1;
     GLD_bBeginWriteToDevice(g_stEngineStructure.hGLDDevice);
-    FUN_0048ca60();
+    GLI_vResetShadowVolumes();
     GLI_vResetDrawLists();
     if (!GLD_bRequestWriteToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucIndex], &g_stEngineStructure.a_stViewportAttr[_ucIndex], &bWriteEnabled))
     {
@@ -131,7 +131,7 @@ signed char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex)
             GLI_xSendListToViewport(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
             GLI_vResetDrawLists();
             HIE_fn_vInitMatrixStack();
-            FUN_0048caa0(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
+            GLI_vDrawDynamicShadows(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
             GLI_vDrawAurasOfCheapCharacters(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
             GLD_bEndWriteToDevice(g_stEngineStructure.hGLDDevice, &g_stEngineStructure.a_stViewportAttr[_ucIndex]);
         }

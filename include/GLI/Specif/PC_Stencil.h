@@ -3,12 +3,12 @@
 
 struct GLD_tdstViewportAttributes_;
 
-void FUN_00496bf0(void);
+void GLI_vClearStencil(void);
 void GLI_vBeginStencilOfObject(void);
 void GLI_vEndStencilOfObject(void);
-void FUN_00496cb0(struct GLD_tdstViewportAttributes_ *p_stVpt);
-void FUN_00496d50(struct GLD_tdstViewportAttributes_ *p_stVpt);
-void FUN_00496ee0(struct GLD_tdstViewportAttributes_ *p_stVpt);
-void FUN_00496f30(struct GLD_tdstViewportAttributes_ *p_stVpt);
+void GLI_vEndShadowVolumes(struct GLD_tdstViewportAttributes_ *p_stVpt);
+void GLI_vBeginFrontOfShadowVolumes(struct GLD_tdstViewportAttributes_ *p_stVpt);
+void GLI_vBeginBackOfShadowVolumes(struct GLD_tdstViewportAttributes_ *p_stVpt);
+void GLI_vSelectShadowedPixels(struct GLD_tdstViewportAttributes_ *p_stVpt);
 
 #endif

@@ -6,7 +6,7 @@
 
 #define C_StencilStart 0x7F
 
-void FUN_00496bf0(void)
+void GLI_vClearStencil(void)
 {
     GLI_g_p_stD3DDevice->lpVtbl->Clear(GLI_g_p_stD3DDevice, 0, NULL, D3DCLEAR_STENCIL, 0, 0.0f, C_StencilStart);
 }
@@ -29,7 +29,7 @@ void GLI_vEndStencilOfObject(void)
     GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILENABLE, FALSE);
 }
 
-void FUN_00496cb0(struct GLD_tdstViewportAttributes_ *p_stVpt)
+void GLI_vEndShadowVolumes(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILENABLE, FALSE);
     if (GLI_g_stRenderStates.ulZWriteEnable != TRUE)
@@ -50,7 +50,7 @@ void FUN_00496cb0(struct GLD_tdstViewportAttributes_ *p_stVpt)
     }
 }
 
-void FUN_00496d50(struct GLD_tdstViewportAttributes_ *p_stVpt)
+void GLI_vBeginFrontOfShadowVolumes(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     if (GLI_g_stRenderStates.ulZWriteEnable != FALSE)
     {
@@ -93,7 +93,7 @@ void FUN_00496d50(struct GLD_tdstViewportAttributes_ *p_stVpt)
     }
 }
 
-void FUN_00496ee0(struct GLD_tdstViewportAttributes_ *p_stVpt)
+void GLI_vBeginBackOfShadowVolumes(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILPASS, D3DSTENCILOP_DECR);
     if (GLI_g_stRenderStates.xCullMode != (float)D3DCULL_CW)
@@ -103,7 +103,7 @@ void FUN_00496ee0(struct GLD_tdstViewportAttributes_ *p_stVpt)
     }
 }
 
-void FUN_00496f30(struct GLD_tdstViewportAttributes_ *p_stVpt)
+void GLI_vSelectShadowedPixels(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     if (GLI_g_stRenderStates.ulZWriteEnable != FALSE)
     {

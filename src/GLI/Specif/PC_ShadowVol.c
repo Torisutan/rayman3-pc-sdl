@@ -20,80 +20,66 @@
 ACP_tdxHandleOfMaterial  GLI_g_hShadowMaterial;
 
 unsigned long            GLI_g_ulDynShadowCpt;
-unsigned long            DAT_005f5ea0;
-unsigned long            DAT_005f5ea4;
-unsigned long            DAT_005f5ea8;
-unsigned long            DAT_007e7270;
-
-typedef struct GLI_tdstShadowVolume_ {
-    long lUnknown00;
-    void *p_vElement;
-    struct MTH4D_tdstMatrix_ *p_stMatrix;
-    struct GEO_tdstGeometricObject_ *p_stObj;
-    unsigned long ulNbPoints;
-    unsigned long ulNbFaces;
-    struct MTH3D_tdstVector_ *d_stPoints;
-    struct GEO_tdstTripledIndex_ *d_stFaces;
-    struct MAT_tdstTransformation_ *p_stTransformation;
-} GLI_tdstShadowVolume;
-
-typedef struct GLI_tdstShadowEdge_ {
-    short xPoint1;
-    short xPoint2;
-} GLI_tdstShadowEdge;
+unsigned long            GLI_g_ulNbShadowVolumes;
+unsigned long            GLI_g_ulNbShadowFaces;
+unsigned long            GLI_g_ulNbShadowPoints;
+unsigned long            GLI_g_ulShadowNotUsed;
 
 unsigned char            GLI_g_bDynShadowClosed;
 unsigned char            GLI_g_bDynShadowIsOn;
-long DAT_005bfaf8 = 100;
-struct MTH3D_tdstVector_ DAT_005bfb00 = { 0.0f, 0.0f, -1.0f };
+long GLI_g_lModifierIntensity = 100;
+struct MTH3D_tdstVector_ GLI_g_stDynShadowDirection = { 0.0f, 0.0f, -1.0f };
 float                    GLI_g_fDynShadowLenght = 10.0f;
 
 #define C_ShadowVolumes 100
-#define C_ShadowFaces   15000
-GLI_tdstShadowVolume     DAT_007e6460[C_ShadowVolumes];
-struct MTH3D_tdstVector_ DAT_005f5eb0[C_ShadowFaces];
-struct GEO_tdstTripledIndex_ DAT_00621dd0[C_ShadowFaces];
-long                     DAT_00637d60;
-struct MTH3D_tdstVector_ DAT_00637d64;
-float                    DAT_00637d70;
-struct MTH3D_tdstVector_ DAT_00637d74;
-struct MTH3D_tdstVector_ DAT_00637d80;
-void FUN_0048b1d0(GLI_tdstShadowVolume *p_stVolume);
+#define C_ShadowFaces   15000  /* of the elements that throw shadows */
+/* FIX(BUGS.md#50): what so many faces can make */
+#define C_ShadowVolumeFaces  (C_ShadowFaces * 8)
+#define C_ShadowVolumePoints (C_ShadowFaces * 6)
+GLI_tdstShadowVolume     GLI_g_a_stShadowVolumes[C_ShadowVolumes];
+struct MTH3D_tdstVector_ GLI_g_a_stShadowPoints[C_ShadowVolumePoints];
+struct GEO_tdstTripledIndex_ GLI_g_a_stShadowFaces[C_ShadowVolumeFaces];
+long                     GLI_g_lShadowElementIsClosed;
+struct MTH3D_tdstVector_ GLI_g_stLocalShadowDirection;
+float                    GLI_g_fDynShadowStart;
+struct MTH3D_tdstVector_ GLI_g_stMoveToShadowEnd;
+struct MTH3D_tdstVector_ GLI_g_stMoveToShadowStart;
+void GLI_vCloseShadowVolumeAtNearPlane(GLI_tdstShadowVolume *p_stVolume);
 void GLI_vComputeShadowVolumeOfObject(void);
 
-unsigned short FUN_0048c710(short xPoint1, short xPoint2, unsigned long *p_ulNbEdges, GLI_tdstShadowEdge *p_stEdge);
+unsigned short GLI_uwGetIndexOfEdge(short xPoint1, short xPoint2, unsigned long *p_ulNbEdges, struct GEO_tdstDoubledIndex_ *p_stEdge);
 
-unsigned char DAT_00637d8c = 0;
-unsigned long DAT_00637da0 = 0;
+unsigned char GLI_g_bDynShadowsAreHidden = 0;
+unsigned long GLI_g_ulNbHatchTextures = 0;
 int GLI_g_AnimatedTextureToUse = 0;
 unsigned char GLI_g_bDeviceHasStencil = 0;
 
-void GLI_vSetModifierIntensity(long lParam1, long lParam2)
+void GLI_vSetModifierIntensity(long lIntensity1, long lIntensity2)
 {
-    if (GLI_BIG_GLOBALS->lUnknown_5A6D4 != lParam1 || GLI_BIG_GLOBALS->lUnknown_5A6D8 != lParam2)
+    if (GLI_BIG_GLOBALS->lModifierIntensity1 != lIntensity1 || GLI_BIG_GLOBALS->lModifierIntensity2 != lIntensity2)
     {
-        GLI_BIG_GLOBALS->lUnknown_5A6D4 = lParam1;
-        DAT_005bfaf8 = lParam1;
-        GLI_BIG_GLOBALS->lUnknown_5A6D8 = lParam2;
+        GLI_BIG_GLOBALS->lModifierIntensity1 = lIntensity1;
+        GLI_g_lModifierIntensity = lIntensity1;
+        GLI_BIG_GLOBALS->lModifierIntensity2 = lIntensity2;
     }
 }
 
-unsigned char GLI_ucAddShadowVolume(void *p_vElement, long lUnknown)
+unsigned char GLI_ucAddShadowVolume(void *p_vElement, long lNotUsed)
 {
-    if (DAT_005f5ea0 < C_ShadowVolumes)
+    if (GLI_g_ulNbShadowVolumes < C_ShadowVolumes)
     {
-        DAT_007e6460[DAT_005f5ea0].lUnknown00 = lUnknown;
-        DAT_007e6460[DAT_005f5ea0].p_vElement = p_vElement;
-        DAT_007e6460[DAT_005f5ea0].p_stMatrix = &GLI_BIG_GLOBALS->gs_st_CurrentMatrix->stTransformMatrix;
-        DAT_007e6460[DAT_005f5ea0].p_stObj = GLI_BIG_GLOBALS->p_stObj;
-        DAT_007e6460[DAT_005f5ea0].p_stTransformation = GLI_BIG_GLOBALS->gs_st_CurrentMatrix;
-        DAT_005f5ea0++;
+        GLI_g_a_stShadowVolumes[GLI_g_ulNbShadowVolumes].lNotUsed = lNotUsed;
+        GLI_g_a_stShadowVolumes[GLI_g_ulNbShadowVolumes].p_vElement = p_vElement;
+        GLI_g_a_stShadowVolumes[GLI_g_ulNbShadowVolumes].p_stMatrix = &GLI_BIG_GLOBALS->gs_st_CurrentMatrix->stTransformMatrix;
+        GLI_g_a_stShadowVolumes[GLI_g_ulNbShadowVolumes].p_stObj = GLI_BIG_GLOBALS->p_stObj;
+        GLI_g_a_stShadowVolumes[GLI_g_ulNbShadowVolumes].p_stTransformation = GLI_BIG_GLOBALS->gs_st_CurrentMatrix;
+        GLI_g_ulNbShadowVolumes++;
         return TRUE;
     }
     return FALSE;
 }
 
-void FUN_0048b1d0(GLI_tdstShadowVolume *p_stVolume)
+void GLI_vCloseShadowVolumeAtNearPlane(GLI_tdstShadowVolume *p_stVolume)
 {
     struct MAT_tdstTransformation_ stInvCamera, stInvObject;
     struct MTH3D_tdstVector_ stCenter, stNormal, stVector;
@@ -108,8 +94,8 @@ void FUN_0048b1d0(GLI_tdstShadowVolume *p_stVolume)
 
     p_stVolume->ulNbPoints = 0;
     p_stVolume->ulNbFaces = 0;
-    p_stVolume->d_stFaces = &DAT_00621dd0[DAT_005f5ea4];
-    p_stVolume->d_stPoints = &DAT_005f5eb0[DAT_005f5ea8];
+    p_stVolume->d_stFaces = &GLI_g_a_stShadowFaces[GLI_g_ulNbShadowFaces];
+    p_stVolume->d_stPoints = &GLI_g_a_stShadowPoints[GLI_g_ulNbShadowPoints];
     p_stNewFace = p_stVolume->d_stFaces;
     p_stNewPoint = p_stVolume->d_stPoints + 1;
 
@@ -129,6 +115,8 @@ void FUN_0048b1d0(GLI_tdstShadowVolume *p_stVolume)
     p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)p_stVolume->p_vElement;
     for (p_stFace = p_stElement->d_stListOfFacesTripled; p_stFace < p_stElement->d_stListOfFacesTripled + p_stElement->xNbFaces; p_stFace++)
     {
+        if (GLI_g_ulNbShadowFaces >= C_ShadowVolumeFaces || GLI_g_ulNbShadowPoints + 3 > C_ShadowVolumePoints)        /* FIX(BUGS.md#50) */
+            break;
         xIndex1 = p_stFace->a3_xIndex[0];
         xIndex2 = p_stFace->a3_xIndex[1];
         xIndex3 = p_stFace->a3_xIndex[2];
@@ -183,18 +171,18 @@ void FUN_0048b1d0(GLI_tdstShadowVolume *p_stVolume)
         p_stNewFace++;
         p_stVolume->ulNbFaces++;
         p_stVolume->ulNbPoints += 2;
-        DAT_005f5ea4++;
-        DAT_005f5ea8 += 2;
+        GLI_g_ulNbShadowFaces++;
+        GLI_g_ulNbShadowPoints += 2;
     }
     if (p_stVolume->ulNbPoints != 0)
     {
         MTH3D_M_vCopyVector(p_stVolume->d_stPoints, &stCenter);
         p_stVolume->ulNbPoints++;
-        DAT_005f5ea8++;
+        GLI_g_ulNbShadowPoints++;
     }
 }
 
-void FUN_0048b6c0(unsigned char bFirstPass)
+void GLI_vDrawShadowVolumes(unsigned char bFirstPass)
 {
     unsigned char bSaved = g_cSinusEffectState;
     unsigned long i;
@@ -202,18 +190,18 @@ void FUN_0048b6c0(unsigned char bFirstPass)
     g_cSinusEffectState = FALSE;
     if (bFirstPass)
     {
-        for (i = 0; i < DAT_005f5ea0; i++)
+        for (i = 0; i < GLI_g_ulNbShadowVolumes; i++)
         {
-            if (DAT_007e6460[i].p_vElement != NULL)
-                FUN_0048b1d0(&DAT_007e6460[i]);
+            if (GLI_g_a_stShadowVolumes[i].p_vElement != NULL)
+                GLI_vCloseShadowVolumeAtNearPlane(&GLI_g_a_stShadowVolumes[i]);
         }
     }
-    for (i = 0; i < DAT_005f5ea0; i++)
+    for (i = 0; i < GLI_g_ulNbShadowVolumes; i++)
     {
-        if (DAT_007e6460[i].ulNbPoints != 0)
-            GLI_vDrawShadowVolume(DAT_007e6460[i].p_stMatrix, DAT_007e6460[i].d_stPoints, DAT_007e6460[i].ulNbPoints, DAT_007e6460[i].d_stFaces, DAT_007e6460[i].ulNbFaces);
-        if (DAT_007e6460[i].p_vElement != NULL)
-            GLI_vDrawIndexedTriangles(DAT_007e6460[i].p_vElement);
+        if (GLI_g_a_stShadowVolumes[i].ulNbPoints != 0)
+            GLI_vDrawShadowVolume(GLI_g_a_stShadowVolumes[i].p_stMatrix, GLI_g_a_stShadowVolumes[i].d_stPoints, GLI_g_a_stShadowVolumes[i].ulNbPoints, GLI_g_a_stShadowVolumes[i].d_stFaces, GLI_g_a_stShadowVolumes[i].ulNbFaces);
+        if (GLI_g_a_stShadowVolumes[i].p_vElement != NULL)
+            GLI_vDrawIndexedTriangles(GLI_g_a_stShadowVolumes[i].p_vElement);
     }
     g_cSinusEffectState = bSaved;
 }
@@ -229,12 +217,12 @@ void GLI_vSetDynShadowParam(unsigned char bOnOff, struct MTH3D_tdstVector_ *p_st
 
     GLI_g_bDynShadowIsOn = bOnOff;
     xInvNorm = MTH3D_M_xInvNormVector(p_stLightDir);
-    MTH3D_M_vMulScalarVector(&DAT_005bfb00, xInvNorm, p_stLightDir);
+    MTH3D_M_vMulScalarVector(&GLI_g_stDynShadowDirection, xInvNorm, p_stLightDir);
     GLI_g_fDynShadowLenght = fLength;
     GLI_g_bDynShadowClosed = ucCloseState;
 }
 
-long FUN_0048b7e0(struct MTH3D_tdstVector_ *p_stPoint1, struct MTH3D_tdstVector_ *p_stPoint2, struct MTH3D_tdstVector_ *p_stPoint3, struct MTH3D_tdstVector_ *p_stDirection)
+long GLI_lIsFaceLit(struct MTH3D_tdstVector_ *p_stPoint1, struct MTH3D_tdstVector_ *p_stPoint2, struct MTH3D_tdstVector_ *p_stPoint3, struct MTH3D_tdstVector_ *p_stDirection)
 {
     struct MTH3D_tdstVector_ stNormal, stVector1, stVector2;
 
@@ -244,7 +232,7 @@ long FUN_0048b7e0(struct MTH3D_tdstVector_ *p_stPoint1, struct MTH3D_tdstVector_
     return (MTH3D_M_xDotProductVector(&stNormal, p_stDirection) <= 0.0f) ? TRUE : FALSE;
 }
 
-void FUN_0048b8d0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUnknown)
+void GLI_vAddShadowVolumeOfClosedElement(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lNotUsed)
 {
     GLI_tdstShadowVolume *p_stVolume;
     struct MTH3D_tdstVector_ *d_stPoints, *p_stPoint, *p_stNewPoint;
@@ -256,12 +244,12 @@ void FUN_0048b8d0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
     short xPoint1, xPoint2, xPoint3;
     short xEdge1, xEdge2, xEdge3;
 
-    if (GLI_g_bDeviceHasStencil && DAT_005f5ea0 < C_ShadowVolumes)
+    if (GLI_g_bDeviceHasStencil && GLI_g_ulNbShadowVolumes < C_ShadowVolumes)
     {
-        p_stVolume = &DAT_007e6460[DAT_005f5ea0];
-        DAT_005f5ea0++;
-        p_stVolume->d_stPoints = &DAT_005f5eb0[DAT_005f5ea8];
-        p_stVolume->d_stFaces = &DAT_00621dd0[DAT_005f5ea4];
+        p_stVolume = &GLI_g_a_stShadowVolumes[GLI_g_ulNbShadowVolumes];
+        GLI_g_ulNbShadowVolumes++;
+        p_stVolume->d_stPoints = &GLI_g_a_stShadowPoints[GLI_g_ulNbShadowPoints];
+        p_stVolume->d_stFaces = &GLI_g_a_stShadowFaces[GLI_g_ulNbShadowFaces];
         d_ucEdges = (unsigned char *)GLI_BIG_GLOBALS->GLI_aDEF_stEnvUV;
         p_stVolume->p_stObj = GLI_BIG_GLOBALS->p_stObj;
         p_stVolume->ulNbFaces = 0;
@@ -282,7 +270,7 @@ void FUN_0048b8d0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
             xPoint1 = p_stFace->a3_xIndex[0];
             xPoint2 = p_stFace->a3_xIndex[1];
             xPoint3 = p_stFace->a3_xIndex[2];
-            bLit = (unsigned char)FUN_0048b7e0(&d_stPoints[xPoint1], &d_stPoints[xPoint2], &d_stPoints[xPoint3], &DAT_00637d64);
+            bLit = (unsigned char)GLI_lIsFaceLit(&d_stPoints[xPoint1], &d_stPoints[xPoint2], &d_stPoints[xPoint3], &GLI_g_stLocalShadowDirection);
             if (bLit)
             {
                 d_ucEdges[p_stFaceEdges->a3_xIndex[0]]++;
@@ -296,9 +284,9 @@ void FUN_0048b8d0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
                     xNbNewPoints++;
                     p_stPoint = &GLI_BIG_GLOBALS->p_stObj->d_stListOfPoints[xPoint1];
                     p_stNewPoint = &p_stVolume->d_stPoints[d_xNewPoints[xPoint1]];
-                    MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &DAT_00637d80);
+                    MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &GLI_g_stMoveToShadowStart);
                     p_stNewPoint++;
-                    MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &DAT_00637d74);
+                    MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &GLI_g_stMoveToShadowEnd);
                 }
                 if (d_xNewPoints[xPoint2] == -1)
                 {
@@ -306,9 +294,9 @@ void FUN_0048b8d0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
                     xNbNewPoints++;
                     p_stPoint = &GLI_BIG_GLOBALS->p_stObj->d_stListOfPoints[xPoint2];
                     p_stNewPoint = &p_stVolume->d_stPoints[d_xNewPoints[xPoint2]];
-                    MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &DAT_00637d80);
+                    MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &GLI_g_stMoveToShadowStart);
                     p_stNewPoint++;
-                    MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &DAT_00637d74);
+                    MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &GLI_g_stMoveToShadowEnd);
                 }
                 if (d_xNewPoints[xPoint3] == -1)
                 {
@@ -316,9 +304,9 @@ void FUN_0048b8d0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
                     xNbNewPoints++;
                     p_stPoint = &GLI_BIG_GLOBALS->p_stObj->d_stListOfPoints[xPoint3];
                     p_stNewPoint = &p_stVolume->d_stPoints[d_xNewPoints[xPoint3]];
-                    MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &DAT_00637d80);
+                    MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &GLI_g_stMoveToShadowStart);
                     p_stNewPoint++;
-                    MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &DAT_00637d74);
+                    MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &GLI_g_stMoveToShadowEnd);
                 }
             }
         }
@@ -356,7 +344,7 @@ void FUN_0048b8d0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
                 p_stNewFace->a3_xIndex[2] = xPoint2;
                 p_stNewFace++;
                 d_ucEdges[xEdge1]++;
-                DAT_005f5ea4 += 2;
+                GLI_g_ulNbShadowFaces += 2;
                 p_stVolume->ulNbFaces += 2;
             }
             if (d_ucEdges[xEdge2] & 1)
@@ -370,7 +358,7 @@ void FUN_0048b8d0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
                 p_stNewFace->a3_xIndex[2] = xPoint3;
                 p_stNewFace++;
                 d_ucEdges[xEdge2]++;
-                DAT_005f5ea4 += 2;
+                GLI_g_ulNbShadowFaces += 2;
                 p_stVolume->ulNbFaces += 2;
             }
             if (d_ucEdges[xEdge3] & 1)
@@ -384,24 +372,24 @@ void FUN_0048b8d0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
                 p_stNewFace->a3_xIndex[2] = xPoint1;
                 p_stNewFace++;
                 d_ucEdges[xEdge3]++;
-                DAT_005f5ea4 += 2;
+                GLI_g_ulNbShadowFaces += 2;
                 p_stVolume->ulNbFaces += 2;
             }
             p_xLitFace++;
         }
-        DAT_005f5ea4 += xNbLitFaces;
+        GLI_g_ulNbShadowFaces += xNbLitFaces;
         p_stVolume->ulNbFaces += xNbLitFaces;
         if (GLI_g_bDynShadowClosed)
         {
-            DAT_005f5ea4 += xNbLitFaces;
+            GLI_g_ulNbShadowFaces += xNbLitFaces;
             p_stVolume->ulNbFaces += xNbLitFaces;
         }
         p_stVolume->ulNbPoints += xNbNewPoints * 2;
-        DAT_005f5ea8 += xNbNewPoints * 2;
+        GLI_g_ulNbShadowPoints += xNbNewPoints * 2;
     }
 }
 
-void FUN_0048beb0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUnknown)
+void GLI_vAddShadowVolumeOfOpenElement(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lNotUsed)
 {
     GLI_tdstShadowVolume *p_stVolume;
     struct MTH3D_tdstVector_ *d_stPoints, *p_stPoint, *p_stNewPoint;
@@ -412,12 +400,12 @@ void FUN_0048beb0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
     short xPoint1, xPoint2, xPoint3;
     short xEdge1, xEdge2, xEdge3;
 
-    if (GLI_g_bDeviceHasStencil && DAT_005f5ea0 < C_ShadowVolumes)
+    if (GLI_g_bDeviceHasStencil && GLI_g_ulNbShadowVolumes < C_ShadowVolumes)
     {
-        p_stVolume = &DAT_007e6460[DAT_005f5ea0];
-        DAT_005f5ea0++;
-        p_stVolume->d_stPoints = &DAT_005f5eb0[DAT_005f5ea8];
-        p_stVolume->d_stFaces = &DAT_00621dd0[DAT_005f5ea4];
+        p_stVolume = &GLI_g_a_stShadowVolumes[GLI_g_ulNbShadowVolumes];
+        GLI_g_ulNbShadowVolumes++;
+        p_stVolume->d_stPoints = &GLI_g_a_stShadowPoints[GLI_g_ulNbShadowPoints];
+        p_stVolume->d_stFaces = &GLI_g_a_stShadowFaces[GLI_g_ulNbShadowFaces];
         p_stVolume->p_stObj = GLI_BIG_GLOBALS->p_stObj;
         p_stVolume->ulNbFaces = 0;
         p_stVolume->ulNbPoints = 0;
@@ -443,7 +431,7 @@ void FUN_0048beb0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
             d_ucEdges[p_stFaceEdges->a3_xIndex[1]]++;
             d_ucEdges[p_stFaceEdges->a3_xIndex[2]]++;
             p_xLitFace[0] = xFace;
-            p_xLitFace[1] = FUN_0048b7e0(p_stPoint, &d_stPoints[xPoint2], &d_stPoints[xPoint3], &DAT_00637d64);
+            p_xLitFace[1] = GLI_lIsFaceLit(p_stPoint, &d_stPoints[xPoint2], &d_stPoints[xPoint3], &GLI_g_stLocalShadowDirection);
             p_xLitFace += 2;
             xNbLitFaces++;
             if (d_xNewPoints[xPoint1] == -1)
@@ -452,9 +440,9 @@ void FUN_0048beb0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
                 xNbNewPoints++;
                 p_stPoint = &GLI_BIG_GLOBALS->p_stObj->d_stListOfPoints[xPoint1];
                 p_stNewPoint = &p_stVolume->d_stPoints[d_xNewPoints[xPoint1]];
-                MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &DAT_00637d80);
+                MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &GLI_g_stMoveToShadowStart);
                 p_stNewPoint++;
-                MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &DAT_00637d74);
+                MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &GLI_g_stMoveToShadowEnd);
             }
             if (d_xNewPoints[xPoint2] == -1)
             {
@@ -462,9 +450,9 @@ void FUN_0048beb0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
                 xNbNewPoints++;
                 p_stPoint = &GLI_BIG_GLOBALS->p_stObj->d_stListOfPoints[xPoint2];
                 p_stNewPoint = &p_stVolume->d_stPoints[d_xNewPoints[xPoint2]];
-                MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &DAT_00637d80);
+                MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &GLI_g_stMoveToShadowStart);
                 p_stNewPoint++;
-                MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &DAT_00637d74);
+                MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &GLI_g_stMoveToShadowEnd);
             }
             if (d_xNewPoints[xPoint3] == -1)
             {
@@ -472,9 +460,9 @@ void FUN_0048beb0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
                 xNbNewPoints++;
                 p_stPoint = &GLI_BIG_GLOBALS->p_stObj->d_stListOfPoints[xPoint3];
                 p_stNewPoint = &p_stVolume->d_stPoints[d_xNewPoints[xPoint3]];
-                MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &DAT_00637d80);
+                MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &GLI_g_stMoveToShadowStart);
                 p_stNewPoint++;
-                MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &DAT_00637d74);
+                MTH3D_M_vAddVector(p_stNewPoint, p_stPoint, &GLI_g_stMoveToShadowEnd);
             }
         }
         p_xLitFace = (short *)GLI_BIG_GLOBALS->GLI_aDEF_stColorsRLIS;
@@ -512,7 +500,7 @@ void FUN_0048beb0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
                     p_stNewFace->a3_xIndex[1] = xPoint2 + 1;
                     p_stNewFace->a3_xIndex[2] = xPoint2;
                     p_stNewFace++;
-                    DAT_005f5ea4 += 2;
+                    GLI_g_ulNbShadowFaces += 2;
                     p_stVolume->ulNbFaces += 2;
                 }
                 if (d_ucEdges[xEdge2])
@@ -525,7 +513,7 @@ void FUN_0048beb0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
                     p_stNewFace->a3_xIndex[1] = xPoint3 + 1;
                     p_stNewFace->a3_xIndex[2] = xPoint3;
                     p_stNewFace++;
-                    DAT_005f5ea4 += 2;
+                    GLI_g_ulNbShadowFaces += 2;
                     p_stVolume->ulNbFaces += 2;
                 }
                 if (d_ucEdges[xEdge3])
@@ -538,7 +526,7 @@ void FUN_0048beb0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
                     p_stNewFace->a3_xIndex[1] = xPoint1 + 1;
                     p_stNewFace->a3_xIndex[2] = xPoint1;
                     p_stNewFace++;
-                    DAT_005f5ea4 += 2;
+                    GLI_g_ulNbShadowFaces += 2;
                     p_stVolume->ulNbFaces += 2;
                 }
             }
@@ -565,7 +553,7 @@ void FUN_0048beb0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
                     p_stNewFace->a3_xIndex[1] = xPoint1 + 1;
                     p_stNewFace->a3_xIndex[2] = xPoint1;
                     p_stNewFace++;
-                    DAT_005f5ea4 += 2;
+                    GLI_g_ulNbShadowFaces += 2;
                     p_stVolume->ulNbFaces += 2;
                 }
                 if (d_ucEdges[xEdge2])
@@ -578,7 +566,7 @@ void FUN_0048beb0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
                     p_stNewFace->a3_xIndex[1] = xPoint2 + 1;
                     p_stNewFace->a3_xIndex[2] = xPoint2;
                     p_stNewFace++;
-                    DAT_005f5ea4 += 2;
+                    GLI_g_ulNbShadowFaces += 2;
                     p_stVolume->ulNbFaces += 2;
                 }
                 if (d_ucEdges[xEdge3])
@@ -591,21 +579,21 @@ void FUN_0048beb0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lUn
                     p_stNewFace->a3_xIndex[1] = xPoint3 + 1;
                     p_stNewFace->a3_xIndex[2] = xPoint3;
                     p_stNewFace++;
-                    DAT_005f5ea4 += 2;
+                    GLI_g_ulNbShadowFaces += 2;
                     p_stVolume->ulNbFaces += 2;
                 }
             }
             p_xLitFace += 2;
         }
-        DAT_005f5ea4 += xNbLitFaces;
+        GLI_g_ulNbShadowFaces += xNbLitFaces;
         p_stVolume->ulNbFaces += xNbLitFaces;
         if (GLI_g_bDynShadowClosed)
         {
-            DAT_005f5ea4 += xNbLitFaces;
+            GLI_g_ulNbShadowFaces += xNbLitFaces;
             p_stVolume->ulNbFaces += xNbLitFaces;
         }
         p_stVolume->ulNbPoints += xNbNewPoints * 2;
-        DAT_005f5ea8 += xNbNewPoints * 2;
+        GLI_g_ulNbShadowPoints += xNbNewPoints * 2;
     }
 }
 
@@ -634,9 +622,9 @@ void GLI_vComputeEdgesOfObject(void)
                 p_stElement->d_stListOfFacesEdges = p_stFaceEdges = (struct GEO_tdstTripledIndex_ *)HMU_fn_p_vMalloc(p_stElement->xNbFaces * sizeof(struct GEO_tdstTripledIndex_), 1);
             for (i = 0; i < (unsigned long)p_stElement->xNbFaces; p_stFace++, p_stFaceEdges++, i++)
             {
-                p_stFaceEdges->a3_xIndex[0] = FUN_0048c710(p_stFace->a3_xIndex[0], p_stFace->a3_xIndex[1], &ulNbEdges, (GLI_tdstShadowEdge *)d_stEdges);
-                p_stFaceEdges->a3_xIndex[1] = FUN_0048c710(p_stFace->a3_xIndex[1], p_stFace->a3_xIndex[2], &ulNbEdges, (GLI_tdstShadowEdge *)d_stEdges);
-                p_stFaceEdges->a3_xIndex[2] = FUN_0048c710(p_stFace->a3_xIndex[2], p_stFace->a3_xIndex[0], &ulNbEdges, (GLI_tdstShadowEdge *)d_stEdges);
+                p_stFaceEdges->a3_xIndex[0] = GLI_uwGetIndexOfEdge(p_stFace->a3_xIndex[0], p_stFace->a3_xIndex[1], &ulNbEdges, d_stEdges);
+                p_stFaceEdges->a3_xIndex[1] = GLI_uwGetIndexOfEdge(p_stFace->a3_xIndex[1], p_stFace->a3_xIndex[2], &ulNbEdges, d_stEdges);
+                p_stFaceEdges->a3_xIndex[2] = GLI_uwGetIndexOfEdge(p_stFace->a3_xIndex[2], p_stFace->a3_xIndex[0], &ulNbEdges, d_stEdges);
             }
         }
     }
@@ -645,19 +633,19 @@ void GLI_vComputeEdgesOfObject(void)
     GLI_BIG_GLOBALS->p_stObj->xNbEdgesDI = (ACP_tdxIndex)ulNbEdges;
 }
 
-unsigned short FUN_0048c710(short xPoint1, short xPoint2, unsigned long *p_ulNbEdges, GLI_tdstShadowEdge *p_stEdge)
+unsigned short GLI_uwGetIndexOfEdge(short xPoint1, short xPoint2, unsigned long *p_ulNbEdges, struct GEO_tdstDoubledIndex_ *p_stEdge)
 {
     unsigned long i;
     unsigned long ulNbEdges = *p_ulNbEdges;
 
     for (i = 0; i < ulNbEdges; i++)
     {
-        if ((p_stEdge->xPoint1 == xPoint1 && p_stEdge->xPoint2 == xPoint2) || (p_stEdge->xPoint1 == xPoint2 && p_stEdge->xPoint2 == xPoint1))
+        if ((p_stEdge->a2_xIndex[0] == xPoint1 && p_stEdge->a2_xIndex[1] == xPoint2) || (p_stEdge->a2_xIndex[0] == xPoint2 && p_stEdge->a2_xIndex[1] == xPoint1))
             return (unsigned short)i;
         p_stEdge++;
     }
-    p_stEdge->xPoint1 = xPoint1;
-    p_stEdge->xPoint2 = xPoint2;
+    p_stEdge->a2_xIndex[0] = xPoint1;
+    p_stEdge->a2_xIndex[1] = xPoint2;
     (*p_ulNbEdges)++;
     return (unsigned short)ulNbEdges;
 }
@@ -672,13 +660,13 @@ void GLI_vComputeShadowVolumeOfObject(void)
     {
         if (GLI_BIG_GLOBALS->p_stObj->d_stListOfEdgesDI == NULL)
             GLI_vComputeEdgesOfObject();
-        DAT_00637d80 = DAT_005bfb00;
+        GLI_g_stMoveToShadowStart = GLI_g_stDynShadowDirection;
         MAT_fn_vInvert(&stInverted, GLI_BIG_GLOBALS->gs_st_CurrentMatrix);
-        MAT_fn_vApplyOnVector(&DAT_00637d80, &stInverted, &DAT_005bfb00);
-        MTH3D_M_vCopyVector(&DAT_00637d64, &DAT_00637d80);
-        MTH3D_M_vMulScalarVectorORG(&DAT_00637d74, GLI_g_fDynShadowLenght, &DAT_00637d80);
-        DAT_00637d70 = 0.0f;
-        MTH3D_M_vMulScalarVector(&DAT_00637d80, 0.0f, &DAT_00637d80);
+        MAT_fn_vApplyOnVector(&GLI_g_stMoveToShadowStart, &stInverted, &GLI_g_stDynShadowDirection);
+        MTH3D_M_vCopyVector(&GLI_g_stLocalShadowDirection, &GLI_g_stMoveToShadowStart);
+        MTH3D_M_vMulScalarVectorORG(&GLI_g_stMoveToShadowEnd, GLI_g_fDynShadowLenght, &GLI_g_stMoveToShadowStart);
+        GLI_g_fDynShadowStart = 0.0f;
+        MTH3D_M_vMulScalarVector(&GLI_g_stMoveToShadowStart, 0.0f, &GLI_g_stMoveToShadowStart);
         for (xElement = 0; xElement < GLI_BIG_GLOBALS->p_stObj->xNbElements; xElement++)
         {
             if (GLI_BIG_GLOBALS->p_stObj->d_xListOfElementsTypes[xElement] == GEO_C_xElementIndexedTriangles)
@@ -687,11 +675,11 @@ void GLI_vComputeShadowVolumeOfObject(void)
                 if ((p_stElement->hVisualMaterial->uwFlags & 0x20) && (p_stElement->hVisualMaterial->ulMaterialType & 0x4000) && GLI_g_ulDynShadowCpt + p_stElement->xNbFaces < C_ShadowFaces)
                 {
                     GLI_g_ulDynShadowCpt += p_stElement->xNbFaces;
-                    DAT_00637d60 = p_stElement->hVisualMaterial->ulMaterialType & 0x400;
-                    if (DAT_00637d60)
-                        FUN_0048b8d0(p_stElement, 0);
+                    GLI_g_lShadowElementIsClosed = p_stElement->hVisualMaterial->ulMaterialType & 0x400;
+                    if (GLI_g_lShadowElementIsClosed)
+                        GLI_vAddShadowVolumeOfClosedElement(p_stElement, 0);
                     else
-                        FUN_0048beb0(p_stElement, 0);
+                        GLI_vAddShadowVolumeOfOpenElement(p_stElement, 0);
                     return;
                 }
             }
@@ -704,18 +692,18 @@ void GLI_vComputeShadowVolumeOfObject(void)
                 if ((p_stElement->hVisualMaterial->ulMaterialType & 0x4000) && GLI_g_ulDynShadowCpt + p_stElement->xNbFaces < C_ShadowFaces)
                 {
                     GLI_g_ulDynShadowCpt += p_stElement->xNbFaces;
-                    DAT_00637d60 = p_stElement->hVisualMaterial->ulMaterialType & 0x400;
-                    if (DAT_00637d60)
-                        FUN_0048b8d0(p_stElement, 0);
+                    GLI_g_lShadowElementIsClosed = p_stElement->hVisualMaterial->ulMaterialType & 0x400;
+                    if (GLI_g_lShadowElementIsClosed)
+                        GLI_vAddShadowVolumeOfClosedElement(p_stElement, 0);
                     else
-                        FUN_0048beb0(p_stElement, 0);
+                        GLI_vAddShadowVolumeOfOpenElement(p_stElement, 0);
                 }
             }
         }
     }
 }
 
-void FUN_0048c990(struct GEO_tdstGeometricObject_ *p_stObj)
+void GLI_vComputeDynamicShadowOfObject(struct GEO_tdstGeometricObject_ *p_stObj)
 {
     GLI_BIG_GLOBALS->gs_st_CameraMatrix = &GLI_BIG_GLOBALS->p_stCurrentCamera->stMatrix;
     GLI_BIG_GLOBALS->lClippingModeMask = 0;
@@ -727,10 +715,10 @@ void GLI_vDrawVisualSetDynamicShadow(struct GEO_tdstVisualSet_ *hVisualSet)
 {
     GLI_BIG_GLOBALS->gs_st_CurrentMatrix = HIE_g_hCurrentMatrix;
     if (hVisualSet->xType == 0)
-        FUN_0048c990(hVisualSet->d_p_stLodDefinitions->p_stGeometricObject);
+        GLI_vComputeDynamicShadowOfObject(hVisualSet->d_p_stLodDefinitions->p_stGeometricObject);
 }
 
-void FUN_0048ca00(void)
+void GLI_vCreateShadowMaterial(void)
 {
     struct GEO_tdstColor_ stColor;
 
@@ -742,34 +730,34 @@ void FUN_0048ca00(void)
     GLI_g_hShadowMaterial->a_stMultiMaterial[0].c_Operator = 3;
 }
 
-void FUN_0048ca60(void)
+void GLI_vResetShadowVolumes(void)
 {
     if (GLI_g_bDeviceHasStencil)
     {
-        FUN_00496bf0();
+        GLI_vClearStencil();
         GLI_g_ulDynShadowCpt = 0;
-        DAT_005f5ea8 = 0;
-        DAT_007e7270 = 0;
-        DAT_005f5ea4 = 0;
-        DAT_005f5ea0 = 0;
+        GLI_g_ulNbShadowPoints = 0;
+        GLI_g_ulShadowNotUsed = 0;
+        GLI_g_ulNbShadowFaces = 0;
+        GLI_g_ulNbShadowVolumes = 0;
     }
 }
 
-void FUN_0048caa0(struct GLD_tdstViewportAttributes_ *p_stVpt)
+void GLI_vDrawDynamicShadows(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     struct GLI_tdstSpecificAttributesFor3D_ *p_stSpecific = (struct GLI_tdstSpecificAttributesFor3D_ *)p_stVpt->p_vSpecificToXD;
 
-    if (GLI_g_bDeviceHasStencil && !DAT_00637d8c)
+    if (GLI_g_bDeviceHasStencil && !GLI_g_bDynShadowsAreHidden)
     {
-        FUN_00496d50(p_stVpt);
-        FUN_0048b6c0(TRUE);
-        FUN_00496ee0(p_stVpt);
-        FUN_0048b6c0(FALSE);
-        FUN_00496f30(p_stVpt);
+        GLI_vBeginFrontOfShadowVolumes(p_stVpt);
+        GLI_vDrawShadowVolumes(TRUE);
+        GLI_vBeginBackOfShadowVolumes(p_stVpt);
+        GLI_vDrawShadowVolumes(FALSE);
+        GLI_vSelectShadowedPixels(p_stVpt);
         GLI_g_p_stCurrentRLI = (struct ISI_tdstColor_ *)TRUE;
         GLI_vSetActorIsDrawn(GLI_C_ucNoActor);
         GLI_BIG_GLOBALS->p_stCurrentCamera = p_stSpecific->p_stCam;
         GLI_vDraw2DRectangleWithColor(0.0f, (float)p_stVpt->dwWidth, 0.0f, (float)p_stVpt->dwInitialHeight, GLI_g_hShadowMaterial, 0x55000000);
-        FUN_00496cb0(p_stVpt);
+        GLI_vEndShadowVolumes(p_stVpt);
     }
 }

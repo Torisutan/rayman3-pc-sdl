@@ -170,7 +170,7 @@ void fn_vFirstInitEngine(void)
     GAM_fn_vActivateClipCursor();
     GAM_fn_vClipCursor();
     fn_vInitDefaultValuesForSoundVolumes();
-    FUN_0048ca00();
+    GLI_vCreateShadowMaterial();
     FUN_00443a50();
     MTH_fn_vInit();
     g_ucIsEdInGhostMode = 0;
