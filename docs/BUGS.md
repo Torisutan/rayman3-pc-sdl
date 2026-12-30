@@ -51,6 +51,8 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 15 | `fn_xIntersectSegmentWithRepositioningSuperObject` (`SPO/HiePick.c:89`) | `!bits & 0x200` is always 0: the custom bit never excludes an object. |
 | 32 | `AGO3_CustomRipple::Init` (`Ago/AGO3.cpp`, retail: 0x004afd29) | Only X of the direction is tested for 0 before the ripple starts: one that runs exactly along Y or Z is not drawn. Y and Z were probably meant as well. |
 | 35 | `fn_lAToI` (`GAM/Basic.c`, retail: 0x00444e37) | The test for a text that is no number asks for a letter below '0' and above '9' at once and never reports one. Reporting it could stop the game where retail goes on with 0. |
+| 36 | `HIE_fn_bSendSPOToFixViewport` (`SPO/HieDraw.c`, retail: 0x0051d05b) | Clipping is meant for objects with the flag 0x40000, but the test sets it (`ulFlags \|= 0x40000`): every object of the fixed viewport is clipped and keeps the flag. |
+| 37 | `fn_xComputeAngleOfPerso` (`GAM/Actions/MSlight.c`, retail: 0x00461380) | The test that the cosine is not 0 asks for a value above and below the same limit at once and never holds: the angle is always 90 or -90 degrees, the arc tangent is never used. Lights that turn with a character point the wrong way. |
 
 ## Compared with Rayman 2 and not present
 
