@@ -2,225 +2,172 @@
 
 using namespace usnd;
 
-void usnd::FUN_00433320(short *p_wDest, const float *p_fSource, unsigned int uiNb)
+static const unsigned int gs_uiMaxNbSubbands = 32;
+
+/* a sample in the range of 16 bits */
+static short fs_wClip(float fSample)
+{
+    if (fSample > 32767.0f)
+        return 32767;
+    if (fSample < -32767.0f)
+        return -32767;
+    return (short)fSample;
+}
+
+static void fs_vConvertSamples(short *p_wDest, const float *p_fSource, unsigned int uiNb)
 {
     for (unsigned int i = 0; i < uiNb; i++)
-    {
-        if (p_fSource[i] > 1.0f)
-            p_wDest[i] = 32767;
-        else if (p_fSource[i] < -1.0f)
-            p_wDest[i] = -32767;
-        else
-            p_wDest[i] = (short)(p_fSource[i] * 32767.0f);
-    }
+        p_wDest[i] = fs_wClip(p_fSource[i] * 32767.0f);
 }
 
-void usnd::FUN_00433390(short *p_wDest, const float *p_fSource, unsigned int uiNb)
+static void fs_vMixToMono(short *p_wDest, const float *p_fSource, unsigned int uiNb)
+{
+    /* FIX(BUGS.md#90) */
+    for (unsigned int i = 0; i < uiNb; i++)
+        p_wDest[i] = fs_wClip(p_fSource[2 * i] * 16384.0f + p_fSource[2 * i + 1] * 16384.0f);
+}
+
+static void fs_vSpreadToStereo(short *p_wDest, const float *p_fSource, unsigned int uiNb)
 {
     for (unsigned int i = 0; i < uiNb; i++)
-    {
-        float fLeft = p_fSource[2 * i] * 16384.0f;
-        float fRight = p_fSource[2 * i + 1] * 16384.0f;
-
-        p_wDest[i] = (short)(fLeft + fRight);
-    }
+        p_wDest[2 * i] = p_wDest[2 * i + 1] = fs_wClip(p_fSource[i] * 32767.0f);
 }
 
-usnd::CUnknownMpeg2::CUnknownMpeg2(void)
+/* layers 1 and 2 */
+static Subband *fs_poNewSubband(const Header *po_Header, unsigned int uiSubband)
 {
-    m_bOpen = false;
-    m_iUnknown4 = 0;
-    m_poFilter1 = NULL;
-    m_poFilter2 = NULL;
-    m_poBuffer = NULL;
-    m_poLayer3 = NULL;
-    m_poStream = NULL;
-    m_poHeader = NULL;
+    bool bLayer1 = po_Header->layer() == 1;
+
+    if (po_Header->mode() == single_channel)
+        return bLayer1 ? (Subband *)new SubbandLayer1(uiSubband) : new SubbandLayer2(uiSubband);
+    if (po_Header->mode() == joint_stereo && uiSubband >= po_Header->intensity_stereo_bound())
+        return bLayer1 ? (Subband *)new SubbandLayer1IntensityStereo(uiSubband) : new SubbandLayer2IntensityStereo(uiSubband);
+    return bLayer1 ? (Subband *)new SubbandLayer1Stereo(uiSubband) : new SubbandLayer2Stereo(uiSubband);
+}
+
+usnd::CMpegDecoder::CMpegDecoder(void)
+    : m_poCrc(NULL), m_poFilter1(NULL), m_poFilter2(NULL), m_poBuffer(NULL), m_poLayer3(NULL), m_uiLayer(0), m_poStream(NULL), m_poHeader(NULL), m_iChannels(both), m_bEnd(false)
+{
+}
+
+bool usnd::CMpegDecoder::f_bOpenStream(CMpegInput *po_Input, unsigned int uiNbSamples)
+{
+    MPEG_Args st_Args;
+
     m_bEnd = false;
-    m_poArgs = &m_oArgs;
-}
-
-usnd::CUnknownMpeg2::~CUnknownMpeg2()
-{
-}
-
-bool usnd::CUnknownMpeg2::FUN_00433450(CUnknownMpeg0 *po_Reader, unsigned int uiUnknown)
-{
-    m_bOpen = true;
-    m_bEnd = false;
-    m_poStream = new Ibitstream(po_Reader, uiUnknown);
+    m_poStream = new Ibitstream(po_Input, uiNbSamples);
     m_poHeader = new Header;
     if (!m_poHeader->read_header(m_poStream, &m_poCrc))
-        return false;
-    m_poCrc = NULL;
-    m_iChannels = both;
-    m_bEnd = false;
-    m_uiLayer = m_poHeader->layer();
-    m_iMode = m_poHeader->mode();
-    if (m_iMode == single_channel)
-        m_iChannels = left;
-    m_poFilter1 = new SynthesisFilter(0, 32768.0f);
-    if (m_iMode != single_channel && m_iChannels == both)
-        m_poFilter2 = new SynthesisFilter(1, 32768.0f);
-    m_poArgs->MPEGheader = m_poHeader;
-    m_poArgs->which_c = m_iChannels;
-    m_poBuffer = create_obuffer(m_poArgs);
-    if (!m_poBuffer)
     {
-        delete m_poFilter1;
-        delete m_poFilter2;
+        f_vCloseStream();       /* FIX(BUGS.md#91) */
         return false;
     }
-    if (m_uiLayer == 3)
-        m_poLayer3 = new LayerIII_Decoder(m_poStream, m_poHeader, m_poFilter1, m_poFilter2, m_poBuffer, m_iChannels);
+    m_poCrc = NULL;
+    m_iChannels = m_poHeader->mode() == single_channel ? left : both;
+    m_poFilter1 = new SynthesisFilter(0);
+    if (m_iChannels == both)
+        m_poFilter2 = new SynthesisFilter(1);
+    st_Args.MPEGheader = m_poHeader;
+    st_Args.which_c = m_iChannels;
+    m_poBuffer = create_obuffer(&st_Args);
+    f_vSetLayer(m_poHeader->layer());
     return true;
 }
 
-unsigned int usnd::CUnknownMpeg2::FUN_004335d0(void *pv_Data, unsigned int uiNbChannels)
+void usnd::CMpegDecoder::f_vSetLayer(unsigned int uiLayer)
 {
-    Subband *ap_oSubBands[32];
+    if (uiLayer == m_uiLayer)
+        return;
+    delete m_poLayer3;
+    m_poLayer3 = NULL;
+    if (uiLayer == 3)
+        m_poLayer3 = new LayerIII_Decoder(m_poStream, m_poHeader, m_poFilter1, m_poFilter2, m_poBuffer, m_iChannels);
+    m_uiLayer = uiLayer;
+}
+
+void usnd::CMpegDecoder::f_vDecodeSubbands(void)
+{
+    Subband *ap_oSubbands[gs_uiMaxNbSubbands];
+    unsigned int uiNbSubbands = m_poHeader->number_of_subbands();
     bool bReadReady = false;
     bool bWriteReady = false;
-    unsigned int uiNbSubBands;
     unsigned int i;
+
+    for (i = 0; i < uiNbSubbands; i++)
+        ap_oSubbands[i] = fs_poNewSubband(m_poHeader, i);
+    for (i = 0; i < uiNbSubbands; i++)
+        ap_oSubbands[i]->read_allocation(m_poStream, m_poHeader, m_poCrc);
+    if (m_uiLayer == 2)
+    {
+        for (i = 0; i < uiNbSubbands; i++)
+            ((SubbandLayer2 *)ap_oSubbands[i])->read_scalefactor_selection(m_poStream, m_poCrc);
+    }
+    if (!m_poCrc || m_poHeader->checksum_ok())
+    {
+        for (i = 0; i < uiNbSubbands; i++)
+            ap_oSubbands[i]->read_scalefactor(m_poStream, m_poHeader);
+        do
+        {
+            for (i = 0; i < uiNbSubbands; i++)
+                bReadReady = ap_oSubbands[i]->read_sampledata(m_poStream);
+            do
+            {
+                for (i = 0; i < uiNbSubbands; i++)
+                    bWriteReady = ap_oSubbands[i]->put_next_sample(m_iChannels, m_poFilter1, m_poFilter2);
+                m_poFilter1->calculate_pcm_samples(m_poBuffer);
+                if (m_iChannels == both && m_poHeader->mode() != single_channel)
+                    m_poFilter2->calculate_pcm_samples(m_poBuffer);
+            } while (!bWriteReady);
+        } while (!bReadReady);
+        m_poBuffer->write_buffer(1);
+    }
+    for (i = 0; i < uiNbSubbands; i++)
+        delete ap_oSubbands[i];
+}
+
+/* returns the number of samples, 0 at the end of the stream */
+unsigned int usnd::CMpegDecoder::f_uiDecodeFrame(void *pv_Data, unsigned int uiNbChannels)
+{
     unsigned int uiSize;
+    unsigned int uiNbStreamChannels;
     unsigned int uiNbSamples;
-    float *p_fSamples;
+    const float *p_fSamples;
 
     if (m_bEnd)
         return 0;
-    if (m_poHeader->layer() != m_uiLayer)
-    {
-        if (m_poHeader->layer() == 3)
-            m_poLayer3 = new LayerIII_Decoder(m_poStream, m_poHeader, m_poFilter1, m_poFilter2, m_poBuffer, m_iChannels);
-        else if (m_uiLayer == 3)
-        {
-            delete m_poLayer3;
-            m_poLayer3 = NULL;
-        }
-        m_uiLayer = m_poHeader->layer();
-    }
-    if (m_uiLayer != 3)
-    {
-        uiNbSubBands = m_poHeader->number_of_subbands();
-        m_iMode = m_poHeader->mode();
-        if (m_uiLayer == 1)
-        {
-            if (m_iMode == single_channel)
-            {
-                for (i = 0; i < uiNbSubBands; i++)
-                    ap_oSubBands[i] = new SubbandLayer1(i);
-            }
-            else if (m_iMode == joint_stereo)
-            {
-                for (i = 0; i < m_poHeader->intensity_stereo_bound(); i++)
-                    ap_oSubBands[i] = new SubbandLayer1Stereo(i);
-                for (; i < uiNbSubBands; i++)
-                    ap_oSubBands[i] = new SubbandLayer1IntensityStereo(i);
-            }
-            else
-            {
-                for (i = 0; i < uiNbSubBands; i++)
-                    ap_oSubBands[i] = new SubbandLayer1Stereo(i);
-            }
-        }
-        else
-        {
-            if (m_iMode == single_channel)
-            {
-                for (i = 0; i < uiNbSubBands; i++)
-                    ap_oSubBands[i] = new SubbandLayer2(i);
-            }
-            else if (m_iMode == joint_stereo)
-            {
-                for (i = 0; i < m_poHeader->intensity_stereo_bound(); i++)
-                    ap_oSubBands[i] = new SubbandLayer2Stereo(i);
-                for (; i < uiNbSubBands; i++)
-                    ap_oSubBands[i] = new SubbandLayer2IntensityStereo(i);
-            }
-            else
-            {
-                for (i = 0; i < uiNbSubBands; i++)
-                    ap_oSubBands[i] = new SubbandLayer2Stereo(i);
-            }
-        }
-        for (i = 0; i < uiNbSubBands; i++)
-            ap_oSubBands[i]->read_allocation(m_poStream, m_poHeader, m_poCrc);
-        if (m_uiLayer == 2)
-        {
-            for (i = 0; i < uiNbSubBands; i++)
-                ((SubbandLayer2 *)ap_oSubBands[i])->read_scalefactor_selection(m_poStream, m_poCrc);
-        }
-        if (!m_poCrc || m_poHeader->checksum_ok())
-        {
-            for (i = 0; i < uiNbSubBands; i++)
-                ap_oSubBands[i]->read_scalefactor(m_poStream, m_poHeader);
-            do
-            {
-                for (i = 0; i < uiNbSubBands; i++)
-                    bReadReady = ap_oSubBands[i]->read_sampledata(m_poStream);
-                do
-                {
-                    for (i = 0; i < uiNbSubBands; i++)
-                        bWriteReady = ap_oSubBands[i]->put_next_sample(m_iChannels, m_poFilter1, m_poFilter2);
-                    m_poFilter1->calculate_pcm_samples(m_poBuffer);
-                    if (m_iChannels == both && m_iMode != single_channel)
-                        m_poFilter2->calculate_pcm_samples(m_poBuffer);
-                } while (!bWriteReady);
-            } while (!bReadReady);
-            m_poBuffer->write_buffer(1);
-        }
-        for (i = 0; i < uiNbSubBands; i++)
-            delete ap_oSubBands[i];
-    }
-    else
+    f_vSetLayer(m_poHeader->layer());
+    if (m_uiLayer == 3)
         m_poLayer3->decode();
+    else
+        f_vDecodeSubbands();
     if (!m_poHeader->read_header(m_poStream, &m_poCrc))
         m_bEnd = true;
-    p_fSamples = m_poBuffer->FUN_0043a5b0(&uiSize);
-    switch (m_poHeader->mode())
-    {
-    case stereo:
-    case joint_stereo:
-    case dual_channel:
-        uiNbSamples = uiSize / 8;
-        switch (uiNbChannels)
-        {
-        case 1:
-            FUN_00433390((short *)pv_Data, p_fSamples, uiNbSamples);
-            break;
-        case 2:
-            FUN_00433320((short *)pv_Data, p_fSamples, uiNbSamples * 2);
-            break;
-        }
-        break;
-    case single_channel:
-        uiNbSamples = uiSize / 4;
-        switch (uiNbChannels)
-        {
-        case 1:
-            FUN_00433320((short *)pv_Data, p_fSamples, uiNbSamples);
-            break;
-        case 2:
-            FUN_00433390((short *)pv_Data, p_fSamples, uiNbSamples);
-            break;
-        }
-        break;
-    }
+    p_fSamples = m_poBuffer->f_p_fTakeSamples(&uiSize);
+    uiNbStreamChannels = m_poHeader->mode() == single_channel ? 1 : 2;
+    uiNbSamples = uiSize / (uiNbStreamChannels * sizeof(float));
+    if (uiNbChannels == uiNbStreamChannels)
+        fs_vConvertSamples((short *)pv_Data, p_fSamples, uiNbSamples * uiNbChannels);
+    else if (uiNbChannels == 1)
+        fs_vMixToMono((short *)pv_Data, p_fSamples, uiNbSamples);
+    else if (uiNbChannels == 2)
+        fs_vSpreadToStereo((short *)pv_Data, p_fSamples, uiNbSamples);      /* FIX(BUGS.md#89) */
     return uiNbSamples;
 }
 
-void usnd::CUnknownMpeg2::FUN_00433a40(void)
+void usnd::CMpegDecoder::f_vCloseStream(void)
 {
+    /* FIX(BUGS.md#91) */
     delete m_poBuffer;
+    m_poBuffer = NULL;
     delete m_poFilter1;
+    m_poFilter1 = NULL;
     delete m_poFilter2;
+    m_poFilter2 = NULL;
     delete m_poLayer3;
-    if (m_bOpen)
-    {
-        delete m_poStream;
-        m_poStream = NULL;
-        delete m_poHeader;
-        m_poHeader = NULL;
-    }
+    m_poLayer3 = NULL;
+    m_uiLayer = 0;
+    delete m_poStream;
+    m_poStream = NULL;
+    delete m_poHeader;
+    m_poHeader = NULL;
 }

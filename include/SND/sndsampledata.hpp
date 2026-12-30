@@ -118,58 +118,60 @@ public:
     CPulledBox *m_poSource;
 };
 
-class CUnknownMpeg0
+class CMpegInput
 {
 public:
-    virtual ~CUnknownMpeg0() {}
+    virtual ~CMpegInput() {}
     virtual unsigned int fv_uiRead(void *pv_Data, unsigned int uiSize) = 0;
 };
 
-class CUnknownMpeg1 : public CUnknownMpeg0
+class CMpegFlowInput : public CMpegInput
 {
 public:
     SND_M_UsndNewDelete
-    CUnknownMpeg1(CSrcFlow *po_Flow);
+    CMpegFlowInput(CSrcFlow *po_Flow);
     virtual unsigned int fv_uiRead(void *pv_Data, unsigned int uiSize);
     CSrcFlow *m_poFlow;
 };
 
-class CUnknownMpeg2
+/* samples of a frame; of MPEG 2 with its low frequencies it is half */
+#define SND_C_uiNbMpegFrameSamples 1152
+
+class CMpegDecoder
 {
 public:
     SND_M_UsndNewDelete
-    CUnknownMpeg2(void);
-    ~CUnknownMpeg2();
-    bool FUN_00433450(CUnknownMpeg0 *po_Reader, unsigned int uiUnknown);
-    unsigned int FUN_004335d0(void *pv_Data, unsigned int uiNbChannels);
-    void FUN_00433a40(void);
-    bool              m_bOpen;
-    int               m_iUnknown4;
-    Crc16 *m_poCrc;
-    SynthesisFilter *m_poFilter1;
-    SynthesisFilter *m_poFilter2;
-    Obuffer *m_poBuffer;
+    CMpegDecoder(void);
+    bool f_bOpenStream(CMpegInput *po_Input, unsigned int uiNbSamples);
+    unsigned int f_uiDecodeFrame(void *pv_Data, unsigned int uiNbChannels);
+    void f_vCloseStream(void);
+
+private:
+    void f_vSetLayer(unsigned int uiLayer);
+    void f_vDecodeSubbands(void);
+
+    Crc16            *m_poCrc;
+    SynthesisFilter  *m_poFilter1;
+    SynthesisFilter  *m_poFilter2;      /* of the right channel */
+    Obuffer          *m_poBuffer;
     LayerIII_Decoder *m_poLayer3;
-    e_mode               m_iMode;
     unsigned int      m_uiLayer;
-    Ibitstream *m_poStream;
-    Header *m_poHeader;
-    e_channels               m_iChannels;
+    Ibitstream       *m_poStream;
+    Header           *m_poHeader;
+    e_channels        m_iChannels;
     bool              m_bEnd;
-    MPEG_Args  m_oArgs;
-    MPEG_Args *m_poArgs;
 };
 
-class CUnknownMpeg3 : public CPulledBox
+class CMpegBox : public CPulledBox
 {
 public:
     SND_M_UsndNewDelete
-    CUnknownMpeg3(CSrcFlow *po_Flow, const sSampleFormat &ro_Format, unsigned int uiNbSamples);
-    virtual ~CUnknownMpeg3();
-    void FUN_0042bc80(CSrcFlow *po_Flow, unsigned int uiNbSamples);
+    CMpegBox(CSrcFlow *po_Flow, const sSampleFormat &ro_Format, unsigned int uiNbSamples);
+    virtual ~CMpegBox();
+    void f_vRestart(CSrcFlow *po_Flow, unsigned int uiNbSamples);
     virtual void fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int *pi_End);
-    CUnknownMpeg2 *m_poDecoder;
-    CUnknownMpeg1 *m_poReader;
+    CMpegDecoder *m_poDecoder;
+    CMpegFlowInput *m_poReader;
     unsigned int      m_uiNbSamples;
     unsigned int      m_uiPos;
 };
@@ -357,11 +359,11 @@ public:
     CSrcFlow       *m_poFlow;
 };
 
-class CUnknownMpeg4 : public CBaseSource
+class CMpegChain : public CBaseSource
 {
 public:
-    CUnknownMpeg4(CSrcFlow *po_Flow, const sSampleFormat &ro_Format, unsigned int uiNbSamples, unsigned int uiSkip);
-    virtual ~CUnknownMpeg4();
+    CMpegChain(CSrcFlow *po_Flow, const sSampleFormat &ro_Format, unsigned int uiNbSamples, unsigned int uiSkip);
+    virtual ~CMpegChain();
     virtual void fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int *pi_End);
     virtual unsigned int fv_uiSetPos(unsigned int uiPos);
     unsigned int  m_uiNbSamples;
@@ -370,7 +372,7 @@ public:
     CBufferBox  m_oBuffer;
     CSkipBox m_oSkip;
     CBlockBox m_oBlocks;
-    CUnknownMpeg3 m_oMpeg;
+    CMpegBox m_oMpeg;
     CSrcFlow     *m_poFlow;
 };
 
@@ -386,7 +388,7 @@ public:
     unsigned int   m_uiPos;
     CSrcFlow      *m_poFlow;
     sSampleFormat   m_oFormat;
-    CUnknownMpeg4 *m_poDecoder;
+    CMpegChain *m_poDecoder;
 };
 
 /* a ring of samples, filled ahead by fs_vReadAheadAll; m_bToDelete: its owner is gone, fs_vReadAheadAll deletes it */
@@ -501,8 +503,6 @@ public:
     CUnknownSmp9 *m_poBuffer;
 };
 
-void FUN_00433320(short *p_wDest, const float *p_fSource, unsigned int uiNb);
-void FUN_00433390(short *p_wDest, const float *p_fSource, unsigned int uiNb);
 }
 
 inline bool Ibitstream::read(void *pv_Data, unsigned int uiSize, unsigned int *p_uiNbRead)

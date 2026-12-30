@@ -1037,3 +1037,13 @@ FUN_00469cd0	fn_v_SetRotationOneCharacterWithMechanicsImmediateTeleportation	use
 FUN_00469d20	fn_v_SetRotationOneCharacterWithoutMechanicsImmediateTeleportation	use
 FUN_0046a2c0	fn_v_RotateOneCharacterWithMechanicsLinkedToOneSPO	use
 FUN_0046a310	fn_v_TranslateOneCharacterWithoutMechanicsImmediateTeleportation	use
+CUnknownMpeg0	CMpegInput	use
+CUnknownMpeg1	CMpegFlowInput	use
+CUnknownMpeg2	CMpegDecoder	use
+CUnknownMpeg3	CMpegBox	use
+CUnknownMpeg4	CMpegChain	use
+FUN_0042bc80	f_vRestart	use
+FUN_00433450	f_bOpenStream	use
+FUN_004335d0	f_uiDecodeFrame	use
+FUN_00433a40	f_vCloseStream	use
+FUN_0043a5b0	f_p_fTakeSamples	use

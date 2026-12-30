@@ -13,7 +13,7 @@ Obuffer::Obuffer(unsigned int uiNbChannels, MPEG_Args *maplay_args)
         m_a2_uiPos[i] = i << 2;
 }
 
-float *Obuffer::FUN_0043a5b0(unsigned int *p_uiSize)
+float *Obuffer::f_p_fTakeSamples(unsigned int *p_uiSize)
 {
     *p_uiSize = m_a2_uiPos[m_uiNbChannels - 1] - ((m_uiNbChannels - 1) << 2);
     for (unsigned int i = 0; i < m_uiNbChannels; i++)

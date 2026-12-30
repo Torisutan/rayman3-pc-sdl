@@ -118,7 +118,7 @@ def prepare():
         + "class usnd::CUnknownMpeg0 { public: virtual void f() = 0; virtual uint32 fv_uiRead(void *, uint32) = 0; };\n" + "\n".join(own))
     p = os.path.join(maplay, "synfilt.cpp")
     s = open(p, encoding="latin1").read()
-    open(p, "w", encoding="latin1").write(s.replace("clip(pcm_sample)", "pcm_sample"))
+    open(p, "w", encoding="latin1").write(s.replace("clip(pcm_sample)", "pcm_sample").replace(") * scalefactor);", "));      // retail does not scale: 0x0043b5f9"))
     # the game's decoder holds its bit reserve instead of a pointer to one (as its header has it)
     for name in ("layer3.h", "layer3.cpp"):
         p = os.path.join(maplay, name)

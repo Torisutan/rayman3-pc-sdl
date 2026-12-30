@@ -11,7 +11,7 @@ enum e_channels { both, left, right, downmix };
 
 namespace usnd
 {
-class CUnknownMpeg0;
+class CMpegInput;
 }
 
 class Crc16
@@ -32,15 +32,15 @@ public:
 class Ibitstream
 {
 public:
-    Ibitstream(usnd::CUnknownMpeg0 *po_Reader, unsigned int uiUnknown);
+    Ibitstream(usnd::CMpegInput *po_Input, unsigned int uiNbSamples);
     ~Ibitstream();
     bool get_header(unsigned int *headerstring, e_syncmode syncmode);
     bool read_frame(unsigned int bytesize);
     unsigned int get_bits(unsigned int number_of_bits);
     void set_syncword(unsigned int syncword0);
     bool read(void *pv_Data, unsigned int uiSize, unsigned int *p_uiNbRead);
-    usnd::CUnknownMpeg0 *m_poReader;
-    unsigned int  m_uiUnknown4;
+    usnd::CMpegInput *m_poReader;
+    unsigned int  m_uiNbSamples;
     unsigned int  buffer[433];
     unsigned int  framesize;
     unsigned int *wordpointer;
@@ -115,7 +115,7 @@ class Obuffer
 public:
     Obuffer(unsigned int uiNbChannels, MPEG_Args *maplay_args);
     ~Obuffer();
-    float *FUN_0043a5b0(unsigned int *p_uiSize);
+    float *f_p_fTakeSamples(unsigned int *p_uiSize);
     void write_buffer(int fd);
     unsigned int m_a2_uiPos[2];
     unsigned int m_uiNbChannels;

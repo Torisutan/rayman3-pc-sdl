@@ -3,10 +3,10 @@
 
 using namespace usnd;
 
-Ibitstream::Ibitstream(CUnknownMpeg0 *po_Reader, unsigned int uiUnknown)
+Ibitstream::Ibitstream(CMpegInput *po_Input, unsigned int uiNbSamples)
 {
-    m_poReader = po_Reader;
-    m_uiUnknown4 = uiUnknown;
+    m_poReader = po_Input;
+    m_uiNbSamples = uiNbSamples;
     wordpointer = buffer;
     bitindex = 0;
     current_frame_number = -1;

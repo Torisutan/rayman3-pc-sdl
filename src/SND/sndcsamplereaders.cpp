@@ -2,7 +2,6 @@
 
 using namespace usnd;
 
-static unsigned int gs_uiNbMpegFrameSamples = 1152;
 static float        gs_fMpegCompression = 16.0f;
 
 static inline unsigned int fs_uiRead(CSrcFlow *po_Flow, void *pv_Data, unsigned short uwNbBlockBytes, unsigned int uiNbBlocks)
@@ -42,14 +41,14 @@ unsigned int usnd::CMpegSource::fv_uiSetPos(unsigned int uiPos)
 
     if (po_Flow)
     {
-        unsigned int uiNbFrames = (uiPos + m_uiSkip) / gs_uiNbMpegFrameSamples;
+        unsigned int uiNbFrames = (uiPos + m_uiSkip) / SND_C_uiNbMpegFrameSamples;
         unsigned int uiOffset = (unsigned int)(__int64)(uiNbFrames / (m_oFormat.m_uwNbBlockBytes * m_oFormat.m_uiFrequency / gs_fMpegCompression));
-        unsigned int uiSkip = m_uiSkip - uiNbFrames * gs_uiNbMpegFrameSamples + uiPos;
+        unsigned int uiSkip = m_uiSkip - uiNbFrames * SND_C_uiNbMpegFrameSamples + uiPos;
         unsigned int uiResult = po_Flow->fv_uiSetPos(uiOffset, CFlow::E_Begin);
 
         if (m_poDecoder)
             delete m_poDecoder;
-        m_poDecoder = new CUnknownMpeg4(m_poFlow, m_oFormat, m_uiNbSamples - uiPos, uiSkip);
+        m_poDecoder = new CMpegChain(m_poFlow, m_oFormat, m_uiNbSamples - uiPos, uiSkip);
         if (uiResult != 0xFFFFFFFF)
         {
             m_uiPos = uiPos;

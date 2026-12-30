@@ -1,4 +1,3 @@
-#include <stdio.h>
 #include "SND/sndsampledata.hpp"
 
 using namespace usnd;
@@ -7,12 +6,9 @@ const int usnd::sSampleFormat::ms_iFormatPcm = 1;
 const int usnd::sSampleFormat::ms_iFormatAdpcm = 2;
 const int usnd::sSampleFormat::ms_iFormatMpeg = 0x55;
 
-usnd::CUnknownMpeg4::CUnknownMpeg4(CSrcFlow *po_Flow, const sSampleFormat &ro_Format, unsigned int uiNbSamples, unsigned int uiSkip)
-    : m_uiNbSamples(uiNbSamples), m_uiSkip(uiSkip), m_uiStart(po_Flow->fv_uiGetPos()), m_oBuffer(ro_Format, 1152, 2), m_oSkip(uiSkip), m_oBlocks(1152), m_oMpeg(po_Flow, ro_Format, uiNbSamples + uiSkip), m_poFlow(po_Flow)
+usnd::CMpegChain::CMpegChain(CSrcFlow *po_Flow, const sSampleFormat &ro_Format, unsigned int uiNbSamples, unsigned int uiSkip)
+    : m_uiNbSamples(uiNbSamples), m_uiSkip(uiSkip), m_uiStart(po_Flow->fv_uiGetPos()), m_oBuffer(ro_Format, SND_C_uiNbMpegFrameSamples, 2), m_oSkip(uiSkip), m_oBlocks(SND_C_uiNbMpegFrameSamples), m_oMpeg(po_Flow, ro_Format, uiNbSamples + uiSkip), m_poFlow(po_Flow)
 {
-    char a256_cText[256];
-
-    sprintf(a256_cText, "Offset = %u, Size = %u\n", uiSkip, uiNbSamples);
     m_oBlocks.f_vConnect(&m_oSkip);
     m_oSkip.f_vConnect(&m_oBuffer);
     m_oBuffer.f_vConnect(&m_oMpeg);
@@ -62,26 +58,21 @@ void usnd::CSkipBox::fv_vConnectIn(CPulledBox *po_Source, unsigned int uiOutput,
     m_uiSourceOutput = uiOutput;
 }
 
-unsigned int usnd::CUnknownMpeg4::fv_uiSetPos(unsigned int uiPos)
+unsigned int usnd::CMpegChain::fv_uiSetPos(unsigned int uiPos)
 {
     unsigned int uiNewPos = m_poFlow->fv_uiSetPos(m_uiStart + uiPos, CFlow::E_Begin) - m_uiStart;
 
     m_oBuffer.f_vUnknownReset();
     m_oSkip.f_vUnknownReset(m_uiSkip);
-    m_oMpeg.FUN_0042bc80(m_poFlow, m_uiNbSamples + m_uiSkip);
+    m_oMpeg.f_vRestart(m_poFlow, m_uiNbSamples + m_uiSkip);
     return uiNewPos;
 }
 
-usnd::CUnknownMpeg4::~CUnknownMpeg4()
+usnd::CMpegChain::~CMpegChain()
 {
 }
 
-static inline void fs_vGetData(CPulledBox *po_Source, CWaveBlock &ro_Data, unsigned int uiOutput, int *pi_End)
+void usnd::CMpegChain::fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int *pi_End)
 {
-    po_Source->fv_vPull(ro_Data, uiOutput, pi_End);
-}
-
-void usnd::CUnknownMpeg4::fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int *pi_End)
-{
-    fs_vGetData(&m_oBlocks, ro_Data, uiOutput, pi_End);
+    m_oBlocks.fv_vPull(ro_Data, uiOutput, pi_End);
 }
