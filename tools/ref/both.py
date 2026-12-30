@@ -2,7 +2,7 @@
 
 Both have the same virtual clock, chance and keys (run.c), so every call to Direct3D should be equal. Names go to the environment
 of both: KEYS=FRAME:DIK:FRAMES,... TRACE=FIRST-LAST. `twice` instead of retail: our build against itself, for what is not settled by
-the clock. Prints the first picture that differs, and of traced pictures the first calls that differ.
+the clock; `noise`: against itself rounded otherwise (/Op), how far rounding alone carries. Prints the first picture that differs, and of traced pictures the first calls that differ.
 
 VC6 orders the sums of our portable C in its own way, so the last bits of a matrix drift apart in this build; the SSE build has retail's
 (tools/mathtest.py). In traced pictures numbers within 1/5000 of the largest of the call are therefore taken for equal, and counted."""
@@ -46,6 +46,23 @@ def pictures(name):
     return out
 
 
+def far(names):
+    """how far the cameras of the traced pictures are apart, at ten places: whether two programs drift or jump"""
+    cameras = [{}, {}]
+    for c, name in zip(cameras, names):
+        for line in open(os.path.join(run.RUN, name + ".trace"), errors="replace"):
+            p = line.split()
+            if len(p) == 19 and p[1:3] == ["SetTransform", "2"]:
+                c.setdefault(int(p[0]), [float(x) for x in p[3:]])
+    both = sorted(cameras[0].keys() & cameras[1].keys())
+    return [(i, max(abs(x - y) for x, y in zip(cameras[0][i], cameras[1][i]))) for i in both]
+
+
+def distance(names):
+    rows = far(names)
+    print("camera apart: " + "  ".join("%d %.2g" % x for x in rows[::max(1, len(rows) // 10)]))
+
+
 def compare(names):
     """the traced pictures: which are equal but for rounding, and the calls of the first that is not"""
     a, b = (pictures(n) for n in names)
@@ -68,18 +85,34 @@ def compare(names):
         print("\n".join(z[:200] for z in diff[:60]))
 
 
+def keep():
+    """our build once more, as `again`"""
+    for end in (".exe", ".map"):
+        run.shutil.copy2(os.path.join(run.RUN, "ours" + end), os.path.join(run.RUN, "again" + end))
+
+
+def other_rounding():
+    """`again`: our source with /Op, which stores and rounds in other places"""
+    os.environ["R3_FLAGS"] = "/Op"
+    run.build()
+    keep()
+    del os.environ["R3_FLAGS"]
+    run.build()
+
+
 def main():
-    args = [a for a in sys.argv[1:] if "=" not in a and a != "twice"]
+    args = [a for a in sys.argv[1:] if "=" not in a and a not in ("twice", "noise")]
     env = dict(os.environ, R3_FRAMES=args[0], **{"R3_" + k: v for k, v in (a.split("=", 1) for a in sys.argv[1:] if "=" in a)})
     if args[0] == "0":      # the traces that are there
         return compare(("ours", "Rayman3"))
     run.folder()
     run.tools()
     run.build()
+    if "noise" in sys.argv:
+        other_rounding()
     if "twice" in sys.argv:
-        run.shutil.copy2(os.path.join(run.RUN, "ours.exe"), os.path.join(run.RUN, "again.exe"))
-        run.shutil.copy2(os.path.join(run.RUN, "ours.map"), os.path.join(run.RUN, "again.map"))
-    names = ("ours", "again" if "twice" in sys.argv else "Rayman3")
+        keep()
+    names = ("ours", "again" if "twice" in sys.argv or "noise" in sys.argv else "Rayman3")
     me = os.path.join(os.path.dirname(os.path.abspath(__file__)), "run.py")
     with cf.ThreadPoolExecutor(2) as ex:
         for n, p in zip(names, ex.map(lambda n: subprocess.run([sys.executable, me, n, "250", *args[1:2]], env=env, capture_output=True, text=True), names)):
@@ -93,6 +126,7 @@ def main():
         print("another number of calls in %d%s" % (len(calls), ", first %d: %s | %s" % (calls[0], a[calls[0]], b[calls[0]]) if calls else ""))
     if env.get("R3_TRACE"):
         compare(names)
+        distance(names)
 
 
 if __name__ == "__main__":

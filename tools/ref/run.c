@@ -809,6 +809,14 @@ BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, void *pvUnused)
             sprintf(szPath, "%s.trace", gs_szProgram);
             gs_pTrace = fopen(szPath, "w");
         }
+        if (GetEnvironmentVariableA("R3_LEVEL", szValue, sizeof(szValue)))      /* ADDRESS:NAME, the first level of a new game */
+        {
+            static char gs_szLevel[64];
+
+            strcpy(gs_szLevel, strchr(szValue, ':') + 1);
+            fn_vLog("level %s instead of %s", gs_szLevel, ((char **)strtoul(szValue, NULL, 16))[1]);
+            ((char **)strtoul(szValue, NULL, 16))[1] = gs_szLevel;
+        }
         fn_vInstall();
         if (GetEnvironmentVariableA("R3_WHERE", szValue, sizeof(szValue)))
         {

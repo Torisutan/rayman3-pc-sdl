@@ -4,6 +4,7 @@ Builds the working tree (or takes the retail program), puts it beside a copy of 
 is only read) and starts it in a window that is never shown and never takes the focus, see run.c; R3_VISIBLE=1 shows it.
 It is muted, and videos are skipped.
 R3_WATCH=a variable or an address: every write to it goes to the log.
+R3_LEVEL=a folder of GAMEDATABIN: a new game starts there.
 SHOTS: a picture every so many frames, as PNG. Addresses in the log get the names of the functions."""
 import _winapi
 import bisect
@@ -125,13 +126,13 @@ def png(bmp):
     os.remove(bmp)
 
 
-def addresses(retail):
+def addresses(retail, name="ours"):
     """[(address, name)] in order"""
     if retail:
         rows = [x.rstrip("\n").split("\t") for x in open(os.path.join(r.REF, "symbols.tsv"), encoding="utf-8")]
         new = n.table()
         return sorted((int(x[0], 16), "_" + new.get(x[2][1:], x[2][1:]) if x[2][:1] == "_" else x[2]) for x in rows if re.fullmatch(r"(0x)?[0-9a-f]{8}", x[0]))
-    text = open(os.path.join(RUN, "ours.map"), errors="replace").read()
+    text = open(os.path.join(RUN, name + ".map"), errors="replace").read()
     return sorted((int(a, 16), s) for s, a in re.findall(r"(?m)^ 000[1-5]:[0-9a-f]{8}\s+(\S+)\s+([0-9a-f]{8}) ", text))
 
 
@@ -164,11 +165,13 @@ def main():
             os.remove(os.path.join(RUN, f))
     watch = os.environ.get("R3_WATCH")
     if watch and not re.fullmatch("[0-9a-f]{8}", watch):
-        os.environ["R3_WATCH"] = "%08x" % next(a for a, s in addresses(retail) if s in (watch, "_" + watch))
+        os.environ["R3_WATCH"] = "%08x" % next(a for a, s in addresses(retail, which) if s in (watch, "_" + watch))
+    if os.environ.get("R3_LEVEL"):
+        os.environ["R3_LEVEL"] = "%08x:%s" % (next(a for a, s in addresses(retail, which) if s in ("g_aMapName", "_g_aMapName")), os.environ["R3_LEVEL"])
     p = subprocess.run([launcher, numbers[0], dll, exe], env=dict({"R3_SKIP": "1"}, **os.environ, R3_HOME=home(base), R3_SHOTS=numbers[1], R3_WHERE=str(max(1, int(numbers[0]) - 1))), capture_output=True, text=True)
     log = os.path.join(RUN, base + ".log")
     text = open(log, errors="replace").read() if os.path.exists(log) else ""
-    table = addresses(retail)
+    table = addresses(retail, which)
     keys = [a for a, _ in table]
 
     def named(m):

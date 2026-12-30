@@ -25,9 +25,10 @@ def object_(tree, src):
     """(object of a source file, None) or (None, the compiler's error); kept under the hash of its preprocessed text"""
     env = dict(r.ENV, INCLUDE=os.pathsep.join([os.path.join(tree, "include"), os.path.join(tree, "src"), r.SHIM, os.path.join(r.VC6, "VC98", "Include")]))
     cl = os.path.join(r.BIN, "CL.EXE")
-    flags = [x for x in r.FLAGS if x != "/c"]
+    more = os.environ.get("R3_FLAGS", "").split()
+    flags = [x for x in r.FLAGS if x != "/c"] + more
     pre = subprocess.run([cl, *flags, "/EP", src], env=env, capture_output=True).stdout
-    obj = os.path.join(CACHE, hashlib.sha1(src.rsplit("\\src\\", 1)[-1].encode() + pre).hexdigest() + ".obj")
+    obj = os.path.join(CACHE, hashlib.sha1((src.rsplit("\\src\\", 1)[-1] + "".join(more)).encode() + pre).hexdigest() + ".obj")
     if not os.path.exists(obj):
         p = subprocess.run([cl, *flags, "/c", "/Fo" + obj, src], env=env, capture_output=True, text=True, errors="replace")
         if p.returncode:
