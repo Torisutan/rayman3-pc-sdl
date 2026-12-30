@@ -31,10 +31,13 @@
 #include "GAM/SnapShot.h"
 #include <direct.h>
 
+/* free space that is asked for before a file is written */
+#define C_ulSizeOfSave     2000
+#define C_ulSizeOfSnapShot 800000
 
-void FUN_00459450(char* szLevelName);
-void FUN_004595b0(void);
-void FUN_0045a650(void);
+void M2D_fn_vGotoLevel(char* szLevelName);
+void M2D_fn_vApplyVolumes(void);
+void M2D_fn_vGrayLoadEntry(void);
 
 int g_CurrentIndSubMenu = -1;
 int g_NbColForSelection = 1;
@@ -66,7 +69,7 @@ int g_LoadingGame = 0;
 int g_FirstCineNameText = 0;
 int g_FirstArcadeNameText = 0;
 int g_IsSaveOK = 0;
-int g_2DMenuID = 0;
+int g_2DMenuID = eMenu2DInGame;
 struct GLI_tdstMaterial_* g_hBGMaterialForMenu2D = NULL;
 struct GLI_tdstMaterial_* g_hFixMaterialForMenu2D = NULL;
 struct GLI_tdstMaterial_* g_hSelectedFrameMaterialForMenu2D = NULL;
@@ -77,7 +80,7 @@ int g_NbMenu2DPages = 0;
 int g_CurrentMenu2DPage = 0;
 int g_NextPage = 0;
 int g_EndRevisit = 0;
-int g_CurrentActionMenu2D = 0;
+int g_CurrentActionMenu2D = eActionNothing;
 unsigned int g_CurrentSelection = 0;
 int g_RevisitMode = 0;
 int g_RevisitEnvScoreAtBeginingOfLevel = 0;
@@ -108,8 +111,8 @@ int g_PhotoMenuPage;
 int g_VideoOptionPage;
 int g_AudioOptionPage;
 int g_ControlOptionPage;
-struct tdstFileEntry_ g_aFileEntryArray[100];
-char DAT_007a9c20[260];
+struct tdstFileEntry_ g_aFileEntryArray[C_NbFileEntries];
+char g_szCurrentDirectory[_MAX_PATH];
 int g_ControlMenuPage;
 int g_KeyConfigPage;
 int g_HallOfFamePage;
@@ -124,17 +127,17 @@ int g_CenterScreenPage;
 int g_SavePage;
 int g_LoadPage;
 
-int __cdecl FUN_00458ab0(const void* p1, const void* p2)
+int __cdecl M2D_fn_iCompareFileEntries(const void* p1, const void* p2)
 {
     return *(int*)p2 - *(int*)p1;
 }
 
-void FUN_00458ac0(int lNb)
+void M2D_fn_vSortFileEntries(int lNb)
 {
-    qsort(g_aFileEntryArray, lNb, sizeof(g_aFileEntryArray[0]), FUN_00458ab0);
+    qsort(g_aFileEntryArray, lNb, sizeof(g_aFileEntryArray[0]), M2D_fn_iCompareFileEntries);
 }
 
-void FUN_00458ae0(void)
+void M2D_fn_vListSaveFiles(void)
 {
     time_t lFirstTime = 0;
     struct _stat stStat;
@@ -143,11 +146,11 @@ void FUN_00458ae0(void)
 
     SAV2_fn_bActualizeExistingSave();
     lNb = SAV2_fn_ucGetNumberOfExistingSave();
-    if (lNb > 100)
-        lNb = 100;
+    if (lNb > C_NbFileEntries)
+        lNb = C_NbFileEntries;
     for (i = 0; i < lNb; i++)
     {
-        FUN_0044ace0(SAV2_fn_p_szGetSaveNameOfSaveNumber(i), &stHeader, &stStat);
+        SAV2_fn_bReadHeaderFromDisk(SAV2_fn_p_szGetSaveNameOfSaveNumber(i), &stHeader, &stStat);
         if (i == 0)
             lFirstTime = stStat.st_mtime;
         strcpy(g_aFileEntryArray[i].DateTime, ctime(&stStat.st_mtime));
@@ -156,7 +159,7 @@ void FUN_00458ae0(void)
         g_aFileEntryArray[i].ulScore = stHeader.aEnvValue[0].ulScore;
         g_aFileEntryArray[i].ulNbCage = stHeader.aEnvValue[0].ulNbCage;
     }
-    FUN_00458ac0(lNb);
+    M2D_fn_vSortFileEntries(lNb);
     if (lNb < 3)
         aMenu2DPages[g_LoadPage].NbSelection = lNb;
     else
@@ -165,9 +168,9 @@ void FUN_00458ae0(void)
     aMenu2DPages[g_LoadPage].CurrentFirstEntry = 0;
 }
 
-int FUN_00458c10(void)
+int M2D_fn_bManageSaveAndLoad(void)
 {
-    if (g_CurrentMenu2DPage == g_SavePage && g_CurrentActionMenu2D == 1)
+    if (g_CurrentMenu2DPage == g_SavePage && g_CurrentActionMenu2D == eActionWait)
     {
         ReturnFromSubMenu();
         return 1;
@@ -177,12 +180,12 @@ int FUN_00458c10(void)
         g_LoadingGame = 0;
         memcpy(g_aEnvValue, SAV2_g_stList.stListHeader.aEnvValue, sizeof(g_aEnvValue));
         fn_vR3StoreInitScore();
-        FUN_00459450(SAV2_g_stList.stListHeader.szLevelName);
+        M2D_fn_vGotoLevel(SAV2_g_stList.stListHeader.szLevelName);
     }
     return 1;
 }
 
-void FUN_00458c80(char* p_szLevelName, char* p_szSnapShotName)
+void M2D_fn_vGetFreeSnapShotName(char* p_szLevelName, char* p_szSnapShotName)
 {
     if (!fn_bGetFreeSnapShotName(p_szLevelName, p_szSnapShotName))
         strcpy(p_szSnapShotName, "");
@@ -193,12 +196,12 @@ unsigned char fn_bIsSaveOK(void)
     return g_IsSaveOK;
 }
 
-void FUN_00458cc0(void)
+void M2D_fn_vListSnapShots(void)
 {
     fn_lListSnapShots();
 }
 
-void FUN_00458cd0(void)
+void M2D_fn_vDefineVideoOptionPage(void)
 {
     aMenu2DPages[g_VideoOptionPage].NbEntry = aMenu2DPages[g_VideoOptionPage].NbSelection = 0;
 }
@@ -213,7 +216,7 @@ int fn_vDefineProgressiveScanPages(int IndSubMenuPage)
     return IndSubMenuPage;
 }
 
-char* FUN_00458d00(char* szName)
+char* M2D_fn_szGetQuestionIfSaveExists(char* szName)
 {
     char szPath[260];
 
@@ -223,7 +226,7 @@ char* FUN_00458d00(char* szName)
     return NULL;
 }
 
-char* FUN_00458d50(char* szName)
+char* M2D_fn_szGetQuestionIfSnapShotExists(char* szName)
 {
     if (GLI_bDoesSnapShotExist(szName))
         return FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[106].hText);
@@ -249,11 +252,11 @@ unsigned int M2D_fn_ulGetRevisitEnvironmentNumber(void)
     return g_RevisitIndCurrentEnv;
 }
 
-void FUN_00458dc0(void)
+void fn_vR3ResetScores(void)
 {
     int i;
 
-    for (i = 0; i < 10; i++)
+    for (i = 0; i < C_NbEnv; i++)
     {
         g_aEnvValue[i].ulNbCage = 0;
         g_aEnvValue[i].ulScore = 0;
@@ -272,23 +275,23 @@ void fn_vR3RecomputeGlobalScore(void)
     int i;
 
     g_aEnvValue[0].ulScore = 0;
-    for (i = 1; i < 10; i++)
+    for (i = 1; i < C_NbEnv; i++)
     {
         g_aEnvValue[0].ulScore += g_aEnvValue[i].ulScore;
     }
     g_RevisitCurrentGlobalScore = g_aEnvValue[0].ulScore;
 }
 
-void FUN_00458e40(unsigned int ulIndE, unsigned int ulScore)
+void fn_vR3SetEnvScore(unsigned int ulIndE, unsigned int ulScore)
 {
-    if (ulIndE < 10)
+    if (ulIndE < C_NbEnv)
         g_aEnvValue[ulIndE].ulScore = ulScore;
     fn_vR3RecomputeGlobalScore();
 }
 
 void fn_vR3SetEnvScoreWithRevisit(unsigned int ulIndE, unsigned int ulScore)
 {
-    if (ulIndE < 10)
+    if (ulIndE < C_NbEnv)
     {
         if (g_RevisitMode)
         {
@@ -302,7 +305,7 @@ void fn_vR3SetEnvScoreWithRevisit(unsigned int ulIndE, unsigned int ulScore)
         }
         else
         {
-            FUN_00458e40(ulIndE, ulScore);
+            fn_vR3SetEnvScore(ulIndE, ulScore);
         }
     }
     fn_vR3RecomputeGlobalScore();
@@ -310,14 +313,14 @@ void fn_vR3SetEnvScoreWithRevisit(unsigned int ulIndE, unsigned int ulScore)
 
 void fn_vR3SetEnvNbCage(unsigned int ulIndE, unsigned int ulNbCage)
 {
-    if (ulIndE < 10)
+    if (ulIndE < C_NbEnv)
         g_aEnvValue[ulIndE].ulNbCage = ulNbCage;
 }
 
 unsigned int fn_ulR3GetEnvScore(unsigned int ulIndE)
 {
     fn_vR3RecomputeGlobalScore();
-    if (ulIndE < 10)
+    if (ulIndE < C_NbEnv)
         return g_aEnvValue[ulIndE].ulScore;
     return 0;
 }
@@ -347,9 +350,9 @@ void fn_vR3StoreInitScore(void)
         g_RevisitEnvScoreAtBeginingOfLevel = g_RevisitCurrentEnvScore;
         g_RevisitGlobalScoreAtBeginingOfLevel = g_RevisitCurrentGlobalScore;
         if ((unsigned int)g_RevisitEnvScoreAtBeginingOfLevel > fn_ulR3GetEnvScore(g_IndCurrentEnv))
-            FUN_00458e40(g_IndCurrentEnv, g_RevisitEnvScoreAtBeginingOfLevel);
+            fn_vR3SetEnvScore(g_IndCurrentEnv, g_RevisitEnvScoreAtBeginingOfLevel);
         if ((unsigned int)g_RevisitGlobalScoreAtBeginingOfLevel > fn_ulR3GetEnvScore(0))
-            FUN_00458e40(0, g_RevisitGlobalScoreAtBeginingOfLevel);
+            fn_vR3SetEnvScore(0, g_RevisitGlobalScoreAtBeginingOfLevel);
     }
     g_GlobalScoreAtBeginingOfLevel = fn_ulR3GetEnvScore(0);
     g_CurrentEnvScoreAtBeginingOfLevel = fn_ulR3GetEnvScore(g_IndCurrentEnv);
@@ -363,8 +366,8 @@ void fn_vR3ReInitScore(void)
         g_RevisitCurrentEnvScore = g_RevisitEnvScoreAtBeginingOfLevel;
         g_RevisitCurrentGlobalScore = g_RevisitGlobalScoreAtBeginingOfLevel;
     }
-    FUN_00458e40(0, g_GlobalScoreAtBeginingOfLevel);
-    FUN_00458e40(g_IndCurrentEnv, g_CurrentEnvScoreAtBeginingOfLevel);
+    fn_vR3SetEnvScore(0, g_GlobalScoreAtBeginingOfLevel);
+    fn_vR3SetEnvScore(g_IndCurrentEnv, g_CurrentEnvScoreAtBeginingOfLevel);
     g_IndCurrentEnv = g_CurrentEnvInit;
     fn_vR3RecomputeGlobalScore();
 }
@@ -397,12 +400,12 @@ void fn_vR3SetNbCineOpen(unsigned int ulNum)
     g_NbCinematicOpen = ulNum;
 }
 
-void FUN_004590c0(void)
+void M2D_fn_vClearNameForSavePage(void)
 {
     memset(g_CurrentNameForSavePage, 0, 10);
 }
 
-void FUN_004590e0(void)
+void M2D_fn_vOpenMenu(void)
 {
     aMenu2DPages[g_GamePage].abGrayed[2] = 0;
     if (!g_stEngineStructure.bEngineFrozen)
@@ -430,9 +433,9 @@ void ActivateInGameMenu2DBonus(int WithExit)
     g_NoGameShortcut = 0;
     g_CurrentMenu2DPage = g_BonusPage;
     g_IsSaveOK = 0;
-    FUN_004590e0();
+    M2D_fn_vOpenMenu();
     fn_vInitSoundInGameMenu2D(1);
-    g_2DMenuID = 3;
+    g_2DMenuID = eMenu2DBonus;
     g_XTextLeft = 39.0f;
     g_IndCurrentEnv = -1;
     g_MaxIndCurrentEnv = 1;
@@ -447,8 +450,8 @@ void M2D_fn_vDisplayEndOfGameRecapPage(void)
     g_NoBonusShortcut = 1;
     g_NoGameShortcut = 1;
     g_CurrentMenu2DPage = g_RecapMenuPage;
-    g_2DMenuID = 4;
-    FUN_004590e0();
+    g_2DMenuID = eMenu2DEndOfGame;
+    M2D_fn_vOpenMenu();
     fn_vInitSoundInGameMenu2D(0);
     g_CurrentSelectedCharNumber = 0;
     g_XTextLeft = 39.0f;
@@ -462,8 +465,8 @@ void ActivateInGameMenu2DPhoto(void)
     g_NoBonusShortcut = 1;
     g_NoGameShortcut = 1;
     g_CurrentMenu2DPage = g_PhotoMenuPage;
-    g_2DMenuID = 2;
-    FUN_004590e0();
+    g_2DMenuID = eMenu2DPhoto;
+    M2D_fn_vOpenMenu();
     fn_vInitSoundInGameMenu2D(0);
     g_NbColForSelection = 10;
     g_NbLineForSelection = 5;
@@ -473,8 +476,8 @@ void ActivateInGameMenu2DPhoto(void)
     g_NbCharForSaveName = 7;
     g_XTextLeft = 18.0f;
     g_XText = 18.0f;
-    FUN_004590c0();
-    FUN_00458c80(g_CurrentSaveName, g_CurrentNameForSavePage);
+    M2D_fn_vClearNameForSavePage();
+    M2D_fn_vGetFreeSnapShotName(g_CurrentSaveName, g_CurrentNameForSavePage);
     g_CurrentSelectedCharNumber = strlen(g_CurrentNameForSavePage);
 }
 
@@ -486,13 +489,13 @@ void ActivateInGameMenu2DStart(void)
     g_NoBonusShortcut = 1;
     g_NoGameShortcut = 1;
     g_CurrentMenu2DPage = g_StartMenuPage;
-    FUN_004590e0();
+    M2D_fn_vOpenMenu();
     fn_vInitSoundInGameMenu2D(1);
-    g_2DMenuID = 1;
+    g_2DMenuID = eMenu2DStart;
     g_XTextLeft = 39.0f;
     SAV2_fn_bActualizeExistingSave();
     if (!SAV2_fn_ucGetNumberOfExistingSave())
-        FUN_0045a650();
+        M2D_fn_vGrayLoadEntry();
 }
 
 void ActivateInGameMenu2D(void)
@@ -501,8 +504,8 @@ void ActivateInGameMenu2D(void)
     g_NotLeft = 0;
     g_NoBonusShortcut = 0;
     g_NoGameShortcut = 0;
-    g_2DMenuID = 0;
-    FUN_004590e0();
+    g_2DMenuID = eMenu2DInGame;
+    M2D_fn_vOpenMenu();
     if (g_IndCurrentEnv >= 1)
         g_CurrentMenu2DPage = g_IndCurrentEnv - 1;
     else
@@ -534,13 +537,13 @@ void CloseInGameMenu2D(void)
     }
 }
 
-void FUN_00459450(char* szLevelName)
+void M2D_fn_vGotoLevel(char* szLevelName)
 {
     CloseInGameMenu2D();
     GAM_fn_vAskToChangeLevel(szLevelName, 0);
 }
 
-void FUN_00459470(void)
+void M2D_fn_vInitSelectedFrameMaterial(void)
 {
     struct GEO_tdstColor_ stColor;
 
@@ -554,32 +557,32 @@ void FUN_00459470(void)
     GLI_Material_fn_lSetTextureOp(g_hSelectedFrameMaterialForMenu2D, 0, 3);
 }
 
-void FUN_004594e0(void)
+void M2D_fn_vStoreVolumes(void)
 {
-    g_aNbGradOn[0] = (g_stGameOptions.s32VolumeMusic * 10 + 60) / 127;
-    g_aNbGradOn[1] = (g_stGameOptions.s32VolumeSound * 10 + 60) / 127;
-    g_aNbGradOn[2] = (g_stGameOptions.s32VolumeVoice * 10 + 60) / 127;
-    g_aNbGradOnSaved[0] = g_aNbGradOn[0];
-    g_aNbGradOnSaved[1] = g_aNbGradOn[1];
-    g_aNbGradOnSaved[2] = g_aNbGradOn[2];
+    g_aNbGradOn[eVolumeMusic] = (g_stGameOptions.s32VolumeMusic * 10 + 60) / 127;
+    g_aNbGradOn[eVolumeSound] = (g_stGameOptions.s32VolumeSound * 10 + 60) / 127;
+    g_aNbGradOn[eVolumeVoice] = (g_stGameOptions.s32VolumeVoice * 10 + 60) / 127;
+    g_aNbGradOnSaved[eVolumeMusic] = g_aNbGradOn[eVolumeMusic];
+    g_aNbGradOnSaved[eVolumeSound] = g_aNbGradOn[eVolumeSound];
+    g_aNbGradOnSaved[eVolumeVoice] = g_aNbGradOn[eVolumeVoice];
 }
 
-void FUN_00459570(void)
+void M2D_fn_vRestoreVolumes(void)
 {
-    g_aNbGradOn[0] = g_aNbGradOnSaved[0];
-    g_aNbGradOn[1] = g_aNbGradOnSaved[1];
-    g_aNbGradOn[2] = g_aNbGradOnSaved[2];
+    g_aNbGradOn[eVolumeMusic] = g_aNbGradOnSaved[eVolumeMusic];
+    g_aNbGradOn[eVolumeSound] = g_aNbGradOnSaved[eVolumeSound];
+    g_aNbGradOn[eVolumeVoice] = g_aNbGradOnSaved[eVolumeVoice];
     fn_vSetStereoGameMenu2D(gStereoMode_Saved);
-    FUN_004595b0();
+    M2D_fn_vApplyVolumes();
 }
 
-void FUN_004595b0(void)
+void M2D_fn_vApplyVolumes(void)
 {
-    GAM_fn_vSetVolumeMusic(g_aNbGradOn[0] * 127 / 10);
-    GAM_fn_vSetVolumeSound(g_aNbGradOn[1] * 127 / 10);
-    GAM_fn_vSetVolumeMenu(g_aNbGradOn[1] * 127 / 10);
-    GAM_fn_vSetVolumeAmbiance(g_aNbGradOn[1] * 127 / 10);
-    GAM_fn_vSetVolumeVoice(g_aNbGradOn[2] * 127 / 10);
+    GAM_fn_vSetVolumeMusic(g_aNbGradOn[eVolumeMusic] * 127 / 10);
+    GAM_fn_vSetVolumeSound(g_aNbGradOn[eVolumeSound] * 127 / 10);
+    GAM_fn_vSetVolumeMenu(g_aNbGradOn[eVolumeSound] * 127 / 10);
+    GAM_fn_vSetVolumeAmbiance(g_aNbGradOn[eVolumeSound] * 127 / 10);
+    GAM_fn_vSetVolumeVoice(g_aNbGradOn[eVolumeVoice] * 127 / 10);
 }
 
 void DesinitGameMenu2D(void)
@@ -587,11 +590,11 @@ void DesinitGameMenu2D(void)
     g_CurrentSelection = 0;
     g_EndRevisit = 0;
     g_ExitForbidden = 0;
-    fn_vDeinitSoundInGameMenu2D((g_2DMenuID != 2) ? 1 : 0);
-    if (g_2DMenuID == 2)
+    fn_vDeinitSoundInGameMenu2D((g_2DMenuID != eMenu2DPhoto) ? 1 : 0);
+    if (g_2DMenuID == eMenu2DPhoto)
         GLI_vFreeSnapShot();
     if (g_CurrentMenu2DPage == g_AudioOptionPage)
-        FUN_004595b0();
+        M2D_fn_vApplyVolumes();
     fn_vFreeAlbumMaterials();
     g_bAlbumInitialized = 0;
     g_bAlbumIsWorking = 0;
@@ -615,10 +618,10 @@ void fn_vInitMenuPages(void)
     g_FirstCineNameText = 9;
     g_FirstArcadeNameText = 18;
 
-    FUN_00459470();
-    FUN_00458dc0();
+    M2D_fn_vInitSelectedFrameMaterial();
+    fn_vR3ResetScores();
 
-    for (j = 1; j < 10; j++)
+    for (j = 1; j < C_NbEnv; j++)
     {
         aMenu2DPages[j - 1].eTypePage = eLevelTypePage;
         strcpy(aMenu2DPages[j - 1].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[j - 1].hText));
@@ -699,7 +702,7 @@ void fn_vInitMenuPages(void)
     g_VideoOptionPage = IndSubMenuPage + 7;
     aMenu2DPages[g_VideoOptionPage].eTypePage = eVideoOptionTypePage;
     strcpy(aMenu2DPages[g_VideoOptionPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[54].hText));
-    FUN_00458cd0();
+    M2D_fn_vDefineVideoOptionPage();
 
     g_ArcadePage = IndSubMenuPage + 8;
     aMenu2DPages[g_ArcadePage].eTypePage = eArcadeTypePage;
@@ -763,37 +766,37 @@ void fn_vReinitGrayedEntries(int PageNumber)
 
     for (i = 0; i < 10; i++)
         aMenu2DPages[PageNumber].abGrayed[i] = 0;
-    if (g_2DMenuID == 3 || g_2DMenuID == 1)
+    if (g_2DMenuID == eMenu2DBonus || g_2DMenuID == eMenu2DStart)
         aMenu2DPages[g_OptionsPage].abGrayed[2] = 1;
     SAV2_fn_bActualizeExistingSave();
     if (!SAV2_fn_ucGetNumberOfExistingSave())
-        FUN_0045a650();
+        M2D_fn_vGrayLoadEntry();
     if (!g_EndOfGameIsDone)
         aMenu2DPages[g_BonusPage].abGrayed[3] = 1;
     g_MustCheckMC = 1;
 }
 
-void FUN_0045a150(void)
+void M2D_fn_vGotoLeftPage(void)
 {
-    fn_vPlaySoundInGameMenu2D(4);
+    fn_vPlaySoundInGameMenu2D(eSoundMenu2DChangePage);
     g_GotoRight = 1;
-    g_CurrentActionMenu2D = 2;
+    g_CurrentActionMenu2D = eActionEndOfPage;
     if (g_CurrentMenu2DPage == 0)
         g_NextPage = g_NbMenu2DPages - 1;
     else
         g_NextPage = g_CurrentMenu2DPage - 1;
     if (g_NextPage > g_MaxIndCurrentEnv - 1 && g_NextPage <= 8)
-        g_NextPage = g_2DMenuID == 3 ? g_GamePage : g_MaxIndCurrentEnv - 1;
+        g_NextPage = g_2DMenuID == eMenu2DBonus ? g_GamePage : g_MaxIndCurrentEnv - 1;
     fn_vReinitGrayedEntries(g_NextPage);
 }
 
-void FUN_0045a1b0(void)
+void M2D_fn_vGotoRightPage(void)
 {
-    fn_vPlaySoundInGameMenu2D(4);
+    fn_vPlaySoundInGameMenu2D(eSoundMenu2DChangePage);
     g_GotoRight = 0;
-    g_CurrentActionMenu2D = 2;
+    g_CurrentActionMenu2D = eActionEndOfPage;
     if (g_CurrentMenu2DPage == g_NbMenu2DPages - 1)
-        g_NextPage = g_2DMenuID == 3 ? g_BonusPage : 0;
+        g_NextPage = g_2DMenuID == eMenu2DBonus ? g_BonusPage : 0;
     else
         g_NextPage = g_CurrentMenu2DPage + 1;
     if (g_NextPage > g_MaxIndCurrentEnv - 1 && g_NextPage <= 8)
@@ -803,16 +806,16 @@ void FUN_0045a1b0(void)
 
 void fn_vNextSelectionNoWrap(void)
 {
-    unsigned int uiSound = 2;
+    unsigned int uiSound = eSoundMenu2DMove;
 
     if (g_CurrentSelection == aMenu2DPages[g_CurrentMenu2DPage].NbSelection - 1)
     {
         if (aMenu2DPages[g_CurrentMenu2DPage].NbSelection == aMenu2DPages[g_CurrentMenu2DPage].NbEntry)
-            uiSound = 10;
+            uiSound = eSoundMenu2DForbidden;
         else if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry != aMenu2DPages[g_CurrentMenu2DPage].NbEntry - aMenu2DPages[g_CurrentMenu2DPage].NbSelection)
             aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry++;
         else
-            uiSound = 10;
+            uiSound = eSoundMenu2DForbidden;
     }
     else
     {
@@ -825,14 +828,14 @@ void fn_vNextSelectionNoWrap(void)
 
 void fn_vPreviousSelectionNoWrap(void)
 {
-    unsigned int uiSound = 2;
+    unsigned int uiSound = eSoundMenu2DMove;
 
     if (g_CurrentSelection == 0)
     {
         if (aMenu2DPages[g_CurrentMenu2DPage].NbSelection == aMenu2DPages[g_CurrentMenu2DPage].NbEntry)
-            uiSound = 10;
+            uiSound = eSoundMenu2DForbidden;
         else if (aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry == 0)
-            uiSound = 10;
+            uiSound = eSoundMenu2DForbidden;
         else
             aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry--;
     }
@@ -873,7 +876,7 @@ void fn_vNextSelection(void)
 
     if (aMenu2DPages[g_CurrentMenu2DPage].NbSelection > 0)
     {
-        fn_vPlaySoundInGameMenu2D(2);
+        fn_vPlaySoundInGameMenu2D(eSoundMenu2DMove);
     }
 
     if (aMenu2DPages[g_CurrentMenu2DPage].abGrayed[g_CurrentSelection] != 0)
@@ -910,7 +913,7 @@ void fn_vPreviousSelection(void)
 
     if (aMenu2DPages[g_CurrentMenu2DPage].NbSelection > 0)
     {
-        fn_vPlaySoundInGameMenu2D(2);
+        fn_vPlaySoundInGameMenu2D(eSoundMenu2DMove);
     }
 
     if (aMenu2DPages[g_CurrentMenu2DPage].abGrayed[g_CurrentSelection] != 0)
@@ -921,12 +924,12 @@ void fn_vPreviousSelection(void)
 
 void fn_vGotoSubMenu(int SubPage)
 {
-    fn_vPlaySoundInGameMenu2D(4);
+    fn_vPlaySoundInGameMenu2D(eSoundMenu2DChangePage);
     if (g_CurrentIndSubMenu < 4)
     {
         g_NextPage = SubPage;
         g_GotoRight = 1;
-        g_CurrentActionMenu2D = 2;
+        g_CurrentActionMenu2D = eActionEndOfPage;
         g_aSubMenuReturn[++g_CurrentIndSubMenu] = g_CurrentMenu2DPage;
         g_NotRight = 1;
         g_NotLeft = 1;
@@ -945,7 +948,7 @@ void fn_vGotoSubMenu(int SubPage)
 
 void ReturnFromSubMenu(void)
 {
-    fn_vPlaySoundInGameMenu2D(4);
+    fn_vPlaySoundInGameMenu2D(eSoundMenu2DChangePage);
 
     if (g_CurrentMenu2DPage == g_ControlOptionPage ||
         g_CurrentMenu2DPage == g_AudioOptionPage ||
@@ -958,22 +961,22 @@ void ReturnFromSubMenu(void)
     }
 
     if (g_CurrentMenu2DPage == g_AudioOptionPage)
-        FUN_004595b0();
+        M2D_fn_vApplyVolumes();
 
-    if (g_2DMenuID == 1 && g_CurrentMenu2DPage == g_SavePage && fn_bIsSaveOK())
+    if (g_2DMenuID == eMenu2DStart && g_CurrentMenu2DPage == g_SavePage && fn_bIsSaveOK())
     {
         g_IsSaveOK = 0;
         VID_fn_vNextVideoToPlay(g_aCinematicName[0], 1, 0);
         VID_fn_vPlayVideoAfterLevel();
-        FUN_00459450(g_aMapName[1]);
+        M2D_fn_vGotoLevel(g_aMapName[1]);
     }
 
     if (g_CurrentIndSubMenu > -1)
     {
         g_NextPage = g_aSubMenuReturn[g_CurrentIndSubMenu--];
         g_GotoRight = 1;
-        g_CurrentActionMenu2D = 2;
-        if (g_CurrentIndSubMenu == -1 && (g_2DMenuID == 0 || g_2DMenuID == 3))
+        g_CurrentActionMenu2D = eActionEndOfPage;
+        if (g_CurrentIndSubMenu == -1 && (g_2DMenuID == eMenu2DInGame || g_2DMenuID == eMenu2DBonus))
         {
             g_NotRight = 0;
             g_NotLeft = 0;
@@ -983,14 +986,14 @@ void ReturnFromSubMenu(void)
         g_MustCheckMC = 1;
         fn_vReinitGrayedEntries(g_NextPage);
     }
-    else if (g_2DMenuID != 1 && !g_ExitForbidden)
+    else if (g_2DMenuID != eMenu2DStart && !g_ExitForbidden)
     {
-        if (g_2DMenuID != 3 || g_BonusWithExit == 1)
+        if (g_2DMenuID != eMenu2DBonus || g_BonusWithExit == 1)
             CloseInGameMenu2D();
     }
 }
 
-void FUN_0045a650(void)
+void M2D_fn_vGrayLoadEntry(void)
 {
     aMenu2DPages[g_StartMenuPage].abGrayed[1] = 1;
     if (g_CurrentSelection == 1)
@@ -1001,10 +1004,10 @@ void M2D_fn_vGotoShortcutPage(int Page)
 {
     if (g_CurrentMenu2DPage != Page)
     {
-        fn_vPlaySoundInGameMenu2D(4);
+        fn_vPlaySoundInGameMenu2D(eSoundMenu2DChangePage);
         g_NextPage = Page;
         g_GotoRight = 1;
-        g_CurrentActionMenu2D = 2;
+        g_CurrentActionMenu2D = eActionEndOfPage;
         g_CurrentIndSubMenu = -1;
         g_NotRight = 0;
         g_NotLeft = 0;
@@ -1015,11 +1018,11 @@ void M2D_fn_vGotoShortcutPage(int Page)
     }
     else
     {
-        fn_vPlaySoundInGameMenu2D(10);
+        fn_vPlaySoundInGameMenu2D(eSoundMenu2DForbidden);
     }
 }
 
-void FUN_0045a6f0(void)
+void M2D_fn_vStoreControlOptions(void)
 {
     aMenu2DPages[g_ControlOptionPage].aValue[0] = MENU_g_bInversionVert;
     aMenu2DPages[g_ControlOptionPage].aValue[1] = MENU_g_bInversionHor;
@@ -1029,7 +1032,7 @@ void FUN_0045a6f0(void)
     MENU_g_bInversionVertSaved = MENU_g_bInversionVert;
 }
 
-void FUN_0045a740(void)
+void M2D_fn_vRestoreControlOptions(void)
 {
     MENU_g_bInversionVert = MENU_g_bInversionVertSaved;
     MENU_g_bInversionHor = MENU_g_bInversionHorSaved;
@@ -1058,7 +1061,7 @@ void fn_vChangeCurrentValue(signed char Value)
 {
     if (aMenu2DPages[g_CurrentMenu2DPage].aValue[g_CurrentSelection] != Value)
     {
-        fn_vPlaySoundInGameMenu2D(3);
+        fn_vPlaySoundInGameMenu2D(eSoundMenu2DValidate);
         aMenu2DPages[g_CurrentMenu2DPage].aValue[g_CurrentSelection] = Value;
     }
 
@@ -1104,7 +1107,7 @@ void fn_vChangeCurrentValue(signed char Value)
     }
 }
 
-void FUN_0045a8f0(void)
+void M2D_fn_vSaveGame(void)
 {
     unsigned int ulGlobalScore;
     unsigned int ulEnvScore;
@@ -1112,14 +1115,14 @@ void FUN_0045a8f0(void)
     fn_vR3RecomputeGlobalScore();
     ulGlobalScore = fn_ulR3GetEnvScore(0);
     ulEnvScore = fn_ulR3GetEnvScore(g_IndCurrentEnv);
-    FUN_00458e40(0, g_GlobalScoreAtBeginingOfLevel);
-    FUN_00458e40(g_IndCurrentEnv, g_CurrentEnvScoreAtBeginingOfLevel);
+    fn_vR3SetEnvScore(0, g_GlobalScoreAtBeginingOfLevel);
+    fn_vR3SetEnvScore(g_IndCurrentEnv, g_CurrentEnvScoreAtBeginingOfLevel);
     fn_vR3RecomputeGlobalScore();
     SAV2_fn_bSaveAllOnDisk(g_CurrentSaveName);
-    FUN_00458e40(0, ulGlobalScore);
-    FUN_00458e40(g_IndCurrentEnv, ulEnvScore);
+    fn_vR3SetEnvScore(0, ulGlobalScore);
+    fn_vR3SetEnvScore(g_IndCurrentEnv, ulEnvScore);
     fn_vR3RecomputeGlobalScore();
-    g_CurrentActionMenu2D = 1;
+    g_CurrentActionMenu2D = eActionWait;
 }
 
 void fn_vManageMenu2D(void)
@@ -1131,7 +1134,7 @@ void fn_vManageMenu2D(void)
         if (IPT_fn_bChangeIPTValue(g_hWaitingKeyEntry, 3) || IPT_fn_bChangeIPTValue(g_hWaitingPadEntry, 3))
             fn_vChangeWaitForControl();
     }
-    else if (FUN_00458c10())
+    else if (M2D_fn_bManageSaveAndLoad())
     {
         if ((g_CurrentActionMenu2D != eActionEndOfPage && g_CurrentActionMenu2D != eActionBeginOfPage) ||
             IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hEngineMenu_NextPage) == 1 ||
@@ -1151,7 +1154,7 @@ void fn_vManageMenu2D(void)
                 else if (IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hEngineMenu_Left) == 1 ||
                          IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hEngineMenu_Right) == 1)
                 {
-                    fn_vPlaySoundInGameMenu2D(2);
+                    fn_vPlaySoundInGameMenu2D(eSoundMenu2DMove);
                     fn_vChangeAreYouSureValue();
                 }
                 else if (IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hEngineMenu_Enter) == 1)
@@ -1159,21 +1162,21 @@ void fn_vManageMenu2D(void)
                     g_CurrentActionMenu2D = eActionNothing;
                     if (fn_GetAreYouSureValue())
                     {
-                        fn_vPlaySoundInGameMenu2D(3);
+                        fn_vPlaySoundInGameMenu2D(eSoundMenu2DValidate);
                         switch (aMenu2DPages[g_CurrentMenu2DPage].eTypePage)
                         {
                             case eArcadeTypePage:
-                                FUN_00459450(g_aBonusMapName[g_CurrentSelection + aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry]);
+                                M2D_fn_vGotoLevel(g_aBonusMapName[g_CurrentSelection + aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry]);
                                 break;
                             case eCinematicTypePage:
                                 VID_fn_vNextVideoToPlay(g_aCinematicName[g_CurrentColForSelection + g_NbColForSelection * g_CurrentLineForSelection], 1, 0);
                                 VID_fn_vPlayVideoAfterLevel();
-                                FUN_00459450(g_szLevelForBonusMenu);
+                                M2D_fn_vGotoLevel(g_szLevelForBonusMenu);
                                 break;
                             case eXTraTypePage:
                                 VID_fn_vNextVideoToPlay(g_aXtraVideoName[g_CurrentSelection + aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry], 1, 0);
                                 VID_fn_vPlayVideoAfterLevel();
-                                FUN_00459450(g_szLevelForBonusMenu);
+                                M2D_fn_vGotoLevel(g_szLevelForBonusMenu);
                                 break;
                             case eLevelTypePage:
                                 if (g_EndRevisit)
@@ -1183,7 +1186,7 @@ void fn_vManageMenu2D(void)
                                     g_RevisitIndCurrentEnv = 0;
                                     g_CurrentEnvScoreAtBeginingOfLevel = g_RevisitCurrentEnvScore = g_RevisitEnvScoreAtBeginingOfLevel = g_aEnvValue[g_RevisitIndEnvironementFromWhereWeCome].ulScore;
                                     g_CurrentEnvInit = g_RevisitIndEnvironementFromWhereWeCome;
-                                    FUN_00459450(SAV2_g_LevelNameAfterReinitToSave);
+                                    M2D_fn_vGotoLevel(SAV2_g_LevelNameAfterReinitToSave);
                                 }
                                 else
                                 {
@@ -1198,7 +1201,7 @@ void fn_vManageMenu2D(void)
                                     g_RevisitCurrentEnvScore = 0;
                                     g_RevisitIndCurrentEnv = g_CurrentMenu2DPage + 1;
                                     g_CurrentEnvScoreAtBeginingOfLevel = fn_ulR3GetEnvScore(g_RevisitIndCurrentEnv);
-                                    FUN_00459450(g_aMapName[g_CurrentMenu2DPage + 1]);
+                                    M2D_fn_vGotoLevel(g_aMapName[g_CurrentMenu2DPage + 1]);
                                 }
                                 break;
                             case eLoadFileTypePage:
@@ -1211,35 +1214,35 @@ void fn_vManageMenu2D(void)
                                     g_RevisitMode = 0;
                                     g_RevisitEnvScoreAtBeginingOfLevel = 0;
                                     g_RevisitCurrentEnvScore = 0;
-                                    FUN_00458dc0();
+                                    fn_vR3ResetScores();
                                     g_MaxIndCurrentEnv = 1;
-                                    FUN_00459450(g_aMapName[0]);
+                                    M2D_fn_vGotoLevel(g_aMapName[0]);
                                 }
                                 else
-                                    fn_vChangeEngineMode(2);
+                                    fn_vChangeEngineMode(EM_ModeStoppingProgram);
                                 break;
                             case eStartMenuTypePage:
-                                fn_vChangeEngineMode(2);
+                                fn_vChangeEngineMode(EM_ModeStoppingProgram);
                                 break;
                             case eSaveFileTypePage:
                                 g_IsSaveOK = 1;
-                                if (g_2DMenuID == 2)
+                                if (g_2DMenuID == eMenu2DPhoto)
                                 {
                                     GLI_vSaveSnapShot(g_CurrentNameForSavePage);
                                     g_CurrentActionMenu2D = eActionWait;
                                 }
                                 else
-                                    FUN_0045a8f0();
+                                    M2D_fn_vSaveGame();
                                 break;
                         }
                     }
                     else
-                        fn_vPlaySoundInGameMenu2D(3);
+                        fn_vPlaySoundInGameMenu2D(eSoundMenu2DValidate);
                 }
             }
             else if (IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hEngineMenu_Display) == 1)
             {
-                if (g_2DMenuID != 1 && !g_ExitForbidden)
+                if (g_2DMenuID != eMenu2DStart && !g_ExitForbidden)
                     CloseInGameMenu2D();
             }
             else if (IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hEngineMenu_Shortcut1) == 1)
@@ -1256,7 +1259,7 @@ void fn_vManageMenu2D(void)
             {
                 if (g_CurrentMenu2DPage == g_SavePage || g_CurrentMenu2DPage == g_CinematicPage)
                 {
-                    fn_vPlaySoundInGameMenu2D(2);
+                    fn_vPlaySoundInGameMenu2D(eSoundMenu2DMove);
                     if (g_CurrentColForSelection > 0)
                         g_CurrentColForSelection = g_CurrentColForSelection - 1;
                     else
@@ -1284,7 +1287,7 @@ void fn_vManageMenu2D(void)
             {
                 if (g_CurrentMenu2DPage == g_SavePage || g_CurrentMenu2DPage == g_CinematicPage)
                 {
-                    fn_vPlaySoundInGameMenu2D(2);
+                    fn_vPlaySoundInGameMenu2D(eSoundMenu2DMove);
                     if (g_CurrentColForSelection < g_NbColForSelection - 1)
                         g_CurrentColForSelection = g_CurrentColForSelection + 1;
                     else
@@ -1311,12 +1314,12 @@ void fn_vManageMenu2D(void)
             else if (IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hEngineMenu_NextPage) == 1)
             {
                 if (!g_NotLeft)
-                    FUN_0045a150();
+                    M2D_fn_vGotoLeftPage();
             }
             else if (IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hEngineMenu_PrevPage) == 1)
             {
                 if (!g_NotRight)
-                    FUN_0045a1b0();
+                    M2D_fn_vGotoRightPage();
             }
             else if (IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hEngineMenu_Up) == 1)
             {
@@ -1327,7 +1330,7 @@ void fn_vManageMenu2D(void)
                     fn_vPreviousSelection();
                     if (g_CurrentMenu2DPage == g_SavePage || g_CurrentMenu2DPage == g_CinematicPage)
                     {
-                        fn_vPlaySoundInGameMenu2D(2);
+                        fn_vPlaySoundInGameMenu2D(eSoundMenu2DMove);
                         if (g_CurrentLineForSelection > 0)
                             g_CurrentLineForSelection = g_CurrentLineForSelection - 1;
                         else
@@ -1344,7 +1347,7 @@ void fn_vManageMenu2D(void)
                     fn_vNextSelection();
                     if (g_CurrentMenu2DPage == g_SavePage || g_CurrentMenu2DPage == g_CinematicPage)
                     {
-                        fn_vPlaySoundInGameMenu2D(2);
+                        fn_vPlaySoundInGameMenu2D(eSoundMenu2DMove);
                         if (g_CurrentLineForSelection < g_NbLineForSelection - 1)
                             g_CurrentLineForSelection = g_CurrentLineForSelection + 1;
                         else
@@ -1369,7 +1372,7 @@ void fn_vManageMenu2D(void)
                             {
                                 VID_fn_vNextVideoToPlay(g_aCinematicName[g_CurrentColForSelection + g_NbColForSelection * g_CurrentLineForSelection], 1, 0);
                                 VID_fn_vPlayVideoAfterLevel();
-                                FUN_00459450(g_szLevelForBonusMenu);
+                                M2D_fn_vGotoLevel(g_szLevelForBonusMenu);
                             }
                         }
                         break;
@@ -1383,7 +1386,7 @@ void fn_vManageMenu2D(void)
                                 SetAreYouSureValue(0);
                             }
                             else
-                                FUN_00459450(g_aBonusMapName[g_CurrentSelection + aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry]);
+                                M2D_fn_vGotoLevel(g_aBonusMapName[g_CurrentSelection + aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry]);
                         }
                         break;
                     case eXTraTypePage:
@@ -1399,7 +1402,7 @@ void fn_vManageMenu2D(void)
                             {
                                 VID_fn_vNextVideoToPlay(g_aXtraVideoName[g_CurrentSelection + aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry], 1, 0);
                                 VID_fn_vPlayVideoAfterLevel();
-                                FUN_00459450(g_szLevelForBonusMenu);
+                                M2D_fn_vGotoLevel(g_szLevelForBonusMenu);
                             }
                         }
                         break;
@@ -1429,7 +1432,7 @@ void fn_vManageMenu2D(void)
                         }
                         break;
                     case eLoadFileTypePage:
-                        if (g_2DMenuID == 1)
+                        if (g_2DMenuID == eMenu2DStart)
                         {
                             SAV2_fn_bReadAllFromDisk(g_aFileEntryArray[g_CurrentSelection + aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry].Name);
                             g_LoadingGame = 1;
@@ -1440,7 +1443,7 @@ void fn_vManageMenu2D(void)
                             g_szAreYouSureQuestion = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[77].hText);
                             SetAreYouSureValue(0);
                         }
-                        fn_vPlaySoundInGameMenu2D(3);
+                        fn_vPlaySoundInGameMenu2D(eSoundMenu2DValidate);
                         return;
                     case eGameTypePage:
                         switch (g_CurrentSelection)
@@ -1449,7 +1452,7 @@ void fn_vManageMenu2D(void)
                                 fn_vGotoSubMenu(g_OptionsPage);
                                 break;
                             case 1:
-                                FUN_00458ae0();
+                                M2D_fn_vListSaveFiles();
                                 fn_vGotoSubMenu(g_LoadPage);
                                 break;
                             case 2:
@@ -1471,11 +1474,11 @@ void fn_vManageMenu2D(void)
                                 fn_vGotoSubMenu(g_ControlMenuPage);
                                 break;
                             case 1:
-                                FUN_004594e0();
+                                M2D_fn_vStoreVolumes();
                                 fn_vGotoSubMenu(g_AudioOptionPage);
                                 break;
                             case 2:
-                                FUN_0045a8f0();
+                                M2D_fn_vSaveGame();
                                 g_CurrentActionMenu2D = eActionHelp;
                                 g_szHelp = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[108].hText);
                                 break;
@@ -1507,25 +1510,25 @@ void fn_vManageMenu2D(void)
                     case eSaveFileTypePage:
                         if (g_CurrentLineForSelection < g_NbLineForSelection - 1)
                         {
-                            fn_vPlaySoundInGameMenu2D(3);
+                            fn_vPlaySoundInGameMenu2D(eSoundMenu2DValidate);
                             fn_vChangeCurrentSelectedChar();
                         }
                         else
                         {
-                            if (g_2DMenuID == 0 || g_2DMenuID == 1)
+                            if (g_2DMenuID == eMenu2DInGame || g_2DMenuID == eMenu2DStart)
                             {
                                 strcpy(g_CurrentSaveName, g_CurrentNameForSavePage);
                                 if (strlen(g_CurrentSaveName) != 0)
                                 {
-                                    fn_vPlaySoundInGameMenu2D(3);
-                                    if (g_2DMenuID == 1)
+                                    fn_vPlaySoundInGameMenu2D(eSoundMenu2DValidate);
+                                    if (g_2DMenuID == eMenu2DStart)
                                     {
                                         fn_uiGetSomeBytes(g_aForKeyAlgo, 4, 0);
                                         strcpy(g_stEngineStructure.szLevelName, g_aMapName[1]);
                                         strcpy(SAV2_g_LevelNameToSave, g_aMapName[1]);
                                         g_IsSaveOK = 1;
                                     }
-                                    szText = FUN_00458d00(g_CurrentSaveName);
+                                    szText = M2D_fn_szGetQuestionIfSaveExists(g_CurrentSaveName);
                                     if (szText != NULL)
                                     {
                                         g_CurrentActionMenu2D = eActionAreYouSure;
@@ -1534,25 +1537,25 @@ void fn_vManageMenu2D(void)
                                         g_IsSaveOK = 0;
                                     }
                                     else
-                                        FUN_0045a8f0();
+                                        M2D_fn_vSaveGame();
                                 }
                                 else
-                                    fn_vPlaySoundInGameMenu2D(10);
+                                    fn_vPlaySoundInGameMenu2D(eSoundMenu2DForbidden);
                             }
-                            else if (g_2DMenuID == 2)
+                            else if (g_2DMenuID == eMenu2DPhoto)
                             {
                                 if (strlen(g_CurrentNameForSavePage) != 0)
                                 {
-                                    fn_vPlaySoundInGameMenu2D(3);
-                                    _getcwd(DAT_007a9c20, 260);
-                                    if (!FUN_0044a570(DAT_007a9c20, 800000))
+                                    fn_vPlaySoundInGameMenu2D(eSoundMenu2DValidate);
+                                    _getcwd(g_szCurrentDirectory, sizeof(g_szCurrentDirectory));
+                                    if (!SAV2_fn_bIsEnoughSpaceOnDisk(g_szCurrentDirectory, C_ulSizeOfSnapShot))
                                     {
                                         g_CurrentActionMenu2D = eActionHelp;
                                         g_szHelp = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[128].hText);
                                     }
                                     else
                                     {
-                                        szText = FUN_00458d50(g_CurrentNameForSavePage);
+                                        szText = M2D_fn_szGetQuestionIfSnapShotExists(g_CurrentNameForSavePage);
                                         if (szText != NULL)
                                         {
                                             g_CurrentActionMenu2D = eActionAreYouSure;
@@ -1567,7 +1570,7 @@ void fn_vManageMenu2D(void)
                                     }
                                 }
                                 else
-                                    fn_vPlaySoundInGameMenu2D(10);
+                                    fn_vPlaySoundInGameMenu2D(eSoundMenu2DForbidden);
                             }
                         }
                         break;
@@ -1581,7 +1584,7 @@ void fn_vManageMenu2D(void)
                                 fn_vGotoSubMenu(g_KeyConfigPage);
                                 break;
                             case 1:
-                                FUN_0045a6f0();
+                                M2D_fn_vStoreControlOptions();
                                 fn_vGotoSubMenu(g_ControlOptionPage);
                                 break;
                             case 2:
@@ -1605,8 +1608,8 @@ void fn_vManageMenu2D(void)
                         switch (g_CurrentSelection)
                         {
                             case 0:
-                                _getcwd(DAT_007a9c20, 260);
-                                if (!FUN_0044a570(DAT_007a9c20, 2000))
+                                _getcwd(g_szCurrentDirectory, sizeof(g_szCurrentDirectory));
+                                if (!SAV2_fn_bIsEnoughSpaceOnDisk(g_szCurrentDirectory, C_ulSizeOfSave))
                                 {
                                     g_CurrentActionMenu2D = eActionHelp;
                                     g_szHelp = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[128].hText);
@@ -1617,20 +1620,20 @@ void fn_vManageMenu2D(void)
                                     g_CurrentColForSelection = 0;
                                     g_CurrentLineForSelection = 0;
                                     g_NbLineForSelection = 5;
-                                    FUN_004590c0();
+                                    M2D_fn_vClearNameForSavePage();
                                     g_CurrentSelectedCharNumber = 0;
                                     fn_vGotoSubMenu(g_SavePage);
                                 }
                                 return;
                             case 1:
-                                FUN_00458ae0();
+                                M2D_fn_vListSaveFiles();
                                 fn_vGotoSubMenu(g_LoadPage);
                                 return;
                             case 2:
                                 fn_vGotoSubMenu(g_OptionsPage);
                                 break;
                             case 3:
-                                FUN_00458cc0();
+                                M2D_fn_vListSnapShots();
                                 fn_vGotoSubMenu(g_AlbumPage);
                                 return;
                             case 4:
@@ -1659,9 +1662,9 @@ void fn_vManageMenu2D(void)
             else if (IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hEngineMenu_CloseSubMenu) == 1)
             {
                 if (g_CurrentMenu2DPage == g_ControlOptionPage)
-                    FUN_0045a740();
+                    M2D_fn_vRestoreControlOptions();
                 if (g_CurrentMenu2DPage == g_AudioOptionPage)
-                    FUN_00459570();
+                    M2D_fn_vRestoreVolumes();
                 ReturnFromSubMenu();
             }
         }

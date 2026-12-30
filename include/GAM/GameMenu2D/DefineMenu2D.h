@@ -3,6 +3,18 @@
 
 struct GLI_tdstMaterial_;
 
+#define C_NbEnv 10              /* the game as a whole, then its nine worlds */
+#define C_NbFileEntries 100
+
+/* g_2DMenuID */
+enum {
+    eMenu2DInGame = 0,
+    eMenu2DStart = 1,
+    eMenu2DPhoto = 2,
+    eMenu2DBonus = 3,
+    eMenu2DEndOfGame = 4,
+};
+
 struct tdstMenu2DPages_ {
     struct GLI_tdstMaterial_* hMaterial;
     int eTypePage;
@@ -34,7 +46,7 @@ extern int g_RevisitMode;
 extern struct tdstEnvValue_ {
     unsigned int ulNbCage;
     unsigned int ulScore;
-} g_aEnvValue[10];
+} g_aEnvValue[C_NbEnv];
 extern int g_InGameMenu2DActivated;
 extern float GLI_g_ScreenPos_DX_Saved;
 extern float GLI_g_ScreenPos_DY_Saved;
@@ -166,6 +178,6 @@ extern struct tdstFileEntry_ {
     char DateTime[26];
     unsigned int ulScore;
     unsigned int ulNbCage;
-} g_aFileEntryArray[100];
+} g_aFileEntryArray[C_NbFileEntries];
 
 #endif

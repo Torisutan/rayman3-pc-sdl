@@ -300,7 +300,7 @@ void GAM_fn_vAskToChangeLevel(char* szNewLevelName, unsigned char bSaveGame)
     if (p_cDelimiter == NULL)
     {
         fn_vSetNextLevelName(szNewLevelName);
-        fn_vChangeEngineMode(6);
+        fn_vChangeEngineMode(EM_ModeChangeLevel);
     }
     else
     {
@@ -308,7 +308,7 @@ void GAM_fn_vAskToChangeLevel(char* szNewLevelName, unsigned char bSaveGame)
         if (_stricmp(szLevelName, fn_p_szGetLevelName()))
         {
             fn_vSetNextLevelName(szNewLevelName);
-            fn_vChangeEngineMode(6);
+            fn_vChangeEngineMode(EM_ModeChangeLevel);
         }
         else
         {

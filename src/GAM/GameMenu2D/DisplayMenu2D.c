@@ -831,9 +831,9 @@ void fn_vDrawAudioOptionPage(void)
 {
     fn_vDrawClassicPage();
     GLI_vSetGlobalAlpha(255.0f);
-    fn_vDrawGraduation(g_XText + 13.0f, 36.0f, g_aNbGradOn[0]);
-    fn_vDrawGraduation(g_XText + 13.0f, 47.0f, g_aNbGradOn[1]);
-    fn_vDrawGraduation(g_XText + 13.0f, 58.0f, g_aNbGradOn[2]);
+    fn_vDrawGraduation(g_XText + 13.0f, 36.0f, g_aNbGradOn[eVolumeMusic]);
+    fn_vDrawGraduation(g_XText + 13.0f, 47.0f, g_aNbGradOn[eVolumeSound]);
+    fn_vDrawGraduation(g_XText + 13.0f, 58.0f, g_aNbGradOn[eVolumeVoice]);
 }
 
 void fn_vIncreaseGrad(void)
@@ -1278,11 +1278,11 @@ void fn_vDrawButtonTexts(void)
 {
     if (g_CurrentIndSubMenu > -1)
         fn_vDrawTextWithShadow(830.0f, 658.0f, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[35].hText), M2D_C_ulButtonColor);
-    else if (g_CurrentMenu2DPage != g_StartMenuPage && g_2DMenuID != 1 && !g_ExitForbidden)
+    else if (g_CurrentMenu2DPage != g_StartMenuPage && g_2DMenuID != eMenu2DStart && !g_ExitForbidden)
         fn_vDrawTextWithShadow(830.0f, 634.0f, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[34].hText), M2D_C_ulButtonColor);
     if (!g_NoValidate)
         fn_vDrawTextWithShadow(830.0f, 737.0f, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[36].hText), M2D_C_ulButtonColor);
-    if (g_2DMenuID != 1)
+    if (g_2DMenuID != eMenu2DStart)
     {
         if (!g_NoBonusShortcut)
             fn_vDrawTextWithShadow(830.0f, 818.0f, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[43].hText), M2D_C_ulButtonColor);
@@ -1547,7 +1547,7 @@ void fn_vAnimeStamp(void)
     else
     {
         fn_vInitShakeCamera();
-        fn_vPlaySoundInGameMenu2D(0);
+        fn_vPlaySoundInGameMenu2D(eSoundMenu2DStamp);
     }
 }
 

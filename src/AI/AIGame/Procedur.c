@@ -1106,7 +1106,7 @@ struct tdstNodeInterpret_* fn_p_stSaveGameProcedure(struct HIE_tdstSuperObject_*
     eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
     switch (eProcedureId) {
     case eProc_QuitGame:
-        fn_vChangeEngineMode(2);
+        fn_vChangeEngineMode(EM_ModeStoppingProgram);
         fn_vSetProcedureActionReturn(3);
         break;
     }

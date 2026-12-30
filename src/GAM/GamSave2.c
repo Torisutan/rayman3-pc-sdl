@@ -22,7 +22,7 @@ unsigned long DAT_005d2c70;
 void FUN_0044b240(void);
 
 char SAV2_g_szSaveAfterTransition[256] = "";
-struct tdstEnvValue_ g_aEnvValue[10];
+struct tdstEnvValue_ g_aEnvValue[C_NbEnv];
 unsigned char SAV2_ExitCode = 0;
 struct FIL_tdstFileNameList_* SAV2_g_hExistSaveOnDisk = NULL;
 unsigned int g_UserWarnedAboutAutoSave = 0;
@@ -564,7 +564,7 @@ void FUN_0044a530(void)
     DAT_005d2c70 = 0;
 }
 
-BOOL FUN_0044a570(char* p_szPath, unsigned long ulSize)
+BOOL SAV2_fn_bIsEnoughSpaceOnDisk(char* p_szPath, unsigned long ulSize)
 {
     BOOL bOk = FALSE;
 
@@ -783,7 +783,7 @@ unsigned char SAV2_fn_bSaveAllOnDisk(char* p_szSaveName)
     return 0;
 }
 
-unsigned char FUN_0044ace0(char* p_szSaveName, struct SAV2_tdstHeader_* p_stHeader, struct _stat* p_stStat)
+unsigned char SAV2_fn_bReadHeaderFromDisk(char* p_szSaveName, struct SAV2_tdstHeader_* p_stHeader, struct _stat* p_stStat)
 {
     char szPath[260];
     FILE* hFile;

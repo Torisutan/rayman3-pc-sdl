@@ -74,6 +74,7 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 56 | `AGO3_CanRipple::Display` (`Ago/AGO3.cpp`, retail: 0x004ac485) | The coordinate along the direction is computed, but always written to Z: ripples along X or Y would be at the wrong height and would not move apart. Whether the game has any is not known. |
 | 57 | `AGO3_CanRipple::Process` (`Ago/AGO3.cpp`, retail: 0x004ac3f6) | The position of the effect is added to the distance of a new sprite, and `Display` adds it again: for one picture every new ripple is at the wrong place, almost transparent. Tried in `tower_20`: storing only the distance changes every 30th picture from 701 on and no other. |
 | 58 | `fn_p_RemoveMainActor` (`AI/AIGame/CAM_Shooter.c`, retail: 0x004eafc9) | The actors behind the removed one move up, but all the skins do, also those before it, and even if the actor is not in the list. After that the camera takes the skin of an actor for that of another one, or for none, when it looks for the actor that is aimed at. |
+| 59 | `M2D_fn_vListSaveFiles`, `fn_vUpdatePlayerGameName` (`GAM/GameMenu2D/DefineMenu2D.c`, retail: 0x00458b73), `fn_vDrawLoadPage` (`DisplayMenu2D.c`) | The list of the saved games has 8 characters for a name and copies the name of any `*.sav` file to it, `g_CurrentSaveName` has 8, too, and the line on the screen 50. The game itself takes 6 characters at most, but a file that was given a longer name shows no right date, and a very long one runs over the stack. |
 
 ## Compared with Rayman 2 and not present
 
