@@ -11,6 +11,7 @@
 #include "GLI/Specif/PC_DrawBuf.h"
 #include <stdlib.h>
 #include "AI.h"
+#include "Erm/Specif/ErmBreak.h"
 
 #include "MTH.h"
 #include "GLI/Specif/PC_DeviceCaps.h"
@@ -1254,11 +1255,11 @@ void FUN_00494fb0(void)
         stLight.Position.z = p_stLight->stMatrix.stTransformMatrix.stCol_3.xZ;
         if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetLight(GLI_g_p_stD3DDevice, ucLight, &stLight)))
         {
-            __asm int 3
+            Erm_M_vBreak();
         }
         if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->LightEnable(GLI_g_p_stD3DDevice, ucLight, TRUE)))
         {
-            __asm int 3
+            Erm_M_vBreak();
         }
         ucLight++;
     }
@@ -1314,7 +1315,7 @@ void FUN_00495940(struct MTH4D_tdstMatrix_ *p_stMatrix, struct MTH3D_tdstVector_
         FUN_00489ea0(DAT_0063be40, d_stPoints, ulNbPoints);
     else
     {
-        __asm int 3
+        Erm_M_vBreak();
     }
     if (DAT_0063be44 == NULL)
         DAT_0063be44 = FUN_00489f20(5000);
@@ -1322,7 +1323,7 @@ void FUN_00495940(struct MTH4D_tdstMatrix_ *p_stMatrix, struct MTH3D_tdstVector_
         FUN_00489f70(DAT_0063be44, (short *)d_stFaces, ulNbFaces);
     else
     {
-        __asm int 3
+        Erm_M_vBreak();
     }
     GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, (D3DMATRIX *)p_stMatrix);
     GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ);

@@ -24,6 +24,7 @@
 #include "GLI/Specif/PC_Quads.h"
 #include "ago/AGO_pub.h"
 #include "ago/AGO.h"
+#include "Erm/Specif/ErmBreak.h"
 
 unsigned char            GLI_g_a2_bVertexBufferLocked[2];
 long                     GLI_g_lCurrentVertexBuffer;
@@ -480,7 +481,7 @@ static __inline void GLI_fn_vAddWorldQuad(struct MTH3D_tdstVector_ *p_stA, struc
 
     if (DAT_005f5e00 == 1024)
     {
-        __asm int 3
+        Erm_M_vBreak();
     }
     else
     {
@@ -689,7 +690,7 @@ static __inline void GLI_fn_vAddPlanarSprite(struct MTH3D_tdstVector_ *p_stCente
 
     if (DAT_005f5e00 == 1024)
     {
-        __asm int 3
+        Erm_M_vBreak();
     }
     else
     {
@@ -774,7 +775,7 @@ static __inline void GLI_fn_vAddOrthoPlanarSprite(struct MTH3D_tdstVector_ *p_st
 
     if (DAT_005f5e00 == 1024)
     {
-        __asm int 3
+        Erm_M_vBreak();
     }
     else
     {
@@ -2586,7 +2587,7 @@ unsigned long FUN_00486810(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
         {
             if (ulNbVertices >= (unsigned long)(p_stElement->xNbFaces * 3))
             {
-                __asm int 3
+                Erm_M_vBreak();
             }
             d_xVertices[ulNbVertices * (p_stElement->xNbUVStages + 1)] = d_xPoints[i];
             for (k = 0; k < (unsigned long)p_stElement->xNbUVStages; k++)
@@ -2811,7 +2812,7 @@ long FUN_00486a30(struct GEO_tdstGeometricObject_ **d_hObjects, void **d_hRadios
                         lNbBuffers++;
                         if (lNbBuffers > 2)
                         {
-                            __asm int 3
+                            Erm_M_vBreak();
                         }
                         a2_ulNbVertices[lNbBuffers - 1] += ulNbPoints;
                     }
@@ -2978,7 +2979,7 @@ void FUN_004fb330(ACP_tdxHandleOfObject hObject, void *p_vUnknown, ACP_tdxHandle
     {
         if (*p_lNbObjects == lMaxObjects)
         {
-            __asm int 3
+            Erm_M_vBreak();
         }
         for (i = 0; i < *p_lNbObjects; i++)
         {

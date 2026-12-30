@@ -13,6 +13,7 @@
 #include "GLI/Specif/PC_WaterEffect.h"
 #include "GLI/Specif/Init_Gli.h"
 #include "GLI/Specif/PC_GrassFx.h"
+#include "Erm/Specif/ErmBreak.h"
 
 static __inline void GLI_vUnknownSetTexture(long _lStage);
 
@@ -1313,7 +1314,7 @@ void FUN_004831a0(unsigned long ulFunction)
         FUN_00482d60();
         break;
     default:
-        __asm int 3
+        Erm_M_vBreak();
         break;
     }
 }

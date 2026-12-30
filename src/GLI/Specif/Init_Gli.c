@@ -16,6 +16,7 @@
 #include "GLI/Specif/PC_DrawBuf.h"
 #include "GAM/specif/PC/Initeng.h"
 #include "RM3/Specif/PC_gameitf.h"
+#include "Erm/Specif/ErmBreak.h"
 
 
 long                     g_lGliInit;
@@ -117,7 +118,7 @@ void GLI_vInitLightMap(struct GLI_tdstTexture_ *p_stTexture)
             GLI_lReadTextureFile(p_stTexture, p_stTexture->szFileName, p_ucBuffer);
             if (p_stTexture->uwRealHeight > 512 || p_stTexture->uwRealWidth > 512)
             {
-                __asm int 3
+                Erm_M_vBreak();
             }
         }
         else

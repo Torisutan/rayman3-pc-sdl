@@ -7,6 +7,7 @@
 #include "SND.h"
 #include "TMR.h"
 #include "PLD.h"
+#include "Erm/Specif/ErmBreak.h"
 
 #include "AI.h"
 
@@ -306,7 +307,7 @@ void DEMO_fn_vAllocateMemory(void)
     gp_DEMO_AllocatedMemory = HMU_fn_p_vMalloc(0x1F4000, 1);
     if (gp_DEMO_AllocatedMemory == NULL)
     {
-        __asm int 3
+        Erm_M_vBreak();
     }
     g_szMapNameToLoadWhenDemoFinished[0] = 0;
 }

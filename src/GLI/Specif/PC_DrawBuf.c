@@ -12,6 +12,7 @@
 #include "GAM.h"
 #include "MTH.h"
 #include "GLI/Specif/PC_DeviceCaps.h"
+#include "Erm/Specif/ErmBreak.h"
 
 #include "ISI.h"
 #include "GLI/Specif/PC_Device.h"
@@ -228,7 +229,7 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
             {
                 if (xNbVertices >= xNbMax)
                 {
-                    __asm int 3
+                    Erm_M_vBreak();
                 }
                 p_xBufferIndex[xNbVertices * (p_stElement->xNbUVStages + 1)] = *p_xPoint;
                 *p_xIndex = xNbVertices;
@@ -714,7 +715,7 @@ long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, lon
         {
             if (xNbVertices >= xNbMax)
             {
-                __asm int 3
+                Erm_M_vBreak();
             }
             p_xBufferIndex[xNbVertices * (p_stElement->xNbUVStages + 1)] = *p_xPoint;
             *p_xIndex = xNbVertices;

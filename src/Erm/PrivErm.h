@@ -5,13 +5,9 @@
 
 void exit(int);
 
-#define Erm_M_AnErrorWasRaised() \
-{ \
-    __asm \
-    { \
-        int 3h \
-    } \
-}
+#include "Erm/Specif/ErmBreak.h"
+
+#define Erm_M_AnErrorWasRaised() Erm_M_vBreak()
 #define Erm_M_Error_Exit() \
 { \
     Erm_M_AnErrorWasRaised(); \
