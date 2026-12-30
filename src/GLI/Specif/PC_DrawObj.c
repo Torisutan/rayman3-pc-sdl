@@ -14,7 +14,7 @@
 #include "GLI/Specif/PC_DrawAGO2.h"
 #include "GLI/Specif/PC_DrawList.h"
 #include "TXT.h"
-#include "GLI/Camera.h"
+#include "GLI/camera.h"
 #include "MTH.h"
 #include "GLI/Specif/PC_DeviceCaps.h"
 #include "GAM.h"

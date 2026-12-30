@@ -5,7 +5,7 @@
 #include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/PC_DeviceState.h"
 #include "GLI/Specif/PC_DrawBuf.h"
-#include "GLI/Camera.h"
+#include "GLI/camera.h"
 #include "MAT.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DrawList.h"

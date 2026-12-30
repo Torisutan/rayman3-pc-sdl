@@ -1,7 +1,7 @@
 #include <windows.h>
 #include <mmsystem.h>
 #include "TMR.h"
-#include "Tmr/Specif/TimerPrv.h"
+#include "TMR/Specif/TimerPrv.h"
 #include "acp_base.h"
 
 unsigned int fn_ulTimerTickPerSecond(short wTimerType)

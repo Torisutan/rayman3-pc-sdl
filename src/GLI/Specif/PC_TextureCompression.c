@@ -3,7 +3,7 @@
 #include <stddef.h>
 #include "ENG.h"
 #include "HMU.h"
-#include "TEX.h"
+#include "TEX.H"
 #include "GLI/Specif/textu_st.h"
 #include "GLI/Specif/PC_DeviceCaps.h"
 #include "GLI/Specif/PC_TextureCompression.h"

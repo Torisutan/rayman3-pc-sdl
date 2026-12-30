@@ -10,7 +10,7 @@
 #include "GAM.h"
 #include "MTH.h"
 #include "MAT.h"
-#include "AGO.h"
+#include "ago.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DrawAGO2.h"
 #include "GLI/Specif/PC_DrawMat.h"

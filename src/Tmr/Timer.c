@@ -3,7 +3,7 @@
 #include "ERM.h"
 #include "IPT.h"
 #include "TMR.h"
-#include "Tmr/Specif/TimerPrv.h"
+#include "TMR/Specif/TimerPrv.h"
 
 unsigned char g_ucTmrModuleId = C_ucModuleNotInitialized;
 short wTimerCount;

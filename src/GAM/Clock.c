@@ -14,7 +14,7 @@
 #include "SCT.h"
 #include "SPO.h"
 #include "PLD.h"
-#include "Tmr/Specif/TimerPrv.h"
+#include "TMR/Specif/TimerPrv.h"
 #include "GLI/Specif/Init_Gli.h"
 
 #define CHEAT_CODE_DELTA_TIME	1

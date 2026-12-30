@@ -5,6 +5,6 @@
 #include "TMR/Struct.h"
 #include "TMR/Timer.h"
 #include "TMR/errTmr.h"
-#include "TMR/specif/TimerPrv.h"
+#include "TMR/Specif/TimerPrv.h"
 
 #endif
