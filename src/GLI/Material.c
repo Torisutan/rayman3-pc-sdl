@@ -4,6 +4,7 @@
 #include "GEO.h"
 #include "ago.h"
 #include "MTH.h"
+#include "GLI/Specif/PC_DeviceCaps.h"
 #include "HMU/Scr/HMU_Mem.h"
 
 char GLI_g_a50_szTextureName[50][255];
@@ -16,7 +17,6 @@ void GLI_Material_fn_vInitMultiTexturePart(ACP_tdxHandleOfMaterial _hVisualMat);
 
 float gs_fCoefOfMultiplicationForAnimatedTexture = MTH_C_ZERO;
 int g_AlphabetCharacterPointer = NULL;
-float DAT_007e5ad8;
 float DAT_007eaf54;
 
 void FUN_00485870(ACP_tdxHandleOfMaterial hMaterial)
@@ -373,7 +373,7 @@ void GLI_xRefreshAnimatedTexture(ACP_tdxHandleOfMaterial hMaterial)
             if (g_bTakeCareOfAnimationCoordination)
             {
                 hMaterial->p_stActualAnimatedTExtureNode = hMaterial->p_stFistAnimatedTExtureNode;
-                xDisplayTime = hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * DAT_007e5ad8 * g_AGO_AnimTimeScale;
+                xDisplayTime = hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * GLI_g_stCaps.fRefreshRate * g_AGO_AnimTimeScale;
                 xElapsedTime = gs_fCoefOfMultiplicationForAnimatedTexture - g_BaseTimeForParticleAnimation;
                 if (xElapsedTime > hMaterial->uwNumberOfDisplayNode * xDisplayTime)
                 {
@@ -395,12 +395,12 @@ void GLI_xRefreshAnimatedTexture(ACP_tdxHandleOfMaterial hMaterial)
                         }
                         hMaterial->p_stActualAnimatedTExtureNode = hMaterial->p_stFistAnimatedTExtureNode;
                     }
-                    xDisplayTime = hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * DAT_007e5ad8 * g_AGO_AnimTimeScale * 0.75f;
+                    xDisplayTime = hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * GLI_g_stCaps.fRefreshRate * g_AGO_AnimTimeScale * 0.75f;
                 }
             }
             else if (MTH_M_bGreaterZero(hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime))
             {
-                xDisplayTime = hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * DAT_007e5ad8;
+                xDisplayTime = hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * GLI_g_stCaps.fRefreshRate;
                 xElapsedTime = gs_fCoefOfMultiplicationForAnimatedTexture - hMaterial->xActualDisplayTimeSinceStartOfLastTexture;
                 if (xElapsedTime > hMaterial->uwNumberOfDisplayNode * xDisplayTime)
                 {
@@ -415,7 +415,7 @@ void GLI_xRefreshAnimatedTexture(ACP_tdxHandleOfMaterial hMaterial)
                         hMaterial->p_stActualAnimatedTExtureNode = hMaterial->p_stActualAnimatedTExtureNode->p_stNextDisplayNode;
                     else
                         hMaterial->p_stActualAnimatedTExtureNode = hMaterial->p_stFistAnimatedTExtureNode;
-                    xDisplayTime = hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * DAT_007e5ad8;
+                    xDisplayTime = hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * GLI_g_stCaps.fRefreshRate;
                 }
             }
 
@@ -546,7 +546,7 @@ void FUN_004863e0(struct GLI_tdstMaterial_ *p_stMaterial)
         {
             if ((float)ulU != 0.0f)
             {
-                fUSpeed = fUSpeed / DAT_007e5ad8 * 0.001f;
+                fUSpeed = fUSpeed / GLI_g_stCaps.fRefreshRate * 0.001f;
                 p_stStage->c_Flags |= 2;
             }
             else
@@ -557,7 +557,7 @@ void FUN_004863e0(struct GLI_tdstMaterial_ *p_stMaterial)
         {
             if ((float)ulV != 0.0f)
             {
-                fVSpeed = fVSpeed / DAT_007e5ad8 * 0.001f;
+                fVSpeed = fVSpeed / GLI_g_stCaps.fRefreshRate * 0.001f;
                 p_stStage->c_Flags |= 4;
             }
             else
@@ -572,7 +572,7 @@ void FUN_004863e0(struct GLI_tdstMaterial_ *p_stMaterial)
             {
                 if ((float)ulR != 0.0f)
                 {
-                    fAngle = fAngle / DAT_007e5ad8 * 0.001f;
+                    fAngle = fAngle / GLI_g_stCaps.fRefreshRate * 0.001f;
                     p_stStage->a2_fDynamicRot[0] = 1.0f;
                     p_stStage->a2_fDynamicRot[1] = 0.0f;
                     p_stStage->c_Flags |= 8;

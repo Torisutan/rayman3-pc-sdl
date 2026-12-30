@@ -11,6 +11,7 @@
 #include "GLI/Specif/PC_DrawBuf.h"
 #include "GAM.h"
 #include "MTH.h"
+#include "GLI/Specif/PC_DeviceCaps.h"
 
 #include "ISI.h"
 #include "GLI/Specif/PC_Device.h"
@@ -36,7 +37,6 @@ void **GLI_g_d_hRLIsOfObjectsWithBuffers = NULL;
 unsigned long GLI_g_ulNumberOfVisualMaterials = 0;
 unsigned char *GLI_g_d_ucObjectIsInTransition = NULL;
 unsigned char DAT_007d7c58;
-unsigned long DAT_007e5adc;
 unsigned long DAT_007e7d04;
 long DAT_007e7d08;
 long DAT_007e7d0c;
@@ -72,7 +72,7 @@ long FUN_00487170(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, voi
     long bFound;
     long lNbStages;
 
-    if (!DAT_007e5adc)
+    if (!GLI_g_stCaps.ulMaxStreams)
         return 0;
     if (!FUN_004869f0(hObject))
         return 0;
@@ -544,7 +544,7 @@ long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, lon
         return 1;
     if (FUN_004863a0(p_stElement->hVisualMaterial))
         return 1;
-    if (!DAT_007e5adc)
+    if (!GLI_g_stCaps.ulMaxStreams)
     {
         p_stElement->xUnknown32 = 0;
         p_stElement->ulUnknown48 = 0;
@@ -680,7 +680,7 @@ long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, lon
         if (p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != 3
             && (!hObject->d_dfVertexTransparency || hObject->ucUnknown0C || hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulSetMaterialFunction] == NULL))
         {
-            if (DAT_007e5adc && bUnknown)
+            if (GLI_g_stCaps.ulMaxStreams && bUnknown)
                 FUN_00587730(d_ulColor, p_xColor, ISI_fn_xGetNbVertexRLI(hRLI), d_xLightMapU);
             else
                 FUN_00587b40(d_ulColor, p_xColor, ISI_fn_xGetNbVertexRLI(hRLI), d_xLightMapU);

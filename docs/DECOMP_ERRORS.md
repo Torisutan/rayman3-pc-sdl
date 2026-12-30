@@ -18,6 +18,11 @@ decompilation at 95a8445 (rows 1 to 6 are still in it); every row is looked at a
 | 10 | `GLI/Specif/PC_Surface.c`, `FUN_00496b60` | Returns `BOOL`; the callers in retail test one byte (`test al, al`). | 0x00471b61 | `unsigned char` |
 | 11 | `GLI/matstack.c`, `g_aDEF_stMatrixStack` | One matrix instead of 100: setting up the stack overwrites the variables behind it. | 0x007eba40 to 0x007edb10 | `GLI_C_lMaxMatrixInStack` |
 | 12 | `TXT/DisplayText.c`, `g_ListOfFonts` | Two fonts instead of ten. | 0x00795060 to 0x007a0b54 | ten |
+| 13 | `DAT_007e5adc`, `DAT_007e5ad8` (`GLI`) | Variables of their own, but they are `GLI_g_stCaps.ulMaxStreams` and `.fRefreshRate`. The first stays 0: no vertex buffer with several textures is built, the world is dark and lacks parts. | inside 0x007e5aa0 | the fields |
+| 14 | `DAT_00637d98` (`GLI/Specif/PC_ShadowVol.c`) | The same address as `GLI_g_ulDynShadowCpt`: one is counted up, the other reset, so shadows end after a while. | 0x00637d98 | one variable |
+| 15 | `DAT_007d83a8` (`GLI/Specif/PC_DisplayMode.c`) | It is `g_stEngineStructure.hDrawSem`; the wait is for a semaphore that does not exist. | inside 0x007d7dc0 | the field |
+| 16 | `DAT_007a86c8` (`GAM/GameMenu2D/DefineMenu2D.c`) | It is `g_aBinDataForMenu[106].hText`; the text is always number 0. | inside 0x007a8520 | the element |
+| 17 | `INO_PC_ucShiftDown`, `ucCtrlDown`, `ucAltDown`, `ucCapsOn` (`Ino/INO.c`) | They are elements `VK_SHIFT` to `VK_CAPITAL` of `INO_PC_aucToAsciiKeyState`; typing never sees shift. | 0x00782890 to 0x00782894 | the elements |
 
 Lists the tools write, not repeated here: symbols under another name (`build/ref/missing.txt`, `conflicts.txt`), retail data the source
 has no variable for (`build/ref/gaps.txt`).

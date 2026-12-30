@@ -22,7 +22,6 @@ unsigned long            GLI_g_ulFadeNumberOfFrameIn;
 void FUN_0047bce0(unsigned long ulNumberOfFrame);
 void FUN_0047bd00(void);
 
-HANDLE DAT_007d83a8;
 
 long GLI_fn_lIsFullScreenMode(void)
 {
@@ -62,7 +61,7 @@ void GLI_fn_vDoCompleteFadeOut(unsigned long ulNumberOfFrame)
     stDest.right = stViewAttrib.dwWidth;
     stDest.bottom = stViewAttrib.dwHeight;
     GLD_bGetPixelFormatOfDevice(&stPixelFormat, 0, 0);
-    WaitForSingleObject(DAT_007d83a8, INFINITE);
+    WaitForSingleObject(g_stEngineStructure.hDrawSem, INFINITE);
     if (!GLI_g_stDisplayMode.bFullScreen)
     {
         GLI_g_p_stD3D->lpVtbl->GetAdapterDisplayMode(GLI_g_p_stD3D, 0, &stMode);
@@ -90,7 +89,7 @@ void GLI_fn_vDoCompleteFadeOut(unsigned long ulNumberOfFrame)
         GLD_bFlipDeviceWithSynchro(fn_hGetGLDDevice(0), C_DefaultSynchro);
     }
     GLI_fn_vFreeSurfaceForBlit(&p_stSurface);
-    ReleaseSemaphore(DAT_007d83a8, 1, NULL);
+    ReleaseSemaphore(g_stEngineStructure.hDrawSem, 1, NULL);
 }
 
 void FUN_0047bce0(unsigned long ulNumberOfFrame)
@@ -132,7 +131,7 @@ void GLI_fn_vDoCompleteFadeIn(unsigned long ulNumberOfFrame)
         return;
     GLI_fn_vInitInstantFadeIn(ulNumberOfFrame);
     GLI_BIG_GLOBALS->p_stCurrentCamera = NULL;
-    WaitForSingleObject(DAT_007d83a8, INFINITE);
+    WaitForSingleObject(g_stEngineStructure.hDrawSem, INFINITE);
     GLD_bGetViewportAttributes(0, 0, &stViewAttrib);
     stRect.left = 0;
     stRect.top = 0;
@@ -157,7 +156,7 @@ void GLI_fn_vDoCompleteFadeIn(unsigned long ulNumberOfFrame)
         GLD_bFlipDeviceWithSynchro(fn_hGetGLDDevice(0), C_DefaultSynchro);
     }
     GLI_fn_vFreeSurfaceForBlit(&p_stSurface);
-    ReleaseSemaphore(DAT_007d83a8, 1, NULL);
+    ReleaseSemaphore(g_stEngineStructure.hDrawSem, 1, NULL);
 }
 
 void GLI_fn_vInitInstantFadeIn(unsigned int ulNumberOfFrame)

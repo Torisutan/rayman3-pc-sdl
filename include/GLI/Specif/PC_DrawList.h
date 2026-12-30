@@ -145,7 +145,6 @@ struct MTH3D_tdstVector_;
 struct MTH4D_tdstMatrix_;
 
 extern D3DMATRIX DAT_005c0338;
-extern unsigned long DAT_007e5adc;
 extern struct IPO_tdstInstanciatedPhysicalObject_ *DAT_00841670;
 extern struct ISI_tdstColor_ *DAT_007eb184;
 

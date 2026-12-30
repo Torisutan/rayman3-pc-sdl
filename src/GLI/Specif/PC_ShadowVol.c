@@ -660,7 +660,6 @@ unsigned short FUN_0048c710(short xPoint1, short xPoint2, unsigned long *p_ulNbE
     return (unsigned short)ulNbEdges;
 }
 
-unsigned long DAT_00637d98;
 void FUN_0048c770(void)
 {
     struct MAT_tdstTransformation_ stInverted;
@@ -683,9 +682,9 @@ void FUN_0048c770(void)
             if (GLI_BIG_GLOBALS->p_stObj->d_xListOfElementsTypes[xElement] == GEO_C_xElementIndexedTriangles)
             {
                 p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)GLI_BIG_GLOBALS->p_stObj->d_stListOfElements[xElement];
-                if ((p_stElement->hVisualMaterial->uwFlags & 0x20) && (p_stElement->hVisualMaterial->ulMaterialType & 0x4000) && DAT_00637d98 + p_stElement->xNbFaces < C_ShadowFaces)
+                if ((p_stElement->hVisualMaterial->uwFlags & 0x20) && (p_stElement->hVisualMaterial->ulMaterialType & 0x4000) && GLI_g_ulDynShadowCpt + p_stElement->xNbFaces < C_ShadowFaces)
                 {
-                    DAT_00637d98 += p_stElement->xNbFaces;
+                    GLI_g_ulDynShadowCpt += p_stElement->xNbFaces;
                     DAT_00637d60 = p_stElement->hVisualMaterial->ulMaterialType & 0x400;
                     if (DAT_00637d60)
                         FUN_0048b8d0(p_stElement, 0);
@@ -700,9 +699,9 @@ void FUN_0048c770(void)
             if (GLI_BIG_GLOBALS->p_stObj->d_xListOfElementsTypes[xElement] == GEO_C_xElementIndexedTriangles)
             {
                 p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)GLI_BIG_GLOBALS->p_stObj->d_stListOfElements[xElement];
-                if ((p_stElement->hVisualMaterial->ulMaterialType & 0x4000) && DAT_00637d98 + p_stElement->xNbFaces < C_ShadowFaces)
+                if ((p_stElement->hVisualMaterial->ulMaterialType & 0x4000) && GLI_g_ulDynShadowCpt + p_stElement->xNbFaces < C_ShadowFaces)
                 {
-                    DAT_00637d98 += p_stElement->xNbFaces;
+                    GLI_g_ulDynShadowCpt += p_stElement->xNbFaces;
                     DAT_00637d60 = p_stElement->hVisualMaterial->ulMaterialType & 0x400;
                     if (DAT_00637d60)
                         FUN_0048b8d0(p_stElement, 0);

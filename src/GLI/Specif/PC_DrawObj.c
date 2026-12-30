@@ -16,6 +16,7 @@
 #include "TXT.h"
 #include "GLI/Camera.h"
 #include "MTH.h"
+#include "GLI/Specif/PC_DeviceCaps.h"
 #include "GAM.h"
 #include "GEO.h"
 #include "COL.h"
@@ -2653,7 +2654,7 @@ long FUN_00486a30(struct GEO_tdstGeometricObject_ **d_hObjects, void **d_hRadios
     struct GEO_tdstGeometricObject_ *p_stObj;
     struct GEO_tdstElementIndexedTriangles_ *p_stElement;
 
-    if (!DAT_007e5adc)
+    if (!GLI_g_stCaps.ulMaxStreams)
         return 0;
     DAT_007e7d2c = 0;
     stDesc.Usage = D3DUSAGE_DYNAMIC;

@@ -25,6 +25,7 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 12 | `LUM_TestPosition` (`Ago/AGO.c`), `TestPositionOfCheapCharacter` (`AI/AIGame/ProcOptim.c`) | Writes behind the table when no entry is active and the distance limit lets it through. | "None found" is the index one past the end and is used without a test. | Tested. |
 | 16 | `FUN_00494d40` calls in `GLI_vDrawWorldQuadOpt`, `GLI_vDrawWorldPlanarSprite`, `GLI_vDrawWorldOrthoPlanarSprite` (`GLI/Specif/PC_DrawObj.c`) | A sprite may apply the vertex changes of the object drawn before it a second time. | The flag that asks for it is the third argument; four calls pass two (retail: 0x00472f4d, 0x0047394e, 0x00473eb2, 0x0047408f), so it is what lies on the stack. | 0. To be compared once the game runs. |
 | 17 | `fn_p_stVisualMaterialFunction`, `fn_p_stVisualMaterialProcedure` (`AI/AIGame`) | A script that asks for the highlight of a material gets a number and a colour from the stack. | `GLI_xGetMaterialSpecularCoef` is empty in the PC version (retail: 0x004dcd90, 0x004dcdb7). | It answers 0 and black. |
+| 18 | `FUN_00494fb0` (`GLI/Specif/PC_DrawList.c`) | None seen: Direct3D gets lights with a random highlight colour, which it does not use. | The structure is a local that is never cleared; the fields a kind of light does not need keep what lay on the stack (retail: picture 287 of the title screen differs from run to run). | Cleared. |
 
 ## Open: a fix would change what the player sees, decided when the game runs
 

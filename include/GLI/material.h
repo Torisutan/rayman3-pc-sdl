@@ -44,6 +44,5 @@ long FUN_00485bd0(void);
 
 unsigned long __cdecl FUN_004863c0(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex);
 
-extern float DAT_007e5ad8;
 
 #endif

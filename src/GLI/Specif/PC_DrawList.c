@@ -13,6 +13,7 @@
 #include "AI.h"
 
 #include "MTH.h"
+#include "GLI/Specif/PC_DeviceCaps.h"
 #include "GEO.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DrawList.h"
@@ -776,7 +777,7 @@ void FUN_004943a0(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
             FUN_00492090();
         else
         {
-            if (!DAT_007e5adc && GLI_BIG_GLOBALS->p_stObj && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && !GLI_BIG_GLOBALS->p_stObj->ucUnknown0C)
+            if (!GLI_g_stCaps.ulMaxStreams && GLI_BIG_GLOBALS->p_stObj && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && !GLI_BIG_GLOBALS->p_stObj->ucUnknown0C)
             {
                 if (p_stBuffers->ulFVF & D3DFVF_DIFFUSE)
                 {
@@ -1172,6 +1173,7 @@ void FUN_00494fb0(void)
     }
     for (ucLight = p_stState->ucNbLights; ucLight < (unsigned long)(*p_p_stList)->stStates.lNbLightsEnabled; ucLight++)
         GLI_g_p_stD3DDevice->lpVtbl->LightEnable(GLI_g_p_stD3DDevice, ucLight, FALSE);
+    memset(&stLight, 0, sizeof(stLight));   /* FIX(BUGS.md#18) */
     for (i = 0, ucLight = 0, d_p_stLight = p_stState->a8_p_stLight; i < p_stState->ucNbLights; i++, d_p_stLight++)
     {
         p_stLight = *d_p_stLight;

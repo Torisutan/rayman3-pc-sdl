@@ -20,7 +20,12 @@ calls of `FUN_00401100` are left; no new one may come in.
 Is an argument passed, is a result one byte or a float: `tools/ref/calls.py FUNCTION` shows every call in the retail program.
 
 What a run shows: `tools/ref/run.py [retail] SECONDS SHOTS` logs faults with their callers, takes pictures, and with
-`R3_WATCH=VARIABLE` lists who writes to it. `tools/ref/sizes.py` lists arrays that are shorter than in retail.
+`R3_WATCH=VARIABLE` lists who writes to it. `tools/ref/sizes.py` lists arrays that are shorter than in retail,
+`tools/ref/inside.py` variables that in retail lie inside another one.
+
+Ours against retail: `tools/ref/both.py PICTURES 0 KEYS=PICTURE:DIK:PICTURES,...` names the first picture whose Direct3D calls differ,
+`TRACE=A-B` writes the difference to `build/ref/run/trace.diff`. Then `tools/ref/asm.py FUNCTION` sets our machine code beside retail's.
+Look for a variable that is read and never written before reading the drawing code. 420 pictures take a minute.
 
 Nothing goes into BUGS.md before the retail program shows the same: the 209 functions that came as drafts have mistakes of their own.
 
@@ -28,8 +33,7 @@ Stop and ask only for what the user alone can decide. Bugs of the engine go into
 
 ## Steps
 
-- [ ] scripted input, virtual clock, fixed random seed, state hash per frame; two runs give the same (in `tools/ref/run.c`, so for retail too)
-- [ ] the title screen equals retail's, picture by picture; then the menu and the first level
+- [ ] the menu and the first level equal retail's, picture by picture (the title screen does)
 - [ ] every file compiles with the current MSVC
 - [ ] CMake: MSVC, then clang; the game runs like the reference
 - [ ] types defined twice: one definition in the module's header
@@ -53,7 +57,7 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 <!-- counts -->
 | What | Start | Now |
 |---|---|---|
-| generic names | 1303 | 1295 |
+| generic names | 1303 | 1290 |
 | prototypes of other files' functions in .c files | 384 | 60 |
 | variables of other files declared in .c files | 102 | 9 |
 | types defined in .c files | 191 | 186 |
@@ -73,16 +77,16 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 <!-- files -->
 | File | Left | Most of it |
 |---|---|---|
-| `src/GLI/Specif/PC_DrawList.c` | 108 | 102 generic, 4 inline assembly |
-| `src/GLI/Specif/PC_DrawObj.c` | 104 | 93 generic, 6 inline assembly |
-| `src/GLI/Specif/PC_DrawBuf.c` | 81 | 79 generic, 2 inline assembly |
+| `src/GLI/Specif/PC_DrawList.c` | 107 | 101 generic, 4 inline assembly |
+| `src/GLI/Specif/PC_DrawObj.c` | 103 | 92 generic, 6 inline assembly |
+| `src/GLI/Specif/PC_DrawBuf.c` | 80 | 78 generic, 2 inline assembly |
 | `src/GAM/GameMenu2D/DisplayMenu2D.c` | 55 | 54 generic, 1 types defined in .c files |
-| `src/GLI/Specif/PC_ShadowVol.c` | 47 | 44 generic, 3 types defined in .c files |
+| `src/GLI/Specif/PC_ShadowVol.c` | 46 | 43 generic, 3 types defined in .c files |
 | `src/GLI/Specif/PC_WaterEffect.c` | 46 | 46 generic |
 | `src/GLI/Specif/PC_WaterFx.cpp` | 46 | 29 generic, 11 declarations inside functions |
 | `src/SND/sndcunknownadpcm1.cpp` | 44 | 42 generic, 2 prototypes of other files' functions in .c files |
-| `src/GAM/GameMenu2D/DefineMenu2D.c` | 43 | 42 generic, 1 types defined in .c files |
 | `src/GLI/Specif/PC_DrawMat.c` | 43 | 42 generic, 1 inline assembly |
+| `src/GAM/GameMenu2D/DefineMenu2D.c` | 42 | 41 generic, 1 types defined in .c files |
 | `src/GAM/specif/PC/Initeng.c` | 39 | 37 generic, 2 types defined in .c files |
 | `src/FIL/Specif/PC_ConcatFile.c` | 38 | 30 generic, 8 types defined in .c files |
 <!-- end -->

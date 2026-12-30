@@ -32,6 +32,7 @@ Processor Pack, the retail `Rayman3.exe` (GOG) and a clone of the decompilation.
 | `python -I tools/ref/libs.py` | the third-party libraries, compared with retail |
 | `python -I tools/trim.py --full` | counts what is left of the decompilation, updates LOOP.md; no count may rise |
 | `python -I tools/headers.py` | declarations in `.c` files that belong into headers; `--write` moves them |
+| `python tools/ref/both.py PICTURES [twice]` | our build and retail side by side, or ours twice: the first picture whose Direct3D calls differ |
 | `python tools/ref/run.py [retail] SECONDS SHOTS` | run our build with the original's compiler, or retail, hidden: log and pictures |
 | `python -I tools/ref/sizes.py` | variables with less room than in retail |
 | `python -I tools/ref/calls.py FUNCTION` | every call of a function in the retail program |

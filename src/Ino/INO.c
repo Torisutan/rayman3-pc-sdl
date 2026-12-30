@@ -88,10 +88,6 @@ struct DIDEVCAPS     INO_PC_stDevCapsDX5;
     max(-0xff, min(0xff, (long)(INO_PC_xGetMouseAxis(pDevice) * (lAxis))))
 unsigned char INO_PC_aucScanToVK[0x100];
 unsigned char INO_PC_aucToAsciiKeyState[0x100];
-unsigned char INO_PC_ucAltDown;
-unsigned char INO_PC_ucCapsOn;
-unsigned char INO_PC_ucCtrlDown;
-unsigned char INO_PC_ucShiftDown;
 unsigned char INO_PC_aucKeyboardLayoutName[0x20];
 
 
@@ -1389,13 +1385,13 @@ short __cdecl INO_PC_wTranslateScanCodeToAscii(short sScan, struct stDevice *pDe
         uVirtKey != VK_SHIFT && uVirtKey != VK_CONTROL && uVirtKey != VK_MENU &&
         (uVirtKey < VK_F1 || uVirtKey > VK_F24)) {
 
-        INO_PC_ucShiftDown = (unsigned char)((INO_PC_M_pKeyboardState(pDevice)->a_ucTabKey[INO_PC_M_pKeyboardState(pDevice)->wCurrentTab][DIK_LSHIFT]
+        INO_PC_aucToAsciiKeyState[VK_SHIFT] = (unsigned char)((INO_PC_M_pKeyboardState(pDevice)->a_ucTabKey[INO_PC_M_pKeyboardState(pDevice)->wCurrentTab][DIK_LSHIFT]
                                             | INO_PC_M_pKeyboardState(pDevice)->a_ucTabKey[INO_PC_M_pKeyboardState(pDevice)->wCurrentTab][DIK_RSHIFT]) & INO_C_ucKeyDown);
-        INO_PC_ucCtrlDown  = (unsigned char)((INO_PC_M_pKeyboardState(pDevice)->a_ucTabKey[INO_PC_M_pKeyboardState(pDevice)->wCurrentTab][DIK_RCONTROL]
+        INO_PC_aucToAsciiKeyState[VK_CONTROL] = (unsigned char)((INO_PC_M_pKeyboardState(pDevice)->a_ucTabKey[INO_PC_M_pKeyboardState(pDevice)->wCurrentTab][DIK_RCONTROL]
                                             | INO_PC_M_pKeyboardState(pDevice)->a_ucTabKey[INO_PC_M_pKeyboardState(pDevice)->wCurrentTab][DIK_LCONTROL]) & INO_C_ucKeyDown);
-        INO_PC_ucAltDown   = (unsigned char)((INO_PC_M_pKeyboardState(pDevice)->a_ucTabKey[INO_PC_M_pKeyboardState(pDevice)->wCurrentTab][DIK_RMENU]
+        INO_PC_aucToAsciiKeyState[VK_MENU] = (unsigned char)((INO_PC_M_pKeyboardState(pDevice)->a_ucTabKey[INO_PC_M_pKeyboardState(pDevice)->wCurrentTab][DIK_RMENU]
                                             | INO_PC_M_pKeyboardState(pDevice)->a_ucTabKey[INO_PC_M_pKeyboardState(pDevice)->wCurrentTab][DIK_LMENU]) & INO_C_ucKeyDown);
-        INO_PC_ucCapsOn    = (unsigned char)(GetKeyState(VK_CAPITAL) & 1);
+        INO_PC_aucToAsciiKeyState[VK_CAPITAL] = (unsigned char)(GetKeyState(VK_CAPITAL) & 1);
 
         iResult = ToAsciiEx(uVirtKey, sScan, INO_PC_aucToAsciiKeyState, &wChar, 0, INO_PC_g_hKeyboardLayout);
         switch (iResult) {

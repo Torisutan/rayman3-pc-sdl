@@ -144,8 +144,10 @@ states, vertex and index buffers, two small vertex shaders). These calls go behi
 - **Work goes on by [LOOP.md](LOOP.md)**: its steps, counts that may only fall, strict compiler settings and when they start.
 - `tools/ref/run.py` runs the working tree, built with the original's compiler, and the retail program in the same way, hidden and muted
   (`tools/ref/run.c` answers for the Windows folder, registry, focus, DirectPlay). 2026-12-30: both play the first video with equal
-  pictures and reach the title screen; there our 3D world is too dark and lacks parts. The 209 draft functions are the first suspects.
-- 14 bugs of the engine fixed, 3 open; 12 errors of the decompilation, 9 corrected. No fix has been compared in a running game yet.
+  pictures and reach the title screen; with the virtual clock all 420 compared pictures are equal, every Direct3D call
+  (`tools/ref/both.py`).
+- 15 bugs of the engine fixed, 3 open; 17 errors of the decompilation, 14 corrected. The fixes have been compared with retail up to the
+  title screen only.
 - `tools/bugscan.py`: run it again when more files compile.
 - `tools/ref/listing.py FUNCTION`: the original compiler's floating-point code of a function, to read the order of a sum.
 - `MTH_M_xSin` no longer rounds. Its other uses (about 40, most in `Ago/AGO.c`) are not checked yet; `MTH_M_xCos` still rounds.

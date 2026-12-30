@@ -102,7 +102,6 @@ int MENU_g_bInversionHorSaved;
 int MENU_g_bInversionVertSaved;
 int gStereoMode_Saved;
 unsigned char g_aNbGradOnSaved[3];
-int DAT_007a86c8;
 int g_aSubMenuReturn[5];   /* FIX(BUGS.md#10) */
 int g_RecapMenuPage;
 int g_PhotoMenuPage;
@@ -220,14 +219,14 @@ char* FUN_00458d00(char* szName)
 
     sprintf(szPath, "%s\\%s.sav", FUN_0055a930(), szName);
     if (FIL_fn_bIsFileExist(szPath))
-        return FON_fn_szGetTextPointerForHandle(DAT_007a86c8);
+        return FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[106].hText);
     return NULL;
 }
 
 char* FUN_00458d50(char* szName)
 {
     if (GLI_bDoesSnapShotExist(szName))
-        return FON_fn_szGetTextPointerForHandle(DAT_007a86c8);
+        return FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[106].hText);
     return NULL;
 }
 
