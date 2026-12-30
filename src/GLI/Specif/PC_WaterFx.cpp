@@ -395,7 +395,7 @@ unsigned long CUnknownWater::FUN_004980c0(D3DXVECTOR3 *p_stPosition, D3DXVECTOR3
         a4_fResult[1] = stWeights.x * a3_a4_fColor[0][1] + stWeights.y * a3_a4_fColor[1][1] + stWeights.z * a3_a4_fColor[2][1];
         a4_fResult[2] = stWeights.x * a3_a4_fColor[0][2] + stWeights.y * a3_a4_fColor[1][2] + stWeights.z * a3_a4_fColor[2][2];
         a4_fResult[3] = stWeights.x * a3_a4_fColor[0][3] + stWeights.y * a3_a4_fColor[1][3] + stWeights.z * a3_a4_fColor[2][3];
-        return (((((((unsigned long)a4_fResult[3] << 8) | ((unsigned long)a4_fResult[0] & 0xff)) << 8) | ((unsigned long)a4_fResult[1] & 0xff)) << 8) | ((unsigned long)a4_fResult[2] & 0xff));
+        return (((((((unsigned long)(MTH_tdllInteger)a4_fResult[3] << 8) | ((unsigned long)(MTH_tdllInteger)a4_fResult[0] & 0xff)) << 8) | ((unsigned long)(MTH_tdllInteger)a4_fResult[1] & 0xff)) << 8) | ((unsigned long)(MTH_tdllInteger)a4_fResult[2] & 0xff));
     }
     return 0;
 }
@@ -414,7 +414,7 @@ void CUnknownWater::FUN_00498560(MTH3D_tdstVector_ *p_stPosition, float fForce)
     {
         ulNbColumns = m_ulNbColumns;
         ulNbPlaces = m_ulNbLines * ulNbColumns;
-        ulPlace = (unsigned long)((xX - m_stMin.x) / m_fStepX + (float)((unsigned long)((xY - m_stMin.y) / m_fStepY) * ulNbColumns));
+        ulPlace = (unsigned long)(MTH_tdllInteger)((xX - m_stMin.x) / m_fStepX + (float)((unsigned long)(MTH_tdllInteger)((xY - m_stMin.y) / m_fStepY) * ulNbColumns));
         if (ulPlace + ulNbColumns > ulNbPlaces)
             ulPlace = ulNbPlaces - ulNbColumns - 1;
         fMin = -fForce;
@@ -509,8 +509,8 @@ void CUnknownWater::FUN_00498840(void)
     m_stLocalMax.x = m_stMax.x;
     m_stLocalMax.y = m_stMax.y;
     m_stLocalMax.z = m_stMax.z;
-    m_ulNbCellsX = (unsigned long)((m_stMax.x - m_stMin.x) * (1.0f / 0.65f));
-    m_ulNbCellsY = (unsigned long)((m_stMax.y - m_stMin.y) * (1.0f / 0.65f));
+    m_ulNbCellsX = (unsigned long)(MTH_tdllInteger)((m_stMax.x - m_stMin.x) * (1.0f / 0.65f));
+    m_ulNbCellsY = (unsigned long)(MTH_tdllInteger)((m_stMax.y - m_stMin.y) * (1.0f / 0.65f));
     m_ulNbCellsX = (m_ulNbCellsX + 15) & ~15;
     m_ulNbColumns = m_ulNbCellsX + 1;
     m_ulNbLines = m_ulNbCellsY + 1;
@@ -615,7 +615,7 @@ void CUnknownWater::FUN_00498d10(MTH3D_tdstVector_ *p_stPosition, float fForce)
 
     if (xX < m_stMax.x && xX > m_stMin.x && xY < m_stMax.y && xY > m_stMin.y && p_stPosition->xZ <= m_stMax.z)
     {
-        ulPlace = (unsigned long)((xX - m_stMin.x) / m_fStepX + (float)((unsigned long)((xY - m_stMin.y) / m_fStepY) * ulNbColumns));
+        ulPlace = (unsigned long)(MTH_tdllInteger)((xX - m_stMin.x) / m_fStepX + (float)((unsigned long)(MTH_tdllInteger)((xY - m_stMin.y) / m_fStepY) * ulNbColumns));
         if (ulPlace + ulNbColumns > ulNbPlaces)
             ulPlace = ulNbPlaces - ulNbColumns - 1;
         if (m_p_stLockedVertices[ulPlace].ulColor & 0xff000000)
@@ -682,10 +682,10 @@ void CUnknownWater::FUN_00498e90(D3DMATRIX *p_stMatrix)
     p_xOld += ulNbColumns;
     if (m_bRain)
     {
-        for (i = (unsigned long)(ulNbColumns * 0.2f); i; i--)
+        for (i = (unsigned long)(MTH_tdllInteger)(ulNbColumns * 0.2f); i; i--)
         {
-            ulX = (unsigned long)FLOAT_RANGED_RANDOM(1.0f, (float)(ulNbColumns - 2) + 1.0f);
-            ulPlace = (unsigned long)FLOAT_RANGED_RANDOM(1.0f, (float)(m_ulNbLines - 2) + 1.0f) * ulNbColumns + ulX;
+            ulX = (unsigned long)(MTH_tdllInteger)FLOAT_RANGED_RANDOM(1.0f, (float)(ulNbColumns - 2) + 1.0f);
+            ulPlace = (unsigned long)(MTH_tdllInteger)FLOAT_RANGED_RANDOM(1.0f, (float)(m_ulNbLines - 2) + 1.0f) * ulNbColumns + ulX;
             m_a2_p_xHeight[0][ulPlace] = (short)(m_a2_p_xHeight[0][ulPlace] + FLOAT_RANGED_RANDOM(-m_fRainForce, m_fRainForce));
             m_a2_p_xHeight[0][ulPlace + 1] = (short)(m_a2_p_xHeight[0][ulPlace + 1] + FLOAT_RANGED_RANDOM(-m_fRainForce, m_fRainForce));
             m_a2_p_xHeight[0][ulPlace + ulNbColumns] = (short)(m_a2_p_xHeight[0][ulPlace + ulNbColumns] + FLOAT_RANGED_RANDOM(-m_fRainForce, m_fRainForce));

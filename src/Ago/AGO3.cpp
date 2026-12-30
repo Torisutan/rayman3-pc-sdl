@@ -288,7 +288,7 @@ void AGO3_SimpleSparks::Init(MTH3D_tdstVector_* pPosition, GLI_tdstMaterial_* pM
     m_Position = *pPosition;
     m_pMat1 = pMat1;
     m_fCreationTime = g_ffFrameTime;
-    m_NbParticles = (unsigned int)fParameter;
+    m_NbParticles = (unsigned int)(MTH_tdllInteger)fParameter;
     if (m_NbParticles == 0)
         m_NbParticles = 1;
     m_hArray = AGO2_MEM_Alloc(m_NbParticles << 5);
@@ -1729,7 +1729,7 @@ void AGO3_ScrollMatUV::Process(void)
                     break;
                 case 3:
                     fFinalValue[ulUV] = fValue;
-                    for (ulIterator = 0; ulIterator < (unsigned int)m_a_stScroll[ulUV].fAcceleration; ulIterator++)
+                    for (ulIterator = 0; ulIterator < (unsigned int)(MTH_tdllInteger)m_a_stScroll[ulUV].fAcceleration; ulIterator++)
                         fFinalValue[ulUV] = fValue * fFinalValue[ulUV];
                     break;
             }
@@ -2108,7 +2108,7 @@ void AGO3_CanRipple::Process(void)
     if (!m_bRegeneration)
     {
         m_fTime2 += g_fTimeDifference;
-        ulSpriteLimit = m_fTime2 > 0.0f ? (unsigned int)(m_fTime2 / DAT_005aa3d4) : 0;
+        ulSpriteLimit = m_fTime2 > 0.0f ? (unsigned int)(MTH_tdllInteger)(m_fTime2 / DAT_005aa3d4) : 0;
         if (ulSpriteLimit >= 3)
             m_Finished = 1;
     }
@@ -2439,7 +2439,7 @@ void AGO3_SphericalRadiance::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector
     m_pMat1 = pMat1;
     if (pDirection->xX >= 0.0f)
     {
-        m_ulNumRays = (unsigned int)pDirection->xX;
+        m_ulNumRays = (unsigned int)(MTH_tdllInteger)pDirection->xX;
         if (m_ulNumRays > 25)
             m_ulNumRays = 25;
     }
@@ -2512,7 +2512,7 @@ void AGO3_SphericalRadiance::Process(void)
                     break;
                 case 3:
                     m_fFinalValue[ulUV] = fTime;
-                    for (ulIterator = 0; ulIterator < (unsigned int)m_a_stScroll[ulUV].fAcceleration; ulIterator++)
+                    for (ulIterator = 0; ulIterator < (unsigned int)(MTH_tdllInteger)m_a_stScroll[ulUV].fAcceleration; ulIterator++)
                         m_fFinalValue[ulUV] *= fTime;
                     break;
                 }
@@ -2644,7 +2644,7 @@ void AGO3_LightExplosion::Init(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector
     m_fSize = fSize;
     m_bInit = 1;
     pSpriteData = m_a_stCloud;
-    fi = g_ffFrameTime - (float)(unsigned int)g_ffFrameTime;
+    fi = g_ffFrameTime - (float)(unsigned int)(MTH_tdllInteger)g_ffFrameTime;
     fi = 8.647f + 0.1f * fi;
     fSpriteAngle = 0.0f;
     for (i = 0; i < 12; i++)
@@ -2725,7 +2725,7 @@ inline float AGO3_LE_xInterpolate(float* p_fTable, float fValue)
     float fFrac;
 
     fValue = fValue < 0.0f ? 0.0f : (fValue > 9.0f ? 9.0f : fValue);
-    ulIndex = (unsigned int)fValue;
+    ulIndex = (unsigned int)(MTH_tdllInteger)fValue;
     fFrac = fValue - (float)ulIndex;
     return p_fTable[ulIndex] + fFrac * (p_fTable[ulIndex < 9 ? ulIndex + 1 : 9] - p_fTable[ulIndex]);
 }
@@ -2812,7 +2812,7 @@ void AGO3_LightExplosion::Process(void)
         pSpriteData++;
     }
 
-    m_ulCloudID = (unsigned int)(12.0f * fPercentage);
+    m_ulCloudID = (unsigned int)(MTH_tdllInteger)(12.0f * fPercentage);
     m_ulCloudID = m_ulCloudID > 11 ? 11 : m_ulCloudID;
 }
 
@@ -2850,7 +2850,7 @@ void AGO3_ScoreDisplay::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pD
     unsigned int dwScoreID;
     int dwScore;
 
-    dwScore = (unsigned int)fScore;
+    dwScore = (unsigned int)(MTH_tdllInteger)fScore;
     m_Finished = 0;
     m_Position = *pPosition;
     m_pMat1 = pMat1;
@@ -3201,7 +3201,7 @@ void AGO3_DigitalScoreDisplay::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVect
     }
     if (fScoreToAdd > 0.0f)
     {
-        dwScoreToAdd = (unsigned int)fScoreToAdd;
+        dwScoreToAdd = (unsigned int)(MTH_tdllInteger)fScoreToAdd;
         for (i = 0; i < 5; i++)
         {
             dwAuxScore = dwScoreToAdd / 10;
@@ -3225,7 +3225,7 @@ void AGO3_DigitalScoreDisplay::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVect
     }
     else if (fScoreToAdd < 0.0f)
     {
-        dwScoreToSub = (unsigned int)-fScoreToAdd;
+        dwScoreToSub = (unsigned int)(MTH_tdllInteger)-fScoreToAdd;
         for (i = 0; i < 5; i++)
         {
             dwAuxScore = dwScoreToSub / 10;
@@ -3249,7 +3249,7 @@ void AGO3_DigitalScoreDisplay::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVect
     }
     if (pDirection->xX != 5.0f)
         m_a_fDigitNumTurns[m_hHandleID][0] += fScoreToAdd;
-    m_dwVibrationType = (unsigned int)pDirection->xZ;
+    m_dwVibrationType = (unsigned int)(MTH_tdllInteger)pDirection->xZ;
     m_dwVibrationType = m_fSpinningTime[m_hHandleID] != 0.0f ? 1 : 0;
     m_fInvCurrentVibrationFrequency = m_dwVibrationType ? 1.0f / m_a_fVibrationFrequency[m_dwVibrationType] : 1.0f;
     m_fCurrentHalfFrequency = 0.5 * m_a_fVibrationFrequency[m_dwVibrationType];
@@ -3319,7 +3319,7 @@ void AGO3_DigitalScoreDisplay::Process(void)
                 fCarry = 0.0f;
                 m_a_fScoreToAdd[m_hHandleID] -= fScoreToAdd;
                 m_fScore += fScoreToAdd;
-                m_dwScore = (unsigned int)m_fScore;
+                m_dwScore = (unsigned int)(MTH_tdllInteger)m_fScore;
                 bCarryWasDone = 0;
                 if (fScoreToAdd > 0.0f)
                 {
@@ -3333,7 +3333,7 @@ void AGO3_DigitalScoreDisplay::Process(void)
                         m_a_fDigitValue[m_hHandleID][i] += fScoreToAdd;
                         if (m_a_fDigitValue[m_hHandleID][i] > 9.0f && bOkToCarry)
                         {
-                            fCarry = (float)(unsigned int)(0.1f * (1.0f + m_a_fDigitValue[m_hHandleID][i]));
+                            fCarry = (float)(unsigned int)(MTH_tdllInteger)(0.1f * (1.0f + m_a_fDigitValue[m_hHandleID][i]));
                             m_a_fDigitValue[m_hHandleID][i] -= 10.0f * fCarry;
                             bCarryWasDone = 1;
                         }
@@ -3357,7 +3357,7 @@ void AGO3_DigitalScoreDisplay::Process(void)
                         m_a_fDigitValue[m_hHandleID][i] += fScoreToAdd;
                         if (m_a_fDigitValue[m_hHandleID][i] < 0.0f && bOkToCarry)
                         {
-                            fCarry = (float)(unsigned int)(0.1f * (10.0f - m_a_fDigitValue[m_hHandleID][i]));
+                            fCarry = (float)(unsigned int)(MTH_tdllInteger)(0.1f * (10.0f - m_a_fDigitValue[m_hHandleID][i]));
                             m_a_fDigitValue[m_hHandleID][i] += 10.0f * fCarry;
                             bCarryWasDone = 1;
                         }
@@ -3375,7 +3375,7 @@ void AGO3_DigitalScoreDisplay::Process(void)
             if (m_fVibrationTime > m_a_fVibrationDelay[1])
                 m_dwVibrationType = 3;
             m_fVibrationTime += g_fTimeDifference;
-            fVibrationPos = (m_fSpinningTime[m_hHandleID] - (float)(unsigned int)(m_fInvCurrentVibrationFrequency * m_fSpinningTime[m_hHandleID]) * m_a_fVibrationFrequency[m_dwVibrationType]) * m_fInvCurrentVibrationFrequency;
+            fVibrationPos = (m_fSpinningTime[m_hHandleID] - (float)(unsigned int)(MTH_tdllInteger)(m_fInvCurrentVibrationFrequency * m_fSpinningTime[m_hHandleID]) * m_a_fVibrationFrequency[m_dwVibrationType]) * m_fInvCurrentVibrationFrequency;
             m_a_fVibrationDisplacement[m_hHandleID] = AGO3_xFastCos(fVibrationPos) * m_a_fVibrationRange[m_dwVibrationType];
             if (m_hHandleID == 1 && m_dwVibrationType >= 3)
             {
@@ -3464,7 +3464,7 @@ void AGO3_DigitalScoreDisplay::DisplayScore(GLD_tdstViewportAttributes_* hVp)
                     fDigit = m_a_fDigitValue[iScoreID][i];
                     if (fDigit < 0.0f)
                         fDigit += 10.0f;
-                    dwDigit = (unsigned int)fDigit;
+                    dwDigit = (unsigned int)(MTH_tdllInteger)fDigit;
                     fPercentage = fDigit - dwDigit;
                     if (dwDigit != 9)
                     {
@@ -3534,13 +3534,13 @@ void AGO3_Snowboard_SnowEffect::Init(MTH3D_tdstVector_* p_stPosition, MTH3D_tdst
         m_fDistance = fDistance;
         m_fVPosition += (1.0f / 7.0f) * fDistance;
         if (m_fVPosition > 1.0f)
-            m_fVPosition -= (float)(unsigned int)m_fVPosition;
+            m_fVPosition -= (float)(unsigned int)(MTH_tdllInteger)m_fVPosition;
 
         m_fUPosition += fDistance * fParameter * (0.5f / 7.0f);
         if (m_fUPosition > 1.0f)
-            m_fUPosition -= (float)(unsigned int)m_fUPosition;
+            m_fUPosition -= (float)(unsigned int)(MTH_tdllInteger)m_fUPosition;
         if (m_fUPosition < -1.0f)
-            m_fUPosition += (float)(unsigned int)(-m_fUPosition);
+            m_fUPosition += (float)(unsigned int)(MTH_tdllInteger)(-m_fUPosition);
 
     }
     else
@@ -3578,7 +3578,7 @@ void AGO3_Snowboard_SnowEffect::Init(MTH3D_tdstVector_* p_stPosition, MTH3D_tdst
     }
     else
     {
-        m_dwEffectID = (unsigned int)fParameter;
+        m_dwEffectID = (unsigned int)(MTH_tdllInteger)fParameter;
     }
 }
 
@@ -3590,7 +3590,7 @@ void AGO3_Snowboard_SnowEffect::GeneratePartsOnGround(void)
     float fNumPartsPerCall;
     m_bOnAir = 0;
     fNumPartsPerCall = 32.0f;
-    iNumPartsPerCall = (unsigned int)fNumPartsPerCall;
+    iNumPartsPerCall = (unsigned int)(MTH_tdllInteger)fNumPartsPerCall;
     for (iPart = 0; iPart < iNumPartsPerCall; iPart++)
     {
         pPart = &m_a_stSnowParticle[m_dwFirstFreePart];
@@ -3803,14 +3803,14 @@ void AGO3_CustomRipple::Init(MTH3D_tdstVector_* p_stStartingPosition, MTH3D_tdst
         m_fMaxSizePercentage = m_fMaxSizePercentage / m_fMainSize;
         m_fRippleFadeInDistance = AGO_gExtraParameter2[0];
         m_fTotalDuration = AGO_gExtraParameter2[2];
-        m_dwAutoStartStop = (unsigned int)AGO_gExtraFloatParameter;
+        m_dwAutoStartStop = (unsigned int)(MTH_tdllInteger)AGO_gExtraFloatParameter;
     }
 
     m_fRippleLength = p_stDirection->xX * p_stDirection->xX + p_stDirection->xY * p_stDirection->xY + p_stDirection->xZ * p_stDirection->xZ;
     if (m_fRippleLength > 0.0f)
         m_fRippleLength = MTH_M_xSqrt(m_fRippleLength);
 
-    m_dwNumRipples = (unsigned int)(0.5f + m_fRippleLength / m_fSpaceBetweenTwoSprites);
+    m_dwNumRipples = (unsigned int)(MTH_tdllInteger)(0.5f + m_fRippleLength / m_fSpaceBetweenTwoSprites);
     if (m_dwNumRipples > 64)
         m_dwNumRipples = 64;
     fInvNumRipples = m_dwNumRipples ? 1.0f / (float)(m_dwNumRipples - 1) : 1.0f;
@@ -3882,7 +3882,7 @@ void AGO3_CustomRipple::Process(void)
     if (!m_bRegeneration)
     {
         m_fTime2 += g_fTimeDifference;
-        ulSpriteLimit = m_fTime2 > 0.0f ? (unsigned int)(m_fTime2 * (1.0f / m_fTimeToReachNextLevel)) : 0;
+        ulSpriteLimit = m_fTime2 > 0.0f ? (unsigned int)(MTH_tdllInteger)(m_fTime2 * (1.0f / m_fTimeToReachNextLevel)) : 0;
         if (ulSpriteLimit >= m_dwNumRipples - 1)
             m_Finished = 1;
     }
@@ -4227,7 +4227,7 @@ void AGO3_LinkChainComputing::Init(MTH3D_tdstVector_* p_stStartingPosition, MTH3
     fR = fY * fY + fZ * fZ + fX * fX;
     if (fR > 0.0f)
         fR = MTH_M_xSqrt(fR);
-    ulNbLinks = (unsigned int)(2.0f * fR);
+    ulNbLinks = (unsigned int)(MTH_tdllInteger)(2.0f * fR);
     ulNbLinks2 = ulNbLinks;
     MTH3D_M_vCopyVector(&v0, p_stEndingDirection);
     fNbLinks = (float)ulNbLinks;
@@ -4299,7 +4299,7 @@ void AGO3_LinkChainComputing::Init(MTH3D_tdstVector_* p_stStartingPosition, MTH3
             unsigned int ulPrevLLink;
 
             m_ulNbLightnings++;
-            ulLLink += (unsigned int)(2.0f + (float)rand() * (1.0f / RAND_MAX));
+            ulLLink += (unsigned int)(MTH_tdllInteger)(2.0f + (float)rand() * (1.0f / RAND_MAX));
             if (ulLLink > ulNbLinks2)
             {
                 ulNbLinks2--;

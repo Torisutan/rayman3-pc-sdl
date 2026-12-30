@@ -101,7 +101,7 @@ inline bool fn_bSetPan(IDirectSoundBuffer *p_stBuffer, float f_Pan)
 }
 inline bool fn_bSetFrequency(IDirectSoundBuffer *p_stBuffer, float f_Frequency)
 {
-    unsigned int uiFrequency = (unsigned int)f_Frequency;
+    unsigned int uiFrequency = (unsigned int)(__int64)f_Frequency;
 
     if (uiFrequency < DSBFREQUENCY_MIN)
         uiFrequency = DSBFREQUENCY_MIN;

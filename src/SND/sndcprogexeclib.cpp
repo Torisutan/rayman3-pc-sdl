@@ -213,7 +213,7 @@ void usnd::CProgExecLib::fs_vfPitchFromHalfTone(CProgExecContext &ro_Context, un
         {
             double dRest = fmod(fHalfTone, 12.0);
             double dTone = floor(dRest);
-            unsigned int uiOctave = (unsigned int)floor(fHalfTone * (1.0 / 12.0));
+            unsigned int uiOctave = (unsigned int)(__int64)floor(fHalfTone * (1.0 / 12.0));
             float  fPitch = gs_afHalfTones[(int)dTone];
             float  fDelta = (float)((dRest - dTone) * 0.05776226504666211) * fPitch;
 
@@ -230,7 +230,7 @@ void usnd::CProgExecLib::fs_vfPitchFromHalfTone(CProgExecContext &ro_Context, un
 
             double dRest = fmod(fHalfTone, 12.0);
             double dTone = floor(dRest);
-            unsigned int uiOctave = (unsigned int)floor(fHalfTone * (1.0 / 12.0));
+            unsigned int uiOctave = (unsigned int)(__int64)floor(fHalfTone * (1.0 / 12.0));
             float  fPitch = gs_afHalfTones[(int)dTone];
             float  fDelta = (float)((dRest - dTone) * 0.05776226504666211) * fPitch;
 

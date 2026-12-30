@@ -99,7 +99,7 @@ int Jingle::fs_uGetVolume(int uVol, int iVolumeLine)
     if (pList)
     {
         pList->m_uOldVol = uVol;
-        uVol = (unsigned char)(unsigned int)(uVol * ms_fVolReduction);
+        uVol = (unsigned char)(unsigned int)(__int64)(uVol * ms_fVolReduction);
     }
     return uVol;
 }

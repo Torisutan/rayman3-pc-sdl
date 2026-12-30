@@ -213,9 +213,29 @@ def main():
             path = os.path.join(RUN, f)
             text = open(path, errors="replace").read()
             if "RuntimeCheck" in text:
+                text = lines_of(exe, text)
                 text = re.sub(r"(?m)^stack.*", lambda x: re.sub(r"\b00[4-9a-f][0-9a-f]{5}\b", named, x[0]), text)
                 open(path, "w").write(text)
             print("sanitizer report: build/ref/run/" + f)
+
+
+def lines_of(exe, text):
+    """file and line of the first address of every stack, where the build has a debug database"""
+    cache = os.path.join(r.ROOT, "build", os.environ.get("R3_PORT", "msvc"), "CMakeCache.txt")
+    m = re.search(r"(?m)^CMAKE_C_COMPILER:\w+=(.+)/clang-cl.exe$", open(cache, encoding="utf-8").read()) if os.path.exists(cache) else None
+    found = sorted(set(re.findall(r"(?m)^stack ([0-9a-f]{8})", text)))
+    if not found or not m or not os.path.exists(os.path.join(os.path.dirname(cache), "Rayman3.pdb")):
+        return text
+    tool = m[1] + "/llvm-symbolizer.exe"
+    # the address is where the check returns to: one byte before is still the line that called it
+    asked = "".join("0x%x\n" % (int(a, 16) - 1) for a in found)
+    answer = subprocess.run([tool, "--obj=" + os.path.join(os.path.dirname(cache), "Rayman3.exe"), "--functions=none"], input=asked, capture_output=True, text=True).stdout
+    place = {}
+    for a, x in zip(found, answer.split("\n\n")):
+        m = re.search(r"((?:src|include)[\\/].*?:\d+):\d+", x)
+        if m:
+            place[a] = m[1].replace("\\", "/")
+    return re.sub(r"(?m)^stack ([0-9a-f]{8})", lambda m: "at %s\n%s" % (place[m[1]], m[0]) if m[1] in place else m[0], text)
 
 
 if __name__ == "__main__":

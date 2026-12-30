@@ -113,7 +113,7 @@ BOOL CUnknownGrass::FUN_004976e0(void)
     {
         m_stLayerMatrix.m[3][2] -= 0.05f;
         GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &m_stLayerMatrix);
-        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ALPHAREF, (unsigned long)(m_lLayer * 57.5f + 10.0f));
+        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ALPHAREF, (unsigned long)(MTH_tdllInteger)(m_lLayer * 57.5f + 10.0f));
     }
     else
     {

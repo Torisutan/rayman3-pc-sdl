@@ -43,7 +43,7 @@ unsigned int usnd::CUnknownSmp7::fv_uiSetPos(unsigned int uiPos)
     if (po_Flow)
     {
         unsigned int uiNbFrames = (uiPos + m_uiSkip) / DAT_005b9f68;
-        unsigned int uiOffset = (unsigned int)(uiNbFrames / (m_oFormat.m_uwNbBlockBytes * m_oFormat.m_uiFrequency / DAT_005b9f6c));
+        unsigned int uiOffset = (unsigned int)(__int64)(uiNbFrames / (m_oFormat.m_uwNbBlockBytes * m_oFormat.m_uiFrequency / DAT_005b9f6c));
         unsigned int uiSkip = m_uiSkip - uiNbFrames * DAT_005b9f68 + uiPos;
         unsigned int uiResult = po_Flow->fv_uiSetPos(uiOffset, CFlow::E_Begin);
 

@@ -53,7 +53,8 @@ if(R3_UBSAN)
     # misaligned data is left out: x86 and aarch64 read it, and the level files are full of it
     set_source_files_properties(${SOURCES} PROPERTIES COMPILE_OPTIONS
         "-fsanitize=undefined,float-divide-by-zero;-fno-sanitize=alignment;-fsanitize-minimal-runtime;-fsanitize-recover=all")
-    target_link_options(Rayman3 PRIVATE /NODEFAULTLIB:clang_rt.ubsan_standalone.lib /NODEFAULTLIB:clang_rt.ubsan_standalone_cxx.lib)
+    target_compile_options(Rayman3 PRIVATE -gline-tables-only)
+    target_link_options(Rayman3 PRIVATE /DEBUG /OPT:REF /NODEFAULTLIB:clang_rt.ubsan_standalone.lib /NODEFAULTLIB:clang_rt.ubsan_standalone_cxx.lib)
 endif()
 if(R3_SANITIZE)
     set(CHECKED ${SOURCES})

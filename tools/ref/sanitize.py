@@ -17,7 +17,8 @@ def places(text):
     out = {}
     for x in text.split("ERROR: RuntimeCheck: ")[1:]:
         what, stack = x.split("\nstack", 1)
-        key = (" ".join(what.split()), " < ".join(re.findall(r"_?([\w?@$]+)\+[0-9a-f]+", stack.split("\n")[0])[:3]))
+        what, _, line = what.partition("\nat ")
+        key = (" ".join(what.split()), line.strip() or " < ".join(re.findall(r"_?([\w?@$]+)\+[0-9a-f]+", stack.split("\n")[0])[:3]))
         out[key] = out.get(key, 0) + 1
     for x in text.split("ERROR: AddressSanitizer: ")[1:]:
         at = re.findall(r"in \S+ [A-Z]:\\\S*?\\((?:src|include)\\\S+?:\d+)", x.split("\n\n")[0])
