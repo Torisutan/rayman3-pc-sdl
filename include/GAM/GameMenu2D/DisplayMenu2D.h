@@ -64,7 +64,6 @@ extern unsigned int g_aMaxHappyScoreByLevel[9];
 extern char g_aNumLesson[11][4];
 extern char g_szHallOfFameKeyString[20];
 
-size_t strlen(const char*);
 extern void GLI_vDraw2DSpriteWithPercentAndUVs(struct GLD_tdstViewportAttributes_ *p_stVpt, float xLeft, float xTop, float xRight, float xBottom, float xULeft, float xURight, float xVTop, float xVBottom, struct GLI_tdstMaterial_ *hMaterial);
 void DisableAlphaTest(struct GLI_tdstMaterial_* p_stMaterial);
 void DrawCurrentPage(void);

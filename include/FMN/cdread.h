@@ -1,9 +1,11 @@
 #ifndef __FMN_CDREAD_H__
 #define __FMN_CDREAD_H__
 
+#include <ctype.h>
+#include <string.h>
+
 extern int CD_ProgressCallBack;
 
-extern int toupper(int);
 extern char* Strcat(char*, const char*);
 void CD_Close(int FileHandle);
 void CD_Init(void);
@@ -19,7 +21,5 @@ extern int sceCdDiskReady(int mode);
 extern int sceCdInit(int mode);
 extern int sceCdMmode(int media);
 extern int sceSifInitRpc(void* pRpc);
-extern char* strupr(char* s);
-extern int tolower(int c);
 
 #endif

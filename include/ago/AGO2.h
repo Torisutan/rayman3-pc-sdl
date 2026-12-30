@@ -205,6 +205,5 @@ extern int GLI_vDrawWorldSpriteWithUVsOpt(struct MTH3D_tdstVector_* param0, stru
 void GLI_v_DisplayLightning(struct GLD_tdstViewportAttributes_ *pViewport, struct MTH3D_tdstVector_ *pDestination, struct MTH3D_tdstVector_ *pSource, struct GLI_tdstMaterial_ *hMaterial, float xSize);
 void GLI_v_StartDrawingRain(struct GLD_tdstViewportAttributes_* p_stViewport);
 void GLI_v_StopDrawingRain(struct GLD_tdstViewportAttributes_* p_stViewport);
-extern int printf(const char*, ...);
 
 #endif

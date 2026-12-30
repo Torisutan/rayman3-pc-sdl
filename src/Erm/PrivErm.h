@@ -3,7 +3,6 @@
 
 #include <stdlib.h>
 
-void exit(int);
 
 #include "Erm/Specif/ErmBreak.h"
 

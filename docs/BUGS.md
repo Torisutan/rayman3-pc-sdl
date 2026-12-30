@@ -39,6 +39,7 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 29 | `AGO3_TurningFistSmoke`, `AGO3_FistSmoke` (`Ago/AGO3.cpp`, retail: 0x004aa1ab, 0x004aa44f, 0x004aa4ff, 0x004aae0f, 0x004aaebb) | From the 51st puff on the smoke of one fist overwrites that of the other, or the memory behind the effect. | The next entry turns over at 64, as in the effect they were copied from; the table has 50 and is drawn with 50. | 50 everywhere. |
 | 30 | Start of the program (`rm3/gameitf.c`, retail: 0x00401935) | "CompleteInstall" may count as missing. | The registry is asked with a size that was never set. | The size of the value. |
 | 31 | `PostponedPlay::fs_pPopLast` (`SND/sndpostponedplay.hpp`, retail: 0x0040da6a) | None in retail. A sound that waits may lose its last command when playing it lets another wait; another compiler may drop its data. | The entry is freed before it is used. | Freed after. |
+| 33 | `FUN_0048b1d0` (`GLI/Specif/PC_ShadowVol.c`, retail: 0x0048b1d0) | Crash or damaged stack when an object with more than 500 points throws a shadow volume. | One distance per point goes into a table for 500, without a test. | A table for the points of the object. |
 
 ## Open: a fix would change what the player sees, decided when the game runs
 

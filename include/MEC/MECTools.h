@@ -37,7 +37,6 @@ enum {
 extern int g_NbTrameSinceLastCanFall;
 extern struct MTH3D_tdstVector_ g_stPersoMoveForCollision;
 
-float powf(float x, float y);
 unsigned char MEC_fn_EdgeAnalysisForCliff(struct DNM_stDynamics* p_stDynamic, int lObstacle, struct DNM_stMecObstacle* p_stObstacle);
 ACP_tdxBool MEC_fn_bCanCrashActor(struct DNM_stMecObstacle* p_stCollideObstacle);
 ACP_tdxBool MEC_fn_bCeilObstacle(struct DNM_stDynamics* p_stDynamic, struct DNM_stMecObstacle* p_stObstacle);

@@ -1,6 +1,7 @@
 #ifndef __GAM_TEXTFRMT_H__
 #define __GAM_TEXTFRMT_H__
 
+#include <string.h>
 #include <stddef.h>
 
 #include "SCT/Sector.h"
@@ -63,7 +64,6 @@ void TFMT_vUpdateSpacingTable(char* szText);
 short TFMT_wPositionModulesAccordingToText(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, char* _pszText, int _lStart, int _lEnd, float _xScreenWidth, struct stTfmtLineResults_* _d_stLineResults, short _wNbLines);
 unsigned int TFMT_wPositionModulesAccordingToText2(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, char* _pszText, int _lStart, int _lEnd, unsigned char* bFirstTimeZ, short* pwCurrentChar, unsigned long * ulDelay);
 void fn_vImplementChannelUpdate(struct HIE_tdstSuperObject_* _hSuperObjPerso, short _wCurrentChar4Channels, short _wSourceObject, float _xBaseCharX, float _xBaseCharZ, float _xCurCharWidth, float _xRandomPosRadius, float _xCurCharZoom);
-char* strtok(char* szString, const char* szDelim);
 
 void fn_vImplementFirstTimeChannelCreation(struct tdst3dData_* h_Current3dData, unsigned short uwNbChannels);
 #define TFMT_MAX_WIDTHTABLEELMENT 256

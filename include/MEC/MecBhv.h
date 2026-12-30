@@ -1,6 +1,7 @@
 #ifndef __MEC_MECBHV_H__
 #define __MEC_MECBHV_H__
 
+#include <math.h>
 #include "acp_base.h"
 
 struct DNM_stDynamics;
@@ -52,7 +53,6 @@ struct MTH3D_tdstVector_;
 extern unsigned char g_bHighSpeed;
 extern int g_lCallCounter;
 
-float ceilf(float f);
 long MEC_fn_lComputeCall(struct DNM_stDynamics *p_stDynamic, struct HIE_tdstSuperObject_ *hSupObj, float xDT, float xCoef);
 void MEC_fn_vBaseObstacleManagement(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, float xDT);
 void MEC_fn_vClimbObstacleManagement(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, float xDT);

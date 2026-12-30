@@ -141,7 +141,6 @@ struct tdstInternalStructurCineinfo_ {
 extern struct CAM_tdstCameraConstants_ CAM_g_stCameraConstants;
 extern struct CAM_tdstCameraConstants_ CAM_g_stCopyCameraConstants;
 
-extern void* memcpy(void*, const void*, size_t);
 void CAM_fn_vLoadCameraConstants(void);
 unsigned char CAM_fn_bCineInfoGetIsDebugCamera(struct tdstInternalStructurCineinfo_* _hIntCineinfo);
 unsigned char CAM_fn_bGetLightComputation(struct tdstCineinfo_* _hCineinfo);

@@ -1,6 +1,7 @@
 #ifndef __AI_AIGAME_CAM_SHOOTER_H__
 #define __AI_AIGAME_CAM_SHOOTER_H__
 
+#include <math.h>
 #include "AI/AIGame/EnumProc.h"
 #include "MTH/MTH3d.h"
 
@@ -146,7 +147,6 @@ extern float xCameraDelayAlign;
 extern float xMouseSensitivityFactor[4];
 extern struct GMT_tdstCollideMaterial_* g_hColMatHit;
 
-float fabsf(float x);
 unsigned char fn_BackMode(struct CAM_Shooter_* pcs);
 void fn_ChangeCameraRealParameter(struct tdstCineinfo_* hCineInfo, enum tdeProcedureId_ eProcedureId, int lTypeOfChange, int lChangingMode, float xValue);
 void fn_ChangeCameraVectorParameter(struct tdstCineinfo_* hCineInfo, enum tdeProcedureId_ eProcedureId, int lTypeOfChange, int lChangingMode, struct MTH3D_tdstVector_* p_stValue);
@@ -174,6 +174,5 @@ struct tdstNodeInterpret_* fn_p_RemoveMainActor(struct HIE_tdstSuperObject_* p_S
 struct tdstNodeInterpret_* fn_p_SetGCubeVersion(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* fn_p_SetSkin(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* fn_p_StrafeLockMode(struct HIE_tdstSuperObject_* hCamera, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
-float sqrtf(float x);
 
 #endif

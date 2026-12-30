@@ -1,6 +1,7 @@
 #ifndef __MAT_MATSPROT_H__
 #define __MAT_MATSPROT_H__
 
+#include <math.h>
 #include "MTH.h"
 
 #include "MAT/matsp.h"
@@ -34,7 +35,6 @@ struct MAT_tdstTransformation_ {
     struct MTH4D_tdstVector_ stScaleVector;
 };
 
-float cosf(float x);
 void MTH4D_fn_vMulMatrixVectorWithoutBuffer(struct MTH4D_tdstVector_* _p_stResult, struct MTH4D_tdstMatrix_* _p_stMatrix, struct MTH4D_tdstVector_* _p_stVector);
 void MTH4D_fn_vSpecializedMulMatrixMatrixWithoutBuffer(struct MTH4D_tdstMatrix_* _p_stResult,
                                                        struct MTH4D_tdstMatrix_* _p_stA,

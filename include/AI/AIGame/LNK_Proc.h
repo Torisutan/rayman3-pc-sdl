@@ -1,6 +1,7 @@
 #ifndef __AI_AIGAME_LNK_PROC_H__
 #define __AI_AIGAME_LNK_PROC_H__
 
+#include <math.h>
 #include "MTH/MTH3d.h"
 
 struct HIE_tdstSuperObject_;
@@ -131,7 +132,6 @@ struct tdstNodeInterpret_* LNK_fn_p_Kill(struct HIE_tdstSuperObject_* p_SuperObj
 struct tdstNodeInterpret_* LNK_fn_p_SetAgo(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* LNK_fn_p_SetGaugeSpeed(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* LNK_fn_p_SetLag(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
-float floorf(float);
 int fn_CheckDeletedCutPoint(struct LinkActorType_* p_link, int k);
 void fn_CheckNewCutPoint(struct LinkActorType_* p_link, unsigned short k);
 void fn_CollisionRayCastLnKProc(struct LinkActorType_* p_link, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode);

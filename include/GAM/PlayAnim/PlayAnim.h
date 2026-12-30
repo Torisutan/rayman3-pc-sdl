@@ -1,6 +1,7 @@
 #ifndef __GAM_PLAYANIM_PLAYANIM_H__
 #define __GAM_PLAYANIM_PLAYANIM_H__
 
+#include <stdlib.h>
 #include <string.h>
 
 #include "MTH/MTH3d.h"
@@ -112,7 +113,6 @@ void PLA_fn_vReleaseAllObjectsInHeap(void);
 void PLA_fn_vSetCurrFrame(struct HIE_tdstSuperObject_* p_stSuperObject, short _wFrame);
 void PLA_fn_vStopCurrentMorphAnim(struct HIE_tdstSuperObject_* p_stSuperObject);
 void PLA_fn_vUpdateTransparencyForModules(struct HIE_tdstSuperObject_* p_stSuperObject);
-void* bsearch(const void* key, const void* base, unsigned int num, unsigned int width, int (*compare)(const void*, const void*));
 struct tdstState_* fn_hMergeAnimForInterpolation(struct tdstAnim3d_* p_stPreviousAnim, unsigned short uwPreviousFrame, struct tdstState_* h_WantedState, unsigned short uwFirstFrameInWantedState, struct HIE_tdstSuperObject_* p_stSuperObject, unsigned int ulNbFramesForIntermAnim, float xNLParameter);
 int fn_iCompareMorphData(struct stMorphData* p_stFirstElement, struct stMorphData* p_stSecondElement);
 void fn_vChangeStorageBank(unsigned char ucStorageBank);
@@ -120,7 +120,6 @@ void fn_vClearPlayanimTempGeometricObjects(void);
 void fn_vComputeGeometricJobs(struct HIE_tdstSuperObject_* p_stActorSO);
 void fn_vGetDeformationInfoForChannel(unsigned int ulChannelNumber, struct tdstPLA_Deformation_* p_stDeformation);
 void fn_vPutBackOldGeometricObjectsBeforeAnimPlayer(void);
-int memcmp(const void* s1, const void* s2, unsigned int n);
 
 #define PLA_C_wRandomFrame	 -32768
 #define __PLA_LIM_SUPOBJ_ALLOC__	512L

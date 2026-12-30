@@ -1,3 +1,4 @@
+#include <malloc.h>
 #include "GLI.h"
 #include "AI.h"
 #include "TXT.h"
@@ -99,7 +100,7 @@ void FUN_0048b1d0(GLI_tdstShadowVolume *p_stVolume)
     struct MTH3D_tdstVector_ *p_stPoint, *p_stNewPoint, *p_stPoint1;
     struct GEO_tdstTripledIndex_ *p_stFace, *p_stNewFace;
     struct GEO_tdstElementIndexedTriangles_ *p_stElement;
-    float a_xDist[500];
+    float *a_xDist;
     float *p_xDist;
     float xDist, xDist1, xDist2, xDist3, xRatio;
     short xIndex1, xIndex2, xIndex3;
@@ -120,6 +121,7 @@ void FUN_0048b1d0(GLI_tdstShadowVolume *p_stVolume)
     MTH3D_M_vMulAddVector(&stCenter, xDist, &stNormal, &stCenter);
     xDist = -MTH3D_M_xDotProductVector(&stNormal, &stCenter);
 
+    a_xDist = (float *)_alloca(p_stVolume->p_stObj->xNbPoints * sizeof(float));      /* FIX(BUGS.md#33) */
     p_xDist = a_xDist;
     for (p_stPoint = p_stVolume->p_stObj->d_stListOfPoints; p_stPoint < p_stVolume->p_stObj->d_stListOfPoints + p_stVolume->p_stObj->xNbPoints; p_stPoint++)
         *p_xDist++ = MTH3D_M_xDotProductVector(p_stPoint, &stNormal) + xDist;

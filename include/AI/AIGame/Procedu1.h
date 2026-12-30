@@ -1,6 +1,7 @@
 #ifndef __AI_AIGAME_PROCEDU1_H__
 #define __AI_AIGAME_PROCEDU1_H__
 
+#include <math.h>
 #include "MTH/MTH3d.h"
 
 struct HIE_tdstSuperObject_;
@@ -30,7 +31,6 @@ extern int COLANTIBUG_hHandleOfCharacter;
 extern float MEC_g_xBaseCoeff;
 extern float MEC_g_xWalkCoeff;
 
-float tanf(float);
 void AI_vBatchProccessOrder(void);
 void AI_vComputeNewRotationMatrix(struct MAT_tdstTransformation_* hMatrix, struct MTH3D_tdstVector_ stImposedAxis, struct MTH3D_tdstVector_ stProposedAxis, unsigned short uwMode);
 void AI_vProcessSetPersoAtModulePosition(struct AI_tdstBatchOrder_* p_stBatchOrder);

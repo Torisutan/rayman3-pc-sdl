@@ -11,7 +11,6 @@ extern int MC_g_MemoryCardOperationBackGroundTexture;
 extern volatile unsigned int paddata;
 extern unsigned char rdata[32];
 
-int sprintf(char* s, const char* format, ...);
 extern short INOPS2_fn_wJoyCheckConnection(short _wJoystickNum);
 void GLI_vRestoreSavedFrameBuffer(void);
 int LoadPartieMenu(int _iPort, int _iSlot, char* _szSonyCompliantName, char* _szTitle, void* _pData, unsigned int _u32DataSize, char* SavingName, int bSavingOptions);
