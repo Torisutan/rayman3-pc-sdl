@@ -48,7 +48,9 @@ int FUN_00424bd0(FILE *p_File)
 
 int FUN_00424be0(FILE *p_File, const fpos_t *p_stPos)
 {
-    return fsetpos(p_File, p_stPos);
+    fpos_t stPos = *p_stPos; /* some C libraries want it writable */
+
+    return fsetpos(p_File, &stPos);
 }
 
 int FUN_00424bf0(FILE *p_File, long lOffset, int iFrom)

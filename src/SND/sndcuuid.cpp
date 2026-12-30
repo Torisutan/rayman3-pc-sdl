@@ -23,7 +23,7 @@ static unsigned int FUN_00410210(const char *cz_Hexa)
 
     for (;; cz_Hexa++)
     {
-        switch (gs_d_eCharTypes[*cz_Hexa])
+        switch (gs_d_eCharTypes[(unsigned char)*cz_Hexa])
         {
         case E_None:
             return ui_Value;
@@ -53,20 +53,32 @@ bool usnd::CUUID::f_bSetIdFromString(const char *cz_Id)
 
 CUUID usnd::CUUID::ms_NULL(0, 0);
 
+/* the processor's clock cycles since it was started */
+static unsigned __int64 PC_fn_ui64GetCycles(void)
+{
+#if defined(_MSC_VER) && _MSC_VER < 1300
+    unsigned int a2_uiCycles[2];
+
+    __asm rdtsc
+    __asm mov a2_uiCycles[0], eax
+    __asm mov a2_uiCycles[4], edx
+    return *(unsigned __int64 *)a2_uiCycles;
+#elif defined(_MSC_VER)
+    return __rdtsc();
+#else
+    return __builtin_ia32_rdtsc();
+#endif
+}
+
 void usnd::CUUID::f_vGenerate(void)
 {
     static bool s_bFirst = true;
-    unsigned int uiLow, uiHigh;
     FILETIME st_Time;
 
-    __asm rdtsc
-    __asm mov uiLow, eax
-    m_uiLowWord = uiLow;
+    m_uiLowWord = (unsigned int)PC_fn_ui64GetCycles();
     if (s_bFirst)
     {
-        __asm rdtsc
-        __asm mov uiHigh, edx
-        srand(uiHigh);
+        srand((unsigned int)(PC_fn_ui64GetCycles() >> 32));
         s_bFirst = false;
     }
 

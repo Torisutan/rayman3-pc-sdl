@@ -16,7 +16,7 @@
 /* the SDK of the time has the exchange for pointers only */
 inline long PC_fn_lCompareExchange(long *p_lValue, long lNew, long lOld)
 {
-#if _MSC_VER < 1300
+#if defined(_MSC_VER) && _MSC_VER < 1300
     return (long)InterlockedCompareExchange((void **)p_lValue, (void *)lNew, (void *)lOld);
 #else
     return InterlockedCompareExchange(p_lValue, lNew, lOld);

@@ -42,6 +42,7 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 33 | `FUN_0048b1d0` (`GLI/Specif/PC_ShadowVol.c`, retail: 0x0048b1d0) | Crash or damaged stack when an object with more than 500 points throws a shadow volume. | One distance per point goes into a table for 500, without a test. | A table for the points of the object. |
 | 34 | `fn_p_stSetCinemascopeRatio` (`AI/AIGame/ProcRay2.c`, retail: 0x004c9226) | None seen; every call by a script reports an error. | The `break` before `default` is missing. | It is there. |
 | 38 | `DEMO_fn_vGetACompleteCharacterPosition` (`GAM/specif/PC/Demos.c`, retail: 0x0044df70+0xda) | None in retail; another compiler may lay something else behind the text. | While a demo plays, `CF:%4d` and a line feed, 9 bytes with the 0, go into a text of 8. In retail the ninth is the first byte of `stTranslation`, which is written afterwards. | Room for 16. |
+| 39 | `ReadFromFlow` for a `bool` (`SND/sndvar.hpp`, retail: 0x0041ee51 in `CActorResData::fv_vReadFromFlow`) | None: the PC data never has the other byte order. | The number is turned round when it is read and then a second time where the `bool` lies, as 4 bytes: 3 bytes behind it are mixed up and the value is lost. | Turned round once. |
 
 ## Open: a fix would change what the player sees, decided when the game runs
 
@@ -54,6 +55,8 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 35 | `fn_lAToI` (`GAM/Basic.c`, retail: 0x00444e37) | The test for a text that is no number asks for a letter below '0' and above '9' at once and never reports one. Reporting it could stop the game where retail goes on with 0. |
 | 36 | `HIE_fn_bSendSPOToFixViewport` (`SPO/HieDraw.c`, retail: 0x0051d05b) | Clipping is meant for objects with the flag 0x40000, but the test sets it (`ulFlags \|= 0x40000`): every object of the fixed viewport is clipped and keeps the flag. |
 | 37 | `fn_xComputeAngleOfPerso` (`GAM/Actions/MSlight.c`, retail: 0x00461380) | The test that the cosine is not 0 asks for a value above and below the same limit at once and never holds: the angle is always 90 or -90 degrees, the arc tangent is never used. Lights that turn with a character point the wrong way. |
+| 40 | `CBoolPtr::f_bWriteAccess` (`SND/sndcboolptr.cpp`, retail: 0x00436a65) | A sound script that writes a `bool` variable of operand kind 9 gets the answer from a byte of the stack that was never set: the highest byte of the object's address, 0 for an object on the main thread's stack, so the write is refused. The other pointer classes answer yes. The port always answers no. |
+| 41 | `CBoolPtr::f_bWriteAccess` (`SND/sndcboolptr.cpp`, retail: 0x004369bc) | An output parameter that is a variable must be of the type `eChar` (4) instead of `eBool` (3), taken over from `CCharPtr`: a `bool` is refused, a `char` is written as a `bool`. |
 
 ## Compared with Rayman 2 and not present
 

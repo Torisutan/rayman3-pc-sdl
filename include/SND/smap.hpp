@@ -2,7 +2,6 @@
 #define SND_SMAP_HPP
 
 #include <new.h>
-#include <yvals.h>
 #include "SND/slock.hpp"
 
 extern "C" void *usnd_malloc(unsigned int uiSize);
@@ -172,8 +171,6 @@ struct streebase
 
 inline void streebase::base_insert(sTreeLink *_X, sTreeLink *_Y, sTreeLink *_Z)
 {
-    std::_Lockit _Lk;
-
     for (_X = _Z; _X != _Root() && _Color(_Parent(_X)) == _Red;)
         if (_Parent(_X) == _Parent(_Parent(_X))->m_poLeft)
         {
@@ -450,10 +447,12 @@ template <class K, class V, class KFN, class CMP, class A> struct stree : public
             iterator _oIt = _oPos;
 
             if (key_compare(_Key((--_oIt)._Mynode()), KFN::_Get(_roValue)) && key_compare(KFN::_Get(_roValue), _Key(_oPos._Mynode())))
+            {
                 if (_oIt._Right(_oIt._Mynode()) == &_NilElmt)
                     return _Insert((sTreeNode *)&_NilElmt, _oIt._Mynode(), _roValue);
                 else
                     return _Insert(_oPos._Mynode(), _oPos._Mynode(), _roValue);
+            }
         }
         return insert(_roValue).first;
     }

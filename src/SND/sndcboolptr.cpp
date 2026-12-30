@@ -45,6 +45,7 @@ bool usnd::CBoolPtr::f_bWriteAccess(void)
                 m_poVar = 0;
                 return false;
             }
+            bReturn = false; /* BUGS.md#40 */
             break;
         case eOperandOutParam:
             iOffset = *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2];

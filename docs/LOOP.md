@@ -19,7 +19,7 @@ calls of `FUN_00401100` are left; no new one may come in.
 
 Every file compiles with the current MSVC and with clang, a call against its declaration being an error: `tools/syntax.py` and
 `tools/syntax.py clang` have to stay at 0 (with parts of paths behind it, only those files). A type has one definition, in its module's header: `tools/types.py`. It checks again
-only the files whose headers changed. On a Linux machine `tools/gcc.py` compiles every C file: no errors,
+only the files whose headers changed. On a Linux machine `tools/gcc.py` and `tools/gcc.py clang` compile every C and C++ file, half a minute for both: no errors,
 and no warning of the kinds `-Wsequence-point`, `-Warray-bounds`, `-Wuninitialized`. `tools/prototypes.py` shows prototypes in headers that say something else than the definition
 (`--write` corrects them); after it `same.py`, since a prototype decides about conversions.
 
@@ -67,7 +67,7 @@ Stop and ask only for what the user alone can decide. Bugs of the engine go into
 
 ## Steps
 
-- [ ] gcc and clang on Linux, `tools/gcc.py`, `tools/gcc.py clang`: 0 errors. Next: the C++ files, which it does not compile yet, also for plain `char`; then `-Wconversion` where the level loader reads. All kinds were read on 2026-12-30 (bugs 34 to 37) except `unused-parameter`, which is C4100; the variables that are set and never used are the programmers' own. Left on purpose: `bitwise-instead-of-logical` (both sides read their parameters), the conditions of the open bugs. Undefined behaviour while the game runs: `tools/build.py clang-ubsan -DR3_UBSAN=ON`, then `tools/ref/sanitize.py` with `R3_PORT=clang-ubsan`. Its result over all levels is `build/ref/clang-ubsan.txt`; left on purpose: the macros of DirectX 8, `a_stMatrix - 1` in `PC_DrawList.c`, the flat water in `PC_WaterFx.cpp`
+- [ ] gcc and clang on Linux, `tools/gcc.py`, `tools/gcc.py clang`: 0 errors. C and C++. Next: the numbers of type `char` in the sound scripts (`TTypedVar<char>`, `ReadFromFlow`, `WriteToFlow`), which are unsigned on ARM; then `-Wconversion` where the level loader reads. All kinds were read on 2026-12-30 (bugs 34 to 37) except `unused-parameter`, which is C4100; the variables that are set and never used are the programmers' own. Left on purpose: `bitwise-instead-of-logical` (both sides read their parameters), the conditions of the open bugs. Undefined behaviour while the game runs: `tools/build.py clang-ubsan -DR3_UBSAN=ON`, then `tools/ref/sanitize.py` with `R3_PORT=clang-ubsan`. Its result over all levels is `build/ref/clang-ubsan.txt`; left on purpose: the macros of DirectX 8, `a_stMatrix - 1` in `PC_DrawList.c`, the flat water in `PC_WaterFx.cpp`
 - [ ] names, file by file from the table
 - [ ] CPA's basic types in place of the decompiler's `int`, `long`, `float`, `unsigned char`: `MTH_tdxReal`, `ACP_tdxBool`, `ACP_tdxIndex`, the handles; module by module, by tool, `same.py` proves that no code changes
 - [ ] no raw values: numbers that stand for something become members of an enum or named constants, flags get names, offsets into bytes become struct fields; where the enum is missing, it is defined (rule of the user, 2026-12-30). `tools/trim.py` counts what is left
@@ -96,7 +96,7 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 | types defined in .c files | 191 | 127 |
 | declarations inside functions | 36 | 26 |
 | calls of the folded empty function | 39 | 0 |
-| inline assembly | 21 | 6 |
+| inline assembly | 21 | 5 |
 | volatile, register | 43 | 39 |
 | files outside Specif that use Windows | 21 | 21 |
 | files the current MSVC refuses | 260 | 0 |

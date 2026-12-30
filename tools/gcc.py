@@ -1,4 +1,4 @@
-"""gcc.py [clang] [-fanalyzer] [-W...] : every C file through gcc or clang on Linux, 32 bits, with the Windows headers of Wine; warnings counted by kind
+"""gcc.py [clang] [-fanalyzer] [-W...] : every C and C++ file through gcc or clang on Linux, 32 bits, with the Windows headers of Wine; warnings counted by kind
 
 `char` is unsigned here as on ARM: a number that may be negative is a `signed char`.
 Until the platform code is replaced by SDL. Needs gcc with 32-bit support and Wine's headers (WINE_INCLUDE: /usr/include/wine).
@@ -20,11 +20,16 @@ CLANG = "clang" in sys.argv[1:]
 # what clang knows and gcc does not; the headers of Wine are not ours
 CLANG_OPTIONS = ["-O1", "-Wall", "-Wextra", "-Wundef", "-Wvla", "-Wshadow", "-Wunreachable-code", "-Wconditional-uninitialized", "-Wcomma",
                  "-Wloop-analysis", "-Wno-switch", "-ferror-limit=0", "-fno-caret-diagnostics"]
+C_ONLY = ("-Wpointer-sign",)
 MESSAGE = re.compile(r"(?m)^(\S+?):(\d+):\d+: (warning|(?:fatal )?error): (.*?)(?: \[CWE-\d+\])?(?: \[(-W[^\]]+)\])?$")
 
 
 def compile_one(path, options):
     base = [o.replace("-I/", "-isystem/", 1) if o.startswith("-I/") else o for o in OPTIONS] if CLANG else OPTIONS
+    if path.endswith(".cpp"):
+        base, options = [o.replace("gnu11", "gnu++14") for o in base], [o for o in options if o not in C_ONLY]
+        if CLANG:       # winnt.h defines what clang has built in for C++ with the extensions of Microsoft
+            base = [o for o in base if o != "-fms-extensions"] + ["-fno-ms-extensions", "-fdeclspec"]
     p = subprocess.run(["clang" if CLANG else "gcc", *base, *options, path], cwd=ROOT, capture_output=True, text=True, errors="replace")
     return p.returncode, p.stderr
 
@@ -35,7 +40,7 @@ def main():
     if CLANG:
         options = CLANG_OPTIONS
     options = options + [a for a in sys.argv[1:] if a != "clang"]
-    files = sorted(os.path.relpath(os.path.join(r, f), ROOT) for r, _, names in os.walk(os.path.join(ROOT, "src")) for f in names if f.endswith(".c"))
+    files = sorted(os.path.relpath(os.path.join(r, f), ROOT) for r, _, names in os.walk(os.path.join(ROOT, "src")) for f in names if f.endswith((".c", ".cpp")))
     with concurrent.futures.ThreadPoolExecutor(os.cpu_count()) as pool:
         results = list(pool.map(lambda f: compile_one(f, options), files))
     found = {(m[5] or m[3], m[1], int(m[2]), m[4]) for _, text in results for m in MESSAGE.finditer(text)}

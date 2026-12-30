@@ -834,9 +834,10 @@ static void fn_vInstall(void)
         DWORD dwOld;
 
         VirtualProtect(pCode, gs_dwTextHigh - gs_dwTextLow, PAGE_EXECUTE_READWRITE, &dwOld);
-        /* the same two bytes also occur inside addresses; behind the instruction eax is stored or edx popped */
+        /* the same two bytes also occur inside addresses; behind the instruction eax is stored, edx popped, edi or edx pushed.
+           The log says how many were found: 3 in retail and in the port */
         for (; pCode < (BYTE *)gs_dwTextHigh - 3; pCode++)
-            if (pCode[0] == 0x0F && pCode[1] == 0x31 && (pCode[2] == 0x89 || pCode[2] == 0x5A) && gs_iRdtsc < 8)
+            if (pCode[0] == 0x0F && pCode[1] == 0x31 && (pCode[2] == 0x89 || pCode[2] == 0x5A || pCode[2] == 0x57 || pCode[2] == 0x52) && gs_iRdtsc < 8)
             {
                 gs_a_pRdtsc[gs_iRdtsc++] = pCode;
                 pCode[0] = 0xCC;

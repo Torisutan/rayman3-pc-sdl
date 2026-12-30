@@ -121,9 +121,7 @@ inline void ReadFromFlow(CSrcFlow &ro_Flow, bool &rb_Value)
     unsigned int uiValue;
 
     ReadFromFlow(ro_Flow, uiValue);
-    rb_Value = uiValue != 0;
-    if (CFlowContextManager::fs_roGetInst().f_bGetSwapWhenReading())
-        SwapBytes((unsigned int *)&rb_Value);
+    rb_Value = uiValue != 0; /* FIX(BUGS.md#39) */
 }
 
 inline void ReadFromFlow(CSrcFlow &ro_Flow, sstring &ro_String)
