@@ -73,6 +73,14 @@ def port(name="msvc"):
     """RUN/msvc.exe and msvc.map: the port that tools/build.py made in build/NAME"""
     for end in (".exe", ".map"):
         shutil.copy2(os.path.join(r.ROOT, "build", name, "Rayman3" + end), os.path.join(RUN, "msvc" + end))
+    shutil.copy2(os.path.join(os.path.dirname(r.LOCAL["retail"]), "binkw32.dll"), RUN)
+    cache = open(os.path.join(r.ROOT, "build", name, "CMakeCache.txt"), encoding="utf-8").read()
+    if "R3_SANITIZE:BOOL=ON" in cache:
+        compiler = re.search(r"(?m)^CMAKE_LINKER:\w+=(.+)$", cache)[1]
+        shutil.copy2(os.path.join(os.path.dirname(compiler), "clang_rt.asan_dynamic-i386.dll"), RUN)
+        # Bink's own address is the one of AddressSanitizer's table
+        subprocess.run([os.path.join(os.path.dirname(compiler), "editbin.exe"), "/nologo", "/rebase:base=0x60000000", os.path.join(RUN, "binkw32.dll")],
+                       env=dict(os.environ, PATH=os.path.dirname(compiler)), check=True)
 
 
 def aliases():
@@ -167,7 +175,7 @@ def main():
     exe = build() if which == "ours" and "again" not in args and not os.environ.get("R3_FRAMES") else os.path.join(RUN, which + ".exe")
     base = os.path.basename(exe)[:-4]
     for f in os.listdir(RUN):
-        if f == base + ".log" or re.fullmatch(base + r"_\d+\.(bmp|png)", f):
+        if f == base + ".log" or f.startswith(base + ".asan") or re.fullmatch(base + r"_\d+\.(bmp|png)", f):
             os.remove(os.path.join(RUN, f))
     for option in ("R3_WATCH", "R3_CALLS"):
         what = os.environ.get(option)
@@ -176,6 +184,10 @@ def main():
             os.environ[option] = ",".join(x if re.fullmatch("[0-9a-f]{8}", x) else "%08x" % (table.get("_" + x) or table[x]) for x in what.split(","))
     if os.environ.get("R3_LEVEL"):
         os.environ["R3_LEVEL"] = "%08x:%s" % (next(a for a, s in addresses(retail, which) if s in ("g_aMapName", "_g_aMapName")), os.environ["R3_LEVEL"])
+    if b"clang_rt.asan" in open(exe, "rb").read():
+        os.environ["R3_SANITIZER"] = "1"
+    os.environ.setdefault("ASAN_OPTIONS", "continue_on_error=1")        # go on and collect
+    os.environ.setdefault("COE_LOG_FILE", os.path.join(RUN, base + ".asan.txt"))
     p = subprocess.run([launcher, numbers[0], dll, exe], env=dict({"R3_SKIP": "1"}, **os.environ, R3_HOME=home(base), R3_SHOTS=numbers[1], R3_WHERE=str(max(1, int(numbers[0]) - 1))), capture_output=True, text=True)
     log = os.path.join(RUN, base + ".log")
     text = open(log, errors="replace").read() if os.path.exists(log) else ""
@@ -196,6 +208,9 @@ def main():
         if re.fullmatch(base + r"_\d+\.bmp", f):
             png(os.path.join(RUN, f))
     print(p.stdout.strip())
+    for f in sorted(os.listdir(RUN)):
+        if f.startswith(base + ".asan"):
+            print("sanitizer report: build/ref/run/" + f)
 
 
 if __name__ == "__main__":

@@ -141,6 +141,8 @@ static LONG WINAPI fn_lFault(EXCEPTION_POINTERS *p)
     }
     if ((e->ExceptionCode & 0xF0000000) != 0xC0000000 && e->ExceptionCode != EXCEPTION_BREAKPOINT)
         return EXCEPTION_CONTINUE_SEARCH;
+    if (e->ExceptionCode == EXCEPTION_ACCESS_VIOLATION && e->ExceptionInformation[1] >= 0x30000000 && e->ExceptionInformation[1] < 0x50000000 && GetModuleHandleA("clang_rt.asan_dynamic-i386"))
+        return EXCEPTION_CONTINUE_SEARCH;                   /* AddressSanitizer fills its table in when it is first used */
     if (InterlockedIncrement(&gs_lFaults) <= 10)
     {
         if (gs_pTrace)
@@ -901,7 +903,7 @@ BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, void *pvUnused)
         if (GetEnvironmentVariableA("R3_WHERE", szValue, sizeof(szValue)))
         {
             DWORD dwId;
-            CloseHandle(CreateThread(NULL, 0, fn_dwWhere, (void *)atol(szValue), 0, &dwId));
+            CloseHandle(CreateRemoteThread(GetCurrentProcess(), NULL, 0, fn_dwWhere, (void *)atol(szValue), 0, &dwId));     /* AddressSanitizer's CreateThread waits for the thread, which cannot start in here */
         }
     }
     return TRUE;
@@ -934,9 +936,14 @@ int main(int argc, char **argv)
     }
     pvRemote = VirtualAllocEx(stProcess.hProcess, NULL, MAX_PATH, MEM_COMMIT, PAGE_READWRITE);
     WriteProcessMemory(stProcess.hProcess, pvRemote, argv[2], strlen(argv[2]) + 1, &dwDone);
-    hThread = CreateRemoteThread(stProcess.hProcess, NULL, 0, (LPTHREAD_START_ROUTINE)GetProcAddress(GetModuleHandleA("kernel32"), "LoadLibraryA"), pvRemote, 0, &dwDone);
-    WaitForSingleObject(hThread, 20000);
-    GetExitCodeThread(hThread, &dwCode);
+    if (getenv("R3_SANITIZER"))     /* its start hangs in a foreign thread: the main thread loads run.dll, before the program begins */
+        dwCode = QueueUserAPC((void *)GetProcAddress(GetModuleHandleA("kernel32"), "LoadLibraryA"), stProcess.hThread, (DWORD)pvRemote);
+    else
+    {
+        hThread = CreateRemoteThread(stProcess.hProcess, NULL, 0, (LPTHREAD_START_ROUTINE)GetProcAddress(GetModuleHandleA("kernel32"), "LoadLibraryA"), pvRemote, 0, &dwDone);
+        WaitForSingleObject(hThread, 20000);
+        GetExitCodeThread(hThread, &dwCode);
+    }
     if (!dwCode || dwCode == STILL_ACTIVE)
     {
         printf("run.dll was not loaded\n");

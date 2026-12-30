@@ -47,6 +47,7 @@ Processor Pack, the retail `Rayman3.exe` (GOG) and a clone of the decompilation.
 | `python -I tools/reciprocal.py` | divisions by a constant, which retail does as a multiplication |
 | `python -I tools/ref/listing.py FUNCTION ..` | floating-point code of the original compiler |
 | `python -I tools/mathtest.py [FUNCTION]` | arithmetic, SSE against the code of the retail program, bit for bit |
+| `python -I tools/build.py asan "-DR3_SANITIZE=ON"` | the port with AddressSanitizer; played with `R3_PORT=asan` and `both.py ... msvc`, reports in `build/ref/run/msvc.asan.txt` |
 | `python -I tools/syntax.py [clang] [PART ...]` | every source file, or those with PART in their path, through the current MSVC or clang, errors counted by kind |
 | `python -I tools/types.py [TYPE]` | types defined more than once, or in a source file although a header names them |
 | `python -I tools/prototypes.py` | prototypes in headers that contradict the definition |
