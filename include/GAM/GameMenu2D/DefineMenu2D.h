@@ -31,7 +31,7 @@ extern int g_RevisitEnvScoreAtBeginingOfLevel;
 extern int g_RevisitGlobalScoreAtBeginingOfLevel;
 extern int g_RevisitIndCurrentEnv;
 extern int g_RevisitMode;
-extern struct tdstUnknownEnvValue_ {
+extern struct tdstEnvValue_ {
     unsigned int ulNbCage;
     unsigned int ulScore;
 } g_aEnvValue[10];
@@ -82,8 +82,6 @@ extern int g_NoBonusShortcut;
 extern int g_NoGameShortcut;
 extern int g_NotLeft;
 extern int g_NotRight;
-extern float g_OffsetStepForScroll;
-extern float g_OffsetXForScroll;
 extern int g_OptionsPage;
 extern int g_PAL60Page2;
 extern int g_PAL60Page3;
@@ -106,7 +104,6 @@ extern int g_aSubMenuReturn[5];
 extern char* g_aXtraVideoName[9];
 extern int g_bAlbumInitialized;
 extern char g_szLevelForBonusMenu[9];
-extern unsigned int g_NumFirstCharForScroll;
 
 void GLI_fn_vSwitchTo60Hz(void);
 void ActivateInGameMenu2D(void);
@@ -137,7 +134,6 @@ unsigned int fn_ulR3GetEnvScoreWithRevisit(unsigned int ulIndE);
 void fn_vChangeCurrentValue(signed char Value);
 extern int fn_vDefinePalVideoPages(int IndSubMenuPage);
 extern int fn_vDefineProgressiveScanPages(int IndSubMenuPage);
-void fn_vDisplayScrollTextMenu2D(float X, float Y, float W, char* szText, unsigned int ulTextColor);
 void fn_vGotoSubMenu(int SubPage);
 void fn_vInitInGameMenu2D(void);
 void fn_vInitMaterialForMenu(void);
@@ -163,7 +159,7 @@ void fn_vReinitGrayedEntries(int PageNumber);
 extern int fn_vSpecificManageMenu2D(void);
 void fn_vUpdatePlayerGameName(void);
 
-extern struct tdstUnknownFileEntry_ {
+extern struct tdstFileEntry_ {
     unsigned int Reserved_Key;
     unsigned int Reserved_Key2;
     char Name[8];

@@ -103,8 +103,8 @@ void IPT_fn_vFirstInitInput(void);
 
 unsigned char IPT_fn_bIsJoystickControlAvailable(void);
 struct IPT_tdstEntryElement_ *__cdecl IPT_fn_hGetEntryActionHandleForOptions(char *szName);
-short FUN_00505770(struct IPT_tdstEntryElement_* _hElement);
-void FUN_005057a0(struct IPT_tdstEntryElement_* _hElement, short _swValue);
+short IPT_fn_wGetKeyOrPadAction(struct IPT_tdstEntryElement_* _hElement);
+void IPT_fn_vSetKeyOrPadAction(struct IPT_tdstEntryElement_* _hElement, short _swValue);
 
 char IPT_fn_cGetValidAsciiKey(char *p_szValideKey);
 void __cdecl IPT_fn_vDesactivateAllEntryElements(void);

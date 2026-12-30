@@ -11,6 +11,21 @@ struct _tdstBinarizedDataForMenu {
     int hText;
 };
 
+/* lType of a menu control */
+enum {
+    eMenuControlKey = 1,
+    eMenuControlPad = 2,
+    eMenuControlKeyAndPad = 3,
+};
+
+typedef struct GAM_tdstMenuControl_ {
+    char szTitle[50];
+    char szKeyAction[50];
+    char szPadAction[50];
+    char szNotUsed[50];
+    int  lType;
+} GAM_tdstMenuControl;
+
 struct tdst_Album_ {
     float fPicturePercentage;
     int bMoveForward;
@@ -69,7 +84,6 @@ void DisableAlphaTest(struct GLI_tdstMaterial_* p_stMaterial);
 void DrawCurrentPage(void);
 void DrawTitle(void);
 void EnableAlphaTest(struct GLI_tdstMaterial_* p_stMaterial);
-int GLI_bLoadSnapShotTexture(char* _pFileName, int* p_hMaterial);
 void GLI_vDraw2DRectangleWithColor(float xXMin, float xXMax, float xYMin, float xYMax, struct GLI_tdstMaterial_* hMaterial, unsigned int ulColor);
 void GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(struct GLD_tdstViewportAttributes_* p_stVpt, float XMin, float YMin, float XMax, float YMax, float u1, float u2, float v1, float v2, float xAngle, struct GLI_tdstMaterial_* hMaterial);
 void SetAreYouSureValue(int Val);
@@ -101,21 +115,22 @@ void fn_vNextSnapShot(void);
 void fn_vPreviousSnapShot(void);
 void fn_vReinitSpriteScale(void);
 
-short FUN_00466c10(int lControl);
-short FUN_00466c90(int lControl);
-void FUN_00466c50(int lControl, short wValue);
-void FUN_00466cd0(int lControl, short wValue);
-void FUN_00466710(void);
-void FUN_00468580(void);
+short fn_wGetKeyOfControl(int lControl);
+short fn_wGetPadActionOfControl(int lControl);
+void fn_vSetKeyOfControl(int lControl, short wValue);
+void fn_vSetPadActionOfControl(int lControl, short wValue);
+void fn_vInitMenuControls(void);
+void fn_vFreeAlbumMaterials(void);
+void fn_vInitAnimeStamp(void);
 
-void FUN_00466d10(void);
-void FUN_00466d60(void);
+void fn_vResetMenuControls(void);
+void fn_vChangeWaitForControl(void);
 
 struct IPT_tdstEntryElement_;
-extern struct IPT_tdstEntryElement_* DAT_005e6a24;
-extern struct IPT_tdstEntryElement_* DAT_005e6a28;
-extern int DAT_007a7914;
-extern int DAT_005e6a6c;
-extern int DAT_007a77d8;
+extern struct IPT_tdstEntryElement_* g_hWaitingKeyEntry;
+extern struct IPT_tdstEntryElement_* g_hWaitingPadEntry;
+extern int g_IsWaitingForControl;
+extern int g_NumScrollText;
+extern int g_bAlbumMustBeReloaded;
 
 #endif

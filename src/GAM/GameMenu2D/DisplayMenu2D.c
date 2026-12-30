@@ -24,21 +24,13 @@
 #define M2D_C_ulTitleColor    0xFFF8E0AC
 #define M2D_C_ulButtonColor   0xFFED9E4F
 
-typedef struct GAM_tdstMenuControl_ {
-    char szTitle[50];
-    char szKeyAction[50];
-    char szPadAction[50];
-    char szUnknown96[50];
-    int  lType;
-} GAM_tdstMenuControl;
-
-GAM_tdstMenuControl             DAT_007a7920[13];
-int                             DAT_007a7914;
-struct IPT_tdstEntryElement_*   DAT_005e6a24;
-struct IPT_tdstEntryElement_*   DAT_005e6a28;
-unsigned int                    DAT_005e6a2c;
-unsigned int                    DAT_005e6a30;
-float DAT_005bf1a8 = 1.5f;
+GAM_tdstMenuControl             g_aMenuControl[13];
+int                             g_IsWaitingForControl;
+struct IPT_tdstEntryElement_*   g_hWaitingKeyEntry;
+struct IPT_tdstEntryElement_*   g_hWaitingPadEntry;
+unsigned int                    g_NbWaitingDots;
+unsigned int                    g_LastWaitingDotTime;
+float g_OffsetStepForScroll = 1.5f;
 int g_CurrentSelectedTextSize = 250;
 int g_IsIncreaseSelectedTextSize = 1;
 int g_IsUpdateSelectedTextSize = 1;
@@ -47,14 +39,14 @@ float g_YTitle = -20.0f;
 float g_XTextLeft = 39.0f;
 float g_XText = 75.0f;
 float g_YButtonText = 95.0f;
-int DAT_005bf1d0[] = { 0, 10, 9, 9, 12, 0, 3, 7, 10 };
+int g_aNbCageByLevel[] = { 0, 10, 9, 9, 12, 0, 3, 7, 10 };
 int g_AreYouSureValue = 1;
-char*                           DAT_005bf1f8 = "???";
-char*                           DAT_005bf1fc = "...";
-char                            DAT_005bf200[] = "\\f1:u";
-char                            DAT_005bf208[] = "\\f1:d";
-char                            DAT_005bf210[] = "\\f1:r";
-char                            DAT_005bf218[] = "\\f1:l";
+char*                           g_szUnnamedKey = "???";
+char*                           g_szWaitingDots = "...";
+char                            g_szArrowUp[] = "\\f1:u";
+char                            g_szArrowDown[] = "\\f1:d";
+char                            g_szArrowRight[] = "\\f1:r";
+char                            g_szArrowLeft[] = "\\f1:l";
 unsigned char g_aNbGradOn[3] = { 2, 5, 3 };
 char g_aNumLesson[11][4] = { "134", "219", "502", "312", "100", "273", "321", "408", "069", "503", "169" };
 float g_StepShake = 5.0f;
@@ -64,8 +56,8 @@ float g_YCenterStamp = 50.0f;
 float g_ScaleStamp = 6.0f;
 unsigned int g_aMaxHappyScoreByLevel[9] = { 20820, 44500, 25900, 58000, 55500, 26888, 26700, 43700, 48000 };
 
-int DAT_005e6a08 = 0;
-float DAT_005e6a0c = 0.0f;
+int g_NumFirstCharForScroll = 0;
+float g_OffsetXForScroll = 0.0f;
 int g_IsIncreaseSelectedSpriteScale = 0;
 float g_AngleGear1 = 0.0f;
 float g_AngleGear2 = 0.0f;
@@ -81,12 +73,10 @@ unsigned char g_NbCinematicOpen = 0;
 int g_bAlbumIsWorking = 0;
 int g_bAlbumLoadInProgress = 0;
 int g_bAlbumInitialized = 0;
-int DAT_005e6a6c = 0;
+int g_NumScrollText = 0;
 int g_NumStepAnimeStamp = 0;
 
-void FUN_004691a0(void);
-
-int DAT_007a77d8;
+int g_bAlbumMustBeReloaded;
 struct tdst_Album_ g_stAlbum;
 char g_szHallOfFameKeyString[20];
 unsigned int g_aForKeyAlgo[4];
@@ -94,7 +84,7 @@ struct _tdstBinarizedDataForMenu g_aBinDataForMenu[131];
 int g_StartMenuPage;
 struct tdstMenu2DPages_ aMenu2DPages[35];
 
-void FUN_00464ee0(char* szText, float* p_fWidth, float* p_fHeight)
+void fn_vGetTextSizeInPercent(char* szText, float* p_fWidth, float* p_fHeight)
 {
     TXT_fn_fComputePixelLengthOfString(szText, p_fWidth, p_fHeight);
     *p_fWidth = 100.0f * (*p_fWidth / (float)g_p_stVpt->dwWidth);
@@ -115,7 +105,7 @@ void fn_vDrawForeground(void)
     GLI_vDraw2DSpriteWithPercentAndUVs(g_p_stVpt, 0.0f, 0.0f, 100.0f, 100.0f, 0.0f, 1.0f, 0.0f, 1.0f, g_hBGMaterialForMenu2D);
 }
 
-void FUN_00464ff0(float fLeft, float fRight, float fTop, float fBottom, unsigned long ulColor)
+void fn_vDrawRectangleWithPercent(float fLeft, float fRight, float fTop, float fBottom, unsigned long ulColor)
 {
     GLI_vSetGlobalAlpha((float)(ulColor >> 24));
     GLI_vDraw2DRectangleWithColor(fLeft * (float)g_p_stVpt->dwWidth * (1.0f / 100.0f), fRight * (float)g_p_stVpt->dwWidth * (1.0f / 100.0f),
@@ -123,24 +113,24 @@ void FUN_00464ff0(float fLeft, float fRight, float fTop, float fBottom, unsigned
     GLI_vSetGlobalAlpha(255.0f);
 }
 
-void FUN_004650b0(float X, float Y, char* szText, unsigned long ulColor)
+void fn_vDrawTextWithShadow(float X, float Y, char* szText, unsigned long ulColor)
 {
     TXT_vAfficheSimpleWithShadow(g_p_stVpt, szText, X, Y, 0.0f, ulColor);
 }
 
-void FUN_004650e0(float X, float Y, float fWidthMax, char* szText, unsigned long ulColor)
+void fn_vDisplayScrollTextMenu2D(float X, float Y, float fWidthMax, char* szText, unsigned long ulColor)
 {
     char szFirst[32];
     float fWidth, fHeight;
     char* p_szCurrent;
     unsigned int i;
 
-    TXT_vAfficheSimpleWithColor(g_p_stVpt, szText + DAT_005e6a08, X - DAT_005e6a0c, Y, 0.0f, ulColor);
-    DAT_005e6a0c += DAT_005bf1a8;
-    if (DAT_005e6a0c > 20.0f)
+    TXT_vAfficheSimpleWithColor(g_p_stVpt, szText + g_NumFirstCharForScroll, X - g_OffsetXForScroll, Y, 0.0f, ulColor);
+    g_OffsetXForScroll += g_OffsetStepForScroll;
+    if (g_OffsetXForScroll > 20.0f)
     {
         i = 0;
-        p_szCurrent = szText + DAT_005e6a08;
+        p_szCurrent = szText + g_NumFirstCharForScroll;
         while (p_szCurrent[i] == '\\')
         {
             if (p_szCurrent[++i] == 'f')
@@ -167,13 +157,13 @@ void FUN_004650e0(float X, float Y, float fWidthMax, char* szText, unsigned long
         i++;
         strncpy(szFirst, p_szCurrent, i);
         szFirst[i] = '\0';
-        FUN_00464ee0(szFirst, &fWidth, &fHeight);
-        DAT_005e6a08 += i;
-        DAT_005e6a0c -= fWidth * 10.0f;
-        if (DAT_005e6a08 > (int)strlen(szText))
+        fn_vGetTextSizeInPercent(szFirst, &fWidth, &fHeight);
+        g_NumFirstCharForScroll += i;
+        g_OffsetXForScroll -= fWidth * 10.0f;
+        if (g_NumFirstCharForScroll > (int)strlen(szText))
         {
-            DAT_005e6a08 = 0;
-            DAT_005e6a0c = -fWidthMax;
+            g_NumFirstCharForScroll = 0;
+            g_OffsetXForScroll = -fWidthMax;
         }
     }
 }
@@ -202,14 +192,14 @@ void fn_vDrawSelectedText(float X, float Y, char* szText)
     char szMsg[100];
     float fWidth, fHeight;
 
-    FUN_00464ee0(szText, &fWidth, &fHeight);
+    fn_vGetTextSizeInPercent(szText, &fWidth, &fHeight);
     if (strstr(szText, "\\l") != NULL)
         GLI_vDraw2DSpriteWithPercentAndUVs(g_p_stVpt, (float)(0.1 * X) - fWidth - 2.0f, (float)(0.1 * Y) - 7.0f, (float)(0.1 * X) + fWidth + 1.0f, (float)(0.1 * Y) + fHeight, 0.3f, 0.64f, 0.42f, 0.56f, g_hFixMaterialForMenu2D);
     else
         GLI_vDraw2DSpriteWithPercentAndUVs(g_p_stVpt, (float)(0.1 * X) - fWidth - 2.0f, (float)(0.1 * Y) - 7.0f, (float)(0.1 * X) + fWidth + 1.0f, (float)(0.1 * Y) + fHeight, 0.3f, 0.64f, 0.42f, 0.56f, g_hFixMaterialForMenu2D);
 
     sprintf(szMsg, "\\jc\\z%d:%s", g_CurrentSelectedTextSize, szText + (szText[0] == '\\' && szText[1] == 'j' ? 3 : 0));
-    FUN_004650b0(X, Y, szMsg, M2D_C_ulSelectedColor);
+    fn_vDrawTextWithShadow(X, Y, szMsg, M2D_C_ulSelectedColor);
 }
 
 void fn_vReinitSpriteScale(void)
@@ -275,7 +265,7 @@ void fn_vAnimeBeginPage(void)
         if (aMenu2DPages[g_CurrentMenu2DPage].eTypePage == eLevelTypePage)
         {
             g_CurrentActionMenu2D = eActionAnimeStamp;
-            FUN_004691a0();
+            fn_vInitAnimeStamp();
         }
         else
             g_CurrentActionMenu2D = eActionNothing;
@@ -334,7 +324,7 @@ void fn_vAnimeEndPage(void)
     g_AngleGear2 += 0.4f;
 }
 
-void FUN_00465810(void)
+void fn_vDrawLevelPage(void)
 {
     char szTmp[100];
 
@@ -353,9 +343,9 @@ void FUN_00465810(void)
     }
 
     sprintf(szTmp, "\\jc\\z250:%s\\l\\l%s %u/%d\\l\\l%s\\l%u", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[29].hText),
-        FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[42].hText), fn_ulR3GetEnvNbCage(g_CurrentMenu2DPage + 1), DAT_005bf1d0[g_CurrentMenu2DPage],
+        FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[42].hText), fn_ulR3GetEnvNbCage(g_CurrentMenu2DPage + 1), g_aNbCageByLevel[g_CurrentMenu2DPage],
         FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[28].hText), fn_ulR3GetEnvScore(g_CurrentMenu2DPage + 1));
-    FUN_004650b0(10.0f * g_XText, 450.0f, szTmp, M2D_C_ulTextColor);
+    fn_vDrawTextWithShadow(10.0f * g_XText, 450.0f, szTmp, M2D_C_ulTextColor);
 }
 
 void fn_vDrawTitleFrame(float xX1, float xY1, float xX2, float xY2)
@@ -392,23 +382,23 @@ void fn_vDrawAreYouSurePage(void)
     float fL, fH;
     float fY_YesNo;
 
-    FUN_00464ee0(g_szAreYouSureQuestion, &fL, &fH);
+    fn_vGetTextSizeInPercent(g_szAreYouSureQuestion, &fL, &fH);
     fL = fL / 2.0f + 5.0f;
-    FUN_00464ff0(40.0f - fL, 40.0f + fL, 30.0f, 50.0f + fH, 0xBB000000);
+    fn_vDrawRectangleWithPercent(40.0f - fL, 40.0f + fL, 30.0f, 50.0f + fH, 0xBB000000);
     fY_YesNo = 10.0f * (50.0f + fH - 5.0f);
-    FUN_004650b0(400.0f, 400.0f, g_szAreYouSureQuestion, M2D_C_ulTextColor);
+    fn_vDrawTextWithShadow(400.0f, 400.0f, g_szAreYouSureQuestion, M2D_C_ulTextColor);
 
     if (g_AreYouSureValue)
     {
         sprintf(szMsg, "%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[82].hText));
         fn_vDrawSelectedText(350.0f, fY_YesNo, szMsg);
         sprintf(szMsg, "\\jc%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[83].hText));
-        FUN_004650b0(450.0f, fY_YesNo, szMsg, M2D_C_ulTextColor);
+        fn_vDrawTextWithShadow(450.0f, fY_YesNo, szMsg, M2D_C_ulTextColor);
     }
     else
     {
         sprintf(szMsg, "\\jc%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[82].hText));
-        FUN_004650b0(350.0f, fY_YesNo, szMsg, M2D_C_ulTextColor);
+        fn_vDrawTextWithShadow(350.0f, fY_YesNo, szMsg, M2D_C_ulTextColor);
         sprintf(szMsg, "%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[83].hText));
         fn_vDrawSelectedText(450.0f, fY_YesNo, szMsg);
     }
@@ -420,38 +410,38 @@ void fn_vDrawHelpPage(void)
     float fL, fH;
     float fY_Ok;
 
-    FUN_00464ee0(g_szHelp, &fL, &fH);
+    fn_vGetTextSizeInPercent(g_szHelp, &fL, &fH);
     fL = fL / 2.0f + 5.0f;
-    FUN_00464ff0(40.0f - fL, 40.0f + fL, 30.0f, 50.0f + fH, 0xBB000000);
+    fn_vDrawRectangleWithPercent(40.0f - fL, 40.0f + fL, 30.0f, 50.0f + fH, 0xBB000000);
     fY_Ok = 10.0f * (50.0f + fH - 5.0f);
-    FUN_004650b0(400.0f, 400.0f, g_szHelp, M2D_C_ulTextColor);
+    fn_vDrawTextWithShadow(400.0f, 400.0f, g_szHelp, M2D_C_ulTextColor);
     sprintf(szMsg, "%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[58].hText));
     fn_vDrawSelectedText(400.0f, fY_Ok, szMsg);
 }
 
-void FUN_00465dd0(void)
+void fn_vDrawPalAndProgressiveYesNoPage(void)
 {
     char szTmp[512];
 
     sprintf(szTmp, "\\jc\\z200:%s", aMenu2DPages[g_CurrentMenu2DPage].aText[0]);
-    FUN_004650b0(10.0f * g_XText, 400.0f, szTmp, M2D_C_ulTextColor);
+    fn_vDrawTextWithShadow(10.0f * g_XText, 400.0f, szTmp, M2D_C_ulTextColor);
     fn_vDrawCenteredYesNo(10.0f * g_XText, 510.0f, g_CurrentSelection - 1);
 }
 
-void FUN_00465e50(void)
+void fn_vDrawPalAndProgressivePage(void)
 {
     char szTmp[512];
 
     sprintf(szTmp, "\\jc\\z200:%s", aMenu2DPages[g_CurrentMenu2DPage].aText[0]);
-    FUN_004650b0(10.0f * g_XText, 400.0f, szTmp, M2D_C_ulTextColor);
+    fn_vDrawTextWithShadow(10.0f * g_XText, 400.0f, szTmp, M2D_C_ulTextColor);
 }
 
-void FUN_00465e50_twin(void)
+void fn_vDrawCenterScreenPage(void)
 {
     char szTmp[512];
 
     sprintf(szTmp, "\\jc\\z200:%s", aMenu2DPages[g_CurrentMenu2DPage].aText[0]);
-    FUN_004650b0(10.0f * g_XText, 400.0f, szTmp, M2D_C_ulTextColor);
+    fn_vDrawTextWithShadow(10.0f * g_XText, 400.0f, szTmp, M2D_C_ulTextColor);
 }
 
 void fn_vDrawClassicPage(void)
@@ -474,12 +464,12 @@ void fn_vDrawClassicPage(void)
         else if (aMenu2DPages[g_CurrentMenu2DPage].abGrayed[i])
         {
             sprintf(szTmp, "\\jc\\z250:%s", aMenu2DPages[g_CurrentMenu2DPage].aText[i]);
-            FUN_004650b0(10.0f * g_XText, Y, szTmp, M2D_C_ulGrayedColor);
+            fn_vDrawTextWithShadow(10.0f * g_XText, Y, szTmp, M2D_C_ulGrayedColor);
         }
         else
         {
             sprintf(szTmp, "\\jc\\z250:%s", aMenu2DPages[g_CurrentMenu2DPage].aText[i]);
-            FUN_004650b0(10.0f * g_XText, Y, szTmp, M2D_C_ulTextColor);
+            fn_vDrawTextWithShadow(10.0f * g_XText, Y, szTmp, M2D_C_ulTextColor);
         }
 
         if (strstr(aMenu2DPages[g_CurrentMenu2DPage].aText[i], "\\l") != NULL)
@@ -495,23 +485,23 @@ void fn_vDrawOnOff(float X, float Y, int State)
 
     if (State)
     {
-        FUN_004650b0(X, Y, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[68].hText), M2D_C_ulSelectedColor);
-        FUN_00464ee0(FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[68].hText), &fWidth, &fHeight);
+        fn_vDrawTextWithShadow(X, Y, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[68].hText), M2D_C_ulSelectedColor);
+        fn_vGetTextSizeInPercent(FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[68].hText), &fWidth, &fHeight);
         X += fWidth * 10.0f;
-        FUN_004650b0(X, Y, " - ", M2D_C_ulTextColor);
-        FUN_00464ee0(" - ", &fWidth, &fHeight);
+        fn_vDrawTextWithShadow(X, Y, " - ", M2D_C_ulTextColor);
+        fn_vGetTextSizeInPercent(" - ", &fWidth, &fHeight);
         X += fWidth * 10.0f;
-        FUN_004650b0(X, Y, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[69].hText), M2D_C_ulGrayedColor);
+        fn_vDrawTextWithShadow(X, Y, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[69].hText), M2D_C_ulGrayedColor);
     }
     else
     {
-        FUN_004650b0(X, Y, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[68].hText), M2D_C_ulGrayedColor);
-        FUN_00464ee0(FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[68].hText), &fWidth, &fHeight);
+        fn_vDrawTextWithShadow(X, Y, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[68].hText), M2D_C_ulGrayedColor);
+        fn_vGetTextSizeInPercent(FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[68].hText), &fWidth, &fHeight);
         X += fWidth * 10.0f;
-        FUN_004650b0(X, Y, " - ", M2D_C_ulTextColor);
-        FUN_00464ee0(" - ", &fWidth, &fHeight);
+        fn_vDrawTextWithShadow(X, Y, " - ", M2D_C_ulTextColor);
+        fn_vGetTextSizeInPercent(" - ", &fWidth, &fHeight);
         X += fWidth * 10.0f;
-        FUN_004650b0(X, Y, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[69].hText), M2D_C_ulSelectedColor);
+        fn_vDrawTextWithShadow(X, Y, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[69].hText), M2D_C_ulSelectedColor);
     }
 }
 
@@ -520,41 +510,41 @@ void fn_vDrawCenteredYesNo(float X, float Y, int State)
     float fL, fH;
     float fW, fW2;
 
-    FUN_00464ee0(FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[82].hText), &fW, &fH);
-    FUN_00464ee0(FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[83].hText), &fW2, &fH);
+    fn_vGetTextSizeInPercent(FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[82].hText), &fW, &fH);
+    fn_vGetTextSizeInPercent(FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[83].hText), &fW2, &fH);
     fW += fW2;
-    FUN_00464ee0("-", &fW2, &fH);
+    fn_vGetTextSizeInPercent("-", &fW2, &fH);
     fW += fW2;
     fW += 6.0f;
     X -= 5.0f * fW;
 
     if (!State)
     {
-        FUN_004650b0(X, Y, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[82].hText), M2D_C_ulSelectedColor);
-        FUN_00464ee0(FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[82].hText), &fL, &fH);
+        fn_vDrawTextWithShadow(X, Y, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[82].hText), M2D_C_ulSelectedColor);
+        fn_vGetTextSizeInPercent(FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[82].hText), &fL, &fH);
         X += 10.0f * fL;
         X += 3.0f;
-        FUN_004650b0(X, Y, "-", M2D_C_ulTextColor);
-        FUN_00464ee0("-", &fL, &fH);
+        fn_vDrawTextWithShadow(X, Y, "-", M2D_C_ulTextColor);
+        fn_vGetTextSizeInPercent("-", &fL, &fH);
         X += 10.0f * fL;
         X += 3.0f;
-        FUN_004650b0(X, Y, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[83].hText), M2D_C_ulGrayedColor);
+        fn_vDrawTextWithShadow(X, Y, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[83].hText), M2D_C_ulGrayedColor);
     }
     else
     {
-        FUN_004650b0(X, Y, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[82].hText), M2D_C_ulGrayedColor);
-        FUN_00464ee0(FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[82].hText), &fL, &fH);
+        fn_vDrawTextWithShadow(X, Y, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[82].hText), M2D_C_ulGrayedColor);
+        fn_vGetTextSizeInPercent(FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[82].hText), &fL, &fH);
         X += 10.0f * fL;
         X += 3.0f;
-        FUN_004650b0(X, Y, "-", M2D_C_ulTextColor);
-        FUN_00464ee0("-", &fL, &fH);
+        fn_vDrawTextWithShadow(X, Y, "-", M2D_C_ulTextColor);
+        fn_vGetTextSizeInPercent("-", &fL, &fH);
         X += 10.0f * fL;
         X += 3.0f;
-        FUN_004650b0(X, Y, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[83].hText), M2D_C_ulSelectedColor);
+        fn_vDrawTextWithShadow(X, Y, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[83].hText), M2D_C_ulSelectedColor);
     }
 }
 
-void FUN_004663e0(void)
+void fn_vDrawControlOptionPage(void)
 {
     float Y = 400.0f;
     unsigned int i;
@@ -592,7 +582,7 @@ void fn_vDrawVideoOptionPage(void)
         else
         {
             sprintf(szMsg, "\\jc\\z250:%s", aMenu2DPages[g_CurrentMenu2DPage].aText[i]);
-            FUN_004650b0(10.0f * g_XText, 400 + 110 * i, szMsg, M2D_C_ulTextColor);
+            fn_vDrawTextWithShadow(10.0f * g_XText, 400 + 110 * i, szMsg, M2D_C_ulTextColor);
         }
         if (i == 1)
         {
@@ -613,191 +603,191 @@ void fn_vDrawScrollArrows(void)
     }
 }
 
-void FUN_00466710(void)
+void fn_vInitMenuControls(void)
 {
-    strcpy(DAT_007a7920[0].szPadAction, "Pad_Start");
-    strcpy(DAT_007a7920[0].szTitle, "Menu");
-    DAT_007a7920[0].lType = 2;
+    strcpy(g_aMenuControl[0].szPadAction, "Pad_Start");
+    strcpy(g_aMenuControl[0].szTitle, "Menu");
+    g_aMenuControl[0].lType = eMenuControlPad;
 
-    strcpy(DAT_007a7920[1].szKeyAction, "Key_Sauter");
-    strcpy(DAT_007a7920[1].szPadAction, "Pad_Sauter");
-    DAT_007a7920[1].lType = 3;
-    strcpy(DAT_007a7920[1].szTitle, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[109].hText));
+    strcpy(g_aMenuControl[1].szKeyAction, "Key_Sauter");
+    strcpy(g_aMenuControl[1].szPadAction, "Pad_Sauter");
+    g_aMenuControl[1].lType = eMenuControlKeyAndPad;
+    strcpy(g_aMenuControl[1].szTitle, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[109].hText));
 
-    strcpy(DAT_007a7920[2].szKeyAction, "Key_Baisser");
-    strcpy(DAT_007a7920[2].szPadAction, "Pad_Baisser");
-    DAT_007a7920[2].lType = 3;
-    strcpy(DAT_007a7920[2].szTitle, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[110].hText));
+    strcpy(g_aMenuControl[2].szKeyAction, "Key_Baisser");
+    strcpy(g_aMenuControl[2].szPadAction, "Pad_Baisser");
+    g_aMenuControl[2].lType = eMenuControlKeyAndPad;
+    strcpy(g_aMenuControl[2].szTitle, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[110].hText));
 
-    strcpy(DAT_007a7920[3].szKeyAction, "Key_Strafe");
-    strcpy(DAT_007a7920[3].szPadAction, "Pad_Strafe");
-    DAT_007a7920[3].lType = 3;
-    strcpy(DAT_007a7920[3].szTitle, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[111].hText));
+    strcpy(g_aMenuControl[3].szKeyAction, "Key_Strafe");
+    strcpy(g_aMenuControl[3].szPadAction, "Pad_Strafe");
+    g_aMenuControl[3].lType = eMenuControlKeyAndPad;
+    strcpy(g_aMenuControl[3].szTitle, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[111].hText));
 
-    strcpy(DAT_007a7920[4].szKeyAction, "Key_Tirer");
-    strcpy(DAT_007a7920[4].szPadAction, "Pad_Tirer");
-    DAT_007a7920[4].lType = 3;
-    strcpy(DAT_007a7920[4].szTitle, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[112].hText));
+    strcpy(g_aMenuControl[4].szKeyAction, "Key_Tirer");
+    strcpy(g_aMenuControl[4].szPadAction, "Pad_Tirer");
+    g_aMenuControl[4].lType = eMenuControlKeyAndPad;
+    strcpy(g_aMenuControl[4].szTitle, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[112].hText));
 
-    strcpy(DAT_007a7920[5].szKeyAction, "Key_Camera_Look");
-    strcpy(DAT_007a7920[5].szPadAction, "Pad_Camera_Look");
-    DAT_007a7920[5].lType = 3;
-    strcpy(DAT_007a7920[5].szTitle, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[113].hText));
+    strcpy(g_aMenuControl[5].szKeyAction, "Key_Camera_Look");
+    strcpy(g_aMenuControl[5].szPadAction, "Pad_Camera_Look");
+    g_aMenuControl[5].lType = eMenuControlKeyAndPad;
+    strcpy(g_aMenuControl[5].szTitle, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[113].hText));
 
-    strcpy(DAT_007a7920[6].szKeyAction, "Key_Affiche_Jauge");
-    strcpy(DAT_007a7920[6].szPadAction, "Pad_Affiche_Jauge");
-    DAT_007a7920[6].lType = 3;
-    strcpy(DAT_007a7920[6].szTitle, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[114].hText));
+    strcpy(g_aMenuControl[6].szKeyAction, "Key_Affiche_Jauge");
+    strcpy(g_aMenuControl[6].szPadAction, "Pad_Affiche_Jauge");
+    g_aMenuControl[6].lType = eMenuControlKeyAndPad;
+    strcpy(g_aMenuControl[6].szTitle, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[114].hText));
 
-    strcpy(DAT_007a7920[7].szKeyAction, "Key_Help");
-    strcpy(DAT_007a7920[7].szPadAction, "Pad_Help");
-    DAT_007a7920[7].lType = 3;
-    strcpy(DAT_007a7920[7].szTitle, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[84].hText));
+    strcpy(g_aMenuControl[7].szKeyAction, "Key_Help");
+    strcpy(g_aMenuControl[7].szPadAction, "Pad_Help");
+    g_aMenuControl[7].lType = eMenuControlKeyAndPad;
+    strcpy(g_aMenuControl[7].szTitle, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[84].hText));
 
-    strcpy(DAT_007a7920[8].szKeyAction, "Key_Walk");
-    DAT_007a7920[8].lType = 1;
-    strcpy(DAT_007a7920[8].szTitle, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[127].hText));
+    strcpy(g_aMenuControl[8].szKeyAction, "Key_Walk");
+    g_aMenuControl[8].lType = eMenuControlKey;
+    strcpy(g_aMenuControl[8].szTitle, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[127].hText));
 
-    strcpy(DAT_007a7920[9].szKeyAction, "Action_Clavier_Haut");
-    DAT_007a7920[9].lType = 1;
-    strcpy(DAT_007a7920[9].szTitle, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[115].hText));
+    strcpy(g_aMenuControl[9].szKeyAction, "Action_Clavier_Haut");
+    g_aMenuControl[9].lType = eMenuControlKey;
+    strcpy(g_aMenuControl[9].szTitle, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[115].hText));
 
-    strcpy(DAT_007a7920[10].szKeyAction, "Action_Clavier_Bas");
-    DAT_007a7920[10].lType = 1;
-    strcpy(DAT_007a7920[10].szTitle, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[116].hText));
+    strcpy(g_aMenuControl[10].szKeyAction, "Action_Clavier_Bas");
+    g_aMenuControl[10].lType = eMenuControlKey;
+    strcpy(g_aMenuControl[10].szTitle, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[116].hText));
 
-    strcpy(DAT_007a7920[11].szKeyAction, "Action_Clavier_Droite");
-    DAT_007a7920[11].lType = 1;
-    strcpy(DAT_007a7920[11].szTitle, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[117].hText));
+    strcpy(g_aMenuControl[11].szKeyAction, "Action_Clavier_Droite");
+    g_aMenuControl[11].lType = eMenuControlKey;
+    strcpy(g_aMenuControl[11].szTitle, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[117].hText));
 
-    strcpy(DAT_007a7920[12].szKeyAction, "Action_Clavier_Gauche");
-    DAT_007a7920[12].lType = 1;
-    strcpy(DAT_007a7920[12].szTitle, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[118].hText));
+    strcpy(g_aMenuControl[12].szKeyAction, "Action_Clavier_Gauche");
+    g_aMenuControl[12].lType = eMenuControlKey;
+    strcpy(g_aMenuControl[12].szTitle, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[118].hText));
 }
 
-short FUN_00466c10(int lControl)
+short fn_wGetKeyOfControl(int lControl)
 {
-    if (DAT_007a7920[lControl].lType != 2)
-        return FUN_00505770(IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[lControl].szKeyAction));
+    if (g_aMenuControl[lControl].lType != eMenuControlPad)
+        return IPT_fn_wGetKeyOrPadAction(IPT_fn_hGetEntryActionHandleForOptions(g_aMenuControl[lControl].szKeyAction));
     return 0;
 }
 
-void FUN_00466c50(int lControl, short wValue)
+void fn_vSetKeyOfControl(int lControl, short wValue)
 {
-    if (DAT_007a7920[lControl].lType != 2)
-        FUN_005057a0(IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[lControl].szKeyAction), wValue);
+    if (g_aMenuControl[lControl].lType != eMenuControlPad)
+        IPT_fn_vSetKeyOrPadAction(IPT_fn_hGetEntryActionHandleForOptions(g_aMenuControl[lControl].szKeyAction), wValue);
 }
 
-short FUN_00466c90(int lControl)
+short fn_wGetPadActionOfControl(int lControl)
 {
-    if (DAT_007a7920[lControl].lType != 1)
-        return FUN_00505770(IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[lControl].szPadAction));
+    if (g_aMenuControl[lControl].lType != eMenuControlKey)
+        return IPT_fn_wGetKeyOrPadAction(IPT_fn_hGetEntryActionHandleForOptions(g_aMenuControl[lControl].szPadAction));
     return 0;
 }
 
-void FUN_00466cd0(int lControl, short wValue)
+void fn_vSetPadActionOfControl(int lControl, short wValue)
 {
-    if (DAT_007a7920[lControl].lType != 1)
-        FUN_005057a0(IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[lControl].szPadAction), wValue);
+    if (g_aMenuControl[lControl].lType != eMenuControlKey)
+        IPT_fn_vSetKeyOrPadAction(IPT_fn_hGetEntryActionHandleForOptions(g_aMenuControl[lControl].szPadAction), wValue);
 }
 
-void FUN_00466d10(void)
+void fn_vResetMenuControls(void)
 {
     int i;
 
     for (i = 0; i < 13; i++)
     {
-        if (DAT_007a7920[i].lType != 2)
-            IPT_fn_vResetIPTValueToDefault(IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[i].szKeyAction));
-        if (DAT_007a7920[i].lType != 1)
-            IPT_fn_vResetIPTValueToDefault(IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[i].szPadAction));
+        if (g_aMenuControl[i].lType != eMenuControlPad)
+            IPT_fn_vResetIPTValueToDefault(IPT_fn_hGetEntryActionHandleForOptions(g_aMenuControl[i].szKeyAction));
+        if (g_aMenuControl[i].lType != eMenuControlKey)
+            IPT_fn_vResetIPTValueToDefault(IPT_fn_hGetEntryActionHandleForOptions(g_aMenuControl[i].szPadAction));
     }
 }
 
-void FUN_00466d60(void)
+void fn_vChangeWaitForControl(void)
 {
     int lControl;
 
-    DAT_007a7914 = 1 - DAT_007a7914;
-    if (DAT_007a7914)
+    g_IsWaitingForControl = 1 - g_IsWaitingForControl;
+    if (g_IsWaitingForControl)
     {
         lControl = aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry + g_CurrentSelection;
-        if (DAT_007a7920[lControl].lType == 1)
+        if (g_aMenuControl[lControl].lType == eMenuControlKey)
         {
-            DAT_005e6a24 = IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[lControl].szKeyAction);
-            DAT_005e6a28 = NULL;
+            g_hWaitingKeyEntry = IPT_fn_hGetEntryActionHandleForOptions(g_aMenuControl[lControl].szKeyAction);
+            g_hWaitingPadEntry = NULL;
         }
-        else if (DAT_007a7920[lControl].lType == 2)
+        else if (g_aMenuControl[lControl].lType == eMenuControlPad)
         {
-            DAT_005e6a24 = NULL;
-            DAT_005e6a28 = IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[lControl].szPadAction);
+            g_hWaitingKeyEntry = NULL;
+            g_hWaitingPadEntry = IPT_fn_hGetEntryActionHandleForOptions(g_aMenuControl[lControl].szPadAction);
         }
-        else if (DAT_007a7920[lControl].lType == 3)
+        else if (g_aMenuControl[lControl].lType == eMenuControlKeyAndPad)
         {
-            DAT_005e6a24 = IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[lControl].szKeyAction);
-            DAT_005e6a28 = IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[lControl].szPadAction);
+            g_hWaitingKeyEntry = IPT_fn_hGetEntryActionHandleForOptions(g_aMenuControl[lControl].szKeyAction);
+            g_hWaitingPadEntry = IPT_fn_hGetEntryActionHandleForOptions(g_aMenuControl[lControl].szPadAction);
         }
     }
     else
     {
-        DAT_005e6a24 = NULL;
-        DAT_005e6a28 = NULL;
+        g_hWaitingKeyEntry = NULL;
+        g_hWaitingPadEntry = NULL;
         IPT_fn_vReadInput(++g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
         IPT_fn_vReadInput(++g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
     }
 }
 
-char* FUN_00466e60(struct IPT_tdstEntryElement_* hEntryElement)
+char* fn_szGetNameOfEntry(struct IPT_tdstEntryElement_* hEntryElement)
 {
     char* p_szName = IPT_fn_szGetStringOf(hEntryElement);
 
     if (p_szName == NULL)
-        return DAT_005bf1f8;
+        return g_szUnnamedKey;
     if (stricmp(p_szName, "Up") == 0)
-        return DAT_005bf200;
+        return g_szArrowUp;
     if (stricmp(p_szName, "Down") == 0)
-        return DAT_005bf208;
+        return g_szArrowDown;
     if (stricmp(p_szName, "Left") == 0)
-        return DAT_005bf218;
+        return g_szArrowLeft;
     if (stricmp(p_szName, "Right") == 0)
-        return DAT_005bf210;
+        return g_szArrowRight;
     return p_szName;
 }
 
-void FUN_00466ef0(char* p_szText, int lControl)
+void fn_vGetTextOfControl(char* p_szText, int lControl)
 {
-    switch (DAT_007a7920[lControl].lType)
+    switch (g_aMenuControl[lControl].lType)
     {
-    case 1:
-        sprintf(p_szText, "\\jc%s : %s", DAT_007a7920[lControl].szTitle, FUN_00466e60(IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[lControl].szKeyAction)));
+    case eMenuControlKey:
+        sprintf(p_szText, "\\jc%s : %s", g_aMenuControl[lControl].szTitle, fn_szGetNameOfEntry(IPT_fn_hGetEntryActionHandleForOptions(g_aMenuControl[lControl].szKeyAction)));
         break;
-    case 2:
-        sprintf(p_szText, "\\jc%s : %s", DAT_007a7920[lControl].szTitle, FUN_00466e60(IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[lControl].szPadAction)));
+    case eMenuControlPad:
+        sprintf(p_szText, "\\jc%s : %s", g_aMenuControl[lControl].szTitle, fn_szGetNameOfEntry(IPT_fn_hGetEntryActionHandleForOptions(g_aMenuControl[lControl].szPadAction)));
         break;
-    case 3:
-        sprintf(p_szText, "\\jc%s : %s / %s", DAT_007a7920[lControl].szTitle, FUN_00466e60(IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[lControl].szKeyAction)), FUN_00466e60(IPT_fn_hGetEntryActionHandleForOptions(DAT_007a7920[lControl].szPadAction)));
+    case eMenuControlKeyAndPad:
+        sprintf(p_szText, "\\jc%s : %s / %s", g_aMenuControl[lControl].szTitle, fn_szGetNameOfEntry(IPT_fn_hGetEntryActionHandleForOptions(g_aMenuControl[lControl].szKeyAction)), fn_szGetNameOfEntry(IPT_fn_hGetEntryActionHandleForOptions(g_aMenuControl[lControl].szPadAction)));
         break;
     }
 }
 
-void FUN_00466f90(char* p_szText, int lControl)
+void fn_vGetTextOfWaitingControl(char* p_szText, int lControl)
 {
     char szDots[12];
 
-    strncpy(szDots, DAT_005bf1fc, DAT_005e6a2c);
-    szDots[DAT_005e6a2c] = 0;
-    if (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - DAT_005e6a30 > 500)
+    strncpy(szDots, g_szWaitingDots, g_NbWaitingDots);
+    szDots[g_NbWaitingDots] = 0;
+    if (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - g_LastWaitingDotTime > 500)
     {
-        if (DAT_005e6a2c == strlen(DAT_005bf1fc))
-            DAT_005e6a2c = 0;
+        if (g_NbWaitingDots == strlen(g_szWaitingDots))
+            g_NbWaitingDots = 0;
         else
-            DAT_005e6a2c++;
-        DAT_005e6a30 = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+            g_NbWaitingDots++;
+        g_LastWaitingDotTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
     }
-    sprintf(p_szText, "\\jc%s : %s", DAT_007a7920[lControl].szTitle, szDots);
+    sprintf(p_szText, "\\jc%s : %s", g_aMenuControl[lControl].szTitle, szDots);
 }
 
-void FUN_00467030(void)
+void fn_vDrawKeyConfigPage(void)
 {
     char szMsg[100];
     unsigned int i, j;
@@ -807,16 +797,16 @@ void FUN_00467030(void)
     {
         if (i == g_CurrentSelection)
         {
-            if (DAT_007a7914)
-                FUN_00466f90(szMsg, j);
+            if (g_IsWaitingForControl)
+                fn_vGetTextOfWaitingControl(szMsg, j);
             else
-                FUN_00466ef0(szMsg, j);
+                fn_vGetTextOfControl(szMsg, j);
             fn_vDrawSelectedText(10.0f * g_XText, 380 + 100 * i, szMsg);
         }
         else
         {
-            FUN_00466ef0(szMsg, j);
-            FUN_004650b0(10.0f * g_XText, 380 + 100 * i, szMsg, M2D_C_ulTextColor);
+            fn_vGetTextOfControl(szMsg, j);
+            fn_vDrawTextWithShadow(10.0f * g_XText, 380 + 100 * i, szMsg, M2D_C_ulTextColor);
         }
     }
     fn_vDrawScrollArrows();
@@ -831,13 +821,13 @@ void fn_vDrawGraduation(float xX, float yY, unsigned char NbGradOn)
         float fLeft = xX + 2.0f * (float)i;
 
         if (i >= NbGradOn)
-            FUN_00464ff0(fLeft, fLeft + 1.5f, yY, yY + 4.0f, 0xFF9597B0);
+            fn_vDrawRectangleWithPercent(fLeft, fLeft + 1.5f, yY, yY + 4.0f, 0xFF9597B0);
         else
-            FUN_00464ff0(fLeft, fLeft + 1.5f, yY, yY + 4.0f, M2D_C_ulSelectedColor);
+            fn_vDrawRectangleWithPercent(fLeft, fLeft + 1.5f, yY, yY + 4.0f, M2D_C_ulSelectedColor);
     }
 }
 
-void FUN_004671d0(void)
+void fn_vDrawAudioOptionPage(void)
 {
     fn_vDrawClassicPage();
     GLI_vSetGlobalAlpha(255.0f);
@@ -919,8 +909,8 @@ void fn_vDrawSavePage(void)
     fn_vDrawTitleFrame(g_XText - 5.0f, 16.0f, g_XText + 50.0f, 28.0f);
 
     sprintf(szChar, "\\z300:%s  ", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[40].hText));
-    FUN_004650b0(10.0f * g_XText, 250.0f, szChar, M2D_C_ulTextColor);
-    FUN_00464ee0(szChar, &fL, &fH);
+    fn_vDrawTextWithShadow(10.0f * g_XText, 250.0f, szChar, M2D_C_ulTextColor);
+    fn_vGetTextSizeInPercent(szChar, &fL, &fH);
     fL *= 10.0f;
 
     for (j = 0; j < strlen(g_CurrentNameForSavePage); j++)
@@ -933,7 +923,7 @@ void fn_vDrawSavePage(void)
         else
         {
             sprintf(szChar, "\\jc\\z300:%c", g_CurrentNameForSavePage[j]);
-            FUN_004650b0(10.0f * g_XText + 49.0f * j + fL, 250.0f, szChar, M2D_C_ulTextColor);
+            fn_vDrawTextWithShadow(10.0f * g_XText + 49.0f * j + fL, 250.0f, szChar, M2D_C_ulTextColor);
         }
     }
 
@@ -947,7 +937,7 @@ void fn_vDrawSavePage(void)
         else
         {
             sprintf(szChar, "\\jc\\z300:-");
-            FUN_004650b0(10.0f * g_XText + 49.0f * j + fL, 250.0f, szChar, M2D_C_ulTextColor);
+            fn_vDrawTextWithShadow(10.0f * g_XText + 49.0f * j + fL, 250.0f, szChar, M2D_C_ulTextColor);
         }
     }
 
@@ -969,7 +959,7 @@ void fn_vDrawSavePage(void)
             else
             {
                 sprintf(szChar, "\\jc\\z300:%c", szTmp[i++]);
-                FUN_004650b0(10.0f * (g_XText + 4.9f * c), (float)((8 * l + 40) * 10), szChar, M2D_C_ulTextColor);
+                fn_vDrawTextWithShadow(10.0f * (g_XText + 4.9f * c), (float)((8 * l + 40) * 10), szChar, M2D_C_ulTextColor);
             }
         }
         l++;
@@ -978,7 +968,7 @@ void fn_vDrawSavePage(void)
     if (g_CurrentLineForSelection < g_NbLineForSelection - 1)
     {
         sprintf(szChar, "\\jc\\z300:%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[58].hText));
-        FUN_004650b0(390.0f, (float)((8 * l + 43) * 10), szChar, M2D_C_ulTextColor);
+        fn_vDrawTextWithShadow(390.0f, (float)((8 * l + 43) * 10), szChar, M2D_C_ulTextColor);
     }
     else
     {
@@ -987,7 +977,7 @@ void fn_vDrawSavePage(void)
     }
 }
 
-void FUN_00467840(void)
+void fn_vDrawLoadPage(void)
 {
     char szMsg[50];
     unsigned int i, j;
@@ -996,12 +986,12 @@ void FUN_00467840(void)
     for (j = aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry; j < aMenu2DPages[g_CurrentMenu2DPage].CurrentFirstEntry + aMenu2DPages[g_CurrentMenu2DPage].NbSelection; i++, j++)
     {
         if (i == g_CurrentSelection)
-            FUN_00464ff0(g_XText - 25.0f, g_XText + 23.0f, 31 + 18 * i, 42 + 18 * i, 0x8000AA88);
+            fn_vDrawRectangleWithPercent(g_XText - 25.0f, g_XText + 23.0f, 31 + 18 * i, 42 + 18 * i, 0x8000AA88);
         sprintf(szMsg, "\\jc%s - %s", g_aFileEntryArray[j].Name, g_aFileEntryArray[j].DateTime);
-        FUN_004650b0(10.0f * g_XText, 360 + 180 * i, szMsg, M2D_C_ulTextColor);
+        fn_vDrawTextWithShadow(10.0f * g_XText, 360 + 180 * i, szMsg, M2D_C_ulTextColor);
         sprintf(szMsg, "\\jc%s : %u - %s : %u", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[59].hText), g_aFileEntryArray[j].ulScore,
             FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[60].hText), g_aFileEntryArray[j].ulNbCage);
-        FUN_004650b0(10.0f * g_XText, 410 + 180 * i, szMsg, M2D_C_ulTextColor);
+        fn_vDrawTextWithShadow(10.0f * g_XText, 410 + 180 * i, szMsg, M2D_C_ulTextColor);
     }
     fn_vDrawScrollArrows();
 }
@@ -1022,7 +1012,7 @@ void fn_vDrawArcadePage(void)
             else
             {
                 sprintf(szMsg, "\\jc%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[g_FirstArcadeNameText + j].hText));
-                FUN_004650b0(10.0f * g_XText, 380 + 100 * i, szMsg, M2D_C_ulTextColor);
+                fn_vDrawTextWithShadow(10.0f * g_XText, 380 + 100 * i, szMsg, M2D_C_ulTextColor);
             }
         }
         else
@@ -1032,7 +1022,7 @@ void fn_vDrawArcadePage(void)
             else
             {
                 sprintf(szMsg, "\\jc%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[99].hText));
-                FUN_004650b0(10.0f * g_XText, 380 + 100 * i, szMsg, M2D_C_ulTextColor);
+                fn_vDrawTextWithShadow(10.0f * g_XText, 380 + 100 * i, szMsg, M2D_C_ulTextColor);
             }
         }
     }
@@ -1075,9 +1065,9 @@ void fn_vDrawCinematicPage(void)
     }
 
     if (g_CurrentColForSelection + g_NbColForSelection * g_CurrentLineForSelection < g_NbCinematicOpen)
-        FUN_004650b0(120.0f, 825.0f, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[g_FirstCineNameText + g_CurrentColForSelection + g_NbColForSelection * g_CurrentLineForSelection].hText), M2D_C_ulTextColor);
+        fn_vDrawTextWithShadow(120.0f, 825.0f, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[g_FirstCineNameText + g_CurrentColForSelection + g_NbColForSelection * g_CurrentLineForSelection].hText), M2D_C_ulTextColor);
     else
-        FUN_004650b0(120.0f, 825.0f, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[99].hText), M2D_C_ulTextColor);
+        fn_vDrawTextWithShadow(120.0f, 825.0f, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[99].hText), M2D_C_ulTextColor);
 }
 
 void fn_vDrawXTraPage(void)
@@ -1103,7 +1093,7 @@ void fn_vDrawXTraPage(void)
             else
             {
                 sprintf(szMsg, "\\jc%s%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[48].hText), g_aNumLesson[j]);
-                FUN_004650b0(10.0f * g_XText, 380 + 100 * i, szMsg, M2D_C_ulTextColor);
+                fn_vDrawTextWithShadow(10.0f * g_XText, 380 + 100 * i, szMsg, M2D_C_ulTextColor);
             }
         }
         else
@@ -1113,14 +1103,14 @@ void fn_vDrawXTraPage(void)
             else
             {
                 sprintf(szMsg, "\\jc%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[99].hText));
-                FUN_004650b0(10.0f * g_XText, 380 + 100 * i, szMsg, M2D_C_ulTextColor);
+                fn_vDrawTextWithShadow(10.0f * g_XText, 380 + 100 * i, szMsg, M2D_C_ulTextColor);
             }
         }
     }
     fn_vDrawScrollArrows();
 }
 
-void FUN_00468040(void)
+void fn_vDrawHallOfFamePage(void)
 {
     char szMsg[20];
     unsigned int i;
@@ -1132,9 +1122,9 @@ void FUN_00468040(void)
             g_szHallOfFameKeyString[i] = '|';
     }
     sprintf(szMsg, "\\jc%s", g_szHallOfFameKeyString);
-    FUN_004650b0(400.0f, 400.0f, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[50].hText), M2D_C_ulTextColor);
-    FUN_00464ff0(25.0f, 55.0f, 60.0f, 66.0f, 0xBB000000);
-    FUN_004650b0(400.0f, 650.0f, szMsg, M2D_C_ulTextColor);
+    fn_vDrawTextWithShadow(400.0f, 400.0f, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[50].hText), M2D_C_ulTextColor);
+    fn_vDrawRectangleWithPercent(25.0f, 55.0f, 60.0f, 66.0f, 0xBB000000);
+    fn_vDrawTextWithShadow(400.0f, 650.0f, szMsg, M2D_C_ulTextColor);
 }
 
 void fn_vDrawRecapPage(void)
@@ -1149,10 +1139,10 @@ void fn_vDrawRecapPage(void)
             g_szHallOfFameKeyString[i] = '|';
     }
     sprintf(szTmp, "\\jc%s\\l\\l%s\\l\\l%s", FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[102].hText), g_szHallOfFameKeyString, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[103].hText));
-    FUN_004650b0(500.0f, 120.0f, szTmp, M2D_C_ulTextColor);
+    fn_vDrawTextWithShadow(500.0f, 120.0f, szTmp, M2D_C_ulTextColor);
 }
 
-void FUN_004681e0(void)
+void fn_vDrawAlbumArrows(void)
 {
     GLI_vDraw2DSpriteWithPercentAndUVs(g_p_stVpt, 65.0f, 29.0f, 68.0f, 34.0f, 0.89f, 0.97f, 0.75f, 0.85f, g_hFixMaterialForMenu2D);
     GLI_vDraw2DSpriteWithPercentAndUVs(g_p_stVpt, 12.0f, 29.0f, 15.0f, 34.0f, 0.89f, 0.97f, 0.875f, 0.98f, g_hFixMaterialForMenu2D);
@@ -1164,12 +1154,12 @@ void fn_vPreviousSnapShot(void)
 
     if (g_stAlbum.bMoveForward == 0 && g_stAlbum.bMoveBackward == 0)
     {
-        if (FUN_00464db0(g_stAlbum.szFileName, 0) == -1)
+        if (fn_lGetPreviousSnapShot(g_stAlbum.szFileName, 0) == -1)
             return;
         hMaterial = g_hFixMaterialForAlbum[1];
         g_hFixMaterialForAlbum[1] = g_hFixMaterialForAlbum[0];
         g_hFixMaterialForAlbum[0] = hMaterial;
-        FUN_004717b0(g_stAlbum.szFileName, &g_hFixMaterialForAlbum[0]);
+        GLI_bLoadSnapShotTexture(g_stAlbum.szFileName, &g_hFixMaterialForAlbum[0]);
         g_stAlbum.fPicturePercentage = 0.0f;
     }
     else
@@ -1177,7 +1167,7 @@ void fn_vPreviousSnapShot(void)
         g_stAlbum.lSnapID--;
         if (g_stAlbum.lSnapID != 0)
             return;
-        FUN_00464db0(g_stAlbum.szFileName, 0);
+        fn_lGetPreviousSnapShot(g_stAlbum.szFileName, 0);
         g_stAlbum.bMoveForward = 0;
     }
     g_stAlbum.bMoveBackward = 1;
@@ -1188,37 +1178,37 @@ void fn_vNextSnapShot(void)
 {
     if (g_stAlbum.bMoveForward == 0 && g_stAlbum.bMoveBackward == 0)
     {
-        if (FUN_00464e40(g_stAlbum.szFileName, 0) == -1)
+        if (fn_lGetNextSnapShot(g_stAlbum.szFileName, 0) == -1)
             return;
-        FUN_004717b0(g_stAlbum.szFileName, &g_hFixMaterialForAlbum[1]);
+        GLI_bLoadSnapShotTexture(g_stAlbum.szFileName, &g_hFixMaterialForAlbum[1]);
     }
     else
     {
         g_stAlbum.lSnapID++;
         if (g_stAlbum.lSnapID != 0)
             return;
-        FUN_00464e40(g_stAlbum.szFileName, 0);
+        fn_lGetNextSnapShot(g_stAlbum.szFileName, 0);
         g_stAlbum.bMoveBackward = 0;
     }
     g_stAlbum.bMoveForward = 1;
     g_stAlbum.lSnapID++;
 }
 
-void FUN_00468380(void)
+void fn_vDrawAlbumPage(void)
 {
     ACP_tdxHandleOfMaterial hMaterial;
     float fNext;
 
-    FUN_004681e0();
-    if (DAT_007a77d8)
+    fn_vDrawAlbumArrows();
+    if (g_bAlbumMustBeReloaded)
     {
         g_stAlbum.fPicturePercentage = 1.0f;
         g_stAlbum.bMoveForward = 0;
         g_stAlbum.bMoveBackward = 0;
         g_stAlbum.lSnapID = 0;
-        DAT_007a77d8 = 0;
-        if (FUN_00464db0(g_stAlbum.szFileName, 1) != -1)
-            FUN_004717b0(g_stAlbum.szFileName, &g_hFixMaterialForAlbum[0]);
+        g_bAlbumMustBeReloaded = 0;
+        if (fn_lGetPreviousSnapShot(g_stAlbum.szFileName, 1) != -1)
+            GLI_bLoadSnapShotTexture(g_stAlbum.szFileName, &g_hFixMaterialForAlbum[0]);
         else
             g_hFixMaterialForAlbum[0] = NULL;
     }
@@ -1265,39 +1255,39 @@ void FUN_00468380(void)
         GLI_vDraw2DSpriteWithPercentAndUVs(g_p_stVpt, 44.7f * g_stAlbum.fPicturePercentage + 17.3f, 30.4f, 62.0f, 75.1f, 0.0f, fNext, 5.0f / 6.0f, 1.0f / 6.0f, g_hFixMaterialForAlbum[1]);
 }
 
-void FUN_00468580(void)
+void fn_vFreeAlbumMaterials(void)
 {
     if (g_hFixMaterialForAlbum[0] != NULL)
     {
-        FUN_00471770(g_hFixMaterialForAlbum[0]);
+        GLI_vDeleteMaterialAndTexture(g_hFixMaterialForAlbum[0]);
         g_hFixMaterialForAlbum[0] = NULL;
     }
     if (g_hFixMaterialForAlbum[1] != NULL)
     {
-        FUN_00471770(g_hFixMaterialForAlbum[1]);
+        GLI_vDeleteMaterialAndTexture(g_hFixMaterialForAlbum[1]);
         g_hFixMaterialForAlbum[1] = NULL;
     }
 }
 
-void FUN_004685c0(void)
+void fn_vDrawScrollText(void)
 {
-    FUN_004650e0(744.0f, 159.0f, 180.0f, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[DAT_005e6a6c + 119].hText), 0xFF000000);
+    fn_vDisplayScrollTextMenu2D(744.0f, 159.0f, 180.0f, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[g_NumScrollText + 119].hText), 0xFF000000);
 }
 
-void FUN_00468600(void)
+void fn_vDrawButtonTexts(void)
 {
     if (g_CurrentIndSubMenu > -1)
-        FUN_004650b0(830.0f, 658.0f, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[35].hText), M2D_C_ulButtonColor);
+        fn_vDrawTextWithShadow(830.0f, 658.0f, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[35].hText), M2D_C_ulButtonColor);
     else if (g_CurrentMenu2DPage != g_StartMenuPage && g_2DMenuID != 1 && !g_ExitForbidden)
-        FUN_004650b0(830.0f, 634.0f, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[34].hText), M2D_C_ulButtonColor);
+        fn_vDrawTextWithShadow(830.0f, 634.0f, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[34].hText), M2D_C_ulButtonColor);
     if (!g_NoValidate)
-        FUN_004650b0(830.0f, 737.0f, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[36].hText), M2D_C_ulButtonColor);
+        fn_vDrawTextWithShadow(830.0f, 737.0f, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[36].hText), M2D_C_ulButtonColor);
     if (g_2DMenuID != 1)
     {
         if (!g_NoBonusShortcut)
-            FUN_004650b0(830.0f, 818.0f, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[43].hText), M2D_C_ulButtonColor);
+            fn_vDrawTextWithShadow(830.0f, 818.0f, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[43].hText), M2D_C_ulButtonColor);
         if (!g_NoGameShortcut)
-            FUN_004650b0(830.0f, 899.0f, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[55].hText), M2D_C_ulButtonColor);
+            fn_vDrawTextWithShadow(830.0f, 899.0f, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[55].hText), M2D_C_ulButtonColor);
     }
 }
 
@@ -1312,55 +1302,55 @@ void fn_vDrawGlobalInfo(void)
 
     szGlobalScore = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[61].hText);
     XChar = 755.0f;
-    FUN_004650b0(750.0f, 220.0f, szGlobalScore, M2D_C_ulInfoColor);
+    fn_vDrawTextWithShadow(750.0f, 220.0f, szGlobalScore, M2D_C_ulInfoColor);
 
     ulScore = fn_ulR3GetEnvScore(0);
 
     ulValue = ulScore / 100000;
     sprintf(szTmp1, "\\jc\\z%d:%u", 250, ulValue);
-    FUN_004650b0(XChar, 334.0f, szTmp1, M2D_C_ulInfoColor);
+    fn_vDrawTextWithShadow(XChar, 334.0f, szTmp1, M2D_C_ulInfoColor);
     XChar += 29.0f;
 
     ulScore -= ulValue * 100000;
     ulValue = ulScore / 10000;
     sprintf(szTmp1, "\\jc\\z%d:%u", 250, ulValue);
-    FUN_004650b0(XChar, 334.0f, szTmp1, M2D_C_ulInfoColor);
+    fn_vDrawTextWithShadow(XChar, 334.0f, szTmp1, M2D_C_ulInfoColor);
     XChar += 29.0f;
 
     ulScore -= ulValue * 10000;
     ulValue = ulScore / 1000;
     sprintf(szTmp1, "\\jc\\z%d:%u", 250, ulValue);
-    FUN_004650b0(XChar, 334.0f, szTmp1, M2D_C_ulInfoColor);
+    fn_vDrawTextWithShadow(XChar, 334.0f, szTmp1, M2D_C_ulInfoColor);
     XChar += 29.0f;
 
     ulScore -= ulValue * 1000;
     ulValue = ulScore / 100;
     sprintf(szTmp1, "\\jc\\z%d:%u", 250, ulValue);
-    FUN_004650b0(XChar, 334.0f, szTmp1, M2D_C_ulInfoColor);
+    fn_vDrawTextWithShadow(XChar, 334.0f, szTmp1, M2D_C_ulInfoColor);
     XChar += 29.0f;
 
     ulScore -= ulValue * 100;
     ulValue = ulScore / 10;
     sprintf(szTmp1, "\\jc\\z%d:%u", 250, ulValue);
-    FUN_004650b0(XChar, 334.0f, szTmp1, M2D_C_ulInfoColor);
+    fn_vDrawTextWithShadow(XChar, 334.0f, szTmp1, M2D_C_ulInfoColor);
     XChar += 29.0f;
 
     ulScore -= ulValue * 10;
     sprintf(szTmp1, "\\jc\\z%d:%u", 250, ulScore);
-    FUN_004650b0(XChar, 334.0f, szTmp1, M2D_C_ulInfoColor);
+    fn_vDrawTextWithShadow(XChar, 334.0f, szTmp1, M2D_C_ulInfoColor);
 
     ulNbCage = fn_ulR3GetEnvNbCage(0);
-    FUN_004650b0(782.0f, 420.0f, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[42].hText), M2D_C_ulInfoColor);
+    fn_vDrawTextWithShadow(782.0f, 420.0f, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[42].hText), M2D_C_ulInfoColor);
 
     ulValue = ulNbCage / 10;
     sprintf(szTmp1, "\\jc\\z%d:%u", 250, ulValue);
-    FUN_004650b0(861.0f, 422.0f, szTmp1, M2D_C_ulInfoColor);
+    fn_vDrawTextWithShadow(861.0f, 422.0f, szTmp1, M2D_C_ulInfoColor);
 
     ulNbCage -= ulValue * 10;
     sprintf(szTmp1, "\\jc\\z%d:%u", 250, ulNbCage);
-    FUN_004650b0(890.0f, 422.0f, szTmp1, M2D_C_ulInfoColor);
+    fn_vDrawTextWithShadow(890.0f, 422.0f, szTmp1, M2D_C_ulInfoColor);
 
-    FUN_00468600();
+    fn_vDrawButtonTexts();
 }
 
 void DrawCurrentPage(void)
@@ -1368,16 +1358,16 @@ void DrawCurrentPage(void)
     switch (aMenu2DPages[g_CurrentMenu2DPage].eTypePage)
     {
     case eLevelTypePage:
-        FUN_00465810();
+        fn_vDrawLevelPage();
         break;
-    case 5:
-        FUN_00467030();
+    case eKeyConfigTypePage:
+        fn_vDrawKeyConfigPage();
         break;
     case eAudioOptionTypePage:
-        FUN_004671d0();
+        fn_vDrawAudioOptionPage();
         break;
     case eLoadFileTypePage:
-        FUN_00467840();
+        fn_vDrawLoadPage();
         break;
     case eSaveFileTypePage:
         fn_vDrawSavePage();
@@ -1392,29 +1382,29 @@ void DrawCurrentPage(void)
         fn_vDrawCinematicPage();
         break;
     case eAlbumTypePage:
-        FUN_00468380();
+        fn_vDrawAlbumPage();
         break;
     case eHallOfFameTypePage:
-        FUN_00468040();
+        fn_vDrawHallOfFamePage();
         break;
     case eControlOptionTypePage:
-        FUN_004663e0();
+        fn_vDrawControlOptionPage();
         break;
     case eVideoOptionTypePage:
         fn_vDrawVideoOptionPage();
         break;
     case eCenterScreenTypePage:
-        FUN_00465e50_twin();
+        fn_vDrawCenterScreenPage();
         break;
     case ePal60_1_TypePage:
     case ePal60_2_TypePage:
     case eProgressive_1_TypePage:
     case eProgressive_2_TypePage:
-        FUN_00465e50();
+        fn_vDrawPalAndProgressivePage();
         break;
     case ePal60_3_TypePage:
     case eProgressive_3_TypePage:
-        FUN_00465dd0();
+        fn_vDrawPalAndProgressiveYesNoPage();
         break;
     case eEndOfGamePage:
         fn_vDrawRecapPage();
@@ -1468,8 +1458,8 @@ void DrawTitle(void)
 
             szTitle2[2] = 'l';
             szTitle1[2] = 'l';
-            FUN_004650b0((float)(10 * (39 - D)), 10.0f * g_YTitle + 100.0f, szTitle2, M2D_C_ulTitleColor);
-            FUN_004650b0((float)(10 * (49 - D)), 10.0f * g_YTitle + 160.0f, szTitle1, M2D_C_ulTitleColor);
+            fn_vDrawTextWithShadow((float)(10 * (39 - D)), 10.0f * g_YTitle + 100.0f, szTitle2, M2D_C_ulTitleColor);
+            fn_vDrawTextWithShadow((float)(10 * (49 - D)), 10.0f * g_YTitle + 160.0f, szTitle1, M2D_C_ulTitleColor);
         }
         else
         {
@@ -1479,7 +1469,7 @@ void DrawTitle(void)
             D = (x2 - x1 + 13) / 2;
 
             fn_vDrawTitleFrame(35 - D, g_YTitle, D + 43, y2 + 4);
-            FUN_004650b0((float)(10 * (39 - D)), 10.0f * g_YTitle + 100.0f, szTitle1, M2D_C_ulTitleColor);
+            fn_vDrawTextWithShadow((float)(10 * (39 - D)), 10.0f * g_YTitle + 100.0f, szTitle1, M2D_C_ulTitleColor);
         }
 
         if (aMenu2DPages[g_CurrentMenu2DPage].hMaterial)
@@ -1517,7 +1507,7 @@ void fn_vDrawButtons(void)
         GLI_vDraw2DSpriteWithPercentAndUVs(g_p_stVpt, 73.43f, 85.93f, 76.95f, 90.62f, 0.867f, 0.976f, 0.586f, 0.687f, g_hFixMaterialForMenu2D);
 }
 
-void FUN_004690e0(void)
+void fn_vInitShakeCamera(void)
 {
     g_CurrentActionMenu2D = eActionShakeCamera;
     g_StepShake = 5.0f;
@@ -1537,7 +1527,7 @@ void fn_vShakeCamera(void)
     g_SignStepShake -= 2 * g_SignStepShake;
 }
 
-void FUN_004691a0(void)
+void fn_vInitAnimeStamp(void)
 {
     g_NumStepAnimeStamp = 0;
     g_XCenterStamp = 50.0f;
@@ -1556,7 +1546,7 @@ void fn_vAnimeStamp(void)
     }
     else
     {
-        FUN_004690e0();
+        fn_vInitShakeCamera();
         fn_vPlaySoundInGameMenu2D(0);
     }
 }
@@ -1576,12 +1566,12 @@ void fn_vDrawQuitPage(void)
 {
     if (g_hFixMaterialForMenu2D)
         GLI_vDraw2DSpriteWithPercentAndUVs(g_p_stVpt, 8.0f, 20.0f, 60.0f, 60.0f, 0.0f, 1.0f, 0.05f, 0.625f, g_hFixMaterialForMenu2D);
-    FUN_004650b0(400.0f, 380.0f, "\\jcDo you really want", M2D_C_ulTextColor);
-    FUN_004650b0(400.0f, 460.0f, "\\jcto quit", M2D_C_ulTextColor);
+    fn_vDrawTextWithShadow(400.0f, 380.0f, "\\jcDo you really want", M2D_C_ulTextColor);
+    fn_vDrawTextWithShadow(400.0f, 460.0f, "\\jcto quit", M2D_C_ulTextColor);
     if (aMenu2DPages[g_CurrentMenu2DPage].eTypePage == eSaveFileTypePage)
-        FUN_004650b0(400.0f, 540.0f, "\\jcand load a new game ?", M2D_C_ulTextColor);
+        fn_vDrawTextWithShadow(400.0f, 540.0f, "\\jcand load a new game ?", M2D_C_ulTextColor);
     else if (aMenu2DPages[g_CurrentMenu2DPage].eTypePage == eLevelTypePage)
-        FUN_004650b0(400.0f, 540.0f, "\\jcand revisit ?", M2D_C_ulTextColor);
+        fn_vDrawTextWithShadow(400.0f, 540.0f, "\\jcand revisit ?", M2D_C_ulTextColor);
 }
 
 void fn_vDisplayInGameMenu2D(struct GLD_tdstViewportAttributes_* p_stVpt)
@@ -1629,7 +1619,7 @@ void fn_vDisplayInGameMenu2D(struct GLD_tdstViewportAttributes_* p_stVpt)
         if ((g_CurrentActionMenu2D == eActionNothing || g_CurrentActionMenu2D == eActionShakeCamera) && aMenu2DPages[g_CurrentMenu2DPage].eTypePage == eLevelTypePage)
             fn_vDrawStamp();
         DrawTitle();
-        FUN_004685c0();
+        fn_vDrawScrollText();
         fn_vDrawForeground();
         if (g_CurrentActionMenu2D == eActionAnimeStamp)
             fn_vDrawStamp();

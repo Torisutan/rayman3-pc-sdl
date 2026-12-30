@@ -125,7 +125,7 @@ void fn_vAnalyse3DOSSpecialInputActions(void)
     if (IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hScreenSnapShot) == 1)
     {
         fn_vSaveEngineClock();
-        FUN_00464a20();
+        fn_vSaveSnapShot();
         fn_vLoadEngineClock();
     }
 

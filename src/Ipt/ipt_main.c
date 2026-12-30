@@ -720,7 +720,7 @@ unsigned char IPT_fn_bModifyIPTAction(struct IPT_tdstEntryElement_* _hElementToC
     return 0;
 }
 
-short FUN_00505770(struct IPT_tdstEntryElement_* _hElement)
+short IPT_fn_wGetKeyOrPadAction(struct IPT_tdstEntryElement_* _hElement)
 {
     short swValue = 0;
 
@@ -731,7 +731,7 @@ short FUN_00505770(struct IPT_tdstEntryElement_* _hElement)
     return swValue;
 }
 
-void FUN_005057a0(struct IPT_tdstEntryElement_* _hElement, short _swValue)
+void IPT_fn_vSetKeyOrPadAction(struct IPT_tdstEntryElement_* _hElement, short _swValue)
 {
     if (_hElement->d_stKeyWordElementArray[0].u_ElementUnion.swKeyWord == IPT_E_KeyWord_KeyPressed)
         _hElement->d_stKeyWordElementArray[1].u_ElementUnion.swKey = _swValue;

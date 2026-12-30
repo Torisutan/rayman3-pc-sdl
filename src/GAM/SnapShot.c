@@ -15,13 +15,13 @@
 #define C_SnapShotPath "SnapShot\\"
 #define C_MaxSnapShot 100
 
-long DAT_005bf0d0 = -1;
-long DAT_005bf0d4 = -1;
-char DAT_005bf0d8[] = C_SnapShotPath "*.Bmp";
-unsigned long DAT_005e6a04;
+long g_lCurrentSnapShot = -1;
+long g_lLastSnapShot = -1;
+char g_szSnapShotFilter[] = C_SnapShotPath "*.Bmp";
+unsigned long g_ulNextSnapShot;
 
 
-void FUN_00464a20(void)
+void fn_vSaveSnapShot(void)
 {
     char szFormat[4];
     struct FIL_tdstGF_ stGF;
@@ -37,28 +37,28 @@ void FUN_00464a20(void)
     FUN_004914b0(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[4], stGF.ulWidth, stGF.ulHeight, stGF.p_ucBitMap);
 
     bFree = 0;
-    while (!bFree && DAT_005e6a04 < 10000)
+    while (!bFree && g_ulNextSnapShot < 10000)
     {
         bFree = 1;
-        sprintf(szFileName, "SnapShot\\Snap%04lu.bmp", DAT_005e6a04);
+        sprintf(szFileName, "SnapShot\\Snap%04lu.bmp", g_ulNextSnapShot);
         if (FIL_fn_bIsFileExist(szFileName))
             bFree = 0;
-        sprintf(szFileName, "SnapShot\\Snap%04lu.jpg", DAT_005e6a04);
+        sprintf(szFileName, "SnapShot\\Snap%04lu.jpg", g_ulNextSnapShot);
         if (FIL_fn_bIsFileExist(szFileName))
             bFree = 0;
-        sprintf(szFileName, "SnapShot\\Snap%04lu.png", DAT_005e6a04);
+        sprintf(szFileName, "SnapShot\\Snap%04lu.png", g_ulNextSnapShot);
         if (FIL_fn_bIsFileExist(szFileName))
             bFree = 0;
-        sprintf(szFileName, "SnapShot\\Snap%04lu.gf", DAT_005e6a04);
+        sprintf(szFileName, "SnapShot\\Snap%04lu.gf", g_ulNextSnapShot);
         if (FIL_fn_bIsFileExist(szFileName))
             bFree = 0;
-        DAT_005e6a04++;
+        g_ulNextSnapShot++;
     }
-    DAT_005e6a04--;
+    g_ulNextSnapShot--;
 
     strcpy(szFormat, "Bmp");
     GAM_fn_vReadUbiIniString("Rayman3", "SnapShotFormat", sizeof(szFormat), szFormat);
-    sprintf(szFileName, "SnapShot\\Snap%04lu.%s", DAT_005e6a04, szFormat);
+    sprintf(szFileName, "SnapShot\\Snap%04lu.%s", g_ulNextSnapShot, szFormat);
     if (!_stricmp(szFormat, "Bmp"))
         FUN_0055c850(szFileName, &stGF);
     else if (!_stricmp(szFormat, "Jpg"))
@@ -70,7 +70,7 @@ void FUN_00464a20(void)
     TMP_M_Free(stGF.p_ucBitMap);
 }
 
-int FUN_00464c40(char *p_szLevelName, char *p_szSnapShotName)
+int fn_bGetFreeSnapShotName(char *p_szLevelName, char *p_szSnapShotName)
 {
     char szFileName[24];
     char *p_szNumber;
@@ -92,18 +92,18 @@ int FUN_00464c40(char *p_szLevelName, char *p_szSnapShotName)
     return 0;
 }
 
-long FUN_00464ce0(void)
+long fn_lListSnapShots(void)
 {
     struct _finddata_t stFindData;
-    struct tdstUnknownFileEntry_ *p_stEntry;
+    struct tdstFileEntry_ *p_stEntry;
     long hFind;
     long i;
 
     i = -1;
-    DAT_007a77d8 = 1;
-    DAT_005bf0d4 = -1;
-    strcpy(DAT_005bf0d8 + strlen(C_SnapShotPath "*."), GLI_g_szSnapShotFormat);        /* FIX(BUGS.md#23) */
-    hFind = _findfirst(DAT_005bf0d8, &stFindData);
+    g_bAlbumMustBeReloaded = 1;
+    g_lLastSnapShot = -1;
+    strcpy(g_szSnapShotFilter + strlen(C_SnapShotPath "*."), GLI_g_szSnapShotFormat);        /* FIX(BUGS.md#23) */
+    hFind = _findfirst(g_szSnapShotFilter, &stFindData);
     if (hFind != -1)
     {
         i = 0;
@@ -111,11 +111,11 @@ long FUN_00464ce0(void)
         while (1)
         {
             strncpy(p_stEntry->DateTime, stFindData.name, 25);
-            DAT_005bf0d4++;
+            g_lLastSnapShot++;
             if (_findnext(hFind, &stFindData))
                 break;
             i++;
-            if (DAT_005bf0d0 == C_MaxSnapShot)
+            if (i == C_MaxSnapShot)        /* FIX(BUGS.md#45) */
             {
                 i = 0;
                 p_stEntry = g_aFileEntryArray;
@@ -123,45 +123,45 @@ long FUN_00464ce0(void)
             else
                 p_stEntry++;
         }
-        DAT_005bf0d4 = (DAT_005bf0d4 > C_MaxSnapShot) ? C_MaxSnapShot - 1 : i;
+        g_lLastSnapShot = (g_lLastSnapShot >= C_MaxSnapShot) ? C_MaxSnapShot - 1 : i;
     }
-    if (DAT_005bf0d0 == -1)
-        DAT_005bf0d0 = i;
+    if (g_lCurrentSnapShot == -1)
+        g_lCurrentSnapShot = i;
     return i;
 }
 
-long FUN_00464db0(char *p_szFileName, int bSame)
+long fn_lGetPreviousSnapShot(char *p_szFileName, int bSame)
 {
-    if (DAT_005bf0d0 != -1)
+    if (g_lCurrentSnapShot != -1)
     {
         if (!bSame)
         {
-            DAT_005bf0d0--;
-            if (DAT_005bf0d0 == -1)
-                DAT_005bf0d0 = DAT_005bf0d4;
+            g_lCurrentSnapShot--;
+            if (g_lCurrentSnapShot == -1)
+                g_lCurrentSnapShot = g_lLastSnapShot;
         }
         strcpy(p_szFileName, C_SnapShotPath);
-        strcat(p_szFileName, g_aFileEntryArray[DAT_005bf0d0].DateTime);
-        return DAT_005bf0d0;
+        strcat(p_szFileName, g_aFileEntryArray[g_lCurrentSnapShot].DateTime);
+        return g_lCurrentSnapShot;
     }
     return -1;
 }
 
-long FUN_00464e40(char *p_szFileName, int bSame)
+long fn_lGetNextSnapShot(char *p_szFileName, int bSame)
 {
     long lCurrent;
 
-    if (DAT_005bf0d0 != -1)
+    if (g_lCurrentSnapShot != -1)
     {
         if (!bSame)
         {
-            DAT_005bf0d0++;
-            if (DAT_005bf0d0 > DAT_005bf0d4)
-                DAT_005bf0d0 = 0;
+            g_lCurrentSnapShot++;
+            if (g_lCurrentSnapShot > g_lLastSnapShot)
+                g_lCurrentSnapShot = 0;
         }
-        lCurrent = DAT_005bf0d0;
+        lCurrent = g_lCurrentSnapShot;
         strcpy(p_szFileName, C_SnapShotPath);
-        strcat(p_szFileName, g_aFileEntryArray[DAT_005bf0d0].DateTime);
+        strcat(p_szFileName, g_aFileEntryArray[g_lCurrentSnapShot].DateTime);
         return lCurrent;
     }
     return -1;

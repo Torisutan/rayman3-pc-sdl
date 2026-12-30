@@ -29,8 +29,8 @@ struct SAV2_MenuOptionHeader_ {
     signed char bVibration;
     signed char bInversionHor;
     signed char bInversionVert;
-    short a13_wUnknown0C[13];
-    short a13_wUnknown26[13];
+    short a13_wKeyOfControl[13];
+    short a13_wPadActionOfControl[13];
 };
 
 union SAV2_tduData_ {

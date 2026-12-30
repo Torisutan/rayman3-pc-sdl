@@ -358,7 +358,7 @@ void GLI_vDownLoadAllTextures(void)
     GLI_vDownLoadTexture(TRUE);
 }
 
-void FUN_00471770(ACP_tdxHandleOfMaterial hMaterial)
+void GLI_vDeleteMaterialAndTexture(ACP_tdxHandleOfMaterial hMaterial)
 {
     struct GLI_tdstTexture_ *p_stTexture;
 
@@ -375,7 +375,7 @@ void FUN_00471770(ACP_tdxHandleOfMaterial hMaterial)
     GLI_xDeleteMaterial(hMaterial);
 }
 
-BOOL FUN_004717b0(char *p_szFileName, ACP_tdxHandleOfMaterial *p_hMaterial)
+BOOL GLI_bLoadSnapShotTexture(char *p_szFileName, ACP_tdxHandleOfMaterial *p_hMaterial)
 {
     IDirect3DTexture8       *p_stD3DTexture = NULL;
     struct _D3DSURFACE_DESC          stDesc;
@@ -404,7 +404,7 @@ BOOL FUN_004717b0(char *p_szFileName, ACP_tdxHandleOfMaterial *p_hMaterial)
     }
     if (*p_hMaterial != NULL)
     {
-        FUN_00471770(*p_hMaterial);
+        GLI_vDeleteMaterialAndTexture(*p_hMaterial);
         *p_hMaterial = NULL;
     }
     return FALSE;

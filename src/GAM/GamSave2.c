@@ -22,7 +22,7 @@ unsigned long DAT_005d2c70;
 void FUN_0044b240(void);
 
 char DAT_005d2b50[256] = "";
-struct tdstUnknownEnvValue_ g_aEnvValue[10];
+struct tdstEnvValue_ g_aEnvValue[10];
 unsigned char SAV2_ExitCode = 0;
 struct FIL_tdstFileNameList_* SAV2_g_hExistSaveOnDisk = NULL;
 unsigned int g_UserWarnedAboutAutoSave = 0;
@@ -989,8 +989,8 @@ void FUN_0044b240(void)
     p = &SAV2_g_stList.stListHeader.stMenuOptions;
     for (i = 0; i < 13; i++)
     {
-        p->a13_wUnknown0C[i] = FUN_00466c10(i);
-        p->a13_wUnknown26[i] = FUN_00466c90(i);
+        p->a13_wKeyOfControl[i] = fn_wGetKeyOfControl(i);
+        p->a13_wPadActionOfControl[i] = fn_wGetPadActionOfControl(i);
     }
     p->fCenteringX = 0;
     p->fCenteringY = 0;
@@ -1019,8 +1019,8 @@ void SAV2_fn_vActualizeMenuOptionsAfterLoad(void)
     p = &SAV2_g_stList.stListHeader.stMenuOptions;
     for (i = 0; i < 13; i++)
     {
-        FUN_00466c50(i, p->a13_wUnknown0C[i]);
-        FUN_00466cd0(i, p->a13_wUnknown26[i]);
+        fn_vSetKeyOfControl(i, p->a13_wKeyOfControl[i]);
+        fn_vSetPadActionOfControl(i, p->a13_wPadActionOfControl[i]);
     }
     p->fCenteringX = 0;
     p->fCenteringY = 0;

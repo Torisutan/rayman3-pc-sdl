@@ -7,7 +7,7 @@ void GLI_fn_vCloseBigFileTextures(void);
 void GLI_vRefreshAllCyclingTextures(float);
 
 struct GLI_tdstTexture_;
-void FUN_00471770(ACP_tdxHandleOfMaterial hMaterial);
+void GLI_vDeleteMaterialAndTexture(ACP_tdxHandleOfMaterial hMaterial);
 void __cdecl GLI_fn_vOpenBigFileTextures(char *p_szArchivePath);
 void GLI_vComputeTextures(unsigned char ucChannel);
 void __cdecl GLI_PC_fn_vParseTexturesMemIni(char *szValue);
@@ -22,6 +22,6 @@ void GLI_xCreateTexture(struct GLI_tdstTexture_ **h_stTexture);
 
 struct FIL_tdstConcatFile_;
 extern struct FIL_tdstConcatFile_ * GLI_g_hConcatTexturesFile;
-int FUN_004717b0(char *p_szFileName, ACP_tdxHandleOfMaterial *p_hMaterial);
+int GLI_bLoadSnapShotTexture(char *p_szFileName, ACP_tdxHandleOfMaterial *p_hMaterial);
 
 #endif
