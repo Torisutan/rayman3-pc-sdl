@@ -56,6 +56,8 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 65 | `CPCStreamWavResObj::f_vRemoveOnceNotifs` (`SND/sndcpcstreamwavresobj.cpp`, retail: 0x00413776) | Memory is lost when a streamed sound jumps to a marker or its start while a script waits for its next marker. | The notification goes without releasing its target. | The target is released. |
 | 68 | `GLI_vEndRenderInTexture` (`GLI/Specif/PC_Surface.c`, retail: 0x004857b0) | A sector with a television: the depth buffer has one user more with every picture and is never freed. | `GetDepthStencilSurface` counts a user, nothing releases it. | It is released after the old target is set. |
 | 69 | `GLI_lComputeSizeOfTexture` (`GLI/Specif/PC_Surface.c`, retail: 0x00496bca) | None: its caller asks for one level at most. | The width is halved only while the height is above 1. | The width is tested. |
+| 71 | `CPCSound`, the sound thread `fn_vSoundThread` (`SND/sndcpcstaticsound.cpp`, retail: 0x004253f7) | Memory is lost when a sound ends while a picture takes longer than 20 ms. | Every 20 ms the thread hands the callbacks to delete over and overwrites the list that the game has not emptied yet. | It hands them over when the list is empty. |
+| 72 | `CPCSound`, the sound thread `fn_vSoundThread` (`SND/sndcpcstaticsound.cpp`, retail: 0x004255d5) | A sound that is stopped or resumed at the moment its pause is reached stays paused; a stopped one is never deleted. | The state is set to paused without a look at what the game has asked for meanwhile. | It becomes paused only if a pause is still asked for. |
 
 ## Open: a fix would change what the player sees, decided when the game runs
 
@@ -86,6 +88,7 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 66 | `CPCStreamWavResObj::f_vTransitionFrom` (`SND/sndcpcstreamwavresobj.cpp`, retail: 0x00413145) | Crash when a sound script asks a streamed sound that was never played for a transition: it has no marker source yet. If the next sound plays already, its own sample is lost. |
 | 67 | `CPCStreamWavResObj::fv_vPlay` (`SND/sndcpcstreamwavresobj.cpp`, retail: 0x00413180) | A streamed sound that is played again makes a new sample, read ahead buffer and marker source; the old ones are never freed, and the old buffer may still read from the sound. |
 | 70 | `GLI_fn_vGetPixelFormatOfSurfaceForBlit`, `GLI_vGetPixelFormatOfVideoTexture` (`GLI/Specif/PC_Surface.c`, retail: 0x004850e4) | The mask of green in 16 bits is 0xF7E0 instead of 0x07E0 and takes red along: what `VIG` blends over a 16 bit picture gets a wrong green. |
+| 73 | `CPCSound`, the sound thread `fn_vSoundThread` (`SND/sndcpcstaticsound.cpp`, retail: 0x00425250) | The callback for the end of a sound is thrown away without a call when a sound ends by itself or is stopped while it plays; only a sound stopped before its start or in a pause calls it. Whoever asked with `E_CmdSetEndNotif` for the end of a sound in memory waits for ever. No sender of that command is known in the code. |
 
 ## Compared with Rayman 2 and not present
 

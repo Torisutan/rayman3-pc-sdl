@@ -2,13 +2,13 @@
 
 using namespace usnd;
 
-CUnknownPool<CUnknownWav3> usnd::CUnknownWav3::ms_oPool;
+CObjPool<CPCStaticSound> usnd::CPCStaticSound::ms_oPool;
 
-bool usnd::CUnknownWav3::fv_bUnknownC(bool bUnknown)
+bool usnd::CPCStaticSound::fv_bUpdate(bool bFirst)
 {
-    if (!fn_bIsPlaying(m_p_stBuffer) && !bUnknown)
+    if (!fn_bIsPlaying(m_p_stBuffer) && !bFirst)
         return false;
-    if (fn_bSetPan(m_p_stBuffer, m_fPan) && CUnknownWav13::fv_bUnknownC(bUnknown))
+    if (fn_bSetPan(m_p_stBuffer, m_fPan) && CPCSound::fv_bUpdate(bFirst))
         return true;
     return false;
 }

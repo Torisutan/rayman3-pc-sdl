@@ -27,8 +27,8 @@ namespace usnd
 
 void fn_vDSoundError(const char *cz_Function, long lResult);
 
-long FUN_00424c80(float f_Volume);
-long FUN_00424ca0(float f_Pan);
+long fn_lVolumeToDSound(float f_Volume);
+long fn_lPanToDSound(float f_Pan);
 
 struct sUnknownDS0
 {
@@ -60,14 +60,14 @@ void FUN_004124e0(void);
 void FUN_00412500(void);
 void FUN_00419cb0(void);
 
-void FUN_00425040(unsigned int uiBufferFlags);
-void FUN_004250a0(void);
+void fn_vInitSoundThread(unsigned int uiBufferFlags);
+void fn_vStopSoundThread(void);
 void FUN_00419cc0(void);
-bool FUN_00424cc0(HWND hWnd, WAVEFORMATEX *p_stFormat);
-void FUN_00424d70(void);
-IDirectSoundBuffer *FUN_00424d90(WAVEFORMATEX *p_stFormat, unsigned int uiFlags);
-IDirectSoundBuffer *FUN_00424e30(WAVEFORMATEX *p_stFormat, unsigned int uiFlags, unsigned int uiSize);
-bool FUN_00424f40(IDirectSoundBuffer *p_stBuffer, unsigned int uiPos, void *pv_Data, unsigned int uiSize);
+bool fn_bInitDirectSound(HWND hWnd, WAVEFORMATEX *p_stFormat);
+void fn_vReleaseDirectSound(void);
+IDirectSoundBuffer *fn_p_stCreatePrimaryBuffer(WAVEFORMATEX *p_stFormat, unsigned int uiFlags);
+IDirectSoundBuffer *fn_p_stCreateBuffer(WAVEFORMATEX *p_stFormat, unsigned int uiFlags, unsigned int uiSize);
+bool fn_bFillBuffer(IDirectSoundBuffer *p_stBuffer, unsigned int uiPos, void *pv_Data, unsigned int uiSize);
 
 inline bool fn_bIsPlaying(IDirectSoundBuffer *p_stBuffer)
 {
@@ -78,7 +78,7 @@ inline bool fn_bIsPlaying(IDirectSoundBuffer *p_stBuffer)
 }
 inline bool fn_bSetVolume(IDirectSoundBuffer *p_stBuffer, float f_Volume)
 {
-    long lVolume = FUN_00424c80(f_Volume);
+    long lVolume = fn_lVolumeToDSound(f_Volume);
     long lResult = p_stBuffer->SetVolume(lVolume);
 
     if (lResult < 0)
@@ -90,7 +90,7 @@ inline bool fn_bSetVolume(IDirectSoundBuffer *p_stBuffer, float f_Volume)
 }
 inline bool fn_bSetPan(IDirectSoundBuffer *p_stBuffer, float f_Pan)
 {
-    long lResult = p_stBuffer->SetPan(FUN_00424ca0(f_Pan));
+    long lResult = p_stBuffer->SetPan(fn_lPanToDSound(f_Pan));
 
     if (lResult < 0)
     {

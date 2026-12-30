@@ -22,14 +22,14 @@ bool usnd::FUN_00419c30(sUnknownDS0 *p_stParams)
     st_Format.wBitsPerSample = p_stParams->m_ucNbBits;
     st_Format.nBlockAlign = st_Format.wBitsPerSample / 8 * st_Format.nChannels;
     st_Format.nAvgBytesPerSec = st_Format.nBlockAlign * st_Format.nSamplesPerSec;
-    FUN_00425040(p_stParams->m_uiBufferFlags);
-    return FUN_00424cc0(p_stParams->m_hWnd, &st_Format);
+    fn_vInitSoundThread(p_stParams->m_uiBufferFlags);
+    return fn_bInitDirectSound(p_stParams->m_hWnd, &st_Format);
 }
 
 void usnd::FUN_00419cb0(void)
 {
-    FUN_004250a0();
-    FUN_00424d70();
+    fn_vStopSoundThread();
+    fn_vReleaseDirectSound();
 }
 
 void usnd::FUN_00419cc0(void)

@@ -36,17 +36,17 @@ static IDirectSoundBuffer *gs_p_stPrimaryBuffer = NULL;
 static DSCAPS              gs_stCaps;
 unsigned int               g_uiFrequency = 44100;
 
-long usnd::FUN_00424c80(float f_Volume)
+long usnd::fn_lVolumeToDSound(float f_Volume)
 {
     return gs_a128_lVolume[-(int)(f_Volume * -127.0f)];
 }
 
-long usnd::FUN_00424ca0(float f_Pan)
+long usnd::fn_lPanToDSound(float f_Pan)
 {
     return gs_a129_lPan[-(int)(f_Pan * -128.0f)];
 }
 
-bool usnd::FUN_00424cc0(HWND hWnd, WAVEFORMATEX *p_stFormat)
+bool usnd::fn_bInitDirectSound(HWND hWnd, WAVEFORMATEX *p_stFormat)
 {
     long lResult;
 
@@ -68,14 +68,14 @@ bool usnd::FUN_00424cc0(HWND hWnd, WAVEFORMATEX *p_stFormat)
         return false;
     }
     if (!gs_p_stPrimaryBuffer)
-        gs_p_stPrimaryBuffer = FUN_00424d90(p_stFormat, DSBCAPS_PRIMARYBUFFER | DSBCAPS_CTRL3D);
+        gs_p_stPrimaryBuffer = fn_p_stCreatePrimaryBuffer(p_stFormat, DSBCAPS_PRIMARYBUFFER | DSBCAPS_CTRL3D);
     g_uiFrequency = p_stFormat->nSamplesPerSec;
     gs_stCaps.dwSize = sizeof(gs_stCaps);
     gs_p_stDirectSound->GetCaps(&gs_stCaps);
     return gs_p_stPrimaryBuffer ? true : false;
 }
 
-void usnd::FUN_00424d70(void)
+void usnd::fn_vReleaseDirectSound(void)
 {
     if (gs_p_stDirectSound)
     {
@@ -84,7 +84,7 @@ void usnd::FUN_00424d70(void)
     }
 }
 
-IDirectSoundBuffer *usnd::FUN_00424d90(WAVEFORMATEX *p_stFormat, unsigned int uiFlags)
+IDirectSoundBuffer *usnd::fn_p_stCreatePrimaryBuffer(WAVEFORMATEX *p_stFormat, unsigned int uiFlags)
 {
     IDirectSoundBuffer *p_stBuffer = NULL;
     tdstBufferDesc st_Desc;
@@ -111,7 +111,7 @@ IDirectSoundBuffer *usnd::FUN_00424d90(WAVEFORMATEX *p_stFormat, unsigned int ui
     return p_stBuffer;
 }
 
-IDirectSoundBuffer *usnd::FUN_00424e30(WAVEFORMATEX *p_stFormat, unsigned int uiFlags, unsigned int uiSize)
+IDirectSoundBuffer *usnd::fn_p_stCreateBuffer(WAVEFORMATEX *p_stFormat, unsigned int uiFlags, unsigned int uiSize)
 {
     IDirectSoundBuffer *p_stBuffer = NULL;
     IDirectSoundBuffer *p_stBuffer8 = NULL;
@@ -142,7 +142,7 @@ IDirectSoundBuffer *usnd::FUN_00424e30(WAVEFORMATEX *p_stFormat, unsigned int ui
     return p_stBuffer8;
 }
 
-bool usnd::FUN_00424f40(IDirectSoundBuffer *p_stBuffer, unsigned int uiPos, void *pv_Data, unsigned int uiSize)
+bool usnd::fn_bFillBuffer(IDirectSoundBuffer *p_stBuffer, unsigned int uiPos, void *pv_Data, unsigned int uiSize)
 {
     if (!uiSize)
         return true;

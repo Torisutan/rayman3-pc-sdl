@@ -2,34 +2,34 @@
 
 using namespace usnd;
 
-usnd::CUnknownWav4::CUnknownWav4(unsigned int uiNbSamples, const sSampleFormat &ro_Format, bool bLoop)
+usnd::CPCStaticSample::CPCStaticSample(unsigned int uiNbSamples, const sSampleFormat &ro_Format, bool bLoop)
     : m_uiUnknown4(0xFFFFFFFF), m_poSource(NULL), m_poSamples(NULL), m_poSounds(NULL)
 {
-    m_poSamples = new CUnknownWav11(uiNbSamples, ro_Format, bLoop);
+    m_poSamples = new CPCSamples(uiNbSamples, ro_Format, bLoop);
 }
 
-usnd::CUnknownWav4::~CUnknownWav4()
+usnd::CPCStaticSample::~CPCStaticSample()
 {
     f_vUnknownStopAll();
     m_poSamples->f_vRemoveUser();
 }
 
-bool usnd::CUnknownWav4::FUN_00428afc(unsigned int uiChannel)
+bool usnd::CPCStaticSample::FUN_00428afc(unsigned int uiChannel)
 {
-    CUnknownWav3 *poSound = m_poSounds;
+    CPCStaticSound *poSound = m_poSounds;
 
-    while (poSound && poSound != (CUnknownWav3 *)uiChannel)
+    while (poSound && poSound != (CPCStaticSound *)uiChannel)
         poSound = poSound->m_poNext;
     return poSound != NULL ? true : false;
 }
 
-void usnd::CUnknownWav4::fv_vConnectIn(CPulledBox *po_Source, unsigned int uiUnknown, unsigned int uiUnknown2)
+void usnd::CPCStaticSample::fv_vConnectIn(CPulledBox *po_Source, unsigned int uiUnknown, unsigned int uiUnknown2)
 {
     m_poSource = po_Source;
     m_uiUnknown4 = uiUnknown;
 }
 
-bool usnd::CUnknownWav4::fv_bUnknown48(void)
+bool usnd::CPCStaticSample::fv_bUnknown48(void)
 {
     void *pvData = m_poSamples->f_p_ucGetData();
 
@@ -46,9 +46,9 @@ bool usnd::CUnknownWav4::fv_bUnknown48(void)
     return false;
 }
 
-unsigned int usnd::CUnknownWav4::fv_uiOpenChannel(void)
+unsigned int usnd::CPCStaticSample::fv_uiOpenChannel(void)
 {
-    CUnknownWav3 *poSound = new CUnknownWav3(m_poSamples);
+    CPCStaticSound *poSound = new CPCStaticSound(m_poSamples);
 
     poSound->m_poNext = m_poSounds;
     if (poSound->m_poNext)
@@ -57,11 +57,11 @@ unsigned int usnd::CUnknownWav4::fv_uiOpenChannel(void)
     return (unsigned int)poSound;
 }
 
-void usnd::CUnknownWav4::fv_vCloseChannel(unsigned int uiChannel)
+void usnd::CPCStaticSample::fv_vCloseChannel(unsigned int uiChannel)
 {
-    CUnknownWav3 *poSound = (CUnknownWav3 *)uiChannel;
-    CUnknownWav3 *poPrev = poSound->m_poPrev;
-    CUnknownWav3 *poNext = poSound->m_poNext;
+    CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
+    CPCStaticSound *poPrev = poSound->m_poPrev;
+    CPCStaticSound *poNext = poSound->m_poNext;
 
     if (!poPrev)
         m_poSounds = poNext;
@@ -70,59 +70,59 @@ void usnd::CUnknownWav4::fv_vCloseChannel(unsigned int uiChannel)
     if (poNext)
         poNext->m_poPrev = poPrev;
     poSound->f_vStop();
-    poSound->m_bUnknown10 = true;
+    poSound->m_bDeleteWhenStopped = true;
 }
 
-bool usnd::CUnknownWav4::fv_bPlay(unsigned int uiChannel)
+bool usnd::CPCStaticSample::fv_bPlay(unsigned int uiChannel)
 {
-    CUnknownWav3 *poSound = (CUnknownWav3 *)uiChannel;
+    CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
 
     return poSound->f_bStart();
 }
 
-bool usnd::CUnknownWav4::fv_bSetEopCB(unsigned int uiChannel, void (*pfn_vProc)(void *), void *pv_User)
+bool usnd::CPCStaticSample::fv_bSetEopCB(unsigned int uiChannel, void (*pfn_vProc)(void *), void *pv_User)
 {
-    CUnknownWav3 *poSound = (CUnknownWav3 *)uiChannel;
+    CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
 
-    poSound->m_poProc = new CUnknownWav12(pfn_vProc, pv_User);
+    poSound->m_poProc = new CEopCallback(pfn_vProc, pv_User);
     return true;
 }
 
-void usnd::CUnknownWav4::fv_vStop(unsigned int uiChannel)
+void usnd::CPCStaticSample::fv_vStop(unsigned int uiChannel)
 {
-    CUnknownWav3 *poSound = (CUnknownWav3 *)uiChannel;
+    CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
 
     poSound->f_vStop();
 }
 
-void usnd::CUnknownWav4::fv_vPause(unsigned int uiChannel)
+void usnd::CPCStaticSample::fv_vPause(unsigned int uiChannel)
 {
-    CUnknownWav3 *poSound = (CUnknownWav3 *)uiChannel;
+    CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
 
-    if (poSound->f_bChangeState(CUnknownWav3::ms_iFormatAdpcm, CUnknownWav3::ms_iUnknown4))
+    if (poSound->f_bChangeState(CPCStaticSound::ms_iStatePlaying, CPCStaticSound::ms_iStateToPause))
         return;
-    poSound->f_bChangeState(CUnknownWav3::ms_iFormatPcm, CUnknownWav3::ms_iUnknown8);
+    poSound->f_bChangeState(CPCStaticSound::ms_iStateToStart, CPCStaticSound::ms_iStatePaused);
 }
 
-void usnd::CUnknownWav4::fv_vResume(unsigned int uiChannel)
+void usnd::CPCStaticSample::fv_vResume(unsigned int uiChannel)
 {
-    CUnknownWav3 *poSound = (CUnknownWav3 *)uiChannel;
+    CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
 
-    if (poSound->f_bChangeState(CUnknownWav3::ms_iUnknown8, CUnknownWav3::ms_iFormatPcm))
+    if (poSound->f_bChangeState(CPCStaticSound::ms_iStatePaused, CPCStaticSound::ms_iStateToStart))
         return;
-    poSound->f_bChangeState(CUnknownWav3::ms_iUnknown4, CUnknownWav3::ms_iFormatAdpcm);
+    poSound->f_bChangeState(CPCStaticSound::ms_iStateToPause, CPCStaticSound::ms_iStatePlaying);
 }
 
-bool usnd::CUnknownWav4::fv_bIsPlaying(unsigned int uiChannel)
+bool usnd::CPCStaticSample::fv_bIsPlaying(unsigned int uiChannel)
 {
-    CUnknownWav3 *poSound = (CUnknownWav3 *)uiChannel;
+    CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
 
-    return (poSound->m_lState & (CUnknownWav3::ms_iUnknown20 | CUnknownWav3::ms_iUnknown10)) == 0 ? true : false;
+    return (poSound->m_lState & (CPCStaticSound::ms_iStateStopped | CPCStaticSound::ms_iStateToStop)) == 0 ? true : false;
 }
 
-void usnd::CUnknownWav4::fv_vSetVol(float f_Volume, unsigned int uiChannel)
+void usnd::CPCStaticSample::fv_vSetVol(float f_Volume, unsigned int uiChannel)
 {
-    CUnknownWav3 *poSound = (CUnknownWav3 *)uiChannel;
+    CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
 
     if (f_Volume < 0.0f)
         poSound->m_fVolume = 0.0f;
@@ -132,42 +132,42 @@ void usnd::CUnknownWav4::fv_vSetVol(float f_Volume, unsigned int uiChannel)
         poSound->m_fVolume = f_Volume;
 }
 
-float usnd::CUnknownWav4::fv_fGetVol(unsigned int uiChannel)
+float usnd::CPCStaticSample::fv_fGetVol(unsigned int uiChannel)
 {
-    CUnknownWav3 *poSound = (CUnknownWav3 *)uiChannel;
+    CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
 
     return poSound->f_fGetVolume();
 }
 
-void usnd::CUnknownWav4::fv_vSetPitch(float f_Pitch, unsigned int uiChannel)
+void usnd::CPCStaticSample::fv_vSetPitch(float f_Pitch, unsigned int uiChannel)
 {
-    CUnknownWav3 *poSound = (CUnknownWav3 *)uiChannel;
+    CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
 
     poSound->m_fPitch = f_Pitch;
 }
 
-float usnd::CUnknownWav4::fv_fGetPitch(unsigned int uiChannel)
+float usnd::CPCStaticSample::fv_fGetPitch(unsigned int uiChannel)
 {
-    CUnknownWav3 *poSound = (CUnknownWav3 *)uiChannel;
+    CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
 
     return poSound->f_fGetPitch();
 }
 
-void usnd::CUnknownWav4::fv_vSetPan(float f_Pan, unsigned int uiChannel)
+void usnd::CPCStaticSample::fv_vSetPan(float f_Pan, unsigned int uiChannel)
 {
-    CUnknownWav3 *poSound = (CUnknownWav3 *)uiChannel;
+    CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
 
     poSound->m_fPan = f_Pan;
 }
 
-float usnd::CUnknownWav4::fv_fGetPan(unsigned int uiChannel)
+float usnd::CPCStaticSample::fv_fGetPan(unsigned int uiChannel)
 {
-    CUnknownWav3 *poSound = (CUnknownWav3 *)uiChannel;
+    CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
 
     return poSound->f_fGetPan();
 }
 
-void usnd::CUnknownWav4::FUN_00429458(bool bLoop)
+void usnd::CPCStaticSample::FUN_00429458(bool bLoop)
 {
     m_poSamples->f_vSetLoop(bLoop);
 }

@@ -2,9 +2,9 @@
 
 using namespace usnd;
 
-CUnknownPool<CUnknownWav14> usnd::CUnknownWav14::ms_oPool;
+CObjPool<CPCStreamSound> usnd::CPCStreamSound::ms_oPool;
 
-void usnd::CUnknownWav14::FUN_00427260(void)
+void usnd::CPCStreamSound::f_vReadStream(void)
 {
     EnterCriticalSection(&m_stCritSect);
 
@@ -26,7 +26,7 @@ void usnd::CUnknownWav14::FUN_00427260(void)
     LeaveCriticalSection(&m_stCritSect);
 }
 
-bool usnd::CUnknownWav14::fv_bUnknown8(void)
+bool usnd::CPCStreamSound::fv_bStartBuffer(void)
 {
     unsigned int uiSize = m_poSamples->f_uiGetSize();
     DSBPOSITIONNOTIFY a2_stNotify[2];
@@ -42,51 +42,51 @@ bool usnd::CUnknownWav14::fv_bUnknown8(void)
     {
         WAVEFORMATEX *p_stFormat = &m_poSamples->m_stFormat;
 
-        m_p_stBuffer = FUN_00424e30(p_stFormat, fv_uiGetFlags(), 2 * uiSize);
+        m_p_stBuffer = fn_p_stCreateBuffer(p_stFormat, fv_uiGetFlags(), 2 * uiSize);
     }
-    if (m_p_stBuffer && fs_bSetNotify(m_p_stBuffer, a2_stNotify, 2) && fv_bUnknownC(true) && fn_bPlay(m_p_stBuffer, true))
+    if (m_p_stBuffer && fs_bSetNotify(m_p_stBuffer, a2_stNotify, 2) && fv_bUpdate(true) && fn_bPlay(m_p_stBuffer, true))
         return true;
     return false;
 }
 
-bool usnd::CUnknownWav14::fv_bUnknownC(bool bUnknown)
+bool usnd::CPCStreamSound::fv_bUpdate(bool bFirst)
 {
-    if (!fn_bIsPlaying(m_p_stBuffer) && !bUnknown)
+    if (!fn_bIsPlaying(m_p_stBuffer) && !bFirst)
         return false;
     if (!fn_bSetPan(m_p_stBuffer, m_fPan))
         return false;
-    if ((!m_poStream || m_bSilent) && m_fUnknown1C >= 0.0f)
+    if ((!m_poStream || m_bSilent) && m_fFade >= 0.0f)
     {
-        m_fUnknown1C -= 0.2f;
-        if (m_fUnknown1C < 0.0f)
-            m_fUnknown1C = 0.0f;
+        m_fFade -= 0.2f;
+        if (m_fFade < 0.0f)
+            m_fFade = 0.0f;
     }
-    if (CUnknownWav13::fv_bUnknownC(bUnknown))
+    if (CPCSound::fv_bUpdate(bFirst))
     {
         bool bOk;
 
-        if (WaitForSingleObject(m_hEvent, 0) != WAIT_OBJECT_0 && !bUnknown)
+        if (WaitForSingleObject(m_hEvent, 0) != WAIT_OBJECT_0 && !bFirst)
             return true;
-        if (!bUnknown)
+        if (!bFirst)
         {
             m_iNbBytes -= m_poSamples->f_uiGetSize();
-            bOk = FUN_00427580();
+            bOk = f_bFillNextHalf();
         }
         else
-            bOk = FUN_004275d0();
+            bOk = f_bFillWithSilence();
         if (bOk)
             return m_iNbBytes > -2 * (int)m_poSamples->f_uiGetSize();
     }
     return false;
 }
 
-bool usnd::CUnknownWav14::FUN_00427580(void)
+bool usnd::CPCStreamSound::f_bFillNextHalf(void)
 {
-    FUN_00427260();
-    return FUN_00427640(m_poSamples->f_p_ucGetData(), m_poSamples->f_uiGetSize());
+    f_vReadStream();
+    return f_bWriteHalf(m_poSamples->f_p_ucGetData(), m_poSamples->f_uiGetSize());
 }
 
-bool usnd::CUnknownWav14::FUN_004275d0(void)
+bool usnd::CPCStreamSound::f_bFillWithSilence(void)
 {
     unsigned char *p_ucData = m_poSamples->f_p_ucGetData();
     unsigned int uiSize = m_poSamples->f_uiGetSize();
@@ -94,18 +94,18 @@ bool usnd::CUnknownWav14::FUN_004275d0(void)
     usnd_memset(p_ucData, 0, uiSize);
     m_iNbBytes = uiSize;
 
-    bool bOk = FUN_00427640(p_ucData, uiSize);
+    bool bOk = f_bWriteHalf(p_ucData, uiSize);
 
     if (bOk)
     {
         m_iNbBytes += uiSize;
-        bOk = FUN_00427640(p_ucData, uiSize);
+        bOk = f_bWriteHalf(p_ucData, uiSize);
     }
     return bOk;
 }
 
-bool usnd::CUnknownWav14::FUN_00427640(void *pv_Data, unsigned int uiSize)
+bool usnd::CPCStreamSound::f_bWriteHalf(void *pv_Data, unsigned int uiSize)
 {
     m_bSecondHalf = !m_bSecondHalf;
-    return FUN_00424f40(m_p_stBuffer, m_bSecondHalf ? uiSize : 0, pv_Data, uiSize);
+    return fn_bFillBuffer(m_p_stBuffer, m_bSecondHalf ? uiSize : 0, pv_Data, uiSize);
 }

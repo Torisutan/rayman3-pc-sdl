@@ -55,7 +55,7 @@ usnd::CUnknownWav5::CUnknownWav5(CPCWavResData &ro_ResData) : CWavResObj(ro_ResD
 
     m_poSample = po_File->FUN_0041d790();
     if (m_poSample && (ro_ResData.m_ucWavFlags & CWavResData::E_Loop))
-        ((CUnknownWav4 *)m_poSample)->FUN_00429458(true);
+        ((CPCStaticSample *)m_poSample)->FUN_00429458(true);
 }
 
 usnd::CUnknownWav5::~CUnknownWav5()

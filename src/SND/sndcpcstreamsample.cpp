@@ -43,15 +43,15 @@ void usnd::CPCStreamSample::fv_vConnectIn(CPulledBox *po_Source, unsigned int ui
 
 unsigned int usnd::CPCStreamSample::fv_uiOpenChannel(void)
 {
-    m_poSamples = new CUnknownWav11(m_uiNbSamples, m_oFormat, true);
-    m_poSound = new CUnknownWav14(m_poSamples);
+    m_poSamples = new CPCSamples(m_uiNbSamples, m_oFormat, true);
+    m_poSound = new CPCStreamSound(m_poSamples);
     return (unsigned int)m_poSound;
 }
 
 void usnd::CPCStreamSample::fv_vCloseChannel(unsigned int uiChannel)
 {
     fv_vStop(uiChannel);
-    m_poSound->m_bUnknown10 = true;
+    m_poSound->m_bDeleteWhenStopped = true;
     m_poSamples->f_vRemoveUser();
     m_poSound = NULL;
 }
@@ -63,15 +63,15 @@ bool usnd::CPCStreamSample::fv_bPlay(unsigned int uiChannel)
 
 bool usnd::CPCStreamSample::fv_bSetEopCB(unsigned int uiChannel, void (*pfn_vProc)(void *), void *pv_User)
 {
-    CUnknownWav14 *po_Sound = m_poSound;
+    CPCStreamSound *po_Sound = m_poSound;
 
-    po_Sound->m_poProc = new CUnknownWav12(pfn_vProc, pv_User);
+    po_Sound->m_poProc = new CEopCallback(pfn_vProc, pv_User);
     return true;
 }
 
 void usnd::CPCStreamSample::fv_vStop(unsigned int uiChannel)
 {
-    CUnknownWav14 *po_Sound = m_poSound;
+    CPCStreamSound *po_Sound = m_poSound;
 
     po_Sound->f_vSetStream(NULL);
     po_Sound->f_vStop();
@@ -89,12 +89,12 @@ void usnd::CPCStreamSample::fv_vResume(unsigned int uiChannel)
 
 bool usnd::CPCStreamSample::fv_bIsPlaying(unsigned int uiChannel)
 {
-    return m_poSound->m_poStream && (m_poSound->m_lState & (CUnknownWav14::ms_iUnknown20 | CUnknownWav14::ms_iUnknown10)) == 0;
+    return m_poSound->m_poStream && (m_poSound->m_lState & (CPCStreamSound::ms_iStateStopped | CPCStreamSound::ms_iStateToStop)) == 0;
 }
 
 void usnd::CPCStreamSample::fv_vSetVol(float f_Volume, unsigned int uiChannel)
 {
-    CUnknownWav14 *po_Sound = m_poSound;
+    CPCStreamSound *po_Sound = m_poSound;
 
     if (f_Volume < 0.0f)
         po_Sound->m_fVolume = 0.0f;

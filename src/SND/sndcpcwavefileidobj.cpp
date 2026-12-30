@@ -48,7 +48,7 @@ void usnd::CPCWaveFileIdObj::FUN_0041d590(void)
         const WAVEFORMATEX *p_stFormat = po_File->m_p_stFormat;
         CSrcFlow *po_Flow = new CMemSrcFlow(po_File->m_pvData, po_File->m_uiSize);
         CBaseSource *po_Source = NULL;
-        CUnknownWav4 *po_Sample = NULL;
+        CPCStaticSample *po_Sample = NULL;
 
         if (p_stFormat->wFormatTag == sSampleFormat::ms_iFormatPcm)
         {
@@ -56,7 +56,7 @@ void usnd::CPCWaveFileIdObj::FUN_0041d590(void)
             unsigned int uiNbSamples = po_File->m_uiSize / st_Format.m_uwNbBlockBytes;
 
             po_Source = new CPcmSource(st_Format, po_Flow, uiNbSamples, 0);
-            po_Sample = new CUnknownWav4(uiNbSamples, st_Format, false);
+            po_Sample = new CPCStaticSample(uiNbSamples, st_Format, false);
         }
         else if (p_stFormat->wFormatTag == sSampleFormat::ms_iFormatAdpcm)
         {
@@ -65,7 +65,7 @@ void usnd::CPCWaveFileIdObj::FUN_0041d590(void)
             unsigned int uiSize = po_File->m_p_stMpegInfo->m_uiOffset;
 
             po_Source = new CAdpcmSource(st_Format, po_Flow, uiNbSamples, uiSize, -1);
-            po_Sample = new CUnknownWav4(uiNbSamples, st_Format, false);
+            po_Sample = new CPCStaticSample(uiNbSamples, st_Format, false);
         }
         else if (p_stFormat->wFormatTag == sSampleFormat::ms_iFormatMpeg)
         {
@@ -73,7 +73,7 @@ void usnd::CPCWaveFileIdObj::FUN_0041d590(void)
             unsigned int uiNbSamples = po_File->m_p_stMpegInfo->m_uiNbSamples;
 
             po_Source = new CMpegSource(st_Format, po_Flow, uiNbSamples, 0, po_File->m_p_stMpegInfo->m_uiOffset);
-            po_Sample = new CUnknownWav4(uiNbSamples, st_Format, false);
+            po_Sample = new CPCStaticSample(uiNbSamples, st_Format, false);
         }
         po_Sample->fv_vConnectIn(po_Source, 0, 0);
         po_Sample->fv_bUnknown48();
