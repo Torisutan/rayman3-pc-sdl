@@ -23,6 +23,7 @@
 #include "GLI/Specif/PC_Quads.h"
 #include "GLI/Specif/PC_Surface.h"
 #include "VIG/Specif/PC_Vignette.h"
+#include "COL/CollElts.h"
 
 HWND GAM_fn_hGetMainWindow(void);
 
@@ -30,16 +31,8 @@ extern char GAM_g_szGameDirectory[];
 long __stdcall SND_fn_bAddDataDirectory(const char *czDir);
 void __stdcall FUN_0043a5a0(void *);
 void SND_fn_iInitSound(void *);
-char *__cdecl fn_szGetEngineDLLPath(void);
 void fn_vInitSoundStruct(void *p_vSndInit);
 void GLI_fn_vOpenBigFileTextures(char *p_szFileName);
-void __cdecl fn_vSetEngineDLLPath(char *szDirectory);
-void __cdecl fn_vSetLevelsDataPath(char *szDirectory);
-void __cdecl fn_vSetOptionsDataPath(char *szDirectory);
-void __cdecl fn_vSetSaveGameDataPath(char *szDirectory);
-void __cdecl fn_vSetSoundDataPath(char *szDirectory);
-void __cdecl fn_vSetVignettesDataPath(char *szDirectory);
-void __cdecl fn_vSetWorldDataPath(char *szDirectory);
 enum tdeDisplayFixMode_
 {
  DFM_DisplayAll       = 0xff,
@@ -55,21 +48,10 @@ enum tdeInputMode_
  IM_NumberOfMode
 };
 void FUN_00401100(long);
-void FUN_00442e80(void);
-void fn_vCreateVertexBuffersOfFamilies(long _lPass);
-void fn_vCreateVertexBuffersOfSectors(long _lViewport);
-unsigned char FUN_004475a0(void);
-void FUN_00554fc0(void);
-void FUN_004475c0(unsigned char bLoading);
-void FUN_00447620(unsigned char bLevelHasTransitionMemory);
 void __cdecl GLD_PC_fn_vRestartFrameTimer(void);
 void GLI_vComputeTextures(unsigned char ucMemoryChannel);
 extern char DAT_005d2b50[];
-void FUN_0044b150(void);
-void FUN_00454510(void);
-void fn_vStopEngineClock();
 void GAM_fn_vReadUbiIniFileForGame(void);
-void fn_vComputeTempDataPath(void);
 
 char gs_szApplicationName[] = "Rayman3";
 unsigned char DAT_005bd8c4 = 1;

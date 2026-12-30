@@ -171,4 +171,8 @@ void GEO_vCreateElementIndexedTriangles(ACP_tdxHandleOfObject hObject, short* p_
 #define GEO_C_xElementSprites							3
 #define GEO_C_xElementTMeshes							4
 
+struct GEO_tdstElementSpheres_ *GEO_p_stAllocElementSpheres(ACP_tdxIndex xNbSpheres);
+struct GEO_tdstElementAlignedBoxes_ *GEO_p_stAllocElementAlignedBoxes(ACP_tdxIndex xNbAlignedBoxes);
+void GEO_vGetVisualMaterialOfIndexedTriangles( ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, struct GLI_tdstMaterial_* *p_hMaterial);
+
 #endif

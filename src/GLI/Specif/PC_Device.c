@@ -25,6 +25,7 @@
 #include "GLI/Specif/PC_DrawBuf.h"
 #include "GLI/Specif/PC_DeviceState.h"
 #include "GLI/Specif/PC_DeviceCaps.h"
+#include "PLD/pld_call.h"
 
 #define GLI_C_lNbFrameRates 60
 long                         GLI_g_lDeviceIsFullScreen = 1;
@@ -55,7 +56,6 @@ static struct _stTimerCount  gs_stCurrentFrameCount;
 static unsigned char         DAT_005e6c44;
 static short                 gs_wFrameTimer;
 static long                  gs_lFrameRateIndex;
-short __stdcall TMR_fn_wGetTimerFrequency(short wTimerHandle, unsigned long *p_ulFrequency);
 
 static __inline long GLI_lGetTextureEffect(char* p_szName);
 
@@ -66,7 +66,6 @@ IDirect3DDevice8    *GLI_g_p_stD3DDevice;
 char                 GLI_g_szSnapShotFormat[] = "Bmp";
 struct FIL_tdstGF_   GLI_g_stSnapShot;
 
-unsigned char fn_bDoTransition(void);
 void FUN_00499620(void);
 void FUN_00497ab0(void);
 void FUN_00497580(void);

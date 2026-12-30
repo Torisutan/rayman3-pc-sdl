@@ -85,7 +85,6 @@ struct HIE_tdstSuperObject_* CAM_fn_hGetActiveCamera(i);
 
 #define PLA_M_hGetChannelMatrix(_uwChannel) \
     (gh_st3dData->hArrayOfChannels[_uwChannel].hZoomSupObject ? gh_st3dData->hArrayOfChannels[_uwChannel].hZoomSupObject->hGlobalMatrix : gh_st3dData->hArrayOfChannels[_uwChannel].hSupObject->hGlobalMatrix)
-void FUN_0058ab20(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstMatrix_* _p_stRotation, struct MTH3D_tdstVector_* _p_stTranslation);
 
 static struct stDeformationMatricesInfo_ DAT_005d2ce0[256];
 

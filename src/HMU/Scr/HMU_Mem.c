@@ -8,7 +8,6 @@
 #include "SVG.h"
 #include "LDR/Specif/u_memory.h"
 
-void* fn_p_vGenRealloc(void* p_vMemBlock, unsigned long ulSize, unsigned char ucChannel);
 
 struct sceGsStoreImage {
     unsigned char data[0x60];

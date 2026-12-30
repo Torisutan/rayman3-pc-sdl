@@ -18,16 +18,6 @@
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DrawList.h"
 
-ACP_tdxBool GLI_vAdjustCameraToMirror(struct GEO_tdstGeometricObject_ *, struct MAT_tdstTransformation_ *, struct MAT_tdstTransformation_ *, struct GLI_tdstCamera_ *, struct GLD_tdstViewportAttributes_ *, long);
-void GLI_vCopyCamera(struct GLI_tdstCamera_ *p_stDst, struct GLI_tdstCamera_ *p_stSrc);
-void GLI_vSetWaterplane(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stNormal, MTH_tdxReal xDistance);
-void GLI_vSetWaterplaneOff(void);
-void GLI_vSetWaterplaneOn(void);
-void GLI_vWaterplaneDisable2DSinus(void);
-void GLI_xAdjustCameraToViewport2(struct GLD_tdstDeviceAttributes_ *p_stDev, struct GLD_tdstViewportAttributes_ *p_stVpt, struct GLI_tdstCamera_ *p_stCam);
-ACP_tdxBool HIE_fn_bPopOnCameraMatrixStack(void);
-void HIE_fn_vPushOnCameraMatrixStack(struct HIE_tdstSuperObject_ *_hSprObj);
-void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt, struct HIE_tdstSuperObject_* _hSprObj , long _lDrawMask);
 
 static int bNotCreateDefaultMaterial;
 

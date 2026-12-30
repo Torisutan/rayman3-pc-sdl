@@ -19,4 +19,6 @@ void SHW_vClearCop0Register24(void);
 void SHW_vClearCop0Register24Sync(void);
 void shw_fn_vInternalDrawShadow(struct GLD_tdstViewportAttributes_* _p_stVpt, struct HIE_tdstSuperObject_* _hHandleOfCharacter, struct HIE_tdstSuperObject_* _hSprObjSector, int _lSectorDrawmask);
 
+void SHW_fn_vCloseShadow(short hDevice);
+
 #endif

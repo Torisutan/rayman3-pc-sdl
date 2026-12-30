@@ -199,7 +199,7 @@ struct AGO_Bitmap_ {
     float a_fCoords[4];
     unsigned long ulWidth;
     unsigned long ulHeight;
-    int p_vBitmapSurface;
+    struct IDirect3DSurface8 *p_stBitmapSurface;
     unsigned char ucDestinationViewport;
 };
 
@@ -622,9 +622,9 @@ void FUN_0049dde0(void)
 
     for (k = 0; k < 20; k++)
     {
-        if (!bFirstTime && g_stTheBitmaps[k].p_vBitmapSurface)
-            GLI_fn_vFreeSurfaceForBlit(&g_stTheBitmaps[k].p_vBitmapSurface);
-        g_stTheBitmaps[k].p_vBitmapSurface = NULL;
+        if (!bFirstTime && g_stTheBitmaps[k].p_stBitmapSurface)
+            GLI_fn_vFreeSurfaceForBlit(&g_stTheBitmaps[k].p_stBitmapSurface);
+        g_stTheBitmaps[k].p_stBitmapSurface = NULL;
     }
     bFirstTime = 0;
 }
@@ -750,10 +750,10 @@ void AddIconeWithUVs(MTH_tdxReal *V1, MTH_tdxReal *V2, MTH_tdxReal Num, void *Ma
     g_TheIcones[i].UVs[1][1] = UV2[1];
 }
 
-void FUN_0049e1b0(int NumeroVp, int Num, MTH_tdxReal *V1, MTH_tdxReal *V2, long p_vSurface, unsigned long ulWidth, unsigned long ulHeight)
+void AGO_fn_vSetBitmap(int NumeroVp, int Num, MTH_tdxReal *V1, MTH_tdxReal *V2, struct IDirect3DSurface8 *p_stSurface, unsigned long ulWidth, unsigned long ulHeight)
 {
-    if (g_stTheBitmaps[Num].p_vBitmapSurface)
-        GLI_fn_vFreeSurfaceForBlit(&g_stTheBitmaps[Num].p_vBitmapSurface);
+    if (g_stTheBitmaps[Num].p_stBitmapSurface)
+        GLI_fn_vFreeSurfaceForBlit(&g_stTheBitmaps[Num].p_stBitmapSurface);
 
     g_stTheBitmaps[Num].a_fCoords[0] = V1[0];
     g_stTheBitmaps[Num].a_fCoords[1] = V1[1];
@@ -761,7 +761,7 @@ void FUN_0049e1b0(int NumeroVp, int Num, MTH_tdxReal *V1, MTH_tdxReal *V2, long 
     g_stTheBitmaps[Num].a_fCoords[3] = V2[1];
     g_stTheBitmaps[Num].ulWidth = ulWidth;
     g_stTheBitmaps[Num].ulHeight = ulHeight;
-    g_stTheBitmaps[Num].p_vBitmapSurface = p_vSurface;
+    g_stTheBitmaps[Num].p_stBitmapSurface = p_stSurface;
     if (NumeroVp == 0)
         g_stTheBitmaps[Num].ucDestinationViewport = 0xFF;
     else
@@ -864,9 +864,9 @@ void AGO_fn_vDisplayBitmaps(struct GLD_tdstViewportAttributes_ *p_stVpt)
 
     for (i = 19; i >= 0; i--)
     {
-        if (g_stTheBitmaps[i].p_vBitmapSurface && (g_stTheBitmaps[i].ucDestinationViewport == g_ucCurrentViewport))
+        if (g_stTheBitmaps[i].p_stBitmapSurface && (g_stTheBitmaps[i].ucDestinationViewport == g_ucCurrentViewport))
         {
-            GLI_fn_vBlitSurfaceForBlitInBackBuffer((void *)g_stTheBitmaps[i].p_vBitmapSurface,
+            GLI_fn_vBlitSurfaceForBlitInBackBuffer(g_stTheBitmaps[i].p_stBitmapSurface,
                                                    g_stTheBitmaps[i].ulWidth, g_stTheBitmaps[i].ulHeight,
                                                    (long)(p_stVpt->iOffsetPosX + p_stVpt->dwWidth * (g_stTheBitmaps[i].a_fCoords[0] / 100.0f)),
                                                    (long)(p_stVpt->iOffsetPosY + p_stVpt->dwHeight * (g_stTheBitmaps[i].a_fCoords[1] / 100.0f)),

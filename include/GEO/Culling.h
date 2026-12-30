@@ -33,4 +33,6 @@ int GEO_lCullingSphere(struct GLD_tdstViewportAttributes_* p_stVpt, struct MTH3D
 #define GEO_C_lCullingRight			0x02
 #define GEO_C_lCullingUp				0x04
 
+long GEO_lCullingSphereNoMMM( struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stShereCenter, MTH_tdxReal xRadius, struct MAT_tdstTransformation_ *p_stMatrix, long _lCullingresult);
+
 #endif

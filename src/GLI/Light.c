@@ -10,7 +10,6 @@
 
 __inline long GLI_fn_bLightTouchesObject(struct GLI_tdstLight_ *p_stLight);
 
-MTH_tdxReal MAT_fn_xGetMaxScale(struct MAT_tdstTransformation_ *_hTransform);
 
 void GLI_vSetObjectLighted(struct GLI_tdstLight_ *p_stLight, unsigned char ucObjectLighted);
 

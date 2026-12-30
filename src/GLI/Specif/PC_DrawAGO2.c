@@ -54,7 +54,6 @@ struct AGO2_BeeParticle_
 
 #define C_Quads 2000
 
-void GLI_xRefreshAnimatedTexture(struct GLI_tdstMaterial_ *hMaterial);
 
 __inline float GLI_xRandom(float xMin, float xMax)
 {

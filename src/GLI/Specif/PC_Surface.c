@@ -9,20 +9,18 @@
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_Surface.h"
 #include "GLI/Specif/PC_TextureFormat.h"
+#include "GLI/Specif/PC_DrawObj.h"
 
 struct GLI_tdstTexture_ *__cdecl FUN_00471210(unsigned short uwHeight, unsigned short uwWidth);
 IDirect3DSurface8        *GLI_g_p_stRenderDepthStencil;
 IDirect3DSurface8        *GLI_g_p_stRenderSurface;
 struct GLI_tdstTexture_          *GLI_g_p_stRenderTexture;
-void TEX_vSetTextureCyclingMode (struct GLI_tdstTexture_ *_p_stTexture, unsigned char _ucNewCyclingMode );
-void TEX_vSetTextureTilingMode (struct GLI_tdstTexture_ *p_stTexture, BOOL bTilingX , BOOL bTilingY );
 
 IDirect3DSurface8        *GLI_g_p_stBackBuffer;
 struct GLI_tdstTexture_          *GLI_g_p_stBlitTexture;
 IDirect3DSurface8        *GLI_g_p_stDepthStencil;
 extern D3DFORMAT          GLI_g_eAdapterFormat;
 
-void __cdecl GLI_vDraw2DSpriteWithUVWithOptimization(struct GLD_tdstViewportAttributes_ *p_stVpt, float xLeft, float xRight, float xTop, float xBottom, float xU1, float xU0, float xV1, float xV0, ACP_tdxHandleOfMaterial hMaterial);
 ACP_tdxHandleOfMaterial   GLI_g_hBlitMaterial;
 
 long __cdecl FUN_00484ea0(D3DFORMAT eFormat)

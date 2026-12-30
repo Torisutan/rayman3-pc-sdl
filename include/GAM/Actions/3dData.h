@@ -295,4 +295,6 @@ float fn_x3dDataGetShadowScaleY(struct tdst3dData_* _h3dData)
 	return _h3dData->xShadowScaleY;
 }
 
+ACP_tdxBool fn_b3dDataCanComputeLight(struct HIE_tdstSuperObject_* hSprObj);
+
 #endif

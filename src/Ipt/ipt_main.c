@@ -17,7 +17,6 @@
 #include "RM3.h"
 #include "ERM.h"
 
-struct stDevice* __cdecl INO_PC_hCreateMouseDevice(unsigned short uwHistoricSize);
 short __cdecl INO_PC_wInitMouseState(struct stDevice *pDevice, short hDev);
 extern int IPT_PC_g_bMouseEnabled;
 

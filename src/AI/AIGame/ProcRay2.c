@@ -31,7 +31,6 @@ tdstExtendDatas4Ray stExtendDatas4Ray;
 	    M_EvalNextParameter(&stParam1); \
 		M_EvalNextParameter(&stParam2);
 
-struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucZoneType,unsigned short uwIndex,struct HIE_tdstSuperObject_ * hSuperObj);
 
 __inline float SPO_xCross(float _xA, float _xB, float _xC, float _xD)
 {

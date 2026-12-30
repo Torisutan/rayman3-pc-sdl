@@ -15,4 +15,8 @@ unsigned int MNC_fn_ulGetAreaChecksum(void);
 void MNC_fn_vDefaultDeallocator(void* pvPointer);
 void MNC_fn_vUnLoadAreaWithDeallocator(unsigned int _u32AreaId, void (*_fn_vDeallocator)(void*));
 
+int FUN_004ff000(void);
+void FUN_004ff390(void);
+long FUN_004ff4b0(void);
+
 #endif

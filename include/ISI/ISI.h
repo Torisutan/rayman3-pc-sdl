@@ -17,4 +17,7 @@ int ISI_fn_dGetVertexRLILODLightMapU(void* _hISI, short _xNumISILOD);
 void ISI_fn_vFreeISI(void* _hISI);
 short ISI_fn_xGetNbVertexRLILOD(void* _hISI, short _xNumISILOD);
 
+short ISI_fn_xGetNbVertexRLI(void* _hISI);
+float* FUN_005874e0(void* _hISI, short _xNumISILOD, short _xNbVertexRLI);
+
 #endif

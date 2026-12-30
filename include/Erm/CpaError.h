@@ -106,4 +106,6 @@ struct tdstErrorMsg_
 };
 #endif
 
+unsigned short Erm_fn_uwCheckError(unsigned char ucModuleId, unsigned long ulChannelId);
+
 #endif

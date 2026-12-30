@@ -45,4 +45,7 @@ void GLI_vApplyChangesToObjectVertices(ACP_tdxHandleOfObject hObject, unsigned c
 void FUN_00489b50(struct GEO_tdstGeometricObject_ *p_stObj);
 void FUN_00489e80(IDirect3DVertexBuffer8 *p_stVertexBuffer);
 
+struct IPO_tdstInstanciatedPhysicalObject_;
+void GLI_vResetVertexColorsForIPO(struct IPO_tdstInstanciatedPhysicalObject_ *p_stIPO);
+
 #endif

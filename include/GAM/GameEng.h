@@ -35,4 +35,6 @@ void fn_vTreatCameraHierarchy(struct HIE_tdstSuperObject_* hSuperObj, ACP_tdxBoo
 void fn_vTreatDynamicHierarchy(struct HIE_tdstSuperObject_* hSuperObj, struct HIE_tdstSuperObject_* hMainChar, struct MTH3D_tdstVector_* p_stMainCharTranslation);
 void fn_vTreatDynamicHierarchyOfPlatForms(struct HIE_tdstSuperObject_* hSuperObj);
 
+void FUN_00447130(void);
+
 #endif

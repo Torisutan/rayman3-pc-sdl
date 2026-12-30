@@ -27,19 +27,16 @@
 #include "LDR/Specif/u_string.h"
 #include "FIL/Specif/PC_File.h"
 #include "GLI/Specif/PC_Device.h"
+#include "DPT/DPT.h"
 
 extern struct IPT_tdstEntryElement_* DAT_005e6a24;
 extern struct IPT_tdstEntryElement_* DAT_005e6a28;
 
 extern int DAT_007a7914;
 extern int DAT_005e6a6c;
-void FUN_00466710(void);
 
 int FUN_00464c40(char* p_szLevelName, char* p_szSnapShotName);
-char* FUN_0055a930(void);
-void FUN_00468580(void);
 
-unsigned char FUN_0044ace0(char* p_szSaveName, struct SAV2_tdstHeader_* p_stHeader, struct _stat* p_stStat);
 
 long FUN_00464ce0(void);
 

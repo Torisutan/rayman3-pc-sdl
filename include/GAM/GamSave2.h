@@ -124,4 +124,8 @@ void SAV2_fn_xGetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumb
 
 void FUN_0044b440(char *p_szName);
 
+struct _stat;
+unsigned char FUN_0044ace0(char* p_szSaveName, struct SAV2_tdstHeader_* p_stHeader, struct _stat* p_stStat);
+void FUN_0044b150(void);
+
 #endif

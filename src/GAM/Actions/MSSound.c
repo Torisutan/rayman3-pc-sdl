@@ -19,8 +19,8 @@
 #include "SAI.h"
 #include "TXT.h"
 #include "SND.h"
+#include "SND/Inc/sndspace.h"
 
-void SND_CALL SND_fn_vGetDefaultRollOff(struct _RollOffParam* rolloff);
 
 #define C_Sound_SAIInitFlags ((unsigned short)0x0032)
 

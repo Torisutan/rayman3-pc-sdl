@@ -102,4 +102,11 @@ void fn_vNextSnapShot(void);
 void fn_vPreviousSnapShot(void);
 void fn_vReinitSpriteScale(void);
 
+short FUN_00466c10(int lControl);
+short FUN_00466c90(int lControl);
+void FUN_00466c50(int lControl, short wValue);
+void FUN_00466cd0(int lControl, short wValue);
+void FUN_00466710(void);
+void FUN_00468580(void);
+
 #endif

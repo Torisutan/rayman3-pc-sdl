@@ -51,4 +51,6 @@ void IPO_fn_vSetRLITransitionsBlocking(char _cBlocking);
 void IPO_fn_vSetRadiosityFromIndex(struct IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject, char _cRadiosityIndex);
 void IPO_fn_vUpdateAllIPOAfterTransition(struct HIE_tdstSuperObject_* _hSO);
 
+unsigned char FUN_00504dd0(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO, unsigned char _ucIndex);
+
 #endif

@@ -20,6 +20,8 @@
 #include "GEO.h"
 #include "COL.h"
 #include "GLI/Specif/PC_DrawObj.h"
+#include "GLI/Specif/PC_Quads.h"
+#include "ago/AGO_pub.h"
 
 unsigned char            GLI_g_a2_bVertexBufferLocked[2];
 long                     GLI_g_lCurrentVertexBuffer;
@@ -38,7 +40,6 @@ float                    g_BaseTimeForParticleAnimation;
 unsigned char            g_bHasTextureAnimationFinished;
 unsigned char            g_bTakeCareOfAnimationCoordination;
 unsigned char            g_bOneShotAnim;
-extern float             g_ffFrameTime;
 
 #define C_SpriteVertices 4000
 #define C_ScreenVertices 1000
@@ -68,8 +69,6 @@ extern struct MAT_tdstTransformation_ GLI_g_stInvertedCameraMatrix;
 
 BOOL                     DAT_005f5e0c;
 struct GLI_tdstMaterial_ DAT_005e6c58;
-void GLI_xRefreshAnimatedTexture(struct GLI_tdstMaterial_ *hMaterial);
-void GLI_Material_fn_vInitMultiTexturePart(ACP_tdxHandleOfMaterial _hVisualMat);
 typedef struct GLI_tdstSpriteToDraw_ {
     char  cType;
     struct GLI_tdstMaterial_ *hMaterial;
@@ -85,11 +84,7 @@ typedef struct GLI_tdstSpriteToDraw_ {
     } u;
     long  lColor;
 } GLI_tdstSpriteToDraw;
-float FUN_0047cd00(void);
-extern struct MTH3D_tdstVector_ GLI_g_stXVect;
-extern struct MTH3D_tdstVector_ GLI_g_stYVect;
 extern BOOL              DAT_005f5e30;
-IDirect3DIndexBuffer8   *FUN_0048f020(long lNbQuads);
 
 #define GLI_M_vTestSpriteVertices(_lNb) \
     if (((DAT_007eb1f0 + (_lNb)) & ~3) >= C_SpriteVertices) \
@@ -2657,7 +2652,6 @@ long FUN_004869f0(struct GEO_tdstGeometricObject_ *p_stObj)
 #define D3DVSDE_TEXCOORD1   8
 #define D3DVSDE_TEXCOORD2   9
 #define D3DVSDE_TEXCOORD3   10
-extern unsigned long     DAT_007e5adc;
 extern unsigned char     DAT_007db015;
 extern unsigned long     DAT_007e7d04;
 extern long              DAT_007e7d08;
@@ -2667,12 +2661,7 @@ extern unsigned long     DAT_007e7d20;
 extern unsigned long     DAT_007e7d24;
 extern unsigned long     DAT_007e7d28;
 extern unsigned long     DAT_007e7d2c;
-extern IDirect3DVertexBuffer8 *DAT_007e7d78[2];
-extern unsigned char     DAT_007d7c58;
-long FUN_004863a0(struct GLI_tdstMaterial_* p_stMaterial);
 unsigned long FUN_00486810(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
-void FUN_00480bd0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long *d_lUnknown);
-void FUN_00480c20(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
 
 long FUN_00486a30(struct GEO_tdstGeometricObject_ **d_hObjects, void **d_hRadiosities, void **d_pvUnknown, long lNbObjects, void *pvUnknown, long lUnknown)
 {

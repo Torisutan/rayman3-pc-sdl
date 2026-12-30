@@ -13,4 +13,6 @@ unsigned char SAI_fn_bRestoreAnElementFromList(struct SAI_tdstListEntry_* hListE
 struct SAI_tdstListEntry_* fn_hSearchAnElementInList(struct SAI_tdstInternalStructure_* p_stInternalStructure, void* p_vData, unsigned short eUserFlags);
 unsigned short SAI_fn_eVerifyFlags(unsigned short eFlags);
 
+void FUN_0058eeb0(void);
+
 #endif

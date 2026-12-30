@@ -23,6 +23,7 @@
 #include "GLI/Specif/PC_ShadowVol.h"
 #include "GLI/Specif/PC_Stencil.h"
 #include "GLI/Specif/PC_WaterEffect.h"
+#include "ago/AGO.h"
 
 #define GLI_M_vDrawElement(_p_stBuffers, _lStage, _eType, _lFirstIndex, _lNbPrimitives) \
     if ((_p_stBuffers)->a5_p_stUVBuffer[_lStage]) \
@@ -50,7 +51,6 @@
     if (!(ulFVF & D3DFVF_NORMAL)) \
         (_ucSize) -= 3; \
 }
-void GLI_vResetVertexColorsForIPO(struct IPO_tdstInstanciatedPhysicalObject_ *p_stIPO);
 void FUN_004974f0(void *p_stViewport, struct MTH3D_tdstVector_ *p_stPosition, struct GEO_tdstElementIndexedTriangles_ *p_stElement, struct GLI_tdstMaterial_ *p_stMaterial);
 void FUN_004979e0(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
 void FUN_00497a10(D3DMATRIX *p_stMatrix);
@@ -58,7 +58,6 @@ BOOL FUN_00497a40(void);
 void FUN_00497a70(void);
 void FUN_004995f0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, D3DMATRIX *p_stMatrix);
 
-extern unsigned int      SCT_g_DrawingMirrored;
 extern long              GLI_g_lDeviceIsFullScreen;
 extern long              GLI_g_lDeviceBPP;
 
@@ -66,12 +65,7 @@ unsigned char            DAT_0063be3c;
 IDirect3DVertexBuffer8  *DAT_0063be40;
 IDirect3DIndexBuffer8   *DAT_0063be44;
 
-void GLI_vEndWorldSprites(void);
 int GLI_vDrawWorldSpriteOpt(struct MTH3D_tdstVector_* pPosition, struct GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY, struct GLD_tdstViewportAttributes_* p_stVpt, char bUnknown);
-long FUN_004863a0(struct GLI_tdstMaterial_ *p_stMaterial);
-void GEO_vGetVisualMaterialOfIndexedTriangles(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, struct GLI_tdstMaterial_ **p_hMaterial);
-void FUN_0048c770(void);
-void FUN_00496290(struct GLI_tdstLight_ **d_p_stLights, struct GEO_tdstGeometricObject_ *p_stObj, long lNbLights, long lUnknown);
 
 long FUN_004928a0(struct GLI_tdstCamera_ *p_stCam);
 void FUN_00492980(ACP_tdxIndex xElement);
@@ -1090,7 +1084,6 @@ struct _D3DLIGHT8
 #define D3DMCS_COLOR1           1
 extern D3DMATERIAL8      GLI_g_stD3DMaterial;
 extern unsigned char     DAT_007e6418;
-extern unsigned char     DAT_0063bebc;
 extern unsigned long     DAT_005c0518;
 extern float             DAT_005f5e20;
 struct GEO_tdstColor_    DAT_0063be2c;

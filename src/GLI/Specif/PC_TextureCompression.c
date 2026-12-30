@@ -9,7 +9,6 @@
 #include "GLI/Specif/PC_TextureCompression.h"
 #include "GLI/Specif/PC_TextureFormat.h"
 
-unsigned char TEX_ucGetTextureQualityLevel (struct GLI_tdstTexture_ *p_stTexture);
 
 long FUN_00471880(struct GLI_tdstTexture_ *p_stTexture, long lFormat);
 

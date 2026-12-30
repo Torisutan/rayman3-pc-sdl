@@ -9,4 +9,7 @@ void FUN_0049a250(void);
 BOOL FUN_00499fe0(D3DCAPS8 *p_stCaps);
 long FUN_0049a3d0(struct GEO_tdstElementIndexedTriangles_* p_stElement);
 
+void FUN_00499fd0(unsigned long ulSize);
+BOOL FUN_0049a010(unsigned long ulParam);
+
 #endif

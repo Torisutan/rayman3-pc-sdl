@@ -3,8 +3,6 @@
 
 #include "ERM.h"
 
-void FUN_00441e40(void);
-void FUN_00442070(void);
 
 unsigned char g_ucVIDModuleId = C_ucModuleNotInitialized;
 int VID_g_bIsPlaying = 0;

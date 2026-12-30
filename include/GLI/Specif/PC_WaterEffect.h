@@ -16,4 +16,7 @@ void FUN_00491dc0(struct MTH3D_tdstVector_ *p_stPosition, float fRadius, unsigne
 void FUN_00492090(void);
 long FUN_00492580(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
 
+void FUN_004914f0(unsigned long ulSize);
+void FUN_004918b0(unsigned long ulFVF, float *p_xSource, unsigned long ulPrimitiveType, unsigned long ulNbVertices, unsigned long ulNbPrimitives, unsigned long ulBase);
+
 #endif

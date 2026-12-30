@@ -16,12 +16,6 @@ int GAM_PC_g_bQuitApplication;
 BOOL GLD_bClearDevice(short hDev);
 BOOL GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev,enum Synchro eSynchro);
 
-void GAM_fn_vClipCursor(void);
-void GAM_fn_vUnclipCursor(void);
-int GAM_fn_iPauseApplication(int _iReason);
-int GAM_fn_iRestoreApplication(int _iReason);
-void GAM_fn_vTreatMessages(void);
-void *fn_hGetDrawSemaphore(void);
 
 void fn_v_EngMain_ModuleInit(void)
 {

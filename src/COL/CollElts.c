@@ -5,8 +5,6 @@
 #include "IPT.h"
 #include "GEO.h"
 
-struct GEO_tdstElementSpheres_ *GEO_p_stAllocElementSpheres(ACP_tdxIndex xNbSpheres);
-struct GEO_tdstElementAlignedBoxes_ *GEO_p_stAllocElementAlignedBoxes(ACP_tdxIndex xNbAlignedBoxes);
 
 unsigned char DAT_005caf2c = 0xFF;
 

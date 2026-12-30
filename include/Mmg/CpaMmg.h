@@ -78,4 +78,8 @@ void fn_vStaFree(void* p_vMemBlock, unsigned char ucChannel);
 #define __CPAMMG_EXTERN extern
 #define unitAlloc unsigned long
 
+void *__cdecl Mmg_fn_p_vGiveTheBeginingAddress(unsigned short uwModuleBlockId);
+unsigned char __cdecl Mmg_fn_ucGiveChannelId(unsigned long ulThreadId, unsigned char ucGroupId);
+void* fn_p_vGenRealloc(void* p_vMemBlock, unsigned long ulSize, unsigned char ucChannel);
+
 #endif

@@ -14,4 +14,6 @@ void COL_vGetGameMaterialOfIndexedTriangles(struct COL_tdstCollideObject_* hObje
 void COL_vGetMinMaxPointOfIndexedAlignedBox(struct COL_tdstCollideObject_* hObject, short hElement, short xNumberOfAlignedBox, short* p_xMinPoint, short* p_xMaxPoint);
 void COL_vSetRadiusOfIndexedSphere(struct COL_tdstCollideObject_* hObject, short hElement, short xNumberOfSphere, float xRadius);
 
+void FUN_00554fc0(void);
+
 #endif

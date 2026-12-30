@@ -14,7 +14,6 @@
 typedef int     BOOL;
 
 #define MMG_PC_M_ulGetCurrentThreadId() GetCurrentThreadId()
-unsigned char Mmg_fn_ucGiveChannelId(unsigned long ulThreadId, unsigned char ucGroupId);
 
 
 static unsigned long GLD_PC_s_bSmoothWaitArmed = 0;
@@ -22,7 +21,6 @@ static unsigned long GLD_PC_s_ulSmoothWaitFrames = 0;
 static float         GLD_g_fTimerRatio = 0;
 unsigned char g_ucGLDModuleId = C_ucModuleNotInitialized;
 static unsigned short GLD_gs_wTimerForSmoothSyncro = 0xBEEFu;
-short __stdcall TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p_ulFrequency );
 
 static unsigned long g_bGLDBlockSwaping = 0;
 unsigned long DAT_005e6afc = 0;

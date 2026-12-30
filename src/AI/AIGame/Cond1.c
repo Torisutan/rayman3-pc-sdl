@@ -10,9 +10,6 @@
 #include "AI/AIGame/Specif/AITools.h"
 #include "SPO.h"
 
-ACP_tdxBool __cdecl fn_bTestTypeOfGameMaterial(struct GMT_tdstGameMaterial_* hGameMat, unsigned short xTestMask);
-
-unsigned char IPT_fn_bIsJoystickControlAvailable(void);
 
 __inline int MTH_bIsNull(float xValue)
 {

@@ -17,6 +17,9 @@
 #include "GLI/Specif/PC_DllInterface.h"
 #include "GLI/Specif/PC_DrawObj.h"
 #include "VIG/Specif/PC_Vignette.h"
+#include "SHW/ShadDraw.h"
+#include "SHW/ShwFunct.h"
+#include "VID/Specif/VID_Specif.h"
 
 void Erm_fn_vSetWndHdl4Request(HWND hWin);
 LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uiMsg, WPARAM wParam, LPARAM lParam);
@@ -40,16 +43,9 @@ extern int GAM_PC_g_bApplicationRunning;
 extern int VID_g_bIsPlaying;
 
 void FUN_00401100(unsigned char);
-long FUN_00485bd0(void);
-void VID_fn_vReleaseVideoTexture(void);
-void VID_fn_vRestoreVideoTexture(void);
-void fn_vCreateVertexBuffersOfFamilies(long _lViewport);
-void fn_vCreateVertexBuffersOfSectors(long _lViewport);
 void GLI_vReleaseAllD3DTextures(void);
 void GLI_vDownLoadAllTextures(void);
-void SHW_fn_vCloseShadow(short _hDevice);
 unsigned char fn_eGetEngineMode(void);
-void SHW_fn_vInitShadow(short _hGLDDevice, int bMustAlloc);
 int GLD_bCreateDevice(struct GLD_tdstDeviceAttributes_ *_p_stAttrib, short *_p_hDevice);
 
 HWND GAM_fn_hGetWindowHandle(void);
@@ -266,10 +262,6 @@ extern char GAM_g_szGameDirectory[];
 extern long GAM_g_bCompleteInstall;
 extern char Erm_g_szQuitText[];
 extern char Erm_g_szQuitButton[];
-void fn_v_EngMain_ModuleInit(void);
-void fn_v_EngMain_MainLoop(void);
-void fn_vCreateOneTrameThread(void);
-void fn_vClearMainDisplayScreen(void);
 char GAM_PC_g_szMutexName[256];
 
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR p_szCmdLine, int iShowCmd)

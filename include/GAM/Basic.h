@@ -57,4 +57,6 @@ void fn_vReputGameViewportCamera(void);
 
 extern struct stLoadingLevelProperty GAM_g_a_stLoadingLevel_Properties[2];
 
+void FUN_00444720(void);
+
 #endif

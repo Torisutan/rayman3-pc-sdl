@@ -184,4 +184,7 @@ void fn_vTXTAffichePause(int _lVMSOrPad, int DeconenctedPadId);
 void fn_vUpdateCharacterSkinList(struct tdst3dData_* h_3dData, struct GLI_tdstMaterial_* hMaterial, short _xSkinIndex);
 void GAM_fn_vAskToChangeLevelWithTransition(char* szNewLevelName);
 
+struct MAT_tdstTransformation_;
+void __cdecl fn_vUpdateSuperObjectAfter3DChanges( struct HIE_tdstSuperObject_ *_p_SuperObj, struct MAT_tdstTransformation_ *_hGLobalMovedMatrix, struct MTH3D_tdstVector_ *_p_stNewPosition, ACP_tdxBool _bIsAnActor);
+
 #endif

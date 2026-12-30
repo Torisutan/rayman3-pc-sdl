@@ -12,7 +12,6 @@
 extern unsigned char DAT_00754e51;
 extern char DAT_007d9e80[150][30];
 extern unsigned char DAT_007db014;
-void FUN_00444720(void);
 void FUN_00464a20(void);
 extern unsigned char g_ucDisplayWaypoints;
 

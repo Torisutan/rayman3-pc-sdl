@@ -30,4 +30,16 @@ void GLI_xSetMaterialType(ACP_tdxHandleOfMaterial hMaterial, unsigned int xMType
 int GLI_Material_fn_lSetTextureOp(ACP_tdxHandleOfMaterial _hVisualMat, int _lIndex, int _lTextureOp);
 void GLI_xSetMaterialTexture(ACP_tdxHandleOfMaterial hMaterial, struct GLI_tdstTexture_* p_stTexture);
 
+ACP_tdxBool GLI_xGetMultiTextureScrolling(ACP_tdxHandleOfMaterial hMaterial, long lNumberOfTexture, MTH_tdxReal *p_fUSpeed, MTH_tdxReal *p_fVSpeed);
+void GLI_xRefreshAnimatedTexture(ACP_tdxHandleOfMaterial hMaterial);
+long __cdecl FUN_004863a0(ACP_tdxHandleOfMaterial _hMaterial);
+void GLI_Material_fn_vInitMultiTexturePart(ACP_tdxHandleOfMaterial _hVisualMat);
+long __cdecl FUN_00486340(ACP_tdxHandleOfMaterial _hMaterial);
+long __cdecl FUN_00486370(ACP_tdxHandleOfMaterial _hMaterial);
+long __cdecl FUN_00486270(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex, struct GLI_tdstTexture_ *_p_stTexture);
+struct GLI_tdstTexture_ *__cdecl FUN_00486300(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex);
+void __cdecl GLI_xDeleteMaterial( ACP_tdxHandleOfMaterial hMaterial );
+void FUN_004863e0(struct GLI_tdstMaterial_ *p_stMaterial);
+long FUN_00485bd0(void);
+
 #endif

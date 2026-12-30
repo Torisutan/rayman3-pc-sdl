@@ -67,9 +67,6 @@ float g_YCenterStamp = 50.0f;
 float g_ScaleStamp = 6.0f;
 unsigned int g_aMaxHappyScoreByLevel[9] = { 20820, 44500, 25900, 58000, 55500, 26888, 26700, 43700, 48000 };
 
-struct IPT_tdstEntryElement_* __cdecl IPT_fn_hGetEntryActionHandleForOptions(char* szName);
-short FUN_00505770(struct IPT_tdstEntryElement_* _hElement);
-void FUN_005057a0(struct IPT_tdstEntryElement_* _hElement, short _swValue);
 int DAT_005e6a08 = 0;
 float DAT_005e6a0c = 0.0f;
 int g_IsIncreaseSelectedSpriteScale = 0;

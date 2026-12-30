@@ -23,4 +23,16 @@ extern struct tdstDataPath_ g_stDataPath;
 char* fn_szGetGameDataPath(void);
 void fn_vSetGameDataPath(char* _p_szPath);
 
+char* fn_szGetLevelsDataPath(void);
+char* FUN_0055a930(void);
+char* fn_szGetEngineDLLPath(void);
+void fn_vSetEngineDLLPath(char* _p_szPath);
+void fn_vSetLevelsDataPath(char* _p_szPath);
+void fn_vSetOptionsDataPath(char* _p_szPath);
+void fn_vSetSaveGameDataPath(char* _p_szPath);
+void fn_vSetSoundDataPath(char* _p_szPath);
+void fn_vSetVignettesDataPath(char* _p_szPath);
+void fn_vSetWorldDataPath(char* _p_szPath);
+void fn_vComputeTempDataPath(void);
+
 #endif

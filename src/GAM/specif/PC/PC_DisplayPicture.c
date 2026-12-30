@@ -9,9 +9,8 @@
 #include "FIL/Specif/PC_ConcatFile.h"
 #include "FIL/Specif/PC_File.h"
 #include "GLI/Specif/PC_Surface.h"
+#include "ago/AGO.h"
 
-void FUN_0049e1b0(int NumeroVp, int Num, MTH_tdxReal *V1, MTH_tdxReal *V2, long p_vSurface, unsigned long ulWidth, unsigned long ulHeight);
-void GLI_fn_vFreeSurfaceForBlit(IDirect3DSurface8 **pp_stSurface);
 void GLD_vBitmapConvert24bTo16bPixelFormat(unsigned char *p_ucDst, unsigned char *p_ucSrc, long lWidth, long lHeight);
 void GLD_vSetDefinedPixelFormat(struct GLD_stPixelFormat *p_stPixelFormat, short xFormatNumber);
 void GLD_vBitmapConvert16bPixelFormat(struct GLD_stPixelFormat *p_stDst, struct GLD_stPixelFormat *p_stSrc, unsigned char *p_ucBitMap, long lSize);
@@ -34,7 +33,7 @@ unsigned char GAM_fn_bLoadBitmapForAGO(int lNum, char *p_szPicture, unsigned cha
 
     if (ucType == 2)
     {
-        FUN_0049e1b0(0, lNum, &p_stPosition->xX, &p_stSize->xX, 0, 0, 0);
+        AGO_fn_vSetBitmap(0, lNum, &p_stPosition->xX, &p_stSize->xX, NULL, 0, 0);
         return 1;
     }
     if (ucType == 1)
@@ -98,7 +97,7 @@ unsigned char GAM_fn_bLoadBitmapForAGO(int lNum, char *p_szPicture, unsigned cha
     }
 
     FUN_00485000(p_stSurface, &p_ucBuffer);
-    FUN_0049e1b0(lViewport, lNum, &p_stPosition->xX, &p_stSize->xX, (long)p_stSurface, ulWidth, stGF.ulHeight);
+    AGO_fn_vSetBitmap(lViewport, lNum, &p_stPosition->xX, &p_stSize->xX, p_stSurface, ulWidth, stGF.ulHeight);
     FUN_0055af10(&stGF);
     return 1;
 }

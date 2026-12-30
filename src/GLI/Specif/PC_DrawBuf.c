@@ -21,14 +21,9 @@
 
 void FUN_00587860(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap);
 void FUN_00587b40(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fTable);
-short ISI_fn_xGetNbVertexRLI(void* _hISI);
 
-void FUN_0048aaa0(struct MTH3D_tdstVector_ *p_stOut, struct MTH3D_tdstVector_ *p_stIn, struct MTH3D_tdstVector_ *p_stNormal);
-void FUN_0048abf0(struct MTH3D_tdstVector_ *p_stOut, struct MTH3D_tdstVector_ *p_stIn, float xFactor);
-void FUN_0048adf0(struct MTH3D_tdstVector_ *p_stIn, struct MTH3D_tdstVector_ *p_stNormal);
 
 long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, long lNbPoints, unsigned char bShared);
-long FUN_004863a0(struct GLI_tdstMaterial_* p_stMaterial);
 void FUN_00497590(struct GEO_tdstElementIndexedTriangles_* p_stElement);
 long FUN_004975e0(struct GEO_tdstElementIndexedTriangles_* p_stElement);
 void FUN_00497980(struct GEO_tdstElementIndexedTriangles_* p_stElement);
@@ -527,17 +522,10 @@ long FUN_00488210(ACP_tdxHandleOfObject hObject, void* p_vUnknown1, void* p_vUnk
 }
 
 #include "ISI.h"
-extern unsigned long     DAT_007e5adc;
 extern long              DAT_007e639c;
 extern long              DAT_007e3a80;
-unsigned long FUN_00486810(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
-short ISI_fn_xGetNbVertexRLI(void *_hISI);
 void FUN_00587730(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap);
 void FUN_00587b40(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fTable);
-void FUN_004914f0(unsigned long ulSize);
-void FUN_004918b0(unsigned long ulFVF, float *p_xSource, unsigned long ulPrimitiveType, unsigned long ulNbVertices, unsigned long ulNbPrimitives, unsigned long ulBase);
-void FUN_00499fd0(unsigned long ulSize);
-BOOL FUN_0049a010(unsigned long ulParam);
 
 long FUN_00488260(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, long lNbPoints, unsigned char bUnknown)
 {

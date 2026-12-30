@@ -10,11 +10,9 @@
 
 #include "MTH.h"
 
-unsigned char FUN_00504dd0(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO, unsigned char _ucIndex);
 void ISI_ColGEOToISI(short *psDst, const float *pfSrc, long lCount);
 void ISI_ColISIToGEO(float *pfDst, const short *psSrc, long lCount);
 static struct GEO_tdstColor_ gs_a_stTabColor[10000];
-float *FUN_005874e0(void *_hISI, short _xNumISILOD, short _xNbVertexRLI);
 void GLI_xComputeLightForObject(struct GEO_tdstGeometricObject_ *p_stObj, struct GEO_tdstColor_ *Tab_stColor, long bShadows);
 void HIE_fn_vPopMatrix (void);
 void IPO_fn_vSetRadiosity(struct IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject, ACP_tdxHandleToRadiosity _hRadiosity);

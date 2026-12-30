@@ -20,7 +20,6 @@
 
 #include "SPO.h"
 
-unsigned char FUN_004475a0(void);
 
 struct _tdstAllRetObjectSound {
     int (*X)(int);

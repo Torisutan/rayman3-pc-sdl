@@ -16,10 +16,6 @@ char* DAT_005d2c68;
 unsigned long DAT_005d2c6c;
 unsigned long DAT_005d2c70;
 
-short FUN_00466c10(int lControl);
-short FUN_00466c90(int lControl);
-void FUN_00466c50(int lControl, short wKey);
-void FUN_00466cd0(int lControl, short wButton);
 
 void FUN_0044b240(void);
 

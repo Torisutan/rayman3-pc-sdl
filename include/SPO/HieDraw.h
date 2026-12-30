@@ -44,4 +44,6 @@ void HIE_fn_vSendSPOToFixViewport(GLD_tdxHandleToViewportAttributes _hVpt, struc
 void HIE_fn_vSendStaticWorldToViewport(GLD_tdxHandleToViewportAttributes _hVpt, struct HIE_tdstSuperObject_* _hSprObj, int _DrawMask, int _lCullingResult);
 void HIE_vSetCharactereRLI(unsigned char ucNbRLI, unsigned char ucIndex1, unsigned char ucIndex2, float xPercent);
 
+void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt, struct HIE_tdstSuperObject_ *_hSprObj , long _lDrawMask);
+
 #endif

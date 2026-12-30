@@ -7,6 +7,7 @@
 #include <stdio.h>
 #include <windows.h>
 #include "GLI/Specif/PC_Device.h"
+#include "TXT/DisplayText.h"
 
 #define Erm_M_PrintInfoWindow(szTxt1, szTxt2)
 
@@ -25,7 +26,6 @@ extern HWND GAM_PC_g_hMessageBoxWindow;
 char Erm_g_szQuitText[64];
 char Erm_g_szQuitButton[64];
 
-int FUN_00441d70(char *String, float x, float y, float z, unsigned int ulTextColor);
 
 unsigned char g_ucErmNbOfModule = 0;
 void (*p_fn_ExitAppliCallBack)(void) = NULL;

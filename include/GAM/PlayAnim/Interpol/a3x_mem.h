@@ -24,4 +24,6 @@ void fn_vReleaseMergeA3dGeneral(unsigned short _uwIndex);
 void fn_v_InitInterpol(void);
 void fn_v_InterpolBetweenKeys(struct tdstKeyFrame_* _p_stKey1, struct tdstKeyFrame_* _p_stKey2, struct tdstChannel_* _p_stChannel, struct stInterpolatedPosition* _p_stResult, unsigned char _bHierarchized, float _xT);
 
+void FUN_00454510(void);
+
 #endif

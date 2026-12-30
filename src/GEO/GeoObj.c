@@ -252,7 +252,6 @@ void GEO_vGetNormalOfGeometricObjectElement(ACP_tdxHandleOfObject hObject, ACP_t
 }
 
 #include "GLI/material.h"
-ACP_tdxBool GLI_xGetMultiTextureScrolling(ACP_tdxHandleOfMaterial, long, MTH_tdxReal *, MTH_tdxReal *);
 struct MTH2D_tdstMatrix_
 {
     struct MTH2D_tdstVector_ stCol_0;

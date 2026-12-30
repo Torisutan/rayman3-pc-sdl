@@ -16,7 +16,6 @@
 #define HIE_M_hGetGeoOfVisualSet(_hVisualSet) (GLI_vGetVisualSetLOD(_hVisualSet, 0, &VoidReal, &GeoHandle), GeoHandle)
 
 MTH_tdxReal COL_fn_xGetRadiusOfBoundingSphere(struct COL_tdstBoundingSphere_ *_hBoundingSphere);
-float MAT_fn_xGetMaxScale(struct MAT_tdstTransformation_ *_hTransform);
 
 unsigned int g_ulSpoMask = 0;
 struct GEO_tdstGeometricObject_* GeoHandle;

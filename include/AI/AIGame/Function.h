@@ -60,4 +60,9 @@ struct tdstNodeInterpret_* fn_p_st_TXT_Function(struct HIE_tdstSuperObject_* p_S
 void fn_vReInitAllDynamicActors(void);
 void fn_vReinitActors(struct HIE_tdstSuperObject_* hSuperObj);
 
+struct tdstNodeInterpret_ *fn_p_ExecuteVariable( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
+struct tdstNodeInterpret_ *FUN_004dcbd0(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
+struct tdstNodeInterpret_ *FUN_004dcbf0(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
+struct tdstNodeInterpret_ *FUN_004dcc10(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
+
 #endif

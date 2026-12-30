@@ -7,7 +7,6 @@
 #include "IPT.h"
 #include "PO.h"
 
-float *FUN_005874e0(void *_hISI, short _xNumISILOD, short _xNbVertexRLI);
 ACP_tdxHandleToRadiosity ISI_fn_hCreateISI(ACP_tdxIndex xNbLOD);
 struct ISI_tdstColor_ *ISI_fn_hCreateISILOD(ACP_tdxHandleToRadiosity hRLI, ACP_tdxIndex xLOD, ACP_tdxIndex xNbVertices);
 

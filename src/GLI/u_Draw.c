@@ -18,8 +18,6 @@
 
 char g_GLI_bForceAAAColor = 0;
 
-void FUN_0047cc80(MTH_tdxReal xAlpha);
-MTH_tdxReal FUN_0047cd00(void);
 extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
 extern unsigned long     DAT_007eb1f0;
 extern struct MAT_tdstTransformation_ GLI_g_stInvertedCameraMatrix;

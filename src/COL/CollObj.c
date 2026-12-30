@@ -8,8 +8,6 @@
 #include "HMU.h"
 #include "GEO.h"
 
-void GEO_xGrowSphereWithPoint( struct MTH3D_tdstVector_ *p_stOutCenter, MTH_tdxReal *p_xOutRadius, struct MTH3D_tdstVector_ *p_stInCenter, MTH_tdxReal xInRadius, struct MTH3D_tdstVector_ *p_stPoint);
-void GEO_xMergeSpheres( struct MTH3D_tdstVector_ *p_stOutCenter, MTH_tdxReal *p_xOutRadius, struct MTH3D_tdstVector_ *p_stCenterA, MTH_tdxReal xRadiusA, struct MTH3D_tdstVector_ *p_stCenterB, MTH_tdxReal xRadiusB);
 
 static int gs_pstGeoObject;
 

@@ -20,11 +20,10 @@
 #include "GLI/Specif/PC_TextureCompression.h"
 #include "GLI/Specif/PC_TextureFormat.h"
 #include "GLI/Specif/PC_DrawBuf.h"
+#include "GAM/transition.h"
 
 extern char g_szCDRomPath[];
 
-void FUN_00447860(void);
-void FUN_00447890(void);
 
 long GLI_gs_lConvertBufferMipMappingSizeInBytes;
 void *GLI_gs_p_ConvertBufferMipMapping;
@@ -37,10 +36,7 @@ long                  DAT_007e3a90;
 
 long g_lTextureMode = 6;
 
-long FUN_00486270(struct GLI_tdstMaterial_ *hMaterial, long lIndex, struct GLI_tdstTexture_ *p_stTexture);
-struct GLI_tdstTexture_ *FUN_00486300(struct GLI_tdstMaterial_ *hMaterial, long lIndex);
 void FUN_0045dc00(void *p_vBlock);
-void GLI_xDeleteMaterial( ACP_tdxHandleOfMaterial hMaterial );
 
 void GLI_vUnloadTexture(unsigned char ucChannel);
 void FUN_00471720(unsigned char ucChannel, int bReload);

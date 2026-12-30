@@ -52,4 +52,9 @@ void GLI_xGetCameraAspectAndRatio(struct GLI_tdstCamera_* p_stCam, float* p_xAlp
 #define GLI_C_lPersCamWithDistorsion    102
 #define GLI_C_lPersCamWithoutDistorsion 103
 
+struct GLD_tdstDeviceAttributes_;
+ACP_tdxBool GLI_vAdjustCameraToMirror( ACP_tdxHandleOfObject hHandleOfGometricMirror, struct MAT_tdstTransformation_ * hGlobalMatrixOfMirror, struct MAT_tdstTransformation_ * hGlobalMatrixOfCamera, struct GLI_tdstCamera_ *pstCamera, struct GLD_tdstViewportAttributes_ *p_stVpt, long lDrawModeMask);
+void GLI_vCopyCamera( struct GLI_tdstCamera_ *p_stCamDest ,struct GLI_tdstCamera_ *p_stCamSource );
+void GLI_xAdjustCameraToViewport2( struct GLD_tdstDeviceAttributes_ *p_stDev, struct GLD_tdstViewportAttributes_ *p_stVpt, struct GLI_tdstCamera_ *p_stCam );
+
 #endif

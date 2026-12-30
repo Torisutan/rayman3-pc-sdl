@@ -41,4 +41,7 @@ short __stdcall TMR_fn_wInitLibrary(void);
 #define C_wTimerStop            3
 #define C_wTimerUnused          0
 
+short __stdcall TMR_fn_wStopTimer( short wTimerHandle );
+short __stdcall TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p_ulFrequency );
+
 #endif

@@ -13,4 +13,7 @@ void fn_v_EngMain_MainLoop(void);
 void fn_v_EngMain_ModuleInit(void);
 void fn_v_EngMain_VBLCallback(void);
 
+void FUN_00401180(void);
+void fn_vClearMainDisplayScreen(void);
+
 #endif

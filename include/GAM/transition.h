@@ -46,4 +46,11 @@ void fn_vSetLevelHasTransitionMemory(unsigned char bValue);
 void fn_vSetTransitionBloc(int lBloc);
 void fn_vStopTransition(void);
 
+unsigned char FUN_004475a0(void);
+void FUN_004475c0(unsigned char bValue);
+void FUN_00447620(unsigned char bValue);
+void FUN_00447860(void);
+void FUN_00447890(void);
+void fn_vCreateOneTrameThread(void);
+
 #endif

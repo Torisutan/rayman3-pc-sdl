@@ -1,12 +1,12 @@
 #include "GLI.h"
 #include <stdlib.h>
 #include <string.h>
+#include "ago/AGO.h"
 
 struct tdstFogParams_ GLI_ga_stFogTable[GLI_C_lMaxFog];
 struct tdstFogParams_* GLI_gp_stCurrentFog = GLI_ga_stFogTable;
 struct tdstFogParams_* GLI_gp_stLastFog = GLI_ga_stFogTable + GLI_C_lMaxFog;
 
-extern char g_bForceWhiteFog;
 
 char GLI_cGlobalFogIsOn = 0;
 

@@ -26,4 +26,6 @@ void fn_vSaveEngineClock(void);
 void fn_vStartEngineClock(void);
 void fn_vFirstInitEngineClock(void);
 
+void fn_vStopEngineClock(void);
+
 #endif

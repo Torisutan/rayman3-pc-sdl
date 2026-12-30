@@ -10,8 +10,8 @@
 #include "SPO.h"
 
 #include "TEX.H"
+#include "SAI/SAI_Priv.h"
 
-void FUN_0058eeb0(void);
 
 void __cdecl fn_vFirstInitBrain(MS_tdxHandleToBrain h_Brain);
 

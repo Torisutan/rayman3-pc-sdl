@@ -33,4 +33,7 @@ struct tdstNodeInterpret_* fn_p_st_ActivationCondition(struct HIE_tdstSuperObjec
 struct tdstNodeInterpret_* fn_p_st_HandledCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* p_lValue);
 struct tdstNodeInterpret_* fn_p_st_UserEvent_IsSet(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int* _p_lValue);
 
+struct GMT_tdstGameMaterial_;
+ACP_tdxBool __cdecl fn_bTestTypeOfGameMaterial(struct GMT_tdstGameMaterial_* hGameMat, unsigned short xTestMask);
+
 #endif

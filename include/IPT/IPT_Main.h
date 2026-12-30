@@ -98,4 +98,9 @@ void IPT_fn_vStopFFBEffect(unsigned int ulCurrentTime, unsigned char ucPadNumber
 void IPT_fn_vStopPreCreatedFFBEffect(unsigned int ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber);
 void IPT_fn_vFirstInitInput(void);
 
+unsigned char IPT_fn_bIsJoystickControlAvailable(void);
+struct IPT_tdstEntryElement_ *__cdecl IPT_fn_hGetEntryActionHandleForOptions(char *szName);
+short FUN_00505770(struct IPT_tdstEntryElement_* _hElement);
+void FUN_005057a0(struct IPT_tdstEntryElement_* _hElement, short _swValue);
+
 #endif

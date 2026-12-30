@@ -12,4 +12,6 @@ unsigned char FUN_0048b170(void *p_vElement, long lUnknown);
 void FUN_0048ca60(void);
 void FUN_0048caa0(struct GLD_tdstViewportAttributes_ *p_stVpt);
 
+void FUN_0048c770(void);
+
 #endif

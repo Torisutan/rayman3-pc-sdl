@@ -29,9 +29,8 @@
 
 #include "SVG.h"
 #include "FIL/Specif/PC_File.h"
+#include "DPT/DPT.h"
 
-
-char *__cdecl fn_szGetLevelsDataPath(void);
 
 typedef unsigned char tdeEngineMode;
 

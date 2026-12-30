@@ -170,4 +170,6 @@ __inline float MAT_M_xGetMaxScale(struct MAT_tdstTransformation_* _hTransform)
     return MAT_fn_xGetMaxScaleNonOpt(_hTransform);
 }
 
+void HIE_fn_vPushOnCameraMatrixStack(struct HIE_tdstSuperObject_ *_hSprObj);
+
 #endif

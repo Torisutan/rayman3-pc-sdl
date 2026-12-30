@@ -32,8 +32,6 @@ unsigned char            DAT_005bfa11 = 0xFF;
 #define GLI_M_ulColor(_A, _R, _G, _B) \
     ((((((((unsigned long)(_A) << 8) | ((unsigned long)(long)(_R) & 0xFF)) << 8) | ((unsigned long)(long)(_G) & 0xFF)) << 8) | ((unsigned long)(long)(_B) & 0xFF)))
 
-void FUN_00494fb0(void);
-void GLI_xRefreshAnimatedTexture(struct GLI_tdstMaterial_ *hMaterial);
 
 void FUN_0047d3a0(void);
 

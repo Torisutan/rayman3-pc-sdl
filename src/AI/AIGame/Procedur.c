@@ -69,7 +69,6 @@ struct _stMenuPause {
 
 struct _stMenuPause myMenuPause;
 
-void fn_vResetCheapCharacterList(unsigned int ulInd);
 
 #define AI_C_VALID_GET  1
 

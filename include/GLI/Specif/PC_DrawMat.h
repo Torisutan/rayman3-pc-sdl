@@ -24,4 +24,8 @@ void FUN_00481c40(void);
 void FUN_00482420(void);
 void FUN_00482d60(void);
 
+struct GEO_tdstElementIndexedTriangles_;
+void FUN_00480bd0(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long *d_lUnknown);
+void FUN_00480c20(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
+
 #endif

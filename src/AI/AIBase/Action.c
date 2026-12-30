@@ -1,11 +1,9 @@
 #include "AI.h"
 
 #include "FMN.h"
+#include "AI/AIBase/ActParam.h"
 
-void __cdecl fn_vSetActionParamStateValue(unsigned char ucN, struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstState_ *hState);
 void __cdecl fn_vSetActionParamlValue(unsigned char ucN, struct HIE_tdstSuperObject_ *p_SuperObjPerso, long lValue);
-void __cdecl fn_vSetActionParamp_stVertex(unsigned char ucN, struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct MTH3D_tdstVector_ *p_stVertex);
-void __cdecl fn_vSetActionParamxValue(unsigned char ucN, struct HIE_tdstSuperObject_ *p_SuperObjPerso, float xValue);
 
 struct tdstNodeInterpret_ *__cdecl fn_p_stDefaultActionInit(struct HIE_tdstSuperObject_* p_SuperObjPerso,
                                                        struct tdstNodeInterpret_ *p_stTree)

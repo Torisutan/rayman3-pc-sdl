@@ -22,7 +22,6 @@
 extern int a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable];
 extern void (*a_p_fnCheatCodeFonction[PRF_C_lMaxNbCheatCodeVariable])(void);
 
-short __stdcall TMR_fn_wStopTimer( short wTimerHandle );
 
 unsigned long GAM_g_ulMatc = 0;
 unsigned long GAM_g_ulMai = 0;

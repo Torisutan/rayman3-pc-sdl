@@ -25,4 +25,6 @@ ACP_tdxBool HIE_fn_bPopMatrix(void);
 #define HIE_C_lMaxMatrixInStack	50
 #define OK 1
 
+ACP_tdxBool HIE_fn_bPopOnCameraMatrixStack(void);
+
 #endif

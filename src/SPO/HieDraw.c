@@ -57,14 +57,12 @@ struct HIE_tdstSuperObject_ *g_hFakeInstance;
     if(_hLight)                                             \
         GLI_vAddLightToViewport(_hVpt,_hLight);             \
 }
-long GEO_lCullingSphereNoMMM ( struct GLD_tdstViewportAttributes_ *p_stVpt , struct MTH3D_tdstVector_ *p_stShereCenter , MTH_tdxReal xRadius, struct MAT_tdstTransformation_ *p_stMatrix, long _lCullingresult );
 
 #define HIE_M_MustBeDisplayed(_lDrawMask)  \
   (( (_lDrawMask&GLI_C_lIsNotVisibleInRealWorld)     &&   (_lDrawMask&GLI_C_lIsNotDrawingInMirror) ) || \
    ( (_lDrawMask&GLI_C_lIsNotVisibleInSymetricWorld) &&  !(_lDrawMask&GLI_C_lIsNotDrawingInMirror) ))
 void HIE_fn_vPopMatrix (void);
 void HIE_fn_vPopOnCameraMatrixStack();
-void HIE_fn_vPushOnCameraMatrixStack(struct HIE_tdstSuperObject_ *_hSprObj);
 
 void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt, struct HIE_tdstSuperObject_ *_hSprObj , long _lDrawMask);
 
@@ -389,9 +387,6 @@ void FUN_0051c300(GLD_tdxHandleToViewportAttributes hVpt, struct HIE_tdstSuperOb
     }
 }
 
-ACP_tdxBool fn_b3dDataCanComputeLight(struct HIE_tdstSuperObject_* hSprObj);
-void __cdecl GLI_vSetLightActivityForChar(int iNum, unsigned char ucState);
-unsigned char GLI_bDoesLightAffectBV(struct GLI_tdstLight_ *p_stLight, struct MTH3D_tdstVector_ *p_stCenter, MTH_tdxReal xRadius);
 void FUN_00592150(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct MTH3D_tdstVector_ *_p_stAmbientColor, struct MTH3D_tdstVector_ *_p_stDirection, struct MTH3D_tdstVector_ *_p_stColor);
 void HIE_fn_vSendCharacterToViewport(struct GLD_tdstViewportAttributes_ *_hVpt, struct HIE_tdstSuperObject_ *_hSprObj, long _DrawMask, long _lCullingResult)
 {

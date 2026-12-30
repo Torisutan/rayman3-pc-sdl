@@ -13,8 +13,7 @@
 #include "GLI/Specif/PC_DrawList.h"
 #include "GLI/Specif/PC_DrawObj.h"
 #include "VIG/Specif/PC_Vignette.h"
-
-int GAM_fn_bIsApplicationRunning(void);
+#include "RM3/gameitf.h"
 
 
 void GLI_vRemoveScissors(void);

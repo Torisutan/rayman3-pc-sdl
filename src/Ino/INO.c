@@ -92,7 +92,6 @@ unsigned char INO_PC_ucCtrlDown;
 unsigned char INO_PC_ucShiftDown;
 unsigned char INO_PC_aucKeyboardLayoutName[0x20];
 
-unsigned short Erm_fn_uwCheckError(unsigned char ucModuleId, unsigned long ulChannelId);
 
 BOOL GLD_bIsDeviceHandleValid( GLD_tdhDevice ); extern void GLD_vInvalidateDeviceHandle( GLD_tdhDevice * );
 #define INO_PC_M_wReadMouse(pDevice)               INO_PC_wReadMouseDI(pDevice)

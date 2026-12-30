@@ -45,4 +45,6 @@ __inline struct HIE_tdstSuperObject_* fn_hGetChannelModule(struct tdstAChannel_*
     return _hChannel->hZoomSupObject ? _hChannel->hZoomSupObject : _hChannel->hSupObject;
 }
 
+struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex( unsigned char ucZoneType, unsigned short uwIndex, struct HIE_tdstSuperObject_* hSuperObj);
+
 #endif

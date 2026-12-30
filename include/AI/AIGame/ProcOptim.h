@@ -28,4 +28,6 @@ struct tdstNodeInterpret_* fn_p_stSetCheapCharacterTimer(struct HIE_tdstSuperObj
 struct tdstNodeInterpret_* fn_p_stTestCheapCharacterList(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 int lCreateCheapCharacterList(unsigned int ulMax, struct HIE_tdstSuperObject_* pRefObj);
 
+void fn_vResetCheapCharacterList(unsigned int ulInd);
+
 #endif

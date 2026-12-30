@@ -29,9 +29,6 @@ long AI_PAD_lCurXValue, AI_PAD_lCurYValue;
 extern int a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable];
 extern void (*a_p_fnCheatCodeFonction[PRF_C_lMaxNbCheatCodeVariable])(void);
 
-void fn_vUpdateSuperObjectAfter3DChanges(struct HIE_tdstSuperObject_ *_p_SuperObj, struct MAT_tdstTransformation_ *_hGLobalMovedMatrix, struct MTH3D_tdstVector_ *_p_stNewPosition, ACP_tdxBool _bIsAnActor);
-
-struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucType, unsigned short uwIndex, struct HIE_tdstSuperObject_ *hPerso);
 
 int COLANTIBUG_hHandleOfCharacter;
 

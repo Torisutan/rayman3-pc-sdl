@@ -9,6 +9,7 @@
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DrawList.h"
 #include "GLI/Specif/PC_DrawMat.h"
+#include "GLI/Specif/PC_DrawObj.h"
 
 extern struct MAT_tdstTransformation_ GLI_g_stInvertedCameraMatrix;
 
@@ -119,17 +120,10 @@ void FUN_00590af0(float *p_fDest, float *p_fA, float fScale)
 
 extern long              GLI_g_lCurrentVertexBuffer;
 extern IDirect3DVertexBuffer8 *GLI_g_p_stDynamicVertexBuffer;
-extern GLI_tdstSpriteVertex *DAT_007eb1ec;
 extern unsigned long     DAT_007eb1f0;
 extern unsigned long     DAT_005f5dec;
 extern BOOL              DAT_005f5e30;
-extern D3DMATRIX         DAT_005c0338;
 
-void GLI_vEndWorldSprites(void);
-void FUN_0047cdc0(void);
-void FUN_0047e9b0(void);
-void FUN_0047ea10(void);
-void FUN_00494e50(void);
 
 #define GLI_M_vLockSpriteVertices(_lNb) \
     if (((DAT_007eb1f0 + (_lNb)) & ~3) <= C_SpriteVertices) \

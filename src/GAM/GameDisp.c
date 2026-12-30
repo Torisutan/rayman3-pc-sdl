@@ -31,7 +31,6 @@
 unsigned char fn_bDisplaySky(struct HIE_tdstSuperObject_ *hSector, struct HIE_tdstSuperObject_ *hCamera, struct GLD_tdstViewportAttributes_ *p_stVpt);
 #define GAM_PC_M_bReleaseDrawSemaphore(hSemaphore) ReleaseSemaphore((hSemaphore), 1, 0)
 #define GAM_PC_M_ulWaitDrawSemaphore(hSemaphore)   WaitForSingleObject((hSemaphore), 0xFFFFFFFF)
-void FUN_00447130(void);
 
 extern char DAT_007d9e80[150][30];
 

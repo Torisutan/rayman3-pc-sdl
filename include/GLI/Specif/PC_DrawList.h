@@ -165,4 +165,6 @@ void FUN_00494f90(unsigned long ulColor);
 void GLI_vSetScissors(struct GLD_tdstViewportAttributes_ *p_stVpt);
 void FUN_00495940(struct MTH4D_tdstMatrix_ *p_stMatrix, struct MTH3D_tdstVector_ *d_stPoints, unsigned long ulNbPoints, struct GEO_tdstTripledIndex_ *d_stFaces, unsigned long ulNbFaces);
 
+void FUN_00494fb0(void);
+
 #endif

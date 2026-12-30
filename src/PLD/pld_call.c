@@ -50,9 +50,10 @@
 #include "VIG/Specif/PC_Vignette.h"
 #include "GLI/Specif/PC_DrawBuf.h"
 #include "GLI/Specif/PC_TextureFormat.h"
+#include "SHW/ShadDraw.h"
+#include "SHW/ShwFunct.h"
 void PLD_fn_vLoadFix(void);
 void GAM_fn_vReadUbiIniString(char *szSection, char *szKey, long lSize, char *szValue);
-void SHW_fn_vInitShadow(short _hGLDDevice, int bMustAlloc);
 void SND_fn_iSetNbMusicMarkerSlots(int iNbSlots);
 void SND_fn_p_stSetMusicMarkerSlots(struct stMusicMarkerSlot *p_stSlots);
 void FUN_00401100(void);
@@ -80,7 +81,6 @@ struct GLI_PC_stProgressUi
 };
 extern struct GLI_tdstTexture_ *GLI_g_p_stLightMapTexture;
 extern unsigned long     GLI_g_ulNumberOfVisualMaterials;
-void FUN_004863e0(struct GLI_tdstMaterial_ *p_stMaterial);
 
 #define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
 #define PLD_M_vRead(_xType, _xDest) \
@@ -95,7 +95,6 @@ void FUN_0049b9a0(long lType, long lNumber, char **p_pSource, void *p_vDest);
         _a_lTable[i] = *(long *)*_ppcCMBAddress; \
         *_ppcCMBAddress += 4; \
     }
-void SHW_fn_vCloseShadow(GLD_tdhDevice hDevice);
 
 struct stStructDef_ {
     unsigned short u32ActualSize;

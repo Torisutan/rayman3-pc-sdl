@@ -24,10 +24,10 @@
 #include "AI/AIGame/Specif/AITools.h"
 #include "LDR/Specif/u_script.h"
 #include "LDR/Specif/u_string.h"
+#include "MNC/load/loadarea.h"
 
 #define AI_FR2_xNormEpsilon (1.0e-9f)
 
-struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucZoneType,unsigned short uwIndex,struct HIE_tdstSuperObject_ * hSuperObj);
 
 void fn_vInternGetZDxCenter( struct HIE_tdstSuperObject_ *_hCharacter, GMT_tdxMask _xMask, unsigned char _ucZoneType, ACP_tdxBool _bInGlobalCoordinates, struct MTH3D_tdstVector_ *_p_stReturnVector );
 ACP_tdxBool __cdecl fn_vGetZoneCenter(struct COL_tdstCollideObject_ *_hGeoObj, struct MTH3D_tdstVector_ *_hZoneCenter);
@@ -40,10 +40,6 @@ __inline float MTH_xCross(float _a, float _b, float _c, float _d) { float _r; _r
 __inline unsigned char fn_ucIsMaskedMiscFlag(struct tdstStandardGame_* _hStdGame) { return (unsigned char)((_hStdGame->ucMiscFlags & 1) ? 1 : 0); }
 
 extern long DAT_00754f2c;
-void M2D_fn_vDisplayEndOfGameRecapPage(void);
-int FUN_004ff000(void);
-void FUN_004ff390(void);
-long FUN_004ff4b0(void);
 __inline HINSTANCE GotoURL(LPCTSTR url, int showcmd)
 {
     char key[MAX_PATH + MAX_PATH];

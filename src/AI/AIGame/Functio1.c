@@ -32,7 +32,6 @@ struct SECT_tdstCharElement_ {
     struct SECT_tdstCharElement_* p_stNextElement;
 };
 
-struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucZoneType,unsigned short uwIndex,struct HIE_tdstSuperObject_ * hSuperObj);
 
 unsigned int g_ulCollideTimeCounter = 0;
 unsigned int g_ulTypeMode = 0;
