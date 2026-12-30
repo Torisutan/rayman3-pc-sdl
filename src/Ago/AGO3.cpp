@@ -1104,7 +1104,7 @@ void AGO3_TurningFistSmoke::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_
     MTH3D_M_vCopyVector(&pSpriteData->stPosition, pPosition);
     if (m_a_ulNbAGOs[ulFist])
     {
-        pPrevious = &m_stSprite[ulFist][(ulFirstEntry + 63) & 63].stPosition;
+        pPrevious = &m_stSprite[ulFist][(ulFirstEntry + AGO3_C_ulFistSmokeSprites - 1) % AGO3_C_ulFistSmokeSprites].stPosition;       /* FIX(BUGS.md#29) */
         pSpriteData->ulNbIntermediates = (int)(0.5f + g_fTimeDifference / g_stEngineStructure.stEngineTimer.xFrameLength) - 1;
         if (pSpriteData->ulNbIntermediates > 5)
             pSpriteData->ulNbIntermediates = 5;
@@ -1149,7 +1149,7 @@ void AGO3_TurningFistSmoke::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_
         pSpriteData->a_ulType[i] = cvRandomDirection.Vector[2] >= 0.0f ? 0 : 1;
         pSpriteData->a_stSpritePosition[0][i].xZ = pPosition->xZ + cvRandomDirection.Vector[2];
     }
-    m_a_ulFirstFree[ulFist] = (m_a_ulFirstFree[ulFist] + 1) & 63;
+    m_a_ulFirstFree[ulFist] = (m_a_ulFirstFree[ulFist] + 1) % AGO3_C_ulFistSmokeSprites;       /* FIX(BUGS.md#29) */
     m_a_ulNbAGOs[ulFist]++;
 }
 
@@ -1180,7 +1180,7 @@ void AGO3_TurningFistSmoke::Process(void)
                 if (pSpriteData->fTransparency <= 0.0f)
                 {
                     m_a_ulNbAGOs[ulFist]--;
-                    m_a_ulFirstSet[ulFist] = (m_a_ulFirstSet[ulFist] + 1) & 0x3f;
+                    m_a_ulFirstSet[ulFist] = (m_a_ulFirstSet[ulFist] + 1) % AGO3_C_ulFistSmokeSprites;       /* FIX(BUGS.md#29) */
                 }
                 else
                 {
@@ -1212,7 +1212,7 @@ void AGO3_TurningFistSmoke::Process(void)
                     }
                 }
                 ulEntry++;
-                if (ulEntry == 50)
+                if (ulEntry == AGO3_C_ulFistSmokeSprites)
                 {
                     ulEntry = 0;
                     pSpriteData = &m_stSprite[ulFist][0];
@@ -1244,7 +1244,7 @@ void AGO3_TurningFistSmoke::Display(GLD_tdstViewportAttributes_* hVp)
         ulNbAGOs = m_a_ulNbAGOs[ulFist];
         if (ulNbAGOs)
         {
-            ulEntry = (m_a_ulFirstFree[ulFist] + 49) % 50;
+            ulEntry = (m_a_ulFirstFree[ulFist] + AGO3_C_ulFistSmokeSprites - 1) % AGO3_C_ulFistSmokeSprites;
             pSpriteData = &m_stSprite[ulFist][ulEntry];
             while (ulNbAGOs--)
             {
@@ -1273,7 +1273,7 @@ void AGO3_TurningFistSmoke::Display(GLD_tdstViewportAttributes_* hVp)
                 }
                 if (ulEntry == 0)
                 {
-                    ulEntry = 49;
+                    ulEntry = AGO3_C_ulFistSmokeSprites - 1;
                     pSpriteData = &m_stSprite[ulFist][ulEntry];
                 }
                 else
@@ -1342,7 +1342,7 @@ void AGO3_FistSmoke::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDire
         MTH3D_M_vCopyVector(&pSpriteData->a_stSpritePosition[0][i], pPosition);
     if (m_a_ulNbAGOs[ulFist])
     {
-        pPrevious = &m_stSprite[ulFist][ulFirstEntry == 0 ? 63 : ulFirstEntry - 1].stPosition;
+        pPrevious = &m_stSprite[ulFist][ulFirstEntry == 0 ? AGO3_C_ulFistSmokeSprites - 1 : ulFirstEntry - 1].stPosition;       /* FIX(BUGS.md#29) */
         stDiff.xX = pPrevious->xX - pPosition->xX;
         stDiff.xY = pPrevious->xY - pPosition->xY;
         stDiff.xZ = pPrevious->xZ - pPosition->xZ;
@@ -1403,7 +1403,7 @@ void AGO3_FistSmoke::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDire
         ulDirSwitch ^= 1;
     }
     m_a_ulFirstFree[ulFist]++;
-    if (m_a_ulFirstFree[ulFist] == 64)
+    if (m_a_ulFirstFree[ulFist] == AGO3_C_ulFistSmokeSprites)       /* FIX(BUGS.md#29) */
         m_a_ulFirstFree[ulFist] = 0;
     m_a_ulNbAGOs[ulFist]++;
 }
@@ -1433,7 +1433,7 @@ void AGO3_FistSmoke::Process(void)
                 if (pSpriteData->fTransparency <= 0.0f)
                 {
                     m_a_ulNbAGOs[ulFist]--;
-                    m_a_ulFirstSet[ulFist] = (m_a_ulFirstSet[ulFist] + 1) & 0x3f;
+                    m_a_ulFirstSet[ulFist] = (m_a_ulFirstSet[ulFist] + 1) % AGO3_C_ulFistSmokeSprites;       /* FIX(BUGS.md#29) */
                 }
                 else
                 {
@@ -1463,7 +1463,7 @@ void AGO3_FistSmoke::Process(void)
                     }
                 }
                 ulEntry++;
-                if (ulEntry == 50)
+                if (ulEntry == AGO3_C_ulFistSmokeSprites)
                 {
                     ulEntry = 0;
                     pSpriteData = &m_stSprite[ulFist][0];
@@ -1520,7 +1520,7 @@ void AGO3_FistSmoke::Display(GLD_tdstViewportAttributes_* hVp)
                 }
                 if (pSpriteData->ulNbIntermediates)
                 {
-                    pPreviousSpriteData = &m_stSprite[ulFist][ulEntry == 0 ? 63 : ulEntry - 1];
+                    pPreviousSpriteData = &m_stSprite[ulFist][ulEntry == 0 ? AGO3_C_ulFistSmokeSprites - 1 : ulEntry - 1];       /* FIX(BUGS.md#29) */
                     fTransparencyInterval = pPreviousSpriteData->fTransparency;
                     fSizeInterval = pPreviousSpriteData->fSize;
                     fTransparencyInterval = (fTransparencyInterval - fTransparency) / (float)pSpriteData->ulNbIntermediates;
@@ -1543,7 +1543,7 @@ void AGO3_FistSmoke::Display(GLD_tdstViewportAttributes_* hVp)
                     }
                 }
                 ulEntry++;
-                if (ulEntry == 50)
+                if (ulEntry == AGO3_C_ulFistSmokeSprites)
                 {
                     ulEntry = 0;
                     pSpriteData = &m_stSprite[ulFist][0];

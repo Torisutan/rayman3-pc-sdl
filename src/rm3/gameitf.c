@@ -321,6 +321,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR p_szCmdLi
 
     if (RegOpenKeyEx(HKEY_LOCAL_MACHINE, "SOFTWARE\\UBI SOFT\\RAYMAN 3", 0, KEY_READ, &hKey) == ERROR_SUCCESS)
     {
+        dwSize = sizeof(dwValue);       /* FIX(BUGS.md#30) */
         GAM_g_bCompleteInstall = RegQueryValueEx(hKey, "CompleteInstall", NULL, &dwType, (BYTE *)&dwValue, &dwSize) == ERROR_SUCCESS;
         if (hKey)
             RegCloseKey(hKey);

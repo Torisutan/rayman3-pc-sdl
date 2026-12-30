@@ -361,6 +361,7 @@ void FUN_00443fc0(void)
     hDrawSem = g_stEngineStructure.hDrawSem;
     for (ucIndex = 0; ucIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode; ucIndex++)
         a_xNear[ucIndex] = ((struct GLI_tdstSpecificAttributesFor3D_*)g_stEngineStructure.a_stFixViewportAttr[ucIndex].p_vSpecificToXD)->xNear;
+    a_xNear[4] = ((struct GLI_tdstSpecificAttributesFor3D_*)g_stEngineStructure.a_stFixViewportAttr[4].p_vSpecificToXD)->xNear;      /* FIX(BUGS.md#28) */
     stEngineTimer = g_stEngineStructure.stEngineTimer;
     if (fn_bLevelHadTransitionMemory())
     {

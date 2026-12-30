@@ -35,6 +35,10 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 25 | `SCT_fn_vSendSectorWhereIAmToViewport` (`SCT/Sectdraw.c`, retail: 0x005022cc) | None seen; in the menu lights and characters are sorted out by a random number. | The culling results are only calculated outside the menu, but used in it as well. | "Partly visible": every object is tested. |
 | 26 | `FUN_005051a0` (`Ipt/ipt_main.c`, retail: 0x005051f0) | None seen; the state of the first key is cleared at the start. | The loop over the pads and the mouse counts to 18, but starts at entry 2 of 19. | To the end of the array. |
 | 27 | `fn_vCreateVertexBuffersOfFamilies` (`GAM/Initeng.c`, retail: 0x00443057) | None seen; an object that is not in the table reads the word behind it. | The loop compares the entry before it asks whether the table goes on. | The other order. |
+| 28 | `FUN_00443fc0` (`GAM/specif/PC/Initeng.c`, retail: 0x004440f4) | None seen; after a change of level the fifth fixed viewport has a random near plane. | The near planes are kept for the players, 4 at most, but put back for the fifth viewport as well. | It is kept too. |
+| 29 | `AGO3_TurningFistSmoke`, `AGO3_FistSmoke` (`Ago/AGO3.cpp`, retail: 0x004aa1ab, 0x004aa44f, 0x004aa4ff, 0x004aae0f, 0x004aaebb) | From the 51st puff on the smoke of one fist overwrites that of the other, or the memory behind the effect. | The next entry turns over at 64, as in the effect they were copied from; the table has 50 and is drawn with 50. | 50 everywhere. |
+| 30 | Start of the program (`rm3/gameitf.c`, retail: 0x00401935) | "CompleteInstall" may count as missing. | The registry is asked with a size that was never set. | The size of the value. |
+| 31 | `PostponedPlay::fs_pPopLast` (`SND/sndpostponedplay.hpp`, retail: 0x0040da6a) | None in retail. A sound that waits may lose its last command when playing it lets another wait; another compiler may drop its data. | The entry is freed before it is used. | Freed after. |
 
 ## Open: a fix would change what the player sees, decided when the game runs
 
@@ -43,6 +47,7 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 13 | `fn_p_stListSort` (`AI/AIBase/List.c`) | The best value is not reset for the next place, so only the first place is sorted; the others are swapped at random. Rayman 2 has it too. Scripts choose targets with it. |
 | 14 | `FUN_0051c300` (`SPO/HieDraw.c:387`) | `!ulOptionFlags & 1` is meant as `!(ulOptionFlags & 1)`: with any other option set they are missing in mirrors. |
 | 15 | `fn_xIntersectSegmentWithRepositioningSuperObject` (`SPO/HiePick.c:89`) | `!bits & 0x200` is always 0: the custom bit never excludes an object. |
+| 32 | `AGO3_CustomRipple::Init` (`Ago/AGO3.cpp`, retail: 0x004afd29) | Only X of the direction is tested for 0 before the ripple starts: one that runs exactly along Y or Z is not drawn. Y and Z were probably meant as well. |
 
 ## Compared with Rayman 2 and not present
 

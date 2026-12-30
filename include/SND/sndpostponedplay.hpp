@@ -44,7 +44,6 @@ struct PostponedPlay
                 ms_pLast->m_pNext = 0;
             else
                 ms_pFirst = 0;
-            delete p;
         }
         return p;
     }

@@ -44,6 +44,7 @@ void PostponedPlay::fs_vSynchro(void)
         g_bUseMarkersForNextRequest = bBak;
         if (p->m_s32LastCmd != -1)
             p->m_pEActor->mfn_bExecute(p->m_s32LastCmd, p->m_pData->m_oTargetRes->m_oId);
+        delete p;       /* FIX(BUGS.md#31) */
         ms_uiCount++;
     }
     ms_uiCount = 0;

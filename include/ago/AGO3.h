@@ -511,13 +511,15 @@ struct AGO3_GrowingUVAnimatedFireBallMoving : AGO3_Part {
     void Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fParameter);
 };
 
+#define AGO3_C_ulFistSmokeSprites 50
+
 struct AGO3_FistSmoke : AGO3_Part {
     float m_fMainSize;
     unsigned int m_ulFist;
     unsigned int m_a_ulNbAGOs[2];
     unsigned int m_a_ulFirstFree[2];
     unsigned int m_a_ulFirstSet[2];
-    AGO3_FS_SpriteData m_stSprite[2][50];
+    AGO3_FS_SpriteData m_stSprite[2][AGO3_C_ulFistSmokeSprites];
     static int m_hHandle;
     void Display(GLD_tdstViewportAttributes_* hVp);
     void Process(void);
@@ -563,7 +565,7 @@ struct AGO3_TurningFistSmoke : AGO3_Part {
     unsigned int m_a_ulNbAGOs[2];
     unsigned int m_a_ulFirstFree[2];
     unsigned int m_a_ulFirstSet[2];
-    AGO3_TFS_SpriteData m_stSprite[2][50];
+    AGO3_TFS_SpriteData m_stSprite[2][AGO3_C_ulFistSmokeSprites];
     static AGO3_TurningFistSmoke* m_pAGO3_TFS_Object;
     static int m_bInProgress[2];
     static C_Vector m_a_stInitialSpriteDirection[2];
