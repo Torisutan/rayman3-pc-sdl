@@ -8,6 +8,7 @@
 #include "GLI/Init_Gli.h"
 #include "GLI.h"
 #include "GLI/Specif/DispMode.h"
+#include "GLI/Specif/GLI_Drivers.h"
 #include "GMT.h"
 #include "IPT.h"
 #include "MMG.h"
@@ -281,6 +282,8 @@ static int fn_bCreateMainWindow(int bFullScreen)
             iHeight = (int)(iHeight * f_Scale);
         }
     }
+    if (GLI_g_p_stDriver->bOpenGLWindow)
+        ulFlags |= SDL_WINDOW_OPENGL;
     gs_p_stWindow = SDL_CreateWindow(C_szTitle, iWidth, iHeight, ulFlags);
     if (gs_p_stWindow == NULL)
         return 0;

@@ -100,7 +100,7 @@ def tools():
         path = os.path.join(RUN, name)
         out.append(path)
         if not os.path.exists(path) or os.path.getmtime(path) < os.path.getmtime(c):
-            p = subprocess.run([os.path.join(r.BIN, "CL.EXE"), "/nologo", "/O2", *flags, "/Fo" + path + ".obj", "/Fe" + path, c, "user32.lib"],
+            p = subprocess.run([os.path.join(r.BIN, "CL.EXE"), "/nologo", "/O2", *flags, "/Fo" + path + ".obj", "/Fe" + path, c, "user32.lib", "gdi32.lib"],
                                env=r.ENV, capture_output=True, text=True, errors="replace")
             if p.returncode:
                 sys.exit(p.stdout)

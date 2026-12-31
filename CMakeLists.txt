@@ -43,8 +43,15 @@ if(R3_SANITIZE)
 endif()
 add_compile_definitions(WIN32 _CRT_SECURE_NO_WARNINGS _CRT_NONSTDC_NO_WARNINGS)
 
-file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.c src/*.cpp)
-add_executable(Rayman3 WIN32 ${SOURCES} src/rm3/Specif/PC_Rayman3.manifest)
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.c src/*.cpp GliGL3vf.dll/src/*.c)
+# the OpenGL driver carries its shaders
+set(GL_SHADERS "${CMAKE_SOURCE_DIR}/GliGL3vf.dll/shaders")
+set(GL_SHADERS_H "${CMAKE_BINARY_DIR}/shaders/GliGL3vf/GLI_Shaders.h")
+add_custom_command(OUTPUT "${GL_SHADERS_H}"
+    COMMAND "${CMAKE_COMMAND}" "-DOUT=${GL_SHADERS_H}" "-DNAMES=gs_szVertexShader;gs_szPixelShader"
+        "-DFILES=${GL_SHADERS}/GLI_FixedFunction.vert;${GL_SHADERS}/GLI_FixedFunction.frag" -P "${GL_SHADERS}/embed.cmake"
+    DEPENDS "${GL_SHADERS}/GLI_FixedFunction.vert" "${GL_SHADERS}/GLI_FixedFunction.frag" "${GL_SHADERS}/embed.cmake" VERBATIM)
+add_executable(Rayman3 WIN32 ${SOURCES} "${GL_SHADERS_H}" src/rm3/Specif/PC_Rayman3.manifest)
 if(R3_RTC)
     target_sources(Rayman3 PRIVATE tools/ref/rtc.cpp)
 endif()
@@ -62,7 +69,7 @@ if(R3_SANITIZE)
     set_source_files_properties(${CHECKED} PROPERTIES COMPILE_OPTIONS /fsanitize=address)
     target_compile_definitions(Rayman3 PRIVATE R3_SANITIZE)
 endif()
-target_include_directories(Rayman3 PRIVATE include src)
+target_include_directories(Rayman3 PRIVATE include src GliGL3vf.dll/include "${CMAKE_BINARY_DIR}/shaders")
 find_library(AVFORMAT avformat REQUIRED)     # ports/ffmpeg: only what reads Bink files
 find_library(AVCODEC avcodec REQUIRED)
 find_library(AVUTIL avutil REQUIRED)

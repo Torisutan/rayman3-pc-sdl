@@ -1,3 +1,15 @@
+#include <SDL3/SDL_stdinc.h>
 #include "GLI/Specif/GLI_Drivers.h"
 
+static const GLI_tdstDriver *const gs_a_p_stDrivers[] = { &GLI_g_stDriverD3D8, &GLI_g_stDriverGL3 };
+
 const GLI_tdstDriver *GLI_g_p_stDriver = &GLI_g_stDriverD3D8;
+
+void GLI_fn_vSelectDriver(const char *szName)
+{
+    unsigned long i;
+
+    for (i = 0; i < SDL_arraysize(gs_a_p_stDrivers); i++)
+        if (!SDL_strcasecmp(gs_a_p_stDrivers[i]->szName, szName))
+            GLI_g_p_stDriver = gs_a_p_stDrivers[i];
+}

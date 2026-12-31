@@ -528,6 +528,8 @@ static void fn_vDrawIndexedPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigne
 
 const GLI_tdstDriver GLI_g_stDriverD3D8 =
 {
+    "Direct3D8",
+    FALSE,
     fn_bCreateDevice,
     fn_vReleaseDevice,
     fn_vGetCaps,

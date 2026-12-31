@@ -40,6 +40,22 @@ texture coordinates from the second stream is made by the driver (`ulCreateVerte
 (bits per pixel of a window, stencil), `vGetCaps` tells the rest. Open: when no device can be made, the game goes on and crashes, as retail does; the
 own drivers need a message there. The window itself is SDL's (`rm3/Specif/sdl_gameitf.c`); `hWindow` is still the one of Windows.
 
+Step 2, state of 2026-12-31: the driver is there and draws everything the sessions show. `Renderer=OpenGL3` under `[Rayman3]` in `Ubi.ini` chooses it,
+`Direct3D8` is still what a game gets without the line (`GLI_fn_vSelectDriver`, before the window is made).
+- `gl_dev.c` context, own picture, showing it; `gl_draw.c` states, lights, drawing; `gl_buf.c`, `gl_tex.c`; the shaders are files in `shaders/`,
+  compiled into the program.
+- Everything is drawn into a picture of its own whose first line is the top one, as in Direct3D, so what is drawn into a texture is the right way up. It is
+  turned over and fitted into the window when it is shown.
+- Threads: none but those of the sound exist, loading screens are drawn by the game's own. The context stays with it.
+- Compared under Wine, both drivers in the software renderer of Mesa, every 20th picture by all pixels, `TexturesCompressed=0`: `moves` (900 pictures),
+  `swamp_60` and `knaar_10` (1000 each): mean difference below 0.005 of 255. One picture is off, the logo behind the video, stretched from 640 to 800:
+  D3DX places the points of its linear filter in another way (open; 2.4 % of the pixels by more than 8).
+- The driver says that it cannot do DXT: the textures are then used as they are in the file and have none of the blocks of the compression.
+  With `TexturesCompressed=1` (what the settings program writes) retail's picture is the worse one.
+- The harness counts and shoots the pictures of OpenGL too (`SwapBuffers`, `tools/ref/run.c`). There are no calls to compare.
+- Not tested: real graphics cards, a real monitor, full screen, focus lost in full screen, the snapshot key and the album. Open: becoming the default;
+  the message when there is no device.
+
 ## To watch
 - Textures with a palette: only the water circles and the heat haze have them, and no level of the game holds the textures that start these
   effects (`watereffect`, `_heatfx`; searched in all of `Gamedatabin`). The code stays, no session can test it.

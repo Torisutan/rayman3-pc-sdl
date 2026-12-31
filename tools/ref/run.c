@@ -207,16 +207,61 @@ static void *fn_pvPatch(void **p_pvSlot, void *pvNew)
     return pvOld;
 }
 
-static void fn_vShot(void *pDevice)
+static HWND gs_hGame;
+
+/* 32 bits a pixel, the first line is the top one */
+static void fn_vWriteShot(const BYTE *pBits, INT iPitch, UINT uiWidth, UINT uiHeight)
 {
-    struct { DWORD dwFormat, dwType, dwUsage, dwPool; UINT uiSize; DWORD dwMulti; UINT uiWidth, uiHeight; } d;
-    struct { INT iPitch; BYTE *pBits; } r;
-    void *pBack = NULL, *pCopy = NULL;
     char szPath[MAX_PATH + 32];
     BITMAPFILEHEADER f;
     BITMAPINFOHEADER h;
     FILE *pFile;
     UINT y;
+
+    sprintf(szPath, "%s_%05ld.bmp", gs_szProgram, gs_lFrame);
+    memset(&f, 0, sizeof(f));
+    memset(&h, 0, sizeof(h));
+    f.bfType = 0x4D42;
+    f.bfOffBits = sizeof(f) + sizeof(h);
+    f.bfSize = f.bfOffBits + uiWidth * uiHeight * 4;
+    h.biSize = sizeof(h);
+    h.biWidth = uiWidth;
+    h.biHeight = -(LONG)uiHeight;
+    h.biPlanes = 1;
+    h.biBitCount = 32;
+    pFile = fopen(szPath, "wb");
+    if (!pFile)
+        return;
+    fwrite(&f, sizeof(f), 1, pFile);
+    fwrite(&h, sizeof(h), 1, pFile);
+    for (y = 0; y < uiHeight; y++)
+        fwrite(pBits + y * iPitch, 4, uiWidth, pFile);
+    fclose(pFile);
+}
+
+/* the OpenGL driver has its own picture bound for reading when it shows it, the top line first; it is as large as the window here */
+static void fn_vShotOfGL(void)
+{
+    HMODULE hGL = GetModuleHandleA("opengl32.dll");
+    void (WINAPI *pfnRead)(int, int, int, int, unsigned, unsigned, void *) = (void (WINAPI *)(int, int, int, int, unsigned, unsigned, void *))GetProcAddress(hGL, "glReadPixels");
+    RECT r;
+    BYTE *pBits;
+
+    GetClientRect(gs_hGame, &r);
+    pBits = (BYTE *)calloc(r.right * 4, r.bottom);
+    if (pfnRead && pBits)
+    {
+        pfnRead(0, 0, r.right, r.bottom, 0x80E1, 0x1401, pBits);        /* GL_BGRA, GL_UNSIGNED_BYTE */
+        fn_vWriteShot(pBits, r.right * 4, r.right, r.bottom);
+    }
+    free(pBits);
+}
+
+static void fn_vShot(void *pDevice)
+{
+    struct { DWORD dwFormat, dwType, dwUsage, dwPool; UINT uiSize; DWORD dwMulti; UINT uiWidth, uiHeight; } d;
+    struct { INT iPitch; BYTE *pBits; } r;
+    void *pBack = NULL, *pCopy = NULL;
 
     if (((HRESULT (WINAPI *)(void *, UINT, DWORD, void **))M_Method(pDevice, 16))(pDevice, 0, 0, &pBack) < 0)
         return;
@@ -226,26 +271,7 @@ static void fn_vShot(void *pDevice)
         ((HRESULT (WINAPI *)(void *, void *, void *, UINT, void *, void *))M_Method(pDevice, 28))(pDevice, pBack, NULL, 0, pCopy, NULL);
         if ((d.dwFormat == 21 || d.dwFormat == 22) && ((HRESULT (WINAPI *)(void *, void *, void *, DWORD))M_Method(pCopy, 9))(pCopy, &r, NULL, 0x10) >= 0)
         {
-            sprintf(szPath, "%s_%05ld.bmp", gs_szProgram, gs_lFrame);
-            memset(&f, 0, sizeof(f));
-            memset(&h, 0, sizeof(h));
-            f.bfType = 0x4D42;
-            f.bfOffBits = sizeof(f) + sizeof(h);
-            f.bfSize = f.bfOffBits + d.uiWidth * d.uiHeight * 4;
-            h.biSize = sizeof(h);
-            h.biWidth = d.uiWidth;
-            h.biHeight = -(LONG)d.uiHeight;
-            h.biPlanes = 1;
-            h.biBitCount = 32;
-            pFile = fopen(szPath, "wb");
-            if (pFile)
-            {
-                fwrite(&f, sizeof(f), 1, pFile);
-                fwrite(&h, sizeof(h), 1, pFile);
-                for (y = 0; y < d.uiHeight; y++)
-                    fwrite(r.pBits + y * r.iPitch, 4, d.uiWidth, pFile);
-                fclose(pFile);
-            }
+            fn_vWriteShot(r.pBits, r.iPitch, d.uiWidth, d.uiHeight);
             ((HRESULT (WINAPI *)(void *))M_Method(pCopy, 10))(pCopy);
         }
         ((ULONG (WINAPI *)(void *))M_Method(pCopy, 2))(pCopy);
@@ -297,8 +323,17 @@ static void WINAPI h_GetSystemTimeAsFileTime(FILETIME *p)
         GetSystemTimeAsFileTime(p);
 }
 /* the C library and SDL ask for the newer clock by its name; without it they take the one above */
+static BOOL gs_bVisible;
+static void fn_vMute(void);
 static FARPROC WINAPI h_GetProcAddress(HMODULE hModule, const char *szName)
 {
+    if ((DWORD)szName >= 0x10000 && !strcmp(szName, "wglCreateContext"))        /* SDL gets ready for OpenGL: what Direct3DCreate8 is for the others */
+    {
+        fn_vLog("OpenGL");
+        gs_dwMainThread = GetCurrentThreadId();
+        if (!gs_bVisible)
+            fn_vMute();
+    }
     if (gs_bVirtual && (DWORD)szName >= 0x10000 && !strcmp(szName, "GetSystemTimePreciseAsFileTime"))
         return NULL;
     if ((DWORD)szName >= 0x10000 && !strcmp(szName, "TaskDialogIndirect"))      /* SDL then shows its boxes through the function below */
@@ -608,7 +643,6 @@ static HRESULT WINAPI h_DirectInput8Create(HINSTANCE a, DWORD b, const void *c, 
 
 /* What a hidden window of SDL takes for the one in front. R3_AWAY: at this picture another one is, for a second and a half of real time;
  * R3_CLOSE: at this picture the window is closed */
-static HWND gs_hGame;
 static BOOL gs_bInFront;
 static long gs_lAway, gs_lClose;
 static HWND WINAPI h_GetForegroundWindow(void) { return gs_bVisible || !gs_hGame ? GetForegroundWindow() : gs_bInFront ? gs_hGame : NULL; }
@@ -684,13 +718,9 @@ static void fn_vKeepPace(void)
     s_llNext.QuadPart = max(s_llNext.QuadPart, llNow.QuadPart - llFrequency.QuadPart / 60) + llFrequency.QuadPart / 60;
 }
 
-static HRESULT WINAPI h_Present(void *pDevice, const RECT *a, const RECT *b, HWND hWnd, const void *c)
+/* a picture is finished */
+static void fn_vCountPicture(void)
 {
-    static HRESULT hrLast;
-    HRESULT hr;
-
-    if (!fn_bMain())                    /* the pictures while a level loads are drawn by another thread, as many as there is time for */
-        return gs_pfnPresent(pDevice, a, b, hWnd, c);
     if (gs_bSound)
         fn_vKeepPace();
     gs_lFrame++;
@@ -707,6 +737,16 @@ static HRESULT WINAPI h_Present(void *pDevice, const RECT *a, const RECT *b, HWN
         gs_dwHash = 2166136261u;
         gs_dwDraws = gs_dwCalls = 0;
     }
+}
+
+static HRESULT WINAPI h_Present(void *pDevice, const RECT *a, const RECT *b, HWND hWnd, const void *c)
+{
+    static HRESULT hrLast;
+    HRESULT hr;
+
+    if (!fn_bMain())                    /* the pictures while a level loads are drawn by another thread, as many as there is time for */
+        return gs_pfnPresent(pDevice, a, b, hWnd, c);
+    fn_vCountPicture();
     if (gs_lShotEvery && gs_lFrame % gs_lShotEvery == 0)
         fn_vShot(pDevice);
     hr = gs_pfnPresent(pDevice, a, b, hWnd, c);
@@ -716,6 +756,23 @@ static HRESULT WINAPI h_Present(void *pDevice, const RECT *a, const RECT *b, HWN
         fn_vLog("Present %08lx", hr);
     hrLast = hr;
     return hr;
+}
+
+/* the port with its OpenGL driver */
+static BOOL WINAPI h_SwapBuffers(HDC hDC)
+{
+    BOOL bDone;
+
+    if (!fn_bMain())
+        return SwapBuffers(hDC);
+    gs_hGame = WindowFromDC(hDC);
+    fn_vCountPicture();
+    if (gs_lShotEvery && gs_lFrame % gs_lShotEvery == 0)
+        fn_vShotOfGL();
+    bDone = SwapBuffers(hDC);
+    if (gs_lFrame == gs_lEnd)
+        TerminateProcess(GetCurrentProcess(), 0);
+    return bDone;
 }
 
 static HRESULT WINAPI h_CreateDevice(void *pD3D, UINT uiAdapter, DWORD dwType, HWND hWnd, DWORD dwFlags, DWORD *p, void **ppDevice)
@@ -973,7 +1030,7 @@ static struct { const char *szName; void *pvNew; void **p_pvOld; } gs_a_stHook[]
     { "RegQueryValueExA", h_RegQueryValueExA, (void **)&o_RegQueryValueExA },
     { "RegCloseKey", h_RegCloseKey, (void **)&o_RegCloseKey }, { "CreateFileA", h_CreateFileA, (void **)&o_CreateFileA },
     { "LoadLibraryA", h_LoadLibraryA, (void **)&o_LoadLibraryA }, { "CreateMutexA", h_CreateMutexA },
-    { "CreateSemaphoreA", h_CreateSemaphoreA }, { "ExitProcess", h_ExitProcess, (void **)&o_ExitProcess }, { "Direct3DCreate8", h_Direct3DCreate8, (void **)&o_Direct3DCreate8 }
+    { "CreateSemaphoreA", h_CreateSemaphoreA }, { "ExitProcess", h_ExitProcess, (void **)&o_ExitProcess }, { "SwapBuffers", h_SwapBuffers }, { "Direct3DCreate8", h_Direct3DCreate8, (void **)&o_Direct3DCreate8 }
 };
 
 static void fn_vInstall(void)

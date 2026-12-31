@@ -8,11 +8,12 @@ You need your own copy of the game. This repository contains no game data and no
 
 ## Status
 
-Just started: **there is no game to run yet.** The decompiled source has never been linked as a whole and lacks 209 functions.
+The game runs on Windows, built with a current compiler (32 bits, SDL3 for window, input and sound). In the recorded test sessions it makes the same
+Direct3D calls as the original.
 
-- Done: untouched import, build with the original compiler, list of what is missing; the maths headers in portable C, bit-identical to
-  the original's x87 code in the functions tested so far
-- Next: make the program complete, then current compilers, SDL3, own OpenGL and Vulkan renderers, Linux, 64-bit
+- Done: complete program, current compilers, SDL3, FFmpeg for the videos, a table of entry points for renderers
+- In work: an own OpenGL 3.3 renderer (`Renderer=OpenGL3` in `Ubi.ini`); Direct3D 8 is still the default
+- Next: Vulkan, Linux, 64-bit
 
 Plan, findings and state: [docs/PLAN.md](docs/PLAN.md). Current work and counts: [docs/LOOP.md](docs/LOOP.md). Renderer: [docs/RENDERER.md](docs/RENDERER.md). Bugs of the original engine: [docs/BUGS.md](docs/BUGS.md). Errors of the
 decompilation: [docs/DECOMP_ERRORS.md](docs/DECOMP_ERRORS.md).

@@ -332,6 +332,9 @@ struct GLI_tdstDriverBuffer_;                   /* vertices or indices of 16 bit
 
 typedef struct GLI_tdstDriver_
 {
+    const char *szName;                         /* in Ubi.ini: Renderer */
+    ACP_tdxBool bOpenGLWindow;                  /* the window has to be made for it */
+
     ACP_tdxBool (*bCreateDevice)(struct GLI_tdstDriverDevice_ *p_stDevice);
     void (*vReleaseDevice)(void);
     void (*vGetCaps)(struct GLI_tdstDriverCaps_ *p_stCaps);
@@ -395,6 +398,8 @@ typedef struct GLI_tdstDriver_
     ((unsigned long)((((ulAlpha) & 0xFF) << 24) | (((ulRed) & 0xFF) << 16) | (((ulGreen) & 0xFF) << 8) | ((ulBlue) & 0xFF)))
 
 extern const GLI_tdstDriver GLI_g_stDriverD3D8;
+extern const GLI_tdstDriver GLI_g_stDriverGL3;      /* GliGL3vf.dll/ */
 extern const GLI_tdstDriver *GLI_g_p_stDriver;      /* the one in use */
+void GLI_fn_vSelectDriver(const char *szName);      /* before the window is made; a name nobody has changes nothing */
 
 #endif

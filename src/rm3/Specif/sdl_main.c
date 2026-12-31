@@ -5,6 +5,7 @@
 #include "DPT/userdir.h"
 #include "ERM.h"
 #include "FIL.h"
+#include "GLI/Specif/GLI_Drivers.h"
 #include "RM3.h"
 #include "RM3/Specif/sdl_gameitf.h"
 
@@ -14,6 +15,7 @@ int main(int argc, char *argv[])
     char szCmdLine[256] = "";
     char szLanguage[256];
     char szGliMode[256];
+    char szRenderer[64];
     int i;
 
     if (!DPT_fn_bFindGameFolder())
@@ -27,6 +29,8 @@ int main(int argc, char *argv[])
     if (GAM_fn_bIsSecondGame())
         return -1;
     FIL_fn_ulGetProfileString("Rayman3", "Gli_Mode", "", szGliMode, sizeof(szGliMode), DPT_fn_szGetUbiIniFile());
+    FIL_fn_ulGetProfileString("Rayman3", "Renderer", "", szRenderer, sizeof(szRenderer), DPT_fn_szGetUbiIniFile());
+    GLI_fn_vSelectDriver(szRenderer);
     for (i = 1; i < argc; i++)
     {
         SDL_strlcat(szCmdLine, argv[i], sizeof(szCmdLine));
