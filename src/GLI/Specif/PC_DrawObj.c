@@ -351,7 +351,7 @@ void GLI_vDrawSpriteOfObject(struct GLD_tdstViewportAttributes_ *p_stVpt, struct
         GLI_vSetMaterialStatesOfSortedElement();
         GLI_M_vTestSpriteVertices(4);
         GLI_fn_vTransformSpriteCenter(&p_stObj->d_stListOfPoints[p_stSprite->xCenterPoint], p_stWorld, (struct MTH3D_tdstVector_ *)p_stMatrix->a4_a4_f[3]);
-        GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, (D3DMATRIX *)p_stMatrix);
+        GLI_g_p_stDriver->vSetTransform(GLI_E_TransformWorld, (struct GLI_tdstMatrix_ *)p_stMatrix);
         GLI_M_vLockSpriteVertices(4);
         GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xX = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xX = -(GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xX = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xX = p_stSprite->hSprite->d_xSizeOfSprite->xX);
         GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xZ = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xZ = -(GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xZ = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xZ = p_stSprite->hSprite->d_xSizeOfSprite->xY);
@@ -390,7 +390,7 @@ void GLI_vDrawWorldTriangleWithUVs(struct GLD_tdstViewportAttributes_ *p_stVpt, 
         GLI_vSetMaterialStatesOfSortedElement();
     GLI_BIG_GLOBALS->p_stObj = NULL;
     GLI_M_vResetTextureTransform();
-    GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &GLI_g_stIdentityMatrix);
+    GLI_g_p_stDriver->vSetTransform(GLI_E_TransformWorld, &GLI_g_stIdentityMatrix);
     GLI_M_vLockSpriteVertices(3);
     for (i = 0; i < 3; i++)
     {
@@ -529,21 +529,19 @@ void GLI_vEndWorldSprites(void)
         GLI_vBeginDrawState();
         GLI_vSetMaterialStatesOfWorldSprites();
         GLI_BIG_GLOBALS->hCurrentMaterial = hSavedMaterial;
-        if (SUCCEEDED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &GLI_g_stIdentityMatrix)))
+        GLI_g_p_stDriver->vSetTransform(GLI_E_TransformWorld, &GLI_g_stIdentityMatrix);
+        GLI_vUnlockSpriteVertices();
+        GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, GLI_g_ulFirstSpriteVertex);
+        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stDynamicVertexBuffer, 24);
+        GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+        ulNbVertices = GLI_g_ulNextSpriteVertex - GLI_g_ulFirstSpriteVertex;
+        GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, ulNbVertices, 0, ulNbVertices / 2);
+        GLI_g_bLightingIsOff = FALSE;
+        GLI_g_ulFirstSpriteVertex = GLI_g_ulNextSpriteVertex;
+        if (((GLI_g_ulNextSpriteVertex + 4) & ~3) >= GLI_C_ulNbSpriteVertices)
         {
-            GLI_vUnlockSpriteVertices();
-            GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, GLI_g_ulFirstSpriteVertex);
-            GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stDynamicVertexBuffer, 24);
-            GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
-            ulNbVertices = GLI_g_ulNextSpriteVertex - GLI_g_ulFirstSpriteVertex;
-            GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, ulNbVertices, 0, ulNbVertices / 2);
-            GLI_g_bLightingIsOff = FALSE;
-            GLI_g_ulFirstSpriteVertex = GLI_g_ulNextSpriteVertex;
-            if (((GLI_g_ulNextSpriteVertex + 4) & ~3) >= GLI_C_ulNbSpriteVertices)
-            {
-                GLI_g_ulNextSpriteVertex = 0;
-                GLI_g_ulFirstSpriteVertex = 0;
-            }
+            GLI_g_ulNextSpriteVertex = 0;
+            GLI_g_ulFirstSpriteVertex = 0;
         }
     }
 }
@@ -680,8 +678,7 @@ long GLI_vDrawWorldPlanarSprite(struct MTH3D_tdstVector_ *p_stCenter, ACP_tdxHan
 void GLI_vDrawPlanarSprite(struct MTH3D_tdstVector_ *p_stCenter, MTH_tdxReal xSizeX, MTH_tdxReal xSizeY, void *p_vViewport, long lColor)
 {
     GLI_BIG_GLOBALS->p_stObj = NULL;
-    if (GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &GLI_g_stIdentityMatrix) < 0)
-        return;
+    GLI_g_p_stDriver->vSetTransform(GLI_E_TransformWorld, &GLI_g_stIdentityMatrix);
     GLI_vEndWorldSprites();
     GLI_vSetZWriteOfMaterial();
     GLI_vSetMaterialStatesOfSortedElement();
@@ -803,7 +800,7 @@ long GLI_vDrawWorldOrthoPlanarSpriteColor(struct MTH3D_tdstVector_ *p_stCenter, 
 
 void GLI_vDrawOrientedSprite(struct MTH3D_tdstVector_ *p_stCenter, MTH_tdxReal xSizeX, MTH_tdxReal xSizeY, void *p_vViewport, long lColor, struct MTH3D_tdstVector_ *p_stAxisX, struct MTH3D_tdstVector_ *p_stAxisZ)
 {
-    D3DMATRIX *p_stMatrix = (D3DMATRIX *)GLI_BIG_GLOBALS->a4_a4_fSpriteWorldMatrix;
+    struct GLI_tdstMatrix_ *p_stMatrix = (struct GLI_tdstMatrix_ *)GLI_BIG_GLOBALS->a4_a4_fSpriteWorldMatrix;
     struct MTH3D_tdstVector_ stAxisY;
 
     GLI_BIG_GLOBALS->p_stObj = NULL;
@@ -813,22 +810,21 @@ void GLI_vDrawOrientedSprite(struct MTH3D_tdstVector_ *p_stCenter, MTH_tdxReal x
     GLI_M_vTestSpriteVertices(4);
     GLI_M_vResetTextureTransform();
     MTH3D_M_vCrossProductVectorWithoutBuffer(&stAxisY, p_stAxisX, p_stAxisZ);
-    p_stMatrix->m[0][0] = p_stAxisX->xX;
-    p_stMatrix->m[0][1] = p_stAxisX->xY;
-    p_stMatrix->m[0][2] = p_stAxisX->xZ;
-    p_stMatrix->m[1][0] = p_stAxisZ->xX;
-    p_stMatrix->m[1][1] = p_stAxisZ->xY;
-    p_stMatrix->m[1][2] = p_stAxisZ->xZ;
-    p_stMatrix->m[2][0] = stAxisY.xX;
-    p_stMatrix->m[2][1] = stAxisY.xY;
-    p_stMatrix->m[2][2] = stAxisY.xZ;
-    p_stMatrix->m[0][3] = p_stMatrix->m[1][3] = p_stMatrix->m[2][3] = 0.0f;
-    p_stMatrix->m[3][0] = p_stCenter->xX;
-    p_stMatrix->m[3][1] = p_stCenter->xY;
-    p_stMatrix->m[3][2] = p_stCenter->xZ;
-    p_stMatrix->m[3][3] = 1.0f;
-    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, (D3DMATRIX *)p_stMatrix)))
-        return;
+    p_stMatrix->a4_a4_x[0][0] = p_stAxisX->xX;
+    p_stMatrix->a4_a4_x[0][1] = p_stAxisX->xY;
+    p_stMatrix->a4_a4_x[0][2] = p_stAxisX->xZ;
+    p_stMatrix->a4_a4_x[1][0] = p_stAxisZ->xX;
+    p_stMatrix->a4_a4_x[1][1] = p_stAxisZ->xY;
+    p_stMatrix->a4_a4_x[1][2] = p_stAxisZ->xZ;
+    p_stMatrix->a4_a4_x[2][0] = stAxisY.xX;
+    p_stMatrix->a4_a4_x[2][1] = stAxisY.xY;
+    p_stMatrix->a4_a4_x[2][2] = stAxisY.xZ;
+    p_stMatrix->a4_a4_x[0][3] = p_stMatrix->a4_a4_x[1][3] = p_stMatrix->a4_a4_x[2][3] = 0.0f;
+    p_stMatrix->a4_a4_x[3][0] = p_stCenter->xX;
+    p_stMatrix->a4_a4_x[3][1] = p_stCenter->xY;
+    p_stMatrix->a4_a4_x[3][2] = p_stCenter->xZ;
+    p_stMatrix->a4_a4_x[3][3] = 1.0f;
+    GLI_g_p_stDriver->vSetTransform(GLI_E_TransformWorld, (struct GLI_tdstMatrix_ *)p_stMatrix);
     GLI_M_vLockSpriteVertices(4);
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition.xX = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xX = -xSizeX;
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xX = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xX = xSizeX;
@@ -856,8 +852,7 @@ void GLI_vDrawQuad(struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_
     GLI_vEndWorldSprites();
     GLI_vSetMaterialStatesOfSortedElement();
     GLI_M_vTestSpriteVertices(4);
-    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &GLI_g_stIdentityMatrix)))
-        return;
+    GLI_g_p_stDriver->vSetTransform(GLI_E_TransformWorld, &GLI_g_stIdentityMatrix);
     GLI_M_vLockSpriteVertices(4);
     GLI_BIG_GLOBALS->p_stObj = NULL;
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition = *p_stA;
@@ -1022,8 +1017,7 @@ void GLI_vDrawWorldTwoTrianglesWithUVs(struct GLD_tdstViewportAttributes_ *p_stV
         GLI_vSetMaterialStatesOfSortedElement();
     }
     GLI_M_vTestSpriteVertices(12);
-    if (GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &GLI_g_stIdentityMatrix) < 0)
-        return;
+    GLI_g_p_stDriver->vSetTransform(GLI_E_TransformWorld, &GLI_g_stIdentityMatrix);
     GLI_BIG_GLOBALS->p_stObj = NULL;
     GLI_M_vLockSpriteVertices(6);
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition = *p_stA;
@@ -1135,7 +1129,7 @@ void GLI_vDrawWorldSemiLookatSprite(struct MTH3D_tdstVector_ *p_stA, struct MTH3
         GLI_vSetZWriteOfMaterial();
         GLI_vSetMaterialStatesOfSortedElement();
     }
-    GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &GLI_g_stIdentityMatrix);
+    GLI_g_p_stDriver->vSetTransform(GLI_E_TransformWorld, &GLI_g_stIdentityMatrix);
     if (bFading)
     {
         GLI_M_vLockSpriteVertices(12);
@@ -1314,7 +1308,7 @@ void GLI_vDrawWorldSemiLookatSpriteWithUVs(struct MTH3D_tdstVector_ *p_stA, stru
         GLI_vSetZWriteOfMaterial();
         GLI_vSetMaterialStatesOfSortedElement();
     }
-    GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &GLI_g_stIdentityMatrix);
+    GLI_g_p_stDriver->vSetTransform(GLI_E_TransformWorld, &GLI_g_stIdentityMatrix);
     GLI_M_vLockSpriteVertices(6);
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xX = stCentre.xX - stAxisX.xX - stAxisZ.xX;
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition.xY = stCentre.xY - stAxisX.xY - stAxisZ.xY;
@@ -2280,7 +2274,7 @@ void GLI_vDrawCinemascopeBands(struct GLD_tdstViewportAttributes_ *p_stVpt, unsi
 
 void GLI_vDrawWorldOrthoPlanarOrientedSprite(struct MTH3D_tdstVector_ *p_stCenter, ACP_tdxHandleOfMaterial hMaterial, MTH_tdxReal xSizeX, MTH_tdxReal xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stAxisX, struct MTH3D_tdstVector_ *p_stAxisZ, MTH_tdxReal xAngle)
 {
-    D3DMATRIX *p_stMatrix;
+    struct GLI_tdstMatrix_ *p_stMatrix;
     struct MTH3D_tdstVector_ stAxisY;
     long lDrawModeMask;
     struct MTH3D_tdstVector_ stCorner;
@@ -2299,29 +2293,28 @@ void GLI_vDrawWorldOrthoPlanarOrientedSprite(struct MTH3D_tdstVector_ *p_stCente
     GLI_vSetZWriteOfMaterial();
     GLI_vSetMaterialStatesOfSortedElement();
     GLI_BIG_GLOBALS->xWaterPlaneDistance = 0;
-    p_stMatrix = (D3DMATRIX *)GLI_BIG_GLOBALS->a4_a4_fSpriteWorldMatrix;
+    p_stMatrix = (struct GLI_tdstMatrix_ *)GLI_BIG_GLOBALS->a4_a4_fSpriteWorldMatrix;
     GLI_BIG_GLOBALS->p_stObj = NULL;
     GLI_vEndWorldSprites();
     GLI_vSetMaterialStatesOfSortedElement();
     GLI_M_vTestSpriteVertices(4);
     GLI_M_vResetTextureTransform();
     MTH3D_M_vCrossProductVectorWithoutBuffer(&stAxisY, p_stAxisX, p_stAxisZ);
-    p_stMatrix->m[0][0] = p_stAxisX->xX;
-    p_stMatrix->m[0][1] = p_stAxisX->xY;
-    p_stMatrix->m[0][2] = p_stAxisX->xZ;
-    p_stMatrix->m[1][0] = p_stAxisZ->xX;
-    p_stMatrix->m[1][1] = p_stAxisZ->xY;
-    p_stMatrix->m[1][2] = p_stAxisZ->xZ;
-    p_stMatrix->m[2][0] = stAxisY.xX;
-    p_stMatrix->m[2][1] = stAxisY.xY;
-    p_stMatrix->m[2][2] = stAxisY.xZ;
-    p_stMatrix->m[0][3] = p_stMatrix->m[1][3] = p_stMatrix->m[2][3] = 0.0f;
-    p_stMatrix->m[3][0] = p_stCenter->xX;
-    p_stMatrix->m[3][1] = p_stCenter->xY;
-    p_stMatrix->m[3][2] = p_stCenter->xZ;
-    p_stMatrix->m[3][3] = 1.0f;
-    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, (D3DMATRIX *)p_stMatrix)))
-        return;
+    p_stMatrix->a4_a4_x[0][0] = p_stAxisX->xX;
+    p_stMatrix->a4_a4_x[0][1] = p_stAxisX->xY;
+    p_stMatrix->a4_a4_x[0][2] = p_stAxisX->xZ;
+    p_stMatrix->a4_a4_x[1][0] = p_stAxisZ->xX;
+    p_stMatrix->a4_a4_x[1][1] = p_stAxisZ->xY;
+    p_stMatrix->a4_a4_x[1][2] = p_stAxisZ->xZ;
+    p_stMatrix->a4_a4_x[2][0] = stAxisY.xX;
+    p_stMatrix->a4_a4_x[2][1] = stAxisY.xY;
+    p_stMatrix->a4_a4_x[2][2] = stAxisY.xZ;
+    p_stMatrix->a4_a4_x[0][3] = p_stMatrix->a4_a4_x[1][3] = p_stMatrix->a4_a4_x[2][3] = 0.0f;
+    p_stMatrix->a4_a4_x[3][0] = p_stCenter->xX;
+    p_stMatrix->a4_a4_x[3][1] = p_stCenter->xY;
+    p_stMatrix->a4_a4_x[3][2] = p_stCenter->xZ;
+    p_stMatrix->a4_a4_x[3][3] = 1.0f;
+    GLI_g_p_stDriver->vSetTransform(GLI_E_TransformWorld, (struct GLI_tdstMatrix_ *)p_stMatrix);
     stCorner.xX = MTH_M_xCos(xAngle) * xSizeX;
     stCorner.xY = MTH_M_xSin(xAngle) * xSizeY;
     GLI_M_vLockSpriteVertices(4);

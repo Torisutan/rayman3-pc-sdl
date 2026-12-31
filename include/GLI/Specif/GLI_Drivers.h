@@ -1,6 +1,10 @@
 #ifndef __GLI_SPECIF_GLI_DRIVERS_H__
 #define __GLI_SPECIF_GLI_DRIVERS_H__
 
+#include "acp_base.h"
+#include "GEO/color.h"
+#include "MTH/MTH3d.h"
+
 /* What the engine asks of a renderer: one table of entry points for each driver (docs/RENDERER.md). The numbers are those of
    Direct3D 8, so the engine's copy of the states and the calls of the first driver are retail's. */
 
@@ -181,10 +185,60 @@ enum GLI_tdeTextureTransform_
 /* GLI_E_StageTexCoordIndex: a number of coordinates of the vertex, or made from its normal in the space of the camera */
 #define GLI_C_ulCameraSpaceNormal 0x00010000
 
+enum GLI_tdeTransform_
+{
+    GLI_E_TransformView = 2,
+    GLI_E_TransformProjection = 3,
+    GLI_E_TransformTexture0 = 16,       /* the coordinates of stage 0, then the other stages */
+    GLI_E_TransformWorld = 256
+};
+
+/* row by row, a point is multiplied from the left: the move stands in the last row */
+struct GLI_tdstMatrix_
+{
+    MTH_tdxReal a4_a4_x[4][4];
+};
+
+enum GLI_tdeLight_
+{
+    GLI_E_LightPoint = 1,
+    GLI_E_LightSpot = 2,
+    GLI_E_LightDirectional = 3
+};
+
+struct GLI_tdstDriverLight_
+{
+    enum GLI_tdeLight_ eType;
+    struct GEO_tdstColor_ stDiffuse;
+    struct GEO_tdstColor_ stSpecular;
+    struct GEO_tdstColor_ stAmbient;
+    struct MTH3D_tdstVector_ stPosition;
+    struct MTH3D_tdstVector_ stDirection;
+    MTH_tdxReal xRange;
+    MTH_tdxReal xFalloff;
+    MTH_tdxReal a3_xAttenuation[3];     /* constant, with the distance, with its square */
+    MTH_tdxReal xTheta;                 /* a spot is full inside this angle */
+    MTH_tdxReal xPhi;                   /* and dark outside this one */
+};
+
+struct GLI_tdstDriverMaterial_
+{
+    struct GEO_tdstColor_ stDiffuse;
+    struct GEO_tdstColor_ stAmbient;
+    struct GEO_tdstColor_ stSpecular;
+    struct GEO_tdstColor_ stEmissive;
+    MTH_tdxReal xPower;
+};
+
 typedef struct GLI_tdstDriver_
 {
     void (*vSetRenderState)(enum GLI_tdeRenderState_ eState, unsigned long ulValue);
     void (*vSetStageState)(unsigned long ulStage, enum GLI_tdeStageState_ eState, unsigned long ulValue);
+    void (*vSetTransform)(unsigned long eTransform, const struct GLI_tdstMatrix_ *p_stMatrix);
+    void (*vSetMaterial)(const struct GLI_tdstDriverMaterial_ *p_stMaterial);
+    void (*vSetLight)(unsigned long ulLight, const struct GLI_tdstDriverLight_ *p_stLight);
+    void (*vEnableLight)(unsigned long ulLight, ACP_tdxBool bOn);
+    void (*vSetViewport)(unsigned long ulLeft, unsigned long ulTop, unsigned long ulWidth, unsigned long ulHeight);
 } GLI_tdstDriver;
 
 extern const GLI_tdstDriver GLI_g_stDriverD3D8;

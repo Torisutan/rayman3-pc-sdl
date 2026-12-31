@@ -45,7 +45,7 @@ HWND GLI_g_hWindow = NULL;
 IDirect3D8 *GLI_g_p_stD3D = NULL;
 long                         GLI_g_lDeviceBPP;
 GLI_tdstRenderStates GLI_g_stRenderStates;
-D3DMATERIAL8                 GLI_g_stD3DMaterial;
+struct GLI_tdstDriverMaterial_                 GLI_g_stDriverMaterial;
 GLI_tdstTextureStage GLI_g_a_stTextureStages[GLI_C_lNbTextureStages];
 char GLI_g_szD3DError[512];
 unsigned long GLI_g_ulAdapter;
@@ -92,7 +92,6 @@ static __inline long GLI_lGetTextureEffect(char* p_szName)
 
 void GLI_vCreateDevice(HWND hWnd, long bFullScreen, unsigned long ulWidth, unsigned long ulHeight, unsigned long ulBPP)
 {
-    struct _D3DVIEWPORT8 stViewport;
 
     GAM_fn_vPushAllocMode(0);
     if (GLI_BIG_GLOBALS->p_stSortedDrawList == NULL)
@@ -112,13 +111,7 @@ void GLI_vCreateDevice(HWND hWnd, long bFullScreen, unsigned long ulWidth, unsig
     hWnd = 0;
     SystemParametersInfoA(97, TRUE, &hWnd, 0);
     GLI_vCreateDynamicBuffers();
-    stViewport.MinZ = 0.0f;
-    stViewport.MaxZ = 1.0f;
-    stViewport.X = 0;
-    stViewport.Y = 0;
-    stViewport.Width = ulWidth;
-    stViewport.Height = ulHeight;
-    GLI_g_p_stD3DDevice->lpVtbl->SetViewport(GLI_g_p_stD3DDevice, &stViewport);
+    GLI_g_p_stDriver->vSetViewport(0, 0, ulWidth, ulHeight);
     GLI_g_p_stD3DDevice->lpVtbl->BeginScene(GLI_g_p_stD3DDevice);
 }
 
@@ -256,12 +249,12 @@ long GLI_lCreateD3DDevice(HWND hWnd, long bFullScreen, unsigned long ulWidth, un
     GLI_g_p_stDriver->vSetRenderState(GLI_E_StateClipping, TRUE);
     GLI_g_p_stDriver->vSetRenderState(GLI_E_StateLighting, FALSE);
 
-    GLI_g_stD3DMaterial.Diffuse.r = GLI_g_stD3DMaterial.Diffuse.g = GLI_g_stD3DMaterial.Diffuse.b = GLI_g_stD3DMaterial.Diffuse.a = 1.0f;
-    GLI_g_stD3DMaterial.Ambient.r = GLI_g_stD3DMaterial.Ambient.g = GLI_g_stD3DMaterial.Ambient.b = GLI_g_stD3DMaterial.Ambient.a = 1.0f;
-    GLI_g_stD3DMaterial.Emissive.r = GLI_g_stD3DMaterial.Emissive.g = GLI_g_stD3DMaterial.Emissive.b = 0.0f;
-    GLI_g_stD3DMaterial.Emissive.a = 1.0f;
-    GLI_g_stD3DMaterial.Power = 0.0f;
-    GLI_g_p_stD3DDevice->lpVtbl->SetMaterial(GLI_g_p_stD3DDevice, &GLI_g_stD3DMaterial);
+    GLI_g_stDriverMaterial.stDiffuse.xR = GLI_g_stDriverMaterial.stDiffuse.xG = GLI_g_stDriverMaterial.stDiffuse.xB = GLI_g_stDriverMaterial.stDiffuse.xA = 1.0f;
+    GLI_g_stDriverMaterial.stAmbient.xR = GLI_g_stDriverMaterial.stAmbient.xG = GLI_g_stDriverMaterial.stAmbient.xB = GLI_g_stDriverMaterial.stAmbient.xA = 1.0f;
+    GLI_g_stDriverMaterial.stEmissive.xR = GLI_g_stDriverMaterial.stEmissive.xG = GLI_g_stDriverMaterial.stEmissive.xB = 0.0f;
+    GLI_g_stDriverMaterial.stEmissive.xA = 1.0f;
+    GLI_g_stDriverMaterial.xPower = 0.0f;
+    GLI_g_p_stDriver->vSetMaterial(&GLI_g_stDriverMaterial);
     GLI_g_p_stDriver->vSetRenderState(GLI_E_StateFogVertexMode, GLI_E_FogLinear);
 
     if (GLI_g_p_stBackBuffer != NULL || GLI_g_p_stD3DDevice->lpVtbl->GetBackBuffer(GLI_g_p_stD3DDevice, 0, D3DBACKBUFFER_TYPE_MONO, &GLI_g_p_stBackBuffer) == D3D_OK)

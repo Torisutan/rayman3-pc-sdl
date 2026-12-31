@@ -7,6 +7,7 @@
 #include "GLI/Specif/textu_st.h"
 #include "GLI/Specif/mater_st.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/GLI_Drivers.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DeviceState.h"
 #include "GLI/Specif/PC_DrawList.h"
@@ -187,8 +188,7 @@ void GLI_v_DisplayTobies(struct GLD_tdstViewportAttributes_ *p_stViewport)
         GLI_vSetZWriteOfMaterial();
         GLI_vSetMaterialStatesOfSortedElement();
     }
-    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &GLI_g_stIdentityMatrix)))
-        return;
+    GLI_g_p_stDriver->vSetTransform(GLI_E_TransformWorld, &GLI_g_stIdentityMatrix);
     for (i = 0; i < TOBY_C_ulNbTobies; i++)
     {
         p_stToby = &Toby_g_Container->pTobies[i];

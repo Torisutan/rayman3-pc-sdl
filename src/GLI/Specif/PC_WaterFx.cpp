@@ -13,6 +13,7 @@ extern "C" {
 #include "GLI/Specif/textu_st.h"
 #include "GLI/Specif/mater_st.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/GLI_Drivers.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_WaterFx.h"
 }
@@ -47,8 +48,8 @@ public:
     void MoveWater(MTH3D_tdstVector_ *p_stPosition, MTH3D_tdstVector_ *p_stMove);
     void CreateWater(void);
     void GenerateTrail(MTH3D_tdstVector_ *p_stPosition, float fForce);
-    void ComputeWaves(D3DMATRIX *p_stMatrix);
-    void DrawWaves(D3DMATRIX *p_stMatrix);
+    void ComputeWaves(struct GLI_tdstMatrix_ *p_stMatrix);
+    void DrawWaves(struct GLI_tdstMatrix_ *p_stMatrix);
     void TreatWaitingRain(void);
 
     short                            *m_a2_p_xBlock[2];
@@ -70,7 +71,7 @@ public:
     void                             *m_hRLI;
     BOOL                              m_bRain;
     float                             m_fRainForce;
-    D3DMATRIX                         m_stMatrix;
+    struct GLI_tdstMatrix_                         m_stMatrix;
     BOOL                              m_bPlaced;
     BOOL                              m_bWaiting;
     MTH3D_tdstVector_                 m_stMove;
@@ -147,9 +148,9 @@ CWaterFx::CWaterFx(void)
     m_p_stLockedVertices = NULL;
     m_ulNbIndices = 0;
     m_fRainForce = 10.0f;
-    m_stMatrix.m[3][3] = m_stMatrix.m[2][2] = m_stMatrix.m[1][1] = m_stMatrix.m[0][0] = 1.0f;
-    m_stMatrix.m[3][2] = m_stMatrix.m[3][1] = m_stMatrix.m[3][0] = m_stMatrix.m[0][3] = m_stMatrix.m[1][3] = m_stMatrix.m[2][3] =
-        m_stMatrix.m[1][2] = m_stMatrix.m[0][2] = m_stMatrix.m[2][1] = m_stMatrix.m[0][1] = m_stMatrix.m[1][0] = m_stMatrix.m[2][0] = 0.0f;
+    m_stMatrix.a4_a4_x[3][3] = m_stMatrix.a4_a4_x[2][2] = m_stMatrix.a4_a4_x[1][1] = m_stMatrix.a4_a4_x[0][0] = 1.0f;
+    m_stMatrix.a4_a4_x[3][2] = m_stMatrix.a4_a4_x[3][1] = m_stMatrix.a4_a4_x[3][0] = m_stMatrix.a4_a4_x[0][3] = m_stMatrix.a4_a4_x[1][3] = m_stMatrix.a4_a4_x[2][3] =
+        m_stMatrix.a4_a4_x[1][2] = m_stMatrix.a4_a4_x[0][2] = m_stMatrix.a4_a4_x[2][1] = m_stMatrix.a4_a4_x[0][1] = m_stMatrix.a4_a4_x[1][0] = m_stMatrix.a4_a4_x[2][0] = 0.0f;
     m_bPlaced = FALSE;
     m_bWaiting = FALSE;
     m_stMove.xX = m_stMove.xY = m_stMove.xZ = 0.0f;
@@ -631,7 +632,7 @@ static short fn_wSaturate(long lValue)
     return (short)(lValue < -32768 ? -32768 : lValue > 32767 ? 32767 : lValue);
 }
 
-void CWaterFx::ComputeWaves(D3DMATRIX *p_stMatrix)
+void CWaterFx::ComputeWaves(struct GLI_tdstMatrix_ *p_stMatrix)
 {
     unsigned long     ulNbColumns, ulNbInside, ulX, ulPlace, i;
     short            *p_xNew, *p_xOld;
@@ -652,15 +653,15 @@ void CWaterFx::ComputeWaves(D3DMATRIX *p_stMatrix)
 
     if (!m_bPlaced)
     {
-        m_stMatrix.m[3][0] = p_stMatrix->m[3][0];
-        m_stMatrix.m[3][1] = p_stMatrix->m[3][1];
-        m_stMatrix.m[3][2] = p_stMatrix->m[3][2];
-        m_stMax.x += p_stMatrix->m[3][0];
-        m_stMax.y += p_stMatrix->m[3][1];
-        m_stMax.z += p_stMatrix->m[3][2];
-        m_stMin.x += p_stMatrix->m[3][0];
-        m_stMin.y += p_stMatrix->m[3][1];
-        m_stMin.z += p_stMatrix->m[3][2];
+        m_stMatrix.a4_a4_x[3][0] = p_stMatrix->a4_a4_x[3][0];
+        m_stMatrix.a4_a4_x[3][1] = p_stMatrix->a4_a4_x[3][1];
+        m_stMatrix.a4_a4_x[3][2] = p_stMatrix->a4_a4_x[3][2];
+        m_stMax.x += p_stMatrix->a4_a4_x[3][0];
+        m_stMax.y += p_stMatrix->a4_a4_x[3][1];
+        m_stMax.z += p_stMatrix->a4_a4_x[3][2];
+        m_stMin.x += p_stMatrix->a4_a4_x[3][0];
+        m_stMin.y += p_stMatrix->a4_a4_x[3][1];
+        m_stMin.z += p_stMatrix->a4_a4_x[3][2];
         m_bPlaced = TRUE;
         if (GLI_g_bWaterFxIsWaiting)
             TreatWaitingRain();
@@ -724,12 +725,12 @@ void CWaterFx::ComputeWaves(D3DMATRIX *p_stMatrix)
     }
 }
 
-void CWaterFx::DrawWaves(D3DMATRIX *p_stMatrix)
+void CWaterFx::DrawWaves(struct GLI_tdstMatrix_ *p_stMatrix)
 {
-    m_stMatrix.m[3][0] = m_stMove.xX + p_stMatrix->m[3][0];
-    m_stMatrix.m[3][1] = m_stMove.xY + p_stMatrix->m[3][1];
-    m_stMatrix.m[3][2] = m_stMove.xZ + p_stMatrix->m[3][2];
-    GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &m_stMatrix);
+    m_stMatrix.a4_a4_x[3][0] = m_stMove.xX + p_stMatrix->a4_a4_x[3][0];
+    m_stMatrix.a4_a4_x[3][1] = m_stMove.xY + p_stMatrix->a4_a4_x[3][1];
+    m_stMatrix.a4_a4_x[3][2] = m_stMove.xZ + p_stMatrix->a4_a4_x[3][2];
+    GLI_g_p_stDriver->vSetTransform(GLI_E_TransformWorld, &m_stMatrix);
     if (GLI_g_ulWaterFxVertexShader == 0)
     {
         DWORD a_ulDeclaration[] =
@@ -808,7 +809,7 @@ CWaterFx *CWaterFxList::Find(GEO_tdstElementIndexedTriangles_ *hKey)
 CWaterFxList GLI_g_oWaterFxList;
 CWaterFxList GLI_g_oWaterFxListNotUsed;
 
-extern "C" void GLI_vDrawWater(GEO_tdstElementIndexedTriangles_ *p_stElement, D3DMATRIX *p_stMatrix)
+extern "C" void GLI_vDrawWater(GEO_tdstElementIndexedTriangles_ *p_stElement, struct GLI_tdstMatrix_ *p_stMatrix)
 {
     CWaterFx *pWater = GLI_g_oWaterFxList.Find(p_stElement);
 

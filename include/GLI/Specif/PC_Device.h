@@ -2,6 +2,7 @@
 #define __GLI_SPECIF_PC_DEVICE_H__
 
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/GLI_Drivers.h"
 #include "HDL.h"
 
 /* what the name of a texture asks for: _reflect1, _reflect2, _heatfx */
@@ -54,7 +55,7 @@ BOOL GLI_bGetReducedBackBuffer(unsigned long ulWidth, unsigned long ulHeight, un
 
 extern long GLI_g_lDeviceIsFullScreen;
 extern long GLI_g_lDeviceBPP;
-extern D3DMATERIAL8 GLI_g_stD3DMaterial;
+extern struct GLI_tdstDriverMaterial_ GLI_g_stDriverMaterial;
 extern D3DFORMAT GLI_g_eAdapterFormat;
 
 #endif

@@ -65,15 +65,15 @@ IDirect3DVertexBuffer8  *GLI_g_p_stShadowVolumePoints;
 IDirect3DIndexBuffer8   *GLI_g_p_stShadowVolumeFaces;
 
 
-long GLI_lSetProjectionMatrix(struct GLI_tdstCamera_ *p_stCam);
+void GLI_vSetProjectionMatrix(struct GLI_tdstCamera_ *p_stCam);
 void GLI_vSendIndexedTriangles(ACP_tdxIndex xElement);
 void GLI_vAddElementToDrawList(void *p_vElement, long lType, struct GLI_tdstDrawList_ *p_stList, long lActorIsDrawn);
 void GLI_vAddElementToSortedDrawList(void *p_vElement, long lType, long lActorIsDrawn);
-void GLI_vAddMatrixToDrawList(D3DMATRIX *p_stMatrix);
+void GLI_vAddMatrixToDrawList(struct GLI_tdstMatrix_ *p_stMatrix);
 void GLI_vKeepDrawState(void);
 void GLI_vResetDrawStates(void);
 
-D3DMATRIX GLI_g_stIdentityMatrix =
+struct GLI_tdstMatrix_ GLI_g_stIdentityMatrix =
 {
     1.0f, 0.0f, 0.0f, 0.0f,
     0.0f, 1.0f, 0.0f, 0.0f,
@@ -132,59 +132,58 @@ unsigned char GLI_ucGetActorIsDrawn(void)
     return GLI_g_ucActorIsDrawn;
 }
 
-long GLI_lSetViewMatrix(struct GLI_tdstCamera_ *p_stCam)
+void GLI_vSetViewMatrix(struct GLI_tdstCamera_ *p_stCam)
 {
-    D3DMATRIX stView;
+    struct GLI_tdstMatrix_ stView;
     struct MAT_tdstTransformation_ *p_stMatrix = &p_stCam->stMatrix;
 
     GLI_vEndWorldSprites();
-    stView.m[0][0] = -p_stMatrix->stTransformMatrix.stCol_0.xX;
-    stView.m[1][0] = -p_stMatrix->stTransformMatrix.stCol_1.xX;
-    stView.m[2][0] = -p_stMatrix->stTransformMatrix.stCol_2.xX;
-    stView.m[0][1] = p_stMatrix->stTransformMatrix.stCol_0.xY;
-    stView.m[1][1] = p_stMatrix->stTransformMatrix.stCol_1.xY;
-    stView.m[2][1] = p_stMatrix->stTransformMatrix.stCol_2.xY;
-    stView.m[0][2] = p_stMatrix->stTransformMatrix.stCol_0.xZ;
-    stView.m[1][2] = p_stMatrix->stTransformMatrix.stCol_1.xZ;
-    stView.m[2][2] = p_stMatrix->stTransformMatrix.stCol_2.xZ;
+    stView.a4_a4_x[0][0] = -p_stMatrix->stTransformMatrix.stCol_0.xX;
+    stView.a4_a4_x[1][0] = -p_stMatrix->stTransformMatrix.stCol_1.xX;
+    stView.a4_a4_x[2][0] = -p_stMatrix->stTransformMatrix.stCol_2.xX;
+    stView.a4_a4_x[0][1] = p_stMatrix->stTransformMatrix.stCol_0.xY;
+    stView.a4_a4_x[1][1] = p_stMatrix->stTransformMatrix.stCol_1.xY;
+    stView.a4_a4_x[2][1] = p_stMatrix->stTransformMatrix.stCol_2.xY;
+    stView.a4_a4_x[0][2] = p_stMatrix->stTransformMatrix.stCol_0.xZ;
+    stView.a4_a4_x[1][2] = p_stMatrix->stTransformMatrix.stCol_1.xZ;
+    stView.a4_a4_x[2][2] = p_stMatrix->stTransformMatrix.stCol_2.xZ;
     if (!p_stCam->bCameraIsMirrored)
     {
-        stView.m[3][0] = -p_stMatrix->stTransformMatrix.stCol_3.xX;
+        stView.a4_a4_x[3][0] = -p_stMatrix->stTransformMatrix.stCol_3.xX;
         GLI_M_vSetCullMode(GLI_E_CullClockwise);
     }
     else
     {
-        stView.m[3][0] = p_stMatrix->stTransformMatrix.stCol_3.xX;
-        stView.m[0][0] = p_stMatrix->stTransformMatrix.stCol_0.xX;
-        stView.m[1][0] = p_stMatrix->stTransformMatrix.stCol_1.xX;
-        stView.m[2][0] = p_stMatrix->stTransformMatrix.stCol_2.xX;
+        stView.a4_a4_x[3][0] = p_stMatrix->stTransformMatrix.stCol_3.xX;
+        stView.a4_a4_x[0][0] = p_stMatrix->stTransformMatrix.stCol_0.xX;
+        stView.a4_a4_x[1][0] = p_stMatrix->stTransformMatrix.stCol_1.xX;
+        stView.a4_a4_x[2][0] = p_stMatrix->stTransformMatrix.stCol_2.xX;
         GLI_M_vSetCullMode(GLI_E_CullCounterClockwise);
     }
-    stView.m[3][1] = p_stMatrix->stTransformMatrix.stCol_3.xY;
-    stView.m[3][2] = p_stMatrix->stTransformMatrix.stCol_3.xZ;
-    stView.m[0][3] = stView.m[1][3] = stView.m[2][3] = 0.0f;
-    stView.m[3][3] = 1.0f;
+    stView.a4_a4_x[3][1] = p_stMatrix->stTransformMatrix.stCol_3.xY;
+    stView.a4_a4_x[3][2] = p_stMatrix->stTransformMatrix.stCol_3.xZ;
+    stView.a4_a4_x[0][3] = stView.a4_a4_x[1][3] = stView.a4_a4_x[2][3] = 0.0f;
+    stView.a4_a4_x[3][3] = 1.0f;
     MAT_fn_vInvert(&GLI_g_stInvertedCameraMatrix, p_stMatrix);
-    if (SUCCEEDED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_VIEW, &stView)))
-        return GLI_lSetProjectionMatrix(p_stCam);
-    return FALSE;
+    GLI_g_p_stDriver->vSetTransform(GLI_E_TransformView, &stView);
+    GLI_vSetProjectionMatrix(p_stCam);
 }
 
-long GLI_lSetProjectionMatrix(struct GLI_tdstCamera_ *p_stCam)
+void GLI_vSetProjectionMatrix(struct GLI_tdstCamera_ *p_stCam)
 {
-    D3DMATRIX stProjection;
+    struct GLI_tdstMatrix_ stProjection;
     MTH_tdxReal xOffset;
 
     memset(&stProjection, 0, sizeof(stProjection));
-    stProjection.m[0][0] = p_stCam->xXProjectionRatio;
-    stProjection.m[1][1] = p_stCam->xYProjectionRatio;
-    stProjection.m[2][2] = MTH_M_xDiv(p_stCam->xFar, MTH_M_xSub(p_stCam->xFar, p_stCam->xNear));
-    stProjection.m[2][3] = 1.0f;
+    stProjection.a4_a4_x[0][0] = p_stCam->xXProjectionRatio;
+    stProjection.a4_a4_x[1][1] = p_stCam->xYProjectionRatio;
+    stProjection.a4_a4_x[2][2] = MTH_M_xDiv(p_stCam->xFar, MTH_M_xSub(p_stCam->xFar, p_stCam->xNear));
+    stProjection.a4_a4_x[2][3] = 1.0f;
     xOffset = p_stCam->xNear;
-    xOffset *= stProjection.m[2][2];
+    xOffset *= stProjection.a4_a4_x[2][2];
     xOffset = MTH_M_xNegOpt(xOffset);
-    stProjection.m[3][2] = xOffset;
-    return SUCCEEDED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_PROJECTION, &stProjection));
+    stProjection.a4_a4_x[3][2] = xOffset;
+    GLI_g_p_stDriver->vSetTransform(GLI_E_TransformProjection, &stProjection);
 }
 
 void GLI_xSetRLIForNextObjectToDraw(struct ISI_tdstColor_ *p_ListOfRLI, struct GEO_tdstGeometricObject_ *p_stObj)
@@ -276,7 +275,7 @@ static __inline void GLI_vDrawSprites(ACP_tdxIndex xElement)
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
     struct GLI_tdstDrawSpriteList_ *p_stList;
     struct GEO_tdstIndexedSprite_ *p_stSprite, *p_stEnd;
-    D3DMATRIX stMatrix;
+    struct GLI_tdstMatrix_ stMatrix;
     struct MAT_tdstTransformation_ *p_stCamMatrix;
     ACP_tdxBool bFirst = 1;
     ACP_tdxBool bFirstInList = 1;
@@ -296,7 +295,7 @@ static __inline void GLI_vDrawSprites(ACP_tdxIndex xElement)
         {
             if (bFirstInList)
             {
-                GLI_vAddMatrixToDrawList((D3DMATRIX *)&g_p_stCurrentMatrix->stTransformMatrix);
+                GLI_vAddMatrixToDrawList((struct GLI_tdstMatrix_ *)&g_p_stCurrentMatrix->stTransformMatrix);
                 p_stList->p_stObj = p_stGlobals->p_stObj;
                 GLI_vAddElementToSortedDrawList(p_stList, GEO_C_xElementSprites, 0);
                 bFirstInList = 0;
@@ -307,32 +306,32 @@ static __inline void GLI_vDrawSprites(ACP_tdxIndex xElement)
             if (bFirst)
             {
                 p_stCamMatrix = &(*(struct GLI_tdstCamera_ **)p_stGlobals->p_stVpt->p_vSpecificToXD)->stMatrix;
-                *(D3DMATRIX *)p_stGlobals->a4_a4_fSpriteWorldMatrix = *(D3DMATRIX *)&g_p_stCurrentMatrix->stTransformMatrix;
+                *(struct GLI_tdstMatrix_ *)p_stGlobals->a4_a4_fSpriteWorldMatrix = *(struct GLI_tdstMatrix_ *)&g_p_stCurrentMatrix->stTransformMatrix;
                 if (GLI_fn_bIsScaledMatrix(g_p_stCurrentMatrix))
                 {
                     xScale = MAT_fn_xGetXScale(g_p_stCurrentMatrix);
-                    stMatrix.m[0][0] = xScale * p_stCamMatrix->stTransformMatrix.stCol_0.xX;
-                    stMatrix.m[0][1] = xScale * p_stCamMatrix->stTransformMatrix.stCol_1.xX;
-                    stMatrix.m[0][2] = xScale * p_stCamMatrix->stTransformMatrix.stCol_2.xX;
-                    stMatrix.m[1][0] = stMatrix.m[1][1] = stMatrix.m[1][2] = 0.0f;
-                    stMatrix.m[2][0] = xScale * p_stCamMatrix->stTransformMatrix.stCol_0.xY;
-                    stMatrix.m[2][1] = xScale * p_stCamMatrix->stTransformMatrix.stCol_1.xY;
-                    stMatrix.m[2][2] = xScale * p_stCamMatrix->stTransformMatrix.stCol_2.xY;
+                    stMatrix.a4_a4_x[0][0] = xScale * p_stCamMatrix->stTransformMatrix.stCol_0.xX;
+                    stMatrix.a4_a4_x[0][1] = xScale * p_stCamMatrix->stTransformMatrix.stCol_1.xX;
+                    stMatrix.a4_a4_x[0][2] = xScale * p_stCamMatrix->stTransformMatrix.stCol_2.xX;
+                    stMatrix.a4_a4_x[1][0] = stMatrix.a4_a4_x[1][1] = stMatrix.a4_a4_x[1][2] = 0.0f;
+                    stMatrix.a4_a4_x[2][0] = xScale * p_stCamMatrix->stTransformMatrix.stCol_0.xY;
+                    stMatrix.a4_a4_x[2][1] = xScale * p_stCamMatrix->stTransformMatrix.stCol_1.xY;
+                    stMatrix.a4_a4_x[2][2] = xScale * p_stCamMatrix->stTransformMatrix.stCol_2.xY;
                 }
                 else
                 {
-                    stMatrix.m[0][0] = p_stCamMatrix->stTransformMatrix.stCol_0.xX;
-                    stMatrix.m[2][0] = p_stCamMatrix->stTransformMatrix.stCol_0.xY;
-                    stMatrix.m[1][0] = p_stCamMatrix->stTransformMatrix.stCol_0.xZ;
-                    stMatrix.m[0][1] = p_stCamMatrix->stTransformMatrix.stCol_1.xX;
-                    stMatrix.m[2][1] = p_stCamMatrix->stTransformMatrix.stCol_1.xY;
-                    stMatrix.m[1][1] = p_stCamMatrix->stTransformMatrix.stCol_1.xZ;
-                    stMatrix.m[0][2] = p_stCamMatrix->stTransformMatrix.stCol_2.xX;
-                    stMatrix.m[2][2] = p_stCamMatrix->stTransformMatrix.stCol_2.xY;
-                    stMatrix.m[1][2] = p_stCamMatrix->stTransformMatrix.stCol_2.xZ;
+                    stMatrix.a4_a4_x[0][0] = p_stCamMatrix->stTransformMatrix.stCol_0.xX;
+                    stMatrix.a4_a4_x[2][0] = p_stCamMatrix->stTransformMatrix.stCol_0.xY;
+                    stMatrix.a4_a4_x[1][0] = p_stCamMatrix->stTransformMatrix.stCol_0.xZ;
+                    stMatrix.a4_a4_x[0][1] = p_stCamMatrix->stTransformMatrix.stCol_1.xX;
+                    stMatrix.a4_a4_x[2][1] = p_stCamMatrix->stTransformMatrix.stCol_1.xY;
+                    stMatrix.a4_a4_x[1][1] = p_stCamMatrix->stTransformMatrix.stCol_1.xZ;
+                    stMatrix.a4_a4_x[0][2] = p_stCamMatrix->stTransformMatrix.stCol_2.xX;
+                    stMatrix.a4_a4_x[2][2] = p_stCamMatrix->stTransformMatrix.stCol_2.xY;
+                    stMatrix.a4_a4_x[1][2] = p_stCamMatrix->stTransformMatrix.stCol_2.xZ;
                 }
-                stMatrix.m[0][3] = stMatrix.m[1][3] = stMatrix.m[2][3] = 0.0f;
-                stMatrix.m[3][3] = 1.0f;
+                stMatrix.a4_a4_x[0][3] = stMatrix.a4_a4_x[1][3] = stMatrix.a4_a4_x[2][3] = 0.0f;
+                stMatrix.a4_a4_x[3][3] = 1.0f;
                 bFirst = 0;
             }
             GLI_vDrawSpriteOfObject(p_stGlobals->p_stVpt, p_stGlobals->p_stObj, p_stSprite, (struct GLI_tdstDrawMatrix_ *)&stMatrix);
@@ -418,9 +417,8 @@ void GLI_xSendObjectToViewportWithLights(struct GLD_tdstViewportAttributes_ *p_s
         stSavedMatrix = *g_p_stCurrentMatrix;
         GEO_vTurnLookAt(p_stObj, p_stVpt, NULL, g_p_stCurrentMatrix);
     }
-    GLI_vAddMatrixToDrawList((D3DMATRIX *)&g_p_stCurrentMatrix->stTransformMatrix);
-    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, (D3DMATRIX *)&g_p_stCurrentMatrix->stTransformMatrix)))
-        return;
+    GLI_vAddMatrixToDrawList((struct GLI_tdstMatrix_ *)&g_p_stCurrentMatrix->stTransformMatrix);
+    GLI_g_p_stDriver->vSetTransform(GLI_E_TransformWorld, (struct GLI_tdstMatrix_ *)&g_p_stCurrentMatrix->stTransformMatrix);
     GLI_vRefreshFog();
     GLI_vSaveLights(gs_aDEF_p_CurrentListOfLight, gs_CurrentNumberOfLightInViewport);
     GLI_vSelectLightsOfObject(gs_aDEF_p_CurrentListOfLight, GLI_BIG_GLOBALS->p_stObj, gs_CurrentNumberOfLightInViewport);
@@ -461,7 +459,7 @@ void GLI_xSendObjectToViewportWithLightsFlag(struct GLD_tdstViewportAttributes_ 
     if (p_stMatrix != p_stElement->p_stMatrix && p_stElement->p_stMatrix != NULL) \
     { \
         p_stMatrix = p_stElement->p_stMatrix; \
-        GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, p_stMatrix); \
+        GLI_g_p_stDriver->vSetTransform(GLI_E_TransformWorld, p_stMatrix); \
     }
 #define GLI_M_vSetTransformFlags(_lStage) \
     if (GLI_g_a_stTextureStages[_lStage].xTextureTransformFlags != (float)GLI_E_TextureTransformCount2) \
@@ -489,31 +487,30 @@ static __inline void GLI_vSetTextureMapping(unsigned long ulStage, struct GLI_td
             GLI_g_a_stTextureStages[ulStage].xTexCoordIndex = (float)GLI_C_ulCameraSpaceNormal;
         }
     }
-    eTransform = ulStage <= 3 ? D3DTS_TEXTURE0 + ulStage : D3DTS_TEXTURE0;
+    eTransform = ulStage <= 3 ? GLI_E_TransformTexture0 + ulStage : GLI_E_TransformTexture0;
     if (p_stMaterial->c_UVSource == GLI_C_ucUVSourceEnvironment)
     {
-        GLI_g_stTextureMatrix.m[0][0] = 0.5f;
-        GLI_g_stTextureMatrix.m[1][0] = 0.0f;
-        GLI_g_stTextureMatrix.m[0][1] = 0.0f;
-        GLI_g_stTextureMatrix.m[1][1] = 0.5f;
-        GLI_g_stTextureMatrix.m[2][0] = 0.0f;
-        GLI_g_stTextureMatrix.m[2][1] = 0.0f;
-        GLI_g_stTextureMatrix.m[3][0] = 0.5f;
-        GLI_g_stTextureMatrix.m[3][1] = 0.5f;
+        GLI_g_stTextureMatrix.a4_a4_x[0][0] = 0.5f;
+        GLI_g_stTextureMatrix.a4_a4_x[1][0] = 0.0f;
+        GLI_g_stTextureMatrix.a4_a4_x[0][1] = 0.0f;
+        GLI_g_stTextureMatrix.a4_a4_x[1][1] = 0.5f;
+        GLI_g_stTextureMatrix.a4_a4_x[2][0] = 0.0f;
+        GLI_g_stTextureMatrix.a4_a4_x[2][1] = 0.0f;
+        GLI_g_stTextureMatrix.a4_a4_x[3][0] = 0.5f;
+        GLI_g_stTextureMatrix.a4_a4_x[3][1] = 0.5f;
         GLI_M_vSetTransformFlags(ulStage);
-        if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, eTransform, &GLI_g_stTextureMatrix)))
-            return;
+        GLI_g_p_stDriver->vSetTransform(eTransform, &GLI_g_stTextureMatrix);
     }
     else
     {
-        GLI_g_stTextureMatrix.m[0][0] = p_stMaterial->a2_fDynamicRot[0] * p_stMaterial->fScaleU;
-        GLI_g_stTextureMatrix.m[1][0] = p_stMaterial->a2_fDynamicRot[1] * p_stMaterial->fScaleU;
-        GLI_g_stTextureMatrix.m[0][1] = -(p_stMaterial->a2_fDynamicRot[1] * p_stMaterial->fScaleV);
-        GLI_g_stTextureMatrix.m[1][1] = p_stMaterial->a2_fDynamicRot[0] * p_stMaterial->fScaleV;
-        GLI_g_stTextureMatrix.m[2][0] = p_stMaterial->a2_fDynamicTrans[0];
-        GLI_g_stTextureMatrix.m[2][1] = p_stMaterial->a2_fDynamicTrans[1];
+        GLI_g_stTextureMatrix.a4_a4_x[0][0] = p_stMaterial->a2_fDynamicRot[0] * p_stMaterial->fScaleU;
+        GLI_g_stTextureMatrix.a4_a4_x[1][0] = p_stMaterial->a2_fDynamicRot[1] * p_stMaterial->fScaleU;
+        GLI_g_stTextureMatrix.a4_a4_x[0][1] = -(p_stMaterial->a2_fDynamicRot[1] * p_stMaterial->fScaleV);
+        GLI_g_stTextureMatrix.a4_a4_x[1][1] = p_stMaterial->a2_fDynamicRot[0] * p_stMaterial->fScaleV;
+        GLI_g_stTextureMatrix.a4_a4_x[2][0] = p_stMaterial->a2_fDynamicTrans[0];
+        GLI_g_stTextureMatrix.a4_a4_x[2][1] = p_stMaterial->a2_fDynamicTrans[1];
         GLI_M_vSetTransformFlags(ulStage);
-        GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, eTransform, &GLI_g_stTextureMatrix);
+        GLI_g_p_stDriver->vSetTransform(eTransform, &GLI_g_stTextureMatrix);
     }
 }
 
@@ -522,13 +519,13 @@ void GLI_xSendListToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
     struct GLI_tdstDrawList_ *p_stList;
     struct GLI_tdstDrawElement_ *p_stElement;
-    D3DMATRIX *p_stMatrix;
+    struct GLI_tdstMatrix_ *p_stMatrix;
     BOOL bHeat = FALSE;
     unsigned long i;
 
     p_stList = p_stGlobals->p_stReflectionMaskDrawList;
     p_stElement = p_stList->p_stFirstSorted;
-    p_stMatrix = (D3DMATRIX *)1;
+    p_stMatrix = (struct GLI_tdstMatrix_ *)1;
     if (p_stList->p_stFirstSorted != NULL)
     {
         p_stList->stStates.p_stCurrent = (struct GLI_tdstDrawState_ *)1;
@@ -605,7 +602,7 @@ void GLI_xSendListToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
     if (p_stList != NULL)
     {
         p_stElement = p_stList->p_stFirstSorted;
-        p_stMatrix = (D3DMATRIX *)1;
+        p_stMatrix = (struct GLI_tdstMatrix_ *)1;
         p_stList->stStates.p_stCurrent = (struct GLI_tdstDrawState_ *)1;
         while (p_stElement != NULL)
         {
@@ -638,7 +635,7 @@ void GLI_xSendListToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
                 GLI_vDrawDelayedSprite(p_stElement->p_vElement);
                 break;
             case GEO_C_xElementSprites:
-                *(D3DMATRIX *)p_stGlobals->a4_a4_fSpriteWorldMatrix = *p_stElement->p_stMatrix;
+                *(struct GLI_tdstMatrix_ *)p_stGlobals->a4_a4_fSpriteWorldMatrix = *p_stElement->p_stMatrix;
                 GLI_vDrawSpriteList((struct GLI_tdstDrawSpriteList_ *)p_stElement->p_vElement);
                 break;
             case GEO_C_xElementIndexedTriangles:
@@ -721,7 +718,7 @@ void GLI_xSendListToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
                 GLI_vDrawDelayedSprite(p_stElement->p_vElement);
                 break;
             case GEO_C_xElementSprites:
-                *(D3DMATRIX *)p_stGlobals->a4_a4_fSpriteWorldMatrix = *p_stElement->p_stMatrix;
+                *(struct GLI_tdstMatrix_ *)p_stGlobals->a4_a4_fSpriteWorldMatrix = *p_stElement->p_stMatrix;
                 GLI_vDrawSpriteList((struct GLI_tdstDrawSpriteList_ *)p_stElement->p_vElement);
                 break;
             case GEO_C_xElementIndexedTriangles:
@@ -809,7 +806,7 @@ void GLI_vDrawIndexedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
             if ((p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulTextureProperties & GLI_C_ulTextureWaterFx) == GLI_C_ulTextureWaterFx)
             {
                 if (lStage == 0)
-                    GLI_vDrawWater(p_stElement, (D3DMATRIX *)&GLI_BIG_GLOBALS->gs_st_CurrentMatrix->stTransformMatrix);
+                    GLI_vDrawWater(p_stElement, (struct GLI_tdstMatrix_ *)&GLI_BIG_GLOBALS->gs_st_CurrentMatrix->stTransformMatrix);
             }
             else if ((p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulTextureProperties & GLI_C_ulTextureFireFx) == GLI_C_ulTextureFireFx)
             {
@@ -818,7 +815,7 @@ void GLI_vDrawIndexedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
             }
             else
             {
-                GLI_vBeginGrass((D3DMATRIX *)&g_p_stCurrentMatrix->stTransformMatrix);
+                GLI_vBeginGrass((struct GLI_tdstMatrix_ *)&g_p_stCurrentMatrix->stTransformMatrix);
                 do
                 {
                     if (p_stElement->xNbOptimizedVertices == 0)
@@ -967,7 +964,7 @@ void GLI_vAddElementToSortedDrawList(void *p_vElement, long lType, long lActorIs
     GLI_vAddElementToDrawList(p_vElement, lType, GLI_DRAW_LIST, lActorIsDrawn);
 }
 
-void GLI_vAddMatrixToDrawList(D3DMATRIX *p_stMatrix)
+void GLI_vAddMatrixToDrawList(struct GLI_tdstMatrix_ *p_stMatrix)
 {
     struct GLI_tdstDrawMatrixList_ *p_stList = &GLI_DRAW_LIST->stMatrices;
 
@@ -1046,9 +1043,6 @@ void GLI_vSetAmbientColorOfDrawState(unsigned long ulColor)
 #define D3DCOLOR_RGBA(r,g,b,a) D3DCOLOR_ARGB(a,r,g,b)
 #define D3DCOLOR_COLORVALUE(r,g,b,a) \
     D3DCOLOR_RGBA((DWORD)(MTH_tdllInteger)((r)*255.f),(DWORD)(MTH_tdllInteger)((g)*255.f),(DWORD)(MTH_tdllInteger)((b)*255.f),(DWORD)(MTH_tdllInteger)((a)*255.f))
-#define D3DLIGHT_POINT          1
-#define D3DLIGHT_SPOT           2
-#define D3DLIGHT_DIRECTIONAL    3
 struct GEO_tdstColor_    GLI_g_stHalvedLightColor;
 
 void GLI_vApplyDrawState(void)
@@ -1058,7 +1052,7 @@ void GLI_vApplyDrawState(void)
     struct GLI_tdstDrawState_ *p_stState = (*p_p_stList)->stStates.p_stCurrent;
     struct GLI_tdstLight_ *p_stLight;
     struct GEO_tdstColor_ *p_stColor;
-    D3DLIGHT8 stLight;
+    struct GLI_tdstDriverLight_ stLight;
     struct GLI_tdstLight_ **d_p_stLight;
     unsigned char i, ucLight;
     long bLights = GLI_ucGetActorIsDrawn();
@@ -1069,34 +1063,34 @@ void GLI_vApplyDrawState(void)
     {
         if (GLI_g_ucOutlineIsOn)
         {
-            GLI_g_stD3DMaterial.Diffuse.r = 0.2f;
-            GLI_g_stD3DMaterial.Diffuse.g = 0.2f;
-            GLI_g_stD3DMaterial.Diffuse.b = 0.2f;
-            GLI_g_stD3DMaterial.Emissive.r = ((GLI_g_ulOutlineColor >> 16) & 0xff) * 0.0039f;
-            GLI_g_stD3DMaterial.Emissive.g = ((GLI_g_ulOutlineColor >> 8) & 0xff) * 0.0039f;
-            GLI_g_stD3DMaterial.Emissive.b = (GLI_g_ulOutlineColor & 0xff) * 0.0039f;
+            GLI_g_stDriverMaterial.stDiffuse.xR = 0.2f;
+            GLI_g_stDriverMaterial.stDiffuse.xG = 0.2f;
+            GLI_g_stDriverMaterial.stDiffuse.xB = 0.2f;
+            GLI_g_stDriverMaterial.stEmissive.xR = ((GLI_g_ulOutlineColor >> 16) & 0xff) * 0.0039f;
+            GLI_g_stDriverMaterial.stEmissive.xG = ((GLI_g_ulOutlineColor >> 8) & 0xff) * 0.0039f;
+            GLI_g_stDriverMaterial.stEmissive.xB = (GLI_g_ulOutlineColor & 0xff) * 0.0039f;
         }
         else
         {
-            GLI_g_stD3DMaterial.Diffuse.r = p_stGlobals->hCurrentMaterial->stDiffuse.xR;
-            GLI_g_stD3DMaterial.Diffuse.g = p_stGlobals->hCurrentMaterial->stDiffuse.xG;
-            GLI_g_stD3DMaterial.Diffuse.b = p_stGlobals->hCurrentMaterial->stDiffuse.xB;
-            GLI_g_stD3DMaterial.Emissive.r = p_stGlobals->hCurrentMaterial->stAmbient.xR + GLI_g_xAddedBrightness;
-            GLI_g_stD3DMaterial.Emissive.g = p_stGlobals->hCurrentMaterial->stAmbient.xG + GLI_g_xAddedBrightness;
-            GLI_g_stD3DMaterial.Emissive.b = p_stGlobals->hCurrentMaterial->stAmbient.xB + GLI_g_xAddedBrightness;
+            GLI_g_stDriverMaterial.stDiffuse.xR = p_stGlobals->hCurrentMaterial->stDiffuse.xR;
+            GLI_g_stDriverMaterial.stDiffuse.xG = p_stGlobals->hCurrentMaterial->stDiffuse.xG;
+            GLI_g_stDriverMaterial.stDiffuse.xB = p_stGlobals->hCurrentMaterial->stDiffuse.xB;
+            GLI_g_stDriverMaterial.stEmissive.xR = p_stGlobals->hCurrentMaterial->stAmbient.xR + GLI_g_xAddedBrightness;
+            GLI_g_stDriverMaterial.stEmissive.xG = p_stGlobals->hCurrentMaterial->stAmbient.xG + GLI_g_xAddedBrightness;
+            GLI_g_stDriverMaterial.stEmissive.xB = p_stGlobals->hCurrentMaterial->stAmbient.xB + GLI_g_xAddedBrightness;
         }
     }
     else
     {
-        GLI_g_stD3DMaterial.Diffuse.r = 1.0f;
-        GLI_g_stD3DMaterial.Diffuse.g = 1.0f;
-        GLI_g_stD3DMaterial.Diffuse.b = 1.0f;
-        GLI_g_stD3DMaterial.Emissive.r = 0.0f;
-        GLI_g_stD3DMaterial.Emissive.g = 0.0f;
-        GLI_g_stD3DMaterial.Emissive.b = 0.0f;
+        GLI_g_stDriverMaterial.stDiffuse.xR = 1.0f;
+        GLI_g_stDriverMaterial.stDiffuse.xG = 1.0f;
+        GLI_g_stDriverMaterial.stDiffuse.xB = 1.0f;
+        GLI_g_stDriverMaterial.stEmissive.xR = 0.0f;
+        GLI_g_stDriverMaterial.stEmissive.xG = 0.0f;
+        GLI_g_stDriverMaterial.stEmissive.xB = 0.0f;
     }
-    GLI_g_stD3DMaterial.Emissive.a = GLI_g_stD3DMaterial.Diffuse.a = p_stState->xGlobalAlpha;
-    GLI_g_stD3DMaterial.Ambient = GLI_g_stD3DMaterial.Diffuse;
+    GLI_g_stDriverMaterial.stEmissive.xA = GLI_g_stDriverMaterial.stDiffuse.xA = p_stState->xGlobalAlpha;
+    GLI_g_stDriverMaterial.stAmbient = GLI_g_stDriverMaterial.stDiffuse;
     if (GLI_ucGetActorIsDrawn())
     {
         short xElement = 0;
@@ -1105,21 +1099,21 @@ void GLI_vApplyDrawState(void)
             xElement++;
         if (xElement < p_stGlobals->p_stObj->xNbElements && ((struct GEO_tdstElementIndexedTriangles_ *)p_stGlobals->p_stObj->d_stListOfElements[xElement])->ulMultiTextureFunction == GLI_C_ulMultiTextureLit)
         {
-            GLI_g_stD3DMaterial.Diffuse.r *= 0.75f;
-            GLI_g_stD3DMaterial.Diffuse.g *= 0.75f;
-            GLI_g_stD3DMaterial.Diffuse.b *= 0.75f;
+            GLI_g_stDriverMaterial.stDiffuse.xR *= 0.75f;
+            GLI_g_stDriverMaterial.stDiffuse.xG *= 0.75f;
+            GLI_g_stDriverMaterial.stDiffuse.xB *= 0.75f;
         }
         else
         {
-            GLI_g_stD3DMaterial.Diffuse.r *= 0.5f;
-            GLI_g_stD3DMaterial.Diffuse.g *= 0.5f;
-            GLI_g_stD3DMaterial.Diffuse.b *= 0.5f;
+            GLI_g_stDriverMaterial.stDiffuse.xR *= 0.5f;
+            GLI_g_stDriverMaterial.stDiffuse.xG *= 0.5f;
+            GLI_g_stDriverMaterial.stDiffuse.xB *= 0.5f;
         }
-        GLI_g_stD3DMaterial.Emissive.r *= 0.5f;
-        GLI_g_stD3DMaterial.Emissive.g *= 0.5f;
-        GLI_g_stD3DMaterial.Emissive.b *= 0.5f;
+        GLI_g_stDriverMaterial.stEmissive.xR *= 0.5f;
+        GLI_g_stDriverMaterial.stEmissive.xG *= 0.5f;
+        GLI_g_stDriverMaterial.stEmissive.xB *= 0.5f;
     }
-    GLI_g_p_stD3DDevice->lpVtbl->SetMaterial(GLI_g_p_stD3DDevice, &GLI_g_stD3DMaterial);
+    GLI_g_p_stDriver->vSetMaterial(&GLI_g_stDriverMaterial);
     if (((*p_p_stList)->stStates.lFlags & GLI_C_lDrawStateIsApplied) && !GLI_g_bLightingIsOff)
         return;
     if ((GLI_g_p_stCurrentRLI != NULL && p_stState->ucNbLights == 0 && p_stState->ulAmbientColor == 0) || GLI_g_bLightingIsOff)
@@ -1133,7 +1127,7 @@ void GLI_vApplyDrawState(void)
         GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAmbientMaterialSource, GLI_E_StateAmbientMaterialSource, GLI_E_ColorSourceVertex);
         GLI_M_vSetRenderState(GLI_g_stRenderStates.ulDiffuseMaterialSource, GLI_E_StateDiffuseMaterialSource, GLI_E_ColorSourceVertex);
         GLI_M_vSetRenderState(GLI_g_stRenderStates.ulEmissiveMaterialSource, GLI_E_StateEmissiveMaterialSource, GLI_E_ColorSourceMaterial);
-        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAmbient, GLI_E_StateAmbient, D3DCOLOR_COLORVALUE(GLI_g_stD3DMaterial.Ambient.r, GLI_g_stD3DMaterial.Ambient.g, GLI_g_stD3DMaterial.Ambient.b, GLI_g_stD3DMaterial.Ambient.a));
+        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAmbient, GLI_E_StateAmbient, D3DCOLOR_COLORVALUE(GLI_g_stDriverMaterial.stAmbient.xR, GLI_g_stDriverMaterial.stAmbient.xG, GLI_g_stDriverMaterial.stAmbient.xB, GLI_g_stDriverMaterial.stAmbient.xA));
     }
     else
     {
@@ -1143,7 +1137,7 @@ void GLI_vApplyDrawState(void)
         GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAmbient, GLI_E_StateAmbient, p_stState->ulAmbientColor);
     }
     for (ucLight = p_stState->ucNbLights; ucLight < (unsigned long)(*p_p_stList)->stStates.lNbLightsEnabled; ucLight++)
-        GLI_g_p_stD3DDevice->lpVtbl->LightEnable(GLI_g_p_stD3DDevice, ucLight, FALSE);
+        GLI_g_p_stDriver->vEnableLight(ucLight, FALSE);
     memset(&stLight, 0, sizeof(stLight));   /* FIX(BUGS.md#18) */
     for (i = 0, ucLight = 0, d_p_stLight = p_stState->a8_p_stLight; i < p_stState->ucNbLights; i++, d_p_stLight++)
     {
@@ -1154,18 +1148,18 @@ void GLI_vApplyDrawState(void)
         case GLI_C_lSphericalLight:
             if (bLights)
                 continue;
-            stLight.Type = D3DLIGHT_POINT;
-            stLight.Range = p_stLight->xFar;
-            stLight.Attenuation0 = 1.0f;
+            stLight.eType = GLI_E_LightPoint;
+            stLight.xRange = p_stLight->xFar;
+            stLight.a3_xAttenuation[0] = 1.0f;
             if (p_stLight->xFar > 0.0f)
             {
-                stLight.Attenuation1 = 9.0f / p_stLight->xFar;
+                stLight.a3_xAttenuation[1] = 9.0f / p_stLight->xFar;
             }
             else
             {
-                stLight.Attenuation1 = 0.0f;
+                stLight.a3_xAttenuation[1] = 0.0f;
             }
-            stLight.Attenuation2 = 0.0f;
+            stLight.a3_xAttenuation[2] = 0.0f;
             break;
         case GLI_C_lSphericalLightNotOnActors:
             if (bLights)
@@ -1176,69 +1170,63 @@ void GLI_vApplyDrawState(void)
                 p_stColor = &GLI_g_stHalvedLightColor;
             }
             p_stLight = *d_p_stLight;
-            stLight.Type = D3DLIGHT_POINT;
-            stLight.Range = p_stLight->xFar * 1.5f;
-            stLight.Attenuation0 = 1.0f;
-            stLight.Attenuation1 = 0.0f;
-            stLight.Attenuation2 = 10.0f / p_stLight->xFar;
+            stLight.eType = GLI_E_LightPoint;
+            stLight.xRange = p_stLight->xFar * 1.5f;
+            stLight.a3_xAttenuation[0] = 1.0f;
+            stLight.a3_xAttenuation[1] = 0.0f;
+            stLight.a3_xAttenuation[2] = 10.0f / p_stLight->xFar;
             break;
         case GLI_C_lSphericalLightByObject:
-            stLight.Type = D3DLIGHT_DIRECTIONAL;
-            stLight.Direction.x = p_stLight->stMatrix.stTransformMatrix.stCol_2.xX;
-            stLight.Direction.y = p_stLight->stMatrix.stTransformMatrix.stCol_2.xY;
-            stLight.Direction.z = p_stLight->stMatrix.stTransformMatrix.stCol_2.xZ;
-            stLight.Range = (float)sqrt(FLT_MAX);
+            stLight.eType = GLI_E_LightDirectional;
+            stLight.stDirection.xX = p_stLight->stMatrix.stTransformMatrix.stCol_2.xX;
+            stLight.stDirection.xY = p_stLight->stMatrix.stTransformMatrix.stCol_2.xY;
+            stLight.stDirection.xZ = p_stLight->stMatrix.stTransformMatrix.stCol_2.xZ;
+            stLight.xRange = (float)sqrt(FLT_MAX);
             p_stColor = &p_stLight->stBackgroundColor;
             break;
         case GLI_C_lParallelLight:
-            stLight.Type = D3DLIGHT_DIRECTIONAL;
-            stLight.Direction.x = p_stLight->stMatrix.stTransformMatrix.stCol_2.xX;
-            stLight.Direction.y = p_stLight->stMatrix.stTransformMatrix.stCol_2.xY;
-            stLight.Direction.z = p_stLight->stMatrix.stTransformMatrix.stCol_2.xZ;
-            stLight.Range = (float)sqrt(FLT_MAX);
+            stLight.eType = GLI_E_LightDirectional;
+            stLight.stDirection.xX = p_stLight->stMatrix.stTransformMatrix.stCol_2.xX;
+            stLight.stDirection.xY = p_stLight->stMatrix.stTransformMatrix.stCol_2.xY;
+            stLight.stDirection.xZ = p_stLight->stMatrix.stTransformMatrix.stCol_2.xZ;
+            stLight.xRange = (float)sqrt(FLT_MAX);
             break;
         case GLI_C_lHotSpotLight:
-            stLight.Type = D3DLIGHT_SPOT;
-            stLight.Falloff = 1.0f;
-            stLight.Theta = p_stLight->xLittleAlpha;
-            stLight.Phi = p_stLight->xBigAlpha;
-            stLight.Range = p_stLight->xFar;
-            stLight.Attenuation0 = p_stLight->a3_xAttenuation[0];
-            stLight.Attenuation1 = p_stLight->a3_xAttenuation[1];
-            stLight.Attenuation2 = p_stLight->a3_xAttenuation[2];
-            stLight.Direction.x = -p_stLight->stMatrix.stTransformMatrix.stCol_0.xX;
-            stLight.Direction.y = -p_stLight->stMatrix.stTransformMatrix.stCol_0.xY;
-            stLight.Direction.z = -p_stLight->stMatrix.stTransformMatrix.stCol_0.xZ;
+            stLight.eType = GLI_E_LightSpot;
+            stLight.xFalloff = 1.0f;
+            stLight.xTheta = p_stLight->xLittleAlpha;
+            stLight.xPhi = p_stLight->xBigAlpha;
+            stLight.xRange = p_stLight->xFar;
+            stLight.a3_xAttenuation[0] = p_stLight->a3_xAttenuation[0];
+            stLight.a3_xAttenuation[1] = p_stLight->a3_xAttenuation[1];
+            stLight.a3_xAttenuation[2] = p_stLight->a3_xAttenuation[2];
+            stLight.stDirection.xX = -p_stLight->stMatrix.stTransformMatrix.stCol_0.xX;
+            stLight.stDirection.xY = -p_stLight->stMatrix.stTransformMatrix.stCol_0.xY;
+            stLight.stDirection.xZ = -p_stLight->stMatrix.stTransformMatrix.stCol_0.xZ;
             break;
         }
         if (p_stLight->bIsPainting)
         {
-            stLight.Ambient = *(D3DCOLORVALUE *)p_stColor;
-            stLight.Diffuse.r = 1.0f;
-            stLight.Diffuse.g = 1.0f;
-            stLight.Diffuse.b = 1.0f;
-            stLight.Specular.r = 1.0f;
-            stLight.Specular.g = 1.0f;
-            stLight.Specular.b = 1.0f;
+            stLight.stAmbient = *p_stColor;
+            stLight.stDiffuse.xR = 1.0f;
+            stLight.stDiffuse.xG = 1.0f;
+            stLight.stDiffuse.xB = 1.0f;
+            stLight.stSpecular.xR = 1.0f;
+            stLight.stSpecular.xG = 1.0f;
+            stLight.stSpecular.xB = 1.0f;
         }
         else
         {
-            memset(&stLight.Ambient, 0, sizeof(stLight.Ambient));
-            stLight.Diffuse.r = p_stColor->xR * 0.5f;
-            stLight.Diffuse.g = p_stColor->xG * 0.5f;
-            stLight.Diffuse.b = p_stColor->xB * 0.5f;
+            memset(&stLight.stAmbient, 0, sizeof(stLight.stAmbient));
+            stLight.stDiffuse.xR = p_stColor->xR * 0.5f;
+            stLight.stDiffuse.xG = p_stColor->xG * 0.5f;
+            stLight.stDiffuse.xB = p_stColor->xB * 0.5f;
         }
-        stLight.Position.x = p_stLight->stMatrix.stTransformMatrix.stCol_3.xX;
-        stLight.Position.y = p_stLight->stMatrix.stTransformMatrix.stCol_3.xY;
-        stLight.Position.z = p_stLight->stMatrix.stTransformMatrix.stCol_3.xZ;
-        if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetLight(GLI_g_p_stD3DDevice, ucLight, &stLight)))
-        {
-            Erm_M_vBreak();
-        }
-        if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->LightEnable(GLI_g_p_stD3DDevice, ucLight, TRUE)))
-        {
-            Erm_M_vBreak();
-        }
+        stLight.stPosition.xX = p_stLight->stMatrix.stTransformMatrix.stCol_3.xX;
+        stLight.stPosition.xY = p_stLight->stMatrix.stTransformMatrix.stCol_3.xY;
+        stLight.stPosition.xZ = p_stLight->stMatrix.stTransformMatrix.stCol_3.xZ;
+        GLI_g_p_stDriver->vSetLight(ucLight, &stLight);
+        GLI_g_p_stDriver->vEnableLight(ucLight, TRUE);
         ucLight++;
     }
     GLI_DRAW_LIST->stStates.lNbLightsEnabled = p_stState->ucNbLights;
@@ -1269,15 +1257,8 @@ void GLI_vResetDrawStates(void)
 
 void GLI_vSetScissors(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
-    struct _D3DVIEWPORT8 stViewport;
-
-    stViewport.MinZ = 0.0f;
-    stViewport.MaxZ = 1.0f;
-    stViewport.X = p_stVpt->dwLeftInPixForClip;
-    stViewport.Y = p_stVpt->dwTopInPixForClip;
-    stViewport.Width = p_stVpt->dwRightInPixForClip - p_stVpt->dwLeftInPixForClip + 1;
-    stViewport.Height = p_stVpt->dwBottomInPixForClip - p_stVpt->dwTopInPixForClip + 1;
-    GLI_g_p_stD3DDevice->lpVtbl->SetViewport(GLI_g_p_stD3DDevice, &stViewport);
+    GLI_g_p_stDriver->vSetViewport(p_stVpt->dwLeftInPixForClip, p_stVpt->dwTopInPixForClip,
+        p_stVpt->dwRightInPixForClip - p_stVpt->dwLeftInPixForClip + 1, p_stVpt->dwBottomInPixForClip - p_stVpt->dwTopInPixForClip + 1);
 }
 
 void GLI_vResetCurrentElement(void)
@@ -1303,7 +1284,7 @@ void GLI_vDrawShadowVolume(struct MTH4D_tdstMatrix_ *p_stMatrix, struct MTH3D_td
     {
         Erm_M_vBreak();
     }
-    GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, (D3DMATRIX *)p_stMatrix);
+    GLI_g_p_stDriver->vSetTransform(GLI_E_TransformWorld, (struct GLI_tdstMatrix_ *)p_stMatrix);
     GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ);
     GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stShadowVolumePoints, sizeof(struct MTH3D_tdstVector_));
     GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stShadowVolumeFaces, 0);

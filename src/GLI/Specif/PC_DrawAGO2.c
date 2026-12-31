@@ -6,6 +6,7 @@
 #include "GLI/Specif/mater_st.h"
 #include "GEO.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/GLI_Drivers.h"
 #include "GLI/Specif/PC_DrawList.h"
 #include "GAM.h"
 #include "MTH.h"
@@ -27,13 +28,12 @@ __inline MTH_tdxReal GLI_xRandom(MTH_tdxReal xMin, MTH_tdxReal xMax)
 
 void GLI_v_StartDrawingRain(struct GLD_tdstViewportAttributes_ *pViewport)
 {
-    D3DMATRIX stMatrix;
+    struct GLI_tdstMatrix_ stMatrix;
 
-    stMatrix.m[0][1] = stMatrix.m[0][2] = stMatrix.m[0][3] = stMatrix.m[1][0] = stMatrix.m[1][2] = stMatrix.m[1][3] = 0.0f;
-    stMatrix.m[2][0] = stMatrix.m[2][1] = stMatrix.m[2][3] = stMatrix.m[3][0] = stMatrix.m[3][1] = stMatrix.m[3][2] = 0.0f;
-    stMatrix.m[0][0] = stMatrix.m[1][1] = stMatrix.m[2][2] = stMatrix.m[3][3] = 1.0f;
-    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &stMatrix)))
-        return;
+    stMatrix.a4_a4_x[0][1] = stMatrix.a4_a4_x[0][2] = stMatrix.a4_a4_x[0][3] = stMatrix.a4_a4_x[1][0] = stMatrix.a4_a4_x[1][2] = stMatrix.a4_a4_x[1][3] = 0.0f;
+    stMatrix.a4_a4_x[2][0] = stMatrix.a4_a4_x[2][1] = stMatrix.a4_a4_x[2][3] = stMatrix.a4_a4_x[3][0] = stMatrix.a4_a4_x[3][1] = stMatrix.a4_a4_x[3][2] = 0.0f;
+    stMatrix.a4_a4_x[0][0] = stMatrix.a4_a4_x[1][1] = stMatrix.a4_a4_x[2][2] = stMatrix.a4_a4_x[3][3] = 1.0f;
+    GLI_g_p_stDriver->vSetTransform(GLI_E_TransformWorld, &stMatrix);
     if (GLI_g_p_stQuadVertexBuffer == NULL)
         GLI_g_p_stQuadVertexBuffer = GLI_p_stCreateQuadVertexBuffer(C_Quads);
     if (GLI_g_p_stQuadIndexBuffer == NULL)
@@ -254,18 +254,17 @@ void GLI_vDisplaySerialFlow(struct GLD_tdstViewportAttributes_ *pViewport, struc
 
 void GLI_v_DisplayLightning(struct GLD_tdstViewportAttributes_ *pViewport, struct MTH3D_tdstVector_ *pDestination, struct MTH3D_tdstVector_ *pSource, ACP_tdxHandleOfMaterial hMaterial, MTH_tdxReal xSize)
 {
-    D3DMATRIX stMatrix;
+    struct GLI_tdstMatrix_ stMatrix;
     struct MAT_tdstTransformation_ InvertedCam;
     struct MTH3D_tdstVector_ Pos2, Direction, Direction2, Pos1, DirectionStep, PosCurrent, Pos3;
     unsigned long ulColor, ulBranchColor;
     MTH_tdxReal xAlpha, xLength, Length;
     long i;
 
-    stMatrix.m[0][1] = stMatrix.m[0][2] = stMatrix.m[0][3] = stMatrix.m[1][0] = stMatrix.m[1][2] = stMatrix.m[1][3] = 0.0f;
-    stMatrix.m[2][0] = stMatrix.m[2][1] = stMatrix.m[2][3] = stMatrix.m[3][0] = stMatrix.m[3][1] = stMatrix.m[3][2] = 0.0f;
-    stMatrix.m[0][0] = stMatrix.m[1][1] = stMatrix.m[2][2] = stMatrix.m[3][3] = 1.0f;
-    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &stMatrix)))
-        return;
+    stMatrix.a4_a4_x[0][1] = stMatrix.a4_a4_x[0][2] = stMatrix.a4_a4_x[0][3] = stMatrix.a4_a4_x[1][0] = stMatrix.a4_a4_x[1][2] = stMatrix.a4_a4_x[1][3] = 0.0f;
+    stMatrix.a4_a4_x[2][0] = stMatrix.a4_a4_x[2][1] = stMatrix.a4_a4_x[2][3] = stMatrix.a4_a4_x[3][0] = stMatrix.a4_a4_x[3][1] = stMatrix.a4_a4_x[3][2] = 0.0f;
+    stMatrix.a4_a4_x[0][0] = stMatrix.a4_a4_x[1][1] = stMatrix.a4_a4_x[2][2] = stMatrix.a4_a4_x[3][3] = 1.0f;
+    GLI_g_p_stDriver->vSetTransform(GLI_E_TransformWorld, &stMatrix);
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
     GLI_vSetMaterialStatesOfWorldSprites();
     if (GLI_g_p_stQuadVertexBuffer == NULL)

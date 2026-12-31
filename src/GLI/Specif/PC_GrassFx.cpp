@@ -29,14 +29,14 @@ public:
     CGrassFx(void);
     ~CGrassFx();
     void SetElement(GEO_tdstElementIndexedTriangles_ *hKey);
-    void BeginGrassLayers(D3DMATRIX *p_stMatrix);
+    void BeginGrassLayers(struct GLI_tdstMatrix_ *p_stMatrix);
     BOOL NextGrassLayer(void);
     void EndGrassLayers(void);
 
     GEO_tdstElementIndexedTriangles_ *m_hKey;
     long                              m_lLayer;
-    D3DMATRIX                         m_stMatrix;
-    D3DMATRIX                         m_stLayerMatrix;
+    struct GLI_tdstMatrix_                         m_stMatrix;
+    struct GLI_tdstMatrix_                         m_stLayerMatrix;
     BOOL                              m_bLast;
     unsigned long                     m_ulZWrite;
 };
@@ -75,7 +75,7 @@ void CGrassFx::SetElement(GEO_tdstElementIndexedTriangles_ *hKey)
     m_hKey = hKey;
 }
 
-void CGrassFx::BeginGrassLayers(D3DMATRIX *p_stMatrix)
+void CGrassFx::BeginGrassLayers(struct GLI_tdstMatrix_ *p_stMatrix)
 {
     if (m_bLast)
     {
@@ -110,18 +110,18 @@ BOOL CGrassFx::NextGrassLayer(void)
     }
     bMore = m_lLayer > 0;
     if (m_lLayer == GLI_C_lNbGrassLayers)
-        m_stLayerMatrix.m[3][2] += GLI_C_fGrassHeight;
+        m_stLayerMatrix.a4_a4_x[3][2] += GLI_C_fGrassHeight;
     m_lLayer--;
     if (bMore)
     {
-        m_stLayerMatrix.m[3][2] -= GLI_C_fGrassLayerHeight;
-        GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &m_stLayerMatrix);
+        m_stLayerMatrix.a4_a4_x[3][2] -= GLI_C_fGrassLayerHeight;
+        GLI_g_p_stDriver->vSetTransform(GLI_E_TransformWorld, &m_stLayerMatrix);
         GLI_g_p_stDriver->vSetRenderState(GLI_E_StateAlphaRef, (unsigned long)(MTH_tdllInteger)(m_lLayer * 57.5f + 10.0f));
     }
     else
     {
-        m_stLayerMatrix.m[3][2] = m_stMatrix.m[3][2] + GLI_C_fGrassHeight;
-        GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &m_stLayerMatrix);
+        m_stLayerMatrix.a4_a4_x[3][2] = m_stMatrix.a4_a4_x[3][2] + GLI_C_fGrassHeight;
+        GLI_g_p_stDriver->vSetTransform(GLI_E_TransformWorld, &m_stLayerMatrix);
         GLI_g_p_stDriver->vSetRenderState(GLI_E_StateAlphaRef, GLI_C_ulUsualAlphaRef);
         m_bLast = TRUE;
     }
@@ -130,7 +130,7 @@ BOOL CGrassFx::NextGrassLayer(void)
 
 void CGrassFx::EndGrassLayers(void)
 {
-    GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, &m_stMatrix);
+    GLI_g_p_stDriver->vSetTransform(GLI_E_TransformWorld, &m_stMatrix);
     GLI_g_p_stDriver->vSetRenderState(GLI_E_StateAlphaRef, GLI_C_ulUsualAlphaRef);
     m_bLast = FALSE;
 }
@@ -220,7 +220,7 @@ extern "C" void GLI_vSelectGrass(GEO_tdstElementIndexedTriangles_ *p_stElement)
     }
 }
 
-extern "C" void GLI_vBeginGrass(D3DMATRIX *p_stMatrix)
+extern "C" void GLI_vBeginGrass(struct GLI_tdstMatrix_ *p_stMatrix)
 {
     if (GLI_g_p_oCurrentGrass != NULL)
     {

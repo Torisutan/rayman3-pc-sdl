@@ -17,7 +17,7 @@
 #include "Erm/Specif/ErmBreak.h"
 
 MTH_tdxReal                    GLI_g_xAddedBrightness;
-D3DMATRIX GLI_g_stTextureMatrix =
+struct GLI_tdstMatrix_ GLI_g_stTextureMatrix =
 {
     1.0f, 0.0f, 0.0f, 0.0f,
     0.0f, 1.0f, 0.0f, 0.0f,
@@ -116,30 +116,30 @@ static void GLI_vSetTextureTransform(long _lStage, struct GLI_tdstMultiMaterial_
     }
     if (p_stMulti->c_UVSource == GLI_C_ucUVSourceEnvironment)
     {
-        GLI_g_stTextureMatrix.m[0][0] = 0.5f;
-        GLI_g_stTextureMatrix.m[1][0] = 0.0f;
-        GLI_g_stTextureMatrix.m[0][1] = 0.0f;
-        GLI_g_stTextureMatrix.m[1][1] = 0.5f;
-        GLI_g_stTextureMatrix.m[2][0] = 0.0f;
-        GLI_g_stTextureMatrix.m[2][1] = 0.0f;
-        GLI_g_stTextureMatrix.m[3][0] = 0.5f;
-        GLI_g_stTextureMatrix.m[3][1] = 0.5f;
+        GLI_g_stTextureMatrix.a4_a4_x[0][0] = 0.5f;
+        GLI_g_stTextureMatrix.a4_a4_x[1][0] = 0.0f;
+        GLI_g_stTextureMatrix.a4_a4_x[0][1] = 0.0f;
+        GLI_g_stTextureMatrix.a4_a4_x[1][1] = 0.5f;
+        GLI_g_stTextureMatrix.a4_a4_x[2][0] = 0.0f;
+        GLI_g_stTextureMatrix.a4_a4_x[2][1] = 0.0f;
+        GLI_g_stTextureMatrix.a4_a4_x[3][0] = 0.5f;
+        GLI_g_stTextureMatrix.a4_a4_x[3][1] = 0.5f;
     }
     else
     {
-        GLI_g_stTextureMatrix.m[0][0] = p_stMulti->a2_fDynamicRot[0] * p_stMulti->fScaleU;
-        GLI_g_stTextureMatrix.m[1][0] = p_stMulti->a2_fDynamicRot[1] * p_stMulti->fScaleU;
-        GLI_g_stTextureMatrix.m[0][1] = -(MTH_M_xMul(p_stMulti->a2_fDynamicRot[1], p_stMulti->fScaleV));
-        GLI_g_stTextureMatrix.m[1][1] = MTH_M_xMul(p_stMulti->a2_fDynamicRot[0], p_stMulti->fScaleV);
-        GLI_g_stTextureMatrix.m[2][0] = p_stMulti->a2_fDynamicTrans[0];
-        GLI_g_stTextureMatrix.m[2][1] = p_stMulti->a2_fDynamicTrans[1];
+        GLI_g_stTextureMatrix.a4_a4_x[0][0] = p_stMulti->a2_fDynamicRot[0] * p_stMulti->fScaleU;
+        GLI_g_stTextureMatrix.a4_a4_x[1][0] = p_stMulti->a2_fDynamicRot[1] * p_stMulti->fScaleU;
+        GLI_g_stTextureMatrix.a4_a4_x[0][1] = -(MTH_M_xMul(p_stMulti->a2_fDynamicRot[1], p_stMulti->fScaleV));
+        GLI_g_stTextureMatrix.a4_a4_x[1][1] = MTH_M_xMul(p_stMulti->a2_fDynamicRot[0], p_stMulti->fScaleV);
+        GLI_g_stTextureMatrix.a4_a4_x[2][0] = p_stMulti->a2_fDynamicTrans[0];
+        GLI_g_stTextureMatrix.a4_a4_x[2][1] = p_stMulti->a2_fDynamicTrans[1];
     }
     if (GLI_g_a_stTextureStages[_lStage].xTextureTransformFlags != (float)GLI_E_TextureTransformCount2)
     {
         GLI_g_p_stDriver->vSetStageState(_lStage, GLI_E_StageTextureTransformFlags, GLI_E_TextureTransformCount2);
         GLI_g_a_stTextureStages[_lStage].xTextureTransformFlags = (float)GLI_E_TextureTransformCount2;
     }
-    GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_TEXTURE0 + _lStage, &GLI_g_stTextureMatrix);
+    GLI_g_p_stDriver->vSetTransform(GLI_E_TransformTexture0 + _lStage, &GLI_g_stTextureMatrix);
 }
 
 static void GLI_vSetTexture(unsigned long ulStage, struct GLI_tdstTexture_ *p_stTexture)
@@ -611,12 +611,12 @@ static void GLI_vSetLightMapTexture(unsigned long ulStage, struct GLI_tdstElemen
 
 static void GLI_vSetLightMapMapping(unsigned long ulStage)
 {
-    GLI_g_stTextureMatrix.m[0][0] = 1.0f;
-    GLI_g_stTextureMatrix.m[1][1] = 1.0f;
-    GLI_g_stTextureMatrix.m[2][0] = 0.0f;
-    GLI_g_stTextureMatrix.m[2][1] = 0.0f;
-    GLI_g_stTextureMatrix.m[0][1] = 0.0f;
-    GLI_g_stTextureMatrix.m[1][0] = 0.0f;
+    GLI_g_stTextureMatrix.a4_a4_x[0][0] = 1.0f;
+    GLI_g_stTextureMatrix.a4_a4_x[1][1] = 1.0f;
+    GLI_g_stTextureMatrix.a4_a4_x[2][0] = 0.0f;
+    GLI_g_stTextureMatrix.a4_a4_x[2][1] = 0.0f;
+    GLI_g_stTextureMatrix.a4_a4_x[0][1] = 0.0f;
+    GLI_g_stTextureMatrix.a4_a4_x[1][0] = 0.0f;
     if (!GLI_g_bTextureTransformIsOff)
     {
         if (GLI_g_a_stTextureStages[ulStage].xTextureTransformFlags != (float)GLI_E_TextureTransformDisable)
@@ -626,7 +626,7 @@ static void GLI_vSetLightMapMapping(unsigned long ulStage)
         }
         GLI_g_bTextureTransformIsOff = TRUE;
     }
-    GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_TEXTURE0 + ulStage, &GLI_g_stTextureMatrix);
+    GLI_g_p_stDriver->vSetTransform(GLI_E_TransformTexture0 + ulStage, &GLI_g_stTextureMatrix);
     GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[ulStage].ulAddressU, ulStage, GLI_E_StageAddressU, GLI_E_AddressClamp);
     GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[ulStage].ulAddressV, ulStage, GLI_E_StageAddressV, GLI_E_AddressClamp);
 }

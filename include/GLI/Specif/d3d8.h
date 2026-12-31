@@ -199,13 +199,6 @@ typedef struct _D3DVIEWPORT8
 #define D3DCLEAR_TARGET         0x00000001L
 #define D3DCLEAR_ZBUFFER        0x00000002L
 #define D3DCLEAR_STENCIL        0x00000004L
-#define D3DTS_VIEW              2
-#define D3DTS_PROJECTION        3
-#define D3DTS_TEXTURE0          16
-#define D3DTS_TEXTURE1          17
-#define D3DTS_TEXTURE2          18
-#define D3DTS_TEXTURE3          19
-#define D3DTS_WORLD             256
 #define D3DPT_TRIANGLELIST      4
 #define D3DPT_TRIANGLESTRIP     5
 #define D3DPT_TRIANGLEFAN       6

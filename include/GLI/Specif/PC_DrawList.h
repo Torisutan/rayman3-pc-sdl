@@ -39,7 +39,7 @@ typedef struct GLI_tdstDrawElement_
     IPO_tdxHandleToInstanciatedPhysicalObject hIPO;
     void *p_vElement;
     struct GEO_tdstGeometricObject_ *p_stObj;
-    D3DMATRIX *p_stMatrix;
+    struct GLI_tdstMatrix_ *p_stMatrix;
     struct MAT_tdstTransformation_ stMatrix;
     GLI_tdstDrawState *p_stState;
     struct tdstFogParams_ stFog;
@@ -68,7 +68,7 @@ typedef struct GLI_tdstDrawElementBlock_
 
 typedef struct GLI_tdstDrawMatrixBlock_
 {
-    D3DMATRIX a_stMatrix[GLI_C_lNbDrawMatricesPerBlock];
+    struct GLI_tdstMatrix_ a_stMatrix[GLI_C_lNbDrawMatricesPerBlock];
     struct GLI_tdstDrawMatrixBlock_ *p_stNext;
 } GLI_tdstDrawMatrixBlock;
 
@@ -92,7 +92,7 @@ typedef struct GLI_tdstDrawMatrixList_
 {
     GLI_tdstDrawMatrixBlock stFirstBlock;
     GLI_tdstDrawMatrixBlock *p_stCurrentBlock;
-    D3DMATRIX *p_stCurrent;
+    struct GLI_tdstMatrix_ *p_stCurrent;
     long lNbBlocks;
     long lCurrentBlock;
     long lNbInBlock;
@@ -164,7 +164,7 @@ struct ISI_tdstColor_;
 struct MTH3D_tdstVector_;
 struct MTH4D_tdstMatrix_;
 
-extern D3DMATRIX GLI_g_stIdentityMatrix;
+extern struct GLI_tdstMatrix_ GLI_g_stIdentityMatrix;
 extern IPO_tdxHandleToInstanciatedPhysicalObject GLI_g_hCurrentIPO;
 extern struct ISI_tdstColor_ *GLI_g_p_stCurrentRLI;
 
@@ -173,7 +173,7 @@ void GLI_vResetDrawLists(void);
 void GLI_vDrawAurasOfCheapCharacters(struct GLD_tdstViewportAttributes_ *p_stVpt);
 void GLI_vSetActorIsDrawn(unsigned char ucActor);
 unsigned char GLI_ucGetActorIsDrawn(void);
-long GLI_lSetViewMatrix(struct GLI_tdstCamera_ *p_stCam);
+void GLI_vSetViewMatrix(struct GLI_tdstCamera_ *p_stCam);
 void GLI_xSetRLIForNextObjectToDraw(struct ISI_tdstColor_ *p_ListOfRLI, struct GEO_tdstGeometricObject_ *p_stObj);
 void GLI_vSetLightMapForNextObjectToDraw(void *p_vCoordinates);
 void GLI_xSendObjectToViewportWithLightsFlag(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, long lDrawModeMask, unsigned int ulSuperObjectFlag);

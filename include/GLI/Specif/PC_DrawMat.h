@@ -3,10 +3,11 @@
 
 #include "MTH/MTH_Real.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/GLI_Drivers.h"
 
 struct GLI_tdstElementBuffers_;
 
-extern D3DMATRIX GLI_g_stTextureMatrix;
+extern struct GLI_tdstMatrix_ GLI_g_stTextureMatrix;
 extern struct GLI_tdstMultiMaterial_ *GLI_g_p_stCurrentMultiMaterial;
 
 void GLI_vPrepareHatchedMaterial(void);
