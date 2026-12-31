@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <sys/stat.h>
 #include <stdlib.h>
-#include <io.h>
 #include "GAM.h"
 #include "MMG.h"
 
@@ -9,6 +8,7 @@
 #include "FIL/Specif/PC_File.h"
 #include "DPT/DPT.h"
 #include "AI/AIGame/Specif/AITools.h"
+#include "FIL/Specif/path.h"
 
 unsigned char g_ucSAV2ModuleId = 0xFF;
 unsigned long SAV2_g_ulKey;
@@ -629,7 +629,7 @@ ACP_tdxBool SAV2_fn_bSaveAllOnDisk(char* p_szSaveName)
     if (strlen(p_szSaveName) < 10)
     {
         DPT_fn_bCreateFolder(fn_szGetSaveGamePathOfUbiIni());
-        hFile = fopen(szPath, "wb");
+        hFile = FIL_fn_p_stOpen(szPath, "wb");
         if (hFile != NULL)
         {
             SAV2_fn_vActualizeMenuOptionsBeforeSave();
@@ -734,14 +734,14 @@ ACP_tdxBool SAV2_fn_bSaveAllOnDisk(char* p_szSaveName)
     return 0;
 }
 
-ACP_tdxBool SAV2_fn_bReadHeaderFromDisk(char* p_szSaveName, struct SAV2_tdstHeader_* p_stHeader, struct _stat* p_stStat)
+ACP_tdxBool SAV2_fn_bReadHeaderFromDisk(char* p_szSaveName, struct SAV2_tdstHeader_* p_stHeader, struct stat* p_stStat)
 {
     char szPath[260];
     FILE* hFile;
     int iHandle;
 
     sprintf(szPath, "%s\\%s.sav", fn_szGetSaveGamePathOfUbiIni(), p_szSaveName);
-    hFile = fopen(szPath, "rb");
+    hFile = FIL_fn_p_stOpen(szPath, "rb");
     if (hFile != NULL)
     {
         SAV2_fn_vLoadBuffer(hFile);
@@ -749,7 +749,7 @@ ACP_tdxBool SAV2_fn_bReadHeaderFromDisk(char* p_szSaveName, struct SAV2_tdstHead
         if (p_stStat)
         {
             iHandle = fileno(hFile);
-            _fstat(iHandle, p_stStat);
+            fstat(iHandle, p_stStat);
         }
         SAV2_fn_vFreeBuffer();
         fclose(hFile);
@@ -773,7 +773,7 @@ ACP_tdxBool SAV2_fn_bReadAllFromDisk(char* p_szSaveName)
     ucDataInformation = 0;
     ucTempU8 = 0;
     sprintf(szPath, "%s\\%s.sav", fn_szGetSaveGamePathOfUbiIni(), p_szSaveName);
-    hFile = fopen(szPath, "rb");
+    hFile = FIL_fn_p_stOpen(szPath, "rb");
     if (hFile != NULL)
     {
         SAV2_fn_vLoadBuffer(hFile);
@@ -870,7 +870,7 @@ ACP_tdxBool SAV2_fn_bRemoveSaveFromDisk(char* p_szSaveName)
     char szPath[260];
 
     sprintf(szPath, "%s\\%s.sav", fn_szGetSaveGamePathOfUbiIni(), p_szSaveName);
-    if (_unlink(szPath) == 0)
+    if (FIL_fn_bRemoveFile(szPath))
     {
         SAV2_ExitCode = 1;
         return 1;

@@ -3,6 +3,7 @@
 #include <libavformat/avformat.h>
 #include <string.h>
 #include "VID/Specif/video.h"
+#include "FIL/Specif/path.h"
 
 /* the files are Bink's; FFmpeg reads them */
 static struct VID_tdstVideo_ gs_stVideo;
@@ -81,10 +82,11 @@ void VID_fn_vCloseVideo(void)
 
 struct VID_tdstVideo_ *VID_fn_p_stOpenVideo(const char *szFileName, int iSoundTrack, long lVolume)
 {
+    char szSystem[FIL_C_lMaxSystemPath];
     int iStream;
 
     av_log_set_level(AV_LOG_QUIET);
-    if (avformat_open_input(&gs_p_stFile, szFileName, NULL, NULL) < 0)
+    if (avformat_open_input(&gs_p_stFile, FIL_fn_szGetSystemPath(szFileName, szSystem), NULL, NULL) < 0)
         return NULL;
     iStream = av_find_best_stream(gs_p_stFile, AVMEDIA_TYPE_VIDEO, -1, -1, NULL, 0);
     gs_p_stPacket = av_packet_alloc();

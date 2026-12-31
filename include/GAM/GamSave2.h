@@ -129,8 +129,8 @@ void SAV2_fn_xGetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumb
 
 void SAV2_fn_vSaveAfterTransition(char *p_szName);
 
-struct _stat;
-ACP_tdxBool SAV2_fn_bReadHeaderFromDisk(char* p_szSaveName, struct SAV2_tdstHeader_* p_stHeader, struct _stat* p_stStat);
+struct stat;
+ACP_tdxBool SAV2_fn_bReadHeaderFromDisk(char* p_szSaveName, struct SAV2_tdstHeader_* p_stHeader, struct stat* p_stStat);
 void SAV2_fn_vFreeListOfExistingSaves(void);
 
 void SAV2_fn_vLastDesInit(void);

@@ -28,7 +28,6 @@
 #include "GLI/Specif/PC_Device.h"
 #include "DPT/DPT.h"
 #include "GAM/SnapShot.h"
-#include <direct.h>
 
 /* free space that is asked for before a file is written */
 #define C_ulSizeOfSave     2000
@@ -138,7 +137,7 @@ void M2D_fn_vSortFileEntries(int lNb)
 void M2D_fn_vListSaveFiles(void)
 {
     time_t lFirstTime = 0;
-    struct _stat stStat;
+    struct stat stStat;
     struct SAV2_tdstHeader_ stHeader;
     int i, lNb;
 

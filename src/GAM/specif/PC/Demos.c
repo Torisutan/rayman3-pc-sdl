@@ -17,6 +17,7 @@
 #include "GLI.h"
 #include "TXT.h"
 #include "GLI/Specif/PC_TextureFormat.h"
+#include "FIL/Specif/path.h"
 
 
 __inline void MTH4D_vSetVector(struct MTH4D_tdstVector_ *_p_stDest, MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ, MTH_tdxReal _xW);
@@ -355,7 +356,7 @@ void DEMO_fn_vLoadFromFile(char *szDemoName)
 
     DEMO_fn_pcBuildDemoPath(szFileName);
     strcat(szFileName, szDemoName);
-    while ((p_stFile = fopen(szFileName, "rb")) == NULL)
+    while ((p_stFile = FIL_fn_p_stOpen(szFileName, "rb")) == NULL)
     {
         if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", Erm_C_uiMessageExclamation | Erm_C_uiMessageRetryCancel) == Erm_C_iMessageCancel)
             exit(-1);

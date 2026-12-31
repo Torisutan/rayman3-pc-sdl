@@ -267,7 +267,7 @@ void PLD_fn_vLoadFix(void)
     g_stEngineStructure.ucCurrentLanguage = 0;
     for (lLanguage = 0; lLanguage < g_stEngineStructure.ucNbLanguages; lLanguage++)
     {
-        if (stricmp(szBuffer, g_stEngineStructure.p_stLanguageTable[lLanguage].szLanguageCode) == 0)
+        if (_stricmp(szBuffer, g_stEngineStructure.p_stLanguageTable[lLanguage].szLanguageCode) == 0)
         {
             g_stEngineStructure.ucCurrentLanguage = (unsigned char)lLanguage;
             break;

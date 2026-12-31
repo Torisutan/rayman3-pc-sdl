@@ -1,6 +1,7 @@
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#include "acp_base.h"
 #include "SND/sndclink.hpp"
 #include "SND/sndcmarkernotiftarget.hpp"
 #include "SND/sndcswitchresdata.hpp"

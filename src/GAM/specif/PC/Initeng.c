@@ -29,7 +29,7 @@
 #include "GLI/Specif/PC_ShadowVol.h"
 #include "MEC/MecBase.h"
 #include "MTH/MTH_fopt.h"
-#include <direct.h>
+#include "FIL/Specif/path.h"
 
 
 /* bytes the game reserves when it starts */
@@ -49,7 +49,7 @@ void fn_vInitSoundDataDirectories(void)
     char szDirectory[260];
     char szPath[260];
 
-    _getcwd(szDirectory, sizeof(szDirectory));
+    FIL_fn_bGetCurrentFolder(szDirectory, sizeof(szDirectory));
     if (GAM_g_szGameDirectory[0])
         SND_fn_bAddDataDirectory(GAM_g_szGameDirectory);
     else

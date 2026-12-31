@@ -1,5 +1,4 @@
 #include <SDL3/SDL.h>
-#include <direct.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -8,6 +7,7 @@
 #include "GAM.h"
 #include "DPT/userdir.h"
 #include "DPT/Specif/userdir.h"
+#include "FIL/Specif/path.h"
 
 #define C_szIniSection "Rayman3"
 
@@ -28,7 +28,7 @@ static const struct { const char *szKey; const char *szValue; } gs_a_stDefault[]
 
 ACP_tdxBool DPT_fn_bCreateFolder(const char *szFolder)
 {
-    return SDL_CreateDirectory(szFolder);
+    return FIL_fn_bMakeFolder(szFolder);
 }
 
 ACP_tdxBool DPT_fn_bSetGameFolder(const char *szFolder)
@@ -36,9 +36,9 @@ ACP_tdxBool DPT_fn_bSetGameFolder(const char *szFolder)
     char szData[1024];
 
     SDL_snprintf(szData, sizeof(szData), "%s/Gamedatabin", szFolder);
-    if (!SDL_GetPathInfo(szData, NULL) || _chdir(szFolder) != 0)
+    if (!FIL_fn_bDoesPathExist(szData) || !FIL_fn_bSetCurrentFolder(szFolder))
         return FALSE;
-    if (_getcwd(GAM_g_szGameDirectory, sizeof(GAM_g_szGameDirectory)) == NULL)
+    if (!FIL_fn_bGetCurrentFolder(GAM_g_szGameDirectory, sizeof(GAM_g_szGameDirectory)))
         return FALSE;
     _strlwr(GAM_g_szGameDirectory);
     if (GAM_g_szGameDirectory[0] && GAM_g_szGameDirectory[strlen(GAM_g_szGameDirectory) - 1] == '\\')
@@ -59,7 +59,10 @@ ACP_tdxBool DPT_fn_bGoToGameFolder(void)
 /* copies the file unless there is one already */
 static ACP_tdxBool fn_bCopyOnce(const char *szFrom, const char *szTo)
 {
-    return SDL_GetPathInfo(szTo, NULL) || (SDL_GetPathInfo(szFrom, NULL) && SDL_CopyFile(szFrom, szTo));
+    char szSystemFrom[FIL_C_lMaxSystemPath];
+    char szSystemTo[FIL_C_lMaxSystemPath];
+
+    return FIL_fn_bDoesPathExist(szTo) || (FIL_fn_bDoesPathExist(szFrom) && SDL_CopyFile(FIL_fn_szGetSystemPath(szFrom, szSystemFrom), FIL_fn_szGetSystemPath(szTo, szSystemTo)));
 }
 
 static SDL_EnumerationResult SDLCALL fn_eCopyEntry(void *p_vTo, const char *szFolder, const char *szName)
@@ -80,10 +83,11 @@ static void fn_vInitFolder(const char *szName, char *szTo)
 {
     char szGame[1024];
     char szVirtual[1024];
+    char szSystem[FIL_C_lMaxSystemPath];
 
-    if (SDL_GetPathInfo(szTo, NULL))
+    if (FIL_fn_bDoesPathExist(szTo))
         return;
-    if (!SDL_CreateDirectory(szTo))
+    if (!FIL_fn_bMakeFolder(szTo))
     {
         SDL_Log("Cannot create %s: %s", szTo, SDL_GetError());
         return;
@@ -91,7 +95,7 @@ static void fn_vInitFolder(const char *szName, char *szTo)
     SDL_snprintf(szGame, sizeof(szGame), "%s\\%s", GAM_g_szGameDirectory, szName);
     if (DPT_fn_bGetVirtualPath(szGame, szVirtual, sizeof(szVirtual)))       /* first: the original reads these before the others */
         SDL_EnumerateDirectory(szVirtual, fn_eCopyEntry, szTo);
-    SDL_EnumerateDirectory(szGame, fn_eCopyEntry, szTo);
+    SDL_EnumerateDirectory(FIL_fn_szGetSystemPath(szGame, szSystem), fn_eCopyEntry, szTo);
 }
 
 /* the language chosen when the game was installed */
@@ -118,7 +122,7 @@ static void fn_vInitSettings(void)
     char szVirtual[1024];
     unsigned long i;
 
-    if (!SDL_GetPathInfo(gs_szIniFile, NULL) && DPT_fn_bGetOldIniFile(szOld, sizeof(szOld)))
+    if (!FIL_fn_bDoesPathExist(gs_szIniFile) && DPT_fn_bGetOldIniFile(szOld, sizeof(szOld)))
     {
         if (!DPT_fn_bGetVirtualPath(szOld, szVirtual, sizeof(szVirtual)) || !fn_bCopyOnce(szVirtual, gs_szIniFile))
             fn_bCopyOnce(szOld, gs_szIniFile);
@@ -139,18 +143,18 @@ void DPT_fn_vInitUserFolder(void)
         strcpy(szSettings, szGiven);
         strcpy(szSaves, szGiven);
     }
-    else if (SDL_GetPathInfo("portable.txt", NULL) || !DPT_fn_bGetSystemFolders(szSettings, szSaves)
-             || !SDL_CreateDirectory(szSettings) || !SDL_CreateDirectory(szSaves))
+    else if (FIL_fn_bDoesPathExist("portable.txt") || !DPT_fn_bGetSystemFolders(szSettings, szSaves)
+             || !FIL_fn_bMakeFolder(szSettings) || !FIL_fn_bMakeFolder(szSaves))
     {
         strcpy(gs_szIniFile, ".\\Ubi.ini");
         strcpy(gs_szSaveGame, "Gamedata\\SaveGame");
         strcpy(gs_szSnapShot, "SnapShot");
-        SDL_CreateDirectory(gs_szSaveGame);
-        SDL_CreateDirectory(gs_szSnapShot);
+        FIL_fn_bMakeFolder(gs_szSaveGame);
+        FIL_fn_bMakeFolder(gs_szSnapShot);
         fn_vInitSettings();
         return;
     }
-    SDL_CreateDirectory(szSettings);
+    FIL_fn_bMakeFolder(szSettings);
     snprintf(gs_szIniFile, sizeof(gs_szIniFile), "%s\\Ubi.ini", szSettings);
     snprintf(gs_szSaveGame, sizeof(gs_szSaveGame), "%s\\SaveGame", szSaves);
     snprintf(gs_szSnapShot, sizeof(gs_szSnapShot), "%s\\SnapShot", szSaves);

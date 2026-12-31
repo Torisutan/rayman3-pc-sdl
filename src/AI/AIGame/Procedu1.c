@@ -291,7 +291,7 @@ struct tdstNodeInterpret_* fn_p_stIntToText(struct HIE_tdstSuperObject_* p_Super
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     lValue = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue;
 
-    itoa(lValue, pszString, 10);
+    sprintf(pszString, "%ld", lValue);
 
     return p_stTree;
 }

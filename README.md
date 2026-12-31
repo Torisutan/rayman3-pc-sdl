@@ -42,7 +42,7 @@ Processor Pack, the retail `Rayman3.exe` (GOG) and a clone of the decompilation.
 | `python -I tools/ref/same.py` | functions whose machine code a change touches |
 | `python -I tools/bugscan.py` | candidates for bugs of the original engine |
 | `python -I tools/ref/both.py 1910 0 "$(cat docs/keys-moves.txt)" LEVEL=Intro_20` | our build and retail, played by a key script, picture by picture; `msvc` at the end: the port |
-| `python -I tools/inotest.py`, `mixtest.py`, `userdirtest.py`, `videotest.py` | tests of the pads, of the mixer, of the folders for settings and saved games, of the videos (against `binkw32.dll`) |
+| `python -I tools/inotest.py`, `mixtest.py`, `filetest.py`, `userdirtest.py`, `videotest.py` | tests of the pads, of the mixer, of the paths of files, of the folders for settings and saved games, of the videos (against `binkw32.dll`) |
 | `python -I tools/ref/angles.py` | which sines and arcs retail rounds at once, and what our source does |
 | `python -I tools/ref/levels.py` | the same for the start of every level, also with `msvc` |
 | `python3 -I tools/ref/wine.py` | the same on Linux with Wine, several levels at a time; `wine.py pack` on Windows collects what it needs |
@@ -54,7 +54,7 @@ Processor Pack, the retail `Rayman3.exe` (GOG) and a clone of the decompilation.
 | `python -I tools/build.py rtc "-DR3_RTC=ON"` | the same with the runtime checks of MSVC (`/RTC1`), played with `R3_PORT=rtc` |
 | `python -I tools/ref/sanitize.py [LEVEL ...]` | a new game in every level with that build, every error once: `build/ref/asan.txt` |
 | `python -I tools/syntax.py [clang] [PART ...]` | every source file, or those with PART in their path, through the current MSVC or clang, errors counted by kind |
-| `python3 -I tools/gcc.py [-fanalyzer]` | on Linux: every C file through gcc with the headers of Wine, warnings by kind |
+| `python3 -I tools/gcc.py [clang] [linux] [-fanalyzer]` | on Linux: every C file through gcc with the headers of Wine (`linux`: without, as a Linux program), warnings by kind |
 | `python -I tools/case.py [fix]` | include names spelled unlike the file |
 | `python -I tools/warnings.py [analyze] [CODE ...]` | warnings of MSVC at `/W4` or `/analyze` by kind, or the places of some |
 | `python -I tools/types.py [TYPE]` | types defined more than once, or in a source file although a header names them |

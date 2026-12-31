@@ -28,7 +28,6 @@
 #include "GLI/Specif/PC_DisplayMode.h"
 #include "GLI/texture.h"
 #include "VIG/Specif/PC_Vignette.h"
-#include "RM3/Specif/PC_gameitf.h"
 #include "GLI/DevVpt.h"
 #include "SND/sound3D.h"
 

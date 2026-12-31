@@ -11,7 +11,7 @@ VSW=r"C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe"
 vs=subprocess.run([VSW,"-latest","-products","*","-property","installationPath"],capture_output=True,text=True).stdout.strip()
 out=subprocess.run('"%s\\VC\\Auxiliary\\Build\\vcvars32.bat" >nul && set'%vs,shell=True,capture_output=True,text=True,errors='replace').stdout
 env=dict(l.split('=',1) for l in out.splitlines() if '=' in l); os.environ['PATH']=next(v for k,v in env.items() if k.upper()=='PATH')
-fs=[os.path.join(r,f) for r,_,x in os.walk('src') for f in x if f.lower().endswith(('.c','.cpp'))]
+fs=[os.path.join(r,f) for r,_,x in os.walk('src') for f in x if f.lower().endswith(('.c','.cpp')) and not f.startswith('LNX_')]
 CLANG='clang' in sys.argv; KEPT='build/syntax-clang.json' if CLANG else 'build/syntax.json'; old=json.load(open(KEPT)) if os.path.exists(KEPT) else {}; new={}
 HERE_=os.getcwd().lower()+os.sep; tool=hashlib.sha1(open(__file__,'rb').read()).hexdigest(); seen={}
 ROOT_=env['VSINSTALLDIR']+r'\VC\Tools\Llvm\x64\bin\clang-cl.exe'

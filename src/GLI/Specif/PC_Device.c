@@ -32,7 +32,6 @@
 #include "GLI/Specif/PC_FireFx.h"
 #include "GLI/Specif/PC_GrassFx.h"
 #include "GLI/Specif/PC_WaterFx.h"
-#include "RM3/Specif/PC_gameitf.h"
 #include "RM3/Specif/sdl_gameitf.h"
 
 #define GLI_C_lNbFrameRates 60
@@ -110,7 +109,9 @@ void GLI_vCreateDevice(long bFullScreen, unsigned long ulWidth, unsigned long ul
         exit(-1);
     }
     /* Direct3D 8 leaves the x87 at 24 bits, and the game has always counted like that: some functions of the C library still use it */
+#ifdef _WIN32
     _controlfp(_PC_24, _MCW_PC);
+#endif
     GLI_vCreateDynamicBuffers();
     GLI_g_p_stDriver->vSetViewport(0, 0, ulWidth, ulHeight);
 }
@@ -145,7 +146,6 @@ static ACP_tdxBool GLI_bCreateDriverDevice(long bFullScreen, unsigned long ulWid
             lBPP = GLI_g_lDeviceBPP;
     }
 
-    stDevice.hWindow = GAM_fn_hGetMainWindow();
     stDevice.ulAdapter = GLI_g_ulAdapter;
     stDevice.ulWidth = ulWidth;
     stDevice.ulHeight = ulHeight;
@@ -468,7 +468,7 @@ ACP_tdxBool GLI_bGetFrontBuffer(unsigned long ulWidth, unsigned long ulHeight, u
     if (p_stPicture == NULL)
         return FALSE;
     for (ulLine = 0; ulLine < ulHeight && ulLine < p_stPicture->ulHeight; ulLine++)
-        GLI_vCopy32To24BitsPerPixel(p_ucBuffer + ulLine * ulWidth * 3, p_stPicture->p_ucPixels + ulLine * p_stPicture->ulWidth * 4, min(ulWidth, p_stPicture->ulWidth));
+        GLI_vCopy32To24BitsPerPixel(p_ucBuffer + ulLine * ulWidth * 3, p_stPicture->p_ucPixels + ulLine * p_stPicture->ulWidth * 4, ulWidth < p_stPicture->ulWidth ? ulWidth : p_stPicture->ulWidth);
     GLI_fn_vFreePicture(&p_stPicture);
     return TRUE;
 }

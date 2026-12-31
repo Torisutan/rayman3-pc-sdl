@@ -162,7 +162,11 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
 - Later, off by default, the original picture stays frozen: per-pixel light, HDR, shadows and the rest of what Rayman 2 has.
 
 ### Phase 4: Linux, then 64-bit
-- [ ] Linux with gcc and clang, strict warnings, sanitizers (stages in LOOP.md)
+- [ ] Linux with gcc and clang, strict warnings, sanitizers (stages in LOOP.md). `tools/gcc.py linux` compiles as a Linux program, without the headers of Wine;
+      `LNX_NAME.c` stands in for `PC_NAME.c`
+  - [x] files (2026-12-31): the game goes on writing paths as on Windows, `FIL/Specif/sdl_Path.c` finds them, whatever their letters; `tools/filetest.py` on both systems
+  - [ ] `AI/AIGame/Specif/PC_Program.c`: scripts read the memory of the program
+  - [ ] linking (CMake, FFmpeg, shaders), first start
 - [ ] then aarch64 on a small ARM machine
 - [ ] level loader that widens the 32-bit data; Windows x64, Linux x86_64
 

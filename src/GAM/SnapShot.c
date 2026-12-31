@@ -1,10 +1,11 @@
-#include <io.h>
 #include <stdio.h>
 #include <string.h>
 #include "DPT.h"
 #include "GAM.h"
 #include "TMP.h"
 #include "HMU.h"
+#include "LST.h"
+#include "FIL.h"
 #include "FIL/Specif/PC_Pict.h"
 #include "FIL/Specif/PC_ConcatFile.h"
 #include "FIL/Specif/PC_File.h"
@@ -88,40 +89,29 @@ int fn_bGetFreeSnapShotName(char *p_szLevelName, char *p_szSnapShotName)
 long fn_lListSnapShots(void)
 {
     char szFilter[260];
-    struct _finddata_t stFindData;
-    struct tdstFileEntry_ *p_stEntry;
-    long hFind;
+    FIL_tdxHandleToFileNameList hFileNameList;
+    FIL_tdxHandleToFileNameListElement hElement;
+    long lFound = -1;
     long i;
 
-    i = -1;
     g_bAlbumMustBeReloaded = 1;
     g_lLastSnapShot = -1;
     sprintf(szFilter, "%s\\*.%s", DPT_fn_szGetSnapShotFolder(), GLI_g_szSnapShotFormat);        /* FIX(BUGS.md#23) */
-    hFind = _findfirst(szFilter, &stFindData);
-    if (hFind != -1)
+    hFileNameList = FIL_fn_hSearchFile(szFilter, FIL_C_ulAttribArchive);
+    LST2_M_DynamicForEachElementOf(&hFileNameList->hFileNameListAnchor, hElement, i)
     {
-        i = 0;
-        p_stEntry = g_aFileEntryArray;
-        while (1)
-        {
-            strncpy(p_stEntry->DateTime, stFindData.name, 25);
-            g_lLastSnapShot++;
-            if (_findnext(hFind, &stFindData))
-                break;
-            i++;
-            if (i == C_MaxSnapShot)        /* FIX(BUGS.md#45) */
-            {
-                i = 0;
-                p_stEntry = g_aFileEntryArray;
-            }
-            else
-                p_stEntry++;
-        }
-        g_lLastSnapShot = (g_lLastSnapShot >= C_MaxSnapShot) ? C_MaxSnapShot - 1 : i;
+        lFound++;
+        if (lFound == C_MaxSnapShot)        /* FIX(BUGS.md#45) */
+            lFound = 0;
+        strncpy(g_aFileEntryArray[lFound].DateTime, hElement->szFileName, 25);
+        g_lLastSnapShot++;
     }
+    FIL_fn_vDestroySearchedFile(hFileNameList);
+    if (g_lLastSnapShot != -1)
+        g_lLastSnapShot = (g_lLastSnapShot >= C_MaxSnapShot) ? C_MaxSnapShot - 1 : lFound;
     if (g_lCurrentSnapShot == -1)
-        g_lCurrentSnapShot = i;
-    return i;
+        g_lCurrentSnapShot = lFound;
+    return lFound;
 }
 
 long fn_lGetPreviousSnapShot(char *p_szFileName, int bSame)

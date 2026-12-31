@@ -12,6 +12,7 @@
 #include "FIL/Specif/PC_File.h"
 #include "GAM/specif/PC/LoadGame.h"
 #include "GLI/texture.h"
+#include "FIL/Specif/path.h"
 
 struct FIL_tdstRiffChunk_ FIL_g_stRiffChunk;
 struct FIL_tdstRiffHeader_ FIL_g_stRiffHeader;
@@ -60,7 +61,7 @@ void FIL_fn_vSaveGF(char *p_szFileName, struct FIL_tdstGF_ *p_stGF)
             stHeader.ucRepeatByte = (unsigned char)i;
 
     FIL_fn_bValidatePath("", p_szFileName);
-    pFile = fopen(p_szFileName, "wb");
+    pFile = FIL_fn_p_stOpen(p_szFileName, "wb");
     if (pFile != NULL)
     {
         fwrite(&stHeader, FIL_C_ulGFHeaderSize, 1, pFile);
@@ -469,7 +470,7 @@ void FIL_fn_vSaveBMP(char *p_szFileName, struct FIL_tdstGF_ *p_stGF)
     stBMP.p_ucBitMap = p_stGF->p_ucBitMap;
 
     FIL_fn_bValidatePath("", p_szFileName);
-    pFile = fopen(p_szFileName, "wb");
+    pFile = FIL_fn_p_stOpen(p_szFileName, "wb");
     if (pFile != NULL)
     {
         fwrite(&stBMP.stHeader.stFileHeader, sizeof(struct FIL_tdstBMPFileHeader_), 1, pFile);
@@ -562,7 +563,7 @@ void FIL_fn_vSavePNG(char *p_szFileName, struct FIL_tdstGF_ *p_stGF)
     struct FIL_tdstPNG_ stPNG;
 
     FIL_fn_bValidatePath("", p_szFileName);
-    pFile = fopen(p_szFileName, "wb");
+    pFile = FIL_fn_p_stOpen(p_szFileName, "wb");
     if (pFile != NULL)
     {
         FIL_fn_vSwapRedAndBlue(p_stGF);
@@ -918,7 +919,7 @@ FILE * __cdecl fn_p_stExtendedFopenForCNTinAVI(char *szSectionAtPath, long *p_lO
     _strupr(szSection);
     _strupr(szExtension);
 
-    pFile = fopen(szFilePath, "rb");
+    pFile = FIL_fn_p_stOpen(szFilePath, "rb");
     if (pFile != NULL) {
         lOffset = fn_lCheckForFileinAVI(pFile, szSection, szExtension);
         *p_lOffset = lOffset;
@@ -1087,7 +1088,7 @@ FIL_tdxHandleToFileInConcatFile __cdecl FIL_fn_hOpenFileInConcatFile(
     if (!bFound) {
         sprintf(szCompleteName, "%s\\%s", p_szPath, p_szFilename);
         uLen  = FIL_fn_ulGetFileSize(szCompleteName);
-        pFile = fopen(szCompleteName, "rb");
+        pFile = FIL_fn_p_stOpen(szCompleteName, "rb");
         if (pFile != NULL) {
             pHandle = (struct FIL_tdstFileInConcatFile_ *)HMU_fn_p_vMalloc(sizeof(struct FIL_tdstFileInConcatFile_), 1);
             pHandle->bUseConcatFile   = 0;

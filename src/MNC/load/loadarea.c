@@ -9,6 +9,7 @@
 #include "HMU.h"
 #include "MNC.h"
 #include "PLD.h"
+#include "FIL/Specif/path.h"
 
 struct MNC_tdstOldLinks_ g_a_stOldLinkPointers[MNC_C_NbMaxAreas];
 
@@ -52,7 +53,7 @@ static FILE *MNC_fn_pOpenFile(char *_szName, char *_szExtension)
     FILE *pFile;
 
     sprintf(szFileName, "%s%s", _szName, _szExtension);
-    while ((pFile = fopen(szFileName, "rb")) == NULL)
+    while ((pFile = FIL_fn_p_stOpen(szFileName, "rb")) == NULL)
     {
         /* FIX(BUGS.md#83) */
         if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", Erm_C_uiMessageExclamation | Erm_C_uiMessageRetryCancel) == Erm_C_iMessageCancel)

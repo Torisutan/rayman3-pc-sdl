@@ -1,7 +1,5 @@
 #include <string.h>
 #include "HDL.h"
-#include <fcntl.h>
-#include <io.h>
 #include <stdio.h>
 #include "FIL.h"
 #include "FIL/Specif/PC_Directory.h"
@@ -11,12 +9,10 @@
 #include "acp_base.h"
 #include "FIL/Specif/PC_File.h"
 #include "FMN/filemng.h"
-#include <direct.h>
+#include "FIL/Specif/path.h"
 
 
 struct FIL_tdstInternalGeneral_ g_stInternalGeneral;
-
-#define _S_IREAD        0000400
 
 FIL_tdxHandleToFileNameList FIL_fn_hSearchFile(char *_szFileName, unsigned long ulAttrib)
 {
@@ -55,7 +51,7 @@ unsigned char __cdecl FIL_fn_bIsFileExist(char *_szFileName)
     ACP_tdxBool bExists;
 
     bExists = 0;
-    p_stFile = fopen(_szFileName, "rb");
+    p_stFile = FIL_fn_p_stOpen(_szFileName, "rb");
     if (p_stFile != NULL) {
         fclose(p_stFile);
         bExists = 1;
@@ -63,15 +59,11 @@ unsigned char __cdecl FIL_fn_bIsFileExist(char *_szFileName)
     return bExists;
 }
 
+/* makes the folders on the way to the file */
 unsigned char __cdecl FIL_fn_bValidatePath(char *_p_szStartPath, char *_p_szFileName)
 {
-    char *pcPath;
-    char *pcVar;
-    char cSavedChar2;
-    char cSavedChar3;
-    ACP_tdxBool bResult = 1;
+    char *pcEnd;
     char szFullPath[260];
-    char szSavedCwd[260];
 
     while (strchr(_p_szStartPath, '/') != NULL)
         *strchr(_p_szStartPath, '/') = '\\';
@@ -83,65 +75,24 @@ unsigned char __cdecl FIL_fn_bValidatePath(char *_p_szStartPath, char *_p_szFile
     else
         sprintf(szFullPath, "%s\\%s", _p_szStartPath, _p_szFileName);
 
-    pcPath = strrchr(szFullPath, '\\');
-    if (pcPath != NULL)
-    {
-        *pcPath = '\0';
-        if (_access(szFullPath, 0) == -1)
-        {
-            *pcPath = '\\';
-            pcPath = szFullPath;
-            _getcwd(szSavedCwd, sizeof(szSavedCwd));
-
-            if ((pcPath[0] != '\0') && (pcPath[1] == ':'))
-            {
-                cSavedChar2 = pcPath[2];
-                pcPath[2] = '\\';
-                cSavedChar3 = pcPath[3];
-                pcPath[3] = '\0';
-                if (_chdir(pcPath) == -1)
-                    bResult = 0;
-                pcPath[2] = cSavedChar2;
-                pcPath[3] = cSavedChar3;
-            }
-
-            while (bResult && (pcVar = strchr(pcPath, '\\')) != NULL)
-            {
-                *pcVar = '\0';
-                if (*pcPath != '\0')
-                {
-                    if (_chdir(pcPath) == -1)
-                    {
-                        _mkdir(pcPath);
-                        if (_chdir(pcPath) == -1)
-                            bResult = 0;
-                    }
-                    pcPath += strlen(pcPath) + 1;
-                    *pcVar = '\\';
-                }
-                else
-                    _chdir("\\");
-            }
-
-            if (_chdir(szSavedCwd) == -1)
-                bResult = 0;
-        }
-        return bResult;
-    }
-    return TRUE;
+    pcEnd = strrchr(szFullPath, '\\');
+    if (pcEnd == NULL)
+        return TRUE;
+    *pcEnd = '\0';
+    return FIL_fn_bMakeFolder(szFullPath);
 }
 
 unsigned long __cdecl FIL_fn_ulGetFileSize(char *szFileName)
 {
-    int iHandle;
+    FILE *p_stFile = FIL_fn_p_stOpen(szFileName, "rb");
     long lLength = 0;
 
-    iHandle = _open(szFileName, _O_BINARY, _S_IREAD);
-    if (iHandle != -1) {
-        lLength = _filelength(iHandle);
-        _close(iHandle);
+    if (p_stFile != NULL)
+    {
+        fseek(p_stFile, 0, SEEK_END);
+        lLength = ftell(p_stFile);
+        fclose(p_stFile);
     }
-
     return (unsigned long)lLength;
 }
 

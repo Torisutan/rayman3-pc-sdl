@@ -739,13 +739,13 @@ char* fn_szGetNameOfEntry(IPT_tdxHandleToEntryElement hEntryElement)
 
     if (p_szName == NULL)
         return g_szUnnamedKey;
-    if (stricmp(p_szName, "Up") == 0)
+    if (_stricmp(p_szName, "Up") == 0)
         return g_szArrowUp;
-    if (stricmp(p_szName, "Down") == 0)
+    if (_stricmp(p_szName, "Down") == 0)
         return g_szArrowDown;
-    if (stricmp(p_szName, "Left") == 0)
+    if (_stricmp(p_szName, "Left") == 0)
         return g_szArrowLeft;
-    if (stricmp(p_szName, "Right") == 0)
+    if (_stricmp(p_szName, "Right") == 0)
         return g_szArrowRight;
     return p_szName;
 }

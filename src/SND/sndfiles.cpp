@@ -3,17 +3,12 @@
 #include <stdio.h>
 #include <string.h>
 #include <math.h>      /* before the one inside extern "C" */
-#include <sys/stat.h>
-#ifdef _WIN32
-#include <direct.h>
-#else
-#include <unistd.h>
-#endif
 
 extern "C"
 {
 #include "GAM/Basic.h"
 }
+#include "FIL/Specif/path.h"
 
 extern "C"
 {
@@ -22,17 +17,16 @@ extern "C"
 bool SND_fn_bIsFileInDirectory(const char *czDir, const char *czName)
 {
     char        cz_Path[520];
-    struct stat st_Stat;
 
     if (czName[0] == '\\' || czName[0] == '/' || (czName[0] && czName[1] == ':'))
-        return stat(czName, &st_Stat) == 0;
+        return FIL_fn_bDoesPathExist(czName) != 0;
     sprintf(cz_Path, "%s\\%s", czDir, czName);
-    return stat(cz_Path, &st_Stat) == 0;
+    return FIL_fn_bDoesPathExist(cz_Path) != 0;
 }
 
 bool SND_fn_bGetCurrentDirectory(char *czDir, int iMaxChar)
 {
-    return getcwd(czDir, iMaxChar) != NULL;
+    return FIL_fn_bGetCurrentFolder(czDir, iMaxChar) != 0;
 }
 
 /* as it is named, else from the folder of the game */
@@ -40,7 +34,7 @@ FILE *SND_fn_pOpenFile(const char *czName, const char *czMode)
 {
     char          szLowerName[260];
     char         *szName = szLowerName;
-    FILE         *p_File = fopen(czName, czMode);
+    FILE         *p_File = FIL_fn_p_stOpen(czName, czMode);
 
     if (p_File)
         return p_File;
@@ -48,19 +42,12 @@ FILE *SND_fn_pOpenFile(const char *czName, const char *czMode)
     _strlwr(szLowerName);
     if (GAM_g_szGameDirectory[0] && strstr(szLowerName, GAM_g_szGameDirectory) == szLowerName)
         szName += strlen(GAM_g_szGameDirectory) + 1;
-    return fopen(szName, czMode);
+    return FIL_fn_p_stOpen(szName, czMode);
 }
 
 int SND_fn_iCloseFile(FILE *p_File)
 {
     return fclose(p_File);
-}
-
-int SND_fn_iSetFilePos(FILE *p_File, const fpos_t *p_stPos)
-{
-    fpos_t stPos = *p_stPos; /* some C libraries want it writable */
-
-    return fsetpos(p_File, &stPos);
 }
 
 int SND_fn_iSeekFile(FILE *p_File, long lOffset, int iFrom)

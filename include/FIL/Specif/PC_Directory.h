@@ -11,7 +11,4 @@ unsigned long FIL_fn_ulReadPictureFile(void *p_vBuffer, unsigned long ulSize, un
 
 void FIL_fn_vSeekPictureFile(struct FIL_tdstPictureFile_ *p_stFile, long lOffset);
 
-struct FIL_tdstFileNameList_;
-void __cdecl FIL_fn_vSearchInFile(FIL_tdxHandleToFileNameList hFileNameList, char *szPattern, unsigned long ulAttrib);
-
 #endif

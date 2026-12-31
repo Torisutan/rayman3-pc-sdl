@@ -11,6 +11,11 @@
 
 char GAM_g_szGameDirectory[260];
 
+void *HMU_fn_p_vMalloc(unsigned int ulSize, ACP_tdxBool bTempMalloc)
+{
+    return NULL;
+}
+
 static int  gs_iWrong;
 static char gs_szRoot[260];
 

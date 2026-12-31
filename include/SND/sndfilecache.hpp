@@ -22,9 +22,7 @@ public:
         {
             if (iFrom != SEEK_CUR)
             {
-                fpos_t stPos = 0;
-
-                SND_fn_iSetFilePos(m_pFile, &stPos);
+                rewind(m_pFile);
             }
             m_bStarted = true;
         }

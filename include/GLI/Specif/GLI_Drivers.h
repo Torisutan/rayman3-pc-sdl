@@ -307,7 +307,6 @@ enum GLI_tdeClear_
 /* what the game asks for and what it gets */
 struct GLI_tdstDriverDevice_
 {
-    void *hWindow;
     unsigned long ulAdapter;                    /* number of the graphics card */
     unsigned long ulWidth;
     unsigned long ulHeight;

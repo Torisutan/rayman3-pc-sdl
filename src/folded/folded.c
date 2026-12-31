@@ -1,3 +1,4 @@
+#include <ctype.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <string.h>
@@ -310,5 +311,23 @@ char* Strchr(char* p_cString, int cChar)
 int strcasecmp(const char* szString1, const char* szString2)
 {
     return _stricmp(szString1, szString2);
+}
+#else
+char *_strupr(char *szString)
+{
+    char *pc;
+
+    for (pc = szString; *pc != 0; pc++)
+        *pc = toupper((unsigned char)*pc);
+    return szString;
+}
+
+char *_strlwr(char *szString)
+{
+    char *pc;
+
+    for (pc = szString; *pc != 0; pc++)
+        *pc = tolower((unsigned char)*pc);
+    return szString;
 }
 #endif

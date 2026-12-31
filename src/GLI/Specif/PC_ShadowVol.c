@@ -106,7 +106,7 @@ void GLI_vCloseShadowVolumeAtNearPlane(GLI_tdstShadowVolume *p_stVolume)
     MTH3D_M_vMulAddVector(&stCenter, xDist, &stNormal, &stCenter);
     xDist = -MTH3D_M_xDotProductVector(&stNormal, &stCenter);
 
-    a_xDist = (float *)_alloca(p_stVolume->p_stObj->xNbPoints * sizeof(float));      /* FIX(BUGS.md#33) */
+    a_xDist = (float *)alloca(p_stVolume->p_stObj->xNbPoints * sizeof(float));      /* FIX(BUGS.md#33) */
     p_xDist = a_xDist;
     for (p_stPoint = p_stVolume->p_stObj->d_stListOfPoints; p_stPoint < p_stVolume->p_stObj->d_stListOfPoints + p_stVolume->p_stObj->xNbPoints; p_stPoint++)
         *p_xDist++ = MTH3D_M_xDotProductVector(p_stPoint, &stNormal) + xDist;

@@ -14,7 +14,7 @@ char* fn_szGetEngineDLLPath(void)
 void fn_vSetGameDataPath(char* _p_szPath)
 {
     strcpy(g_stDataPath.szGameData, _p_szPath);
-    strupr(g_stDataPath.szGameData);
+    _strupr(g_stDataPath.szGameData);
 }
 
 char* fn_szGetGameDataPath(void)

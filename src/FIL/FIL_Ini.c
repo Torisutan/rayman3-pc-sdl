@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "FIL/FIL_Ini.h"
+#include "FIL/Specif/path.h"
 
 /* settings files: lines are "[section]" or "key=value", names compare without case, blanks around names and values do not count, a value
    in quotes loses them, only the first section of a name counts. Same results and same files as with the functions of Windows
@@ -16,7 +17,7 @@
 /* The whole file, ended by '\0' (*p_lSize without it); NULL when it cannot be read */
 static char *fn_p_cReadIni(const char *szFileName, long *p_lSize)
 {
-    FILE *p_stFile = fopen(szFileName, "rb");
+    FILE *p_stFile = FIL_fn_p_stOpen(szFileName, "rb");
     char *d_cText;
     long  lSize;
 
@@ -306,7 +307,7 @@ int FIL_fn_bWriteProfileString(const char *szSection, const char *szKey,
 
     if (bOk)
     {
-        p_stFile = fopen(szFileName, "wb");
+        p_stFile = FIL_fn_p_stOpen(szFileName, "wb");
         bOk = (p_stFile != NULL);
         if (bOk)
         {

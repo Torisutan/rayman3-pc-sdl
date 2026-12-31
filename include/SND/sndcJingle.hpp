@@ -1,6 +1,7 @@
 #ifndef SND_SNDCJINGLE_HPP
 #define SND_SNDCJINGLE_HPP
 
+#include <stddef.h>
 #include "SND/smap.hpp"
 
 struct JingleElt

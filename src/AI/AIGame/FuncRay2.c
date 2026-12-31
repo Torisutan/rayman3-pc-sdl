@@ -155,7 +155,7 @@ struct tdstNodeInterpret_ *fn_p_stCode4TextAffiche(
                     case 'i':
                     case 'I':
                         i_Num = atoi(psz_Temp + 3);
-                        _itoa(TEXT_gai_IntParameters[i_Num], asz_Num, 10);
+                        sprintf(asz_Num, "%d", TEXT_gai_IntParameters[i_Num]);
                         strcpy(psz_Copy, asz_Num);
                         psz_Copy += strlen(asz_Num);
                         while(*psz_Temp != ':')

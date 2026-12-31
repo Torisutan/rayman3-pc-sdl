@@ -3,6 +3,7 @@
 #include "SND/sndpath.hpp"
 
 #include <string.h>
+#include "acp_base.h"
 
 using namespace usnd;
 

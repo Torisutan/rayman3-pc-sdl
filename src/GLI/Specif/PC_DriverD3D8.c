@@ -7,6 +7,7 @@
 #include "GLI/Specif/PC_DisplayMode.h"
 #include "GLI/Specif/PC_Surface.h"
 #include "GLI/Specif/GLI_Drivers.h"
+#include "RM3/Specif/PC_gameitf.h"
 
 static HWND gs_hWindow;
 static unsigned long gs_ulAdapter;
@@ -35,7 +36,7 @@ static ACP_tdxBool fn_bCreateDevice(struct GLI_tdstDriverDevice_ *p_stDevice)
     D3DFORMAT eAdapterFormat;
     HRESULT hr = E_FAIL;
 
-    gs_hWindow = (HWND)p_stDevice->hWindow;
+    gs_hWindow = GAM_fn_hGetMainWindow();
     gs_ulAdapter = p_stDevice->ulAdapter;
     gs_p_stD3D = Direct3DCreate8(D3D_SDK_VERSION);
     if (gs_p_stD3D == NULL)

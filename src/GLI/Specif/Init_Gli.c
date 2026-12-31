@@ -14,7 +14,6 @@
 #include "GLI/Specif/PC_TextureFormat.h"
 #include "GLI/Specif/PC_DrawBuf.h"
 #include "GAM/specif/PC/Initeng.h"
-#include "RM3/Specif/PC_gameitf.h"
 #include "Erm/Specif/ErmBreak.h"
 
 

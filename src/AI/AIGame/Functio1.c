@@ -20,6 +20,7 @@
 #include "DPT/DPT.h"
 #include "GLI/Specif/DispMode.h"
 #include "AI/AIGame/Specif/PC_Program.h"
+#include "FIL/Specif/path.h"
 
 #define AI_VPAX_xEpsilon (1.0e-4f)
 
@@ -2219,7 +2220,7 @@ struct tdstNodeInterpret_ *fn_p_stCreditsManagementFunctions(struct HIE_tdstSupe
 
             strcpy(g_CreditsPath, fn_szGetGameDataPath());
             strcat(g_CreditsPath, "\\Credits.txt");
-            pCreditsFile = fopen(g_CreditsPath, "r");
+            pCreditsFile = FIL_fn_p_stOpen(g_CreditsPath, "r");
             g_CreditsVariables[0] = 0;
 
             while ((r = fread(buffer, 1, 100, pCreditsFile)) > 10)
@@ -2280,7 +2281,7 @@ struct tdstNodeInterpret_ *fn_p_stCreditsManagementFunctions(struct HIE_tdstSupe
 
             ligne = 0;
             caract = 0;
-            pCreditsFile = fopen(g_CreditsPath, "r");
+            pCreditsFile = FIL_fn_p_stOpen(g_CreditsPath, "r");
             r = fread(buffer, 1, 100, pCreditsFile);
             offset = r;
             while (r != 0 && !end)
