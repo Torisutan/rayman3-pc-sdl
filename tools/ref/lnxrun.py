@@ -1,5 +1,7 @@
 """lnxrun.py PROGRAM GAME FOLDER LEVEL [Renderer [PICTURES [EVERY]]] : on Linux, a level of the Linux program on an invisible screen with lnxrun.c -> FOLDER/lnx_FRAME.bmp, lnx.frames, out.txt
-Clock, keys and pictures are those of wine.py. R3_CLOCK=start of the clock, 10 MHz; R3_GDB=1: a fault is shown with its calls; R3_SECONDS"""
+Clock, keys and pictures are those of wine.py. R3_CLOCK=start of the clock, 10 MHz; R3_GDB=1: a fault is shown with its calls; R3_SECONDS;
+R3_SOUND=1: 60 pictures a second, what the game plays goes into files (paced.c), for tools/soundcmp.py;
+R3_SOUND=FILE.frames: every picture at the time it had in that recording"""
 import os
 import re
 import shutil
@@ -35,6 +37,12 @@ def play(program, game, folder, level, renderer="OpenGL3", pictures="1000", ever
                LIBGL_ALWAYS_SOFTWARE="1", RAYMAN3_GAME_DIR=game, RAYMAN3_USER_DIR=os.path.join(folder, "user"),
                R3_SYMBOLS=",".join(where[s] for s in SYMBOLS), R3_LEVEL="Intro_20" if level == "moves" else level, R3_KEYS=keys if level == "moves" else keys + "," + WALK, R3_FRAMES=pictures, R3_SHOTS=every)
     env.setdefault("LP_NUM_THREADS", "2")
+    if "R3_SOUND" in os.environ:
+        paced, conf = os.path.join(folder, "paced.so"), os.path.join(folder, "asound.conf")
+        subprocess.run(["gcc", "-m32", "-shared", "-fPIC", "-O2", "-DPIC", os.path.join(HERE, "paced.c"), "-lasound", "-o", paced], check=True)
+        with open(conf, "w") as f:
+            f.write('pcm_type.paced { lib "%s" }\npcm.!default { type plug slave.pcm { type paced folder "%s" } }\nctl.!default { type null }\n' % (paced, folder))
+        env.update(ALSA_CONFIG_PATH=conf, SDL_AUDIO_DRIVER="alsa")
     command = ["env", "LD_PRELOAD=" + library, program]
     if os.environ.get("R3_GDB"):
         command = ["gdb", "-batch", "-ex", "set print thread-events off", "-ex", "set env LD_PRELOAD " + library, "-ex", "set startup-with-shell off", "-ex", "run", "-ex", "bt 16", "-ex", "info registers", "-ex", "x/6i $eip", program]

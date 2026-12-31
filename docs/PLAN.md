@@ -171,7 +171,12 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
   - [x] FFmpeg and the build in one command, `python3 -I tools/build.py` (2026-12-31); still needs `build/ref/lib`, which `tools/ref/libs.py` makes on Windows
   - [x] random numbers of Microsoft's library (`src/ACP/Specif/LNX_CLib.c`): glibc's go up to 0x7FFFFFFF, parts of the sound engine count on 0x7FFF
   - [x] arithmetic (2026-12-31): `tools/lnxmath.py`, 0 of 89 results differ from the retail program's
-  - [ ] levels (`tools/ref/lnxrun.py`: clock, keys and pictures as under Wine; `flash_20` from the logo video to picture 1000 and the session `moves`, 1910 pictures, equal in every 20th picture to the Windows build with OpenGL): pictures equal to those of the Windows build; sound, gamepad, a real screen
+  - [x] sound (2026-12-31): `lnxrun.py` with `R3_SOUND` records through ALSA with the silent device of `wine.py`; `tools/soundcmp.py` and `tools/soundlag.py`
+        beside retail in `moves`, `swamp_60`, `tower_20`: over all as loud to 0.2 dB, in the levels the waveforms are as alike as those of the Windows
+        build (`tower_20` 0.997 and 0.995), all the sound earlier by one time (0.8 s in `moves`), as Linux loads faster and music runs on real time. The jingle
+        before the menu has random parts, in retail too. Not recorded: PulseAudio, PipeWire, the videos
+  - [x] gamepad and vibration (2026-12-31): `tools/inotest.py` on Linux, with a virtual pad of SDL, 0 wrong. No real pad was tried
+  - [ ] levels (`tools/ref/lnxrun.py`: clock, keys and pictures as under Wine; `flash_20` from the logo video to picture 1000 and the session `moves`, 1910 pictures, equal in every 20th picture to the Windows build with OpenGL): pictures equal to those of the Windows build; mouse, a real screen
 - [ ] then aarch64 on a small ARM machine
 - [ ] level loader that widens the 32-bit data; Windows x64, Linux x86_64
 

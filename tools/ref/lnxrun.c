@@ -52,6 +52,15 @@ Uint64 SDL_GetTicks(void) { return fn_llLook(10) / 10000; }
 bool SDL_GetCurrentTime(SDL_Time *p_llTime) { *p_llTime = (126890000000000000LL - 116444736000000000LL + fn_llLook(0)) * 100; return true; }
 time_t time(time_t *p) { time_t t = (126890000000000000LL - 116444736000000000LL + fn_llLook(0)) / 10000000; if (p) *p = t; return t; }
 
+static bool gs_bSound;
+static long long fn_llRealTime(void)        /* nanoseconds, as in paced.c */
+{
+    struct timespec st;
+
+    clock_gettime(CLOCK_MONOTONIC, &st);
+    return st.tv_sec * 1000000000LL + st.tv_nsec;
+}
+
 /* ---- input ---- */
 
 const bool *SDL_GetKeyboardState(int *p_iNb)
@@ -96,7 +105,7 @@ static void fn_vShown(int eGetPicture)
     FILE *p_stFile;
     struct tdstPicture *p;
 
-    fprintf(gs_p_stFrames, "%ld clock %lld\n", gs_lFrame, gs_llClock / 10000);
+    fprintf(gs_p_stFrames, "%ld clock %lld at %lld\n", gs_lFrame, gs_llClock / 10000, fn_llRealTime() / 1000000);
     fflush(gs_p_stFrames);
     if (gs_lShotEvery && gs_lFrame % gs_lShotEvery == 0 && (p = ((struct tdstPicture *(*)(void))gs_a_ulSymbol[eGetPicture])()) != NULL)
     {
@@ -115,7 +124,38 @@ static void fn_vShown(int eGetPicture)
         _exit(0);
     }
 }
-static void fn_vCount(void) { gs_lFrame++; gs_llClock += 166667; }
+/* R3_SOUND: the sound is recorded; no more than 60 pictures a second then. If it is the .frames of another recording, every picture comes when it came
+ * there: music goes on while a level loads, and that takes longer elsewhere */
+static void fn_vKeepPace(void)
+{
+    static long long s_llNext;
+    static long long s_llFirst, s_llFirstThere;
+    static FILE *s_p_stOther;
+    char szLine[200], *p;
+    long long llNow = fn_llRealTime();
+
+    if (!gs_lFrame)
+        s_p_stOther = fopen(getenv("R3_SOUND"), "r");
+    if (s_p_stOther && fgets(szLine, sizeof(szLine), s_p_stOther) && (p = strstr(szLine, " at ")) != NULL)
+    {
+        if (!s_llFirst)
+        {
+            s_llFirst = llNow;
+            s_llFirstThere = atoll(p + 4);
+        }
+        s_llNext = s_llFirst + (atoll(p + 4) - s_llFirstThere) * 1000000;
+    }
+    for (; llNow < s_llNext; llNow = fn_llRealTime())
+        usleep((s_llNext - llNow) / 1000 + 1);
+    s_llNext = (s_llNext > llNow - 1000000000 / 60 ? s_llNext : llNow - 1000000000 / 60) + 1000000000 / 60;
+}
+static void fn_vCount(void)
+{
+    if (gs_bSound)
+        fn_vKeepPace();
+    gs_lFrame++;
+    gs_llClock += 166667;
+}
 
 bool SDL_GL_SwapWindow(SDL_Window *p_stWindow)
 {
@@ -190,6 +230,7 @@ __attribute__((constructor)) static void fn_vStart(void)
         gs_lEnd = atol(getenv("R3_FRAMES"));
     if (getenv("R3_SHOTS"))
         gs_lShotEvery = atol(getenv("R3_SHOTS"));
+    gs_bSound = getenv("R3_SOUND") != NULL;
     if (getenv("R3_CLOCK"))
         gs_llClock = atoll(getenv("R3_CLOCK"));
     for (p = getenv("R3_KEYS"); p && gs_iNbKeys < 256; p = strchr(p, ','))
