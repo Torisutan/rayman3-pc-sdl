@@ -165,7 +165,7 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
 - [ ] Linux with gcc and clang, strict warnings, sanitizers (stages in LOOP.md). `tools/gcc.py linux` compiles as a Linux program, without the headers of Wine;
       `LNX_NAME.c` stands in for `PC_NAME.c`
   - [x] files (2026-12-31): the game goes on writing paths as on Windows, `FIL/Specif/sdl_Path.c` finds them, whatever their letters; `tools/filetest.py` on both systems
-  - [ ] `AI/AIGame/Specif/PC_Program.c`: scripts read the memory of the program
+  - [x] scripts no longer read the memory of the program (2026-12-31): two instructions of the copy protection, used by no script in the 123 level files of the GOG version
   - [ ] linking (CMake, FFmpeg, shaders), first start
 - [ ] then aarch64 on a small ARM machine
 - [ ] level loader that widens the 32-bit data; Windows x64, Linux x86_64

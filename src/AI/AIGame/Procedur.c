@@ -30,7 +30,6 @@
 #include "GLI/Specif/PC_WaterEffect.h"
 #include "GLI/Specif/PC_Device.h"
 #include "AI/AIGame/AI_URL.h"
-#include "AI/AIGame/Specif/PC_Program.h"
 
 #define CHEAT_CODE_DELTA_TIME	1
 #define CHEAT_CODE_INVERT_PAD	2
@@ -1575,40 +1574,21 @@ void __cdecl fn_vUpdateSuperObjectAfter3DChanges(
     }
 }
 
+/* added up parts of the original's program, for its copy protection; no script of the game asks for it */
 struct tdstNodeInterpret_ *__cdecl fn_p_stMiscProtectProcedure(
     struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
 {
-    enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
-    unsigned long         ulModule;
     struct AI_tdstMind_          *p_stMind;
     unsigned char         ucVarId;
     struct tdstGetSetParam_    stParam;
-    struct MTH3D_tdstVector_ stVector;
-    unsigned long long ulValue;
 
-    ulModule = AI_fn_ulGetProgramAddress();
-
-    if (eProcedureId != eProc_UpdateChecksum)
+    if (M_eProcedureIdInterpret(p_stTree-1) != eProc_UpdateChecksum)
     {
         M_AIFatalError(E_uwAIFatalNotValidProcedure);
         return p_stTree;
     }
-
     M_vEvalNextVarId(p_stMind, ucVarId);
-
-    if (fn_ucGetDsgVar(ucVarId, 0, p_stMind, &stParam) != 1)
-        return p_stTree;
-
-    {
-        stVector = M_GetSetParam_stVectorValue(&stParam);
-
-        M_EvalNextParameter(&stParam);
-        ulValue = *(unsigned long *)(ulModule + M_GetSetParam_lValue(&stParam));
-        *(unsigned long long *)&stVector += ulValue * ulValue;
-        M_GetSetParam_stVectorValue(&stParam) = stVector;
-        M_GetSetParam_Type(&stParam) = E_vt_Vector;
-        fn_ucSetDsgVar(ucVarId, 0, p_stMind, &stParam);
-    }
+    M_EvalNextParameter(&stParam);
     return p_stTree;
 }
 

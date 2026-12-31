@@ -19,7 +19,6 @@
 #include "PCS.h"
 #include "DPT/DPT.h"
 #include "GLI/Specif/DispMode.h"
-#include "AI/AIGame/Specif/PC_Program.h"
 #include "FIL/Specif/path.h"
 
 #define AI_VPAX_xEpsilon (1.0e-4f)
@@ -2158,18 +2157,12 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stComputeXor(
     struct tdstGetSetParam_       stParam1, stParam2;
     enum tdeFuncId_       eFuncId = M_eFuncIdInterpret(p_stTree-1);
     unsigned long         ulResult = 0;
-    unsigned long         ulModule;
     unsigned long         ulValue1;
-
-    ulModule = AI_fn_ulGetProgramAddress();
 
     M_EvalNextParameter(&stParam1);
     ulValue1 = (unsigned long)M_GetSetParam_lValue(&stParam1);
-    if (eFuncId == eFunc_GetMemoryValue)
-    {
-        ulResult = *(unsigned long *)(ulModule + ulValue1);
-    }
-    else
+    /* eFunc_GetMemoryValue read the original's program, for its copy protection; no script of the game asks for it */
+    if (eFuncId != eFunc_GetMemoryValue)
     {
         M_EvalNextParameter(&stParam2);
         switch (eFuncId)
