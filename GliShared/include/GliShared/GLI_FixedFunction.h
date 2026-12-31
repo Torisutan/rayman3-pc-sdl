@@ -3,6 +3,7 @@
 #ifndef __GLISHARED_GLI_FIXEDFUNCTION_H__
 #define __GLISHARED_GLI_FIXEDFUNCTION_H__
 
+#include <SDL3/SDL_surface.h>
 #include "GLI/Specif/GLI_Drivers.h"
 
 #define GLI_SHR_C_ulNbStates 256
@@ -110,6 +111,10 @@ void GLI_SHR_fn_vSetVertexFormat(unsigned long ulFormat);
 void GLI_SHR_fn_vSetVertexStream(unsigned long ulStream, struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned long ulVertexSize);
 void GLI_SHR_fn_vSetIndices(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned long ulFirstVertex);
 
+void GLI_SHR_fn_vSetPalette(unsigned long ulPalette, const struct GLI_tdstPaletteColor_ *a_stColors);
+void GLI_SHR_fn_vSelectPalette(unsigned long ulPalette);
+void GLI_SHR_fn_vGetCaps(struct GLI_tdstDriverCaps_ *p_stCaps);
+
 /* for the drivers */
 void GLI_SHR_fn_vSay(const char *szWhat, unsigned long ulValue);        /* into the log, not without end */
 void GLI_SHR_fn_vResetStates(void);                                     /* to what Direct3D begins with */
@@ -119,5 +124,13 @@ void GLI_SHR_fn_vGetVertexParts(unsigned long ulFormat, struct GLI_SHR_tdstAttri
 unsigned long GLI_SHR_fn_ulGetNbVertices(enum GLI_tdePrimitive_ ePrimitive, unsigned long ulNbPrimitives);
 /* brings the blocks up to date with GLI_SHR_g_stStates.ulChanged, which stays; whether something of each may be another now */
 void GLI_SHR_fn_vUpdateBlocks(ACP_tdxBool *p_bDrawBlock, ACP_tdxBool *p_bLightBlock);
+
+/* shr_textures.c */
+extern unsigned long GLI_SHR_g_ulPaletteState;                          /* another number for every change, never 0 */
+const struct GLI_tdstPaletteColor_ *GLI_SHR_fn_a_stGetPalette(void);    /* the one selected */
+/* where a picture goes in a window: as large as possible without another shape */
+void GLI_SHR_fn_vFitPicture(int iPictureWidth, int iPictureHeight, int iWidth, int iHeight, SDL_Rect *p_stPlace);
+SDL_Surface *GLI_SHR_fn_p_stLoadPicture(const char *p_szFileName);      /* bmp or png -> 0xAARRGGBB; NULL when it does not work */
+struct GLI_tdstPicture_ *GLI_SHR_fn_p_stReadPicture(unsigned long ulWidth, unsigned long ulHeight);    /* of the screen; NULL when it does not work */
 
 #endif

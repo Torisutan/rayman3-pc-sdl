@@ -5,7 +5,7 @@ is only read) and starts it in a window that is never shown and never takes the 
 It is muted, and videos are skipped.
 R3_WATCH=a variable or an address: every write to it goes to the log.
 R3_LEVEL=a folder of GAMEDATABIN: a new game starts there.
-R3_RENDERER=OpenGL3: the port draws with that driver, the graphics card is the real one.
+R3_RENDERER=OpenGL3 or Vulkan: the port draws with that driver, the graphics card is the real one.
 SHOTS: a picture every so many frames, as PNG. Addresses in the log get the names of the functions."""
 import _winapi
 import bisect
@@ -156,8 +156,8 @@ def addresses(retail, name="ours"):
 def video(which):
     """what run.c replaces in the port instead of Bink's functions: "ADDRESS,ADDRESS", nothing for the other programs"""
     table = {s: a for a, s in reversed(addresses(which == "Rayman3", which))}
-    names = ("_VID_fn_iGetNbPicturesDue", "_INO_fn_bIsKeyDown")
-    return "%08x,%08x" % tuple(table[x] for x in names) if names[0] in table else ""
+    names = ("_VID_fn_iGetNbPicturesDue", "_INO_fn_bIsKeyDown", "_GLI_VK_fn_p_stGetShownPicture", "_GLI_fn_vFreePicture")
+    return ",".join("%08x" % table[x] for x in names if x in table) if names[0] in table else ""
 
 
 def home(name):

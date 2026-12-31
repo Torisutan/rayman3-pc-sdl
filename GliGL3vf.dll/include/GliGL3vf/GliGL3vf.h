@@ -115,7 +115,6 @@ extern unsigned long GLI_GL3_g_ulTargetWidth, GLI_GL3_g_ulTargetHeight;        /
 extern ACP_tdxBool GLI_GL3_g_bScreenHasAlpha;
 ACP_tdxBool GLI_GL3_fn_bCreateDevice(struct GLI_tdstDriverDevice_ *p_stDevice);
 void GLI_GL3_fn_vReleaseDevice(void);
-void GLI_GL3_fn_vGetCaps(struct GLI_tdstDriverCaps_ *p_stCaps);
 void GLI_GL3_fn_vShowPicture(void);
 void GLI_GL3_fn_vSetTarget(const struct GLI_tdstDriverTexture_ *p_stTexture);
 ACP_tdxBool GLI_GL3_fn_bCreateFrame(struct GLI_tdstDriverTexture_ *p_stTexture, ACP_tdxBool bWithDepth);
@@ -146,8 +145,6 @@ void GLI_GL3_fn_vReleaseTexture(struct GLI_tdstDriverTexture_ *p_stTexture);
 void GLI_GL3_fn_vCopyInTexture(struct GLI_tdstDriverTexture_ *p_stTexture, unsigned long ulLevel, const void *p_vPixels, unsigned long ulPitch, enum GLI_tdeTextureFormat_ eFormat);
 void *GLI_GL3_fn_p_vLockTexture(struct GLI_tdstDriverTexture_ *p_stTexture, long *p_lPitch);
 void GLI_GL3_fn_vUnlockTexture(struct GLI_tdstDriverTexture_ *p_stTexture);
-void GLI_GL3_fn_vSetPalette(unsigned long ulPalette, const struct GLI_tdstPaletteColor_ *a_stColors);
-void GLI_GL3_fn_vSelectPalette(unsigned long ulPalette);
 void GLI_GL3_fn_vColorTexture(struct GLI_tdstDriverTexture_ *p_stTexture);     /* before it is drawn: with the palette selected */
 ACP_tdxBool GLI_GL3_fn_bBeginRenderInTexture(struct GLI_tdstDriverTexture_ *p_stTexture);
 void GLI_GL3_fn_vEndRenderInTexture(void);

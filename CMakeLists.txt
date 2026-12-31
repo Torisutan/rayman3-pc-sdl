@@ -51,7 +51,26 @@ add_custom_command(OUTPUT "${GL_SHADERS_H}"
     COMMAND "${CMAKE_COMMAND}" "-DOUT=${GL_SHADERS_H}" "-DNAMES=gs_szSharedShader;gs_szVertexShader;gs_szPixelShader"
         "-DFILES=${GL_SHADERS}/GLI_FixedFunction.glsl;${GL_SHADERS}/GLI_FixedFunction.vert;${GL_SHADERS}/GLI_FixedFunction.frag" -P "${GL_SHADERS}/embed.cmake"
     DEPENDS "${GL_SHADERS}/GLI_FixedFunction.glsl" "${GL_SHADERS}/GLI_FixedFunction.vert" "${GL_SHADERS}/GLI_FixedFunction.frag" "${GL_SHADERS}/embed.cmake" VERBATIM)
-add_executable(Rayman3 WIN32 ${SOURCES} "${GL_SHADERS_H}" src/rm3/Specif/PC_Rayman3.manifest)
+# the Vulkan driver: with the Vulkan SDK (or the packages vulkan-headers and shaderc); without it the program has no such renderer
+find_path(VULKAN_INCLUDE vulkan/vulkan.h HINTS "$ENV{VULKAN_SDK}/Include" "$ENV{VULKAN_SDK}/include")
+find_program(GLSLC glslc HINTS "$ENV{VULKAN_SDK}/Bin" "$ENV{VULKAN_SDK}/bin")
+set(VK_SHADERS_H)
+if(VULKAN_INCLUDE AND GLSLC)
+    file(GLOB_RECURSE VK_SOURCES CONFIGURE_DEPENDS GliVKvf.dll/src/*.c)
+    list(APPEND SOURCES ${VK_SOURCES})
+    file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/shaders/GliVKvf")
+    foreach(KIND vert frag)
+        set(OUT "${CMAKE_BINARY_DIR}/shaders/GliVKvf/GLI_FixedFunction.${KIND}.h")
+        # SPIR-V of 1.2: there "discard" ends the shader as in OpenGL
+        add_custom_command(OUTPUT "${OUT}"
+            COMMAND "${GLSLC}" --target-env=vulkan1.2 -O -mfmt=num -I "${GL_SHADERS}" -o "${OUT}" "${CMAKE_SOURCE_DIR}/GliVKvf.dll/shaders/GLI_FixedFunctionVK.${KIND}"
+            DEPENDS "${CMAKE_SOURCE_DIR}/GliVKvf.dll/shaders/GLI_FixedFunctionVK.${KIND}" "${GL_SHADERS}/GLI_FixedFunction.glsl" "${GL_SHADERS}/GLI_FixedFunction.${KIND}" VERBATIM)
+        list(APPEND VK_SHADERS_H "${OUT}")
+    endforeach()
+else()
+    message(STATUS "no Vulkan SDK: the program is built without the Vulkan renderer")
+endif()
+add_executable(Rayman3 WIN32 ${SOURCES} "${GL_SHADERS_H}" ${VK_SHADERS_H} src/rm3/Specif/PC_Rayman3.manifest)
 if(R3_RTC)
     target_sources(Rayman3 PRIVATE tools/ref/rtc.cpp)
 endif()
@@ -70,6 +89,10 @@ if(R3_SANITIZE)
     target_compile_definitions(Rayman3 PRIVATE R3_SANITIZE)
 endif()
 target_include_directories(Rayman3 PRIVATE include src GliShared/include GliGL3vf.dll/include "${CMAKE_BINARY_DIR}/shaders")
+if(VK_SHADERS_H)
+    target_include_directories(Rayman3 PRIVATE GliVKvf.dll/include "${VULKAN_INCLUDE}")
+    target_compile_definitions(Rayman3 PRIVATE GLI_VULKAN)
+endif()
 find_library(AVFORMAT avformat REQUIRED)     # ports/ffmpeg: only what reads Bink files
 find_library(AVCODEC avcodec REQUIRED)
 find_library(AVUTIL avutil REQUIRED)

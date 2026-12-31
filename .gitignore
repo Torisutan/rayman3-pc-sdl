@@ -16,3 +16,4 @@ __pycache__/
 *.dmp
 # folders of the drivers, not libraries
 !/GliGL3vf.dll/
+!/GliVKvf.dll/

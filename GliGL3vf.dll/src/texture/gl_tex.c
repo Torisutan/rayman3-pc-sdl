@@ -1,13 +1,8 @@
 /* gl_tex.c : textures, palettes, rendering into a texture, pictures */
 #include <string.h>
 #include "GliGL3vf/GliGL3vf.h"
-#include "GLI/Specif/PC_Surface.h"
 
-#define C_ulNbPalettes 8
 #define C_iAllLevels 1000                      /* down to a single pixel; what OpenGL begins with */
-
-static struct GLI_tdstPaletteColor_ gs_a_a_stPalettes[C_ulNbPalettes][GLI_C_ulNbColorsOfPalette];
-static unsigned long gs_ulPalette, gs_ulPaletteState = 1;       /* gs_ulPaletteState: another number for every change */
 
 /* how OpenGL reads the formats of the engine */
 static ACP_tdxBool fn_bGetFormat(enum GLI_tdeTextureFormat_ eFormat, GLint *p_iKept, GLenum *p_eFormat, GLenum *p_eType, unsigned long *p_ulSize)
@@ -111,10 +106,8 @@ struct GLI_tdstDriverTexture_ *GLI_GL3_fn_p_stCreateRenderTexture(unsigned long 
 struct GLI_tdstDriverTexture_ *GLI_GL3_fn_p_stLoadTextureFromFile(const char *p_szFileName, unsigned long *p_ulWidth, unsigned long *p_ulHeight)
 {
     struct GLI_tdstDriverTexture_ *p_stTexture = NULL;
-    SDL_Surface *p_stFile = SDL_LoadSurface(p_szFileName), *p_stSurface = NULL;
+    SDL_Surface *p_stSurface = GLI_SHR_fn_p_stLoadPicture(p_szFileName);
 
-    if (p_stFile != NULL)
-        p_stSurface = SDL_ConvertSurface(p_stFile, SDL_PIXELFORMAT_ARGB8888);
     if (p_stSurface != NULL && (p_stTexture = GLI_GL3_fn_p_stCreateTexture(p_stSurface->w, p_stSurface->h, 1, GLI_E_Format8888)) != NULL)
     {
         GLI_GL3_fn_vCopyInTexture(p_stTexture, 0, p_stSurface->pixels, p_stSurface->pitch, GLI_E_Format8888);
@@ -127,7 +120,6 @@ struct GLI_tdstDriverTexture_ *GLI_GL3_fn_p_stLoadTextureFromFile(const char *p_
         *p_ulHeight = p_stSurface->h;
     }
     SDL_DestroySurface(p_stSurface);
-    SDL_DestroySurface(p_stFile);
     return p_stTexture;
 }
 
@@ -188,40 +180,25 @@ void GLI_GL3_fn_vUnlockTexture(struct GLI_tdstDriverTexture_ *p_stTexture)
         fn_vSendPixels(p_stTexture, 0, p_stTexture->p_ucLocked, fn_ulGetPitch(p_stTexture), p_stTexture->eFormat);
 }
 
-void GLI_GL3_fn_vSetPalette(unsigned long ulPalette, const struct GLI_tdstPaletteColor_ *a_stColors)
-{
-    if (ulPalette >= C_ulNbPalettes)
-        return;
-    memcpy(gs_a_a_stPalettes[ulPalette], a_stColors, sizeof(gs_a_a_stPalettes[ulPalette]));
-    gs_ulPaletteState++;
-}
-
-void GLI_GL3_fn_vSelectPalette(unsigned long ulPalette)
-{
-    if (ulPalette >= C_ulNbPalettes || ulPalette == gs_ulPalette)
-        return;
-    gs_ulPalette = ulPalette;
-    gs_ulPaletteState++;
-}
-
 void GLI_GL3_fn_vColorTexture(struct GLI_tdstDriverTexture_ *p_stTexture)
 {
+    const struct GLI_tdstPaletteColor_ *a_stColors = GLI_SHR_fn_a_stGetPalette();
     struct GLI_tdstPaletteColor_ *d_stPixels;
     unsigned long i, ulNb = p_stTexture->ulWidth * p_stTexture->ulHeight;
 
-    if (p_stTexture->eFormat != GLI_E_FormatPalette || p_stTexture->ulPalette == gs_ulPaletteState || p_stTexture->p_ucLocked == NULL)
+    if (p_stTexture->eFormat != GLI_E_FormatPalette || p_stTexture->ulPalette == GLI_SHR_g_ulPaletteState || p_stTexture->p_ucLocked == NULL)
         return;
     d_stPixels = (struct GLI_tdstPaletteColor_ *)SDL_malloc(ulNb * sizeof(struct GLI_tdstPaletteColor_));
     if (d_stPixels == NULL)
         return;
     for (i = 0; i < ulNb; i++)
-        d_stPixels[i] = gs_a_a_stPalettes[gs_ulPalette][p_stTexture->p_ucLocked[i]];
+        d_stPixels[i] = a_stColors[p_stTexture->p_ucLocked[i]];
     M_GL(ActiveTexture)(GL_TEXTURE0);
     M_GL(BindTexture)(GL_TEXTURE_2D, p_stTexture->uiTexture);
     M_GL(PixelStorei)(GL_UNPACK_ROW_LENGTH, 0);
     M_GL(TexSubImage2D)(GL_TEXTURE_2D, 0, 0, 0, p_stTexture->ulWidth, p_stTexture->ulHeight, GL_RGBA, GL_UNSIGNED_BYTE, d_stPixels);
     SDL_free(d_stPixels);
-    p_stTexture->ulPalette = gs_ulPaletteState;
+    p_stTexture->ulPalette = GLI_SHR_g_ulPaletteState;
 }
 
 ACP_tdxBool GLI_GL3_fn_bBeginRenderInTexture(struct GLI_tdstDriverTexture_ *p_stTexture)
@@ -291,12 +268,7 @@ ACP_tdxBool GLI_GL3_fn_bReadDrawnPicture(struct GLI_tdstPicture_ *p_stPicture, l
     return TRUE;
 }
 
-/* the picture shown last is still where it was drawn */
 struct GLI_tdstPicture_ *GLI_GL3_fn_p_stGetShownPicture(void)
 {
-    struct GLI_tdstPicture_ *p_stPicture = GLI_fn_p_stCreatePicture(GLI_GL3_g_stScreen.ulWidth, GLI_GL3_g_stScreen.ulHeight, 32);
-
-    if (p_stPicture != NULL && !GLI_GL3_fn_bReadDrawnPicture(p_stPicture, 0, 0, p_stPicture->ulWidth, p_stPicture->ulHeight))
-        GLI_fn_vFreePicture(&p_stPicture);
-    return p_stPicture;
+    return GLI_SHR_fn_p_stReadPicture(GLI_GL3_g_stScreen.ulWidth, GLI_GL3_g_stScreen.ulHeight);
 }

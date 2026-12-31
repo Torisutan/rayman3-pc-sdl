@@ -330,10 +330,18 @@ struct GLI_tdstDriverCaps_
 struct GLI_tdstDriverTexture_;
 struct GLI_tdstDriverBuffer_;                   /* vertices or indices of 16 bits */
 
+/* what the window has to be made for */
+enum GLI_tdeWindow_
+{
+    GLI_E_WindowAny,
+    GLI_E_WindowOpenGL,
+    GLI_E_WindowVulkan
+};
+
 typedef struct GLI_tdstDriver_
 {
     const char *szName;                         /* in Ubi.ini: Renderer */
-    ACP_tdxBool bOpenGLWindow;                  /* the window has to be made for it */
+    enum GLI_tdeWindow_ eWindow;
 
     ACP_tdxBool (*bCreateDevice)(struct GLI_tdstDriverDevice_ *p_stDevice);
     void (*vReleaseDevice)(void);
@@ -399,6 +407,9 @@ typedef struct GLI_tdstDriver_
 
 extern const GLI_tdstDriver GLI_g_stDriverD3D8;
 extern const GLI_tdstDriver GLI_g_stDriverGL3;      /* GliGL3vf.dll/ */
+#ifdef GLI_VULKAN
+extern const GLI_tdstDriver GLI_g_stDriverVK;       /* GliVKvf.dll/ */
+#endif
 extern const GLI_tdstDriver *GLI_g_p_stDriver;      /* the one in use */
 void GLI_fn_vSelectDriver(const char *szName);      /* before the window is made; a name nobody has changes nothing */
 

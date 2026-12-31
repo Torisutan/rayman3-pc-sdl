@@ -12,8 +12,8 @@ The game runs on Windows, built with a current compiler (32 bits, SDL3 for windo
 Direct3D calls as the original.
 
 - Done: complete program, current compilers, SDL3, FFmpeg for the videos, a table of entry points for renderers
-- In work: an own OpenGL 3.3 renderer (`Renderer=OpenGL3` in `Ubi.ini`); Direct3D 8 is still the default
-- Next: Vulkan, Linux, 64-bit
+- In work: own renderers, OpenGL 3.3 and Vulkan 1.3 (`Renderer=OpenGL3` or `Renderer=Vulkan` in `Ubi.ini`); Direct3D 8 is still the default
+- Next: Linux, 64-bit
 
 Plan, findings and state: [docs/PLAN.md](docs/PLAN.md). Current work and counts: [docs/LOOP.md](docs/LOOP.md). Renderer: [docs/RENDERER.md](docs/RENDERER.md). Bugs of the original engine: [docs/BUGS.md](docs/BUGS.md). Errors of the
 decompilation: [docs/DECOMP_ERRORS.md](docs/DECOMP_ERRORS.md).
@@ -25,7 +25,7 @@ Processor Pack, the retail `Rayman3.exe` (GOG) and a clone of the decompilation.
 
 | Command | Purpose |
 |---|---|
-| `python -I tools/build.py [NAME] ["-DR3_OPTIMIZE=..."]` | the port with the current MSVC and CMake: `build/NAME/Rayman3.exe` (default `msvc`; a NAME starting with `clang` uses clang) |
+| `python -I tools/build.py [NAME] ["-DR3_OPTIMIZE=..."]` | the port with the current MSVC and CMake: `build/NAME/Rayman3.exe` (default `msvc`; a NAME starting with `clang` uses clang); the Vulkan renderer needs the Vulkan SDK |
 | `python -I tools/ref/link.py` | builds the import with the original compiler, lists what is undefined |
 | `python -I tools/ref/missing.py DECOMP [SIBLING]` | sorts that list by cause |
 | `python -I tools/ref/symbols.py` | retail address of every symbol, read from the byte-exact functions |

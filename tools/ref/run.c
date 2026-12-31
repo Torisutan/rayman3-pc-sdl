@@ -350,8 +350,68 @@ static PROC WINAPI h_wglGetProcAddress(const char *szName)
     o_SwapInterval = (BOOL (WINAPI *)(int))pfn;
     return (PROC)h_SwapInterval;
 }
+/* ---- Vulkan: SDL loads it by name and the driver asks for every function; some of the answers are the harness's ---- */
+
+typedef void (WINAPI *tdfnVulkan)(void);
+static tdfnVulkan (WINAPI *o_vkGetInstanceProcAddr)(void *, const char *);
+static tdfnVulkan (WINAPI *o_vkGetDeviceProcAddr)(void *, const char *);
+static int (WINAPI *o_vkCreateSwapchainKHR)(void *, void *, void *, void *);
+static int (WINAPI *o_vkQueuePresentKHR)(void *, void *);
+static int WINAPI h_vkQueuePresentKHR(void *, void *);
+static int WINAPI h_vkCreateSwapchainKHR(void *pDevice, void *pInfo, void *pMemory, void *pSwapchain)
+{
+    if (!gs_bVisible)
+        *(int *)((BYTE *)pInfo + 72) = 0;       /* presentMode: VK_PRESENT_MODE_IMMEDIATE_KHR, nobody sees it, no waiting for the monitor */
+    return o_vkCreateSwapchainKHR(pDevice, pInfo, pMemory, pSwapchain);
+}
+static tdfnVulkan WINAPI h_vkGetDeviceProcAddr(void *pDevice, const char *szName)
+{
+    tdfnVulkan pfn = o_vkGetDeviceProcAddr(pDevice, szName);
+
+    if (pfn && !strcmp(szName, "vkQueuePresentKHR"))
+    {
+        *(tdfnVulkan *)&o_vkQueuePresentKHR = pfn;
+        return (tdfnVulkan)h_vkQueuePresentKHR;
+    }
+    if (pfn && !strcmp(szName, "vkCreateSwapchainKHR"))
+    {
+        *(tdfnVulkan *)&o_vkCreateSwapchainKHR = pfn;
+        return (tdfnVulkan)h_vkCreateSwapchainKHR;
+    }
+    return pfn;
+}
+static int (WINAPI *o_vkCreateWin32SurfaceKHR)(void *, void *, void *, void *);
+static void fn_vSetGame(HWND hWnd);
+static int WINAPI h_vkCreateWin32SurfaceKHR(void *pInstance, void *pInfo, void *pMemory, void *pSurface)
+{
+    fn_vSetGame(*(HWND *)((BYTE *)pInfo + 16));
+    return o_vkCreateWin32SurfaceKHR(pInstance, pInfo, pMemory, pSurface);
+}
+static tdfnVulkan WINAPI h_vkGetInstanceProcAddr(void *pInstance, const char *szName)
+{
+    tdfnVulkan pfn = o_vkGetInstanceProcAddr(pInstance, szName);
+
+    if (pfn && !strcmp(szName, "vkCreateWin32SurfaceKHR"))
+    {
+        *(tdfnVulkan *)&o_vkCreateWin32SurfaceKHR = pfn;
+        return (tdfnVulkan)h_vkCreateWin32SurfaceKHR;
+    }
+    if (!pfn || strcmp(szName, "vkGetDeviceProcAddr"))
+        return pfn;
+    *(tdfnVulkan *)&o_vkGetDeviceProcAddr = pfn;
+    return (tdfnVulkan)h_vkGetDeviceProcAddr;
+}
 static FARPROC WINAPI h_GetProcAddress(HMODULE hModule, const char *szName)
 {
+    if ((DWORD)szName >= 0x10000 && !strcmp(szName, "vkGetInstanceProcAddr"))
+    {
+        fn_vLog("Vulkan");
+        gs_dwMainThread = GetCurrentThreadId();
+        if (!gs_bVisible)
+            fn_vMute();
+        *(FARPROC *)&o_vkGetInstanceProcAddr = GetProcAddress(hModule, szName);
+        return (FARPROC)h_vkGetInstanceProcAddr;
+    }
     if ((DWORD)szName >= 0x10000 && !strcmp(szName, "wglCreateContext"))        /* SDL gets ready for OpenGL: what Direct3DCreate8 is for the others */
     {
         fn_vLog("OpenGL");
@@ -805,6 +865,32 @@ static BOOL WINAPI h_SwapBuffers(HDC hDC)
     return bDone;
 }
 
+static void fn_vSetGame(HWND hWnd) { gs_hGame = hWnd; }
+/* the same with its Vulkan driver. The picture is read by the driver itself: GLI_VK_fn_p_stGetShownPicture, GLI_fn_vFreePicture */
+struct tdstPicture { DWORD dwWidth, dwHeight, dwFormat; BYTE ucBits; BYTE *pBits; };
+static struct tdstPicture *(*gs_pfnGetShown)(void);
+static void (*gs_pfnFreePicture)(struct tdstPicture **);
+static int WINAPI h_vkQueuePresentKHR(void *pQueue, void *pInfo)
+{
+    int iResult;
+
+    fn_vCountPicture();
+    iResult = o_vkQueuePresentKHR(pQueue, pInfo);
+    if (gs_lShotEvery && gs_lFrame % gs_lShotEvery == 0 && gs_pfnGetShown)
+    {
+        struct tdstPicture *p = gs_pfnGetShown();
+
+        if (p)
+        {
+            fn_vWriteShot(p->pBits, p->dwWidth * 4, p->dwWidth, p->dwHeight);
+            gs_pfnFreePicture(&p);
+        }
+    }
+    if (gs_lFrame == gs_lEnd)
+        TerminateProcess(GetCurrentProcess(), 0);
+    return iResult;
+}
+
 static HRESULT WINAPI h_CreateDevice(void *pD3D, UINT uiAdapter, DWORD dwType, HWND hWnd, DWORD dwFlags, DWORD *p, void **ppDevice)
 {
     HRESULT hr;
@@ -1180,7 +1266,7 @@ BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, void *pvUnused)
         {
             DWORD dwDue = 0, dwKey = 0;
 
-            sscanf(szValue, "%lx,%lx", &dwDue, &dwKey);
+            sscanf(szValue, "%lx,%lx,%lx,%lx", &dwDue, &dwKey, (DWORD *)&gs_pfnGetShown, (DWORD *)&gs_pfnFreePicture);
             if (gs_bVirtual)
                 fn_vJump(dwDue, h_iGetNbPicturesDue);
             if (!gs_bVisible)

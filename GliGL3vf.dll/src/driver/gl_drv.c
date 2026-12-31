@@ -4,10 +4,10 @@
 const GLI_tdstDriver GLI_g_stDriverGL3 =
 {
     "OpenGL3",
-    TRUE,
+    GLI_E_WindowOpenGL,
     GLI_GL3_fn_bCreateDevice,
     GLI_GL3_fn_vReleaseDevice,
-    GLI_GL3_fn_vGetCaps,
+    GLI_SHR_fn_vGetCaps,
     GLI_GL3_fn_vClear,
     GLI_GL3_fn_vShowPicture,
     GLI_SHR_fn_vSetRenderState,
@@ -27,8 +27,8 @@ const GLI_tdstDriver GLI_g_stDriverGL3 =
     GLI_GL3_fn_p_vLockTexture,
     GLI_GL3_fn_vUnlockTexture,
     GLI_SHR_fn_vSetTexture,
-    GLI_GL3_fn_vSetPalette,
-    GLI_GL3_fn_vSelectPalette,
+    GLI_SHR_fn_vSetPalette,
+    GLI_SHR_fn_vSelectPalette,
     GLI_GL3_fn_bBeginRenderInTexture,
     GLI_GL3_fn_vEndRenderInTexture,
     GLI_GL3_fn_p_stCreateVertexBuffer,

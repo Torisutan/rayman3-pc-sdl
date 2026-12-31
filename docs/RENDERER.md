@@ -45,7 +45,7 @@ Step 2, state of 2026-12-31: the driver is there and draws everything the sessio
 - `GliShared/` holds what the Vulkan driver uses as well: the states as the engine set them, matrices, lights and the data for the shaders
   (`src/shr_states.c`, `GLI_FixedFunction.h`), and the shaders themselves (`shaders/`), compiled into the program.
 - The data of the shaders are blocks for Vulkan and single uniforms for OpenGL, of which only the changed ones are sent. As a block for each draw a
-  picture of the level took 8.6 to 12 ms on this PC's card in four ways of sending it, with single uniforms 5.2 to 6.
+  picture of the level took 8.6 to 12 ms on this PC (Intel UHD Graphics) in four ways of sending it, with single uniforms 5.2 to 6.
 - Everything is drawn into a picture of its own whose first line is the top one, as in Direct3D, so what is drawn into a texture is the right way up. It is
   turned over and fitted into the window when it is shown.
 - Threads: none but those of the sound exist, loading screens are drawn by the game's own. The context stays with it.
@@ -57,7 +57,7 @@ Step 2, state of 2026-12-31: the driver is there and draws everything the sessio
 - The harness counts and shoots the pictures of OpenGL too (`SwapBuffers`, `tools/ref/run.c`). There are no calls to compare.
 - Full screen (640 x 480 on a monitor of that size), another window in front at picture 700, the device made anew: 90 pictures as with Direct3D, the
   logo too, since nothing is stretched there. `tower_20` as the other levels.
-- On a real graphics card (Windows, hidden window, `R3_RENDERER=OpenGL3` with `tools/ref/run.py`): `moves` runs, 4.6 ms a picture in the level,
+- On a real graphics card (Intel UHD Graphics, Windows, hidden window, `R3_RENDERER=OpenGL3` with `tools/ref/run.py`): `moves` runs, 4.6 ms a picture in the level,
   with Direct3D 7.1 ms; again while the PC was busy: 10.0 and 14.7 ms (no waiting for the monitor).
 - A driver must not decide how the game counts: Direct3D 8 sets the x87 to 24 bits, so the engine now does it itself (PLAN.md, "Arithmetic").
   With it the 19 pictures of `moves` up to 1900 differ from Direct3D's only by the compression of the textures (less than 1 % of the pixels by more
@@ -68,6 +68,23 @@ Step 2, state of 2026-12-31: the driver is there and draws everything the sessio
 - The snapshot of the whole screen has no key in the data of the game (its entry has no key words): nobody can use it. Called by a test build it is right with
   OpenGL; Direct3D copies it from the desktop in a window, black where the window is hidden.
 - Not tested: a real monitor. Open: becoming the default.
+
+Step 3, state of 2026-12-31: the Vulkan 1.3 driver draws everything the sessions show. `Renderer=Vulkan` chooses it. Building it needs the Vulkan SDK
+(headers and `glslc`); without it the program is built without this renderer. SDL loads Vulkan, nothing is linked.
+- `vk_dev.c` card, window, showing the picture; `vk_mem.c` memory, submissions, what is released while the card still needs it; `vk_draw.c` states and
+  drawing; `vk_buf.c`, `vk_tex.c`. Only core 1.3: dynamic rendering, most states set as they come, so a pipeline is needed only for each vertex format
+  with each kind of blending.
+- Two submissions are under way at most. Copies into buffers and textures go before all that is drawn, unless something already drawn needs the old
+  contents. A buffer that is written anew gets another part of memory while the card reads the old one.
+- Compared as OpenGL was: `moves` (900 pictures), `swamp_60`, `knaar_10`, `tower_20` (1000 each) and full screen with another window in front at
+  picture 400: as Direct3D, but for the logo named above. The software renderer is Mesa's (lavapipe, 32 bits).
+- The validation layer of Khronos, with the checks of synchronization, says nothing over 800 pictures of `moves` (it does when a barrier is taken out).
+  It exists in 64 bits only: a Wine without its 32-bit half passes the calls of the game on to it.
+- On real cards the pictures are those of OpenGL (at most 0.7 % of the pixels by more than 8). Milliseconds a picture in the level on the same card,
+  Intel UHD Graphics, no waiting for the monitor: Vulkan 2.1, OpenGL 5.5. On the NVIDIA GeForce MX130, which the driver takes by itself: 1.9.
+  Windows gives OpenGL and Direct3D the Intel card on this PC.
+- Album as with OpenGL: mean difference at most 0.05 of 255.
+- Not tested: a real monitor, a window whose size changes.
 
 ## To watch
 - Textures with a palette: only the water circles and the heat haze have them, and no level of the game holds the textures that start these

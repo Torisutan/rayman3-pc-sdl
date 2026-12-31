@@ -1,7 +1,14 @@
 #include <SDL3/SDL_stdinc.h>
 #include "GLI/Specif/GLI_Drivers.h"
 
-static const GLI_tdstDriver *const gs_a_p_stDrivers[] = { &GLI_g_stDriverD3D8, &GLI_g_stDriverGL3 };
+static const GLI_tdstDriver *const gs_a_p_stDrivers[] = 
+{
+    &GLI_g_stDriverD3D8,
+    &GLI_g_stDriverGL3,
+#ifdef GLI_VULKAN
+    &GLI_g_stDriverVK
+#endif
+};
 
 const GLI_tdstDriver *GLI_g_p_stDriver = &GLI_g_stDriverD3D8;
 

@@ -282,8 +282,10 @@ static int fn_bCreateMainWindow(int bFullScreen)
             iHeight = (int)(iHeight * f_Scale);
         }
     }
-    if (GLI_g_p_stDriver->bOpenGLWindow)
+    if (GLI_g_p_stDriver->eWindow == GLI_E_WindowOpenGL)
         ulFlags |= SDL_WINDOW_OPENGL;
+    else if (GLI_g_p_stDriver->eWindow == GLI_E_WindowVulkan)
+        ulFlags |= SDL_WINDOW_VULKAN;
     gs_p_stWindow = SDL_CreateWindow(C_szTitle, iWidth, iHeight, ulFlags);
     if (gs_p_stWindow == NULL)
         return 0;

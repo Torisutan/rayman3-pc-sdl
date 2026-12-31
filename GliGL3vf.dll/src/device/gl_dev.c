@@ -100,39 +100,21 @@ void GLI_GL3_fn_vReleaseDevice(void)
     memset(&GLI_GL3_g_stScreen, 0, sizeof(GLI_GL3_g_stScreen));
 }
 
-void GLI_GL3_fn_vGetCaps(struct GLI_tdstDriverCaps_ *p_stCaps)
-{
-    const SDL_DisplayMode *p_stMode = SDL_GetCurrentDisplayMode(SDL_GetDisplayForWindow(gs_p_stWindow));
-
-    p_stCaps->ulRefreshRate = p_stMode != NULL ? (unsigned long)(p_stMode->refresh_rate + 0.5f) : 0;
-    p_stCaps->ulMaxStreams = 2;
-    p_stCaps->bMipMapping = TRUE;
-    p_stCaps->bCanEndStages = TRUE;
-    p_stCaps->bCanAddSignedAndSubtract = TRUE;
-}
-
-/* turned over, as large as the window allows without another shape */
+/* turned over */
 void GLI_GL3_fn_vShowPicture(void)
 {
-    int iWidth, iHeight, iLeft, iTop, iShownWidth, iShownHeight;
-    int iPictureWidth = GLI_GL3_g_stScreen.ulWidth, iPictureHeight = GLI_GL3_g_stScreen.ulHeight;
+    int iWidth, iHeight, iPictureWidth = GLI_GL3_g_stScreen.ulWidth, iPictureHeight = GLI_GL3_g_stScreen.ulHeight;
+    SDL_Rect st;
 
     if (!SDL_GetWindowSizeInPixels(gs_p_stWindow, &iWidth, &iHeight) || iWidth <= 0 || iHeight <= 0)
         return;
-    iShownWidth = iWidth;
-    iShownHeight = iHeight;
-    if (iWidth * iPictureHeight > iHeight * iPictureWidth)
-        iShownWidth = iHeight * iPictureWidth / iPictureHeight;
-    else
-        iShownHeight = iWidth * iPictureHeight / iPictureWidth;
-    iLeft = (iWidth - iShownWidth) / 2;
-    iTop = (iHeight - iShownHeight) / 2;
+    GLI_SHR_fn_vFitPicture(iPictureWidth, iPictureHeight, iWidth, iHeight, &st);
     M_GL(BindFramebuffer)(GL_DRAW_FRAMEBUFFER, 0);
     M_GL(BindFramebuffer)(GL_READ_FRAMEBUFFER, GLI_GL3_g_stScreen.uiFrame);
-    if (iShownWidth != iWidth || iShownHeight != iHeight)
+    if (st.w != iWidth || st.h != iHeight)
         GLI_GL3_fn_vMakeBlack();
-    M_GL(BlitFramebuffer)(0, 0, iPictureWidth, iPictureHeight, iLeft, iTop + iShownHeight, iLeft + iShownWidth, iTop, GL_COLOR_BUFFER_BIT,
-                          iShownWidth == iPictureWidth && iShownHeight == iPictureHeight ? GL_NEAREST : GL_LINEAR);
+    M_GL(BlitFramebuffer)(0, 0, iPictureWidth, iPictureHeight, st.x, st.y + st.h, st.x + st.w, st.y, GL_COLOR_BUFFER_BIT,
+                          st.w == iPictureWidth && st.h == iPictureHeight ? GL_NEAREST : GL_LINEAR);
     SDL_GL_SwapWindow(gs_p_stWindow);
     GLI_GL3_fn_vSetTarget(NULL);
 }

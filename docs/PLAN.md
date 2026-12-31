@@ -155,7 +155,8 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
 - [x] the `GLI_DRV_` table (`GLI/Specif/GLI_Drivers.h`; 2026-12-31), one per driver; the first is Direct3D 8 itself, so the sessions go on comparing calls
 - [ ] `GliGL3vf.dll/`: OpenGL 3.3 core, linked into the program, the default. Picture as close to retail's as possible.
       It draws menu and levels like Direct3D (2026-12-31, `docs/RENDERER.md`); open: real graphics cards, full screen, then the default
-- [ ] `GliVKvf.dll/`: Vulkan 1.3 beside it, same picture; what both use in `GliShared/`; shaders are files compiled into the driver
+- [ ] `GliVKvf.dll/`: Vulkan 1.3 beside it, same picture; what both use in `GliShared/`; shaders are files compiled into the driver.
+      It draws menu and levels like Direct3D (2026-12-31); open: a real monitor
 - [ ] changing the renderer while the game runs
 - [ ] proof: scenarios unchanged, pictures compared with retail and between the drivers, frame time no worse
 - Later, off by default, the original picture stays frozen: per-pixel light, HDR, shadows and the rest of what Rayman 2 has.
