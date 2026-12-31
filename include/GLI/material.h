@@ -12,6 +12,14 @@ struct GLI_tdstTexture_;
 #define GLI_C_uwMaterialHatched         0x04    /* drawn as sprites along hatch lines */
 #define GLI_C_uwMaterialHatchAnimated   0x08    /* the sprites' texture holds frames */
 #define GLI_C_uwMaterialHatchAligned    0x10    /* the sprites turn around the axis of their line */
+#define GLI_C_uwMaterialOnlyShadow      0x20    /* not drawn, its elements only make the shadow volume */
+
+/* bSwitch of GLI_xSetMaterialTextureScrollingOnOff */
+enum {
+    GLI_C_lScrollingStop = 0,
+    GLI_C_lScrollingScroll = 1,
+    GLI_C_lScrollingMove = 2
+};
 
 long GLI_lGetCurrentAnimatedTextureNumber(ACP_tdxHandleOfMaterial hMaterial);
 long GLI_lGetMaterialNumberOfAnimatedTexture(ACP_tdxHandleOfMaterial hMaterial);

@@ -83,11 +83,11 @@ short fn_xIntersectSegmentWithRepositioningSuperObject(struct MTH3D_tdstVector_*
         return *p_xNbPickInfo;
 
     lType = _hSprObj->ulTypeOfLinkedObject;
-    if (lType != 2) {
+    if (lType != HIE_C_ulActor) {
         if (ulSpoFlags & g_ulSpoMask)
             return *p_xNbPickInfo;
     } else {
-        if (!fn_ulStandardGameGetCustomBitsSO(_hSprObj) & 0x200)
+        if (!fn_ulStandardGameGetCustomBitsSO(_hSprObj) & GAM_C_CustBitShadowOnMe)
             return *p_xNbPickInfo;
     }
 
@@ -96,7 +96,7 @@ short fn_xIntersectSegmentWithRepositioningSuperObject(struct MTH3D_tdstVector_*
     hSentObject = NULL;
     HIE_fn_vPushMatrix(_hSprObj);
 
-    bBoxBoundingVolume = ulSpoFlags & 0x10;
+    bBoxBoundingVolume = ulSpoFlags & HIE_C_Flag_ulTypeOfBoundingVolume;
     if (bBoxBoundingVolume) {
         hParallelBox = (void*)_hSprObj->hCollideBoundingVolume;
         if (hParallelBox) {
@@ -121,15 +121,15 @@ short fn_xIntersectSegmentWithRepositioningSuperObject(struct MTH3D_tdstVector_*
     }
 
     if (bIntersect) {
-        if (lType & 0x600) {
+        if (lType & (HIE_C_ulMirror | HIE_C_ulEDT_Geometric)) {
             hSentObject = NULL;
-        } else if (lType & 0x18) {
+        } else if (lType & (HIE_C_ulPO | HIE_C_ulPO_Mirror)) {
             hCollSet = PO_fn_hGetCollideSet((void *)HIE_fn_hGetSuperObjectObject(_hSprObj));
             hSentObject = hCollSet ? PCS_fn_hGetZdrGeoObjOfPhysicalCollSet(hCollSet) : NULL;
-        } else if (lType & 0x60) {
+        } else if (lType & (HIE_C_ulIPO | HIE_C_ulIPO_Mirror)) {
             hCollSet = PO_fn_hGetCollideSet(IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(_hSprObj)));
             hSentObject = hCollSet ? PCS_fn_hGetZdrGeoObjOfPhysicalCollSet(hCollSet) : NULL;
-        } else if (lType == 2) {
+        } else if (lType == HIE_C_ulActor) {
             hSentObject = fn_hMakeOneObjectFromManyZdx(C_ucTypeZdr, _hSprObj);
         }
 
@@ -186,7 +186,7 @@ unsigned char HIE_bIntersectSegmentWithFirstSuperObject(struct MTH3D_tdstVector_
     {
         p_stCollObject = aDEF_stIntersInfo[0].hCollideObject;
         p_stDataOfElement = &aDEF_stIntersInfo[0].stPickedObject.aDEF_stDataOfElement[0];
-        if (HIE_fn_ulGetSuperObjectType(aDEF_stIntersInfo[0].hSprObject) & 0x67A)
+        if (HIE_fn_ulGetSuperObjectType(aDEF_stIntersInfo[0].hSprObject) & (HIE_C_ulActor | HIE_C_ulPO | HIE_C_ulPO_Mirror | HIE_C_ulIPO | HIE_C_ulIPO_Mirror | HIE_C_ulMirror | HIE_C_ulEDT_Geometric))
             *_p_hSprObjHit = aDEF_stIntersInfo[0].hSprObject;
         else
             *_p_hSprObjHit = NULL;
@@ -272,22 +272,22 @@ signed char HIE_cDetectObjectIntersectSegmentWithSuperObject(struct MTH3D_tdstVe
     if (bIntersect)
     {
         lType = HIE_fn_ulGetSuperObjectType(_hSprObj);
-        if (lType & 0x600)
+        if (lType & (HIE_C_ulMirror | HIE_C_ulEDT_Geometric))
         {
             hSentGeometricObject = NULL;
             hSentCollideObject = NULL;
         }
-        else if (lType & 0x18)
+        else if (lType & (HIE_C_ulPO | HIE_C_ulPO_Mirror))
         {
             hSentGeometricObject = HIE_M_hGetGeoOfVisualSet(PO_fn_hGetVisualSet(HIE_fn_hGetSuperObjectObject(_hSprObj)));
             hSentCollideObject = NULL;
         }
-        else if (lType & 0x60)
+        else if (lType & (HIE_C_ulIPO | HIE_C_ulIPO_Mirror))
         {
             hCollSet = PO_fn_hGetCollideSet(IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(_hSprObj)));
             hSentCollideObject = hCollSet ? PCS_fn_hGetZdrGeoObjOfPhysicalCollSet(hCollSet) : NULL;
         }
-        else if (lType == 2)
+        else if (lType == HIE_C_ulActor)
         {
             hSentGeometricObject = NULL;
             hSentCollideObject = fn_hMakeOneObjectFromManyZdx(C_ucTypeZdr, _hSprObj);

@@ -20,28 +20,6 @@
     (a)->xZ = (b)->xZ + (c)->xZ; \
 }
 
-__inline unsigned char MEC_fn_bMaterialIsSolid(struct GMT_tdstGameMaterial_* hMaterial)
-{
-    struct GMT_tdstCollideMaterial_* hCollideMaterial = hMaterial->hCollideMaterial;
-    return (hCollideMaterial != GMT_C_InvalidCollideMaterial) && ((hCollideMaterial->xIdentifier & 0x1F88) != 0.0f);
-}
-
-__inline unsigned char MEC_fn_bObstacleNotDeleted(struct DNM_stMecObstacle* p_stObstacle) { return p_stObstacle->m_xCollidedEntity != 99; }
-
-__inline void MEC_vSetTranslationVector(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stTrans)
-{
-    if (_hMatrix->eType == MAT_eTransform_Identity) _hMatrix->eType = MAT_eTransform_Translation;
-    MTH3D_M_vCopyVector(((struct MTH3D_tdstVector_*)&_hMatrix->stTransformMatrix.stCol_3), _p_stTrans);
-    _hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
-}
-
-__inline float MEC_M_xSqrt(float _xA)
-{
-    float _xResult;
-    _xResult = (float)sqrt((double)(_xA));
-    return _xResult;
-}
-
 void __cdecl MEC_fn_vGravitySpeed(struct DNM_stDynamics *p_stDynamic, MTH_tdxReal xDT)
 {
 	MTH_tdxReal xGravity = DNM_M_xDynamicsGetGravityFactor(p_stDynamic);

@@ -74,19 +74,19 @@ static __inline long GLI_lGetTextureEffect(char* p_szName)
     if (p_szName != NULL && *p_szName != 0)
     {
         if (strstr(p_szName, "_reflect1") != NULL)
-            return 1;
+            return GLI_C_lTextureEffectReflectionMask;
         if (strstr(p_szName, "_REFLECT1") != NULL)
-            return 1;
+            return GLI_C_lTextureEffectReflectionMask;
         if (strstr(p_szName, "_reflect2") != NULL)
-            return 2;
+            return GLI_C_lTextureEffectReflection;
         if (strstr(p_szName, "_REFLECT2") != NULL)
-            return 2;
+            return GLI_C_lTextureEffectReflection;
         if (strstr(p_szName, "_heatfx") != NULL)
-            return 3;
+            return GLI_C_lTextureEffectHeat;
         if (strstr(p_szName, "_HEATFX") != NULL)
-            return 3;
+            return GLI_C_lTextureEffectHeat;
     }
-    return 0;
+    return GLI_C_lTextureEffectNone;
 }
 
 void GLI_vCreateDevice(HWND hWnd, long bFullScreen, unsigned long ulWidth, unsigned long ulHeight, unsigned long ulBPP)
@@ -430,16 +430,16 @@ void GLI_vDetectTextureEffectsOfObject(ACP_tdxHandleOfObject hObject)
                 {
                     switch (GLI_lGetTextureEffect(p_stMaterial->a_stMultiMaterial[i].pst_Texture->szFileName))
                     {
-                        case 1:
+                        case GLI_C_lTextureEffectReflectionMask:
                             hObject->ulSpecialDrawFlags |= GEO_C_ulDrawReflectionMask;
                             p_stMaterial->a_stMultiMaterial[i].c_Operator = GLI_C_ucOperatorNotDrawn;
                             bFound = TRUE;
                             break;
-                        case 2:
+                        case GLI_C_lTextureEffectReflection:
                             hObject->ulSpecialDrawFlags |= GEO_C_ulDrawReflection;
                             bFound = TRUE;
                             break;
-                        case 3:
+                        case GLI_C_lTextureEffectHeat:
                             hObject->ulSpecialDrawFlags |= GEO_C_ulDrawHeat;
                             p_stMaterial->a_stMultiMaterial[i].c_Operator = GLI_C_ucOperatorNotDrawn;
                             bFound = TRUE;

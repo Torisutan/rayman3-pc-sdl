@@ -302,13 +302,13 @@ void GLI_fn_vAddAmbientLight(struct GLI_tdstLight_ *p_stLight, struct GEO_tdstCo
 {
     switch (p_stLight->ucIsAlpha)
     {
-    case 1:
+    case GLI_C_ucLightAlphaOnly:
         p_stColor->xA += p_stLight->stColor.xA;
         return;
-    case 0:
+    case GLI_C_ucLightColorAndAlpha:
         p_stColor->xA += p_stLight->stColor.xA;
     /* falls through */
-    case 2:
+    case GLI_C_ucLightColorOnly:
         if (GLI_ucGetActorIsDrawn())
         {
             p_stColor->xR += p_stLight->stColor.xR * 0.5f;
@@ -405,7 +405,7 @@ void GLI_vSelectLightsOfObject(struct GLI_tdstLight_ **d_p_stLights, struct GEO_
                         (*p_p_stLight)->stColor.xR *= xIntensity;
                         (*p_p_stLight)->stColor.xG *= xIntensity;
                         (*p_p_stLight)->stColor.xB *= xIntensity;
-                        if ((*p_p_stLight)->ucIsAlpha != 2)
+                        if ((*p_p_stLight)->ucIsAlpha != GLI_C_ucLightColorOnly)
                             (*p_p_stLight)->stColor.xA *= xIntensity;
                         if ((*p_p_stLight)->bIsPainting)
                         {

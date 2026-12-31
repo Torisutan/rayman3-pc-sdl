@@ -195,7 +195,7 @@ void GEO_vInitGeometricObject(struct GEO_tdstGeometricObject_* p_stObjectToCreat
 
     p_stObjectToCreate->xNbParallelBoxes = 0;
     p_stObjectToCreate->d_stListOfParallelBoxes = NULL;
-    p_stObjectToCreate->ulType = 0;
+    p_stObjectToCreate->ulType = GEO_C_ulNoLookAt;
     p_stObjectToCreate->d_dfVertexTransparency = NULL;
     p_stObjectToCreate->ucTransparencyIsDeformed = 0;
     p_stObjectToCreate->ucIsDeformed = 0;

@@ -10,6 +10,14 @@ struct GLI_tdstCamera_;
 struct MAT_tdstTransformation_;
 struct MTH3D_tdstVector_;
 
+/* ulType: how the object turns to the camera */
+enum {
+    GEO_C_ulNoLookAt = 0,
+    GEO_C_ulLookAt = 1,
+    GEO_C_ulLookAtAroundZ = 2,
+    GEO_C_ulLookAtAroundY = 3
+};
+
 struct GEO_tdstGeometricObject_ {
     struct MTH3D_tdstVector_* d_stListOfPoints;
     struct MTH3D_tdstVector_* d_stListOfPointsNormals;

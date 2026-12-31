@@ -67,9 +67,9 @@ unsigned char fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_stVpt)
     GLI_BIG_GLOBALS->hCurrentMaterial = hSectorObject->pSkyVisualMaterial;
     GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = ~GLI_C_lIsTestingBackface;
     GLI_BIG_GLOBALS->lDrawModeMask = ~GLI_C_lIsTestingBackface;
-    GLI_BIG_GLOBALS->lCurrentDrawMask = 0xFFFFFBFF;
+    GLI_BIG_GLOBALS->lCurrentDrawMask = ~GLI_C_lIsTestingBackface;
     lSavedFog = GLI_BIG_GLOBALS->xFogIsOn;
-    GLI_BIG_GLOBALS->xFogIsOn = 2;
+    GLI_BIG_GLOBALS->xFogIsOn = GLI_C_lFogForSky;
     GLI_vPrepareMaterial();
     GLI_vDrawScreenQuadWithUVs(a4_a4_xCorner, a4_a2_xUV);
     GLI_BIG_GLOBALS->xFogIsOn = lSavedFog;

@@ -59,7 +59,7 @@ void GLI_xInitGli(void)
             GLI_BIG_GLOBALS->GLD_RenderingCounter = -1;
             GLI_BIG_GLOBALS->p_stActiveFog = NULL;
             GLI_BIG_GLOBALS->p_stLastComputedFog = NULL;
-            GLI_BIG_GLOBALS->xFogIsOn = 0;
+            GLI_BIG_GLOBALS->xFogIsOn = GLI_C_lFogOff;
             GLI_BIG_GLOBALS->lAMirrorIsDetected = 0;
             GLI_BIG_GLOBALS->bDrawMirrorSymetric = 0;
             GLI_BIG_GLOBALS->lDisplayMenuIsDetected = 0;
@@ -81,10 +81,7 @@ void GLI_xInitGli(void)
         GLI_vCreateDevice(GAM_fn_hGetMainWindow(), GLI_fn_lIsFullScreenMode(), GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight(), GLI_fn_lDisplayModeBPP());
         GLI_g_lFirstInit = 0;
         if (GLI_g_stCaps.fRefreshRate < 40.0f || GLI_g_stCaps.fRefreshRate >= 210.0f)
-        {
             GLI_g_stCaps.fRefreshRate = 60.0f;
-            GLI_g_stCaps.ulDriverCaps |= 0x40;
-        }
         GLI_g_ulFrameLength = (unsigned long)(MTH_tdllInteger)(fn_ulTimerTickPerSecond(1) / GLI_g_stCaps.fRefreshRate);
         fn_vInitFrameLenght();
         g_lGliInit = 1;

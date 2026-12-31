@@ -115,7 +115,16 @@ typedef struct GLI_tdstDrawList_
     GLI_tdstDrawElement *p_stFirstSorted;
 } GLI_tdstDrawList;
 
-#define GLI_C_lNbDrawLists	3
+enum {
+    GLI_C_lSortedDrawList = 0,
+    GLI_C_lReflectionMaskDrawList = 1,
+    GLI_C_lReflectionDrawList = 2,
+    GLI_C_lNbDrawLists = 3
+};
+
+/* lFlags of a list of draw states */
+#define GLI_C_lDrawStateIsKept      1   /* an element uses the current one, the next needs a new one */
+#define GLI_C_lDrawStateIsApplied   2   /* the device has its lights */
 #define GLI_DRAW_LIST (GLI_BIG_GLOBALS->p_stSortedDrawList)
 
 #define GLI_M_ulColorOfBytes(_A, _R, _G, _B) \

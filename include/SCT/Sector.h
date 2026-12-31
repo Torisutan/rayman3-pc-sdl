@@ -190,7 +190,7 @@ struct HIE_tdstSuperObject_ {
     float fTransparenceLevel;
     unsigned int ulOutlineColor;
     int lDisplayPrioriry;
-    int lIL_Status;
+    int lIL_Status;     /* HIE_tdeInternalLight_ */
     struct MTH3D_tdstVector_ stIL_AmbientColor;
     struct MTH3D_tdstVector_ stIL_ParallelDirection;
     struct MTH3D_tdstVector_ stIL_ParallelColor;
@@ -389,7 +389,7 @@ struct tdst3dData_ {
     struct GLI_tdstTexture_* p_stShadowTexture;
     float xShadowScaleX;
     float xShadowScaleY;
-    short xShadowQuality;
+    short xShadowQuality;   /* SHW_C_x... */
     unsigned short uwNbEngineFrameSinceLastMechEvent;
     unsigned char ucFrameRate;
     unsigned char ucFlagModifState;

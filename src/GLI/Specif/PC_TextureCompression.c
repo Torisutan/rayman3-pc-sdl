@@ -59,41 +59,21 @@ long TEX_lComputeCompression(unsigned char ucChannel)
         lLimit = GLI_g_stCaps.ulTexturePerChannelMemory[2];
     else
         lLimit = GLI_g_stCaps.ulTexturePerChannelMemory[3];
-    if (GLI_g_stCaps.ulDriverCaps & 0x80)
-        lLimit -= 0x8000;
     ulMaxSize = GLI_g_stCaps.ulTextureMaxSize;
 
-    if (!(GLI_g_stCaps.ulTextureCaps & 2))
+    for (lIdx = 0; lIdx < GLI_C_lNbMaxTextures; lIdx++)
     {
-        for (lIdx = 0; lIdx < GLI_C_lNbMaxTextures; lIdx++)
+        if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] == ucChannel)
         {
-            if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] == ucChannel)
+            while (GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->uwWidth > GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->uwHeight)
+                lSize -= GLI_lCompressTexturesSizeInX(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx], GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->bIsAvailable);
+            while (GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->uwWidth < GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->uwHeight)
+                lSize -= GLI_lCompressTexturesSizeInY(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx], GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->bIsAvailable);
+            while (GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->uwWidth > ulMaxSize)
             {
-                while (GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->uwWidth > GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->uwHeight)
-                    lSize -= GLI_lCompressTexturesSizeInX(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx], GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->bIsAvailable);
-                while (GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->uwWidth < GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->uwHeight)
-                    lSize -= GLI_lCompressTexturesSizeInY(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx], GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->bIsAvailable);
-                while (GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->uwWidth > ulMaxSize)
-                {
-                    lSize -= GLI_lCompressTexturesSizeInX(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx], GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->bIsAvailable);
-                    lSize -= GLI_lCompressTexturesSizeInY(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx], GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->bIsAvailable);
-                }
+                lSize -= GLI_lCompressTexturesSizeInX(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx], GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->bIsAvailable);
+                lSize -= GLI_lCompressTexturesSizeInY(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx], GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->bIsAvailable);
             }
-        }
-    }
-    else
-    {
-        for (lIdx = 0; lIdx < GLI_C_lNbMaxTextures; lIdx++)
-        {
-            if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] == ucChannel)
-                while (GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->uwWidth > ulMaxSize)
-                    lSize -= GLI_lCompressTexturesSizeInX(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx], GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->bIsAvailable);
-        }
-        for (lIdx = 0; lIdx < GLI_C_lNbMaxTextures; lIdx++)
-        {
-            if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] == ucChannel)
-                while (GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->uwHeight > ulMaxSize)
-                    lSize -= GLI_lCompressTexturesSizeInY(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx], GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->bIsAvailable);
         }
     }
 

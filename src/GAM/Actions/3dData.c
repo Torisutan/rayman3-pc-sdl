@@ -73,7 +73,7 @@ struct tdst3dData_* fn_h_3dDataRealAlloc(void)
     h_3dData->lDrawMaskInit = -1;
     h_3dData->xShadowScaleX = 1.0f;
     h_3dData->xShadowScaleY = 1.0f;
-    h_3dData->xShadowQuality = 2;
+    h_3dData->xShadowQuality = SHW_C_xProjectedShadow;
     h_3dData->ucIsShadowClosed = 0;
     h_3dData->stLightDirForDynamicShadow.xX = 0.0f;
     h_3dData->stLightDirForDynamicShadow.xY = 0.0f;

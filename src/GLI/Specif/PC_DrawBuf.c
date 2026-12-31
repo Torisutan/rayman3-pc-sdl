@@ -87,7 +87,7 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
         HMU_fn_vFree(&GLI_g_a2_p_vVertexCopies[GLI_g_cCurrentVertexBuffers], 1);
         return 0;
     }
-    if (p_stElement->hVisualMaterial->ulMultiTextureType == 2)
+    if (p_stElement->hVisualMaterial->ulMultiTextureType == GLI_C_ulMultiTextureTypeNotDrawn)
         return 0;
     xNbMax = p_stElement->xNbOptimizedVertices == 0 ? (short)GLI_ulComputeNbVerticesOfElement(p_stElement) : p_stElement->xNbOptimizedVertices;
     ulUsage = D3DUSAGE_DYNAMIC;
@@ -570,7 +570,7 @@ long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short 
     } while (p_stElement->hVisualMaterial->a_stMultiMaterial[lStage].c_Flags & GLI_C_ucLayerIsFollowed);
     if (hRLI == NULL || bWithLightMap)
         p_stElement->xNbUVStages++;
-    if (p_stElement->hVisualMaterial->ulMultiTextureType == 2)
+    if (p_stElement->hVisualMaterial->ulMultiTextureType == GLI_C_ulMultiTextureTypeNotDrawn)
         stDesc.FVF |= D3DFVF_TEX2;
     else
     {
@@ -737,7 +737,7 @@ long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short 
                 *(struct ACP_tdst2DUVValues_ *)p_xVertex = p_stElement->d_stListOfElementUV[p_xUV[l * p_stElement->xNbFaces * 3]];
                 p_xVertex += 2;
             }
-            if (p_stElement->hVisualMaterial->ulMultiTextureType != 2 && hRLI != NULL && bWithLightMap)
+            if (p_stElement->hVisualMaterial->ulMultiTextureType != GLI_C_ulMultiTextureTypeNotDrawn && hRLI != NULL && bWithLightMap)
             {
                 p_xVertex[0] = 0.5f;
                 p_xVertex[1] = d_xLightMapU[*p_xPoint];
@@ -749,7 +749,7 @@ long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short 
                 p_xVertex[1] = 0.5f;
                 p_xVertex += 2;
             }
-            if (p_stElement->hVisualMaterial->ulMultiTextureType == 2 && p_stElement->xNbUVStages == 1)
+            if (p_stElement->hVisualMaterial->ulMultiTextureType == GLI_C_ulMultiTextureTypeNotDrawn && p_stElement->xNbUVStages == 1)
                 p_xVertex += 2;
             xNbVertices++;
         }
@@ -1317,7 +1317,7 @@ void GLI_vUpdateObjectVertices(ACP_tdxHandleOfObject hObject, unsigned char bWit
         if (hObject->d_xListOfElementsTypes[i] == GEO_C_xElementIndexedTriangles)
         {
             p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[i];
-            if (!(p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Flags & 0x20))
+            if (!(p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Flags & GLI_C_ucLayerKeepsVertices))
             {
                 p_stBuffers = (struct GLI_tdstElementBuffers_ *)p_stElement->p_xSpecialValue;
                 if (p_stVertexBuffer == NULL)
@@ -1334,7 +1334,7 @@ void GLI_vUpdateObjectVertices(ACP_tdxHandleOfObject hObject, unsigned char bWit
         for (i = 0; i < hObject->xNbElements; i++)
         {
             if (hObject->d_xListOfElementsTypes[i] == GEO_C_xElementIndexedTriangles
-             && !(((struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[i])->hVisualMaterial->a_stMultiMaterial[0].c_Flags & 0x20))
+             && !(((struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[i])->hVisualMaterial->a_stMultiMaterial[0].c_Flags & GLI_C_ucLayerKeepsVertices))
                 GLI_vUpdateElementVertices(i, hObject, bWithNormals);
         }
         return;
@@ -1344,7 +1344,7 @@ void GLI_vUpdateObjectVertices(ACP_tdxHandleOfObject hObject, unsigned char bWit
         if (hObject->d_xListOfElementsTypes[i] != GEO_C_xElementIndexedTriangles)
             continue;
         p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[i];
-        if (p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Flags & 0x20)
+        if (p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Flags & GLI_C_ucLayerKeepsVertices)
             continue;
         p_stBuffers = (struct GLI_tdstElementBuffers_ *)p_stElement->p_xSpecialValue;
         ucSize = 6;

@@ -70,7 +70,7 @@ void GLI_vSetFog2(MTH_tdxReal xBlendStart, MTH_tdxReal xDepthStart, MTH_tdxReal 
 
 void GLI_vFogOn(void)
 {
-    GLI_BIG_GLOBALS->xFogIsOn = 1;
+    GLI_BIG_GLOBALS->xFogIsOn = GLI_C_lFogOn;
 }
 
 void __cdecl GLI_vFogOff(void)
@@ -80,5 +80,5 @@ void __cdecl GLI_vFogOff(void)
 
     GLI_BIG_GLOBALS->p_stActiveFog = 0;
 
-    GLI_BIG_GLOBALS->xFogIsOn = 0;
+    GLI_BIG_GLOBALS->xFogIsOn = GLI_C_lFogOff;
 }

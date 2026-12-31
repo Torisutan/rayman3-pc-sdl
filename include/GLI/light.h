@@ -55,6 +55,13 @@ void GLI_vSetFog2(MTH_tdxReal xBlendStart, MTH_tdxReal xDepthStart, MTH_tdxReal 
 void GLI_xGetLightColor(struct GLI_tdstLight_* p_stLight, struct GEO_tdstColor_* p_stColor);
 void GLI_xSetViewportLightsOnOff(unsigned char bOnOff);
 
+/* xFogIsOn */
+enum {
+    GLI_C_lFogOff = 0,
+    GLI_C_lFogOn = 1,
+    GLI_C_lFogForSky = 2    /* while the sky of a sector is drawn */
+};
+
 #define GLI_C_lAmbientLight					4
 #define GLI_C_lFogLight 6
 #define GLI_C_lHotSpotLight					3

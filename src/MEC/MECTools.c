@@ -20,31 +20,6 @@
 
 
 struct MTH3D_tdstVector_ g_stPersoMoveForCollision;
-__inline unsigned char MEC_fn_bHasIdentityCardOfType1(struct DNM_stDynamics* p_stDynamic)
-{
-    return (p_stDynamic->m_tdstDynamicsBaseBlock.m_pCurrentIdCard != 0) && (DNM_fn_eIdentityCardGetType((void*)p_stDynamic->m_tdstDynamicsBaseBlock.m_pCurrentIdCard) == 1);
-}
-
-__inline unsigned char MEC_fn_bIn(float x, float b) { unsigned char r; if (x > -b && x < b) r = 1; else r = 0; return r; }
-
-__inline unsigned char MEC_fn_bMaterialHasType4(struct GMT_tdstGameMaterial_* hMaterial)
-{
-    struct GMT_tdstCollideMaterial_* hCollideMaterial = hMaterial->hCollideMaterial;
-    return (hCollideMaterial != GMT_C_InvalidCollideMaterial) && ((hCollideMaterial->xIdentifier & 0x10) == 0x10);
-}
-
-__inline struct HIE_tdstSuperObject_* MEC_fn_hFA(struct HIE_tdstSuperObject_* h)
-{
-    if (h->ulTypeOfLinkedObject != HIE_C_ulActor)
-    {
-        do {
-            h = h->hFatherDyn;
-            if (h == NULL) return h;
-        } while (h->ulTypeOfLinkedObject != HIE_C_ulActor);
-    }
-    return h;
-}
-
 void MEC_fn_vUpdatePlatform(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, struct MAT_tdstTransformation_* hPreviousReferenceMatrix, struct MAT_tdstTransformation_* hInvPreviousReferenceMatrix)
 {
     void* hIdCard;

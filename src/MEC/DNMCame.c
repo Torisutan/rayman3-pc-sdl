@@ -453,7 +453,7 @@ long CAM_lHaveITakeSThgIntoTheMug(
 			if (hCollMat != (struct GMT_tdstCollideMaterial_*)GMT_C_InvalidCollideMaterial)
 			{
 				xCollMask = GMT_fn_hGetCollideMaterialIdentifier(hCollMat);
-				bWater = ((xCollMask & 0xC000) != 0);
+				bWater = ((xCollMask & (C_xDNM_WATER_TYPE_GAME_MATERIAL | C_xDNM_NO_COLLISION_TYPE_GAME_MATERIAL)) != 0);
 			}
 		}
 

@@ -470,7 +470,7 @@ float fn_fDrawAChar(float fX, float fY, unsigned char cChar)
     {
         g_ucCurrentNumTextureFont = stDefC.ucRefToFontBitmap;
         g_p_TextData = g_TabBitmapFont[stDefC.ucRefToFontBitmap].p_TextureData;
-        TEX_fn_vSetTextureCaps(g_p_TextData, TEX_fn_lGetTextureCaps(g_p_TextData) | 0x200);
+        TEX_fn_vSetTextureCaps(g_p_TextData, TEX_fn_lGetTextureCaps(g_p_TextData) | GLI_C_ulTextureUsesAmbient);
         GLI_xSetMaterialAmbientCoef(g_hMaterialForText, &g_stColor);
         GLI_xSetMaterialTexture(g_hMaterialForText, g_p_TextData);
         g_fOOTexWidth = 1.0f / (float)TEX_fn_lGetTextureRealWidth(g_p_TextData);

@@ -1122,7 +1122,7 @@ void GLI_vDrawWorldSemiLookatSprite(struct MTH3D_tdstVector_ *p_stA, struct MTH3
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
     lSavedMask = GLI_BIG_GLOBALS->lDrawModeMask;
     GLI_BIG_GLOBALS->lDrawModeMask = ~(GLI_C_lIsNotGrided | GLI_C_lIsTestingBackface);
-    GLI_BIG_GLOBALS->lCurrentDrawMask = 0xFFFFFBF7;
+    GLI_BIG_GLOBALS->lCurrentDrawMask = ~(GLI_C_lIsNotGrided | GLI_C_lIsTestingBackface);
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
     GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = GLI_BIG_GLOBALS->lCurrentDrawMask;
     GLI_vBeginDrawState();
@@ -1301,7 +1301,7 @@ void GLI_vDrawWorldSemiLookatSpriteWithUVs(struct MTH3D_tdstVector_ *p_stA, stru
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
     lSavedMask = GLI_BIG_GLOBALS->lDrawModeMask;
     GLI_BIG_GLOBALS->lDrawModeMask = ~(GLI_C_lIsNotGrided | GLI_C_lIsTestingBackface);
-    GLI_BIG_GLOBALS->lCurrentDrawMask = 0xFFFFFBF7;
+    GLI_BIG_GLOBALS->lCurrentDrawMask = ~(GLI_C_lIsNotGrided | GLI_C_lIsTestingBackface);
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
     GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = GLI_BIG_GLOBALS->lCurrentDrawMask;
     GLI_vBeginDrawState();
@@ -1425,7 +1425,7 @@ void GLI_vDraw2DSpriteWithPercent(struct GLD_tdstViewportAttributes_ *p_stVpt, f
     GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
     GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, 4, 0, 2);
     GLI_g_ulNextScreenVertex += 4;
-    if (xFogIsOn == 1)
+    if (xFogIsOn == GLI_C_lFogOn)
         GLI_vFogOn();
 }
 
@@ -1458,7 +1458,7 @@ void GLI_vDraw2DSpriteWithPercentAndUVs(struct GLD_tdstViewportAttributes_ *p_st
     GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
     GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, 4, 0, 2);
     GLI_g_ulNextScreenVertex += 4;
-    if (xFogIsOn == 1)
+    if (xFogIsOn == GLI_C_lFogOn)
         GLI_vFogOn();
 }
 
@@ -1498,7 +1498,7 @@ void GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(struct GLD_tdstViewportAttribut
     xFogIsOn = GLI_BIG_GLOBALS->xFogIsOn;
     GLI_vFogOff();
     GLI_M_vDrawScreenQuad();
-    if (xFogIsOn == 1)
+    if (xFogIsOn == GLI_C_lFogOn)
         GLI_vFogOn();
 }
 
@@ -2367,7 +2367,7 @@ void GLI_vBeginFade(BOOL bInvert, struct GEO_tdstColor_ *p_stColor, float xDepth
 
 __inline unsigned char GLI_fn_bIsScaledMatrix(struct MAT_tdstTransformation_ *p)
 {
-    return (unsigned char)((p->eType == 4 || p->eType == 3 || p->eType == 7 || p->eType == 6 || p->eType == 8) ? 1 : 0);
+    return (unsigned char)((p->eType == MAT_eTransform_Scale || p->eType == MAT_eTransform_Zoom || p->eType == MAT_eTransform_RotationScale || p->eType == MAT_eTransform_RotationZoom || p->eType == MAT_eTransform_ComplexRotationScale) ? 1 : 0);
 }
 
 void GLI_vDrawFade(struct GLD_tdstViewportAttributes_ *p_stVpt)
@@ -2734,7 +2734,7 @@ long GLI_lCreateObjectVertexBuffers(struct GEO_tdstGeometricObject_ **d_hObjects
             {
             case GEO_C_xElementIndexedTriangles:
                 p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)p_stObj->d_stListOfElements[j];
-                if (!GLI_lIsHatchedMaterial(p_stElement->hVisualMaterial) && p_stElement->hVisualMaterial->ulMultiTextureType != 2)
+                if (!GLI_lIsHatchedMaterial(p_stElement->hVisualMaterial) && p_stElement->hVisualMaterial->ulMultiTextureType != GLI_C_ulMultiTextureTypeNotDrawn)
                 {
                     if (p_stElement->xNumberOfIndexsUsed == 0)
                         p_stElement->xNumberOfIndexsUsed = p_stObj->xNbPoints;

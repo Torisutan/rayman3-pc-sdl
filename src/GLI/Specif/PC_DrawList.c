@@ -213,7 +213,7 @@ void GLI_vSendIndexedTriangles(ACP_tdxIndex xElement)
     struct GEO_tdstElementIndexedTriangles_ *p_stElement;
 
     GEO_vGetVisualMaterialOfIndexedTriangles(p_stGlobals->p_stObj, xElement, &p_stGlobals->hCurrentMaterial);
-    if (p_stGlobals->hCurrentMaterial->uwFlags & 0x20)
+    if (p_stGlobals->hCurrentMaterial->uwFlags & GLI_C_uwMaterialOnlyShadow)
         return;
     p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)p_stGlobals->p_stObj->d_stListOfElements[xElement];
     if ((~p_stGlobals->lDrawModeMask & GLI_C_lIsNotVisibleInSymetricWorld) && !p_stElement->bVisibleInPortal)
@@ -760,7 +760,7 @@ void GLI_vDrawIndexedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
 
     if ((p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulTextureProperties & GLI_C_ulTextureGrassFx) == GLI_C_ulTextureGrassFx)
         GLI_vSelectGrass(p_stElement);
-    if (p_stElement->hVisualMaterial->ulMultiTextureType == 2)
+    if (p_stElement->hVisualMaterial->ulMultiTextureType == GLI_C_ulMultiTextureTypeNotDrawn)
         return;
     lStage = p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureBlend ? 1 : 0;
     if (p_stElement->lOnlyTextureStage != -1)
@@ -882,13 +882,13 @@ void GLI_vResetDrawLists(void)
     {
         switch (ulList)
         {
-        case 0:
+        case GLI_C_lSortedDrawList:
             p_stList = GLI_BIG_GLOBALS->p_stSortedDrawList;
             break;
-        case 1:
+        case GLI_C_lReflectionMaskDrawList:
             p_stList = GLI_BIG_GLOBALS->p_stReflectionMaskDrawList;
             break;
-        case 2:
+        case GLI_C_lReflectionDrawList:
             p_stList = GLI_BIG_GLOBALS->p_stReflectionDrawList;
             break;
         }
@@ -1012,7 +1012,7 @@ void GLI_vBeginDrawState(void)
 {
     struct GLI_tdstDrawStateList_ *p_stList = &GLI_DRAW_LIST->stStates;
 
-    if (p_stList->lFlags & 1)
+    if (p_stList->lFlags & GLI_C_lDrawStateIsKept)
     {
         if (p_stList->lNbInBlock == GLI_C_lNbDrawStatesPerBlock)
         {
@@ -1142,7 +1142,7 @@ void GLI_vApplyDrawState(void)
         GLI_g_stD3DMaterial.Emissive.b *= 0.5f;
     }
     GLI_g_p_stD3DDevice->lpVtbl->SetMaterial(GLI_g_p_stD3DDevice, &GLI_g_stD3DMaterial);
-    if (((*p_p_stList)->stStates.lFlags & 2) && !GLI_g_bLightingIsOff)
+    if (((*p_p_stList)->stStates.lFlags & GLI_C_lDrawStateIsApplied) && !GLI_g_bLightingIsOff)
         return;
     if ((GLI_g_p_stCurrentRLI != NULL && p_stState->ucNbLights == 0 && p_stState->ulAmbientColor == 0) || GLI_g_bLightingIsOff)
     {
@@ -1189,7 +1189,7 @@ void GLI_vApplyDrawState(void)
             }
             stLight.Attenuation2 = 0.0f;
             break;
-        case 8:
+        case GLI_C_lSphericalLightNotOnActors:
             if (bLights)
             {
                 GLI_g_stHalvedLightColor.xR = p_stColor->xR * 0.5f;
@@ -1204,7 +1204,7 @@ void GLI_vApplyDrawState(void)
             stLight.Attenuation1 = 0.0f;
             stLight.Attenuation2 = 10.0f / p_stLight->xFar;
             break;
-        case 7:
+        case GLI_C_lSphericalLightByObject:
             stLight.Type = D3DLIGHT_DIRECTIONAL;
             stLight.Direction.x = p_stLight->stMatrix.stTransformMatrix.stCol_2.xX;
             stLight.Direction.y = p_stLight->stMatrix.stTransformMatrix.stCol_2.xY;
@@ -1264,15 +1264,15 @@ void GLI_vApplyDrawState(void)
         ucLight++;
     }
     GLI_DRAW_LIST->stStates.lNbLightsEnabled = p_stState->ucNbLights;
-    GLI_DRAW_LIST->stStates.lFlags |= 2;
+    GLI_DRAW_LIST->stStates.lFlags |= GLI_C_lDrawStateIsApplied;
 }
 
 void GLI_vKeepDrawState(void)
 {
-    if (!(GLI_DRAW_LIST->stStates.lFlags & 1))
+    if (!(GLI_DRAW_LIST->stStates.lFlags & GLI_C_lDrawStateIsKept))
     {
         GLI_DRAW_LIST->stStates.lNbInBlock++;
-        GLI_DRAW_LIST->stStates.lFlags |= 1;
+        GLI_DRAW_LIST->stStates.lFlags |= GLI_C_lDrawStateIsKept;
     }
 }
 
@@ -1281,7 +1281,7 @@ void GLI_vResetDrawStates(void)
     struct GLI_tdstDrawList_ *p_stDrawList = GLI_DRAW_LIST;
     struct GLI_tdstDrawStateList_ *p_stList;
 
-    p_stDrawList->stStates.lFlags = 0x80;
+    p_stDrawList->stStates.lFlags = 0;
     p_stList = &p_stDrawList->stStates;
     p_stList->lCurrentBlock = 0;
     p_stList->lNbInBlock = 0;

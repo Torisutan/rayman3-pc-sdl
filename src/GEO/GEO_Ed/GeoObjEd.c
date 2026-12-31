@@ -73,7 +73,7 @@ void GEO_vTurnLookAt(struct GEO_tdstGeometricObject_ *p_stObj, struct GLD_tdstVi
     if (MTH3D_M_bIsNullVector(&stX))
         return;
     MTH3D_M_vNormalizeVector(&stX, &stX);
-    if (p_stObj->ulType == 3)
+    if (p_stObj->ulType == GEO_C_ulLookAtAroundY)
     {
         MTH3D_M_vCopyVector(&stY, (struct MTH3D_tdstVector_ *)&p_stCurrentMatrix->stTransformMatrix.stCol_1);
         MTH3D_M_vCrossProductVectorWithoutBuffer(&stZ, &stX, &stY);
@@ -84,7 +84,7 @@ void GEO_vTurnLookAt(struct GEO_tdstGeometricObject_ *p_stObj, struct GLD_tdstVi
         MTH3D_M_vMulScalarVector(&stZ, xNorm, &stZ);
         MTH3D_M_vCrossProductVectorWithoutBuffer(&stX, &stY, &stZ);
     }
-    else if (p_stObj->ulType == 2)
+    else if (p_stObj->ulType == GEO_C_ulLookAtAroundZ)
     {
         MTH3D_M_vCopyVector(&stZ, (struct MTH3D_tdstVector_ *)&p_stCurrentMatrix->stTransformMatrix.stCol_2);
         MTH3D_M_vCrossProductVectorWithoutBuffer(&stY, &stZ, &stX);

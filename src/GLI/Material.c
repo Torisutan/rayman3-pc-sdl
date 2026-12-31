@@ -24,7 +24,6 @@ static float gs_xScrollingTimeStep;
 void GLI_vMakeMaterialOfFist(ACP_tdxHandleOfMaterial hMaterial)
 {
     hMaterial->a_stMultiMaterial[0].c_Operator = GLI_C_ucOperatorAddLit;
-    hMaterial->a_stMultiMaterial[0].pst_Texture->ulTextureCaps &= ~0x40;
     hMaterial->ulMaterialType &= GLI_C_lIsWriteZBuffer;
 }
 
@@ -135,7 +134,7 @@ void __cdecl GLI_xSetMaterialTexture( ACP_tdxHandleOfMaterial hMaterial, struct 
 			hMaterial->a_stMultiMaterial[0].c_Operator = GLI_C_ucOperatorTransparent;
 			return;
 		}
-		if (p_stTexture->ulTextureCaps & 0x200)
+		if (p_stTexture->ulTextureCaps & GLI_C_ulTextureUsesAmbient)
 		{
 			hMaterial->a_stMultiMaterial[0].c_Operator = GLI_C_ucOperatorTransparent;
 			return;
@@ -215,13 +214,13 @@ void __cdecl GLI_xSetMaterialTextureScrollingOnOff( ACP_tdxHandleOfMaterial hMat
 		return;
 	switch (bSwitch)
 	{
-	case 0:
+	case GLI_C_lScrollingStop:
 		hMaterial->a_stMultiMaterial[0].c_Flags &= ~(GLI_C_ucLayerScrollsU | GLI_C_ucLayerScrollsV | GLI_C_ucLayerIsMoved);
 		break;
-	case 1:
+	case GLI_C_lScrollingScroll:
 		hMaterial->a_stMultiMaterial[0].c_Flags &= ~GLI_C_ucLayerIsMoved;
 		break;
-	case 2:
+	case GLI_C_lScrollingMove:
 		hMaterial->a_stMultiMaterial[0].c_Flags &= ~(GLI_C_ucLayerScrollsU | GLI_C_ucLayerScrollsV);
 		break;
 	}

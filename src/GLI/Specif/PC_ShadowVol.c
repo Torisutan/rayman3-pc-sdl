@@ -672,7 +672,7 @@ void GLI_vComputeShadowVolumeOfObject(void)
             if (GLI_BIG_GLOBALS->p_stObj->d_xListOfElementsTypes[xElement] == GEO_C_xElementIndexedTriangles)
             {
                 p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)GLI_BIG_GLOBALS->p_stObj->d_stListOfElements[xElement];
-                if ((p_stElement->hVisualMaterial->uwFlags & 0x20) && (p_stElement->hVisualMaterial->ulMaterialType & GLI_C_lHasDynShadow) && GLI_g_ulDynShadowCpt + p_stElement->xNbFaces < C_ShadowFaces)
+                if ((p_stElement->hVisualMaterial->uwFlags & GLI_C_uwMaterialOnlyShadow) && (p_stElement->hVisualMaterial->ulMaterialType & GLI_C_lHasDynShadow) && GLI_g_ulDynShadowCpt + p_stElement->xNbFaces < C_ShadowFaces)
                 {
                     GLI_g_ulDynShadowCpt += p_stElement->xNbFaces;
                     GLI_g_lShadowElementIsClosed = p_stElement->hVisualMaterial->ulMaterialType & GLI_C_lIsTestingBackface;

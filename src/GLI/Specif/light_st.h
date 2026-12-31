@@ -14,6 +14,13 @@ struct GLI_tdstZBufferForLight_ {
     int p_stMiddleZBufferMap;
 };
 
+/* ucIsAlpha: what the light changes */
+enum {
+    GLI_C_ucLightColorAndAlpha = 0,
+    GLI_C_ucLightAlphaOnly = 1,
+    GLI_C_ucLightColorOnly = 2
+};
+
 struct GLI_tdstLight_ {
     signed char b_lOnOff;
     long bThisLightIsZBuffered;

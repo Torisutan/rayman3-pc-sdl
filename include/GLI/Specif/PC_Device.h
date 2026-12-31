@@ -4,6 +4,14 @@
 #include "GLI/Specif/d3d8.h"
 #include "HDL.h"
 
+/* what the name of a texture asks for: _reflect1, _reflect2, _heatfx */
+enum {
+    GLI_C_lTextureEffectNone = 0,
+    GLI_C_lTextureEffectReflectionMask = 1,
+    GLI_C_lTextureEffectReflection = 2,
+    GLI_C_lTextureEffectHeat = 3
+};
+
 extern HWND GLI_g_hWindow;
 extern IDirect3D8 *GLI_g_p_stD3D;
 extern unsigned long GLI_g_ulAdapter;

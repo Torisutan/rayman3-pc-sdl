@@ -26,6 +26,19 @@
 #define HIE_C_ulPO_Mirror				0x00000010
 #define HIE_C_ulSector					0x00000004
 #define HIE_C_ulSpecialEffect 0x00000080
+#define HIE_C_ulModifier				0x00080000	/* its object is drawn by a modifier of AGO */
 #define HIE_C_ulSuperObject				0x00000001
+
+/* lIL_Status: the light an actor carries itself */
+enum HIE_tdeInternalLight_ {
+	HIE_C_lInternalLightOff = 0,
+	HIE_C_lInternalLightOn = 1,
+	HIE_C_lInternalLightAlone = 2,		/* the lights of the sector do not count */
+	HIE_C_lInternalLightBlinks = 4		/* the actor is drawn every second picture */
+};
+
+/* xShadowQuality of an actor */
+#define SHW_C_xProjectedShadow	2
+#define SHW_C_xShadowVolume		3
 
 #endif

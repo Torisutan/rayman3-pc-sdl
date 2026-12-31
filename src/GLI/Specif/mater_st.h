@@ -36,7 +36,11 @@ enum GLI_tdeOperator_ {
 #define GLI_C_ucLayerScrollsV   0x04
 #define GLI_C_ucLayerRotates    0x08
 #define GLI_C_ucLayerIsMoved    0x10    /* it stands still, but not where the UVs say */
+#define GLI_C_ucLayerKeepsVertices 0x20 /* first layer: the element stays as it is when the object is deformed */
 #define GLI_C_ucLayerIsFollowed 0x40    /* by another one */
+
+/* ulMultiTextureType */
+#define GLI_C_ulMultiTextureTypeNotDrawn 2  /* the element gets no buffers and is left out */
 
 /* ulMultiTextureFunction of an element: layers that are drawn at once */
 #define GLI_C_ulMultiTextureNone     0

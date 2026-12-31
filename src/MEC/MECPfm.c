@@ -74,7 +74,7 @@ void MEC_fn_vForcePlatformLink(struct DNM_stDynamics* p_stDynamic, struct HIE_td
 
     MEC_fn_vSetPlatformLink(p_stDynamic, hSupObj, hFatherSupObj);
     ulFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags;
-    ulFlags |= 0x40000000;
+    ulFlags |= DNM_C_LockPlatform;
     p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags;
     p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags;
 }

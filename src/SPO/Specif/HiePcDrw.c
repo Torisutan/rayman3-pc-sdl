@@ -16,7 +16,7 @@ void SPO_ReinitSuperimposedArray(void)
     short xIndex;
 
     for (xIndex = 0; xIndex < g_xFixIndex; xIndex++)
-        gd_hFixSPO[xIndex]->ulFlags &= ~0x21;
+        gd_hFixSPO[xIndex]->ulFlags &= ~(HIE_C_Flag_ulNotPickable | HIE_C_Flag_ulSuperimposed);
     g_xFixIndex = 0;
     g_ucContext = 0;
     g_xFixIndexSave = 0;

@@ -193,7 +193,7 @@ struct HIE_tdstSuperObject_* HIE_fn_p_stCreateSuperObjectTab(int lSize)
         hNewSuperObject->lDisplayPrioriry = 0;
         hNewSuperObject->ulOutlineColor = 0;
         hNewSuperObject->bIsSPO = 0;
-        hNewSuperObject->lIL_Status = 0;
+        hNewSuperObject->lIL_Status = HIE_C_lInternalLightOff;
         MTH3D_M_vNullVector(&hNewSuperObject->stIL_AmbientColor);
         MTH3D_M_vNullVector(&hNewSuperObject->stIL_ParallelDirection);
         MTH3D_M_vNullVector(&hNewSuperObject->stIL_ParallelColor);

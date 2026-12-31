@@ -132,10 +132,10 @@ void SHW_fn_vDrawShadow(struct GLD_tdstViewportAttributes_* _p_stVpt, struct HIE
     if (ulCustomBits & GAM_C_CustBitActorHasShadow)
     {
         xLevelOfQualityOfShadows = M_GetMSHandle(_hHandleOfCharacter, 3dData)->xShadowQuality;
-        if (GLI_g_bDeviceHasStencil && xLevelOfQualityOfShadows > 2)
+        if (GLI_g_bDeviceHasStencil && xLevelOfQualityOfShadows > SHW_C_xProjectedShadow)
             return;
-        if (xLevelOfQualityOfShadows == 3)
-            M_GetMSHandle(_hHandleOfCharacter, 3dData)->xShadowQuality = 2;
+        if (xLevelOfQualityOfShadows == SHW_C_xShadowVolume)
+            M_GetMSHandle(_hHandleOfCharacter, 3dData)->xShadowQuality = SHW_C_xProjectedShadow;
         shw_fn_vInternalDrawShadow(_p_stVpt, _hHandleOfCharacter, _hSprObjSector, _lSectorDrawmask);
         M_GetMSHandle(_hHandleOfCharacter, 3dData)->xShadowQuality = xLevelOfQualityOfShadows;
     }
@@ -187,7 +187,7 @@ void shw_fn_vInternalDrawShadow (	struct GLD_tdstViewportAttributes_ *_p_stVpt,
 	    && ( GEO_xGetZFarTransparencyLevel() == MTH_C_ZERO ) )
 		return;
 
-	if (xLevelOfQualityOfShadows == 0 || xLevelOfQualityOfShadows == 3)
+	if (xLevelOfQualityOfShadows == 0 || xLevelOfQualityOfShadows == SHW_C_xShadowVolume)
 		return;
 
 	SHW_g_bCurrentlyDrawingShadow = TRUE;

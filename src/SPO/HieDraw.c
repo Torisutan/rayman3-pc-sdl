@@ -250,7 +250,7 @@ void HIE_fn_vSendCharacterModulesToViewPort(void *hVpt,
     HIE_fn_vPushMatrix(hSprObj);
     HIE_fn_vPushOnCameraMatrixStack(hSprObj);
 
-    if ((unsigned char)(hSprObj->ulFlags >> 16) & 0x02)
+    if (hSprObj->ulFlags & HIE_C_Flag_ExcluLight)
         GLI_xSetViewportLightsOnOff(0);
     hLight = HIE_fn_hGetSuperObjectLight(hSprObj);
     if (hLight)
@@ -270,7 +270,7 @@ void HIE_fn_vSendCharacterModulesToViewPort(void *hVpt,
 
     if (hLight)
         GLI_vPopLightsInViewport(hVpt, 1);
-    if ((unsigned char)(hSprObj->ulFlags >> 16) & 0x02)
+    if (hSprObj->ulFlags & HIE_C_Flag_ExcluLight)
         GLI_xSetViewportLightsOnOff(1);
 
     HIE_fn_vPopMatrix();
@@ -417,7 +417,7 @@ void HIE_fn_vSendCharacterToViewport(struct GLD_tdstViewportAttributes_ *_hVpt, 
         return;
 
     ulCustomBit = fn_ulStandardGameGetCustomBitsSO(_hSprObj);
-    if (HIE_fn_SO_bIsHidden(_hSprObj) || (_hSprObj->lIL_Status == 4 && !(g_stEngineStructure.stEngineTimer.ulTrameNumber & 1)))
+    if (HIE_fn_SO_bIsHidden(_hSprObj) || (_hSprObj->lIL_Status == HIE_C_lInternalLightBlinks && !(g_stEngineStructure.stEngineTimer.ulTrameNumber & 1)))
     {
         struct tdstStandardGame_ *hStdGame = M_GetMSHandle(_hSprObj, StandardGame);
         fn_vStandardGameSetCustomBits(hStdGame, ulCustomBit | GAM_C_CustBitOutOfVisibility);
@@ -501,7 +501,7 @@ void HIE_fn_vSendCharacterToViewport(struct GLD_tdstViewportAttributes_ *_hVpt, 
     }
     fn_vStandardGameSetCustomBits(M_GetMSHandle(_hSprObj, StandardGame), ulCustomBit);
 
-    if (M_GetMSHandle(_hSprObj, 3dData)->xShadowQuality == 3
+    if (M_GetMSHandle(_hSprObj, 3dData)->xShadowQuality == SHW_C_xShadowVolume
         && HIE_M_MustBeDisplayed(_DrawMask)
         && (ulCustomBit & GAM_C_CustBitActorHasShadow)
         && !HIE_fn_SO_bIsHidden(_hSprObj)
@@ -553,9 +553,9 @@ void HIE_fn_vSendCharacterToViewport(struct GLD_tdstViewportAttributes_ *_hVpt, 
         {
             SPO_M_UpdateLightsBeforeSending(_hSprObj, hLight, _hVpt);
         }
-        if (_hSprObj->lIL_Status != 0)
+        if (_hSprObj->lIL_Status != HIE_C_lInternalLightOff)
         {
-            if (_hSprObj->lIL_Status == 2)
+            if (_hSprObj->lIL_Status == HIE_C_lInternalLightAlone)
                 GLI_xSetViewportLightsOnOff(0);
             else
                 GLI_xSetViewportLightsOnOff(1);
@@ -563,7 +563,7 @@ void HIE_fn_vSendCharacterToViewport(struct GLD_tdstViewportAttributes_ *_hVpt, 
         }
         else if (ucNbRLIUse == 0)
             GLI_xSetViewportLightsOnOff(1);
-        if (_hSprObj->lIL_Status != 2)
+        if (_hSprObj->lIL_Status != HIE_C_lInternalLightAlone)
         {
             if (hBoundingSphere)
             {
@@ -635,7 +635,7 @@ int HIE_fn_bFindMirrorInHierarchy(struct HIE_tdstSuperObject_* _hSprObj)
 {
     struct HIE_tdstSuperObject_* hChild;
 
-    if (_hSprObj->ulTypeOfLinkedObject & 0x250)
+    if (_hSprObj->ulTypeOfLinkedObject & (HIE_C_ulMirror | HIE_C_ulPO_Mirror | HIE_C_ulIPO_Mirror))
         return 1;
 
     for (hChild = _hSprObj->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
@@ -1013,7 +1013,7 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
     {
         GLI_xSendObjectToViewportWithLights(_hVpt, HIE_fn_hGetSuperObjectObject(_hSprObj), _lDrawMask);
     }
-    else if (ulType & 0x80000)
+    else if (ulType & HIE_C_ulModifier)
     {
         g_cDrawAModifier = 1;
         GLI_xSendObjectToViewportWithLights(_hVpt, *(ACP_tdxHandleOfObject *)HIE_fn_hGetSuperObjectObject(_hSprObj), _lDrawMask);
