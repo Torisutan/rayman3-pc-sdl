@@ -100,7 +100,7 @@ void fn_vEncrypt(unsigned char* _LastKey, int length)
     p = _LastKey;
     for (i = 0; i < length - 3; i += 4)
     {
-        val = (p[0] + (p[1] << 5) + (p[2] << 10) + (p[3] << 15)) * 0x1B3C5D7;
+        val = (p[0] + (p[1] << 5) + (p[2] << 10) + (p[3] << 15)) * 0x1B3C5D7U;
         p[1] = (val >> 15) & M2D_C_ucKeyLetterMask;
         p[3] = (val >> 10) & M2D_C_ucKeyLetterMask;
         p[0] = (val >> 5) & M2D_C_ucKeyLetterMask;

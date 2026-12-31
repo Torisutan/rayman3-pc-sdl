@@ -1692,12 +1692,12 @@ void GLI_vDisplayLifeBars(void)
         fTexRadiusY = LB_CircleCenter[1] - LB_Circle[3];
         fCos1 = (float)cos(fCurrAngle);
         fSin1 = (float)sin(fCurrAngle);
-        p_stVertex = (struct GLI_tdstScreenVertex_ *)GLI_g_d_vLifeBarVertices;
         if ((GLI_g_d_vLifeBarVertices = GLI_g_p_stDriver->p_vLockBuffer(GLI_g_a2_p_stScreenVertexBuffers[1], 0, 0, GLI_E_LockDiscard)) == NULL)
         {
             GLI_g_d_vLifeBarVertices = NULL;
             return;
         }
+        p_stVertex = (struct GLI_tdstScreenVertex_ *)GLI_g_d_vLifeBarVertices;     /* FIX(BUGS.md#118) */
         p_stVertex->xX = fCenterX;
         p_stVertex->xY = fCenterY + 1.0f;
         p_stVertex->xZ = 0.0f;

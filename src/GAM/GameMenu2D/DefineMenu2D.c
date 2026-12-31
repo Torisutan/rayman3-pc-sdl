@@ -914,7 +914,7 @@ void fn_vPreviousSelection(void)
         fn_vPlaySoundInGameMenu2D(eSoundMenu2DMove);
     }
 
-    if (aMenu2DPages[g_CurrentMenu2DPage].abGrayed[g_CurrentSelection] != 0)
+    if (aMenu2DPages[g_CurrentMenu2DPage].NbSelection > 0 && aMenu2DPages[g_CurrentMenu2DPage].abGrayed[g_CurrentSelection] != 0)    /* FIX(BUGS.md#119) */
     {
         fn_vPreviousSelection();
     }
