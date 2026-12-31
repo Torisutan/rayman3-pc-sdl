@@ -119,7 +119,7 @@ not leave it.
 - [ ] CMake with MSVC and clang; one declaration per function; contradictions are errors
 - [x] maths headers without assembly; first 56 functions and 3 tables bit-identical (`tools/mathtest.py`)
 - [ ] every other use of `sin`, `cos`, `acos` and every sum of three or more looked through
-- [ ] JPEG, PNG from vcpkg; the MPEG decoder of maplay (GPL) replaced; protection removed (the CD check and the search for the CD are gone since 2026-12-31: nothing called the search, so neither ever found one)
+- [ ] JPEG, PNG from vcpkg; the MPEG decoder of maplay (GPL) replaced, before the first release; protection removed (the CD check and the search for the CD are gone since 2026-12-31: nothing called the search, so neither ever found one)
 - [ ] proof: scenarios and a sweep of all levels equal the reference in every frame, with both compilers
 
 ### Phase 2: SDL3
@@ -181,7 +181,10 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
 - [ ] level loader that widens the 32-bit data; Windows x64, Linux x86_64
 
 ### Phase 5: player features
-- [ ] widescreen, high frame rates by interpolation, port options, releases
+- [ ] first release: maplay replaced, building without the old compiler; zip for Windows, AppImage and packages for Linux; `recomplauncher.json` (format of
+      https://recomplauncher.com/schema/recomplauncher.json, as in rayman2-pc-sdl) and its entry in `.recomp.json` under `launchers`, status `released`; exit
+      codes for the launcher; `python -I tools/screenshots.py` for the pictures of the README
+- [ ] widescreen, high frame rates by interpolation, port options
 
 ## State
 

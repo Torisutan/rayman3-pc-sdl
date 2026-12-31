@@ -158,7 +158,7 @@ thirdparty(maplay maplay
 target_compile_definitions(png PRIVATE PNG_USER_MEM_SUPPORTED PNG_NO_STDIO)
 target_link_libraries(png PRIVATE zlib)
 target_compile_definitions(jpeg PRIVATE FUN_0055e220=FIL_fn_ulReadPictureFile FUN_0055e270=FIL_fn_ulWritePictureFile)
-target_compile_definitions(maplay PRIVATE DAMN_INTEL_BYTE_ORDER $<$<BOOL:${MSVC}>:INTEL386>)     # GPL: to be replaced before anything is published
+target_compile_definitions(maplay PRIVATE DAMN_INTEL_BYTE_ORDER $<$<BOOL:${MSVC}>:INTEL386>)     # GPL: to be replaced before a program is released
 if(MSVC)
     target_compile_options(maplay PRIVATE /Zc:forScope-)
 else()

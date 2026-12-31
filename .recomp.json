@@ -1,0 +1,20 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Rayman 3: Hoodlum Havoc",
+  "system": "PC (Windows)",
+  "type": "port",
+  "original": { "sha1": "c7508f0867e2894a8c638c143b3f852160a67b31" },
+  "project": "rayman3-pc-sdl",
+  "status": "in-progress",
+  "targets": ["Windows", "Linux"],
+  "toolchain": "SDL3",
+  "approach": "Source port that started from the decompilation of the retail Rayman3.exe (GOG), keeping the original engine structure, with calculations bit for bit as in the original.",
+  "started": "2026-12-29",
+  "maintainers": [{ "name": "Torisutan", "link": "https://github.com/Torisutan" }],
+  "links": [
+    { "label": "Decompilation", "url": "https://github.com/Torisutan/rayman3-pc-decomp" },
+    { "label": "Plan", "url": "https://github.com/Torisutan/rayman3-pc-sdl/blob/main/docs/PLAN.md" }
+  ],
+  "tags": ["sdl3", "gamepad"],
+  "notes": "No release yet. Runs on 32-bit Windows with SDL3 in place of DirectX, own Vulkan and OpenGL renderers and FFmpeg in place of Bink; the 32-bit Linux build runs in tests. 64-bit, ARM, widescreen and high frame rates are planned. Needs your own copy of the game. The SHA-1 is that of Rayman3.exe (GOG)."
+}
