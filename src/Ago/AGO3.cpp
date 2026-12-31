@@ -1651,26 +1651,26 @@ void AGO3_ScrollMatUV::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDi
     GLI_xGetMaterialTextureScrollingCoef(pMat1, 0, &iSwitch, &m_a_stScroll[0].fOriginalValue, &m_a_stScroll[1].fOriginalValue);
     fAcceleration = pPosition->xZ;
     if (fAcceleration == 0.0f)
-        m_a_stScroll[0].ulAcceleratorType = 0;
+        m_a_stScroll[0].ulAcceleratorType = eAccelerator_None;
     else if (fAcceleration == 0.5f)
-        m_a_stScroll[0].ulAcceleratorType = 1;
+        m_a_stScroll[0].ulAcceleratorType = eAccelerator_SquareRoot;
     else if (fAcceleration == 1.0f)
-        m_a_stScroll[0].ulAcceleratorType = 2;
+        m_a_stScroll[0].ulAcceleratorType = eAccelerator_Linear;
     else
     {
-        m_a_stScroll[0].ulAcceleratorType = 3;
+        m_a_stScroll[0].ulAcceleratorType = eAccelerator_Power;
         m_a_stScroll[0].fAcceleration = fAcceleration - 1.0f;
     }
     fAcceleration = pDirection->xZ;
     if (fAcceleration == 0.0f)
-        m_a_stScroll[1].ulAcceleratorType = 0;
+        m_a_stScroll[1].ulAcceleratorType = eAccelerator_None;
     else if (fAcceleration == 0.5f)
-        m_a_stScroll[1].ulAcceleratorType = 1;
+        m_a_stScroll[1].ulAcceleratorType = eAccelerator_SquareRoot;
     else if (fAcceleration == 1.0f)
-        m_a_stScroll[1].ulAcceleratorType = 2;
+        m_a_stScroll[1].ulAcceleratorType = eAccelerator_Linear;
     else
     {
-        m_a_stScroll[1].ulAcceleratorType = 3;
+        m_a_stScroll[1].ulAcceleratorType = eAccelerator_Power;
         m_a_stScroll[1].fAcceleration = fAcceleration - 1.0f;
     }
 }
@@ -1705,16 +1705,16 @@ void AGO3_ScrollMatUV::Process(void)
         {
             switch (m_a_stScroll[ulUV].ulAcceleratorType)
             {
-                case 0:
+                case eAccelerator_None:
                     fFinalValue[ulUV] = m_a_stScroll[ulUV].fOriginalValue;
                     break;
-                case 1:
+                case eAccelerator_SquareRoot:
                     fFinalValue[ulUV] = MTH_M_xSqrt(fValue);
                     break;
-                case 2:
+                case eAccelerator_Linear:
                     fFinalValue[ulUV] = fValue;
                     break;
-                case 3:
+                case eAccelerator_Power:
                     fFinalValue[ulUV] = fValue;
                     for (ulIterator = 0; ulIterator < (unsigned int)(MTH_tdllInteger)m_a_stScroll[ulUV].fAcceleration; ulIterator++)
                         fFinalValue[ulUV] = fValue * fFinalValue[ulUV];
@@ -2406,14 +2406,14 @@ AGO3_SphericalRadiance::AGO3_SphericalRadiance(void)
     m_fInverseOfDuration = 1.0f / m_fDuration;
     fAcceleration = m_a_stScroll[1].fAcceleration;
     if (fAcceleration == 0.0f)
-        m_a_stScroll[1].ulAcceleratorType = 0;
+        m_a_stScroll[1].ulAcceleratorType = eAccelerator_None;
     else if (fAcceleration == 0.5f)
-        m_a_stScroll[1].ulAcceleratorType = 1;
+        m_a_stScroll[1].ulAcceleratorType = eAccelerator_SquareRoot;
     else if (fAcceleration == 1.0f)
-        m_a_stScroll[1].ulAcceleratorType = 2;
+        m_a_stScroll[1].ulAcceleratorType = eAccelerator_Linear;
     else
     {
-        m_a_stScroll[1].ulAcceleratorType = 3;
+        m_a_stScroll[1].ulAcceleratorType = eAccelerator_Power;
         m_a_stScroll[1].fAcceleration = fAcceleration - 1.0f;
     }
     m_fCurrentTime = 0.0f;
@@ -2488,16 +2488,16 @@ void AGO3_SphericalRadiance::Process(void)
             {
                 switch (m_a_stScroll[ulUV].ulAcceleratorType)
                 {
-                case 0:
+                case eAccelerator_None:
                     m_fFinalValue[ulUV] = 0.0f;
                     break;
-                case 1:
+                case eAccelerator_SquareRoot:
                     m_fFinalValue[ulUV] = MTH_M_xSqrt(fTime);
                     break;
-                case 2:
+                case eAccelerator_Linear:
                     m_fFinalValue[ulUV] = fTime;
                     break;
-                case 3:
+                case eAccelerator_Power:
                     m_fFinalValue[ulUV] = fTime;
                     for (ulIterator = 0; ulIterator < (unsigned int)(MTH_tdllInteger)m_a_stScroll[ulUV].fAcceleration; ulIterator++)
                         m_fFinalValue[ulUV] *= fTime;

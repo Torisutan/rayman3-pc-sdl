@@ -878,12 +878,12 @@ struct tdstNodeInterpret_* fn_p_stMiscProcOnTypeOfWP(struct HIE_tdstSuperObject_
             break;
         }
     }
-    if (lValue == 2)
+    if (lValue == eChangeCaps_AddOnlyHere)
     {
         for (param0 = hGraph->m_hListOfNode.hFirstElementDyn; param0 != NULL; param0 = param0->hNextBrotherDyn)
             param0->m_lTypeOfWP &= ~lTypeOfWP;
     }
-    if (lValue == 3)
+    if (lValue == eChangeCaps_SetOnlyHere)
     {
         for (param0 = hGraph->m_hListOfNode.hFirstElementDyn; param0 != NULL; param0 = param0->hNextBrotherDyn)
             param0->m_lTypeOfWP = 0;
@@ -892,18 +892,18 @@ struct tdstNodeInterpret_* fn_p_stMiscProcOnTypeOfWP(struct HIE_tdstSuperObject_
         return p_stTree;
     switch (lValue)
     {
-        case 0:
-        case 2:
+        case eChangeCaps_Add:
+        case eChangeCaps_AddOnlyHere:
             hTheNode->m_lTypeOfWP |= lTypeOfWP;
             break;
-        case 1:
-        case 3:
+        case eChangeCaps_Set:
+        case eChangeCaps_SetOnlyHere:
             hTheNode->m_lTypeOfWP = lTypeOfWP;
             break;
-        case 4:
+        case eChangeCaps_Sub:
             hTheNode->m_lTypeOfWP &= ~lTypeOfWP;
             break;
-        case 5:
+        case eChangeCaps_Clear:
             hTheNode->m_lTypeOfWP = 0;
             break;
     }
@@ -1125,10 +1125,10 @@ struct tdstNodeInterpret_* fn_p_stSetZDxSize(struct HIE_tdstSuperObject_* p_Supe
     lZoneNumber = M_GetSetParam_lValue(&stParam);
     switch (eProcedureId) {
     case eProc_SetZDMSizeSphere:
-        hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex(1, (unsigned short)(lZoneNumber - 1), hNewSuperObjPerso);
+        hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex(C_ucTypeZdm, (unsigned short)(lZoneNumber - 1), hNewSuperObjPerso);
         break;
     case eProc_SetZDDSizeCone:
-        hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex(0, (unsigned short)(lZoneNumber - 1), hNewSuperObjPerso);
+        hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex(C_ucTypeZdd, (unsigned short)(lZoneNumber - 1), hNewSuperObjPerso);
         break;
     default:
         M_AIFatalError(E_uwAIFatalNotValidProcedure);

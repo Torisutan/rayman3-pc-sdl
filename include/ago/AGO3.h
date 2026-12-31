@@ -405,6 +405,13 @@ struct AGO3_SpriteZoom : AGO3_Part {
     void Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fParameter);
 };
 
+enum tdeAccelerator_ {
+    eAccelerator_None = 0,
+    eAccelerator_SquareRoot = 1,
+    eAccelerator_Linear = 2,
+    eAccelerator_Power = 3
+};
+
 struct AGO3_SMUV_Scroll_ {
     float fOriginalValue;
     float fFirstOffset;

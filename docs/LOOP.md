@@ -108,7 +108,7 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 | distinct errors of the current MSVC | 801 | 0 |
 | maths functions that differ from the original | 0 | 0 |
 | functions called without a declaration | 194 | 0 |
-| raw values | 1464 | 824 |
+| raw values | 1464 | 690 |
 <!-- end -->
 
 ## Next files
@@ -117,15 +117,15 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 | File | Left | Most of it |
 |---|---|---|
 | `src/GLI/Specif/PC_Surface.c` | 50 | 50 raw values, 0 generic |
-| `src/GAM/Actions/CollSet.c` | 43 | 43 raw values, 0 generic |
 | `src/TXT/DisplayText.c` | 42 | 42 raw values, 0 generic |
-| `src/AI/AIGame/Procedu1.c` | 40 | 40 raw values, 0 generic |
 | `src/GAM/GameMenu2D/DefineMenu2D.c` | 38 | 38 raw values, 0 generic |
 | `src/GLI/Specif/PC_DrawObj.c` | 36 | 36 raw values, 0 generic |
-| `src/AI/AIGame/Functio1.c` | 24 | 24 raw values, 0 generic |
 | `src/FIL/Specif/PC_ConcatFile.c` | 24 | 24 raw values, 0 generic |
 | `src/GAM/PlayAnim/Interpol/a3x_intn.c` | 23 | 23 raw values, 0 generic |
+| `src/AI/AIGame/Procedu1.c` | 22 | 22 raw values, 0 generic |
 | `src/FIL/Specif/PC_File.c` | 21 | 21 raw values, 0 generic |
 | `src/GLI/Specif/PC_DrawBuf.c` | 21 | 21 raw values, 0 generic |
 | `src/Ino/INO.c` | 21 | 21 raw values, 0 generic |
+| `src/GAM/Actions/CollSet.c` | 16 | 16 raw values, 0 generic |
+| `src/Ipt/ipt_main.c` | 16 | 16 raw values, 0 generic |
 <!-- end -->

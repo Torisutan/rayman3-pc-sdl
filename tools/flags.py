@@ -18,7 +18,7 @@ def text(path):
 
 def defines(header, pattern):
     out = {}
-    for m in re.finditer(r'(?m)^#define\s+(' + pattern + r')\s+(?:\(unsigned short\)\s*)?\(?(0x[0-9a-fA-F]+|\d+)\)?', text('include/' + header)):
+    for m in re.finditer(r'(?m)^#define\s+(' + pattern + r')\s+(?:\(unsigned (?:short|char)\)\s*)?\(?(0x[0-9a-fA-F]+|\d+)\)?', text('include/' + header)):
         out.setdefault(int(m[2], 0), m[1])
     return out
 
@@ -52,6 +52,7 @@ GROUPS = [
     (r'\bucMiscFlags', defines('GAM/Actions/StdGame.h', r'GAM_C_(?!CustBit|SavedMisc)\w+'), True, 'src'),
     (r'\b(?:m_ulCurrSurfaceState|ulSurfState)', defines('MEC/DNMSurSt.h', r'C_WOT_ul\w+'), True, 'src'),
     (r'\b(?:lDrawModeMask|ulMaterialType)', defines('GLI/GLI_Defn.h', r'GLI_C_l(?!AllIsEnable|IsSorted)\w+'), True, 'src'),
+    (r'\bulAcceleratorType', enum('ago/AGO3.h', r'eAccelerator_\w+'), False, 'src/Ago'),
     (r'\beFlags', SAI, True, 'src/SAI'),
     (r'(?:\beInitFlagWhen\w+|fn_ucGetInitFlagWhen\w+\([\w>-]*\))', {0: 'OI_WhenPlayerGoOutOfActionZone', 1: 'OI_Always', 2: 'OI_WhenPlayerIsDead', 3: 'OI_WhenMapJustLoaded',
         4: 'OI_WhenSavedGameJustLoaded', 5: 'OI_NeverBackWhenTaken', 7: 'OI_WhenGeneratorIsDesactivated'}, False, 'src/GAM'),
@@ -62,6 +63,14 @@ GROUPS = [
 # expression of a switch, names of its cases
 CASES = [
     (r'(?:\(int\)\s*)?eProcedureId', enum('AI/AIGame/EnumProc.h', r'eProc_\w+')),
+    (r'_?ucZoneType', defines('PCS/PCS_Cst.h', r'C_ucTypeZ\w+')),
+    (r'lWhichObstacle|ulObstacleType', enum('MEC/DNMRepor.h', r'eObstacle_\w+')),
+    (r'ucXYZflag', enum('AI/AIGame/AITools.h', r'eComponent_\w+')),
+    (r'uwMode', enum('AI/AIGame/Procedu1.h', r'eOrientation_\w+')),
+    (r'uwAction', enum('Ipt/IPT_Def.h', r'IPT_E_Mouse(?!Axis)\w+')),
+    (r'lAxis', enum('Ipt/IPT_Def.h', r'IPT_E_MouseAxis\w+')),
+    (r'.*ulAcceleratorType', enum('ago/AGO3.h', r'eAccelerator_\w+')),
+    (r'cState', enum('GLI/watrplan.h', r'eSinusEffect_\w+')),
     (r'.*lTypeOfLight', defines('GLI/light.h', r'GLI_C_l\w+Light')),
     (r'eCondId', enum('AI/AIGame/EnumCond.h', r'eCond_\w+')),
     (r'.*d_xListOfElementsTypes.*|COL_xGetElementType\(.*\)', ELEMENTS),

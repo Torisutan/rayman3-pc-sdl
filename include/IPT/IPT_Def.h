@@ -10,4 +10,24 @@
 #define IPT_C_TRUE  1
 #define IPT_C_ValideDevice           1
 
+/* swPadAction of a key word for the mouse */
+enum tdeMouseAction_ {
+    IPT_E_MouseLeft = 3,
+    IPT_E_MouseRight = 4,
+    IPT_E_MouseNone = 5,
+    IPT_E_MouseMiddle = 6,
+    IPT_E_MouseLeftOrRight = 7,
+    IPT_E_MouseLeftAndRight = 8
+};
+
+enum tdeMouseAxis_ {
+    IPT_E_MouseAxisX = 0,
+    IPT_E_MouseAxisY = 1,
+    IPT_E_MouseAxisZ = 2
+};
+
+#define IPT_C_ulMouseButtonLeft      1
+#define IPT_C_ulMouseButtonRight     2
+#define IPT_C_ulMouseButtonMiddle    4
+
 #endif

@@ -130,7 +130,7 @@ short fn_xIntersectSegmentWithRepositioningSuperObject(struct MTH3D_tdstVector_*
             hCollSet = PO_fn_hGetCollideSet(IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(_hSprObj)));
             hSentObject = hCollSet ? PCS_fn_hGetZdrGeoObjOfPhysicalCollSet(hCollSet) : NULL;
         } else if (lType == 2) {
-            hSentObject = fn_hMakeOneObjectFromManyZdx(3, _hSprObj);
+            hSentObject = fn_hMakeOneObjectFromManyZdx(C_ucTypeZdr, _hSprObj);
         }
 
         if (hSentObject) {
@@ -290,7 +290,7 @@ signed char HIE_cDetectObjectIntersectSegmentWithSuperObject(struct MTH3D_tdstVe
         else if (lType == 2)
         {
             hSentGeometricObject = NULL;
-            hSentCollideObject = fn_hMakeOneObjectFromManyZdx(3, _hSprObj);
+            hSentCollideObject = fn_hMakeOneObjectFromManyZdx(C_ucTypeZdr, _hSprObj);
         }
         if (hSentGeometricObject || hSentCollideObject)
         {

@@ -1549,13 +1549,13 @@ struct tdstNodeInterpret_ *fn_p_stTravelOnAGraph(
 	case eFunc_NetworkAffectTypeOfConnectedWPWithCapa:
 		{
 			long lNbOfConnectedWP = 0;
-			if (lValue == 2)
+			if (lValue == eChangeCaps_AddOnlyHere)
 			{
 				LST2_M_DynamicForEachElementOf(&hGraph->m_hListOfNode, hCurrentNode, lIndex) {
 					hCurrentNode->m_lTypeOfWP &= ~lTypeOfWP;
 				}
 			}
-			if (lValue == 3)
+			if (lValue == eChangeCaps_SetOnlyHere)
 			{
 				LST2_M_DynamicForEachElementOf(&hGraph->m_hListOfNode, hCurrentNode, lIndex) {
 					hCurrentNode->m_lTypeOfWP = 0;
@@ -1571,18 +1571,18 @@ struct tdstNodeInterpret_ *fn_p_stTravelOnAGraph(
 						lNbOfConnectedWP++;
 						switch (lValue)
 						{
-						case 0:
-						case 2:
+						case eChangeCaps_Add:
+						case eChangeCaps_AddOnlyHere:
 							hElement->m_hNode->m_lTypeOfWP |= lTypeOfWP;
 							break;
-						case 1:
-						case 3:
+						case eChangeCaps_Set:
+						case eChangeCaps_SetOnlyHere:
 							hElement->m_hNode->m_lTypeOfWP = lTypeOfWP;
 							break;
-						case 4:
+						case eChangeCaps_Sub:
 							hElement->m_hNode->m_lTypeOfWP &= ~lTypeOfWP;
 							break;
-						case 5:
+						case eChangeCaps_Clear:
 							hElement->m_hNode->m_lTypeOfWP = 0;
 							break;
 						}

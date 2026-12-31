@@ -1152,15 +1152,15 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseAxeValue(struct IPT_tdstKeyWor
     {
         switch (lAxis)
         {
-            case 0:
+            case IPT_E_MouseAxisX:
                 p_stMouse = (struct INO_PC_tdstMouseState_ *)hDevice->m_p_stState;
                 dfPosition = (float)p_stMouse->lRawX * (1.0f / 255.0f);
                 break;
-            case 1:
+            case IPT_E_MouseAxisY:
                 p_stMouse = (struct INO_PC_tdstMouseState_ *)hDevice->m_p_stState;
                 dfPosition = (float)p_stMouse->lRawY * (1.0f / 255.0f);
                 break;
-            case 2:
+            case IPT_E_MouseAxisZ:
                 p_stMouse = (struct INO_PC_tdstMouseState_ *)hDevice->m_p_stState;
                 dfPosition = (float)p_stMouse->lRawZ * (1.0f / 255.0f);
                 break;
@@ -1204,13 +1204,13 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseAxePosition(struct IPT_tdstKey
     {
         switch (lAxis)
         {
-            case 0:
+            case IPT_E_MouseAxisX:
                 p_stMouse = (struct INO_PC_tdstMouseState_ *)hDevice->m_p_stState;
                 dfPosition = p_stMouse->fPosX;
                 if ((float)p_stMouse->lRawX * (1.0f / 255.0f) != MTH_C_ZERO)
                     ucReturn = IPT_C_TRUE;
                 break;
-            case 1:
+            case IPT_E_MouseAxisY:
                 p_stMouse = (struct INO_PC_tdstMouseState_ *)hDevice->m_p_stState;
                 dfPosition = p_stMouse->fPosY;
                 if ((float)p_stMouse->lRawY * (1.0f / 255.0f) != MTH_C_ZERO)
@@ -1251,11 +1251,11 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseJustReleased(struct IPT_tdstKe
         uwAction = IPT_g_hNextParameter->u_ElementUnion.swPadAction;
         switch (uwAction)
         {
-            case 3: bReturn = IPT_PC_M_bMouseJustReleased(hDev, 1); break;
-            case 4: bReturn = IPT_PC_M_bMouseJustReleased(hDev, 2); break;
-            case 5: case 6: bReturn = IPT_C_FALSE; break;
-            case 7: bReturn = IPT_PC_M_bMouseJustReleased(hDev, 1) || IPT_PC_M_bMouseJustReleased(hDev, 2); break;
-            case 8: bReturn = IPT_PC_M_bMouseJustReleased(hDev, 1) && IPT_PC_M_bMouseJustReleased(hDev, 2); break;
+            case IPT_E_MouseLeft: bReturn = IPT_PC_M_bMouseJustReleased(hDev, IPT_C_ulMouseButtonLeft); break;
+            case IPT_E_MouseRight: bReturn = IPT_PC_M_bMouseJustReleased(hDev, IPT_C_ulMouseButtonRight); break;
+            case IPT_E_MouseNone: case IPT_E_MouseMiddle: bReturn = IPT_C_FALSE; break;
+            case IPT_E_MouseLeftOrRight: bReturn = IPT_PC_M_bMouseJustReleased(hDev, IPT_C_ulMouseButtonLeft) || IPT_PC_M_bMouseJustReleased(hDev, IPT_C_ulMouseButtonRight); break;
+            case IPT_E_MouseLeftAndRight: bReturn = IPT_PC_M_bMouseJustReleased(hDev, IPT_C_ulMouseButtonLeft) && IPT_PC_M_bMouseJustReleased(hDev, IPT_C_ulMouseButtonRight); break;
         }
         bReturn = bReturn && IPT_PC_M_bMouseCounterInRange(uwAction);
     }
@@ -1281,12 +1281,12 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_MousePressed(struct IPT_tdstKeyWord
         uwAction = IPT_g_hNextParameter->u_ElementUnion.swPadAction;
         switch (uwAction)
         {
-            case 3: bReturn = IPT_PC_M_ulMouseButtons(hDev) & 1; break;
-            case 4: bReturn = IPT_PC_M_ulMouseButtons(hDev) & 2; break;
-            case 5: bReturn = IPT_C_FALSE; break;
-            case 6: bReturn = IPT_PC_M_ulMouseButtons(hDev) & 4; break;
-            case 7: bReturn = (IPT_PC_M_ulMouseButtons(hDev) & 1) || (IPT_PC_M_ulMouseButtons(hDev) & 2); break;
-            case 8: bReturn = (IPT_PC_M_ulMouseButtons(hDev) & 1) && (IPT_PC_M_ulMouseButtons(hDev) & 2); break;
+            case IPT_E_MouseLeft: bReturn = IPT_PC_M_ulMouseButtons(hDev) & IPT_C_ulMouseButtonLeft; break;
+            case IPT_E_MouseRight: bReturn = IPT_PC_M_ulMouseButtons(hDev) & IPT_C_ulMouseButtonRight; break;
+            case IPT_E_MouseNone: bReturn = IPT_C_FALSE; break;
+            case IPT_E_MouseMiddle: bReturn = IPT_PC_M_ulMouseButtons(hDev) & IPT_C_ulMouseButtonMiddle; break;
+            case IPT_E_MouseLeftOrRight: bReturn = (IPT_PC_M_ulMouseButtons(hDev) & IPT_C_ulMouseButtonLeft) || (IPT_PC_M_ulMouseButtons(hDev) & IPT_C_ulMouseButtonRight); break;
+            case IPT_E_MouseLeftAndRight: bReturn = (IPT_PC_M_ulMouseButtons(hDev) & IPT_C_ulMouseButtonLeft) && (IPT_PC_M_ulMouseButtons(hDev) & IPT_C_ulMouseButtonRight); break;
         }
         bReturn = bReturn && IPT_PC_M_bMouseCounterInRange(uwAction);
     }

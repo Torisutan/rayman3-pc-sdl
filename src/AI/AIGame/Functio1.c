@@ -61,13 +61,13 @@ struct tdstNodeInterpret_* fn_p_stCode4LitCentreZDx(struct HIE_tdstSuperObject_*
     lZoneNumber = stParam.uDummy.uParam.lValue;
     switch (eFuncId) {
     case eFunc_LitCentreZDM:
-        hGeoObj = fn_hGetCollideZdxOfTypeAtIndex(1, (unsigned short)(lZoneNumber - 1), hPerso);
+        hGeoObj = fn_hGetCollideZdxOfTypeAtIndex(C_ucTypeZdm, (unsigned short)(lZoneNumber - 1), hPerso);
         break;
     case eFunc_LitCentreZDE:
-        hGeoObj = fn_hGetCollideZdxOfTypeAtIndex(2, (unsigned short)(lZoneNumber - 1), hPerso);
+        hGeoObj = fn_hGetCollideZdxOfTypeAtIndex(C_ucTypeZde, (unsigned short)(lZoneNumber - 1), hPerso);
         break;
     case eFunc_LitCentreZDD:
-        hGeoObj = fn_hGetCollideZdxOfTypeAtIndex(0, (unsigned short)(lZoneNumber - 1), hPerso);
+        hGeoObj = fn_hGetCollideZdxOfTypeAtIndex(C_ucTypeZdd, (unsigned short)(lZoneNumber - 1), hPerso);
         break;
     default:
         fn_vOnAIErm_M_UpdateLastError(39, NULL);
@@ -220,13 +220,13 @@ struct tdstNodeInterpret_* fn_p_stCode4LitAxeZDx(struct HIE_tdstSuperObject_* p_
     lLocalGlobal = p_stValue->uDummy.uParam.lValue;
     switch (eFuncId) {
     case eFunc_LitAxeZDM:
-        hGeoObj = fn_hGetCollideZdxOfTypeAtIndex(1, (unsigned short)(lZoneNumber - 1), hPerso);
+        hGeoObj = fn_hGetCollideZdxOfTypeAtIndex(C_ucTypeZdm, (unsigned short)(lZoneNumber - 1), hPerso);
         break;
     case eFunc_LitAxeZDE:
-        hGeoObj = fn_hGetCollideZdxOfTypeAtIndex(2, (unsigned short)(lZoneNumber - 1), hPerso);
+        hGeoObj = fn_hGetCollideZdxOfTypeAtIndex(C_ucTypeZde, (unsigned short)(lZoneNumber - 1), hPerso);
         break;
     case eFunc_LitAxeZDD:
-        hGeoObj = fn_hGetCollideZdxOfTypeAtIndex(0, (unsigned short)(lZoneNumber - 1), hPerso);
+        hGeoObj = fn_hGetCollideZdxOfTypeAtIndex(C_ucTypeZdd, (unsigned short)(lZoneNumber - 1), hPerso);
         break;
     default:
         fn_vOnAIErm_M_UpdateLastError(39, NULL);
@@ -390,13 +390,13 @@ struct tdstNodeInterpret_* fn_p_stCode4LitPositionZDx(struct HIE_tdstSuperObject
     lZoneNumber = stParam.uDummy.uParam.lValue;
     switch (eFuncId) {
     case eFunc_LitPositionZDM:
-        hGeoObj = fn_hGetCollideZdxOfTypeAtIndex(1, (unsigned short)(lZoneNumber - 1), hPerso);
+        hGeoObj = fn_hGetCollideZdxOfTypeAtIndex(C_ucTypeZdm, (unsigned short)(lZoneNumber - 1), hPerso);
         break;
     case eFunc_LitPositionZDE:
-        hGeoObj = fn_hGetCollideZdxOfTypeAtIndex(2, (unsigned short)(lZoneNumber - 1), hPerso);
+        hGeoObj = fn_hGetCollideZdxOfTypeAtIndex(C_ucTypeZde, (unsigned short)(lZoneNumber - 1), hPerso);
         break;
     case eFunc_LitPositionZDD:
-        hGeoObj = fn_hGetCollideZdxOfTypeAtIndex(0, (unsigned short)(lZoneNumber - 1), hPerso);
+        hGeoObj = fn_hGetCollideZdxOfTypeAtIndex(C_ucTypeZdd, (unsigned short)(lZoneNumber - 1), hPerso);
         break;
     default:
         fn_vOnAIErm_M_UpdateLastError(39, NULL);
@@ -483,22 +483,22 @@ struct tdstNodeInterpret_* fn_p_stGetNormalCollideVector(
                 M_Full_GetSetParam_p_stVertex(p_stValue, &stNormalVector);
                 return p_stTree;
                 break;
-            case 0:
+            case eObstacle_Any:
                 p_stObstacle = DNM_M_p_stReportGetObstacle(p_stDynamReport);
                 break;
-            case 1:
+            case eObstacle_Ground:
                 p_stObstacle = DNM_M_p_stReportGetGround(p_stDynamReport);
                 break;
-            case 2:
+            case eObstacle_Wall:
                 p_stObstacle = DNM_M_p_stReportGetWall(p_stDynamReport);
                 break;
-            case 3:
+            case eObstacle_Character:
                 p_stObstacle = DNM_M_p_stReportGetCharacter(p_stDynamReport);
                 break;
-            case 4:
+            case eObstacle_Water:
                 p_stObstacle = DNM_M_p_stReportGetWater(p_stDynamReport);
                 break;
-            case 5:
+            case eObstacle_Ceil:
                 p_stObstacle = DNM_M_p_stReportGetCeil(p_stDynamReport);
                 break;
             }
@@ -907,22 +907,22 @@ struct tdstNodeInterpret_* fn_p_stGetCollidePoint(struct HIE_tdstSuperObject_* p
             M_GetSetParam_ulValue(p_stValue) = 0;
             M_GetSetParam_Type(p_stValue) = E_vt_Mask;
             return p_stTree;
-        case 0:
+        case eObstacle_Any:
             p_stObstacle = DNM_M_p_stReportGetObstacle(p_stDynamReport);
             break;
-        case 1:
+        case eObstacle_Ground:
             p_stObstacle = DNM_M_p_stReportGetGround(p_stDynamReport);
             break;
-        case 2:
+        case eObstacle_Wall:
             p_stObstacle = DNM_M_p_stReportGetWall(p_stDynamReport);
             break;
-        case 3:
+        case eObstacle_Character:
             p_stObstacle = DNM_M_p_stReportGetCharacter(p_stDynamReport);
             break;
-        case 4:
+        case eObstacle_Water:
             p_stObstacle = DNM_M_p_stReportGetWater(p_stDynamReport);
             break;
-        case 5:
+        case eObstacle_Ceil:
             p_stObstacle = DNM_M_p_stReportGetCeil(p_stDynamReport);
             break;
         }
@@ -940,22 +940,22 @@ struct tdstNodeInterpret_* fn_p_stGetCollidePoint(struct HIE_tdstSuperObject_* p
             MTH3D_M_vCopyVector(&M_GetSetParam_stVectorValue(p_stValue), &stVec);
             M_GetSetParam_Type(p_stValue) = E_vt_Vector;
             return p_stTree;
-        case 0:
+        case eObstacle_Any:
             p_stObstacle = DNM_M_p_stReportGetObstacle(p_stDynamReport);
             break;
-        case 1:
+        case eObstacle_Ground:
             p_stObstacle = DNM_M_p_stReportGetGround(p_stDynamReport);
             break;
-        case 2:
+        case eObstacle_Wall:
             p_stObstacle = DNM_M_p_stReportGetWall(p_stDynamReport);
             break;
-        case 3:
+        case eObstacle_Character:
             p_stObstacle = DNM_M_p_stReportGetCharacter(p_stDynamReport);
             break;
-        case 4:
+        case eObstacle_Water:
             p_stObstacle = DNM_M_p_stReportGetWater(p_stDynamReport);
             break;
-        case 5:
+        case eObstacle_Ceil:
             p_stObstacle = DNM_M_p_stReportGetCeil(p_stDynamReport);
             break;
         }
@@ -986,22 +986,22 @@ struct tdstNodeInterpret_* fn_p_stGetCollidePoint(struct HIE_tdstSuperObject_* p
             M_GetSetParam_xValue(p_stValue) = 0.0f;
             M_GetSetParam_Type(p_stValue) = E_vt_Float;
             return p_stTree;
-        case 0:
+        case eObstacle_Any:
             p_stObstacle = DNM_M_p_stReportGetObstacle(p_stDynamReport);
             break;
-        case 1:
+        case eObstacle_Ground:
             p_stObstacle = DNM_M_p_stReportGetGround(p_stDynamReport);
             break;
-        case 2:
+        case eObstacle_Wall:
             p_stObstacle = DNM_M_p_stReportGetWall(p_stDynamReport);
             break;
-        case 3:
+        case eObstacle_Character:
             p_stObstacle = DNM_M_p_stReportGetCharacter(p_stDynamReport);
             break;
-        case 4:
+        case eObstacle_Water:
             p_stObstacle = DNM_M_p_stReportGetWater(p_stDynamReport);
             break;
-        case 5:
+        case eObstacle_Ceil:
             p_stObstacle = DNM_M_p_stReportGetCeil(p_stDynamReport);
             break;
         }

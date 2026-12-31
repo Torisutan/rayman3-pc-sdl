@@ -2190,10 +2190,10 @@ struct tdstNodeInterpret_* fn_p_st_SinusEffect_SetState(struct HIE_tdstSuperObje
 		cFlag = GLI_fn_SinusEffect_vGetFlag();
 		switch (cState)
 		{
-			case 64: cFlag &=  ~C_SinusEffect_cAffectSecondViewPort;	break;
-			case 65: cFlag |=  C_SinusEffect_cAffectSecondViewPort;		break;
-			case 66: cFlag &=  ~C_SinusEffect_cUseZFactor;				break;
-			case 67: cFlag |=  C_SinusEffect_cUseZFactor;				break;
+			case eSinusEffect_SecondViewPortOff: cFlag &=  ~C_SinusEffect_cAffectSecondViewPort;	break;
+			case eSinusEffect_SecondViewPortOn: cFlag |=  C_SinusEffect_cAffectSecondViewPort;		break;
+			case eSinusEffect_ZFactorOff: cFlag &=  ~C_SinusEffect_cUseZFactor;				break;
+			case eSinusEffect_ZFactorOn: cFlag |=  C_SinusEffect_cUseZFactor;				break;
 		}
 		GLI_fn_SinusEffect_vSetFlag( cFlag );
 	}

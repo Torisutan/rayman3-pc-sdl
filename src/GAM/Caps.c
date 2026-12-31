@@ -26,18 +26,18 @@ void fn_vChangeCapabilities(struct tdstEngineObject_* _p_stObject, unsigned int 
 {
     switch (lValue)
     {
-    case 0:
-    case 2:
+    case eChangeCaps_Add:
+    case eChangeCaps_AddOnlyHere:
         _p_stObject->h_StandardGame->ubf32Capabilities |= _ubf32Capabilities;
         break;
-    case 1:
-    case 3:
+    case eChangeCaps_Set:
+    case eChangeCaps_SetOnlyHere:
         _p_stObject->h_StandardGame->ubf32Capabilities = _ubf32Capabilities;
         break;
-    case 4:
+    case eChangeCaps_Sub:
         _p_stObject->h_StandardGame->ubf32Capabilities -= _p_stObject->h_StandardGame->ubf32Capabilities & _ubf32Capabilities;
         break;
-    case 5:
+    case eChangeCaps_Clear:
         _p_stObject->h_StandardGame->ubf32Capabilities = 0;
         break;
     }

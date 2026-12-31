@@ -480,80 +480,80 @@ void AI_vComputeNewRotationMatrix(struct MAT_tdstTransformation_* hMatrix, struc
     MAT_fn_vGetRotationVectors(hMatrix, &stI, &stJ, &stK);
     if (MTH3D_M_bIsNullVector(&stImposedAxis)) {
         switch (uwMode) {
-        case 0:
-        case 1:
+        case eOrientation_YthenZ:
+        case eOrientation_YthenX:
             MTH3D_M_vCopyVector(&stImposedAxis, &stJ);
             break;
-        case 2:
-        case 3:
+        case eOrientation_ZthenY:
+        case eOrientation_ZthenX:
             MTH3D_M_vCopyVector(&stImposedAxis, &stK);
             break;
-        case 4:
-        case 5:
+        case eOrientation_XthenZ:
+        case eOrientation_XthenY:
             MTH3D_M_vCopyVector(&stImposedAxis, &stI);
             break;
         }
     } else {
         MTH3D_M_vNormalizeVector(&stImposedAxis, &stImposedAxis);
-        if (uwMode == 0 || uwMode == 1) {
+        if (uwMode == eOrientation_YthenZ || uwMode == eOrientation_YthenX) {
             MTH3D_M_vNegVector(&stImposedAxis, &stImposedAxis);
         }
     }
     if (MTH3D_M_bIsNullVector(&stProposedAxis)) {
         switch (uwMode) {
-        case 0:
-        case 4:
+        case eOrientation_YthenZ:
+        case eOrientation_XthenZ:
             MTH3D_M_vCopyVector(&stProposedAxis, &stK);
             break;
-        case 1:
-        case 3:
+        case eOrientation_YthenX:
+        case eOrientation_ZthenX:
             MTH3D_M_vCopyVector(&stProposedAxis, &stI);
             break;
-        case 2:
-        case 5:
+        case eOrientation_ZthenY:
+        case eOrientation_XthenY:
             MTH3D_M_vCopyVector(&stProposedAxis, &stJ);
             break;
         }
     } else {
         MTH3D_M_vNormalizeVector(&stProposedAxis, &stProposedAxis);
-        if (uwMode == 2 || uwMode == 5) {
+        if (uwMode == eOrientation_ZthenY || uwMode == eOrientation_XthenY) {
             MTH3D_M_vNegVector(&stProposedAxis, &stProposedAxis);
         }
     }
 
     switch (uwMode) {
-    case 5:
+    case eOrientation_XthenY:
     default:
         MTH3D_M_vCrossProductVector(&stTmp, &stImposedAxis, &stProposedAxis);
         if (!MTH3D_M_bIsNullVector(&stTmp))
             MTH3D_M_vNormalizeVector(&stK, &stTmp);
         MTH3D_M_vCrossProductVector(&stJ, &stK, &stImposedAxis);
         break;
-    case 4:
+    case eOrientation_XthenZ:
         MTH3D_M_vCrossProductVector(&stTmp, &stProposedAxis, &stImposedAxis);
         if (!MTH3D_M_bIsNullVector(&stTmp))
             MTH3D_M_vNormalizeVector(&stJ, &stTmp);
         MTH3D_M_vCrossProductVector(&stK, &stImposedAxis, &stJ);
         break;
-    case 3:
+    case eOrientation_ZthenX:
         MTH3D_M_vCrossProductVector(&stTmp, &stImposedAxis, &stProposedAxis);
         if (!MTH3D_M_bIsNullVector(&stTmp))
             MTH3D_M_vNormalizeVector(&stJ, &stTmp);
         MTH3D_M_vCrossProductVector(&stI, &stJ, &stImposedAxis);
         break;
-    case 2:
+    case eOrientation_ZthenY:
         MTH3D_M_vCrossProductVector(&stTmp, &stProposedAxis, &stImposedAxis);
         if (!MTH3D_M_bIsNullVector(&stTmp))
             MTH3D_M_vNormalizeVector(&stI, &stTmp);
         MTH3D_M_vCrossProductVector(&stJ, &stImposedAxis, &stI);
         break;
-    case 1:
+    case eOrientation_YthenX:
         MTH3D_M_vCrossProductVector(&stTmp, &stProposedAxis, &stImposedAxis);
         if (!MTH3D_M_bIsNullVector(&stTmp))
             MTH3D_M_vNormalizeVector(&stK, &stTmp);
         MTH3D_M_vCrossProductVector(&stI, &stImposedAxis, &stK);
         break;
-    case 0:
+    case eOrientation_YthenZ:
         MTH3D_M_vCrossProductVector(&stTmp, &stImposedAxis, &stProposedAxis);
         if (!MTH3D_M_bIsNullVector(&stTmp))
             MTH3D_M_vNormalizeVector(&stI, &stTmp);
@@ -1443,7 +1443,7 @@ struct tdstNodeInterpret_* fn_p_stChangeGameMaterialZDx(struct HIE_tdstSuperObje
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     switch (eProcedureId) {
     case eProc_ChangeGameMaterialZDE:
-        fn_hGetCollideZdxOfTypeAtIndex(2, (unsigned short)(lZoneNumber - 1), hPerso);
+        fn_hGetCollideZdxOfTypeAtIndex(C_ucTypeZde, (unsigned short)(lZoneNumber - 1), hPerso);
         break;
     default:
         fn_vOnAIErm_M_UpdateLastError(0x28, 0);
@@ -1476,15 +1476,15 @@ struct tdstNodeInterpret_ *fn_p_stFixePositionZDx(
     switch (eProcedureId)
     {
     case eProc_FixePositionZDM:
-        hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex(1, (unsigned short)(lZoneNumber - 1), hPerso);
+        hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex(C_ucTypeZdm, (unsigned short)(lZoneNumber - 1), hPerso);
         break;
 
     case eProc_FixePositionZDD:
-        hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex(0, (unsigned short)(lZoneNumber - 1), hPerso);
+        hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex(C_ucTypeZdd, (unsigned short)(lZoneNumber - 1), hPerso);
         break;
 
     case eProc_FixePositionZDE:
-        hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex(2, (unsigned short)(lZoneNumber - 1), hPerso);
+        hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex(C_ucTypeZde, (unsigned short)(lZoneNumber - 1), hPerso);
         break;
 
     default:

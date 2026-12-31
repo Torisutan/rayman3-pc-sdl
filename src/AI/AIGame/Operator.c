@@ -346,11 +346,11 @@ struct tdstNodeInterpret_ *fn_p_stAffectOperator(struct HIE_tdstSuperObject_ *p_
 		{
 			enum tdeOperatorId_ eOpId = M_eOperatorIdInterpret(p_stTree);
 			if ( eOpId == eOperator_GetVectorX )
-				ucXYZflag = 1;
+				ucXYZflag = eComponent_X;
 			else if ( eOpId == eOperator_GetVectorY )
-				ucXYZflag = 2;
+				ucXYZflag = eComponent_Y;
 			else if ( eOpId == eOperator_GetVectorZ )
-				ucXYZflag = 3;
+				ucXYZflag = eComponent_Z;
 		}
 		if ( ucXYZflag )
 		{
@@ -542,17 +542,17 @@ struct tdstNodeInterpret_ *fn_p_stAffectOperator(struct HIE_tdstSuperObject_ *p_
 					MTH3D_M_vCopyVector(p_stVector,p_stVector2);
 					switch ( ucXYZflag )
 					{
-					case 1:
+					case eComponent_X:
 						xReal = MTH3D_M_xGetXofVector(p_stVector1);
 						MTH3D_M_vSetXofVector(p_stVector,MTH_M_xMul(MTH3D_M_xGetXofVector(p_stVector2),xReal));
 						break;
 
-					case 2:
+					case eComponent_Y:
 						xReal = MTH3D_M_xGetYofVector(p_stVector1);
 						MTH3D_M_vSetYofVector(p_stVector,MTH_M_xMul(MTH3D_M_xGetYofVector(p_stVector2),xReal));
 						break;
 
-					case 3:
+					case eComponent_Z:
 						xReal = MTH3D_M_xGetZofVector(p_stVector1);
 						MTH3D_M_vSetZofVector(p_stVector,MTH_M_xMul(MTH3D_M_xGetZofVector(p_stVector2),xReal));
 						break;
@@ -570,17 +570,17 @@ struct tdstNodeInterpret_ *fn_p_stAffectOperator(struct HIE_tdstSuperObject_ *p_
 					MTH3D_M_vCopyVector(p_stVector,p_stVector2);
 					switch ( ucXYZflag )
 					{
-					case 1:
+					case eComponent_X:
 						xReal = MTH3D_M_xGetXofVector(p_stVector1);
 						MTH3D_M_vSetXofVector(p_stVector,MTH_M_xDiv(MTH3D_M_xGetXofVector(p_stVector2),xReal));
 						break;
 
-					case 2:
+					case eComponent_Y:
 						xReal = MTH3D_M_xGetYofVector(p_stVector1);
 						MTH3D_M_vSetYofVector(p_stVector,MTH_M_xDiv(MTH3D_M_xGetYofVector(p_stVector2),xReal));
 						break;
 
-					case 3:
+					case eComponent_Z:
 						xReal = MTH3D_M_xGetZofVector(p_stVector1);
 						MTH3D_M_vSetZofVector(p_stVector,MTH_M_xDiv(MTH3D_M_xGetZofVector(p_stVector2),xReal));
 						break;
@@ -698,13 +698,13 @@ void fn_vSetVectorComponentForAffectOperator(unsigned char ucXYZflag, struct MTH
 {
     switch (ucXYZflag)
     {
-    case 1:
+    case eComponent_X:
         p_stVector->xX = xReal;
         break;
-    case 2:
+    case eComponent_Y:
         p_stVector->xY = xReal;
         break;
-    case 3:
+    case eComponent_Z:
         p_stVector->xZ = xReal;
         break;
     default:

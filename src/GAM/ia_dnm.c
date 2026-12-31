@@ -49,23 +49,23 @@ void fn_vGetScrollSpeedMatCollided(struct HIE_tdstSuperObject_ *p_stSuperObj, st
         p_stObstacle = DNM_M_p_stReportGetObstacle(p_stDynamReport);
         break;
 
-    case 1:
+    case eObstacle_Ground:
         p_stObstacle = DNM_M_p_stReportGetGround(p_stDynamReport);
         break;
 
-    case 2:
+    case eObstacle_Wall:
         p_stObstacle = DNM_M_p_stReportGetWall(p_stDynamReport);
         break;
 
-    case 3:
+    case eObstacle_Character:
         p_stObstacle = DNM_M_p_stReportGetCharacter(p_stDynamReport);
         break;
 
-    case 4:
+    case eObstacle_Water:
         p_stObstacle = DNM_M_p_stReportGetWater(p_stDynamReport);
         break;
 
-    case 5:
+    case eObstacle_Ceil:
         p_stObstacle = DNM_M_p_stReportGetCeil(p_stDynamReport);
         break;
     }

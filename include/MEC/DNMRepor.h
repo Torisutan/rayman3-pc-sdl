@@ -68,4 +68,14 @@ struct DNM_stReport* DNM_p_stReportDefaultInit(struct DNM_stReport* _p_stReport)
 #define DNM_M_vReportSetLastMove(__p_stReport, __p_stMove)		MTH_M_MoveSetLinear(&__p_stReport->m_stAbsolutePrevSpeed, __p_stMove)
 #define DNM_M_vReportSetLastTgtMove(__p_stReport, __p_stMove)	MTH_M_MoveSetLinear(&__p_stReport->m_stAbsolutePrevPosition, __p_stMove)
 
+/* which obstacle of the report a script asks for */
+enum tdeWhichObstacle_ {
+    eObstacle_Any = 0,
+    eObstacle_Ground = 1,
+    eObstacle_Wall = 2,
+    eObstacle_Character = 3,
+    eObstacle_Water = 4,
+    eObstacle_Ceil = 5
+};
+
 #endif

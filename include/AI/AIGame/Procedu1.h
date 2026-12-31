@@ -101,4 +101,14 @@ struct tdstNodeInterpret_* fn_p_st_PAD2_Procedure(struct HIE_tdstSuperObject_* p
 
 extern long AI_PAD_lCurXValue, AI_PAD_lCurYValue;
 
+/* the axis that is imposed, then the one that is proposed; the third follows from them */
+enum tdeOrientationMode_ {
+    eOrientation_YthenZ = 0,
+    eOrientation_YthenX = 1,
+    eOrientation_ZthenY = 2,
+    eOrientation_ZthenX = 3,
+    eOrientation_XthenZ = 4,
+    eOrientation_XthenY = 5
+};
+
 #endif

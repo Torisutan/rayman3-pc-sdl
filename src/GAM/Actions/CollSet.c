@@ -231,13 +231,13 @@ struct tdstZdxList_* CS_fn_hGetZdxList(unsigned char ucZoneType, struct HIE_tdst
 
     switch (ucZoneType)
     {
-    case 0:
+    case C_ucTypeZdd:
         return hCollSet->hZddList;
-    case 2:
+    case C_ucTypeZde:
         return hCollSet->hZdeList;
-    case 1:
+    case C_ucTypeZdm:
         return hCollSet->hZdmList;
-    case 3:
+    case C_ucTypeZdr:
         return hCollSet->hZdrList;
     }
     return NULL;
@@ -254,13 +254,13 @@ struct tdstCsaList_* CS_fn_hGetActivationListInCollSet(unsigned char _ucZoneType
 {
     switch (_ucZoneType)
     {
-    case 0:
+    case C_ucTypeZdd:
         return _hCollSet->hZddActivationList;
-    case 2:
+    case C_ucTypeZde:
         return _hCollSet->hZdeActivationList;
-    case 1:
+    case C_ucTypeZdm:
         return _hCollSet->hZdmActivationList;
-    case 3:
+    case C_ucTypeZdr:
         return _hCollSet->hZdrActivationList;
     }
     return NULL;
@@ -419,16 +419,16 @@ void fn_vSetCurrentZoneSetOfType(unsigned char _ucZoneType, struct tdstCollSet_*
 {
     switch (_ucZoneType)
     {
-    case 0:
+    case C_ucTypeZdd:
         _hCollSet->hZddCurrentActivation = _hCurrentZoneSet;
         break;
-    case 3:
+    case C_ucTypeZdr:
         _hCollSet->hZdrCurrentActivation = _hCurrentZoneSet;
         break;
-    case 2:
+    case C_ucTypeZde:
         _hCollSet->hZdeCurrentActivation = _hCurrentZoneSet;
         break;
-    case 1:
+    case C_ucTypeZdm:
         _hCollSet->hZdmCurrentActivation = _hCurrentZoneSet;
         break;
     }
@@ -438,13 +438,13 @@ struct tdstZoneSetList_* fn_hGetCurrentZoneSetOfType(unsigned char _ucZoneType, 
 {
     switch (_ucZoneType)
     {
-    case 0:
+    case C_ucTypeZdd:
         return _hCollSet->hZddCurrentActivation;
-    case 3:
+    case C_ucTypeZdr:
         return _hCollSet->hZdrCurrentActivation;
-    case 2:
+    case C_ucTypeZde:
         return _hCollSet->hZdeCurrentActivation;
-    case 1:
+    case C_ucTypeZdm:
         return _hCollSet->hZdmCurrentActivation;
     }
     return NULL;
@@ -454,13 +454,13 @@ unsigned int CS_fn_ulGetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneT
 {
     switch (_ucZoneType)
     {
-    case 0:
+    case C_ucTypeZdd:
         return _hCollSet->ulFBZddPriviligedZones;
-    case 3:
+    case C_ucTypeZdr:
         return _hCollSet->ulFBZdrPriviligedZones;
-    case 2:
+    case C_ucTypeZde:
         return _hCollSet->ulFBZdePriviligedZones;
-    case 1:
+    case C_ucTypeZdm:
         return _hCollSet->ulFBZdmPriviligedZones;
     }
     return 0;
@@ -470,16 +470,16 @@ void CS_fn_vSetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType, stru
 {
     switch (_ucZoneType)
     {
-    case 0:
+    case C_ucTypeZdd:
         _hCollSet->ulFBZddPriviligedZones = _ulFB;
         break;
-    case 3:
+    case C_ucTypeZdr:
         _hCollSet->ulFBZdrPriviligedZones = _ulFB;
         break;
-    case 2:
+    case C_ucTypeZde:
         _hCollSet->ulFBZdePriviligedZones = _ulFB;
         break;
-    case 1:
+    case C_ucTypeZdm:
         _hCollSet->ulFBZdmPriviligedZones = _ulFB;
         break;
     }
@@ -514,19 +514,19 @@ unsigned char CS_fn_eGetPrivilegedActivationZone(unsigned char _ucZoneType, stru
     ulFB = CS_fn_ulGetPrivilegedActivationZoneInCollSet(_ucZoneType, _hCollSet);
 
     if (!ulFB)
-        return 0;
+        return edmPriviligedDefault;
 
     ulFB &= 3 << (short)(_wIndex * 2);
     switch ((unsigned char)(ulFB >> (short)(_wIndex * 2)))
     {
-    case 0:
-        return 0;
-    case 1:
-        return 1;
-    case 2:
-        return 2;
+    case edmPriviligedDefault:
+        return edmPriviligedDefault;
+    case edmPriviligedActivated:
+        return edmPriviligedActivated;
+    case edmPriviligedDisactivated:
+        return edmPriviligedDisactivated;
     }
-    return 3;
+    return edmNumberOfPrivilegedActivation;
 }
 
 void __cdecl fn_vCollSetInitValueSAI(void *hCollSet)

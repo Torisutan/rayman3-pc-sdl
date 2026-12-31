@@ -1,6 +1,8 @@
 #ifndef __GAM_ZDXSTUFF_H__
 #define __GAM_ZDXSTUFF_H__
 
+#include "PCS/PCS_Cst.h"
+
 #include "SCT/Sector.h"
 
 struct COL_tdstCollideObject_;
@@ -38,7 +40,6 @@ void fn_vThisTypeVsThisType(struct HIE_tdstSuperObject_* _hCharacter, unsigned s
 void fn_vUpdateCurrentActivationForCharacter(struct HIE_tdstSuperObject_* _hCharacter);
 struct COL_tdstCollideObject_* fn_hIsThisZoneActive(struct HIE_tdstSuperObject_* _hCharacter, unsigned char _ucZoneType, unsigned char _ucZoneNumber);
 
-#define C_ucTypeZdm                          (unsigned char)1
 #define ZDX_M_ForEachZdxIndexListOfTypeInZoneSet(_ZoneType,_hZoneSet,_hZdxIndexList,_i) \
 	LST2_M_StaticForEachElementOf(&_hZoneSet->hZdxIndexList, _hZdxIndexList, _i)
 

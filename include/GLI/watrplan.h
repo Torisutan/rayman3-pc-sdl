@@ -20,6 +20,14 @@ signed char GLI_fn_SinusEffect_cIsSecondViewportAffected(void);
 signed char GLI_fn_SinusEffect_vGetState(void);
 
 #define C_SinusEffect_cAffectSecondViewPort	1
+/* states from 64 on that a script sets change a flag */
+enum tdeSinusEffectSwitch_ {
+    eSinusEffect_SecondViewPortOff = 64,
+    eSinusEffect_SecondViewPortOn = 65,
+    eSinusEffect_ZFactorOff = 66,
+    eSinusEffect_ZFactorOn = 67
+};
+
 #define C_SinusEffect_cUseZFactor			2
 
 struct GLD_tdstViewportAttributes_;

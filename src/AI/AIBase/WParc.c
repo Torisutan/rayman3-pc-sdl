@@ -90,18 +90,18 @@ int WPARCLST_fn_lChangeCapabilities(struct WP_tdstListOfArc_* hListOfArc, struct
             {
                 switch (lValue)
                 {
-                    case 0:
-                    case 2:
+                    case eChangeCaps_Add:
+                    case eChangeCaps_AddOnlyHere:
                         param0->m_ulCapability |= ulCapability;
                         break;
-                    case 1:
-                    case 3:
+                    case eChangeCaps_Set:
+                    case eChangeCaps_SetOnlyHere:
                         param0->m_ulCapability = ulCapability;
                         break;
-                    case 4:
+                    case eChangeCaps_Sub:
                         param0->m_ulCapability &= ~ulCapability;
                         break;
-                    case 5:
+                    case eChangeCaps_Clear:
                         param0->m_ulCapability = 0;
                         break;
                 }
