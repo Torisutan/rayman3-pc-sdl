@@ -104,7 +104,7 @@ void GLI_vCreateDevice(long bFullScreen, unsigned long ulWidth, unsigned long ul
     while (!GLI_bCreateDriverDevice(bFullScreen, ulWidth, ulHeight, ulBPP))     /* FIX(BUGS.md#114) */
     {
         GLI_g_p_stDriver->vReleaseDevice();
-        if (GAM_fn_bGoBackToLastDriver())
+        if (GAM_fn_bTakeOtherDriver())
             continue;
         Erm_fn_vShowError("Rayman 3 Error", "Rayman 3 cannot draw with this graphics card, its driver or the display mode chosen (Gli_Mode and Renderer in Ubi.ini).");
         exit(-1);

@@ -47,6 +47,8 @@ static ACP_tdxBool    gs_bClipCursor = 0;
 /* the renderer to go on with, NULL: the same; the one before it while the new one begins */
 static const GLI_tdstDriver *gs_p_stWantedDriver = NULL;
 static const GLI_tdstDriver *gs_p_stLastDriver = NULL;
+/* the first of those that could not begin, NULL: none */
+static const GLI_tdstDriver *gs_p_stFirstFailed = NULL;
 
 static int fn_bReplaceMainWindow(void);
 
@@ -176,13 +178,13 @@ int GAM_fn_iRestoreApplication(int _iReason)
                 GLI_g_p_stDriver = gs_p_stWantedDriver;
                 gs_p_stWantedDriver = NULL;
                 if (!fn_bReplaceMainWindow())
-                    GAM_fn_bGoBackToLastDriver();
+                    GAM_fn_bTakeOtherDriver();
             }
             GAM_fn_vSetEngineInFixMode();
             GLI_xInitGli();
             if (gs_p_stLastDriver != NULL)
                 GAM_fn_vWriteStringInUbiIniFile("Rayman3", "Renderer", (char *)GLI_g_p_stDriver->szName);
-            gs_p_stLastDriver = NULL;
+            gs_p_stLastDriver = gs_p_stFirstFailed = NULL;
             GAM_fn_vSetEngineInLevelMode();
             SHW_fn_vInitShadow(g_stEngineStructure.hGLDDevice, 0);
             if (!VID_g_bIsPlaying)
@@ -336,14 +338,29 @@ static int fn_bReplaceMainWindow(void)
     return 1;
 }
 
-int GAM_fn_bGoBackToLastDriver(void)
+int GAM_fn_bTakeOtherDriver(void)
 {
-    if (gs_p_stLastDriver == NULL)
-        return 0;
-    SDL_LogError(SDL_LOG_CATEGORY_RENDER, "the renderer %s cannot be used, %s goes on", GLI_g_p_stDriver->szName, gs_p_stLastDriver->szName);
-    GLI_g_p_stDriver = gs_p_stLastDriver;
-    gs_p_stLastDriver = NULL;
-    return fn_bReplaceMainWindow();
+    const GLI_tdstDriver *p_stOther;
+
+    do
+    {
+        if (gs_p_stLastDriver != NULL)
+        {
+            p_stOther = gs_p_stLastDriver;
+            gs_p_stLastDriver = NULL;
+        }
+        else
+        {
+            if (gs_p_stFirstFailed == NULL)
+                gs_p_stFirstFailed = GLI_g_p_stDriver;
+            p_stOther = GLI_fn_p_stGetNextDriver();
+            if (p_stOther == gs_p_stFirstFailed)
+                return 0;
+        }
+        SDL_LogError(SDL_LOG_CATEGORY_RENDER, "the renderer %s cannot be used, %s takes its place", GLI_g_p_stDriver->szName, p_stOther->szName);
+        GLI_g_p_stDriver = p_stOther;
+    } while (!fn_bReplaceMainWindow());
+    return 1;
 }
 
 static int fn_bCreateMainWindow(int bFullScreen)
@@ -351,7 +368,7 @@ static int fn_bCreateMainWindow(int bFullScreen)
     if (!SDL_InitSubSystem(SDL_INIT_VIDEO))
         return 0;
     gs_p_stWindow = fn_p_stCreateWindow(bFullScreen);
-    if (gs_p_stWindow == NULL)
+    if (gs_p_stWindow == NULL && !GAM_fn_bTakeOtherDriver())
         return 0;
     GAM_PC_g_bApplicationActive = 1;
     return fn_bCreateMainDisplayScreen();
@@ -371,6 +388,7 @@ int GAM_fn_iRunGame(const char *szCmdLine, int bFullScreen)
     GAM_fn_vActivateClipCursor();
     GAM_fn_vClipCursor();
     GLI_xInitGli();
+    gs_p_stFirstFailed = NULL;
     fn_vClearMainDisplayScreen();
     GAM_PC_g_bApplicationRunning = 1;
     fn_v_EngMain_MainLoop();

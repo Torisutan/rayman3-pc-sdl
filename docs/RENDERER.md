@@ -62,7 +62,7 @@ Step 2, state of 2026-12-31: the driver is there and draws everything the sessio
 - A driver must not decide how the game counts: Direct3D 8 sets the x87 to 24 bits, so the engine now does it itself (PLAN.md, "Arithmetic").
   With it the 19 pictures of `moves` up to 1900 differ from Direct3D's only by the compression of the textures (less than 1 % of the pixels by more
   than 8 in the level).
-- Without a device a message comes and the program ends (bug 114).
+- Without a device another renderer takes its place (step 4); when none can begin a message comes and the program ends (bug 114).
 - Album (four pictures put into `SnapShot`, pages turned both ways): mean difference at most 0.05 of 255. The pictures the game takes for it (512 x 512,
   `GLI_vAskToTakePicture`, called by a test build): 1 % of the pixels by more than 8, another filter makes them smaller.
 - The snapshot of the whole screen has no key in the data of the game (its entry has no key words): nobody can use it. Called by a test build it is right with
@@ -89,7 +89,9 @@ Step 3, state of 2026-12-31: the Vulkan 1.3 driver draws everything the sessions
 Step 4, state of 2026-12-31: changing the renderer while the game runs. Alt+F11 takes the next one of the list and writes it to `Ubi.ini`.
 - It goes the way the game has for full screen when another window was in front: pause, release everything, make it anew, go on
   (`GAM_fn_iRestoreApplication`). In between the window is replaced, since one is made for one kind of renderer.
-- A renderer that cannot begin gives way to the one before it (`GAM_fn_bGoBackToLastDriver`); `Ubi.ini` keeps that one.
+- A renderer that cannot begin gives way to the one before it (`GAM_fn_bTakeOtherDriver`); `Ubi.ini` keeps that one.
+- The same at the start: the next of the list is tried, `Ubi.ini` stays as it is. Tried: Vulkan without its library, without a driver; OpenGL older than
+  3.3; Direct3D with a full screen mode the monitor does not have; all of them at once (the message).
 - Compared with a run that stays on Direct3D 8, every 20th picture: Direct3D, OpenGL, Vulkan, Direct3D in a level, in a window and in full screen, and
   with Vulkan missing: all equal. With the album open: equal but for the filter of the photos (0.04 of 255). During the video: some pictures later.
 - Direct3D counts what was not released when its device goes (a warning in the log): nothing.
