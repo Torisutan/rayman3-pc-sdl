@@ -1,3 +1,4 @@
+#include <SDL3/SDL_atomic.h>
 #include <SDL3/SDL_mutex.h>
 #include <SDL3/SDL_thread.h>
 #include <SDL3/SDL_timer.h>
@@ -52,4 +53,19 @@ unsigned int usnd_uiTryToEnterCritSect(void *pvCritSect)
 void usnd_vLeaveCritSect(void *pvCritSect)
 {
     SDL_UnlockMutex((SDL_Mutex *)pvCritSect);
+}
+
+int SND_fn_iAdd(int *p_iValue, int iToAdd)
+{
+    return SDL_AddAtomicInt((SDL_AtomicInt *)p_iValue, iToAdd) + iToAdd;
+}
+
+bool SND_fn_bCompareAndSwap(int *p_iValue, int iFrom, int iTo)
+{
+    return SDL_CompareAndSwapAtomicInt((SDL_AtomicInt *)p_iValue, iFrom, iTo);
+}
+
+void SND_fn_vSet(int *p_iValue, int iNew)
+{
+    SDL_SetAtomicInt((SDL_AtomicInt *)p_iValue, iNew);
 }

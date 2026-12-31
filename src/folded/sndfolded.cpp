@@ -5,7 +5,6 @@
 #include "SND/sndcwavresdata.hpp"
 #include "SND/sndcactormodifiers.hpp"
 #include "SND/sndsampledata.hpp"
-#include "SND/snddsound.hpp"
 #include "SND/sndclink.hpp"
 #include "SND/maplay.hpp"
 
@@ -30,7 +29,6 @@ usnd::CResObjStatePool::CResObjStatePool(void)
     m_poFirst = NULL;
 }
 
-void usnd::fn_vDSoundError(const char *cz_Function, long lResult) {}
 void usnd::CProgExecLib::fs_viSetTimer(CProgExecContext &ro_Context, unsigned char *p_ucParams) {}
 void usnd::CProgExecLib::fs_vKillTimer(CProgExecContext &ro_Context, unsigned char *p_ucParams) {}
 void usnd::CActorModifiers::fv_vVarAccessed(CVar &ro_Var) {}

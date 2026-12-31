@@ -84,6 +84,9 @@ def main():
         out.writelines("%s\t%s:%d\t%s\n" % f for f in sorted(found))
     failed = sum(code != 0 for code, _, _ in results)
     print("%d files, %d compiled again, %d with errors" % (len(files), sum(again for _, _, again in results), failed))
+    for name, (code, text, _) in zip(files, results):
+        if code:
+            print("%s: %s" % (name, next((line for line in text.splitlines() if "error" in line), "exit code %d" % code)))
     for kind, n in collections.Counter(f[0] for f in found).most_common():
         print("%6d  %s" % (n, kind))
     for f in sorted(found):

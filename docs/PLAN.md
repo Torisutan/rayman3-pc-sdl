@@ -45,7 +45,7 @@ last build: 132 functions in 35 files on 2026-12-31, the start of Phase 2. For P
 | `rm3`, `GAM`, `Erm`, `FIL`, `MNC` | `Specif/PC_*.c`, `GAM/specif/PC/*.c` | window, messages, threads, locks, date, folders, message boxes, CD |
 | `Ino` | `Specif/PC_INO.c` | DirectInput: keyboard, mouse, gamepads, force feedback |
 | `Tmr`, `HMU`, `MMG` | `Specif/U_timer.c`, `Specif/PC_Sync.c`, `Specif/PC_Mmg.c` | clocks, locks, number of the thread |
-| `SND` | `Specif/snddsound*`, `Specif/sndcpc*`, `Specif/PC_*` | DirectSound, streams, threads, files |
+| `SND` | `Specif/sdl_*`, `Specif/sndcpc*` | mixer and output, threads, streams (on SDL since 2026-12-31) |
 | `VID` | `Specif/` | Bink |
 | `GLI` | `Specif/PC_*` | Direct3D 8 |
 
@@ -126,7 +126,8 @@ not leave it.
 - [ ] order: SDL in the build, clocks and locks (as in rayman2-pc-sdl: `sdl_timer.c`, `sdl_mmg.c`), message boxes, folders and settings, threads and output of
       the sound, input, window, videos. The harness replaces the clocks among the program's imports: SDL's have to go through it, too
 - [ ] window, input, gamepads, files, per-user settings, sound output, videos (Bink through FFmpeg)
-- [ ] proof: scenarios unchanged, sound level per second as before
+- [ ] proof: scenarios unchanged, sound level per second as before. `tools/mixtest.py` holds the mixer to retail's volume and left/right tables, to
+      length, loops and half signals; a comparison of the sound of a whole session with retail's is still missing
 
 ### Phase 3: renderer, as in rayman2-pc-sdl (decided by the user, 2026-12-29)
 Own drivers, no SDL_GPU. Retail calls Direct3D 8 directly from about 15 files of `GLI/Specif` (fixed function, two texture stages, 29 render

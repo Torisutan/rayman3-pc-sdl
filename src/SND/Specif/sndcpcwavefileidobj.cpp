@@ -45,7 +45,7 @@ void usnd::CPCWaveFileIdObj::f_vCreateSample(void)
     if (!m_poSample)
     {
         CEdiWaveFile *po_File = f_poGetEdiWaveFile();
-        const WAVEFORMATEX *p_stFormat = po_File->m_p_stFormat;
+        const sWaveFormat *p_stFormat = po_File->m_p_stFormat;
         CSrcFlow *po_Flow = new CMemSrcFlow(po_File->m_pvData, po_File->m_uiSize);
         CBaseSource *po_Source = NULL;
         CPCStaticSample *po_Sample = NULL;

@@ -31,6 +31,11 @@ int usnd_uiDesinitTimers(void);
 void usnd_vUpdateTimers(void);
 unsigned int usnd_uiGetTime(void);
 
+/* what several threads change in one step; the value after it, or whether iFrom was there */
+int SND_fn_iAdd(int *p_iValue, int iToAdd);
+bool SND_fn_bCompareAndSwap(int *p_iValue, int iFrom, int iTo);
+void SND_fn_vSet(int *p_iValue, int iNew);
+
 /* they run before the game when both have something to do */
 typedef int (__cdecl *tdpfn_iThread)(void *pv_Param);
 void *SND_fn_pvStartThread(tdpfn_iThread pfn_iThread, const char *czName);

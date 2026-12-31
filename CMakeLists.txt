@@ -102,5 +102,5 @@ target_compile_options(maplay PRIVATE /Zc:forScope-)
 file(WRITE "${CMAKE_BINARY_DIR}/old/iostream.h" "#include <iostream>\nusing namespace std;\n")     # maplay is older than the standard
 target_include_directories(maplay PRIVATE "${CMAKE_BINARY_DIR}/old")
 target_link_directories(Rayman3 PRIVATE "${R3_DX8}" "${R3_D3DX81}")
-target_link_libraries(Rayman3 PRIVATE d3d8 dinput8 dsound dxguid d3dx8 "${R3_THIRDPARTY}/binkw32.lib"
+target_link_libraries(Rayman3 PRIVATE d3d8 dinput8 dxguid d3dx8 "${R3_THIRDPARTY}/binkw32.lib"
     legacy_stdio_definitions winmm shlwapi ole32 uuid)

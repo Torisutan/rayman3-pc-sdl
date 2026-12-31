@@ -18,7 +18,7 @@ static bool       gs_bLoadWholeBanks = false;     /* the .hxc files instead of t
 
 SndBool SND_CALL SND_fn_bInitDataLoadSnd(char *szName)
 {
-    SndBool b_Answer = TRUE;
+    SndBool b_Answer = true;
     char    ch_Name[1024];
     char    ch_Path[1024];
 
@@ -45,7 +45,7 @@ SndBool SND_CALL SND_fn_bDesInitDataLoadSnd(void)
 {
     g_oIdObjLoader.fv_FlushCache();
     g_oIdObjLoader.f_vClearIndex();
-    return TRUE;
+    return true;
 }
 
 static inline unsigned char fn_s8Digit(unsigned char s8_Digit)
@@ -71,7 +71,7 @@ static unsigned int fn_uiReadHexa8(const char *pch)
 
 SndBool SND_CALL SND_fn_bLoadBank(char *pch_NameWithoutExt)
 {
-    SndBool b_Answer = TRUE;
+    SndBool b_Answer = true;
     char    ch_Name[1024];
     char    ch_Path[1024];
 
@@ -81,7 +81,7 @@ SndBool SND_CALL SND_fn_bLoadBank(char *pch_NameWithoutExt)
         if (SND_fn_bResolveFileName(ch_Name, ch_Path))
             gs_oBankNames.insert(sstring(ch_Path));
         else
-            b_Answer = FALSE;
+            b_Answer = false;
     }
     else
     {
@@ -101,17 +101,17 @@ SndBool SND_CALL SND_fn_bLoadBank(char *pch_NameWithoutExt)
             }
         }
         else
-            b_Answer = FALSE;
+            b_Answer = false;
     }
     return b_Answer;
 }
 
 SndBool SND_CALL SND_fn_bUnloadBank(char *pIdStr)
 {
-    SndBool b_Answer = FALSE;
+    SndBool b_Answer = false;
 
     if (CBankDescCont::mfn_roGetInstance().mfn_bRemoveBankDesc(pIdStr))
-        b_Answer = TRUE;
+        b_Answer = true;
 
     g_oIdObjLoader.fv_FlushCache();
     g_oIdObjLoader.f_vClearIndex();

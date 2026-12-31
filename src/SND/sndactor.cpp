@@ -4,7 +4,6 @@
 
 #include "SND/sndcclassinfo.hpp"
 #include "SND/sndsystem.hpp"
-#include "SND/Specif/PC_SndInit.h"
 #include "SND/sndinifile.hpp"
 
 
@@ -19,21 +18,12 @@ usnd::streebase::sTreeLink usnd::streebase::_NilElmt = { NULL, NULL, NULL, usnd:
 int g_pauseCnt;
 bool g_bSoundIsInit;
 
-extern "C" int SND_fn_iInitSound(SND_tdstInitStruct *pInitStruct)
+extern "C" int SND_fn_iInitSound(void)
 {
     usnd::CResInitMgr::fs_roGetInst().f_bInit();
     if (!g_bSoundIsInit)
     {
-        sUsndParams st_Params(pInitStruct->hMainWindow);
-
-        st_Params.m_iFormat = usnd::sSampleFormat::ms_iFormatPcm;
-        st_Params.m_uiNbChannels = 2;
-        st_Params.m_uiFrequency = 44100;
-        st_Params.m_ucNbBits = 16;
-        st_Params.m_uwNbBlockBytes = 4;
-        st_Params.m_uiBufferTime = 150;
-        st_Params.m_uiReadAheadTime = 600;
-        usnd_vInitSystem(&st_Params);
+        usnd_vInitSystem();
 
         RollOffParam st_RollOff = { 8 << 16, 64 << 16, 0 };
 

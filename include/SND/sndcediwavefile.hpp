@@ -1,8 +1,7 @@
 #ifndef SND_SNDCEDIWAVEFILE_HPP
 #define SND_SNDCEDIWAVEFILE_HPP
 
-#include <windows.h>
-#include <mmreg.h>
+#include "SND/sndbuffer.hpp"
 #include "SND/sndflow.hpp"
 #include "SND/sstring.hpp"
 
@@ -80,7 +79,7 @@ public:
     smultimap<unsigned int, sstring, less<unsigned int> > m_oMarkers;
     CCueDescriptor *m_poCues;
     tdstMpegInfo   *m_p_stMpegInfo;
-    WAVEFORMATEX   *m_p_stFormat;
+    sWaveFormat   *m_p_stFormat;
 };
 }
 

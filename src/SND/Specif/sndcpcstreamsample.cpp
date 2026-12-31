@@ -89,7 +89,7 @@ void usnd::CPCStreamSample::fv_vResume(unsigned int uiChannel)
 
 bool usnd::CPCStreamSample::fv_bIsPlaying(unsigned int uiChannel)
 {
-    return m_poSound->m_poStream && (m_poSound->m_lState & (CPCStreamSound::ms_iStateStopped | CPCStreamSound::ms_iStateToStop)) == 0;
+    return m_poSound->m_poStream && (m_poSound->m_iState & (CPCStreamSound::ms_iStateStopped | CPCStreamSound::ms_iStateToStop)) == 0;
 }
 
 void usnd::CPCStreamSample::fv_vSetVol(float f_Volume, unsigned int uiChannel)

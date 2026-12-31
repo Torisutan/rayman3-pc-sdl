@@ -83,10 +83,7 @@ void fn_vInitSoundDataDirectories(void)
 
 void fn_vInitSoundEngine(void)
 {
-    struct SND_tdstInitStruct stSndInit;
-
-    fn_vInitSoundStruct(&stSndInit);
-    SND_fn_iInitSound(&stSndInit);
+    SND_fn_iInitSound();
     SND_fn_vSetDopplerFactorSound(0);
     SND_fn_bInitDataLoadSnd(gs_szApplicationName);
 }

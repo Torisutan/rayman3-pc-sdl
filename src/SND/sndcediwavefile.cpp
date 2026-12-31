@@ -1,4 +1,5 @@
 #include "SND/sndcediwavefile.hpp"
+#include "SND/sndsampledata.hpp"
 #include <stdio.h>
 
 using namespace usnd;
@@ -135,7 +136,7 @@ bool usnd::CEdiWaveFile::fv_bReadFromFlow(CSrcFlow &ro_Flow, bool bLoad)
         {
         case SND_C_FormatId:
             m_uiFormatSize = st_Chunk.m_uiSize;
-            m_p_stFormat = (WAVEFORMATEX *)usnd_malloc(st_Chunk.m_uiSize);
+            m_p_stFormat = (sWaveFormat *)usnd_malloc(st_Chunk.m_uiSize);
             ro_Flow.fv_uiRead(m_p_stFormat, m_uiFormatSize, 1);
             uiPos += st_Chunk.m_uiSize;
             uiPos += f_uiReadPaddingBytes(ro_Flow);
@@ -228,7 +229,7 @@ bool usnd::CEdiWaveFile::fv_bReadFromFlow(CSrcFlow &ro_Flow, bool bLoad)
 
     unsigned int uiNbSamples = m_uiSize / (m_p_stFormat->wBitsPerSample / 8 * m_p_stFormat->nChannels);
 
-    if (m_p_stFormat->wFormatTag != WAVE_FORMAT_PCM)
+    if (m_p_stFormat->wFormatTag != sSampleFormat::ms_iFormatPcm)
         uiNbSamples = m_p_stMpegInfo->m_uiNbSamples;
     for (unsigned int uiCue = 0; uiCue < (unsigned int)m_iNbCues; uiCue++)
     {

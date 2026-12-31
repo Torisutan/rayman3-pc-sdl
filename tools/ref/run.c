@@ -684,6 +684,7 @@ static void fn_vMute(void)
 {
     UINT (WINAPI *pfn)(UINT, DWORD) = (UINT (WINAPI *)(UINT, DWORD))GetProcAddress(LoadLibraryA("winmm.dll"), "waveOutSetVolume");
 
+    SetEnvironmentVariableA("SDL_AUDIO_DRIVER", "dummy");       /* SDL keeps the time and plays nothing */
     fn_vLog("mute %u", pfn ? pfn(0, 0) : 99);
 }
 static BOOL WINAPI h_ShowWindow(HWND hWnd, int i) { return gs_bVisible ? ShowWindow(hWnd, i) : TRUE; }

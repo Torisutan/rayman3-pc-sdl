@@ -10,7 +10,6 @@ const int usnd::CPCSound::ms_iStateToStop = 0x10;
 const int usnd::CPCSound::ms_iStateStopped = 0x20;
 
 void *usnd::CPCSound::ms_pvCritSect;
-unsigned int usnd::CPCSound::ms_uiBufferFlags = 0;
 CPCSound *usnd::CPCSound::ms_poFirst = NULL;
 CPCSound *usnd::CPCSound::ms_poToDelete = NULL;
 CEopCallback *usnd::CPCSound::ms_poProcsToDelete = NULL;
@@ -156,9 +155,8 @@ static int __cdecl fn_iSoundThread(void *pv_Param)
     return 0;
 }
 
-void usnd::fn_vInitSoundThread(unsigned int uiBufferFlags)
+void usnd::fn_vInitSoundThread(void)
 {
-    CPCSound::ms_uiBufferFlags = uiBufferFlags;
     CPCSound::ms_pvCritSect = usnd_pvCreateCritSect();
     gs_pvThread = SND_fn_pvStartThread(fn_iSoundThread, "sound");
 }
@@ -185,31 +183,31 @@ void usnd::fn_vStopSoundThread(void)
 
 bool usnd::CPCSound::fv_bStartBuffer(void)
 {
-    WAVEFORMATEX *p_stFormat = &m_poSamples->m_stFormat;
-    unsigned int uiSize = m_poSamples->m_uiNbSamples * m_poSamples->m_stFormat.nBlockAlign;
     unsigned char *p_ucData = m_poSamples->f_p_ucGetData();
 
     if (!p_ucData)
         return false;
-    m_p_stBuffer = m_poSamples->f_p_stGetBuffer(fv_uiGetFlags());
-    if (m_p_stBuffer && !fn_bSetPos(m_p_stBuffer, m_uiPos))
-        return false;
-    if (!m_p_stBuffer)
+    m_p_stBuffer = m_poSamples->f_p_stGetBuffer();
+    if (m_p_stBuffer)
+        fn_vSetPos(m_p_stBuffer, m_uiPos);
+    else
     {
-        m_p_stBuffer = fn_p_stCreateBuffer(p_stFormat, fv_uiGetFlags(), uiSize);
-        if (m_p_stBuffer && !fn_bFillBuffer(m_p_stBuffer, 0, p_ucData, uiSize))
+        m_p_stBuffer = fn_p_stCreateBuffer(&m_poSamples->m_stFormat, m_poSamples->f_uiGetSize());
+        if (!m_p_stBuffer)
             return false;
+        fn_vFillBuffer(m_p_stBuffer, 0, p_ucData, m_poSamples->f_uiGetSize());
     }
-    if (m_p_stBuffer && fv_bUpdate(true) && fn_bPlay(m_p_stBuffer, m_poSamples->m_bLoop))
-        return true;
-    return false;
+    if (!fv_bUpdate(true))
+        return false;
+    fn_vPlay(m_p_stBuffer, m_poSamples->m_bLoop);
+    return true;
 }
 
 bool usnd::CPCSound::fv_bUpdate(bool bFirst)
 {
-    if (fn_bSetFrequency(m_p_stBuffer, m_poSamples->m_stFormat.nSamplesPerSec * m_fPitch) && fn_bSetVolume(m_p_stBuffer, m_fFade * m_fVolume))
-        return true;
-    return false;
+    fn_vSetFrequency(m_p_stBuffer, m_poSamples->m_stFormat.nSamplesPerSec * m_fPitch);
+    fn_vSetVolume(m_p_stBuffer, m_fFade * m_fVolume);
+    return true;
 }
 
 CObjPool<CPCStaticSound> usnd::CPCStaticSound::ms_oPool;
@@ -218,7 +216,6 @@ bool usnd::CPCStaticSound::fv_bUpdate(bool bFirst)
 {
     if (!fn_bIsPlaying(m_p_stBuffer) && !bFirst)
         return false;
-    if (fn_bSetPan(m_p_stBuffer, m_fPan) && CPCSound::fv_bUpdate(bFirst))
-        return true;
-    return false;
+    fn_vSetPan(m_p_stBuffer, m_fPan);
+    return CPCSound::fv_bUpdate(bFirst);
 }

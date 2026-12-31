@@ -62,7 +62,7 @@ usnd::CPCStreamWavResObj::CPCStreamWavResObj(CPCWavResData &ro_ResData)
         po_Flow = new CPartFileSrcFlow(po_File->m_oFileName.c_str(), uiPos, po_Edi->m_uiSize);
     }
 
-    const WAVEFORMATEX *p_stFormat = po_Edi->m_p_stFormat;
+    const sWaveFormat *p_stFormat = po_Edi->m_p_stFormat;
     sSampleFormat        st_Format(sSampleFormat::ms_iFormatPcm, (unsigned char)p_stFormat->nChannels, p_stFormat->nSamplesPerSec, (unsigned char)p_stFormat->wBitsPerSample, p_stFormat->wBitsPerSample / 8 * p_stFormat->nChannels);
     CBaseSource       *po_Source = NULL;
 

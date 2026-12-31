@@ -117,7 +117,7 @@ bool usnd::CPCStaticSample::fv_bIsPlaying(unsigned int uiChannel)
 {
     CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
 
-    return (poSound->m_lState & (CPCStaticSound::ms_iStateStopped | CPCStaticSound::ms_iStateToStop)) == 0 ? true : false;
+    return (poSound->m_iState & (CPCStaticSound::ms_iStateStopped | CPCStaticSound::ms_iStateToStop)) == 0 ? true : false;
 }
 
 void usnd::CPCStaticSample::fv_vSetVol(float f_Volume, unsigned int uiChannel)

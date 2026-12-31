@@ -2,8 +2,6 @@
 #define SND_SNDCWAVRESDATA_HPP
 
 #include <string.h>
-#include <windows.h>
-#include <mmsystem.h>
 #include "SND/sndcediwavefile.hpp"
 #include "SND/smap.hpp"
 #include "SND/sndcobjectvartypes.hpp"
@@ -11,17 +9,7 @@
 #include "SND/sndcprogramresobj.hpp"
 #include "SND/sndrestype.hpp"
 #include "SND/sndsampledata.hpp"
-#include "SND/snddsound.hpp"
-
-/* the SDK of the time has the exchange for pointers only */
-inline long PC_fn_lCompareExchange(long *p_lValue, long lNew, long lOld)
-{
-#if defined(_MSC_VER) && _MSC_VER < 1300
-    return (long)InterlockedCompareExchange((void **)p_lValue, (void *)lNew, (void *)lOld);
-#else
-    return InterlockedCompareExchange(p_lValue, lNew, lOld);
-#endif
-}
+#include "SND/sndbuffer.hpp"
 
 namespace usnd
 {
@@ -202,12 +190,10 @@ public:
 struct sFreeBuffer
 {
     SND_M_PoolNewDelete(sFreeBuffer)
-    sFreeBuffer(IDirectSoundBuffer *p_stBuffer, unsigned int uiFlags) : m_poNext(NULL), m_poPrev(NULL), m_p_stBuffer(p_stBuffer), m_uiFlags(uiFlags) {}
+    sFreeBuffer(sSoundBuffer *p_stBuffer) : m_poNext(NULL), m_p_stBuffer(p_stBuffer) {}
     ~sFreeBuffer() {}
-    sFreeBuffer      *m_poNext;
-    sFreeBuffer      *m_poPrev;
-    IDirectSoundBuffer *m_p_stBuffer;
-    unsigned int        m_uiFlags;
+    sFreeBuffer  *m_poNext;
+    sSoundBuffer *m_p_stBuffer;
 };
 
 class CPCSamples
@@ -215,11 +201,11 @@ class CPCSamples
 public:
     SND_M_UsndNewDelete
     CPCSamples(unsigned int uiNbSamples, const sSampleFormat &ro_Format, bool bLoop)
-        : m_lNbUsers(0), m_p_ucData(NULL), m_uiNbSamples(uiNbSamples), m_bLoop(bLoop), m_poBuffers(NULL)
+        : m_iNbUsers(0), m_p_ucData(NULL), m_uiNbSamples(uiNbSamples), m_bLoop(bLoop), m_poBuffers(NULL)
     {
         memset(&m_stFormat, 0, sizeof(m_stFormat));
-        m_stFormat.wFormatTag = WAVE_FORMAT_PCM;
-        m_stFormat.nChannels = (WORD)ro_Format.m_uiNbChannels;
+        m_stFormat.wFormatTag = sSampleFormat::ms_iFormatPcm;
+        m_stFormat.nChannels = (unsigned short)ro_Format.m_uiNbChannels;
         m_stFormat.nSamplesPerSec = ro_Format.m_uiFrequency;
         m_stFormat.wBitsPerSample = ro_Format.m_ucNbBits;
         m_stFormat.nBlockAlign = ro_Format.m_uwNbBlockBytes;
@@ -231,11 +217,7 @@ public:
         {
             sFreeBuffer *po_Next = m_poBuffers->m_poNext;
 
-            if (m_poBuffers->m_p_stBuffer)
-            {
-                m_poBuffers->m_p_stBuffer->Release();
-                m_poBuffers->m_p_stBuffer = NULL;
-            }
+            fn_vDeleteBuffer(m_poBuffers->m_p_stBuffer);
             delete m_poBuffers;
             m_poBuffers = po_Next;
         }
@@ -244,45 +226,32 @@ public:
     }
     CPCSamples *f_poAddUser(void)
     {
-        InterlockedIncrement(&m_lNbUsers);
+        SND_fn_iAdd(&m_iNbUsers, 1);
         return this;
     }
-    void f_vRemoveUser(void) { if (InterlockedDecrement(&m_lNbUsers) < 0) delete this; }
+    void f_vRemoveUser(void) { if (SND_fn_iAdd(&m_iNbUsers, -1) < 0) delete this; }
     unsigned char *f_p_ucGetData(void)
     {
         if (!m_p_ucData)
             m_p_ucData = (unsigned char *)usnd_malloc(m_uiNbSamples * m_stFormat.nBlockAlign);
         return m_p_ucData;
     }
-    void f_vAddBuffer(IDirectSoundBuffer *p_stBuffer, unsigned int uiFlags)
+    void f_vAddBuffer(sSoundBuffer *p_stBuffer)
     {
-        sFreeBuffer *po_Buffer = new sFreeBuffer(p_stBuffer, uiFlags);
+        sFreeBuffer *po_Buffer = new sFreeBuffer(p_stBuffer);
 
-        if (m_poBuffers)
-            m_poBuffers->m_poPrev = po_Buffer;
         po_Buffer->m_poNext = m_poBuffers;
         m_poBuffers = po_Buffer;
     }
-    IDirectSoundBuffer *f_p_stGetBuffer(unsigned int uiFlags)
+    sSoundBuffer *f_p_stGetBuffer(void)
     {
-        IDirectSoundBuffer *p_stBuffer = NULL;
-        sFreeBuffer      *po_Buffer = m_poBuffers;
+        sSoundBuffer *p_stBuffer = NULL;
+        sFreeBuffer  *po_Buffer = m_poBuffers;
 
-        while (po_Buffer && po_Buffer->m_uiFlags != uiFlags)
-            po_Buffer = po_Buffer->m_poNext;
         if (po_Buffer)
         {
-            sFreeBuffer *po_Prev = po_Buffer->m_poPrev;
-            sFreeBuffer *po_Next;
-
             p_stBuffer = po_Buffer->m_p_stBuffer;
-            po_Next = po_Buffer->m_poNext;
-            if (!po_Prev)
-                m_poBuffers = po_Next;
-            else
-                po_Prev->m_poNext = po_Next;
-            if (po_Next)
-                po_Next->m_poPrev = po_Prev;
+            m_poBuffers = po_Buffer->m_poNext;
             delete po_Buffer;
         }
         return p_stBuffer;
@@ -296,13 +265,11 @@ public:
     unsigned int f_uiGetNbSamples(void) { return m_uiNbSamples; }
     unsigned int f_uiGetSize(void) { return m_uiNbSamples * m_stFormat.nBlockAlign; }
     void f_vSetLoop(bool bLoop) { m_bLoop = bLoop; }
-    long           m_lNbUsers;
+    int            m_iNbUsers;
     unsigned char *m_p_ucData;
     unsigned int   m_uiNbSamples;
     bool           m_bLoop;
-#pragma pack(push, 1)
-    WAVEFORMATEX   m_stFormat;
-#pragma pack(pop)
+    sWaveFormat    m_stFormat;
     sFreeBuffer *m_poBuffers;
 };
 
@@ -328,7 +295,7 @@ public:
     static const int ms_iStateToStop;
     static const int ms_iStateStopped;
     CPCSound(CPCSamples *po_Samples)
-        : m_lState(ms_iStateStopped), m_p_stBuffer(NULL), m_uiPos(0), m_bDeleteWhenStopped(false), m_fVolume(1.0f), m_fPitch(1.0f), m_fFade(1.0f),
+        : m_iState(ms_iStateStopped), m_p_stBuffer(NULL), m_uiPos(0), m_bDeleteWhenStopped(false), m_fVolume(1.0f), m_fPitch(1.0f), m_fFade(1.0f),
           m_poSamples(po_Samples->f_poAddUser()), m_poProc(NULL), m_poNextWork(NULL)
     {
         usnd_vEnterCritSect(ms_pvCritSect);
@@ -346,12 +313,11 @@ public:
     virtual void fv_vDelete(void) = 0;
     virtual bool fv_bStartBuffer(void);
     virtual bool fv_bUpdate(bool bFirst);
-    virtual unsigned int fv_uiGetFlags(void) { return ms_uiBufferFlags | (DSBCAPS_CTRLVOLUME | DSBCAPS_CTRLFREQUENCY); }
     bool f_bChangeState(int iFrom, int iTo)
     {
-        return PC_fn_lCompareExchange(&m_lState, iTo, iFrom) == iFrom ? true : false;
+        return SND_fn_bCompareAndSwap(&m_iState, iFrom, iTo);
     }
-    void f_vSetState(int iState) { InterlockedExchange(&m_lState, iState); }
+    void f_vSetState(int iState) { SND_fn_vSet(&m_iState, iState); }
     void f_vStop(void)
     {
         if (f_bChangeState(ms_iStateStopped, ms_iStateStopped) || f_bChangeState(ms_iStatePlaying, ms_iStateToStop) || f_bChangeState(ms_iStateToPause, ms_iStateToStop))
@@ -371,9 +337,9 @@ public:
 
     void f_vReleaseBuffer(void)
     {
-        m_p_stBuffer->Stop();
+        fn_vStop(m_p_stBuffer);
         m_uiPos = fn_uiGetPos(m_p_stBuffer);
-        m_poSamples->f_vAddBuffer(m_p_stBuffer, fv_uiGetFlags());
+        m_poSamples->f_vAddBuffer(m_p_stBuffer);
         m_p_stBuffer = NULL;
     }
     void f_vFadeOut(void)
@@ -400,8 +366,8 @@ public:
     }
     float f_fGetVolume(void) { return m_fVolume; }
     float f_fGetPitch(void) { return m_fPitch; }
-    long                m_lState;
-    IDirectSoundBuffer *m_p_stBuffer;
+    int                 m_iState;
+    sSoundBuffer       *m_p_stBuffer;
     unsigned int        m_uiPos;
     bool                m_bDeleteWhenStopped;
     float               m_fVolume;
@@ -416,7 +382,6 @@ public:
     static CEopCallback   *ms_poProcsToDelete;
     static CEopCallback   *ms_poOldProcs;
     static void *ms_pvCritSect;
-    static unsigned int     ms_uiBufferFlags;
 };
 
 inline void fn_vDeleteOldSounds(void)
@@ -454,7 +419,6 @@ public:
     virtual ~CPCStaticSound() {}
     virtual void fv_vDelete(void) { delete this; }
     virtual bool fv_bUpdate(bool bFirst);
-    virtual unsigned int fv_uiGetFlags(void) { return ms_uiBufferFlags | (DSBCAPS_CTRLVOLUME | DSBCAPS_CTRLPAN | DSBCAPS_CTRLFREQUENCY | DSBCAPS_STATIC); }
     float f_fGetPan(void) { return m_fPan; }
     CPCStaticSound *m_poNext;
     CPCStaticSound *m_poPrev;
@@ -468,34 +432,17 @@ class CPCStreamSound : public CPCSound
 public:
     SND_M_PoolNewDelete(CPCStreamSound)
     CPCStreamSound(CPCSamples *po_Samples)
-        : CPCSound(po_Samples), m_fPan(0.5f), m_poStream(NULL), m_hEvent(NULL), m_iNbBytes(0), m_bSecondHalf(true), m_bSilent(false)
+        : CPCSound(po_Samples), m_fPan(0.5f), m_poStream(NULL), m_iNbBytes(0), m_bSecondHalf(true), m_bSilent(false)
     {
         m_pvCritSect = usnd_pvCreateCritSect();
-        m_hEvent = CreateEvent(NULL, FALSE, FALSE, NULL);
     }
     virtual ~CPCStreamSound()
     {
         usnd_vDeleteCritSect(m_pvCritSect);
-        CloseHandle(m_hEvent);
     }
     virtual void fv_vDelete(void) { delete this; }
     virtual bool fv_bStartBuffer(void);
     virtual bool fv_bUpdate(bool bFirst);
-    virtual unsigned int fv_uiGetFlags(void)
-    {
-        return ms_uiBufferFlags | (DSBCAPS_GETCURRENTPOSITION2 | DSBCAPS_CTRLPOSITIONNOTIFY | DSBCAPS_CTRLVOLUME | DSBCAPS_CTRLPAN | DSBCAPS_CTRLFREQUENCY | DSBCAPS_LOCSOFTWARE);
-    }
-    static bool fs_bSetNotify(IDirectSoundBuffer *p_stBuffer, DSBPOSITIONNOTIFY *a_stNotify, unsigned int uiNb)
-    {
-        bool bOk = true;
-        IDirectSoundNotify *p_stNotify = NULL;
-
-        if (p_stBuffer->QueryInterface(IID_IDirectSoundNotify, (void **)&p_stNotify) < 0 || p_stNotify->SetNotificationPositions(uiNb, a_stNotify) < 0)
-            bOk = false;
-        if (p_stNotify)
-            p_stNotify->Release();
-        return bOk;
-    }
     bool f_bStart(CPCStreamSample *po_Stream)
     {
         usnd_vEnterCritSect(m_pvCritSect);
@@ -524,13 +471,12 @@ public:
         }
     }
     void f_vReadStream(void);
-    bool f_bFillNextHalf(void);
-    bool f_bFillWithSilence(void);
-    bool f_bWriteHalf(void *pv_Data, unsigned int uiSize);
+    void f_vFillNextHalf(void);
+    void f_vFillWithSilence(void);
+    void f_vWriteHalf(void *pv_Data, unsigned int uiSize);
     void *m_pvCritSect;
     float            m_fPan;
     CPCStreamSample *volatile m_poStream;
-    HANDLE           m_hEvent;
     int              m_iNbBytes;
     bool             m_bSecondHalf;
     volatile bool    m_bSilent;
