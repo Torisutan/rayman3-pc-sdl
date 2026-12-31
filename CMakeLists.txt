@@ -104,6 +104,7 @@ target_compile_definitions(maplay PRIVATE DAMN_INTEL_BYTE_ORDER INTEL386)     # 
 target_compile_options(maplay PRIVATE /Zc:forScope-)
 file(WRITE "${CMAKE_BINARY_DIR}/old/iostream.h" "#include <iostream>\nusing namespace std;\n")     # maplay is older than the standard
 target_include_directories(maplay PRIVATE "${CMAKE_BINARY_DIR}/old")
-target_link_directories(Rayman3 PRIVATE "${R3_DX8}" "${R3_D3DX81}")
+target_link_options(Rayman3 PRIVATE /NODEFAULTLIB:libci)       # d3dx8.lib names the old compiler's stream library, but uses nothing of it
+target_link_directories(Rayman3 PRIVATE "${R3_D3DX81}" "${R3_DX8}")     # in this order: the SDK has an older d3dx8.lib too
 target_link_libraries(Rayman3 PRIVATE d3d8 dxguid d3dx8 ${AVFORMAT} ${AVCODEC} ${AVUTIL} bcrypt
     legacy_stdio_definitions winmm shlwapi ole32 uuid)

@@ -35,7 +35,7 @@ coordinates from the vertex or from the normal in camera space, with a matrix. F
 The order within step 1: states and stages, matrices and lights, textures and surfaces, buffers and draws, last the device and the window. After each,
 the sessions must show the same calls.
 
-Done: states and stages, matrices and lights, textures (with palettes and rendering into a texture). Open: the plain surfaces of `PC_Surface.c`
+Done: states and stages, matrices and lights, textures (with palettes and rendering into a texture), pictures (loading, fades, shots). Open: the plain surfaces of `PC_Surface.c`
 and `PC_DisplayMode.c`, the shots of `PC_Device.c`, then buffers and draws, device and window.
 
 ## To watch

@@ -50,6 +50,12 @@ then (`menu_00`, `fact_22`) and match in the next run: a difference is repeated 
 `menu_00` strayed in 2 of 12 runs on 2026-12-30 (from 720 or 770 on, about 100 to 160 pictures, the same number of calls), on both machines; in the third case (163 pictures from 720 on) it was retail, ours was the same as five more runs of each; for the first two it is not known:
 keep the trace (`R3_TRACE=700-900`) when it happens again. What strays, found on 2026-12-31: one moving object starts its motion at a picture from 730 to 835 (the faster the machine runs, the later), always a step of 5, and stops at 882; draws and calls stay the same, and one start always gives the same pictures. 48 runs of retail had 13 outcomes, each with its own start (the latest is after 810); runs on a busy machine started early. How often a pair differs says nothing by itself (0 of 3, then 5 of 5 on one day): when in doubt, the port before the change and the new one in turn, each beside retail, 8 rounds (6 and 4 differed that day). So keep the `.frames` of several runs of both and compare those with the same start; a start with other pictures than in retail is the finding. Of eight runs of the port seven were the same as one of retail, the eighth started at 760, which retail did not show (755 and 770 it did). "0 differ" counts only with all pictures (1000, `moves` 1910): `R3_SECONDS=200` for `levels.py`, and nothing beside it on the same machine.
 
+The calls do not show what is in a texture. So `run.c` writes a hash of all levels of each texture at its first use to `PROGRAM.textures`, and
+`wine.py` compares these too. That matters: until 2026-12-31 the port was linked with the `d3dx8.lib` of the DirectX 8.0 SDK, retail has the one of 8.1;
+the old one reduces and compresses textures differently (60 of 62 differed). Not covered: what the game writes into vertex buffers and into
+textures after their first use. Drawn with real pixels, the first 900 pictures of `moves` are equal but for a flying creature of a few pixels
+(704 to 779), which differs between two runs of retail as well.
+
 The transitions between levels are gone (last in 1a4e191): in retail `fn_vSetDoTransition` is only called with 0 (0x004450cf, 0x00447cbd) and nothing
 else writes the variable, so the game never begins one and its second thread is never woken. The levels' `transit.lvl` is read all the same, it holds
 the world and its main characters: `fn_bLevelHasTransitionMemory` stays.

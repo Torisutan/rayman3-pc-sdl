@@ -478,7 +478,55 @@ M_Hook(42, SetMaterial, (void *d, const float *m), (d, m), fn_vTrace("SetMateria
 M_Hook(44, SetLight, (void *d, DWORD i, const DWORD *l), (d, i, l), fn_vTrace("SetLight %lu type %lu%s", i, l[0], fn_szLight(l)))
 M_Hook(46, LightEnable, (void *d, DWORD i, BOOL b), (d, i, b), fn_vTrace("LightEnable %lu %d", i, b))
 M_Hook(50, SetRenderState, (void *d, DWORD t, DWORD v), (d, t, v), fn_vTrace("SetRenderState %lu %lx", t, v))
-M_Hook(61, SetTexture, (void *d, DWORD i, void *t), (d, i, t), fn_vTrace("SetTexture %lu %s", i, fn_szObject(t)))
+/* what is in a texture when it is used first, all levels: a line in PROGRAM.textures. The calls do not show it. */
+static FILE *gs_pTextures;
+static void fn_vContents(void *pvTexture, const char *szObject)
+{
+    void **pfn = *(void ***)pvTexture;
+    DWORD a_dwDesc[8], dwHash = 2166136261u, dwLevels = ((DWORD (WINAPI *)(void *))pfn[13])(pvTexture), l, x, y, dwRow, dwRows;
+    struct { int iPitch; BYTE *p; } stLock;
+
+    for (l = 0; l < dwLevels; l++)
+    {
+        if (((HRESULT (WINAPI *)(void *, DWORD, DWORD *))pfn[14])(pvTexture, l, a_dwDesc) < 0 || a_dwDesc[2] & 3)
+            return;                                 /* drawn into: nothing to read */
+        dwRow = a_dwDesc[6], dwRows = a_dwDesc[7];
+        switch (a_dwDesc[0])
+        {
+        case 20: dwRow *= 3; break;                                         /* R8G8B8 */
+        case 21: case 22: dwRow *= 4; break;                                /* A8R8G8B8, X8R8G8B8 */
+        case 23: case 24: case 25: case 26: dwRow *= 2; break;              /* 16 bits */
+        case 41: break;                                                     /* P8 */
+        case 0x31545844: dwRow = (dwRow + 3) / 4 * 8, dwRows = (dwRows + 3) / 4; break;                     /* DXT1 */
+        case 0x33545844: case 0x35545844: dwRow = (dwRow + 3) / 4 * 16, dwRows = (dwRows + 3) / 4; break;   /* DXT3, DXT5 */
+        default: fprintf(gs_pTextures, "%s format not read\n", szObject); return;
+        }
+        if (((HRESULT (WINAPI *)(void *, DWORD, void *, void *, DWORD))pfn[16])(pvTexture, l, &stLock, NULL, 0x8010) < 0)   /* READONLY, NO_DIRTY_UPDATE */
+        {
+            fprintf(gs_pTextures, "%s cannot be locked\n", szObject);
+            return;
+        }
+        for (y = 0; y < dwRows; y++)
+            if (a_dwDesc[0] == 22)                  /* the fourth byte of X8R8G8B8 means nothing */
+                for (x = 0; x < dwRow; x += 4)
+                    dwHash = fn_dwHash(dwHash, stLock.p + y * stLock.iPitch + x, 3);
+            else
+                dwHash = fn_dwHash(dwHash, stLock.p + y * stLock.iPitch, dwRow);
+        ((HRESULT (WINAPI *)(void *, DWORD))pfn[17])(pvTexture, l);
+    }
+    fprintf(gs_pTextures, "%s %08lx\n", szObject, dwHash);
+    fflush(gs_pTextures);
+}
+static const char *fn_szTexture(void *pvTexture)
+{
+    int iUsed = gs_iUsed;
+    const char *sz = fn_szObject(pvTexture);
+
+    if (pvTexture && gs_iUsed != iUsed && gs_pTextures && fn_bMain())
+        fn_vContents(pvTexture, sz);
+    return sz;
+}
+M_Hook(61, SetTexture, (void *d, DWORD i, void *t), (d, i, t), fn_vTrace("SetTexture %lu %s", i, fn_szTexture(t)))
 M_Hook(63, SetTextureStageState, (void *d, DWORD i, DWORD t, DWORD v), (d, i, t, v), fn_vTrace("SetTextureStageState %lu %lu %lx", i, t, v))
 M_Hook(70, DrawPrimitive, (void *d, DWORD t, UINT f, UINT n), (d, t, f, n), gs_dwDraws++; fn_vTrace("DrawPrimitive %lu %u %u", t, f, n))
 M_Hook(71, DrawIndexedPrimitive, (void *d, DWORD t, UINT m, UINT v, UINT f, UINT n), (d, t, m, v, f, n), gs_dwDraws++; fn_vTrace("DrawIndexedPrimitive %lu %u %u %u %u", t, m, v, f, n))
@@ -1024,6 +1072,8 @@ BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, void *pvUnused)
         }
         sprintf(szPath, "%s.frames", gs_szProgram);
         gs_pFrames = fopen(szPath, "w");
+        sprintf(szPath, "%s.textures", gs_szProgram);
+        gs_pTextures = fopen(szPath, "w");
         if (GetEnvironmentVariableA("R3_STACK", szValue, sizeof(szValue)))
             sscanf(szValue, "%ld:%ld", &gs_lStackFrame, &gs_lStackFirst);
         if (GetEnvironmentVariableA("R3_TRACE", szValue, sizeof(szValue)) && sscanf(szValue, "%ld-%ld", &gs_lTraceFirst, &gs_lTraceLast) == 2)
