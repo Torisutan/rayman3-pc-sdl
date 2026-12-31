@@ -210,7 +210,7 @@ void PLD_fn_vLoadFix(void)
     PLD_M_vRead(unsigned long, ulClass);
     if (ulClass != g_ulEngineClass)
     {
-        sprintf(szBuffer, "fix data class (%08x) does not match engine class (%08x)", ulClass, g_ulEngineClass);
+        sprintf(szBuffer, "fix data class (%08lx) does not match engine class (%08lx)", ulClass, g_ulEngineClass);
         Erm_fn_vShowError("error", szBuffer);
     }
     g_pcFixTimeStamp = (int)p_cAddress;
@@ -456,7 +456,7 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
     PLD_M_vRead(unsigned long, ulClass);
     if (ulClass != g_ulEngineClass)
     {
-        sprintf(szError, "level data class (%08x) does not match engine class (%08x)", ulClass, g_ulEngineClass);
+        sprintf(szError, "level data class (%08lx) does not match engine class (%08lx)", ulClass, g_ulEngineClass);
         Erm_fn_vShowError("error", szError);
     }
     g_pcLvlTimeStamp = (int)p_cAddress;

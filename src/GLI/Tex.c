@@ -318,7 +318,7 @@ void GLI_vPrintTextureError(struct GLI_tdstTexture_ *p_stTexture, long lError, c
 {
     char szMessage[128];
 
-    sprintf(szMessage, "texture.c :%s : %X -> ", szText, lError);
+    sprintf(szMessage, "texture.c :%s : %lX -> ", szText, lError);
     if (p_stTexture)
         Erm_fn_v_PrintErrMsg(szMessage, p_stTexture->szFileName);
     else
