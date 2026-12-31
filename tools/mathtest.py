@@ -11,6 +11,7 @@ import concurrent.futures as cf
 import json
 import os
 import re
+import hashlib
 import subprocess
 import sys
 
@@ -157,22 +158,43 @@ def build_sse():
     exe = os.path.join(OUT, "sse.exe")
     env, path = msvc()
     cl = tool("cl.exe", path)
-    headers = max(os.path.getmtime(os.path.join(r, f)) for d in ("include", "src") for r, _, fs in os.walk(os.path.join(ROOT, d))
-                  for f in fs if f.lower().endswith((".h", ".hpp")))
+    # an object is kept while its source, the headers it used, the compiler, the flags and the set of all headers are the same: a new
+    # header could be found before an old one of the same name
+    headers = sorted(os.path.join(r, f).lower() for d in ("include", "src") for r, _, fs in os.walk(os.path.join(ROOT, d))
+                     for f in fs if not f.lower().endswith((".c", ".cpp")))
+    digests = {}
+
+    def digest(f):
+        if f not in digests:
+            digests[f] = hashlib.sha1(open(f, "rb").read()).hexdigest() if os.path.exists(f) else "none"
+        return digests[f]
+    common = "\n".join([cl, str(os.path.getmtime(cl)), env.get("INCLUDE", "")] + FLAGS + headers)
+
+    def key(src, uses):
+        return hashlib.sha1("\n".join([common, digest(src)] + [u + digest(u) for u in uses]).encode()).hexdigest()
 
     def job(src):
         obj = os.path.join(OUT, "sse", re.sub(r"[\\/]", "_", os.path.relpath(src, ROOT))[:-2] + ".obj")
-        if not os.path.exists(obj) or os.path.getmtime(obj) < max(headers, os.path.getmtime(src)):
-            p = subprocess.run([cl] + FLAGS + ["/Fo" + obj, src], env=env, capture_output=True, text=True, errors="replace")
+        kept = obj + ".uses"
+        old = open(kept, encoding="utf-8").read().split("\n") if os.path.exists(kept) and os.path.exists(obj) else [""]
+        if old[0] != key(src, old[1:]):
+            if os.path.exists(kept):
+                os.remove(kept)
+            p = subprocess.run([cl] + FLAGS + ["/showIncludes", "/Fo" + obj, src], env=env, capture_output=True, text=True, errors="replace")
             if p.returncode:
-                return src, None, next((x for x in p.stdout.splitlines() if "error" in x), p.stdout[-300:])
+                return src, None, next((x for x in p.stdout.splitlines() if re.search(r"error [A-Z]+\d+", x)), p.stdout[-300:])
+            uses = sorted({os.path.normpath(os.path.join(ROOT, m)).lower() for m in re.findall(r"(?m)^[^()\n]*:[ ]+(\S.*?)\s*$", p.stdout)})
+            uses = [u for u in uses if u.startswith(ROOT.lower() + os.sep) and os.path.exists(u)]
+            open(kept, "w", encoding="utf-8").write("\n".join([key(src, uses)] + uses))
+            compiled.append(src)
         return src, obj, ""
+    compiled = []
     os.makedirs(os.path.join(OUT, "sse"), exist_ok=True)
     sources = [os.path.join(r, f) for r, _, fs in os.walk(os.path.join(ROOT, "src")) for f in fs if f.lower().endswith(".c")]
-    with cf.ThreadPoolExecutor(6) as ex:
+    with cf.ThreadPoolExecutor(int(os.environ.get("R3_JOBS") or 6)) as ex:
         done = list(ex.map(job, sources + [TEST]))
     bad = [log.replace(ROOT + os.sep, "") for _, obj, log in done if not obj]
-    print("sse: %d of %d files not compiled\n%s" % (len(bad), len(done), "\n".join("  " + x[:170] for x in bad[:12])))
+    print("sse: %d compiled again, %d of %d files not compiled\n%s" % (len(compiled), len(bad), len(done), "\n".join("  " + x[:170] for x in bad[:12])))
     link(tool("link.exe", path), env, exe, [o for _, o, _ in done if o],
          [n + ".lib" for n in LIBS] + ["/safeseh:no"])
     return exe
