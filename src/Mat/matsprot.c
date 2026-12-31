@@ -595,7 +595,7 @@ unsigned char MAT_fn_bAreRotationEquivalent(struct MAT_tdstTransformation_* _hTr
         hSource2 = _hTransform2;
 
     if (bUseEps)
-        return MAT_fn_bAreEquivalentWithEps(hSource1, hSource2, 0.0001f);
+        return MAT_fn_bAreEquivalentWithEps(hSource1, hSource2, MTH_C_EpsilonPlus);
     else
         return MAT_fn_bAreEquivalent(hSource1, hSource2);
 }

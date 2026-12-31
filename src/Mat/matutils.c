@@ -175,7 +175,7 @@ void MAT_fn_vZoom(struct MAT_tdstTransformation_* _hTransform, float _xZoomFacto
 {
     struct MTH4D_tdstMatrix_* p_stMatrix;
 
-    if (MTH_M_bEqualWithEpsilon(_xZoomFactor, 1.0f, 0.0001f))
+    if (MTH_M_bEqualWithEpsilon(_xZoomFactor, 1.0f, MTH_C_EpsilonPlus))
         return;
 
     p_stMatrix = &_hTransform->stTransformMatrix;

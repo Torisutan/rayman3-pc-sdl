@@ -198,7 +198,7 @@ static unsigned int uiSeed;
     X(MAT_fn_vGetRotationMatrix, "r.........", MAT_fn_vGetRotationMatrix(v, v + 21)) \
     X(MAT_fn_vSetRotationMatrix, "rnnn", MAT_fn_vSetRotationMatrix(v, v + 21)) \
     X(MAT_fn_vSetZoom, "rp", MAT_fn_vSetZoom(v, v[21])) \
-    X(MAT_fn_vRemoveScale, "rr", MAT_fn_vRemoveScale(v, v + 21)) \
+    X(MAT_fn_vRemoveScale, "rr", (fn_vAvoidBug99(), MAT_fn_vRemoveScale(v, v + 21))) \
     X(MAT_fn_vSetScale, "rppp", MAT_fn_vSetScale(v, v + 21)) \
     X(MAT_fn_v_MatrixToQuat, "r....", MAT_fn_v_MatrixToQuat(v + 1, v + 21, v + 22, v + 23, v + 24)) \
     X(MAT_fn_vQuatToMatrix, "................uuuu", MAT_fn_vQuatToMatrix(v, v[16], v[17], v[18], v[19])) \
@@ -206,7 +206,7 @@ static unsigned int uiSeed;
     X(MAT_fn_vApplyOnVertex, "...mccc", MAT_fn_vApplyOnVertex(v, v + 3, v + 24)) \
     X(MAT_fn_vComposeWithoutTranslation, "rrr", MAT_fn_vComposeWithoutTranslation(v, v + 21, v + 42)) \
     X(MAT_fn_vNormalize, "r", MAT_fn_vNormalize(v)) \
-    X(MAT_fn_bAreRotationEquivalent, "rr", l = MAT_fn_bAreRotationEquivalent(v, v + 21)) \
+    X(MAT_fn_bAreRotationEquivalent, "rr", (fn_vAvoidBug98(lRecord), l = MAT_fn_bAreRotationEquivalent(v, v + 21))) \
     X(POS_fn_vMulMatrixVertex, "...rccc", POS_fn_vMulMatrixVertex(v, v + 3, v + 24)) \
     X(POS_fn_vMulMatrixVector, "...rccc", POS_fn_vMulMatrixVector(v, v + 3, v + 24)) \
     X(POS_fn_vRotateVector, "...rccc", POS_fn_vRotateVector(v, v + 3, v + 24)) \
@@ -343,6 +343,29 @@ static unsigned int fn_uiSum(unsigned int uiSum, unsigned int uiWord)
     for (i = 0; i < 4; i++, uiWord >>= 8)
         uiSum = ((uiSum ^ (uiWord & 0xFF)) * 16777619U) & 0xFFFFFFFFU;
     return uiSum;
+}
+
+/* The port has corrected two functions (docs/BUGS.md, 98 and 99). They get numbers with which the bug of retail makes no difference:
+ * a transformation is its type, four columns of 4 words, the last one the position, and the scale. */
+static void fn_vAvoidBug99(void)
+{
+    if (((long *)v)[21] == 8)       /* the scale along other axes: read from the destination, whose position stays */
+        memcpy(v + 13, v + 34, 8 * sizeof(F));
+}
+
+/* three of four records compare a transformation with itself, a third of these with another z */
+static void fn_vAvoidBug98(long lRecord)
+{
+    if (((long *)v)[0] == 8)        /* 99 again, by way of the stack */
+        ((long *)v)[0] = 7;
+    if (((long *)v)[21] == 8)
+        ((long *)v)[21] = 7;
+    v[15] = v[13];                  /* z is compared with x */
+    v[36] = v[34];
+    if (lRecord & 3)
+        memcpy(v + 21, v, 21 * sizeof(F));
+    if ((lRecord & 3) == 3)
+        v[36] += 1.0f;
 }
 
 /* runs one record; a double result goes into the last words but one, a whole number or a float into the last */

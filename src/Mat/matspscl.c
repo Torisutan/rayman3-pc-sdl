@@ -218,10 +218,11 @@ void MAT_fn_vRemoveScale(struct MAT_tdstTransformation_* _hDest, struct MAT_tdst
         break;
     case MAT_eTransform_ComplexRotationScale:
         p_stMatrix = &_hDest->stTransformMatrix;
-        MAT_vQuatToMatrix(&TmpMat, &_hDest->stScaleVector);
+        MAT_vQuatToMatrix(&TmpMat, &_hSource->stScaleVector);   /* FIX(BUGS.md#99) */
         MTH4D_vCopyVector(&p_stMatrix->stCol_0, &TmpMat.stCol_0);
         MTH4D_vCopyVector(&p_stMatrix->stCol_1, &TmpMat.stCol_1);
         MTH4D_vCopyVector(&p_stMatrix->stCol_2, &TmpMat.stCol_2);
+        _hDest->stTransformMatrix.stCol_3 = _hSource->stTransformMatrix.stCol_3;
         MTH4D_vSetVector(&_hDest->stScaleVector, 1.0f, 1.0f, 1.0f, 1.0f);
         _hDest->eType = MAT_eTransform_Rotation;
         break;

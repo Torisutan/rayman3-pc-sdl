@@ -1116,3 +1116,8 @@ FUN_00584060	INO_fn_vFree	use
 FUN_005849d0	INO_PC_fn_bEnumEffectsCallback	use
 FUN_00584c60	INO_PC_fn_vInitForceFeedBack	use
 FUN_005864a0	INO_PC_fn_xGetJoyAxisValue	use
+FUN_005886f0	MTH4D_fn_vRotateVectorWithoutBuffer	use
+FUN_00588d50	MTH4D_fn_vMulScalarVector	use
+FUN_00589020	MTH4D_fn_vTransposeRotation	use
+FUN_00588de0	MTH4D_fn_vInvertMatrix	use
+FUN_0058a480	MAT_fn_vComputeTransformationType	use
