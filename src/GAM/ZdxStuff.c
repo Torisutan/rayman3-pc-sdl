@@ -47,7 +47,7 @@ __inline unsigned char fn_bIsCharacterInGeoObj(struct HIE_tdstSuperObject_* _hCh
     struct MTH3D_tdstVector_ stPoint;
     struct MAT_tdstTransformation_ stMatrix;
 
-    if ((unsigned char)((_hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) ? 1 : 0) != 1)
+    if ((unsigned char)((_hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & GAM_C_Active) ? 1 : 0) != 1)
         return 0;
     MAT_fn_vInvert(&stMatrix, _p_stMatrix);
     MAT_fn_vApplyOnVertex(&stPoint, &stMatrix, (struct MTH3D_tdstVector_*)&_hCharacter->hGlobalMatrix->stTransformMatrix.stCol_3);
@@ -115,14 +115,14 @@ struct GMT_tdstGameMaterial_* fn_hIsTypeExistsInGeoObj(struct COL_tdstCollideObj
     {
         switch (COL_xGetElementType(_hGeoObj, xNbElements))
         {
-        case 1:
+        case GEO_C_xElementIndexedTriangles:
             COL_vGetGameMaterialOfIndexedTriangles(_hGeoObj, xNbElements, &hGMT);
             if (GMT_fn_xMultipleTestCollideIdentifierFromGameMaterial(hGMT, _wMaterialMask))
             {
                 return hGMT;
             }
             break;
-        case 7:
+        case GEO_C_xElementSpheres:
         {
             xIndexMax = COL_lGetIndexedSphereNbSpheres(_hGeoObj, xNbElements);
             for (xIndex = 0; xIndex < xIndexMax; xIndex++)
@@ -135,7 +135,7 @@ struct GMT_tdstGameMaterial_* fn_hIsTypeExistsInGeoObj(struct COL_tdstCollideObj
             }
             break;
         }
-        case 8:
+        case GEO_C_xElementAlignedBoxes:
         {
             xIndexMax = COL_lGetAlignedBoxNbBoxes(_hGeoObj, xNbElements);
             for (xIndex = 0; xIndex < xIndexMax; xIndex++)
@@ -148,7 +148,7 @@ struct GMT_tdstGameMaterial_* fn_hIsTypeExistsInGeoObj(struct COL_tdstCollideObj
             }
             break;
         }
-        case 0:
+        case GEO_C_xElementNULL:
             break;
         }
     }

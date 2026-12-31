@@ -237,7 +237,7 @@ struct tdstNodeInterpret_* fn_p_stHierarchySon(struct HIE_tdstSuperObject_* p_Su
     if (h_Dynam) {
         pstDynamic = fn_p_stDynamGetDynamics(h_Dynam);
         if (pstDynamic) {
-            if (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 4 ? 1 : 0) {
+            if (pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & DNM_C_ComplexSize ? 1 : 0) {
                 if (pstDynamic->m_tdstDynamicsComplexBlock.m_hPlatform == hFather) {
                     *p_lValue = 1;
                 }
@@ -455,8 +455,8 @@ struct tdstNodeInterpret_* fn_p_stTooFarCondition(struct HIE_tdstSuperObject_* p
     else {
         param0 = hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_StandardGame;
         if (param0) {
-            if (param0->ulCustomBits & 0x4c0000)
-                *p_lValue = (unsigned char)((param0->ucMiscFlags & 0x80) ? 1 : 0);
+            if (param0->ulCustomBits & (GAM_C_CustBitNoAnimPlayerWhenTooFar | GAM_C_CustBitNoAIWhenTooFar | GAM_C_CustBitNoMecaWhenTooFar))
+                *p_lValue = (unsigned char)((param0->ucMiscFlags & GAM_C_TooFar) ? 1 : 0);
             else
                 *p_lValue = 0;
         }

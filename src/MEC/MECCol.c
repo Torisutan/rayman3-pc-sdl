@@ -264,40 +264,40 @@ void MEC_fn_vFillCollisionReport(struct DNM_stDynamics* p_stDynamic)
 {
     struct DNM_stReport* p_stReport;
 
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4000) ? 1 : 0)
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & DNM_C_CollisionReport) ? 1 : 0)
     if (g_stReport.m_ulCurrSurfaceState)
     {
         p_stReport = p_stDynamic->m_tdstDynamicsBaseBlock.m_pstReport;
 
         memcpy(&p_stReport->m_stObstacle, &g_stReport.m_stObstacle, sizeof(struct DNM_stObstacle));
 
-        if (g_stReport.m_ulCurrSurfaceState & 0x10000)
+        if (g_stReport.m_ulCurrSurfaceState & C_WOT_ulMobile)
         {
-            p_stReport->m_ulCurrSurfaceState |= 0x10000;
+            p_stReport->m_ulCurrSurfaceState |= C_WOT_ulMobile;
             memcpy(&p_stReport->m_stCharacter, &g_stReport.m_stCharacter, sizeof(struct DNM_stObstacle));
         }
 
-        if (g_stReport.m_ulCurrSurfaceState & 0x40)
+        if (g_stReport.m_ulCurrSurfaceState & C_WOT_ulWater)
         {
-            p_stReport->m_ulCurrSurfaceState |= 0x40;
+            p_stReport->m_ulCurrSurfaceState |= C_WOT_ulWater;
             memcpy(&p_stReport->m_stWater, &g_stReport.m_stWater, sizeof(struct DNM_stObstacle));
         }
 
-        if (g_stReport.m_ulCurrSurfaceState & 0x1)
+        if (g_stReport.m_ulCurrSurfaceState & C_WOT_ulGround)
         {
-            p_stReport->m_ulCurrSurfaceState |= 0x1;
+            p_stReport->m_ulCurrSurfaceState |= C_WOT_ulGround;
             memcpy(&p_stReport->m_stGround, &g_stReport.m_stGround, sizeof(struct DNM_stObstacle));
         }
 
-        if (g_stReport.m_ulCurrSurfaceState & 0x4)
+        if (g_stReport.m_ulCurrSurfaceState & C_WOT_ulWall)
         {
-            p_stReport->m_ulCurrSurfaceState |= 0x4;
+            p_stReport->m_ulCurrSurfaceState |= C_WOT_ulWall;
             memcpy(&p_stReport->m_stWall, &g_stReport.m_stWall, sizeof(struct DNM_stObstacle));
         }
 
-        if (g_stReport.m_ulCurrSurfaceState & 0x10)
+        if (g_stReport.m_ulCurrSurfaceState & C_WOT_ulCeiling)
         {
-            p_stReport->m_ulCurrSurfaceState |= 0x10;
+            p_stReport->m_ulCurrSurfaceState |= C_WOT_ulCeiling;
             memcpy(&p_stReport->m_stCeil, &g_stReport.m_stCeil, sizeof(struct DNM_stObstacle));
         }
     }

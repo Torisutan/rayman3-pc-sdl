@@ -13,7 +13,10 @@ void GLI_xClearViewingList(void);
 #define C_lMaxLightInViewport   50
 #define GLI_C_lAllIsEnable 0xFFFFFFFF
 #define GLI_C_lDrawNothing							0x200000
+#define GLI_C_lHasDynShadow							0x4000		/* material: its elements get a shadow volume */
+#define GLI_C_lHasNoMirror							0x10000000	/* sector: no mirror in it to look for */
 #define GLI_C_lHasNotSinusEffect					0x80000000
+#define GLI_C_lIsDynShadowSensitive					0x200
 #define GLI_C_lIsNotChromed							0x400000
 #define GLI_C_lIsNotDrawingInMirror					0x2000000
 #define GLI_C_lIsNotDrawingSuperObjectBoundingVolume 2048

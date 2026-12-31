@@ -22,6 +22,9 @@ WINDOWS = re.compile(r"\b(?:CreateFile|GetPrivateProfile\w+|CreateThread|Message
                      r"GetTempPath|FindFirstFile|GetModuleHandle|SetThreadPriority|GetSystemTimeAsFileTime|Sleep(?= *\())A?\b|#include <(?:windows|mmsystem)\.h>")
 INNER = re.compile(r"(?m)^[ \t]+(?!return\b)(?:extern [^\n;]*|(?:unsigned |struct )?\w+[ \t*]+(?:__stdcall |__cdecl )?(?:FUN_\w+|\w*_fn_\w+)[ \t]*\([^\n;()]*(?:\b(?:void|int|long|char|float|short)\b|\*)[^\n;()]*\));")
 
+# a case that is a number; a mask in hexadecimal; a field compared with or set to more than 0 and 1
+RAW = re.compile(r"\bcase\s+(?:0x[0-9a-fA-F]+|\d+)(?=\s*:)|\w\)?\s*(?:&|\|=|&=)\s*~?\(?0x[0-9a-fA-F]+|(?:->|\.)\w+\s*[=!]?=\s*(?:0x[0-9a-fA-F]+|[2-9]|\d\d+)\b(?!\.)")
+
 
 def bare(text):
     """without comments; line ends kept"""
@@ -50,6 +53,7 @@ def measure():
         count("calls of the folded empty function", p, len(re.findall(r"\bFUN_00401100\b", t)))
         count("inline assembly", p, len(re.findall(r"\b__?asm\b", t)))
         count("volatile, register", p, len(re.findall(r"\b(?:volatile|register)\b", t)))
+        count("raw values", p, len(RAW.findall(t)) if source else 0)
         count("files outside Specif that use Windows", p, int(source and "/specif/" not in p.lower() and bool(WINDOWS.search(t))))
     result = collections.OrderedDict([("generic names", len(seen))])
     result.update(total)

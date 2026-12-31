@@ -241,11 +241,11 @@ void GEO_vGetNormalOfGeometricObjectElement(ACP_tdxHandleOfObject hObject, ACP_t
     p_stNormal->xX = 0.0f; p_stNormal->xY = 0.0f; p_stNormal->xZ = 0.0f;
 
     switch (hObject->d_xListOfElementsTypes[xElementIndex]) {
-        case 1:
+        case GEO_C_xElementIndexedTriangles:
             param1 = (struct GEO_tdstElementIndexedTriangles_*)hObject->d_stListOfElements[xElementIndex];
             MTH3D_M_vCopyVector(p_stNormal, &param1->d_stListOfFacesNormals[xDataElementIndex]);
             break;
-        case 2:
+        case GEO_C_xElementFaceMapDescriptors:
             param0 = (struct GEO_tdstElementFaceMapDescriptors_*)hObject->d_stListOfElements[xElementIndex];
             MTH3D_M_vCopyVector(p_stNormal, &param0->d_stListOfFacesNormals[xDataElementIndex]);
             break;
@@ -392,25 +392,25 @@ ACP_tdxIndex GEO_xGetParallelBoxIndexOfElement(ACP_tdxHandleOfObject hObject, AC
 {
     switch (hObject->d_xListOfElementsTypes[xIndexElement])
     {
-        case 1:
+        case GEO_C_xElementIndexedTriangles:
             return ((struct GEO_tdstElementIndexedTriangles_*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
-        case 2:
+        case GEO_C_xElementFaceMapDescriptors:
             return ((struct GEO_tdstElementFaceMapDescriptors_*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
-        case 3:
+        case GEO_C_xElementSprites:
             return ((struct GEO_tdstElementSprite_*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
-        case 4:
+        case GEO_C_xElementTMeshes:
             return ((struct GEO_tdstElementTMeshes_*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
-        case 5:
+        case GEO_C_xElementPoints:
             return ((struct GEO_tdstElementPoints_*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
-        case 6:
+        case GEO_C_xElementLines:
             return ((struct GEO_tdstElementLines_*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
-        case 7:
+        case GEO_C_xElementSpheres:
             return ((struct GEO_tdstElementSpheres_*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
-        case 8:
+        case GEO_C_xElementAlignedBoxes:
             return ((struct GEO_tdstElementAlignedBoxes_*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
-        case 9:
+        case GEO_C_xElementCones:
             return ((struct GEO_tdstElementCones_*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
-        case 0:
+        case GEO_C_xElementNULL:
         default:
             return -1;
     }

@@ -383,17 +383,17 @@ struct tdstNodeInterpret_* fn_p_stSetLocalLight(struct HIE_tdstSuperObject_* p_S
         if (bLocalLight) {
             SECT_fn_vIsolateDNMLightsListNode(fn_hMSLightGetLightNodeInSector(hMSLight));
             if (bOnlyLocalLight)
-                p_SuperObjPersoTreated->ulFlags |= 0x20000;
+                p_SuperObjPersoTreated->ulFlags |= HIE_C_Flag_ExcluLight;
             else
-                p_SuperObjPersoTreated->ulFlags &= ~0x20000;
+                p_SuperObjPersoTreated->ulFlags &= ~HIE_C_Flag_ExcluLight;
             fn_vMSLightSetLocalLight(hMSLight, 1);
             fn_vMSLightSetOnlyLocalLight(hMSLight, bOnlyLocalLight);
         } else {
         hSector = GAM_fn_hGetCurrentSector(p_SuperObjPersoTreated);
         if (bOnlyLocalLight)
-            p_SuperObjPersoTreated->ulFlags |= 0x20000;
+            p_SuperObjPersoTreated->ulFlags |= HIE_C_Flag_ExcluLight;
         else
-            p_SuperObjPersoTreated->ulFlags &= ~0x20000;
+            p_SuperObjPersoTreated->ulFlags &= ~HIE_C_Flag_ExcluLight;
         if (hSector) {
             SECT_fn_vIsolateDNMLightsListNode(fn_hMSLightGetLightNodeInSector(hMSLight));
             SECT_fn_vAddTailDNMLightsListNode(hSector, fn_hMSLightGetLightNodeInSector(hMSLight));
@@ -484,7 +484,7 @@ struct tdstNodeInterpret_* fn_p_stCapabilityProcedure(struct HIE_tdstSuperObject
     struct tdstEngineObject_* hCharacter;
     eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
-    hCharacter = hNewSuperObjPerso->ulTypeOfLinkedObject != 2 ? 0 : hNewSuperObjPerso->hLinkedObject.p_stCharacter;
+    hCharacter = hNewSuperObjPerso->ulTypeOfLinkedObject != HIE_C_ulActor ? 0 : hNewSuperObjPerso->hLinkedObject.p_stCharacter;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     ubf32Capabilities = stParam.uDummy.uParam.ulValue;
     switch (eProcedureId) {
@@ -922,7 +922,7 @@ struct tdstNodeInterpret_* fn_p_stTractionFactorProcedure(struct HIE_tdstSuperOb
     if (!hNewSuperObjPerso->ulTypeOfLinkedObject && !hNewSuperObjPerso->ulTypeOfLinkedObject && !hNewSuperObjPerso->ulTypeOfLinkedObject)
     {
     }
-    hCharacter = hNewSuperObjPerso->ulTypeOfLinkedObject != 2 ? 0 : hNewSuperObjPerso->hLinkedObject.p_stCharacter;
+    hCharacter = hNewSuperObjPerso->ulTypeOfLinkedObject != HIE_C_ulActor ? 0 : hNewSuperObjPerso->hLinkedObject.p_stCharacter;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     ucTractionFactor = (unsigned char)stParam.uDummy.uParam.ulValue;
     switch (eProcedureId) {
@@ -1279,7 +1279,7 @@ struct tdstNodeInterpret_* fn_p_stSetTooFarLimit(struct HIE_tdstSuperObject_* p_
     struct tdstEngineObject_* hCharacter;
     enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
-    hCharacter = hNewSuperObjPerso->ulTypeOfLinkedObject != 2 ? 0 : hNewSuperObjPerso->hLinkedObject.p_stCharacter;
+    hCharacter = hNewSuperObjPerso->ulTypeOfLinkedObject != HIE_C_ulActor ? 0 : hNewSuperObjPerso->hLinkedObject.p_stCharacter;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     lValue = stParam.uDummy.uParam.lValue;
     if (hCharacter && hCharacter->h_StandardGame)
@@ -1296,7 +1296,7 @@ struct tdstNodeInterpret_* fn_p_stSetTransparencyZone(struct HIE_tdstSuperObject
     struct tdstEngineObject_* hCharacter;
     enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
-    hCharacter = hNewSuperObjPerso->ulTypeOfLinkedObject != 2 ? 0 : hNewSuperObjPerso->hLinkedObject.p_stCharacter;
+    hCharacter = hNewSuperObjPerso->ulTypeOfLinkedObject != HIE_C_ulActor ? 0 : hNewSuperObjPerso->hLinkedObject.p_stCharacter;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     lValueMin = stParam.uDummy.uParam.lValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -2175,9 +2175,9 @@ struct tdstNodeInterpret_ *fn_p_stSHWSetDynShadow(struct HIE_tdstSuperObject_ *p
 	case eProc_SetDynShadowSensitive:
 		M_EvalNextParameter(&stParam);
 		if (M_GetSetParam_ucValue(&stParam))
-			hNewSuperObjPerso->lDrawModeMask |= 0x200;
+			hNewSuperObjPerso->lDrawModeMask |= GLI_C_lIsDynShadowSensitive;
 		else
-			hNewSuperObjPerso->lDrawModeMask &= ~0x200;
+			hNewSuperObjPerso->lDrawModeMask &= ~GLI_C_lIsDynShadowSensitive;
 		break;
 	default:
 		M_AIFatalError(E_uwAIFatalNotValidFunction);

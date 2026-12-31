@@ -3,6 +3,7 @@
 #include "GAM.h"
 #include "MEC.h"
 #include "SCT.h"
+#include "SPO/HieConst.h"
 
 void fn_vSuperObjectSetLastCollidedCharacter(struct HIE_tdstSuperObject_* hCharacter, struct HIE_tdstSuperObject_* _h_LastCollidedCharacter)
 {
@@ -21,7 +22,7 @@ void fn_vSuperObjectSetLastCollidedCharacter(struct HIE_tdstSuperObject_* hChara
             {
                 p_stDynamReport->m_stCharacter.mp_stSupObj = _h_LastCollidedCharacter;
                 if (_h_LastCollidedCharacter == NULL)
-                    p_stDynamReport->m_ulCurrSurfaceState &= ~0x00010000;
+                    p_stDynamReport->m_ulCurrSurfaceState &= ~C_WOT_ulMobile;
             }
         }
     }
@@ -45,7 +46,7 @@ struct HIE_tdstSuperObject_* fn_hSuperObjectGetLastCollidedCharacter(struct HIE_
         return NULL;
 
     for (p_stObjectCollided = p_stDynamReport->m_stCharacter.mp_stSupObj;
-         p_stObjectCollided && (p_stObjectCollided->ulTypeOfLinkedObject != 2);
+         p_stObjectCollided && (p_stObjectCollided->ulTypeOfLinkedObject != HIE_C_ulActor);
          p_stObjectCollided = p_stObjectCollided->hFatherDyn)
         ;
     if (p_stObjectCollided && (p_stObjectCollided->hLinkedObject.p_stCharacter->h_StandardGame == NULL))

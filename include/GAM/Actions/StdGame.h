@@ -42,9 +42,11 @@ typedef struct tdstStandardGame_ *MS_tdxHandleToStandardGame;
 #define GAM_C_AllSecondPassDone		0x08
 #define GAM_C_CustBitActorHasShadow				0x00000100
 #define GAM_C_CustBitCameraHit					0x02000000
+#define GAM_C_CustBitDestroyWhenAnimEnded		0x00020000
 #define GAM_C_CustBitNeedModuleMatrices			0x00000002
 #define GAM_C_CustBitNoAI						0x00010000
 #define GAM_C_CustBitNoAIWhenTooFar				0x00080000
+#define GAM_C_CustBitNoAnimPlayer				0x00002000
 #define GAM_C_CustBitNoAnimPlayerWhenTooFar		0x00040000
 #define GAM_C_CustBitNoMecaWhenTooFar			0x00400000
 #define GAM_C_CustBitNoMechanic					0x00008000
@@ -52,6 +54,7 @@ typedef struct tdstStandardGame_ *MS_tdxHandleToStandardGame;
 #define GAM_C_CustBitProjectile					0x00000008
 #define GAM_C_CustBitRayman						0x80000000
 #define GAM_C_CustBitShadowOnMe					0x00000200
+#define GAM_C_CustBitSoundWhenInvisible			0x00800000
 #define GAM_C_CustBitUnfreezable				0x00100000
 #define GAM_C_CustBitUnseenFrozen				0x00001000
 #define GAM_C_CustBitUsesTransparencyZone		0x00200000

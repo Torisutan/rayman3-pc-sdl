@@ -376,7 +376,7 @@ void fn_vReinitTheStaticHierarchie(struct HIE_tdstSuperObject_* hSuperObject)
 {
     struct HIE_tdstSuperObject_* hChild;
 
-    hSuperObject->lDrawModeMask |= 0xEE7FFFFF;
+    hSuperObject->lDrawModeMask |= ~(GLI_C_lIsNotVisibleInRealWorld | GLI_C_lIsNotVisibleInSymetricWorld | GLI_C_lHasNoMirror);
     for (hChild = hSuperObject->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
         fn_vReinitTheStaticHierarchie(hChild);
 }

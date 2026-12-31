@@ -1276,7 +1276,7 @@ void DEMO_fn_vReadAndChangeActivationDesactivation(struct HIE_tdstSuperObject_* 
         }
         if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_DESACTIVATE))
         {
-            p_stObj->h_StandardGame->ucMiscFlags &= ~4;
+            p_stObj->h_StandardGame->ucMiscFlags &= ~GAM_C_Active;
             PLA_fn_vDesInitAllChildOfCharacter(hSO, p_stObj);
         }
         if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_ACTIVATE_CANAL))
@@ -1285,7 +1285,7 @@ void DEMO_fn_vReadAndChangeActivationDesactivation(struct HIE_tdstSuperObject_* 
             gp_DEMO_CurrentPosInMemory += 1;
             hChannelSO = hSO->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels ? hSO->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels[ucChannelNumber].hSupObject : NULL;
             if (hChannelSO)
-                hChannelSO->ulFlags &= ~0x83;
+                hChannelSO->ulFlags &= ~(HIE_C_Flag_ulNotPickable | HIE_C_Flag_ulHidden | HIE_C_Flag_ulNoShadowOnMe);
         }
         if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_DESACTIVATE_CANAL))
         {
@@ -1293,7 +1293,7 @@ void DEMO_fn_vReadAndChangeActivationDesactivation(struct HIE_tdstSuperObject_* 
             gp_DEMO_CurrentPosInMemory += 1;
             hChannelSO = hSO->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels ? hSO->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels[ucChannelNumber].hSupObject : NULL;
             if (hChannelSO)
-                hChannelSO->ulFlags |= 0x83;
+                hChannelSO->ulFlags |= (HIE_C_Flag_ulNotPickable | HIE_C_Flag_ulHidden | HIE_C_Flag_ulNoShadowOnMe);
         }
     }
 }
@@ -1522,10 +1522,10 @@ void DEMO_fn_vGetACompleteCharacterPosition(struct HIE_tdstSuperObject_ *hSO)
             gp_DEMO_CurrentPosInMemory += 1;
             hSO->fTransparenceLevel = p_stListElement->ucTransparence;
             if (p_stListElement->ucTransparence == 0xFF)
-                hSO->lDrawModeMask |= 8;
+                hSO->lDrawModeMask |= GLI_C_lIsNotGrided;
             else
             {
-                hSO->lDrawModeMask &= ~8;
+                hSO->lDrawModeMask &= ~GLI_C_lIsNotGrided;
                 PLA_fn_vUpdateTransparencyForModules(hSO);
             }
         }

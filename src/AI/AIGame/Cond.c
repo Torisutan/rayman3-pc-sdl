@@ -509,22 +509,22 @@ struct tdstNodeInterpret_* fn_p_stReportOnSurfaceCondition(struct HIE_tdstSuperO
     ulSurfState = p_stDynamReport->m_ulCurrSurfaceState;
     switch (eCondId) {
     case eCond_CollideWithGround:
-        *p_lValue = (ulSurfState & 1) == 1;
+        *p_lValue = (ulSurfState & C_WOT_ulGround) == C_WOT_ulGround;
         return p_stTree;
     case eCond_CollideWithWall:
-        *p_lValue = (ulSurfState & 4) == 4;
+        *p_lValue = (ulSurfState & C_WOT_ulWall) == C_WOT_ulWall;
         return p_stTree;
     case eCond_CollideWithNothing:
         *p_lValue = ulSurfState == 0;
         return p_stTree;
     case eCond_CollideWithCeiling:
-        *p_lValue = (ulSurfState & 0x10) == 0x10;
+        *p_lValue = (ulSurfState & C_WOT_ulCeiling) == C_WOT_ulCeiling;
         return p_stTree;
     case eCond_CollideWithPerso:
-        *p_lValue = (ulSurfState & 0x10000) == 0x10000;
+        *p_lValue = (ulSurfState & C_WOT_ulMobile) == C_WOT_ulMobile;
         return p_stTree;
     case eCond_CollideWithWater:
-        *p_lValue = (ulSurfState & 0x40) == 0x40;
+        *p_lValue = (ulSurfState & C_WOT_ulWater) == C_WOT_ulWater;
         return p_stTree;
     default:
         *p_lValue = 0;
@@ -549,7 +549,7 @@ struct tdstNodeInterpret_* fn_p_stReportThisPerso(struct HIE_tdstSuperObject_* p
         *p_lValue = 0;
         return p_stTree;
     }
-    if ((p_stDynamReport->m_ulCurrSurfaceState & 0x10000) == 0x10000 && p_stDynamReport->m_stCharacter.mp_stSupObj != NULL) {
+    if ((p_stDynamReport->m_ulCurrSurfaceState & C_WOT_ulMobile) == C_WOT_ulMobile && p_stDynamReport->m_stCharacter.mp_stSupObj != NULL) {
         hSupObj = MEC_fn_hGetFatherActor(p_stDynamReport->m_stCharacter.mp_stSupObj);
         *p_lValue = hSupObj == hPersoSupObj;
         return p_stTree;
@@ -971,7 +971,7 @@ struct tdstNodeInterpret_* fn_p_st_ActivationCondition(struct HIE_tdstSuperObjec
     enum tdeCondId_ eCondId = (p_stTree - 1)->uDummy.uId.eCondId;
 
     fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
-    *p_lValue = (unsigned char)((M_GetEngineObject(hNewSuperObjPerso)->h_StandardGame->ucMiscFlags & 2) ? 1 : 0) == 1;
+    *p_lValue = (unsigned char)((M_GetEngineObject(hNewSuperObjPerso)->h_StandardGame->ucMiscFlags & GAM_C_Activable) ? 1 : 0) == 1;
     return p_stTree;
 }
 

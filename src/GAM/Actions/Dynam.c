@@ -117,9 +117,9 @@ void fn_v_DynamicFree(struct tdstDynam_* h_Dynam)
     if ((p_stDynamic = fn_p_stDynamGetDynamics(h_Dynam)) == NULL)
         return;
 
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x40000) ? 1 : 0)
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & DNM_C_Always) ? 1 : 0)
     {
-        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4000) ? 1 : 0)
+        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & DNM_C_CollisionReport) ? 1 : 0)
             HMU_fn_vFree((void**)&p_stDynamic->m_tdstDynamicsBaseBlock.m_pstReport, 1);
         HMU_fn_vFree((void**)&p_stDynamic, 1);
     }
@@ -180,7 +180,7 @@ void fn_vDynamDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeIn
     {
         struct DNM_stDynamics* p_stDynamic = p_stObject->h_Dynam->p_stDynamics;
 
-        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x40000) ? 1 : 0)
+        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & DNM_C_Always) ? 1 : 0)
         {
             fn_v_DynamicFree(p_stObject->h_Dynam);
         }

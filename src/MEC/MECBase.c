@@ -537,13 +537,13 @@ void MEC_vImposeRotationMatrix(struct DNM_stDynamics* p_stDynamic, struct MAT_td
     struct MTH3D_tdstVector_ stDelta;
     if (p_stDynamic != NULL)
     {
-        if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x80) ? 1 : 0))
+        if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & DNM_C_Init) ? 1 : 0))
         {
-            p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x20000000;
+            p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ImposeRotation;
             MAT_fn_vGetRotationMatrix(hRotationMatrix, &p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix);
             MTH3D_M_vSubVector(&stDelta, (struct MTH3D_tdstVector_ *)&hRotationMatrix->stTransformMatrix.stCol_3, (struct MTH3D_tdstVector_ *)&p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3);
             p_stDynamic->m_tdstDynamicsBaseBlock.m_stAddTranslation = stDelta;
-            if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 4) ? 1 : 0) { MEC_fn_vCancelTilt(p_stDynamic); }
+            if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & DNM_C_ComplexSize) ? 1 : 0) { MEC_fn_vCancelTilt(p_stDynamic); }
         }
     }
 }
@@ -551,10 +551,10 @@ void MEC_vImposeRotationMatrix(struct DNM_stDynamics* p_stDynamic, struct MAT_td
 void MEC_vImposeRotationVector(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stX, struct MTH3D_tdstVector_* p_stY, struct MTH3D_tdstVector_* p_stZ)
 {
     unsigned int ulFlags;
-    if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x80) ? 1 : 0))
+    if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & DNM_C_Init) ? 1 : 0))
     {
         p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix.stCol_0.xX = p_stX->xX; p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix.stCol_0.xY = p_stX->xY; p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix.stCol_0.xZ = p_stX->xZ; p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix.stCol_1.xX = p_stY->xX; p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix.stCol_1.xY = p_stY->xY; p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix.stCol_1.xZ = p_stY->xZ; p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix.stCol_2.xX = p_stZ->xX; p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix.stCol_2.xY = p_stZ->xY; p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix.stCol_2.xZ = p_stZ->xZ;
-        ulFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags | 0x20000000; p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags; p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags;
+        ulFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags | DNM_C_ImposeRotation; p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags; p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags;
     }
 }
 
@@ -562,12 +562,12 @@ void MEC_vImposeRelativeRotation(struct DNM_stDynamics* p_stDynamic, struct MTH3
 {
     struct MAT_tdstTransformation_ stTmp;
     struct MAT_tdstTransformation_* hCurrentMatrix;
-    if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x80) ? 1 : 0))
+    if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & DNM_C_Init) ? 1 : 0))
     {
         hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
         MAT_fn_vInitTransformationAndType(&stTmp, MAT_eTransform_Rotation, &p_stRotationMatrix->stCol_0, &p_stRotationMatrix->stCol_1, &p_stRotationMatrix->stCol_2, NULL);
         MAT_fn_vCompose(hCurrentMatrix, hCurrentMatrix, &stTmp);
-        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 4) ? 1 : 0) { MEC_fn_vCancelTilt(p_stDynamic); }
+        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & DNM_C_ComplexSize) ? 1 : 0) { MEC_fn_vCancelTilt(p_stDynamic); }
     }
 }
 
@@ -575,9 +575,9 @@ void MEC_vImposeTranslation(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tds
 {
     struct MTH3D_tdstVector_ stDelta;
     unsigned int ulFlags;
-    if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x80) ? 1 : 0))
+    if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & DNM_C_Init) ? 1 : 0))
     {
-        ulFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags | 0x80000000; p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags; p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags;
+        ulFlags = p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags | DNM_C_ImposeTranslation; p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags; p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags;
         MTH3D_M_vSubVector(&stDelta, p_stVector, (struct MTH3D_tdstVector_ *)&p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix.stTransformMatrix.stCol_3);
         p_stDynamic->m_tdstDynamicsBaseBlock.m_stAddTranslation = stDelta;
         p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xX = 0.0f; p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xY = 0.0f; p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xZ = 0.0f;
@@ -591,7 +591,7 @@ void MEC_vInitTranslation(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSup
     struct MAT_tdstTransformation_* hAbsolutePreviousMatrix;
     struct MAT_tdstTransformation_* hPrevPreviousMatrix;
 
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x80) ? 1 : 0)
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & DNM_C_Init) ? 1 : 0)
     {
         MEC_vSetTranslation(hSupObj->hGlobalMatrix, p_stVector);
     }
@@ -603,7 +603,7 @@ void MEC_vInitTranslation(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSup
         MEC_vSetTranslation(hCurrentMatrix, p_stVector);
         MEC_vSetTranslation(hPreviousMatrix, p_stVector);
         *hPrevPreviousMatrix = *hCurrentMatrix;
-        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 4) ? 1 : 0)
+        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & DNM_C_ComplexSize) ? 1 : 0)
         {
             hAbsolutePreviousMatrix = &p_stDynamic->m_tdstDynamicsComplexBlock.m_stAbsolutePreviousMatrix;
             hPreviousMatrix = &p_stDynamic->m_tdstDynamicsComplexBlock.m_stPrevPreviousMatrix;
@@ -618,7 +618,7 @@ void MEC_vInitTranslation(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSup
     p_stDynamic->m_tdstDynamicsBaseBlock.m_stAddTranslation.xX = 0.0f;
     p_stDynamic->m_tdstDynamicsBaseBlock.m_stAddTranslation.xY = 0.0f;
     p_stDynamic->m_tdstDynamicsBaseBlock.m_stAddTranslation.xZ = 0.0f;
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 2) ? 1 : 0)
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & DNM_C_AdvancedSize) ? 1 : 0)
     {
         p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stInertiaTranslation.xX = 0.0f;
         p_stDynamic->m_tdstDynamicsAdvancedBlock.m_stInertiaTranslation.xY = 0.0f;

@@ -707,21 +707,21 @@ void COL_fn_vCollideStaticElementSpheresWithStaticElements(struct COL_tdstGVForC
 
                 switch (p_stGV->p_stStaticColObj->d_xListOfElementsTypes[p_stGV->xStaticElementIndex])
                 {
-                    case 1:
+                    case GEO_C_xElementIndexedTriangles:
                         if (p_stGV->ulSelectedCollisionCases & 0x20000)
                         {
                             p_stGV->p_stStaticElementIndexedTriangles = (struct COL_tdstElementIndexedTriangles_*)p_stGV->p_stStaticColObj->d_stListOfElements[p_stGV->xStaticElementIndex];
                             COL_fn_vCollideStaticElementSpheresWithStaticElementIndexedTriangles(p_stGV);
                         }
                         break;
-                    case 7:
+                    case GEO_C_xElementSpheres:
                         if (p_stGV->ulSelectedCollisionCases & 0x80000)
                         {
                             p_stGV->p_stStaticElementSpheres = (struct COL_tdstElementSpheres_*)p_stGV->p_stStaticColObj->d_stListOfElements[p_stGV->xStaticElementIndex];
                             COL_fn_vCollideStaticElementSpheresWithStaticElementSpheres(p_stGV);
                         }
                         break;
-                    case 8:
+                    case GEO_C_xElementAlignedBoxes:
                         if (p_stGV->ulSelectedCollisionCases & 0x100000)
                         {
                             p_stGV->p_stStaticElementAlignedBoxes = (struct COL_tdstElementAlignedBoxes_*)p_stGV->p_stStaticColObj->d_stListOfElements[p_stGV->xStaticElementIndex];

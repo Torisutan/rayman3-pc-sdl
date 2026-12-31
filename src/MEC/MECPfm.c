@@ -53,7 +53,7 @@ __inline float MEC_xPfmSqr3(float _x, float _y, float _z) { float _r; _r = _x * 
 
 void MEC_fn_vSetPlatformLink(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, struct HIE_tdstSuperObject_* hFatherSupObj)
 {
-    if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x40000000) ? 1 : 0))
+    if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & DNM_C_LockPlatform) ? 1 : 0))
     {
         p_stDynamic->m_tdstDynamicsComplexBlock.m_hPlatform = hFatherSupObj;
         LST2_M_DynamicIsolate(hSupObj);

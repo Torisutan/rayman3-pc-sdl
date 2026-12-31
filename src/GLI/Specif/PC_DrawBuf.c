@@ -241,7 +241,7 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
                 GLI_g_lNbObjectFloats += 3;
                 if (hRLI && !GLI_g_lColorsHaveOwnStream)
                 {
-                    if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
+                    if (p_stElement->hVisualMaterial->ulMaterialType & GLI_C_lIsNotLightAlphaSensitive)
                         *(unsigned long *)p_xVertex = d_ulColor[*p_xPoint] | 0xFF000000;
                     else
                         *(unsigned long *)p_xVertex = d_ulColor[*p_xPoint];
@@ -261,7 +261,7 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
                     {
                         if ((p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureBlend || p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureAdd || p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureLightMap) && l < 2 && d_ulLightMapColor)
                         {
-                            if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
+                            if (p_stElement->hVisualMaterial->ulMaterialType & GLI_C_lIsNotLightAlphaSensitive)
                                 *a5_p_ulColor[l] = d_ulLightMapColor[*p_xPoint] | 0xFF000000;
                             else
                                 *a5_p_ulColor[l] = d_ulLightMapColor[*p_xPoint];
@@ -270,7 +270,7 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
                         }
                         else
                         {
-                            if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
+                            if (p_stElement->hVisualMaterial->ulMaterialType & GLI_C_lIsNotLightAlphaSensitive)
                                 *a5_p_ulColor[l] = d_ulColor[*p_xPoint] | 0xFF000000;
                             else
                                 *a5_p_ulColor[l] = d_ulColor[*p_xPoint];
@@ -290,14 +290,14 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
                     {
                         if ((p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureBlend || p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureAdd || p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureLightMap) && d_ulLightMapColor)
                         {
-                            if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
+                            if (p_stElement->hVisualMaterial->ulMaterialType & GLI_C_lIsNotLightAlphaSensitive)
                                 *a5_p_ulColor[l] = d_ulLightMapColor[*p_xPoint] | 0xFF000000;
                             else
                                 *a5_p_ulColor[l] = d_ulLightMapColor[*p_xPoint];
                         }
                         else
                         {
-                            if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
+                            if (p_stElement->hVisualMaterial->ulMaterialType & GLI_C_lIsNotLightAlphaSensitive)
                                 *a5_p_ulColor[l] = d_ulColor[*p_xPoint] | 0xFF000000;
                             else
                                 *a5_p_ulColor[l] = d_ulColor[*p_xPoint];
@@ -322,7 +322,7 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
                 {
                     if (GLI_g_lColorsHaveOwnStream && hRLI)
                     {
-                        if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
+                        if (p_stElement->hVisualMaterial->ulMaterialType & GLI_C_lIsNotLightAlphaSensitive)
                             *a5_p_ulColor[l] = d_ulColor[*p_xPoint] | 0xFF000000;
                         else
                             *a5_p_ulColor[l] = d_ulColor[*p_xPoint];
@@ -354,7 +354,7 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
             GLI_g_lNbObjectFloats += 3;
             if (hRLI && !GLI_g_lColorsHaveOwnStream)
             {
-                if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
+                if (p_stElement->hVisualMaterial->ulMaterialType & GLI_C_lIsNotLightAlphaSensitive)
                     *(unsigned long *)p_xVertex = d_ulColor[p_stElement->a2_d_xOptimizedVertices[0][xFace]] | 0xFF000000;
                 else
                     *(unsigned long *)p_xVertex = d_ulColor[p_stElement->a2_d_xOptimizedVertices[0][xFace]];
@@ -375,7 +375,7 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
                 {
                     if ((p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureBlend || p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureAdd || p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureLightMap) && j < 2 && d_ulLightMapColor)
                     {
-                        if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
+                        if (p_stElement->hVisualMaterial->ulMaterialType & GLI_C_lIsNotLightAlphaSensitive)
                             *a5_p_ulColor[j] = d_ulLightMapColor[p_stElement->a2_d_xOptimizedVertices[0][xFace]] | 0xFF000000;
                         else
                             *a5_p_ulColor[j] = d_ulLightMapColor[p_stElement->a2_d_xOptimizedVertices[0][xFace]];
@@ -384,7 +384,7 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
                     }
                     else
                     {
-                        if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
+                        if (p_stElement->hVisualMaterial->ulMaterialType & GLI_C_lIsNotLightAlphaSensitive)
                             *a5_p_ulColor[j] = d_ulColor[p_stElement->a2_d_xOptimizedVertices[0][xFace]] | 0xFF000000;
                         else
                             *a5_p_ulColor[j] = d_ulColor[p_stElement->a2_d_xOptimizedVertices[0][xFace]];
@@ -404,14 +404,14 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
                 {
                     if ((p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureBlend || p_stElement->ulMultiTextureFunction == GLI_C_ulMultiTextureAdd) && d_ulLightMapColor)
                     {
-                        if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
+                        if (p_stElement->hVisualMaterial->ulMaterialType & GLI_C_lIsNotLightAlphaSensitive)
                             *a5_p_ulColor[j] = d_ulLightMapColor[p_stElement->a2_d_xOptimizedVertices[0][xFace]] | 0xFF000000;
                         else
                             *a5_p_ulColor[j] = d_ulLightMapColor[p_stElement->a2_d_xOptimizedVertices[0][xFace]];
                     }
                     else
                     {
-                        if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
+                        if (p_stElement->hVisualMaterial->ulMaterialType & GLI_C_lIsNotLightAlphaSensitive)
                             *a5_p_ulColor[j] = d_ulColor[p_stElement->a2_d_xOptimizedVertices[0][xFace]] | 0xFF000000;
                         else
                             *a5_p_ulColor[j] = d_ulColor[p_stElement->a2_d_xOptimizedVertices[0][xFace]];
@@ -725,7 +725,7 @@ long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short 
             p_xVertex += 3;
             if (hRLI != NULL)
             {
-                if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
+                if (p_stElement->hVisualMaterial->ulMaterialType & GLI_C_lIsNotLightAlphaSensitive)
                     *(unsigned long *)p_xVertex = d_ulColor[*p_xPoint] | 0xFF000000;
                 else
                     *(unsigned long *)p_xVertex = d_ulColor[*p_xPoint];

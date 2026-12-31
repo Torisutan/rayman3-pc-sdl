@@ -35,7 +35,7 @@ __inline float MTH_M_xSqrNorm3(float _x, float _y, float _z) { return _x * _x + 
 
 __inline float MTH_xCross(float _a, float _b, float _c, float _d) { float _r; _r = _a * _b - _c * _d; return _r; }
 
-__inline unsigned char fn_ucIsMaskedMiscFlag(struct tdstStandardGame_* _hStdGame) { return (unsigned char)((_hStdGame->ucMiscFlags & 1) ? 1 : 0); }
+__inline unsigned char fn_ucIsMaskedMiscFlag(struct tdstStandardGame_* _hStdGame) { return (unsigned char)((_hStdGame->ucMiscFlags & GAM_C_DesactivateAtAll) ? 1 : 0); }
 
 void fn_vInitDistanceAct(void)
 {

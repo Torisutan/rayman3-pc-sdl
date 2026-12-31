@@ -76,14 +76,14 @@ struct tdstNodeInterpret_* fn_p_stNoActionKeyWord(struct HIE_tdstSuperObject_* p
 
 struct tdstNodeInterpret_* fn_p_stMeKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    p_stValue->uDummy.uParam.p_stEngObjValue = (p_SuperObjPerso->ulTypeOfLinkedObject != 2) ? NULL : p_SuperObjPerso->hLinkedObject.p_stCharacter;
+    p_stValue->uDummy.uParam.p_stEngObjValue = (p_SuperObjPerso->ulTypeOfLinkedObject != HIE_C_ulActor) ? NULL : p_SuperObjPerso->hLinkedObject.p_stCharacter;
     p_stValue->eType = E_vt_Perso;
     return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_stMainActorKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    p_stValue->uDummy.uParam.p_stEngObjValue = (MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->ulTypeOfLinkedObject != 2) ? NULL : MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->hLinkedObject.p_stCharacter;
+    p_stValue->uDummy.uParam.p_stEngObjValue = (MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->ulTypeOfLinkedObject != HIE_C_ulActor) ? NULL : MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->hLinkedObject.p_stCharacter;
     p_stValue->eType = E_vt_Perso;
     return p_stTree;
 }
@@ -329,9 +329,9 @@ struct tdstNodeInterpret_* fn_p_stSkipWhile(struct tdstNodeInterpret_* p_stTreeI
     iLevel = 0;
     p_stTree = p_stTreeInit;
     if (p_stTreeInit->uwNodeToSkip) return p_stTreeInit + p_stTreeInit->uwNodeToSkip;
-    while (p_stTree->eType != 8)
+    while (p_stTree->eType != E_ti_EndTree)
     {
-        if (p_stTree->eType == 0)
+        if (p_stTree->eType == E_ti_KeyWord)
         {
             if (p_stTree->uDummy.uId.eKeyWordId == eKeyWord_While)
             {

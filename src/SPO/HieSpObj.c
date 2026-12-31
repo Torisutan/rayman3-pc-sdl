@@ -58,8 +58,8 @@ struct HIE_tdstSuperObject_* HIE_fn_hGetElementFormFixViewport(ACP_tdxIndex xInd
 
 void HIE_fn_SO_vSetSuperimposedFlag(struct HIE_tdstSuperObject_* _hSO)
 {
-    if ((_hSO->ulFlags & 0x20) != 0x20) {
-        _hSO->ulFlags |= 0x21;
+    if ((_hSO->ulFlags & HIE_C_Flag_ulSuperimposed) != HIE_C_Flag_ulSuperimposed) {
+        _hSO->ulFlags |= (HIE_C_Flag_ulNotPickable | HIE_C_Flag_ulSuperimposed);
         if (g_xFixIndex < 0x20) {
             gd_hFixSPO[g_xFixIndex] = _hSO;
             g_xFixIndex++;
@@ -101,24 +101,24 @@ void HIE_fn_SO_vClearSuperimposedFlag(struct HIE_tdstSuperObject_ *_hSO)
 void HIE_fn_SO_vSetOutLineMode(struct HIE_tdstSuperObject_* _hSO, unsigned char bMode, unsigned int ulColor)
 {
     if (bMode != 0) {
-        _hSO->ulFlags |= 0x80000;
+        _hSO->ulFlags |= HIE_C_Flag_ulOutLine;
     } else {
-        _hSO->ulFlags &= ~0x80000;
+        _hSO->ulFlags &= ~HIE_C_Flag_ulOutLine;
     }
     _hSO->ulOutlineColor = ulColor;
 }
 
 void HIE_fn_SO_SetSuperImposedClipping(struct HIE_tdstSuperObject_* _hSO, int _lTop, int _lLeft, int _lBottom, int _lRight)
 {
-    if ((_hSO->ulFlags & 0x20) == 0x20) {
-        _hSO->ulFlags |= 0x40000;
+    if ((_hSO->ulFlags & HIE_C_Flag_ulSuperimposed) == HIE_C_Flag_ulSuperimposed) {
+        _hSO->ulFlags |= HIE_C_Flag_ulFixClipping;
         GAM_fn_vSetFixClippingCoordinates(_lTop, _lLeft, _lBottom, _lRight);
     }
 }
 
 void HIE_fn_SO_UnsetSuperImposedClipping(struct HIE_tdstSuperObject_* _hSO)
 {
-    _hSO->ulFlags &= ~0x40000;
+    _hSO->ulFlags &= ~HIE_C_Flag_ulFixClipping;
 }
 
 void HIE_fn_SO_SwitchSuperImposedTab(int lParam)

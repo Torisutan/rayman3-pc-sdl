@@ -35,12 +35,12 @@ __inline unsigned char MEC_fn_bMaterialHasType4(struct GMT_tdstGameMaterial_* hM
 
 __inline struct HIE_tdstSuperObject_* MEC_fn_hFA(struct HIE_tdstSuperObject_* h)
 {
-    if (h->ulTypeOfLinkedObject != 2)
+    if (h->ulTypeOfLinkedObject != HIE_C_ulActor)
     {
         do {
             h = h->hFatherDyn;
             if (h == NULL) return h;
-        } while (h->ulTypeOfLinkedObject != 2);
+        } while (h->ulTypeOfLinkedObject != HIE_C_ulActor);
     }
     return h;
 }
@@ -55,7 +55,7 @@ void MEC_fn_vUpdatePlatform(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstS
     hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
     for (hChild = hSupObj->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
     {
-        if (hChild->ulTypeOfLinkedObject == 2)
+        if (hChild->ulTypeOfLinkedObject == HIE_C_ulActor)
         {
             p_stChildDynamic = fn_p_stDynamGetDynamicsSO(hChild);
             if (p_stChildDynamic != NULL)
@@ -170,7 +170,7 @@ float MEC_fn_xGetSlide(struct DNM_stDynamics* p_stDynamic, struct DNM_stMecObsta
         return 0.0f;
 
     xSlide = 0.0f;
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x80) ? 1 : 0)
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & DNM_C_CollisionControl) ? 1 : 0)
         xSlide = p_stDynamic->m_tdstDynamicsBaseBlock.m_xSlide;
     return xSlide;
 }
@@ -183,7 +183,7 @@ float MEC_fn_xGetRebound(struct DNM_stDynamics* p_stDynamic, struct DNM_stMecObs
         return 0.0f;
 
     xRebound = 0.0f;
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x80) ? 1 : 0)
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & DNM_C_CollisionControl) ? 1 : 0)
         xRebound = p_stDynamic->m_tdstDynamicsBaseBlock.m_xRebound;
     return xRebound;
 }
@@ -604,7 +604,7 @@ void MEC_fn_vInitMatrix(struct DNM_stDynamics* p_stDynamic)
 
     hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
     hPreviousMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix;
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4) ? 1 : 0)
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & DNM_C_ComplexSize) ? 1 : 0)
     {
         p_stDynamic->m_tdstDynamicsComplexBlock.m_stPrevPreviousMatrix = *hPreviousMatrix;
         p_stDynamic->m_tdstDynamicsComplexBlock.m_stAbsolutePreviousMatrix = *hCurrentMatrix;
@@ -986,7 +986,7 @@ struct HIE_tdstSuperObject_* MEC_fn_hGetFatherActor(struct HIE_tdstSuperObject_*
 {
     struct HIE_tdstSuperObject_* hActor;
 
-    for (hActor = hSupObj; hActor->ulTypeOfLinkedObject != 2; )
+    for (hActor = hSupObj; hActor->ulTypeOfLinkedObject != HIE_C_ulActor; )
     {
         hActor = hActor->hFatherDyn;
         if (hActor == NULL)
@@ -1032,19 +1032,19 @@ ACP_tdxBool MEC_fn_bMainActor(struct HIE_tdstSuperObject_* hSupObj)
 ACP_tdxBool MEC_fn_bNoMove(struct DNM_stDynamics* p_stDynamic)
 {
     if ((!MTH_M_bEqualZero(p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xX)) || (!MTH_M_bEqualZero(p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xY)) || (!MTH_M_bEqualZero(p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xZ))) return 0;
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x4) ? 1 : 0) return 0;
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x1) ? 1 : 0) return 0;
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0xE0000) ? 1 : 0) return 0;
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x20000000) ? 1 : 0) return 0;
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x700000) ? 1 : 0) return 0;
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x2) ? 1 : 0)
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & DNM_C_Gravity) ? 1 : 0) return 0;
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & DNM_C_Animation) ? 1 : 0) return 0;
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & (DNM_C_ImposeSpeedX | DNM_C_ImposeSpeedY | DNM_C_ImposeSpeedZ)) ? 1 : 0) return 0;
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & DNM_C_ImposeRotation) ? 1 : 0) return 0;
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & (DNM_C_ProposeSpeedX | DNM_C_ProposeSpeedY | DNM_C_ProposeSpeedZ)) ? 1 : 0) return 0;
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & DNM_C_AdvancedSize) ? 1 : 0)
     {
-        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x400) ? 1 : 0) return 0;
-        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x20000000) ? 1 : 0) return 0;
-        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x800) ? 1 : 0) return 0;
-        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x3800000) ? 1 : 0) return 0;
+        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & DNM_C_Inertia) ? 1 : 0) return 0;
+        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & DNM_C_ImposeRotation) ? 1 : 0) return 0;
+        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & DNM_C_Stream) ? 1 : 0) return 0;
+        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & (DNM_C_AddSpeedX | DNM_C_AddSpeedY | DNM_C_AddSpeedZ)) ? 1 : 0) return 0;
     }
-    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4) ? 1 : 0)
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & DNM_C_ComplexSize) ? 1 : 0)
     {
         if ((unsigned char)(p_stDynamic->m_tdstDynamicsComplexBlock.m_hPlatform != NULL)) return 0;
     }

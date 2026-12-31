@@ -20,7 +20,7 @@ struct tdstNodeInterpret_* fn_p_stOptionGetHandle(struct HIE_tdstSuperObject_* p
 {
     (void)p_SuperObjPerso;
     p_stValue->uDummy.uParam.lValue = SND_fn_hGetCurrentSoundHandle();
-    p_stValue->eType = 6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 

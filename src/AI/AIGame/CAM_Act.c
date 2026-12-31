@@ -243,7 +243,7 @@ unsigned char fn_ucCamCineMoveAToBTgtAC(struct HIE_tdstSuperObject_* p_SuperObjP
         MTH3D_M_vSetVectorElements(&stTempVector, MTH_C_ZERO, MTH_C_ZERO, MTH_C_ONE);
         CAM_fn_vForceCameraTgt(p_SuperObjPerso, &stTempVector1, &stTempVector);
 
-        M_GetMSHandle(p_SuperObjPerso, StandardGame)->ulCustomBits &= ~0x8000;
+        M_GetMSHandle(p_SuperObjPerso, StandardGame)->ulCustomBits &= ~GAM_C_CustBitNoMechanic;
         return C_DefaultMetaActionFinished;
     }
 

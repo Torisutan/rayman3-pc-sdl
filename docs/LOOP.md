@@ -59,7 +59,8 @@ After larger changes the builds `asan` and `rtc` play every level again (`tools/
 Nothing goes into BUGS.md before the retail program shows the same: the 209 functions that came as drafts have mistakes of their own.
 
 No raw values: a parameter or field that takes one of several values has an enum type, defined in the module's header if there is none, and
-the callers write its members. Not a byte or an `int` with `254` in the call.
+the callers write its members. Not a byte or an `int` with `254` in the call. `tools/flags.py` knows which names belong to which field (`GROUPS`) and to
+which `switch` (`CASES`): add the group there, look at the dry run, then `--write`. The sibling ports often have the original name (`git grep` in them).
 
 `char` is for text. A number or flag of 8 bits is `signed char` or `unsigned char`: a plain `char` is unsigned on ARM, and `tools/gcc.py` compiles that way.
 
@@ -107,6 +108,7 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 | distinct errors of the current MSVC | 801 | 0 |
 | maths functions that differ from the original | 0 | 0 |
 | functions called without a declaration | 194 | 0 |
+| raw values | 1686 | 1195 |
 <!-- end -->
 
 ## Next files
@@ -114,16 +116,16 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 <!-- files -->
 | File | Left | Most of it |
 |---|---|---|
-| `src/GLI/Specif/PC_FireFx.cpp` | 4 | 4 types defined in .c files, 0 generic |
-| `src/GLI/Specif/PC_WaterFx.cpp` | 4 | 4 types defined in .c files, 0 generic |
-| `src/SND/Specif/PC_Time.cpp` | 3 | 3 inline assembly, 0 generic |
-| `src/GLI/Specif/PC_GrassFx.cpp` | 2 | 2 types defined in .c files, 0 generic |
-| `src/GAM/AlwAct.c` | 1 | 1 generic |
-| `src/GAM/Always.c` | 1 | 1 generic |
-| `src/GLI/Tex.c` | 1 | 1 generic |
-| `src/Ipt/ipt_kwan.c` | 1 | 1 generic |
-| `src/Ipt/p5/ipt_scpt.c` | 1 | 1 generic |
-| `src/SND/Specif/sndcpcstaticsound.cpp` | 1 | 1 volatile, register, 0 generic |
-| `src/SND/sndcrandomresdata.cpp` | 1 | 1 generic |
-| `src/SND/sndcuuid.cpp` | 1 | 1 types defined in .c files, 0 generic |
+| `src/Ago/AGO.c` | 179 | 179 raw values, 0 generic |
+| `src/SND/sndcbaseproginstrs.cpp` | 70 | 70 raw values, 0 generic |
+| `src/Ago/AGO3.cpp` | 63 | 63 raw values, 0 generic |
+| `src/GLI/Specif/PC_Surface.c` | 50 | 50 raw values, 0 generic |
+| `src/GAM/Actions/CollSet.c` | 43 | 43 raw values, 0 generic |
+| `src/TXT/DisplayText.c` | 42 | 42 raw values, 0 generic |
+| `src/AI/AIGame/Procedu1.c` | 40 | 40 raw values, 0 generic |
+| `src/GAM/GameMenu2D/DefineMenu2D.c` | 38 | 38 raw values, 0 generic |
+| `src/GLI/Specif/PC_DrawObj.c` | 36 | 36 raw values, 0 generic |
+| `src/SND/sndcprogexeclib.cpp` | 26 | 26 raw values, 0 generic |
+| `src/AI/AIGame/Functio1.c` | 24 | 24 raw values, 0 generic |
+| `src/FIL/Specif/PC_ConcatFile.c` | 24 | 24 raw values, 0 generic |
 <!-- end -->

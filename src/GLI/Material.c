@@ -38,7 +38,7 @@ void __cdecl GLI_xCreateMaterial( ACP_tdxHandleOfMaterial *hMaterial )
     (*hMaterial)->stDiffuse.xR = 0.8f;
     (*hMaterial)->stDiffuse.xG = 0.8f;
     (*hMaterial)->stDiffuse.xB = 0.8f;
-    (*hMaterial)->ulMaterialType = 0xFFFFFFFF;
+    (*hMaterial)->ulMaterialType = GLI_C_lAllIsEnable;
     (*hMaterial)->ulCoefChangeCounter = 0;
     (*hMaterial)->ulMultiTextureType = 0;
     (*hMaterial)->p_stFistAnimatedTExtureNode = NULL;

@@ -36,7 +36,7 @@ struct tdstNodeInterpret_* fn_p_stEvalSubRoutine(struct HIE_tdstSuperObject_* p_
     {
         p_stMacro->p_stCurrentTree->p_stNodeInterpret = p_stMacro->p_stInitTree->p_stNodeInterpret;
         p_stValue->uDummy.uParam.lValue = 0;
-        p_stValue->eType = 20;
+        p_stValue->eType = E_vt_MetaActionReturn;
         g_p_stTreeMacro = p_stTreeSave;
         return ++p_stTree;
     }
@@ -52,7 +52,7 @@ struct tdstNodeInterpret_* fn_p_stEvalSubRoutine(struct HIE_tdstSuperObject_* p_
     if (ucIndTabAction < g_p_stIntelligence->p_stActionTable->ucNbEntries)
     {
         p_stTreeTmp = fn_p_stGetTableAction(g_p_stIntelligence, ucIndTabAction);
-        if (p_stTreeTmp->eType != 41)
+        if (p_stTreeTmp->eType != E_ti_MacroRef)
         {
             p_stMacro->p_stCurrentTree->p_stNodeInterpret = p_stTreeTmp;
             fn_vUnuseCurrentActionTableEntry(g_p_stIntelligence);
@@ -405,7 +405,7 @@ struct tdstNodeInterpret_* fn_p_stListSort(struct tdstList_* p_List, unsigned ch
     for (p_xCriteraResult = a_xCriteraResult; p_p_stPerso < p_List->p_hTabElt + p_List->ucNbElt; p_p_stPerso++, p_xCriteraResult++)
     {
         p_stTree = fn_p_stEvalTree(*p_p_stPerso, p_stTreeSv, &stParam);
-        *p_xCriteraResult = (stParam.eType == 8) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue;
+        *p_xCriteraResult = (stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue;
     }
 
     if (b_cIncrease == 0)

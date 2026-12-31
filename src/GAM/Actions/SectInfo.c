@@ -208,7 +208,7 @@ void fn_vSectInfoSetCurrentSector(struct tdstSectInfo_* h_SectInfo, struct HIE_t
 
 struct HIE_tdstSuperObject_* GAM_fn_hGetCurrentSector(struct HIE_tdstSuperObject_* _hCharacter)
 {
-    if (_hCharacter->ulTypeOfLinkedObject != 2)
+    if (_hCharacter->ulTypeOfLinkedObject != HIE_C_ulActor)
         return 0;
     else
         return _hCharacter->hLinkedObject.p_stCharacter->h_SectInfo ? fn_h_SectInfoGetCurrentSector(_hCharacter->hLinkedObject.p_stCharacter->h_SectInfo) : 0;
@@ -286,7 +286,7 @@ void GAM_fn_vSectInfoTestChangeSectorForCharacter(struct HIE_tdstSuperObject_ * 
             {
                 HIE_fn_vSuperObjectAddTail(gp_stInactiveDynamicWorld, _hCharacter);
             }
-            _hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags &= ~0x4;
+            _hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags &= ~GAM_C_Active;
         }
 
         fn_vInsertObjectInSectorList(p_stSectInfo->hCurrentSector, _hCharacter);

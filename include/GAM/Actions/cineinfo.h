@@ -210,6 +210,7 @@ typedef struct tdstCineinfo_ *MS_tdxHandleToCineinfo;
 #define C_IAFlags_NoDynChangeTheta               0x0020
 #define C_IAFlags_NoDynSpeed                     0x0080
 #define C_IAFlags_NoDynamicTarget                0x0001
+#define C_IAFlags_NoParseCutAngle                0x0004
 #define C_IAFlags_NoShiftUntilPosReached         0x0040
 #define C_IAFlags_NoVisibility                   0x0008
 #define C_IAFlags_NoVisibilityWithDynHie         0x0010
@@ -218,6 +219,7 @@ typedef struct tdstCineinfo_ *MS_tdxHandleToCineinfo;
 #define C_IAFlags_TargetIsAlreadyComputed        0x1000
 #define C_PerIAFlags_ConstraintMoveVisFailure    0x08
 #define C_PerIAFlags_NoShift                     0x04
+#define C_PerIAFlags_ShowInfo                    0x01
 #define C_PerIAFlags_VisibilityCopied            0x02
 #define C_VolIAFlags_CameraNotMove               0x04
 #define C_VolIAFlags_CurrentAlreadyCopiedInWork  0x01

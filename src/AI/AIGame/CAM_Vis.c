@@ -983,7 +983,7 @@ void CAM_fn_vTestOppositeCollision(struct CAM_tdstUpdateCamera_* _p_stStruct)
     {
         return;
     }
-    if ((_p_stStruct->hCineinfoWork->uwIAFlags & 0x1000) || (_p_stStruct->hCineinfoWork->uwIAFlags & 0x2000) || (_p_stStruct->hCineinfo->ucVolIAFlags & 2))
+    if ((_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_TargetIsAlreadyComputed) || (_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_PositionIsAlreadyComputed) || (_p_stStruct->hCineinfo->ucVolIAFlags & C_VolIAFlags_InitJustCopiedInCurrent))
     {
         return;
     }
@@ -998,7 +998,7 @@ void CAM_fn_vTestOppositeCollision(struct CAM_tdstUpdateCamera_* _p_stStruct)
 
     _p_stStruct->hCineinfo->xCounter1 = 0.0f;
     cMode = 3;
-    if (_p_stStruct->hCineinfoWork->uwIAFlags & 8)
+    if (_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_NoVisibility)
     {
         cMode &= ~1;
     }
@@ -1057,7 +1057,7 @@ void CAM_fn_vMakeAsNewIdealPosition(struct CAM_tdstUpdateCamera_* _p_stStruct, s
     CAM_fn_vSetCineinfoVisibilityFromCurrent(_p_stStruct->hCineinfo);
     CAM_fn_vComputeCineinfoCurrentForAPosition(_p_stStruct, _p_stPosition);
     _p_stStruct->hCineinfo->eState = 1;
-    _p_stStruct->hCineinfo->ucPerIAFlags |= 4;
+    _p_stStruct->hCineinfo->ucPerIAFlags |= C_PerIAFlags_NoShift;
     _p_stStruct->hCineinfoWork->xAngleAlpha = _p_stStruct->hCineinfoCurrent->xAngleAlpha;
     _p_stStruct->hCineinfoWork->xAngleTheta = _p_stStruct->hCineinfoCurrent->xAngleTheta;
     _p_stStruct->hCineinfoWork->xDistMin = _p_stStruct->hCineinfoCurrent->xDistMin;

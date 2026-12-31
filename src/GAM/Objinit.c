@@ -110,7 +110,7 @@ void fn_vInitOneObject(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeI
             g_a_stStructureHandleFunction[i].p_fn_vInitFunction(p_stObject, eObjIniType);
     }
     if (eObjIniType == OTI_MapLoaded)
-        p_stObject->h_StandardGame->ucMiscFlags |= 8;
+        p_stObject->h_StandardGame->ucMiscFlags |= GAM_C_AllSecondPassDone;
 }
 
 void fn_vDesinitOneObject(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjIniType)
@@ -427,9 +427,9 @@ void fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, struct HIE_tdstS
             break;
         case OTI_MapLoaded:
         case OTI_LoadSavedGame:
-            if (fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 0 || fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 1 || fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 2 || fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 3 || fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 4 || (fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 5 && !(unsigned char)((p_stObject->h_StandardGame->ucMiscFlags & 1) ? 1 : 0)))
+            if (fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == OI_WhenPlayerGoOutOfActionZone || fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == OI_Always || fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == OI_WhenPlayerIsDead || fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == OI_WhenMapJustLoaded || fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == OI_WhenSavedGameJustLoaded || (fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == OI_NeverBackWhenTaken && !(unsigned char)((p_stObject->h_StandardGame->ucMiscFlags & GAM_C_DesactivateAtAll) ? 1 : 0)))
             {
-                if (eObjIniType == OTI_LoadSavedGame && fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 4)
+                if (eObjIniType == OTI_LoadSavedGame && fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == OI_WhenSavedGameJustLoaded)
                     fn_vInitOneObject(p_stObject, OTI_ReinitTheMap);
                 else
                     fn_vInitOneObject(p_stObject, eObjIniType);
@@ -447,7 +447,7 @@ void fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, struct HIE_tdstS
             break;
         case OTI_AlwaysCreated:
         case OTI_PlayerDead:
-            if (fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 0 || fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 1 || fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == 2 || (p_stObject->h_StandardGame->eInitFlagWhenDeadOrTaken == 5 && !(unsigned char)((p_stObject->h_StandardGame->ucMiscFlags & 1) ? 1 : 0)) || (p_stObject->h_StandardGame->eInitFlagWhenDeadOrTaken == 3 && !(unsigned char)((p_stObject->h_StandardGame->ucMiscFlags & 1) ? 1 : 0)))
+            if (fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == OI_WhenPlayerGoOutOfActionZone || fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == OI_Always || fn_ucGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == OI_WhenPlayerIsDead || (p_stObject->h_StandardGame->eInitFlagWhenDeadOrTaken == OI_NeverBackWhenTaken && !(unsigned char)((p_stObject->h_StandardGame->ucMiscFlags & GAM_C_DesactivateAtAll) ? 1 : 0)) || (p_stObject->h_StandardGame->eInitFlagWhenDeadOrTaken == OI_WhenMapJustLoaded && !(unsigned char)((p_stObject->h_StandardGame->ucMiscFlags & GAM_C_DesactivateAtAll) ? 1 : 0)))
             {
                 fn_vInitOneObject(p_stObject, eObjIniType);
             }

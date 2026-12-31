@@ -45,7 +45,7 @@ __inline struct HIE_tdstSuperObject_* fn_hGetActorInline(int s32_ObjectId)
     {
         for (h_Object = (struct HIE_tdstSuperObject_*)s32_ObjectId; h_Object != NULL; h_Object = h_Object->hFatherDyn)
         {
-            if (h_Object->ulTypeOfLinkedObject == 2)
+            if (h_Object->ulTypeOfLinkedObject == HIE_C_ulActor)
             {
                 h_Answer = h_Object;
                 break;
@@ -213,7 +213,7 @@ struct HIE_tdstSuperObject_* fn_hGetSuperObjectActorHandle(int s32_ObjectId)
     {
         for (h_Object = (struct HIE_tdstSuperObject_*)s32_ObjectId; h_Object != NULL; h_Object = h_Object->hFatherDyn)
         {
-            if (h_Object->ulTypeOfLinkedObject == 2)
+            if (h_Object->ulTypeOfLinkedObject == HIE_C_ulActor)
             {
                 h_Answer = h_Object;
                 break;
@@ -281,7 +281,7 @@ int fn_bObjectTypeVoiceInfo(int s32_ObjectId, int s32_Unused, char* pch_String, 
             pst_Character = h_Actor->hLinkedObject.p_stCharacter;
             if (strncpy(pch_String, "Lips:", s32_Size) != 0)
             {
-                if (((struct HIE_tdstSuperObject_*)s32_ObjectId)->ulTypeOfLinkedObject == 2)
+                if (((struct HIE_tdstSuperObject_*)s32_ObjectId)->ulTypeOfLinkedObject == HIE_C_ulActor)
                 {
                     pch_StringToCat = "Always";
                     if (!fn_ucIsAnAlwaysObject(pst_Character))

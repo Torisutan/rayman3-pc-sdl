@@ -18,10 +18,10 @@ struct tdstNodeInterpret_* fn_p_stIsTypePlaying(struct HIE_tdstSuperObject_* p_S
     s32_TypeId = 0;
     eCondId = *(enum tdeCondId_*)((char*)p_stTree - 8);
     switch (eCondId) {
-    case 0xaf:
+    case eCond_SND_IsMusicPlaying:
         s32_TypeId = g_lSoundObjectTypeMusic;
         break;
-    case 0xb0:
+    case eCond_SND_IsVoicePlaying:
         s32_TypeId = g_lSoundObjectTypeVoice;
         break;
     default:

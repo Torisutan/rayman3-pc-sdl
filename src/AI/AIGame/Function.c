@@ -114,7 +114,7 @@ void fn_vComputeCollideResult(struct HIE_tdstSuperObject_ *hSender)
             {
                 if (HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, hCurrentPerso, &g_stCollideResultPoint, &g_stCollideResultVector, &hSuperObjectHit, &hColMatHit))
                 {
-                    while (hSuperObjectHit != NULL && hSuperObjectHit->ulTypeOfLinkedObject != 2)
+                    while (hSuperObjectHit != NULL && hSuperObjectHit->ulTypeOfLinkedObject != HIE_C_ulActor)
                         hSuperObjectHit = HIE_fn_hGetSuperObjectFather(hSuperObjectHit);
                     if (hSuperObjectHit != NULL)
                         g_hSuperObjectHit = hSuperObjectHit;
@@ -142,7 +142,7 @@ void fn_vComputeCollideResult(struct HIE_tdstSuperObject_ *hSender)
                     {
                         if (HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, hCurrentPerso, &g_stCollideResultPoint, &g_stCollideResultVector, &hSuperObjectHit, &hColMatHit))
                         {
-                            while (hSuperObjectHit != NULL && hSuperObjectHit->ulTypeOfLinkedObject != 2)
+                            while (hSuperObjectHit != NULL && hSuperObjectHit->ulTypeOfLinkedObject != HIE_C_ulActor)
                                 hSuperObjectHit = HIE_fn_hGetSuperObjectFather(hSuperObjectHit);
                             if (hSuperObjectHit != NULL)
                                 g_hSuperObjectHit = hSuperObjectHit;
@@ -1344,7 +1344,7 @@ struct tdstNodeInterpret_* fn_p_stListFunction(struct HIE_tdstSuperObject_* p_Su
     {
     case eFunc_GivePersoInList:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        p_stValue->uDummy.uParam.p_stEngObjValue = (fn_p_stGetPersoInList(p_stList, p_stValue->uDummy.uParam.ucValue) == NULL) ? NULL : ((fn_p_stGetPersoInList(p_stList, p_stValue->uDummy.uParam.ucValue)->ulTypeOfLinkedObject != 2) ? NULL : fn_p_stGetPersoInList(p_stList, p_stValue->uDummy.uParam.ucValue)->hLinkedObject.p_stCharacter);
+        p_stValue->uDummy.uParam.p_stEngObjValue = (fn_p_stGetPersoInList(p_stList, p_stValue->uDummy.uParam.ucValue) == NULL) ? NULL : ((fn_p_stGetPersoInList(p_stList, p_stValue->uDummy.uParam.ucValue)->ulTypeOfLinkedObject != HIE_C_ulActor) ? NULL : fn_p_stGetPersoInList(p_stList, p_stValue->uDummy.uParam.ucValue)->hLinkedObject.p_stCharacter);
         p_stValue->eType = E_vt_Perso;
         return p_stTree;
     case eFunc_ListSize:
@@ -1504,7 +1504,7 @@ struct tdstNodeInterpret_* fn_p_stMiscFunction(struct HIE_tdstSuperObject_* p_Su
                 p_SuperObjPersoGenerated = fn_p_stAllocateAlways(otModel, gp_stDynamicWorld, p_SuperObjPerso, 0, &stMatrix);
             }
         }
-        p_stValue->uDummy.uParam.p_stEngObjValue = (p_SuperObjPersoGenerated == NULL) ? NULL : ((p_SuperObjPersoGenerated->ulTypeOfLinkedObject != 2) ? NULL : p_SuperObjPersoGenerated->hLinkedObject.p_stCharacter);
+        p_stValue->uDummy.uParam.p_stEngObjValue = (p_SuperObjPersoGenerated == NULL) ? NULL : ((p_SuperObjPersoGenerated->ulTypeOfLinkedObject != HIE_C_ulActor) ? NULL : p_SuperObjPersoGenerated->hLinkedObject.p_stCharacter);
         p_stValue->eType = E_vt_Perso;
         return p_stTree;
     default:
@@ -1873,9 +1873,9 @@ void fn_vReinitActors(struct HIE_tdstSuperObject_* hSuperObj)
     struct HIE_tdstSuperObject_* hChild;
     struct HIE_tdstSuperObject_* hNextChild;
 
-    if (hSuperObj->ulTypeOfLinkedObject == 2)
+    if (hSuperObj->ulTypeOfLinkedObject == HIE_C_ulActor)
     {
-        struct tdstBrain_* hBrain = ((hSuperObj->ulTypeOfLinkedObject != 2) ? NULL : hSuperObj->hLinkedObject.p_stCharacter)->h_Brain; if (hBrain)
+        struct tdstBrain_* hBrain = ((hSuperObj->ulTypeOfLinkedObject != HIE_C_ulActor) ? NULL : hSuperObj->hLinkedObject.p_stCharacter)->h_Brain; if (hBrain)
             fn_vReinitAIWithFlags(hBrain->p_stMind, 0);
     }
     else
@@ -1925,7 +1925,7 @@ int fn_iGetActiveMainActors(struct HIE_tdstSuperObject_ **pp_SuperObjArray)
         if (hMainChar)
         {
             p_stEngObj = M_GetEngineObject(hMainChar);
-            if (p_stEngObj && (p_stEngObj->h_StandardGame->ucMiscFlags & 4) == 4)
+            if (p_stEngObj && (p_stEngObj->h_StandardGame->ucMiscFlags & GAM_C_Active) == GAM_C_Active)
                 pp_SuperObjArray[i++] = hMainChar;
         }
     }
@@ -2288,7 +2288,7 @@ struct tdstNodeInterpret_* fn_p_st_FormatMC(struct HIE_tdstSuperObject_* p_Super
 {
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     p_stValue->uDummy.uParam.lValue = 0;
-    p_stValue->eType = 6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
 
@@ -2316,6 +2316,6 @@ struct tdstNodeInterpret_* fn_p_st_AGO_GetHandle(struct HIE_tdstSuperObject_* p_
     int iHandle;
     iHandle = AGO3_dwGetLastHandle();
     p_stValue->uDummy.uParam.lValue = iHandle;
-    p_stValue->eType = 6;
+    p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }

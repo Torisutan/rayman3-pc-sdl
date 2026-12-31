@@ -48,7 +48,7 @@ void GEO_vComputeObjectParallelBox(ACP_tdxHandleOfObject hObject, ACP_tdxIndex x
             if (GEO_xGetParallelBoxIndexOfElement(hObject, xIndexElement) != xParallelBox)
                 continue;
             switch (((short*)hObject->d_xListOfElementsTypes)[xIndexElement]) {
-            case 1:
+            case GEO_C_xElementIndexedTriangles:
                 p_stETIT = ((struct GEO_tdstElementIndexedTriangles_**)hObject->d_stListOfElements)[xIndexElement];
                 if (!bInit && p_stETIT->xNbFaces) {
                     MTH3D_M_vCopyVector(p_stMinPoint, &hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[0].a3_xIndex[0]]);
@@ -61,7 +61,7 @@ void GEO_vComputeObjectParallelBox(ACP_tdxHandleOfObject hObject, ACP_tdxIndex x
                     GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stETIT->d_stListOfFacesTripled[xIndexInElement].a3_xIndex[2]]);
                 }
                 break;
-                    case 2:
+                    case GEO_C_xElementFaceMapDescriptors:
                 p_stEFMD = ((struct GEO_tdstElementFaceMapDescriptors_**)hObject->d_stListOfElements)[xIndexElement];
                 if (!bInit && p_stEFMD->xNbFaces) {
                     MTH3D_M_vCopyVector(p_stMinPoint, &hObject->d_stListOfPoints[p_stEFMD->d_stListOfFacesQuadrupled[0].stFaceTripled.a3_xIndex[0]]);
@@ -74,7 +74,7 @@ void GEO_vComputeObjectParallelBox(ACP_tdxHandleOfObject hObject, ACP_tdxIndex x
                     GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stEFMD->d_stListOfFacesQuadrupled[xIndexInElement].stFaceTripled.a3_xIndex[2]]);
                 }
                 break;
-                    case 3:
+                    case GEO_C_xElementSprites:
                 p_stESt = ((struct GEO_tdstElementSprite_**)hObject->d_stListOfElements)[xIndexElement];
                 if (!bInit && p_stESt->xNbSprites) {
                     MTH3D_M_vCopyVector(p_stMinPoint, &hObject->d_stListOfPoints[p_stESt->d_stListOfSprites[0].xCenterPoint]);
@@ -85,7 +85,7 @@ void GEO_vComputeObjectParallelBox(ACP_tdxHandleOfObject hObject, ACP_tdxIndex x
                     GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stESt->d_stListOfSprites[xIndexInElement].xCenterPoint]);
                 }
                 break;
-                    case 5:
+                    case GEO_C_xElementPoints:
                 p_stEIP = ((struct GEO_tdstElementPoints_**)hObject->d_stListOfElements)[xIndexElement];
                 if (!bInit && p_stEIP->xNbPoints) {
                     MTH3D_M_vCopyVector(p_stMinPoint, &hObject->d_stListOfPoints[((short*)p_stEIP->d_xListOfPointIndex)[0]]);
@@ -96,7 +96,7 @@ void GEO_vComputeObjectParallelBox(ACP_tdxHandleOfObject hObject, ACP_tdxIndex x
                     GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[((short*)p_stEIP->d_xListOfPointIndex)[xIndexInElement]]);
                 }
                 break;
-                    case 6:
+                    case GEO_C_xElementLines:
                 p_stEL = ((struct GEO_tdstElementLines_**)hObject->d_stListOfElements)[xIndexElement];
                 if (!bInit && p_stEL->xNbLines) {
                     MTH3D_M_vCopyVector(p_stMinPoint, &hObject->d_stListOfPoints[p_stEL->d_stListOfLineIndex[0].a2_xIndex[0]]);
@@ -108,7 +108,7 @@ void GEO_vComputeObjectParallelBox(ACP_tdxHandleOfObject hObject, ACP_tdxIndex x
                     GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stEL->d_stListOfLineIndex[xIndexInElement].a2_xIndex[1]]);
                 }
                 break;
-                    case 7:
+                    case GEO_C_xElementSpheres:
                 p_stES = ((struct GEO_tdstElementSpheres_**)hObject->d_stListOfElements)[xIndexElement];
                 if (!bInit && p_stES->xNbSpheres) {
                     MTH3D_M_vCopyVector(p_stMinPoint, &hObject->d_stListOfPoints[p_stES->d_stListOfSpheres[0].xCenterPoint]);
@@ -119,7 +119,7 @@ void GEO_vComputeObjectParallelBox(ACP_tdxHandleOfObject hObject, ACP_tdxIndex x
                     GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stES->d_stListOfSpheres[xIndexInElement].xCenterPoint]);
                 }
                 break;
-                    case 8:
+                    case GEO_C_xElementAlignedBoxes:
                 p_stEAB = ((struct GEO_tdstElementAlignedBoxes_**)hObject->d_stListOfElements)[xIndexElement];
                 if (!bInit && p_stEAB->xNbAlignedBoxes) {
                     MTH3D_M_vCopyVector(p_stMinPoint, &hObject->d_stListOfPoints[p_stEAB->d_stListOfAlignedBoxes[0].xMinPoint]);
@@ -131,7 +131,7 @@ void GEO_vComputeObjectParallelBox(ACP_tdxHandleOfObject hObject, ACP_tdxIndex x
                     GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stEAB->d_stListOfAlignedBoxes[xIndexInElement].xMaxPoint]);
                 }
                 break;
-                    case 9:
+                    case GEO_C_xElementCones:
                 p_stEC = ((struct GEO_tdstElementCones_**)hObject->d_stListOfElements)[xIndexElement];
                 if (!bInit && p_stEC->xNbCones) {
                     MTH3D_M_vCopyVector(p_stMinPoint, &hObject->d_stListOfPoints[p_stEC->d_stListOfCones[0].xTopPoint]);

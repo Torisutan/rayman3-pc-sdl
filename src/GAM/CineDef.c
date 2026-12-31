@@ -152,7 +152,7 @@ void CINE_CheckEndCineActor(struct CINE_tdstCineActor_* hCineActor)
             hStdGame->ulCustomBits &= ~GAM_C_CustBitNoAI;
         if (!h_Current3dData->h_CurrentCineActor->bPreviousMecaState && h_Current3dData->h_CurrentCineActor->bSkipMeca)
             hStdGame->ulCustomBits &= ~GAM_C_CustBitNoMechanic;
-        hStdGame->ulAICustomBits &= ~0x400000;
+        hStdGame->ulAICustomBits &= ~GAM_C_CustBitNoMecaWhenTooFar;
         if (h_Current3dData->h_CurrentCineActor->bMoveActorAtTheEnd)
         {
             hSuperObj = CINE_GetChannelSupObject(h_Current3dData, h_Current3dData->h_CurrentCineActor->usChannel);
@@ -364,7 +364,7 @@ void fn_vLaunchEngineCinematics(struct CINE_tdstCine_* hCine)
             hStdGame->ulCustomBits = ulCurrentBits;
         }
         CINE_SendRequestsBeginSounds(hElement);
-        hStdGame->ulAICustomBits |= 0x400000;
+        hStdGame->ulAICustomBits |= GAM_C_CustBitNoMecaWhenTooFar;
     }
     hCine->bPlaying = TRUE;
 }
@@ -433,7 +433,7 @@ void fn_vStopEngineCinematics(struct CINE_tdstCine_* hCine)
                 }
             }
             CINE_SendRequestsEndSounds(hElement);
-            hStdGame->ulAICustomBits &= ~0x800000;
+            hStdGame->ulAICustomBits &= ~GAM_C_CustBitSoundWhenInvisible;
             hElement->p_stStateDuringCine->p_stAnim = NULL;
         }
     }

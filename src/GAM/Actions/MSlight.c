@@ -17,7 +17,7 @@
 
 #define C_Light_SAIInitFlags ((SAI_tdeFlags)0x32)
 
-#define LIGHT_OF(_s) (((_s)->ulTypeOfLinkedObject != 2 ? NULL : (_s)->hLinkedObject.p_stCharacter)->h_MSLight)
+#define LIGHT_OF(_s) (((_s)->ulTypeOfLinkedObject != HIE_C_ulActor ? NULL : (_s)->hLinkedObject.p_stCharacter)->h_MSLight)
 
 struct tdstMSLight_* __cdecl fn_h_LightRealAlloc(void);
 void __cdecl fn_vLightInitValueSAI(struct tdstMSLight_* _h_MSLight);
@@ -597,9 +597,9 @@ GLI_tdxHandleToLight HIE_fn_hGetSuperObjectLight(struct HIE_tdstSuperObject_* p_
 {
     struct tdstMSLight_* hMSLight;
 
-    if (p_SuperObjPerso->ulTypeOfLinkedObject == 2)
+    if (p_SuperObjPerso->ulTypeOfLinkedObject == HIE_C_ulActor)
     {
-        hMSLight = ((p_SuperObjPerso->ulTypeOfLinkedObject != 2) ? NULL : p_SuperObjPerso->hLinkedObject.p_stCharacter)->h_MSLight;
+        hMSLight = ((p_SuperObjPerso->ulTypeOfLinkedObject != HIE_C_ulActor) ? NULL : p_SuperObjPerso->hLinkedObject.p_stCharacter)->h_MSLight;
 
         return (hMSLight && fn_bMSLightGetLocalLight(hMSLight) ? fn_p_stMSLightGetLight(hMSLight) : NULL);
     }

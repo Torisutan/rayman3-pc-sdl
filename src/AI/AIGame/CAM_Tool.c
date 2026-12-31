@@ -260,7 +260,7 @@ ACP_tdxBool CAM_fn_bPersoOnFace(struct HIE_tdstSuperObject_* _h_SuperObjPerso, s
     if (param0 == NULL)
         return 0;
 
-    if (!(param0->m_ulCurrSurfaceState & 1))
+    if (!(param0->m_ulCurrSurfaceState & C_WOT_ulGround))
         return 0;
 
     MTH3D_M_vCopyVector(_p_stNormal, &param0->m_stGround.m_stNorm);
@@ -281,7 +281,7 @@ struct HIE_tdstSuperObject_* CAM_fn_hGetFather(struct HIE_tdstSuperObject_* _h_S
     if (p_stDynamics == NULL)
         return NULL;
 
-    if (!((p_stDynamics->m_tdstDynamicsBaseBlock.ulEndFlags & 4) ? 1 : 0)) return NULL;
+    if (!((p_stDynamics->m_tdstDynamicsBaseBlock.ulEndFlags & DNM_C_ComplexSize) ? 1 : 0)) return NULL;
 
     return p_stDynamics->m_tdstDynamicsComplexBlock.m_hPlatform;
 }
@@ -742,8 +742,8 @@ void CAM_fn_vForceBestPosition(struct HIE_tdstSuperObject_* _hCamera)
 
     CAM_fn_vSetCineinfoWorkFromCurrent(_hCamera->hLinkedObject.p_stCharacter->h_Cineinfo);
     CAM_fn_vInitCameraStructure(_hCamera, &stStruct);
-    cRefAxisIsAlreadyComputed = (stStruct.hCineinfoWork->uwIAFlags & 0x4000) ? 1 : 0;
-    cNoDynChangeTheta = (stStruct.hCineinfoWork->uwIAFlags & 0x20) ? 1 : 0;
+    cRefAxisIsAlreadyComputed = (stStruct.hCineinfoWork->uwIAFlags & C_IAFlags_RefAxisIsAlreadyComputed) ? 1 : 0;
+    cNoDynChangeTheta = (stStruct.hCineinfoWork->uwIAFlags & C_IAFlags_NoDynChangeTheta) ? 1 : 0;
     cCanTestStatic = 1;
     CAM_fn_vComputeReferencePoint(&stStruct);
     CAM_fn_vComputeTarget(&stStruct);

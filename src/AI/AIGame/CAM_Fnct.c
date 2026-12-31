@@ -309,7 +309,7 @@ struct tdstNodeInterpret_* CAM_fn_p_stGetTargetedSuperObject(struct HIE_tdstSupe
     lCurrentValue = p_stValue->uDummy.uParam.lValue;
     if (lCurrentValue == 1)
     {
-        if (hCineInfo->ucVolIAFlags & 1)
+        if (hCineInfo->ucVolIAFlags & C_VolIAFlags_CurrentAlreadyCopiedInWork)
             param0 = hCineInfo->hWork->hSuperObjectTargeted;
         else
             param0 = hCineInfo->hCurrent->hSuperObjectTargeted;
@@ -320,12 +320,12 @@ struct tdstNodeInterpret_* CAM_fn_p_stGetTargetedSuperObject(struct HIE_tdstSupe
     }
     else
     {
-        if (hCineInfo->ucPerIAFlags & 2)
+        if (hCineInfo->ucPerIAFlags & C_PerIAFlags_VisibilityCopied)
             param0 = hCineInfo->hVisibility->hSuperObjectTargeted;
         else
             param0 = hCineInfo->hCurrent->hSuperObjectTargeted;
     }
-    p_stValue->uDummy.uParam.p_stEngObjValue = param0 == 0 ? 0 : (param0->ulTypeOfLinkedObject != 2 ? 0 : param0->hLinkedObject.p_stCharacter); p_stValue->eType = E_vt_Perso;
+    p_stValue->uDummy.uParam.p_stEngObjValue = param0 == 0 ? 0 : (param0->ulTypeOfLinkedObject != HIE_C_ulActor ? 0 : param0->hLinkedObject.p_stCharacter); p_stValue->eType = E_vt_Perso;
 
     return p_stTree;
 }
@@ -344,7 +344,7 @@ struct tdstNodeInterpret_* CAM_fn_p_stGetTypeOfViewport(struct HIE_tdstSuperObje
     lCurrentValue = p_stValue->uDummy.uParam.lValue;
     if (lCurrentValue == 1)
     {
-        if (hCineInfo->ucVolIAFlags & 1)
+        if (hCineInfo->ucVolIAFlags & C_VolIAFlags_CurrentAlreadyCopiedInWork)
             lTypeOfViewport = hCineInfo->hWork->eTypeOfViewport;
         else
             lTypeOfViewport = hCineInfo->hCurrent->eTypeOfViewport;
@@ -355,7 +355,7 @@ struct tdstNodeInterpret_* CAM_fn_p_stGetTypeOfViewport(struct HIE_tdstSuperObje
     }
     else
     {
-        if (hCineInfo->ucPerIAFlags & 2)
+        if (hCineInfo->ucPerIAFlags & C_PerIAFlags_VisibilityCopied)
             lTypeOfViewport = hCineInfo->hVisibility->eTypeOfViewport;
         else
             lTypeOfViewport = hCineInfo->hCurrent->eTypeOfViewport;
@@ -386,10 +386,10 @@ struct tdstNodeInterpret_* CAM_fn_p_stGetCameraOfViewport(struct HIE_tdstSuperOb
     {
     case eFct_Cam_GetCameraOfViewport:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-        p_stValue->uDummy.uParam.p_stEngObjValue = CAM_fn_hGetActiveCamera(p_stValue->uDummy.uParam.lValue) == 0 ? 0 : (CAM_fn_hGetActiveCamera(p_stValue->uDummy.uParam.lValue)->ulTypeOfLinkedObject != 2 ? 0 : CAM_fn_hGetActiveCamera(p_stValue->uDummy.uParam.lValue)->hLinkedObject.p_stCharacter); p_stValue->eType = E_vt_Perso;
+        p_stValue->uDummy.uParam.p_stEngObjValue = CAM_fn_hGetActiveCamera(p_stValue->uDummy.uParam.lValue) == 0 ? 0 : (CAM_fn_hGetActiveCamera(p_stValue->uDummy.uParam.lValue)->ulTypeOfLinkedObject != HIE_C_ulActor ? 0 : CAM_fn_hGetActiveCamera(p_stValue->uDummy.uParam.lValue)->hLinkedObject.p_stCharacter); p_stValue->eType = E_vt_Perso;
         return p_stTree;
     case eFct_Cam_GetMainCamera:
-        p_stValue->uDummy.uParam.p_stEngObjValue = CAM_fn_hGetActiveCamera(0) == 0 ? 0 : (CAM_fn_hGetActiveCamera(0)->ulTypeOfLinkedObject != 2 ? 0 : CAM_fn_hGetActiveCamera(0)->hLinkedObject.p_stCharacter); p_stValue->eType = E_vt_Perso;
+        p_stValue->uDummy.uParam.p_stEngObjValue = CAM_fn_hGetActiveCamera(0) == 0 ? 0 : (CAM_fn_hGetActiveCamera(0)->ulTypeOfLinkedObject != HIE_C_ulActor ? 0 : CAM_fn_hGetActiveCamera(0)->hLinkedObject.p_stCharacter); p_stValue->eType = E_vt_Perso;
         return p_stTree;
     default:
         fn_vOnAIErm_M_UpdateLastError(0x27, 0);
@@ -481,8 +481,8 @@ struct tdstNodeInterpret_* CAM_fn_p_stGetBestPos(struct HIE_tdstSuperObject_* p_
     }
     CAM_fn_vSetCineinfoWorkFromCurrent(hCineinfo);
     CAM_fn_vInitCameraStructure(hCamera, &stStruct);
-    cRefAxisIsAlreadyComputed = (stStruct.hCineinfoWork->uwIAFlags & 0x4000) ? 1 : 0;
-    cNoDynChangeTheta = (stStruct.hCineinfoWork->uwIAFlags & 0x20) ? 1 : 0;
+    cRefAxisIsAlreadyComputed = (stStruct.hCineinfoWork->uwIAFlags & C_IAFlags_RefAxisIsAlreadyComputed) ? 1 : 0;
+    cNoDynChangeTheta = (stStruct.hCineinfoWork->uwIAFlags & C_IAFlags_NoDynChangeTheta) ? 1 : 0;
     cCanTestStatic = 1;
     CAM_fn_vComputeReferencePoint(&stStruct);
     CAM_fn_vComputeTarget(&stStruct);

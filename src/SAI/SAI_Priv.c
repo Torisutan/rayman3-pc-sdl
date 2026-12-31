@@ -76,7 +76,7 @@ struct SAI_tdstListEntry_* fn_hSearchAnElementInList(struct SAI_tdstInternalStru
 
     hListEntry = p_stInternalStructure->p_stFirstEntry; while (hListEntry != NULL)
     {
-        if (hListEntry->p_vDataPointer == p_vData && (hListEntry->eFlags & 0x3ff) == eUserFlags)
+        if (hListEntry->p_vDataPointer == p_vData && (hListEntry->eFlags & C_UserFlags) == eUserFlags)
             return hListEntry;
 
         hListEntry = hListEntry->p_stNextEntry;
@@ -95,7 +95,7 @@ unsigned char SAI_fn_bFreeAnElementFromList(struct SAI_tdstInternalStructure_* p
 
     while (p_stListEntry != NULL)
     {
-        if (p_stListEntry->p_vDataPointer == p_stData && (p_stListEntry->eFlags & 0x3ff) == eUserFlags)
+        if (p_stListEntry->p_vDataPointer == p_stData && (p_stListEntry->eFlags & C_UserFlags) == eUserFlags)
         {
             bFound = 1;
             break;

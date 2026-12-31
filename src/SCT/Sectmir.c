@@ -40,7 +40,7 @@ void SCT_fn_vFindAllMirrorsInVisibleSector(struct GLD_tdstViewportAttributes_* _
 
     *p_shNbOfMirrors = 0;
 
-    if (!(_hSprObjSector->lDrawModeMask & 0x10000000))
+    if (!(_hSprObjSector->lDrawModeMask & GLI_C_lHasNoMirror))
         HIE_fn_hFindAllMirrorsInHierarchy(_p_stVpt, _hSprObjSector, p_hHandleOfMirror, p_hHandleOfGometricMirror, p_shNbOfMirrors, 6);
 
     for (i = 0; i < *p_shNbOfMirrors; i++)
@@ -51,7 +51,7 @@ void SCT_fn_vFindAllMirrorsInVisibleSector(struct GLD_tdstViewportAttributes_* _
          xI > 0; hGraphicElement = hGraphicElement->hNextBrotherSLk, xI--)
     {
         shTempNbOfMirrors = *p_shNbOfMirrors;
-        if (!(hGraphicElement->hPointerOfSectorSO->lDrawModeMask & 0x10000000))
+        if (!(hGraphicElement->hPointerOfSectorSO->lDrawModeMask & GLI_C_lHasNoMirror))
             HIE_fn_hFindAllMirrorsInHierarchy(_p_stVpt, hGraphicElement->hPointerOfSectorSO, p_hHandleOfMirror, p_hHandleOfGometricMirror, p_shNbOfMirrors, 6);
 
         for (i = shTempNbOfMirrors; i < *p_shNbOfMirrors; i++)
@@ -68,8 +68,8 @@ void SCT_fn_vSetCameraPosition(struct HIE_tdstSuperObject_* _hCamera, float _xX,
     {
         struct MAT_tdstTransformation_* hMatrix = _hCamera->hLocalMatrix;
 
-        if (hMatrix->eType == 1)
-            hMatrix->eType = 2;
+        if (hMatrix->eType == MAT_eTransform_Identity)
+            hMatrix->eType = MAT_eTransform_Translation;
         MTH3D_M_vCopyVector((struct MTH3D_tdstVector_*)&hMatrix->stTransformMatrix.stCol_3, &stPosition);
         hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
     }
@@ -486,7 +486,7 @@ void SCT_fn_vInitMirrorFlagForAllSectors(struct HIE_tdstSuperObject_* _hStaticRo
     {
         if (HIE_fn_bFindMirrorInHierarchy(hSector))
         {
-            hSector->lDrawModeMask &= ~0x10000000;
+            hSector->lDrawModeMask &= ~GLI_C_lHasNoMirror;
             SCT_fn_vDoPreClippingForPortal(hSector);
         }
     }

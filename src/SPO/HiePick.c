@@ -166,7 +166,7 @@ short fn_xIntersectSegmentWithRepositioningSuperObject(struct MTH3D_tdstVector_*
         }
     }
 
-    if (bIntersect || (unsigned char)((_hSprObj->ulFlags & 0x200) >> 8)) {
+    if (bIntersect || (unsigned char)((_hSprObj->ulFlags & HIE_C_Flag_ulCheckChildren) >> 8)) {
         for (hChild = _hSprObj->hFirstElementDyn; hChild; hChild = hChild->hNextBrotherDyn)
             fn_xIntersectSegmentWithRepositioningSuperObject(p_stVertexA, p_stVectAB, hChild, p_stPickInfo, p_xNbPickInfo);
     }
@@ -246,7 +246,7 @@ signed char HIE_cDetectObjectIntersectSegmentWithSuperObject(struct MTH3D_tdstVe
     if (HIE_fn_SO_bIsHidden(_hSprObj) && HIE_fn_SO_bIsNotPickable(_hSprObj))
         return 0;
     p_stTranslation = (struct MTH3D_tdstVector_ *)&_hSprObj->hGlobalMatrix->stTransformMatrix.stCol_3;
-    bBoxBoundingVolume = (unsigned char)(_hSprObj->ulFlags & 0x10);
+    bBoxBoundingVolume = (unsigned char)(_hSprObj->ulFlags & HIE_C_Flag_ulTypeOfBoundingVolume);
     if (bBoxBoundingVolume)
     {
         hParallelBox = _hSprObj->hVisualBoundingVolume;
@@ -334,7 +334,7 @@ signed char HIE_cDetectObjectIntersectSegmentWithSuperObject(struct MTH3D_tdstVe
     {
         for (hChild = _hSprObj->hFirstElementDyn; hChild; hChild = hChild->hNextBrotherDyn)
         {
-            if (HIE_fn_ulGetSuperObjectType(hChild) != 2)
+            if (HIE_fn_ulGetSuperObjectType(hChild) != HIE_C_ulActor)
             {
                 signed char cTempResult;
                 short TempNb;

@@ -213,7 +213,7 @@ void __cdecl fn_vStdGameInitValueSAI(struct tdstStandardGame_* h_StdGame)
 void __cdecl fn_vStdGameSavedValueSAI(struct tdstStandardGame_* h_StdGame)
 {
 
-    if (h_StdGame->eInitFlagWhenDeadOrTaken == 5) {
+    if (h_StdGame->eInitFlagWhenDeadOrTaken == OI_NeverBackWhenTaken) {
         SAI_fn_bInsertBoolInTable(&h_StdGame->ucMiscFlags, 1, (SAI_tdeFlags)0x200);
     }
 }
@@ -228,7 +228,7 @@ void __cdecl fn_vStdGamePlayerSavedValueSAI(struct tdstStandardGame_* h_StdGame)
 void __cdecl fn_vStdGameFreeInitValueSAI(struct tdstStandardGame_* h_StdGame)
 {
 
-    if (h_StdGame->eInitFlagWhenDeadOrTaken == 5) {
+    if (h_StdGame->eInitFlagWhenDeadOrTaken == OI_NeverBackWhenTaken) {
         SAI_fn_bRemoveValueFromTable(&h_StdGame->ucMiscFlags, (SAI_tdeFlags)0x200);
     }
 }

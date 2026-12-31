@@ -191,7 +191,7 @@ void CAM_fn_vCameraManagement(void)
             if (p_stNodeCamera)
             {
                 hCamera = p_stNodeCamera->p_stSuperObjectCamera;
-                hIntCineinfo = (M_GetMSHandle(hCamera, Cineinfo)->ucVolIAFlags & 1) ? M_GetMSHandle(hCamera, Cineinfo)->hWork : M_GetMSHandle(hCamera, Cineinfo)->hCurrent;
+                hIntCineinfo = (M_GetMSHandle(hCamera, Cineinfo)->ucVolIAFlags & C_VolIAFlags_CurrentAlreadyCopiedInWork) ? M_GetMSHandle(hCamera, Cineinfo)->hWork : M_GetMSHandle(hCamera, Cineinfo)->hCurrent;
                 if (hIntCineinfo->bIsActive || hIntCineinfo->eTypeOfViewport != CAM_e_NoViewport)
                 {
                     if (hIntCineinfo->eTypeOfViewport != CAM_e_NoViewport)

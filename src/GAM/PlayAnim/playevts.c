@@ -42,7 +42,7 @@ void fn_vInitAllEvents(struct HIE_tdstSuperObject_ *p_stSuperObject, unsigned sh
     unsigned char bBTLevel = 0;
     unsigned char ucMemoryType = 0;
 
-    if (PLD_fn_bIsInFix(p_stSuperObject->ulTypeOfLinkedObject != 2 ? NULL : p_stSuperObject->hLinkedObject.p_stCharacter) && !GAM_fn_bIsEngineInFixMode())
+    if (PLD_fn_bIsInFix(p_stSuperObject->ulTypeOfLinkedObject != HIE_C_ulActor ? NULL : p_stSuperObject->hLinkedObject.p_stCharacter) && !GAM_fn_bIsEngineInFixMode())
     {
         ucMemoryType = HMU_fn_ucGetActualNormalMemoryBlockUsed();
         HMU_fn_vSetMemoriesInFixMode();
@@ -456,7 +456,7 @@ void fn_vInitAllSubEvents(struct HIE_tdstSuperObject_* _hCharacter, struct tdstS
 
     bBTLevel = 0;
     ucMemoryType = 0;
-    if (fn_bIsInFix(_hCharacter->ulTypeOfLinkedObject != 2 ? NULL : _hCharacter->hLinkedObject.p_stCharacter) && !GAM_fn_bIsEngineInFixMode())
+    if (fn_bIsInFix(_hCharacter->ulTypeOfLinkedObject != HIE_C_ulActor ? NULL : _hCharacter->hLinkedObject.p_stCharacter) && !GAM_fn_bIsEngineInFixMode())
     {
         ucMemoryType = HMU_fn_ucGetActualNormalMemoryBlockUsed();
         HMU_fn_vSetMemoriesInFixMode();

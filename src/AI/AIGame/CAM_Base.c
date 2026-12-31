@@ -221,7 +221,7 @@ void CAM_fn_vComputeTarget(struct CAM_tdstUpdateCamera_* _p_stStruct)
     struct HIE_tdstSuperObject_* h_Perso;
     struct MTH3D_tdstVector_ stTempLook;
 
-    if (_p_stStruct->hCineinfoWork->uwIAFlags & 0x1000)
+    if (_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_TargetIsAlreadyComputed)
     {
         MTH3D_M_vCopyVector(&_p_stStruct->stCptPos.stTarget, &_p_stStruct->hCineinfo->stForceTarget);
         return;
@@ -557,7 +557,7 @@ void CAM_fn_vComputeMovePos(struct CAM_tdstUpdateCamera_ *_p_stStruct)
 void CAM_fn_vComputeMovePosWithDynTheta(struct CAM_tdstUpdateCamera_* _p_stStruct)
 {
     CAM_fn_vComputeMovePos(_p_stStruct);
-    if (((_p_stStruct->hCineinfo->ucVolIAFlags & 2) == 0) &&
+    if (((_p_stStruct->hCineinfo->ucVolIAFlags & C_VolIAFlags_InitJustCopiedInCurrent) == 0) &&
         (_p_stStruct->hCineinfoWork->hSuperObjectTargeted != NULL) &&
         (cNoDynChangeTheta == 0) &&
         CAM_fn_cDynChangeTheta(_p_stStruct, &_p_stStruct->stWantedCameraPos)) {
@@ -831,15 +831,15 @@ void CAM_fn_vConstraintMoveCutAngles(struct CAM_tdstUpdateCamera_ *_p_stStruct)
 
 void CAM_fn_vConstraintMove(struct CAM_tdstUpdateCamera_* _p_stStruct)
 {
-    if ((_p_stStruct->hCineinfo->ucVolIAFlags & 2) || (_p_stStruct->hCineinfoWork->uwIAFlags & 0x2000) || _p_stStruct->hCineinfoWork->hSuperObjectTargeted == NULL)
+    if ((_p_stStruct->hCineinfo->ucVolIAFlags & C_VolIAFlags_InitJustCopiedInCurrent) || (_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_PositionIsAlreadyComputed) || _p_stStruct->hCineinfoWork->hSuperObjectTargeted == NULL)
         return;
 
     if (CAM_fn_cCanResetConstraintMoveVisFailure(_p_stStruct, &_p_stStruct->stWantedCameraPos))
-        _p_stStruct->hCineinfo->ucPerIAFlags &= ~8;
+        _p_stStruct->hCineinfo->ucPerIAFlags &= ~C_PerIAFlags_ConstraintMoveVisFailure;
 
-    if (_p_stStruct->hCineinfo->ucPerIAFlags & 8)
+    if (_p_stStruct->hCineinfo->ucPerIAFlags & C_PerIAFlags_ConstraintMoveVisFailure)
         CAM_fn_vConstraintMoveAfterVisFailure(_p_stStruct);
-    else if (_p_stStruct->cHasCutAlpha && !(_p_stStruct->hCineinfoWork->uwIAFlags & 4))
+    else if (_p_stStruct->cHasCutAlpha && !(_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_NoParseCutAngle))
         CAM_fn_vConstraintMoveCutAngles(_p_stStruct);
     else
         _p_stStruct->hCineinfo->cLastCutAngleSens = 0;

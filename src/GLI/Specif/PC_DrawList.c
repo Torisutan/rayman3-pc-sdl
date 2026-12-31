@@ -216,7 +216,7 @@ void GLI_vSendIndexedTriangles(ACP_tdxIndex xElement)
     if (p_stGlobals->hCurrentMaterial->uwFlags & 0x20)
         return;
     p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)p_stGlobals->p_stObj->d_stListOfElements[xElement];
-    if ((~p_stGlobals->lDrawModeMask & 0x1000000) && !p_stElement->bVisibleInPortal)
+    if ((~p_stGlobals->lDrawModeMask & GLI_C_lIsNotVisibleInSymetricWorld) && !p_stElement->bVisibleInPortal)
         return;
     if (g_cDrawAModifier)
     {
@@ -425,7 +425,7 @@ void GLI_xSendObjectToViewportWithLights(struct GLD_tdstViewportAttributes_ *p_s
     GLI_vSelectLightsOfObject(gs_aDEF_p_CurrentListOfLight, GLI_BIG_GLOBALS->p_stObj, gs_CurrentNumberOfLightInViewport);
     if (GLI_g_bDynShadowIsOn)
         GLI_vBeginStencilOfObject();
-    if ((g_cSinusEffectState == 1 && !(GLI_BIG_GLOBALS->lDrawModeMask & 0x80000000)) || (g_cSinusEffectState == 2 && (GLI_BIG_GLOBALS->lDrawModeMask & 0x80000000)) || g_cSinusEffectState == 3)
+    if ((g_cSinusEffectState == 1 && !(GLI_BIG_GLOBALS->lDrawModeMask & GLI_C_lHasNotSinusEffect)) || (g_cSinusEffectState == 2 && (GLI_BIG_GLOBALS->lDrawModeMask & GLI_C_lHasNotSinusEffect)) || g_cSinusEffectState == 3)
         GLI_vApplySinusEffect(p_stObj);
     GLI_vSendElementsToViewport(0, p_stVpt);
     GLI_vPrepareOutlineOfObject();
@@ -1173,7 +1173,7 @@ void GLI_vApplyDrawState(void)
         p_stColor = &p_stLight->stColor;
         switch (p_stLight->lTypeOfLight)
         {
-        case 2:
+        case GLI_C_lSphericalLight:
             if (bLights)
                 continue;
             stLight.Type = D3DLIGHT_POINT;
@@ -1212,14 +1212,14 @@ void GLI_vApplyDrawState(void)
             stLight.Range = (float)sqrt(FLT_MAX);
             p_stColor = &p_stLight->stBackgroundColor;
             break;
-        case 1:
+        case GLI_C_lParallelLight:
             stLight.Type = D3DLIGHT_DIRECTIONAL;
             stLight.Direction.x = p_stLight->stMatrix.stTransformMatrix.stCol_2.xX;
             stLight.Direction.y = p_stLight->stMatrix.stTransformMatrix.stCol_2.xY;
             stLight.Direction.z = p_stLight->stMatrix.stTransformMatrix.stCol_2.xZ;
             stLight.Range = (float)sqrt(FLT_MAX);
             break;
-        case 3:
+        case GLI_C_lHotSpotLight:
             stLight.Type = D3DLIGHT_SPOT;
             stLight.Falloff = 1.0f;
             stLight.Theta = p_stLight->xLittleAlpha;

@@ -50,7 +50,7 @@ void MOR_fn_vDeleteGeometricObject(ACP_tdxHandleOfObject *_ppGeometricObject)
         case 12:
             HMU_fn_vFree((void **)&pGeo->d_stListOfElements[i], 1);
             break;
-        case 13:
+        case GEO_C_xElementDeformationSetInfo:
             HMU_fn_vFree((void **)&pGeo->d_stListOfElements[i], 1);
             break;
         }

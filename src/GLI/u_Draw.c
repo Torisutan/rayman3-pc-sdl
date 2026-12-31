@@ -65,8 +65,8 @@ unsigned char fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_stVpt)
     GLI_vSetGlobalAlphaRatio(1.0f);
 
     GLI_BIG_GLOBALS->hCurrentMaterial = hSectorObject->pSkyVisualMaterial;
-    GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = 0xFFFFFBFF;
-    GLI_BIG_GLOBALS->lDrawModeMask = 0xFFFFFBFF;
+    GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = ~GLI_C_lIsTestingBackface;
+    GLI_BIG_GLOBALS->lDrawModeMask = ~GLI_C_lIsTestingBackface;
     GLI_BIG_GLOBALS->lCurrentDrawMask = 0xFFFFFBFF;
     lSavedFog = GLI_BIG_GLOBALS->xFogIsOn;
     GLI_BIG_GLOBALS->xFogIsOn = 2;
@@ -112,7 +112,7 @@ int GLI_vDrawWorldSpriteWithUVsOpt(struct MTH3D_tdstVector_ *p_stCenter, struct 
     g_BaseTimeForParticleAnimation = (float)AnimTime;
     g_bHasTextureAnimationFinished = 0;
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
-    GLI_BIG_GLOBALS->lDrawModeMask = 0xFFFFFBF7;
+    GLI_BIG_GLOBALS->lDrawModeMask = ~(GLI_C_lIsNotGrided | GLI_C_lIsTestingBackface);
     GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
     GLI_BIG_GLOBALS->xWaterPlaneDistance = 0;
     GLI_BIG_GLOBALS->lDrawModeMask = lDrawModeMask;
@@ -166,7 +166,7 @@ int GLI_vDrawWorldSpriteWithUVAnimation(struct GLI_tdstMaterial_ *hMaterial, str
     g_BaseTimeForParticleAnimation = AnimTime;
     g_bHasTextureAnimationFinished = 0;
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
-    GLI_BIG_GLOBALS->lDrawModeMask = 0xFFFFFBF7;
+    GLI_BIG_GLOBALS->lDrawModeMask = ~(GLI_C_lIsNotGrided | GLI_C_lIsTestingBackface);
     GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
     GLI_BIG_GLOBALS->xWaterPlaneDistance = 0;
     GLI_BIG_GLOBALS->lDrawModeMask = lDrawModeMask;
@@ -235,7 +235,7 @@ int GLI_vDrawWorldSpriteWithUVsOrientedOpt(struct MTH3D_tdstVector_ *p_stCenter,
     g_BaseTimeForParticleAnimation = (float)AnimTime;
     g_bHasTextureAnimationFinished = 0;
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
-    GLI_BIG_GLOBALS->lDrawModeMask = 0xFFFFFBF7;
+    GLI_BIG_GLOBALS->lDrawModeMask = ~(GLI_C_lIsNotGrided | GLI_C_lIsTestingBackface);
     GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
     GLI_BIG_GLOBALS->xWaterPlaneDistance = 0;
     GLI_BIG_GLOBALS->lDrawModeMask = lDrawModeMask;

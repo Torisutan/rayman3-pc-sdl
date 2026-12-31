@@ -81,7 +81,7 @@ void fn_GetPersoBanking(struct MTH3D_tdstVector_* p_stDest, struct HIE_tdstSuper
     if (h_Dynam)
     {
         p_stDynamic = fn_p_stDynamGetDynamics(h_Dynam);
-        if (p_stDynamic && ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 8) ? 1 : 0))
+        if (p_stDynamic && ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & DNM_C_Tilt) ? 1 : 0))
         {
             p_stDest->xX = 0.0f; p_stDest->xY = 0.0f; p_stDest->xZ = 1.0f;
         }
@@ -101,7 +101,7 @@ int fn_bCollideWithGround(struct HIE_tdstSuperObject_* hPerso)
     if (p_stDynamReport == 0) {
         return 0;
     }
-    return (p_stDynamReport->m_ulCurrSurfaceState & 1) == 1;
+    return (p_stDynamReport->m_ulCurrSurfaceState & C_WOT_ulGround) == C_WOT_ulGround;
 }
 
 float fn_xAngleVectorXOY(struct MTH3D_tdstVector_* stVectorU, struct MTH3D_tdstVector_* stVectorV)

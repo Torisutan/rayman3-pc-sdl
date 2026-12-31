@@ -121,7 +121,7 @@ void COL_vComputeObjectParallelBox(struct COL_tdstCollideObject_* hObject, short
         {
             switch (((short*)hObject->d_xListOfElementsTypes)[xIndexElement])
             {
-            case 1:
+            case GEO_C_xElementIndexedTriangles:
                 p_stETIT = ((struct COL_tdstElementIndexedTriangles_**)hObject->d_stListOfElements)[xIndexElement];
                 if (!bInit && p_stETIT->xNbFaces)
                 {
@@ -137,7 +137,7 @@ void COL_vComputeObjectParallelBox(struct COL_tdstCollideObject_* hObject, short
                 }
                 break;
 
-            case 7:
+            case GEO_C_xElementSpheres:
                 p_stES = ((struct COL_tdstElementSpheres_**)hObject->d_stListOfElements)[xIndexElement];
                 if (!bInit && p_stES->xNbSpheres)
                 {
@@ -151,7 +151,7 @@ void COL_vComputeObjectParallelBox(struct COL_tdstCollideObject_* hObject, short
                 }
                 break;
 
-            case 8:
+            case GEO_C_xElementAlignedBoxes:
                 p_stEAB = ((struct COL_tdstElementAlignedBoxes_**)hObject->d_stListOfElements)[xIndexElement];
                 if (!bInit && p_stEAB->xNbAlignedBoxes)
                 {
@@ -225,11 +225,11 @@ short COL_xGetParallelBoxIndexOfElement(struct COL_tdstCollideObject_* hObject, 
 {
     switch (((short*)hObject->d_xListOfElementsTypes)[xIndexElement])
     {
-    case 1:
+    case GEO_C_xElementIndexedTriangles:
         return ((struct COL_tdstElementIndexedTriangles_**)hObject->d_stListOfElements)[xIndexElement]->xIndexOfParallelBox;
-    case 7:
+    case GEO_C_xElementSpheres:
         return ((struct COL_tdstElementAlignedBoxes_**)hObject->d_stListOfElements)[xIndexElement]->xIndexOfParallelBox;
-    case 8:
+    case GEO_C_xElementAlignedBoxes:
         return ((struct COL_tdstElementSpheres_**)hObject->d_stListOfElements)[xIndexElement]->xIndexOfParallelBox;
     }
     return -1;

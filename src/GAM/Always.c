@@ -271,7 +271,7 @@ void fn_vKillAlwaysByPersonalType(int otPersonalType)
     fn_vRemoveObjectInSectorList(p_stAlwaysSuperObject);
     p_stEngineObject->h_StandardGame->otObjectFamilyType = -1;
     p_stEngineObject->h_StandardGame->otObjectModelType = -1;
-    p_stEngineObject->h_StandardGame->ucMiscFlags &= 0xFB;
+    p_stEngineObject->h_StandardGame->ucMiscFlags &= (GAM_C_DesactivateAtAll | GAM_C_Activable | GAM_C_AllSecondPassDone | GAM_C_Always | GAM_C_UselessCulling | GAM_C_AlwaysActive | GAM_C_TooFar);
     if (p_stEngineObject->h_Dynam != NULL)
     {
         fn_v_DynamicFree(p_stEngineObject->h_Dynam);
@@ -283,7 +283,7 @@ void fn_vKillAlwaysByPersonalType(int otPersonalType)
         h_NextChild = HIE_fn_hForceGetSuperObjectNextBrother(h_Child);
         while (h_Child != NULL)
         {
-            if (h_Child->ulTypeOfLinkedObject == 2)
+            if (h_Child->ulTypeOfLinkedObject == HIE_C_ulActor)
             {
                 fn_vReputCharacterSuperObjectAtTheWorld(h_Child);
             }
@@ -291,7 +291,7 @@ void fn_vKillAlwaysByPersonalType(int otPersonalType)
             h_NextChild = HIE_fn_hForceGetSuperObjectNextBrother(h_Child);
         }
     }
-    if ((unsigned char)(p_stAlwaysSuperObject->ulFlags & 0x20))
+    if ((unsigned char)(p_stAlwaysSuperObject->ulFlags & HIE_C_Flag_ulSuperimposed))
     {
         HIE_fn_SO_vClearSuperimposedFlag(p_stAlwaysSuperObject);
     }
@@ -383,8 +383,8 @@ void fn_vKillAllAlwaysInNonActiveSectors(void)
         if (p_stAlwaysEngObj->h_StandardGame != NULL && p_stAlwaysEngObj->h_StandardGame->otObjectFamilyType != -1)
         {
 
-            if (((p_stAlwaysEngObj->h_StandardGame->eInitFlagWhenOutOfZone == 7) && ((unsigned char)(((*p_hGenerator)->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & 4) ? 1 : 0) != 1)) ||
-                ((p_stAlwaysEngObj->h_StandardGame->ulCustomBits & 0x20000) && PLA_fn_bTestIfEndOfAction(hAlwaysSuperObject)))
+            if (((p_stAlwaysEngObj->h_StandardGame->eInitFlagWhenOutOfZone == OI_WhenGeneratorIsDesactivated) && ((unsigned char)(((*p_hGenerator)->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags & GAM_C_Active) ? 1 : 0) != 1)) ||
+                ((p_stAlwaysEngObj->h_StandardGame->ulCustomBits & GAM_C_CustBitDestroyWhenAnimEnded) && PLA_fn_bTestIfEndOfAction(hAlwaysSuperObject)))
             {
                 fn_vKillEngineObjectOrAlwaysByPointer(p_stAlwaysEngObj);
             }

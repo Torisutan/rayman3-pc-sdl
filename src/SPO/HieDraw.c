@@ -91,7 +91,7 @@ __inline void HIE_fn_vSendCharacterModuleToViewPortPS2(struct GLD_tdstViewportAt
     float xLevel;
     void* hRLI;
 
-    if (!(unsigned char)(_hSprObj->ulFlags & 2))
+    if (!(unsigned char)(_hSprObj->ulFlags & HIE_C_Flag_ulHidden))
     {
         xLevel = GEO_xGetZFarTransparencyLevel();
         xAlpha = xLevel * _hSprObj->fTransparenceLevel;
@@ -99,9 +99,9 @@ __inline void HIE_fn_vSendCharacterModuleToViewPortPS2(struct GLD_tdstViewportAt
         {
             GLI_vSetGlobalAlpha(xAlpha);
             Global_CharacterModuleBeingDisplayed = (int)_hSprObj;
-            if (_hSprObj->ulTypeOfLinkedObject == 8)
+            if (_hSprObj->ulTypeOfLinkedObject == HIE_C_ulPO)
                 GLIPS2_vSendCharacterVisualSetToViewport(PO_fn_hGetVisualSet(_hSprObj->hLinkedObject.p_stPhysicalObject), _DrawMask);
-            else if (_hSprObj->ulTypeOfLinkedObject == 0x20)
+            else if (_hSprObj->ulTypeOfLinkedObject == HIE_C_ulIPO)
             {
                 hRLI = (void*)IPO_fn_hGetRadiosity(_hSprObj->hLinkedObject.p_stInstanciatedPhysicalObject);
                 GLI_lSendVisualSetToViewportWithRLI2(_hVpt, PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(_hSprObj->hLinkedObject.p_stInstanciatedPhysicalObject)), 0, _DrawMask, hRLI);
@@ -190,7 +190,7 @@ void HIE_fn_vSendStaticWorldToViewport(GLD_tdxHandleToViewportAttributes _hVpt,
     HIE_fn_vPushMatrix(_hSprObj);
     HIE_fn_vPushOnCameraMatrixStack(_hSprObj);
 
-    if (_hSprObj->ulFlags & 0x80000)
+    if (_hSprObj->ulFlags & HIE_C_Flag_ulOutLine)
         GLI_vSetOutline(1, _hSprObj->ulOutlineColor, 0.5f);
     if (_lCullingResult != GEO_C_lCullingOut)
     {
@@ -231,7 +231,7 @@ void HIE_fn_vSendStaticWorldToViewport(GLD_tdxHandleToViewportAttributes _hVpt,
                 lCullingResult);
         }
     }
-    if (_hSprObj->ulFlags & 0x80000)
+    if (_hSprObj->ulFlags & HIE_C_Flag_ulOutLine)
         GLI_vSetOutline(0, _hSprObj->ulOutlineColor, 0.5f);
     HIE_fn_vPopMatrix();
     HIE_fn_vPopOnCameraMatrixStack();
@@ -538,7 +538,7 @@ void HIE_fn_vSendCharacterToViewport(struct GLD_tdstViewportAttributes_ *_hVpt, 
 
     if (bDisplayed && (HIE_M_lGetNumberOfChildren(_hSprObj) > 0))
     {
-        if (_hSprObj->ulFlags & 0x80000)
+        if (_hSprObj->ulFlags & HIE_C_Flag_ulOutLine)
             GLI_vSetOutline(1, _hSprObj->ulOutlineColor, 0.5f);
         ucNbRLIUse = fn_ucGetNumberOfRLIFromCharacter(_hSprObj, &ucIndex1, &ucIndex2, &xPercent);
         HIE_vSetCharactereRLI(ucNbRLIUse, ucIndex1, ucIndex2, xPercent);
@@ -606,7 +606,7 @@ void HIE_fn_vSendCharacterToViewport(struct GLD_tdstViewportAttributes_ *_hVpt, 
 
         HIE_vSetCharactereRLI(0, 0, 0, 0);
         fn_vPutBackOldGeometricObjectsBeforeAnimPlayer();
-        if (_hSprObj->ulFlags & 0x80000)
+        if (_hSprObj->ulFlags & HIE_C_Flag_ulOutLine)
             GLI_vSetOutline(0, _hSprObj->ulOutlineColor, 0.5f);
     }
     if (bDynamicShadowOn)
@@ -851,10 +851,10 @@ ACP_tdxBool HIE_fn_bSendSPOToFixViewport(struct GLD_tdstViewportAttributes_* p_s
     HIE_fn_bInitCameraMatrixStack(p_stFixViewportAttr);
     for (xI = 0, hSPO = (struct HIE_tdstSuperObject_**)gd_hFixSPO; xI < g_xFixIndex; xI++, hSPO++)
     {
-        if ((*hSPO)->ulFlags |= 0x40000)
+        if ((*hSPO)->ulFlags |= HIE_C_Flag_ulFixClipping)
             GAM_fn_vClipFixObject(p_stFixViewportAttr);
         HIE_fn_vSendSPOToFixViewport(p_stFixViewportAttr, (*hSPO), _lDrawMask & (*hSPO)->lDrawModeMask, 0);
-        if ((*hSPO)->ulFlags |= 0x40000)
+        if ((*hSPO)->ulFlags |= HIE_C_Flag_ulFixClipping)
             GAM_fn_vResetClipFixObject(p_stFixViewportAttr);
     }
     GLI_fn_SinusEffect_vSetState(cSaveSinusEffectState);

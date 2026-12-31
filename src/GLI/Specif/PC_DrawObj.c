@@ -310,7 +310,7 @@ void GLI_vDrawDelayedSprite(GLI_tdstSpriteToDraw *p_stSprite)
 
     p_stGlobals->hCurrentMaterial = p_stSprite->hMaterial;
     ulMaterialType = p_stGlobals->hCurrentMaterial->ulMaterialType;
-    p_stGlobals->hCurrentMaterial->ulMaterialType = ulMaterialType & ~0x400;
+    p_stGlobals->hCurrentMaterial->ulMaterialType = ulMaterialType & ~GLI_C_lIsTestingBackface;
     GLI_vPrepareMaterial();
     GLI_vBeginDrawState();
     GLI_vSetMaterialStatesOfSortedElement();
@@ -381,7 +381,7 @@ void GLI_vDrawWorldTriangleWithUVs(struct GLD_tdstViewportAttributes_ *p_stVpt, 
     GLI_M_vTestSpriteVertices(4);
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
     lDrawModeMask = GLI_BIG_GLOBALS->lDrawModeMask;
-    GLI_BIG_GLOBALS->lDrawModeMask = lDrawModeMask & 0xFFFFFBF7;
+    GLI_BIG_GLOBALS->lDrawModeMask = lDrawModeMask & ~(GLI_C_lIsNotGrided | GLI_C_lIsTestingBackface);
     GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask;
     GLI_vPrepareMaterial();
     if (GLI_BIG_GLOBALS->lClippingModeMask & GLI_C_lIsSorted)
@@ -442,7 +442,7 @@ void GLI_vDrawWorldQuadOpt(struct GLD_tdstViewportAttributes_ *p_stVpt, struct M
     g_bOneShotAnim = 1;
     g_bHasTextureAnimationFinished = 0;
     p_stGlobals->hCurrentMaterial = hMaterial;
-    p_stGlobals->lDrawModeMask = 0xFFFFFBF7;
+    p_stGlobals->lDrawModeMask = ~(GLI_C_lIsNotGrided | GLI_C_lIsTestingBackface);
     GLI_vPrepareMaterial();
     if (p_stGlobals->lClippingModeMask & GLI_C_lIsSorted)
     {
@@ -471,7 +471,7 @@ long GLI_vDrawWorldSpriteOpt(struct MTH3D_tdstVector_ *p_stCenter, struct GLI_td
     g_BaseTimeForParticleAnimation = (float)ulDepth;
     g_bHasTextureAnimationFinished = 0;
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
-    GLI_BIG_GLOBALS->lDrawModeMask = 0xFFFFFBF7;
+    GLI_BIG_GLOBALS->lDrawModeMask = ~(GLI_C_lIsNotGrided | GLI_C_lIsTestingBackface);
     GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
     if (GLI_BIG_GLOBALS->lClippingModeMask & GLI_C_lIsSorted)
         GLI_vAddLookatSprite(p_stCenter, xSizeX, xSizeY, p_stVpt, -1);
@@ -650,7 +650,7 @@ long GLI_vDrawWorldPlanarSprite(struct MTH3D_tdstVector_ *p_stCenter, struct GLI
     g_BaseTimeForParticleAnimation = (float)ulDepth;
     g_bHasTextureAnimationFinished = 0;
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
-    GLI_BIG_GLOBALS->lDrawModeMask &= 0xFFFFFBF7;
+    GLI_BIG_GLOBALS->lDrawModeMask &= ~(GLI_C_lIsNotGrided | GLI_C_lIsTestingBackface);
     GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask;
     GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
     GLI_BIG_GLOBALS->xWaterPlaneDistance = 1;
@@ -773,7 +773,7 @@ long GLI_vDrawWorldOrthoPlanarSpriteColor(struct MTH3D_tdstVector_ *p_stCenter, 
     g_BaseTimeForParticleAnimation = (float)ulDepth;
     g_bHasTextureAnimationFinished = 0;
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
-    GLI_BIG_GLOBALS->lDrawModeMask &= 0xFFFFFBF7;
+    GLI_BIG_GLOBALS->lDrawModeMask &= ~(GLI_C_lIsNotGrided | GLI_C_lIsTestingBackface);
     GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask;
     GLI_vPrepareMaterial();
     GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
@@ -882,7 +882,7 @@ void GLI_vDrawWorldQuadWithUVsOpt(struct GLD_tdstViewportAttributes_ *p_stVpt, s
 
     lDrawModeMask = GLI_BIG_GLOBALS->lDrawModeMask;
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
-    GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = 0xFFFFFBFF;
+    GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = ~GLI_C_lIsTestingBackface;
     GLI_vLockSpriteVertices(4);
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition = *p_stA;
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition = *p_stB;
@@ -907,7 +907,7 @@ void GLI_vDrawWorldQuadWithUVsAndAlpha(struct GLD_tdstViewportAttributes_ *p_stV
 
     lDrawModeMask = GLI_BIG_GLOBALS->lDrawModeMask;
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
-    GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = 0xFFFFFBFF;
+    GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = ~GLI_C_lIsTestingBackface;
     GLI_vLockSpriteVertices(4);
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].stPosition = *p_stA;
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].stPosition = *p_stB;
@@ -938,7 +938,7 @@ void GLI_vDrawWorldQuadWithUVsAndFade(struct GLD_tdstViewportAttributes_ *p_stVp
 
     lDrawModeMask = GLI_BIG_GLOBALS->lDrawModeMask;
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
-    GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = 0xFFFFFBFF;
+    GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = ~GLI_C_lIsTestingBackface;
     stDelta.xX = (p_stC->xX - p_stB->xX) * xFade;
     stDelta.xY = (p_stC->xY - p_stB->xY) * xFade;
     stDelta.xZ = (p_stC->xZ - p_stB->xZ) * xFade;
@@ -1010,7 +1010,7 @@ void GLI_vDrawWorldTwoTrianglesWithUVs(struct GLD_tdstViewportAttributes_ *p_stV
 {
     GLI_vEndWorldSprites();
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
-    GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = 0xFFFFFBFF;
+    GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = ~GLI_C_lIsTestingBackface;
     GLI_vBeginDrawState();
     GLI_vPrepareMaterial();
     GLI_BIG_GLOBALS->xTextureDontAcceptFog = 1;
@@ -1061,7 +1061,7 @@ void GLI_vDraw2DSpriteWithUVWithOptimization(struct GLD_tdstViewportAttributes_ 
     xRight += (float)p_stVpt->iOffsetPosX;
     xBottom += (float)p_stVpt->iOffsetPosY;
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
-    GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = 0xFFFFFBFF;
+    GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = ~GLI_C_lIsTestingBackface;
     GLI_BIG_GLOBALS->p_stObj = NULL;
     GLI_vBeginDrawState();
     GLI_vPrepareMaterial();
@@ -1121,7 +1121,7 @@ void GLI_vDrawWorldSemiLookatSprite(struct MTH3D_tdstVector_ *p_stA, struct MTH3
     g_bHasTextureAnimationFinished = 0;
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
     lSavedMask = GLI_BIG_GLOBALS->lDrawModeMask;
-    GLI_BIG_GLOBALS->lDrawModeMask = 0xFFFFFBF7;
+    GLI_BIG_GLOBALS->lDrawModeMask = ~(GLI_C_lIsNotGrided | GLI_C_lIsTestingBackface);
     GLI_BIG_GLOBALS->lCurrentDrawMask = 0xFFFFFBF7;
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
     GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = GLI_BIG_GLOBALS->lCurrentDrawMask;
@@ -1300,7 +1300,7 @@ void GLI_vDrawWorldSemiLookatSpriteWithUVs(struct MTH3D_tdstVector_ *p_stA, stru
     g_bHasTextureAnimationFinished = 0;
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
     lSavedMask = GLI_BIG_GLOBALS->lDrawModeMask;
-    GLI_BIG_GLOBALS->lDrawModeMask = 0xFFFFFBF7;
+    GLI_BIG_GLOBALS->lDrawModeMask = ~(GLI_C_lIsNotGrided | GLI_C_lIsTestingBackface);
     GLI_BIG_GLOBALS->lCurrentDrawMask = 0xFFFFFBF7;
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
     GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = GLI_BIG_GLOBALS->lCurrentDrawMask;
@@ -1373,7 +1373,7 @@ void GLI_vBegin2DSpriteWithPercent(struct GLD_tdstViewportAttributes_ *p_stVpt, 
     *p_xTop *= xRatio;
     *p_xBottom *= xRatio;
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
-    GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = 0xFFFFFBF7;
+    GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = ~(GLI_C_lIsNotGrided | GLI_C_lIsTestingBackface);
     GLI_vBeginDrawState();
     GLI_BIG_GLOBALS->p_stObj = NULL;
     GLI_vPrepareMaterial();
@@ -1545,7 +1545,7 @@ void GLI_vDraw2DRectangleWithColor(float xLeft, float xRight, float xTop, float 
     }
     else
     {
-        GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = 0xFFFFFBFF;
+        GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = ~GLI_C_lIsTestingBackface;
         GLI_vPrepareMaterial();
         GLI_vSetMaterialStatesOfSortedElement();
     }
@@ -1656,7 +1656,7 @@ void GLI_vDisplayLifeBars(void)
     GLI_vFogOff();
     GLI_BIG_GLOBALS->p_stObj = NULL;
     GLI_BIG_GLOBALS->hCurrentMaterial = GLI_g_TheLifeBar.pMat;
-    GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = 0xFFFFFBFF;
+    GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = ~GLI_C_lIsTestingBackface;
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
     GLI_vPrepareMaterial();
     GLI_vSetZWriteOfMaterial();
@@ -2012,7 +2012,7 @@ void GLI_vDisplayBigBossLifeBars(void)
     GLI_vFogOff();
     GLI_BIG_GLOBALS->p_stObj = NULL;
     GLI_BIG_GLOBALS->hCurrentMaterial = GLI_g_BigBossLifeBar.pMat;
-    GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = 0xFFFFFBFF;
+    GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = ~GLI_C_lIsTestingBackface;
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
     GLI_vPrepareMaterial();
     GLI_vSetZWriteOfMaterial();

@@ -7,6 +7,7 @@
 #include "IPT.h"
 #include "PO.h"
 #include "GLI/Specif/PC_DrawBuf.h"
+#include "SPO/HieConst.h"
 
 
 unsigned char IPO_g_ucCurrentRadiosityIndex = 0;
@@ -77,7 +78,7 @@ void IPO_fn_vReInitIPO(struct HIE_tdstSuperObject_* _hSO)
         IPO_fn_vReInitIPO(hChild);
     }
 
-    if (_hSO->ulTypeOfLinkedObject == 0x20)
+    if (_hSO->ulTypeOfLinkedObject == HIE_C_ulIPO)
     {
         hIPO = _hSO->hLinkedObject.p_stInstanciatedPhysicalObject;
 
@@ -300,7 +301,7 @@ void IPO_fn_vUpdateAllIPOAfterTransition(struct HIE_tdstSuperObject_* _hSO)
         IPO_fn_vUpdateAllIPOAfterTransition(hChild);
     }
 
-    if (_hSO->ulTypeOfLinkedObject == 0x20)
+    if (_hSO->ulTypeOfLinkedObject == HIE_C_ulIPO)
     {
         hIPO = _hSO->hLinkedObject.p_stInstanciatedPhysicalObject;
 

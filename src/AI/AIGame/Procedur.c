@@ -507,7 +507,7 @@ struct tdstNodeInterpret_* fn_p_stDynamProcedure(struct HIE_tdstSuperObject_* p_
 
     switch (eProcedureId)
     {
-    case 0xAD:
+    case eProc_ForcePersoAveragePosition:
         if (g_stEngineStructure.h_StdCamCaracter)
         {
             hCineinfo = g_stEngineStructure.h_StdCamCaracter->hLinkedObject.p_stCharacter->h_Cineinfo;
@@ -750,7 +750,7 @@ void fn_vFillListWithAllPersoOfAFamilly(struct tdstList_* _p_stList, struct HIE_
 
     if (_p_stList->ucNbElt >= _p_stList->ucMaxSize)
         return;
-    if (_hFather->ulTypeOfLinkedObject == 2 && _hFather->hLinkedObject.p_stCharacter->h_3dData->h_Family == _hFamily)
+    if (_hFather->ulTypeOfLinkedObject == HIE_C_ulActor && _hFather->hLinkedObject.p_stCharacter->h_3dData->h_Family == _hFamily)
         fn_vPutInList(_p_stList, _hFather);
     for (hChild = _hFather->hFirstElementDyn; hChild; hChild = hChild->hNextBrotherDyn)
         fn_vFillListWithAllPersoOfAFamilly(_p_stList, hChild, _hFamily);
@@ -763,7 +763,7 @@ void fn_vFillListWithAllPersoOfAModel(struct tdstList_* _p_stList, struct HIE_td
 
     if (_p_stList->ucNbElt >= _p_stList->ucMaxSize)
         return;
-    if (_hFather->ulTypeOfLinkedObject == 2)
+    if (_hFather->ulTypeOfLinkedObject == HIE_C_ulActor)
     {
         hBrain = _hFather->hLinkedObject.p_stCharacter->h_Brain;
         if (hBrain && hBrain->p_stMind->p_stAIModel == _p_stModel)
@@ -1833,7 +1833,7 @@ struct tdstNodeInterpret_* fn_p_stDisplayProcedure(struct HIE_tdstSuperObject_* 
     {
     case eProc_DefaultDisplay:
         {
-            int lMask = hNewSuperObjPerso->lDrawModeMask | 8;
+            int lMask = hNewSuperObjPerso->lDrawModeMask | GLI_C_lIsNotGrided;
             hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_3dData->lDrawMask = lMask;
             hNewSuperObjPerso->lDrawModeMask = lMask;
         }
@@ -1918,7 +1918,7 @@ struct tdstNodeInterpret_* fn_p_stTransparenceProcedure(struct HIE_tdstSuperObje
         hNewSuperObjPerso = hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels ? hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels[uwChannelNumber].hSupObject : NULL;
         if (hNewSuperObjPerso == NULL)
             break;
-        hNewSuperObjPerso->ulFlags |= 0x10000;
+        hNewSuperObjPerso->ulFlags |= HIE_C_Flag_ModuleTransparency;
     /* falls through */
     case eProc_SetTransparency:
         xValue = (stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue;
@@ -2321,8 +2321,8 @@ struct tdstNodeInterpret_* fn_p_stSkipLoop(struct tdstNodeInterpret_* p_stTreeIn
     if (p_stTreeInit->uwNodeToSkip) {
         p_stTree = p_stTreeInit + p_stTreeInit->uwNodeToSkip;
     } else {
-        while (p_stTree->eType != 8) {
-            if (p_stTree->eType == 4) {
+        while (p_stTree->eType != E_ti_EndTree) {
+            if (p_stTree->eType == E_ti_Procedure) {
                 if (p_stTree->uDummy.uId.eProcedureId == eKeyWord_Boucle)
                     iLevel++;
                 else if (p_stTree->uDummy.uId.eProcedureId == eKeyWord_FinBoucle) {
@@ -3519,10 +3519,10 @@ struct tdstNodeInterpret_* fn_p_stPortalActivationProcedure(struct HIE_tdstSuper
     switch (eProcedureId)
     {
     case eProc_ActivePortal:
-        param0->ulTypeOfLinkedObject = 0x40;
+        param0->ulTypeOfLinkedObject = HIE_C_ulIPO_Mirror;
         return p_stTree;
     case eProc_DeactivePortal:
-        param0->ulTypeOfLinkedObject = 0x20;
+        param0->ulTypeOfLinkedObject = HIE_C_ulIPO;
         return p_stTree;
     }
 
@@ -3817,7 +3817,7 @@ struct tdstNodeInterpret_* fn_p_stSetCurrentValueAsInit(struct HIE_tdstSuperObje
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
 
-    if (p_stTree->eType == 2)
+    if (p_stTree->eType == E_ti_Operator)
         p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso);
     else
         p_stResultOwnerPerso = p_SuperObjPerso;

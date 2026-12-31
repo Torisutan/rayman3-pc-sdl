@@ -286,121 +286,121 @@ struct tdstNodeInterpret_* CAM_fn_p_stChangeRealParameter(struct HIE_tdstSuperOb
     xValue = stValue.uDummy.uParam.xValue;
     switch ((int)eProcedureId)
     {
-    case 0x23c:
+    case eProc_Cam_ChangeDistMin:
         p_xInitialValue = &hCineInfo->hInit->xDistMin;
         p_xCurrentValue = &hCineInfo->hCurrent->xDistMin;
         p_xVisibilityValue = &hCineInfo->hVisibility->xDistMin;
         p_xWorkValue = &hCineInfo->hWork->xDistMin;
         break;
-    case 0x23d:
+    case eProc_Cam_ChangeDistMax:
         p_xInitialValue = &hCineInfo->hInit->xDistMax;
         p_xCurrentValue = &hCineInfo->hCurrent->xDistMax;
         p_xVisibilityValue = &hCineInfo->hVisibility->xDistMax;
         p_xWorkValue = &hCineInfo->hWork->xDistMax;
         break;
-    case 0x23e:
+    case eProc_Cam_ChangeBoundDistMin:
         p_xInitialValue = &hCineInfo->hInit->xBoundDistMin;
         p_xCurrentValue = &hCineInfo->hCurrent->xBoundDistMin;
         p_xVisibilityValue = &hCineInfo->hVisibility->xBoundDistMin;
         p_xWorkValue = &hCineInfo->hWork->xBoundDistMin;
         break;
-    case 0x23f:
+    case eProc_Cam_ChangeBoundDistMax:
         p_xInitialValue = &hCineInfo->hInit->xBoundDistMax;
         p_xCurrentValue = &hCineInfo->hCurrent->xBoundDistMax;
         p_xVisibilityValue = &hCineInfo->hVisibility->xBoundDistMax;
         p_xWorkValue = &hCineInfo->hWork->xBoundDistMax;
         break;
-    case 0x240:
+    case eProc_Cam_ChangeAngleAlpha:
         p_xInitialValue = &hCineInfo->hInit->xAngleAlpha;
         p_xCurrentValue = &hCineInfo->hCurrent->xAngleAlpha;
         p_xVisibilityValue = &hCineInfo->hVisibility->xAngleAlpha;
         p_xWorkValue = &hCineInfo->hWork->xAngleAlpha;
         break;
-    case 0x241:
+    case eProc_Cam_ChangeAngleShiftAlpha:
         p_xInitialValue = &hCineInfo->hInit->xAngleShiftAlpha;
         p_xCurrentValue = &hCineInfo->hCurrent->xAngleShiftAlpha;
         p_xVisibilityValue = &hCineInfo->hVisibility->xAngleShiftAlpha;
         p_xWorkValue = &hCineInfo->hWork->xAngleShiftAlpha;
         break;
-    case 0x242:
+    case eProc_Cam_ChangeAngleTheta:
         p_xInitialValue = &hCineInfo->hInit->xAngleTheta;
         p_xCurrentValue = &hCineInfo->hCurrent->xAngleTheta;
         p_xVisibilityValue = &hCineInfo->hVisibility->xAngleTheta;
         p_xWorkValue = &hCineInfo->hWork->xAngleTheta;
         break;
-    case 0x243:
+    case eProc_Cam_ChangeAngleShiftTheta:
         p_xInitialValue = &hCineInfo->hInit->xAngleShiftTheta;
         p_xCurrentValue = &hCineInfo->hCurrent->xAngleShiftTheta;
         p_xVisibilityValue = &hCineInfo->hVisibility->xAngleShiftTheta;
         p_xWorkValue = &hCineInfo->hWork->xAngleShiftTheta;
         break;
-    case 0x244:
+    case eProc_Cam_ChangeLinearSpeed:
         p_xInitialValue = &hCineInfo->hInit->xLinearSpeed;
         p_xCurrentValue = &hCineInfo->hCurrent->xLinearSpeed;
         p_xVisibilityValue = &hCineInfo->hVisibility->xLinearSpeed;
         p_xWorkValue = &hCineInfo->hWork->xLinearSpeed;
         break;
-    case 0x245:
+    case eProc_Cam_ChangeLinearIncreaseSpeed:
         p_xInitialValue = &hCineInfo->hInit->xLinearIncreaseSpeed;
         p_xCurrentValue = &hCineInfo->hCurrent->xLinearIncreaseSpeed;
         p_xVisibilityValue = &hCineInfo->hVisibility->xLinearIncreaseSpeed;
         p_xWorkValue = &hCineInfo->hWork->xLinearIncreaseSpeed;
         break;
-    case 0x246:
+    case eProc_Cam_ChangeLinearDecreaseSpeed:
         p_xInitialValue = &hCineInfo->hInit->xLinearDecreaseSpeed;
         p_xCurrentValue = &hCineInfo->hCurrent->xLinearDecreaseSpeed;
         p_xVisibilityValue = &hCineInfo->hVisibility->xLinearDecreaseSpeed;
         p_xWorkValue = &hCineInfo->hWork->xLinearDecreaseSpeed;
         break;
-    case 0x247:
+    case eProc_Cam_ChangeAngularSpeed:
         p_xInitialValue = &hCineInfo->hInit->xAngularSpeed;
         p_xCurrentValue = &hCineInfo->hCurrent->xAngularSpeed;
         p_xVisibilityValue = &hCineInfo->hVisibility->xAngularSpeed;
         p_xWorkValue = &hCineInfo->hWork->xAngularSpeed;
         break;
-    case 0x248:
+    case eProc_Cam_ChangeAngularIncreaseSpeed:
         p_xInitialValue = &hCineInfo->hInit->xAngularIncreaseSpeed;
         p_xCurrentValue = &hCineInfo->hCurrent->xAngularIncreaseSpeed;
         p_xVisibilityValue = &hCineInfo->hVisibility->xAngularIncreaseSpeed;
         p_xWorkValue = &hCineInfo->hWork->xAngularIncreaseSpeed;
         break;
-    case 0x249:
+    case eProc_Cam_ChangeAngularDecreaseSpeed:
         p_xInitialValue = &hCineInfo->hInit->xAngularDecreaseSpeed;
         p_xCurrentValue = &hCineInfo->hCurrent->xAngularDecreaseSpeed;
         p_xVisibilityValue = &hCineInfo->hVisibility->xAngularDecreaseSpeed;
         p_xWorkValue = &hCineInfo->hWork->xAngularDecreaseSpeed;
         break;
-    case 0x24a:
+    case eProc_Cam_ChangeTargetSpeed:
         p_xInitialValue = &hCineInfo->hInit->xTargetSpeed;
         p_xCurrentValue = &hCineInfo->hCurrent->xTargetSpeed;
         p_xVisibilityValue = &hCineInfo->hVisibility->xTargetSpeed;
         p_xWorkValue = &hCineInfo->hWork->xTargetSpeed;
         break;
-    case 0x24b:
+    case eProc_Cam_ChangeTargetIncreaseSpeed:
         p_xInitialValue = &hCineInfo->hInit->xTargetIncreaseSpeed;
         p_xCurrentValue = &hCineInfo->hCurrent->xTargetIncreaseSpeed;
         p_xVisibilityValue = &hCineInfo->hVisibility->xTargetIncreaseSpeed;
         p_xWorkValue = &hCineInfo->hWork->xTargetIncreaseSpeed;
         break;
-    case 0x24c:
+    case eProc_Cam_ChangeTargetDecreaseSpeed:
         p_xInitialValue = &hCineInfo->hInit->xTargetDecreaseSpeed;
         p_xCurrentValue = &hCineInfo->hCurrent->xTargetDecreaseSpeed;
         p_xVisibilityValue = &hCineInfo->hVisibility->xTargetDecreaseSpeed;
         p_xWorkValue = &hCineInfo->hWork->xTargetDecreaseSpeed;
         break;
-    case 0x24d:
+    case eProc_Cam_ChangeFocal:
         p_xInitialValue = &hCineInfo->hInit->xFocal;
         p_xCurrentValue = &hCineInfo->hCurrent->xFocal;
         p_xVisibilityValue = &hCineInfo->hVisibility->xFocal;
         p_xWorkValue = &hCineInfo->hWork->xFocal;
         break;
-    case 0x24e:
+    case eProc_Cam_ChangeZMin:
         p_xInitialValue = &hCineInfo->hInit->xZMin;
         p_xCurrentValue = &hCineInfo->hCurrent->xZMin;
         p_xVisibilityValue = &hCineInfo->hVisibility->xZMin;
         p_xWorkValue = &hCineInfo->hWork->xZMin;
         break;
-    case 0x24f:
+    case eProc_Cam_ChangeZMax:
         p_xInitialValue = &hCineInfo->hInit->xZMax;
         p_xCurrentValue = &hCineInfo->hCurrent->xZMax;
         p_xVisibilityValue = &hCineInfo->hVisibility->xZMax;
@@ -493,10 +493,10 @@ struct tdstNodeInterpret_* CAM_fn_p_stChangeSecondTgtPerso(struct HIE_tdstSuperO
     hNewSuperObjectTargeted = fn_h_StandardGameGetSuperObject(stValue.uDummy.uParam.p_stEngObjValue->h_StandardGame);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
     xRatio = stValue.uDummy.uParam.xValue;
-    if (hCineInfo->ucPerIAFlags & 2)
+    if (hCineInfo->ucPerIAFlags & C_PerIAFlags_VisibilityCopied)
     {
         CAM_fn_vSetCineinfoCurrentFromVisibility(hCineInfo);
-        if (hCineInfo->ucVolIAFlags & 1)
+        if (hCineInfo->ucVolIAFlags & C_VolIAFlags_CurrentAlreadyCopiedInWork)
             CAM_fn_vSetCineinfoWorkFromVisibility(hCineInfo);
     }
     if (lTypeOfChange == 1)
@@ -680,84 +680,84 @@ struct tdstNodeInterpret_* CAM_fn_p_stSetIAFlags(struct HIE_tdstSuperObject_* p_
     lChangingMode = stValue.uDummy.uParam.lValue;
     switch (eProcedureId)
     {
-    case 0x255:
+    case eProc_Cam_ResetIAFlags:
         uwFlag = hCineInfo->hInit->uwIAFlags;
         break;
-    case 0x256:
+    case eProc_Cam_SetFlagNoDynamicTarget:
         uwFlag = 0x1;
         if (lChangingMode == -1)
         {
-            if (hCineInfo->hInit->uwIAFlags & 0x1)
+            if (hCineInfo->hInit->uwIAFlags & C_IAFlags_NoDynamicTarget)
                 lChangingMode = 1;
             else
                 lChangingMode = 0;
         }
         break;
-    case 0x257:
+    case eProc_Cam_SetFlagNoAverageMoveTgtPerso:
         uwFlag = 0x2;
         if (lChangingMode == -1)
         {
-            if (hCineInfo->hInit->uwIAFlags & 0x2)
+            if (hCineInfo->hInit->uwIAFlags & C_IAFlags_NoAverageMoveTgtPerso)
                 lChangingMode = 1;
             else
                 lChangingMode = 0;
         }
         break;
-    case 0x258:
+    case eProc_Cam_SetFlagNoParseCutAngle:
         uwFlag = 0x4;
         if (lChangingMode == -1)
         {
-            if (hCineInfo->hInit->uwIAFlags & 0x4)
+            if (hCineInfo->hInit->uwIAFlags & C_IAFlags_NoParseCutAngle)
                 lChangingMode = 1;
             else
                 lChangingMode = 0;
         }
         break;
-    case 0x259:
+    case eProc_Cam_SetFlagNoVisibility:
         uwFlag = 0x8;
         if (lChangingMode == -1)
         {
-            if (hCineInfo->hInit->uwIAFlags & 0x8)
+            if (hCineInfo->hInit->uwIAFlags & C_IAFlags_NoVisibility)
                 lChangingMode = 1;
             else
                 lChangingMode = 0;
         }
         break;
-    case 0x25a:
+    case eProc_Cam_SetFlagNoVisibilityWithDynHie:
         uwFlag = 0x10;
         if (lChangingMode == -1)
         {
-            if (hCineInfo->hInit->uwIAFlags & 0x10)
+            if (hCineInfo->hInit->uwIAFlags & C_IAFlags_NoVisibilityWithDynHie)
                 lChangingMode = 1;
             else
                 lChangingMode = 0;
         }
         break;
-    case 0x25b:
+    case eProc_Cam_SetFlagNoDynChangeTheta:
         uwFlag = 0x20;
         if (lChangingMode == -1)
         {
-            if (hCineInfo->hInit->uwIAFlags & 0x20)
+            if (hCineInfo->hInit->uwIAFlags & C_IAFlags_NoDynChangeTheta)
                 lChangingMode = 1;
             else
                 lChangingMode = 0;
         }
         break;
-    case 0x25c:
+    case eProc_Cam_SetFlagNoShiftUntilPosReached:
         uwFlag = 0x40;
         if (lChangingMode == -1)
         {
-            if (hCineInfo->hInit->uwIAFlags & 0x40)
+            if (hCineInfo->hInit->uwIAFlags & C_IAFlags_NoShiftUntilPosReached)
                 lChangingMode = 1;
             else
                 lChangingMode = 0;
         }
         break;
-    case 0x25d:
+    case eProc_Cam_SetFlagNoDynSpeed:
         uwFlag = 0x80;
         if (lChangingMode == -1)
         {
-            if (hCineInfo->hInit->uwIAFlags & 0x80)
+            if (hCineInfo->hInit->uwIAFlags & C_IAFlags_NoDynSpeed)
                 lChangingMode = 1;
             else
                 lChangingMode = 0;
@@ -788,94 +788,94 @@ struct tdstNodeInterpret_* CAM_fn_p_stSetDNMFlags(struct HIE_tdstSuperObject_* p
     lChangingMode = stValue.uDummy.uParam.lValue;
     switch (eProcedureId)
     {
-    case 0x25e:
+    case eProc_Cam_ResetDNMFlags:
         uwFlag = hCineInfo->hInit->uwDNMFlags;
         break;
-    case 0x25f:
+    case eProc_Cam_SetFlagNoLinearParsing:
         uwFlag = 0x1;
         if (lChangingMode == -1)
         {
-            if (hCineInfo->hInit->uwDNMFlags & 0x1)
+            if (hCineInfo->hInit->uwDNMFlags & DNM_CAM_C_NoLinearParsing)
                 lChangingMode = 1;
             else
                 lChangingMode = 0;
         }
         break;
-    case 0x260:
+    case eProc_Cam_SetFlagNoLinearInertia:
         uwFlag = 0x2;
         if (lChangingMode == -1)
         {
-            if (hCineInfo->hInit->uwDNMFlags & 0x2)
+            if (hCineInfo->hInit->uwDNMFlags & DNM_CAM_C_NoLinearInertia)
                 lChangingMode = 1;
             else
                 lChangingMode = 0;
         }
         break;
-    case 0x261:
+    case eProc_Cam_SetFlagNoAngularParsing:
         uwFlag = 0x4;
         if (lChangingMode == -1)
         {
-            if (hCineInfo->hInit->uwDNMFlags & 0x4)
+            if (hCineInfo->hInit->uwDNMFlags & DNM_CAM_C_NoAngularParsing)
                 lChangingMode = 1;
             else
                 lChangingMode = 0;
         }
         break;
-    case 0x262:
+    case eProc_Cam_SetFlagNoAngularInertia:
         uwFlag = 0x8;
         if (lChangingMode == -1)
         {
-            if (hCineInfo->hInit->uwDNMFlags & 0x8)
+            if (hCineInfo->hInit->uwDNMFlags & DNM_CAM_C_NoAngularInertia)
                 lChangingMode = 1;
             else
                 lChangingMode = 0;
         }
         break;
-    case 0x263:
+    case eProc_Cam_SetFlagNoTargetParsing:
         uwFlag = 0x10;
         if (lChangingMode == -1)
         {
-            if (hCineInfo->hInit->uwDNMFlags & 0x10)
+            if (hCineInfo->hInit->uwDNMFlags & DNM_CAM_C_NoTargetParsing)
                 lChangingMode = 1;
             else
                 lChangingMode = 0;
         }
         break;
-    case 0x264:
+    case eProc_Cam_SetFlagNoTargetInertia:
         uwFlag = 0x20;
         if (lChangingMode == -1)
         {
-            if (hCineInfo->hInit->uwDNMFlags & 0x20)
+            if (hCineInfo->hInit->uwDNMFlags & DNM_CAM_C_NoTargetInertia)
                 lChangingMode = 1;
             else
                 lChangingMode = 0;
         }
         break;
-    case 0x265:
+    case eProc_Cam_SetFlagFixedOrientation:
         uwFlag = 0x80;
         if (lChangingMode == -1)
         {
-            if (hCineInfo->hInit->uwDNMFlags & 0x80)
+            if (hCineInfo->hInit->uwDNMFlags & DNM_CAM_C_FixedOrientation)
                 lChangingMode = 1;
             else
                 lChangingMode = 0;
         }
         break;
-    case 0x266:
+    case eProc_Cam_SetFlagNoObstacle:
         uwFlag = 0x40;
         if (lChangingMode == -1)
         {
-            if (hCineInfo->hInit->uwDNMFlags & 0x40)
+            if (hCineInfo->hInit->uwDNMFlags & DNM_CAM_C_NoObstacle)
                 lChangingMode = 1;
             else
                 lChangingMode = 0;
         }
         break;
-    case 0x267:
+    case eProc_Cam_SetFlagNoCollisionWhenNotMoving:
         uwFlag = 0x100;
         if (lChangingMode == -1)
         {
-            if (hCineInfo->hInit->uwDNMFlags & 0x100)
+            if (hCineInfo->hInit->uwDNMFlags & DNM_CAM_C_NoCollisionWhenNotMoving)
                 lChangingMode = 1;
             else
                 lChangingMode = 0;
@@ -898,8 +898,8 @@ struct tdstNodeInterpret_* CAM_fn_p_stShowInfo(struct HIE_tdstSuperObject_* p_Su
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
     switch (stValue.uDummy.uParam.lValue)
     {
-    case 0: hCineInfo->ucPerIAFlags &= 0xFE; break;
-    case 1: hCineInfo->ucPerIAFlags |= 1; break;
+    case 0: hCineInfo->ucPerIAFlags &= ~C_PerIAFlags_ShowInfo; break;
+    case 1: hCineInfo->ucPerIAFlags |= C_PerIAFlags_ShowInfo; break;
     }
     return p_stTree;
 }
@@ -1107,8 +1107,8 @@ struct tdstNodeInterpret_* CAM_fn_p_stForceBestPos(struct HIE_tdstSuperObject_* 
     }
     CAM_fn_vSetCineinfoWorkFromCurrent(hCineinfo);
     CAM_fn_vInitCameraStructure(hCamera, &stStruct);
-    cRefAxisIsAlreadyComputed = (stStruct.hCineinfoWork->uwIAFlags & 0x4000) ? 1 : 0;
-    cNoDynChangeTheta = (stStruct.hCineinfoWork->uwIAFlags & 0x20) ? 1 : 0;
+    cRefAxisIsAlreadyComputed = (stStruct.hCineinfoWork->uwIAFlags & C_IAFlags_RefAxisIsAlreadyComputed) ? 1 : 0;
+    cNoDynChangeTheta = (stStruct.hCineinfoWork->uwIAFlags & C_IAFlags_NoDynChangeTheta) ? 1 : 0;
     cCanTestStatic = 1;
     CAM_fn_vComputeReferencePoint(&stStruct);
     CAM_fn_vComputeTarget(&stStruct);
@@ -1118,7 +1118,7 @@ struct tdstNodeInterpret_* CAM_fn_p_stForceBestPos(struct HIE_tdstSuperObject_* 
         return p_stTree;
     CAM_fn_vForceFailureVisibility(&stStruct);
     CAM_fn_vComputeFailureVisibility(&stStruct);
-    stStruct.hCineinfoWork->uwDNMFlags |= 5;
+    stStruct.hCineinfoWork->uwDNMFlags |= (DNM_CAM_C_NoLinearParsing | DNM_CAM_C_NoAngularParsing);
     hCineinfo->bCanDoBestPos = 0;
     return p_stTree;
 }
@@ -1133,10 +1133,10 @@ struct tdstNodeInterpret_* CAM_fn_p_stForceNormalState(struct HIE_tdstSuperObjec
 
     hCineinfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
 
-    if (hCineinfo->ucPerIAFlags & 2)
+    if (hCineinfo->ucPerIAFlags & C_PerIAFlags_VisibilityCopied)
         CAM_fn_vSetCineinfoCurrentFromVisibility(hCineinfo);
 
-    hCineinfo->ucPerIAFlags &= ~8;
+    hCineinfo->ucPerIAFlags &= ~C_PerIAFlags_ConstraintMoveVisFailure;
     hCineinfo->eState = 0;
 
     return p_stTree;

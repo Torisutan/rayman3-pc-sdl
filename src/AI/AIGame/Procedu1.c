@@ -1497,12 +1497,12 @@ struct tdstNodeInterpret_ *fn_p_stFixePositionZDx(
     {
         switch (*hGeoObj->d_xListOfElementsTypes)
         {
-        case 7:
+        case GEO_C_xElementSpheres:
 
             COL_vSetPointOfObject(hGeoObj, p_stVector, 0);
             break;
 
-        case 8:
+        case GEO_C_xElementAlignedBoxes:
 
             COL_vGetMinMaxPointOfIndexedAlignedBox(hGeoObj, 0, 0, &xMinPoint, &xMaxPoint);
 
@@ -1859,51 +1859,51 @@ struct tdstNodeInterpret_* fn_p_SetMechanicSpeedVector(struct HIE_tdstSuperObjec
     if (pstDynamic == 0) return p_stTree;
     switch ((int)eProcedureId) {
     case eProc_ProposeSpeed:
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~0x8000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x100000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x200000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x400000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~DNM_C_AbsoluteProposeSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ProposeSpeedX;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ProposeSpeedY;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ProposeSpeedZ;
         MTH3D_M_vCopyVector(&pstDynamic->m_tdstDynamicsBaseBlock.m_stProposeSpeed, p_stVector);
         break;
     case eProc_ImposeSpeed:
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~0x4000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x20000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x40000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x80000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~DNM_C_AbsoluteImposeSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ImposeSpeedX;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ImposeSpeedY;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ImposeSpeedZ;
         MTH3D_M_vCopyVector(&pstDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed, p_stVector);
         break;
     case eProc_AddSpeed:
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~0x10000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x800000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x1000000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x2000000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~DNM_C_AbsoluteAddSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AddSpeedX;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AddSpeedY;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AddSpeedZ;
         MTH3D_M_vCopyVector(&pstDynamic->m_tdstDynamicsAdvancedBlock.m_stAddSpeed, p_stVector);
         break;
     case eProc_ProposeAbsoluteSpeed:
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x8000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x100000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x200000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x400000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AbsoluteProposeSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ProposeSpeedX;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ProposeSpeedY;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ProposeSpeedZ;
         MTH3D_M_vCopyVector(&pstDynamic->m_tdstDynamicsBaseBlock.m_stProposeSpeed, p_stVector);
         break;
     case eProc_ImposeAbsoluteSpeed:
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x4000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x20000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x40000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x80000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AbsoluteImposeSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ImposeSpeedX;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ImposeSpeedY;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ImposeSpeedZ;
         MTH3D_M_vCopyVector(&pstDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed, p_stVector);
         break;
     case eProc_AddAbsoluteSpeed:
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x10000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x800000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x1000000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x2000000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AbsoluteAddSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AddSpeedX;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AddSpeedY;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AddSpeedZ;
         MTH3D_M_vCopyVector(&pstDynamic->m_tdstDynamicsAdvancedBlock.m_stAddSpeed, p_stVector);
         break;
     case eProc_MoveLimit:
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x4000000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x8000000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x10000000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_LimitX;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_LimitY;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_LimitZ;
         MTH3D_M_vCopyVector(&pstDynamic->m_tdstDynamicsAdvancedBlock.m_stLimit, p_stVector);
         break;
     }
@@ -1929,22 +1929,22 @@ struct tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(struct HIE_tdstSuperObject_
     case eProc_ImposeSpeedX:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~0x4000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x20000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~DNM_C_AbsoluteImposeSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ImposeSpeedX;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xX = xValueX;
         break;
     case eProc_ImposeSpeedY:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~0x4000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x40000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~DNM_C_AbsoluteImposeSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ImposeSpeedY;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xY = xValueX;
         break;
     case eProc_ImposeSpeedZ:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~0x4000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x80000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~DNM_C_AbsoluteImposeSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ImposeSpeedZ;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xZ = xValueX;
         break;
     case eProc_ImposeSpeedXY:
@@ -1952,9 +1952,9 @@ struct tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(struct HIE_tdstSuperObject_
         xValueX = stValue.uDummy.uParam.xValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueY = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~0x4000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x20000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x40000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~DNM_C_AbsoluteImposeSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ImposeSpeedX;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ImposeSpeedY;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xX = xValueX;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xY = xValueY;
         break;
@@ -1965,10 +1965,10 @@ struct tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(struct HIE_tdstSuperObject_
         xValueY = stValue.uDummy.uParam.xValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueZ = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~0x4000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x20000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x40000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x80000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~DNM_C_AbsoluteImposeSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ImposeSpeedX;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ImposeSpeedY;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ImposeSpeedZ;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xX = xValueX;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xY = xValueY;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xZ = xValueZ;
@@ -1976,22 +1976,22 @@ struct tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(struct HIE_tdstSuperObject_
     case eProc_ProposeSpeedX:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~0x8000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x100000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~DNM_C_AbsoluteProposeSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ProposeSpeedX;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stProposeSpeed.xX = xValueX;
         break;
     case eProc_ProposeSpeedY:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~0x8000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x200000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~DNM_C_AbsoluteProposeSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ProposeSpeedY;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stProposeSpeed.xY = xValueX;
         break;
     case eProc_ProposeSpeedZ:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~0x8000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x400000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~DNM_C_AbsoluteProposeSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ProposeSpeedZ;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stProposeSpeed.xZ = xValueX;
         break;
     case eProc_ProposeSpeedXY:
@@ -1999,9 +1999,9 @@ struct tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(struct HIE_tdstSuperObject_
         xValueX = stValue.uDummy.uParam.xValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueY = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~0x8000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x100000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x200000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~DNM_C_AbsoluteProposeSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ProposeSpeedX;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ProposeSpeedY;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stProposeSpeed.xX = xValueX;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stProposeSpeed.xY = xValueY;
         break;
@@ -2012,10 +2012,10 @@ struct tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(struct HIE_tdstSuperObject_
         xValueY = stValue.uDummy.uParam.xValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueZ = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~0x8000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x100000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x200000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x400000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~DNM_C_AbsoluteProposeSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ProposeSpeedX;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ProposeSpeedY;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ProposeSpeedZ;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stProposeSpeed.xX = xValueX;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stProposeSpeed.xY = xValueY;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stProposeSpeed.xZ = xValueZ;
@@ -2023,22 +2023,22 @@ struct tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(struct HIE_tdstSuperObject_
     case eProc_ImposeAbsoluteSpeedX:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x4000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x20000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AbsoluteImposeSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ImposeSpeedX;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xX = xValueX;
         break;
     case eProc_ImposeAbsoluteSpeedY:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x4000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x40000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AbsoluteImposeSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ImposeSpeedY;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xY = xValueX;
         break;
     case eProc_ImposeAbsoluteSpeedZ:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x4000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x80000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AbsoluteImposeSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ImposeSpeedZ;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xZ = xValueX;
         break;
     case eProc_ImposeAbsoluteSpeedXY:
@@ -2046,9 +2046,9 @@ struct tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(struct HIE_tdstSuperObject_
         xValueX = stValue.uDummy.uParam.xValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueY = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x4000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x20000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x40000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AbsoluteImposeSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ImposeSpeedX;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ImposeSpeedY;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xX = xValueX;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xY = xValueY;
         break;
@@ -2059,10 +2059,10 @@ struct tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(struct HIE_tdstSuperObject_
         xValueY = stValue.uDummy.uParam.xValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueZ = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x4000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x20000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x40000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x80000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AbsoluteImposeSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ImposeSpeedX;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ImposeSpeedY;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ImposeSpeedZ;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xX = xValueX;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xY = xValueY;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xZ = xValueZ;
@@ -2070,22 +2070,22 @@ struct tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(struct HIE_tdstSuperObject_
     case eProc_ProposeAbsoluteSpeedX:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x8000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x100000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AbsoluteProposeSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ProposeSpeedX;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stProposeSpeed.xX = xValueX;
         break;
     case eProc_ProposeAbsoluteSpeedY:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x8000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x200000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AbsoluteProposeSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ProposeSpeedY;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stProposeSpeed.xY = xValueX;
         break;
     case eProc_ProposeAbsoluteSpeedZ:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x8000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x400000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AbsoluteProposeSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ProposeSpeedZ;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stProposeSpeed.xZ = xValueX;
         break;
     case eProc_ProposeAbsoluteSpeedXY:
@@ -2093,9 +2093,9 @@ struct tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(struct HIE_tdstSuperObject_
         xValueX = stValue.uDummy.uParam.xValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueY = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x8000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x100000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x200000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AbsoluteProposeSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ProposeSpeedX;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ProposeSpeedY;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stProposeSpeed.xX = xValueX;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stProposeSpeed.xY = xValueY;
         break;
@@ -2106,10 +2106,10 @@ struct tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(struct HIE_tdstSuperObject_
         xValueY = stValue.uDummy.uParam.xValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueZ = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x8000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x100000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x200000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x400000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AbsoluteProposeSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ProposeSpeedX;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ProposeSpeedY;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_ProposeSpeedZ;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stProposeSpeed.xX = xValueX;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stProposeSpeed.xY = xValueY;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stProposeSpeed.xZ = xValueZ;
@@ -2117,22 +2117,22 @@ struct tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(struct HIE_tdstSuperObject_
     case eProc_AddSpeedX:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~0x10000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x800000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~DNM_C_AbsoluteAddSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AddSpeedX;
         pstDynamic->m_tdstDynamicsAdvancedBlock.m_stAddSpeed.xX = xValueX;
         break;
     case eProc_AddSpeedY:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~0x10000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x1000000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~DNM_C_AbsoluteAddSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AddSpeedY;
         pstDynamic->m_tdstDynamicsAdvancedBlock.m_stAddSpeed.xY = xValueX;
         break;
     case eProc_AddSpeedZ:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~0x10000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x2000000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~DNM_C_AbsoluteAddSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AddSpeedZ;
         pstDynamic->m_tdstDynamicsAdvancedBlock.m_stAddSpeed.xZ = xValueX;
         break;
     case eProc_AddSpeedXY:
@@ -2140,9 +2140,9 @@ struct tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(struct HIE_tdstSuperObject_
         xValueX = stValue.uDummy.uParam.xValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueY = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~0x10000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x800000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x1000000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~DNM_C_AbsoluteAddSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AddSpeedX;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AddSpeedY;
         pstDynamic->m_tdstDynamicsAdvancedBlock.m_stAddSpeed.xX = xValueX;
         pstDynamic->m_tdstDynamicsAdvancedBlock.m_stAddSpeed.xY = xValueY;
         break;
@@ -2153,10 +2153,10 @@ struct tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(struct HIE_tdstSuperObject_
         xValueY = stValue.uDummy.uParam.xValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueZ = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~0x10000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x800000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x1000000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x2000000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~DNM_C_AbsoluteAddSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AddSpeedX;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AddSpeedY;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AddSpeedZ;
         pstDynamic->m_tdstDynamicsAdvancedBlock.m_stAddSpeed.xX = xValueX;
         pstDynamic->m_tdstDynamicsAdvancedBlock.m_stAddSpeed.xY = xValueY;
         pstDynamic->m_tdstDynamicsAdvancedBlock.m_stAddSpeed.xZ = xValueZ;
@@ -2164,22 +2164,22 @@ struct tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(struct HIE_tdstSuperObject_
     case eProc_AddAbsoluteSpeedX:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x10000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x800000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AbsoluteAddSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AddSpeedX;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xX = xValueX;
         break;
     case eProc_AddAbsoluteSpeedY:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x10000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x1000000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AbsoluteAddSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AddSpeedY;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xY = xValueX;
         break;
     case eProc_AddAbsoluteSpeedZ:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x10000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x2000000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AbsoluteAddSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AddSpeedZ;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xZ = xValueX;
         break;
     case eProc_AddAbsoluteSpeedXY:
@@ -2187,9 +2187,9 @@ struct tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(struct HIE_tdstSuperObject_
         xValueX = stValue.uDummy.uParam.xValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueY = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x10000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x800000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x1000000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AbsoluteAddSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AddSpeedX;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AddSpeedY;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xX = xValueX;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xY = xValueY;
         break;
@@ -2200,10 +2200,10 @@ struct tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(struct HIE_tdstSuperObject_
         xValueY = stValue.uDummy.uParam.xValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueZ = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x10000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x800000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x1000000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x2000000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AbsoluteAddSpeed;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AddSpeedX;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AddSpeedY;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_AddSpeedZ;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xX = xValueX;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xY = xValueY;
         pstDynamic->m_tdstDynamicsBaseBlock.m_stImposeSpeed.xZ = xValueZ;
@@ -2211,13 +2211,13 @@ struct tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(struct HIE_tdstSuperObject_
     case eProc_MoveLimitX:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x4000000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_LimitX;
         pstDynamic->m_tdstDynamicsAdvancedBlock.m_stLimit.xX = xValueX;
         break;
     case eProc_MoveLimitY:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x8000000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_LimitY;
         pstDynamic->m_tdstDynamicsAdvancedBlock.m_stLimit.xY = xValueX;
         break;
     case eProc_MoveLimitXYZ:
@@ -2227,9 +2227,9 @@ struct tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(struct HIE_tdstSuperObject_
         xValueY = stValue.uDummy.uParam.xValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueZ = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x4000000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x8000000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x10000000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_LimitX;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_LimitY;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_LimitZ;
         pstDynamic->m_tdstDynamicsAdvancedBlock.m_stLimit.xX = xValueX;
         pstDynamic->m_tdstDynamicsAdvancedBlock.m_stLimit.xY = xValueY;
         pstDynamic->m_tdstDynamicsAdvancedBlock.m_stLimit.xZ = xValueZ;
@@ -2237,25 +2237,25 @@ struct tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(struct HIE_tdstSuperObject_
     case eProc_MoveLimitZ:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
         xValueX = stValue.uDummy.uParam.xValue;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= 0x10000000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags |= DNM_C_LimitZ;
         pstDynamic->m_tdstDynamicsAdvancedBlock.m_stLimit.xZ = xValueX;
         break;
     case eProc_StopMoveLimitX:
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~0x4000000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~DNM_C_LimitX;
         break;
     case eProc_StopMoveLimitY:
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~0x8000000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~DNM_C_LimitY;
         break;
     case eProc_StopMoveLimitZ:
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~0x10000000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~DNM_C_LimitZ;
         break;
     case eProc_StopMoveLimitXYZ:
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~0x4000000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~0x8000000;
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~0x10000000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~DNM_C_LimitX;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~DNM_C_LimitY;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags &= ~DNM_C_LimitZ;
         break;
     case eProc_MecSetHangingOff:
-        pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= ~0x400000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= ~DNM_C_Hanging;
         break;
     }
     return p_stTree;
@@ -2812,9 +2812,9 @@ struct tdstNodeInterpret_* fn_p_LinkControl(struct HIE_tdstSuperObject_* p_Super
     if (!pstDynamic)
         return p_stTree;
     if (bValue)
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags = pstDynamic->m_tdstDynamicsBaseBlock.ulFlags | 0x40000000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags = pstDynamic->m_tdstDynamicsBaseBlock.ulFlags | DNM_C_LockPlatform;
     else
-        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags = pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & ~0x40000000;
+        pstDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags = pstDynamic->m_tdstDynamicsBaseBlock.ulFlags & ~DNM_C_LockPlatform;
     pstDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags;
     return p_stTree;
 }
@@ -3707,7 +3707,7 @@ struct tdstNodeInterpret_* fn_p_stTemporalChangeSighting(struct HIE_tdstSuperObj
 	MAT_fn_vSetRotationVectors(hMatrix, &stXvect, &stYvect, &stZvect);
 	HIE_fn_vValidateGlobalMatrix(hNewSuperObjPerso);
 	HIE_fn_vComputeNewRelativeMatrix(hNewSuperObjPerso);
-	if (hNewSuperObjPerso->ulTypeOfLinkedObject != 2 || (((ulCurrentBits = fn_ulStandardGameGetCustomBitsSO(hNewSuperObjPerso)) & GAM_C_CustBitNeedModuleMatrices) && (!hDynam || (ulCurrentBits & GAM_C_CustBitNoMechanic))))
+	if (hNewSuperObjPerso->ulTypeOfLinkedObject != HIE_C_ulActor || (((ulCurrentBits = fn_ulStandardGameGetCustomBitsSO(hNewSuperObjPerso)) & GAM_C_CustBitNeedModuleMatrices) && (!hDynam || (ulCurrentBits & GAM_C_CustBitNoMechanic))))
 		HIE_fn_vRefreshHierarchy(hNewSuperObjPerso);
 	if (hDynam && fn_p_stDynamGetDynamics(hDynam))
 		MEC_vImposeRotationMatrix(fn_p_stDynamGetDynamics(hDynam), hMatrix);

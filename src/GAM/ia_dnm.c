@@ -233,7 +233,7 @@ void fn_vMakeCharacterReact(struct HIE_tdstSuperObject_* p_stSuperObj)
     if (!g_InGameMenu2DActivated && fn_otStandardGameGetFamilyType(hStdGame) != C_InvalidObjectType)
     {
         ulCurrentBits = fn_ulStandardGameGetCustomBits(hStdGame);
-        if ((ulCurrentBits & 0x20000) && PLA_fn_bTestIfEndOfAction(p_stSuperObj))
+        if ((ulCurrentBits & GAM_C_CustBitDestroyWhenAnimEnded) && PLA_fn_bTestIfEndOfAction(p_stSuperObj))
         {
             fn_vKillEngineObjectOrAlwaysByPointer(HIE_fn_hGetSuperObjectObject(p_stSuperObj));
             return;

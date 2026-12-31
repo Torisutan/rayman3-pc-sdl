@@ -41,7 +41,7 @@ __inline void MTH3D_M_vAbsSubVector(struct MTH3D_tdstVector_* R, struct MTH3D_td
 
 __inline int DNM_M_bDynamicsIsFlag8(struct DNM_stDynamics* p_stDynamic)
 {
-    return (p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 8) ? 1 : 0;
+    return (p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & DNM_C_Tilt) ? 1 : 0;
 }
 
 struct tdstNodeInterpret_* fn_p_stCode4LitCentreZDx(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
@@ -75,11 +75,11 @@ struct tdstNodeInterpret_* fn_p_stCode4LitCentreZDx(struct HIE_tdstSuperObject_*
     }
     if (hGeoObj != NULL) {
         switch (*hGeoObj->d_xListOfElementsTypes) {
-        case 7:
+        case GEO_C_xElementSpheres:
             MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, hGeoObj->d_stListOfPoints);
             p_stValue->eType = E_vt_Vector;
             break;
-        case 8:
+        case GEO_C_xElementAlignedBoxes:
             COL_vGetMinMaxPointOfIndexedAlignedBox(hGeoObj, 0, 0, &xMinPoint, &xMaxPoint);
             COL_vGetPointOfObject(hGeoObj, &stVectorMin, xMinPoint);
             COL_vGetPointOfObject(hGeoObj, &stVectorMax, xMaxPoint);
@@ -237,7 +237,7 @@ struct tdstNodeInterpret_* fn_p_stCode4LitAxeZDx(struct HIE_tdstSuperObject_* p_
     stAxisVector.xZ = 0.0f;
     if (hGeoObj != NULL) {
         switch (*hGeoObj->d_xListOfElementsTypes) {
-        case 8:
+        case GEO_C_xElementAlignedBoxes:
             COL_vGetMinMaxPointOfIndexedAlignedBox(hGeoObj, 0, 0, &xMinPoint, &xMaxPoint);
             COL_vGetPointOfObject(hGeoObj, &stVectorMin, xMinPoint);
             COL_vGetPointOfObject(hGeoObj, &stVectorMax, xMaxPoint);
@@ -404,11 +404,11 @@ struct tdstNodeInterpret_* fn_p_stCode4LitPositionZDx(struct HIE_tdstSuperObject
     }
     if (hGeoObj != NULL) {
         switch (*hGeoObj->d_xListOfElementsTypes) {
-        case 7:
+        case GEO_C_xElementSpheres:
             MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, hGeoObj->d_stListOfPoints);
             p_stValue->eType = E_vt_Vector;
             return p_stTree;
-        case 8:
+        case GEO_C_xElementAlignedBoxes:
             COL_vGetMinMaxPointOfIndexedAlignedBox(hGeoObj, 0, 0, &xMinPoint, &xMaxPoint);
             COL_vGetPointOfObject(hGeoObj, &stVectorMin, xMinPoint);
             MTH3D_M_vCopyVector(&p_stValue->uDummy.uParam.stVectorValue, &stVectorMin);
@@ -594,7 +594,7 @@ struct tdstNodeInterpret_* fn_p_stCollideCommunicationFunc(struct HIE_tdstSuperO
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         wIndex = (short)p_stValue->uDummy.uParam.lValue;
         if (_hCollSet) {
-            p_stValue->uDummy.uParam.p_stEngObjValue = (fn_stCollSetGetColliderActor(_hCollSet, wIndex) == NULL) ? NULL : ((fn_stCollSetGetColliderActor(_hCollSet, wIndex)->ulTypeOfLinkedObject != 2) ? NULL : (void*)fn_stCollSetGetColliderActor(_hCollSet, wIndex)->hLinkedObject.p_stCharacter); p_stValue->eType = E_vt_Perso;
+            p_stValue->uDummy.uParam.p_stEngObjValue = (fn_stCollSetGetColliderActor(_hCollSet, wIndex) == NULL) ? NULL : ((fn_stCollSetGetColliderActor(_hCollSet, wIndex)->ulTypeOfLinkedObject != HIE_C_ulActor) ? NULL : (void*)fn_stCollSetGetColliderActor(_hCollSet, wIndex)->hLinkedObject.p_stCharacter); p_stValue->eType = E_vt_Perso;
         } else {
             p_stValue->uDummy.uParam.p_stEngObjValue = NULL; p_stValue->eType = E_vt_Perso;
         }
@@ -1061,7 +1061,7 @@ struct tdstNodeInterpret_* fn_p_stGetLastCollisionActor(struct HIE_tdstSuperObje
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         p_SuperObjPersoTreated = fn_h_StandardGameGetSuperObject((stParam.uDummy.uParam.p_stEngObjValue)->h_StandardGame);
         p_SuperObjCollidedActor = fn_hSuperObjectGetLastCollidedCharacter(p_SuperObjPersoTreated);
-        p_stValue->uDummy.uParam.p_stEngObjValue = (p_SuperObjCollidedActor == NULL) ? NULL : ((p_SuperObjCollidedActor->ulTypeOfLinkedObject != 2) ? NULL : (void*)p_SuperObjCollidedActor->hLinkedObject.p_stCharacter);
+        p_stValue->uDummy.uParam.p_stEngObjValue = (p_SuperObjCollidedActor == NULL) ? NULL : ((p_SuperObjCollidedActor->ulTypeOfLinkedObject != HIE_C_ulActor) ? NULL : (void*)p_SuperObjCollidedActor->hLinkedObject.p_stCharacter);
         p_stValue->eType = E_vt_Perso;
         return p_stTree;
     }
@@ -1603,17 +1603,17 @@ struct tdstNodeInterpret_* fn_p_GetCollidedSPO(struct HIE_tdstSuperObject_* p_Su
         param0 = p_stTree[-1].uDummy.uId.eFuncId;
         switch (param0) {
         case eFunc_GetSPO_GetCollidedSPO:
-            if ((p_stDynamReport->m_ulCurrSurfaceState & 1) == 1) {
+            if ((p_stDynamReport->m_ulCurrSurfaceState & C_WOT_ulGround) == C_WOT_ulGround) {
                 p_CollidedSPO = p_stDynamReport->m_stGround.mp_stSupObj;
             }
             break;
         case eFunc_GetSPO_GetCollidedWallSPO:
-            if ((p_stDynamReport->m_ulCurrSurfaceState & 4) == 4) {
+            if ((p_stDynamReport->m_ulCurrSurfaceState & C_WOT_ulWall) == C_WOT_ulWall) {
                 p_CollidedSPO = p_stDynamReport->m_stWall.mp_stSupObj;
             }
             break;
         case eFunc_GetSPO_GetCollidedCeilingSPO:
-            if ((p_stDynamReport->m_ulCurrSurfaceState & 16) == 16) {
+            if ((p_stDynamReport->m_ulCurrSurfaceState & C_WOT_ulCeiling) == C_WOT_ulCeiling) {
                 p_CollidedSPO = p_stDynamReport->m_stCeil.mp_stSupObj;
             }
             break;
@@ -1644,8 +1644,8 @@ struct tdstNodeInterpret_* fn_p_GetHierarchyLink(struct HIE_tdstSuperObject_* p_
         hFather = hNewSuperObjPerso;
         do {
             hFather = hFather->hFatherDyn;
-        } while (hFather != NULL && hFather->ulTypeOfLinkedObject != 2);
-        p_stValue->uDummy.uParam.p_stEngObjValue = (hFather == NULL) ? NULL : ((hFather->ulTypeOfLinkedObject != 2) ? NULL : (void*)hFather->hLinkedObject.p_stCharacter);
+        } while (hFather != NULL && hFather->ulTypeOfLinkedObject != HIE_C_ulActor);
+        p_stValue->uDummy.uParam.p_stEngObjValue = (hFather == NULL) ? NULL : ((hFather->ulTypeOfLinkedObject != HIE_C_ulActor) ? NULL : (void*)hFather->hLinkedObject.p_stCharacter);
         p_stValue->eType = E_vt_Perso;
         return p_stTree;
     default:

@@ -271,7 +271,7 @@ void CAM_fn_vSetCineinfoCurrentFromInit(struct tdstCineinfo_* _hCineinfo)
 		hSave = CAM_fn_hCineInfoGetSuperObjectTargeted(_hCineinfo->hCurrent);
 
 	memcpy(_hCineinfo->hCurrent, _hCineinfo->hInit, sizeof(struct tdstInternalStructurCineinfo_));
-	_hCineinfo->ucVolIAFlags |= 2;
+	_hCineinfo->ucVolIAFlags |= C_VolIAFlags_InitJustCopiedInCurrent;
 
 	if (g_ucIsEdInGhostMode)
 		CAM_fn_vCineInfoSetSuperObjectTargeted(_hCineinfo->hCurrent, hSave);
@@ -279,24 +279,24 @@ void CAM_fn_vSetCineinfoCurrentFromInit(struct tdstCineinfo_* _hCineinfo)
 
 void CAM_fn_vSetCineinfoWorkFromCurrent(struct tdstCineinfo_* _hCineinfo)
 {
-    if (!(_hCineinfo->ucVolIAFlags & 1)) {
-        _hCineinfo->ucVolIAFlags |= 1;
+    if (!(_hCineinfo->ucVolIAFlags & C_VolIAFlags_CurrentAlreadyCopiedInWork)) {
+        _hCineinfo->ucVolIAFlags |= C_VolIAFlags_CurrentAlreadyCopiedInWork;
         memcpy(_hCineinfo->hWork, _hCineinfo->hCurrent, sizeof(struct tdstInternalStructurCineinfo_));
     }
 }
 
 void CAM_fn_vSetCineinfoVisibilityFromCurrent(struct tdstCineinfo_* _hCineinfo)
 {
-    if (!(_hCineinfo->ucPerIAFlags & 2)) {
+    if (!(_hCineinfo->ucPerIAFlags & C_PerIAFlags_VisibilityCopied)) {
         memcpy(_hCineinfo->hVisibility, _hCineinfo->hCurrent, sizeof(struct tdstInternalStructurCineinfo_));
-        _hCineinfo->ucPerIAFlags |= 2;
+        _hCineinfo->ucPerIAFlags |= C_PerIAFlags_VisibilityCopied;
     }
 }
 
 void CAM_fn_vSetCineinfoCurrentFromVisibility(struct tdstCineinfo_* _hCineinfo)
 {
     memcpy(_hCineinfo->hCurrent, _hCineinfo->hVisibility, sizeof(struct tdstInternalStructurCineinfo_));
-    _hCineinfo->ucPerIAFlags &= 0xfd;
+    _hCineinfo->ucPerIAFlags &= ~C_PerIAFlags_VisibilityCopied;
 }
 
 void CAM_fn_vSetCineinfoWorkFromVisibility(struct tdstCineinfo_* param0)
@@ -528,7 +528,7 @@ void CAM_fn_vApplyTransparencyOnSuperObject(struct tdstCineinfo_* _hCineinfo)
             }
             p_stFirst->lInitialDrawMask = p_stFirst->hSuperObject->lDrawModeMask;
             p_stFirst->fInitialTransparenceLevel = HIE_fn_fGetSuperObjectTransparenceLevel(p_stFirst->hSuperObject);
-            p_stFirst->hSuperObject->lDrawModeMask &= ~8;
+            p_stFirst->hSuperObject->lDrawModeMask &= ~GLI_C_lIsNotGrided;
             HIE_fn_vSetSuperObjectTransparenceLevel(p_stFirst->hSuperObject, p_stFirst->fCurrentTransparencyLevel);
         }
         p_stFirst++;

@@ -94,5 +94,5 @@ void fn_vReInitAllMiscFlagForAlwaysActiveState(void)
 {
     struct tdstAlwaysActiveCharacter_* hCharNode;
     for (hCharNode = fn_hGetFirstAlwaysActiveCharNode(); hCharNode; hCharNode = fn_hGetNextAlwaysActiveCharNode(hCharNode, 0))
-        hCharNode->hAlwActSuperObject->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags |= 0x40;
+        hCharNode->hAlwActSuperObject->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags |= GAM_C_AlwaysActive;
 }

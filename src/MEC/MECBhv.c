@@ -450,7 +450,7 @@ void MEC_fn_vBaseObstacleManagement(struct DNM_stDynamics* p_stDynamic, struct H
     long lObstacle;
 
     hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
-    p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= 0x10;
+    p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= DNM_C_MechanicChange;
     if (fn_ucCollSetGetCollComputeFrequencySO(hSupObj) > 1) {
         stInitialMatrix = p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix;
         hInitialMatrix = &stInitialMatrix;
@@ -468,11 +468,11 @@ void MEC_fn_vBaseObstacleManagement(struct DNM_stDynamics* p_stDynamic, struct H
                           hSupObj,
                           hInitialMatrix,
                           hCurrentMatrix,
-                          (unsigned char)((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x00400000) ? 1 : 0))) {
+                          (unsigned char)((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & DNM_C_Hanging) ? 1 : 0))) {
         MEC_fn_vEdgeAnalysis(p_stDynamic, lObstacle, g_a_stObstacle, NULL);
         MEC_fn_vCollideBaseMechanic(p_stDynamic, hSupObj, lObstacle, g_a_stObstacle, xDT);
     } else {
-        p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= 0xFFFEFFFF;
+        p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags &= ~DNM_C_Stop;
     }
 }
 

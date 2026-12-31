@@ -131,18 +131,18 @@ void DNM_fn_vChangeIdCard(struct DNM_stDynamics* _p_stDynamics, DNM_tdxHandleToM
 void DNM_fn_vDynamicsCopyClone(struct DNM_stDynamics* _p_stDst, struct DNM_stDynamics* _p_stSrc)
 {
     struct DNM_stReport* p_stReport = NULL;
-    if ((_p_stDst->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4000) ? 1 : 0)
+    if ((_p_stDst->m_tdstDynamicsBaseBlock.ulEndFlags & DNM_C_CollisionReport) ? 1 : 0)
     {
 
         p_stReport = _p_stDst->m_tdstDynamicsBaseBlock.m_pstReport;
     }
-    if ((_p_stSrc->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4) ? 1 : 0) { memcpy(_p_stDst, _p_stSrc, sizeof(struct DNM_stDynamics)); }
-    else if ((_p_stSrc->m_tdstDynamicsBaseBlock.ulEndFlags & 0x2) ? 1 : 0) { memcpy(_p_stDst, _p_stSrc, sizeof(struct DNM_stDynamics) - sizeof(struct DNM_stDynamicsComplexBlock)); }
+    if ((_p_stSrc->m_tdstDynamicsBaseBlock.ulEndFlags & DNM_C_ComplexSize) ? 1 : 0) { memcpy(_p_stDst, _p_stSrc, sizeof(struct DNM_stDynamics)); }
+    else if ((_p_stSrc->m_tdstDynamicsBaseBlock.ulEndFlags & DNM_C_AdvancedSize) ? 1 : 0) { memcpy(_p_stDst, _p_stSrc, sizeof(struct DNM_stDynamics) - sizeof(struct DNM_stDynamicsComplexBlock)); }
     else { memcpy(_p_stDst, _p_stSrc, sizeof(struct DNM_stDynamicsBaseBlock)); }
     if (p_stReport)
     {
         _p_stDst->m_tdstDynamicsBaseBlock.m_pstReport = p_stReport;
-        if ((_p_stSrc->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4000) ? 1 : 0)
+        if ((_p_stSrc->m_tdstDynamicsBaseBlock.ulEndFlags & DNM_C_CollisionReport) ? 1 : 0)
             memcpy(p_stReport, _p_stSrc->m_tdstDynamicsBaseBlock.m_pstReport, sizeof(struct DNM_stReport));
     }
 }

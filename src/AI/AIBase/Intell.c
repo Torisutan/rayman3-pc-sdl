@@ -457,7 +457,7 @@ struct tdstNodeInterpret_* fn_p_stSwapNextParameter(struct tdstNodeInterpret_* p
     unsigned char ucDepth;
     ucDepth = p_stTree->ucDepth;
     p_stTree++;
-    while (p_stTree->ucDepth >= ucDepth && p_stTree->eType != 8) {
+    while (p_stTree->ucDepth >= ucDepth && p_stTree->eType != E_ti_EndTree) {
         p_stTree++;
     }
     return p_stTree;
@@ -467,7 +467,7 @@ struct tdstNodeInterpret_* fn_p_stSwapNextParameter2(struct tdstNodeInterpret_* 
 {
     unsigned char ucDepth;
     ucDepth = (p_stTree - 1)->ucDepth;
-    while (p_stTree->ucDepth > ucDepth && p_stTree->eType != 8) {
+    while (p_stTree->ucDepth > ucDepth && p_stTree->eType != E_ti_EndTree) {
         p_stTree++;
     }
     return p_stTree;
@@ -478,7 +478,7 @@ struct tdstNodeInterpret_* fn_p_stSkipThisArgument(struct tdstNodeInterpret_* p_
     unsigned char ucDepth;
     ucDepth = p_stTree->ucDepth;
     p_stTree++;
-    while (p_stTree->ucDepth > ucDepth && p_stTree->eType != 8) {
+    while (p_stTree->ucDepth > ucDepth && p_stTree->eType != E_ti_EndTree) {
         p_stTree++;
     }
     return p_stTree;
@@ -732,7 +732,7 @@ unsigned char fn_ucIntelligenceScheduleEngine(struct HIE_tdstSuperObject_* p_Sup
         p_stTree = fn_p_stGetTableAction(p_stIntelligence, ucIndTabAction);
     }
 
-    if (p_stTree->eType == 8)
+    if (p_stTree->eType == E_ti_EndTree)
     {
         p_stTree = p_stIntelligence->p_stCurrentComport->p_stSchedule->p_stNodeInterpret;
     }
