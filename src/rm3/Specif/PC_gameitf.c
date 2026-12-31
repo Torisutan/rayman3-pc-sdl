@@ -25,6 +25,8 @@
 #include "GAM/specif/PC/LoadGame.h"
 #include "GLI/DevVpt.h"
 #include "VID/VID_Pub.h"
+#include "DPT.h"
+#include "FIL.h"
 
 LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uiMsg, WPARAM wParam, LPARAM lParam);
 
@@ -37,7 +39,6 @@ char GAM_PC_g_szPauseTitle[256];
 char GAM_PC_g_szRestoreTitle[256];
 char GAM_PC_g_szRestoreText[256];
 ACP_tdxBool GAM_PC_g_bClipCursor = 0;
-HWND GAM_PC_g_hMessageBoxWindow = NULL;
 HBITMAP GAM_PC_g_hRestoreBitmap = NULL;
 int GAM_PC_g_bFullScreenBeforePause;
 
@@ -269,31 +270,27 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR p_szCmdLi
     RECT stRect;
     char szPath[260];
     char szLanguage[256];
-    char szIniFile[260];
     char szSetup[260];
-    char szIniPath[260];
     char szAdapter[256];
     char szGliMode[256];
     char szIdentifier[256];
     HMODULE hLibrary;
     FILE *fp;
 
-    GetWindowsDirectory(szIniFile, MAX_PATH);
-    strcat(szIniFile, "/UbiSoft/Ubi.ini");
     strcpy(szPath, GetCommandLine() + 1);
     if (strrchr(szPath, '\\'))
     {
         *strrchr(szPath, '\\') = 0;
         if (_chdir(szPath) == -1)
         {
-            GetPrivateProfileString("Rayman3", "Directory", "None", szPath, 255, szIniFile);
+            FIL_fn_ulGetProfileString("Rayman3", "Directory", "None", szPath, 255, DPT_fn_szGetUbiIniFile());
             if (stricmp(szPath, "None"))
                 _chdir(szPath);
         }
     }
     else
     {
-        GetPrivateProfileString("Rayman3", "Directory", "None", szPath, 255, szIniFile);
+        FIL_fn_ulGetProfileString("Rayman3", "Directory", "None", szPath, 255, DPT_fn_szGetUbiIniFile());
         if (stricmp(szPath, "None"))
             _chdir(szPath);
     }
@@ -302,8 +299,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR p_szCmdLi
     while (strlen(GAM_g_szGameDirectory) && GAM_g_szGameDirectory[strlen(GAM_g_szGameDirectory) - 1] == '\\')
         GAM_g_szGameDirectory[strlen(GAM_g_szGameDirectory) - 1] = 0;
 
-    fp = fopen(szIniFile, "rt");
-    GetPrivateProfileString("Rayman3", "Adapter", "", szAdapter, 255, szIniFile);
+    fp = fopen(DPT_fn_szGetUbiIniFile(), "rt");
+    FIL_fn_ulGetProfileString("Rayman3", "Adapter", "", szAdapter, 255, DPT_fn_szGetUbiIniFile());
     if (fp == NULL || szAdapter[0] == 0)
     {
         strcpy(szSetup, GAM_g_szGameDirectory);
@@ -311,12 +308,12 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR p_szCmdLi
         fp = fopen(szSetup, "rb");
         if (fp == NULL)
         {
-            MessageBox(NULL, "Unable to find R3_Setup_DX8.exe. Please reinstall the game.", "Rayman 3 Error", MB_ICONHAND);
+            Erm_fn_vShowError("Rayman 3 Error", "Unable to find R3_Setup_DX8.exe. Please reinstall the game.");
             return -1;
         }
         fclose(fp);
         _spawnl(_P_WAIT, szSetup, szSetup, NULL);
-        fp = fopen(szIniFile, "rt");
+        fp = fopen(DPT_fn_szGetUbiIniFile(), "rt");
         if (fp == NULL)
             return -1;
     }
@@ -332,7 +329,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR p_szCmdLi
     else
         GAM_g_bCompleteInstall = 0;
 
-    GetPrivateProfileString("Rayman3", "Language", "English", szLanguage, 255, szIniFile);
+    FIL_fn_ulGetProfileString("Rayman3", "Language", "English", szLanguage, 255, DPT_fn_szGetUbiIniFile());
     sprintf(GAM_PC_g_szMutexName, "%s", "Rayman3");
     sprintf(GAM_PC_g_szWindowTitle, "%s", "Rayman III");
     if (!stricmp(szLanguage, "French"))
@@ -385,27 +382,27 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR p_szCmdLi
     {
         if (!stricmp(szLanguage, "French"))
         {
-            MessageBox(NULL, "Vérifiez votre version de DirectX. La version 8.1 minimum est nécessaire.", "Erreur Rayman 3 ", MB_ICONHAND);
+            Erm_fn_vShowError("Erreur Rayman 3 ", "Vérifiez votre version de DirectX. La version 8.1 minimum est nécessaire.");
             return -1;
         }
         else if (!stricmp(szLanguage, "Spanish"))
         {
-            MessageBox(NULL, "Comprueba tu versión de DirectX. Se necesita la versión 8.1 o superior.", "Rayman 3", MB_ICONHAND);
+            Erm_fn_vShowError("Rayman 3", "Comprueba tu versión de DirectX. Se necesita la versión 8.1 o superior.");
             return -1;
         }
         else if (!stricmp(szLanguage, "Italian"))
         {
-            MessageBox(NULL, "Controlla la tua versione di DirectX. È necessaria la versione 8.1 o superiore.", "Rayman 3", MB_ICONHAND);
+            Erm_fn_vShowError("Rayman 3", "Controlla la tua versione di DirectX. È necessaria la versione 8.1 o superiore.");
             return -1;
         }
         else if (!stricmp(szLanguage, "German"))
         {
-            MessageBox(NULL, "Überprüfen Sie, welche DirectX-Version auf Ihrem PC derzeit installiert ist. Sie benötigen DirectX 8.1 oder höher.", "Rayman 3", MB_ICONHAND);
+            Erm_fn_vShowError("Rayman 3", "Überprüfen Sie, welche DirectX-Version auf Ihrem PC derzeit installiert ist. Sie benötigen DirectX 8.1 oder höher.");
             return -1;
         }
         else
         {
-            MessageBox(NULL, "Check your version of DirectX. Version 8.1 or higher is required.", "Rayman 3 Error", MB_ICONHAND);
+            Erm_fn_vShowError("Rayman 3 Error", "Check your version of DirectX. Version 8.1 or higher is required.");
             return -1;
         }
     }
@@ -415,16 +412,14 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR p_szCmdLi
     if (GetLastError() == ERROR_ALREADY_EXISTS)
         return -1;
 
-    GetWindowsDirectory(szIniPath, MAX_PATH);
-    strcat(szIniPath, "/UbiSoft/Ubi.ini");
-    GetPrivateProfileString("Rayman3", "Adapter", "", szAdapter, 255, szIniPath);
-    GetPrivateProfileString("Rayman3", "Identifier", "", szIdentifier, 255, szIniPath);
-    GetPrivateProfileString("Rayman3", "Gli_Mode", "", szGliMode, 255, szIniPath);
+    FIL_fn_ulGetProfileString("Rayman3", "Adapter", "", szAdapter, 255, DPT_fn_szGetUbiIniFile());
+    FIL_fn_ulGetProfileString("Rayman3", "Identifier", "", szIdentifier, 255, DPT_fn_szGetUbiIniFile());
+    FIL_fn_ulGetProfileString("Rayman3", "Gli_Mode", "", szGliMode, 255, DPT_fn_szGetUbiIniFile());
     if (szAdapter[0] == 0 || szIdentifier[0] == 0 || szGliMode[0] == 0)
     {
         sprintf(szPath, "Please run the %s setup.", "Rayman III");
         sprintf(szSetup, "%s not initialized.", "Rayman III");
-        Erm_fn_iMessageBox(szPath, szSetup, 0);
+        Erm_fn_iMessageBox(szPath, szSetup, Erm_C_uiMessageOk);
         exit(-1);
     }
     GAM_PC_g_bFullScreen = szGliMode[0] != '0';
@@ -493,7 +488,6 @@ BOOL GAM_fn_bCreateMainWindow(HINSTANCE hInstance, int iShowCmd, BOOL bFullScree
         iHeight = 240 + 2 * GetSystemMetrics(SM_CYFRAME) + GetSystemMetrics(SM_CYCAPTION);
         hWnd = CreateWindow(GAM_PC_g_szWindowTitle, GAM_PC_g_szWindowTitle, WS_POPUP | WS_VISIBLE | WS_OVERLAPPEDWINDOW, 1, 1, iWidth, iHeight, NULL, NULL, hInstance, NULL);
     }
-    GAM_PC_g_hMessageBoxWindow = hWnd;
     if (hWnd == NULL)
         return 0;
 

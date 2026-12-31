@@ -1,3 +1,4 @@
+#include "ERM.h"
 #include "GLI.h"
 #include "IPO.h"
 #include "PO.h"
@@ -2670,9 +2671,9 @@ long GLI_lCreateObjectVertexBuffers(ACP_tdxHandleOfObject *d_hObjects, void **d_
     else if (lNbUV <= GLI_g_lNbObjectUVLayers)
         lNbUV = GLI_g_lNbObjectUVLayers;
     else if (pvTransition != NULL)
-        MessageBox(NULL, "The objects in transition have more uv layers than the objects of the map", "ERROR", MB_ICONHAND);
+        Erm_fn_vShowError("ERROR", "The objects in transition have more uv layers than the objects of the map");
     else
-        MessageBox(NULL, "The deformable objects have more uv layers than the objects of the map", "ERROR", MB_ICONHAND);
+        Erm_fn_vShowError("ERROR", "The deformable objects have more uv layers than the objects of the map");
     if (lNbUV <= C_lMaxObjectUVLayers)
     {
         stDesc.FVF |= lNbUV << D3DFVF_TEXCOUNT_SHIFT;

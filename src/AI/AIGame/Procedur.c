@@ -3204,7 +3204,7 @@ struct tdstNodeInterpret_* fn_p_stStartCine(struct HIE_tdstSuperObject_* p_Super
         if (hCine != NULL)
             fn_vLaunchEngineCinematics(hCine);
         else
-            Erm_fn_iMessageBox("Try to start an undefined cinematic", "Cinematic error", 0x40030);
+            Erm_fn_iMessageBox("Try to start an undefined cinematic", "Cinematic error", Erm_C_uiMessageExclamation);
         return p_stTree;
     }
 

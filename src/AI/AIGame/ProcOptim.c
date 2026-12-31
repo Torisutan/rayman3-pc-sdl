@@ -200,7 +200,7 @@ struct tdstNodeInterpret_* fn_p_stCreateCheapCharacterList(struct HIE_tdstSuperO
     }
     else
     {
-        Erm_fn_iMessageBox("too many cheap character lists", "ERROR", 0x10);
+        Erm_fn_iMessageBox("too many cheap character lists", "ERROR", Erm_C_uiMessageStop);
     }
     return p_stTree;
 }

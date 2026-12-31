@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "ERM.h"
 #include "GAM.h"
 #include "GAM/specif/PC/LoadGame.h"
 
@@ -9,6 +10,7 @@
 #include "GLI/material.h"
 #include "GLI/texture.h"
 #include "RM3/gameitf.h"
+#include "FIL.h"
 
 
 
@@ -68,20 +70,14 @@ void GAM_fn_vTreatExeParameters(void)
 
 void GAM_fn_vReadUbiIniString(char *szSection, char *szKey, long lSize, char *szValue)
 {
-    char szIniFile[260];
 
-    GetWindowsDirectoryA(szIniFile, sizeof(szIniFile));
-    strcat(szIniFile, "/UbiSoft/Ubi.ini");
-    GetPrivateProfileStringA(szSection, szKey, szValue, szValue, lSize, szIniFile);
+    FIL_fn_ulGetProfileString(szSection, szKey, szValue, szValue, lSize, DPT_fn_szGetUbiIniFile());
 }
 
 void GAM_fn_vWriteStringInUbiIniFile(char *szSection, char *szKey, char *szValue)
 {
-    char szIniFile[260];
 
-    GetWindowsDirectoryA(szIniFile, sizeof(szIniFile));
-    strcat(szIniFile, "/UbiSoft/Ubi.ini");
-    WritePrivateProfileStringA(szSection, szKey, szValue, szIniFile);
+    FIL_fn_bWriteProfileString(szSection, szKey, szValue, DPT_fn_szGetUbiIniFile());
 }
 
 int GAM_fn_iGetCDOfLevel(char *szLevelName)
@@ -155,15 +151,12 @@ int GAM_fn_iGetCDOfVideo(char *szVideoName)
 
 void GAM_fn_vAskForCDOfVideo(char *szVideoName)
 {
-    char szIniFile[260];
     char szLanguage[256];
     char szTitle[256];
     char szMessage[256];
     char *szVolumeName;
 
-    GetWindowsDirectoryA(szIniFile, sizeof(szIniFile));
-    strcat(szIniFile, "/UbiSoft/Ubi.ini");
-    GetPrivateProfileStringA("Rayman3", "Language", "English", szLanguage, 255, szIniFile);
+    FIL_fn_ulGetProfileString("Rayman3", "Language", "English", szLanguage, 255, DPT_fn_szGetUbiIniFile());
     switch (GAM_fn_iGetCDOfVideo(szVideoName))
     {
     case GAM_C_iSecondCD:
@@ -195,7 +188,7 @@ void GAM_fn_vAskForCDOfVideo(char *szVideoName)
         }
         while (_stricmp(szVolumeName, "R3_CD2") != 0)
         {
-            if (Erm_fn_iMessageBox(szMessage, szTitle, MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL) == IDCANCEL)
+            if (Erm_fn_iMessageBox(szMessage, szTitle, Erm_C_uiMessageExclamation | Erm_C_uiMessageRetryCancel) == Erm_C_iMessageCancel)
                 exit(-1);
             szVolumeName = GAM_fn_szGetCDVolumeName();
         }
@@ -229,7 +222,7 @@ void GAM_fn_vAskForCDOfVideo(char *szVideoName)
         }
         while (_stricmp(szVolumeName, "R3_CD3") != 0)
         {
-            if (Erm_fn_iMessageBox(szMessage, szTitle, MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL) == IDCANCEL)
+            if (Erm_fn_iMessageBox(szMessage, szTitle, Erm_C_uiMessageExclamation | Erm_C_uiMessageRetryCancel) == Erm_C_iMessageCancel)
                 exit(-1);
             szVolumeName = GAM_fn_szGetCDVolumeName();
         }
@@ -240,15 +233,12 @@ void GAM_fn_vAskForCDOfVideo(char *szVideoName)
 char *GAM_fn_szGetTexturesFile(void)
 {
     static char szTexturesFile[256];
-    char szIniFile[260];
     char szSection[256];
     char szQuality[256];
     char *szVolumeName;
 
-    GetWindowsDirectoryA(szIniFile, sizeof(szIniFile));
-    strcat(szIniFile, "/UbiSoft/Ubi.ini");
     strcpy(szSection, "Rayman3");
-    GetPrivateProfileStringA(szSection, "TexturesQuality", "", szQuality, 255, szIniFile);
+    FIL_fn_ulGetProfileString(szSection, "TexturesQuality", "", szQuality, 255, DPT_fn_szGetUbiIniFile());
     if (strlen(szQuality))
         atoi(szQuality);
     GAM_g_ucTexturesBPP = 32;
@@ -298,38 +288,29 @@ char *GAM_fn_szGetTexturesPath(void)
 char *GAM_fn_szGetVignettesFile(void)
 {
     static char szVignettesFile[256];
-    char szIniFile[260];
     char szSection[256];
 
-    GetWindowsDirectoryA(szIniFile, sizeof(szIniFile));
-    strcat(szIniFile, "/UbiSoft/Ubi.ini");
     strcpy(szSection, "Rayman3");
-    GetPrivateProfileStringA(szSection, "VignettesFile", "", szVignettesFile, 255, szIniFile);
+    FIL_fn_ulGetProfileString(szSection, "VignettesFile", "", szVignettesFile, 255, DPT_fn_szGetUbiIniFile());
     return szVignettesFile;
 }
 
 long GAM_fn_lGetModemQuality(void)
 {
-    char szIniFile[260];
 
     if (GAM_g_lModemQuality == -1)
     {
-        GetWindowsDirectoryA(szIniFile, sizeof(szIniFile));
-        strcat(szIniFile, "/UbiSoft/Ubi.ini");
-        GAM_g_lModemQuality = GetPrivateProfileIntA("Rayman3", "ModemQuality", 1, szIniFile);
+        GAM_g_lModemQuality = FIL_fn_lGetProfileInt("Rayman3", "ModemQuality", 1, DPT_fn_szGetUbiIniFile());
     }
     return GAM_g_lModemQuality;
 }
 
 long GAM_fn_lGetUDPPort(void)
 {
-    char szIniFile[260];
 
     if (GAM_g_lUDPPort == -2)
     {
-        GetWindowsDirectoryA(szIniFile, sizeof(szIniFile));
-        strcat(szIniFile, "/UbiSoft/Ubi.ini");
-        GAM_g_lUDPPort = GetPrivateProfileIntA("Rayman3", "UDPPort", -1, szIniFile);
+        GAM_g_lUDPPort = FIL_fn_lGetProfileInt("Rayman3", "UDPPort", -1, DPT_fn_szGetUbiIniFile());
     }
     return GAM_g_lUDPPort;
 }
@@ -337,31 +318,28 @@ long GAM_fn_lGetUDPPort(void)
 void GAM_fn_vReadUbiIniFileForGame(void)
 {
     char szSection[256];
-    char szIniFile[260];
     char szValue[256];
 
     strcpy(szSection, "Rayman3");
-    GetWindowsDirectoryA(szIniFile, sizeof(szIniFile));
-    strcat(szIniFile, "/UbiSoft/Ubi.ini");
-    GetPrivateProfileStringA(szSection, "GLI_Mode", "1 - 640 x 480 x 16", szValue, 255, szIniFile);
+    FIL_fn_ulGetProfileString(szSection, "GLI_Mode", "1 - 640 x 480 x 16", szValue, 255, DPT_fn_szGetUbiIniFile());
     GLI_vParseDisplayMode(szValue);
-    GLI_vSetAdapter(GetPrivateProfileIntA(szSection, "Adapter", 0, szIniFile));
-    GetPrivateProfileStringA(szSection, "Identifier", "", szValue, 255, szIniFile);
+    GLI_vSetAdapter(FIL_fn_lGetProfileInt(szSection, "Adapter", 0, DPT_fn_szGetUbiIniFile()));
+    FIL_fn_ulGetProfileString(szSection, "Identifier", "", szValue, 255, DPT_fn_szGetUbiIniFile());
     GLI_vParseDeviceIdentifier(szValue);
-    GLI_vSetTexturesCompressed(GetPrivateProfileIntA(szSection, "TexturesCompressed", 0, szIniFile));
-    GLI_vSetTnL(GetPrivateProfileIntA(szSection, "TnL", 0, szIniFile));
-    GLI_vSetTrilinear(GetPrivateProfileIntA(szSection, "TriLinear", 0, szIniFile));
-    GetPrivateProfileStringA(szSection, "TexturesMem", "Agp", szValue, 255, szIniFile);
+    GLI_vSetTexturesCompressed(FIL_fn_lGetProfileInt(szSection, "TexturesCompressed", 0, DPT_fn_szGetUbiIniFile()));
+    GLI_vSetTnL(FIL_fn_lGetProfileInt(szSection, "TnL", 0, DPT_fn_szGetUbiIniFile()));
+    GLI_vSetTrilinear(FIL_fn_lGetProfileInt(szSection, "TriLinear", 0, DPT_fn_szGetUbiIniFile()));
+    FIL_fn_ulGetProfileString(szSection, "TexturesMem", "Agp", szValue, 255, DPT_fn_szGetUbiIniFile());
     GLI_PC_fn_vParseTexturesMemIni(szValue);
-    GetPrivateProfileStringA(szSection, "SoundOnHD", "0", szValue, 255, szIniFile);   /* FIX(BUGS.md#11) */
+    FIL_fn_ulGetProfileString(szSection, "SoundOnHD", "0", szValue, 255, DPT_fn_szGetUbiIniFile());   /* FIX(BUGS.md#11) */
     sscanf(szValue, "%d", &GAM_g_lSoundOnHD);
-    GetPrivateProfileStringA(szSection, "Complete", "1", szValue, 255, szIniFile);   /* FIX(BUGS.md#11) */
+    FIL_fn_ulGetProfileString(szSection, "Complete", "1", szValue, 255, DPT_fn_szGetUbiIniFile());   /* FIX(BUGS.md#11) */
     sscanf(szValue, "%d", &GAM_g_lComplete);
-    IPT_g_lCameraHorizontalAxis = GetPrivateProfileIntA(szSection, "Camera_HorizontalAxis", 2, szIniFile);
-    IPT_g_lCameraVerticalAxis = GetPrivateProfileIntA(szSection, "Camera_VerticalAxis", 5, szIniFile);
-    GetPrivateProfileStringA(szSection, "StartDirectory", "Gamedata", szValue, 255, szIniFile);   /* FIX(BUGS.md#11) */
+    IPT_g_lCameraHorizontalAxis = FIL_fn_lGetProfileInt(szSection, "Camera_HorizontalAxis", 2, DPT_fn_szGetUbiIniFile());
+    IPT_g_lCameraVerticalAxis = FIL_fn_lGetProfileInt(szSection, "Camera_VerticalAxis", 5, DPT_fn_szGetUbiIniFile());
+    FIL_fn_ulGetProfileString(szSection, "StartDirectory", "Gamedata", szValue, 255, DPT_fn_szGetUbiIniFile());   /* FIX(BUGS.md#11) */
     fn_vSetGameDataPath(szValue);
-    GetPrivateProfileStringA(szSection, "SingleProcessor", "No", szValue, 255, szIniFile);   /* FIX(BUGS.md#11) */
+    FIL_fn_ulGetProfileString(szSection, "SingleProcessor", "No", szValue, 255, DPT_fn_szGetUbiIniFile());   /* FIX(BUGS.md#11) */
     if (_stricmp(szValue, "Yes") == 0)
         SetProcessAffinityMask(GetCurrentProcess(), 1);
     GAM_fn_lGetModemQuality();
@@ -381,7 +359,6 @@ void GAM_fn_vFindCD(void)
 {
     DWORD dwDrives;
     char szLanguage[256];
-    char szIniFile[260];
     char szWindowTitle[260];
     BOOL bFound;
     char szErrorText[260];
@@ -413,9 +390,7 @@ void GAM_fn_vFindCD(void)
         }
         if (bFound)
             break;
-        GetWindowsDirectoryA(szIniFile, sizeof(szIniFile));
-        strcat(szIniFile, "/UbiSoft/Ubi.ini");
-        GetPrivateProfileStringA("Rayman3", "Language", "English", szLanguage, 255, szIniFile);
+        FIL_fn_ulGetProfileString("Rayman3", "Language", "English", szLanguage, 255, DPT_fn_szGetUbiIniFile());
         if (!stricmp(szLanguage, "French"))
         {
             sprintf(szErrorText, "Veuillez insérer le CD 2 ou le CD 3 dans votre lecteur CD-ROM.");
@@ -441,7 +416,7 @@ void GAM_fn_vFindCD(void)
             sprintf(szErrorText, "Please insert the CD 2 or the CD 3 in the CD-ROM drive.");
             sprintf(szWindowTitle, "%s CD not found", "Rayman III");
         }
-        if (Erm_fn_iMessageBox(szErrorText, szWindowTitle, MB_RETRYCANCEL) == IDCANCEL)
+        if (Erm_fn_iMessageBox(szErrorText, szWindowTitle, Erm_C_uiMessageRetryCancel) == Erm_C_iMessageCancel)
             exit(-1);
     }
 }

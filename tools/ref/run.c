@@ -278,6 +278,14 @@ static __int64 fn_i64Look(int iStep)
     return gs_i64Clock;
 }
 
+/* a box of SDL's: its description is the parameter (flags, window, title, text, number of buttons, buttons); answered with the last button */
+static INT_PTR WINAPI h_DialogBoxIndirectParamW(HINSTANCE hInstance, const void *pvTemplate, HWND hWnd, DLGPROC pfn, LPARAM lParam)
+{
+    const DWORD *p = (const DWORD *)lParam;
+
+    fn_vLog("MESSAGE [%s] %s", (const char *)p[2], (const char *)p[3]);
+    return 100 + p[4] - 1;
+}
 static BOOL WINAPI h_QueryPerformanceFrequency(LARGE_INTEGER *p) { if (!gs_bVirtual) return QueryPerformanceFrequency(p); p->QuadPart = 10000000; return TRUE; }
 static BOOL WINAPI h_QueryPerformanceCounter(LARGE_INTEGER *p) { if (!gs_bVirtual) return QueryPerformanceCounter(p); p->QuadPart = fn_i64Look(10); return TRUE; }
 static DWORD WINAPI h_GetTickCount(void) { return gs_bVirtual ? (DWORD)(fn_i64Look(100) / 10000) + 1000000 : GetTickCount(); }
@@ -292,6 +300,8 @@ static void WINAPI h_GetSystemTimeAsFileTime(FILETIME *p)
 static FARPROC WINAPI h_GetProcAddress(HMODULE hModule, const char *szName)
 {
     if (gs_bVirtual && (DWORD)szName >= 0x10000 && !strcmp(szName, "GetSystemTimePreciseAsFileTime"))
+        return NULL;
+    if ((DWORD)szName >= 0x10000 && !strcmp(szName, "TaskDialogIndirect"))      /* SDL then shows its boxes through the function below */
         return NULL;
     return GetProcAddress(hModule, szName);
 }
@@ -790,7 +800,7 @@ static struct { const char *szName; void *pvNew; void **p_pvOld; } gs_a_stHook[]
     { "GetWindowsDirectoryA", h_GetWindowsDirectoryA }, { "SetCurrentDirectoryA", h_SetCurrentDirectoryA }, { "MessageBoxA", h_MessageBoxA }, { "ClipCursor", h_ClipCursor },
     { "CreateWindowExA", h_CreateWindowExA }, { "ShowWindow", h_ShowWindow }, { "SetWindowPos", h_SetWindowPos },
     { "QueryPerformanceFrequency", h_QueryPerformanceFrequency }, { "QueryPerformanceCounter", h_QueryPerformanceCounter },
-    { "GetTickCount", h_GetTickCount }, { "timeGetTime", h_GetTickCount }, { "GetLocalTime", h_GetLocalTime }, { "GetSystemTime", h_GetSystemTime }, { "GetProcAddress", h_GetProcAddress },
+    { "GetTickCount", h_GetTickCount }, { "timeGetTime", h_GetTickCount }, { "GetLocalTime", h_GetLocalTime }, { "GetSystemTime", h_GetSystemTime }, { "GetProcAddress", h_GetProcAddress }, { "DialogBoxIndirectParamW", h_DialogBoxIndirectParamW },
     { "GetSystemTimeAsFileTime", h_GetSystemTimeAsFileTime }, { "_BinkWait@4", h_BinkWaitReal, (void **)&o_BinkWait },
     { "DirectInput8Create", h_DirectInput8Create, (void **)&o_DirectInput8Create }, { "GetAsyncKeyState", h_GetAsyncKeyState }, { "GetKeyState", h_GetKeyState }, { "SetFocus", h_SetFocus }, { "GetFocus", h_GetFocus }, { "SetCursorPos", h_SetCursorPos }, { "SetForegroundWindow", h_SetForegroundWindow },
     { "SystemParametersInfoA", h_SystemParametersInfoA }, { "ShellExecuteA", h_ShellExecuteA }, { "WinExec", h_WinExec },

@@ -165,12 +165,10 @@ void fn_vInitAnimStacksOfFix(void)
     fn_vSetMaxPosOfAnimStack(0, eAnimStackDeformations, 3000);
 }
 
-SYSTEMTIME g_stStartTime;
 void fn_vDisplayUserInfo(void);
 
 void fn_vFirstInitEngine(void)
 {
-    GetLocalTime(&g_stStartTime);
     G_DMM_CurrentAllocMode = 0;
     GAM_fn_vActivateClipCursor();
     GAM_fn_vClipCursor();

@@ -26,6 +26,7 @@ void fn_vSetGameDataPath(char* _p_szPath);
 
 char* fn_szGetLevelsDataPath(void);
 char* fn_szGetSaveGamePathOfUbiIni(void);
+char *DPT_fn_szGetUbiIniFile(void);
 char* fn_szGetEngineDLLPath(void);
 void fn_vSetEngineDLLPath(char* _p_szPath);
 void fn_vSetLevelsDataPath(char* _p_szPath);

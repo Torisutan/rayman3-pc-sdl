@@ -1,8 +1,12 @@
 #include <stdio.h>
 #include <string.h>
-#include <windows.h>
 #include "SND/snddatadirectory.hpp"
-#include "SND/Specif/PC_IniFile.hpp"
+#include "SND/sndinifile.hpp"
+
+extern "C"
+{
+#include "FIL/FIL_Ini.h"
+}
 
 static const char gs_czIni[] = "dll\\SND_CPA.INI";
 static const char gs_czNone[] = "None";
@@ -12,7 +16,7 @@ static void fn_vReadDistance(const char *czPath, const char *czKey, SndReal *p_r
     char  cz_Value[1024];
     float f_Value;
 
-    GetPrivateProfileString("Options", czKey, gs_czNone, cz_Value, sizeof(cz_Value) - 1, czPath);
+    FIL_fn_ulGetProfileString("Options", czKey, gs_czNone, cz_Value, sizeof(cz_Value) - 1, czPath);
     if (strcmp(cz_Value, gs_czNone) && sscanf(cz_Value, "%f", &f_Value) == 1)
         *p_rDistance = (SndReal)(f_Value * 65536.0f);
 }

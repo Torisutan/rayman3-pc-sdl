@@ -3,7 +3,6 @@
 #include "ERM.h"
 #include "IPT.h"
 #include "GLI/Specif/PC_Device.h"
-#include "RM3/Specif/PC_gameitf.h"
 #include "TXT/DisplayText.h"
 
 /* size of the button's text, it swells and shrinks around the normal one */
@@ -41,20 +40,14 @@ int Erm_fn_iMessageBox(char *_szText, char *_szTitle, unsigned int _uiStyle)
 
     GLI_vClearDevice(TRUE, TRUE, 0);
     if (!TXT_bAfficheMessage(_szText, 100.0f, 200.0f, 0.0f, C_ulTextColor))
-        return MessageBox(GAM_PC_g_hMessageBoxWindow, _szText, _szTitle, _uiStyle | MB_SETFOREGROUND);
-    if ((_uiStyle & MB_TYPEMASK) != MB_RETRYCANCEL)
-        return IDOK;
+        return Erm_fn_iShowBox(_szText, _szTitle, _uiStyle);
+    if ((_uiStyle & Erm_C_uiMessageButtons) != Erm_C_uiMessageRetryCancel)
+        return Erm_C_iMessageOk;
     TXT_bAfficheMessage(Erm_g_szQuitText, 100.0f, 280.0f, 0.0f, C_ulTextColor);
     fs_vPulseButton();
     sprintf(szButton, "\\jc\\z%d:%s", gs_iButtonSize, Erm_g_szQuitButton);
     TXT_bAfficheMessage(szButton, 180.0f, 360.0f, 0.0f, C_ulTextColor);
     GLI_DRV_vFlipDeviceWithSyncro();
     IPT_fn_vReadInput(0);
-    return (GetAsyncKeyState(VK_ESCAPE) & 0x8000) ? IDCANCEL : IDOK;
-}
-
-/* before the game can draw */
-void Erm_fn_vShowError(char *_szText)
-{
-    MessageBox(NULL, _szText, "error", MB_OK);
+    return (GetAsyncKeyState(VK_ESCAPE) & 0x8000) ? Erm_C_iMessageCancel : Erm_C_iMessageOk;
 }

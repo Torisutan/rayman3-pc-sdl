@@ -16,6 +16,8 @@
 #include "GLI/Specif/PC_DllInterface.h"
 #include "GLI/DevVpt.h"
 #include "GAM/specif/PC/DrawSem.h"
+#include "DPT.h"
+#include "FIL.h"
 
 
 /* the videos keep their settings, and DPT the folder of the saved games, under the name of the game before */
@@ -78,31 +80,25 @@ void VIDSPE_fn_vInitSound(void)
 
 void VIDSPE_fn_vReadUbiIniFile(void)
 {
-    char szFileName[MAX_PATH];
 
-    GetWindowsDirectoryA(szFileName, MAX_PATH);
-    strcat(szFileName, "/UbiSoft/Ubi.ini");
-    g_stVideoQuality.ucWantedQuality = GetPrivateProfileIntA(C_szIniSection, "Video_WantedQuality", 0, szFileName);
-    g_stVideoQuality.ucRealQuality = GetPrivateProfileIntA(C_szIniSection, "Video_RealQuality", 0, szFileName);
-    g_stVideoQuality.ucBPP = GetPrivateProfileIntA(C_szIniSection, "Video_BPP", 32, szFileName);
-    g_stVideoQuality.bAutoAdjustQuality = GetPrivateProfileIntA(C_szIniSection, "Video_AutoAdjustQuality", 1, szFileName);
+    g_stVideoQuality.ucWantedQuality = FIL_fn_lGetProfileInt(C_szIniSection, "Video_WantedQuality", 0, DPT_fn_szGetUbiIniFile());
+    g_stVideoQuality.ucRealQuality = FIL_fn_lGetProfileInt(C_szIniSection, "Video_RealQuality", 0, DPT_fn_szGetUbiIniFile());
+    g_stVideoQuality.ucBPP = FIL_fn_lGetProfileInt(C_szIniSection, "Video_BPP", 32, DPT_fn_szGetUbiIniFile());
+    g_stVideoQuality.bAutoAdjustQuality = FIL_fn_lGetProfileInt(C_szIniSection, "Video_AutoAdjustQuality", 1, DPT_fn_szGetUbiIniFile());
 }
 
 void VIDSPE_fn_vWriteUbiIniFile(void)
 {
-    char szFileName[MAX_PATH];
     char szValue[256];
 
-    GetWindowsDirectoryA(szFileName, MAX_PATH);
-    strcat(szFileName, "/UbiSoft/Ubi.ini");
     sprintf(szValue, "%d", g_stVideoQuality.ucWantedQuality);
-    WritePrivateProfileStringA(C_szIniSection, "Video_WantedQuality", szValue, szFileName);
+    FIL_fn_bWriteProfileString(C_szIniSection, "Video_WantedQuality", szValue, DPT_fn_szGetUbiIniFile());
     sprintf(szValue, "%d", g_stVideoQuality.ucRealQuality);
-    WritePrivateProfileStringA(C_szIniSection, "Video_RealQuality", szValue, szFileName);
+    FIL_fn_bWriteProfileString(C_szIniSection, "Video_RealQuality", szValue, DPT_fn_szGetUbiIniFile());
     sprintf(szValue, "%d", g_stVideoQuality.ucBPP);
-    WritePrivateProfileStringA(C_szIniSection, "Video_BPP", szValue, szFileName);
+    FIL_fn_bWriteProfileString(C_szIniSection, "Video_BPP", szValue, DPT_fn_szGetUbiIniFile());
     sprintf(szValue, "%d", g_stVideoQuality.bAutoAdjustQuality);
-    WritePrivateProfileStringA(C_szIniSection, "Video_AutoAdjustQuality", szValue, szFileName);
+    FIL_fn_bWriteProfileString(C_szIniSection, "Video_AutoAdjustQuality", szValue, DPT_fn_szGetUbiIniFile());
 }
 
 void VIDSPE_fn_vFirstInit(void)

@@ -1,6 +1,6 @@
 #include <stdlib.h>
 #include "SND/sndresdata.hpp"
-#include "SND/Specif/PC_Time.hpp"
+#include "SND/sndtime.hpp"
 
 using namespace usnd;
 

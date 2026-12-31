@@ -1,5 +1,6 @@
 #include <windows.h>
 #include <stdio.h>
+#include "ERM.h"
 #include "GAM.h"
 #include "GAM/specif/PC/Demos.h"
 #include "MAT.h"
@@ -367,7 +368,7 @@ void DEMO_fn_vLoadFromFile(char *szDemoName)
         sprintf(szFileName, "%s\\%s", g_szCDRomPath, szName);
         while ((p_stFile = fopen(szFileName, "rb")) == NULL)
         {
-            if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL) == IDCANCEL)
+            if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", Erm_C_uiMessageExclamation | Erm_C_uiMessageRetryCancel) == Erm_C_iMessageCancel)
                 exit(-1);
         }
         strcpy(szFileName, szName);

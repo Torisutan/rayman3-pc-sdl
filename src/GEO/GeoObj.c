@@ -1,5 +1,6 @@
 #include <stddef.h>
 #include <string.h>
+#include "ERM.h"
 #include "AI.h"
 #include "acp_base.h"
 #include "HDL.h"
@@ -122,7 +123,7 @@ void GEO_xComputeIndexUsedByElements(struct GEO_tdstGeometricObject_ *p_stObj)
         char szText[200];
 
         sprintf(szText, "(GEO_xComputeIndexUsedByElements) Too much points in object : %d (C_lMaxVertexPerObject = %d)\n", p_stObj->xNbPoints, C_lMaxVertexPerObject);
-        Erm_fn_iMessageBox(szText, "Info", 0);
+        Erm_fn_iMessageBox(szText, "Info", Erm_C_uiMessageOk);
     }
 
     for (xIndex = 0; xIndex < p_stObj->xNbElements; xIndex++) {

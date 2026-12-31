@@ -8,7 +8,22 @@ void Erm_fn_v_UpdateLastError(unsigned short uwStartOfWarningsId, unsigned char 
 void Erm_fn_v_PrintErrMsg(char* p_cTxt1, char* p_cTxt2);
 void Erm_fn_v_PrintErrMsgWithPersonalMsg(char* param0, char* p_cTxt2, char* p_cTxt3);
 int Erm_fn_iMessageBox(char* _szText, char* _szTitle, unsigned int _uiStyle);
-void Erm_fn_vShowError(char* _szText);
+void Erm_fn_vShowError(char *_szTitle, char *_szText);
+
+/* Specif */
+int Erm_fn_iShowBox(char *_szText, char *_szTitle, unsigned int _uiStyle);
+
+/* style of a message box: its buttons and its picture */
+#define Erm_C_uiMessageOk          0x00
+#define Erm_C_uiMessageRetryCancel 0x05
+#define Erm_C_uiMessageButtons     0x0F
+#define Erm_C_uiMessageStop        0x10
+#define Erm_C_uiMessageExclamation 0x30
+#define Erm_C_uiMessagePicture     0xF0
+/* the answer */
+#define Erm_C_iMessageOk           1
+#define Erm_C_iMessageCancel       2
+#define Erm_C_iMessageRetry        4
 
 enum e_uwErmErrNumber_
 {

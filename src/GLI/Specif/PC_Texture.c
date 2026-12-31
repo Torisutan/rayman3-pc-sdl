@@ -36,7 +36,7 @@ void __cdecl GLI_fn_vOpenBigFileTextures(char *p_szArchivePath)
         GLI_g_hConcatTexturesFile = FIL_fn_vOpenConcatFile(p_szArchivePath);
         while (GLI_g_hConcatTexturesFile == NULL)
         {
-            if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL) == IDCANCEL)
+            if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", Erm_C_uiMessageExclamation | Erm_C_uiMessageRetryCancel) == Erm_C_iMessageCancel)
                 exit(-1);
             GLI_g_hConcatTexturesFile = FIL_fn_vOpenConcatFile(p_szArchivePath);
         }

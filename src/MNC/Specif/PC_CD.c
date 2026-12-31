@@ -29,7 +29,7 @@ FILE *MNC_fn_pOpenFile(char *_szName, char *_szExtension)
         while ((pFile = fopen(szFileNameOnCD, "rb")) == NULL)
         {
             /* FIX(BUGS.md#83) */
-            if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL) == IDCANCEL)
+            if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", Erm_C_uiMessageExclamation | Erm_C_uiMessageRetryCancel) == Erm_C_iMessageCancel)
                 exit(-1);
         }
     }

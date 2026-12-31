@@ -2,6 +2,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include "ERM.h"
 #include "AI.h"
 #include "FIL.h"
 #include "GAM.h"
@@ -538,7 +539,7 @@ void TXT_vDrawAStringOnLine(float fX, float fY, unsigned char* szText, struct _J
                         char Str[100];
                         TXT_bFirstAlert = 0;
                         sprintf(Str, "Num = %d, String = %s", p - g_JFFTXT, p->pString);
-                        Erm_fn_iMessageBox(Str, "Bad Text", 0);
+                        Erm_fn_iMessageBox(Str, "Bad Text", Erm_C_uiMessageOk);
                     }
                     szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, '\\');
                 }
@@ -557,7 +558,7 @@ void TXT_vDrawAStringOnLine(float fX, float fY, unsigned char* szText, struct _J
                         char Str[100];
                         TXT_bFirstAlert = 0;
                         sprintf(Str, "Num = %d, String = %s", p - g_JFFTXT, p->pString);
-                        Erm_fn_iMessageBox(Str, "Bad Text", 0);
+                        Erm_fn_iMessageBox(Str, "Bad Text", Erm_C_uiMessageOk);
                     }
                     szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, '\\');
                 }
@@ -577,7 +578,7 @@ void TXT_vDrawAStringOnLine(float fX, float fY, unsigned char* szText, struct _J
                         char Str[100];
                         TXT_bFirstAlert = 0;
                         sprintf(Str, "Num = %d, String = %s", p - g_JFFTXT, p->pString);
-                        Erm_fn_iMessageBox(Str, "Bad Text", 0);
+                        Erm_fn_iMessageBox(Str, "Bad Text", Erm_C_uiMessageOk);
                     }
                     szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, '\\');
                 }
@@ -596,7 +597,7 @@ void TXT_vDrawAStringOnLine(float fX, float fY, unsigned char* szText, struct _J
                         char Str[100];
                         TXT_bFirstAlert = 0;
                         sprintf(Str, "Num = %d, String = %s", p - g_JFFTXT, p->pString);
-                        Erm_fn_iMessageBox(Str, "Bad Text", 0);
+                        Erm_fn_iMessageBox(Str, "Bad Text", Erm_C_uiMessageOk);
                     }
                     szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, '\\');
                 }
@@ -615,7 +616,7 @@ void TXT_vDrawAStringOnLine(float fX, float fY, unsigned char* szText, struct _J
                         char Str[100];
                         TXT_bFirstAlert = 0;
                         sprintf(Str, "Num = %d, String = %s", p - g_JFFTXT, p->pString);
-                        Erm_fn_iMessageBox(Str, "Bad Text", 0);
+                        Erm_fn_iMessageBox(Str, "Bad Text", Erm_C_uiMessageOk);
                     }
                     szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, '\\');
                 }
@@ -653,7 +654,7 @@ void TXT_vDrawAStringOnLine(float fX, float fY, unsigned char* szText, struct _J
                         char Str[100];
                         TXT_bFirstAlert = 0;
                         sprintf(Str, "Num = %d, String = %s", p - g_JFFTXT, p->pString);
-                        Erm_fn_iMessageBox(Str, "Bad Text", 0);
+                        Erm_fn_iMessageBox(Str, "Bad Text", Erm_C_uiMessageOk);
                     }
                     szTmp2 = (unsigned char*)TXT_strchr((char*)szTmp, '\\');
                 }

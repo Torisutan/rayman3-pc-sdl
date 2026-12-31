@@ -67,7 +67,7 @@ void VIG_fn_vOpenBigFileVignette(char *p_szArchivePath)
         VIG_g_hConcatVignetteFile = FIL_fn_vOpenConcatFile(p_szArchivePath);
         while (VIG_g_hConcatVignetteFile == NULL)
         {
-            if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL) == IDCANCEL)
+            if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", Erm_C_uiMessageExclamation | Erm_C_uiMessageRetryCancel) == Erm_C_iMessageCancel)
                 exit(-1);
             VIG_g_hConcatVignetteFile = FIL_fn_vOpenConcatFile(p_szArchivePath);
         }

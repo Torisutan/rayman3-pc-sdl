@@ -1,5 +1,5 @@
-#ifndef SND_SPECIF_PC_INIFILE_HPP
-#define SND_SPECIF_PC_INIFILE_HPP
+#ifndef SND_SNDINIFILE_HPP
+#define SND_SNDINIFILE_HPP
 
 #include "SND/sndtype.h"
 

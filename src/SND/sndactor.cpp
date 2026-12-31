@@ -5,7 +5,7 @@
 #include "SND/sndcclassinfo.hpp"
 #include "SND/sndsystem.hpp"
 #include "SND/Specif/PC_SndInit.h"
-#include "SND/Specif/PC_IniFile.hpp"
+#include "SND/sndinifile.hpp"
 
 
 usnd::streebase::sTreeLink usnd::streebase::_NilElmt = { NULL, NULL, NULL, usnd::streebase::_Black };
