@@ -19,7 +19,6 @@
 #include <time.h>
 #include "GLI/DevVpt.h"
 #include "GAM/specif/PC/DrawSem.h"
-#include "GAM/specif/PC/PC_OneTrame.h"
 
 
 static char *VIG_fn_szFindText(char *p_szString, char *p_szSearched);
@@ -60,7 +59,6 @@ void VIG_fn_vOpenBigFileVignette(char *p_szArchivePath)
 {
     char szPath[256];
 
-    fn_vEnterOneTrameCriticalSection();
     VIG_g_hConcatVignetteFile = FIL_fn_vOpenConcatFile(p_szArchivePath);
     if (VIG_g_hConcatVignetteFile == NULL)
     {
@@ -75,7 +73,6 @@ void VIG_fn_vOpenBigFileVignette(char *p_szArchivePath)
         }
         strcpy(p_szArchivePath, szPath);
     }
-    fn_vLeaveOneTrameCriticalSection();
 }
 
 void VIG_fn_vCloseBigFileVignette(void)

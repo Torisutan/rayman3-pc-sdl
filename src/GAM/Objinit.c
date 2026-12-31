@@ -71,98 +71,6 @@ void __cdecl fn_vDestroyAllHierarchy(struct HIE_tdstSuperObject_ *p_stSuperObjec
 	}
 }
 
-void fn_vRemoveCharactersFromTransitionSector(struct HIE_tdstSuperObject_* _hSprObjSector)
-{
-    struct SECT_tdstListOfSOCharacters_* hCharacter;
-    struct SECT_tdstListOfSOCharacters_* hPrevChar;
-    struct HIE_tdstSuperObject_* hCharacterSO;
-
-    hPrevChar = NULL;
-    for (hCharacter = _hSprObjSector->hLinkedObject.p_stSector->stListOfCharacters.hFirstElementDyn; hCharacter; hCharacter = hCharacter->hNextBrotherDyn)
-    {
-        if (hPrevChar)
-        {
-            LST2_M_DynamicIsolate(hPrevChar);
-        }
-        hPrevChar = hCharacter;
-        hCharacterSO = hCharacter->hPointerOfCharacter;
-        if (fn_bIsInFix(M_GetEngineObject(hCharacterSO)))
-            hPrevChar = NULL;
-        else
-            fn_vKillEngineObjectNotAlways(M_GetEngineObject(hCharacterSO));
-    }
-    if (hPrevChar)
-    {
-        LST2_M_DynamicIsolate(hPrevChar);
-    }
-}
-
-void fn_vRemoveWorldSectInfo(void)
-{
-    struct HIE_tdstSuperObject_* hNextCharacter;
-    struct HIE_tdstSuperObject_* hCharacter;
-    struct tdstEngineObject_* p_stObject;
-    hCharacter = gp_stDynamicWorld->hFirstElementDyn; hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter); while (hCharacter)
-    {
-        if (hCharacter->ulTypeOfLinkedObject == 2)
-        {
-            p_stObject = hCharacter->hLinkedObject.p_stCharacter;
-            if (p_stObject->h_StandardGame->otObjectFamilyType == fn_otFindFamilyTypeOfFamilyTypeName("World"))
-            {
-                fn_vRemoveObjectInSectorList(hCharacter);
-            }
-        }
-        hCharacter = hNextCharacter; hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter); }
-}
-
-void fn_vPartiallyDestroyHierarchy(struct HIE_tdstSuperObject_* p_stSuperObject)
-{
-    unsigned long ulType;
-    struct HIE_tdstSuperObject_* p_stChild;
-    struct HIE_tdstSuperObject_* p_stNextChild;
-
-    ulType = HIE_fn_ulGetSuperObjectType(p_stSuperObject);
-    if (ulType == HIE_C_ulActor && fn_bIsInFix(M_GetEngineObject(p_stSuperObject)))
-        return;
-    if (p_stSuperObject->xTransition && ulType != HIE_C_ulSuperObject)
-        return;
-    if (ulType == HIE_C_ulActor && M_GetMSHandle(p_stSuperObject,StandardGame)->otObjectFamilyType == fn_otFindFamilyTypeOfFamilyTypeName("World"))
-        fn_vRemoveObjectInSectorList(p_stSuperObject);
-
-    p_stChild     = HIE_M_hFirstChild(p_stSuperObject);
-    p_stNextChild = HIE_fn_hForceGetSuperObjectNextBrother(p_stChild);
-    while (p_stChild != NULL)
-    {
-        fn_vPartiallyDestroyHierarchy(p_stChild);
-        p_stChild     = p_stNextChild;
-        p_stNextChild = HIE_fn_hForceGetSuperObjectNextBrother(p_stNextChild);
-    }
-    if (ulType == HIE_C_ulSuperObject)
-        return;
-
-    HIE_fn_vIsolate(p_stSuperObject);
-    switch (HIE_fn_ulGetSuperObjectType(p_stSuperObject))
-    {
-    case HIE_C_ulActor:
-        if (!fn_ucIsAnAlwaysObject(M_GetEngineObject(p_stSuperObject)))
-        {
-            if (fn_bIsInFix(M_GetEngineObject(p_stSuperObject)))
-                fn_vDesinitOneObject(M_GetEngineObject(p_stSuperObject), OTI_MapLoaded);
-            else
-                fn_p_stFreeEngineSuperObject(p_stSuperObject);
-        }
-        break;
-    }
-    if (HIE_fn_ulGetSuperObjectType(p_stSuperObject) == HIE_C_ulActor)
-    {
-        if (fn_ucIsAnAlwaysObject(M_GetEngineObject(p_stSuperObject)))
-            return;
-        if (!fn_bIsInFix(M_GetEngineObject(p_stSuperObject)))
-            return;
-        fn_vDesinitOneObject(M_GetEngineObject(p_stSuperObject), OTI_MapLoaded);
-    }
-}
-
 struct HIE_tdstSuperObject_* fn_p_stFreeEngineSuperObject(struct HIE_tdstSuperObject_* p_stSuperObject)
 {
     if (p_stSuperObject->ulTypeOfLinkedObject == HIE_C_ulActor)
@@ -338,11 +246,7 @@ void fn_vKillEngineObjectOrAlwaysByPointer(struct tdstEngineObject_ *p_stEngObj)
 void fn_vInitAllObjectsWhenMapJustLoaded(void)
 {
     HIE_fn_vInitMatrixStack();
-    if (!fn_bLevelHadTransitionMemory()) {
-        fn_vInitAllObjectTree(OTI_MapLoaded, gp_stDynamicWorld);
-    } else {
-        fn_vInitAllObjectTree(OTI_MapLoaded, gp_stNewDynamicWorld);
-    }
+    fn_vInitAllObjectTree(OTI_MapLoaded, gp_stDynamicWorld);
     fn_vInitAlwaysModel(OTI_MapLoaded);
 }
 

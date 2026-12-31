@@ -30,10 +30,7 @@ void fn_vInitAllObjectsWhenSavedGameJustLoaded(void);
 void fn_vInitObjectsWhenPlayerChangeSector(struct HIE_tdstSuperObject_* hCharacter, struct HIE_tdstSuperObject_* hCurrentSector, struct HIE_tdstSuperObject_* hPreviousSector);
 void fn_vInitOneObject(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjIniType);
 void fn_vKillEngineObjectOrAlwaysByPointer(struct tdstEngineObject_* p_stObject);
-void fn_vPartiallyDestroyHierarchy(struct HIE_tdstSuperObject_* p_stSuperObject);
 void fn_vReInitActorsWhenSectorBecomesActive(struct HIE_tdstSuperObject_* _hSector);
-void fn_vRemoveCharactersFromTransitionSector(struct HIE_tdstSuperObject_* _hSprObjSector);
-void fn_vRemoveWorldSectInfo(void);
 void fn_vSnifThePlayerIsDead(void);
 void fn_vSnifThePlayerIsDeadWithResurrectionAt(struct HIE_tdstSuperObject_* _hCharacterPositionOne, struct HIE_tdstSuperObject_* _hCharacterPositionTwo);
 

@@ -39,8 +39,6 @@ void SCT_fn_vFindAllMirrorsInVisibleSector(struct GLD_tdstViewportAttributes_* _
     short shTempNbOfMirrors;
 
     *p_shNbOfMirrors = 0;
-    if (fn_bIsTransitionInProgress())
-        return;
 
     if (!(_hSprObjSector->lDrawModeMask & 0x10000000))
         HIE_fn_hFindAllMirrorsInHierarchy(_p_stVpt, _hSprObjSector, p_hHandleOfMirror, p_hHandleOfGometricMirror, p_shNbOfMirrors, 6);

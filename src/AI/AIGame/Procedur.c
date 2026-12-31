@@ -3200,7 +3200,6 @@ struct tdstNodeInterpret_* fn_p_stDisplaySegment(struct HIE_tdstSuperObject_* p_
 
 struct tdstNodeInterpret_* fn_p_stEndTransitionProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    fn_vStopTransition();
     return p_stTree;
 }
 

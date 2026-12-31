@@ -169,11 +169,6 @@ void GLI_fn_vDoInstantFadeIn(void)
 {
     struct GLD_tdstViewportAttributes_ stViewAttrib;
 
-    if (fn_bLevelHadTransitionMemory() && fn_bLevelHasTransitionMemory())
-    {
-        GLI_g_ulFadeCurrentFrameIn++;
-        return;
-    }
     if (GLI_g_ulFadeCurrentFrameIn < GLI_g_ulFadeNumberOfFrameIn)
     {
         GLI_g_ulFadeCurrentFrameIn++;

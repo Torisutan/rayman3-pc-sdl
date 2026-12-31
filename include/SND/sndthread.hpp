@@ -30,8 +30,6 @@ int usnd_uiDesinitTimers(void);
 void usnd_vUpdateTimers(void);
 unsigned int usnd_uiGetTime(void);
 
-void *SND_fn_pvLock(void);
-void SND_fn_vUnlock(void);
 }
 
 namespace usnd

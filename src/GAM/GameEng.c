@@ -222,7 +222,7 @@ void fn_vTreatCharactersInSector(struct HIE_tdstSuperObject_ *hCharacter)
                     bSectorChange = TRUE;
             }
         }
-        if (!fn_bIsTransitionInProgress() && bSectorChange)
+        if (bSectorChange)
             GAM_fn_vSectInfoTestChangeSectorForCharacter(hCharacter);
     }
 }
@@ -445,8 +445,7 @@ void fn_vEngine(int lUnused)
         GAM_fn_vUpdateDynamicHierarchy_New();
         if (g_DEMO_KeybTest != 2)
         {
-            if (!fn_bIsTransitionInProgress())
-                fn_vKillAllAlwaysInNonActiveSectors();
+            fn_vKillAllAlwaysInNonActiveSectors();
         }
         else
             fn_vClearUnusedAlwaysInDemoMode();
@@ -498,7 +497,7 @@ void fn_vEngine(int lUnused)
                                     bSectorChange = TRUE;
                             }
                         }
-                        if (!fn_bIsTransitionInProgress() && bSectorChange)
+                        if (bSectorChange)
                             GAM_fn_vSectInfoTestChangeSectorForCharacter(hSprObjCamera);
                     }
                 }
@@ -724,8 +723,6 @@ void GAM_fn_vUpdateDynamicHierarchy_New(void)
     bMustRebuildSectorList = FALSE;
     bIsAnInit = FALSE;
     hMCN = MC_fn_hGetFirstMainCharNode();
-    if (fn_bIsTransitionInProgress())
-        return;
     for (ucIndex = 0; hMCN != NULL; ucIndex++)
     {
         hMainActor = MC_fn_hGetCharacterInMainCharacterNode(hMCN);
@@ -736,7 +733,7 @@ void GAM_fn_vUpdateDynamicHierarchy_New(void)
             bIsAnInit = TRUE;
         hMCN = MC_fn_hGetNextMainCharNode(hMCN);
     }
-    if (bIsAnInit && !fn_bIsTransitionInProgress())
+    if (bIsAnInit)
         fn_vClearDynamicHierarchy(NULL);
     if (bIsAnInit || bMustRebuildSectorList)
     {

@@ -642,20 +642,9 @@ void fn_vLastDeinitMorphTaskList(void)
     for (i = 0; i < 50; i++)
     {
         mp = &g_MorphTasksList[i];
-        if (fn_bDoTransition())
-        {
-            if (mp->bInUse && fn_bIsInFix(M_GetEngineObject(mp->hActorSuperObject)))
-                continue;
-            if (mp->pMorphedPhysicalObject)
-                MOR_fn_vDeletePhysicalObject(mp->pMorphedPhysicalObject);
-            memset(mp, 0, sizeof(struct MOR_stMorphStruct_));
-        }
-        else
-        {
-            if (mp->pMorphedPhysicalObject)
-                MOR_fn_vDeletePhysicalObject(mp->pMorphedPhysicalObject);
-            memset(mp, 0, sizeof(struct MOR_stMorphStruct_));
-        }
+        if (mp->pMorphedPhysicalObject)
+            MOR_fn_vDeletePhysicalObject(mp->pMorphedPhysicalObject);
+        memset(mp, 0, sizeof(struct MOR_stMorphStruct_));
     }
 }
 

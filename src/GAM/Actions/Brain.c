@@ -60,12 +60,6 @@ void fn_vBrainFree(struct tdstEngineObject_* p_stObject)
 
 void fn_vBrainInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit)
 {
-    if (fn_bLevelHadTransitionMemory()
-        && MC_fn_hGetFirstMainCharNode()
-        && MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())
-        && (M_GetEngineObject(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())) == p_stObject))
-        return;
-
     if (p_stObject == NULL)
         M_GameFatalError(E_uwGameMiniStructObjectNull);
 

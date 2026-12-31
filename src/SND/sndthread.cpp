@@ -2,39 +2,12 @@
 #include "SND/smap.hpp"
 #include "SND/sndthread.hpp"
 
-extern "C"
-{
-#include "GAM/transition.h"
-}
-
 static tdstTimer *gs_p_stFirstTimer;
 static tdstTimer *gs_p_stNextTimer;     /* the one usnd_vUpdateTimers goes on with */
 
-static usnd::_Lockit *gs_poLockit;
-
-void *SND_fn_pvLock(void)
-{
-    if (!gs_poLockit)
-        gs_poLockit = (usnd::_Lockit *)usnd_malloc(sizeof(usnd::_Lockit));
-    gs_poLockit = new (gs_poLockit) usnd::_Lockit;
-    return gs_poLockit;
-}
-
-void SND_fn_vUnlock(void)
-{
-    if (gs_poLockit)
-        gs_poLockit->~_Lockit();
-}
-
 unsigned int usnd_uiRand(unsigned int uiMax)
 {
-    __int64 i64Result;
-
-    if (fn_bIsLoadInProgress() == 1 && fn_bIsTransitionInProgress() == 1)
-        i64Result = uiMax >> 1;
-    else
-        i64Result = (__int64)rand() * uiMax / 0x7FFF;
-    return (unsigned int)i64Result;
+    return (unsigned int)((__int64)rand() * uiMax / 0x7FFF);
 }
 
 int usnd_uiInitTimers(void)

@@ -27,7 +27,6 @@ void CAM_fn_vActualizeAViewport(long _lViewport);
 void CAM_fn_vAssignCameraToAViewport(long _lViewportNumber, void *_hCamera);
 void CAM_fn_vCameraManagement(void);
 void CAM_fn_vInitCameras(void);
-void CAM_fn_vInvalidateViewports(void);
 void CAM_fn_vReInitCameras(void);
 void CAM_vDisplayInfo(void);
 struct HIE_tdstSuperObject_* fn_hGetDebugCamera(int index);

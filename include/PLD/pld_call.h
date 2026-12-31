@@ -315,12 +315,7 @@ enum
 extern int COL_g_lMaxNumberOfTaggedFaces;
 extern struct HIE_tdstSuperObject_ *g_hCharacterLauchingSoundEvents;
 extern char szLastFixLoaded[256];
-extern struct HIE_tdstSuperObject_* SECT_hNewFatherSector;
-extern struct HIE_tdstSuperObject_* gp_stNewActualWorld;
-extern struct HIE_tdstSuperObject_* gp_stNewDynamicWorld;
-extern struct HIE_tdstSuperObject_* gp_stNewInactiveDynamicWorld;
 extern int g_iLinkNumberA;
-extern int g_iNbPersoOfFixInDynamicHierarchy;
 extern struct _tdstFixInfo g_stFixInfo;
 
 #define C_NbAnimBanks 100
@@ -362,9 +357,6 @@ extern short (*g_ax_pQuaternions[C_NbAnimBanks])[4];
 extern struct MTH3D_tdstVector_ *g_ax_pVectors[C_NbAnimBanks];
 extern struct tdstStackInfos_ g_tdstStackInfos[C_NbAnimBanks][eNbAnimStack];
 extern struct tdstSubMapPosition_* gs_hFirstSubMapPosition;
-extern struct tdstViewportManagement_* g_pstBinaryViewport;
-extern struct LST2_tdstAnchorToMC_tdxHandleToMainCharacterNodeDyn g_pstMainCharacterList;
-extern struct CINE_Manager_* g_stNewCineManager;
 extern unsigned int ChosenLanguage;
 extern int GLI_g_StaticCopyOfArrayOfVisualMaterial[256];
 extern int G_DMM_CurrentAllocMode;
@@ -389,7 +381,6 @@ extern int g_pcLvlTimeStamp;
 extern unsigned char g_ucIdOfNextTransitionbloc;
 extern unsigned int g_ulEngineClass;
 extern unsigned int g_ulFixChecksum;
-extern struct HIE_tdstSuperObject_* gp_stPersoInDynamicHierarchy[30];
 extern int gs_aDEFTableOfTextureAlreadyRead;
 extern int gs_aDEFTableOfTextureMemoryChannels;
 extern int gs_lNumberOfTextureToCreate;
@@ -430,7 +421,6 @@ void SND_fn_vStartLoad(void);
 void SetAllocMode(int Mode);
 char* Strrchr(char* string, int ch);
 void debug_printf(char* format, ...);
-unsigned char fn_bDoTransition(void);
 MNC_tfnAllocator_ fn_pfnCurrentTransitionAllocator(void);
 void fn_vResetTransitionAllocatorEven(void);
 void fn_vResetTransitionAllocatorOdd(void);

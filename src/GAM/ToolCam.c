@@ -112,19 +112,6 @@ ACP_tdxBool CAM_fn_bSuperObjectIsACamera(struct HIE_tdstSuperObject_* _h_SprObj)
     }
 }
 
-void CAM_fn_vInvalidateViewports(void)
-{
-    int i;
-    struct tdstViewportManagement_* p_stViewport;
-
-    for (i = 3; i >= 0; i--)
-    {
-        p_stViewport = CAM_fn_p_stGetViewPortManagement(i);
-        if (p_stViewport->hCamera && !fn_bIsInFix(p_stViewport->hCamera->ulTypeOfLinkedObject != 2 ? NULL : p_stViewport->hCamera->hLinkedObject.p_stCharacter))
-            p_stViewport->bValid = 0;
-    }
-}
-
 void CAM_fn_vActualizeAViewport(long _lViewport)
 {
     struct tdstViewportManagement_ *p_stViewport;

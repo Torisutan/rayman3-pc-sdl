@@ -3,16 +3,6 @@
 
 #include <stdio.h>
 
-/* While a transition is played, its thread and this one must not read files at the same time.
- * FIX(BUGS.md#85): leaves the section exactly if it has entered it */
-class COneTrameUser
-{
-public:
-    COneTrameUser(void);
-    ~COneTrameUser();
-    bool m_bEntered;
-};
-
 extern "C"
 {
 bool SND_fn_bIsFileInDirectory(const char *czDir, const char *czName);

@@ -24,13 +24,11 @@
 #include "GAM/specif/PC/LoadGame.h"
 #include "GLI/DevVpt.h"
 #include "VID/VID_Pub.h"
-#include "GAM/specif/PC/PC_OneTrame.h"
 
 LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uiMsg, WPARAM wParam, LPARAM lParam);
 
 HINSTANCE GAM_PC_g_hInstance;
 HWND g_hWnd;
-HANDLE GAM_PC_g_hMainThread;
 HANDLE GAM_PC_g_hSemDraw;
 char GAM_g_szCmdLine[256];
 char GAM_PC_g_szWindowTitle[256];
@@ -61,11 +59,6 @@ void fn_v_EngMain_EmptyFunction__Fv(void)
 short fn_hGetGLDDevice(unsigned long _ulValue)
 {
     return g_h_AllCm_MainDisplayDevice;
-}
-
-HANDLE GAM_fn_hGetMainThread(void)
-{
-    return GAM_PC_g_hMainThread;
 }
 
 char *GAM_PC_fn_szGetCmdLine(void)
@@ -258,7 +251,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR p_szCmdLi
 {
     BOOL bScreenSaverRunning;
     HKEY hKey;
-    HANDLE hThread;
     BOOL bScreenSaverActive;
     DWORD dwValue;
     DWORD dwSize;
@@ -426,8 +418,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR p_szCmdLi
     }
     GAM_PC_g_bFullScreen = szGliMode[0] != '0';
     GAM_PC_g_hInstance = hInstance;
-    DuplicateHandle(GetCurrentProcess(), GetCurrentThread(), GetCurrentProcess(), &hThread, THREAD_ALL_ACCESS, FALSE, 0);
-    GAM_PC_g_hMainThread = hThread;
     strcpy(GAM_g_szCmdLine, p_szCmdLine);
     SetErrorMode(SEM_FAILCRITICALERRORS);
     if (strstr(p_szCmdLine, "-cc"))
@@ -438,7 +428,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR p_szCmdLi
         return -1;
     GAM_fn_vActivateClipCursor();
     GAM_fn_vClipCursor();
-    fn_vCreateOneTrameThread();
     GLI_xInitGli();
     GetWindowRect(GetDesktopWindow(), &stRect);
     MoveWindow(g_hWnd, (stRect.right - (long)GLI_fn_lDisplayModeWidth()) / 2, (stRect.bottom - (long)GLI_fn_lDisplayModeHeight()) / 2,
@@ -461,7 +450,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR p_szCmdLi
     SystemParametersInfo(SPI_SCREENSAVERRUNNING, FALSE, &bScreenSaverRunning, 0);
     ShowCursor(TRUE);
     SystemParametersInfo(SPI_SETSCREENSAVEACTIVE, bScreenSaverActive, NULL, 0);
-    CloseHandle(hThread);
     return 0;
 }
 

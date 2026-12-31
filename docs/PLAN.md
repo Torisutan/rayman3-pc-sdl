@@ -41,7 +41,7 @@ Files outside `Specif` that call Windows or DirectX today, moved behind their mo
 
 | Module | Files | For |
 |---|---|---|
-| `rm3`, `GAM` | `Specif/PC_gameitf.c`, `specif/PC/PC_OneTrame.c`, `specif/PC/PC_MapNames.c`, `Clock.c`, `GamSave2.c`, `GameDisp.c`, `MultiVP.c` | window, messages, threads, locks, date, folders, free space |
+| `rm3`, `GAM` | `Specif/PC_gameitf.c`, `specif/PC/PC_MapNames.c`, `Clock.c`, `GamSave2.c`, `GameDisp.c`, `MultiVP.c` | window, messages, threads, locks, date, folders, free space |
 | `AI` | `Fields.c`, `FuncRay2.c`, `Functio1.c`, `Procedur.c` | date, registry, starting other programs |
 | `Ino` | `INO.c` | DirectInput, keyboard layout, mouse |
 | `GLI` | `DevVpt.c`, `Tex.c` | thread, Direct3D textures |
@@ -78,8 +78,7 @@ Checked in the retail exe (2026-12-29): `WinMain` creates the window and runs th
 created inside the main loop (`GLI_xInitGli`), and no engine code sets the FPU's precision; only the C library and the inlined
 conversions to whole numbers touch the control word. `MTH_fn_vInit` runs once, before that device exists, and yet **its tables
 are built at 24 bits** too: with `double` steps the port left retail at picture 1030 of the moves session, with rounded steps it does
-not leave it. `fs_ulOneTrameThread` (`GAM/specif/PC/PC_OneTrame.c`) runs the engine in a second thread while a level loads,
-in retail at 53 bits: open whether game state depends on it.
+not leave it.
 
 ## Measured (2026-12-30, decompilation at 95a8445)
 

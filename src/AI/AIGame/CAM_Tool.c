@@ -155,10 +155,7 @@ void CAM_fn_vForceCameraPos(struct HIE_tdstSuperObject_* _hSuperObjCamera, struc
 
     p_stReport->m_stAbsolutePrevSpeed.m_stLinear.xX = 0.0f; p_stReport->m_stAbsolutePrevSpeed.m_stLinear.xY = 0.0f; p_stReport->m_stAbsolutePrevSpeed.m_stLinear.xZ = 0.0f;
 
-    if (!fn_bIsTransitionInProgress())
-    {
-        fn_vSectInfoInitForSingleCharacter(_hSuperObjCamera, _p_stPosition);
-    }
+    fn_vSectInfoInitForSingleCharacter(_hSuperObjCamera, _p_stPosition);
 }
 
 void CAM_fn_vForceCameraTgt(struct HIE_tdstSuperObject_ *_hSuperObjCamera, struct MTH3D_tdstVector_ *_p_stPosition, struct MTH3D_tdstVector_ *_p_stRefAxisZ)

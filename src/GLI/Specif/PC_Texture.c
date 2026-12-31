@@ -22,7 +22,6 @@
 #include "GLI/Specif/PC_TextureFormat.h"
 #include "GLI/Specif/PC_DrawBuf.h"
 #include "GAM/transition.h"
-#include "GAM/specif/PC/PC_OneTrame.h"
 #include "SVG/mc_menu.h"
 #include "GAM/Basic.h"
 
@@ -30,7 +29,6 @@ void __cdecl GLI_fn_vOpenBigFileTextures(char *p_szArchivePath)
 {
     char szOriginalPath[256];
 
-    fn_vEnterOneTrameCriticalSection();
     GLI_g_hConcatTexturesFile = FIL_fn_vOpenConcatFile(p_szArchivePath);
     if (GLI_g_hConcatTexturesFile == NULL)
     {
@@ -45,7 +43,6 @@ void __cdecl GLI_fn_vOpenBigFileTextures(char *p_szArchivePath)
         }
         strcpy(p_szArchivePath, szOriginalPath);
     }
-    fn_vLeaveOneTrameCriticalSection();
 }
 
 void GLI_vDeleteMaterialAndTexture(ACP_tdxHandleOfMaterial hMaterial)
@@ -276,9 +273,7 @@ void GLI_DRV_vDownLoadTexturesOfChannel(unsigned char ucChannel, void *p_vBuffer
         if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] == ucChannel && GLI_gs_aDEFTableOfTextureAlreadyRead[i] != NULL)
         {
             GLI_vReadBitMapOfTexture(GLI_gs_aDEFTableOfTextureAlreadyRead[i], p_vBuffer, &eFormat);
-            fn_vEnterOneTrameCriticalSection();
             GLI_vCreateD3DTexture(GLI_gs_aDEFTableOfTextureAlreadyRead[i], eFormat);
-            fn_vLeaveOneTrameCriticalSection();
         }
         GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
     }
@@ -325,10 +320,8 @@ void GLI_vUnloadTexture(unsigned char ucChannel)
     IDirect3DTexture8 *p_stD3DTexture;
     ULONG ulCount;
 
-    fn_vEnterOneTrameCriticalSection();
     if (GLI_g_p_stD3DDevice != NULL)
         GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, NULL);
-    fn_vLeaveOneTrameCriticalSection();
 
     for (i = 0; i < GLI_C_lNbMaxTextures; i++)
     {
@@ -342,9 +335,7 @@ void GLI_vUnloadTexture(unsigned char ucChannel)
                 {
                     do
                     {
-                        fn_vEnterOneTrameCriticalSection();
                         ulCount = p_stD3DTexture->lpVtbl->Release(p_stD3DTexture);
-                        fn_vLeaveOneTrameCriticalSection();
                     } while (ulCount != 0);
                     p_stTexture->p_stSpecParam = NULL;
                     p_stTexture->ucIsLoaded = 0;

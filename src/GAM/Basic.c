@@ -269,7 +269,6 @@ void GAM_fn_vAskToChangeLevel(char* szNewLevelName, unsigned char bSaveGame)
     unsigned char uc_ViewPortIndex;
 
     SND_fn_vKillAllObjectSound();
-    fn_vSetDoTransition(0);
     if (g_bReInitAllDynamicActors)
     {
         fn_vReInitAllDynamicActors();

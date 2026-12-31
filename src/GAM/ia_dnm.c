@@ -173,21 +173,18 @@ void fn_vMakeCharacterThink(struct HIE_tdstSuperObject_* p_stSuperObj)
         {
             if ((p_stMind = h_Brain->p_stMind) != NULL)
             {
-                if (h_Brain->bActiveDuringTransition || !fn_bIsTransitionInProgress())
+                if (p_stSuperObj->hLinkedObject.p_stCharacter->h_3dData != NULL) p_stSuperObj->hLinkedObject.p_stCharacter->h_3dData->uwBrainMainCounter++;
+                gcGlobAleat = (p_stSuperObj->hLinkedObject.p_stCharacter->h_3dData != NULL ? p_stSuperObj->hLinkedObject.p_stCharacter->h_3dData->uwBrainMainCounter : 0) & 0xffff;
+                fn_vInitDistanceWaypoint();
+                fn_vInitDistanceAct();
+                fn_vInitRecherchePerso();
+                if (!fn_bDoReflexPerso(p_stSuperObj))
                 {
-                    if (p_stSuperObj->hLinkedObject.p_stCharacter->h_3dData != NULL) p_stSuperObj->hLinkedObject.p_stCharacter->h_3dData->uwBrainMainCounter++;
-                    gcGlobAleat = (p_stSuperObj->hLinkedObject.p_stCharacter->h_3dData != NULL ? p_stSuperObj->hLinkedObject.p_stCharacter->h_3dData->uwBrainMainCounter : 0) & 0xffff;
-                    fn_vInitDistanceWaypoint();
-                    fn_vInitDistanceAct();
-                    fn_vInitRecherchePerso();
-                    if (!fn_bDoReflexPerso(p_stSuperObj))
+                    if ((h_Brain = p_stSuperObj->hLinkedObject.p_stCharacter->h_Brain) != NULL)
                     {
-                        if ((h_Brain = p_stSuperObj->hLinkedObject.p_stCharacter->h_Brain) != NULL)
+                        if ((p_stMind = h_Brain->p_stMind) != NULL)
                         {
-                            if ((p_stMind = h_Brain->p_stMind) != NULL)
-                            {
-                                fn_bDoIntelligencePerso(p_stSuperObj);
-                            }
+                            fn_bDoIntelligencePerso(p_stSuperObj);
                         }
                     }
                 }
@@ -259,8 +256,7 @@ void fn_vMakeCharacterReact(struct HIE_tdstSuperObject_* p_stSuperObj)
             if (hStdGame
                 && !((ulCurrentBits & GAM_C_CustBitNoMechanic)
                     || ((ulCurrentBits & GAM_C_CustBitNoMecaWhenTooFar)
-                        && fn_bStandardGameIsTooFar(hStdGame)))
-                && !fn_bIsTransitionInProgress())
+                        && fn_bStandardGameIsTooFar(hStdGame))))
             {
                 if (M_GetMSHandle(p_stSuperObj, Cineinfo) == NULL || !CAM_fn_bGetLightComputation(M_GetMSHandle(p_stSuperObj, Cineinfo)))
                     fn_vMakeCharacterMechanicallyReact(p_stSuperObj);

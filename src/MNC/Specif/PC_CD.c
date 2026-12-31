@@ -8,7 +8,6 @@
 #include "MNC/Specif/PC_CD.h"
 #include "LDR/Specif/u_string.h"
 #include "GAM/specif/PC/LoadGame.h"
-#include "GAM/specif/PC/PC_OneTrame.h"
 
 /* rand() goes into it twice for no other reason than to hide what it is */
 static long gs_lSizeOfCDCheckFile = 62100495;
@@ -23,7 +22,6 @@ FILE *MNC_fn_pOpenFile(char *_szName, char *_szExtension)
     char szFileNameOnCD[516];
     FILE *pFile;
 
-    fn_vEnterOneTrameCriticalSection();
     sprintf(szFileName, "%s%s", _szName, _szExtension);
     pFile = fopen(szFileName, "rb");
     if (pFile == NULL)
@@ -36,7 +34,6 @@ FILE *MNC_fn_pOpenFile(char *_szName, char *_szExtension)
                 exit(-1);
         }
     }
-    fn_vLeaveOneTrameCriticalSection();
     return pFile;
 }
 

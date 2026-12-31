@@ -64,13 +64,8 @@ unsigned char g_a64_ucUserDate[C_UserInfoLength] =
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 };
-struct MAT_tdstTransformation_ g_hCamLocalMatrix;
-struct MAT_tdstTransformation_ g_hCamMatrix;
-struct MAT_tdstTransformation_ g_hMCLocalMatrix;
-struct MAT_tdstTransformation_ g_hMCMatrix;
 struct DNM_stDynamics* (*g_a_pfnDynamicFunction[2])(struct DNM_stDynamics*, struct HIE_tdstSuperObject_*, struct DNM_stParsingDatas*, void*, float);
 struct GLI_tdstTexture_* GLI_g_p_stLightMapTexture;
-struct HIE_tdstSuperObject_* gp_stPersoInDynamicHierarchy[30];
 
 void fn_vInitSoundDataDirectories(void)
 {
@@ -374,11 +369,6 @@ void fn_vLoadLevelAndKeepEngineData(void)
         a_xNear[ucIndex] = ((struct GLI_tdstSpecificAttributesFor3D_*)g_stEngineStructure.a_stFixViewportAttr[ucIndex].p_vSpecificToXD)->xNear;
     a_xNear[4] = ((struct GLI_tdstSpecificAttributesFor3D_*)g_stEngineStructure.a_stFixViewportAttr[4].p_vSpecificToXD)->xNear;      /* FIX(BUGS.md#28) */
     stEngineTimer = g_stEngineStructure.stEngineTimer;
-    if (fn_bLevelHadTransitionMemory())
-    {
-        fn_vInitTransitionHierarchy();
-        fn_vBeginTransition();
-    }
     if (fn_lGetTransitionBloc() != 1)
         fn_vSetTransitionBloc(1);
     else
@@ -407,7 +397,6 @@ void fn_vInitLevelLoop(void)
     char szText[1024];
 
     sprintf(szText, "Enter function = fn_vInitLevelLoop (%s)", fn_p_szGetLevelName());
-    fn_vSetLevelHadTransitionMemory(fn_bLevelHasTransitionMemory());
     fn_vSetLevelHasTransitionMemory(0);
     g_bLoadNewLevel = 1;
     InitListOfCheapCharacterList();
@@ -439,13 +428,6 @@ void fn_vInitLevelLoop(void)
             GLI_vComputeTextures(HMU_fn_ucGetTransition1NormalMemoryBlock());
         }
         HMU_fn_vSetMemoriesInLevelMode();
-    }
-    if (fn_bLevelHadTransitionMemory())
-    {
-        fn_vSetLoadInProgress(0);
-        while (fn_bIsTransitionRunning())
-            Sleep(0);
-        fn_vEndTransition();
     }
     g_cChooseLevel = -1;
     fn_vSaveInitialPosOfDynSpos();
@@ -488,8 +470,6 @@ void fn_vInitLevelLoop(void)
     fn_vCreateVertexBuffersOfSectors(1);
     g_bNoLevelIsLoadedYet = 0;
     GLI_vCreateVertexBuffersOfAllObjects();
-    if (fn_bLevelHadTransitionMemory() && fn_bLevelHasTransitionMemory())
-        MEC_fn_vImposeActorMatrix(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()));
     sprintf(szText, "Leave function = fn_vInitLevelLoop (%s)", fn_p_szGetLevelName());
     GLI_fn_vCloseBigFileTextures();
 }
@@ -497,10 +477,6 @@ void fn_vInitLevelLoop(void)
 void fn_vDesInitLevelLoop(void)
 {
     char szText[1024];
-    long i;
-    struct HIE_tdstSuperObject_* hCharacter;
-    struct HIE_tdstSuperObject_* hNextCharacter;
-    struct HIE_tdstSuperObject_* hMainChar;
 
     sprintf(szText, "Enter function = fn_vDesInitLevelLoop (%s)", fn_p_szGetLevelName());
     SND_fn_vKillAllObjectSound();
@@ -522,42 +498,7 @@ void fn_vDesInitLevelLoop(void)
     CINE_fn_pResetCineList();
     PLD_fn_vUnLoadLevelFamilies();
     fn_vDesinitFamilyStructureForPriority(HMU_fn_ucGetLevelNormalMemoryBlock());
-    if (!fn_bDoTransition())
-        fn_vDestroyAllHierarchy(gp_stActualWorld);
-    else
-    {
-        CAM_fn_vInvalidateViewports();
-        hCharacter = gp_stDynamicWorld->hFirstElementDyn;
-        hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter);
-        while (hCharacter != NULL)
-        {
-            if (hCharacter->ulTypeOfLinkedObject == HIE_C_ulActor)
-            {
-                if (!fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hCharacter,SectInfo))->xTransition)
-                    fn_vRemoveObjectInSectorList(hCharacter);
-            }
-            hCharacter = hNextCharacter;
-            hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hNextCharacter);
-        }
-        fn_vRemoveCharactersFromTransitionSector(GAM_fn_hGetCurrentSector(g_stEngineStructure.h_StdCamCaracter));
-        fn_vPartiallyDestroyHierarchy(gp_stActualWorld);
-        for (i = 0; i < g_iNbPersoOfFixInDynamicHierarchy; i++)
-            HIE_fn_vIsolate(gp_stPersoInDynamicHierarchy[i]);
-        for (i = 0; i < g_iNbPersoOfFixInDynamicHierarchy; i++)
-        {
-            struct HIE_tdstSuperObject_* hPerso = gp_stPersoInDynamicHierarchy[i];
-            struct HIE_tdstSuperObject_* hWorld = gp_stDynamicWorld;
-
-            LST2_M_DynamicIsolate(hPerso);
-            LST2_M_DynamicAddTail(hWorld, hPerso);
-        }
-        hMainChar = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
-        g_hMCMatrix = *hMainChar->hGlobalMatrix;
-        g_hMCLocalMatrix = *hMainChar->hLocalMatrix;
-        g_hCamMatrix = *g_stEngineStructure.h_StdCamCaracter->hGlobalMatrix;
-        g_hCamLocalMatrix = *g_stEngineStructure.h_StdCamCaracter->hLocalMatrix;
-        fn_vRemoveWorldSectInfo();
-    }
+    fn_vDestroyAllHierarchy(gp_stActualWorld);
     fn_vLastDeinitMorphTaskList();
     fn_vDesInitAnimStacksOfLevel();
     g_hLoadedSuperObjectRoot = NULL;
@@ -570,7 +511,7 @@ void fn_vDesInitLevelLoop(void)
         LST2_M_DynamicInitAnchor(&g_stEngineStructure.hMainCharacterList);
     LST2_M_DynamicInitAnchor(&g_stEngineStructure.hAlwaysActiveCharactersList);
     fn_vFreeLevelAllowedMemory();
-    if (fn_bLevelHasTransitionMemory() && !fn_bDoTransition())
+    if (fn_bLevelHasTransitionMemory())
         fn_vFreeTransitionAllocatedMemory();
     if (g_stEngineStructure.eEngineMode == EM_ModeChangeLevel)
         VID_fn_vPlayVideoIfAskedAfterLevel();

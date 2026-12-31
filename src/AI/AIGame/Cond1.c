@@ -513,7 +513,7 @@ struct tdstNodeInterpret_* fn_p_stCheckCustomBitSubAnim(struct HIE_tdstSuperObje
 
 struct tdstNodeInterpret_* fn_p_stLoadInProgress(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
 {
-    *p_lValue = fn_bIsLoadInProgress();
+    *p_lValue = FALSE;
     return p_stTree;
 }
 

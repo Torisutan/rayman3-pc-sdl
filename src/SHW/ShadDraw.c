@@ -126,12 +126,10 @@ unsigned char SHW_bDidCharacterHaveAShadowLastFrame(struct HIE_tdstSuperObject_*
 void SHW_fn_vDrawShadow(struct GLD_tdstViewportAttributes_* _p_stVpt, struct HIE_tdstSuperObject_* _hHandleOfCharacter, struct HIE_tdstSuperObject_* _hSprObjSector, int _lSectorDrawmask)
 {
     short xLevelOfQualityOfShadows;
-    int bTransitionInProgress;
     unsigned long ulCustomBits;
 
     ulCustomBits = fn_ulStandardGameGetCustomBitsSO(_hHandleOfCharacter);
-    bTransitionInProgress = fn_bIsTransitionInProgress();
-    if ((ulCustomBits & GAM_C_CustBitActorHasShadow) && !bTransitionInProgress)
+    if (ulCustomBits & GAM_C_CustBitActorHasShadow)
     {
         xLevelOfQualityOfShadows = M_GetMSHandle(_hHandleOfCharacter, 3dData)->xShadowQuality;
         if (GLI_g_bDeviceHasStencil && xLevelOfQualityOfShadows > 2)

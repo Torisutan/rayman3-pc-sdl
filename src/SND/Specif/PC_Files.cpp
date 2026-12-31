@@ -7,19 +7,6 @@
 extern "C"
 {
 #include "GAM/Basic.h"
-#include "GAM/specif/PC/PC_OneTrame.h"
-}
-
-COneTrameUser::COneTrameUser(void) : m_bEntered(!fn_bIsOneTrameThreadIdle() && fn_bIsTransitionRunning())
-{
-    if (m_bEntered)
-        fn_vEnterOneTrameCriticalSection();
-}
-
-COneTrameUser::~COneTrameUser()
-{
-    if (m_bEntered)
-        fn_vLeaveOneTrameCriticalSection();
 }
 
 extern "C"
@@ -27,8 +14,6 @@ extern "C"
 
 bool SND_fn_bIsFileInDirectory(const char *czDir, const char *czName)
 {
-    COneTrameUser o_User;
-
     return SearchPath(czDir, czName, NULL, 0, NULL, NULL) > 0;
 }
 
@@ -40,7 +25,6 @@ bool SND_fn_bGetCurrentDirectory(char *czDir, int iMaxChar)
 /* as it is named, else from the folder of the game, else from the CD */
 FILE *SND_fn_pOpenFile(const char *czName, const char *czMode)
 {
-    COneTrameUser o_User;
     char          szLowerName[260];
     char          szNameOnCD[520];
     char         *szName = szLowerName;

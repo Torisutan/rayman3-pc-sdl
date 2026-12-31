@@ -1119,8 +1119,7 @@ struct tdstNodeInterpret_* CAM_fn_p_stForceBestPos(struct HIE_tdstSuperObject_* 
     CAM_fn_vForceFailureVisibility(&stStruct);
     CAM_fn_vComputeFailureVisibility(&stStruct);
     stStruct.hCineinfoWork->uwDNMFlags |= 5;
-    if (!fn_bIsTransitionInProgress())
-        hCineinfo->bCanDoBestPos = 0;
+    hCineinfo->bCanDoBestPos = 0;
     return p_stTree;
 }
 

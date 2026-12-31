@@ -477,8 +477,6 @@ struct tdstNodeInterpret_* fn_p_stGetNormalCollideVector(
             long lWhichObstacle;
             M_EvalNextParameter(p_stValue);
             lWhichObstacle = M_GetSetParam_lValue(p_stValue);
-            if (fn_bIsTransitionInProgress())
-                lWhichObstacle = -1;
             switch ( lWhichObstacle )
             {
             default:
@@ -873,11 +871,6 @@ struct tdstNodeInterpret_* fn_p_stGetCollidePoint(struct HIE_tdstSuperObject_* p
     p_stDynamReport = fn_pstGetDNMReport(hNewSuperObjPerso);
     switch (eFuncId) {
     case eFunc_GetCollideMaterialType:
-        if (fn_bIsTransitionInProgress()) {
-            M_GetSetParam_ulValue(p_stValue) = 0;
-            M_GetSetParam_Type(p_stValue) = E_vt_Mask;
-            return p_stTree;
-        }
         ulSurfState = DNM_M_ulReportGetSurfaceState(p_stDynamReport);
         if ((ulSurfState & C_WOT_ulMobile) == C_WOT_ulMobile) {
             p_stObstacle = DNM_M_p_stReportGetCharacter(p_stDynamReport);
@@ -909,8 +902,6 @@ struct tdstNodeInterpret_* fn_p_stGetCollidePoint(struct HIE_tdstSuperObject_* p
     case eFunc_GetCollideMaterialType2:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         lWhichObstacle = M_GetSetParam_lValue(p_stValue);
-        if (fn_bIsTransitionInProgress())
-            lWhichObstacle = 0xFFFF;
         switch (lWhichObstacle) {
         default:
             M_GetSetParam_ulValue(p_stValue) = 0;
@@ -944,8 +935,6 @@ struct tdstNodeInterpret_* fn_p_stGetCollidePoint(struct HIE_tdstSuperObject_* p
         struct MTH3D_tdstVector_ stVec = {0.0f, 0.0f, 0.0f};
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         lWhichObstacle = M_GetSetParam_lValue(p_stValue);
-        if (fn_bIsTransitionInProgress())
-            lWhichObstacle = 0xFFFF;
         switch (lWhichObstacle) {
         default:
             MTH3D_M_vCopyVector(&M_GetSetParam_stVectorValue(p_stValue), &stVec);
@@ -1029,11 +1018,6 @@ struct tdstNodeInterpret_* fn_p_stGetCollidePoint(struct HIE_tdstSuperObject_* p
         {
         struct MTH3D_tdstVector_ stNullVector;
         stNullVector.xX = 0.0f; stNullVector.xY = 0.0f; stNullVector.xZ = 0.0f;
-        if (fn_bIsTransitionInProgress()) {
-            MTH3D_M_vCopyVector(&M_GetSetParam_stVectorValue(p_stValue), &stNullVector);
-            M_GetSetParam_Type(p_stValue) = E_vt_Vector;
-            return p_stTree;
-        }
         hCollideMat = GMT_fn_hGetCollideMaterial(DNM_M_hObstacleGetCollidedMaterial(DNM_M_p_stReportGetObstacle(p_stDynamReport)));
         if (hCollideMat != NULL && hCollideMat != (struct GMT_tdstCollideMaterial_*)-1) {
             MTH3D_M_vCopyVector(&M_GetSetParam_stVectorValue(p_stValue), GMT_fn_p_stGetCollideMaterialDirectionHandle(hCollideMat));
@@ -1044,11 +1028,6 @@ struct tdstNodeInterpret_* fn_p_stGetCollidePoint(struct HIE_tdstSuperObject_* p
         return p_stTree;
         }
     case eFunc_GetCollideMaterialCoeff:
-        if (fn_bIsTransitionInProgress()) {
-            M_GetSetParam_xValue(p_stValue) = 0.0f;
-            M_GetSetParam_Type(p_stValue) = E_vt_Float;
-            return p_stTree;
-        }
         hCollideMat = GMT_fn_hGetCollideMaterial(DNM_M_hObstacleGetCollidedMaterial(DNM_M_p_stReportGetObstacle(p_stDynamReport)));
         if (hCollideMat != NULL && hCollideMat != (struct GMT_tdstCollideMaterial_*)-1) {
             M_GetSetParam_xValue(p_stValue) = GMT_fn_xGetCollideMaterialCoeff(hCollideMat); M_GetSetParam_Type(p_stValue) = E_vt_Float;
@@ -1057,11 +1036,6 @@ struct tdstNodeInterpret_* fn_p_stGetCollidePoint(struct HIE_tdstSuperObject_* p
         }
         return p_stTree;
     case eFunc_GetCollideMaterialTypeForAi:
-        if (fn_bIsTransitionInProgress()) {
-            M_GetSetParam_lValue(p_stValue) = 0;
-            M_GetSetParam_Type(p_stValue) = E_vt_Integer;
-            return p_stTree;
-        }
         hCollideMat = GMT_fn_hGetCollideMaterial(DNM_M_hObstacleGetCollidedMaterial(DNM_M_p_stReportGetObstacle(p_stDynamReport)));
         if (hCollideMat != NULL && hCollideMat != (struct GMT_tdstCollideMaterial_*)-1) {
             M_GetSetParam_lValue(p_stValue) = GMT_fn_wGetCollideMaterialTypeForAi(hCollideMat); M_GetSetParam_Type(p_stValue) = E_vt_Integer;
@@ -1184,30 +1158,26 @@ struct tdstNodeInterpret_* fn_p_stGetCollisionWithCollideMaterial(struct HIE_tds
         bCompute = TRUE;
     }
 
-    if (!fn_bIsTransitionInProgress())
+    M_EvalNextParameter(p_stValue);
+    ulMode=M_GetSetParam_ulValue (p_stValue);
+
+    M_EvalNextParameter(p_stValue);
+    xTestedMask = (unsigned long) M_GetSetParam_xMaskValue(p_stValue);
+
+    if (bCompute ||
+    g_ulCollideTimeCounter != g_stEngineStructure.stEngineTimer.ulCurrentTimerCount ||
+    g_ulMode != ulMode ||
+    g_ulTypeMode != 1
+    )
     {
-
-        M_EvalNextParameter(p_stValue);
-        ulMode=M_GetSetParam_ulValue (p_stValue);
-
-        M_EvalNextParameter(p_stValue);
-        xTestedMask = (unsigned long) M_GetSetParam_xMaskValue(p_stValue);
-
-        if (bCompute ||
-        g_ulCollideTimeCounter != g_stEngineStructure.stEngineTimer.ulCurrentTimerCount ||
-        g_ulMode != ulMode ||
-        g_ulTypeMode != 1
-        )
-        {
-            MTH3D_M_vCopyVector (&stVectorSave,&g_stCollideParameterVector);
-            g_xMask = xTestedMask;
-            g_ulCollideTimeCounter = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
-            g_ulMode = ulMode;
-            g_ulTypeMode = 1;
-            fn_vComputeCollideResult (p_SuperObjPerso);
-            MTH3D_M_vCopyVector (&g_stCollideParameterVector,&stVectorSave);
-            g_xMask = 0;
-        }
+        MTH3D_M_vCopyVector (&stVectorSave,&g_stCollideParameterVector);
+        g_xMask = xTestedMask;
+        g_ulCollideTimeCounter = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+        g_ulMode = ulMode;
+        g_ulTypeMode = 1;
+        fn_vComputeCollideResult (p_SuperObjPerso);
+        MTH3D_M_vCopyVector (&g_stCollideParameterVector,&stVectorSave);
+        g_xMask = 0;
     }
 
     g_ulOverRideRayTraceSpoMask = HIE_C_Flag_ulNotHitByRayTrace;

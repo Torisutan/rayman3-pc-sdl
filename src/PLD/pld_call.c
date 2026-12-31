@@ -99,7 +99,6 @@ struct stCharSettings g_a_SettingsOfPerso[30];
 
 char gs_szFamilyBankName[4] = "";
 unsigned long g_NbPersoWithSettingsInFix = 0;
-int g_iNbPersoOfFixInDynamicHierarchy = 0;
 int COL_g_lMaxNumberOfTaggedFaces;
 struct MAT_tdstTransformation_ *g_p_stIdentityMatrixOfFix;
 struct FON_tdstGeneral_ FON_g_stGeneral;
@@ -117,17 +116,10 @@ short (*g_ax_pQuaternions[C_NbAnimBanks])[4];
 struct MTH3D_tdstVector_ *g_ax_pVectors[C_NbAnimBanks];
 struct tdstA3dGENERAL_* g_ax_pA3dGENERAL[C_NbAnimBanks];
 struct tdstStackInfos_ g_tdstStackInfos[C_NbAnimBanks][eNbAnimStack];
-struct CINE_Manager_* g_stNewCineManager;
-struct LST2_tdstAnchorToMC_tdxHandleToMainCharacterNodeDyn g_pstMainCharacterList;
-struct tdstViewportManagement_* g_pstBinaryViewport;
 struct tdst_EntryActions_ g_st_3DOS_EntryActions;
-struct HIE_tdstSuperObject_* gp_stNewActualWorld;
 int gp_stLight;
 struct HIE_tdstSuperObject_* SECT_g_hFatherSector;
 struct HIE_tdstSuperObject_* gp_stInactiveDynamicWorld;
-struct HIE_tdstSuperObject_* SECT_hNewFatherSector;
-struct HIE_tdstSuperObject_* gp_stNewDynamicWorld;
-struct HIE_tdstSuperObject_* gp_stNewInactiveDynamicWorld;
 struct HIE_tdstSuperObject_* gp_stActualWorld;
 int G_DMM_CurrentAllocMode;
 struct _tdstFixInfo g_stFixInfo;
@@ -138,8 +130,6 @@ int g_pcAnimationsTimeStamp;
 unsigned long *g_d_ulSoundEventsOfFix;
 int g_pcLvlTimeStamp;
 unsigned int g_ulFixChecksum;
-unsigned long gs_a_ulMemoryChannelsOfLastLevel[GLI_C_lNbMaxTextures];
-struct GLI_tdstTexture_ *gs_a_p_stTexturesOfLastLevel[GLI_C_lNbMaxTextures];
 unsigned long g_ulNbSoundEventsOfFix;
 
 __inline struct tdstEngineObject_* PLD_fn_pstGetPerso(struct HIE_tdstSuperObject_* h)
@@ -408,6 +398,8 @@ void PLD_fn_vUnLoadFamilyAnimations(unsigned char ucId)
 
 void PLD_fn_vLoadLevel(char *_szLevelName)
 {
+    struct HIE_tdstSuperObject_ *hNewDynamicWorld;
+    struct CINE_Manager_ *hNewCineManager;
     char *p_cAddress;
     char *p_cStart;
     char *p_cTransitStart;
@@ -433,47 +425,25 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
     struct HIE_tdstSuperObject_ *hNextSuperObject;
 
     G_DMM_CurrentAllocMode++;
-    if (!fn_bLevelHadTransitionMemory())
+    for (i = 0; i < g_stFixInfo.ulNbObject; i++)
     {
-        for (i = 0; i < g_stFixInfo.ulNbObject; i++)
-        {
-            hSuperObject = ((struct tdstEngineObject_ *)g_stFixInfo.a20_stObjects[i])->h_StandardGame->h_SuperObject;
-            if (hSuperObject)
-                memcpy(&hSuperObject->hFirstElementDyn, &g_a_LinksOfSuperObjectInFix[i], sizeof(struct _stSPOLinks));
-        }
+        hSuperObject = ((struct tdstEngineObject_ *)g_stFixInfo.a20_stObjects[i])->h_StandardGame->h_SuperObject;
+        if (hSuperObject)
+            memcpy(&hSuperObject->hFirstElementDyn, &g_a_LinksOfSuperObjectInFix[i], sizeof(struct _stSPOLinks));
     }
-    gp_stNewActualWorld = NULL;
-    gp_stNewDynamicWorld = NULL;
-    gp_stNewInactiveDynamicWorld = NULL;
-    GLI_g_d_ucLastObjectIsInTransition = GLI_g_d_ucObjectIsInTransition;
-    GLI_g_d_hLastObjectsWithBuffers = GLI_g_d_hObjectsWithBuffers;
-    GLI_g_lNbLastObjectsWithBuffers = GLI_g_lNbObjectsWithBuffers;
+    hNewDynamicWorld = NULL;
     p_cAddress = p_cTransitStart = PLD_fn_pcLoadArea(E_TransitionArea, _szLevelName);
     if (p_cAddress != NULL)
     {
         fn_vSetLevelHasTransitionMemory(TRUE);
-        if (!fn_bLevelHadTransitionMemory())
-        {
-            PLD_M_vRead(struct tdstViewportManagement_ *, g_stEngineStructure.a_hViewportArray);
-            PLD_fn_vReadStruct(eStructMainCharacterList, 1, &p_cAddress, &g_stEngineStructure.hMainCharacterList);
-            PLD_M_vRead(struct GLI_tdstTexture_ *, GLI_g_p_stLightMapTexture);
-            PLD_M_vRead(struct GLI_tdstTexture_ *, GLI_BIG_GLOBALS->p_stOverLightTexture);
-            PLD_M_vRead(struct HIE_tdstSuperObject_ *, gp_stDynamicWorld);
-            PLD_M_vRead(struct HIE_tdstSuperObject_ *, gp_stActualWorld);
-            PLD_M_vRead(struct HIE_tdstSuperObject_ *, gp_stNewDynamicWorld);
-            PLD_M_vRead(struct HIE_tdstSuperObject_ *, gp_stInactiveDynamicWorld);
-        }
-        else
-        {
-            PLD_M_vRead(struct tdstViewportManagement_ *, g_pstBinaryViewport);
-            PLD_fn_vReadStruct(eStructMainCharacterList, 1, &p_cAddress, &g_pstMainCharacterList);
-            PLD_M_vRead(struct GLI_tdstTexture_ *, GLI_g_p_stLightMapTexture);
-            PLD_M_vRead(struct GLI_tdstTexture_ *, GLI_BIG_GLOBALS->p_stOverLightTexture);
-            p_cAddress += 4;
-            PLD_M_vRead(struct HIE_tdstSuperObject_ *, gp_stNewActualWorld);
-            PLD_M_vRead(struct HIE_tdstSuperObject_ *, gp_stNewDynamicWorld);
-            PLD_M_vRead(struct HIE_tdstSuperObject_ *, gp_stNewInactiveDynamicWorld);
-        }
+        PLD_M_vRead(struct tdstViewportManagement_ *, g_stEngineStructure.a_hViewportArray);
+        PLD_fn_vReadStruct(eStructMainCharacterList, 1, &p_cAddress, &g_stEngineStructure.hMainCharacterList);
+        PLD_M_vRead(struct GLI_tdstTexture_ *, GLI_g_p_stLightMapTexture);
+        PLD_M_vRead(struct GLI_tdstTexture_ *, GLI_BIG_GLOBALS->p_stOverLightTexture);
+        PLD_M_vRead(struct HIE_tdstSuperObject_ *, gp_stDynamicWorld);
+        PLD_M_vRead(struct HIE_tdstSuperObject_ *, gp_stActualWorld);
+        PLD_M_vRead(struct HIE_tdstSuperObject_ *, hNewDynamicWorld);
+        PLD_M_vRead(struct HIE_tdstSuperObject_ *, gp_stInactiveDynamicWorld);
         PLD_M_vRead(long, GLI_g_lNbObjectsWithBuffers);
         PLD_M_vRead(unsigned char *, GLI_g_d_ucObjectIsInTransition);
         PLD_M_vRead(ACP_tdxHandleOfObject *, GLI_g_d_hObjectsWithBuffers);
@@ -515,54 +485,46 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
         }
     }
     PLD_fn_vReadStruct(eStructChar, 0x104, &p_cAddress, &VIG_g_stActualVignette.szName[0x104]);
-    if (!fn_bLevelHadTransitionMemory())
-    {
-        VIG_fn_vLoadVignetteInStructure(&VIG_g_stActualVignette.szName[0x104]);
-        VIG_fn_vDisplayVignette(1);
-        VIG_g_stActualVignette.a_xBorderBlend[0] = 0.0f;
-        VIG_g_stActualVignette.a_xBorderBlend[1] = 0.0f;
-        VIG_g_stActualVignette.a_xBorderBlend[2] = 0.0f;
-        VIG_g_stActualVignette.a_xBorderBlend[3] = 150.0f / 255.0f;
-        VIG_g_stActualVignette.a_xBackgroundBlend[0] = 0.0f;
-        VIG_g_stActualVignette.a_xBackgroundBlend[1] = 0.0f;
-        VIG_g_stActualVignette.a_xBackgroundBlend[2] = 0.0f;
-        VIG_g_stActualVignette.a_xBackgroundBlend[3] = 0.0f;
-        VIG_g_stActualVignette.a_xCornerBlend[0][0] = 49.0f / 255.0f;
-        VIG_g_stActualVignette.a_xCornerBlend[0][1] = 149.0f / 255.0f;
-        VIG_g_stActualVignette.a_xCornerBlend[0][2] = 190.0f / 255.0f;
-        VIG_g_stActualVignette.a_xCornerBlend[0][3] = 0.0f;
-        VIG_g_stActualVignette.a_xCornerBlend[1][0] = 49.0f / 255.0f;
-        VIG_g_stActualVignette.a_xCornerBlend[1][1] = 149.0f / 255.0f;
-        VIG_g_stActualVignette.a_xCornerBlend[1][2] = 190.0f / 255.0f;
-        VIG_g_stActualVignette.a_xCornerBlend[1][3] = 0.0f;
-        VIG_g_stActualVignette.a_xCornerBlend[2][0] = 35.0f / 255.0f;
-        VIG_g_stActualVignette.a_xCornerBlend[2][1] = 69.0f / 255.0f;
-        VIG_g_stActualVignette.a_xCornerBlend[2][2] = 79.0f / 255.0f;
-        VIG_g_stActualVignette.a_xCornerBlend[2][3] = 0.0f;
-        VIG_g_stActualVignette.a_xCornerBlend[3][0] = 35.0f / 255.0f;
-        VIG_g_stActualVignette.a_xCornerBlend[3][1] = 69.0f / 255.0f;
-        VIG_g_stActualVignette.a_xCornerBlend[3][2] = 79.0f / 255.0f;
-        VIG_g_stActualVignette.a_xCornerBlend[3][3] = 0.0f;
-        VIG_g_stActualVignette.ulBarXStart = 151 * (unsigned long)VIG_g_stActualVignette.lBufferDimC / 640;
-        VIG_g_stActualVignette.ulBarYStart = 412 * (unsigned long)VIG_g_stActualVignette.lBufferDim8 / 480;
-        VIG_g_stActualVignette.ulBarXEnd = 501 * (unsigned long)VIG_g_stActualVignette.lBufferDimC / 640;
-        VIG_g_stActualVignette.ulProgressBarLastPos = 0;
-        VIG_g_stActualVignette.ulProgressBarCurPos = 0;
-        VIG_g_stActualVignette.ulBarYEnd = 429 * (unsigned long)VIG_g_stActualVignette.lBufferDim8 / 480;
-        VIG_g_stActualVignette.ulProgressBarDivisor = 3;
-        VIG_g_stActualVignette.ulProgressBarAccum = 0;
-        VIG_fn_vAddBarToVignette();
-        VIG_g_stActualVignette.ucProgressBarEnabled = 1;
-        VIG_fn_vAddToProgressBar(1);
-        VIG_fn_vRefreshActualVignette();
-    }
+    VIG_fn_vLoadVignetteInStructure(&VIG_g_stActualVignette.szName[0x104]);
+    VIG_fn_vDisplayVignette(1);
+    VIG_g_stActualVignette.a_xBorderBlend[0] = 0.0f;
+    VIG_g_stActualVignette.a_xBorderBlend[1] = 0.0f;
+    VIG_g_stActualVignette.a_xBorderBlend[2] = 0.0f;
+    VIG_g_stActualVignette.a_xBorderBlend[3] = 150.0f / 255.0f;
+    VIG_g_stActualVignette.a_xBackgroundBlend[0] = 0.0f;
+    VIG_g_stActualVignette.a_xBackgroundBlend[1] = 0.0f;
+    VIG_g_stActualVignette.a_xBackgroundBlend[2] = 0.0f;
+    VIG_g_stActualVignette.a_xBackgroundBlend[3] = 0.0f;
+    VIG_g_stActualVignette.a_xCornerBlend[0][0] = 49.0f / 255.0f;
+    VIG_g_stActualVignette.a_xCornerBlend[0][1] = 149.0f / 255.0f;
+    VIG_g_stActualVignette.a_xCornerBlend[0][2] = 190.0f / 255.0f;
+    VIG_g_stActualVignette.a_xCornerBlend[0][3] = 0.0f;
+    VIG_g_stActualVignette.a_xCornerBlend[1][0] = 49.0f / 255.0f;
+    VIG_g_stActualVignette.a_xCornerBlend[1][1] = 149.0f / 255.0f;
+    VIG_g_stActualVignette.a_xCornerBlend[1][2] = 190.0f / 255.0f;
+    VIG_g_stActualVignette.a_xCornerBlend[1][3] = 0.0f;
+    VIG_g_stActualVignette.a_xCornerBlend[2][0] = 35.0f / 255.0f;
+    VIG_g_stActualVignette.a_xCornerBlend[2][1] = 69.0f / 255.0f;
+    VIG_g_stActualVignette.a_xCornerBlend[2][2] = 79.0f / 255.0f;
+    VIG_g_stActualVignette.a_xCornerBlend[2][3] = 0.0f;
+    VIG_g_stActualVignette.a_xCornerBlend[3][0] = 35.0f / 255.0f;
+    VIG_g_stActualVignette.a_xCornerBlend[3][1] = 69.0f / 255.0f;
+    VIG_g_stActualVignette.a_xCornerBlend[3][2] = 79.0f / 255.0f;
+    VIG_g_stActualVignette.a_xCornerBlend[3][3] = 0.0f;
+    VIG_g_stActualVignette.ulBarXStart = 151 * (unsigned long)VIG_g_stActualVignette.lBufferDimC / 640;
+    VIG_g_stActualVignette.ulBarYStart = 412 * (unsigned long)VIG_g_stActualVignette.lBufferDim8 / 480;
+    VIG_g_stActualVignette.ulBarXEnd = 501 * (unsigned long)VIG_g_stActualVignette.lBufferDimC / 640;
+    VIG_g_stActualVignette.ulProgressBarLastPos = 0;
+    VIG_g_stActualVignette.ulProgressBarCurPos = 0;
+    VIG_g_stActualVignette.ulBarYEnd = 429 * (unsigned long)VIG_g_stActualVignette.lBufferDim8 / 480;
+    VIG_g_stActualVignette.ulProgressBarDivisor = 3;
+    VIG_g_stActualVignette.ulProgressBarAccum = 0;
+    VIG_fn_vAddBarToVignette();
+    VIG_g_stActualVignette.ucProgressBarEnabled = 1;
+    VIG_fn_vAddToProgressBar(1);
+    VIG_fn_vRefreshActualVignette();
     PLD_M_vRead(unsigned long, ulClass);
     g_bFrozenWhenStart = (unsigned char)ulClass;
-    if (fn_bDoTransition())
-    {
-        memcpy(gs_a_p_stTexturesOfLastLevel, GLI_gs_aDEFTableOfTextureAlreadyRead, sizeof(gs_a_p_stTexturesOfLastLevel));
-        memcpy(gs_a_ulMemoryChannelsOfLastLevel, GLI_gs_aDEFTableOfTextureMemoryChannels, sizeof(gs_a_ulMemoryChannelsOfLastLevel));
-    }
     PLD_M_vRead(unsigned long, ulNbTextures);
     for (i = ulNbTextures; i < GLI_C_lNbMaxTextures; i++)
         GLI_gs_aDEFTableOfTextureAlreadyRead[i] = NULL;
@@ -591,12 +553,7 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
         PLD_M_vRead(struct GLI_tdstTexture_ *, GLI_BIG_GLOBALS->p_stOverLightTexture);
     }
     GLI_vInitLightMap(GLI_g_p_stLightMapTexture);
-    if (fn_bLevelHadTransitionMemory())
-    {
-        p_cAddress += 16;
-        PLD_M_vRead(struct HIE_tdstSuperObject_ *, SECT_hNewFatherSector);
-    }
-    else if (!fn_bLevelHasTransitionMemory())
+    if (!fn_bLevelHasTransitionMemory())
     {
         PLD_M_vRead(struct HIE_tdstSuperObject_ *, gp_stActualWorld);
         PLD_M_vRead(struct HIE_tdstSuperObject_ *, gp_stDynamicWorld);
@@ -625,13 +582,12 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
     PLD_fn_vReadStruct(eStructAlwaysActiveCharactersList, 1, &p_cAddress, &g_stEngineStructure.hAlwaysActiveCharactersList);
     if (!fn_bLevelHasTransitionMemory())
         PLD_fn_vReadStruct(eStructMainCharacterList, 1, &p_cAddress, &g_stEngineStructure.hMainCharacterList);
-    if (!fn_bLevelHadTransitionMemory())
-        g_stEngineStructure.h_StdCamCaracter = *(struct HIE_tdstSuperObject_ **)p_cAddress;
+    g_stEngineStructure.h_StdCamCaracter = *(struct HIE_tdstSuperObject_ **)p_cAddress;
     p_cAddress += 4;
     PLD_M_vRead(unsigned long, g_stEngineStructure.ulNumberOfSOLAllocated);
     PLD_M_vRead(unsigned long, g_stEngineStructure.ulNumberOfSOLLoaded);
     PLD_M_vRead(struct tdstSuperObjectLinks_ **, g_stEngineStructure.p_hSOL);
-    PLD_M_vRead(struct CINE_Manager_ *, g_stNewCineManager);
+    PLD_M_vRead(struct CINE_Manager_ *, hNewCineManager);
     g_stEngineStructure.ucCurrentLevel = *(unsigned char *)p_cAddress;
     p_cAddress++;
     IPO_g_ucNumberOfRLITables = *(unsigned char *)p_cAddress;
@@ -668,38 +624,23 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
     }
     if (fn_bLevelHasTransitionMemory() == TRUE)
     {
-        if (!fn_bLevelHadTransitionMemory())
+        HIE_M_ForEachMovingChildOf(gp_stDynamicWorld, hSuperObject, hNextSuperObject, lIndex)
         {
-            g_iNbPersoOfFixInDynamicHierarchy = 0;
-            HIE_M_ForEachMovingChildOf(gp_stDynamicWorld, hSuperObject, hNextSuperObject, lIndex)
+            if (hSuperObject->ulTypeOfLinkedObject == HIE_C_ulActor)
             {
-                if (hSuperObject->ulTypeOfLinkedObject == HIE_C_ulActor)
-                {
-                    struct HIE_tdstSuperObject_ *hFather;
+                struct HIE_tdstSuperObject_ *hFather;
 
-                    gp_stPersoInDynamicHierarchy[g_iNbPersoOfFixInDynamicHierarchy] = hSuperObject;
-                    g_iNbPersoOfFixInDynamicHierarchy++;
-                    hFather = gp_stNewDynamicWorld;
-                    HIE_M_vAddTail(hFather, hSuperObject);
-                }
-            }
-            gp_stDynamicWorld = gp_stNewDynamicWorld;
-            for (i = 0; i < g_NbPersoWithSettingsInFix; i++)
-            {
-                g_a_SettingsOfPerso[i].hCharacter->hLinkedObject.p_stCharacter->h_3dData->stGLIObjectMatrix = g_a_SettingsOfPerso[i].tdstMatrix;
-                g_a_SettingsOfPerso[i].hCharacter->ulFlags = g_a_SettingsOfPerso[i].ulFlags;
-                g_a_SettingsOfPerso[i].hCharacter->fTransparenceLevel = g_a_SettingsOfPerso[i].ucTransparency;
-                PLD_fn_pstGetPerso(g_a_SettingsOfPerso[i].hCharacter)->h_3dData->ucTransparency = g_a_SettingsOfPerso[i].ucTransparency;
+                hFather = hNewDynamicWorld;
+                HIE_M_vAddTail(hFather, hSuperObject);
             }
         }
-        else
+        gp_stDynamicWorld = hNewDynamicWorld;
+        for (i = 0; i < g_NbPersoWithSettingsInFix; i++)
         {
-            for (i = 0; i < g_NbPersoWithSettingsInFix; i++)
-            {
-                if (g_a_SettingsOfPerso[i].hCharacter->hLinkedObject.p_stCharacter->h_Brain && !g_a_SettingsOfPerso[i].hCharacter->hLinkedObject.p_stCharacter->h_Brain->bActiveDuringTransition)
-                    g_a_SettingsOfPerso[i].hCharacter->hLinkedObject.p_stCharacter->h_3dData->stGLIObjectMatrix = g_a_SettingsOfPerso[i].tdstMatrix;
-                fn_v3dDataInitValueSAI(g_a_SettingsOfPerso[i].hCharacter->hLinkedObject.p_stCharacter->h_3dData);
-            }
+            g_a_SettingsOfPerso[i].hCharacter->hLinkedObject.p_stCharacter->h_3dData->stGLIObjectMatrix = g_a_SettingsOfPerso[i].tdstMatrix;
+            g_a_SettingsOfPerso[i].hCharacter->ulFlags = g_a_SettingsOfPerso[i].ulFlags;
+            g_a_SettingsOfPerso[i].hCharacter->fTransparenceLevel = g_a_SettingsOfPerso[i].ucTransparency;
+            PLD_fn_pstGetPerso(g_a_SettingsOfPerso[i].hCharacter)->h_3dData->ucTransparency = g_a_SettingsOfPerso[i].ucTransparency;
         }
     }
     else
@@ -774,12 +715,10 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
         PLD_fn_vSetSoundEvent(p_cTransitStart, d_ulSoundEvents[i]);
     for (i = ulNbSoundEventsForTransit; i < ulNbSoundEvents; i++)
         PLD_fn_vSetSoundEvent(p_cStart, d_ulSoundEvents[i]);
-    if (!fn_bLevelHadTransitionMemory())
-        VIG_fn_vAddToProgressBar(1);
+    VIG_fn_vAddToProgressBar(1);
     HMU_fn_vSetMemoriesInLevelMode();
     GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetLevelNormalMemoryBlock());
-    if (!fn_bDoTransition())
-        g_stEngineStructure.stCineManager = g_stNewCineManager;
+    g_stEngineStructure.stCineManager = hNewCineManager;
     SND_fn_bDesInitDataLoadSnd();
 }
 
@@ -827,22 +766,11 @@ void PLD_fn_vUnLoadLevel(void)
 
 void PLD_fn_vUnLoadTransition(void)
 {
-    struct GLI_tdstTexture_ *a_p_stTexture[GLI_C_lNbMaxTextures];
-    unsigned long a_ulMemoryChannel[GLI_C_lNbMaxTextures];
     char szTransitIdentifier[9] = "transit ";
     long lTransitionNumber;
     long lAreaToFree;
 
     lTransitionNumber = fn_lGetTransitionBloc();
-    if (fn_bDoTransition())
-    {
-        memcpy(a_p_stTexture, GLI_gs_aDEFTableOfTextureAlreadyRead, sizeof(a_p_stTexture));
-        memcpy(a_ulMemoryChannel, GLI_gs_aDEFTableOfTextureMemoryChannels, sizeof(a_ulMemoryChannel));
-        memcpy(GLI_gs_aDEFTableOfTextureAlreadyRead, gs_a_p_stTexturesOfLastLevel, sizeof(a_p_stTexture));
-        memcpy(GLI_gs_aDEFTableOfTextureMemoryChannels, gs_a_ulMemoryChannelsOfLastLevel, sizeof(a_ulMemoryChannel));
-    }
-    if (fn_bDoTransition())
-        lTransitionNumber = (lTransitionNumber == 1) ? 2 : 1;
     lAreaToFree = (lTransitionNumber == 2) ? E_TransitionAreaOdd : E_TransitionAreaEven;
     if (lTransitionNumber == 2)
     {
@@ -857,11 +785,6 @@ void PLD_fn_vUnLoadTransition(void)
     szTransitIdentifier[7] = (char)('0' + lTransitionNumber);
     SND_fn_bUnloadBank(szTransitIdentifier);
     MNC_fn_pcUnLoadArea(lAreaToFree);
-    if (fn_bDoTransition())
-    {
-        memcpy(GLI_gs_aDEFTableOfTextureAlreadyRead, a_p_stTexture, sizeof(a_p_stTexture));
-        memcpy(GLI_gs_aDEFTableOfTextureMemoryChannels, a_ulMemoryChannel, sizeof(a_ulMemoryChannel));
-    }
 }
 
 void PLD_fn_vUnLoadFix(void)

@@ -50,9 +50,6 @@ unsigned long GLI_g_ulAdapter;
 unsigned char GLI_g_bTnL;
 unsigned char GLI_g_bTexturesCompressed;
 unsigned char GLI_g_bTrilinear;
-unsigned char *GLI_g_d_ucLastObjectIsInTransition;
-long GLI_g_lNbLastObjectsWithBuffers;
-ACP_tdxHandleOfObject *GLI_g_d_hLastObjectsWithBuffers;
 static struct _stTimerCount  gs_stLastFrameCount;
 static struct _stTimerCount  gs_stCurrentFrameCount;
 static short                 gs_wFrameTimer;
@@ -492,8 +489,6 @@ void GLI_vFreeVertexBuffersOfAllObjects(void)
     p_hLast = GLI_g_d_hObjectsWithBuffers + GLI_g_lNbObjectsWithBuffers;
     for (i = 0, p_hObject = GLI_g_d_hObjectsWithBuffers; p_hObject < p_hLast; i++, p_hObject++)
     {
-        if (fn_bLevelHasTransitionMemory() && GLI_g_d_ucObjectIsInTransition[i] && fn_bDoTransition())
-            continue;
         if (*p_hObject != NULL)
             GLI_DRV_vFreeVertexBuffersForElementsInObject(*p_hObject, 1);
     }
@@ -502,22 +497,6 @@ void GLI_vFreeVertexBuffersOfAllObjects(void)
     GLI_vClearWaterFx();
     GLI_vClearGrassFx();
     GLI_vClearFireFx();
-}
-
-void GLI_vFreeVertexBuffersOfLastTransition(void)
-{
-    ACP_tdxHandleOfObject *p_hObject;
-    ACP_tdxHandleOfObject *p_hLast;
-    long i;
-
-    i = 0;
-    p_hObject = GLI_g_d_hLastObjectsWithBuffers;
-    p_hLast = p_hObject + GLI_g_lNbLastObjectsWithBuffers;
-    for (; p_hObject < p_hLast; p_hObject++, i++)
-    {
-        if (GLI_g_d_ucLastObjectIsInTransition[i] && *p_hObject != NULL)
-            GLI_DRV_vFreeVertexBuffersForElementsInObject(*p_hObject, 1);
-    }
 }
 
 void __cdecl GLI_vParseDisplayMode(char *p_szMode)

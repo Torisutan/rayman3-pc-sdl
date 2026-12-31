@@ -159,8 +159,6 @@ long fn_s32ObjectTypeAnimationSwitch(long s32_ObjectId, long s32_InfoId)
     struct tdstDynam_ *h_Dynam;
 
     s32_Answer = 0;
-    if (fn_bIsTransitionRunning())
-        return 0;
 
     if (s32_InfoId != -1 && fn_hGetSuperObjectActorHandle(s32_ObjectId))
     {
