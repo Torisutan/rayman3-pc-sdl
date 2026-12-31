@@ -17,6 +17,40 @@ struct HIE_tdstSuperObject_;
 struct MTH3D_tdstVector_;
 
 #define GLI_C_ulNbDelayedSprites 1024
+#define GLI_C_ulNbSpriteVertices 4000    /* of the dynamic buffer */
+
+/* leaves the function if it cannot; the user of the macros includes PC_DeviceState.h */
+#define GLI_M_vLockSpriteVertices(_lNb) \
+    if (((GLI_g_ulNextSpriteVertex + (_lNb)) & ~3) <= GLI_C_ulNbSpriteVertices) \
+    { \
+        if (FAILED(GLI_g_p_stDynamicVertexBuffer->lpVtbl->Lock(GLI_g_p_stDynamicVertexBuffer, 0, 0, (BYTE **)&GLI_g_d_stSpriteVertices, D3DLOCK_NOOVERWRITE))) \
+        { \
+            GLI_g_d_stSpriteVertices = NULL; \
+            return; \
+        } \
+    } \
+    else \
+    { \
+        GLI_g_lCurrentVertexBuffer = 1 - GLI_g_lCurrentVertexBuffer; \
+        if (FAILED(GLI_g_p_stDynamicVertexBuffer->lpVtbl->Lock(GLI_g_p_stDynamicVertexBuffer, 0, 0, (BYTE **)&GLI_g_d_stSpriteVertices, D3DLOCK_DISCARD))) \
+        { \
+            GLI_g_d_stSpriteVertices = NULL; \
+            return; \
+        } \
+        GLI_g_ulNextSpriteVertex = 0; \
+        GLI_g_ulFirstSpriteVertex = 0; \
+    }
+
+#define GLI_M_vResetTextureTransform() \
+    if (GLI_g_bTextureTransformIsOff) \
+    { \
+        if (GLI_g_a_stTextureStages[0].xTextureTransformFlags != 0.0f) \
+        { \
+            GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE); \
+            GLI_g_a_stTextureStages[0].xTextureTransformFlags = 0.0f; \
+        } \
+        GLI_g_bTextureTransformIsOff = FALSE; \
+    }
 
 /* cType of a delayed sprite */
 #define GLI_C_cSpriteLookat   0

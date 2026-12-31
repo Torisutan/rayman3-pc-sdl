@@ -44,7 +44,6 @@ unsigned char            g_bHasTextureAnimationFinished;
 unsigned char            g_bTakeCareOfAnimationCoordination;
 unsigned char            g_bOneShotAnim;
 
-#define C_SpriteVertices 4000
 #define C_ScreenVertices 1000
 typedef struct GLI_tdstScreenVertex_ {
     float xX;
@@ -70,42 +69,10 @@ BOOL                     GLI_g_bCinemascopeMaterialIsInit;
 struct GLI_tdstMaterial_ GLI_g_stCinemascopeMaterial;
 
 #define GLI_M_vTestSpriteVertices(_lNb) \
-    if (((GLI_g_ulNextSpriteVertex + (_lNb)) & ~3) >= C_SpriteVertices) \
+    if (((GLI_g_ulNextSpriteVertex + (_lNb)) & ~3) >= GLI_C_ulNbSpriteVertices) \
     { \
         GLI_g_ulNextSpriteVertex = 0; \
         GLI_g_ulFirstSpriteVertex = 0; \
-    }
-
-#define GLI_M_vLockSpriteVertices(_lNb) \
-    if (((GLI_g_ulNextSpriteVertex + (_lNb)) & ~3) <= C_SpriteVertices) \
-    { \
-        if (FAILED(GLI_g_p_stDynamicVertexBuffer->lpVtbl->Lock(GLI_g_p_stDynamicVertexBuffer, 0, 0, (BYTE **)&GLI_g_d_stSpriteVertices, D3DLOCK_NOOVERWRITE))) \
-        { \
-            GLI_g_d_stSpriteVertices = NULL; \
-            return; \
-        } \
-    } \
-    else \
-    { \
-        GLI_g_lCurrentVertexBuffer = 1 - GLI_g_lCurrentVertexBuffer; \
-        if (FAILED(GLI_g_p_stDynamicVertexBuffer->lpVtbl->Lock(GLI_g_p_stDynamicVertexBuffer, 0, 0, (BYTE **)&GLI_g_d_stSpriteVertices, D3DLOCK_DISCARD))) \
-        { \
-            GLI_g_d_stSpriteVertices = NULL; \
-            return; \
-        } \
-        GLI_g_ulNextSpriteVertex = 0; \
-        GLI_g_ulFirstSpriteVertex = 0; \
-    }
-
-#define GLI_M_vResetTextureTransform() \
-    if (GLI_g_bTextureTransformIsOff) \
-    { \
-        if (GLI_g_a_stTextureStages[0].xTextureTransformFlags != 0.0f) \
-        { \
-            GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE); \
-            GLI_g_a_stTextureStages[0].xTextureTransformFlags = 0.0f; \
-        } \
-        GLI_g_bTextureTransformIsOff = FALSE; \
     }
 
 #define GLI_M_vDrawSpriteQuad() \
@@ -235,7 +202,7 @@ void GLI_vEnableDepthTest(void)
 
 void GLI_vLockSpriteVertices(unsigned long ulNbVertices)
 {
-    if (GLI_g_ulNextSpriteVertex + ulNbVertices < C_SpriteVertices)
+    if (GLI_g_ulNextSpriteVertex + ulNbVertices < GLI_C_ulNbSpriteVertices)
     {
         if (GLI_g_hWorldSpriteTexture == GLI_BIG_GLOBALS->hCurrentMaterial->a_stMultiMaterial[0].pst_Texture)
             return;
@@ -283,7 +250,7 @@ void GLI_vCreateDynamicBuffers(void)
 
     if (!GLI_bIsTnL())
     ulUsage = D3DUSAGE_DYNAMIC | D3DUSAGE_SOFTWAREPROCESSING | D3DUSAGE_WRITEONLY;
-    hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, C_SpriteVertices * sizeof(struct GLI_tdstSpriteVertex_), ulUsage, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1, D3DPOOL_DEFAULT, &GLI_g_p_stDynamicVertexBuffer);
+    hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, GLI_C_ulNbSpriteVertices * sizeof(struct GLI_tdstSpriteVertex_), ulUsage, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1, D3DPOOL_DEFAULT, &GLI_g_p_stDynamicVertexBuffer);
     if (FAILED(hr))
     {
         GLI_vReportD3DError(hr);
@@ -328,7 +295,7 @@ void GLI_vCreateDynamicBuffers(void)
             return;
         }
         if (GLI_g_p_stQuadIndexBuffer == NULL)
-            GLI_g_p_stQuadIndexBuffer = GLI_p_stCreateQuadIndexBuffer(C_SpriteVertices / 4);
+            GLI_g_p_stQuadIndexBuffer = GLI_p_stCreateQuadIndexBuffer(GLI_C_ulNbSpriteVertices / 4);
 
         return;
     }
@@ -596,7 +563,7 @@ void GLI_vEndWorldSprites(void)
             GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, ulNbVertices, 0, ulNbVertices / 2);
             GLI_g_bLightingIsOff = FALSE;
             GLI_g_ulFirstSpriteVertex = GLI_g_ulNextSpriteVertex;
-            if (((GLI_g_ulNextSpriteVertex + 4) & ~3) >= C_SpriteVertices)
+            if (((GLI_g_ulNextSpriteVertex + 4) & ~3) >= GLI_C_ulNbSpriteVertices)
             {
                 GLI_g_ulNextSpriteVertex = 0;
                 GLI_g_ulFirstSpriteVertex = 0;

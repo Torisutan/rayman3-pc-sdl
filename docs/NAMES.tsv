@@ -1049,3 +1049,4 @@ FUN_00433a40	f_vCloseStream	use
 FUN_0043a5b0	f_p_fTakeSamples	use
 FUN_00441d70	TXT_bAfficheMessage	use
 FUN_0046fed0	GLI_DRV_vFlipDeviceWithSyncro	use
+FUN_004a7fd0	Toby_InitAll	use

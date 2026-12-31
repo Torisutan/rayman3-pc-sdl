@@ -1,8 +1,11 @@
 #ifndef __AGO_TOBIES_H__
 #define __AGO_TOBIES_H__
 
+#include "MTH/MTH3d.h"
+
 struct GLI_tdstMaterial_;
-struct MTH3D_tdstVector_;
+
+#define TOBY_C_ulNbTobies 5
 
 struct _Toby_ {
     unsigned int NbAllocatedSegments;
@@ -12,12 +15,12 @@ struct _Toby_ {
 };
 
 struct _TobyContainer_ {
-    struct _Toby_ pTobies[5];
+    struct _Toby_ pTobies[TOBY_C_ulNbTobies];
 };
 
 struct _Toby_Part_ {
-    float pStart[4];
-    float pEnd[4];
+    struct MTH3D_tdstVector_ stStart;
+    struct MTH3D_tdstVector_ stEnd;
 };
 
 extern float AGO2_g_pfCosTable[512];
