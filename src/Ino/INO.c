@@ -675,7 +675,7 @@ void __cdecl INO_PC_fn_vInitForceFeedBack(INO_stForceFeedBack *_p_stFFB)
     _p_stFFB->m_stEffect.dwGain = DI_FFNOMINALMAX;
     _p_stFFB->m_stEffect.dwTriggerButton = DIEB_NOTRIGGER;
     _p_stFFB->m_stEffect.dwTriggerRepeatInterval = 0;
-    _p_stFFB->m_stEffect.cAxes = 2;
+    _p_stFFB->m_stEffect.cAxes = sizeof(INO_PC_g_a2_dwEffectAxes) / sizeof(INO_PC_g_a2_dwEffectAxes[0]);
     _p_stFFB->m_stEffect.rgdwAxes = INO_PC_g_a2_dwEffectAxes;
     _p_stFFB->m_stEffect.rglDirection = INO_PC_g_a2_lEffectDirection;
     _p_stFFB->m_stEffect.cbTypeSpecificParams = sizeof(DICONSTANTFORCE);
@@ -1108,24 +1108,6 @@ short __cdecl INO_PC_wSetupMouseDI(struct stDevice *pDevice)
     lType = INO_PC_wAcquireDeviceAndGetCaps(pDevice);
     if (lType == 0)
         return 0;
-    switch (GET_DIDEVICE_SUBTYPE(lType))
-    {
-    case 2:
-        pDevice->m_uwSubType = 0x0400;
-        break;
-    case 4:
-        pDevice->m_uwSubType = 0x0700;
-        break;
-    case 5:
-        pDevice->m_uwSubType = 0x0500;
-        break;
-    case 3:
-        pDevice->m_uwSubType = 0x0600;
-        break;
-    default:
-        pDevice->m_uwSubType = 0;
-        break;
-    }
 
     for (i = 0; i < 3; i++)
     {
@@ -1364,16 +1346,12 @@ short __cdecl INO_PC_wTranslateScanCodeToAscii(short sScan, struct stDevice *pDe
         INO_PC_aucToAsciiKeyState[VK_CAPITAL] = (unsigned char)(GetKeyState(VK_CAPITAL) & 1);
 
         iResult = ToAsciiEx(uVirtKey, sScan, INO_PC_aucToAsciiKeyState, &wChar, 0, INO_PC_g_hKeyboardLayout);
-        switch (iResult) {
-        case 0:
-            return 0;
-        case 1:
+        if (iResult == 1)
             return wChar & 0xFF;
-        case 2:
+        /* two characters: an accent without its letter */
+        if (iResult == 2)
             return 0;
-        default:
-            return iResult;
-        }
+        return iResult;
     }
     return 0;
 }
@@ -1646,7 +1624,6 @@ short INO_PC_wSetupJoystickDI(struct stDevice *pDevice)
 {
     short                      wSlot;
     long                       lType;
-    unsigned long              ulSubType;
     short                      i;
     unsigned long              aulObj[INO_C_wNbMaxAxis];
     struct INO_PC_tdstAxisDeviceCaps_ *pCaps;
@@ -1675,71 +1652,12 @@ short INO_PC_wSetupJoystickDI(struct stDevice *pDevice)
     stDeadZone.diph.dwHeaderSize = sizeof(struct DIPROPHEADER);
     stDeadZone.diph.dwObj = 0;
     stDeadZone.diph.dwHow = DIPH_DEVICE;
-    stDeadZone.dwData = 1000;
+    stDeadZone.dwData = INO_C_ulDeadZone;
     IDirectInputDevice8_SetProperty(INO_PC_SLOT_DIDEV(wSlot), DIPROP_DEADZONE, &stDeadZone.diph);
 
     lType = INO_PC_wAcquireDeviceAndGetCaps(pDevice);
     if (lType == 0)
         return 0;
-
-    ulSubType = GET_DIDEVICE_SUBTYPE(lType);
-    switch (GET_DIDEVICE_TYPE(lType))
-    {
-    case DI8DEVTYPE_JOYSTICK:
-        switch (ulSubType)
-        {
-        case DI8DEVTYPEJOYSTICK_LIMITED:
-        case DI8DEVTYPEJOYSTICK_STANDARD:
-            pDevice->m_uwSubType = 0x0200;
-            break;
-        default:
-            pDevice->m_uwSubType = 0;
-            break;
-        }
-        break;
-    case DI8DEVTYPE_GAMEPAD:
-        switch (ulSubType)
-        {
-        case DI8DEVTYPEGAMEPAD_LIMITED:
-        case DI8DEVTYPEGAMEPAD_STANDARD:
-            pDevice->m_uwSubType = 0x0200;
-            break;
-        default:
-            pDevice->m_uwSubType = 0;
-            break;
-        }
-        break;
-    case DI8DEVTYPE_FLIGHT:
-        switch (ulSubType)
-        {
-        case DI8DEVTYPEFLIGHT_LIMITED:
-        case DI8DEVTYPEFLIGHT_STICK:
-            pDevice->m_uwSubType = 0x0100;
-            break;
-        default:
-            pDevice->m_uwSubType = 0;
-            break;
-        }
-        break;
-    case DI8DEVTYPE_DRIVING:
-        switch (ulSubType)
-        {
-        case DI8DEVTYPEDRIVING_LIMITED:
-        case DI8DEVTYPEDRIVING_COMBINEDPEDALS:
-        case DI8DEVTYPEDRIVING_DUALPEDALS:
-        case DI8DEVTYPEDRIVING_THREEPEDALS:
-        case DI8DEVTYPEDRIVING_HANDHELD:
-            pDevice->m_uwSubType = 0x0300;
-            break;
-        default:
-            pDevice->m_uwSubType = 0;
-            break;
-        }
-        break;
-    default:
-        pDevice->m_uwSubType = 0;
-        break;
-    }
 
     for (i = 0; i < INO_C_wNbMaxAxis; i++)
     {

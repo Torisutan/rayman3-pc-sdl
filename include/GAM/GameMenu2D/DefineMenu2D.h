@@ -5,6 +5,10 @@ struct GLI_tdstMaterial_;
 
 #define C_NbEnv 10              /* the game as a whole, then its nine worlds */
 #define C_NbFileEntries 100
+#define C_NbFilesOnPage 3        /* lines a page shows, the others are scrolled to */
+#define C_NbLinesOnPage 4
+#define C_NbArcadeGames 9
+#define C_NbLessons 9
 
 /* g_2DMenuID */
 enum {

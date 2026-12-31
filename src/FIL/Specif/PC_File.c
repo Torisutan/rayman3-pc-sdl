@@ -329,10 +329,10 @@ void FIL_fn_vHalvePictureWidth(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ 
             if (ulFormat == FIL_C_ulFormat1555)
             {
                 ulAlpha = ((p_ulSrc[0] & 0xFF000000) == 0xFF000000 && (p_ulSrc[1] & 0xFF000000) == 0xFF000000) ? 0xFF000000 : 0;
-                *p_ulDst = (((p_ulSrc[1] >> 1) & 0x7F7F7F) + ((p_ulSrc[0] >> 1) & 0x7F7F7F)) | ulAlpha;
+                *p_ulDst = (((p_ulSrc[1] >> 1) & FIL_C_ulHalf888) + ((p_ulSrc[0] >> 1) & FIL_C_ulHalf888)) | ulAlpha;
             }
             else
-                *p_ulDst = ((p_ulSrc[1] >> 1) & 0x7F7F7F7F) + ((p_ulSrc[0] >> 1) & 0x7F7F7F7F);
+                *p_ulDst = ((p_ulSrc[1] >> 1) & FIL_C_ulHalf8888) + ((p_ulSrc[0] >> 1) & FIL_C_ulHalf8888);
             p_ulDst++;
             p_ulSrc += 2;
         }
@@ -341,7 +341,7 @@ void FIL_fn_vHalvePictureWidth(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ 
     {
         while (p_uwDst < p_uwEnd)
         {
-            *p_uwDst = ((p_uwSrc[1] >> 1) & 0x7BEF) + ((p_uwSrc[0] >> 1) & 0x7BEF);
+            *p_uwDst = ((p_uwSrc[1] >> 1) & FIL_C_uwHalf565) + ((p_uwSrc[0] >> 1) & FIL_C_uwHalf565);
             p_uwDst++;
             p_uwSrc += 2;
         }
@@ -350,7 +350,7 @@ void FIL_fn_vHalvePictureWidth(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ 
     {
         while (p_uwDst < p_uwEnd)
         {
-            *p_uwDst = ((p_uwSrc[1] >> 1) & 0x7777) + ((p_uwSrc[0] >> 1) & 0x7777);
+            *p_uwDst = ((p_uwSrc[1] >> 1) & FIL_C_uwHalf4444) + ((p_uwSrc[0] >> 1) & FIL_C_uwHalf4444);
             p_uwDst++;
             p_uwSrc += 2;
         }
@@ -359,7 +359,7 @@ void FIL_fn_vHalvePictureWidth(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ 
     {
         while (p_uwDst < p_uwEnd)
         {
-            *p_uwDst = (((p_uwSrc[1] >> 1) & 0x3DEF) + ((p_uwSrc[0] >> 1) & 0x3DEF)) | (p_uwSrc[0] & p_uwSrc[1] & 0x8000);
+            *p_uwDst = (((p_uwSrc[1] >> 1) & FIL_C_uwHalf1555) + ((p_uwSrc[0] >> 1) & FIL_C_uwHalf1555)) | (p_uwSrc[0] & p_uwSrc[1] & FIL_C_uwAlpha1555);
             p_uwDst++;
             p_uwSrc += 2;
         }
@@ -434,10 +434,10 @@ void FIL_fn_vHalvePictureHeight(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_
                 if (ulFormat == FIL_C_ulFormat1555)
                 {
                     ulAlpha = ((p_ulSrc[0] & 0xFF000000) == 0xFF000000 && (p_ulSrc[p_stSource->ulWidth] & 0xFF000000) == 0xFF000000) ? 0xFF000000 : 0;
-                    *p_ulDst = (((p_ulSrc[p_stSource->ulWidth] >> 1) & 0x7F7F7F) + ((p_ulSrc[0] >> 1) & 0x7F7F7F)) | ulAlpha;
+                    *p_ulDst = (((p_ulSrc[p_stSource->ulWidth] >> 1) & FIL_C_ulHalf888) + ((p_ulSrc[0] >> 1) & FIL_C_ulHalf888)) | ulAlpha;
                 }
                 else
-                    *p_ulDst = ((p_ulSrc[p_stSource->ulWidth] >> 1) & 0x7F7F7F7F) + ((p_ulSrc[0] >> 1) & 0x7F7F7F7F);
+                    *p_ulDst = ((p_ulSrc[p_stSource->ulWidth] >> 1) & FIL_C_ulHalf8888) + ((p_ulSrc[0] >> 1) & FIL_C_ulHalf8888);
                 p_ulDst++;
                 p_ulSrc++;
             }
@@ -450,7 +450,7 @@ void FIL_fn_vHalvePictureHeight(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_
         {
             for (x = 0; x < (long)ulWidth; x++)
             {
-                *p_uwDst = ((p_uwSrc[p_stSource->ulWidth] >> 1) & 0x7BEF) + ((p_uwSrc[0] >> 1) & 0x7BEF);
+                *p_uwDst = ((p_uwSrc[p_stSource->ulWidth] >> 1) & FIL_C_uwHalf565) + ((p_uwSrc[0] >> 1) & FIL_C_uwHalf565);
                 p_uwDst++;
                 p_uwSrc++;
             }
@@ -463,7 +463,7 @@ void FIL_fn_vHalvePictureHeight(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_
         {
             for (x = 0; x < (long)ulWidth; x++)
             {
-                *p_uwDst = ((p_uwSrc[p_stSource->ulWidth] >> 1) & 0x7777) + ((p_uwSrc[0] >> 1) & 0x7777);
+                *p_uwDst = ((p_uwSrc[p_stSource->ulWidth] >> 1) & FIL_C_uwHalf4444) + ((p_uwSrc[0] >> 1) & FIL_C_uwHalf4444);
                 p_uwDst++;
                 p_uwSrc++;
             }
@@ -476,7 +476,7 @@ void FIL_fn_vHalvePictureHeight(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_
         {
             for (x = 0; x < (long)ulWidth; x++)
             {
-                *p_uwDst = (((p_uwSrc[p_stSource->ulWidth] >> 1) & 0x3DEF) + ((p_uwSrc[0] >> 1) & 0x3DEF)) | (p_uwSrc[0] & p_uwSrc[p_stSource->ulWidth] & 0x8000);
+                *p_uwDst = (((p_uwSrc[p_stSource->ulWidth] >> 1) & FIL_C_uwHalf1555) + ((p_uwSrc[0] >> 1) & FIL_C_uwHalf1555)) | (p_uwSrc[0] & p_uwSrc[p_stSource->ulWidth] & FIL_C_uwAlpha1555);
                 p_uwDst++;
                 p_uwSrc++;
             }

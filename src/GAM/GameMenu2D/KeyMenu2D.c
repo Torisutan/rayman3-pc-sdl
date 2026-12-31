@@ -18,20 +18,20 @@ int fn_iAppendKey(unsigned char* _LastKey, int _LastKeyLength, unsigned char* _N
         OffsetInInt += 8;
         _NewValues++;
         _NewValuesLength -= 8;
-        while (OffsetInInt >= 5)
+        while (OffsetInInt >= M2D_C_lKeyLetterBits)
         {
-            *_LastKey++ = Val & 0x1F;
-            Val >>= 5;
-            OffsetInInt -= 5;
+            *_LastKey++ = Val & M2D_C_ucKeyLetterMask;
+            Val >>= M2D_C_lKeyLetterBits;
+            OffsetInInt -= M2D_C_lKeyLetterBits;
         }
     }
     Val |= (*_NewValues) << OffsetInInt;
     OffsetInInt += _NewValuesLength + 4;
-    while (OffsetInInt >= 5)
+    while (OffsetInInt >= M2D_C_lKeyLetterBits)
     {
-        *_LastKey++ = Val & 0x1F;
-        Val >>= 5;
-        OffsetInInt -= 5;
+        *_LastKey++ = Val & M2D_C_ucKeyLetterMask;
+        Val >>= M2D_C_lKeyLetterBits;
+        OffsetInInt -= M2D_C_lKeyLetterBits;
     }
     memcpy(_LastKey, OldKey, _LastKeyLength);
     return NewLength;
@@ -65,7 +65,7 @@ void fn_vXorEncrypt(unsigned char* _LastKey, int length, int direction)
         pval = *p;
         *p ^= val ^ last_val;
         last_val = val;
-        val = (pval - direction + val + 2) & 0x1F;
+        val = (pval - direction + val + 2) & M2D_C_ucKeyLetterMask;
         i += direction;
         p += direction;
     }
@@ -82,8 +82,8 @@ void fn_vEncrypt(unsigned char* _LastKey, int length)
     for (i = 0; i < length - 1; i += 2)
     {
         val = (p[1] + (p[0] << 5)) * 43981;
-        p[1] = (val >> 5) & 0x1F;
-        p[0] = val & 0x1F;
+        p[1] = (val >> 5) & M2D_C_ucKeyLetterMask;
+        p[0] = val & M2D_C_ucKeyLetterMask;
         p += 2;
     }
     fn_vXorEncrypt(_LastKey, length, 1);
@@ -91,9 +91,9 @@ void fn_vEncrypt(unsigned char* _LastKey, int length)
     for (i = 0; i < length - 2; i += 3)
     {
         val = (p[0] + (p[1] << 5) + (p[2] << 10)) * 43981;
-        p[1] = (val >> 10) & 0x1F;
-        p[0] = (val >> 5) & 0x1F;
-        p[2] = val & 0x1F;
+        p[1] = (val >> 10) & M2D_C_ucKeyLetterMask;
+        p[0] = (val >> 5) & M2D_C_ucKeyLetterMask;
+        p[2] = val & M2D_C_ucKeyLetterMask;
         p += 3;
     }
     fn_vXorEncrypt(_LastKey, length, -1);
@@ -101,10 +101,10 @@ void fn_vEncrypt(unsigned char* _LastKey, int length)
     for (i = 0; i < length - 3; i += 4)
     {
         val = (p[0] + (p[1] << 5) + (p[2] << 10) + (p[3] << 15)) * 0x1B3C5D7;
-        p[1] = (val >> 15) & 0x1F;
-        p[3] = (val >> 10) & 0x1F;
-        p[0] = (val >> 5) & 0x1F;
-        p[2] = val & 0x1F;
+        p[1] = (val >> 15) & M2D_C_ucKeyLetterMask;
+        p[3] = (val >> 10) & M2D_C_ucKeyLetterMask;
+        p[0] = (val >> 5) & M2D_C_ucKeyLetterMask;
+        p[2] = val & M2D_C_ucKeyLetterMask;
         p += 4;
     }
     fn_vXorEncrypt(_LastKey, length, 1);
@@ -146,7 +146,7 @@ void fn_vEncodeKey(unsigned char* _Key, unsigned int _Score, unsigned int _Cages
         _Cages = 60;
     if (_Score > 3500000)
         _Score = 3500000;
-    Platform = ((_Id & 0xFFFFF) * 0x1234567) & 0x1FFFFFF;
+    Platform = ((_Id & M2D_C_ulKeyIdMask) * 0x1234567) & M2D_C_ulKeyPlatformMask;
     Encoded = ((_Score * 61 + _Cages) * 5) ^ Platform;
     Value[1] = (unsigned char)Encoded;
     Value[0] = (unsigned char)(Encoded >> 8);
@@ -158,10 +158,10 @@ void fn_vEncodeKey(unsigned char* _Key, unsigned int _Score, unsigned int _Cages
     Value[1] = (unsigned char)(Platform >> 8);
     Value[2] = (unsigned char)(Platform >> 16);
     Value[3] = (unsigned char)(Platform >> 24);
-    iLength = fn_iAppendAndEncryptKey(Key, iLength, Value, 25);
+    iLength = fn_iAppendAndEncryptKey(Key, iLength, Value, M2D_C_lKeyPlatformBits);
     total = 0;
     for (i = 0; i < iLength; i++)
         total += Key[i];
-    Key[iLength++] = total & 0x1F;
+    Key[iLength++] = total & M2D_C_ucKeyLetterMask;
     fn_vKeyToText(_Key, Key, iLength);
 }

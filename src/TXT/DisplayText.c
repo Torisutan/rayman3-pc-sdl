@@ -155,7 +155,7 @@ void MJ_JFFTXT_vAddText3D(int ViewportNumber, int StringNumber, struct MTH3D_tds
         p->a3_Pos[1] = p_stPosition->xY;
         p->a3_Pos[2] = p_stPosition->xZ;
         p->xTempSize = xSize;
-        p->bOther = 0x60;
+        p->bOther = TXT_C_ucKeepsFrameSize;
         if (ViewportNumber == 0)
         {
             p->DestinationViewport = AGO_C_ucWholeScreen;
@@ -181,7 +181,7 @@ void JFFTXT_vAddText(int StringNumber, struct MTH3D_tdstVector_* p_stPosition, u
         p->a3_Pos[1] = p_stPosition->xY;
         p->a3_Pos[2] = p_stPosition->xZ;
         p->bOther = 0;
-        p->DestinationViewport = 255;
+        p->DestinationViewport = AGO_C_ucWholeScreen;
     }
 }
 
@@ -208,7 +208,7 @@ void TXT_vDoFadeIn(int StringNumber)
     struct _JFFTXT_* param0;
     if (StringNumber < 200) {
         param0 = &g_JFFTXT[StringNumber];
-        param0->bOther = 1;
+        param0->bOther = TXT_C_ucFadesIn;
         param0->ucTransparency = 1;
     }
 }
@@ -218,7 +218,7 @@ void TXT_vDoFadeOut(int StringNumber)
     struct _JFFTXT_* param0;
     if (StringNumber < 200) {
         param0 = &g_JFFTXT[StringNumber];
-        param0->bOther = 2;
+        param0->bOther = TXT_C_ucFadesOut;
     }
 }
 
@@ -228,9 +228,9 @@ void TXT_vSetFrameMode(int StringNumber, unsigned char bOnOff)
     if (StringNumber < 200) {
         param0 = &g_JFFTXT[StringNumber];
         if (bOnOff)
-            param0->bOther |= 8;
+            param0->bOther |= TXT_C_ucHasFrame;
         else
-            param0->bOther &= ~8;
+            param0->bOther &= ~TXT_C_ucHasFrame;
     }
 }
 
@@ -240,67 +240,34 @@ void JFFTXT_vExtendText(int StringNumber, int ID, float xParameter)
     if (StringNumber < 200) {
         p = &g_JFFTXT[StringNumber];
         switch (ID) {
-        case 0:
+        case TXT_eExtendTransparency:
             p->ucTransparency = (int)xParameter;
             break;
-        case 2:
-            p->bOther = 1;
+        case TXT_eExtendFadeIn:
+            p->bOther = TXT_C_ucFadesIn;
             if (!p->ucTransparency) {
                 p->ucTransparency = 1;
             }
             break;
-        case 3:
-            p->bOther = 2;
+        case TXT_eExtendFadeOut:
+            p->bOther = TXT_C_ucFadesOut;
             break;
-        case 4:
+        case TXT_eExtendSize:
             p->a3_Pos[2] = xParameter;
             break;
-        case 5:
-            if ((int)xParameter == 0) {
-                p->bOther &= ~4;
-                break;
-            }
-            else {
-                p->bOther |= 4;
-                p->EffectParameter = (int)xParameter;
-            }
-            break;
-        case 6:
+        case TXT_eExtendFrame:
             if (xParameter == 1.0f) {
-                p->bOther |= 8;
+                p->bOther |= TXT_C_ucHasFrame;
             }
             else {
-                p->bOther &= ~8;
+                p->bOther &= ~TXT_C_ucHasFrame;
             }
             break;
-        case 7:
-            switch ((int)xParameter) {
-            case 0:
-                p->bOther &= ~0x10;
-                p->ucForcedColor = 0;
-                break;
-            case 1:
-                p->bOther |= 0x10;
-                p->ucForcedColor = 1;
-                break;
-            case 2:
-                p->bOther |= 0x10;
-                p->ucForcedColor = 2;
-                break;
-            case 3:
-                p->bOther |= 0x10;
-                p->ucForcedColor = 3;
-                break;
-            }
-            break;
-        case 8:
-            switch ((int)xParameter) {
-            case 0:
-                p->bOther &= ~0x80;
-                break;
-            case 1:
-                p->bOther |= 0x80;
-            }
+        case TXT_eExtendTremble:
+            if ((int)xParameter == 0)
+                p->bOther &= ~TXT_C_ucTrembles;
+            else if ((int)xParameter == 1)
+                p->bOther |= TXT_C_ucTrembles;
             break;
         }
     }
@@ -339,31 +306,31 @@ void TXT_vAffiche(struct GLD_tdstViewportAttributes_* p_stVpt, float fFrameLengh
         {
             if (!fn_bIsEngineInPause() || p->ucDrawThisStringDuringPauseGame)
             {
-                if (p->bOther & 1)
+                if (p->bOther & TXT_C_ucFadesIn)
                 {
                     trsp = p->ucTransparency - (int)(fFrameLenght * -200.0f);
                     if (trsp >= 255)
                     {
                         trsp = 255;
-                        p->bOther &= 0xFE;
+                        p->bOther &= ~TXT_C_ucFadesIn;
                     }
                     p->ucTransparency = trsp;
                 }
-                else if (p->bOther & 2)
+                else if (p->bOther & TXT_C_ucFadesOut)
                 {
                     trsp = p->ucTransparency - (int)(fFrameLenght * 200.0f);
                     if (trsp <= 0)
                     {
                         trsp = 0;
-                        p->bOther &= 0xFD;
+                        p->bOther &= ~TXT_C_ucFadesOut;
                     }
                     p->ucTransparency = trsp;
                 }
 
-                if (p->bOther & 8)
+                if (p->bOther & TXT_C_ucHasFrame)
                 {
                     g_GLI_bForceAAAColor = 0;
-                    if (p->bOther & 0x40)
+                    if (p->bOther & TXT_C_ucKeepsFrameSize)
                         g_bCanResize2DSpriteWithPercentAccordingToViewportRatio = 0;
                     else
                         g_bCanResize2DSpriteWithPercentAccordingToViewportRatio = 1;
@@ -407,7 +374,6 @@ void TXT_vInit(void)
         g_JFFTXT[i].ucTransparency = 0;
         g_JFFTXT[i].bFrozenDisplay = 0;
         g_JFFTXT[i].bOther = 0;
-        g_JFFTXT[i].EffectParameter = 0;
         g_JFFTXT[i].ucDrawThisStringDuringPauseGame = 0;
         g_JFFTXT[i].ucDrawThisStringDuringPauseInventory = 0;
         if (ucInitOnlyOnce)
@@ -553,7 +519,7 @@ void TXT_vDrawAStringOnLine(float fX, float fY, unsigned char* szText, struct _J
 
     fCurX = fX;
 
-    if (p->bOther & 0x80)
+    if (p->bOther & TXT_C_ucTrembles)
         TXT_g_WeirdThing = 1;
 
     L = TXT_strlen((char*)szText);
@@ -936,7 +902,7 @@ void TXT_vDrawString(struct GLD_tdstViewportAttributes_* p_stVpt, struct _JFFTXT
 
         g_ucCurrentNumTextureFont = 50;
 
-        g_ucFormatCenter = 1;
+        g_ucFormatCenter = TXT_eAlignLeft;
 
         do
         {
@@ -971,13 +937,13 @@ void TXT_vDrawString(struct GLD_tdstViewportAttributes_* p_stVpt, struct _JFFTXT
                     switch (g_szTmpStringToDisplay[2])
                     {
                     case 'c':
-                        g_ucFormatCenter = 3;
+                        g_ucFormatCenter = TXT_eAlignCenter;
                         break;
                     case 'l':
-                        g_ucFormatCenter = 1;
+                        g_ucFormatCenter = TXT_eAlignLeft;
                         break;
                     case 'r':
-                        g_ucFormatCenter = 2;
+                        g_ucFormatCenter = TXT_eAlignRight;
                         break;
                     }
                     szDisplayString += 3;
@@ -987,13 +953,13 @@ void TXT_vDrawString(struct GLD_tdstViewportAttributes_* p_stVpt, struct _JFFTXT
 
             switch (g_ucFormatCenter)
             {
-            case 3:
+            case TXT_eAlignCenter:
                 ComputePixelWidthAndHeightOfString(szDisplayString, &Lp, &H);
                 fX -= Lp * 0.5f;
                 break;
-            case 1:
+            case TXT_eAlignLeft:
                 break;
-            case 2:
+            case TXT_eAlignRight:
                 ComputePixelWidthAndHeightOfString(szDisplayString, &Lp, &H);
                 fX -= Lp;
                 break;
@@ -1065,7 +1031,7 @@ void TXT_GetBoundingBox(int Index, int* x1, int* y1f, int* x2, int* y2)
     struct _JFFTXT_* p;
     p = &g_JFFTXT[Index];
     if (p->pString) {
-        if (p->DestinationViewport != 255)
+        if (p->DestinationViewport != AGO_C_ucWholeScreen)
             p_stVpt = &g_stEngineStructure.a_stViewportAttr[p->DestinationViewport];
         else
             p_stVpt = &g_stEngineStructure.a_stFixViewportAttr[0];

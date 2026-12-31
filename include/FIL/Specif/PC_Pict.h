@@ -2,6 +2,14 @@
 #define _PC_PICT_H_
 
 /* ulFormat: the bits of the components */
+/* half of a pixel, all components at once: shifted by one, without the bits that fall into the next component */
+#define FIL_C_ulHalf888    0x7F7F7F
+#define FIL_C_ulHalf8888   0x7F7F7F7F
+#define FIL_C_uwHalf565    0x7BEF
+#define FIL_C_uwHalf4444   0x7777
+#define FIL_C_uwHalf1555   0x3DEF
+#define FIL_C_uwAlpha1555  0x8000
+
 #define FIL_C_ulFormat8    8
 #define FIL_C_ulFormat88   88
 #define FIL_C_ulFormat565  565
@@ -59,6 +67,10 @@ struct FIL_tdstPixel_
 #define FIL_C_uwTypeBMP 0x4D42
 
 /* ucImageType */
+/* a run of pixels: this bit for one that is repeated, the rest is the number less one */
+#define FIL_C_ucTGARepeated     0x80
+#define FIL_C_ucTGACountMask    0x7F
+#define FIL_C_ucTGAAlpha8       8       /* ucDescriptor: eight bits of alpha */
 #define FIL_C_ucTGAPalette      1
 #define FIL_C_ucTGATrueColor    2
 #define FIL_C_ucTGAGrey         3

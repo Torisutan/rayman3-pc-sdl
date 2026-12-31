@@ -342,7 +342,7 @@ void FIL_fn_vLoadTGA(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_s
     if (stFile.p_cData != NULL)
     {
         FIL_fn_ulReadPictureFile(&stTGA.stHeader, sizeof(struct FIL_tdstTGAHeader_), 1, &stFile);
-        if (((stTGA.stHeader.ucBitsPerPixel == 24 && stTGA.stHeader.ucDescriptor == 0) || (stTGA.stHeader.ucBitsPerPixel == 32 && (stTGA.stHeader.ucDescriptor == 0 || stTGA.stHeader.ucDescriptor == 8)) || (stTGA.stHeader.ucBitsPerPixel == 8 && (stTGA.stHeader.ucDescriptor == 0 || stTGA.stHeader.ucDescriptor == 8)))
+        if (((stTGA.stHeader.ucBitsPerPixel == 24 && stTGA.stHeader.ucDescriptor == 0) || (stTGA.stHeader.ucBitsPerPixel == 32 && (stTGA.stHeader.ucDescriptor == 0 || stTGA.stHeader.ucDescriptor == FIL_C_ucTGAAlpha8)) || (stTGA.stHeader.ucBitsPerPixel == 8 && (stTGA.stHeader.ucDescriptor == 0 || stTGA.stHeader.ucDescriptor == FIL_C_ucTGAAlpha8)))
             && (stTGA.stHeader.ucImageType == FIL_C_ucTGAPalette || stTGA.stHeader.ucImageType == FIL_C_ucTGATrueColor || stTGA.stHeader.ucImageType == FIL_C_ucTGAGrey || stTGA.stHeader.ucImageType == FIL_C_ucTGATrueColorRLE))
         {
             p_stGF->ucBytesPerPixel = stTGA.stHeader.ucBitsPerPixel / 8;
@@ -411,9 +411,9 @@ void FIL_fn_vLoadTGA(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_s
                 while (i < p_stGF->ulWidth * p_stGF->ulHeight)
                 {
                     FIL_fn_ulReadPictureFile(&ucByte, 1, 1, &stFile);
-                    if (ucByte & 0x80)
+                    if (ucByte & FIL_C_ucTGARepeated)
                     {
-                        ucByte = (ucByte & 0x7f) + 1;
+                        ucByte = (ucByte & FIL_C_ucTGACountMask) + 1;
                         FIL_fn_ulReadPictureFile(a4_ucPixel, 1, p_stGF->ucBytesPerPixel, &stFile);
                         for (j = 0; j < ucByte; j++)
                         {
@@ -423,7 +423,7 @@ void FIL_fn_vLoadTGA(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_s
                     }
                     else
                     {
-                        ucByte = (ucByte & 0x7f) + 1;
+                        ucByte = (ucByte & FIL_C_ucTGACountMask) + 1;
                         for (j = 0; j < ucByte; j++)
                         {
                             FIL_fn_ulReadPictureFile(a4_ucPixel, 1, p_stGF->ucBytesPerPixel, &stFile);

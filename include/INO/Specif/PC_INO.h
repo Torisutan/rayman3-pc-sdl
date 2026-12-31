@@ -117,6 +117,8 @@ extern long IPT_g_lCameraHorizontalAxis;
 extern long IPT_g_lCameraVerticalAxis;
 
 short INO_fn_wGetNbDevices(unsigned short uwType);
+#define INO_C_ulDeadZone 1000   /* of 10000: a tenth of the way of an axis */
+
 short INO_fn_wReleaseDevice(struct stDevice* hDevice);
 struct stDevice* INO_PC_hCreateMouseDevice(unsigned short uwHistoricSize);
 float INO_PC_fn_xGetJoyAxisValue(struct stDevice* _pDevice, long _lAxis);

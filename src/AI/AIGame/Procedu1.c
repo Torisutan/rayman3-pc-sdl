@@ -3323,16 +3323,16 @@ struct tdstNodeInterpret_* fn_p_stSetAnalogJoystickAxes(struct HIE_tdstSuperObje
 			ulBounds = M_GetSetParam_ulValue(&stParam);
 			cJoystickXmin = ulBounds & 0xFF;
 			if (cJoystickXmin == 0)
-				cJoystickXmin = -50;
+				cJoystickXmin = -IPT_C_cJoystickRange;
 			cJoystickXmax = (ulBounds >> 8) & 0xFF;
 			if (cJoystickXmax == 0)
-				cJoystickXmax = 50;
+				cJoystickXmax = IPT_C_cJoystickRange;
 			cJoystickYmin = (ulBounds >> 16) & 0xFF;
 			if (cJoystickYmin == 0)
-				cJoystickYmin = -50;
+				cJoystickYmin = -IPT_C_cJoystickRange;
 			cJoystickYmax = (ulBounds >> 24) & 0xFF;
 			if (cJoystickYmax == 0)
-				cJoystickYmax = 50;
+				cJoystickYmax = IPT_C_cJoystickRange;
 			if (cJoystickXcenter <= cJoystickXmin)
 				cJoystickXcenter = cJoystickXmin + 1;
 			if (cJoystickXcenter >= cJoystickXmax)

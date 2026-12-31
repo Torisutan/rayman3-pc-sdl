@@ -317,10 +317,10 @@ void __cdecl IPT_fn_vInitInput(short sHistoricSize, HINSTANCE hInstance, HWND hW
                 {
                     IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hDeviceHandle = hDevice;
                     IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].ucValideAndActiveDevice = IPT_C_ValideDevice;
-                    IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickXmin = -50;
-                    IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickXmax = 50;
-                    IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickYmin = -50;
-                    IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickYmax = 50;
+                    IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickXmin = -IPT_C_cJoystickRange;
+                    IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickXmax = IPT_C_cJoystickRange;
+                    IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickYmin = -IPT_C_cJoystickRange;
+                    IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickYmax = IPT_C_cJoystickRange;
                     IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickXcenter = 0;
                     IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickYcenter = 0;
                     IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hJoystickAxeX = NULL;
@@ -357,10 +357,10 @@ struct stDevice* __cdecl IPT_fn_hInitOnePad(long i, long bKeepMapping)
         {
             IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hDeviceHandle = hDevice;
             IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].ucValideAndActiveDevice = IPT_C_ActivateDevice;
-            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickXmin = -50;
-            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickXmax = 50;
-            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickYmin = -50;
-            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickYmax = 50;
+            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickXmin = -IPT_C_cJoystickRange;
+            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickXmax = IPT_C_cJoystickRange;
+            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickYmin = -IPT_C_cJoystickRange;
+            IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickYmax = IPT_C_cJoystickRange;
             IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickXcenter = 0;
             IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickYcenter = 0;
             if (!bKeepMapping)
@@ -647,8 +647,8 @@ void IPT_fn_vDesactiveJoystickAndPadControl(void)
 {
     unsigned int i;
     for (i = 2; i <= 17; i++) {
-        if (IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice == 2) {
-            IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice = 1;
+        if (IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice == IPT_C_ActivateDevice) {
+            IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice = IPT_C_ValideDevice;
             INO_fn_wDeactivateDevice(IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle);
         }
     }
@@ -659,8 +659,8 @@ void IPT_fn_vActiveJoystickControl(void)
     unsigned int i;
 
     for (i = 2; i <= 17; i++) {
-        if (IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice == 1) {
-            IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice = 2;
+        if (IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice == IPT_C_ValideDevice) {
+            IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice = IPT_C_ActivateDevice;
             INO_fn_wActivateDevice(IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle);
         }
     }
@@ -894,7 +894,7 @@ unsigned long IPT_fn_ulGetUniqueValueForHandle(struct IPT_tdstEntryElement_* _hE
     {
         ulReturn = (hNextElement->u_ElementUnion.swKeyWord - 1) << 24;
         hNextElement++;
-        if (_hElement->ulNumberOfKeyWordElement == 3)
+        if (_hElement->ulNumberOfKeyWordElement == IPT_C_ulNbElementsWithPad)
         {
             ulReturn |= hNextElement->u_ElementUnion.swPadNumber << 16;
             hNextElement++;
@@ -934,7 +934,7 @@ void IPT_fn_vSetUniqueValueForHandle(struct IPT_tdstEntryElement_* _hElement, un
     {
         hNextElement->u_ElementUnion.swKeyWord = (short)(((_ulValue & 0xff000000) >> 24) - 4095);
         hNextElement++;
-        if (_hElement->ulNumberOfKeyWordElement == 3)
+        if (_hElement->ulNumberOfKeyWordElement == IPT_C_ulNbElementsWithPad)
         {
             hNextElement->u_ElementUnion.swPadNumber = (short)((_ulValue & 0x00ff0000) >> 16);
             hNextElement++;

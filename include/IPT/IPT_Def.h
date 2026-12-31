@@ -8,6 +8,8 @@
 #define IPT_C_FALSE 0
 #define IPT_C_NoDuplicate 2
 #define IPT_C_TRUE  1
+#define IPT_C_cJoystickRange         50     /* the axes of a pad go this far each way until it is calibrated */
+#define IPT_C_ulNbElementsWithPad    3      /* key word, number of the pad, button; two without the pad */
 #define IPT_C_ValideDevice           1
 
 /* swPadAction of a key word for the mouse */

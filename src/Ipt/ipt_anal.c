@@ -154,7 +154,7 @@ ACP_tdxBool IPT_fn_bAButtonPadJustPressed(void)
     int i;
     struct stDevice* hPad;
 
-    if (IPT_g_hInputStructure.ucOnePadActivate == 2)
+    if (IPT_g_hInputStructure.ucOnePadActivate == IPT_C_ActivateDevice)
     {
         for (i = 2; i < IPT_E_NumberOfDeviceEvent; i++)
         {

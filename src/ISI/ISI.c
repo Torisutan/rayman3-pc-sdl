@@ -15,7 +15,7 @@ unsigned char IPT_fn_ucGetFirstValidJoystick(void)
     ucReturn = 0xFF;
     for (i = 2; i <= 17 && ucReturn == 0xFF; i++)
     {
-        if (IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice == 2)
+        if (IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice == IPT_C_ActivateDevice)
             ucReturn = (unsigned char)(i - 2);
     }
     return ucReturn;

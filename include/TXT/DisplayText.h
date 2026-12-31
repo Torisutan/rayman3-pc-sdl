@@ -34,6 +34,32 @@ struct _tdstFont {
     unsigned short uwNbKerning;
 };
 
+/* bOther of a text */
+#define TXT_C_ucFadesIn         0x01
+#define TXT_C_ucFadesOut        0x02
+#define TXT_C_ucHasFrame        0x08
+#define TXT_C_ucKeepsFrameSize  0x40    /* the frame ignores the shape of the viewport */
+#define TXT_C_ucTrembles        0x80    /* every letter at a random place */
+
+/* ID of JFFTXT_vExtendText: what a script changes */
+enum TXT_tdeExtendText_ {
+    TXT_eExtendTransparency = 0,
+    TXT_eExtendFadeIn = 2,
+    TXT_eExtendFadeOut = 3,
+    TXT_eExtendSize = 4,
+    TXT_eExtendEffect = 5,          /* without effect on the PC */
+    TXT_eExtendFrame = 6,
+    TXT_eExtendForcedColor = 7,     /* without effect on the PC */
+    TXT_eExtendTremble = 8
+};
+
+/* where the position of a line is: \jl, \jr, \jc */
+enum TXT_tdeAlign_ {
+    TXT_eAlignLeft = 1,
+    TXT_eAlignRight = 2,
+    TXT_eAlignCenter = 3
+};
+
 struct _JFFTXT_ {
     unsigned char* pString;
     float a3_Pos[3];
@@ -41,9 +67,7 @@ struct _JFFTXT_ {
     unsigned int ulColor;
     unsigned char ucTransparency;
     unsigned char bFrozenDisplay;
-    unsigned char bOther;
-    int EffectParameter;
-    unsigned char ucForcedColor;
+    unsigned char bOther;   /* TXT_C_ucFadesIn ... */
     unsigned char DestinationViewport;
     unsigned char ucDrawThisStringDuringPauseGame;
     unsigned char ucDrawThisStringDuringPauseInventory;

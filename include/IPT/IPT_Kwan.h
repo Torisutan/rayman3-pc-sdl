@@ -8,7 +8,6 @@ struct stDevState;
 
 struct stDevice {
     unsigned short m_uwType;
-    unsigned short m_uwSubType;
     struct stDevCaps *m_p_stCaps;
     struct stDevState *m_p_stState;
     unsigned long m_ulLastTimeCount;

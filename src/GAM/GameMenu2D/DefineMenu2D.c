@@ -163,7 +163,7 @@ void M2D_fn_vListSaveFiles(void)
     if (lNb < 3)
         aMenu2DPages[g_LoadPage].NbSelection = lNb;
     else
-        aMenu2DPages[g_LoadPage].NbSelection = 3;
+        aMenu2DPages[g_LoadPage].NbSelection = C_NbFilesOnPage;
     aMenu2DPages[g_LoadPage].NbEntry = lNb;
     aMenu2DPages[g_LoadPage].CurrentFirstEntry = 0;
 }
@@ -672,7 +672,7 @@ void fn_vInitMenuPages(void)
     g_KeyConfigPage = IndSubMenuPage + 3;
     aMenu2DPages[g_KeyConfigPage].eTypePage = eKeyConfigTypePage;
     strcpy(aMenu2DPages[g_KeyConfigPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_KeyDefinition].hText));
-    aMenu2DPages[g_KeyConfigPage].NbSelection = 4;
+    aMenu2DPages[g_KeyConfigPage].NbSelection = C_NbLinesOnPage;
     aMenu2DPages[g_KeyConfigPage].NbEntry = eMenuControl_Number;
 
     g_ControlMenuPage = IndSubMenuPage + 4;
@@ -708,8 +708,8 @@ void fn_vInitMenuPages(void)
     g_ArcadePage = IndSubMenuPage + 8;
     aMenu2DPages[g_ArcadePage].eTypePage = eArcadeTypePage;
     strcpy(aMenu2DPages[g_ArcadePage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Arcade].hText));
-    aMenu2DPages[g_ArcadePage].NbSelection = 4;
-    aMenu2DPages[g_ArcadePage].NbEntry = 9;
+    aMenu2DPages[g_ArcadePage].NbSelection = C_NbLinesOnPage;
+    aMenu2DPages[g_ArcadePage].NbEntry = C_NbArcadeGames;
 
     g_CinematicPage = IndSubMenuPage + 9;
     aMenu2DPages[g_CinematicPage].eTypePage = eCinematicTypePage;
@@ -718,8 +718,8 @@ void fn_vInitMenuPages(void)
     g_XTraPage = IndSubMenuPage + 10;
     aMenu2DPages[g_XTraPage].eTypePage = eXTraTypePage;
     strcpy(aMenu2DPages[g_XTraPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Extra].hText));
-    aMenu2DPages[g_XTraPage].NbSelection = 4;
-    aMenu2DPages[g_XTraPage].NbEntry = 9;
+    aMenu2DPages[g_XTraPage].NbSelection = C_NbLinesOnPage;
+    aMenu2DPages[g_XTraPage].NbEntry = C_NbLessons;
 
     g_AlbumPage = IndSubMenuPage + 11;
     aMenu2DPages[g_AlbumPage].eTypePage = eAlbumTypePage;
