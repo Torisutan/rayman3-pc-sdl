@@ -37,16 +37,16 @@ As the original engine writes them; Rayman 3's own files are the first model, `r
 | types, constants, macros | `<MOD>_tdst...`, `<MOD>_tde...`; `<MOD>_C_...`; `<MOD>_M_...` |
 | text | `/* */` comments, `#endif /* NAME */` |
 
-Files outside `Specif` that call Windows or DirectX today, moved behind their module's `Specif` in Phase 2:
+No file outside `Specif` calls Windows or DirectX (`tools/trim.py` counts them, 0 since 2026-12-31). For Phase 2 and 3 a `Specif` file per system replaces the PC's:
 
 | Module | Files | For |
 |---|---|---|
-| `rm3`, `GAM` | `Specif/PC_gameitf.c`, `specif/PC/PC_MapNames.c`, `Clock.c`, `GamSave2.c`, `GameDisp.c`, `MultiVP.c` | window, messages, threads, locks, date, folders, free space |
-| `AI` | `Fields.c`, `FuncRay2.c`, `Functio1.c`, `Procedur.c` | date, registry, starting other programs |
-| `Ino` | `INO.c` | DirectInput, keyboard layout, mouse |
-| `GLI` | `DevVpt.c`, `Tex.c` | thread, Direct3D textures |
-| `SND` | `sndactor`, `Specif/sndcpcstaticsound`, `Specif/sndcpcstreamsound`, `Specif/sndpath`, `sndcsamplethread`, `sndctextfilesrc`, `Specif/PC_Time`, `snddatadirectory`, `sndthread` | DirectSound, threads, locks, paths, files |
-| `DPT`, `MNC`, `Erm`, `HMU`, `MMG`, `PLD` | `Specif/PC_DataPath.c`, `loadarea.c`, `CpaError.c`, `Specif/PC_Sync.c`, `cpammg.c`, `pld_call.c` | `ubi.ini`, message boxes, locks, memory |
+| `rm3`, `GAM`, `Erm`, `FIL`, `MNC` | `Specif/PC_*.c`, `GAM/specif/PC/*.c` | window, messages, threads, locks, date, folders, message boxes, CD |
+| `Ino` | `Specif/PC_INO.c` | DirectInput: keyboard, mouse, gamepads, force feedback |
+| `Tmr`, `HMU`, `Mmg` | `Specif/U_timer.c`, `Specif/PC_Sync.c` | clocks, locks |
+| `SND` | `Specif/snddsound*`, `Specif/sndcpc*`, `Specif/PC_*` | DirectSound, streams, threads, files |
+| `VID` | `Specif/` | Bink |
+| `GLI` | `Specif/PC_*` | Direct3D 8 |
 
 ## Arithmetic
 
