@@ -11,6 +11,25 @@ struct tdstFamilyList_;
 struct tdstGetSetParam_;
 struct tdstNodeInterpret_;
 
+/* first parameter of eFunc_PS2_MagicBox: what a script asks of the platform */
+enum tdeMagicBox_
+{
+    eMagicBox_HadShadowLastFrame = 1000,
+    eMagicBox_1530 = 1530,                      /* always 0 */
+    eMagicBox_1531 = 1531,                      /* those without a name: always 1 */
+    eMagicBox_IsCDWrong = 1532,
+    eMagicBox_1612 = 1612,
+    eMagicBox_1615 = 1615,
+    eMagicBox_GotoWebSite = 2101,
+    eMagicBox_DoVarsNeedToBeSet = 4000,         /* 1 the first time */
+    eMagicBox_4001 = 4001,
+    eMagicBox_6000 = 6000,
+    eMagicBox_ForbidExitFromMenu = 6001,
+    eMagicBox_GetRevisitEnvironment = 6002,
+    eMagicBox_DisplayEndOfGameRecap = 6003,
+    eMagicBox_Last = 1807000
+};
+
 extern float g_DistanceActMax;
 extern float g_DistanceActMin;
 extern struct HIE_tdstSuperObject_* g_hCharacterMaskedForResearch;

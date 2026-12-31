@@ -1100,3 +1100,7 @@ FUN_0041a520	f_bUpdateBuffer	use
 FUN_0041a550	f_vTakeBytes	use
 FUN_0041a5b0	f_vFillBytes	use
 DAT_005cfd08	g_bSoundIsInit	use
+FUN_004d1560	fn_xGetDistanceActMin	use
+FUN_004d1570	fn_xGetDistanceActMax	use
+FUN_004d2290	fn_bIsCharacterMaskedForResearch	use
+FUN_004d57b0	GetRegKey	use

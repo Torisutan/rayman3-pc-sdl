@@ -18,9 +18,17 @@ ROOT_=env['VSINSTALLDIR']+r'\VC\Tools\Llvm\x64\bin\clang-cl.exe'
 def digest(f):
     if f not in seen: seen[f]=hashlib.sha1(open(f,'rb').read()).hexdigest() if os.path.exists(f) else ''
     return seen[f]
-# a new header could be found before an old one, so the names of all headers count too
-names=hashlib.sha1('\n'.join(sorted(os.path.join(r,f) for b in ('include','src') for r,_,x in os.walk(b) for f in x if not f.lower().endswith(('.c','.cpp')))).encode()).hexdigest()
-def key(f,uses): return hashlib.sha1('\n'.join([tool,names,digest(f)]+[u+digest(u) for u in uses]).encode()).hexdigest()
+# a new header could be found before an old one of the same file name: for each file the names count that it or its headers include, and
+# those the system has as well (its own headers include each other)
+SYSTEM={x.lower() for d in env['INCLUDE'].split(';') if os.path.isdir(d) for x in os.listdir(d)}
+HEADERS=sorted(os.path.join(r,f).lower() for b in ('include','src') for r,_,x in os.walk(b) for f in x if not f.lower().endswith(('.c','.cpp')))
+asked={}
+def includes(f):
+    if f not in asked: asked[f]={re.split(r'[\\/]',m)[-1].lower() for m in re.findall(r'(?m)^[ \t]*#[ \t]*include[ \t]*[<"]([^>"\n]+)',open(f,encoding='latin1').read())} if os.path.exists(f) else set()
+    return asked[f]
+def key(f,uses):
+    near=SYSTEM.union(*(includes(x) for x in [f,*uses]))
+    return hashlib.sha1('\n'.join([tool,*(h for h in HEADERS if os.path.basename(h) in near),digest(f)]+[u+digest(u) for u in uses]).encode()).hexdigest()
 def used(l):
     """the header of ours that a line of /showIncludes names; None for other lines, '' for the system's"""
     m=re.match(r'[^()]*:\s+((?:[A-Za-z]:|include|src)[\\/].*)$',l)

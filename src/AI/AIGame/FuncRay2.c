@@ -1,5 +1,4 @@
 #define ONLY4DEBUG
-#include <windows.h>
 #include <stddef.h>
 #include <string.h>
 #include <stdio.h>
@@ -27,54 +26,16 @@
 #include "MNC/load/loadarea.h"
 #include "ago.h"
 #include "MNC/Specif/PC_CD.h"
+#include "AI/AIGame/Specif/PC_URL.h"
 
 #define AI_FR2_xNormEpsilon (1.0e-9f)
-
-
-void fn_vInternGetZDxCenter( struct HIE_tdstSuperObject_ *_hCharacter, GMT_tdxMask _xMask, unsigned char _ucZoneType, ACP_tdxBool _bInGlobalCoordinates, struct MTH3D_tdstVector_ *_p_stReturnVector );
-ACP_tdxBool __cdecl fn_vGetZoneCenter(struct COL_tdstCollideObject_ *_hGeoObj, struct MTH3D_tdstVector_ *_hZoneCenter);
-LONG FUN_004d57b0(HKEY hKey, LPCTSTR szSubKey, LPTSTR szData);
+#define C_ucTypeNone 255        /* no kind of zone */
 
 __inline float MTH_M_xSqrNorm3(float _x, float _y, float _z) { return _x * _x + _y * _y + _z * _z; }
 
 __inline float MTH_xCross(float _a, float _b, float _c, float _d) { float _r; _r = _a * _b - _c * _d; return _r; }
 
 __inline unsigned char fn_ucIsMaskedMiscFlag(struct tdstStandardGame_* _hStdGame) { return (unsigned char)((_hStdGame->ucMiscFlags & 1) ? 1 : 0); }
-
-__inline HINSTANCE GotoURL(LPCTSTR url, int showcmd)
-{
-    char key[MAX_PATH + MAX_PATH];
-    HINSTANCE hinst = ShellExecute(NULL, "open", url, NULL, NULL, showcmd);
-
-    if ((UINT)hinst <= HINSTANCE_ERROR)
-    {
-        if (FUN_004d57b0(HKEY_CLASSES_ROOT, ".htm", key) == ERROR_SUCCESS)
-        {
-            lstrcat(key, "\\shell\\open\\command");
-            if (FUN_004d57b0(HKEY_CLASSES_ROOT, key, key) == ERROR_SUCCESS)
-            {
-                char *pos;
-
-                pos = strstr(key, "\"%1\"");
-                if (pos == NULL)
-                {
-                    pos = strstr(key, "%1");
-                    if (pos == NULL)
-                        pos = key + lstrlen(key) - 1;
-                    else
-                        *pos = '\0';
-                }
-                else
-                    *pos = '\0';
-
-                lstrcat(pos, " ");
-                lstrcat(pos, url);
-                hinst = (HINSTANCE)WinExec(key, showcmd);
-            }
-        }
-    }
-    return hinst;
-}
 
 void fn_vInitDistanceAct(void)
 {
@@ -92,12 +53,12 @@ void fn_vSetDistanceActMax(float xDistACT)
     g_DistanceActMax = xDistACT;
 }
 
-float FUN_004d1560(void)
+float fn_xGetDistanceActMin(void)
 {
     return g_DistanceActMin;
 }
 
-float FUN_004d1570(void)
+float fn_xGetDistanceActMax(void)
 {
     return g_DistanceActMax;
 }
@@ -254,7 +215,7 @@ struct tdstNodeInterpret_ *fn_p_stCode4TextAffiche(
                 p_SuperObjPersoGenerated = fn_p_stAllocateAlways(otObjectModelType, gp_stDynamicWorld, p_SuperObjPerso, 0, &stMatrix);
                 if ( p_SuperObjPersoGenerated != NULL )
                 {
-                    register unsigned long ulTmpDelay = ulDelay;
+                    unsigned long ulTmpDelay = ulDelay;
                     p_SuperObjPersoGenerated->ucSuperImposedOnWhichViewport = ucDestinationViewport;
                     M_GetMSHandle(p_SuperObjPersoGenerated,3dData)->ucFlagEndState = TRUE;
                     ucNumberOfCurrentTextAffiche = TFMT_ucSetNumber4CurrentTextAffiche();
@@ -362,7 +323,7 @@ struct tdstNodeInterpret_ *fn_p_stCode4TextAffiche(
             {
                 if (ulEvent)
                 {
-                    register unsigned long  ulTmpDelay = g_stInfoTextAffiche[ ucNumberOfCurrentTextAffiche ].ulCurrentDelay;
+                    unsigned long ulTmpDelay = g_stInfoTextAffiche[ ucNumberOfCurrentTextAffiche ].ulCurrentDelay;
                     unsigned long  ulCptDelay = ulTmpDelay;
                     ulEvent = TFMT_wPositionModulesAccordingToText2(&stStatus, p_SuperObjPersoGenerated, p_szString, lStart, lEnd, &bFirstTime, &wPositionInString, &ulCptDelay);
                     if( ulCptDelay != ulTmpDelay )
@@ -545,7 +506,7 @@ void fn_vSetCharacterMaskedForResearch(struct HIE_tdstSuperObject_* hCharacter)
     g_hCharacterMaskedForResearch = hCharacter;
 }
 
-int FUN_004d2290(struct HIE_tdstSuperObject_ *hCharacter)
+int fn_bIsCharacterMaskedForResearch(struct HIE_tdstSuperObject_ *hCharacter)
 {
     return g_hCharacterMaskedForResearch == hCharacter;
 }
@@ -594,7 +555,7 @@ struct HIE_tdstSuperObject_* fn_hGetClosestPersoInSector(struct HIE_tdstSuperObj
         hCharacterSO = SECT_GetCharacterInList(hCharacterElement);
         if (hCharacterSO != _hMe
             && (_hFamily == NULL || _hFamily == fn_h3dDataGetFamily(M_GetMSHandle(hCharacterSO, 3dData)))
-            && !FUN_004d2290(hCharacterSO))
+            && !fn_bIsCharacterMaskedForResearch(hCharacterSO))
         {
 #ifdef ONLY4DEBUG
             hBrain = M_GetMSHandle(hCharacterSO, Brain);
@@ -617,8 +578,8 @@ struct HIE_tdstSuperObject_* fn_hGetClosestPersoInSector(struct HIE_tdstSuperObj
 
                         xTmp = MTH3D_M_xVectorGap(&stVector, _p_stMyVector);
                         if (MTH_M_bLess(xTmp, *_p_xBestDist)
-                            && (MTH_M_bGreater(xTmp, FUN_004d1560()) || MTH_M_bIsNullWithEpsilon(FUN_004d1560(), 0.001f))
-                            && (MTH_M_bLess(xTmp, FUN_004d1570()) || MTH_M_bIsNullWithEpsilon(FUN_004d1570(), 0.001f)))
+                            && (MTH_M_bGreater(xTmp, fn_xGetDistanceActMin()) || MTH_M_bIsNullWithEpsilon(fn_xGetDistanceActMin(), 0.001f))
+                            && (MTH_M_bLess(xTmp, fn_xGetDistanceActMax()) || MTH_M_bIsNullWithEpsilon(fn_xGetDistanceActMax(), 0.001f)))
                         {
                             *_p_xBestDist = xTmp;
                             _hCloserSO = hCharacterSO;
@@ -639,8 +600,8 @@ struct HIE_tdstSuperObject_* fn_hGetClosestPersoInSector(struct HIE_tdstSuperObj
                         {
                             xTmp = MTH3D_M_xVectorGap(&stVector, _p_stMyVector);
                             if (MTH_M_bLess(xTmp, *_p_xBestDist)
-                                && (MTH_M_bGreater(xTmp, FUN_004d1560()) || MTH_M_bIsNullWithEpsilon(FUN_004d1560(), 0.001f))
-                                && (MTH_M_bLess(xTmp, FUN_004d1570()) || MTH_M_bIsNullWithEpsilon(FUN_004d1570(), 0.001f)))
+                                && (MTH_M_bGreater(xTmp, fn_xGetDistanceActMin()) || MTH_M_bIsNullWithEpsilon(fn_xGetDistanceActMin(), 0.001f))
+                                && (MTH_M_bLess(xTmp, fn_xGetDistanceActMax()) || MTH_M_bIsNullWithEpsilon(fn_xGetDistanceActMax(), 0.001f)))
                             {
                                 *_p_xBestDist = xTmp;
                                 _hCloserSO = hCharacterSO;
@@ -687,8 +648,8 @@ struct HIE_tdstSuperObject_* fn_hGetClosestPersoInSector(struct HIE_tdstSuperObj
                             xWeight = MTH_M_xAdd(xWeight, MTH_M_xDiv(_x3DWeight, xTmp));
 
                             if (MTH_M_bGreater(xWeight, *_p_xPrevWeight)
-                                && (MTH_M_bGreater(xNorm, FUN_004d1560()) || MTH_M_bIsNullWithEpsilon(FUN_004d1560(), 0.001f))
-                                && (MTH_M_bLess(xNorm, FUN_004d1570()) || MTH_M_bIsNullWithEpsilon(FUN_004d1570(), 0.001f)))
+                                && (MTH_M_bGreater(xNorm, fn_xGetDistanceActMin()) || MTH_M_bIsNullWithEpsilon(fn_xGetDistanceActMin(), 0.001f))
+                                && (MTH_M_bLess(xNorm, fn_xGetDistanceActMax()) || MTH_M_bIsNullWithEpsilon(fn_xGetDistanceActMax(), 0.001f)))
                             {
                                 *_p_xPrevWeight = xWeight;
                                 _hCloserSO = hCharacterSO;
@@ -919,7 +880,7 @@ struct tdstNodeInterpret_* fn_p_stGraphToWayFunction(struct HIE_tdstSuperObject_
             p_stValue->eType = E_vt_Integer;
             return p_stTree;
         }
-        ulPersoCapability = fn_ulGetCapabilities(hNewSuperObjPerso->ulTypeOfLinkedObject != 2 ? NULL : hNewSuperObjPerso->hLinkedObject.p_stCharacter);
+        ulPersoCapability = fn_ulGetCapabilities(hNewSuperObjPerso->ulTypeOfLinkedObject != HIE_C_ulActor ? NULL : hNewSuperObjPerso->hLinkedObject.p_stCharacter);
         hPath = WPG_fn_lShortestPath(hGraph, hWayPoint1, hWayPoint2, ulPersoCapability);
         if (hPath != NULL) {
             MSWay_fn_vSetPath(h_MSWay, hPath, 0);
@@ -1968,7 +1929,7 @@ struct tdstNodeInterpret_* fn_p_stTractionFactorFunction(struct HIE_tdstSuperObj
     eFuncId = M_eFuncIdInterpret(p_stTree - 1);
     ucTractionFactor = 0;
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
-    if (hNewSuperObjPerso->ulTypeOfLinkedObject != 2) { p_stEngineObj = NULL; } else { p_stEngineObj = hNewSuperObjPerso->hLinkedObject.p_stCharacter; }
+    if (hNewSuperObjPerso->ulTypeOfLinkedObject != HIE_C_ulActor) { p_stEngineObj = NULL; } else { p_stEngineObj = hNewSuperObjPerso->hLinkedObject.p_stCharacter; }
     switch (eFuncId) {
     case eFunc_GetTractionFactor:
         ucTractionFactor = p_stEngineObj->h_StandardGame->ucTractionFactor;
@@ -1995,19 +1956,19 @@ struct tdstNodeInterpret_* fn_p_stGetZDxCenter(struct HIE_tdstSuperObject_* p_Su
     p_stValue->uDummy.uParam.stVectorValue.xZ = 0;
     switch (eFuncId) {
     case eFunc_GetCenterZDEType:
-        ucZoneType = 2;
+        ucZoneType = C_ucTypeZde;
         break;
     case eFunc_GetCenterZDMType:
-        ucZoneType = 1;
+        ucZoneType = C_ucTypeZdm;
         break;
     case eFunc_GetCenterZDRType:
-        ucZoneType = 3;
+        ucZoneType = C_ucTypeZdr;
         break;
     case eFunc_GetCenterZDDType:
-        ucZoneType = 0;
+        ucZoneType = C_ucTypeZdd;
         break;
     default:
-        ucZoneType = 255;
+        ucZoneType = C_ucTypeNone;
         break;
     }
     p_stValue->eType = E_vt_Vector;
@@ -2171,7 +2132,7 @@ struct HIE_tdstSuperObject_* fn_hGetNearestActorInSectorWithAnyCustombit(struct 
 	{
 		hCharacterSO = SECT_GetCharacterInList( hCharacterElement );
 
-		if ( hCharacterSO != _hMe && !FUN_004d2290(hCharacterSO) )
+		if ( hCharacterSO != _hMe && !fn_bIsCharacterMaskedForResearch(hCharacterSO) )
 		{
 			unsigned long ulCustomBits;
 
@@ -2192,8 +2153,8 @@ struct HIE_tdstSuperObject_* fn_hGetNearestActorInSectorWithAnyCustombit(struct 
 
 				xTmp = MTH3D_M_xVectorGapSqr(&stActorsPosition, &stMyPosition);
 				if ( MTH_M_bLess(xTmp, xBestDist)
-					&& (MTH_M_bGreater(xTmp, FUN_004d1560()) || MTH_M_bLess(MTH_M_xAbs(FUN_004d1560()), MTH_M_xConstFloatToReal(0.001f)))
-					&& (MTH_M_bLess(xTmp, FUN_004d1570()) || MTH_M_bLess(MTH_M_xAbs(FUN_004d1570()), MTH_M_xConstFloatToReal(0.001f))) )
+					&& (MTH_M_bGreater(xTmp, fn_xGetDistanceActMin()) || MTH_M_bLess(MTH_M_xAbs(fn_xGetDistanceActMin()), MTH_M_xConstFloatToReal(0.001f)))
+					&& (MTH_M_bLess(xTmp, fn_xGetDistanceActMax()) || MTH_M_bLess(MTH_M_xAbs(fn_xGetDistanceActMax()), MTH_M_xConstFloatToReal(0.001f))) )
 				{
 					xBestDist = xTmp;
 					hCloserSO = hCharacterSO;
@@ -2310,29 +2271,12 @@ struct tdstNodeInterpret_* fn_p_stFunctTurnToPosition(struct HIE_tdstSuperObject
 	MAT_fn_vSetRotationVectors(hMatrix, &stXvect, &stYvect, &stZvect);
 	HIE_fn_vValidateGlobalMatrix(hNewSuperObjPerso);
 	HIE_fn_vComputeNewRelativeMatrix(hNewSuperObjPerso);
-	if (hNewSuperObjPerso->ulTypeOfLinkedObject != 2 || (((ulCurrentBits = fn_ulStandardGameGetCustomBitsSO(hNewSuperObjPerso)) & GAM_C_CustBitNeedModuleMatrices) && (!hDynam || (ulCurrentBits & GAM_C_CustBitNoMechanic))))
+	if (hNewSuperObjPerso->ulTypeOfLinkedObject != HIE_C_ulActor || (((ulCurrentBits = fn_ulStandardGameGetCustomBitsSO(hNewSuperObjPerso)) & GAM_C_CustBitNeedModuleMatrices) && (!hDynam || (ulCurrentBits & GAM_C_CustBitNoMechanic))))
 		HIE_fn_vRefreshHierarchy(hNewSuperObjPerso);
 	if (hDynam && fn_p_stDynamGetDynamics(hDynam))
 		MEC_vImposeRotationMatrix(fn_p_stDynamGetDynamics(hDynam), hMatrix);
 	M_Full_GetSetParam_Float(p_stValue, xAngle * 57.29578f);
 	return p_stTree;
-}
-
-LONG FUN_004d57b0(HKEY hKey, LPCTSTR szSubKey, LPTSTR szData)
-{
-    HKEY hSubKey;
-    LONG lResult = RegOpenKeyEx(hKey, szSubKey, 0, KEY_QUERY_VALUE, &hSubKey);
-
-    if (lResult == ERROR_SUCCESS)
-    {
-        long lSize = MAX_PATH;
-        TCHAR szValue[MAX_PATH];
-
-        RegQueryValue(hSubKey, NULL, szValue, &lSize);
-        lstrcpy(szData, szValue);
-        RegCloseKey(hSubKey);
-    }
-    return lResult;
 }
 
 struct tdstNodeInterpret_ *fn_p_stFunctPS2(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
@@ -2363,7 +2307,7 @@ struct tdstNodeInterpret_ *fn_p_stFunctPS2(struct HIE_tdstSuperObject_ *p_SuperO
         Val1 = M_GetSetParam_lValue(p_stValue);
         M_EvalNextParameter(p_stValue);
         M_EvalNextParameter(p_stValue);
-        if (Val1 > 1807000)
+        if (Val1 > eMagicBox_Last)
         {
             ulValue = 0;
             break;
@@ -2372,15 +2316,15 @@ struct tdstNodeInterpret_ *fn_p_stFunctPS2(struct HIE_tdstSuperObject_ *p_SuperO
 
         switch (Val1)
         {
-        case 1000:
+        case eMagicBox_HadShadowLastFrame:
             ulValue = SHW_bDidCharacterHaveAShadowLastFrame((struct HIE_tdstSuperObject_ *)COLANTIBUG_hHandleOfCharacter);
             break;
-        case 1530:
+        case eMagicBox_1530:
             break;
-        case 1531:
+        case eMagicBox_1531:
             ulValue = 1;
             break;
-        case 1532:
+        case eMagicBox_IsCDWrong:
             if (MNC_fn_bChooseCDCheckFile())
             {
                 MNC_fn_vOpenCDCheckFile();
@@ -2388,33 +2332,33 @@ struct tdstNodeInterpret_ *fn_p_stFunctPS2(struct HIE_tdstSuperObject_ *p_SuperO
                     ulValue = 1;
             }
             break;
-        case 1612:
+        case eMagicBox_1612:
             ulValue = 1;
             break;
-        case 1615:
+        case eMagicBox_1615:
             ulValue = 1;
             break;
-        case 2101:
-            GotoURL("www.raymanzone.com", SW_SHOW);
+        case eMagicBox_GotoWebSite:
+            GotoURL("www.raymanzone.com");
             break;
-        case 4000:
+        case eMagicBox_DoVarsNeedToBeSet:
             ulValue = SAV2_NotInitialized;
             SAV2_NotInitialized = 0;
             break;
-        case 4001:
+        case eMagicBox_4001:
             ulValue = 1;
             break;
-        case 6000:
+        case eMagicBox_6000:
             ulValue = 1;
             break;
-        case 6001:
+        case eMagicBox_ForbidExitFromMenu:
             ulValue = 0;
             M2D_fn_vForbidExitFromMenu();
             break;
-        case 6002:
+        case eMagicBox_GetRevisitEnvironment:
             ulValue = M2D_fn_ulGetRevisitEnvironmentNumber();
             break;
-        case 6003:
+        case eMagicBox_DisplayEndOfGameRecap:
             ulValue = 0;
             M2D_fn_vDisplayEndOfGameRecapPage();
             break;
