@@ -39,7 +39,7 @@ unsigned char GLI_bDoesLightAffectBV(struct GLI_tdstLight_ *p_stLight, struct MT
 
     case GLI_C_lSphericalLight:
     case GLI_C_lHotSpotLight:
-    case 7:
+    case GLI_C_lSphericalLightByObject:
         {
             struct MTH3D_tdstVector_ stDist;
             struct MTH3D_tdstVector_ *p_stPos;
@@ -197,7 +197,7 @@ void GLI_vSetLightNearFar(struct GLI_tdstLight_ *p_stLight, MTH_tdxReal xNear, M
 {
     p_stLight->xNear = xNear;
     p_stLight->xFar = xFar;
-    if (p_stLight->lTypeOfLight == 2)
+    if (p_stLight->lTypeOfLight == GLI_C_lSphericalLight)
     {
         p_stLight->a3_xAttenuation[0] = 1.0f;
         if (xFar > 0.0f)
@@ -284,7 +284,7 @@ __inline long GLI_fn_bLightTouchesObject(struct GLI_tdstLight_ *p_stLight)
     return 1;
 }
 
-long __fastcall FUN_00496930(struct GLI_tdstLight_ *p_stLight)
+long GLI_fn_bHotSpotTouchesObject(struct GLI_tdstLight_ *p_stLight)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
     struct MTH3D_tdstVector_ stVector;
@@ -298,7 +298,7 @@ long __fastcall FUN_00496930(struct GLI_tdstLight_ *p_stLight)
     return 0;
 }
 
-void FUN_004969f0(struct GLI_tdstLight_ *p_stLight, void *p_vUnknown, struct GEO_tdstColor_ *p_stColor)
+void GLI_fn_vAddAmbientLight(struct GLI_tdstLight_ *p_stLight, struct GEO_tdstColor_ *p_stColor)
 {
     switch (p_stLight->ucIsAlpha)
     {
@@ -324,7 +324,7 @@ void FUN_004969f0(struct GLI_tdstLight_ *p_stLight, void *p_vUnknown, struct GEO
     }
 }
 
-MTH_tdxReal FUN_00496120(struct GLI_tdstLight_ *p_stLight, struct GEO_tdstGeometricObject_ *p_stObj)
+MTH_tdxReal GLI_fn_xComputeSphericalLightIntensity(struct GLI_tdstLight_ *p_stLight)
 {
     struct MTH3D_tdstVector_ stPos, stDist;
     MTH_tdxReal xNear, xFar, xCoef, xScale, xDist;
@@ -354,7 +354,7 @@ MTH_tdxReal FUN_00496120(struct GLI_tdstLight_ *p_stLight, struct GEO_tdstGeomet
     return xResult;
 }
 
-void GLI_vSelectLightsOfObject(struct GLI_tdstLight_ **d_p_stLights, struct GEO_tdstGeometricObject_ *p_stObj, long lNbLights, long lUnknown)
+void GLI_vSelectLightsOfObject(struct GLI_tdstLight_ **d_p_stLights, struct GEO_tdstGeometricObject_ *p_stObj, long lNbLights)
 {
     long i;
     long bAmbient = 0;
@@ -441,9 +441,9 @@ void GLI_vSelectLightsOfObject(struct GLI_tdstLight_ **d_p_stLights, struct GEO_
             {
             case GLI_C_lAmbientLight:
                 bAmbient = 1;
-                FUN_004969f0(*p_p_stLight, p_stObj, p_stColor);
+                GLI_fn_vAddAmbientLight(*p_p_stLight, p_stColor);
                 break;
-            case 8:
+            case GLI_C_lSphericalLightNotOnActors:
                 if (GLI_ucGetActorIsDrawn())
                     break;
             /* falls through */
@@ -451,11 +451,11 @@ void GLI_vSelectLightsOfObject(struct GLI_tdstLight_ **d_p_stLights, struct GEO_
                 if (GLI_fn_bLightTouchesObject(*p_p_stLight))
                     GLI_vAddLightToDrawState(*p_p_stLight);
                 break;
-            case 7:
+            case GLI_C_lSphericalLightByObject:
             {
                 MTH_tdxReal xIntensity;
 
-                xIntensity = FUN_00496120(*p_p_stLight, p_stObj);
+                xIntensity = GLI_fn_xComputeSphericalLightIntensity(*p_p_stLight);
                 if (xIntensity != 0.0f)
                 {
                     (*p_p_stLight)->stBackgroundColor.xR = (*p_p_stLight)->stColor.xR * xIntensity;
@@ -470,7 +470,7 @@ void GLI_vSelectLightsOfObject(struct GLI_tdstLight_ **d_p_stLights, struct GEO_
                 GLI_vAddLightToDrawState(*p_p_stLight);
                 break;
             case GLI_C_lHotSpotLight:
-                if (FUN_00496930(*p_p_stLight))
+                if (GLI_fn_bHotSpotTouchesObject(*p_p_stLight))
                     GLI_vAddLightToDrawState(*p_p_stLight);
                 break;
             }

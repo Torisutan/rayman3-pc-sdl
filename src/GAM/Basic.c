@@ -52,27 +52,28 @@ void GAM_fn_vSetEngineInLevelMode(void);
 void GAM_fn_vSetEngineInTransitionMode(void);
 
 enum GAM_eLoadingMode g_a_cAllocModeStack[10];
-char DAT_007d9e80[150][30];
-unsigned char DAT_007db014;
+char g_a_szMapName[GAM_C_lMaxMapName][GAM_C_lMaxLengthMapName];
+unsigned char g_ucNbMapNames;
 
-void FUN_00444720(void)
+void GAM_fn_vReadMapNames(void)
 {
     HANDLE hFind;
     WIN32_FIND_DATA stFindData;
     char szPath[256];
 
-    DAT_007db014 = 0;
+    g_ucNbMapNames = 0;
     sprintf(szPath, "%s\\GAMEDATAbin\\*.*", g_szCDRomPath);
     hFind = FindFirstFile(szPath, &stFindData);
     if (hFind != INVALID_HANDLE_VALUE)
     {
         do
         {
-            if ((stFindData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) && stFindData.cFileName[0] != '.' && stricmp(stFindData.cFileName, "world"))
-                strcpy(DAT_007d9e80[DAT_007db014++], stFindData.cFileName);
+            if ((stFindData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) && stFindData.cFileName[0] != '.' && stricmp(stFindData.cFileName, "world")
+                && g_ucNbMapNames < GAM_C_lMaxMapName && strlen(stFindData.cFileName) < GAM_C_lMaxLengthMapName)      /* FIX(BUGS.md#100) */
+                strcpy(g_a_szMapName[g_ucNbMapNames++], stFindData.cFileName);
         } while (FindNextFile(hFind, &stFindData));
+        FindClose(hFind);
     }
-    FindClose(hFind);
 }
 
 void GAM_fn_vCreateListOfLevel(void)
@@ -375,7 +376,7 @@ unsigned short GAM_fn_uwGetEngineLoading(void)
     return (unsigned short)GAM_gs_tdeLoadingMode;
 }
 
-void FUN_004453f0(unsigned short usMode)
+void GAM_fn_vSetAllocMode(unsigned short usMode)
 {
     if (GAM_gs_tdeLoadingMode != usMode)
     {
@@ -439,12 +440,12 @@ void GAM_fn_vSetEngineInTransitionMode(void)
 void GAM_fn_vPushAllocMode(enum GAM_eLoadingMode eMode)
 {
     g_a_cAllocModeStack[g_iAllocModePos++] = GAM_gs_tdeLoadingMode;
-    FUN_004453f0(eMode);
+    GAM_fn_vSetAllocMode(eMode);
 }
 
 void GAM_fn_vPopAllocMode(void)
 {
-    FUN_004453f0(g_a_cAllocModeStack[--g_iAllocModePos]);
+    GAM_fn_vSetAllocMode(g_a_cAllocModeStack[--g_iAllocModePos]);
 }
 
 void GAM_fn_vSetLoadingLevel(char* _szLevelTag)

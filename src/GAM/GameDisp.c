@@ -61,7 +61,7 @@ void fn_vDisplayAll(unsigned char _ucViewPortIndex)
     int j;
     struct tdstCineinfo_ *h_CineInfo;
 
-    FUN_00447130();
+    fn_vUpdateCinemascope();
     GAM_PC_M_ulWaitDrawSemaphore(g_stEngineStructure.hDrawSem);
     if (g_stEngineStructure.h_DbgCamCharacter && !g_ucDebugCamera && _ucViewPortIndex)
         return;
@@ -180,10 +180,10 @@ void GAM_MultiVP_fn_vDisplayAllInOneViewPort(unsigned char _ucIndex)
     GLI_xSendListToViewport(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
     if (g_cChooseLevel > -1)
     {
-        if (DAT_007d9e80[g_cChooseLevel][0] == 0)
+        if (g_a_szMapName[g_cChooseLevel][0] == 0)
             sprintf(szText, "Map number %i not available", g_cChooseLevel);
         else
-            sprintf(szText, "Change To Map : %s", DAT_007d9e80[g_cChooseLevel]);
+            sprintf(szText, "Change To Map : %s", g_a_szMapName[g_cChooseLevel]);
         TXT_vAfficheSimple(&g_stEngineStructure.a_stViewportAttr[_ucIndex], szText, 30.0f, 40.0f, 0);
     }
 }

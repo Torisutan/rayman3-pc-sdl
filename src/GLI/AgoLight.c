@@ -39,7 +39,7 @@ void TestAddAGOLight(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct MTH3D_
     AGO_g_pLightList[ulLight].stColor.xG = _p_stColor->xG;
     AGO_g_pLightList[ulLight].stColor.xB = _p_stColor->xB;
     AGO_g_pLightList[ulLight].xFar = _xFar;
-    AGO_g_pLightList[ulLight].lTypeOfLight = 8;
+    AGO_g_pLightList[ulLight].lTypeOfLight = GLI_C_lSphericalLightNotOnActors;
     AGO_g_pLightList[ulLight].ucObjectLighted = 1;
     AGO_g_pLightList[ulLight].b_lOnOff = 1;
     AGO_g_ulNbLights++;

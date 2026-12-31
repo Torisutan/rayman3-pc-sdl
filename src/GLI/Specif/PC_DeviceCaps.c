@@ -8,21 +8,21 @@
 #include "GLI/Specif/PC_WaterEffect.h"
 #include "GLI/Specif/PC_Device.h"
 
-BOOL                     DAT_0063be48;
-BOOL                     DAT_0063be4c;
+BOOL                     GLI_gs_bLightReflectionSupported;
+BOOL                     GLI_gs_bLightReflectionTested;
 struct tdstGliCaps_      GLI_g_stCaps;
 
-BOOL FUN_00496a90(D3DCAPS8 *p_stCaps)
+BOOL GLI_bIsLightReflectionSupported(D3DCAPS8 *p_stCaps)
 {
-    if (!DAT_0063be4c)
+    if (!GLI_gs_bLightReflectionTested)
     {
-        DAT_0063be48 = p_stCaps->TextureOpCaps & D3DTEXOPCAPS_DISABLE;
-        DAT_0063be4c = TRUE;
+        GLI_gs_bLightReflectionSupported = p_stCaps->TextureOpCaps & D3DTEXOPCAPS_DISABLE;
+        GLI_gs_bLightReflectionTested = TRUE;
     }
-    return DAT_0063be48;
+    return GLI_gs_bLightReflectionSupported;
 }
 
-long FUN_00496ac0(void)
+long GLI_lReadDeviceCaps(void)
 {
     D3DCAPS8 stCaps;
 
@@ -33,7 +33,7 @@ long FUN_00496ac0(void)
         GLI_g_stCaps.ulTextureCaps |= GLI_C_ulCapsMipMapping;
     if (!GLI_bIsWaterEffectSupported(&stCaps))
         GLI_vActivateEffects(GLI_C_lEffectWaterCircles, FALSE);
-    if (!FUN_00496a90(&stCaps))
+    if (!GLI_bIsLightReflectionSupported(&stCaps))
         GLI_vActivateEffects(GLI_C_lEffectLightReflection, FALSE);
     GLI_bIsHeatFxSupported(&stCaps);
     return 0;

@@ -150,7 +150,7 @@ void __cdecl MMG_PC_fn_vTamperRandomEntry(void)
     }
 }
 
-void __cdecl FUN_004ba310(unsigned long *_p_ulTable)
+void __cdecl fn_vFillTableForExecuteVariable(unsigned long *_p_ulTable)
 {
     _p_ulTable[6] = (unsigned long)strchr;
     _p_ulTable[13] = 0;

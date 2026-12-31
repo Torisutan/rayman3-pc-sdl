@@ -57,15 +57,17 @@ void fn_vReputGameViewportCamera(void);
 
 extern struct stLoadingLevelProperty GAM_g_a_stLoadingLevel_Properties[2];
 
-void FUN_00444720(void);
+void GAM_fn_vReadMapNames(void);
 
 void GAM_fn_vCreateListOfLevel(void);
 void fn_vSetDefaultGameDataPath(void);
 void fn_vSetFirstLevelName(char *_szName);
 
 extern char g_szCDRomPath[260];
-extern char DAT_007d9e80[150][30];
-extern unsigned char DAT_007db014;
+#define GAM_C_lMaxMapName 127           /* g_cChooseLevel is a char */
+#define GAM_C_lMaxLengthMapName 30
+extern char g_a_szMapName[GAM_C_lMaxMapName][GAM_C_lMaxLengthMapName];
+extern unsigned char g_ucNbMapNames;
 extern char GAM_g_szGameDirectory[260];
 extern long GAM_g_lSoundOnHD;
 extern long GAM_g_lComplete;

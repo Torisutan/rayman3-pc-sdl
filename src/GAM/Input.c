@@ -22,7 +22,6 @@ void __cdecl fnInvertPad(void);
 void __cdecl fnRandomPad(void);
 void (*a_p_fnCheatCodeFonction[PRF_C_lMaxNbCheatCodeVariable])(void) = { NULL, fnIncDeltaTime, fnInvertPad, fnRandomPad };
 
-unsigned char DAT_005d2b30 = 0;
 unsigned char g_ucDisplayCenters;
 unsigned char g_ucControlFrom2ndViewport;
 unsigned char g_ucDisplayActivatedGendoors;
@@ -131,8 +130,8 @@ void fn_vAnalyse3DOSSpecialInputActions(void)
 
     if (IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hChooseLevel) == 1)
     {
-        FUN_00444720();
-        if (g_cChooseLevel >= 0)
+        GAM_fn_vReadMapNames();
+        if (g_cChooseLevel >= 0 || g_ucNbMapNames == 0)      /* FIX(BUGS.md#100) */
             g_cChooseLevel = -1;
         else if (g_stEngineStructure.ucNumberOfLevels > 1)
             g_cChooseLevel = 0;
@@ -141,20 +140,18 @@ void fn_vAnalyse3DOSSpecialInputActions(void)
     if (g_cChooseLevel > -1)
     {
         if (IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hChooseLevelUp) == 1)
-            g_cChooseLevel = (char)((g_cChooseLevel + 1) % DAT_007db014);
+            g_cChooseLevel = (char)((g_cChooseLevel + 1) % g_ucNbMapNames);
         if (IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hChooseLevelDown) == 1)
-            g_cChooseLevel = (char)((g_cChooseLevel + DAT_007db014 - 1) % DAT_007db014);
+            g_cChooseLevel = (char)((g_cChooseLevel + g_ucNbMapNames - 1) % g_ucNbMapNames);
         if (IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hChooseLevelValidate) == 1)
         {
-            DAT_005d2b30 = 0;
-            DAT_00754e51 = 0;
             if (g_stEngineStructure.a_szLevelName[g_cChooseLevel][0])
             {
                 SND_fn_vKillAllObjectSound();
                 g_ucDisplayActivatedGendoors = 0;
                 g_ucDisplayCenters = 0;
                 g_ucDisplayWaypoints = 0;
-                GAM_fn_vAskToChangeLevel(DAT_007d9e80[g_cChooseLevel], 1);
+                GAM_fn_vAskToChangeLevel(g_a_szMapName[g_cChooseLevel], 1);
             }
         }
         if (IPT_fn_bIsJustValidated(g_st_3DOS_EntryActions.hChooseLevelInvalidate) == 1)

@@ -61,11 +61,10 @@ void fn_vReInitAllDynamicActors(void);
 void fn_vReinitActors(struct HIE_tdstSuperObject_* hSuperObj);
 
 struct tdstNodeInterpret_ *fn_p_ExecuteVariable( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
-struct tdstNodeInterpret_ *FUN_004dcbd0(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
-struct tdstNodeInterpret_ *FUN_004dcbf0(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
-struct tdstNodeInterpret_ *FUN_004dcc10(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
+struct tdstNodeInterpret_ *fn_p_stReturn1(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
+struct tdstNodeInterpret_ *fn_p_stReturn0(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
+struct tdstNodeInterpret_ *fn_p_stReturn97512(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
 
-extern unsigned char DAT_00754e51;
 extern unsigned char g_ucDisplayWaypoints;
 
 #endif

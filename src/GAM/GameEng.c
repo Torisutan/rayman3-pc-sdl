@@ -27,10 +27,10 @@ static __inline struct HIE_tdstSuperObject_ *fn_hGetFixedCamera(void);
 
 void GAM_fn_vUpdateTooFarFlag(struct HIE_tdstSuperObject_ *_hSO);
 void GAM_fn_vUpdateDynamicHierarchy_New(void);
-void FUN_004529f0(struct HIE_tdstSuperObject_* hSectorSO);
-void FUN_00452a30(struct HIE_tdstSuperObject_* hSectorSO);
-void FUN_00452a70(void);
-void FUN_00452a90(unsigned char _bIsAnInit);
+void GAM_fn_vDesactivateSectorAndNeighbours(struct HIE_tdstSuperObject_* hSectorSO);
+void GAM_fn_vActivateSectorAndNeighbours(struct HIE_tdstSuperObject_* hSectorSO);
+void GAM_fn_vResolveSectorsActivity(void);
+void GAM_fn_vUpdateActorsOfSectors(unsigned char _bIsAnInit);
 void GAM_fn_vRemoveActorsFromNewlyInactiveSectors(void);
 void GAM_fn_vAddActorsFromNewlyActiveSectors(void);
 void GAM_fn_vAddAlwaysActiveActors(unsigned char _bIsAnInit);
@@ -126,7 +126,7 @@ void fn_vToggleCinemascope(int bValue)
         g_bCinemascopeOn = -1;
 }
 
-void FUN_00447130(void)
+void fn_vUpdateCinemascope(void)
 {
     if (g_bCinemascopeOn)
     {
@@ -748,7 +748,7 @@ void GAM_fn_vUpdateDynamicHierarchy_New(void)
             if (hCurrentSector != g_a_hSOCurrentMainSector[ucIndex])
             {
                 if (g_a_hSOCurrentMainSector[ucIndex] != NULL)
-                    FUN_004529f0(g_a_hSOCurrentMainSector[ucIndex]);
+                    GAM_fn_vDesactivateSectorAndNeighbours(g_a_hSOCurrentMainSector[ucIndex]);
                 g_a_hSOCurrentMainSector[ucIndex] = hCurrentSector;
             }
             hMCN = MC_fn_hGetNextMainCharNode(hMCN);
@@ -763,16 +763,16 @@ void GAM_fn_vUpdateDynamicHierarchy_New(void)
                 ucIndex++;
                 continue;
             }
-            FUN_00452a30(g_a_hSOCurrentMainSector[ucIndex]);
+            GAM_fn_vActivateSectorAndNeighbours(g_a_hSOCurrentMainSector[ucIndex]);
             hMCN = MC_fn_hGetNextMainCharNode(hMCN);
             ucIndex++;
         }
-        FUN_00452a90(bIsAnInit);
-        FUN_00452a70();
+        GAM_fn_vUpdateActorsOfSectors(bIsAnInit);
+        GAM_fn_vResolveSectorsActivity();
     }
 }
 
-void FUN_004529f0(struct HIE_tdstSuperObject_* hSectorSO)
+void GAM_fn_vDesactivateSectorAndNeighbours(struct HIE_tdstSuperObject_* hSectorSO)
 {
     struct SECT_tdstListOfSOSectorsInActivityInteraction_* hNode;
     long i;
@@ -782,7 +782,7 @@ void FUN_004529f0(struct HIE_tdstSuperObject_* hSectorSO)
         SECT_fn_cSetWantedActivity(hNode->hPointerOfSectorSO, 0);
 }
 
-void FUN_00452a30(struct HIE_tdstSuperObject_* hSectorSO)
+void GAM_fn_vActivateSectorAndNeighbours(struct HIE_tdstSuperObject_* hSectorSO)
 {
     struct SECT_tdstListOfSOSectorsInActivityInteraction_* hNode;
     long i;
@@ -792,7 +792,7 @@ void FUN_00452a30(struct HIE_tdstSuperObject_* hSectorSO)
         SECT_fn_cSetWantedActivity(hNode->hPointerOfSectorSO, 1);
 }
 
-void FUN_00452a70(void)
+void GAM_fn_vResolveSectorsActivity(void)
 {
     struct HIE_tdstSuperObject_ *p_stNode;
 
@@ -800,7 +800,7 @@ void FUN_00452a70(void)
         ;
 }
 
-void FUN_00452a90(unsigned char _bIsAnInit)
+void GAM_fn_vUpdateActorsOfSectors(unsigned char _bIsAnInit)
 {
     GAM_fn_vRemoveActorsFromNewlyInactiveSectors();
     GAM_fn_vAddActorsFromNewlyActiveSectors();

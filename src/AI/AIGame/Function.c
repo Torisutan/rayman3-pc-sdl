@@ -54,7 +54,6 @@ int g_MaxLinePerChapter = 0;
 float g_DistanceActMin = 0.0f;
 float g_DistanceActMax = 0.0f;
 unsigned char g_ucDisplayWaypoints = 0;
-unsigned char DAT_00754e51 = 0;
 struct HIE_tdstSuperObject_* g_hCharacterMaskedForResearch;
 char g_CreditsPath[256];
 char** g_ppCreditsCurrentChapter;
@@ -237,7 +236,7 @@ struct tdstNodeInterpret_ *fn_p_ExecuteVariable(
         {
             M_vEvalNextVarId(p_stMind, ulDataVarId);
             p_ucDatas = (unsigned char *)((struct tdstArray_ *)M_GetDsgVarAddr(p_stMind, ulDataVarId))->d_ArrayElement;
-            FUN_004ba310(a_ulTable);
+            fn_vFillTableForExecuteVariable(a_ulTable);
             M_EvalNextParameter(p_stValue);
             if (M_ReturnParam_lValue(p_stValue) != 0)
             {
@@ -1514,21 +1513,21 @@ struct tdstNodeInterpret_* fn_p_stMiscFunction(struct HIE_tdstSuperObject_* p_Su
     return p_stTree;
 }
 
-struct tdstNodeInterpret_ *FUN_004dcbd0(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+struct tdstNodeInterpret_ *fn_p_stReturn1(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {
     M_GetSetParam_ulValue(p_stValue) = 1;
     M_GetSetParam_Type(p_stValue) = E_vt_PositiveInteger;
     return p_stTree;
 }
 
-struct tdstNodeInterpret_ *FUN_004dcbf0(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+struct tdstNodeInterpret_ *fn_p_stReturn0(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {
     M_GetSetParam_ulValue(p_stValue) = 0;
     M_GetSetParam_Type(p_stValue) = E_vt_PositiveInteger;
     return p_stTree;
 }
 
-struct tdstNodeInterpret_ *FUN_004dcc10(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+struct tdstNodeInterpret_ *fn_p_stReturn97512(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {
     M_GetSetParam_ulValue(p_stValue) = 97512;
     M_GetSetParam_Type(p_stValue) = E_vt_PositiveInteger;
@@ -2270,7 +2269,7 @@ struct tdstNodeInterpret_* fn_p_st_SFX_GetWaterCirclesStatus(struct HIE_tdstSupe
 
 struct tdstNodeInterpret_* fn_p_st_SFX_IsLightReflectionPossible(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    p_stValue->uDummy.uParam.lValue = FUN_00496a90(NULL);
+    p_stValue->uDummy.uParam.lValue = GLI_bIsLightReflectionSupported(NULL);
     p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }

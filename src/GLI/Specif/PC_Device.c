@@ -276,7 +276,7 @@ long GLI_lCreateD3DDevice(HWND hWnd, long bFullScreen, unsigned long ulWidth, un
             GLI_g_p_stD3DDevice->lpVtbl->GetDisplayMode(GLI_g_p_stD3DDevice, &stDisplayMode);
             GLI_g_stCaps.fRefreshRate = (float)stDisplayMode.RefreshRate;
         }
-        FUN_00496ac0();
+        GLI_lReadDeviceCaps();
     }
     return 0;
 }

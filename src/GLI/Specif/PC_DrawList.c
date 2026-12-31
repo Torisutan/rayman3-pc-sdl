@@ -422,7 +422,7 @@ void GLI_xSendObjectToViewportWithLights(struct GLD_tdstViewportAttributes_ *p_s
         return;
     GLI_vRefreshFog();
     GLI_vSaveLights(gs_aDEF_p_CurrentListOfLight, gs_CurrentNumberOfLightInViewport);
-    GLI_vSelectLightsOfObject(gs_aDEF_p_CurrentListOfLight, GLI_BIG_GLOBALS->p_stObj, gs_CurrentNumberOfLightInViewport, 0);
+    GLI_vSelectLightsOfObject(gs_aDEF_p_CurrentListOfLight, GLI_BIG_GLOBALS->p_stObj, gs_CurrentNumberOfLightInViewport);
     if (GLI_g_bDynShadowIsOn)
         GLI_vBeginStencilOfObject();
     if ((g_cSinusEffectState == 1 && !(GLI_BIG_GLOBALS->lDrawModeMask & 0x80000000)) || (g_cSinusEffectState == 2 && (GLI_BIG_GLOBALS->lDrawModeMask & 0x80000000)) || g_cSinusEffectState == 3)
