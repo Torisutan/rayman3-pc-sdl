@@ -86,6 +86,7 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 102 | `CBankDesc::mfn_poAddCResData` (`SND/sndcbankdesc.cpp`, retail: 0x004104d0, +0x7b) | The game hangs while it loads if a sound refers to an object that no bank has; the files of the game have no such sound (see 101). | It goes on until no reference is open, and one that cannot be loaded stays open. | It stops when a round has loaded nothing. |
 | 103 | `usnd_vUpdateTimers` (`SND/sndthread.cpp`, retail: +0x16) | None was seen. Memory that is free again is read, a crash at worst, when a sound script that a timer calls stops the timer after its own. | The next timer is read before the call, and the call may free it. | `usnd_vKillTimer` moves the next one on. |
 | 104 | `VIG_fn_vLoadBMPVignette` (`VIG/Specif/PC_Vignette.c`, retail: 0x004faeb0, +0x7d) | None in retail. With another C library the name of a loading picture that is chosen at random may be cut or empty, and the picture is missing. | `sprintf` writes into the text it reads the name from. | The number is put behind the name. |
+| 108 | `fn_p_stCreateBuffer` (now `SND/Specif/sdl_sndbuffer.cpp`, retail: 0x00424ed9) | The game crashes at its first sound when the computer has no sound device (seen on 2026-12-31, picture 235 of a new game). | The object of DirectSound is used without looking whether it was made. | Without a device SDL only keeps the time: nothing is heard, and the scripts that wait for the end of a sound go on. |
 
 ## Open: a fix would change what the player sees, decided when the game runs
 

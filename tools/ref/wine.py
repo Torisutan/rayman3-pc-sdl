@@ -21,6 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 WALK = "800:200:40,850:203:30,890:46:10,910:200:60"
 SECONDS = 200
 SCREENS = itertools.count(90)
+SOUND = "R3_SOUND" in os.environ
 
 
 def pack(name="msvc"):
@@ -35,6 +36,7 @@ def pack(name="msvc"):
     json.dump({"keys": keys, "level": where}, open(config, "w"))
     with tarfile.open(os.path.join(run.r.REF, "wine.tar.gz"), "w:gz") as t:
         t.add(os.path.abspath(__file__), "wine.py")
+        t.add(os.path.join(HERE, "paced.c"), "bin/paced.c")
         for f in ("run.exe", "run.dll", "msvc.exe", "msvc.map", "Rayman3.exe", "binkw32.dll", "wine.json", "UbiSoft/Ubi.ini"):
             t.add(os.path.join(run.RUN, f), "bin/" + f)
 
@@ -44,6 +46,7 @@ def environment():
     sound = os.path.join(HERE, "asound.conf")
     open(sound, "w").write("pcm.!default { type null }\nctl.!default { type null }\n")
     env = {k: v for k, v in os.environ.items() if k not in ("DISPLAY", "WAYLAND_DISPLAY", "DBUS_SESSION_BUS_ADDRESS")}
+    env["PULSE_SERVER"] = "none"         # WSL names the one of Windows: the games would be heard
     env.update(WINEPREFIX=prefix, WINEDEBUG="-all", WINEDLLOVERRIDES="mscoree,mshtml=;winemenubuilder.exe=d", ALSA_CONFIG_PATH=sound, LIBGL_ALWAYS_SOFTWARE="1", LP_NUM_THREADS="1")
     if "microsoft" in os.uname().release:       # WSL
         env["GALLIUM_NOOP"] = "1"       # Mesa draws nothing: the calls of the games are compared, not the pixels. Mesa 26 crashes with it
@@ -91,6 +94,13 @@ def play(game, env, config, label, program, level):
     env = dict(env, DISPLAY=":" + display, XDG_RUNTIME_DIR=os.path.join(folder, "xdg"), R3_SKIP="1", R3_FRAMES="1910" if moves else "1000", R3_SHOTS="0", R3_WHERE=str(SECONDS - 1),
                R3_LEVEL=config["level"][program] + ":" + ("Intro_20" if moves else level), R3_KEYS=config["keys"]["moves"] if moves else config["keys"]["intro"] + "," + WALK,
                R3_HOME=windows(folder + "/home"), COE_LOG_FILE=windows(folder + "/report.txt"), ASAN_OPTIONS="continue_on_error=1")
+    if SOUND:       # what the game plays goes into files, see paced.c
+        conf = os.path.join(folder, "asound.conf")
+        open(conf, "w").write("""pcm_type.paced { lib "%s/paced.so" }
+pcm.!default { type plug slave.pcm { type paced folder "%s" } }
+ctl.!default { type null }
+""" % (HERE, folder))
+        env.update(ALSA_CONFIG_PATH=conf, R3_SOUND="1")
     said = os.path.join(folder, "out.txt")          # not a pipe: the services of Wine that the first game starts keep it open
     try:
         with open(said, "w") as out:
@@ -117,6 +127,8 @@ def main():
     first = "msvc"
     if args and args[0] == "twice":
         first = args.pop(0) and "Rayman3"
+    if SOUND:
+        subprocess.run("gcc -m32 -shared -fPIC -O2 -DPIC bin/paced.c -lasound -o paced.so", shell=True, cwd=HERE, check=True)
     config, env = json.load(open(os.path.join(HERE, "bin", "wine.json"))), environment()
     data = os.path.join(game, "Gamedatabin")
     levels = args or ["moves"] + sorted(d for d in os.listdir(data) if os.path.isdir(os.path.join(data, d)) and any(f.lower() == d.lower() + ".lvl" for f in os.listdir(os.path.join(data, d))))

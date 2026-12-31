@@ -159,7 +159,7 @@ static bool fn_bOpenDevice(void)
     return gs_p_stStream != NULL;
 }
 
-/* without a device the sounds still have to end, scripts wait for them: SDL then only keeps the time */
+/* FIX(BUGS.md#108): without a device the sounds still have to end, scripts wait for them: SDL then only keeps the time */
 bool usnd::fn_bInitMixer(unsigned int uiFrequency)
 {
     gs_uiFrequency = uiFrequency;

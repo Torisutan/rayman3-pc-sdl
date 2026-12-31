@@ -127,7 +127,9 @@ not leave it.
       the sound, input, window, videos. The harness replaces the clocks among the program's imports: SDL's have to go through it, too
 - [ ] window, input, gamepads, files, per-user settings, sound output, videos (Bink through FFmpeg)
 - [ ] proof: scenarios unchanged, sound level per second as before. `tools/mixtest.py` holds the mixer to retail's volume and left/right tables, to
-      length, loops and half signals; a comparison of the sound of a whole session with retail's is still missing
+      length, loops and half signals.
+      `wine.py` with `R3_SOUND=1` records port and retail (a silent device, `tools/ref/paced.c`), `tools/soundcmp.py` compares: on 2026-12-31 `moves`, `swamp_60`
+      and `tower_20` differ from retail no more than retail from itself (half seconds: 0.2 to 0.3 dB in the middle)
 
 ### Phase 3: renderer, as in rayman2-pc-sdl (decided by the user, 2026-12-29)
 Own drivers, no SDL_GPU. Retail calls Direct3D 8 directly from about 15 files of `GLI/Specif` (fixed function, two texture stages, 29 render

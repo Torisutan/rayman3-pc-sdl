@@ -558,6 +558,24 @@ static HRESULT WINAPI h_DirectInput8Create(HINSTANCE a, DWORD b, const void *c, 
     return hr;
 }
 
+/* R3_SOUND: the sound is recorded; no more than 60 pictures a second then, as long as the clock above says they take */
+static BOOL gs_bSound;
+static void fn_vKeepPace(void)
+{
+    static LARGE_INTEGER s_llNext;
+    LARGE_INTEGER llNow, llFrequency;
+
+    QueryPerformanceFrequency(&llFrequency);
+    for (;;)
+    {
+        QueryPerformanceCounter(&llNow);
+        if (llNow.QuadPart >= s_llNext.QuadPart)
+            break;
+        Sleep(1);
+    }
+    s_llNext.QuadPart = max(s_llNext.QuadPart, llNow.QuadPart - llFrequency.QuadPart / 60) + llFrequency.QuadPart / 60;
+}
+
 static HRESULT WINAPI h_Present(void *pDevice, const RECT *a, const RECT *b, HWND hWnd, const void *c)
 {
     static HRESULT hrLast;
@@ -565,13 +583,15 @@ static HRESULT WINAPI h_Present(void *pDevice, const RECT *a, const RECT *b, HWN
 
     if (!fn_bMain())                    /* the pictures while a level loads are drawn by another thread, as many as there is time for */
         return gs_pfnPresent(pDevice, a, b, hWnd, c);
+    if (gs_bSound)
+        fn_vKeepPace();
     gs_lFrame++;
     gs_i64Clock += 166667;
     if (gs_dwWatch && gs_lTraceFirst > 0 && gs_lFrame + 1 >= gs_lTraceFirst && !gs_bWatching)
         RaiseException(WATCH_NOW, 0, 0, NULL);
     if (gs_pFrames)
     {
-        fprintf(gs_pFrames, "%ld draws %lu calls %lu hash %08lx clock %lu\n", gs_lFrame, gs_dwDraws, gs_dwCalls, gs_dwHash, (DWORD)(gs_i64Clock / 10000));
+        fprintf(gs_pFrames, "%ld draws %lu calls %lu hash %08lx clock %lu at %lu\n", gs_lFrame, gs_dwDraws, gs_dwCalls, gs_dwHash, (DWORD)(gs_i64Clock / 10000), GetTickCount());
         fflush(gs_pFrames);
         if (gs_pTrace)
             fflush(gs_pTrace);
@@ -684,6 +704,8 @@ static void fn_vMute(void)
 {
     UINT (WINAPI *pfn)(UINT, DWORD) = (UINT (WINAPI *)(UINT, DWORD))GetProcAddress(LoadLibraryA("winmm.dll"), "waveOutSetVolume");
 
+    if (gs_bSound)              /* wine.py gives it a device that writes to a file */
+        return;
     SetEnvironmentVariableA("SDL_AUDIO_DRIVER", "dummy");       /* SDL keeps the time and plays nothing */
     fn_vLog("mute %u", pfn ? pfn(0, 0) : 99);
 }
@@ -895,6 +917,7 @@ BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, void *pvUnused)
             gs_pCalls = fopen(szPath, "w");
         }
         gs_bVisible = GetEnvironmentVariableA("R3_VISIBLE", szValue, sizeof(szValue)) != 0;
+        gs_bSound = GetEnvironmentVariableA("R3_SOUND", szValue, sizeof(szValue)) != 0;
         gs_bSkip = GetEnvironmentVariableA("R3_SKIP", szValue, sizeof(szValue)) != 0;
         if (GetEnvironmentVariableA("R3_FRAMES", szValue, sizeof(szValue)))
             gs_lEnd = atol(szValue);
