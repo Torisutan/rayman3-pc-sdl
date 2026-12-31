@@ -46,7 +46,7 @@ def check(group):
 fs.sort(); PARTS=[a.replace('/',os.sep) for a in sys.argv[1:] if a!='clang']; todo=[f for f in fs if not(PARTS and f in old and not any(p in f for p in PARTS)) and (len(old.get(f,[]))!=4 or old[f][0]!=key(f,old[f][3]))]; print(len(todo),'files to check')
 groups=[g for e in ('.c','.cpp') for x in [[f for f in todo if f.lower().endswith(e)]] for g in (x[i:i+12] for i in range(0,len(x),12))]
 new={f:old[f] for f in fs if f not in set(todo)}
-with cf.ThreadPoolExecutor(os.cpu_count()) as ex:
+with cf.ThreadPoolExecutor(int(os.environ.get("R3_JOBS") or os.cpu_count())) as ex:
     for done in ex.map(check_clang,todo) if CLANG else ex.map(check,groups):
         for f,u,c,o in done: new[f]=[key(f,u),c,o,u]
 R=[(f,*new[f][1:3]) for f in fs]
