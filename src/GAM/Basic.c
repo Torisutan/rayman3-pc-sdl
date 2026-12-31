@@ -72,6 +72,23 @@ void GAM_fn_vCreateListOfLevel(void)
     g_stEngineStructure.lSubMapNumber = GAM_M_MakeSubMapNumber(0xFF, 0xFF);
 }
 
+/* for the choice of a level the developers had */
+void GAM_fn_vReadMapNames(void)
+{
+    FIL_tdxHandleToFileNameList hFileNameList = FIL_fn_hSearchFile("\\GAMEDATAbin\\*.*", FIL_C_ulAttribDirectory);
+    FIL_tdxHandleToFileNameListElement hElement, hNextElement;
+    long i;
+
+    g_ucNbMapNames = 0;
+    LST2_M_DynamicForEachMovingElementOf(&hFileNameList->hFileNameListAnchor, hElement, hNextElement, i)
+    {
+        if (hElement->szFileName[0] != '.' && _stricmp(hElement->szFileName, "world")
+            && g_ucNbMapNames < GAM_C_lMaxMapName && strlen(hElement->szFileName) < GAM_C_lMaxLengthMapName)      /* FIX(BUGS.md#100) */
+            strcpy(g_a_szMapName[g_ucNbMapNames++], hElement->szFileName);
+    }
+    FIL_fn_vDestroySearchedFile(hFileNameList);
+}
+
 void fn_vSetDefaultGameDataPath(void)
 {
     char szPath[9];

@@ -22,7 +22,7 @@ long GLI_lGetBigestSizeOfTexture(void);
 long GLI_lGetBigestSizeOfTextureInChannel(unsigned char ucChannel);
 
 void TEX_vSetTextureCyclingMode(struct GLI_tdstTexture_ *_p_stTexture, unsigned char _ucNewCyclingMode);
-void TEX_vSetTextureTilingMode(struct GLI_tdstTexture_ *p_stTexture, BOOL bTilingX, BOOL bTilingY);
+void TEX_vSetTextureTilingMode(struct GLI_tdstTexture_ *p_stTexture, int bTilingX, int bTilingY);
 unsigned char TEX_ucGetTextureQualityLevel(struct GLI_tdstTexture_ *p_stTexture);
 
 #endif

@@ -1,4 +1,3 @@
-#include <windows.h>
 #include <stdio.h>
 #include "ERM.h"
 #include "GAM.h"
@@ -41,7 +40,7 @@ __inline void MTH4D_vSetVector(struct MTH4D_tdstVector_ *_p_stDest, MTH_tdxReal 
 #define DEMO_C_uwLoopMask               0x3FFF  /* eDemoEvent_AddSubAnimation: the bits above are flags */
 #define DEMO_C_ucBitIsSet               0x80    /* custom bits: set, not cleared; the rest is the number of the bit */
 
-#define DEMO_M_bTestFlag(_uwFlag, _eFlag) (((_uwFlag) & (_eFlag)) == (_eFlag) ? OutputDebugStringA(#_eFlag "\n"), 1 : 0)
+#define DEMO_M_bTestFlag(_uwFlag, _eFlag) (((_uwFlag) & (_eFlag)) == (_eFlag))
 
 
 struct tdstDemoSOList_ *DEMO_p_stFindSO(HIE_tdxHandleToSuperObject _hSuperObject);
@@ -70,7 +69,6 @@ struct HIE_tdstSuperObject_* gp_stDynamicWorld;
 
 __inline short fn_sCompressNumber(MTH_tdxReal xValue)
 {
-    char szBuffer[80];
     unsigned int ulValue;
     unsigned int sign_bit;
     int expf;
@@ -85,8 +83,6 @@ __inline short fn_sCompressNumber(MTH_tdxReal xValue)
         expf -= 0x7F;
         if (expf < -15)
         {
-            sprintf(szBuffer, "float abs val too small to be compressed %f -> 0\n", xValue);
-            OutputDebugString(szBuffer);
             expf = -15;
             mantissa = 1;
         }
@@ -322,7 +318,6 @@ void DEMO_fn_vPrepareForReadNow(void)
 {
     gp_DEMO_CurrentPosInMemory = gp_DEMO_AllocatedMemory;
     gl_DEMO_CurrentFrame = 0;
-    OutputDebugStringA("PLAY DEMO\n");
     g_ulDEMO_ElapsedDemoTimerCount = 0;
     g_ulDEMO_StartDEMO_EngineTimerCount = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
 }
@@ -437,12 +432,6 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     memcpy(&Demo_Flag, gp_DEMO_CurrentPosInMemory, 2);
     gp_DEMO_CurrentPosInMemory += 2;
     Demo_Flag &= ~DEMO_FLAG_EXTENDED;
-    {
-        char szOutputMsg[8];
-
-        sprintf(szOutputMsg, "%2d\n", Demo_Flag);
-        OutputDebugStringA(szOutputMsg);
-    }
     switch (Demo_Flag)
     {
     case eDemoEvent_ChangeViewPort:
@@ -1401,14 +1390,10 @@ void DEMO_fn_vGetACompleteCharacterPosition(HIE_tdxHandleToSuperObject hSO)
         }
         if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_NEW_ENGINE_FRAME))
         {
-            char szOutputMsg[16]; /* FIX(BUGS.md#38) */
-
             memcpy(&uwDelta, gp_DEMO_CurrentPosInMemory, 2);
             gp_DEMO_CurrentPosInMemory += 2;
             g_ulDEMO_ElapsedDemoTimerCount += uwDelta;
             gl_DEMO_CurrentFrame++;
-            sprintf(szOutputMsg, "CF:%4lu\n", gl_DEMO_CurrentFrame);
-            OutputDebugStringA(szOutputMsg);
         }
         if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_TRANSLATION_COMPLETE))
         {
@@ -1455,12 +1440,8 @@ void DEMO_fn_vGetACompleteCharacterPosition(HIE_tdxHandleToSuperObject hSO)
             wStateNumber = p_stListElement->wStateNumber;
         if (DEMO_M_bTestFlag(Demo_Flag, DEMO_FLAG_FRAME_CHANGE))
         {
-            char szOutputMsg[8];
-
             memcpy(&uwForcedFrame, gp_DEMO_CurrentPosInMemory, 2);
             gp_DEMO_CurrentPosInMemory += 2;
-            sprintf(szOutputMsg, "%4d\n", uwForcedFrame);
-            OutputDebugStringA(szOutputMsg);
             p_stListElement->uwCurrentFrame = uwForcedFrame;
         }
         else
@@ -1671,14 +1652,12 @@ ACP_tdxBool DEMO_fn_bUpdateDynamicHierarchy(void)
     }
     gp_DEMO_CurrentPosInMemory = p_cCurrentDemoPosition;
     g_iNbMoveModule = 0;
-    OutputDebugStringA("------------\n");
     return 1;
 }
 
 void DEMO_fn_vStop(void)
 {
     g_DEMO_KeybTest = 0;
-    OutputDebugStringA("DEMO STOP    NORMAL PLAY\n");
     if (g_DEMO_AutoPlay == 1)
         DEMO_fn_vStopAutoPlay();
     fn_vReinitTheMap();

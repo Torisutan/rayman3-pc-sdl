@@ -154,8 +154,5 @@ void GAM_fn_vReadUbiIniFileForGame(void)
     IPT_g_lCameraVerticalAxis = FIL_fn_lGetProfileInt(szSection, "Camera_VerticalAxis", 5, DPT_fn_szGetUbiIniFile());
     FIL_fn_ulGetProfileString(szSection, "StartDirectory", "Gamedata", szValue, 255, DPT_fn_szGetUbiIniFile());   /* FIX(BUGS.md#11) */
     fn_vSetGameDataPath(szValue);
-    FIL_fn_ulGetProfileString(szSection, "SingleProcessor", "No", szValue, 255, DPT_fn_szGetUbiIniFile());   /* FIX(BUGS.md#11) */
-    if (_stricmp(szValue, "Yes") == 0)
-        SetProcessAffinityMask(GetCurrentProcess(), 1);
 }
 

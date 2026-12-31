@@ -30,7 +30,6 @@
 #include "MEC/MecBase.h"
 #include "MTH/MTH_fopt.h"
 #include <direct.h>
-#include "RM3/Specif/PC_gameitf.h"
 
 
 /* bytes the game reserves when it starts */
@@ -40,28 +39,8 @@
 
 #define C_lUbiSoftVideoVolume 0x4000
 
-/* the texts of fn_vDisplayUserInfo are not readable in the program */
-#define C_UserInfoLength 64
-#define C_ucUserInfoKey  0xE1
-
 char gs_szApplicationName[] = "Rayman3";
 ACP_tdxBool g_bNoLevelIsLoadedYet = 1;
-ACP_tdxBool g_bUserInfoIsDisplayed = 0;
-unsigned char g_a64_ucUserName[C_UserInfoLength] =
-{
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-};
-unsigned char g_a64_ucUserCompany[C_UserInfoLength] =
-{
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-};
-unsigned char g_a64_ucUserDate[C_UserInfoLength] =
-{
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
-};
 struct DNM_stDynamics* (*g_a_pfnDynamicFunction[2])(struct DNM_stDynamics*, struct HIE_tdstSuperObject_*, struct DNM_stParsingDatas*, void*, float);
 struct GLI_tdstTexture_* GLI_g_p_stLightMapTexture;
 
@@ -161,8 +140,6 @@ void fn_vInitAnimStacksOfFix(void)
     fn_vSetMaxPosOfAnimStack(0, eAnimStackDeformations, 3000);
 }
 
-void fn_vDisplayUserInfo(void);
-
 void fn_vFirstInitEngine(void)
 {
     G_DMM_CurrentAllocMode = 0;
@@ -189,7 +166,6 @@ void fn_vFirstInitEngine(void)
     VIG_fn_vFreeVignette();
     VIG_fn_vLoadVignetteInStructure("UbiSoft.bmp");
     VIG_fn_vDisplayVignette(1);
-    fn_vDisplayUserInfo();
     g_cChooseLevel = -1;
     fn_vInitAnimStacksOfFix();
     GAM_fn_vActivateClipCursor();
@@ -217,94 +193,6 @@ void fn_vFirstInitEngine(void)
     GLI_xCreateMaterial(&g_hMaterialForText);
     GLI_xSetMaterialType(g_hMaterialForText, 0x4DDC47F6);
     GLI_fn_vDoCompleteFadeOut(4);
-}
-
-void fn_vDisplayUserInfo(void)
-{
-    char szText[512];
-    RECT stRect;
-    HWND hWnd;
-    HDC hDC;
-    char *pcText;
-    unsigned char *pucSource;
-    int i;
-
-    hWnd = GAM_fn_hGetMainWindow();
-    hDC = GetDC(hWnd);
-    stRect.left = 0;
-    stRect.right = GLI_fn_lDisplayModeWidth();
-    stRect.top = 0;
-    stRect.bottom = GLI_fn_lDisplayModeHeight();
-    if (g_bUserInfoIsDisplayed == 1)
-    {
-        pcText = szText;
-        pucSource = g_a64_ucUserName;
-        *pcText++ = 'U';
-        *pcText++ = 's';
-        *pcText++ = 'e';
-        *pcText++ = 'r';
-        *pcText++ = ' ';
-        *pcText++ = 'N';
-        *pcText++ = 'a';
-        *pcText++ = 'm';
-        *pcText++ = 'e';
-        *pcText++ = ' ';
-        *pcText++ = ':';
-        *pcText++ = ' ';
-        for (i = 0; i < C_UserInfoLength; i++)
-        {
-            *pcText = *pucSource++;
-            *pcText ^= C_ucUserInfoKey;
-            if (*pcText == 0)
-                break;
-            pcText++;
-        }
-        *pcText++ = '\n';
-        pucSource = g_a64_ucUserCompany;
-        *pcText++ = 'U';
-        *pcText++ = 's';
-        *pcText++ = 'e';
-        *pcText++ = 'r';
-        *pcText++ = ' ';
-        *pcText++ = 'C';
-        *pcText++ = 'o';
-        *pcText++ = 'm';
-        *pcText++ = 'p';
-        *pcText++ = 'a';
-        *pcText++ = 'n';
-        *pcText++ = 'y';
-        *pcText++ = ' ';
-        *pcText++ = ':';
-        *pcText++ = ' ';
-        for (i = 0; i < C_UserInfoLength; i++)
-        {
-            *pcText = *pucSource++;
-            *pcText ^= C_ucUserInfoKey;
-            if (*pcText == 0)
-                break;
-            pcText++;
-        }
-        *pcText++ = '\n';
-        pucSource = g_a64_ucUserDate;
-        *pcText++ = 'D';
-        *pcText++ = 'a';
-        *pcText++ = 't';
-        *pcText++ = 'e';
-        *pcText++ = ' ';
-        *pcText++ = ':';
-        *pcText++ = ' ';
-        for (i = 0; i < C_UserInfoLength; i++)
-        {
-            *pcText = *pucSource++;
-            *pcText ^= C_ucUserInfoKey;
-            if (*pcText == 0)
-                break;
-            pcText++;
-        }
-        SetTextColor(hDC, RGB(255, 0, 0));
-        DrawTextA(hDC, szText, -1, &stRect, DT_CENTER);
-    }
-    ReleaseDC(hWnd, hDC);
 }
 
 void fn_vInitEngineWhenInitApplication(void)

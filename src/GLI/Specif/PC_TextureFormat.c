@@ -1,5 +1,4 @@
 #include "GLI.h"
-#include <windows.h>
 #include <stddef.h>
 #include "MTH.h"
 #include "GLI/Specif/textu_st.h"
@@ -30,7 +29,7 @@ void __cdecl TEX_fn_vSetTextureCaps(struct GLI_tdstTexture_ *p_stTexture, long _
     p_stTexture->ulTextureCaps = _lTextureCaps;
 }
 
-void TEX_vSetTextureTilingMode(struct GLI_tdstTexture_ *p_stTexture, BOOL bTilingX, BOOL bTilingY)
+void TEX_vSetTextureTilingMode(struct GLI_tdstTexture_ *p_stTexture, int bTilingX, int bTilingY)
 {
     p_stTexture->ucCyclingMode &= ~3;
     if (bTilingX)
