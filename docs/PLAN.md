@@ -70,7 +70,7 @@ So every sum, product, quotient and root is rounded to `float` at once, which is
 | `acos` | `MTH_fn_dACos`: the steps of the original C library before the arc tangent are rounded, the arc is not |
 | `pow` | `MTH_fn_dPow`: whole and rest of the exponent as in the original C library, rest and result rounded (measured on the FPU: without it the last digit differs in 4 of 100). `exp`, `log`, `fmod` do not depend on the 24 bits |
 | `double` constants and variables | the result of each operation is still rounded to `float`: constants are written `1.5f`, or MSVC calculates the whole line in `double` |
-| 32-bit MSVC computes some returned values on the FPU | the 32-bit build has to set its FPU to 24 bits at the start |
+| 32-bit MSVC computes some returned values on the FPU | `GLI_vCreateDevice` sets the FPU to 24 bits, as Direct3D 8 does at this moment. With OpenGL and without it the camera of `moves` was some pixels off at picture 1700 (2026-12-31). Without an x87 (64 bits, ARM) the functions that still use it need a form of their own |
 
 Do not copy the `double` forms of `raymanm-pc-sdl`. `python -I tools/mathtest.py` compares with the machine code of
 the retail program, which it loads and calls.

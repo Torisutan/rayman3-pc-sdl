@@ -1,3 +1,4 @@
+#include <float.h>
 #include <stdio.h>
 #include "DPT.h"
 #include "GLI.h"
@@ -98,7 +99,13 @@ void GLI_vCreateDevice(void *hWindow, long bFullScreen, unsigned long ulWidth, u
     GAM_fn_vPopAllocMode();
     memset(GLI_BIG_GLOBALS->p_stSortedDrawList, 0, sizeof(struct GLI_tdstDrawList_));
     GLI_vResetDrawLists();
-    GLI_bCreateDriverDevice(hWindow, bFullScreen, ulWidth, ulHeight, ulBPP);
+    if (!GLI_bCreateDriverDevice(hWindow, bFullScreen, ulWidth, ulHeight, ulBPP))      /* FIX(BUGS.md#114) */
+    {
+        Erm_fn_vShowError("Rayman 3 Error", "Rayman 3 cannot draw with this graphics card, its driver or the display mode chosen (Gli_Mode and Renderer in Ubi.ini).");
+        exit(-1);
+    }
+    /* Direct3D 8 leaves the x87 at 24 bits, and the game has always counted like that: some functions of the C library still use it */
+    _controlfp(_PC_24, _MCW_PC);
     GLI_vCreateDynamicBuffers();
     GLI_g_p_stDriver->vSetViewport(0, 0, ulWidth, ulHeight);
 }

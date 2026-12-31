@@ -5,6 +5,7 @@ is only read) and starts it in a window that is never shown and never takes the 
 It is muted, and videos are skipped.
 R3_WATCH=a variable or an address: every write to it goes to the log.
 R3_LEVEL=a folder of GAMEDATABIN: a new game starts there.
+R3_RENDERER=OpenGL3: the port draws with that driver, the graphics card is the real one.
 SHOTS: a picture every so many frames, as PNG. Addresses in the log get the names of the functions."""
 import _winapi
 import bisect
@@ -117,9 +118,11 @@ def folder():
     for f in ("binkw32.dll", "Rayman3.exe"):
         if not os.path.exists(os.path.join(RUN, f)):
             shutil.copy2(os.path.join(retail, f), RUN)
-    ini = os.path.join(RUN, "UbiSoft", "Ubi.ini")
-    if not os.path.exists(ini) or open(ini).read() != INI:
-        open(ini, "w").write(INI)
+    ini, wanted = os.path.join(RUN, "UbiSoft", "Ubi.ini"), INI
+    if os.environ.get("R3_RENDERER"):
+        wanted = INI.replace("[Rayman3]\n", "[Rayman3]\nRenderer=%s\n" % os.environ["R3_RENDERER"], 1)
+    if not os.path.exists(ini) or open(ini).read() != wanted:
+        open(ini, "w").write(wanted)
 
 
 def png(bmp):

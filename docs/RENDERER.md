@@ -37,8 +37,7 @@ the sessions must show the same calls.
 
 Done, all of step 1: outside `PC_DriverD3D8.c` nothing knows Direct3D any more. A vertex format is Direct3D's number; one that takes colours or
 texture coordinates from the second stream is made by the driver (`ulCreateVertexFormat`). `bCreateDevice` gets the wish and answers with what there is
-(bits per pixel of a window, stencil), `vGetCaps` tells the rest. Open: when no device can be made, the game goes on and crashes, as retail does; the
-own drivers need a message there. The window itself is SDL's (`rm3/Specif/sdl_gameitf.c`); `hWindow` is still the one of Windows.
+(bits per pixel of a window, stencil), `vGetCaps` tells the rest. When no device can be made, a message says it (bug 114). The window itself is SDL's (`rm3/Specif/sdl_gameitf.c`); `hWindow` is still the one of Windows.
 
 Step 2, state of 2026-12-31: the driver is there and draws everything the sessions show. `Renderer=OpenGL3` under `[Rayman3]` in `Ubi.ini` chooses it,
 `Direct3D8` is still what a game gets without the line (`GLI_fn_vSelectDriver`, before the window is made).
@@ -53,8 +52,15 @@ Step 2, state of 2026-12-31: the driver is there and draws everything the sessio
 - The driver says that it cannot do DXT: the textures are then used as they are in the file and have none of the blocks of the compression.
   With `TexturesCompressed=1` (what the settings program writes) retail's picture is the worse one.
 - The harness counts and shoots the pictures of OpenGL too (`SwapBuffers`, `tools/ref/run.c`). There are no calls to compare.
-- Not tested: real graphics cards, a real monitor, full screen, focus lost in full screen, the snapshot key and the album. Open: becoming the default;
-  the message when there is no device.
+- Full screen (640 x 480 on a monitor of that size), another window in front at picture 700, the device made anew: 90 pictures as with Direct3D, the
+  logo too, since nothing is stretched there. `tower_20` as the other levels.
+- On a real graphics card (Windows, hidden window, `R3_RENDERER=OpenGL3` with `tools/ref/run.py`): `moves` runs, 4.6 ms a picture in the level,
+  with Direct3D 7.1 ms; again while the PC was busy: 10.0 and 14.7 ms (no waiting for the monitor).
+- A driver must not decide how the game counts: Direct3D 8 sets the x87 to 24 bits, so the engine now does it itself (PLAN.md, "Arithmetic").
+  With it the 19 pictures of `moves` up to 1900 differ from Direct3D's only by the compression of the textures (less than 1 % of the pixels by more
+  than 8 in the level).
+- Without a device a message comes and the program ends (bug 114).
+- Not tested: a real monitor, the snapshot key and the album. Open: becoming the default.
 
 ## To watch
 - Textures with a palette: only the water circles and the heat haze have them, and no level of the game holds the textures that start these

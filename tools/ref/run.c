@@ -239,20 +239,32 @@ static void fn_vWriteShot(const BYTE *pBits, INT iPitch, UINT uiWidth, UINT uiHe
     fclose(pFile);
 }
 
-/* the OpenGL driver has its own picture bound for reading when it shows it, the top line first; it is as large as the window here */
+/* the OpenGL driver has its own picture, a texture, bound for reading when it shows it, the top line first */
 static void fn_vShotOfGL(void)
 {
     HMODULE hGL = GetModuleHandleA("opengl32.dll");
     void (WINAPI *pfnRead)(int, int, int, int, unsigned, unsigned, void *) = (void (WINAPI *)(int, int, int, int, unsigned, unsigned, void *))GetProcAddress(hGL, "glReadPixels");
-    RECT r;
+    void (WINAPI *pfnGetInteger)(unsigned, int *) = (void (WINAPI *)(unsigned, int *))GetProcAddress(hGL, "glGetIntegerv");
+    void (WINAPI *pfnBind)(unsigned, unsigned) = (void (WINAPI *)(unsigned, unsigned))GetProcAddress(hGL, "glBindTexture");
+    void (WINAPI *pfnGetLevel)(unsigned, int, unsigned, int *) = (void (WINAPI *)(unsigned, int, unsigned, int *))GetProcAddress(hGL, "glGetTexLevelParameteriv");
+    PROC (WINAPI *pfnGet)(const char *) = (PROC (WINAPI *)(const char *))GetProcAddress(hGL, "wglGetProcAddress");
+    void (WINAPI *pfnGetAttachment)(unsigned, unsigned, unsigned, int *) = (void (WINAPI *)(unsigned, unsigned, unsigned, int *))pfnGet("glGetFramebufferAttachmentParameteriv");
+    int iBound = 0, iTexture = 0, iWidth = 0, iHeight = 0;
     BYTE *pBits;
 
-    GetClientRect(gs_hGame, &r);
-    pBits = (BYTE *)calloc(r.right * 4, r.bottom);
-    if (pfnRead && pBits)
+    if (!pfnGetAttachment)
+        return;
+    pfnGetAttachment(0x8CA8, 0x8CE0, 0x8CD1, &iTexture);        /* GL_READ_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, ..._OBJECT_NAME */
+    pfnGetInteger(0x8069, &iBound);                             /* GL_TEXTURE_BINDING_2D */
+    pfnBind(0x0DE1, iTexture);                                  /* GL_TEXTURE_2D */
+    pfnGetLevel(0x0DE1, 0, 0x1000, &iWidth);                    /* GL_TEXTURE_WIDTH, GL_TEXTURE_HEIGHT */
+    pfnGetLevel(0x0DE1, 0, 0x1001, &iHeight);
+    pfnBind(0x0DE1, iBound);
+    pBits = (BYTE *)calloc(iWidth * 4, iHeight);
+    if (pBits)
     {
-        pfnRead(0, 0, r.right, r.bottom, 0x80E1, 0x1401, pBits);        /* GL_BGRA, GL_UNSIGNED_BYTE */
-        fn_vWriteShot(pBits, r.right * 4, r.right, r.bottom);
+        pfnRead(0, 0, iWidth, iHeight, 0x80E1, 0x1401, pBits);  /* GL_BGRA, GL_UNSIGNED_BYTE */
+        fn_vWriteShot(pBits, iWidth * 4, iWidth, iHeight);
     }
     free(pBits);
 }
@@ -325,6 +337,19 @@ static void WINAPI h_GetSystemTimeAsFileTime(FILETIME *p)
 /* the C library and SDL ask for the newer clock by its name; without it they take the one above */
 static BOOL gs_bVisible;
 static void fn_vMute(void);
+/* nobody sees it, no waiting for the monitor */
+static BOOL (WINAPI *o_SwapInterval)(int);
+static BOOL WINAPI h_SwapInterval(int iInterval) { return o_SwapInterval(0); }
+static PROC (WINAPI *o_wglGetProcAddress)(const char *);
+static PROC WINAPI h_wglGetProcAddress(const char *szName)
+{
+    PROC pfn = o_wglGetProcAddress(szName);
+
+    if (!pfn || gs_bVisible || strcmp(szName, "wglSwapIntervalEXT"))
+        return pfn;
+    o_SwapInterval = (BOOL (WINAPI *)(int))pfn;
+    return (PROC)h_SwapInterval;
+}
 static FARPROC WINAPI h_GetProcAddress(HMODULE hModule, const char *szName)
 {
     if ((DWORD)szName >= 0x10000 && !strcmp(szName, "wglCreateContext"))        /* SDL gets ready for OpenGL: what Direct3DCreate8 is for the others */
@@ -333,6 +358,11 @@ static FARPROC WINAPI h_GetProcAddress(HMODULE hModule, const char *szName)
         gs_dwMainThread = GetCurrentThreadId();
         if (!gs_bVisible)
             fn_vMute();
+    }
+    if ((DWORD)szName >= 0x10000 && !strcmp(szName, "wglGetProcAddress"))
+    {
+        o_wglGetProcAddress = (PROC (WINAPI *)(const char *))GetProcAddress(hModule, szName);
+        return (FARPROC)h_wglGetProcAddress;
     }
     if (gs_bVirtual && (DWORD)szName >= 0x10000 && !strcmp(szName, "GetSystemTimePreciseAsFileTime"))
         return NULL;
