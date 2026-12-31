@@ -44,6 +44,7 @@ endif()
 add_compile_definitions(WIN32 _CRT_SECURE_NO_WARNINGS _CRT_NONSTDC_NO_WARNINGS)
 
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.c src/*.cpp GliShared/src/*.c GliGL3vf.dll/src/*.c)
+list(FILTER SOURCES EXCLUDE REGEX "/LNX_[^/]*$")        # Linux: in place of the PC_ file of the same name
 # the OpenGL driver carries its shaders
 set(GL_SHADERS "${CMAKE_SOURCE_DIR}/GliShared/shaders")
 set(GL_SHADERS_H "${CMAKE_BINARY_DIR}/shaders/GliGL3vf/GLI_Shaders.h")

@@ -1,7 +1,7 @@
 #ifndef SND_SMAP_HPP
 #define SND_SMAP_HPP
 
-#include <new.h>
+#include <new>
 #include "SND/slock.hpp"
 
 extern "C" void *usnd_malloc(unsigned int uiSize);

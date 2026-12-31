@@ -7,7 +7,7 @@ static tdstTimer *gs_p_stNextTimer;     /* the one usnd_vUpdateTimers goes on wi
 
 unsigned int usnd_uiRand(unsigned int uiMax)
 {
-    return (unsigned int)((__int64)rand() * uiMax / 0x7FFF);
+    return (unsigned int)((long long)rand() * uiMax / 0x7FFF);
 }
 
 int usnd_uiInitTimers(void)

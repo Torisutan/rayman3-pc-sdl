@@ -8,7 +8,7 @@ typedef float MTH_tdxReal;
 
 /* A real becomes an unsigned number through this type, as the original did it: a negative one wraps around.
    Converted directly it is 0 on ARM. */
-typedef __int64 MTH_tdllInteger;
+typedef long long MTH_tdllInteger;
 
 /* the parts of a float */
 #define MTH_C_ulSignOfFloat     0x80000000

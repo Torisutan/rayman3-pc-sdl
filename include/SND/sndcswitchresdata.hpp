@@ -1,7 +1,7 @@
 #ifndef SND_SNDCSWITCHRESDATA_HPP
 #define SND_SNDCSWITCHRESDATA_HPP
 
-#include <new.h>
+#include <new>
 #include "SND/sndrestype.hpp"
 
 namespace usnd

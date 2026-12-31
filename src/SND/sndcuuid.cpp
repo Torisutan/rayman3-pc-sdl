@@ -66,7 +66,7 @@ void usnd::CUUID::f_vGenerate(void)
 
     unsigned int uiRand = rand();
 
-    unsigned __int64 ui64Time = SND_fn_ui64GetSystemTime();
+    unsigned long long ui64Time = SND_fn_ui64GetSystemTime();
     m_uiHighWord = (((unsigned int)ui64Time >> 19) & 0x1F0) | ((unsigned int)(ui64Time >> 32) << 13) | (uiRand & 0xF);
     if (!m_uiHighWord)
         m_uiHighWord = 1;

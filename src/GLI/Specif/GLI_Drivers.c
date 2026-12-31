@@ -3,14 +3,20 @@
 
 static const GLI_tdstDriver *const gs_a_p_stDrivers[] = 
 {
+#ifdef _WIN32
     &GLI_g_stDriverD3D8,
+#endif
     &GLI_g_stDriverGL3,
 #ifdef GLI_VULKAN
     &GLI_g_stDriverVK
 #endif
 };
 
+#ifdef _WIN32
 const GLI_tdstDriver *GLI_g_p_stDriver = &GLI_g_stDriverD3D8;
+#else
+const GLI_tdstDriver *GLI_g_p_stDriver = &GLI_g_stDriverGL3;
+#endif
 
 void GLI_fn_vSelectDriver(const char *szName)
 {

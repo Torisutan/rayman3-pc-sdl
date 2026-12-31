@@ -1584,7 +1584,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stMiscProtectProcedure(
     unsigned char         ucVarId;
     struct tdstGetSetParam_    stParam;
     struct MTH3D_tdstVector_ stVector;
-    unsigned __int64 ulValue;
+    unsigned long long ulValue;
 
     ulModule = AI_fn_ulGetProgramAddress();
 
@@ -1604,7 +1604,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stMiscProtectProcedure(
 
         M_EvalNextParameter(&stParam);
         ulValue = *(unsigned long *)(ulModule + M_GetSetParam_lValue(&stParam));
-        *(unsigned __int64 *)&stVector += ulValue * ulValue;
+        *(unsigned long long *)&stVector += ulValue * ulValue;
         M_GetSetParam_stVectorValue(&stParam) = stVector;
         M_GetSetParam_Type(&stParam) = E_vt_Vector;
         fn_ucSetDsgVar(ucVarId, 0, p_stMind, &stParam);

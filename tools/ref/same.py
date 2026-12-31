@@ -28,8 +28,14 @@ def object_(tree, src):
     more = os.environ.get("R3_FLAGS", "").split()
     flags = [x for x in r.FLAGS if x != "/c"] + more
     pre = subprocess.run([cl, *flags, "/EP", src], env=env, capture_output=True).stdout
-    obj = os.path.join(CACHE, hashlib.sha1((src.rsplit("\\src\\", 1)[-1] + "".join(more)).encode() + re.sub(rb"\s*\n\s*", b"\n", pre)).hexdigest() + ".obj")
+    changed = re.sub(rb"\blong long\b", b"__int64", pre)          # VC6 knows the type by this name only
+    obj = os.path.join(CACHE, hashlib.sha1((src.rsplit("\\src\\", 1)[-1] + "".join(more)).encode() + re.sub(rb"\s*\n\s*", b"\n", changed)).hexdigest() + ".obj")
     if not os.path.exists(obj):
+        if changed != pre:
+            src = obj[:-4] + os.path.splitext(src)[1]
+            with open(src, "wb") as f:
+                f.write(changed)
+            flags = [x for x in flags if not x.startswith("/FI")]        # already in the text
         p = subprocess.run([cl, *flags, "/c", "/Fo" + obj, src], env=env, capture_output=True, text=True, errors="replace")
         if p.returncode:
             return None, next((x for x in p.stdout.splitlines() if "error" in x), p.stdout[-200:])
@@ -61,8 +67,8 @@ def functions(obj):
 
 
 def tree(root):
-    """{file: functions or the compiler's error}, kept under the hash of all sources"""
-    h = hashlib.sha1()
+    """{file: functions or the compiler's error}, kept under the hash of all sources and of this program"""
+    h = hashlib.sha1(open(__file__, "rb").read())
     for p in sorted(n.files(root)):
         h.update(os.path.relpath(p, root).encode() + open(p, "rb").read().replace(b"\r\n", b"\n"))
     kept = os.path.join(CACHE, h.hexdigest() + ".pickle")
@@ -73,8 +79,8 @@ def tree(root):
 
 
 def compile_tree(root):
-    src = sorted(p for p in n.files(root) if "\\src\\" in p and p.lower().endswith((".c", ".cpp")) and not os.path.basename(p).startswith("sdl_"))     # VC6 cannot read SDL's headers
-    with cf.ThreadPoolExecutor(max(4, os.cpu_count() - 2)) as ex:
+    src = sorted(p for p in n.files(root) if "\\src\\" in p and p.lower().endswith((".c", ".cpp")) and not os.path.basename(p).startswith(("sdl_", "LNX_")))     # VC6 cannot read SDL's headers
+    with cf.ThreadPoolExecutor(int(os.environ.get("R3_JOBS") or max(4, os.cpu_count() - 2))) as ex:
         return {os.path.relpath(p, root): f for p, f in zip(src, ex.map(lambda p: compile_(root, p), src))}
 
 

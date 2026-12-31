@@ -1,7 +1,7 @@
 #ifndef __SAI_SAI_STR_H__
 #define __SAI_SAI_STR_H__
 
-typedef __int64 tdLong64;
+typedef long long tdLong64;
 
 struct SAI_tdstInternalStructure_ {
     struct SAI_tdstListEntry_* p_stFirstEntry;

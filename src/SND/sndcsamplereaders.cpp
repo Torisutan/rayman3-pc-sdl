@@ -42,7 +42,7 @@ unsigned int usnd::CMpegSource::fv_uiSetPos(unsigned int uiPos)
     if (po_Flow)
     {
         unsigned int uiNbFrames = (uiPos + m_uiSkip) / SND_C_uiNbMpegFrameSamples;
-        unsigned int uiOffset = (unsigned int)(__int64)(uiNbFrames / (m_oFormat.m_uwNbBlockBytes * m_oFormat.m_uiFrequency / gs_fMpegCompression));
+        unsigned int uiOffset = (unsigned int)(long long)(uiNbFrames / (m_oFormat.m_uwNbBlockBytes * m_oFormat.m_uiFrequency / gs_fMpegCompression));
         unsigned int uiSkip = m_uiSkip - uiNbFrames * SND_C_uiNbMpegFrameSamples + uiPos;
         unsigned int uiResult = po_Flow->fv_uiSetPos(uiOffset, CFlow::E_Begin);
 

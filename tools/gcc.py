@@ -1,5 +1,6 @@
-"""gcc.py [clang] [-fanalyzer] [-W...] : every C and C++ file through gcc or clang on Linux, 32 bits, with the Windows headers of Wine; warnings counted by kind
+"""gcc.py [clang] [linux] [-fanalyzer] [-W...] : every C and C++ file through gcc or clang on Linux, 32 bits, with the Windows headers of Wine; warnings counted by kind
 
+linux: as a program for Linux, without the headers of Wine; LNX_NAME.c is compiled in place of PC_NAME.c, and not the driver for Direct3D.
 `char` is unsigned here as on ARM: a number that may be negative is a `signed char`.
 Until the platform code is replaced by SDL. Needs gcc with 32-bit support and Wine's headers (WINE_INCLUDE: /usr/include/wine).
 All warnings with their places: build/gcc.txt, build/clang.txt. Errors are shown, exit code 1. Any option for gcc can be given.
@@ -20,6 +21,9 @@ WINE = os.environ.get("WINE_INCLUDE", "/usr/include/wine")
 WORDS = ["-D__%s=__attribute__((%s))" % (w, w) for w in ("cdecl", "stdcall", "fastcall")]
 OPTIONS = ["-m32", "-std=gnu11", "-fms-extensions", "-fshort-wchar", "-fno-strict-aliasing", "-funsigned-char", "-DWIN32", "-D_WIN32", *WORDS, "-Iinclude", "-Isrc", "-IGliShared/include", "-IGliGL3vf.dll/include", "-IGliVKvf.dll/include", "-DGLI_VULKAN", "-Ibuild/shaders",
            "-I%s/msvcrt" % WINE, "-I%s/windows" % WINE, "-c", "-o", "/dev/null"]
+LINUX = "linux" in sys.argv[1:]
+if LINUX:
+    OPTIONS = [o for o in OPTIONS if "WIN32" not in o and WINE not in o and o != "-fshort-wchar"] + ["-D_GNU_SOURCE", "-D_FILE_OFFSET_BITS=64"]
 if os.environ.get("SDL_INCLUDE"):       # where the system has no SDL3 of its own
     OPTIONS.append("-I" + os.environ["SDL_INCLUDE"])
 CLANG = "clang" in sys.argv[1:]
@@ -72,8 +76,10 @@ def main():
     options = ["-O1", "-fdiagnostics-path-format=none"] if "-fanalyzer" in sys.argv else ["-O2", "-Wall", "-Wextra", "-Wno-switch"]        # each interpreter of the scripts handles its own few of 875 names
     if CLANG:
         options = CLANG_OPTIONS
-    options = options + [a for a in sys.argv[1:] if a not in ("clang", "--all")]
+    options = options + [a for a in sys.argv[1:] if a not in ("clang", "linux", "--all")]
     files = sorted(os.path.relpath(os.path.join(r, f), ROOT) for top in ("src", "GliShared/src", "GliGL3vf.dll/src", "GliVKvf.dll/src") for r, _, names in os.walk(os.path.join(ROOT, top)) for f in names if f.endswith((".c", ".cpp")))
+    own = {f for f in files if os.path.basename(f).startswith("LNX_")}
+    files = [f for f in files if f not in own] if not LINUX else [f for f in files if f.replace("PC_", "LNX_") not in own - {f} and not f.endswith("PC_DriverD3D8.c")]
     os.makedirs(KEPT, exist_ok=True)
     # CMake makes the real ones
     stubs = {"GliGL3vf/GLI_Shaders.h": 'static const char gs_szSharedShader[] = "";\nstatic const char gs_szVertexShader[] = "";\nstatic const char gs_szPixelShader[] = "";\n',
@@ -89,7 +95,7 @@ def main():
         results = list(pool.map(lambda f: compile_one(f, options, version), files))
     found = {(m[5] or m[3], m[1], int(m[2]), m[4]) for _, text, _ in results for m in MESSAGE.finditer(text)}
     os.makedirs(os.path.join(ROOT, "build"), exist_ok=True)
-    with open(os.path.join(ROOT, "build", "clang.txt" if CLANG else "gcc.txt"), "w", encoding="utf-8") as out:
+    with open(os.path.join(ROOT, "build", ("clang" if CLANG else "gcc") + ("-linux.txt" if LINUX else ".txt")), "w", encoding="utf-8") as out:
         out.writelines("%s\t%s:%d\t%s\n" % f for f in sorted(found))
     failed = sum(code != 0 for code, _, _ in results)
     print("%d files, %d compiled again, %d with errors" % (len(files), sum(again for _, _, again in results), failed))
