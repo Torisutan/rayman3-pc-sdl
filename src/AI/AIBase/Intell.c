@@ -193,25 +193,25 @@ struct tdstNodeInterpret_* fn_p_stEvalVector(struct HIE_tdstSuperObject_* p_Supe
     p_stTreeInit = p_stTree;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTreeInit + 1, p_stValue);
     if (p_stValue->eType == E_vt_Float)
-        x = *(float *)&p_stValue->uDummy.uParam.ulValue;
+        x = p_stValue->uDummy.uParam.xValue;
     else
-        x = (float)*(int *)&p_stValue->uDummy.uParam.ulValue;
+        x = (float)p_stValue->uDummy.uParam.lValue;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     if (p_stValue->eType == E_vt_Float)
-        y = *(float *)&p_stValue->uDummy.uParam.ulValue;
+        y = p_stValue->uDummy.uParam.xValue;
     else
-        y = (float)*(int *)&p_stValue->uDummy.uParam.ulValue;
+        y = (float)p_stValue->uDummy.uParam.lValue;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     if (p_stValue->eType == E_vt_Float)
-        z = *(float *)&p_stValue->uDummy.uParam.ulValue;
+        z = p_stValue->uDummy.uParam.xValue;
     else
-        z = (float)*(int *)&p_stValue->uDummy.uParam.ulValue;
+        z = (float)p_stValue->uDummy.uParam.lValue;
 
-    ((float *)&p_stValue->uDummy.uParam)[0] = x;
-    ((float *)&p_stValue->uDummy.uParam)[1] = y;
-    ((float *)&p_stValue->uDummy.uParam)[2] = z;
+    p_stValue->uDummy.uParam.stVectorValue.xX = x;
+    p_stValue->uDummy.uParam.stVectorValue.xY = y;
+    p_stValue->uDummy.uParam.stVectorValue.xZ = z;
     p_stValue->eType = E_vt_Vector;
     return p_stTree;
 }

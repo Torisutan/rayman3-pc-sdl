@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import names  # noqa: E402
 
 DOC = os.path.join(names.ROOT, "docs", "LOOP.md")
-PROTOTYPE = re.compile(r"(?m)^(?!typedef|return|else)(?:extern )?[A-Za-z_][^\n;{}=#()]*?\b([A-Za-z_]\w*)[ \t]*\([^\n;{}]*\)[ \t]*;")
+PROTOTYPE = re.compile(r"(?m)^(?!typedef|return|else)(?:extern )?[A-Za-z_][^\n;{}=#()]*?(?<!::)\b([A-Za-z_]\w*)[ \t]*\([^\n;{}]*\)[ \t]*;")   # Class::ms_oObject(...) is no prototype
 EXTERN = re.compile(r"(?m)^extern (?!\"C\")[^\n;(){}]*?\b([A-Za-z_]\w*)[ \t]*(?:\[[^\n;]*\])*[ \t]*;")
 STRUCT = re.compile(r"(?m)^(?:typedef )?(?:struct|union|enum|class)\b(?: \w+)?[^\n;(),=]*\n?\{")
 WINDOWS = re.compile(r"\b(?:CreateFile|GetPrivateProfile\w+|CreateThread|MessageBox|RegOpenKey\w*|GetWindowsDirectory|CreateSemaphore|"

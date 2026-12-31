@@ -117,32 +117,6 @@ __inline unsigned char CAM_fn_bPersoIsMovingInline(struct CAM_tdstUpdateCamera_*
     return 0;
 }
 
-__inline void CAM_fn_vSetTranslationInline(struct MAT_tdstTransformation_* hMatrix, float* p_stTrs)
-{
-    if (hMatrix->eType == 1) hMatrix->eType = 2;
-    *(int*)&hMatrix->stTransformMatrix.stCol_3.xX = *(int*)&p_stTrs[0];
-    *(int*)&hMatrix->stTransformMatrix.stCol_3.xY = *(int*)&p_stTrs[1];
-    *(int*)&hMatrix->stTransformMatrix.stCol_3.xZ = *(int*)&p_stTrs[2];
-    hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
-}
-
-void CAM_memcpy(void* dest, void* src, int size)
-{
-    register int* psrc = (int*)src;
-    register int* pdest = (int*)dest;
-    register int lsize = size;
-    while (lsize >= 4)
-    {
-        *pdest++ = *psrc++;
-        lsize -= 4;
-    }
-    while (lsize)
-    {
-        *((char*)pdest++) = *((char*)psrc++);
-        lsize--;
-    }
-}
-
 void CAM_fn_vSetResetInternalFlag(struct tdstCineinfo_* _hCineInfo, unsigned short* _p_uwCurrentValue, unsigned short* _p_uwVisibilityValue, unsigned short* _p_uwWorkValue, int _lTypeOfChange, int _lChangingMode, unsigned short _uwFlag)
 {
     if (_lTypeOfChange == CAM_C_lChangeWork)
@@ -176,8 +150,8 @@ void CAM_fn_vForceCameraPos(struct HIE_tdstSuperObject_* _hSuperObjCamera, struc
 
     p_stReport = fn_pstGetDNMReport(_hSuperObjCamera);
 
-    CAM_fn_vSetTranslationInline(_hSuperObjCamera->hGlobalMatrix, (float*)_p_stPosition);
-    CAM_fn_vSetTranslationInline(_hSuperObjCamera->hLocalMatrix, (float*)_p_stPosition);
+    MAT_M_vSetTranslation(_hSuperObjCamera->hGlobalMatrix, _p_stPosition);
+    MAT_M_vSetTranslation(_hSuperObjCamera->hLocalMatrix, _p_stPosition);
 
     p_stReport->m_stAbsolutePrevSpeed.m_stLinear.xX = 0.0f; p_stReport->m_stAbsolutePrevSpeed.m_stLinear.xY = 0.0f; p_stReport->m_stAbsolutePrevSpeed.m_stLinear.xZ = 0.0f;
 

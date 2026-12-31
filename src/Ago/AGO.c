@@ -36,11 +36,9 @@ __inline float AGO_xDotProductVector4D(struct MTH4D_tdstVector_* p_stA, struct M
 
 #define Copy_a3f_Array(dest, src) \
 { \
-    register float *p1 = (float *)(dest); \
-    register float *p2 = (float *)(src); \
-    *(p1++) = *(p2++); \
-    *(p1++) = *(p2++); \
-    *(p1++) = *(p2++); \
+    (dest)[0] = (src)->xX; \
+    (dest)[1] = (src)->xY; \
+    (dest)[2] = (src)->xZ; \
 }
 
 #define AGO_G				MTH_M_xConstFloatToReal(9.81f)
@@ -3125,8 +3123,8 @@ void AGO_vAddParticle(unsigned int PartType, struct MTH3D_tdstVector_ *p_stPosit
     break;
     case AGO_C_ulExtraParameters:
     {
-        Copy_a3f_Array(AGO_gExtraParameter1, Pos);
-        Copy_a3f_Array(AGO_gExtraParameter2, Direction);
+        Copy_a3f_Array(AGO_gExtraParameter1, (struct MTH3D_tdstVector_ *)Pos);
+        Copy_a3f_Array(AGO_gExtraParameter2, (struct MTH3D_tdstVector_ *)Direction);
         AGO_gExtraFloatParameter = parameter;
         AGO_gExtraMaterial = hVisualMaterial;
         AGO_bPrevAGOWasExtraParam = 1;

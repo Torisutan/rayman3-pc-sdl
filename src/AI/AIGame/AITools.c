@@ -45,10 +45,7 @@ void fn_vGetCenterOfBoundingVolume(struct HIE_tdstSuperObject_* hPerso, struct M
     if (hBoundingSphere) {
         MAT_fn_vApplyOnVertexInlined(p_stVertex, hPerso->hGlobalMatrix, (struct MTH3D_tdstVector_*)&hBoundingSphere->stCenterPoint);
     } else {
-        unsigned int* p_ulPos = (unsigned int*)&hPerso->hGlobalMatrix->stTransformMatrix.stCol_3;
-        ((unsigned int*)p_stVertex)[0] = p_ulPos[0];
-        ((unsigned int*)p_stVertex)[1] = p_ulPos[1];
-        ((unsigned int*)p_stVertex)[2] = p_ulPos[2];
+        MTH3D_M_vCopyVector(p_stVertex, &hPerso->hGlobalMatrix->stTransformMatrix.stCol_3);
     }
 }
 

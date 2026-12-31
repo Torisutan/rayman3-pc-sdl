@@ -493,7 +493,7 @@ long CAM_lHaveITakeSThgIntoTheMug(
 
 ACP_tdxBool CAM_fn_bVectorIsNull(struct MTH3D_tdstVector_ *_p_stVector, MTH_tdxReal _xEpsilon)
 {
-	register MTH_tdxReal xX,xY,xZ,xVal;
+	MTH_tdxReal xX,xY,xZ,xVal;
 
 	xX = MTH_M_xAbs(MTH3D_M_xGetXofVector(_p_stVector));
 	xY = MTH_M_xAbs(MTH3D_M_xGetYofVector(_p_stVector));

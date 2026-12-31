@@ -3,9 +3,10 @@
 #include <string.h>
 #include "SND/smap.hpp"
 
-extern "C" void *HMU_fn_pvSndMalloc(unsigned long ulSize);
-extern "C" void HMU_fn_vSndFree(void **p_pvPtr);
-extern "C" void *HMU_fn_pvSndRealloc(void *pvPtr, unsigned int uiSize);
+extern "C"
+{
+#include "HMU/Scr/HMU_Mem.h"
+}
 
 void fn_vShowSoundError(const char *czMessage, const char *czFile, int iLine)
 {

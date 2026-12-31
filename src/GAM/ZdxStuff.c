@@ -1184,7 +1184,7 @@ void fn_vFirstTimeInitCollisionGeometricObject(void)
 unsigned char fn_eGetPrivilegedActivationZoneOfCharacter(unsigned char ucZoneType,
                                                          void *hCharacter, short xIndex)
 {
-   register struct tdstCollSet_* hCollSet = M_GetMSHandle(hCharacter,CollSet);
+   struct tdstCollSet_* hCollSet = M_GetMSHandle(hCharacter,CollSet);
 
    if( hCollSet )
       return( CS_fn_eGetPrivilegedActivationZone(ucZoneType,hCollSet,xIndex) );
@@ -1195,7 +1195,7 @@ unsigned char fn_eGetPrivilegedActivationZoneOfCharacter(unsigned char ucZoneTyp
 ACP_tdxBool fn_bIsAllDefaultPrivilegedActivationZoneOfCharacter(unsigned char ucZoneType,
                                                                 void *hCharacter)
 {
-   register struct tdstCollSet_* hCollSet = M_GetMSHandle(hCharacter,CollSet);
+   struct tdstCollSet_* hCollSet = M_GetMSHandle(hCharacter,CollSet);
 
    if( hCollSet )
       return((ACP_tdxBool)( CS_fn_ulGetPrivilegedActivationZoneInCollSet(ucZoneType,hCollSet) == 0 ));

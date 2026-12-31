@@ -9,7 +9,7 @@ short ax_SinTab[8192];
 
 void fn_v_InitSinTab(void)
 {
-    register long slCnt1;
+    long slCnt1;
 
     for (slCnt1 = 0; slCnt1 < 4096; slCnt1++)
         ax_SinTab[slCnt1] = (short)(32767.0 * sin((6.28318530718f * slCnt1) / 8192) + 0.5);
@@ -67,7 +67,7 @@ void fn_v_QuatToMatrix(float (*_a3a3_xMtx)[3], float* _a4_xQuat)
 
 float fn_xRModulus(float xValue, float xModulus)
 {
-    register float xTempo;
+    float xTempo;
 
     xTempo = xModulus;
     if (xModulus <= xValue)

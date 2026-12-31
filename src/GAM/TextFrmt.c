@@ -461,7 +461,7 @@ long TFMT_lProcessFormater(struct stTfmtStatus_ *p_stStatus, char *szString,
 
 void TEXT_vComputeLengthOgString(char* p_szString, struct stTfmtStatus_* p_stStatus)
 {
-    register long lNbChar = 0;
+    long lNbChar = 0;
     MTH_tdxReal xZoom, xMaxScreenWidth = MTH_C_ZERO;
     ACP_tdxBool bLineBreak = FALSE, bStartLine = FALSE;
 

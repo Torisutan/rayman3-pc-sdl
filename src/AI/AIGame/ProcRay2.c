@@ -247,7 +247,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stCode4ChangeCaractere(
         {
 					if  ( pszString )
 					{
-            register int iCpt = 0;
+            int iCpt = 0;
 						int iStrLen = strlen(pszString), iTrueLetterPos;
 
             while( pszString[iCpt++] == '/')

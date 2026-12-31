@@ -15,7 +15,6 @@ static __inline void POS_fn_vCopyTranslation(struct MAT_tdstTransformation_* _hD
 
 #define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
 
-static __inline ACP_tdxBool MEC_fn_bIsEdge (struct DNM_stMecObstacle *o);
 
 #undef MTH_DOT3_TO
 #define MTH_DOT3_TO(_result, _x1, _x2, _y1, _y2, _z1, _z2) \

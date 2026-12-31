@@ -20,19 +20,13 @@ struct MTH3D_tdstVector_* COL_g_p_stEdgeNormalForNewComputations;
     if (!(_p_stGV)->bUseEnlargeSphere)                           \
     {                                                            \
         float _xRadius;                                          \
-        volatile int _stCenter[3];                               \
+        struct MTH3D_tdstVector_ _stCenter;                      \
         _xRadius = (_p_stGV)->xDynamicRadius;                    \
         (_p_stGV)->xDynamicRadius = (_p_stGV)->xSwapRadius;      \
         (_p_stGV)->xSwapRadius = _xRadius;                       \
-        _stCenter[0] = *(int*)&(_p_stGV)->stDinST0Point.xX; \
-        _stCenter[1] = *(int*)&(_p_stGV)->stDinST0Point.xY; \
-        _stCenter[2] = *(int*)&(_p_stGV)->stDinST0Point.xZ; \
-        *(int*)&(_p_stGV)->stDinST0Point.xX = *(int*)&(_p_stGV)->stSwapDinST0Point.xX; \
-        *(int*)&(_p_stGV)->stDinST0Point.xY = *(int*)&(_p_stGV)->stSwapDinST0Point.xY; \
-        *(int*)&(_p_stGV)->stDinST0Point.xZ = *(int*)&(_p_stGV)->stSwapDinST0Point.xZ; \
-        *(int*)&(_p_stGV)->stSwapDinST0Point.xX = _stCenter[0]; \
-        *(int*)&(_p_stGV)->stSwapDinST0Point.xY = _stCenter[1]; \
-        *(int*)&(_p_stGV)->stSwapDinST0Point.xZ = _stCenter[2]; \
+        MTH3D_M_vCopyVector(&_stCenter, &(_p_stGV)->stDinST0Point); \
+        MTH3D_M_vCopyVector(&(_p_stGV)->stDinST0Point, &(_p_stGV)->stSwapDinST0Point); \
+        MTH3D_M_vCopyVector(&(_p_stGV)->stSwapDinST0Point, &_stCenter); \
         (_p_stGV)->bUseEnlargeSphere = 1;                        \
     }
 

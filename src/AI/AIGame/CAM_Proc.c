@@ -24,17 +24,6 @@ struct CAM_tdstCameraConstants_ CAM_g_stCameraConstants;
 
 #define CAM_PROC_FP_HELPERS
 
-#define CAM_M_vCopyWords(_d, _s) \
-    { \
-        int _iZ, _iY, _iX; \
-        _iX = ((int*)(_s))[0]; \
-        _iY = ((int*)(_s))[1]; \
-        _iZ = ((int*)(_s))[2]; \
-        ((int*)(_d))[2] = _iZ; \
-        ((int*)(_d))[0] = _iX; \
-        ((int*)(_d))[1] = _iY; \
-    }
-
 #define min(a,b)            (((a) < (b)) ? (a) : (b))
 __inline float CAM_xAbs(float _xValue)
 {
@@ -920,7 +909,7 @@ struct tdstNodeInterpret_ *__cdecl CAM_fn_p_stChangeConstants(struct HIE_tdstSup
 
     struct tdstCineinfo_*		hCineInfo;
 	struct HIE_tdstSuperObject_			*hCamera;
-	register long				lMode;
+	long				lMode;
 	MTH_tdxReal					xVal;
 
 	struct tdstGetSetParam_			stValue;
@@ -1006,10 +995,10 @@ struct tdstNodeInterpret_* CAM_fn_p_stConstants(struct HIE_tdstSuperObject_* p_S
     switch (eProcedureId)
     {
     case eProc_Cam_SaveConstants:
-        CAM_memcpy(&CAM_g_stCopyCameraConstants, &CAM_g_stCameraConstants, sizeof(struct CAM_tdstCameraConstants_));
+        CAM_g_stCopyCameraConstants = CAM_g_stCameraConstants;
         break;
     case eProc_Cam_RestoreConstants:
-        CAM_memcpy(&CAM_g_stCameraConstants, &CAM_g_stCopyCameraConstants, sizeof(struct CAM_tdstCameraConstants_));
+        CAM_g_stCameraConstants = CAM_g_stCopyCameraConstants;
         break;
     }
 

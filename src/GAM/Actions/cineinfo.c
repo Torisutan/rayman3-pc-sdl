@@ -16,12 +16,6 @@
 
 #define MINF(a, b) ((a) < (b) ? (a) : (b))
 
-#define CAM_M_vCopyHistoryVector(dst, src) do { \
-    *(unsigned int*)&(dst).xX = *(unsigned int*)&(src).xX; \
-    *(unsigned int*)&(dst).xY = *(unsigned int*)&(src).xY; \
-    *(unsigned int*)&(dst).xZ = *(unsigned int*)&(src).xZ; \
-} while (0)
-
 MS_tdxHandleToCineinfo CAM_fn_hCineinfoRealAlloc(void);
 struct tdstInternalStructurCineinfo_* CAM_fn_hCineinfoInternalRealAlloc(void);
 void __cdecl CAM_fn_vUpdateTargetPosition(struct tdstCineinfo_ *hCineinfo);
@@ -383,7 +377,7 @@ void fn_vInitAveragePositionDatasIfNecessary(struct tdstCineinfo_* _hCineinfo)
     {
         _hCineinfo->AveragePosition.a_CheckedTime[ulIndex] = xBaseTime;
         _hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xX = 0.0f; _hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xY = 0.0f; _hCineinfo->AveragePosition.a_CheckedSpeed[ulIndex].xZ = 0.0f;
-        CAM_M_vCopyHistoryVector(_hCineinfo->AveragePosition.a_CheckedPos[ulIndex], *p_stVectorPos);
+        MTH3D_M_vCopyVector(&_hCineinfo->AveragePosition.a_CheckedPos[ulIndex], p_stVectorPos);
     }
 }
 
@@ -391,14 +385,14 @@ void CAM_fn_vRemindSpeed(struct tdstCineinfo_* _hCineinfo, struct MTH_stMove* _p
 {
     /* FIX(BUGS.md#4) */
     memmove(&_hCineinfo->AveragePosition.a_CheckedSpeed[0], &_hCineinfo->AveragePosition.a_CheckedSpeed[1], 7 * sizeof(struct MTH3D_tdstVector_));
-    CAM_M_vCopyHistoryVector(_hCineinfo->AveragePosition.a_CheckedSpeed[7], _p_Speed->m_stLinear);
+    MTH3D_M_vCopyVector(&_hCineinfo->AveragePosition.a_CheckedSpeed[7], &_p_Speed->m_stLinear);
 }
 
 void CAM_fn_vRemindPos(struct tdstCineinfo_* _hCineinfo, struct MTH_stMove* _p_Pos)
 {
     /* FIX(BUGS.md#4) */
     memmove(&_hCineinfo->AveragePosition.a_CheckedPos[0], &_hCineinfo->AveragePosition.a_CheckedPos[1], 7 * sizeof(struct MTH3D_tdstVector_));
-    CAM_M_vCopyHistoryVector(_hCineinfo->AveragePosition.a_CheckedPos[7], _p_Pos->m_stLinear);
+    MTH3D_M_vCopyVector(&_hCineinfo->AveragePosition.a_CheckedPos[7], &_p_Pos->m_stLinear);
 }
 
 void CAM_fn_vRemindTime(struct tdstCineinfo_* _hCineinfo, float _dt)

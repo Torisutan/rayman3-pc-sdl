@@ -1136,7 +1136,7 @@ void __cdecl PLA_fn_vUpdateTransparencyForModules(struct HIE_tdstSuperObject_ *p
     struct tdstAChannel_         *p_stChannel;
     struct HIE_tdstSuperObject_  *p_stTargetSO;
     MTH_tdxReal           fTransparence = HIE_fn_fGetSuperObjectTransparenceLevel(p_stSuperObject);
-    register ACP_tdxBool  bPersoTransparencyActive = (ACP_tdxBool)((HIE_fn_lGetSuperObjectDrawMask(p_stSuperObject) & GLI_C_lIsNotGrided) == GLI_C_lIsNotGrided);
+    ACP_tdxBool  bPersoTransparencyActive = (ACP_tdxBool)((HIE_fn_lGetSuperObjectDrawMask(p_stSuperObject) & GLI_C_lIsNotGrided) == GLI_C_lIsNotGrided);
 
     h_Current3dData = M_GetMSHandle(p_stSuperObject, 3dData);
     p_stChannel = fn_h3dDataGetFirstActiveChannel(h_Current3dData);

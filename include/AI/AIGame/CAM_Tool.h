@@ -42,7 +42,6 @@ void CAM_fn_vSetResetInternalFlag(struct tdstCineinfo_* _hCineInfo, unsigned sho
 double CAM_fn_xComputeRotation(struct MTH3D_tdstVector_* _p_stDestVector, struct MTH3D_tdstVector_* _p_stSrcVector, struct MTH3D_tdstVector_* _p_stAxisVector);
 float CAM_fn_xSetAngleInInterval02Pi(float _xAngle);
 float CAM_fn_xSetAngleInIntervalPiPi(float _xAngle);
-void CAM_memcpy(void* dest, void* src, int size);
 void Cam_fn_vComputeMovingOnRail(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stWantedPosition, struct MTH3D_tdstVector_* _p_stWpPosition, struct MTH3D_tdstVector_* _p_stPreviousWpPosition, float _xDistWanted);
 float Cam_fn_xComputeProjectionRail(struct MTH3D_tdstVector_* _p_stTargetedPersoPos, struct MTH3D_tdstVector_* _p_stWpPosition, struct MTH3D_tdstVector_* _p_stDestWpPosition);
 

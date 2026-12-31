@@ -2,7 +2,6 @@
 #define __VID_SPECIF_MAIN_H__
 
 extern int SND_g_iEnoughSound;
-extern volatile int _gp;
 extern void* a7_p_vBuffers64_Pointers[8];
 extern unsigned int controller_val;
 extern int defaultTh;

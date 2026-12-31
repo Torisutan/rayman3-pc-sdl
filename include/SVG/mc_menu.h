@@ -8,7 +8,6 @@ extern char* MC_BackupStrings[32];
 extern char MC_SavedString[765];
 extern char MC_Strings[32][768];
 extern int MC_g_MemoryCardOperationBackGroundTexture;
-extern volatile unsigned int paddata;
 extern unsigned char rdata[32];
 
 extern short INOPS2_fn_wJoyCheckConnection(short _wJoystickNum);

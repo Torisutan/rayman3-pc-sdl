@@ -114,7 +114,7 @@ __inline void MTH3D_M_vMulMatrixVector(struct MTH3D_tdstVector_ *VectDest, struc
                         MTH_M_xInvSqrtLow( MTH3D_M_xSqrVector( VectA ) )
 #define MTH3D_M_vQuickNormalizeVector(VectDest, VectA)                                  \
          { \
-            register MTH_tdxReal inv_norm= MTH3D_M_xQuickInvNormVector( VectA);         \
+            MTH_tdxReal inv_norm= MTH3D_M_xQuickInvNormVector( VectA);         \
             MTH3D_M_vMulScalarVector(VectDest, (inv_norm), VectA );                     \
          }
 
@@ -170,7 +170,7 @@ __inline void MTH3D_M_vMulMatrixMatrixWithoutBuffer(struct MTH3D_tdstMatrix_ *Ma
 #define MTH3D_M_vNegVector( VectDest, VectA)		MTH3D_M_vNegVectorC( VectDest, VectA)
 #define MTH3D_M_vNormalizeVector(VectDest, VectA)                                  \
          { \
-            register MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA);              \
+            MTH_tdxReal inv_norm= MTH3D_M_xInvNormVector( VectA);              \
             MTH3D_M_vMulScalarVector(VectDest, (inv_norm), VectA );                     \
          }
 #define MTH3D_M_vSetBaseIVector( VectDest )     { (VectDest)->xX = MTH_C_ONE; (VectDest)->xZ = (VectDest)->xY = MTH_C_ZERO; }

@@ -139,7 +139,7 @@ static __inline ACP_tdxBool MEC_fn_bIsScale (struct DNM_stDynamics *p_stDynamic)
 
 static __inline ACP_tdxBool MEC_fn_bTypeOfGameMaterial(struct GMT_tdstGameMaterial_* hGameMat, GMT_tdxMask xTestMask)
 {
-    register struct GMT_tdstCollideMaterial_* hCollMat;
+    struct GMT_tdstCollideMaterial_* hCollMat;
     return (ACP_tdxBool)( ((hCollMat=hGameMat->hCollideMaterial)!=(struct GMT_tdstCollideMaterial_*)GMT_C_InvalidCollideMaterial) && (hCollMat->xIdentifier&xTestMask)==xTestMask );
 }
 
@@ -162,7 +162,7 @@ static __inline ACP_tdxBool MEC_fn_bWallObstacle (struct DNM_stDynamics *p_stDyn
 static __inline
 void MEC_fn_vComputeSlopeLimit (struct DNM_stDynamics *p_stDynamic)
 {
-	register MTH_tdxReal xSlopeLimit = MTH_M_xSqrt (MTH_M_xDiv (MTH_C_ONE,MTH_M_xAdd(MTH_C_ONE,MTH_M_xSqr(DNM_M_xDynamicsGetSlopeLimit(p_stDynamic)))));
+	MTH_tdxReal xSlopeLimit = MTH_M_xSqrt (MTH_M_xDiv (MTH_C_ONE,MTH_M_xAdd(MTH_C_ONE,MTH_M_xSqr(DNM_M_xDynamicsGetSlopeLimit(p_stDynamic)))));
 	DNM_M_vDynamicsSetCosSlope ( p_stDynamic, xSlopeLimit );
 }
 

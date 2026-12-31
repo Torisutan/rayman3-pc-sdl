@@ -1,10 +1,7 @@
 #include "SND/sndcbankdesc.hpp"
 #include "SND/sndcactorprogramcontext.hpp"
 #include "SND/sndpostponedplay.hpp"
-
-extern "C" void SND_fn_vSynchroSound(void);
-unsigned char fn_bLockSound(unsigned char bIgnoreIfCantAccess);
-void fn_vUnlockSound(void);
+#include "SND/sndclink.hpp"
 
 using namespace usnd;
 

@@ -338,11 +338,7 @@ unsigned char fn_ucSetDsgVarAction(void* pMyVarAddr, unsigned char ucIndex, stru
 
 unsigned char fn_ucSetDsgVarVector(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
-    unsigned int* p_stVertex;
-    p_stVertex = (unsigned int*)p_stGetSetParam;
-    ((unsigned int*)pMyVarAddr)[0] = p_stVertex[0];
-    ((unsigned int*)pMyVarAddr)[1] = p_stVertex[1];
-    ((unsigned int*)pMyVarAddr)[2] = p_stVertex[2];
+    *(struct MTH3D_tdstVector_*)pMyVarAddr = p_stGetSetParam->uDummy.uParam.stVectorValue;
     return 1;
 }
 

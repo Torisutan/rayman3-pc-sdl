@@ -90,7 +90,7 @@ struct tdstNodeInterpret_* fn_p_stMainActorKeyWord(struct HIE_tdstSuperObject_* 
 
 struct tdstNodeInterpret_* fn_p_stNoInputKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    *(unsigned int *)&p_stValue->uDummy.uParam.xMask = 0;
+    p_stValue->uDummy.uParam.ulValue = 0;
     p_stValue->eType = E_vt_Button;
     return p_stTree;
 }
@@ -139,7 +139,7 @@ struct tdstNodeInterpret_* fn_p_stEmptyTextKeyWord(struct HIE_tdstSuperObject_* 
 
 struct tdstNodeInterpret_* fn_p_stCapsNullKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    *(unsigned int *)&p_stValue->uDummy.uParam.xMask = 0;
+    p_stValue->uDummy.uParam.ulValue = 0;
     p_stValue->eType = E_vt_Caps;
     return p_stTree;
 }

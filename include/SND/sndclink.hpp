@@ -21,6 +21,10 @@ using namespace usnd;
 extern "C" void SND_fn_vSynchroSound(void);
 extern "C" void __stdcall SND_fn_vClearLastTheme(void);
 extern "C" long __stdcall SND_fn_s32GetSoundHandleState(long s32_ObjectId, long s32_TypeId, long s32_HandleId);
+extern "C" void SND_fn_vSetVolumeLineSound(long s32_LineId, long s32_VolValue);
+extern "C" long SND_fn_s32GetVolumeLineSound(long s32_LineId);
+unsigned char fn_bLockSound(unsigned char bIgnoreIfCantAccess);
+void fn_vUnlockSound(void);
 
 struct stMiniStackDesc
 {

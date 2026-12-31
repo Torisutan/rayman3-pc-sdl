@@ -344,7 +344,7 @@ struct tdstNodeInterpret_ *fn_p_stAffectOperator(struct HIE_tdstSuperObject_ *p_
   if ( eTypeInterpret == E_ti_Operator )
   {
 		{
-			register enum tdeOperatorId_ eOpId = M_eOperatorIdInterpret(p_stTree);
+			enum tdeOperatorId_ eOpId = M_eOperatorIdInterpret(p_stTree);
 			if ( eOpId == eOperator_GetVectorX )
 				ucXYZflag = 1;
 			else if ( eOpId == eOperator_GetVectorY )
