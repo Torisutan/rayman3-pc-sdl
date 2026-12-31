@@ -1,4 +1,4 @@
-#include <windows.h>
+#include <string.h>
 #include "AI.h"
 #include "ERM.h"
 #include "GAM.h"
@@ -18,21 +18,12 @@ int GAM_PC_g_bQuitApplication;
 
 void fn_v_EngMain_ModuleInit(void)
 {
-    char szPath[256];
-    char szDirectory[256];
-    long i;
-
     if (g_ucErmModuleId == C_ucModuleNotInitialized)
         g_ucErmModuleId = Erm_fn_ucInitErrMsg();
     if (g_ucMmgModuleId == C_ucModuleNotInitialized)
         g_ucMmgModuleId = Erm_fn_ucInitErrMsg();
     Mmg_fn_vFirstInitMmgModule(10);
-    GetModuleFileName(NULL, szPath, 255);
-    for (i = strlen(szPath); i >= 0 && szPath[i] != '\\'; i--)
-        ;
-    strncpy(szDirectory, szPath, i);
-    szDirectory[i] = 0;
-    SetCurrentDirectory(szDirectory);
+    GAM_fn_vGoToProgramDirectory();
     GMT_fn_vInitFor3DOS();
     fn_vInitEngineWhenInitApplication();
 }

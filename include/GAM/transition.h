@@ -22,19 +22,13 @@ extern unsigned char g_bTransitionIsRunning;
 extern int g_lTransitionBloc;
 extern struct tdstGraphChainedListNode_* g_p_stCurrentGraphNode;
 extern int g_xTransitionSector;
-extern unsigned char ucCurrentNormalMemoryBlockBeforePlayingOneTrame;
-extern unsigned char ucCurrentTempMemoryBlockBeforePlayingOneTrame;
 
-extern void GLI_vCleanAllSpecificData(void);
-extern void PS2_fn_vFlipThreadsPriority(void);
-extern void PS2_fn_vTriggerTransitionOn(void);
 unsigned char fn_bIsLoadInProgress(void);
 unsigned char fn_bIsTransitionInProgress(void);
 unsigned char fn_bLevelHadTransitionMemory(void);
 unsigned char fn_bLevelHasTransitionMemory(void);
 unsigned char fn_bScriptTransitionDeallocationCondition(void);
 int fn_lGetTransitionBloc(void);
-void fn_vBbInit(void);
 void fn_vBeginTransition(void);
 void fn_vEndTransition(void);
 void fn_vInitTransitionHierarchy(void);
@@ -47,11 +41,7 @@ void fn_vSetTransitionBloc(int lBloc);
 void fn_vStopTransition(void);
 
 unsigned char fn_bIsTransitionRunning(void);
-unsigned char fn_bIsOneTrameThreadIdle(void);
 void fn_vSetLoadInProgress(unsigned char bValue);
 void fn_vSetLevelHadTransitionMemory(unsigned char bValue);
-void fn_vEnterOneTrameCriticalSection(void);
-void fn_vLeaveOneTrameCriticalSection(void);
-void fn_vCreateOneTrameThread(void);
 
 #endif

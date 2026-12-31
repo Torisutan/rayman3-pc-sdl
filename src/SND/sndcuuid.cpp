@@ -1,6 +1,6 @@
-#include <windows.h>
 #include <stdlib.h>
 #include "SND/sndresdata.hpp"
+#include "SND/Specif/PC_Time.hpp"
 
 using namespace usnd;
 
@@ -53,39 +53,21 @@ bool usnd::CUUID::f_bSetIdFromString(const char *cz_Id)
 
 CUUID usnd::CUUID::ms_NULL(0, 0);
 
-/* the processor's clock cycles since it was started */
-static unsigned __int64 PC_fn_ui64GetCycles(void)
-{
-#if defined(_MSC_VER) && _MSC_VER < 1300
-    unsigned int a2_uiCycles[2];
-
-    __asm rdtsc
-    __asm mov a2_uiCycles[0], eax
-    __asm mov a2_uiCycles[4], edx
-    return *(unsigned __int64 *)a2_uiCycles;
-#elif defined(_MSC_VER)
-    return __rdtsc();
-#else
-    return __builtin_ia32_rdtsc();
-#endif
-}
-
 void usnd::CUUID::f_vGenerate(void)
 {
     static bool s_bFirst = true;
-    FILETIME st_Time;
 
-    m_uiLowWord = (unsigned int)PC_fn_ui64GetCycles();
+    m_uiLowWord = (unsigned int)SND_fn_ui64GetCycles();
     if (s_bFirst)
     {
-        srand((unsigned int)(PC_fn_ui64GetCycles() >> 32));
+        srand((unsigned int)(SND_fn_ui64GetCycles() >> 32));
         s_bFirst = false;
     }
 
     unsigned int uiRand = rand();
 
-    GetSystemTimeAsFileTime(&st_Time);
-    m_uiHighWord = ((st_Time.dwLowDateTime >> 19) & 0x1F0) | (st_Time.dwHighDateTime << 13) | (uiRand & 0xF);
+    unsigned __int64 ui64Time = SND_fn_ui64GetSystemTime();
+    m_uiHighWord = (((unsigned int)ui64Time >> 19) & 0x1F0) | ((unsigned int)(ui64Time >> 32) << 13) | (uiRand & 0xF);
     if (!m_uiHighWord)
         m_uiHighWord = 1;
     if (!m_uiLowWord)

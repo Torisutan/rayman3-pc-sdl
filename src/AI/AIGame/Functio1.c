@@ -20,6 +20,7 @@
 #include "PCS.h"
 #include "DPT/DPT.h"
 #include "GLI/Specif/DispMode.h"
+#include "AI/AIGame/Specif/PC_Program.h"
 
 #define AI_VPAX_xEpsilon (1.0e-4f)
 
@@ -2190,7 +2191,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stComputeXor(
     unsigned long         ulModule;
     unsigned long         ulValue1;
 
-    ulModule = (unsigned long)GetModuleHandleA(NULL);
+    ulModule = AI_fn_ulGetProgramAddress();
 
     M_EvalNextParameter(&stParam1);
     ulValue1 = (unsigned long)M_GetSetParam_lValue(&stParam1);

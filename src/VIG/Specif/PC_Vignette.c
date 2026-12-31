@@ -19,6 +19,7 @@
 #include <time.h>
 #include "GLI/DevVpt.h"
 #include "GAM/specif/PC/DrawSem.h"
+#include "GAM/specif/PC/PC_OneTrame.h"
 
 
 static char *VIG_fn_szFindText(char *p_szString, char *p_szSearched);

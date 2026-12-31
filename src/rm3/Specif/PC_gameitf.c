@@ -24,6 +24,7 @@
 #include "GAM/specif/PC/LoadGame.h"
 #include "GLI/DevVpt.h"
 #include "VID/VID_Pub.h"
+#include "GAM/specif/PC/PC_OneTrame.h"
 
 LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uiMsg, WPARAM wParam, LPARAM lParam);
 
@@ -653,4 +654,18 @@ LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uiMsg, WPARAM wParam, LPARAM lPa
         break;
     }
     return DefWindowProc(hWnd, uiMsg, wParam, lParam);
+}
+
+void GAM_fn_vGoToProgramDirectory(void)
+{
+    char szPath[256];
+    char szDirectory[256];
+    long i;
+
+    GetModuleFileName(NULL, szPath, 255);
+    for (i = strlen(szPath); i >= 0 && szPath[i] != '\\'; i--)
+        ;
+    strncpy(szDirectory, szPath, i);
+    szDirectory[i] = 0;
+    SetCurrentDirectory(szDirectory);
 }

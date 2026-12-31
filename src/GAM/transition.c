@@ -18,22 +18,17 @@
 #include "SCT.h"
 #include "SPO.h"
 #include "PLD.h"
+#include "GAM/specif/PC/PC_OneTrame.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DllInterface.h"
 #include "GLI/Specif/PC_DrawObj.h"
-#include "SND/sndlock.h"
-#include "RM3/gameitf.h"
 
-
-CRITICAL_SECTION g_stOneTrameCriticalSection;
-HANDLE g_hOneTrameThread;
 
 void* (*fn_pvTransitionAllocatorEven)(unsigned int);
 
 void* (*fn_pvTransitionAllocatorOdd)(unsigned int);
 
 int g_lTransitionBloc = 2;
-volatile long g_bOneTrameThreadIsIdle = 1;
 unsigned char g_bDoTransition = 0;
 unsigned char g_bTransitionIsRunning = 0;
 unsigned char g_bLoadInProgress = 0;
@@ -42,11 +37,7 @@ unsigned char g_bTransitionInProgress = 0;
 unsigned char g_bLoadNewLevel = 0;
 unsigned char g_bLoadingIsFinished = 0;
 unsigned char g_bLevelHasTransitionMemory = 0;
-long g_bMainThreadIsSuspended = 0;
-unsigned long g_ulOneTrameThreadId;
 struct tdstGraphChainedListNode_* g_p_stCurrentGraphNode;
-unsigned char ucCurrentTempMemoryBlockBeforePlayingOneTrame;
-unsigned char ucCurrentNormalMemoryBlockBeforePlayingOneTrame;
 unsigned char g_bLevelHadTransitionMemory;
 int g_xTransitionSector;
 
@@ -113,110 +104,6 @@ void fn_vSetLevelHadTransitionMemory(unsigned char bValue)
 unsigned char fn_bScriptTransitionDeallocationCondition(void)
 {
     return 1;
-}
-
-void fn_vSuspendMainThread(void)
-{
-    if (!g_bMainThreadIsSuspended)
-    {
-        SuspendThread(GAM_fn_hGetMainThread());
-        g_bMainThreadIsSuspended = 1;
-    }
-}
-
-void fn_vResumeMainThread(void)
-{
-    if (g_bMainThreadIsSuspended == 1)
-    {
-        g_bMainThreadIsSuspended = 0;
-        ResumeThread(GAM_fn_hGetMainThread());
-    }
-}
-
-DWORD WINAPI fn_vOneTrameThread(LPVOID p_vParam)
-{
-    for (;;)
-    {
-        while (fn_bIsTransitionRunning() || fn_bIsLoadInProgress())
-        {
-            g_bOneTrameThreadIsIdle = 0;
-            EnterCriticalSection(&g_stOneTrameCriticalSection);
-
-            HMU_fn_vEnterCriticalSection();
-            EnterCriticalSection(&g_MmgCriticalSection);
-            SND_fn_pvLock();
-            fn_vSuspendMainThread();
-            LeaveCriticalSection(&g_MmgCriticalSection);
-            HMU_fn_vLeaveCriticalSection();
-            SND_fn_vUnlock();
-
-            ucCurrentNormalMemoryBlockBeforePlayingOneTrame = HMU_fn_ucGetActualNormalMemoryBlockUsed();
-            ucCurrentTempMemoryBlockBeforePlayingOneTrame = HMU_fn_ucGetActualTempMemoryBlockUsed();
-            MEC_fn_vImposeActorMatrix(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()));
-            fn_vOneTrame();
-            HMU_fn_vSetActualNormalMemoryBlock(ucCurrentNormalMemoryBlockBeforePlayingOneTrame);
-            HMU_fn_vSetActualTempMemoryBlock(ucCurrentTempMemoryBlockBeforePlayingOneTrame);
-            LeaveCriticalSection(&g_stOneTrameCriticalSection);
-
-            if (fn_bIsLoadInProgress())
-            {
-                SetThreadPriority(GAM_fn_hGetMainThread(), THREAD_PRIORITY_NORMAL);
-                SetThreadPriority(g_hOneTrameThread, THREAD_PRIORITY_NORMAL);
-                fn_vResumeMainThread();
-                Sleep(3);
-                SetThreadPriority(GAM_fn_hGetMainThread(), THREAD_PRIORITY_NORMAL);
-                SetThreadPriority(g_hOneTrameThread, THREAD_PRIORITY_ABOVE_NORMAL);
-            }
-            else if (SAV2_g_szSaveAfterTransition[0])
-            {
-                SAV2_fn_bSaveAllOnDisk(SAV2_g_szSaveAfterTransition);
-                SAV2_g_szSaveAfterTransition[0] = 0;
-            }
-        }
-        SetThreadPriority(g_hOneTrameThread, THREAD_PRIORITY_NORMAL);
-        SetThreadPriority(GAM_fn_hGetMainThread(), THREAD_PRIORITY_NORMAL);
-        g_bOneTrameThreadIsIdle = 1;
-        fn_vResumeMainThread();
-        Sleep(0);
-    }
-}
-
-void fn_vCreateOneTrameThread(void)
-{
-    InitializeCriticalSection(&g_stOneTrameCriticalSection);
-    g_hOneTrameThread = CreateThread(NULL, 0, fn_vOneTrameThread, NULL, CREATE_SUSPENDED, &g_ulOneTrameThreadId);
-    SetThreadPriority(g_hOneTrameThread, THREAD_PRIORITY_ABOVE_NORMAL);
-}
-
-void fn_vResumeOneTrameThread(void)
-{
-    ResumeThread(g_hOneTrameThread);
-}
-
-unsigned char fn_bIsOneTrameThreadIdle(void)
-{
-    return g_bOneTrameThreadIsIdle != 0;
-}
-
-void fn_vSuspendOneTrameThread(void)
-{
-    while (!g_bOneTrameThreadIsIdle)
-        Sleep(0);
-    SuspendThread(g_hOneTrameThread);
-    SetThreadPriority(g_hOneTrameThread, THREAD_PRIORITY_ABOVE_NORMAL);
-}
-
-void fn_vEnterOneTrameCriticalSection(void)
-{
-    SetThreadPriority(GAM_fn_hGetMainThread(), THREAD_PRIORITY_NORMAL);
-    SetThreadPriority(g_hOneTrameThread, THREAD_PRIORITY_ABOVE_NORMAL);
-    EnterCriticalSection(&g_stOneTrameCriticalSection);
-}
-
-void fn_vLeaveOneTrameCriticalSection(void)
-{
-    LeaveCriticalSection(&g_stOneTrameCriticalSection);
-    Sleep(0);
 }
 
 void fn_vPlugMicroOnSO(struct HIE_tdstSuperObject_* hSO)

@@ -21,5 +21,6 @@ char *GAM_PC_fn_szGetCmdLine(void);
 
 void fn_vInitSoundStruct(struct SND_tdstInitStruct *p_stInitStruct);
 void * GAM_fn_hGetMainThread(void);
+void GAM_fn_vGoToProgramDirectory(void);
 
 #endif

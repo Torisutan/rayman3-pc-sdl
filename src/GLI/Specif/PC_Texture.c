@@ -22,6 +22,7 @@
 #include "GLI/Specif/PC_TextureFormat.h"
 #include "GLI/Specif/PC_DrawBuf.h"
 #include "GAM/transition.h"
+#include "GAM/specif/PC/PC_OneTrame.h"
 #include "SVG/mc_menu.h"
 #include "GAM/Basic.h"
 

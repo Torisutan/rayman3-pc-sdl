@@ -48,7 +48,10 @@ then (`menu_00`, `fact_22`) and match in the next run: a difference is repeated 
 `keys-moves` from picture 1752 on. Whose hash the repeat confirms is right.
 `tower_20` has two outcomes on Windows, in retail as well: pictures 876, 911, 946, 981 and 999 come with one hash or another, both programs draw both.
 `menu_00` strayed in 2 of 12 runs on 2026-12-30 (from 720 or 770 on, about 100 to 160 pictures, the same number of calls), on both machines; in the third case (163 pictures from 720 on) it was retail, ours was the same as five more runs of each; for the first two it is not known:
-keep the trace (`R3_TRACE=700-900`) when it happens again. What strays, found on 2026-12-31: one moving object starts its motion at a picture from 730 on, always a step of 5, and stops at 882; draws and calls stay the same, and one start always gives the same pictures. 48 runs of retail had 13 outcomes, each with its own start (the latest is after 810); runs on a busy machine started early. How often a pair differs says nothing by itself (0 of 3, then 5 of 5 on one day): when in doubt, the port before the change and the new one in turn, each beside retail, 8 rounds (6 and 4 differed that day). So keep the `.frames` of several runs of both and compare those with the same start; a start with other pictures than in retail is the finding. Of eight runs of the port seven were the same as one of retail, the eighth started at 760, which retail did not show (755 and 770 it did). "0 differ" counts only with all pictures (1000, `moves` 1910): `R3_SECONDS=200` for `levels.py`, and nothing beside it on the same machine.
+keep the trace (`R3_TRACE=700-900`) when it happens again. What strays, found on 2026-12-31: one moving object starts its motion at a picture from 730 to 835 (the faster the machine runs, the later), always a step of 5, and stops at 882; draws and calls stay the same, and one start always gives the same pictures. 48 runs of retail had 13 outcomes, each with its own start (the latest is after 810); runs on a busy machine started early. How often a pair differs says nothing by itself (0 of 3, then 5 of 5 on one day): when in doubt, the port before the change and the new one in turn, each beside retail, 8 rounds (6 and 4 differed that day). So keep the `.frames` of several runs of both and compare those with the same start; a start with other pictures than in retail is the finding. Of eight runs of the port seven were the same as one of retail, the eighth started at 760, which retail did not show (755 and 770 it did). "0 differ" counts only with all pictures (1000, `moves` 1910): `R3_SECONDS=200` for `levels.py`, and nothing beside it on the same machine.
+
+The transitions between levels (`GAM/transition.c`, the thread in `GAM/specif/PC/PC_OneTrame.c`) never run, in retail neither: `fn_vSetDoTransition` is only
+called with 0 (0x004450cf, 0x00447cbd) and nothing else writes the variable, so `fn_vBeginTransition` is never reached and the thread stays suspended. No session covers them.
 
 After larger changes the builds `asan` and `rtc` play every level again (`tools/ref/sanitize.py`); on 2026-12-30 both had no reports in any level.
 
@@ -98,7 +101,7 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 | calls of the folded empty function | 39 | 0 |
 | inline assembly | 21 | 5 |
 | volatile, register | 43 | 4 |
-| files outside Specif that use Windows | 29 | 6 |
+| files outside Specif that use Windows | 29 | 0 |
 | files the current MSVC refuses | 260 | 0 |
 | distinct errors of the current MSVC | 801 | 0 |
 | maths functions that differ from the original | 0 | 0 |
@@ -110,16 +113,16 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 <!-- files -->
 | File | Left | Most of it |
 |---|---|---|
-| `src/SND/sndcuuid.cpp` | 5 | 3 inline assembly, 1 types defined in .c files |
 | `src/GLI/Specif/PC_FireFx.cpp` | 4 | 4 types defined in .c files, 0 generic |
 | `src/GLI/Specif/PC_WaterFx.cpp` | 4 | 4 types defined in .c files, 0 generic |
-| `src/GAM/transition.c` | 2 | 1 volatile, register, 1 files outside Specif that use Windows |
+| `src/SND/Specif/PC_Time.cpp` | 3 | 3 inline assembly, 0 generic |
 | `src/GLI/Specif/PC_GrassFx.cpp` | 2 | 2 types defined in .c files, 0 generic |
-| `src/AI/AIGame/Functio1.c` | 1 | 1 files outside Specif that use Windows, 0 generic |
-| `src/AI/AIGame/Procedur.c` | 1 | 1 files outside Specif that use Windows, 0 generic |
 | `src/GAM/AlwAct.c` | 1 | 1 generic |
 | `src/GAM/Always.c` | 1 | 1 generic |
-| `src/GAM/Basic.c` | 1 | 1 files outside Specif that use Windows, 0 generic |
+| `src/GAM/specif/PC/PC_OneTrame.c` | 1 | 1 volatile, register, 0 generic |
 | `src/GLI/Tex.c` | 1 | 1 generic |
 | `src/Ipt/ipt_kwan.c` | 1 | 1 generic |
+| `src/Ipt/p5/ipt_scpt.c` | 1 | 1 generic |
+| `src/SND/Specif/sndcpcstaticsound.cpp` | 1 | 1 volatile, register, 0 generic |
+| `src/SND/sndcrandomresdata.cpp` | 1 | 1 generic |
 <!-- end -->

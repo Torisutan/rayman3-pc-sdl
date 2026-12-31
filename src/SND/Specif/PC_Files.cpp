@@ -7,7 +7,7 @@
 extern "C"
 {
 #include "GAM/Basic.h"
-#include "GAM/transition.h"
+#include "GAM/specif/PC/PC_OneTrame.h"
 }
 
 COneTrameUser::COneTrameUser(void) : m_bEntered(!fn_bIsOneTrameThreadIdle() && fn_bIsTransitionRunning())

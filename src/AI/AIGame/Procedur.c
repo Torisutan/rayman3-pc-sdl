@@ -32,6 +32,7 @@
 #include "GLI/Specif/PC_WaterEffect.h"
 #include "GLI/Specif/PC_Device.h"
 #include "AI/AIGame/Specif/PC_URL.h"
+#include "AI/AIGame/Specif/PC_Program.h"
 
 #define CHEAT_CODE_DELTA_TIME	1
 #define CHEAT_CODE_INVERT_PAD	2
@@ -1587,7 +1588,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stMiscProtectProcedure(
     struct MTH3D_tdstVector_ stVector;
     unsigned __int64 ulValue;
 
-    ulModule = (unsigned long)GetModuleHandleA(NULL);
+    ulModule = AI_fn_ulGetProgramAddress();
 
     if (eProcedureId != eProc_UpdateChecksum)
     {
