@@ -59,6 +59,33 @@ static int fn_bHolds(const char *szPath, const char *szText)
     return bSame;
 }
 
+/* a player for the dialog: one answer after the other, then "cancel" */
+static const char *gs_a_szAnswer[4];
+static int gs_iAsked, gs_iWarned;
+
+static void fn_vAnswer(SDL_FileDialogType eType, SDL_DialogFileCallback pfn_vPicked, void *p_vUserData, SDL_PropertiesID ulProperties)
+{
+    static char szFolder[1024];
+    const char *a_szFile[2] = { NULL, NULL };
+
+    if (gs_a_szAnswer[gs_iAsked] != NULL)
+    {
+        SDL_strlcpy(szFolder, fn_szPath(gs_a_szAnswer[gs_iAsked++]), sizeof(szFolder));
+        a_szFile[0] = szFolder;
+    }
+    pfn_vPicked(p_vUserData, a_szFile, -1);
+}
+
+static bool fn_bWarn(SDL_MessageBoxFlags ulFlags, const char *szTitle, const char *szMessage, SDL_Window *p_stWindow)
+{
+    gs_iWarned++;
+    return true;
+}
+
+#define SDL_ShowFileDialogWithProperties fn_vAnswer
+#define SDL_ShowSimpleMessageBox fn_bWarn
+#include "DPT/Specif/sdl_gamedir.c"
+
 static int fn_bSetting(const char *szKey, const char *szExpected)
 {
     char szValue[256];
@@ -137,6 +164,16 @@ int main(int argc, char *argv[])
     _putenv_s("RAYMAN3_GAME_DIR", "");
     fn_vCheck("chdir", _chdir(fn_szPath("old")) == 0 && DPT_fn_bGoToGameFolder() && strstr(GAM_g_szGameDirectory, "\\old") != NULL);
     fn_vCheck("chdir", _chdir(fn_szPath("local")) == 0 && !DPT_fn_bGoToGameFolder());
+
+    /* the dialog: a folder without data first, then the right one, which is remembered; then the player gives up */
+    fn_vCheck("nothing remembered", !DPT_fn_bGoToRecordedGameFolder(fn_szPath("gamedir")));
+    gs_a_szAnswer[0] = "local";
+    gs_a_szAnswer[1] = "old";
+    fn_vCheck("the dialog", DPT_fn_bAskForGameFolder(fn_szPath("gamedir")) && strstr(GAM_g_szGameDirectory, "\\old") != NULL);
+    fn_vCheck("one refused", gs_iAsked == 2 && gs_iWarned == 1);
+    fn_vCheck("chdir", _chdir(fn_szPath("local")) == 0);
+    fn_vCheck("remembered", DPT_fn_bGoToRecordedGameFolder(fn_szPath("gamedir")) && strstr(GAM_g_szGameDirectory, "\\old") != NULL);
+    fn_vCheck("cancelled", !DPT_fn_bAskForGameFolder(fn_szPath("gamedir2")) && !SDL_GetPathInfo(fn_szPath("gamedir2"), NULL));
 
     fn_vCheck("folders of the user", DPT_fn_bGetSystemFolders(szSettings, szSaves));
     printf("%d wrong; without a test they would be in %s\n", gs_iWrong, szSettings);

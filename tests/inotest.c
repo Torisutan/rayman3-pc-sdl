@@ -78,7 +78,7 @@ static void fn_vTestPad(void)
         { SDL_GAMEPAD_BUTTON_LEFT_SHOULDER, 6 }, { SDL_GAMEPAD_BUTTON_RIGHT_SHOULDER, 7 }, { SDL_GAMEPAD_BUTTON_BACK, 8 }, { SDL_GAMEPAD_BUTTON_LEFT_STICK, 9 }, { SDL_GAMEPAD_BUTTON_RIGHT_STICK, 10 },
         { SDL_GAMEPAD_BUTTON_START, 11 } };
     struct stDevice             *pDevice;
-    struct INO_PC_tdstJoyState_ *p_stJoy;
+    struct INO_tdstJoyState_ *p_stJoy;
     SDL_Joystick                *p_stPad;
     SDL_JoystickID               ulId;
     int                          i;
@@ -95,7 +95,7 @@ static void fn_vTestPad(void)
         gs_iBad++;
         return;
     }
-    p_stJoy = INO_PC_M_pJoyState(pDevice);
+    p_stJoy = INO_M_pJoyState(pDevice);
     p_stPad = fn_p_stGetPad(ulId);
     fn_vCheck("still one pad", INO_fn_wGetNbDevices(INO_C_uwJoystick), 1, 0);
     fn_vCheck("vibrates", pDevice->m_p_stCaps->m_ucForceFeedBack, 1, 0);
@@ -107,7 +107,7 @@ static void fn_vTestPad(void)
         SDL_SetJoystickVirtualButton(p_stPad, a10_stButton[i].iButton, true);
         fn_vRead(pDevice);
         fn_vCheck("button", p_stJoy->ulButtons, 1 << a10_stButton[i].iNumber, 0);
-        fn_vCheck("button before", INO_PC_ulGetHistoricRecordFirstDword(pDevice, 1), 0, 0);
+        fn_vCheck("button before", INO_fn_ulGetHistoricRecordFirstDword(pDevice, 1), 0, 0);
         SDL_SetJoystickVirtualButton(p_stPad, a10_stButton[i].iButton, false);
         fn_vRead(pDevice);
     }
@@ -125,9 +125,9 @@ static void fn_vTestPad(void)
         SDL_SetJoystickVirtualAxis(p_stPad, SDL_GAMEPAD_AXIS_LEFTX, (Sint16)i);
         SDL_SetJoystickVirtualAxis(p_stPad, SDL_GAMEPAD_AXIS_RIGHTY, (Sint16)i);
         fn_vRead(pDevice);
-        fn_vCheck("left stick", INO_PC_fn_xGetJoyAxisValue(pDevice, INO_PC_E_AxisX), dValue, 0.0002);
-        fn_vCheck("left stick, other axis", INO_PC_fn_xGetJoyAxisValue(pDevice, INO_PC_E_AxisY), 0, 0);
-        fn_vCheck("camera", INO_PC_fn_xGetJoyAxisValue(pDevice, IPT_g_lCameraVerticalAxis), dValue, 0.0002);
+        fn_vCheck("left stick", INO_fn_xGetJoyAxisValue(pDevice, INO_E_AxisX), dValue, 0.0002);
+        fn_vCheck("left stick, other axis", INO_fn_xGetJoyAxisValue(pDevice, INO_E_AxisY), 0, 0);
+        fn_vCheck("camera", INO_fn_xGetJoyAxisValue(pDevice, IPT_g_lCameraVerticalAxis), dValue, 0.0002);
     }
     fn_p_stGetPad(ulId);
     SDL_SetJoystickVirtualButton(p_stPad, SDL_GAMEPAD_BUTTON_DPAD_UP, true);
@@ -165,6 +165,60 @@ static void fn_vTestPad(void)
     INO_fn_vForceFeedBackRunTime(1, pDevice);
     fn_vCheck("over", gs_iRumble, 0, 0);
     fn_vCheck("its number is free, the first one's is not", INO_fn_cCreateAndLaunchConstantFFBEffect(1, pDevice, 0, 0, 1, 1, 0, 0), 1, 0);
+}
+
+/* a joystick SDL has no layout for: its buttons in their own order, the hat, the second stick for the camera unless it is a wheel */
+static void fn_vTestJoystick(SDL_JoystickType eType, bool bCamera)
+{
+    SDL_VirtualJoystickDesc   stDesc;
+    struct stDevice          *pDevice;
+    struct INO_tdstJoyState_ *p_stJoy;
+    SDL_Joystick             *p_stStick;
+    SDL_JoystickID            ulId;
+    int                       i;
+
+    SDL_INIT_INTERFACE(&stDesc);
+    stDesc.type = (Uint16)eType;
+    stDesc.naxes = 4;
+    stDesc.nbuttons = 12;
+    stDesc.nhats = 1;
+    stDesc.name = "inotest joystick";
+    stDesc.product_id = (Uint16)(1 + eType);
+    ulId = SDL_AttachVirtualJoystick(&stDesc);
+    SDL_PumpEvents();
+    fn_vCheck("joystick: SDL has no layout", SDL_IsGamepad(ulId), 0, 0);
+    fn_vCheck("joystick plugged in", INO_fn_wGetNbDevices(INO_C_uwJoystick), 1, 0);
+    pDevice = INO_fn_hCreateDevice(INO_C_uwJoystick, 2);
+    if (pDevice == NULL)
+    {
+        printf("the joystick does not open: %s\n", SDL_GetError());
+        gs_iBad++;
+        return;
+    }
+    p_stJoy = INO_M_pJoyState(pDevice);
+    p_stStick = SDL_GetJoystickFromID(ulId);
+    fn_vRead(pDevice);
+    fn_vCheck("joystick at rest", p_stJoy->ulButtons + p_stJoy->uwDirection, 0, 0);
+    for (i = 0; i < 12; i++)
+    {
+        SDL_SetJoystickVirtualButton(p_stStick, i, true);
+        fn_vRead(pDevice);
+        fn_vCheck("joystick button", p_stJoy->ulButtons, 1 << i, 0);
+        SDL_SetJoystickVirtualButton(p_stStick, i, false);
+    }
+    SDL_SetJoystickVirtualHat(p_stStick, 0, SDL_HAT_UP);
+    fn_vRead(pDevice);
+    fn_vCheck("hat", p_stJoy->uwDirection, C_ulJoyUp, 0);
+    SDL_SetJoystickVirtualHat(p_stStick, 0, SDL_HAT_CENTERED);
+    for (i = 0; i < 4; i++)
+        SDL_SetJoystickVirtualAxis(p_stStick, i, 32767);
+    fn_vRead(pDevice);
+    fn_vCheck("joystick x", INO_fn_xGetJoyAxisValue(pDevice, INO_E_AxisX), 1, 0.001);
+    fn_vCheck("joystick y", INO_fn_xGetJoyAxisValue(pDevice, INO_E_AxisY), 1, 0.001);
+    fn_vCheck("joystick camera across", INO_fn_xGetJoyAxisValue(pDevice, IPT_g_lCameraHorizontalAxis), bCamera, 0.001);
+    fn_vCheck("joystick camera up", INO_fn_xGetJoyAxisValue(pDevice, IPT_g_lCameraVerticalAxis), bCamera, 0.001);
+    SDL_DetachVirtualJoystick(ulId);
+    SDL_PumpEvents();
 }
 
 static void fn_vTestEffect(void)
@@ -205,6 +259,12 @@ int main(int argc, char **argv)
     fn_vCheck("init", INO_fn_wInit(), 1, 0);
     fn_vTestEffect();
     fn_vTestPad();
+    INO_fn_vRelease();
+    fn_vCheck("init again", INO_fn_wInit(), 1, 0);
+    fn_vTestJoystick(SDL_JOYSTICK_TYPE_UNKNOWN, true);
+    INO_fn_vRelease();
+    fn_vCheck("init again", INO_fn_wInit(), 1, 0);
+    fn_vTestJoystick(SDL_JOYSTICK_TYPE_WHEEL, false);
     INO_fn_vRelease();
     SDL_Quit();
     printf("inotest: %d wrong\n", gs_iBad);

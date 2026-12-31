@@ -18,5 +18,7 @@ ACP_tdxBool DPT_fn_bCreateFolder(const char *szFolder);
 
 /* the working directory becomes the folder with the data of the game: RAYMAN3_GAME_DIR, that of the program, or the one it was started in */
 ACP_tdxBool DPT_fn_bGoToGameFolder(void);
+/* the same; when it is in none of them, the folder the player chose before, or a dialog asks for it */
+ACP_tdxBool DPT_fn_bFindGameFolder(void);
 
 #endif

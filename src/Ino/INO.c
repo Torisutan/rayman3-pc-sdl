@@ -50,7 +50,7 @@ void __cdecl INO_fn_vFree(void *p_vMem)
     }
 }
 
-short __cdecl INO_PC_bIsInited(void)
+short __cdecl INO_fn_bIsInited(void)
 {
     if (gs_bInited == 0)
     {
@@ -167,18 +167,18 @@ static void fn_vSetupKeyboard(struct stDevice *pDevice)
     INO_fn_wAddActiveKey(DIK_APPS);
 
     uwProbe = INO_fn_uwGetAsciiOfKey(DIK_Q);
-    INO_PC_M_pKeyboardCaps(pDevice)->wIsAzerty = uwProbe == 'a' || uwProbe == 'A';
+    INO_M_pKeyboardCaps(pDevice)->wIsAzerty = uwProbe == 'a' || uwProbe == 'A';
 }
 
-static void INO_PC_fn_vPushSampleRecord(struct stDevice *pDevice)
+static void fn_vPushSampleRecord(struct stDevice *pDevice)
 {
     short                   wState;
-    struct INO_PC_tdstMouseRecord_ *p_stDest;
-    struct INO_PC_tdstMouseState_  *pstMouse;
+    struct INO_tdstMouseRecord_ *p_stDest;
+    struct INO_tdstMouseState_  *pstMouse;
 
     wState = pDevice->m_wRecordNumber;
-    pstMouse = (struct INO_PC_tdstMouseState_ *)pDevice->m_p_stState;
-    p_stDest = (struct INO_PC_tdstMouseRecord_ *)pDevice->m_pvHistoric;
+    pstMouse = (struct INO_tdstMouseState_ *)pDevice->m_p_stState;
+    p_stDest = (struct INO_tdstMouseRecord_ *)pDevice->m_pvHistoric;
     if (wState == 0)
     {
         p_stDest[0].ulTimeCount = pDevice->m_ulLastTimeCount;
@@ -195,7 +195,7 @@ static void INO_PC_fn_vPushSampleRecord(struct stDevice *pDevice)
     p_stDest[pDevice->m_wHistoricHead].ulButtons = pstMouse->ulButtons;
 }
 
-static short INO_PC_fn_wReadKeyboardFrame(struct stDevice *pDevice)
+static short fn_wReadKeyboardFrame(struct stDevice *pDevice)
 {
     struct INO_tdstKeyboardState_  *pState;
     struct INO_tdstKeyboardRecord_ *pRec;
@@ -209,7 +209,7 @@ static short INO_PC_fn_wReadKeyboardFrame(struct stDevice *pDevice)
     short                   sCount;
     short                   sRecord;
 
-    pState = INO_PC_M_pKeyboardState(pDevice);
+    pState = INO_M_pKeyboardState(pDevice);
     pRec = (struct INO_tdstKeyboardRecord_ *)pDevice->m_pvHistoric;
     pbCur = pState->a_ucTabKey[pState->wCurrentTab];
     pbOther = pState->a_ucTabKey[1 - pState->wCurrentTab];
@@ -273,52 +273,52 @@ static short INO_PC_fn_wReadKeyboardFrame(struct stDevice *pDevice)
     return 1;
 }
 
-static void INO_PC_fn_vUpdateAxisFlags(struct stDevice *pDevice)
+static void INO_fn_vUpdateAxisFlags(struct stDevice *pDevice)
 {
     struct stAxisCaps    *pstAxis;
-    struct INO_PC_tdstJoyState_ *pstJoy;
+    struct INO_tdstJoyState_ *pstJoy;
 
-    pstJoy = (struct INO_PC_tdstJoyState_ *)pDevice->m_p_stState;
+    pstJoy = (struct INO_tdstJoyState_ *)pDevice->m_p_stState;
 
-    pstAxis = ((struct INO_PC_tdstAxisDeviceCaps_ *)pDevice->m_p_stCaps)->a_stAxis;
+    pstAxis = ((struct INO_tdstAxisDeviceCaps_ *)pDevice->m_p_stCaps)->a_stAxis;
     pstJoy->uwDirection = 0;
-    if (pstJoy->a_lAxis[INO_PC_E_AxisX] < -pstAxis[INO_PC_E_AxisX].m_lThreshold)
+    if (pstJoy->a_lAxis[INO_E_AxisX] < -pstAxis[INO_E_AxisX].m_lThreshold)
     {
         pstJoy->uwDirection = C_ulJoyLeft;
     }
-    else if (pstJoy->a_lAxis[INO_PC_E_AxisX] > pstAxis[INO_PC_E_AxisX].m_lThreshold)
+    else if (pstJoy->a_lAxis[INO_E_AxisX] > pstAxis[INO_E_AxisX].m_lThreshold)
     {
         pstJoy->uwDirection = C_ulJoyRight;
     }
 
-    if (pstJoy->a_lAxis[INO_PC_E_AxisY] > pstAxis[INO_PC_E_AxisY].m_lThreshold)
+    if (pstJoy->a_lAxis[INO_E_AxisY] > pstAxis[INO_E_AxisY].m_lThreshold)
     {
         pstJoy->uwDirection |= C_ulJoyDown;
     }
-    else if (pstJoy->a_lAxis[INO_PC_E_AxisY] < -pstAxis[INO_PC_E_AxisY].m_lThreshold)
+    else if (pstJoy->a_lAxis[INO_E_AxisY] < -pstAxis[INO_E_AxisY].m_lThreshold)
     {
         pstJoy->uwDirection |= C_ulJoyUp;
     }
-    if (pstJoy->a_lAxis[INO_PC_E_AxisZ] < -pstAxis[INO_PC_E_AxisZ].m_lThreshold)
+    if (pstJoy->a_lAxis[INO_E_AxisZ] < -pstAxis[INO_E_AxisZ].m_lThreshold)
     {
         pstJoy->uwDirection |= C_ulJoyZDown;
         return;
     }
-    if (pstJoy->a_lAxis[INO_PC_E_AxisZ] > pstAxis[INO_PC_E_AxisZ].m_lThreshold)
+    if (pstJoy->a_lAxis[INO_E_AxisZ] > pstAxis[INO_E_AxisZ].m_lThreshold)
     {
         pstJoy->uwDirection |= C_ulJoyZUp;
     }
 }
 
-static void INO_PC_fn_vPushTripleRecord(struct stDevice *pDevice)
+static void fn_vPushTripleRecord(struct stDevice *pDevice)
 {
     short                 wState;
-    struct INO_PC_tdstJoyRecord_ *p_stDest;
-    struct INO_PC_tdstJoyState_  *pstJoy;
+    struct INO_tdstJoyRecord_ *p_stDest;
+    struct INO_tdstJoyState_  *pstJoy;
 
     wState = pDevice->m_wRecordNumber;
-    pstJoy = (struct INO_PC_tdstJoyState_ *)pDevice->m_p_stState;
-    p_stDest = (struct INO_PC_tdstJoyRecord_ *)pDevice->m_pvHistoric;
+    pstJoy = (struct INO_tdstJoyState_ *)pDevice->m_p_stState;
+    p_stDest = (struct INO_tdstJoyRecord_ *)pDevice->m_pvHistoric;
     if (wState == 0)
     {
         p_stDest[0].ulTimeCount = pDevice->m_ulLastTimeCount;
@@ -337,35 +337,35 @@ static void INO_PC_fn_vPushTripleRecord(struct stDevice *pDevice)
     p_stDest[pDevice->m_wHistoricHead].uwDirection = pstJoy->uwDirection;
 }
 
-static short INO_PC_ReadMouse(struct stDevice *pDevice)
+static short fn_wReadMouseDevice(struct stDevice *pDevice)
 {
     short sRead = INO_fn_wReadMouse(pDevice);
 
     if (sRead != 0)
-        INO_PC_fn_vPushSampleRecord(pDevice);
+        fn_vPushSampleRecord(pDevice);
     return sRead;
 }
 
-static short INO_PC_ReadKeyboard(struct stDevice *pDevice)
+static short fn_wReadKeyboardDevice(struct stDevice *pDevice)
 {
     short sRead;
 
     pDevice->m_ulLastTimeCount++;
-    INO_PC_M_pKeyboardState(pDevice)->wCurrentTab = 1 - INO_PC_M_pKeyboardState(pDevice)->wCurrentTab;
+    INO_M_pKeyboardState(pDevice)->wCurrentTab = 1 - INO_M_pKeyboardState(pDevice)->wCurrentTab;
     sRead = INO_fn_wReadKeyboard(pDevice);
     if (sRead != 0)
-        INO_PC_fn_wReadKeyboardFrame(pDevice);
+        fn_wReadKeyboardFrame(pDevice);
     return sRead;
 }
 
-static short INO_PC_ReadJoystick(struct stDevice *pDevice)
+static short fn_wReadJoystickDevice(struct stDevice *pDevice)
 {
     short sRead = INO_fn_wReadJoystick(pDevice);
 
     if (sRead != 0)
     {
-        INO_PC_fn_vUpdateAxisFlags(pDevice);
-        INO_PC_fn_vPushTripleRecord(pDevice);
+        INO_fn_vUpdateAxisFlags(pDevice);
+        fn_vPushTripleRecord(pDevice);
     }
     return sRead;
 }
@@ -376,7 +376,7 @@ struct stDevice* __cdecl INO_fn_hCreateDevice(unsigned short uwType, short wHist
     unsigned int    uCapsSize, uStateSize;
     int             iHistStride;
 
-    if (INO_PC_bIsInited())
+    if (INO_fn_bIsInited())
     {
         if (gs_wDeviceCount == INO_C_wNbMaxDevice)
         {
@@ -393,13 +393,13 @@ struct stDevice* __cdecl INO_fn_hCreateDevice(unsigned short uwType, short wHist
         switch (uwType)
         {
         case INO_C_uwMouse:
-            uCapsSize = sizeof(struct INO_PC_tdstAxisDeviceCaps_); uStateSize = sizeof(struct INO_PC_tdstMouseState_); iHistStride = sizeof(struct INO_PC_tdstMouseRecord_);
+            uCapsSize = sizeof(struct INO_tdstAxisDeviceCaps_); uStateSize = sizeof(struct INO_tdstMouseState_); iHistStride = sizeof(struct INO_tdstMouseRecord_);
             break;
         case INO_C_uwKeyboard:
             uCapsSize = sizeof(struct INO_tdstKeyboardCaps_); uStateSize = sizeof(struct INO_tdstKeyboardState_); iHistStride = sizeof(struct INO_tdstKeyboardRecord_);
             break;
         case INO_C_uwJoystick:
-            uCapsSize = sizeof(struct INO_PC_tdstAxisDeviceCaps_); uStateSize = sizeof(struct INO_PC_tdstJoyState_); iHistStride = sizeof(struct INO_PC_tdstJoyRecord_);
+            uCapsSize = sizeof(struct INO_tdstAxisDeviceCaps_); uStateSize = sizeof(struct INO_tdstJoyState_); iHistStride = sizeof(struct INO_tdstJoyRecord_);
             break;
         default:
             return (struct stDevice*)0;
@@ -442,13 +442,13 @@ struct stDevice* __cdecl INO_fn_hCreateDevice(unsigned short uwType, short wHist
         switch (uwType)
         {
         case INO_C_uwMouse:
-            pDevice->m_pfnRead = INO_PC_ReadMouse;
+            pDevice->m_pfnRead = fn_wReadMouseDevice;
             break;
         case INO_C_uwKeyboard:
-            pDevice->m_pfnRead = INO_PC_ReadKeyboard;
+            pDevice->m_pfnRead = fn_wReadKeyboardDevice;
             break;
         case INO_C_uwJoystick:
-            pDevice->m_pfnRead = INO_PC_ReadJoystick;
+            pDevice->m_pfnRead = fn_wReadJoystickDevice;
             break;
         }
         if (INO_fn_bOpenDevice(pDevice))
@@ -473,7 +473,7 @@ short __cdecl INO_fn_wReleaseDevice(struct stDevice* hDevice)
 {
     int i;
 
-    if (!INO_PC_bIsInited())
+    if (!INO_fn_bIsInited())
         return 0;
 
     for (i = 0; i < INO_C_wNbMaxDevice; i++)
@@ -504,7 +504,7 @@ short __cdecl INO_fn_wIsHandleValid(struct stDevice* hDev)
 {
     int i;
 
-    if (INO_PC_bIsInited() && hDev != (struct stDevice*)0) {
+    if (INO_fn_bIsInited() && hDev != (struct stDevice*)0) {
         for (i = 0; i < INO_C_wNbMaxDevice; i++) {
             if (gs_a_hDevices[i] == hDev) {
                 return 1;
@@ -516,7 +516,7 @@ short __cdecl INO_fn_wIsHandleValid(struct stDevice* hDev)
 
 short __cdecl INO_fn_wInvalidateHandle(struct stDevice* *hDev)
 {
-    if (!INO_PC_bIsInited())
+    if (!INO_fn_bIsInited())
         return 0;
     *hDev = (struct stDevice*)0;
     return 1;
@@ -528,7 +528,7 @@ short __cdecl INO_fn_wReadAllDevices(unsigned short uwType)
     int   i;
 
     sResult = 1;
-    if (!INO_PC_bIsInited())
+    if (!INO_fn_bIsInited())
         return 0;
 
     for (i = 0; i < INO_C_wNbMaxDevice; i++)
@@ -546,7 +546,7 @@ short __cdecl INO_fn_wReadAllDevices(unsigned short uwType)
 
 short __cdecl INO_fn_wActivateDevice(struct stDevice* hDev)
 {
-    if (INO_PC_bIsInited() && INO_fn_wIsHandleValid(hDev)) {
+    if (INO_fn_bIsInited() && INO_fn_wIsHandleValid(hDev)) {
         hDev->m_p_stState->m_ucStatus |= INO_C_ucActivated;
         return 1;
     }
@@ -555,31 +555,31 @@ short __cdecl INO_fn_wActivateDevice(struct stDevice* hDev)
 
 short __cdecl INO_fn_wDeactivateDevice(struct stDevice* hDev)
 {
-    if (INO_PC_bIsInited() && INO_fn_wIsHandleValid(hDev)) {
+    if (INO_fn_bIsInited() && INO_fn_wIsHandleValid(hDev)) {
         hDev->m_p_stState->m_ucStatus &= (unsigned char)~INO_C_ucActivated;
         return 1;
     }
     return 0;
 }
 
-unsigned short __cdecl INO_PC_uwGetHistoricRecordSecondWord(struct stDevice *pDevice, short wHistoryNum)
+unsigned short __cdecl INO_fn_uwGetHistoricRecordSecondWord(struct stDevice *pDevice, short wHistoryNum)
 {
-    return ((struct INO_PC_tdstJoyRecord_ *)pDevice->m_pvHistoric)
+    return ((struct INO_tdstJoyRecord_ *)pDevice->m_pvHistoric)
         [((pDevice->m_wHistoricHead - wHistoryNum) + pDevice->m_wHistoricSize) % pDevice->m_wHistoricSize].uwDirection;
 }
 
-unsigned long __cdecl INO_PC_ulGetHistoricRecordFirstDword(struct stDevice *pDevice, short wHistoryNum)
+unsigned long __cdecl INO_fn_ulGetHistoricRecordFirstDword(struct stDevice *pDevice, short wHistoryNum)
 {
-    return ((struct INO_PC_tdstJoyRecord_ *)pDevice->m_pvHistoric)
+    return ((struct INO_tdstJoyRecord_ *)pDevice->m_pvHistoric)
         [((pDevice->m_wHistoricHead - wHistoryNum) + pDevice->m_wHistoricSize) % pDevice->m_wHistoricSize].ulButtons;
 }
 
-MTH_tdxReal INO_PC_fn_xGetJoyAxisValue(struct stDevice *_pDevice, long _lAxis)
+MTH_tdxReal INO_fn_xGetJoyAxisValue(struct stDevice *_pDevice, long _lAxis)
 {
     MTH_tdxReal xRange;
 
-    xRange = (float)((struct INO_PC_tdstAxisDeviceCaps_ *)_pDevice->m_p_stCaps)->a_stAxis[_lAxis].m_lRange;
+    xRange = (float)((struct INO_tdstAxisDeviceCaps_ *)_pDevice->m_p_stCaps)->a_stAxis[_lAxis].m_lRange;
     if (xRange > 0.0f)
-        return (float)INO_PC_M_pJoyState(_pDevice)->a_lAxis[_lAxis] / xRange;
+        return (float)INO_M_pJoyState(_pDevice)->a_lAxis[_lAxis] / xRange;
     return 0.0f;
 }

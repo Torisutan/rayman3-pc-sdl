@@ -127,14 +127,16 @@ not leave it.
       the sound, input, window, videos. The harness replaces the clocks among the program's imports: SDL's have to go through it, too
 - [x] threads, locks, clocks, message boxes, settings; sound output; window, cursor, pause (2026-12-31)
 - [x] keyboard, mouse, pads with vibration (2026-12-31): `INO/INO.c` the devices, `INO/effect.c` the vibration, `INO/Specif/sdl_ino.c` SDL. Buttons in the order of a PlayStation 2 pad, for which the data is made. `tools/inotest.py` tests pads with a virtual one; the sessions press their keys through the messages of the window
-- [ ] pads SDL has no layout for (old joysticks, wheels) do nothing; retail took any. Names of `INO_PC_*` without the `PC`
+- [x] pads SDL has no layout for (2026-12-31): used when there is no other pad; buttons 1 to 12 as in retail, the hat, the second stick for the camera (not of wheels and
+      flight sticks: pedals do not rest in the middle). `INO_PC_*` names lost the `PC`
 - [x] single Windows calls outside the graphics: demo messages, map names, free space, processor choice, name of the owner (2026-12-31)
 - [x] start and settings (2026-12-31): `DPT/userdir.h`. Settings, saved games and pictures of the album are in `Documents\UbiSoft\Rayman 3`; the first
       start copies what the original left in the Windows folder, in the folder of the game and where Windows redirected them. `portable.txt` keeps
       all in the folder of the game; `RAYMAN3_USER_DIR` and `RAYMAN3_GAME_DIR` name the folders. No setup program and no DirectX test: missing
       settings are written with defaults (800 x 600 in a window: Phase 3 decides anew). `tools/userdirtest.py` tests it, with letters of
       several languages (names of files are UTF-8, `PC_Rayman3.manifest`)
-- [ ] choosing the folder of the game in a dialog when it is not found, as in rayman2-pc-sdl
+- [x] choosing the folder of the game in a dialog when it is not found, as in rayman2-pc-sdl (2026-12-31): `DPT/Specif/sdl_gamedir.c`, remembered in
+      `%APPDATA%\rayman3-pc-sdl\gamedir`; `tools/userdirtest.py` answers for the player, the dialog itself was never seen
 - [x] videos (2026-12-31): `VID/Specif/sdl_video.c`, FFmpeg with only its Bink parts (`ports/ffmpeg`, as in raymanm-pc-sdl), no `binkw32.dll`. All pictures of
       the 20 videos are bit-identical to Bink's (`tools/videotest.py`), its colour rounding and its volume `(v / 256 - 1) / 127` are measured. Recorded
       beside Bink the sound has the same track and volume and no drift, and comes 0.1 s earlier. The settings `Video_*` are gone, they changed nothing visible

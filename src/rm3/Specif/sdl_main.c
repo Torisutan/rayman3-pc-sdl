@@ -16,9 +16,9 @@ int main(int argc, char *argv[])
     char szGliMode[256];
     int i;
 
-    if (!DPT_fn_bGoToGameFolder())
+    if (!DPT_fn_bFindGameFolder())
     {
-        Erm_fn_vShowError("Rayman 3 Error", "The data of Rayman 3 was not found. Please put this program into the folder of the installed game, the one with Gamedatabin.");
+        Erm_fn_vShowError("Rayman 3 Error", "The data of Rayman 3 was not found. Please choose the folder of the installed game, the one with Gamedatabin, or put this program into it.");
         return -1;
     }
     DPT_fn_vInitUserFolder();

@@ -41,7 +41,7 @@ void __cdecl IPT_fn_vActualizeHistoric(void)
 
     for (i=0;IPT_g_hScriptKeyValue[i].swKeyValue!=-1;i++)
     {
-        if (INO_PC_M_bKeyJustPressed(INO_PC_M_pKeyboardState(hKeyboardDevice), IPT_g_hScriptKeyValue[i].swKeyValue))
+        if (INO_M_bKeyJustPressed(INO_M_pKeyboardState(hKeyboardDevice), IPT_g_hScriptKeyValue[i].swKeyValue))
         {
             lFound = 1;
             hHistoricElement.bf2State      = IPT_E_InProgress;
@@ -53,7 +53,7 @@ void __cdecl IPT_fn_vActualizeHistoric(void)
             hHistoricElement.ucCounter     = 0;
             IPT_g_hInputStructure.p_ucKeyboardCounter[IPT_g_hScriptKeyValue[i].swKeyValue] = 0;
         }
-        else if (INO_PC_M_bKeyJustReleased(INO_PC_M_pKeyboardState(hKeyboardDevice), IPT_g_hScriptKeyValue[i].swKeyValue))
+        else if (INO_M_bKeyJustReleased(INO_M_pKeyboardState(hKeyboardDevice), IPT_g_hScriptKeyValue[i].swKeyValue))
             IPT_g_hInputStructure.p_ucKeyboardCounter[IPT_g_hScriptKeyValue[i].swKeyValue] = 0;
         IPT_g_hInputStructure.p_ucKeyboardCounter[IPT_g_hScriptKeyValue[i].swKeyValue] =
             min(UCHAR_MAX, IPT_g_hInputStructure.p_ucKeyboardCounter[IPT_g_hScriptKeyValue[i].swKeyValue] + 1);
@@ -69,8 +69,8 @@ void __cdecl IPT_fn_vActualizeHistoric(void)
                 hDevice = IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle;
                 if (hDevice->m_uwType == INO_C_uwJoystick)
                 {
-                    uwJustReleased = INO_PC_uwGetHistoricRecordSecondWord(hDevice, 1) & ~INO_PC_M_pJoyState(hDevice)->uwDirection;
-                    uwJustPressed  = ~INO_PC_uwGetHistoricRecordSecondWord(hDevice, 1) & INO_PC_M_pJoyState(hDevice)->uwDirection;
+                    uwJustReleased = INO_fn_uwGetHistoricRecordSecondWord(hDevice, 1) & ~INO_M_pJoyState(hDevice)->uwDirection;
+                    uwJustPressed  = ~INO_fn_uwGetHistoricRecordSecondWord(hDevice, 1) & INO_M_pJoyState(hDevice)->uwDirection;
 
                     if (uwJustPressed & C_ulJoyUp)
                     {
@@ -135,7 +135,7 @@ void __cdecl IPT_fn_vActualizeHistoric(void)
                            pressed or released, and the counters still count */
                         unsigned int ulFlag = j <= IPT_E_PadLastButton ? IPT_g_ulPadAndJoyButtonFlag[j-IPT_E_PadFirstButton] : 0;
 
-                        if (INO_PC_M_bJoystickButtonJustPressed(hDevice, ulFlag))
+                        if (INO_M_bJoystickButtonJustPressed(hDevice, ulFlag))
                         {
                             lFound = 1;
                             hHistoricElement.bf2State      = IPT_E_InProgress;
@@ -144,7 +144,7 @@ void __cdecl IPT_fn_vActualizeHistoric(void)
                             hHistoricElement.ucCounter     = 0;
                             IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[IPT_g_hScriptPadValue[j].swKeyValue] = 0;
                         }
-                        else if (INO_PC_M_bJoystickButtonJustReleased(hDevice, ulFlag))
+                        else if (INO_M_bJoystickButtonJustReleased(hDevice, ulFlag))
                             IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[IPT_g_hScriptPadValue[j].swKeyValue] = 0;
                         IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[IPT_g_hScriptPadValue[j].swKeyValue] =
                             min(UCHAR_MAX, IPT_g_hInputStructure.a_stDevice[lPadNumber].ucPadAndJoyCounter[IPT_g_hScriptPadValue[j].swKeyValue] + 1);
@@ -166,7 +166,7 @@ void __cdecl IPT_fn_vActualizeHistoric(void)
 
         if (  IPT_g_hInputStructure.hEventHistoric[i].bf6DeviceType==IPT_E_KeyboardDeviceEvent
             &&IPT_g_hInputStructure.hEventHistoric[i].bf2State==IPT_E_InProgress
-            &&INO_PC_M_pKeyboardState(hKeyboardDevice)->a_ucTabKey[INO_PC_M_pKeyboardState(hKeyboardDevice)->wCurrentTab][IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue] != 0)
+            &&INO_M_pKeyboardState(hKeyboardDevice)->a_ucTabKey[INO_M_pKeyboardState(hKeyboardDevice)->wCurrentTab][IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue] != 0)
         {
             IPT_g_hInputStructure.hEventHistoric[i].ucCounter=min(UCHAR_MAX,IPT_g_hInputStructure.hEventHistoric[i].ucCounter+1);
         }
@@ -176,16 +176,16 @@ void __cdecl IPT_fn_vActualizeHistoric(void)
         {
             hDevice = IPT_g_hInputStructure.a_stDevice[IPT_g_hInputStructure.hEventHistoric[i].bf6DeviceType].hDeviceHandle;
             if (  (  IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue==IPT_E_PadUp
-                   &&(INO_PC_M_pJoyState(hDevice)->uwDirection & C_ulJoyUp))
+                   &&(INO_M_pJoyState(hDevice)->uwDirection & C_ulJoyUp))
                 ||(  IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue==IPT_E_PadDown
-                   &&(INO_PC_M_pJoyState(hDevice)->uwDirection & C_ulJoyDown))
+                   &&(INO_M_pJoyState(hDevice)->uwDirection & C_ulJoyDown))
                 ||(  IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue==IPT_E_PadLeft
-                   &&(INO_PC_M_pJoyState(hDevice)->uwDirection & C_ulJoyLeft))
+                   &&(INO_M_pJoyState(hDevice)->uwDirection & C_ulJoyLeft))
                 ||(  IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue==IPT_E_PadRight
-                   &&(INO_PC_M_pJoyState(hDevice)->uwDirection & C_ulJoyRight))
+                   &&(INO_M_pJoyState(hDevice)->uwDirection & C_ulJoyRight))
                 ||(  IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue>=IPT_E_PadFirstButton
                    &&IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue<=IPT_E_PadLastButton
-                   &&(INO_PC_M_pJoyState(hDevice)->ulButtons & IPT_g_ulPadAndJoyButtonFlag[IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue-IPT_E_PadFirstButton])
+                   &&(INO_M_pJoyState(hDevice)->ulButtons & IPT_g_ulPadAndJoyButtonFlag[IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue-IPT_E_PadFirstButton])
                      ==IPT_g_ulPadAndJoyButtonFlag[IPT_g_hInputStructure.hEventHistoric[i].swDeviceValue-IPT_E_PadFirstButton])
                )
             {

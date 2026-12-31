@@ -31,12 +31,19 @@ ACP_tdxBool DPT_fn_bCreateFolder(const char *szFolder)
     return SDL_CreateDirectory(szFolder);
 }
 
-static ACP_tdxBool fn_bGoToFolderWithData(const char *szFolder)
+ACP_tdxBool DPT_fn_bSetGameFolder(const char *szFolder)
 {
     char szData[1024];
 
     SDL_snprintf(szData, sizeof(szData), "%s/Gamedatabin", szFolder);
-    return SDL_GetPathInfo(szData, NULL) && _chdir(szFolder) == 0;
+    if (!SDL_GetPathInfo(szData, NULL) || _chdir(szFolder) != 0)
+        return FALSE;
+    if (_getcwd(GAM_g_szGameDirectory, sizeof(GAM_g_szGameDirectory)) == NULL)
+        return FALSE;
+    _strlwr(GAM_g_szGameDirectory);
+    if (GAM_g_szGameDirectory[0] && GAM_g_szGameDirectory[strlen(GAM_g_szGameDirectory) - 1] == '\\')
+        GAM_g_szGameDirectory[strlen(GAM_g_szGameDirectory) - 1] = 0;
+    return TRUE;
 }
 
 ACP_tdxBool DPT_fn_bGoToGameFolder(void)
@@ -45,18 +52,8 @@ ACP_tdxBool DPT_fn_bGoToGameFolder(void)
     const char *szProgram = SDL_GetBasePath();
 
     if (szGiven != NULL && szGiven[0] != 0)
-    {
-        if (!fn_bGoToFolderWithData(szGiven))
-            return FALSE;
-    }
-    else if ((szProgram == NULL || !fn_bGoToFolderWithData(szProgram)) && !fn_bGoToFolderWithData("."))
-        return FALSE;
-    if (_getcwd(GAM_g_szGameDirectory, sizeof(GAM_g_szGameDirectory)) == NULL)
-        return FALSE;
-    _strlwr(GAM_g_szGameDirectory);
-    if (GAM_g_szGameDirectory[0] && GAM_g_szGameDirectory[strlen(GAM_g_szGameDirectory) - 1] == '\\')
-        GAM_g_szGameDirectory[strlen(GAM_g_szGameDirectory) - 1] = 0;
-    return TRUE;
+        return DPT_fn_bSetGameFolder(szGiven);
+    return (szProgram != NULL && DPT_fn_bSetGameFolder(szProgram)) || DPT_fn_bSetGameFolder(".");
 }
 
 /* copies the file unless there is one already */

@@ -18,9 +18,9 @@
      && IPT_g_hInputStructure.a_stDevice[IPT_E_MouseDeviceEvent].ucPadAndJoyCounter[uwAction] <= IPT_g_hNextParameter->ucMaxCounterInput)
 #define IPT_PC_M_bMouseJustReleased(hDev, ulBit) \
     (!(IPT_PC_M_ulMouseButtons(hDev) & (ulBit)) && (IPT_PC_M_ulMousePrevButtons(hDev) & (ulBit)))
-#define IPT_PC_M_ulMouseButtons(hDev)  (((struct INO_PC_tdstMouseState_ *)(hDev)->m_p_stState)->ulButtons)
+#define IPT_PC_M_ulMouseButtons(hDev)  (((struct INO_tdstMouseState_ *)(hDev)->m_p_stState)->ulButtons)
 #define IPT_PC_M_ulMousePrevButtons(hDev)                                              \
-    (((struct INO_PC_tdstMouseRecord_ *)(hDev)->m_pvHistoric)                                    \
+    (((struct INO_tdstMouseRecord_ *)(hDev)->m_pvHistoric)                                    \
         [((hDev)->m_wHistoricHead + (hDev)->m_wHistoricSize - 1) % (hDev)->m_wHistoricSize].ulButtons)
 
 #define IPT_PC_M_ucKbKeyBefore(hDev)  IPT_PC_M_ucKbKey(hDev, 1 - IPT_PC_M_wKbTab(hDev))
@@ -38,9 +38,9 @@
 #define IPT_PC_M_ulPadButtons(pState)   ((pState)->ulButtons)
 #define IPT_PC_M_uwPadDirs(pState)      ((pState)->uwDirection)
 #define IPT_PC_pfnPadReadButtons(pDev, n) \
-    INO_PC_ulGetHistoricRecordFirstDword((pDev), (short)(n))
+    INO_fn_ulGetHistoricRecordFirstDword((pDev), (short)(n))
 #define IPT_PC_pfnPadReadDirs(pDev, n) \
-    INO_PC_uwGetHistoricRecordSecondWord((pDev), (short)(n))
+    INO_fn_uwGetHistoricRecordSecondWord((pDev), (short)(n))
 #define IPT_PC_M_bIsJoyButtonAction()     \
     (IPT_g_hNextParameter->u_ElementUnion.swJoyAction >= IPT_E_JoyFirstButton \
      && IPT_g_hNextParameter->u_ElementUnion.swJoyAction <= IPT_E_JoyLastButton)
@@ -54,8 +54,8 @@
     (IPT_g_hInputStructure.a_stDevice[ulPad].ucPadAndJoyCounter[IPT_PC_M_swAction()])
 #define IPT_M_JoyOrPadActive(n) \
     (IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent+(n)].ucValideAndActiveDevice == IPT_C_ActivateDevice)
-#define IPT_PC_M_ulDevButtons(hDev)  IPT_PC_M_ulPadButtons((struct INO_PC_tdstJoyState_ *)(hDev)->m_p_stState)
-#define IPT_PC_M_uwDevDirs(hDev)     IPT_PC_M_uwPadDirs((struct INO_PC_tdstJoyState_ *)(hDev)->m_p_stState)
+#define IPT_PC_M_ulDevButtons(hDev)  IPT_PC_M_ulPadButtons((struct INO_tdstJoyState_ *)(hDev)->m_p_stState)
+#define IPT_PC_M_uwDevDirs(hDev)     IPT_PC_M_uwPadDirs((struct INO_tdstJoyState_ *)(hDev)->m_p_stState)
 
 
 #define IPT_KW_xJoyAxisScale  (100.0f)
@@ -213,7 +213,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadJustPressed(IPT_tdxHandleToKeyWo
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulPadNumber;
     struct stDevice *hDev;
-    struct INO_PC_tdstJoyState_ *pState;
+    struct INO_tdstJoyState_ *pState;
     unsigned short uwDirs;
 
     IPT_g_hNextParameter = _hKeyWordElement + 1;
@@ -222,7 +222,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadJustPressed(IPT_tdxHandleToKeyWo
     IPT_g_hNextParameter++;
     if (IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent+ulPadNumber].ucValideAndActiveDevice == IPT_C_ActivateDevice)
     {
-        pState = (struct INO_PC_tdstJoyState_ *)hDev->m_p_stState;
+        pState = (struct INO_tdstJoyState_ *)hDev->m_p_stState;
         uwDirs = ~IPT_PC_pfnPadReadDirs(hDev, 1) & IPT_PC_M_uwPadDirs(pState);
         switch (IPT_PC_M_swAction())
         {
@@ -246,7 +246,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadJustReleased(IPT_tdxHandleToKeyW
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulPadNumber;
     struct stDevice *hDev;
-    struct INO_PC_tdstJoyState_ *pState;
+    struct INO_tdstJoyState_ *pState;
     unsigned short uwDirs;
 
     IPT_g_hNextParameter = _hKeyWordElement + 1;
@@ -255,7 +255,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadJustReleased(IPT_tdxHandleToKeyW
     IPT_g_hNextParameter++;
     if (IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent+ulPadNumber].ucValideAndActiveDevice == IPT_C_ActivateDevice)
     {
-        pState = (struct INO_PC_tdstJoyState_ *)hDev->m_p_stState;
+        pState = (struct INO_tdstJoyState_ *)hDev->m_p_stState;
         uwDirs = IPT_PC_pfnPadReadDirs(hDev, 1) & ~IPT_PC_M_uwPadDirs(pState);
         switch (IPT_PC_M_swAction())
         {
@@ -279,7 +279,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadPressed(IPT_tdxHandleToKeyWordEl
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulPadNumber;
     struct stDevice *hDev;
-    struct INO_PC_tdstJoyState_ *pState;
+    struct INO_tdstJoyState_ *pState;
     unsigned short uwDirs;
 
     IPT_g_hNextParameter = _hKeyWordElement + 1;
@@ -289,7 +289,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadPressed(IPT_tdxHandleToKeyWordEl
     if (IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent+ulPadNumber].ucValideAndActiveDevice == IPT_C_ActivateDevice
         || IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent+ulPadNumber].ucValideAndActiveDevice == IPT_C_ActivateDevice)
     {
-        pState = (struct INO_PC_tdstJoyState_ *)hDev->m_p_stState;
+        pState = (struct INO_tdstJoyState_ *)hDev->m_p_stState;
         uwDirs = IPT_PC_M_uwPadDirs(pState);
         switch (IPT_g_hNextParameter->u_ElementUnion.swPadAction)
         {
@@ -334,7 +334,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadReleased(IPT_tdxHandleToKeyWordE
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulPadNumber;
     struct stDevice *hDev;
-    struct INO_PC_tdstJoyState_ *pState;
+    struct INO_tdstJoyState_ *pState;
     unsigned short uwDirs;
 
     IPT_g_hNextParameter = _hKeyWordElement + 1;
@@ -344,7 +344,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadReleased(IPT_tdxHandleToKeyWordE
     if (IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent+ulPadNumber].ucValideAndActiveDevice == IPT_C_ActivateDevice
         || IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent+ulPadNumber].ucValideAndActiveDevice == IPT_C_ActivateDevice)
     {
-        pState = (struct INO_PC_tdstJoyState_ *)hDev->m_p_stState;
+        pState = (struct INO_tdstJoyState_ *)hDev->m_p_stState;
         uwDirs = ~IPT_PC_M_uwPadDirs(pState);
         switch (IPT_PC_M_swAction())
         {
@@ -396,28 +396,28 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAxeValue(IPT_tdxHandleToKey
         switch (ulActionNumber)
         {
             case IPT_E_JoyXValue:
-                dfPosition = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisX);
+                dfPosition = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisX);
                 break;
             case IPT_E_JoyYValue:
-                dfPosition = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisY);
+                dfPosition = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisY);
                 break;
             case IPT_E_JoyZValue:
-                dfPosition = (IPT_g_lCameraHorizontalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
+                dfPosition = (IPT_g_lCameraHorizontalAxis != -1) ? INO_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
                 break;
             case IPT_E_JoyRValue:
-                dfPosition = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisR);
+                dfPosition = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisR);
                 break;
             case IPT_E_JoyUValue:
-                dfPosition = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisU);
+                dfPosition = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisU);
                 break;
             case IPT_E_JoyVValue:
-                dfPosition = (IPT_g_lCameraVerticalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
+                dfPosition = (IPT_g_lCameraVerticalAxis != -1) ? INO_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
                 break;
             case IPT_E_JoyS0Value:
-                dfPosition = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS0);
+                dfPosition = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisS0);
                 break;
             case IPT_E_JoyS1Value:
-                dfPosition = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS1);
+                dfPosition = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisS1);
                 break;
         }
 
@@ -478,55 +478,55 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAngularValue(IPT_tdxHandleT
         switch (ulActionNumberX)
         {
             case IPT_E_JoyXValue:
-                fAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisX);
+                fAxisA = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisX);
                 break;
             case IPT_E_JoyYValue:
-                fAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisY);
+                fAxisA = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisY);
                 break;
             case IPT_E_JoyZValue:
-                fAxisA = (IPT_g_lCameraHorizontalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
+                fAxisA = (IPT_g_lCameraHorizontalAxis != -1) ? INO_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
                 break;
             case IPT_E_JoyRValue:
-                fAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisR);
+                fAxisA = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisR);
                 break;
             case IPT_E_JoyUValue:
-                fAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisU);
+                fAxisA = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisU);
                 break;
             case IPT_E_JoyVValue:
-                fAxisA = (IPT_g_lCameraVerticalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
+                fAxisA = (IPT_g_lCameraVerticalAxis != -1) ? INO_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
                 break;
             case IPT_E_JoyS0Value:
-                fAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS0);
+                fAxisA = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisS0);
                 break;
             case IPT_E_JoyS1Value:
-                fAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS1);
+                fAxisA = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisS1);
                 break;
         }
         switch (ulActionNumberY)
         {
             case IPT_E_JoyXValue:
-                fAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisX);
+                fAxisB = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisX);
                 break;
             case IPT_E_JoyYValue:
-                fAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisY);
+                fAxisB = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisY);
                 break;
             case IPT_E_JoyZValue:
-                fAxisB = (IPT_g_lCameraHorizontalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
+                fAxisB = (IPT_g_lCameraHorizontalAxis != -1) ? INO_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
                 break;
             case IPT_E_JoyRValue:
-                fAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisR);
+                fAxisB = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisR);
                 break;
             case IPT_E_JoyUValue:
-                fAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisU);
+                fAxisB = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisU);
                 break;
             case IPT_E_JoyVValue:
-                fAxisB = (IPT_g_lCameraVerticalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
+                fAxisB = (IPT_g_lCameraVerticalAxis != -1) ? INO_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
                 break;
             case IPT_E_JoyS0Value:
-                fAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS0);
+                fAxisB = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisS0);
                 break;
             case IPT_E_JoyS1Value:
-                fAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS1);
+                fAxisB = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisS1);
                 break;
         }
 
@@ -577,55 +577,55 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickTrueNormValue(IPT_tdxHandle
         switch (ulActionNumberX)
         {
             case IPT_E_JoyXValue:
-                xAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisX);
+                xAxisA = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisX);
                 break;
             case IPT_E_JoyYValue:
-                xAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisY);
+                xAxisA = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisY);
                 break;
             case IPT_E_JoyZValue:
-                xAxisA = (IPT_g_lCameraHorizontalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
+                xAxisA = (IPT_g_lCameraHorizontalAxis != -1) ? INO_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
                 break;
             case IPT_E_JoyRValue:
-                xAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisR);
+                xAxisA = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisR);
                 break;
             case IPT_E_JoyUValue:
-                xAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisU);
+                xAxisA = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisU);
                 break;
             case IPT_E_JoyVValue:
-                xAxisA = (IPT_g_lCameraVerticalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
+                xAxisA = (IPT_g_lCameraVerticalAxis != -1) ? INO_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
                 break;
             case IPT_E_JoyS0Value:
-                xAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS0);
+                xAxisA = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisS0);
                 break;
             case IPT_E_JoyS1Value:
-                xAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS1);
+                xAxisA = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisS1);
                 break;
         }
         switch (ulActionNumberY)
         {
             case IPT_E_JoyXValue:
-                xAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisX);
+                xAxisB = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisX);
                 break;
             case IPT_E_JoyYValue:
-                xAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisY);
+                xAxisB = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisY);
                 break;
             case IPT_E_JoyZValue:
-                xAxisB = (IPT_g_lCameraHorizontalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
+                xAxisB = (IPT_g_lCameraHorizontalAxis != -1) ? INO_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
                 break;
             case IPT_E_JoyRValue:
-                xAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisR);
+                xAxisB = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisR);
                 break;
             case IPT_E_JoyUValue:
-                xAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisU);
+                xAxisB = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisU);
                 break;
             case IPT_E_JoyVValue:
-                xAxisB = (IPT_g_lCameraVerticalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
+                xAxisB = (IPT_g_lCameraVerticalAxis != -1) ? INO_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
                 break;
             case IPT_E_JoyS0Value:
-                xAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS0);
+                xAxisB = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisS0);
                 break;
             case IPT_E_JoyS1Value:
-                xAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS1);
+                xAxisB = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisS1);
                 break;
         }
 
@@ -674,55 +674,55 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickCorrectedNormValue(IPT_tdxH
         switch (ulActionNumberX)
         {
             case IPT_E_JoyXValue:
-                xAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisX);
+                xAxisA = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisX);
                 break;
             case IPT_E_JoyYValue:
-                xAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisY);
+                xAxisA = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisY);
                 break;
             case IPT_E_JoyZValue:
-                xAxisA = (IPT_g_lCameraHorizontalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
+                xAxisA = (IPT_g_lCameraHorizontalAxis != -1) ? INO_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
                 break;
             case IPT_E_JoyRValue:
-                xAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisR);
+                xAxisA = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisR);
                 break;
             case IPT_E_JoyUValue:
-                xAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisU);
+                xAxisA = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisU);
                 break;
             case IPT_E_JoyVValue:
-                xAxisA = (IPT_g_lCameraVerticalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
+                xAxisA = (IPT_g_lCameraVerticalAxis != -1) ? INO_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
                 break;
             case IPT_E_JoyS0Value:
-                xAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS0);
+                xAxisA = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisS0);
                 break;
             case IPT_E_JoyS1Value:
-                xAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS1);
+                xAxisA = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisS1);
                 break;
         }
         switch (ulActionNumberY)
         {
             case IPT_E_JoyXValue:
-                xAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisX);
+                xAxisB = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisX);
                 break;
             case IPT_E_JoyYValue:
-                xAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisY);
+                xAxisB = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisY);
                 break;
             case IPT_E_JoyZValue:
-                xAxisB = (IPT_g_lCameraHorizontalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
+                xAxisB = (IPT_g_lCameraHorizontalAxis != -1) ? INO_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
                 break;
             case IPT_E_JoyRValue:
-                xAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisR);
+                xAxisB = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisR);
                 break;
             case IPT_E_JoyUValue:
-                xAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisU);
+                xAxisB = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisU);
                 break;
             case IPT_E_JoyVValue:
-                xAxisB = (IPT_g_lCameraVerticalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
+                xAxisB = (IPT_g_lCameraVerticalAxis != -1) ? INO_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
                 break;
             case IPT_E_JoyS0Value:
-                xAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS0);
+                xAxisB = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisS0);
                 break;
             case IPT_E_JoyS1Value:
-                xAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS1);
+                xAxisB = INO_fn_xGetJoyAxisValue(hDev, INO_E_AxisS1);
                 break;
         }
 
@@ -759,7 +759,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickJustPressed(IPT_tdxHandleTo
     if (IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent+ulJoyNumber].ucValideAndActiveDevice == IPT_C_ActivateDevice)
     {
         if (IPT_PC_M_bIsJoyButtonAction())
-            ucReturn = (IPT_PC_M_bJoyButtonOn(IPT_PC_M_ulPadButtons((struct INO_PC_tdstJoyState_ *)hDev->m_p_stState))
+            ucReturn = (IPT_PC_M_bJoyButtonOn(IPT_PC_M_ulPadButtons((struct INO_tdstJoyState_ *)hDev->m_p_stState))
                         && IPT_PC_M_bJoyButtonOff(IPT_PC_pfnPadReadButtons(hDev, 1)))
                        ? IPT_C_TRUE : IPT_C_FALSE;
     }
@@ -780,7 +780,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickJustReleased(IPT_tdxHandleT
     if (IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent+ulJoyNumber].ucValideAndActiveDevice == IPT_C_ActivateDevice)
     {
         if (IPT_PC_M_bIsJoyButtonAction())
-            ucReturn = (IPT_PC_M_bJoyButtonOff(IPT_PC_M_ulPadButtons((struct INO_PC_tdstJoyState_ *)hDev->m_p_stState))
+            ucReturn = (IPT_PC_M_bJoyButtonOff(IPT_PC_M_ulPadButtons((struct INO_tdstJoyState_ *)hDev->m_p_stState))
                         && IPT_PC_M_bJoyButtonOn(IPT_PC_pfnPadReadButtons(hDev, 1)))
                        ? IPT_C_TRUE : IPT_C_FALSE;
     }
@@ -801,7 +801,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickPressed(IPT_tdxHandleToKeyW
     if (IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent+ulJoyNumber].ucValideAndActiveDevice == IPT_C_ActivateDevice)
     {
         if (IPT_PC_M_bIsJoyButtonAction())
-            ucReturn = (IPT_PC_M_bJoyButtonOn(IPT_PC_M_ulPadButtons((struct INO_PC_tdstJoyState_ *)hDev->m_p_stState))
+            ucReturn = (IPT_PC_M_bJoyButtonOn(IPT_PC_M_ulPadButtons((struct INO_tdstJoyState_ *)hDev->m_p_stState))
                         && IPT_PC_M_bPadCounterInRange(ulJoyNumber))
                        ? IPT_C_TRUE : IPT_C_FALSE;
     }
@@ -822,7 +822,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickReleased(IPT_tdxHandleToKey
     if (IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent+ulJoyNumber].ucValideAndActiveDevice == IPT_C_ActivateDevice)
     {
         if (IPT_PC_M_bIsJoyButtonAction())
-            ucReturn = (IPT_PC_M_bJoyButtonOff(IPT_PC_M_ulPadButtons((struct INO_PC_tdstJoyState_ *)hDev->m_p_stState))
+            ucReturn = (IPT_PC_M_bJoyButtonOff(IPT_PC_M_ulPadButtons((struct INO_tdstJoyState_ *)hDev->m_p_stState))
                         && IPT_PC_M_bPadCounterInRange(ulJoyNumber))
                        ? IPT_C_TRUE : IPT_C_FALSE;
     }
@@ -835,7 +835,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadJustPressed(IPT_tdxHan
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulPadNumber;
     struct stDevice *hDev;
-    struct INO_PC_tdstJoyState_ *pState;
+    struct INO_tdstJoyState_ *pState;
     unsigned short uwDirs;
 
     IPT_g_hNextParameter = _hKeyWordElement + 1;
@@ -844,7 +844,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadJustPressed(IPT_tdxHan
     IPT_g_hNextParameter++;
     if (IPT_M_JoyOrPadActive(ulPadNumber))
     {
-        pState = (struct INO_PC_tdstJoyState_ *)hDev->m_p_stState;
+        pState = (struct INO_tdstJoyState_ *)hDev->m_p_stState;
         uwDirs = ~IPT_PC_pfnPadReadDirs(hDev, 1) & IPT_PC_M_uwPadDirs(pState);
         switch (IPT_PC_M_swAction())
         {
@@ -868,7 +868,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadJustReleased(IPT_tdxHa
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulPadNumber;
     struct stDevice *hDev;
-    struct INO_PC_tdstJoyState_ *pState;
+    struct INO_tdstJoyState_ *pState;
     unsigned short uwDirs;
 
     IPT_g_hNextParameter = _hKeyWordElement + 1;
@@ -878,7 +878,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadJustReleased(IPT_tdxHa
     if (  IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent+ulPadNumber].ucValideAndActiveDevice==IPT_C_ActivateDevice
         ||IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent+ulPadNumber].ucValideAndActiveDevice==IPT_C_ActivateDevice)
     {
-        pState = (struct INO_PC_tdstJoyState_ *)hDev->m_p_stState;
+        pState = (struct INO_tdstJoyState_ *)hDev->m_p_stState;
         uwDirs = IPT_PC_pfnPadReadDirs(hDev, 1) & ~IPT_PC_M_uwPadDirs(pState);
         switch (IPT_g_hNextParameter->u_ElementUnion.swPadAction)
         {
@@ -1130,7 +1130,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseAxeValue(IPT_tdxHandleToKeyWor
     long lAxis, lMinValue, lMaxValue;
     float dfPosition = MTH_C_ZERO;
     long lTest;
-    struct INO_PC_tdstMouseState_ *p_stMouse;
+    struct INO_tdstMouseState_ *p_stMouse;
 
     if (IPT_PC_g_bMouseEnabled == 0)
     {
@@ -1154,15 +1154,15 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseAxeValue(IPT_tdxHandleToKeyWor
         switch (lAxis)
         {
             case IPT_E_MouseAxisX:
-                p_stMouse = (struct INO_PC_tdstMouseState_ *)hDevice->m_p_stState;
+                p_stMouse = (struct INO_tdstMouseState_ *)hDevice->m_p_stState;
                 dfPosition = (float)p_stMouse->lRawX * (1.0f / 255.0f);
                 break;
             case IPT_E_MouseAxisY:
-                p_stMouse = (struct INO_PC_tdstMouseState_ *)hDevice->m_p_stState;
+                p_stMouse = (struct INO_tdstMouseState_ *)hDevice->m_p_stState;
                 dfPosition = (float)p_stMouse->lRawY * (1.0f / 255.0f);
                 break;
             case IPT_E_MouseAxisZ:
-                p_stMouse = (struct INO_PC_tdstMouseState_ *)hDevice->m_p_stState;
+                p_stMouse = (struct INO_tdstMouseState_ *)hDevice->m_p_stState;
                 dfPosition = (float)p_stMouse->lRawZ * (1.0f / 255.0f);
                 break;
         }
@@ -1185,7 +1185,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseAxePosition(IPT_tdxHandleToKey
     struct stDevice *hDevice;
     long lAxis;
     float dfPosition = MTH_C_ZERO;
-    struct INO_PC_tdstMouseState_ *p_stMouse;
+    struct INO_tdstMouseState_ *p_stMouse;
 
     if (IPT_PC_g_bMouseEnabled == 0)
     {
@@ -1206,13 +1206,13 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseAxePosition(IPT_tdxHandleToKey
         switch (lAxis)
         {
             case IPT_E_MouseAxisX:
-                p_stMouse = (struct INO_PC_tdstMouseState_ *)hDevice->m_p_stState;
+                p_stMouse = (struct INO_tdstMouseState_ *)hDevice->m_p_stState;
                 dfPosition = p_stMouse->fPosX;
                 if ((float)p_stMouse->lRawX * (1.0f / 255.0f) != MTH_C_ZERO)
                     ucReturn = IPT_C_TRUE;
                 break;
             case IPT_E_MouseAxisY:
-                p_stMouse = (struct INO_PC_tdstMouseState_ *)hDevice->m_p_stState;
+                p_stMouse = (struct INO_tdstMouseState_ *)hDevice->m_p_stState;
                 dfPosition = p_stMouse->fPosY;
                 if ((float)p_stMouse->lRawY * (1.0f / 255.0f) != MTH_C_ZERO)
                     ucReturn = IPT_C_TRUE;

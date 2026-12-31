@@ -345,7 +345,7 @@ void IPT_fn_vInitDevices(void)
         {
             IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle = hDevice;
             IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].ucValideAndActiveDevice = IPT_C_ActivateDevice;
-            IPT_g_hInputStructure.ucKeyboardType = (unsigned char)(INO_PC_M_pKeyboardCaps(hDevice)->wIsAzerty ? 1 : 2);
+            IPT_g_hInputStructure.ucKeyboardType = (unsigned char)(INO_M_pKeyboardCaps(hDevice)->wIsAzerty ? 1 : 2);
         }
         IPT_g_hInputStructure.ucOnePadActivate = IPT_C_ValideDevice;
         for (i = IPT_E_Pad00DeviceEvent; i < IPT_E_NumberOfDeviceEvent; i++)        /* FIX(BUGS.md#26) */
@@ -535,7 +535,7 @@ struct IPT_tdstCommandElement_ *IPT_fn_hGetCommandHandle(char *_szCommandName)
 
 char IPT_fn_cGetValidAsciiKey(char *p_szValideKey)
 {
-    char cKey = (char)INO_PC_M_pKeyboardState(IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle)->wLastASCII;
+    char cKey = (char)INO_M_pKeyboardState(IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle)->wLastASCII;
 
     if (strchr(p_szValideKey, cKey) == NULL)
         cKey = 0;
@@ -694,12 +694,12 @@ ACP_tdxBool IPT_fn_bChangeIPTValue(IPT_tdxHandleToEntryElement _hElement, unsign
         return IPT_C_FALSE;
 
     hNextElement = &_hElement->d_stKeyWordElementArray[0];
-    if (INO_PC_M_bKeyJustPressed(INO_PC_M_pKeyboardState(hKeyboard), 1))
+    if (INO_M_bKeyJustPressed(INO_M_pKeyboardState(hKeyboard), 1))
         ucReturn = IPT_C_TRUE;
     else if (hNextElement->u_ElementUnion.swKeyWord == IPT_E_KeyWord_KeyPressed)
     {
         hNextElement++;
-        for (i = 0; IPT_g_hScriptKeyValue[i].swKeyValue != -1 && !INO_PC_M_bKeyJustPressed(INO_PC_M_pKeyboardState(hKeyboard), IPT_g_hScriptKeyValue[i].swKeyValue); i++);
+        for (i = 0; IPT_g_hScriptKeyValue[i].swKeyValue != -1 && !INO_M_bKeyJustPressed(INO_M_pKeyboardState(hKeyboard), IPT_g_hScriptKeyValue[i].swKeyValue); i++);
         if (IPT_g_hScriptKeyValue[i].swKeyValue != -1 && IPT_fn_p_szGetNameOfKeyName(IPT_g_hScriptKeyValue[i].swKeyValue, 0) != NULL)
         {
             hExchangeEntry = IPT_fn_hSearchElementInOptionWithKeyWord(IPT_E_KeyWord_KeyPressed, 0, IPT_g_hScriptKeyValue[i].swKeyValue);
@@ -737,7 +737,7 @@ ACP_tdxBool IPT_fn_bChangeIPTValue(IPT_tdxHandleToEntryElement _hElement, unsign
         if (hPad)
         {
             hNextElement++;
-            for (i = IPT_E_PadFirstButton; i <= IPT_E_PadLastButton && !INO_PC_M_bJoystickButtonJustPressed(hPad, IPT_g_ulPadAndJoyButtonFlag[i - IPT_E_PadFirstButton]); i++);
+            for (i = IPT_E_PadFirstButton; i <= IPT_E_PadLastButton && !INO_M_bJoystickButtonJustPressed(hPad, IPT_g_ulPadAndJoyButtonFlag[i - IPT_E_PadFirstButton]); i++);
             if (i <= IPT_E_PadLastButton)
             {
                 hExchangeEntry = IPT_fn_hSearchElementInOptionWithKeyWord(IPT_E_KeyWord_JoystickOrPadPressed, swPadNumber, IPT_g_hScriptPadValue[i].swKeyValue);
@@ -919,7 +919,7 @@ unsigned char IPT_fn_ucScanForAnASCIIKey(void)
 {
     signed char cKey;
 
-    cKey = INO_PC_M_pKeyboardState(IPT_g_hInputStructure.a_stDevice[1].hDeviceHandle)->wLastASCII;
+    cKey = INO_M_pKeyboardState(IPT_g_hInputStructure.a_stDevice[1].hDeviceHandle)->wLastASCII;
     if (cKey == 27 || cKey == 13 || cKey == 8)
         return (unsigned char)cKey;
     if (Strchr(IPT_g_p_szValidKey, cKey) == NULL)
@@ -931,7 +931,7 @@ unsigned char IPT_fn_ucGetLastKeyPressedForChat(void)
 {
     unsigned char ucKey;
 
-    ucKey = INO_PC_M_pKeyboardState(IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle)->wLastASCII;
+    ucKey = INO_M_pKeyboardState(IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle)->wLastASCII;
     if (ucKey == 27 || ucKey == 13 || ucKey == 8 || (ucKey >= 'a' && ucKey <= 'z') || ucKey <= 9 || (ucKey >= 'A' && ucKey <= 'Z'))
         return ucKey;
     if (strchr(IPT_g_p_szValidKeyForChat, ucKey) == NULL)

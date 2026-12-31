@@ -16,8 +16,8 @@ extern float IPT_g_fNormCorrectionTable[46];
 extern unsigned int IPT_g_ulSequenceAnalyseNumber;
 extern unsigned char (*IPT_p_fn_bIsKeyWordValid[IPT_E_NumberOfKeyWord & 0x00ff])(struct IPT_tdstKeyWordElement_*);
 
-unsigned long INO_PC_ulGetHistoricRecordFirstDword(struct stDevice* pDevice, short wHistoryNum);
-unsigned short INO_PC_uwGetHistoricRecordSecondWord(struct stDevice* pDevice, short wHistoryNum);
+unsigned long INO_fn_ulGetHistoricRecordFirstDword(struct stDevice* pDevice, short wHistoryNum);
+unsigned short INO_fn_uwGetHistoricRecordSecondWord(struct stDevice* pDevice, short wHistoryNum);
 ACP_tdxBool IPT_fn_bIsKeyWordValid_ActionInvalidated(IPT_tdxHandleToKeyWordElement _hKeyWordElement);
 ACP_tdxBool IPT_fn_bIsKeyWordValid_ActionJustInvalidated(IPT_tdxHandleToKeyWordElement _hKeyWordElement);
 ACP_tdxBool IPT_fn_bIsKeyWordValid_ActionJustValidated(IPT_tdxHandleToKeyWordElement _hKeyWordElement);

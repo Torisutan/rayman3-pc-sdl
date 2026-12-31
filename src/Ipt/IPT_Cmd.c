@@ -32,7 +32,7 @@ signed char IPT_fn_cReadCommand(void)
 
         if (IPT_g_hInputStructure.hSwapCommandMode != NULL && (unsigned char)IPT_fn_bIsEntryActionValid(IPT_g_hInputStructure.hSwapCommandMode) == IPT_C_TRUE)
             cReturn = 2;
-        else if (INO_PC_M_bKeyJustPressed(INO_PC_M_pKeyboardState(hDevice), 28) || INO_PC_M_bKeyJustPressed(INO_PC_M_pKeyboardState(hDevice), 156))
+        else if (INO_M_bKeyJustPressed(INO_M_pKeyboardState(hDevice), 28) || INO_M_bKeyJustPressed(INO_M_pKeyboardState(hDevice), 156))
         {
             strcpy(IPT_g_hInputStructure.szLineCommand, IPT_g_hInputStructure.szInternLineCommand);
             IPT_g_hInputStructure.szInternLineCommand[0] = 0;
@@ -42,17 +42,17 @@ signed char IPT_fn_cReadCommand(void)
             IPT_fn_vDecomposeCommandLine();
             cReturn = IPT_fn_cSearchCommandInCommandList();
         }
-        else if (INO_PC_M_bKeyJustPressed(INO_PC_M_pKeyboardState(hDevice), 200))
+        else if (INO_M_bKeyJustPressed(INO_M_pKeyboardState(hDevice), 200))
             strcpy(IPT_g_hInputStructure.szInternLineCommand, IPT_fn_szFindPreviousCommandInHistoric());
-        else if (INO_PC_M_bKeyJustPressed(INO_PC_M_pKeyboardState(hDevice), 208))
+        else if (INO_M_bKeyJustPressed(INO_M_pKeyboardState(hDevice), 208))
             strcpy(IPT_g_hInputStructure.szInternLineCommand, IPT_fn_szFindNextCommandInHistoric());
-        else if (INO_PC_M_bKeyJustPressed(INO_PC_M_pKeyboardState(hDevice), 15))
+        else if (INO_M_bKeyJustPressed(INO_M_pKeyboardState(hDevice), 15))
         {
             if (IPT_g_hInputStructure.szSearchedLineCommand[0] == IPT_C_cNoSearchedCommand)
                 strcpy(IPT_g_hInputStructure.szSearchedLineCommand, IPT_g_hInputStructure.szInternLineCommand);
             IPT_fn_vSearchValidCommandByLetters();
         }
-        else if (INO_PC_M_bKeyJustPressed(INO_PC_M_pKeyboardState(hDevice), 14))
+        else if (INO_M_bKeyJustPressed(INO_M_pKeyboardState(hDevice), 14))
         {
             IPT_g_hInputStructure.szSearchedLineCommand[0] = IPT_C_cNoSearchedCommand;
             IPT_g_hInputStructure.hSearchedCommand = NULL;

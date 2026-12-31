@@ -133,7 +133,7 @@ ACP_tdxBool IPT_fn_bAKeyJustPressed(void)
     while (p_hScriptKeyValue->swKeyValue != -1)
     {
         uwKeyCode = p_hScriptKeyValue->swKeyValue;
-        if (INO_PC_M_bKeyJustPressed(INO_PC_M_pKeyboardState(hKeyboard), p_hScriptKeyValue->swKeyValue))
+        if (INO_M_bKeyJustPressed(INO_M_pKeyboardState(hKeyboard), p_hScriptKeyValue->swKeyValue))
         {
             p_stKeyAndPadDefine = IPT_gd_hKeyAndPadDefine;
             while (p_stKeyAndPadDefine->uwBasedKey != 0xFFFF)
@@ -164,8 +164,8 @@ ACP_tdxBool IPT_fn_bAButtonPadJustPressed(void)
                 continue;
             do
             {
-                if (((IPT_g_ulPadAndJoyButtonFlag[j - 12] & INO_PC_M_pJoyState(hPad)->ulButtons) == IPT_g_ulPadAndJoyButtonFlag[j - 12]) &&
-                    !((IPT_g_ulPadAndJoyButtonFlag[j - 12] & INO_PC_ulGetHistoricRecordFirstDword(hPad, 1)) == IPT_g_ulPadAndJoyButtonFlag[j - 12]))
+                if (((IPT_g_ulPadAndJoyButtonFlag[j - 12] & INO_M_pJoyState(hPad)->ulButtons) == IPT_g_ulPadAndJoyButtonFlag[j - 12]) &&
+                    !((IPT_g_ulPadAndJoyButtonFlag[j - 12] & INO_fn_ulGetHistoricRecordFirstDword(hPad, 1)) == IPT_g_ulPadAndJoyButtonFlag[j - 12]))
                 {
                     return 1;
                 }

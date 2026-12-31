@@ -24,7 +24,7 @@ struct INO_tdstKeyboardState_ {
     short wCurrentStringLength;
 };
 
-struct INO_PC_tdstJoyState_ {
+struct INO_tdstJoyState_ {
     unsigned char m_ucStatus;
     unsigned char aucPad1[3];
     unsigned long ulButtons;
@@ -33,7 +33,7 @@ struct INO_PC_tdstJoyState_ {
     long a_lAxis[INO_C_wNbMaxAxis];
 };
 
-struct INO_PC_tdstMouseState_ {
+struct INO_tdstMouseState_ {
     unsigned char m_ucStatus;
     unsigned long ulButtons;
     long lRawX;
@@ -52,19 +52,19 @@ struct INO_tdstKeyboardRecord_ {
 };
 
 /* the axes of a joystick, as in a_lAxis and a_stAxis; the order of DIJOYSTATE */
-enum INO_PC_tdeAxis_
+enum INO_tdeAxis_
 {
-    INO_PC_E_AxisX,
-    INO_PC_E_AxisY,
-    INO_PC_E_AxisZ,
-    INO_PC_E_AxisR,
-    INO_PC_E_AxisU,
-    INO_PC_E_AxisV,
-    INO_PC_E_AxisS0,
-    INO_PC_E_AxisS1
+    INO_E_AxisX,
+    INO_E_AxisY,
+    INO_E_AxisZ,
+    INO_E_AxisR,
+    INO_E_AxisU,
+    INO_E_AxisV,
+    INO_E_AxisS0,
+    INO_E_AxisS1
 };
 
-struct INO_PC_tdstAxisDeviceCaps_ {
+struct INO_tdstAxisDeviceCaps_ {
     unsigned char m_ucNbButtons;
     unsigned long m_ulCapsFlags;
     unsigned char m_ucForceFeedBack;
@@ -73,39 +73,39 @@ struct INO_PC_tdstAxisDeviceCaps_ {
     struct stAxisCaps a_stAxis[INO_C_wNbMaxAxis];
 };
 
-struct INO_PC_tdstJoyRecord_ {
+struct INO_tdstJoyRecord_ {
     unsigned long ulButtons;
     unsigned short uwDirection;
     unsigned char aucPad6[2];
     unsigned long ulTimeCount;
 };
 
-struct INO_PC_tdstMouseRecord_ {
+struct INO_tdstMouseRecord_ {
     unsigned long ulButtons;
     unsigned long ulTimeCount;
 };
 
-#define INO_PC_M_pKeyboardCaps(hDev)   ((struct INO_tdstKeyboardCaps_ *)(hDev)->m_p_stCaps)
+#define INO_M_pKeyboardCaps(hDev)   ((struct INO_tdstKeyboardCaps_ *)(hDev)->m_p_stCaps)
 
-#define INO_PC_M_pKeyboardState(hDev)  ((struct INO_tdstKeyboardState_ *)(hDev)->m_p_stState)
+#define INO_M_pKeyboardState(hDev)  ((struct INO_tdstKeyboardState_ *)(hDev)->m_p_stState)
 
-#define INO_PC_M_bKeyJustPressed(pKb, swKey) \
+#define INO_M_bKeyJustPressed(pKb, swKey) \
     ((pKb)->a_ucTabKey[(pKb)->wCurrentTab][swKey] \
      && !(pKb)->a_ucTabKey[1 - (pKb)->wCurrentTab][swKey])
 
-#define INO_PC_M_bKeyJustReleased(pKb, swKey) \
+#define INO_M_bKeyJustReleased(pKb, swKey) \
     (!(pKb)->a_ucTabKey[(pKb)->wCurrentTab][swKey] \
      && (pKb)->a_ucTabKey[1 - (pKb)->wCurrentTab][swKey])
 
-#define INO_PC_M_pJoyState(hDev)       ((struct INO_PC_tdstJoyState_ *)(hDev)->m_p_stState)
+#define INO_M_pJoyState(hDev)       ((struct INO_tdstJoyState_ *)(hDev)->m_p_stState)
 
-#define INO_PC_M_bJoystickButtonJustPressed(hDevice, ulFlag) \
-    ((INO_PC_M_pJoyState(hDevice)->ulButtons & (ulFlag)) == (ulFlag) \
-     && (INO_PC_ulGetHistoricRecordFirstDword((hDevice), 1) & (ulFlag)) != (ulFlag))
+#define INO_M_bJoystickButtonJustPressed(hDevice, ulFlag) \
+    ((INO_M_pJoyState(hDevice)->ulButtons & (ulFlag)) == (ulFlag) \
+     && (INO_fn_ulGetHistoricRecordFirstDword((hDevice), 1) & (ulFlag)) != (ulFlag))
 
-#define INO_PC_M_bJoystickButtonJustReleased(hDevice, ulFlag) \
-    ((INO_PC_M_pJoyState(hDevice)->ulButtons & (ulFlag)) != (ulFlag) \
-     && (INO_PC_ulGetHistoricRecordFirstDword((hDevice), 1) & (ulFlag)) == (ulFlag))
+#define INO_M_bJoystickButtonJustReleased(hDevice, ulFlag) \
+    ((INO_M_pJoyState(hDevice)->ulButtons & (ulFlag)) != (ulFlag) \
+     && (INO_fn_ulGetHistoricRecordFirstDword((hDevice), 1) & (ulFlag)) == (ulFlag))
 
 extern long IPT_g_lCameraHorizontalAxis;
 extern long IPT_g_lCameraVerticalAxis;
@@ -116,7 +116,7 @@ extern long IPT_g_lCameraVerticalAxis;
 short INO_fn_wInit(void);
 short INO_fn_wReleaseDevice(struct stDevice* hDevice);
 short INO_fn_wGetDeviceNumber(struct stDevice *hDev);
-MTH_tdxReal INO_PC_fn_xGetJoyAxisValue(struct stDevice* _pDevice, long _lAxis);
+MTH_tdxReal INO_fn_xGetJoyAxisValue(struct stDevice* _pDevice, long _lAxis);
 
 /* Specif/: the devices themselves */
 ACP_tdxBool INO_fn_bInitDevices(void);

@@ -132,6 +132,11 @@ static const SDL_GamepadButton gs_a_ePadButton[C_ucNbPadButton] =
 #define C_ulPadL2 (1u << 4)
 #define C_ulPadR2 (1u << 5)
 
+/* for a pad or joystick SDL does not know: button 1 is the game's button 1 and so on, as in retail */
+#define C_szLayout "xinput,Joystick,y:b0,b:b1,a:b2,x:b3,lefttrigger:b4,righttrigger:b5,leftshoulder:b6,rightshoulder:b7,back:b8,leftstick:b9,rightstick:b10," \
+                   "start:b11,dpup:h0.1,dpright:h0.2,dpdown:h0.4,dpleft:h0.8,leftx:a0,lefty:a1,"
+#define C_szLayoutCamera "rightx:a2,righty:a3,"
+
 static struct
 {
     struct stDevice *p_stDevice;
@@ -144,7 +149,7 @@ static float         gs_xWheel;
 
 static bool SDLCALL fn_bWatchEvent(void *p_vUserData, SDL_Event *p_stEvent)
 {
-    if (p_stEvent->type == SDL_EVENT_GAMEPAD_ADDED || p_stEvent->type == SDL_EVENT_GAMEPAD_REMOVED)
+    if (p_stEvent->type == SDL_EVENT_JOYSTICK_ADDED || p_stEvent->type == SDL_EVENT_GAMEPAD_ADDED || p_stEvent->type == SDL_EVENT_GAMEPAD_REMOVED)
         SDL_SetAtomicInt(&gs_stPadsChanged, 1);
     else if (p_stEvent->type == SDL_EVENT_MOUSE_WHEEL)
         gs_xWheel += p_stEvent->wheel.y;
@@ -186,6 +191,27 @@ static void fn_vOpenPad(int iPort, SDL_JoystickID ulId)
         p_stGamepad != NULL && SDL_GetBooleanProperty(SDL_GetGamepadProperties(p_stGamepad), SDL_PROP_GAMEPAD_CAP_RUMBLE_BOOLEAN, false);
 }
 
+/* only where there is no other pad: some keyboards and mice call themselves joysticks, too */
+static SDL_JoystickID *fn_a_ulGetPads(int *p_iNbPads)
+{
+    SDL_JoystickID *a_ulId = SDL_GetGamepads(p_iNbPads);
+    int             i, iNbJoysticks = 0;
+
+    if (a_ulId != NULL && *p_iNbPads > 0)
+        return a_ulId;
+    SDL_free(a_ulId);
+    a_ulId = SDL_GetJoysticks(&iNbJoysticks);
+    for (i = 0; a_ulId != NULL && i < iNbJoysticks; i++)
+    {
+        SDL_JoystickType eType = SDL_GetJoystickTypeForID(a_ulId[i]);
+
+        /* pedals and throttles do not rest in the middle: the camera would turn for ever */
+        SDL_SetGamepadMapping(a_ulId[i], eType == SDL_JOYSTICK_TYPE_UNKNOWN || eType == SDL_JOYSTICK_TYPE_GAMEPAD ? C_szLayout C_szLayoutCamera : C_szLayout);
+    }
+    SDL_free(a_ulId);
+    return SDL_GetGamepads(p_iNbPads);
+}
+
 /* gives the new pads to the ports that lost theirs, then counts */
 static void fn_vUpdatePads(void)
 {
@@ -203,7 +229,7 @@ static void fn_vUpdatePads(void)
             gs_a_stPort[i].p_stGamepad = NULL;
         }
     }
-    a_ulId = SDL_GetGamepads(&iNbPads);
+    a_ulId = fn_a_ulGetPads(&iNbPads);
     for (j = 0; a_ulId != NULL && j < iNbPads; j++)
     {
         if (SDL_GetGamepadFromID(a_ulId[j]) != NULL)        /* open already */
@@ -231,13 +257,13 @@ short INO_fn_wGetNbDevices(unsigned short uwType)
 
 static ACP_tdxBool fn_bOpenPort(struct stDevice *pDevice)
 {
-    struct INO_PC_tdstAxisDeviceCaps_ *p_stCaps = (struct INO_PC_tdstAxisDeviceCaps_ *)pDevice->m_p_stCaps;
+    struct INO_tdstAxisDeviceCaps_ *p_stCaps = (struct INO_tdstAxisDeviceCaps_ *)pDevice->m_p_stCaps;
     SDL_JoystickID *a_ulId;
     int             i, iNbPads = 0, iPort = fn_iGetPort(NULL);
 
     if (iPort < 0)
         return 0;
-    a_ulId = SDL_GetGamepads(&iNbPads);
+    a_ulId = fn_a_ulGetPads(&iNbPads);
     for (i = 0; a_ulId != NULL && i < iNbPads; i++)
         if (SDL_GetGamepadFromID(a_ulId[i]) == NULL)
             break;
@@ -307,7 +333,7 @@ ACP_tdxBool INO_fn_bIsKeyDown(unsigned char ucKey)
 
 short INO_fn_wReadKeyboard(struct stDevice *pDevice)
 {
-    struct INO_tdstKeyboardState_ *p_stState = INO_PC_M_pKeyboardState(pDevice);
+    struct INO_tdstKeyboardState_ *p_stState = INO_M_pKeyboardState(pDevice);
     unsigned char *a_ucKey = p_stState->a_ucTabKey[p_stState->wCurrentTab];
     const bool    *a_bDown;
     int            i;
@@ -349,7 +375,7 @@ static long fn_lLimitMove(float xMove)
 
 short INO_fn_wReadMouse(struct stDevice *pDevice)
 {
-    struct INO_PC_tdstMouseState_ *p_stMouse = (struct INO_PC_tdstMouseState_ *)pDevice->m_p_stState;
+    struct INO_tdstMouseState_ *p_stMouse = (struct INO_tdstMouseState_ *)pDevice->m_p_stState;
     SDL_MouseButtonFlags ulButtons;
     float xMoveX, xMoveY, xWheel = gs_xWheel;
     int   iWidth = 0, iHeight = 0;
@@ -386,15 +412,15 @@ static long fn_lGetAxis(SDL_Gamepad *p_stGamepad, SDL_GamepadAxis eAxis)
 }
 
 /* the right stick moves the axes that the settings name for the camera */
-static void fn_vSetCameraAxis(struct INO_PC_tdstJoyState_ *p_stJoy, long lAxis, long lValue)
+static void fn_vSetCameraAxis(struct INO_tdstJoyState_ *p_stJoy, long lAxis, long lValue)
 {
-    if (lAxis > INO_PC_E_AxisY && lAxis < INO_C_wNbMaxAxis)
+    if (lAxis > INO_E_AxisY && lAxis < INO_C_wNbMaxAxis)
         p_stJoy->a_lAxis[lAxis] = lValue;
 }
 
 short INO_fn_wReadJoystick(struct stDevice *pDevice)
 {
-    struct INO_PC_tdstJoyState_ *p_stJoy = INO_PC_M_pJoyState(pDevice);
+    struct INO_tdstJoyState_ *p_stJoy = INO_M_pJoyState(pDevice);
     SDL_Gamepad *p_stGamepad;
     int          i, iPort = fn_iGetPort(pDevice);
 
@@ -406,15 +432,15 @@ short INO_fn_wReadJoystick(struct stDevice *pDevice)
     if (p_stGamepad == NULL || !SDL_GamepadConnected(p_stGamepad))
         return 1;       /* unplugged: nothing is pressed */
 
-    p_stJoy->a_lAxis[INO_PC_E_AxisX] = fn_lGetAxis(p_stGamepad, SDL_GAMEPAD_AXIS_LEFTX);
-    p_stJoy->a_lAxis[INO_PC_E_AxisY] = fn_lGetAxis(p_stGamepad, SDL_GAMEPAD_AXIS_LEFTY);
+    p_stJoy->a_lAxis[INO_E_AxisX] = fn_lGetAxis(p_stGamepad, SDL_GAMEPAD_AXIS_LEFTX);
+    p_stJoy->a_lAxis[INO_E_AxisY] = fn_lGetAxis(p_stGamepad, SDL_GAMEPAD_AXIS_LEFTY);
     fn_vSetCameraAxis(p_stJoy, IPT_g_lCameraHorizontalAxis, fn_lGetAxis(p_stGamepad, SDL_GAMEPAD_AXIS_RIGHTX));
     fn_vSetCameraAxis(p_stJoy, IPT_g_lCameraVerticalAxis, fn_lGetAxis(p_stGamepad, SDL_GAMEPAD_AXIS_RIGHTY));
     /* the game knows no directional pad: it stands for the left stick while that one rests */
-    if (p_stJoy->a_lAxis[INO_PC_E_AxisX] == 0 && p_stJoy->a_lAxis[INO_PC_E_AxisY] == 0)
+    if (p_stJoy->a_lAxis[INO_E_AxisX] == 0 && p_stJoy->a_lAxis[INO_E_AxisY] == 0)
     {
-        p_stJoy->a_lAxis[INO_PC_E_AxisX] = C_lAxisRange * (SDL_GetGamepadButton(p_stGamepad, SDL_GAMEPAD_BUTTON_DPAD_RIGHT) - SDL_GetGamepadButton(p_stGamepad, SDL_GAMEPAD_BUTTON_DPAD_LEFT));
-        p_stJoy->a_lAxis[INO_PC_E_AxisY] = C_lAxisRange * (SDL_GetGamepadButton(p_stGamepad, SDL_GAMEPAD_BUTTON_DPAD_DOWN) - SDL_GetGamepadButton(p_stGamepad, SDL_GAMEPAD_BUTTON_DPAD_UP));
+        p_stJoy->a_lAxis[INO_E_AxisX] = C_lAxisRange * (SDL_GetGamepadButton(p_stGamepad, SDL_GAMEPAD_BUTTON_DPAD_RIGHT) - SDL_GetGamepadButton(p_stGamepad, SDL_GAMEPAD_BUTTON_DPAD_LEFT));
+        p_stJoy->a_lAxis[INO_E_AxisY] = C_lAxisRange * (SDL_GetGamepadButton(p_stGamepad, SDL_GAMEPAD_BUTTON_DPAD_DOWN) - SDL_GetGamepadButton(p_stGamepad, SDL_GAMEPAD_BUTTON_DPAD_UP));
     }
     for (i = 0; i < C_ucNbPadButton; i++)
         if (SDL_GetGamepadButton(p_stGamepad, gs_a_ePadButton[i]))
