@@ -2,21 +2,21 @@
 
 using namespace usnd;
 
-usnd::CUnknownWav9::CUnknownWav9(void)
+usnd::CPCEdiWaveFile::CPCEdiWaveFile(void)
 {
 }
 
-usnd::CUnknownWav9::~CUnknownWav9()
+usnd::CPCEdiWaveFile::~CPCEdiWaveFile()
 {
     fv_vUnloadWaveData();
 }
 
-void usnd::CUnknownWav9::fv_vWriteToFlow(CDestFlow &ro_Flow)
+void usnd::CPCEdiWaveFile::fv_vWriteToFlow(CDestFlow &ro_Flow)
 {
     CEdiWaveFile::fv_vWriteToFlow(ro_Flow);
 }
 
-void usnd::CUnknownWav9::fv_vUnloadWaveData(void)
+void usnd::CPCEdiWaveFile::fv_vUnloadWaveData(void)
 {
     if (m_pvData)
     {
@@ -25,7 +25,7 @@ void usnd::CUnknownWav9::fv_vUnloadWaveData(void)
     }
 }
 
-bool usnd::CUnknownWav9::fv_bReadData(CSrcFlow &ro_Flow)
+bool usnd::CPCEdiWaveFile::fv_bReadData(CSrcFlow &ro_Flow)
 {
     bool bOk = false;
 
@@ -40,7 +40,7 @@ bool usnd::CUnknownWav9::fv_bReadData(CSrcFlow &ro_Flow)
     return bOk;
 }
 
-bool usnd::CUnknownWav9::fv_bReadFromFlow(CSrcFlow &ro_Flow, bool bLoad)
+bool usnd::CPCEdiWaveFile::fv_bReadFromFlow(CSrcFlow &ro_Flow, bool bLoad)
 {
     bool bOk = CEdiWaveFile::fv_bReadFromFlow(ro_Flow, bLoad);
 

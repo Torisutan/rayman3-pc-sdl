@@ -48,7 +48,7 @@ public:
     ~CStdCmdInterfaces();
     static CStdCmdInterfaces &fs_roGetInst(void);
     CCmdInterface *f_poGetInterface(const char *sz_Name);
-    void FUN_00421920(const CCmdInterface &ro_Interface);
+    void f_vAddInterface(const CCmdInterface &ro_Interface);
     CStdInterfaceMap m_oInterfaces;
 };
 

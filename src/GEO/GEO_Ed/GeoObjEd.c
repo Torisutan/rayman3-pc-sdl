@@ -32,7 +32,7 @@ struct GEO_tdstGeometricObject_* GEO_hAllocTMPGeometricObject(short xNbPoints, s
     return p_stLocalObject;
 }
 
-struct GEO_tdstGeometricObject_* FUN_004fda40(short xNbPoints, short xNbElements, short xNbEdges)
+struct GEO_tdstGeometricObject_* GEO_hAllocTMPGeometricObjectWithEdges(short xNbPoints, short xNbElements, short xNbEdges)
 {
     struct GEO_tdstGeometricObject_* p_stLocalObject;
 
@@ -50,7 +50,7 @@ void GEO_vCreateTMPGeometricObject(struct GEO_tdstGeometricObject_** p_hObject, 
 
 void GEO_vCreateTMPGeometricObjectWithEdges(struct GEO_tdstGeometricObject_** p_hObject, short xNbPoints, short xNbElements, short xNbEdges)
 {
-    *p_hObject = FUN_004fda40(xNbPoints, xNbElements, xNbEdges);
+    *p_hObject = GEO_hAllocTMPGeometricObjectWithEdges(xNbPoints, xNbElements, xNbEdges);
     GEO_vInitGeometricObject(*p_hObject, xNbPoints, xNbElements);
     (*p_hObject)->xNbEdges = xNbEdges;
 }

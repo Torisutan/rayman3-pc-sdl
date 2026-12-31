@@ -1394,11 +1394,10 @@ void usnd::CProgInstrs::fs_vProgHandlerCall(CProgExecContext &ro_Context)
     if (poObj)
     {
         const char *czName = ro_Context.m_czStrings + iOffset;
-        tdstProgHandlerCall stCall;
+        tdstNamedHandlerCall stCall;
 
         stCall.m_pvParams = ro_Context.f_p_ucGetParams();
         stCall.m_szName = czName;
-        stCall.m_bUnknown08 = false;
         if (poObj != ro_Context.m_poResObj)
             poObj->fv_vExecCmd(E_CmdCallHandlerOfOther, &stCall);
         else

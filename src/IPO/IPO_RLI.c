@@ -535,7 +535,7 @@ void IPO_fn_vSetRadiosityFromIndex(struct IPO_tdstInstanciatedPhysicalObject_ *_
     }
 }
 
-unsigned char FUN_00504dd0(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO, unsigned char _ucIndex)
+unsigned char IPO_fn_bSaveCurrentRLI(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO, unsigned char _ucIndex)
 {
 
     if (_ucIndex == 0)
@@ -546,7 +546,7 @@ unsigned char FUN_00504dd0(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO, un
         {
             _hIPO->a_hRadiosity[0] = (ACP_tdxHandleToRadiosity)ISI_fn_hCreateISI(1);
             ISI_fn_hCreateISILOD(_hIPO->a_hRadiosity[0], 0, ISI_fn_xGetNbVertexRLILOD(_hIPO->_hCurrentRadiosity, 0));
-            FUN_005874e0(_hIPO->a_hRadiosity[0], 0, ISI_fn_xGetNbVertexRLILOD(_hIPO->_hCurrentRadiosity, 0));
+            ISI_fn_dCreateLightMapU(_hIPO->a_hRadiosity[0], 0, ISI_fn_xGetNbVertexRLILOD(_hIPO->_hCurrentRadiosity, 0));
             if (IPO_g_ucNumberOfRLITables < 1)
                 IPO_g_ucNumberOfRLITables = 1;
         }

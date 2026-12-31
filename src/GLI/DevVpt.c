@@ -25,7 +25,6 @@ unsigned char g_ucGLDModuleId = C_ucModuleNotInitialized;
 static unsigned short GLD_gs_wTimerForSmoothSyncro = 0xBEEFu;
 
 static unsigned long g_bGLDBlockSwaping = 0;
-unsigned long DAT_005e6afc = 0;
 int GLI_gs_lBackGroundColor = 0;
 static unsigned long g_bGLDSwapInProgress = 0;
 
@@ -47,11 +46,11 @@ BOOL GLD_bClearDeviceWithChoice(GLD_tdhDevice hDev, short sChoice);
 long __cdecl GLD_PC_lFindFreeDeviceHandle(short *p_hDev);
 static BOOL fn_bGetVPHandle( GLD_tdhDevice hDev, GLD_tdhViewport *phVP );
 void __cdecl GLD_PC_fn_vRestartFrameTimer(void);
-BOOL FUN_0046f690(GLD_tdhDevice hDev, GLD_tdhViewport hVP);
+BOOL GLD_bDeleteDeviceAndViewport(GLD_tdhDevice hDev, GLD_tdhViewport hVP);
 
 void __cdecl GLD_vCloseErr(void)
 {
-    FUN_0046f690(0, 0);
+    GLD_bDeleteDeviceAndViewport(0, 0);
     exit(-4);
 }
 
@@ -447,7 +446,6 @@ void __cdecl GLD_PC_fn_vRestartFrameTimer(void)
 
 BOOL GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev, enum GLD_tdeSynchro_ eSynchro)
 {
-    DAT_005e6afc++;
     g_bGLDBlockSwaping = 1;
     if (g_bGLDSwapInProgress != 0)
         for (;;) ;
@@ -559,7 +557,7 @@ int GLD_bSetBackgroundColorForDevice(short hDevice, unsigned int crRGB)
     return 1;
 }
 
-BOOL FUN_0046f690(GLD_tdhDevice hDev, GLD_tdhViewport hVP)
+BOOL GLD_bDeleteDeviceAndViewport(GLD_tdhDevice hDev, GLD_tdhViewport hVP)
 {
     GLD_bDeleteViewport(hDev, hVP);
     g_bGLDBlockSwaping = 1;
@@ -568,7 +566,7 @@ BOOL FUN_0046f690(GLD_tdhDevice hDev, GLD_tdhViewport hVP)
     return TRUE;
 }
 
-void FUN_0046f6d0(struct GLD_tdstViewportAttributes_ *pstViewAttrib)
+void GLD_vActivateViewport(struct GLD_tdstViewportAttributes_ *pstViewAttrib)
 {
     GLI_vSetScissors(pstViewAttrib);
     GLI_lSetViewMatrix(((struct GLI_tdstSpecificAttributesFor3D_ *)pstViewAttrib->p_vSpecificToXD)->p_stCam);

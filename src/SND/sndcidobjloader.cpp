@@ -43,7 +43,7 @@ CIdObj *usnd::CIdObjLoader::f_poLoadIdObj(const CUUID &ro_Id)
     po_Flow->fv_uiSetPos(ro_Info.m_uiOffset, CFlow::E_Begin);
 
     CConfinedSrcFlow o_ObjFlow(*po_Flow, ro_Info.m_uiSize);
-    CFlowContext     o_Context(false, ro_Info.f_czGetFilename(), o_ObjFlow, po_Flow->fv_uiGetPos());
+    CFlowContext     o_Context(ro_Info.f_czGetFilename(), o_ObjFlow, po_Flow->fv_uiGetPos());
     sstring          strClassName;
 
     ReadFromFlow(o_ObjFlow, strClassName);
@@ -97,7 +97,7 @@ bool usnd::CIdObjLoader::f_bLoadBank(const char *cz_FileName)
         po_Flow->fv_uiSetPos(ro_Info.m_uiOffset, CFlow::E_Begin);
 
         CConfinedSrcFlow o_ObjFlow(*po_Flow, ro_Info.m_uiSize);
-        CFlowContext     o_Context(false, cz_FileName, o_ObjFlow, po_Flow->fv_uiGetPos());
+        CFlowContext     o_Context(cz_FileName, o_ObjFlow, po_Flow->fv_uiGetPos());
         sstring          strClassName;
 
         ReadFromFlow(o_ObjFlow, strClassName);
@@ -190,7 +190,7 @@ void usnd::CIdObjLoader::f_vPreloadObjects(CUUID *d_oIds, unsigned int ui_Count)
         po_Flow->fv_uiSetPos(ro_Info.m_uiOffset, CFlow::E_Begin);
 
         CConfinedSrcFlow o_ObjFlow(*po_Flow, ro_Info.m_uiSize);
-        CFlowContext     o_Context(false, cz_FileName, o_ObjFlow, po_Flow->fv_uiGetPos());
+        CFlowContext     o_Context(cz_FileName, o_ObjFlow, po_Flow->fv_uiGetPos());
         sstring          strClassName;
 
         ReadFromFlow(o_ObjFlow, strClassName);

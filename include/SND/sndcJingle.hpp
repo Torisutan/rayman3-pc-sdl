@@ -58,7 +58,7 @@ struct Jingle
     static float ms_fVolReduction;
     static JingleList *ms_pFirst;
     static void fs_vAddJingle(int s32_ObjectId, int s32_TypeId, int s32_HandleId, int iVolumeLine);
-    static JingleList *FUN_00414c40(int iVolumeLine);
+    static JingleList *fs_pFind(int iVolumeLine);
     static void fs_vSynchronise(void);
     static int fs_uGetVolume(int uVol, int iVolumeLine);
     static int fs_uGetOldVolume(int uVol, int iVolumeLine);

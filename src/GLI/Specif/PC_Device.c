@@ -55,13 +55,11 @@ long GLI_g_lNbLastObjectsWithBuffers;
 ACP_tdxHandleOfObject *GLI_g_d_hLastObjectsWithBuffers;
 static struct _stTimerCount  gs_stLastFrameCount;
 static struct _stTimerCount  gs_stCurrentFrameCount;
-static unsigned char         DAT_005e6c44;
 static short                 gs_wFrameTimer;
 static long                  gs_lFrameRateIndex;
 
 static __inline long GLI_lGetTextureEffect(char* p_szName);
 
-float                DAT_007edd80;
 GLI_tdstDisplayMode  GLI_g_stWantedDisplayMode;
 GUID                 GLI_g_stDeviceIdentifier;
 IDirect3DDevice8    *GLI_g_p_stD3DDevice;
@@ -359,7 +357,6 @@ void GLI_DRV_vFlipDeviceWithSyncro(void)
         float xFrameTime;
 
         TMR_fn_wReadTimer(gs_wFrameTimer, &gs_stCurrentFrameCount);
-        DAT_005e6c44 = FALSE;
         xFrameTime = (float)(gs_stCurrentFrameCount.m_ulLowPart - gs_stLastFrameCount.m_ulLowPart) / gs_ulTimerFrequency;
         if (g_stEngineStructure.eEngineMode == EM_ModePlaying)
         {
@@ -390,7 +387,6 @@ void GLI_DRV_vFlipDeviceWithSyncro(void)
         while (1.0f / xFrameTime > xMaxRate && g_stEngineStructure.eEngineMode == EM_ModePlaying)
         {
             TMR_fn_wReadTimer(gs_wFrameTimer, &gs_stCurrentFrameCount);
-            DAT_005e6c44 = TRUE;
             xFrameTime = (float)(gs_stCurrentFrameCount.m_ulLowPart - gs_stLastFrameCount.m_ulLowPart) / gs_ulTimerFrequency;
         }
         gs_stLastFrameCount = gs_stCurrentFrameCount;
@@ -529,7 +525,6 @@ void __cdecl GLI_vParseDisplayMode(char *p_szMode)
     char *p_cParse;
 
     GLI_g_stDisplayMode.bFullScreen = GLI_g_stWantedDisplayMode.bFullScreen = (*p_szMode == '1');
-    DAT_007edd80 = 1.0f;
     if ((p_cParse = strchr(p_szMode, '-')) != NULL)
     {
         GLI_g_stDisplayMode.lWidth = GLI_g_stWantedDisplayMode.lWidth = atoi(p_cParse + 1);

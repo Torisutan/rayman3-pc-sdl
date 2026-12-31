@@ -34,7 +34,6 @@ void usnd::fn_vDSoundError(const char *cz_Function, long lResult) {}
 void usnd::CProgExecLib::fs_viSetTimer(CProgExecContext &ro_Context, unsigned char *p_ucParams) {}
 void usnd::CProgExecLib::fs_vKillTimer(CProgExecContext &ro_Context, unsigned char *p_ucParams) {}
 void usnd::CActorModifiers::fv_vVarAccessed(CVar &ro_Var) {}
-void usnd::CResData::fv_vUpdateData(unsigned int uiUnknown, CSrcFlow &ro_Flow) {}
 void usnd::CSndVarType::fv_vWriteVarValueToFlow(const CVar &ro_Var, CDestFlow &ro_Flow) const {}
 
 void *usnd::CConvertNotifToCB::fs_pvGetParam(CNotifTarget *po_Target)

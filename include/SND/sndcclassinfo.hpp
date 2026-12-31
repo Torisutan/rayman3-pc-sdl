@@ -40,7 +40,7 @@ public:
     ~CResInitMgr(void) {}
     static CResInitMgr &fs_roGetInst(void);
     bool f_bInit(void);
-    bool m_bUnknown0;
+    bool m_bCreateObjs;       /* never set: f_bInit is there so that the linker takes the classes */
 };
 
 class CClassFactory
@@ -49,7 +49,7 @@ public:
     CClassFactory(void);
     static CClassFactory &fs_roGetInst(void);
     CRTTIClass *f_poCreateObj(const char *cz_ClassName) const;
-    const CClassInfo *FUN_0040feb0(const char *cz_ClassName) const;
+    const CClassInfo *f_poGetClassInfo(const char *cz_ClassName) const;
     void f_vRegisterClass(CClassInfo &ro_Info);
     CClassInfoMap m_oClasses;
 };

@@ -47,7 +47,6 @@ long __cdecl GLI_Material_fn_lSetTexture(ACP_tdxHandleOfMaterial _hVisualMat, lo
 struct GLI_tdstTexture_ *__cdecl GLI_Material_fn_hGetTexture(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex);
 void __cdecl GLI_xDeleteMaterial( ACP_tdxHandleOfMaterial hMaterial );
 void GLI_vInitMaterialAnimation(struct GLI_tdstMaterial_ *p_stMaterial);
-long FUN_00485bd0(void);
 
 unsigned long __cdecl GLI_Material_fn_ulGetTextureOp(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex);
 

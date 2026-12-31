@@ -19,7 +19,7 @@ usnd::CBufferBox::~CBufferBox()
     usnd_free(m_p_ucBuffer);
 }
 
-void usnd::CBufferBox::FUN_0042bdc0(CWaveBlock &ro_Data, unsigned int uiSize)
+void usnd::CBufferBox::f_vReadFromBuffer(CWaveBlock &ro_Data, unsigned int uiSize)
 {
     unsigned int uiRest = m_p_ucEnd - m_p_ucRead;
 
@@ -38,7 +38,7 @@ void usnd::CBufferBox::FUN_0042bdc0(CWaveBlock &ro_Data, unsigned int uiSize)
     }
 }
 
-bool usnd::CBufferBox::FUN_0042be40(void)
+bool usnd::CBufferBox::f_bFillBlock(void)
 {
     int iEnd = E_PullMore;
     CWaveBlock st_Data;
@@ -65,17 +65,17 @@ void usnd::CBufferBox::fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int 
     unsigned int uiSize = ro_Data.m_p_stFormat->m_uwNbBlockBytes * ro_Data.m_uiNbSamples;
 
     while (!m_bEnd && m_uiNbBytes < (m_uiNbBlocks - 1) * m_oFormat.m_uwNbBlockBytes * m_uiNbSamples)
-        m_bEnd = FUN_0042be40();
+        m_bEnd = f_bFillBlock();
     if (m_uiNbBytes >= uiSize)
     {
-        FUN_0042bdc0(ro_Data, uiSize);
+        f_vReadFromBuffer(ro_Data, uiSize);
         if (pi_End)
             *pi_End = E_PullMore;
     }
     else
     {
         ro_Data.m_uiNbSamples = m_uiNbBytes / m_oFormat.m_uwNbBlockBytes;
-        FUN_0042bdc0(ro_Data, m_uiNbBytes);
+        f_vReadFromBuffer(ro_Data, m_uiNbBytes);
         if (pi_End)
             *pi_End = m_bEnd ? E_PullEnd : E_PullMore;
     }

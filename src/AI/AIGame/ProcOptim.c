@@ -159,7 +159,7 @@ unsigned int TestPositionOfCheapCharacter(unsigned int ulIndList, struct HIE_tds
     return 0;
 }
 
-unsigned int FUN_004c9690(unsigned int ulIndList)
+unsigned int fn_ulReactivateCheapCharacter(unsigned int ulIndList)
 {
     struct _tdstCheapCharacterList* pCheapList;
     unsigned int i;
@@ -216,7 +216,7 @@ struct tdstNodeInterpret_* fn_p_stTestCheapCharacterList(struct HIE_tdstSuperObj
     ulInd = M_GetSetParam_ulValue(&stParam);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     hCharacter = fn_h_StandardGameGetSuperObject(M_GetSetParam_p_stEngineObjValue(&stParam)->h_StandardGame);
-    ulTestRes = FUN_004c9690(ulInd);
+    ulTestRes = fn_ulReactivateCheapCharacter(ulInd);
     ulTestRes += TestPositionOfCheapCharacter(ulInd, hCharacter);
     M_Full_GetSetParam_Integer(p_stValue, ulTestRes);
     return p_stTree;

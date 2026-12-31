@@ -32,7 +32,7 @@ struct stListOfFamiliesToLoad_ GAM_g_stTheListOfActorsToLoad;
 struct stListOfFamiliesToLoad_ GAM_g_stTheListOfFamiliesToLoad;
 
 struct HIE_tdstSuperObject_* fn_p_stFreeEngineSuperObject(struct HIE_tdstSuperObject_* p_stSuperObject);
-struct tdstEngineObject_* FUN_00448b90(struct tdstEngineObject_* p_stObject);
+struct tdstEngineObject_* fn_p_stFreeObjectStructures(struct tdstEngineObject_* p_stObject);
 void fn_vInitOneObject(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjIniType);
 void fn_vDesinitOneObject(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjIniType);
 void __cdecl fn_vKillEngineObjectNotAlways(struct tdstEngineObject_ *p_stObject);
@@ -171,13 +171,13 @@ void fn_vPartiallyDestroyHierarchy(struct HIE_tdstSuperObject_* p_stSuperObject)
 struct HIE_tdstSuperObject_* fn_p_stFreeEngineSuperObject(struct HIE_tdstSuperObject_* p_stSuperObject)
 {
     if (p_stSuperObject->ulTypeOfLinkedObject == HIE_C_ulActor)
-        FUN_00448b90(p_stSuperObject->hLinkedObject.p_stCharacter);
+        fn_p_stFreeObjectStructures(p_stSuperObject->hLinkedObject.p_stCharacter);
     else
         Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0x39, -1, 0xFF, 0xFF, NULL);
     return p_stSuperObject;
 }
 
-struct tdstEngineObject_* FUN_00448b90(struct tdstEngineObject_* p_stObject)
+struct tdstEngineObject_* fn_p_stFreeObjectStructures(struct tdstEngineObject_* p_stObject)
 {
     int i;
 
@@ -568,7 +568,7 @@ void fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, struct HIE_tdstS
     }
 }
 
-static void FUN_00449530(struct stListOfFamiliesToLoad_* pList)
+static void GAM_vEmptyListToLoad(struct stListOfFamiliesToLoad_* pList)
 {
     pList->u32NbElements = 0;
 }
@@ -595,7 +595,7 @@ static unsigned char GAM_bIsIdToLoad(struct stListOfFamiliesToLoad_* pList, unsi
 
 void GAM_fn_vInitFamiliesToLoad(void)
 {
-    FUN_00449530(&GAM_g_stTheListOfFamiliesToLoad);
+    GAM_vEmptyListToLoad(&GAM_g_stTheListOfFamiliesToLoad);
 }
 
 void GAM_fn_vSetFamilyToLoad(struct tdstFamilyList_* h_Family)
@@ -614,7 +614,7 @@ unsigned char GAM_fn_bIsFamilyToLoad(unsigned char ucFamilyId)
 
 void GAM_fn_vInitActorsToLoad(void)
 {
-    FUN_00449530(&GAM_g_stTheListOfActorsToLoad);
+    GAM_vEmptyListToLoad(&GAM_g_stTheListOfActorsToLoad);
 }
 
 void GAM_fn_vSetActorToLoad(struct tdstEngineObject_* p_stEngineObject)

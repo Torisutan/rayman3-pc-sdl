@@ -2,8 +2,8 @@
 
 using namespace usnd;
 
-usnd::CFlowContext::CFlowContext(bool bUnknown, const char *cz_Name, CFlow &ro_Flow, unsigned int uiUnknown)
-    : m_oName(cz_Name), m_bUnknownC(bUnknown), m_roFlow(ro_Flow), m_uiUnknown14(uiUnknown)
+usnd::CFlowContext::CFlowContext(const char *cz_Name, CFlow &ro_Flow, unsigned int uiPosInFile)
+    : m_oName(cz_Name), m_roFlow(ro_Flow), m_uiPosInFile(uiPosInFile)
 {
     CFlowContextManager::fs_roGetInst().fv_vRegisterFlowContext(*this);
 }

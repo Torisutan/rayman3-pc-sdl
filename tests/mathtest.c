@@ -123,7 +123,7 @@ void MEC_vTurnAroundZAxis(F *, F);
 void GLI_vSetLightAlphas(F *, F, F);
 void GLI_xAdjustCameraToViewport2(F *, F *, F *);
 void GLI_vInitMaterialAnimation(F *);         /* the animated texture stages of a material */
-void FUN_004b2990(void);        /* builds AGO2_g_pfCosTable */
+void AGO2_vInitCosTable(void);        /* builds AGO2_g_pfCosTable */
 /* retail returns these on the FPU stack without rounding them */
 double POS_fn_xGetMaxScale(F *);
 double fn_xComputeBestEcartDirectionAngle(F, F);
@@ -424,7 +424,7 @@ int main(int argc, char **argv)
         _controlfp(atoi(getenv("MATHTEST_FPU")) == 24 ? _PC_24 : _PC_53, _MCW_PC);
     MTH_fn_vInit();
     fn_v_InitSinTab();
-    FUN_004b2990();
+    AGO2_vInitCosTable();
     if (argc == 1)
     {
         fn_vTable("MTH_g_a1024_fInverse", MTH_g_a1024_fInverse, 1024);

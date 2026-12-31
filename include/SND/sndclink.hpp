@@ -273,7 +273,7 @@ public:
     ~CSoundSemaphore();
     unsigned char mfn_bAddSoundRequest(int s32_ObjectId, int s32_TypeId, int s32_HandleId);
     void f_vSynchro(void);
-    unsigned char FUN_00414980(int s32_HandleId);
+    unsigned char f_bDeleteHandle(int s32_HandleId);
     unsigned int mu32ChannelId;
     unsigned int mu32ChannelSize;
 };
@@ -313,7 +313,7 @@ public:
         static CLinkCallbackResObjCont o_LinkCallbackResObjCont;
         return o_LinkCallbackResObjCont;
     }
-    CLinkCallbackResObj *FUN_0046D910(CActorResObj &ro_ActorObj, CResObj &ro_ResObj, int s32_Param, void (__stdcall *pfn_Proc)(int));
+    CLinkCallbackResObj *f_poCreateLinkCallback(CActorResObj &ro_ActorObj, CResObj &ro_ResObj, int s32_Param, void (__stdcall *pfn_Proc)(int));
     unsigned char mfn_bSynchroCallbackInstance(void);
 };
 
@@ -368,7 +368,7 @@ public:
     virtual void fv_vConvertParams3Dto2D(C2DParams &ro_2D, const C3DParam &ro_3D, CRolloffParam &ro_Rolloff);
     virtual unsigned int fv_uiGetNbMicrophones(void);
     void f_vConvertParams3Dto2DFor1Micro(C2DParams &ro_2D, const C3DParam &ro_3D, CRolloffParam &ro_Rolloff, CMicrophone &ro_Micro);
-    float FUN_004156f0(const C3DParam *po_Micro, const C3DParam &ro_Object);
+    float f_fComputeDopplerPitch(const C3DParam *po_Micro, const C3DParam &ro_Object);
     CMicroFactory m_oMicrophones;
     static bool   ms_bPanOn;
     static bool   ms_bDopplerOn;

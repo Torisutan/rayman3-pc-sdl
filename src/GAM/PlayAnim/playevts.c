@@ -18,7 +18,7 @@
 
 void *GAM_fn_p_xGetEventOfEvent(struct tdstEvent_ *_p_stEvent);
 unsigned char GAM_fn_ucGetPeriodOfEvent(struct tdstEvent_ *_p_stEvent);
-unsigned char FUN_0046e400(struct tdstEvent_ *_p_stEvent);
+unsigned char GAM_fn_ucGetPriorityOfEvent(struct tdstEvent_ *_p_stEvent);
 unsigned int GAM_fn_ulGetBinaryEventIdOfEvent(struct tdstEvent_* _p_stEvent);
 
 static __inline
@@ -338,18 +338,18 @@ void fn_vPlayEvent(struct tdstEvent_* p_stEvent, unsigned char ucMode, struct HI
 			else
 				lChannel = -1;
 			SoundEvt.Id=(unsigned int)GAM_fn_p_xGetEventOfEvent(p_stEvent);
-			switch( FUN_0046e400(p_stEvent) )
+			switch( GAM_fn_ucGetPriorityOfEvent(p_stEvent) )
 			{
-			case 1 :
+			case C_ucSoundEventAmbiance :
 				lType = g_lSoundObjectTypeAmbiance;
 				break;
-			case 2 :
+			case C_ucSoundEventVoice :
 				lType = g_lSoundObjectTypeVoice;
 				break;
-			case 3 :
+			case C_ucSoundEventMusic :
 				lType = g_lSoundObjectTypeMusic;
 				break;
-			case 4 :
+			case C_ucSoundEventMenu :
 				lType = g_lSoundObjectTypeMenu;
 				break;
 			default :
@@ -436,7 +436,7 @@ unsigned char GAM_fn_ucGetPeriodOfEvent(struct tdstEvent_ *_p_stEvent)
     return _p_stEvent->p_stfEventInTBL->ucPeriod;
 }
 
-unsigned char FUN_0046e400(struct tdstEvent_ *_p_stEvent)
+unsigned char GAM_fn_ucGetPriorityOfEvent(struct tdstEvent_ *_p_stEvent)
 {
     return _p_stEvent->p_stfEventInTBL->ucPriority;
 }

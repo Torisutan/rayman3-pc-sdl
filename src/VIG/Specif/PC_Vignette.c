@@ -18,21 +18,19 @@
 #include "RM3/gameitf.h"
 #include <time.h>
 #include "GLI/DevVpt.h"
+#include "GAM/specif/PC/DrawSem.h"
 
 
-char *FUN_004fb290(char *p_szString, char *p_szSearched);
+static char *VIG_fn_szFindText(char *p_szString, char *p_szSearched);
 
 void __cdecl VIG_fn_vLoadBMPVignette(char *p_szName);
 void __cdecl VIG_fn_vAddBarToVignette(void);
 void __cdecl VIG_fn_vLoadBMPVignette(char *p_szName);
 
 
-#define GAM_PC_M_bReleaseDrawSemaphore(hSemaphore) ReleaseSemaphore((hSemaphore), 1, 0)
-#define GAM_PC_M_ulWaitDrawSemaphore(hSemaphore)   WaitForSingleObject((hSemaphore), 0xFFFFFFFF)
 
 static struct FIL_tdstConcatFile_ *VIG_g_hConcatVignetteFile;
 
-char *FUN_004fb290(char *p_szString, char *p_szSearched);
 struct GLI_PC_stProgressUi VIG_g_stActualVignette;
 static char VIG_gs_szVignettesPath[MAX_PATH];
 
@@ -40,12 +38,12 @@ void          *GLI_PC_g_hOverlaySemaphore = NULL;
 unsigned short VIG_g_hGLDDevice = 0;
 unsigned short VIG_g_hGLDViewport = 0;
 
-unsigned char DAT_005c4b0c = 0xFF;
+static unsigned char gs_ucVIGModuleId = 0xFF;
 
 void VIG_fn_vFirstInit(void)
 {
-    if (DAT_005c4b0c == 0xFF)
-        DAT_005c4b0c = Erm_fn_ucInitErrMsg();
+    if (gs_ucVIGModuleId == 0xFF)
+        gs_ucVIGModuleId = Erm_fn_ucInitErrMsg();
 }
 
 void __cdecl VIG_fn_vInitVignette(void)
@@ -272,7 +270,7 @@ void __cdecl VIG_fn_vLoadBMPVignette(char *p_szName)
     struct FIL_tdstGF_          stGF;
     unsigned char       ucBitsPerPixel;
 
-    if (FUN_004fb290(p_szName, "Random"))
+    if (VIG_fn_szFindText(p_szName, "Random"))
     {
         int iMin, iMax, iVignette;
 
@@ -283,7 +281,7 @@ void __cdecl VIG_fn_vLoadBMPVignette(char *p_szName)
             srand(time(NULL));
             iVignette = iMin + rand() % (iMax - iMin);
         }
-        sprintf(szFile, "%s%02d.gf", szFile, iVignette);
+        sprintf(szFile + strlen(szFile), "%02d.gf", iVignette);         /* FIX(BUGS.md#104) */
     }
     else
         strcpy(szFile, p_szName);
@@ -309,7 +307,7 @@ void __cdecl VIG_fn_vLoadBMPVignette(char *p_szName)
                     if (stGF.p_ucBitMap == NULL)
                     {
                         Erm_fn_ClearLastError(0);
-                        Erm_fn_v_UpdateLastError(10, DAT_005c4b0c, 0, 4, -1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+                        Erm_fn_v_UpdateLastError(10, gs_ucVIGModuleId, 0, 4, -1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
                         return;
                     }
                 }
@@ -338,13 +336,13 @@ void __cdecl VIG_fn_vLoadBMPVignette(char *p_szName)
     else
     {
         Erm_fn_ClearLastError(0);
-        Erm_fn_v_UpdateLastError(10, DAT_005c4b0c, 0, 5, -1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+        Erm_fn_v_UpdateLastError(10, gs_ucVIGModuleId, 0, 5, -1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
     }
     GLI_fn_vUnlockSurfaceForBlit(VIG_g_stActualVignette.p_stSurface, &VIG_g_stActualVignette.p_ucBuffer);
     FIL_fn_vFreePicture(&stGF);
 }
 
-char *FUN_004fb290(char *p_szString, char *p_szSearched)
+static char *VIG_fn_szFindText(char *p_szString, char *p_szSearched)
 {
     char *p_szFound = p_szString;
     char *p_szPattern = p_szSearched;

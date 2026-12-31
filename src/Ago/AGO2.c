@@ -49,7 +49,7 @@ struct AGO_V4D_ AGO_g_CameraCoordinatesForRain;
 
 #define AGO2_M_xRand FLOAT_RANGED_RANDOM
 
-void FUN_004b2990(void)
+void AGO2_vInitCosTable(void)
 {
     int i;
     float xAngle;
@@ -66,7 +66,7 @@ void AGO2_vReInit(void)
 {
     g_ulNumberOfAgos2 = 0;
     AGO2_MEM_Init();
-    FUN_004b2990();
+    AGO2_vInitCosTable();
 }
 
 void AGO2_vFirstInitAndRegisterAGO2Types(void)
@@ -2078,7 +2078,7 @@ void AGO2_ProcessIce(struct AGO2_Part_* p)
     p->ulType |= 1;
 }
 
-void FUN_004b7710(struct MTH3D_tdstVector_ *p_stDest, struct MTH3D_tdstVector_ *p_stSource)
+void AGO2_vRotateIcePic(struct MTH3D_tdstVector_ *p_stDest, struct MTH3D_tdstVector_ *p_stSource)
 {
     float x;
     struct MTH3D_tdstVector_ stTemp;
@@ -2101,9 +2101,9 @@ void DisplayIcePic(struct AGO2_Part_ *p, float radius, float smallRadius, struct
     struct MTH3D_tdstVector_ R2;
     struct MTH3D_tdstVector_ R3;
 
-    FUN_004b7710(&R1, Temp1);
-    FUN_004b7710(&R2, Temp2);
-    FUN_004b7710(&R3, Temp3);
+    AGO2_vRotateIcePic(&R1, Temp1);
+    AGO2_vRotateIcePic(&R2, Temp2);
+    AGO2_vRotateIcePic(&R3, Temp3);
     SourceVtx1.xX = p->Position.xX - R2.xX * smallRadius - R3.xX * smallRadius;
     SourceVtx1.xY = p->Position.xY - R2.xY * smallRadius - R3.xY * smallRadius;
     SourceVtx1.xZ = p->Position.xZ - R2.xZ * smallRadius - R3.xZ * smallRadius;

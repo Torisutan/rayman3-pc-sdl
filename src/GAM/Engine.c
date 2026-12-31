@@ -90,17 +90,17 @@ void fn_vChooseTheGoodInit(void)
 
     switch (g_stEngineStructure.eEngineMode)
     {
-    case 10:
+    case NbTotalEngineMode:
         g_stEngineStructure.eEngineMode = EM_ModeStartingProgram;
 
     /* falls through */
-    case 1:
+    case EM_ModeStartingProgram:
         fn_vFirstInitEngine();
         fn_vFreeNextLevelName();
-        fn_vChangeEngineMode(3);
+        fn_vChangeEngineMode(EM_ModeEnterGame);
 
     /* falls through */
-    case 3:
+    case EM_ModeEnterGame:
         GAM_fn_vActualizeAllGameViewportSize();
         fn_vInitGameLoop();
         p_fn_vEngine = fn_vEngine;
@@ -108,7 +108,7 @@ void fn_vChooseTheGoodInit(void)
             p_fn_vDisplayAll = fn_vDisplayAll;
         else
             p_fn_vDisplayAll = fn_vNoDisplay;
-        fn_vChangeEngineMode(9);
+        fn_vChangeEngineMode(EM_ModePlaying);
         fn_vValidateAllOption();
         fn_vFreeNextLevelName();
         fn_vStartEngineClock();
@@ -121,7 +121,7 @@ void fn_vChooseTheGoodInit(void)
         SAV2_fn_vUpdateVibrations();
         break;
 
-    case 5:
+    case EM_ModeEnterLevel:
         if (bChangedGamedataDirectory)
         {
             bChangedGamedataDirectory = 0;
@@ -151,15 +151,15 @@ void fn_vChooseTheGoodInit(void)
         else
             p_fn_vDisplayAll = fn_vNoDisplay;
         fn_vInitLevelLoop();
-        fn_vChangeEngineMode(9);
+        fn_vChangeEngineMode(EM_ModePlaying);
         fn_vValidateAllOption();
         GLI_fn_vInitInstantFadeIn(4);
         break;
 
-    case 7:
+    case EM_ModeDeadLoop:
         fn_vInitDeadLoop();
         fn_vValidateAllOption();
-        fn_vChangeEngineMode(9);
+        fn_vChangeEngineMode(EM_ModePlaying);
         GLI_fn_vInitInstantFadeIn(4);
         break;
 
@@ -173,22 +173,22 @@ void fn_vChooseTheGoodDesInit(void)
 {
     switch (g_stEngineStructure.eEngineMode)
     {
-    case 2:
+    case EM_ModeStoppingProgram:
         fn_vDesInitLevelLoop();
         PLD_fn_vUnLoadFix();
         fn_vLastDesinitEngine();
         break;
 
-    case 6:
+    case EM_ModeChangeLevel:
 
         fn_vDesInitLevelLoop();
         fn_vSetLevelName(fn_p_szGetNextLevelName());
-        fn_vChangeEngineMode(5);
+        fn_vChangeEngineMode(EM_ModeEnterLevel);
         break;
 
-    case 8:
+    case EM_ModePlayerDead:
         fn_vDesInitDeadLoop();
-        fn_vChangeEngineMode(7);
+        fn_vChangeEngineMode(EM_ModeDeadLoop);
         break;
 
     default:

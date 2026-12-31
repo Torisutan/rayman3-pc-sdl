@@ -2,24 +2,24 @@
 
 using namespace usnd;
 
-usnd::CUnknownEnumVarTypes::CUnknownEnumVarTypes(void)
+usnd::CEnumVarTypes::CEnumVarTypes(void)
 {
 }
 
-usnd::CUnknownEnumVarTypes::~CUnknownEnumVarTypes()
+usnd::CEnumVarTypes::~CEnumVarTypes()
 {
     for (iterator it = begin(); it != end(); it++)
         delete (*it).second;
 }
 
-CUnknownEnumVarTypes &usnd::CUnknownEnumVarTypes::fs_roGetInst(void)
+CEnumVarTypes &usnd::CEnumVarTypes::fs_roGetInst(void)
 {
-    static CUnknownEnumVarTypes o_Inst;
+    static CEnumVarTypes o_Inst;
 
     return o_Inst;
 }
 
-const CUnknownEnumVarType &usnd::CUnknownEnumVarTypes::f_roGetEnumVarType(const char *cz_Name)
+const CEnumVarType &usnd::CEnumVarTypes::f_roGetEnumVarType(const char *cz_Name)
 {
     iterator it;
 
@@ -27,7 +27,7 @@ const CUnknownEnumVarType &usnd::CUnknownEnumVarTypes::f_roGetEnumVarType(const 
     if (it != end())
         return *(*it).second;
 
-    CUnknownEnumVarType *po_Type = new CUnknownEnumVarType(cz_Name);
+    CEnumVarType *po_Type = new CEnumVarType(cz_Name);
 
     return *(*insert(po_Type->f_czGetEnumName(), po_Type).first).second;
 }

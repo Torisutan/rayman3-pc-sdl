@@ -74,6 +74,6 @@ void GEO_xComputeObjectNormals(struct GEO_tdstGeometricObject_* p_stObj);
 
 void GEO_xComputeNormalWeightedBySurf( struct MTH3D_tdstVector_ *p_stPResult, struct MTH3D_tdstVector_ *p_stPA, struct MTH3D_tdstVector_ *p_stPB, struct MTH3D_tdstVector_ *p_stPC);
 void GEO_xComputeObjectSphereBox(ACP_tdxHandleOfObject hObject, struct MTH3D_tdstVector_* p_stCenter, float* p_xRadius);
-ACP_tdxHandleOfMaterial FUN_004fdaf0(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xElement, ACP_tdxIndex xIndex);
+ACP_tdxHandleOfMaterial GEO_hGetMaterialOfElement(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xElement, ACP_tdxIndex xIndex);
 
 #endif

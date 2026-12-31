@@ -11,7 +11,7 @@ struct PostponedPlay
     static unsigned int ms_uiCount;
     static unsigned int ms_uiMaxPlay;
     static unsigned char fs_bPlay(const CEventResData &ro_EventResData, int s32_Handle, void (__stdcall *pfn_Proc)(int), CExtraEventActor *pEActor);
-    static void FUN_0040d990(const CEventResData &ro_EventResData, int s32_Handle, void (__stdcall *pfn_Proc)(int), CExtraEventActor *pEActor);
+    static void fs_vPostpone(const CEventResData &ro_EventResData, int s32_Handle, void (__stdcall *pfn_Proc)(int), CExtraEventActor *pEActor);
     static void fs_vSynchro(void);
     static unsigned char fs_bIsSoundPlaying(CResData *po_ResData, CExtraEventActor *pEActor);
     static unsigned char fs_bIsSoundPlaying(int s32_Handle, CExtraEventActor *pEActor);

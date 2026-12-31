@@ -10,7 +10,7 @@
 #define AGO_C_ulMaxLights 8
 
 unsigned int AGO_g_ulNbLights = 0;
-static unsigned int DAT_0077d040 = 0;
+static unsigned int gs_uiLastAGOLightFrame = 0;
 struct GLI_tdstLight_ AGO_g_pLightList[AGO_C_ulMaxLights];
 
 void TestAddAGOLight(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct MTH3D_tdstVector_ *_p_stPosition, struct GEO_tdstColor_ *_p_stColor, float _xFar)
@@ -18,9 +18,9 @@ void TestAddAGOLight(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct MTH3D_
     struct MAT_tdstTransformation_ stMatrix;
     unsigned int ulLight;
 
-    if (AGO_g_CurrentFrame != DAT_0077d040)
+    if (AGO_g_CurrentFrame != gs_uiLastAGOLightFrame)
     {
-        DAT_0077d040 = AGO_g_CurrentFrame;
+        gs_uiLastAGOLightFrame = AGO_g_CurrentFrame;
         ulLight = AGO_g_ulNbLights = 0;
     }
     else
@@ -45,7 +45,7 @@ void TestAddAGOLight(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct MTH3D_
     AGO_g_ulNbLights++;
 }
 
-void FUN_00592110(struct GLD_tdstViewportAttributes_ *_p_stVpt)
+void GLI_vAddAGOLightsToViewport(struct GLD_tdstViewportAttributes_ *_p_stVpt)
 {
     unsigned int i;
 
@@ -53,7 +53,7 @@ void FUN_00592110(struct GLD_tdstViewportAttributes_ *_p_stVpt)
         GLI_vAddLightToViewport(_p_stVpt, &AGO_g_pLightList[i]);
 }
 
-void FUN_00592150(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct MTH3D_tdstVector_ *_p_stAmbientColor, struct MTH3D_tdstVector_ *_p_stDirection, struct MTH3D_tdstVector_ *_p_stColor)
+void GLI_vSetObjectLights(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct MTH3D_tdstVector_ *_p_stAmbientColor, struct MTH3D_tdstVector_ *_p_stDirection, struct MTH3D_tdstVector_ *_p_stColor)
 {
     static struct GLI_tdstLight_ stAmbientLight;
     static struct GLI_tdstLight_ stParallelLight;

@@ -20,7 +20,7 @@ static __inline struct AI_tdstMind_* AI_M_p_stGetMind(struct tdstEngineObject_* 
 void fn_vFreeLevelAllowedMemory(void)
 {
     GLI_TEX_vKillMemoryChannel(HMU_fn_ucGetLevelNormalMemoryBlock());
-    FUN_0058eeb0();
+    SAI_fn_vIsolateLevelListEntries();
     PLD_fn_vUnLoadLevel();
     HMU_fn_vSetMemoriesInFixMode();
 }

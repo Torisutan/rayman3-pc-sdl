@@ -125,7 +125,7 @@ char* PLD_szLanguageName(char* szName)
     return PLD_g_szAreaFileName;
 }
 
-char *FUN_0049d570(long lType, char *szName)
+char *PLD_szNameOfType(long lType, char *szName)
 {
     return a_p_fn_szNameFunction[lType](szName);
 }
@@ -149,7 +149,7 @@ char* PLD_szPrependGamedataName(char* szName)
     return PLD_g_szAreaFileName;
 }
 
-char *FUN_0049d620(char *szName)
+char *PLD_szAddMultiPlayerSuffix(char *szName)
 {
     if (GAM_fn_vGetLoadingLevel(2))
         strcat(szName, "MP");
@@ -158,5 +158,5 @@ char *FUN_0049d620(char *szName)
 
 char *PLD_szLocationFromAreaId(long lType, char *szName)
 {
-    return PLD_szPrependGamedataName(FUN_0049d620(FUN_0049d570(lType, szName)));
+    return PLD_szPrependGamedataName(PLD_szAddMultiPlayerSuffix(PLD_szNameOfType(lType, szName)));
 }

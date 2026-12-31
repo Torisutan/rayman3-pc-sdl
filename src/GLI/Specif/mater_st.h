@@ -32,6 +32,10 @@ enum GLI_tdeOperator_ {
 #define GLI_C_ucUVSourceEnvironment 4   /* the normals make them */
 
 /* c_Flags */
+#define GLI_C_ucLayerScrollsU   0x02
+#define GLI_C_ucLayerScrollsV   0x04
+#define GLI_C_ucLayerRotates    0x08
+#define GLI_C_ucLayerIsMoved    0x10    /* it stands still, but not where the UVs say */
 #define GLI_C_ucLayerIsFollowed 0x40    /* by another one */
 
 /* ulMultiTextureFunction of an element: layers that are drawn at once */

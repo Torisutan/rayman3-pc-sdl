@@ -23,12 +23,10 @@
 
 unsigned long GAM_g_ulMatc = 0;
 unsigned long GAM_g_ulMai = 0;
-long DAT_005d2ccc = 0;
 unsigned int g_uiAnotherRandom;
 struct _stTimerCount g_stRealTimerCountPaused;
 struct _stTimerCount g_stRealTimerCount;
 float GAM_g_a_xMat[5];
-SYSTEMTIME DAT_007d9e50;
 
 void fn_vReinitEngineClock(void)
 {
@@ -126,13 +124,6 @@ void fn_vActualizeEngineClock(void)
     unsigned long i;
     struct _stTimerCount stCurrentTimerCount;
     unsigned long ulDeltaTime;
-
-    DAT_005d2ccc++;
-    if (DAT_005d2ccc >= 60)
-    {
-        GetLocalTime(&DAT_007d9e50);
-        DAT_005d2ccc = 0;
-    }
 
     g_stEngineStructure.stEngineTimer.ulTrameNumber++;
 

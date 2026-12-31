@@ -25,13 +25,6 @@ struct tdstNamedHandlerCall
     void       *m_pvParams;
 };
 
-struct tdstProgHandlerCall
-{
-    const char *m_szName;
-    void       *m_pvParams;
-    bool        m_bUnknown08;
-};
-
 /* E_CmdSetVolumeEx, E_CmdSetPitchEx */
 struct tdstValueCmd
 {

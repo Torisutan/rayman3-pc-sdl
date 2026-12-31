@@ -845,8 +845,8 @@ void usnd::CBaseProgInstrs::fs_vReadResId(CProgExecContext &ro_Context, CUUID &r
     switch (*(unsigned short *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos])
     {
     case 19:
-        ro_Value.m_uiHighWord = fn_oUnknownInlinedRead<unsigned int>(ro_Context.m_p_ucCode, ro_Context.m_uiCodePos + 2);
-        ro_Value.m_uiLowWord = fn_oUnknownInlinedRead<unsigned int>(ro_Context.m_p_ucCode, ro_Context.m_uiCodePos + 6);
+        ro_Value.m_uiHighWord = fn_oReadValue<unsigned int>(ro_Context.m_p_ucCode, ro_Context.m_uiCodePos + 2);
+        ro_Value.m_uiLowWord = fn_oReadValue<unsigned int>(ro_Context.m_p_ucCode, ro_Context.m_uiCodePos + 6);
         ro_Context.m_uiCodePos += 10;
         return;
     case eOperandLocal:
@@ -854,8 +854,8 @@ void usnd::CBaseProgInstrs::fs_vReadResId(CProgExecContext &ro_Context, CUUID &r
     {
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
-        ro_Value.m_uiHighWord = fn_oUnknownInlinedRead<unsigned int>(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos - iOffset);
-        ro_Value.m_uiLowWord = fn_oUnknownInlinedRead<unsigned int>(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos - iOffset + 4);
+        ro_Value.m_uiHighWord = fn_oReadValue<unsigned int>(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos - iOffset);
+        ro_Value.m_uiLowWord = fn_oReadValue<unsigned int>(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos - iOffset + 4);
         ro_Context.m_uiCodePos += 2;
         return;
     }
@@ -864,8 +864,8 @@ void usnd::CBaseProgInstrs::fs_vReadResId(CProgExecContext &ro_Context, CUUID &r
     {
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
-        ro_Value.m_uiHighWord = fn_oUnknownInlinedRead<unsigned int>(ro_Context.m_p_ucGlobals, iOffset);
-        ro_Value.m_uiLowWord = fn_oUnknownInlinedRead<unsigned int>(ro_Context.m_p_ucGlobals, iOffset + 4);
+        ro_Value.m_uiHighWord = fn_oReadValue<unsigned int>(ro_Context.m_p_ucGlobals, iOffset);
+        ro_Value.m_uiLowWord = fn_oReadValue<unsigned int>(ro_Context.m_p_ucGlobals, iOffset + 4);
         ro_Context.m_uiCodePos += 6;
         return;
     }
@@ -873,8 +873,8 @@ void usnd::CBaseProgInstrs::fs_vReadResId(CProgExecContext &ro_Context, CUUID &r
     {
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
-        ro_Value.m_uiHighWord = fn_oUnknownInlinedRead<unsigned int>(ro_Context.m_p_ucParams, iOffset);
-        ro_Value.m_uiLowWord = fn_oUnknownInlinedRead<unsigned int>(ro_Context.m_p_ucParams, iOffset + 4);
+        ro_Value.m_uiHighWord = fn_oReadValue<unsigned int>(ro_Context.m_p_ucParams, iOffset);
+        ro_Value.m_uiLowWord = fn_oReadValue<unsigned int>(ro_Context.m_p_ucParams, iOffset + 4);
         ro_Context.m_uiCodePos += 6;
         return;
     }

@@ -532,11 +532,6 @@ BOOL fn_bCreateMainDisplayScreen(void)
     struct GLD_tdstViewportAttributes_ stVpAttrib;
     RECT rect;
 
-    if (!FUN_00485bd0())
-        exit(-1);
-    if (!FUN_00485bd0())
-        exit(-1);
-
     GAM_fn_vSetDisplaySize(GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight());
     GetClientRect(g_hWnd, &rect);
 

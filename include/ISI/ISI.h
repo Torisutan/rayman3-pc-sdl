@@ -26,7 +26,7 @@ void ISI_fn_vFreeISI(void* _hISI);
 short ISI_fn_xGetNbVertexRLILOD(void* _hISI, short _xNumISILOD);
 
 short ISI_fn_xGetNbVertexRLI(void* _hISI);
-float* FUN_005874e0(void* _hISI, short _xNumISILOD, short _xNbVertexRLI);
+float* ISI_fn_dCreateLightMapU(void* _hISI, short _xNumISILOD, short _xNbVertexRLI);
 
 void ISI_fn_vConvertSquaredColors(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap);
 void ISI_fn_vConvertColors(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fTable);

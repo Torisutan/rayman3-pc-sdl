@@ -9,6 +9,6 @@ void GLI_vSetGlobalAlpha(float Alpha);
 void GLI_xSendObjectToViewportWithLights(struct GLD_tdstViewportAttributes_* p_stVpt, struct GEO_tdstGeometricObject_* p_stObj, int lDrawModeMask);
 
 float GLI_xGetGlobalAlpha(void);
-void FUN_0047cc80(float xAlpha);
+void GLI_vSetGlobalAlphaRatio(float xAlpha);
 
 #endif

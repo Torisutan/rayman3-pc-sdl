@@ -13,7 +13,7 @@ unsigned char g_ucHMUModuleId = C_ucModuleNotInitialized;
 unsigned int HMU_g_ulLastSndDirectAlloc;
 void* HMU_g_p_vSndDirectSoundAlloc[1000];
 
-void* FUN_0049aeb0(void* p_vPointer, unsigned int u32Size, unsigned char bTempMalloc)
+void* HMU_fn_p_vRealloc(void* p_vPointer, unsigned int u32Size, unsigned char bTempMalloc)
 {
     void* p_vReturn = NULL;
     enum e_ucHMUStaticBlocks eMemoryBlockUse;
@@ -218,7 +218,7 @@ void* HMU_fn_pvSndRealloc(void* p_vPointer, unsigned int u32Size)
             HMU_fn_vSetActualTempMemoryBlock(1);
         else
             HMU_fn_vSetActualTempMemoryBlock(1);
-        p_vReturn = FUN_0049aeb0(p_vPointer, u32Size, 1);
+        p_vReturn = HMU_fn_p_vRealloc(p_vPointer, u32Size, 1);
         HMU_fn_vSetActualTempMemoryBlock(ucOldHMUTempBloc);
     }
     HMU_fn_vLeaveCriticalSection();

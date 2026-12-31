@@ -1,6 +1,6 @@
 #include "SND/sndclink.hpp"
 
-CLinkCallbackResObj *CLinkCallbackResObjCont::FUN_0046D910(CActorResObj &ro_ActorObj, CResObj &ro_ResObj, int s32_Param, void (__stdcall *pfn_Proc)(int))
+CLinkCallbackResObj *CLinkCallbackResObjCont::f_poCreateLinkCallback(CActorResObj &ro_ActorObj, CResObj &ro_ResObj, int s32_Param, void (__stdcall *pfn_Proc)(int))
 {
     CLinkCallbackResObj *po_LinkCallback = NULL;
 

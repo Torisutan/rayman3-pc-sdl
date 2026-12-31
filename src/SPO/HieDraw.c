@@ -303,7 +303,7 @@ void HIE_fn_vSendCharacterDynShadowToViewPort(struct GLD_tdstViewportAttributes_
     HIE_fn_vPopOnCameraMatrixStack();
 }
 
-void FUN_0051c0c0(struct HIE_tdstSuperObject_ *_hSprObj)
+void HIE_fn_vForgetComputeFrame(struct HIE_tdstSuperObject_ *_hSprObj)
 {
     struct HIE_tdstSuperObject_ *hChild;
 
@@ -311,7 +311,7 @@ void FUN_0051c0c0(struct HIE_tdstSuperObject_ *_hSprObj)
     for (hChild = _hSprObj->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
     {
         if (HIE_fn_ulGetSuperObjectType(hChild) != HIE_C_ulActor)
-            FUN_0051c0c0(hChild);
+            HIE_fn_vForgetComputeFrame(hChild);
     }
 }
 
@@ -349,7 +349,7 @@ void HIE_fn_SendListOfFakeInstanceToViewport(struct GLD_tdstViewportAttributes_ 
                 stZ.xZ = 1.0f;
                 MAT_fn_vSetRotationVectors(g_hFakeInstance->hLocalMatrix, &stX, &stY, &stZ);
             }
-            FUN_0051c0c0(g_hFakeInstance);
+            HIE_fn_vForgetComputeFrame(g_hFakeInstance);
             HIE_fn_vRefreshHierarchy(g_hFakeInstance);
             HIE_fn_vPushMatrix(g_hFakeInstance);
             if (PLD_fn_bIsInFix(M_GetEngineObject(g_hFakeInstance)))
@@ -366,11 +366,11 @@ void HIE_fn_SendListOfFakeInstanceToViewport(struct GLD_tdstViewportAttributes_ 
         }
     }
     POS_fn_vSetTranslationVector(g_hFakeInstance->hLocalMatrix, &stPosition);
-    FUN_0051c0c0(g_hFakeInstance);
+    HIE_fn_vForgetComputeFrame(g_hFakeInstance);
     g_hFakeInstance = NULL;
 }
 
-void FUN_0051c300(GLD_tdxHandleToViewportAttributes hVpt, struct HIE_tdstSuperObject_ *hSprObj, long DrawMask)
+void HIE_fn_vSendCheapCharactersToViewport(GLD_tdxHandleToViewportAttributes hVpt, struct HIE_tdstSuperObject_ *hSprObj, long DrawMask)
 {
     unsigned long i;
 
@@ -411,7 +411,7 @@ void HIE_fn_vSendCharacterToViewport(struct GLD_tdstViewportAttributes_ *_hVpt, 
     xSphereRadius = 0.0f;
     bDynamicShadowOn = FALSE;
 
-    FUN_0051c300(_hVpt, _hSprObj, _DrawMask);
+    HIE_fn_vSendCheapCharactersToViewport(_hVpt, _hSprObj, _DrawMask);
     HIE_fn_vRefreshHierarchy(_hSprObj);
     if (HIE_fn_SO_bIsSuperimposed(_hSprObj) || !M_ObjectIsActive((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(_hSprObj)))
         return;
@@ -559,7 +559,7 @@ void HIE_fn_vSendCharacterToViewport(struct GLD_tdstViewportAttributes_ *_hVpt, 
                 GLI_xSetViewportLightsOnOff(0);
             else
                 GLI_xSetViewportLightsOnOff(1);
-            FUN_00592150(_hVpt, &_hSprObj->stIL_AmbientColor, &_hSprObj->stIL_ParallelDirection, &_hSprObj->stIL_ParallelColor);
+            GLI_vSetObjectLights(_hVpt, &_hSprObj->stIL_AmbientColor, &_hSprObj->stIL_ParallelDirection, &_hSprObj->stIL_ParallelColor);
         }
         else if (ucNbRLIUse == 0)
             GLI_xSetViewportLightsOnOff(1);
@@ -893,7 +893,7 @@ struct GEO_tdstGeometricObject_ *HIE_fn_p_stGetGeometricObjectFromSuperObject(st
     return p_stObject;
 }
 
-void FUN_0051d190(struct HIE_tdstSuperObject_ *_hSprObj)
+void HIE_fn_vRenderOnNearPlane(struct HIE_tdstSuperObject_ *_hSprObj)
 {
     struct HIE_tdstSuperObject_ *hChild;
     long i;
@@ -912,7 +912,7 @@ void FUN_0051d190(struct HIE_tdstSuperObject_ *_hSprObj)
     }
     _hSprObj->ulFlags |= HIE_C_Flag_ulRenderOnNearPlane;
     HIE_M_ForEachChildOf(_hSprObj, hChild, i)
-        FUN_0051d190(hChild);
+        HIE_fn_vRenderOnNearPlane(hChild);
 }
 
 void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
@@ -945,7 +945,7 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
         if (fCullingTransparency < 1.0f)
             return;
         if ((HIE_M_hGetSuperObjectFather(_hSprObj)->ulTypeOfLinkedObject == HIE_C_ulActor) && (HIE_M_hGetSuperObjectFather(_hSprObj)->ulFlags & HIE_C_Flag_ulRenderOnNearPlane))
-            FUN_0051d190(HIE_M_hGetSuperObjectFather(_hSprObj));
+            HIE_fn_vRenderOnNearPlane(HIE_M_hGetSuperObjectFather(_hSprObj));
         MTH3D_M_vCopyVector(&stCenter, COL_fn_pGetMinPointOfParallelBox(hBV));
         xRadius = COL_fn_xGetRadiusOfBoundingSphere(hBV);
         hVS = PO_fn_hGetVisualSet(HIE_fn_hGetSuperObjectObject(_hSprObj));

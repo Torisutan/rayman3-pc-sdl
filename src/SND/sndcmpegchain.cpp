@@ -62,8 +62,8 @@ unsigned int usnd::CMpegChain::fv_uiSetPos(unsigned int uiPos)
 {
     unsigned int uiNewPos = m_poFlow->fv_uiSetPos(m_uiStart + uiPos, CFlow::E_Begin) - m_uiStart;
 
-    m_oBuffer.f_vUnknownReset();
-    m_oSkip.f_vUnknownReset(m_uiSkip);
+    m_oBuffer.f_vReset();
+    m_oSkip.f_vReset(m_uiSkip);
     m_oMpeg.f_vRestart(m_poFlow, m_uiNbSamples + m_uiSkip);
     return uiNewPos;
 }

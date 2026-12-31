@@ -19,8 +19,8 @@ unsigned long            GLI_g_ulFadeCurrentFrameIn;
 unsigned long            GLI_g_ulFadeNumberOfFrameIn;
 
 
-void FUN_0047bce0(unsigned long ulNumberOfFrame);
-void FUN_0047bd00(void);
+void GLI_vStartFadeOut(unsigned long ulNumberOfFrame);
+void GLI_vDrawFadeOut(void);
 
 
 long GLI_fn_lIsFullScreenMode(void)
@@ -54,7 +54,7 @@ void GLI_fn_vDoCompleteFadeOut(unsigned long ulNumberOfFrame)
 
     if (fn_bIsEngineInPause())
         return;
-    FUN_0047bce0(ulNumberOfFrame);
+    GLI_vStartFadeOut(ulNumberOfFrame);
     GLD_bGetViewportAttributes(0, 0, &stViewAttrib);
     stDest.left = 0;
     stDest.top = 0;
@@ -85,20 +85,20 @@ void GLI_fn_vDoCompleteFadeOut(unsigned long ulNumberOfFrame)
             break;
         }
         GLI_fn_vCopySurface(GLI_g_p_stBackBuffer, &stDest, p_stSurface, &stSource, 0, 0, 0);
-        FUN_0047bd00();
+        GLI_vDrawFadeOut();
         GLD_bFlipDeviceWithSynchro(fn_hGetGLDDevice(0), C_DefaultSynchro);
     }
     GLI_fn_vFreeSurfaceForBlit(&p_stSurface);
     ReleaseSemaphore(g_stEngineStructure.hDrawSem, 1, NULL);
 }
 
-void FUN_0047bce0(unsigned long ulNumberOfFrame)
+void GLI_vStartFadeOut(unsigned long ulNumberOfFrame)
 {
     GLI_g_ulFadeNumberOfFrameOut = ulNumberOfFrame;
     GLI_g_ulFadeCurrentFrameOut = 0;
 }
 
-void FUN_0047bd00(void)
+void GLI_vDrawFadeOut(void)
 {
     struct GLD_tdstViewportAttributes_ stViewAttrib;
 

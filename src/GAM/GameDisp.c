@@ -29,9 +29,8 @@
 #include "GLI/Specif/PC_WaterEffect.h"
 #include "RM3/gameitf.h"
 #include "GLI/u_Draw.h"
+#include "GAM/specif/PC/DrawSem.h"
 
-#define GAM_PC_M_bReleaseDrawSemaphore(hSemaphore) ReleaseSemaphore((hSemaphore), 1, 0)
-#define GAM_PC_M_ulWaitDrawSemaphore(hSemaphore)   WaitForSingleObject((hSemaphore), 0xFFFFFFFF)
 
 
 void fn_vSendBackGroundColor(struct HIE_tdstSuperObject_ *_hSprObjSector);

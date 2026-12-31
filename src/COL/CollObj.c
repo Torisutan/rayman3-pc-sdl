@@ -47,7 +47,7 @@ void COL_fn_vUpdateMinMaxBoxWithPoint(struct MTH3D_tdstVector_* p_stMinPoint, st
     }
 }
 
-struct COL_tdstCollideObject_* FUN_005551d0(short xNbPoints, short xNbElements)
+struct COL_tdstCollideObject_* COL_hAllocCollideObject(short xNbPoints, short xNbElements)
 {
     struct COL_tdstCollideObject_* hObject;
 
@@ -60,7 +60,7 @@ struct COL_tdstCollideObject_* FUN_005551d0(short xNbPoints, short xNbElements)
     return hObject;
 }
 
-void FUN_00555230(struct COL_tdstCollideObject_ *hObject)
+void COL_vInitCollideObject(struct COL_tdstCollideObject_ *hObject)
 {
     ACP_tdxIndex i;
     ACP_tdxIndex xNb;
@@ -170,7 +170,7 @@ void COL_vComputeObjectParallelBox(struct COL_tdstCollideObject_* hObject, short
     }
 }
 
-void FUN_00555670(struct COL_tdstCollideObject_ *hObject)
+void COL_vComputeAllObjectParallelBoxes(struct COL_tdstCollideObject_ *hObject)
 {
     ACP_tdxIndex xIndex;
 
@@ -183,7 +183,7 @@ void FUN_00555670(struct COL_tdstCollideObject_ *hObject)
 
 void COL_vEndModifyObject(struct COL_tdstCollideObject_* hObject)
 {
-    FUN_00555670(hObject);
+    COL_vComputeAllObjectParallelBoxes(hObject);
 
     hObject->xBoudingSphereCenter = hObject->d_stListOfPoints[0];
     hObject->xBoudingSphereRadius = 0.0f;
@@ -207,8 +207,8 @@ void COL_vGetPointOfObject(struct COL_tdstCollideObject_* hObject, struct MTH3D_
 
 void COL_vCreateCollideObject(struct COL_tdstCollideObject_ **p_hObject, ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements)
 {
-    *p_hObject = FUN_005551d0(xNbPoints, xNbElements);
-    FUN_00555230(*p_hObject);
+    *p_hObject = COL_hAllocCollideObject(xNbPoints, xNbElements);
+    COL_vInitCollideObject(*p_hObject);
 }
 
 short COL_xGetCollideObjectNumberOfPoints(struct COL_tdstCollideObject_* hObject)

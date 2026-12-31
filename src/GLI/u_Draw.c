@@ -62,7 +62,7 @@ unsigned char fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_stVpt)
     a4_a2_xUV[3][0] = xAlpha;
     a4_a2_xUV[3][1] = MTH3D_M_xGetZofVector(&a3_stVector[2]) + 1.0f;
 
-    FUN_0047cc80(1.0f);
+    GLI_vSetGlobalAlphaRatio(1.0f);
 
     GLI_BIG_GLOBALS->hCurrentMaterial = hSectorObject->pSkyVisualMaterial;
     GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = 0xFFFFFBFF;
@@ -96,7 +96,7 @@ void GLI_vDisplayFrame(struct MTH3D_tdstVector_ *pPosition,
         pDirection->xX, pDirection->xY,
         gs_hDefaultMaterial);
 
-    FUN_0047cc80(xSavedAlpha);
+    GLI_vSetGlobalAlphaRatio(xSavedAlpha);
 }
 
 int GLI_vDrawWorldSpriteWithUVsOpt(struct MTH3D_tdstVector_ *p_stCenter, struct GLI_tdstMaterial_ *hMaterial, float xSizeX, float xSizeY, float xU0, float xV0, float xU1, float xV1, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned int AnimTime)

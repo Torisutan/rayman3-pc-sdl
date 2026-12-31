@@ -5,6 +5,7 @@
 #include "ago.h"
 #include "MTH.h"
 #include "GLI/Specif/PC_DeviceCaps.h"
+#include "GLI/Specif/mater_st.h"
 #include "HMU/Scr/HMU_Mem.h"
 
 char GLI_g_a50_szTextureName[50][255];
@@ -12,12 +13,13 @@ unsigned long GLI_g_ulNbTextureNames;
 
 unsigned long gs_lActualRefreshNumberForScolledTextures;
 
-void __cdecl FUN_00485df0(ACP_tdxHandleOfMaterial _hMaterial, long bSwitch);
 void GLI_Material_fn_vInitMultiTexturePart(ACP_tdxHandleOfMaterial _hVisualMat);
 
 float gs_fCoefOfMultiplicationForAnimatedTexture = MTH_C_ZERO;
 int g_AlphabetCharacterPointer = 0;
-float DAT_007eaf54;
+#define C_xMaxScrollingTimeStep 167.0f
+
+static float gs_xScrollingTimeStep;
 
 void GLI_vMakeMaterialOfFist(ACP_tdxHandleOfMaterial hMaterial)
 {
@@ -45,7 +47,6 @@ void __cdecl GLI_xCreateMaterial( ACP_tdxHandleOfMaterial *hMaterial )
     (*hMaterial)->xActualDisplayTimeSinceStartOfLastTexture = gs_fCoefOfMultiplicationForAnimatedTexture;
     (*hMaterial)->dwActualRefreshNumber = gs_lActualRefreshNumberForScolledTextures;
     GLI_vUnLockAnimatedTexture(*hMaterial);
-    FUN_00485df0(*hMaterial, 1);
     GLI_Material_fn_vInitMultiTexturePart(*hMaterial);
 }
 
@@ -143,33 +144,28 @@ void __cdecl GLI_xSetMaterialTexture( ACP_tdxHandleOfMaterial hMaterial, struct 
 	hMaterial->a_stMultiMaterial[0].c_Operator = GLI_C_ucOperatorOpaque;
 }
 
-long FUN_00485bd0(void)
-{
-	return 1;
-}
-
 void __cdecl GLI_xSetMaterialTextureScrollingCoef( ACP_tdxHandleOfMaterial hMaterial , long lNumberOfTexture , long bSwitch , MTH_tdxReal fUSpeed , MTH_tdxReal fVSpeed )
 {
 	if (fUSpeed != MTH_C_ZERO)
 	{
-		hMaterial->a_stMultiMaterial[0].c_Flags |= 2;
+		hMaterial->a_stMultiMaterial[0].c_Flags |= GLI_C_ucLayerScrollsU;
 		hMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[0] = fUSpeed;
 	}
 	else
 	{
-		hMaterial->a_stMultiMaterial[0].c_Flags &= ~2;
-		hMaterial->a_stMultiMaterial[0].c_Flags |= 0x10;
+		hMaterial->a_stMultiMaterial[0].c_Flags &= ~GLI_C_ucLayerScrollsU;
+		hMaterial->a_stMultiMaterial[0].c_Flags |= GLI_C_ucLayerIsMoved;
 		hMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[0] = fUSpeed;
 	}
 	if (fVSpeed != MTH_C_ZERO)
 	{
-		hMaterial->a_stMultiMaterial[0].c_Flags |= 4;
+		hMaterial->a_stMultiMaterial[0].c_Flags |= GLI_C_ucLayerScrollsV;
 		hMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[1] = fVSpeed;
 	}
 	else
 	{
-		hMaterial->a_stMultiMaterial[0].c_Flags &= ~4;
-		hMaterial->a_stMultiMaterial[0].c_Flags |= 0x10;
+		hMaterial->a_stMultiMaterial[0].c_Flags &= ~GLI_C_ucLayerScrollsV;
+		hMaterial->a_stMultiMaterial[0].c_Flags |= GLI_C_ucLayerIsMoved;
 		hMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[1] = fVSpeed;
 	}
 }
@@ -181,7 +177,7 @@ void __cdecl GLI_xSetMaterialTextureDecalage( ACP_tdxHandleOfMaterial hMaterial 
 		hMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[0] = hMaterial->a_stMultiMaterial[0].a2_fDynamicTrans[0] = fUSpeed;
 		hMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[1] = hMaterial->a_stMultiMaterial[0].a2_fDynamicTrans[1] = fVSpeed;
 		if ((fUSpeed != MTH_C_ZERO) || (fVSpeed != MTH_C_ZERO))
-			hMaterial->a_stMultiMaterial[0].c_Flags |= 0x10;
+			hMaterial->a_stMultiMaterial[0].c_Flags |= GLI_C_ucLayerIsMoved;
 	}
 }
 
@@ -194,13 +190,13 @@ void __cdecl GLI_xGetMaterialTextureScrollingCoef(ACP_tdxHandleOfMaterial hMater
 {
     *p_fUSpeed = hMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[0];
     *p_fVSpeed = hMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[1];
-    if (hMaterial->a_stMultiMaterial[0].c_Flags & 6)
+    if (hMaterial->a_stMultiMaterial[0].c_Flags & (GLI_C_ucLayerScrollsU | GLI_C_ucLayerScrollsV))
     {
         *p_bSwitch = 1;
     }
     else
     {
-        if (hMaterial->a_stMultiMaterial[0].c_Flags & 0x10)
+        if (hMaterial->a_stMultiMaterial[0].c_Flags & GLI_C_ucLayerIsMoved)
         {
             *p_bSwitch = 2;
         }
@@ -220,13 +216,13 @@ void __cdecl GLI_xSetMaterialTextureScrollingOnOff( ACP_tdxHandleOfMaterial hMat
 	switch (bSwitch)
 	{
 	case 0:
-		hMaterial->a_stMultiMaterial[0].c_Flags &= ~0x16;
+		hMaterial->a_stMultiMaterial[0].c_Flags &= ~(GLI_C_ucLayerScrollsU | GLI_C_ucLayerScrollsV | GLI_C_ucLayerIsMoved);
 		break;
 	case 1:
-		hMaterial->a_stMultiMaterial[0].c_Flags &= ~0x10;
+		hMaterial->a_stMultiMaterial[0].c_Flags &= ~GLI_C_ucLayerIsMoved;
 		break;
 	case 2:
-		hMaterial->a_stMultiMaterial[0].c_Flags &= ~6;
+		hMaterial->a_stMultiMaterial[0].c_Flags &= ~(GLI_C_ucLayerScrollsU | GLI_C_ucLayerScrollsV);
 		break;
 	}
 }
@@ -280,14 +276,6 @@ void __cdecl GLI_vUnLockAnimatedTexture(ACP_tdxHandleOfMaterial _hMaterial)
 	_hMaterial->uwFlags &= ~GLI_C_uwMaterialAnimationLocked;
 }
 
-void __cdecl FUN_00485df0(ACP_tdxHandleOfMaterial _hMaterial, long bSwitch)
-{
-	if (bSwitch)
-		_hMaterial->uwFlags |= 2;
-	else
-		_hMaterial->uwFlags &= ~2;
-}
-
 unsigned long __cdecl GLI_ulGetMaterialFlags(ACP_tdxHandleOfMaterial _hMaterial)
 {
 	return _hMaterial->uwFlags;
@@ -295,10 +283,10 @@ unsigned long __cdecl GLI_ulGetMaterialFlags(ACP_tdxHandleOfMaterial _hMaterial)
 
 void GLI_vRefreshAllCyclingTextures(float xValue)
 {
-    if (xValue < 167.0f)
-        DAT_007eaf54 = xValue;
+    if (xValue < C_xMaxScrollingTimeStep)
+        gs_xScrollingTimeStep = xValue;
     else
-        DAT_007eaf54 = 167.0f;
+        gs_xScrollingTimeStep = C_xMaxScrollingTimeStep;
     gs_lActualRefreshNumberForScolledTextures++;
     gs_fCoefOfMultiplicationForAnimatedTexture += xValue;
 }
@@ -320,13 +308,13 @@ void GLI_xRefreshAnimatedTexture(ACP_tdxHandleOfMaterial hMaterial)
         do
         {
             c_Flags = (++p_stStage)->c_Flags;
-            if (c_Flags & 2)
-                p_stStage->a2_fDynamicTrans[0] += DAT_007eaf54 * p_stStage->a2_fSpeedTrans[0];
-            if (c_Flags & 4)
-                p_stStage->a2_fDynamicTrans[1] += DAT_007eaf54 * p_stStage->a2_fSpeedTrans[1];
-            if (c_Flags & 8)
+            if (c_Flags & GLI_C_ucLayerScrollsU)
+                p_stStage->a2_fDynamicTrans[0] += gs_xScrollingTimeStep * p_stStage->a2_fSpeedTrans[0];
+            if (c_Flags & GLI_C_ucLayerScrollsV)
+                p_stStage->a2_fDynamicTrans[1] += gs_xScrollingTimeStep * p_stStage->a2_fSpeedTrans[1];
+            if (c_Flags & GLI_C_ucLayerRotates)
             {
-                ulNbSteps = (long)(DAT_007eaf54 + 0.5f);
+                ulNbSteps = (long)(gs_xScrollingTimeStep + 0.5f);
                 switch (ulNbSteps)
                 {
                     default:
@@ -367,7 +355,7 @@ void GLI_xRefreshAnimatedTexture(ACP_tdxHandleOfMaterial hMaterial)
             }
         } while (c_Flags & GLI_C_ucLayerIsFollowed);
 
-        if (hMaterial->a_stMultiMaterial[0].pst_Texture && hMaterial->uwNumberOfDisplayNode > 1 && !(hMaterial->uwFlags & 1))
+        if (hMaterial->a_stMultiMaterial[0].pst_Texture && hMaterial->uwNumberOfDisplayNode > 1 && !(hMaterial->uwFlags & GLI_C_uwMaterialAnimationLocked))
         {
             g_bHasTextureAnimationFinished = 0;
             if (g_bTakeCareOfAnimationCoordination)
@@ -547,10 +535,10 @@ void GLI_vInitMaterialAnimation(struct GLI_tdstMaterial_ *p_stMaterial)
             if ((float)ulU != 0.0f)
             {
                 fUSpeed = fUSpeed / GLI_g_stCaps.fRefreshRate * 0.001f;
-                p_stStage->c_Flags |= 2;
+                p_stStage->c_Flags |= GLI_C_ucLayerScrollsU;
             }
             else
-                p_stStage->c_Flags |= 0x10;
+                p_stStage->c_Flags |= GLI_C_ucLayerIsMoved;
             p_stStage->a2_fSpeedTrans[0] = p_stStage->a2_fDynamicTrans[0] = fUSpeed;
         }
         if (fVSpeed != 0.0f)
@@ -558,10 +546,10 @@ void GLI_vInitMaterialAnimation(struct GLI_tdstMaterial_ *p_stMaterial)
             if ((float)ulV != 0.0f)
             {
                 fVSpeed = fVSpeed / GLI_g_stCaps.fRefreshRate * 0.001f;
-                p_stStage->c_Flags |= 4;
+                p_stStage->c_Flags |= GLI_C_ucLayerScrollsV;
             }
             else
-                p_stStage->c_Flags |= 0x10;
+                p_stStage->c_Flags |= GLI_C_ucLayerIsMoved;
             p_stStage->a2_fSpeedTrans[1] = p_stStage->a2_fDynamicTrans[1] = fVSpeed;
         }
         if (fAngle != 0.0f)
@@ -575,7 +563,7 @@ void GLI_vInitMaterialAnimation(struct GLI_tdstMaterial_ *p_stMaterial)
                     fAngle = fAngle / GLI_g_stCaps.fRefreshRate * 0.001f;
                     p_stStage->a2_fDynamicRot[0] = 1.0f;
                     p_stStage->a2_fDynamicRot[1] = 0.0f;
-                    p_stStage->c_Flags |= 8;
+                    p_stStage->c_Flags |= GLI_C_ucLayerRotates;
                     p_stStage->a2_fSpeedRot[0] = (float)cos(fAngle);
                     p_stStage->a2_fSpeedRot[1] = (float)sin(fAngle);
                     fAngle += fAngle;
@@ -586,7 +574,7 @@ void GLI_vInitMaterialAnimation(struct GLI_tdstMaterial_ *p_stMaterial)
                 {
                     p_stStage->a2_fDynamicRot[0] = p_stStage->a2_fSpeedRot[0] = (float)cos(fAngle);
                     p_stStage->a2_fDynamicRot[1] = fSin;
-                    p_stStage->c_Flags |= 0x10;
+                    p_stStage->c_Flags |= GLI_C_ucLayerIsMoved;
                 }
             }
         }

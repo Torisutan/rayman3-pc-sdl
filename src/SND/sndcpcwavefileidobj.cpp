@@ -16,7 +16,7 @@ CRTTIClass *usnd::CPCWaveFileIdObj::fs_poCreateObj(void)
 
 usnd::CPCWaveFileIdObj::CPCWaveFileIdObj(void) : m_poSample(NULL)
 {
-    m_poEdiWaveFile = new CUnknownWav9;
+    m_poEdiWaveFile = new CPCEdiWaveFile;
 }
 
 const CClassInfo &usnd::CPCWaveFileIdObj::fv_roGetClassInfo(void) const
@@ -76,7 +76,7 @@ void usnd::CPCWaveFileIdObj::f_vCreateSample(void)
             po_Sample = new CPCStaticSample(uiNbSamples, st_Format, false);
         }
         po_Sample->fv_vConnectIn(po_Source, 0, 0);
-        po_Sample->fv_bUnknown48();
+        po_Sample->fv_bLoadSamples();
         m_poSample = po_Sample;
         po_File->fv_vUnloadWaveData();
         if (po_Source)

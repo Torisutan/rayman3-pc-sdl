@@ -17,20 +17,19 @@
 #include "SCT.h"
 #include "SPO.h"
 #include "PLD.h"
+#include "GAM/specif/PC/DrawSem.h"
 
-#define GAM_PC_M_bReleaseDrawSemaphore(hSemaphore) ReleaseSemaphore((hSemaphore), 1, 0)
-#define GAM_PC_M_ulWaitDrawSemaphore(hSemaphore)   WaitForSingleObject((hSemaphore), 0xFFFFFFFF)
 
 void GAM_MultiVP_fn_vAdjustViewPortSizeAndPosition(unsigned char _ucNumberOfPlayers, unsigned char _ucNumberOfColumns);
 void GAM_MultiVP_fn_vInvertOneVP(unsigned char _ucWhat, unsigned char _ucIndex1, unsigned char _ucIndex2);
 void fn_vCreateViewPort(unsigned char _ucIndex);
 void fn_vCreateGameViewPort(unsigned char _ucIndex);
-void FUN_0044f430(unsigned char _ucIndex);
+void fn_vCreateFixCamera(unsigned char _ucIndex);
 void fn_vInitCameraMatrix(struct GLI_tdstCamera_* _p_tdstCamera);
-void FUN_0044f580(void);
+void fn_vDeleteFixViewPorts(void);
 void fn_vChangeViewPortPercent(unsigned char _ucVPIndex, unsigned long _ulMode, unsigned long _ulWhat, unsigned long _ulWidth, unsigned long _ulHeight, unsigned long _ulClipTop, unsigned long _ulClipLeft, unsigned long _ulClipBottom, unsigned long _ulClipRight, long _lPosX, long _lPosY);
 
-long FUN_0044ea30(void)
+long fn_lCreateFixViewPorts(void)
 {
     unsigned char ucIndex;
 
@@ -259,7 +258,7 @@ void GAM_MultiVP_fn_vInvertOneVP(unsigned char _ucWhat, unsigned char _ucIndex1,
 
 void GAM_fn_vCreateGameDeviceAndViewPorts(void)
 {
-    FUN_0044ea30();
+    fn_lCreateFixViewPorts();
 }
 
 void fn_vCreateViewPort(unsigned char _ucIndex)
@@ -278,7 +277,7 @@ void fn_vCreateViewPort(unsigned char _ucIndex)
         M_GameFatalError(E_uwGameCantCreateFixViewPort);
     GLD_bGetViewportAttributes(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucIndex], &g_stEngineStructure.a_stFixViewportAttr[_ucIndex]);
     if (g_stEngineStructure.a_p_stFixCamera[_ucIndex] == NULL)
-        FUN_0044f430(_ucIndex);
+        fn_vCreateFixCamera(_ucIndex);
     GLI_xAdjustCameraToViewport(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucIndex], g_stEngineStructure.a_p_stFixCamera[_ucIndex]);
     GLI_xSetViewportCamera(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucIndex], g_stEngineStructure.a_p_stFixCamera[_ucIndex]);
     GLI_fn_vSetCameraMirrorMode(g_stEngineStructure.a_p_stFixCamera[_ucIndex], 0);
@@ -304,7 +303,7 @@ void fn_vCreateGameViewPort(unsigned char _ucIndex)
     GLD_bGetViewportAttributes(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucIndex], &g_stEngineStructure.a_stViewportAttr[_ucIndex]);
 }
 
-void FUN_0044f430(unsigned char _ucIndex)
+void fn_vCreateFixCamera(unsigned char _ucIndex)
 {
     struct GLI_tdstCamera_ *p_stCam;
 
@@ -336,13 +335,12 @@ void fn_vInitCameraMatrix(struct GLI_tdstCamera_* _p_tdstCamera)
     GLI_xSetCameraMatrix(_p_tdstCamera, &stCameraMatrix);
 }
 
-void FUN_0044f580(void);
 void GAM_fn_vDestroyGameDeviceAndViewPorts(void)
 {
-    FUN_0044f580();
+    fn_vDeleteFixViewPorts();
 }
 
-void FUN_0044f580(void)
+void fn_vDeleteFixViewPorts(void)
 {
     unsigned char uc_ViewPortIndex;
 

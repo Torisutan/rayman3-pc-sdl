@@ -15,14 +15,14 @@ CClassFactory &usnd::CClassFactory::fs_roGetInst(void)
 
 CRTTIClass *usnd::CClassFactory::f_poCreateObj(const char *cz_ClassName) const
 {
-    const CClassInfo *po_Info = FUN_0040feb0(cz_ClassName);
+    const CClassInfo *po_Info = f_poGetClassInfo(cz_ClassName);
 
     if (!po_Info)
         return 0;
     return po_Info->f_poCreateObj();
 }
 
-const CClassInfo *usnd::CClassFactory::FUN_0040feb0(const char *cz_ClassName) const
+const CClassInfo *usnd::CClassFactory::f_poGetClassInfo(const char *cz_ClassName) const
 {
     CClassInfoMap::const_iterator it = m_oClasses.find(cz_ClassName);
 

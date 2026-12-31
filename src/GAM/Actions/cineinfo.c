@@ -31,7 +31,7 @@ void fn_vCineinfoSetSightAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdst
 void fn_vCineinfoSetFirstComplementaryAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdstVector_ *p_stVector);
 void fn_vCineinfoSetSecondComplementaryAxis(struct tdstCineinfo_* _hCineinfo,struct MTH3D_tdstVector_ *p_stVector);
 void CAM_fn_vCineInfoSetSuperObjectTargeted(struct tdstInternalStructurCineinfo_* _hIntCineinfo, struct HIE_tdstSuperObject_* _hSuperObject);
-void FUN_004602e0(struct tdstCineinfo_* _hCineinfo);
+void fn_vCineinfoResetTransparentObjects(struct tdstCineinfo_* _hCineinfo);
 
 unsigned char g_ucIsEdInGhostMode;
 
@@ -96,7 +96,7 @@ void CAM_fn_vCineinfoAlloc(struct tdstEngineObject_ *_p_stObject)
 	_p_stObject->h_Cineinfo->hInit->cChannel = -1;
 	_p_stObject->h_Cineinfo->hInit->bIsActive = 0;
 
-	FUN_004602e0(_p_stObject->h_Cineinfo);
+	fn_vCineinfoResetTransparentObjects(_p_stObject->h_Cineinfo);
 	_p_stObject->h_Cineinfo->fTransparency = 128.0f;
 	_p_stObject->h_Cineinfo->fTransparencySpeed = 1.0f;
 	_p_stObject->h_Cineinfo->bLightComputation = 0;
@@ -166,7 +166,7 @@ void CAM_fn_vInitCompleteCineinfo(struct tdstCineinfo_ *hCineinfo)
 
     CAM_fn_vUpdateTargetPosition(hCineinfo);
 
-    FUN_004602e0(hCineinfo);
+    fn_vCineinfoResetTransparentObjects(hCineinfo);
 
 
     CAM_fn_vSetCineinfoCurrentFromInit(hCineinfo);
@@ -475,7 +475,7 @@ void CAM_fn_vCineInfoSetSuperObjectTargeted(struct tdstInternalStructurCineinfo_
     _hIntCineinfo->hSuperObjectTargeted = _hSuperObject;
 }
 
-void FUN_004602e0(struct tdstCineinfo_* _hCineinfo)
+void fn_vCineinfoResetTransparentObjects(struct tdstCineinfo_* _hCineinfo)
 {
 	struct tdstTransparentSuperObjectForCamera_ *p_stElement, *p_stEnd;
 

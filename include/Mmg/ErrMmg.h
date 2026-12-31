@@ -32,7 +32,7 @@ typedef enum e_uwMmgErrNumber_{
 	E_uwMmgPbInFirstInitMmgModule,
 	E_uwMmgPbInInitMmg,
 	E_uwMmgPbInInitBlock,
-	E_uwMmgUnknown_17,
+	E_uwMmgPbInvalidFreeBlock,
 #endif
 #ifdef __FATAL_DEBUG_ERR_MMG__
 	E_uwMmgPbCanNotInitMmg,

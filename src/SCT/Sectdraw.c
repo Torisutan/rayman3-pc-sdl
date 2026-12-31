@@ -105,7 +105,7 @@ void SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(struct GLD_tdstViewportAtt
 				(struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(hGraphicInteractionChild->hPointerOfSectorSO),
 				GEO_C_lCullingOut);
 		}
-		FUN_00592110(_p_stVpt);
+		GLI_vAddAGOLightsToViewport(_p_stVpt);
 	}
 }
 

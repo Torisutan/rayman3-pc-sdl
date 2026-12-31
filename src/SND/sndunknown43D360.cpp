@@ -2,20 +2,20 @@
 
 using namespace usnd;
 
-usnd::CUnknownEnumVar::CUnknownEnumVar(const char *sz_Name) : CVar(sz_Name)
+usnd::CEnumVar::CEnumVar(const char *sz_Name) : CVar(sz_Name)
 {
 }
 
-void usnd::CUnknownEnumVar::f_vSetValue(unsigned short uwValue)
+void usnd::CEnumVar::f_vSetValue(unsigned short uwValue)
 {
     m_uwValue = uwValue;
 }
 
-usnd::CUnknownEnumVarData::CUnknownEnumVarData(const CSndVarType *po_Type) : CVarData(po_Type)
+usnd::CEnumVarData::CEnumVarData(const CSndVarType *po_Type) : CVarData(po_Type)
 {
 }
 
-unsigned short usnd::CUnknownEnumVarData::f_uwGetValue(void) const
+unsigned short usnd::CEnumVarData::f_uwGetValue(void) const
 {
     return m_uwValue;
 }

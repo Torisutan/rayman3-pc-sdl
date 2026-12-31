@@ -345,7 +345,7 @@ void __cdecl IPT_fn_vInitInput(short sHistoricSize, HINSTANCE hInstance, HWND hW
     }
 }
 
-struct stDevice* __cdecl FUN_005050c0(long i, long bKeepMapping)
+struct stDevice* __cdecl IPT_fn_hInitOnePad(long i, long bKeepMapping)
 {
     struct stDevice* hDevice;
     long          j;
@@ -408,7 +408,7 @@ void __cdecl IPT_fn_vInitDevices(HINSTANCE hInstance, HWND hWindow, long lParam)
         for (i = IPT_E_Pad00DeviceEvent; i < IPT_E_NumberOfDeviceEvent; i++)        /* FIX(BUGS.md#26) */
             IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice = 0;
         for (i = 0; i < INO_fn_wGetNbDevices(INO_C_uwJoystick); i++)
-            FUN_005050c0(i, FALSE);
+            IPT_fn_hInitOnePad(i, FALSE);
         IPT_PC_g_bMouseEnabled = 1;
         IPT_fn_vCreateMouseDevice(lParam);
     }
@@ -445,7 +445,7 @@ void IPT_fn_vDesinitInputWhenLoadSnapshot()
     IPT_fn_vDesinitInput();
 }
 
-void FUN_005052e0(struct IPT_tdstPadReadingOutput_* p_stPadReadingOutput)
+void IPT_fn_vResetPadReadingOutput(struct IPT_tdstPadReadingOutput_* p_stPadReadingOutput)
 {
     p_stPadReadingOutput->wHorizontalAxis = 0;
     p_stPadReadingOutput->wVerticalAxis = 0;
@@ -465,7 +465,7 @@ void IPT_fn_vResetInputEntry(void)
         IPT_g_hInputStructure.d_stEntryElementArray[i].xAnalogicValue = 0.0f;
     }
     for (i = 0; i < IPT_E_NumberOfDeviceEvent; i++)
-        FUN_005052e0(&IPT_g_hInputStructure.a_stDevice[i].stPadReadingOutput);
+        IPT_fn_vResetPadReadingOutput(&IPT_g_hInputStructure.a_stDevice[i].stPadReadingOutput);
 }
 
 void IPT_fn_vEnableInput(unsigned char bEnable)

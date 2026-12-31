@@ -85,13 +85,15 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 101 | `CIdObjLoader::f_vPreloadObjects` (`SND/sndcidobjloader.cpp`, retail: 0x0040e9f0, +0x58, +0x76) | None with the game's own files: in the 61 banks read, every object that is referred to is in the same bank. | The place in the list of ids moves on only after an object that was found. After one that is loaded already or in no bank, the rest of the list is not loaded. | It moves on after every id. |
 | 102 | `CBankDesc::mfn_poAddCResData` (`SND/sndcbankdesc.cpp`, retail: 0x004104d0, +0x7b) | The game hangs while it loads if a sound refers to an object that no bank has; the files of the game have no such sound (see 101). | It goes on until no reference is open, and one that cannot be loaded stays open. | It stops when a round has loaded nothing. |
 | 103 | `usnd_vUpdateTimers` (`SND/sndthread.cpp`, retail: +0x16) | None was seen. Memory that is free again is read, a crash at worst, when a sound script that a timer calls stops the timer after its own. | The next timer is read before the call, and the call may free it. | `usnd_vKillTimer` moves the next one on. |
+| 104 | `VIG_fn_vLoadBMPVignette` (`VIG/Specif/PC_Vignette.c`, retail: 0x004faeb0, +0x7d) | None in retail. With another C library the name of a loading picture that is chosen at random may be cut or empty, and the picture is missing. | `sprintf` writes into the text it reads the name from. | The number is put behind the name. |
 
 ## Open: a fix would change what the player sees, decided when the game runs
 
 | # | Function (file) | What is wrong |
 |---|---|---|
 | 13 | `fn_p_stListSort` (`AI/AIBase/List.c`) | The best value is not reset for the next place, so only the first place is sorted; the others are swapped at random. Rayman 2 has it too. Scripts choose targets with it. |
-| 14 | `FUN_0051c300` (`SPO/HieDraw.c:387`) | `!ulOptionFlags & 1` is meant as `!(ulOptionFlags & 1)`: with any other option set they are missing in mirrors. |
+| 14 | `HIE_fn_vSendCheapCharactersToViewport` (`SPO/HieDraw.c:387`) | `!ulOptionFlags & 1` is meant as `!(ulOptionFlags & 1)`: with any other option set they are missing in mirrors. |
+| 105 | `HIE_fn_vRenderOnNearPlane` (`SPO/HieDraw.c`, retail: 0x0051d190, +0x33) | An object with more than 52 points is to lose the flag "drawn on the near plane", but the next line sets it for every object: the limit has no effect. |
 | 15 | `fn_xIntersectSegmentWithRepositioningSuperObject` (`SPO/HiePick.c:89`) | `!bits & 0x200` is always 0: the custom bit never excludes an object. |
 | 32 | `AGO3_CustomRipple::Init` (`Ago/AGO3.cpp`, retail: 0x004afd29) | Only X of the direction is tested for 0 before the ripple starts: one that runs exactly along Y or Z is not drawn. Y and Z were probably meant as well. |
 | 35 | `fn_lAToI` (`GAM/Basic.c`, retail: 0x00444e37) | The test for a text that is no number asks for a letter below '0' and above '9' at once and never reports one. Reporting it could stop the game where retail goes on with 0. |

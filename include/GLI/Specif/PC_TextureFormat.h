@@ -12,7 +12,6 @@ extern unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[GLI_C_lNbMaxTexture
 extern struct GLI_tdstMaterial_ **GLI_g_pArrayOfVisualMaterial;
 
 void TEX_vSetTextureQualityLevel(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue);
-void FUN_00485940(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue);
 char *GLI_fn_p_szGetTexturesPath(void);
 struct GLI_tdstMaterial_ *fn_hGetVisualMaterialFromIndex(unsigned short uwIndex);
 void GLI_fn_vUnallocTextureInChannel(unsigned char ucChannel);

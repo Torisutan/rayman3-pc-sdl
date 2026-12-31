@@ -520,7 +520,7 @@ void *__cdecl fn_p_vStaAlloc (unsigned long ulSize, unsigned char ucChannel){
 
 			while ((p_uaMyFreeSpace != (unitAlloc *) 0 ) && !b_ucFound){
 					  if (((char *) p_uaMyFreeSpace < p_stMyBlockInfo->p_cBeginBlock) || ((char *) p_uaMyFreeSpace > p_stMyBlockInfo->p_cEndBlock)){
-							  Mmg_M_UpdateLastErrorWithCurrentModeInfo (E_uwMmgUnknown_17, NULL, ucChannel);
+							  Mmg_M_UpdateLastErrorWithCurrentModeInfo (E_uwMmgPbInvalidFreeBlock, NULL, ucChannel);
 					  }
 					  if ((*p_uaMyFreeSpace)>=(unitAlloc) ulSize){
 							  b_ucFound = C_ucTrue;

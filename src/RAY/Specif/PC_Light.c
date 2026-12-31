@@ -14,7 +14,7 @@ static struct GEO_tdstColor_ gs_a_stTabColor[10000];
 
 void RAY_vComputeAllSector(struct HIE_tdstSuperObject_ *p_stSuperObj, long bShadows);
 
-void FUN_0058e6d0(struct GEO_tdstColor_ *p_stColor, float *p_fLightMap, short xNbVertex)
+void RAY_vComputeLightMap(struct GEO_tdstColor_ *p_stColor, float *p_fLightMap, short xNbVertex)
 {
     short i;
     float xLum;
@@ -41,7 +41,7 @@ void FUN_0058e6d0(struct GEO_tdstColor_ *p_stColor, float *p_fLightMap, short xN
     }
 }
 
-void FUN_0058e7f0(struct HIE_tdstSuperObject_ *p_stNode, long bLightMap)
+void RAY_vConvertIPOLights(struct HIE_tdstSuperObject_ *p_stNode, long bLightMap)
 {
     void *hVisualSet;
     long lNbLOD;
@@ -66,15 +66,15 @@ void FUN_0058e7f0(struct HIE_tdstSuperObject_ *p_stNode, long bLightMap)
             {
                 d_stVertexColor = ISI_fn_dGetVertexRLILOD(hRLI, sLOD);
                 ISI_ColISIToGEO(&gs_a_stTabColor[0].xR, (short *)d_stVertexColor, xNbVertex);
-                FUN_0058e6d0(gs_a_stTabColor, (float *)ISI_fn_dGetVertexRLILODLightMapU(hRLI, sLOD), xNbVertex);
+                RAY_vComputeLightMap(gs_a_stTabColor, (float *)ISI_fn_dGetVertexRLILODLightMapU(hRLI, sLOD), xNbVertex);
             }
             d_stVertexColor = ISI_fn_dGetVertexRLILOD(hRLI, sLOD);
             ISI_ColGEOToISI((short *)d_stVertexColor, &gs_a_stTabColor[0].xR, xNbVertex);
         }
-        FUN_00504dd0(HIE_fn_hGetSuperObjectObject(p_stNode), 0);
+        IPO_fn_bSaveCurrentRLI(HIE_fn_hGetSuperObjectObject(p_stNode), 0);
     }
     for (p_stChild = p_stNode->hFirstElementDyn; p_stChild != NULL; p_stChild = p_stChild->hNextBrotherDyn)
-        FUN_0058e7f0(p_stChild, bLightMap);
+        RAY_vConvertIPOLights(p_stChild, bLightMap);
 }
 
 void RAY_vComputeAllIPOInSector(struct HIE_tdstSuperObject_ *p_stNode, long bShadows)
@@ -104,7 +104,7 @@ void RAY_vComputeAllIPOInSector(struct HIE_tdstSuperObject_ *p_stNode, long bSha
             {
                 GLI_vGetVisualSetLOD(hVisualSet, sLOD, &xThreshold, &hObject);
                 ISI_fn_hCreateISILOD(hRLI, sLOD, hObject->xNbPoints);
-                FUN_005874e0(hRLI, sLOD, hObject->xNbPoints);
+                ISI_fn_dCreateLightMapU(hRLI, sLOD, hObject->xNbPoints);
             }
             IPO_fn_vSetRadiosity(HIE_fn_hGetSuperObjectObject(p_stNode), hRLI);
         }
@@ -119,7 +119,7 @@ void RAY_vComputeAllIPOInSector(struct HIE_tdstSuperObject_ *p_stNode, long bSha
             d_stVertexColor = ISI_fn_dGetVertexRLILOD(hRLI, sLOD);
             ISI_ColGEOToISI((short *)d_stVertexColor, &gs_a_stTabColor[0].xR, xNbVertex);
         }
-        FUN_00504dd0(HIE_fn_hGetSuperObjectObject(p_stNode), 0);
+        IPO_fn_bSaveCurrentRLI(HIE_fn_hGetSuperObjectObject(p_stNode), 0);
     }
     for (p_stChild = p_stNode->hFirstElementDyn; p_stChild != NULL; p_stChild = p_stChild->hNextBrotherDyn)
         RAY_vComputeAllIPOInSector(p_stChild, bShadows);
@@ -150,7 +150,7 @@ void RAY_vComputeAllSectorRec(struct HIE_tdstSuperObject_ *p_stSuperObj, long bS
         for (p_stChild = p_stSuperObj->hFirstElementDyn; p_stChild != NULL; p_stChild = p_stChild->hNextBrotherDyn)
         {
             RAY_vComputeAllIPOInSector(p_stChild, bShadows);
-            FUN_0058e7f0(p_stChild, 1);
+            RAY_vConvertIPOLights(p_stChild, 1);
         }
     }
     else

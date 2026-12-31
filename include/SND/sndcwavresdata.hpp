@@ -26,11 +26,11 @@ inline long PC_fn_lCompareExchange(long *p_lValue, long lNew, long lOld)
 namespace usnd
 {
 
-class CUnknownWav9 : public CEdiWaveFile
+class CPCEdiWaveFile : public CEdiWaveFile
 {
 public:
-    CUnknownWav9(void);
-    virtual ~CUnknownWav9();
+    CPCEdiWaveFile(void);
+    virtual ~CPCEdiWaveFile();
     virtual bool fv_bReadFromFlow(CSrcFlow &ro_Flow, bool bLoad);
     virtual void fv_vWriteToFlow(CDestFlow &ro_Flow);
     virtual bool fv_bReadData(CSrcFlow &ro_Flow);
@@ -195,7 +195,7 @@ public:
     virtual ~C2DRenderer() {}
     virtual void fv_vSetPan(float f_Pan, unsigned int uiChannel) = 0;
     virtual float fv_fGetPan(unsigned int uiChannel) = 0;
-    virtual void fv_vSetSpace(float f_Unknown, unsigned int uiChannel) {}
+    virtual void fv_vSetSpace(float f_Space, unsigned int uiChannel) {}
     virtual float fv_fGetSpace(unsigned int uiChannel) { return 1.0f; }
 };
 
@@ -556,7 +556,7 @@ public:
     virtual float fv_fGetPitch(unsigned int uiChannel);
     virtual void fv_vSetPan(float f_Pan, unsigned int uiChannel);
     virtual float fv_fGetPan(unsigned int uiChannel);
-    unsigned int FUN_0041c940(void *pv_Data);
+    unsigned int f_uiFillBuffer(void *pv_Data);
     sSampleFormat   m_oFormat;
     unsigned int   m_uiSourceOutput;
     unsigned int   m_uiNbSamples;
@@ -585,9 +585,9 @@ public:
     virtual float fv_fGetPitch(unsigned int uiChannel);
     virtual void fv_vSetPan(float f_Pan, unsigned int uiChannel);
     virtual float fv_fGetPan(unsigned int uiChannel);
-    virtual bool fv_bUnknown48(void);
+    virtual bool fv_bLoadSamples(void);
 
-    void f_vUnknownStopAll(void)
+    void f_vStopAllSounds(void)
     {
         while (m_poSounds)
         {
@@ -598,7 +598,7 @@ public:
             poSound->m_bDeleteWhenStopped = true;
         }
     }
-    bool FUN_00428afc(unsigned int uiChannel);
+    bool f_bIsValidChannel(unsigned int uiChannel);
     void f_vSetLooping(bool bLoop);
     unsigned int   m_uiSourceOutput;
     CPulledBox  *m_poSource;

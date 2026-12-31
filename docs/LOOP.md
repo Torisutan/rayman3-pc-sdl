@@ -68,7 +68,7 @@ Stop and ask only for what the user alone can decide. Bugs of the engine go into
 ## Steps
 
 - [ ] gcc and clang on Linux, `tools/gcc.py`, `tools/gcc.py clang`: 0 errors. C and C++. The `char` of the sound scripts was read: every instruction takes it as `unsigned char`, the sign matters nowhere (bugs 42 and 43 came of it). `-Wconversion` was read where the level is loaded and saved (`FIL`, `PLD`, `MMG`, `SCT`, `GamSave2.c`, `LoadGame.c`, `Initeng.c`; of the sign changes only the kinds): nothing is lost. A saved field holds up to 255 entries, its count is one byte in the file too. All kinds were read on 2026-12-30 (bugs 34 to 37) except `unused-parameter`, which is C4100; the variables that are set and never used are the programmers' own. Left on purpose: `bitwise-instead-of-logical` (both sides read their parameters), the conditions of the open bugs. Undefined behaviour while the game runs: `tools/build.py clang-ubsan -DR3_UBSAN=ON`, then `tools/ref/sanitize.py` with `R3_PORT=clang-ubsan`. Its result over all levels is `build/ref/clang-ubsan.txt`; left on purpose: the macros of DirectX 8, `a_stMatrix - 1` in `PC_DrawList.c`, the flat water in `PC_WaterFx.cpp`
-- [ ] names, file by file from the table. Done: `PC_DrawList.c`, `PC_DrawObj.c`, `PC_DrawBuf.c`, `DisplayMenu2D.c`, `SnapShot.c`, `PC_WaterEffect.c`, `PC_WaterFx.cpp`, `PC_FireFx.cpp`, `PC_GrassFx.cpp`, `PC_HeatFx.c`, `PC_HatchLines.c`, `PC_ShadowVol.c`, `PC_Stencil.c`, `sndcunknownadpcm1.cpp`, `sndcunknownadpcm2.cpp`, `sndcsamplereaders.cpp`, `sndcactorprogramcontext.cpp`, `sndcextraeventactor.cpp`, `sndclinktypeactorcont.cpp`, `sndcuuid.cpp`, `sndldbin.cpp`, `sndthread.cpp`, `sndccmdinterface.cpp`, `sndcidobjinfo.cpp`, `sndcidobjptrmgr.cpp`, `sndvolume.cpp`, `PC_ConcatFile.c`, `PC_File.c`, `PC_Directory.c`, `Initeng.c` (both), `transition.c`, `AGO3.cpp`, `CAM_Shooter.c`, `DefineMenu2D.c`, `GamSave2.c`, `sndcpcstreamwavresobj.cpp`, `pld_call.c`, `PC_Surface.c`, `sndcpcstaticsound.cpp`, `PC_Quads.c`, `Tex.c` (Direct3D now in `PC_Texture.c`), `VID_Specif.c`, `AGO.c`, `PlayAnim.c`, `sndcwavresobj.cpp`, `loadarea.c` (opening of files and the CD check now in `MNC/Specif/PC_CD.c`), `sndcprogramresobj.cpp`, `snddatadirectory.cpp` (with `sndcdatadirectory.cpp`), `sndstdio.cpp` (now `SND/Specif/PC_Files.cpp`), `sndcsamplering.cpp`, `LNK_Proc.c` (no script uses it, so no session tests it), `SOL.c`, `PC_DrawMat.c`, `sndmpegdecoder.cpp` with the classes around it, `CpaError.c`, `PC_Particle.c` (no script creates a Toby, so no session tests it), `sndcactorresdata.cpp`, `sndcprogramresdata.cpp`, `sndcpcwavresdata.cpp` with `sndcpcwavresobj.cpp`, `sndactor.cpp`, `sndcsamplethread.cpp`, `snddsoundsystem.cpp`, `sndfilecache.cpp`, `sndsystem.cpp`, `FuncRay2.c` (the web page now in `AI/AIGame/Specif/PC_URL.c`), `Demos.c`, `INO.c`, `matsp.c`, `Function.c`, `ConvFunc.c`, `Basic.c`, `GameEng.c`, `Input.c`, `Light.c`, `PC_DeviceCaps.c`. The sound cannot be seen in the pictures: `R3_CALLS` with `fv_vSetVol`, `fv_vSetPitch`, `fv_vSetPan` of `CPCStaticSample` (retail 0x00429361, 0x004293da, 0x00429419; the port's from `build/msvc/Rayman3.map`) logs what is set; 1 to 3 % of the calls differ between two runs of retail too, and the port's values from the seventh digit on. It takes three addresses, a fourth is ignored. The sound programs: `f_bInterpret` and `f_vInterpretHdlr` of `CProgramResObj` (retail 0x0042add0, 0x0042a9e0) run in all five sessions, the timers (0x0042a140) in none. Streams: `CReadAheadBuffer::f_vFill` (0x0041a0c0) runs in all five; how often depends on how busy the machine is, 400 to 520 times in `swamp_60` in either game. `FUN_00419300` is one address for several classes: rename it by hand per class and give `same.py` `FUN_00419300=NEW`. Before a name is made up, look in the module's header for a declaration without a definition: it may be Ubisoft's own (`fn_vDisplayScrollTextMenu2D`). `ucTransparencyIsDeformed` and `ucIsDeformed` of the object are named after the message "The deformable objects have more uv layers"; the data sets them, what tells the two apart is a guess. `GLI_g_xAddedBrightness` is never written, `ulSpecialDrawFlags` come from the texture names (`_reflect1`, `_reflect2`, `_heatfx`)
+- [ ] names, file by file from the table. All files with code are done. Left: the number `m_fUnknown1C` of a random sound, loaded and never used; fields nobody reads in the headers (`GeoObj.h`, `Element.h`, `light_st.h`, `mater_st.h`, `PC_DrawList.h`, `PC_INO.h`, `bink.h`) and unused numbers of enums (`EnumFunc.h`, `EnumType.h`, `AI_Erm.h`). About a dozen of the counted names are Ubisoft's or Microsoft's own (`E_uwAIFatalUnknownCond`, `IUnknown`). No session tests `PC_Particle.c` (no script creates a Toby) and `LNK_Proc.c` (no script uses it). The sound cannot be seen in the pictures: `R3_CALLS` with `fv_vSetVol`, `fv_vSetPitch`, `fv_vSetPan` of `CPCStaticSample` (retail 0x00429361, 0x004293da, 0x00429419; the port's from `build/msvc/Rayman3.map`) logs what is set; 1 to 3 % of the calls differ between two runs of retail too, and the port's values from the seventh digit on. It takes three addresses, a fourth is ignored. The sound programs: `f_bInterpret` and `f_vInterpretHdlr` of `CProgramResObj` (retail 0x0042add0, 0x0042a9e0) run in all five sessions, the timers (0x0042a140) in none. Streams: `CReadAheadBuffer::f_vFill` (0x0041a0c0) runs in all five; how often depends on how busy the machine is, 400 to 520 times in `swamp_60` in either game. `FUN_00419300` is one address for several classes: rename it by hand per class and give `same.py` `FUN_00419300=NEW`. Before a name is made up, look in the module's header for a declaration without a definition: it may be Ubisoft's own (`fn_vDisplayScrollTextMenu2D`). `ucTransparencyIsDeformed` and `ucIsDeformed` of the object are named after the message "The deformable objects have more uv layers"; the data sets them, what tells the two apart is a guess. `GLI_g_xAddedBrightness` is never written, `ulSpecialDrawFlags` come from the texture names (`_reflect1`, `_reflect2`, `_heatfx`)
 - [ ] CPA's basic types in place of the decompiler's `int`, `long`, `float`, `unsigned char`: `MTH_tdxReal`, `ACP_tdxBool`, `ACP_tdxIndex`, the handles; module by module, by tool, `same.py` proves that no code changes
 - [ ] no raw values: numbers that stand for something become members of an enum or named constants, flags get names, offsets into bytes become struct fields; where the enum is missing, it is defined (rule of the user, 2026-12-30). `tools/trim.py` counts what is left
 - [ ] platform code into `<MODULE>/Specif`
@@ -90,7 +90,7 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 <!-- counts -->
 | What | Start | Now |
 |---|---|---|
-| generic names | 1303 | 140 |
+| generic names | 1303 | 35 |
 | prototypes of other files' functions in .c files | 384 | 27 |
 | variables of other files declared in .c files | 102 | 1 |
 | types defined in .c files | 191 | 94 |
@@ -98,7 +98,7 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 | calls of the folded empty function | 39 | 0 |
 | inline assembly | 21 | 5 |
 | volatile, register | 43 | 33 |
-| files outside Specif that use Windows | 21 | 13 |
+| files outside Specif that use Windows | 21 | 10 |
 | files the current MSVC refuses | 260 | 0 |
 | distinct errors of the current MSVC | 801 | 0 |
 | maths functions that differ from the original | 0 | 0 |
@@ -110,16 +110,16 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 <!-- files -->
 | File | Left | Most of it |
 |---|---|---|
-| `src/Ipt/ipt_main.c` | 5 | 3 types defined in .c files, 2 generic |
 | `src/SND/sndcuuid.cpp` | 5 | 3 inline assembly, 1 prototypes of other files' functions in .c files |
-| `src/rm3/engmain.c` | 5 | 5 generic |
 | `src/AI/AIGame/ConvFild.c` | 4 | 4 types defined in .c files, 0 generic |
-| `src/Ago/AGO2.c` | 4 | 2 generic, 2 types defined in .c files |
-| `src/GAM/MultiVP.c` | 4 | 3 generic, 1 files outside Specif that use Windows |
 | `src/GLI/Specif/PC_FireFx.cpp` | 4 | 4 types defined in .c files, 0 generic |
 | `src/GLI/Specif/PC_WaterFx.cpp` | 4 | 4 types defined in .c files, 0 generic |
-| `src/MMG/cpammg.c` | 4 | 3 types defined in .c files, 1 generic |
-| `src/RAY/Specif/PC_Light.c` | 4 | 4 generic |
-| `src/SND/sndcJingle.cpp` | 4 | 3 prototypes of other files' functions in .c files, 1 generic |
-| `src/SND/sndcflowcontext.cpp` | 4 | 4 generic |
+| `src/SND/sndmemory.cpp` | 4 | 3 prototypes of other files' functions in .c files, 1 files outside Specif that use Windows |
+| `src/AI/AIGame/CAM_Shooter.c` | 3 | 3 types defined in .c files, 0 generic |
+| `src/AI/AIGame/CAM_Tool.c` | 3 | 3 volatile, register, 0 generic |
+| `src/AI/AIGame/ConvVar.c` | 3 | 3 types defined in .c files, 0 generic |
+| `src/AI/AIGame/Procedur.c` | 3 | 2 types defined in .c files, 1 files outside Specif that use Windows |
+| `src/GAM/PlayAnim/Interpol/a3x_intn.c` | 3 | 3 declarations inside functions, 0 generic |
+| `src/GAM/TextFrmt.c` | 3 | 2 types defined in .c files, 1 volatile, register |
+| `src/GEO/Element.c` | 3 | 3 types defined in .c files, 0 generic |
 <!-- end -->

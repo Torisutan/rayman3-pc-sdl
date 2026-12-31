@@ -13,13 +13,13 @@ usnd::CStdCmdInterfaces::CStdCmdInterfaces(void)
         o_Interface.f_vAddCommand(E_CmdPause, "void Pause()");
         o_Interface.f_vAddCommand(E_CmdResume, "void Resume()");
         o_Interface.f_vAddCommand(E_CmdIsPlaying, "void vIsPlaying(out bool rbIsPlaying)");
-        FUN_00421920(o_Interface);
+        f_vAddInterface(o_Interface);
     }
     {
         CCmdInterface o_Interface = "EventTarget";
 
         o_Interface.f_vAddCommand(E_CmdSendEvent, "void SendEvent(string)");
-        FUN_00421920(o_Interface);
+        f_vAddInterface(o_Interface);
     }
     {
         CCmdInterface o_Interface = "Res2D";
@@ -40,7 +40,7 @@ usnd::CStdCmdInterfaces::CStdCmdInterfaces(void)
         o_Interface.f_vAddCommand(E_CmdGetPan, "float fGetPan()");
         o_Interface.f_vAddCommand(E_CmdSet2DParams, "void vSet2DParams(float,float,float,float)");
         o_Interface.f_vAddCommand(E_CmdCommitDeferredSettings, "void vCommitDeferredSettings()");
-        FUN_00421920(o_Interface);
+        f_vAddInterface(o_Interface);
     }
     {
         CCmdInterface o_Interface = "Res3D";
@@ -51,7 +51,7 @@ usnd::CStdCmdInterfaces::CStdCmdInterfaces(void)
         o_Interface.f_vAddCommand(E_CmdGetSpeed, "void GetSpeed(out float, out float, out float)");
         o_Interface.f_vAddCommand(E_CmdSetOrientation, "void SetOrientation(float,float,float,float,float,float)");
         o_Interface.f_vAddCommand(E_CmdGetOrientation, "void GetOrientation(out float,out float,out float,out float,out float,out float)");
-        FUN_00421920(o_Interface);
+        f_vAddInterface(o_Interface);
     }
 }
 
@@ -73,7 +73,7 @@ CCmdInterface *usnd::CStdCmdInterfaces::f_poGetInterface(const char *sz_Name)
     return it == m_oInterfaces.end() ? 0 : &(*it).second;
 }
 
-void usnd::CStdCmdInterfaces::FUN_00421920(const CCmdInterface &ro_Interface)
+void usnd::CStdCmdInterfaces::f_vAddInterface(const CCmdInterface &ro_Interface)
 {
     m_oInterfaces.insert(CStdInterfaceMap::V(ro_Interface.m_czInterfaceName, ro_Interface));
 }

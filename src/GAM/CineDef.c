@@ -20,7 +20,7 @@
 #include "PLD.h"
 #include "SPO.h"
 
-void FUN_0045eb40(struct tdstIntelligence_* p_stIntelligence, struct tdstComport_* p_stComport);
+void fn_vChangeComportIfDifferent(struct tdstIntelligence_* p_stIntelligence, struct tdstComport_* p_stComport);
 
 static __inline struct HIE_tdstSuperObject_* CINE_GetChannelSupObject(struct tdst3dData_* h3d, unsigned short usChannel)
 {
@@ -169,9 +169,9 @@ void CINE_CheckEndCineActor(struct CINE_tdstCineActor_* hCineActor)
         }
         PLA_fn_bSetNewState(hCharacter, h_Current3dData->h_CurrentCineActor->p_stStateAfterCine, TRUE, FALSE, FALSE, FALSE, 0.0f, FALSE);
         if (h_Current3dData->h_CurrentCineActor->bChangeComportEnd && (h_Current3dData->h_CurrentCineActor->p_stIntelEnd != NULL))
-            FUN_0045eb40(M_GetMSHandle(hCharacter, Brain)->p_stMind->p_stIntelligence, h_Current3dData->h_CurrentCineActor->p_stIntelEnd);
+            fn_vChangeComportIfDifferent(M_GetMSHandle(hCharacter, Brain)->p_stMind->p_stIntelligence, h_Current3dData->h_CurrentCineActor->p_stIntelEnd);
         if (h_Current3dData->h_CurrentCineActor->bChangeReflexEnd && (h_Current3dData->h_CurrentCineActor->p_stReflexBegin != NULL))
-            FUN_0045eb40(M_GetMSHandle(hCharacter, Brain)->p_stMind->p_stReflex, h_Current3dData->h_CurrentCineActor->p_stReflexEnd);
+            fn_vChangeComportIfDifferent(M_GetMSHandle(hCharacter, Brain)->p_stMind->p_stReflex, h_Current3dData->h_CurrentCineActor->p_stReflexEnd);
     }
     if (bEnd)
     {
@@ -180,7 +180,7 @@ void CINE_CheckEndCineActor(struct CINE_tdstCineActor_* hCineActor)
     }
 }
 
-void FUN_0045eb40(struct tdstIntelligence_* p_stIntelligence, struct tdstComport_* p_stComport)
+void fn_vChangeComportIfDifferent(struct tdstIntelligence_* p_stIntelligence, struct tdstComport_* p_stComport)
 {
     if (p_stIntelligence->p_stCurrentComport != p_stComport)
         fn_ucChangeComportIntell(p_stIntelligence, p_stComport);

@@ -135,6 +135,5 @@ void GLI_vInitLightMap(struct GLI_tdstTexture_ *p_stTexture)
         }
         if (p_ucBuffer != NULL)
             HMU_fn_vFree((void **)&p_ucBuffer, 1);
-        FUN_00485940(p_stTexture, 1);
     }
 }

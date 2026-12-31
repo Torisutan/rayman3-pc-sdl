@@ -9,7 +9,7 @@ const CClassInfo &usnd::CRefIdObj::fs_roGetPrivateClassInfo(void)
     return ms_oClassInfo;
 }
 
-usnd::CRefIdObj::CRefIdObj(void) : m_bUnknownC(false)
+usnd::CRefIdObj::CRefIdObj(void)
 {
     CIdObjPtrMgr::fs_roGetInst().f_vAddIdObj(*this);
 }

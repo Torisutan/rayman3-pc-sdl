@@ -11,7 +11,7 @@ JingleElt *JingleElt::ms_pFree;
 
 void Jingle::fs_vAddJingle(int s32_ObjectId, int s32_TypeId, int s32_HandleId, int iVolumeLine)
 {
-    JingleList *pList = FUN_00414c40(iVolumeLine);
+    JingleList *pList = fs_pFind(iVolumeLine);
     JingleElt *pElt;
 
     if (!pList)
@@ -39,7 +39,7 @@ void Jingle::fs_vAddJingle(int s32_ObjectId, int s32_TypeId, int s32_HandleId, i
     }
 }
 
-JingleList *Jingle::FUN_00414c40(int iVolumeLine)
+JingleList *Jingle::fs_pFind(int iVolumeLine)
 {
     JingleList *pList;
 
@@ -94,7 +94,7 @@ void Jingle::fs_vSynchronise(void)
 
 int Jingle::fs_uGetVolume(int uVol, int iVolumeLine)
 {
-    JingleList *pList = FUN_00414c40(iVolumeLine);
+    JingleList *pList = fs_pFind(iVolumeLine);
 
     if (pList)
     {
@@ -106,7 +106,7 @@ int Jingle::fs_uGetVolume(int uVol, int iVolumeLine)
 
 int Jingle::fs_uGetOldVolume(int uVol, int iVolumeLine)
 {
-    JingleList *pList = FUN_00414c40(iVolumeLine);
+    JingleList *pList = fs_pFind(iVolumeLine);
 
     if (pList)
         return pList->m_uOldVol;

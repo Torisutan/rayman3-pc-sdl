@@ -14,7 +14,7 @@ void usnd::CPCStreamSound::f_vReadStream(void)
     if (m_poStream)
     {
         if (!m_bSilent)
-            m_iNbBytes += m_poStream->FUN_0041c940(p_ucData);
+            m_iNbBytes += m_poStream->f_uiFillBuffer(p_ucData);
         else
         {
             usnd_memset(p_ucData, 0, uiSize);

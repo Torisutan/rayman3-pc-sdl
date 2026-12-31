@@ -87,14 +87,14 @@ void usnd::CWaveFileIdObj::fv_vReadFromFlow(CSrcFlow &ro_Flow)
                     return;
                 }
 
-                unsigned int     uiUnknown = po_Context->m_uiUnknown14;
+                unsigned int     uiPosInFile = po_Context->m_uiPosInFile;
                 unsigned int     uiPos = ro_Flow.fv_uiGetPos();
                 unsigned int     uiSize = ro_Flow.fv_uiSetPos(0, CFlow::E_End) - uiPos;
 
                 ro_Flow.fv_uiSetPos(uiPos, CFlow::E_Begin);
 
                 CConfinedSrcFlow o_Flow(ro_Flow, uiSize);
-                CFlowContext     o_Context(po_Context->f_bInEditor(), po_Context->m_oName.c_str(), o_Flow, uiUnknown);
+                CFlowContext     o_Context(po_Context->m_oName.c_str(), o_Flow, uiPosInFile);
 
                 if (m_poEdiWaveFile->fv_bReadFromFlow(o_Flow, false) && f_bGetFlag(E_DataInMemory) && f_bGetFlag(E_ExternalFile))
                 {
@@ -118,14 +118,14 @@ void usnd::CWaveFileIdObj::fv_vReadFromFlow(CSrcFlow &ro_Flow)
                 }
 
                 CStdFileSrcFlow  o_File;
-                unsigned int     uiUnknown = po_Context->m_uiUnknown14;
+                unsigned int     uiPosInFile = po_Context->m_uiPosInFile;
                 unsigned int     uiPos = ro_Flow.fv_uiGetPos();
                 unsigned int     uiSize = ro_Flow.fv_uiSetPos(0, CFlow::E_End) - uiPos;
 
                 ro_Flow.fv_uiSetPos(uiPos, CFlow::E_Begin);
 
                 CConfinedSrcFlow o_Flow(ro_Flow, uiSize);
-                CFlowContext     o_Context(false, po_Context->m_oName.c_str(), o_Flow, uiUnknown);
+                CFlowContext     o_Context(po_Context->m_oName.c_str(), o_Flow, uiPosInFile);
 
                 m_poEdiWaveFile->fv_bReadFromFlow(o_Flow, false);
                 o_File.f_bOpen(m_oFileName.c_str());
@@ -136,16 +136,16 @@ void usnd::CWaveFileIdObj::fv_vReadFromFlow(CSrcFlow &ro_Flow)
     }
     else
     {
-        unsigned int uiUnknown = po_Context->m_uiUnknown14;
+        unsigned int uiPosInFile = po_Context->m_uiPosInFile;
         unsigned int uiPos = ro_Flow.fv_uiGetPos();
         unsigned int uiSize = ro_Flow.fv_uiSetPos(0, CFlow::E_End) - uiPos;
 
         ro_Flow.fv_uiSetPos(uiPos, CFlow::E_Begin);
         m_oFileName = po_Context->m_oName.c_str();
-        m_uiFilePos = uiPos + uiUnknown;
+        m_uiFilePos = uiPos + uiPosInFile;
 
         CConfinedSrcFlow o_Flow(ro_Flow, uiSize);
-        CFlowContext     o_Context(po_Context->f_bInEditor(), m_oFileName.c_str(), o_Flow, m_uiFilePos);
+        CFlowContext     o_Context(m_oFileName.c_str(), o_Flow, m_uiFilePos);
 
         if (po_Context->f_bInEditor())
             m_poEdiWaveFile->fv_bReadFromFlow(o_Flow, false);
@@ -178,13 +178,13 @@ void usnd::CWaveFileIdObj::fv_vWriteToFlow(CDestFlow &ro_Flow)
     }
     else
     {
-        unsigned int uiUnknown = CFlowContext::fs_poGetFlowContext(ro_Flow)->m_uiUnknown14;
+        unsigned int uiPosInFile = CFlowContext::fs_poGetFlowContext(ro_Flow)->m_uiPosInFile;
 
         m_oFileName = CFlowContext::fs_poGetFlowContext(ro_Flow)->m_oName.c_str();
 
         unsigned int uiPos = ro_Flow.fv_uiGetPos();
 
-        m_uiFilePos = uiPos + uiUnknown;
+        m_uiFilePos = uiPos + uiPosInFile;
         m_poEdiWaveFile->fv_vWriteToFlow(ro_Flow);
         m_uiFileSize = ro_Flow.fv_uiGetPos() - uiPos;
     }

@@ -11,7 +11,7 @@
 #include "SCT.h"
 #include "POS.h"
 
-static __inline void POS_fn_vUnknownCopyTranslation(struct MAT_tdstTransformation_* _hDst, struct MAT_tdstTransformation_* _hSrc);
+static __inline void POS_fn_vCopyTranslation(struct MAT_tdstTransformation_* _hDst, struct MAT_tdstTransformation_* _hSrc);
 
 #define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
 
@@ -70,7 +70,7 @@ __inline float MEC_M_xSign(float _xValue)
     return uSign.f;
 }
 
-static __inline void POS_fn_vUnknownCopyTranslation(struct MAT_tdstTransformation_* _hDst, struct MAT_tdstTransformation_* _hSrc)
+static __inline void POS_fn_vCopyTranslation(struct MAT_tdstTransformation_* _hDst, struct MAT_tdstTransformation_* _hSrc)
 {
 	struct MTH4D_tdstVector_ *p_stDstColumn = (struct MTH4D_tdstVector_ *)POS_fn_p_stGetTranslationVector(_hDst);
 	struct MTH4D_tdstVector_ *p_stSrcColumn = (struct MTH4D_tdstVector_ *)POS_fn_p_stGetTranslationVector(_hSrc);
@@ -1615,7 +1615,7 @@ void MEC_fn_vGroundObstacleManagement ( struct DNM_stDynamics *p_stDynamic, stru
 				}
 
 				if (g_lCallCounter>1)
-					POS_fn_vUnknownCopyTranslation ( hCurrentMatrix, hPreviousMatrix );
+					POS_fn_vCopyTranslation ( hCurrentMatrix, hPreviousMatrix );
 
 				DNM_M_vDynamicsSetStop (p_stDynamic,FALSE);
 			}
@@ -1639,7 +1639,7 @@ void MEC_fn_vGroundObstacleManagement ( struct DNM_stDynamics *p_stDynamic, stru
 	}
 
 	if (g_lCallCounter>1)
-		POS_fn_vUnknownCopyTranslation ( hCurrentMatrix, hPreviousMatrix );
+		POS_fn_vCopyTranslation ( hCurrentMatrix, hPreviousMatrix );
 
 	DNM_M_vDynamicsSetStop (p_stDynamic,FALSE);
 	MEC_fn_vComputeSpeed (p_stDynamic,xDT);

@@ -80,26 +80,26 @@ public:
     virtual void fv_vWriteVarValueToFlow(const CVar &ro_Var, CDestFlow &ro_Flow) const;
 };
 
-class CUnknownEnumVarData : public CVarData
+class CEnumVarData : public CVarData
 {
 public:
-    CUnknownEnumVarData(const CSndVarType *po_Type);
+    CEnumVarData(const CSndVarType *po_Type);
     unsigned short f_uwGetValue(void) const;
     unsigned short m_uwValue;
 };
 
-class CUnknownEnumVar : public CVar
+class CEnumVar : public CVar
 {
 public:
-    CUnknownEnumVar(const char *sz_Name);
+    CEnumVar(const char *sz_Name);
     void f_vSetValue(unsigned short uwValue);
     unsigned short m_uwValue;
 };
 
-class CUnknownEnumVarType : public CSndVarType
+class CEnumVarType : public CSndVarType
 {
 public:
-    CUnknownEnumVarType(const char *cz_EnumName);
+    CEnumVarType(const char *cz_EnumName);
     SND_M_UsndNewDelete
     const char *f_czGetEnumName(void) const { return m_oEnumName.c_str(); }
     virtual CVarData *fv_poCreateVarData(void) const;
@@ -111,17 +111,17 @@ public:
     sstring m_oEnumName;
 };
 
-typedef smap<const char *, CUnknownEnumVarType *, CStringIsLess> CUnknownEnumVarTypeMap;
+typedef smap<const char *, CEnumVarType *, CStringIsLess> CEnumVarTypeMap;
 
-class CUnknownEnumVarTypes : public CUnknownEnumVarTypeMap
+class CEnumVarTypes : public CEnumVarTypeMap
 {
 public:
-    CUnknownEnumVarTypes(void);
-    ~CUnknownEnumVarTypes();
-    iterator find(const char *const &cz_Name) { return CUnknownEnumVarTypeMap::find(cz_Name); }
-    spair<iterator, bool> insert(const char *cz_Name, CUnknownEnumVarType *po_Type) { return _Tr.insert(V(cz_Name, po_Type)); }
-    static CUnknownEnumVarTypes &fs_roGetInst(void);
-    const CUnknownEnumVarType &f_roGetEnumVarType(const char *cz_Name);
+    CEnumVarTypes(void);
+    ~CEnumVarTypes();
+    iterator find(const char *const &cz_Name) { return CEnumVarTypeMap::find(cz_Name); }
+    spair<iterator, bool> insert(const char *cz_Name, CEnumVarType *po_Type) { return _Tr.insert(V(cz_Name, po_Type)); }
+    static CEnumVarTypes &fs_roGetInst(void);
+    const CEnumVarType &f_roGetEnumVarType(const char *cz_Name);
 };
 }
 

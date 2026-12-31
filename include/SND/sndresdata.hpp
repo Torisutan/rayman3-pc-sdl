@@ -83,7 +83,6 @@ public:
     virtual void fv_vGetReferencedObjects(CRefIdObj **ppo_Objs, unsigned int &rui_NbObjs, CUUID *po_Ids, unsigned int &rui_NbIds);
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
     static CClassInfo ms_oClassInfo;
-    bool m_bUnknownC;
 };
 
 class CInterface
@@ -108,7 +107,6 @@ public:
     virtual void fv_vWriteToFlow(CDestFlow &ro_Flow);
     virtual CResType &fv_roGetResType(void) = 0;
     virtual CResObj *fv_poCreateResObj(void) = 0;
-    virtual void fv_vUpdateData(unsigned int uiUnknown, CSrcFlow &ro_Flow);
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
     static CClassInfo ms_oClassInfo;
     static CResObjCreationNotifTarget *ms_poResObjCreationNotifTarget;
@@ -262,7 +260,7 @@ public:
 class CLookupElement
 {
 public:
-    void FUN_0041e1f0(void)
+    void f_vReleaseReference(void)
     {
         if (!(m_oId == CUUID::ms_NULL) && --m_iNbReferences == 0 && m_poObj == NULL)
             CIdObjPtrMgr::fs_roGetInst().f_vRemoveElement(*this);
@@ -293,12 +291,12 @@ public:
     }
     explicit CIdObjPtr(const CUUID &ro_Id) : m_poElement(&CIdObjPtrMgr::fs_roGetInst().f_roAddIdObjReference(ro_Id)) {}
     CIdObjPtr(const CIdObjPtr &ro_Ptr) : m_poElement(ro_Ptr.m_poElement) { m_poElement->f_vAddReference(); }
-    ~CIdObjPtr() { m_poElement->FUN_0041e1f0(); }
+    ~CIdObjPtr() { m_poElement->f_vReleaseReference(); }
     operator T *(void) const { return m_poElement ? (T *)m_poElement->m_poObj : NULL; }
     T *operator->(void) const { return (T *)m_poElement->m_poObj; }
     CIdObjPtr &operator=(const T *po_Obj)
     {
-        m_poElement->FUN_0041e1f0();
+        m_poElement->f_vReleaseReference();
         m_poElement = po_Obj ? &CIdObjPtrMgr::fs_roGetInst().f_roAddIdObjReference(po_Obj->m_oId) : &CLookupElement::ms_NULL;
         return *this;
     }
@@ -308,7 +306,7 @@ public:
     {
         if (!(ro_Id == m_poElement->m_oId))
         {
-            m_poElement->FUN_0041e1f0();
+            m_poElement->f_vReleaseReference();
             m_poElement = &CIdObjPtrMgr::fs_roGetInst().f_roAddIdObjReference(ro_Id);
         }
     }

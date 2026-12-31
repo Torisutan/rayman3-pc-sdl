@@ -10,7 +10,7 @@ void __cdecl GLI_vSetGlobalAlpha(float xAlpha)
         GLI_BIG_GLOBALS->xGlobalAlpha = xAlpha * (1.0f / 255.0f);
 }
 
-void FUN_0047cc80(float xAlpha)
+void GLI_vSetGlobalAlphaRatio(float xAlpha)
 {
     if (xAlpha > 1.0f)
         GLI_BIG_GLOBALS->xGlobalAlpha = 1.0f;

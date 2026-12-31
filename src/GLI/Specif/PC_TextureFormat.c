@@ -56,17 +56,12 @@ void TEX_vSetTextureCyclingMode(struct GLI_tdstTexture_ *_p_stTexture, unsigned 
 
 void __cdecl TEX_vSetTextureQualityLevel(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue)
 {
-    p_stTexture->ucUnknown5 = ucValue;
+    p_stTexture->ucQualityLevel = ucValue;
 }
 
 unsigned char TEX_ucGetTextureQualityLevel(struct GLI_tdstTexture_ *p_stTexture)
 {
-    return p_stTexture->ucUnknown5;
-}
-
-void __cdecl FUN_00485940(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue)
-{
-    p_stTexture->ucUnknown6 = ucValue;
+    return p_stTexture->ucQualityLevel;
 }
 
 char *GLI_fn_p_szGetTexturesPath(void)

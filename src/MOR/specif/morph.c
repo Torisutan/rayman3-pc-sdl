@@ -520,7 +520,7 @@ void MOR_fn_vMorphTo(struct MOR_stMorphStruct_* mp)
     }
 }
 
-void FUN_00503320(struct MOR_stMorphStruct_ *mp)
+void MOR_fn_vApplyChangesToLODs(struct MOR_stMorphStruct_ *mp)
 {
     long i;
 
@@ -613,7 +613,7 @@ void GEO_fn_vMorphAddInMainLoop(void)
             else
             {
                 MOR_fn_vMorphTo(mp);
-                FUN_00503320(mp);
+                MOR_fn_vApplyChangesToLODs(mp);
             }
             break;
         case 2:
@@ -623,7 +623,7 @@ void GEO_fn_vMorphAddInMainLoop(void)
                 mp->iNbMillisecond = 0;
             }
             MOR_fn_vMorphTo(mp);
-            FUN_00503320(mp);
+            MOR_fn_vApplyChangesToLODs(mp);
             break;
         case 3:
             if (MOR_fn_bIsMorphOver(mp, axRate))
@@ -635,7 +635,7 @@ void GEO_fn_vMorphAddInMainLoop(void)
                 mp->ucMorphType = 2;
             }
             MOR_fn_vMorphTo(mp);
-            FUN_00503320(mp);
+            MOR_fn_vApplyChangesToLODs(mp);
             break;
         }
     }

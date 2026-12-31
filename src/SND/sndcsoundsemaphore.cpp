@@ -58,12 +58,12 @@ void CSoundSemaphore::f_vSynchro(void)
             break;
     }
     for (uiTemp = 0; uiTemp < uiNbHandlesToDelete; uiTemp++)
-        FUN_00414980(sauiHandlesToDelete[uiTemp]);
+        f_bDeleteHandle(sauiHandlesToDelete[uiTemp]);
     if (uiNbHandlesToDelete == 50)
         f_vSynchro();
 }
 
-unsigned char CSoundSemaphore::FUN_00414980(int s32_HandleId)
+unsigned char CSoundSemaphore::f_bDeleteHandle(int s32_HandleId)
 {
     unsigned char b_Answer = 0;
     iterator it;

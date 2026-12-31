@@ -46,28 +46,28 @@ void fn_vClearMainDisplayScreen(void)
     GAM_fn_vClipCursor();
 }
 
-void FUN_00401110(void)
+void fn_vEngMain_InitMode(void)
 {
     fn_vChooseTheGoodInit();
 }
 
-void FUN_00401120(void)
+void fn_vEngMain_DesInitMode(void)
 {
     fn_vChooseTheGoodDesInit();
 }
 
-int FUN_00401130(void)
+int fn_b_EngMain_EndOfGame(void)
 {
     if (GAM_PC_g_bQuitApplication)
         return 1;
     return fn_bEndOfGame();
 }
 
-int FUN_00401150(void)
+int fn_b_EngMain_EndOfOneStep(void)
 {
     if (GAM_PC_g_bQuitApplication)
     {
-        fn_vChangeEngineMode(2);
+        fn_vChangeEngineMode(EM_ModeStoppingProgram);
         return 1;
     }
     return fn_bEndOfOneStep();
@@ -93,7 +93,7 @@ void fn_vCheckIfApplicationIsActive(void)
     }
 }
 
-void FUN_004011e0(void)
+void fn_vEngMain_OneLoop(void)
 {
     g_stEngineStructure.hGLDDevice = fn_hGetGLDDevice(0);
     g_stEngineStructure.hDrawSem = fn_hGetDrawSemaphore();
@@ -106,14 +106,14 @@ void FUN_004011e0(void)
 void fn_v_EngMain_MainLoop(void)
 {
     fn_v_EngMain_EmptyFunction__Fv();
-    while (!FUN_00401130())
+    while (!fn_b_EngMain_EndOfGame())
     {
-        FUN_00401110();
+        fn_vEngMain_InitMode();
         fn_v_EngMain_EmptyFunction__Fv();
-        while (!FUN_00401150())
-            FUN_004011e0();
+        while (!fn_b_EngMain_EndOfOneStep())
+            fn_vEngMain_OneLoop();
         fn_v_EngMain_EmptyFunction__Fv();
-        FUN_00401120();
+        fn_vEngMain_DesInitMode();
     }
 }
 

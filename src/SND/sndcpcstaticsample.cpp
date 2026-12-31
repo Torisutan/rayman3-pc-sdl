@@ -10,11 +10,11 @@ usnd::CPCStaticSample::CPCStaticSample(unsigned int uiNbSamples, const sSampleFo
 
 usnd::CPCStaticSample::~CPCStaticSample()
 {
-    f_vUnknownStopAll();
+    f_vStopAllSounds();
     m_poSamples->f_vRemoveUser();
 }
 
-bool usnd::CPCStaticSample::FUN_00428afc(unsigned int uiChannel)
+bool usnd::CPCStaticSample::f_bIsValidChannel(unsigned int uiChannel)
 {
     CPCStaticSound *poSound = m_poSounds;
 
@@ -29,7 +29,7 @@ void usnd::CPCStaticSample::fv_vConnectIn(CPulledBox *po_Source, unsigned int ui
     m_uiSourceOutput = uiOutput;
 }
 
-bool usnd::CPCStaticSample::fv_bUnknown48(void)
+bool usnd::CPCStaticSample::fv_bLoadSamples(void)
 {
     void *pvData = m_poSamples->f_p_ucGetData();
 

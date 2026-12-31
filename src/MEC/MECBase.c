@@ -118,7 +118,7 @@ void MEC_fn_vWalkManager(struct DNM_stDynamics *p_stDynamic, struct HIE_tdstSupe
 	MEC_fn_vNormalMode (p_stDynamic,lCall);
 }
 
-void FUN_005099c0(struct DNM_stDynamics *p_stDynamic, MTH_tdxReal xDT)
+void MEC_fn_vMoveZWithSpeed(struct DNM_stDynamics *p_stDynamic, MTH_tdxReal xDT)
 {
     if (!DNM_M_bDynamicsIsNoGravity(p_stDynamic))
         POS_fn_vSetZTranslationInlined(DNM_M_p_stDynamicsGetCurrentMatrix(p_stDynamic),
@@ -326,12 +326,12 @@ struct DNM_stDynamics *MEC_p_stDynamicsBaseMechanics(
 				MEC_fn_vGravitySpeed (p_stDynamic,xDelta);
 		}
 		else if ( DNM_M_bDynamicsIsGravity(p_stDynamic) )
-			FUN_005099c0 (p_stDynamic,xDelta);
+			MEC_fn_vMoveZWithSpeed (p_stDynamic,xDelta);
 		if (DNM_M_bDynamicsIsImposeSpeed(p_stDynamic))
 		{
 			MEC_fn_vImposeSpeed (p_stDynamic,xDelta,hRefMatrix,hInvRefMatrix);
 			if (g_iNewMecaTribe && lFrame)
-				FUN_005099c0 (p_stDynamic,xDelta);
+				MEC_fn_vMoveZWithSpeed (p_stDynamic,xDelta);
 		}
 		if (g_iNewMecaTribe)
 		{

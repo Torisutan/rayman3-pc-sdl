@@ -34,6 +34,12 @@ struct tdstCouple_ {
     unsigned short wFather;
 };
 
+/* ucPriority of a sound event: the type of its sound; any other is one of the animation */
+#define C_ucSoundEventAmbiance 1
+#define C_ucSoundEventVoice    2
+#define C_ucSoundEventMusic    3
+#define C_ucSoundEventMenu     4
+
 struct tdstEventInTable_ {
     void *p_xEvent;
     unsigned char ucTypeOfEvent;

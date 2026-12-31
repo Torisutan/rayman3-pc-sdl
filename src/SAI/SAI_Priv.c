@@ -25,7 +25,7 @@ void SAI_fn_vFirstInit(void)
     SAI_g_stInternalStructure.p_stLastEntry = NULL;
 }
 
-void FUN_0058eeb0(void)
+void SAI_fn_vIsolateLevelListEntries(void)
 {
     SAI_fn_vIsolateAllListEntryByMemoryLevel(&SAI_g_stInternalStructure, HMU_fn_ucGetLevelNormalMemoryBlock());
 }

@@ -21,7 +21,7 @@
 #include "SPO.h"
 
 
-int FUN_00448650(int s32_ObjectId, struct _RollOffParam* pst_RollOff);
+int fn_bGetRollOffOfObject(int s32_ObjectId, struct _RollOffParam* pst_RollOff);
 
 int g_lSoundObjectTypeAnim = -1;
 int g_lSoundObjectTypeVoice = -1;
@@ -551,10 +551,10 @@ int fn_bObjectTypeAnimationLinkBis(int s32_Unused, int s32_ObjectId, int s32_Mic
 
 int fn_bObjectTypeAnimationRollOff(int s32_ObjectId, int s32_Unused, struct _RollOffParam* pst_RollOff)
 {
-    return FUN_00448650(s32_ObjectId, pst_RollOff);
+    return fn_bGetRollOffOfObject(s32_ObjectId, pst_RollOff);
 }
 
-int FUN_00448650(int s32_ObjectId, struct _RollOffParam* pst_RollOff)
+int fn_bGetRollOffOfObject(int s32_ObjectId, struct _RollOffParam* pst_RollOff)
 {
     struct HIE_tdstSuperObject_* h_Object;
     struct tdstMSSound_* h_MSSound;

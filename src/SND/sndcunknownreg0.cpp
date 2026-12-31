@@ -9,7 +9,7 @@
 using namespace usnd;
 
 usnd::CResInitMgr::CResInitMgr(void)
-    : m_bUnknown0(false)
+    : m_bCreateObjs(false)
 {
 }
 
@@ -22,7 +22,7 @@ CResInitMgr &usnd::CResInitMgr::fs_roGetInst(void)
 
 bool usnd::CResInitMgr::f_bInit(void)
 {
-    if (m_bUnknown0)
+    if (m_bCreateObjs)
     {
         new CProgramResData;
         new CActorResData;

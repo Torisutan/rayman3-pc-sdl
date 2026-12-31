@@ -40,7 +40,7 @@ struct ISI_tdstColor_* ISI_fn_hCreateISILOD(void* _hISI, short _xNumISILOD, shor
     return d_stColor;
 }
 
-float* FUN_005874e0(void* _hISI, short _xNumISILOD, short _xNbVertexRLI)
+float* ISI_fn_dCreateLightMapU(void* _hISI, short _xNumISILOD, short _xNbVertexRLI)
 {
     short xI;
     float* d_fLightMapU;

@@ -14,12 +14,12 @@ unsigned char PostponedPlay::fs_bPlay(const CEventResData &ro_EventResData, int 
     if (ms_uiCount < ms_uiMaxPlay)
         bRet = pEActor->mfn_bPlay(ro_EventResData, s32_Handle, pfn_Proc);
     else
-        FUN_0040d990(ro_EventResData, s32_Handle, pfn_Proc, pEActor);
+        fs_vPostpone(ro_EventResData, s32_Handle, pfn_Proc, pEActor);
     ms_uiCount++;
     return bRet;
 }
 
-void PostponedPlay::FUN_0040d990(const CEventResData &ro_EventResData, int s32_Handle, void (__stdcall *pfn_Proc)(int), CExtraEventActor *pEActor)
+void PostponedPlay::fs_vPostpone(const CEventResData &ro_EventResData, int s32_Handle, void (__stdcall *pfn_Proc)(int), CExtraEventActor *pEActor)
 {
     PostponedPlay *e = new PostponedPlay(ro_EventResData, s32_Handle, pfn_Proc, pEActor, ms_pFirst, 0);
 

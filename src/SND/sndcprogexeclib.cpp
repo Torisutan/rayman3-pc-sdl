@@ -106,8 +106,8 @@ void usnd::CProgExecLib::fs_vCreateRes(CProgExecContext &ro_Context, unsigned ch
     if (!p_ucParams)
         return;
 
-    unsigned int uiHighWord = fn_oUnknownInlinedRead<unsigned int>(p_ucParams, 0);
-    unsigned int uiLowWord = fn_oUnknownInlinedRead<unsigned int>(p_ucParams, 4);
+    unsigned int uiHighWord = fn_oReadValue<unsigned int>(p_ucParams, 0);
+    unsigned int uiLowWord = fn_oReadValue<unsigned int>(p_ucParams, 4);
 
     CUUID     o_Id(uiHighWord, uiLowWord);
     CResData *poResData = (CResData *)CIdObjPtrMgr::fs_roGetInst().f_poGetIdObj(o_Id);
@@ -363,7 +363,7 @@ void usnd::CProgExecLib::fs_vsLeft(CProgExecContext &ro_Context, unsigned char *
     if (uiNb > uiSize)
         uiNb = uiSize;
 
-    sstring    o_Result = ro_String.f_oUnknownSubString(0, uiNb);
+    sstring    o_Result = ro_String.f_oSubString(0, uiNb);
     CStringPtr o_Dest(ro_Context);
 
     o_Dest.f_bWriteAccess();
@@ -379,7 +379,7 @@ void usnd::CProgExecLib::fs_vsRight(CProgExecContext &ro_Context, unsigned char 
     if (uiNb > uiSize)
         uiNb = uiSize;
 
-    sstring    o_Result = ro_String.f_oUnknownSubString(uiSize - uiNb, uiNb);
+    sstring    o_Result = ro_String.f_oSubString(uiSize - uiNb, uiNb);
     CStringPtr o_Dest(ro_Context);
 
     o_Dest.f_bWriteAccess();
@@ -398,7 +398,7 @@ void usnd::CProgExecLib::fs_vsMid(CProgExecContext &ro_Context, unsigned char *p
     if (uiNb > uiSize - uiFirst)
         uiNb = uiSize - uiFirst;
 
-    sstring    o_Result = ro_String.f_oUnknownSubString(uiFirst, uiNb);
+    sstring    o_Result = ro_String.f_oSubString(uiFirst, uiNb);
     CStringPtr o_Dest(ro_Context);
 
     o_Dest.f_bWriteAccess();

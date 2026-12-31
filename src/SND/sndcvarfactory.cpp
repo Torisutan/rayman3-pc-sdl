@@ -51,7 +51,7 @@ const CSndVarType *usnd::CVarFactory::f_poReadVarTypeFromFlow(CSrcFlow &ro_Flow)
             sstring o_EnumName;
 
             ReadFromFlow(ro_Flow, o_EnumName);
-            return &CUnknownEnumVarTypes::fs_roGetInst().f_roGetEnumVarType(o_EnumName.c_str());
+            return &CEnumVarTypes::fs_roGetInst().f_roGetEnumVarType(o_EnumName.c_str());
         }
     }
     return NULL;

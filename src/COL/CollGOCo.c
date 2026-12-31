@@ -46,7 +46,7 @@ void COL_fn_vGetCollidedEgde(int Ind, struct MTH3D_tdstVector_* _pV1, struct MTH
 }
 }
 
-void FUN_0055A210(int Ind)
+void fn_vShiftCollidedEdges(int Ind)
 {
     int i;
 
@@ -57,7 +57,7 @@ void FUN_0055A210(int Ind)
     }
 }
 
-int FUN_0055A240(int Ind)
+int fn_lAddCollidedEdge(int Ind)
 {
     if (g_NbCollidedEdges < 50)
     {
@@ -146,7 +146,7 @@ void COL_fn_vAddInStaticCollisionTable (MTH_tdxReal _xT,
 				if (iNumberOfElementToCopy )
 				{
 					memmove (p_stCollisionCase + 1 , p_stCollisionCase , iNumberOfElementToCopy * sizeof (COL_g_stCollisionCase [0]));
-					FUN_0055A210(i);
+					fn_vShiftCollidedEdges(i);
 				}
 
 				break;
@@ -166,7 +166,7 @@ void COL_fn_vAddInStaticCollisionTable (MTH_tdxReal _xT,
 				if (iNumberOfElementToCopy)
 				{
 					memmove (p_stCollisionCase + 1 , p_stCollisionCase , iNumberOfElementToCopy * sizeof (COL_g_stCollisionCase [0]));
-					FUN_0055A210(i);
+					fn_vShiftCollidedEdges(i);
 				}
 				break;
 			}
@@ -197,5 +197,5 @@ void COL_fn_vAddInStaticCollisionTable (MTH_tdxReal _xT,
 
     if (_xStaticGeomEntity == COL_C_xHighEdgeEntity ||
         _xStaticGeomEntity == COL_C_xLowEdgeEntity)
-        FUN_0055A240(p_stCollisionCase - COL_g_stCollisionCaseReal);
+        fn_lAddCollidedEdge(p_stCollisionCase - COL_g_stCollisionCaseReal);
 }

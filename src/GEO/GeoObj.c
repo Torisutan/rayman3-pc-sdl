@@ -437,7 +437,7 @@ void GEO_vCreateElementIndexedTriangles(ACP_tdxHandleOfObject hObject, short* p_
     hObject->d_stListOfElements[xElementToBuild] = GEO_p_stAllocElementIndexedTriangles(xNbFaces, xNbElementUV, xNbUVStages);
 }
 
-ACP_tdxHandleOfMaterial FUN_004fdaf0(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xElement, ACP_tdxIndex xIndex)
+ACP_tdxHandleOfMaterial GEO_hGetMaterialOfElement(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xElement, ACP_tdxIndex xIndex)
 {
     ACP_tdxHandleOfMaterial hMaterial;
 

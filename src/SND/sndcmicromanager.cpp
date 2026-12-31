@@ -93,7 +93,7 @@ void usnd::CMicroManager::f_vConvertParams3Dto2DFor1Micro(C2DParams &ro_2D, cons
         f_Space = ro_Micro.f_fGetObjectSpace(ro_3D.m_oPos);
     }
     if (ms_bDopplerOn)
-        f_Pitch = FUN_004156f0(&ro_Micro, ro_3D);
+        f_Pitch = f_fComputeDopplerPitch(&ro_Micro, ro_3D);
     if (ms_bVolOn)
     {
         f_Volume = ro_Rolloff.f_fGetVolumeFromDistance(ro_3D.m_oPos.f_fDistance(ro_Micro.m_oPos));
@@ -104,7 +104,7 @@ void usnd::CMicroManager::f_vConvertParams3Dto2DFor1Micro(C2DParams &ro_2D, cons
     ro_2D.m_fSpace = f_Space;
 }
 
-float usnd::CMicroManager::FUN_004156f0(const C3DParam *po_Micro, const C3DParam &ro_Object)
+float usnd::CMicroManager::f_fComputeDopplerPitch(const C3DParam *po_Micro, const C3DParam &ro_Object)
 {
     V3Ds  o_Dir = ro_Object.m_oPos;
     float f_Distance;

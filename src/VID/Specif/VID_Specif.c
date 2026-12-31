@@ -15,9 +15,8 @@
 #include "GLI/Specif/DispMode.h"
 #include "GLI/Specif/PC_DllInterface.h"
 #include "GLI/DevVpt.h"
+#include "GAM/specif/PC/DrawSem.h"
 
-#define GAM_PC_M_bReleaseDrawSemaphore(hSemaphore) ReleaseSemaphore((hSemaphore), 1, 0)
-#define GAM_PC_M_ulWaitDrawSemaphore(hSemaphore)   WaitForSingleObject((hSemaphore), 0xFFFFFFFF)
 
 /* the videos keep their settings, and DPT the folder of the saved games, under the name of the game before */
 #define C_szIniSection       "Rayman Arena"

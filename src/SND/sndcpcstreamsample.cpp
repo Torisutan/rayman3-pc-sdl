@@ -13,7 +13,7 @@ usnd::CPCStreamSample::~CPCStreamSample()
         fv_vCloseChannel((unsigned int)m_poSound);
 }
 
-unsigned int usnd::CPCStreamSample::FUN_0041c940(void *pv_Data)
+unsigned int usnd::CPCStreamSample::f_uiFillBuffer(void *pv_Data)
 {
     int iEnd = E_PullMore;
     unsigned char *p_ucData = m_poSamples->f_p_ucGetData();

@@ -49,7 +49,6 @@ unsigned char GAM_g_ucTexturesBPP = 32;
 long GAM_g_lModemQuality = -1;
 long GAM_g_lUDPPort = -2;
 long GAM_g_bCompleteInstall;
-unsigned char DAT_007d9df0;
 char GAM_g_szCDDrive[4];
 
 void GAM_fn_vTreatExeParameters(void)
@@ -62,11 +61,6 @@ void GAM_fn_vTreatExeParameters(void)
         sscanf(strstr(GAM_PC_fn_szGetCmdLine(), "-level:") + strlen("-level:"), "%s", szLevelName);
         fn_vSetFirstLevelName(szLevelName);
         g_cIsLevelOk = 1;
-    }
-    if (!FUN_00485bd0())
-    {
-        Erm_fn_iMessageBox("Graphics Dll not found, run install", "Setup problem", MB_TOPMOST | MB_ICONHAND);
-        exit(-1);
     }
     fn_vSetDefaultGameDataPath();
 }
@@ -362,7 +356,6 @@ void GAM_fn_vReadUbiIniFileForGame(void)
     sscanf(szValue, "%d", &GAM_g_lSoundOnHD);
     GetPrivateProfileStringA(szSection, "Complete", "1", szValue, 255, szIniFile);   /* FIX(BUGS.md#11) */
     sscanf(szValue, "%d", &GAM_g_lComplete);
-    DAT_007d9df0 = 0;
     IPT_g_lCameraHorizontalAxis = GetPrivateProfileIntA(szSection, "Camera_HorizontalAxis", 2, szIniFile);
     IPT_g_lCameraVerticalAxis = GetPrivateProfileIntA(szSection, "Camera_VerticalAxis", 5, szIniFile);
     GetPrivateProfileStringA(szSection, "StartDirectory", "Gamedata", szValue, 255, szIniFile);   /* FIX(BUGS.md#11) */

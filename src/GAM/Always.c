@@ -297,7 +297,7 @@ void fn_vKillAlwaysByPersonalType(int otPersonalType)
     }
 }
 
-void FUN_00453490(int otPersonalType)
+void fn_vFreeAlwaysModel(int otPersonalType)
 {
     struct HIE_tdstSuperObject_* p_stAlwaysSuperObject;
     struct tdstEngineObject_* p_stEngineObject;
@@ -336,7 +336,7 @@ void fn_vKillAllAlways(void)
         {
             if (g_stAlways.d_hAlwaysGenerator[i] != NULL || hSO->hNextBrotherDyn != NULL)
                 fn_vKillAlwaysByPersonalType(M_ObjectGetPersonalType(p_stEngineObject));
-            FUN_00453490(M_ObjectGetPersonalType(p_stEngineObject));
+            fn_vFreeAlwaysModel(M_ObjectGetPersonalType(p_stEngineObject));
         }
     }
 }
