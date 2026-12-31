@@ -27,12 +27,12 @@ void usnd::CBaseProgInstrs::fs_vReadInt(CProgExecContext &ro_Context, int &ri_Va
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandLocal:
-    case 14:
+    case eOperandLocalConst:
         ri_Value = *(int *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandProgGlobal:
-    case 8:
+    case eOperandProgGlobalConst:
         ri_Value = *(int *)&ro_Context.m_p_ucGlobals[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
         ro_Context.m_uiCodePos += 6;
         return;
@@ -41,14 +41,14 @@ void usnd::CBaseProgInstrs::fs_vReadInt(CProgExecContext &ro_Context, int &ri_Va
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandOutParam:
-    case 18:
+    case eOperandOutParamConst:
     {
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
         bool bOk = false;
 
         switch (((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_eType)
         {
-        case 1:
+        case eOutParamPointer:
         {
             int oValue = *(int *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
 
@@ -56,7 +56,7 @@ void usnd::CBaseProgInstrs::fs_vReadInt(CProgExecContext &ro_Context, int &ri_Va
             bOk = true;
             break;
         }
-        case 2:
+        case eOutParamVar:
         {
             TTypedVar<int> *poVar = (TTypedVar<int> *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
 
@@ -76,11 +76,11 @@ void usnd::CBaseProgInstrs::fs_vReadInt(CProgExecContext &ro_Context, int &ri_Va
         ro_Context.m_uiCodePos += 6;
         return;
     }
-    case 9:
-    case 10:
+    case eOperandGlobalVar:
+    case eOperandGlobalVarConst:
     {
         bool bOk = false;
-        CVarAccess *poAccess = ro_Context.m_poVarAccess4C;
+        CVarAccess *poAccess = ro_Context.m_poGlobVarAcc;
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
         ro_Context.m_uiCodePos += 6;
@@ -102,11 +102,11 @@ void usnd::CBaseProgInstrs::fs_vReadInt(CProgExecContext &ro_Context, int &ri_Va
         }
         return;
     }
-    case 11:
-    case 12:
+    case eOperandOwnerVar:
+    case eOperandOwnerVarConst:
     {
         bool bOk = false;
-        CVarAccess *poAccess = ro_Context.m_poVarAccess50;
+        CVarAccess *poAccess = ro_Context.m_poOwnerVarAcc;
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
         ro_Context.m_uiCodePos += 6;
@@ -152,7 +152,7 @@ void usnd::CBaseProgInstrs::fs_vReadFloat(CProgExecContext &ro_Context, float &r
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandLocal:
-    case 14:
+    case eOperandLocalConst:
     {
         float fValue = *(float *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
 
@@ -161,7 +161,7 @@ void usnd::CBaseProgInstrs::fs_vReadFloat(CProgExecContext &ro_Context, float &r
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandProgGlobal:
-    case 8:
+    case eOperandProgGlobalConst:
     {
         float fValue = *(float *)&ro_Context.m_p_ucGlobals[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
 
@@ -178,14 +178,14 @@ void usnd::CBaseProgInstrs::fs_vReadFloat(CProgExecContext &ro_Context, float &r
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandOutParam:
-    case 18:
+    case eOperandOutParamConst:
     {
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
         bool bOk = false;
 
         switch (((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_eType)
         {
-        case 1:
+        case eOutParamPointer:
         {
             float oValue = *(float *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
 
@@ -193,7 +193,7 @@ void usnd::CBaseProgInstrs::fs_vReadFloat(CProgExecContext &ro_Context, float &r
             bOk = true;
             break;
         }
-        case 2:
+        case eOutParamVar:
         {
             TTypedVar<float> *poVar = (TTypedVar<float> *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
 
@@ -212,11 +212,11 @@ void usnd::CBaseProgInstrs::fs_vReadFloat(CProgExecContext &ro_Context, float &r
         ro_Context.m_uiCodePos += 6;
         return;
     }
-    case 9:
-    case 10:
+    case eOperandGlobalVar:
+    case eOperandGlobalVarConst:
     {
         bool bOk = false;
-        CVarAccess *poAccess = ro_Context.m_poVarAccess4C;
+        CVarAccess *poAccess = ro_Context.m_poGlobVarAcc;
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
         ro_Context.m_uiCodePos += 6;
@@ -237,11 +237,11 @@ void usnd::CBaseProgInstrs::fs_vReadFloat(CProgExecContext &ro_Context, float &r
         }
         return;
     }
-    case 11:
-    case 12:
+    case eOperandOwnerVar:
+    case eOperandOwnerVarConst:
     {
         bool bOk = false;
-        CVarAccess *poAccess = ro_Context.m_poVarAccess50;
+        CVarAccess *poAccess = ro_Context.m_poOwnerVarAcc;
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
         ro_Context.m_uiCodePos += 6;
@@ -282,7 +282,7 @@ void usnd::CBaseProgInstrs::fs_vReadString(CProgExecContext &ro_Context, const c
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandLocal:
-    case 14:
+    case eOperandLocalConst:
     {
         sstring *poString = *(sstring **)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
 
@@ -294,7 +294,7 @@ void usnd::CBaseProgInstrs::fs_vReadString(CProgExecContext &ro_Context, const c
         return;
     }
     case eOperandProgGlobal:
-    case 8:
+    case eOperandProgGlobalConst:
     {
         sstring *poString = *(sstring **)&ro_Context.m_p_ucGlobals[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
 
@@ -310,18 +310,18 @@ void usnd::CBaseProgInstrs::fs_vReadString(CProgExecContext &ro_Context, const c
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandOutParam:
-    case 18:
+    case eOperandOutParamConst:
     {
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
         bool bOk = false;
 
         switch (((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_eType)
         {
-        case 1:
+        case eOutParamPointer:
             rcz_Value = (*(sstring **)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue)->c_str();
             bOk = true;
             break;
-        case 2:
+        case eOutParamVar:
         {
             TTypedVar<sstring> *poVar = (TTypedVar<sstring> *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
 
@@ -340,11 +340,11 @@ void usnd::CBaseProgInstrs::fs_vReadString(CProgExecContext &ro_Context, const c
         ro_Context.m_uiCodePos += 6;
         return;
     }
-    case 9:
-    case 10:
+    case eOperandGlobalVar:
+    case eOperandGlobalVarConst:
     {
         bool bOk = false;
-        CVarAccess *poAccess = ro_Context.m_poVarAccess4C;
+        CVarAccess *poAccess = ro_Context.m_poGlobVarAcc;
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
         ro_Context.m_uiCodePos += 6;
@@ -365,11 +365,11 @@ void usnd::CBaseProgInstrs::fs_vReadString(CProgExecContext &ro_Context, const c
         }
         return;
     }
-    case 11:
-    case 12:
+    case eOperandOwnerVar:
+    case eOperandOwnerVarConst:
     {
         bool bOk = false;
-        CVarAccess *poAccess = ro_Context.m_poVarAccess50;
+        CVarAccess *poAccess = ro_Context.m_poOwnerVarAcc;
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
         ro_Context.m_uiCodePos += 6;
@@ -431,12 +431,12 @@ void usnd::CBaseProgInstrs::fs_vReadObj(CProgExecContext &ro_Context, CResObj *&
     switch (uwOperand)
     {
     case eOperandLocal:
-    case 14:
+    case eOperandLocalConst:
         rpo_Value = *(CResObj **)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandProgGlobal:
-    case 8:
+    case eOperandProgGlobalConst:
         rpo_Value = *(CResObj **)&ro_Context.m_p_ucGlobals[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
         ro_Context.m_uiCodePos += 6;
         return;
@@ -445,18 +445,18 @@ void usnd::CBaseProgInstrs::fs_vReadObj(CProgExecContext &ro_Context, CResObj *&
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandOutParam:
-    case 18:
+    case eOperandOutParamConst:
     {
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
         bool bNull = true;
 
         switch (((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_eType)
         {
-        case 1:
+        case eOutParamPointer:
             rpo_Value = *(CResObj **)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
             bNull = rpo_Value == 0;
             break;
-        case 2:
+        case eOutParamVar:
             rpo_Value = ((CObjectVar *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue)->f_poGetValue();
             bNull = false;
             break;
@@ -466,10 +466,10 @@ void usnd::CBaseProgInstrs::fs_vReadObj(CProgExecContext &ro_Context, CResObj *&
         ro_Context.m_uiCodePos += 6;
         return;
     }
-    case 9:
-    case 10:
+    case eOperandGlobalVar:
+    case eOperandGlobalVarConst:
     {
-        CVarAccess *poAccess = ro_Context.m_poVarAccess4C;
+        CVarAccess *poAccess = ro_Context.m_poGlobVarAcc;
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
         bool bOk = false;
 
@@ -489,10 +489,10 @@ void usnd::CBaseProgInstrs::fs_vReadObj(CProgExecContext &ro_Context, CResObj *&
             rpo_Value = 0;
         return;
     }
-    case 11:
-    case 12:
+    case eOperandOwnerVar:
+    case eOperandOwnerVarConst:
     {
-        CVarAccess *poAccess = ro_Context.m_poVarAccess50;
+        CVarAccess *poAccess = ro_Context.m_poOwnerVarAcc;
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
         bool bOk = false;
 
@@ -532,12 +532,12 @@ void usnd::CBaseProgInstrs::fs_vReadChar(CProgExecContext &ro_Context, unsigned 
         ro_Context.m_uiCodePos += 3;
         return;
     case eOperandLocal:
-    case 14:
+    case eOperandLocalConst:
         ruc_Value = *(unsigned char *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandProgGlobal:
-    case 8:
+    case eOperandProgGlobalConst:
         ruc_Value = *(unsigned char *)&ro_Context.m_p_ucGlobals[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
         ro_Context.m_uiCodePos += 6;
         return;
@@ -546,21 +546,21 @@ void usnd::CBaseProgInstrs::fs_vReadChar(CProgExecContext &ro_Context, unsigned 
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandOutParam:
-    case 18:
+    case eOperandOutParamConst:
     {
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
         bool bOk = false;
 
         switch (((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_eType)
         {
-        case 1:
+        case eOutParamPointer:
         {
             unsigned char *p_ucValue = (unsigned char *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
             ruc_Value = *p_ucValue;
             bOk = true;
             break;
         }
-        case 2:
+        case eOutParamVar:
         {
             TTypedVar<char> *poVar = (TTypedVar<char> *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
 
@@ -579,11 +579,11 @@ void usnd::CBaseProgInstrs::fs_vReadChar(CProgExecContext &ro_Context, unsigned 
         ro_Context.m_uiCodePos += 6;
         return;
     }
-    case 9:
-    case 10:
+    case eOperandGlobalVar:
+    case eOperandGlobalVarConst:
     {
         bool bOk = false;
-        CVarAccess *poAccess = ro_Context.m_poVarAccess4C;
+        CVarAccess *poAccess = ro_Context.m_poGlobVarAcc;
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
         ro_Context.m_uiCodePos += 6;
@@ -604,11 +604,11 @@ void usnd::CBaseProgInstrs::fs_vReadChar(CProgExecContext &ro_Context, unsigned 
         }
         return;
     }
-    case 11:
-    case 12:
+    case eOperandOwnerVar:
+    case eOperandOwnerVarConst:
     {
         bool bOk = false;
-        CVarAccess *poAccess = ro_Context.m_poVarAccess50;
+        CVarAccess *poAccess = ro_Context.m_poOwnerVarAcc;
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
         ro_Context.m_uiCodePos += 6;
@@ -649,12 +649,12 @@ void usnd::CBaseProgInstrs::fs_vReadBool(CProgExecContext &ro_Context, bool &rb_
         ro_Context.m_uiCodePos += 3;
         return;
     case eOperandLocal:
-    case 14:
+    case eOperandLocalConst:
         rb_Value = *(unsigned char *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]] != 0;
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandProgGlobal:
-    case 8:
+    case eOperandProgGlobalConst:
         rb_Value = *(unsigned char *)&ro_Context.m_p_ucGlobals[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]] != 0;
         ro_Context.m_uiCodePos += 6;
         return;
@@ -663,21 +663,21 @@ void usnd::CBaseProgInstrs::fs_vReadBool(CProgExecContext &ro_Context, bool &rb_
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandOutParam:
-    case 18:
+    case eOperandOutParamConst:
     {
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
         bool bOk = false;
 
         switch (((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_eType)
         {
-        case 1:
+        case eOutParamPointer:
         {
             unsigned char *p_ucValue = (unsigned char *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
             rb_Value = *p_ucValue != 0;
             bOk = true;
             break;
         }
-        case 2:
+        case eOutParamVar:
         {
             TTypedVar<bool> *poVar = (TTypedVar<bool> *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
 
@@ -697,11 +697,11 @@ void usnd::CBaseProgInstrs::fs_vReadBool(CProgExecContext &ro_Context, bool &rb_
         ro_Context.m_uiCodePos += 6;
         return;
     }
-    case 9:
-    case 10:
+    case eOperandGlobalVar:
+    case eOperandGlobalVarConst:
     {
         bool bOk = false;
-        CVarAccess *poAccess = ro_Context.m_poVarAccess4C;
+        CVarAccess *poAccess = ro_Context.m_poGlobVarAcc;
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
         ro_Context.m_uiCodePos += 6;
@@ -723,11 +723,11 @@ void usnd::CBaseProgInstrs::fs_vReadBool(CProgExecContext &ro_Context, bool &rb_
         }
         return;
     }
-    case 11:
-    case 12:
+    case eOperandOwnerVar:
+    case eOperandOwnerVarConst:
     {
         bool bOk = false;
-        CVarAccess *poAccess = ro_Context.m_poVarAccess50;
+        CVarAccess *poAccess = ro_Context.m_poOwnerVarAcc;
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
         ro_Context.m_uiCodePos += 6;
@@ -769,12 +769,12 @@ void usnd::CBaseProgInstrs::fs_vReadEnum(CProgExecContext &ro_Context, unsigned 
         ro_Context.m_uiCodePos += 4;
         return;
     case eOperandLocal:
-    case 14:
+    case eOperandLocalConst:
         ruw_Value = *(unsigned short *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandProgGlobal:
-    case 8:
+    case eOperandProgGlobalConst:
         ruw_Value = *(unsigned short *)&ro_Context.m_p_ucGlobals[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
         ro_Context.m_uiCodePos += 6;
         return;
@@ -783,14 +783,14 @@ void usnd::CBaseProgInstrs::fs_vReadEnum(CProgExecContext &ro_Context, unsigned 
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandOutParam:
-    case 18:
+    case eOperandOutParamConst:
     {
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
         bool bOk = false;
 
         switch (((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_eType)
         {
-        case 1:
+        case eOutParamPointer:
         {
             unsigned short oValue = *(unsigned short *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
 
@@ -820,12 +820,12 @@ void usnd::CBaseProgInstrs::fs_vReadStringRef(CProgExecContext &ro_Context, sstr
     switch (*(unsigned short *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos])
     {
     case eOperandLocal:
-    case 14:
+    case eOperandLocalConst:
         rpo_Value = *(sstring **)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
         ro_Context.m_uiCodePos += 6;
         break;
     case eOperandProgGlobal:
-    case 8:
+    case eOperandProgGlobalConst:
         rpo_Value = *(sstring **)&ro_Context.m_p_ucGlobals[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
         ro_Context.m_uiCodePos += 6;
         break;
@@ -844,13 +844,13 @@ void usnd::CBaseProgInstrs::fs_vReadResId(CProgExecContext &ro_Context, CUUID &r
 {
     switch (*(unsigned short *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos])
     {
-    case 19:
+    case eOperandResId:
         ro_Value.m_uiHighWord = fn_oReadValue<unsigned int>(ro_Context.m_p_ucCode, ro_Context.m_uiCodePos + 2);
         ro_Value.m_uiLowWord = fn_oReadValue<unsigned int>(ro_Context.m_p_ucCode, ro_Context.m_uiCodePos + 6);
         ro_Context.m_uiCodePos += 10;
         return;
     case eOperandLocal:
-    case 14:
+    case eOperandLocalConst:
     {
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
@@ -860,7 +860,7 @@ void usnd::CBaseProgInstrs::fs_vReadResId(CProgExecContext &ro_Context, CUUID &r
         return;
     }
     case eOperandProgGlobal:
-    case 8:
+    case eOperandProgGlobalConst:
     {
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
@@ -879,20 +879,20 @@ void usnd::CBaseProgInstrs::fs_vReadResId(CProgExecContext &ro_Context, CUUID &r
         return;
     }
     case eOperandOutParam:
-    case 18:
+    case eOperandOutParamConst:
     {
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
         bool bOk = false;
 
         switch (((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_eType)
         {
-        case 1:
+        case eOutParamPointer:
 
             ro_Value.m_uiHighWord = **(unsigned int **)&ro_Context.m_p_ucParams[iOffset + 4];
             ro_Value.m_uiLowWord = **(unsigned int **)&ro_Context.m_p_ucParams[iOffset + 8];
             bOk = true;
             break;
-        case 2:
+        case eOutParamVar:
         {
             CResIdVar *poVar = (CResIdVar *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
 
@@ -909,10 +909,10 @@ void usnd::CBaseProgInstrs::fs_vReadResId(CProgExecContext &ro_Context, CUUID &r
         ro_Context.m_uiCodePos += 6;
         return;
     }
-    case 9:
-    case 10:
+    case eOperandGlobalVar:
+    case eOperandGlobalVarConst:
     {
-        CVarAccess *poAccess = ro_Context.m_poVarAccess4C;
+        CVarAccess *poAccess = ro_Context.m_poGlobVarAcc;
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
         bool bOk = false;
 
@@ -932,10 +932,10 @@ void usnd::CBaseProgInstrs::fs_vReadResId(CProgExecContext &ro_Context, CUUID &r
             ro_Value = CUUID::ms_NULL;
         return;
     }
-    case 11:
-    case 12:
+    case eOperandOwnerVar:
+    case eOperandOwnerVarConst:
     {
-        CVarAccess *poAccess = ro_Context.m_poVarAccess50;
+        CVarAccess *poAccess = ro_Context.m_poOwnerVarAcc;
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
         bool bOk = false;
 

@@ -24,12 +24,12 @@ bool usnd::CFloatPtr::f_bWriteAccess(void)
             iOffset = *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2];
             switch (((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_eType)
             {
-                case 1:
+                case eOutParamPointer:
                     m_p_fValue = (float *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
                     m_bIsVar = false;
                     m_roContext.m_uiCodePos += 6;
                     return m_p_fValue ? true : false;
-                case 2:
+                case eOutParamVar:
                     m_poVar = (TTypedVar<float> *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
                     m_roContext.m_uiCodePos += 6;
                     if (m_poVar && m_poVar->m_poType->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)m_poVar->m_poType)->f_eGetBaseType() == CBaseVarType::eFloat)
@@ -43,11 +43,11 @@ bool usnd::CFloatPtr::f_bWriteAccess(void)
                     break;
             }
             break;
-        case 9:
-            poAccess = m_roContext.m_poVarAccess4C;
+        case eOperandGlobalVar:
+            poAccess = m_roContext.m_poGlobVarAcc;
             goto Access;
-        case 11:
-            poAccess = m_roContext.m_poVarAccess50;
+        case eOperandOwnerVar:
+            poAccess = m_roContext.m_poOwnerVarAcc;
         Access:
             iOffset = *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2];
             m_roContext.m_uiCodePos += 6;
@@ -107,7 +107,7 @@ bool usnd::CFloatPtr::f_bReadWriteAccess(float &rf_Value)
             iOffset = *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2];
             switch (((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_eType)
             {
-                case 1:
+                case eOutParamPointer:
                     m_p_fValue = (float *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
                     m_bIsVar = false;
                     m_roContext.m_uiCodePos += 6;
@@ -119,7 +119,7 @@ bool usnd::CFloatPtr::f_bReadWriteAccess(float &rf_Value)
                     else
                         rf_Value = 0.0f;
                     return m_p_fValue != 0;
-                case 2:
+                case eOutParamVar:
                     m_poVar = (TTypedVar<float> *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
                     m_roContext.m_uiCodePos += 6;
                     m_bIsVar = false;
@@ -132,8 +132,8 @@ bool usnd::CFloatPtr::f_bReadWriteAccess(float &rf_Value)
                     return false;
             }
             return false;
-        case 9:
-            poAccess = m_roContext.m_poVarAccess4C;
+        case eOperandGlobalVar:
+            poAccess = m_roContext.m_poGlobVarAcc;
             iOffset = *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2];
             m_roContext.m_uiCodePos += 6;
             rf_Value = 0.0f;
@@ -159,8 +159,8 @@ bool usnd::CFloatPtr::f_bReadWriteAccess(float &rf_Value)
             }
             rf_Value = m_poVar->f_oGetValue();
             return true;
-        case 11:
-            poAccess = m_roContext.m_poVarAccess50;
+        case eOperandOwnerVar:
+            poAccess = m_roContext.m_poOwnerVarAcc;
             iOffset = *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2];
             m_roContext.m_uiCodePos += 6;
             if (!poAccess)

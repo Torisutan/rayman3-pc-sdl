@@ -13,6 +13,7 @@ namespace usnd
 {
 class CResObj;
 
+// what follows an instruction; the Const kinds are only read
 enum tdeOperand
 {
     eOperandInt = 1,
@@ -22,10 +23,25 @@ enum tdeOperand
     eOperandEnum = 5,
     eOperandString = 6,
     eOperandProgGlobal = 7,
+    eOperandProgGlobalConst = 8,
+    eOperandGlobalVar = 9,
+    eOperandGlobalVarConst = 10,
+    eOperandOwnerVar = 11,
+    eOperandOwnerVarConst = 12,
     eOperandLocal = 13,
+    eOperandLocalConst = 14,
     eOperandOutParam = 15,
     eOperandParam = 16,
-    eOperandHdlr = 17
+    eOperandHdlr = 17,
+    eOperandOutParamConst = 18,
+    eOperandResId = 19
+};
+
+// what an output parameter points to
+enum tdeOutParam
+{
+    eOutParamPointer = 1,
+    eOutParamVar = 2
 };
 
 class CProgExecContextAllocator
@@ -76,15 +92,15 @@ public:
     void f_vSetProgramContext(CProgramContext &ro_Context)
     {
         m_poContext = &ro_Context;
-        m_poVarAccess50 = ro_Context.m_poOwnerVarAcc;
-        m_poVarAccess4C = ro_Context.m_poGlobVarAcc;
+        m_poOwnerVarAcc = ro_Context.m_poOwnerVarAcc;
+        m_poGlobVarAcc = ro_Context.m_poGlobVarAcc;
     }
     void f_vShareProgram(CProgExecContext &ro_Context);
     bool f_bSetForFn(CProgExecContext &ro_Context, unsigned int uiFn);
-    CProgExecContext(CResObj &ro_ResObj, const tdpfn_poGetFn &ro_pfnGetFn, CVarAccess *poVarAccess4C = NULL, CVarAccess *poVarAccess50 = NULL)
+    CProgExecContext(CResObj &ro_ResObj, const tdpfn_poGetFn &ro_pfnGetFn, CVarAccess *poGlobVarAcc = NULL, CVarAccess *poOwnerVarAcc = NULL)
         : m_ro_pfnGetFn(ro_pfnGetFn), m_poHdlrMgr(0), m_uiStackPos(0), m_uiCodePos(0), m_uiCallerBasePos(0), m_p_ucStack(0), m_czStrings(0),
           m_p_ucGlobals(0), m_p_ucCode(0), m_p_ucProgram(0), m_uiCodeSize(0), m_uiStackSize(0), m_poContext(0), m_poResObj(&ro_ResObj),
-          m_p_ucParams(0), m_uiBasePos(0), m_poCaller(0), m_poVarAccess4C(poVarAccess4C), m_poVarAccess50(poVarAccess50)
+          m_p_ucParams(0), m_uiBasePos(0), m_poCaller(0), m_poGlobVarAcc(poGlobVarAcc), m_poOwnerVarAcc(poOwnerVarAcc)
     {
     }
 
@@ -108,8 +124,8 @@ public:
     unsigned char       *m_p_ucParams;
     unsigned int         m_uiBasePos;
     CProgExecContext    *m_poCaller;
-    CVarAccess          *m_poVarAccess4C;
-    CVarAccess          *m_poVarAccess50;
+    CVarAccess          *m_poGlobVarAcc;
+    CVarAccess          *m_poOwnerVarAcc;
 };
 
 class CLeftValuePtr
@@ -206,6 +222,37 @@ public:
 };
 
 typedef void (*tdpfn_vLibFn)(CProgExecContext &ro_Context, unsigned char *p_ucParams);
+
+// numbers of the library functions in the compiled scripts
+enum tdeLibFunction
+{
+    eLib_vRandom = 1,
+    eLib_vfRandom = 2,
+    eLib_vOutputDebugString = 3,
+    eLib_vCreateRes = 4,
+    eLib_vfAbs = 5,
+    eLib_viAbs = 6,
+    eLib_vfMod = 7,
+    eLib_viMod = 8,
+    eLib_vfInt2Float = 9,
+    eLib_vfPitchFromHalfTone = 10,
+    eLib_viSetTimer = 11,
+    eLib_vKillTimer = 12,
+    eLib_vfFloor = 13,
+    eLib_viFloor = 14,
+    eLib_vfCos = 15,
+    eLib_vfSin = 16,
+    eLib_vfLog10 = 17,
+    eLib_vfLog = 18,
+    eLib_vfExp = 19,
+    eLib_vroGetThis = 20,
+    eLib_vfPow = 21,
+    eLib_viGetTime = 22,
+    eLib_vatoi = 23,
+    eLib_vsLeft = 24,
+    eLib_vsRight = 25,
+    eLib_vsMid = 26
+};
 
 class CProgExecLib
 {

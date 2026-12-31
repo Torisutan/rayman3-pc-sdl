@@ -237,12 +237,12 @@ void usnd::CProgInstrs::fs_vAssignHdlrPtr(CProgExecContext &ro_Context)
         break;
     }
     case eOperandLocal:
-    case 14:
+    case eOperandLocalConst:
         *(CHandler **)&p_ucBase[uiOffset] = *(CHandler **)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - ro_Context.f_iGetOperand()];
         ro_Context.m_uiCodePos += 6;
         break;
     case eOperandProgGlobal:
-    case 8:
+    case eOperandProgGlobalConst:
         *(CHandler **)&p_ucBase[uiOffset] = *(CHandler **)&ro_Context.m_p_ucGlobals[ro_Context.f_iGetOperand()];
         ro_Context.m_uiCodePos += 6;
         break;
@@ -1362,7 +1362,7 @@ void usnd::CProgInstrs::fs_vNotInt(CProgExecContext &ro_Context)
 
 void usnd::CProgInstrs::fs_vProcCall(CProgExecContext &ro_Context)
 {
-    CProgExecContext oContext(*ro_Context.m_poResObj, ro_Context.m_ro_pfnGetFn, ro_Context.m_poVarAccess4C, ro_Context.m_poVarAccess50);
+    CProgExecContext oContext(*ro_Context.m_poResObj, ro_Context.m_ro_pfnGetFn, ro_Context.m_poGlobVarAcc, ro_Context.m_poOwnerVarAcc);
     unsigned int uiFn = *(unsigned int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
     ro_Context.m_uiCodePos += 6;

@@ -572,9 +572,9 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         gp_DEMO_CurrentPosInMemory += 2;
         xParameter = fn_fUncompressNumber(uwShort);
         hVisualMaterial = fn_hGetVisualMaterialFromIndex(uwMaterialIndex);
-        if (PartType != 110)
+        if (PartType != AGO_C_ulFrame)
         {
-            if (PartType == 125 && !(stPosition.xY < 50.0))
+            if (PartType == AGO_C_ulIcon && !(stPosition.xY < 50.0))
             {
                 stPosition.xY += 100.0;
                 stDirection.xY += 100.0;

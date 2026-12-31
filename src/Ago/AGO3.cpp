@@ -4914,7 +4914,7 @@ extern "C" void AGO3_ReInit(unsigned int dwHandle, unsigned int dwPartNumber, MT
         {
             g_bReInitAGO = 1;
             g_dwAGOHandle = dwHandle;
-            AGO3_vAddPart(dwPartNumber - 10000, pPosition, pDirection, pMat1, fParameter, NULL, NULL, NULL, 0.0f);
+            AGO3_vAddPart(dwPartNumber - AGO_C_ulFirstAGO3, pPosition, pDirection, pMat1, fParameter, NULL, NULL, NULL, 0.0f);
             g_bReInitAGO = 0;
             break;
         }

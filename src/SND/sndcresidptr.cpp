@@ -29,12 +29,12 @@ bool usnd::CResIdPtr::f_bWriteAccess(void)
             m_roContext.m_uiCodePos += 6;
             switch (((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_eType)
             {
-                case 1:
+                case eOutParamPointer:
                     m_poValue = (CUUID *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
                     m_bIsVar = false;
                     bReturn = m_poValue != 0;
                     break;
-                case 2:
+                case eOutParamVar:
                     m_poVar = (CResIdVar *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
                     if (!m_poVar)
                         bReturn = false;
@@ -51,8 +51,8 @@ bool usnd::CResIdPtr::f_bWriteAccess(void)
                     break;
             }
             break;
-        case 9:
-            poAccess = m_roContext.m_poVarAccess4C;
+        case eOperandGlobalVar:
+            poAccess = m_roContext.m_poGlobVarAcc;
             iOffset = *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2];
             bReturn = true;
             m_roContext.m_uiCodePos += 6;
@@ -75,8 +75,8 @@ bool usnd::CResIdPtr::f_bWriteAccess(void)
                 }
             }
             break;
-        case 11:
-            poAccess = m_roContext.m_poVarAccess50;
+        case eOperandOwnerVar:
+            poAccess = m_roContext.m_poOwnerVarAcc;
             iOffset = *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2];
             m_roContext.m_uiCodePos += 6;
             if (!poAccess)

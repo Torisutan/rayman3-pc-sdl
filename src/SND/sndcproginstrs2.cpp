@@ -224,14 +224,14 @@ void usnd::CProgInstrs2::fs_vPushRef(CProgExecContext &ro_Context)
     {
         unsigned char *p_ucValue = &ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - ro_Context.f_iGetOperand()];
 
-        fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, 1);
+        fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, eOutParamPointer);
         fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos + 4, p_ucValue);
         ro_Context.m_uiStackPos += 8;
         ro_Context.m_uiCodePos += 6;
         break;
     }
     case eOperandProgGlobal:
-        fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, 1);
+        fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, eOutParamPointer);
         fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos + 4, &ro_Context.m_p_ucGlobals[ro_Context.f_iGetOperand()]);
         ro_Context.m_uiStackPos += 8;
         ro_Context.m_uiCodePos += 6;
@@ -251,9 +251,9 @@ void usnd::CProgInstrs2::fs_vPushRef(CProgExecContext &ro_Context)
         ro_Context.m_uiCodePos += 6;
         break;
     }
-    case 9:
+    case eOperandGlobalVar:
     {
-        CVarAccess *poAccess = ro_Context.m_poVarAccess4C;
+        CVarAccess *poAccess = ro_Context.m_poGlobVarAcc;
         int         iOffset = ro_Context.f_iGetOperand();
         CVar       *poVar = NULL;
 
@@ -266,22 +266,22 @@ void usnd::CProgInstrs2::fs_vPushRef(CProgExecContext &ro_Context)
         }
         if (poVar)
         {
-            fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, 2);
+            fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, eOutParamVar);
             fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos + 4, poVar);
             ro_Context.m_uiStackPos += 8;
         }
         else
         {
             fs_vError(ro_Context, "formal param: illegal global reference");
-            fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, 1);
+            fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, eOutParamPointer);
             fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos + 4, (void *)NULL);
             ro_Context.m_uiStackPos += 8;
         }
         break;
     }
-    case 11:
+    case eOperandOwnerVar:
     {
-        CVarAccess *poAccess = ro_Context.m_poVarAccess50;
+        CVarAccess *poAccess = ro_Context.m_poOwnerVarAcc;
         int         iOffset = ro_Context.f_iGetOperand();
         CVar       *poVar = NULL;
 
@@ -294,14 +294,14 @@ void usnd::CProgInstrs2::fs_vPushRef(CProgExecContext &ro_Context)
         }
         if (poVar)
         {
-            fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, 2);
+            fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, eOutParamVar);
             fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos + 4, poVar);
             ro_Context.m_uiStackPos += 8;
         }
         else
         {
             fs_vError(ro_Context, "illegal owner reference");
-            fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, 1);
+            fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, eOutParamPointer);
             fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos + 4, (void *)NULL);
             ro_Context.m_uiStackPos += 8;
         }
@@ -309,7 +309,7 @@ void usnd::CProgInstrs2::fs_vPushRef(CProgExecContext &ro_Context)
     }
     default:
         fs_vError(ro_Context, "formal parameter: illegal reference");
-        fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, 1);
+        fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, eOutParamPointer);
         fn_vWriteValue(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos + 4, (void *)NULL);
         ro_Context.m_uiStackPos += 8;
         ro_Context.m_uiCodePos += 6;

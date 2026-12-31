@@ -27,7 +27,7 @@ bool usnd::CObjPtr::f_bWriteAccess(void)
             m_roContext.m_uiCodePos += 6;
             switch (((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_eType)
             {
-                case 1:
+                case eOutParamPointer:
                     m_ppoValue = (CResObj **)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
                     m_bIsObjVar = false;
                     bReturn = m_ppoValue != 0;
@@ -37,7 +37,7 @@ bool usnd::CObjPtr::f_bWriteAccess(void)
                         m_bIsObjVar = false;
                     }
                     return bReturn;
-                case 2:
+                case eOutParamVar:
                     m_poVar = (CVar *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
                     if (m_poVar && m_poVar->m_poType->f_eGetType() == CSndVarType::eObjVar)
                     {
@@ -51,8 +51,8 @@ bool usnd::CObjPtr::f_bWriteAccess(void)
             m_ppoValue = 0;
             m_bIsObjVar = false;
             return false;
-        case 9:
-            poAccess = m_roContext.m_poVarAccess4C;
+        case eOperandGlobalVar:
+            poAccess = m_roContext.m_poGlobVarAcc;
             iOffset = *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2];
             m_roContext.m_uiCodePos += 6;
             if (poAccess)
@@ -66,8 +66,8 @@ bool usnd::CObjPtr::f_bWriteAccess(void)
             m_ppoValue = 0;
             m_bIsObjVar = false;
             return false;
-        case 11:
-            poAccess = m_roContext.m_poVarAccess50;
+        case eOperandOwnerVar:
+            poAccess = m_roContext.m_poOwnerVarAcc;
             iOffset = *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2];
             m_roContext.m_uiCodePos += 6;
             if (poAccess)

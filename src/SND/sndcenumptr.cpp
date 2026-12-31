@@ -25,7 +25,7 @@ bool usnd::CEnumPtr::f_bWriteAccess(void)
             iOffset = *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2];
             switch (((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_eType)
             {
-                case 1:
+                case eOutParamPointer:
                     m_p_uwValue = (unsigned short *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
                     m_bIsVar = false;
                     m_roContext.m_uiCodePos += 6;

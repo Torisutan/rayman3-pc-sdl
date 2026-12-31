@@ -9,57 +9,57 @@ tdpfn_vLibFn usnd::CProgExecLib::fs_poGetFn(unsigned int uiFn)
 {
     switch (uiFn)
     {
-        case 1:
+        case eLib_vRandom:
             return fs_vRandom;
-        case 2:
+        case eLib_vfRandom:
             return fs_vfRandom;
-        case 3:
+        case eLib_vOutputDebugString:
             return fs_vOutputDebugString;
-        case 4:
+        case eLib_vCreateRes:
             return fs_vCreateRes;
-        case 5:
+        case eLib_vfAbs:
             return fs_vfAbs;
-        case 6:
+        case eLib_viAbs:
             return fs_viAbs;
-        case 7:
+        case eLib_vfMod:
             return fs_vfMod;
-        case 8:
+        case eLib_viMod:
             return fs_viMod;
-        case 9:
+        case eLib_vfInt2Float:
             return fs_vfInt2Float;
-        case 10:
+        case eLib_vfPitchFromHalfTone:
             return fs_vfPitchFromHalfTone;
-        case 11:
+        case eLib_viSetTimer:
             return fs_viSetTimer;
-        case 12:
+        case eLib_vKillTimer:
             return fs_vKillTimer;
-        case 13:
+        case eLib_vfFloor:
             return fs_vfFloor;
-        case 14:
+        case eLib_viFloor:
             return fs_viFloor;
-        case 15:
+        case eLib_vfCos:
             return fs_vfCos;
-        case 16:
+        case eLib_vfSin:
             return fs_vfSin;
-        case 17:
+        case eLib_vfLog10:
             return fs_vfLog10;
-        case 18:
+        case eLib_vfLog:
             return fs_vfLog;
-        case 19:
+        case eLib_vfExp:
             return fs_vfExp;
-        case 20:
+        case eLib_vroGetThis:
             return fs_vroGetThis;
-        case 21:
+        case eLib_vfPow:
             return fs_vfPow;
-        case 22:
+        case eLib_viGetTime:
             return fs_viGetTime;
-        case 23:
+        case eLib_vatoi:
             return fs_vatoi;
-        case 24:
+        case eLib_vsLeft:
             return fs_vsLeft;
-        case 25:
+        case eLib_vsRight:
             return fs_vsRight;
-        case 26:
+        case eLib_vsMid:
             return fs_vsMid;
     }
     return 0;

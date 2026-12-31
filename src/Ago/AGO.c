@@ -2790,15 +2790,15 @@ void AGO_vAddParticle(unsigned int PartType, struct MTH3D_tdstVector_ *p_stPosit
         HasAGO2BeenInit = 1;
         AGO2_vFirstInitAndRegisterAGO2Types();
     }
-    if (PartType >= 10000)
+    if (PartType >= AGO_C_ulFirstAGO3)
     {
         if (AGO_bPrevAGOWasExtraParam)
         {
-            AGO3_vAddPart(PartType - 10000, p_stPosition, p_stDirection, hVisualMaterial, parameter, (struct MTH3D_tdstVector_ *)AGO_gExtraParameter1, (struct MTH3D_tdstVector_ *)AGO_gExtraParameter2, (struct MTH3D_tdstVector_ *)AGO_gExtraMaterial, AGO_gExtraFloatParameter);
+            AGO3_vAddPart(PartType - AGO_C_ulFirstAGO3, p_stPosition, p_stDirection, hVisualMaterial, parameter, (struct MTH3D_tdstVector_ *)AGO_gExtraParameter1, (struct MTH3D_tdstVector_ *)AGO_gExtraParameter2, (struct MTH3D_tdstVector_ *)AGO_gExtraMaterial, AGO_gExtraFloatParameter);
             AGO_bPrevAGOWasExtraParam = 0;
         }
         else
-            AGO3_vAddPart(PartType - 10000, p_stPosition, p_stDirection, hVisualMaterial, parameter, NULL, NULL, NULL, 0.0f);
+            AGO3_vAddPart(PartType - AGO_C_ulFirstAGO3, p_stPosition, p_stDirection, hVisualMaterial, parameter, NULL, NULL, NULL, 0.0f);
         return;
     }
 
@@ -2806,7 +2806,7 @@ void AGO_vAddParticle(unsigned int PartType, struct MTH3D_tdstVector_ *p_stPosit
     Copy_a3f_Array(Direction, p_stDirection);
     if (EngineIsFrozen() || fn_bIsEngineInPause())
     {
-        if (PartType != 110 && PartType != 125 && PartType != 120 && PartType != 50 && PartType != 4600 && PartType != 4601)
+        if (PartType != AGO_C_ulFrame && PartType != AGO_C_ulIcon && PartType != AGO_C_ulGauge && PartType != AGO_C_ulExtraParameters && PartType != AGO_C_ulNothing4600 && PartType != AGO_C_ulNothing4601)
             return;
     }
     switch (PartType)
@@ -3178,7 +3178,7 @@ void AGO_vAddParticle(unsigned int PartType, struct MTH3D_tdstVector_ *p_stPosit
         AGO_vAddParticleContd(PartType, p_stPosition, p_stDirection, hVisualMaterial, parameter);
         break;
     }
-    if (PartType != 50)
+    if (PartType != AGO_C_ulExtraParameters)
         AGO_bPrevAGOWasExtraParam = 0;
 }
 
@@ -3281,7 +3281,7 @@ void AGO_vAddParticleContd(unsigned int PartType, struct MTH3D_tdstVector_ *p_st
         }
     }
     break;
-    case 110:
+    case AGO_C_ulFrame:
     {
         struct AGO_Part_ *p;
         if (parameter < 0.0f)
@@ -3292,10 +3292,10 @@ void AGO_vAddParticleContd(unsigned int PartType, struct MTH3D_tdstVector_ *p_st
         if (p) p->Transparency = parameter;
     }
     break;
-    case 120:
+    case AGO_C_ulGauge:
         AddGauge(Pos, Direction, parameter, (void *)AGO_gExtraMaterial, hVisualMaterial);
         break;
-    case 125:
+    case AGO_C_ulIcon:
         if (AGO_bPrevAGOWasExtraParam)
         {
             AddIconeWithUVs(Pos, Direction, parameter, hVisualMaterial, AGO_gExtraParameter1, AGO_gExtraParameter2);
@@ -4016,9 +4016,9 @@ void AGO_vAddParticleContd(unsigned int PartType, struct MTH3D_tdstVector_ *p_st
         break;
     case 4500:
         break;
-    case 4600:
+    case AGO_C_ulNothing4600:
         break;
-    case 4601:
+    case AGO_C_ulNothing4601:
         break;
     case 4602:
         GLI_fn_vDoCompleteFadeOut(10);
