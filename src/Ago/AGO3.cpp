@@ -4131,7 +4131,7 @@ void AGO3_Transition::DisplayLoadingMessage(GLD_tdstViewportAttributes_* hVp)
 
     if (m_fTime >= m_fDelayBeforeMessage)
     {
-        p_szText = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[100].hText);
+        p_szText = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Loading].hText);
         sprintf(m_szLoadingMessage, "\\z306:%s", p_szText);
         if (p_szText)
         {

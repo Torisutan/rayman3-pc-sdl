@@ -1,6 +1,8 @@
 #ifndef __GAM_GAMEMENU2D_DISPLAYMENU2D_H__
 #define __GAM_GAMEMENU2D_DISPLAYMENU2D_H__
 
+#include "GAM/GameMenu2D/DefineMenu2D.h"
+
 #include <stddef.h>
 #include <string.h>
 
@@ -48,7 +50,7 @@ extern int g_NbLineForSelection;
 extern int g_NoValidate;
 extern int g_StartMenuPage;
 extern float g_XText;
-extern struct _tdstBinarizedDataForMenu g_aBinDataForMenu[131];
+extern struct _tdstBinarizedDataForMenu g_aBinDataForMenu[eMenuText_Number];
 extern int g_bAlbumIsWorking;
 extern int g_bAlbumLoadInProgress;
 extern struct GLI_tdstMaterial_* g_hBGMaterialForMenu2D;

@@ -222,14 +222,14 @@ char* M2D_fn_szGetQuestionIfSaveExists(char* szName)
 
     sprintf(szPath, "%s\\%s.sav", fn_szGetSaveGamePathOfUbiIni(), szName);
     if (FIL_fn_bIsFileExist(szPath))
-        return FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[106].hText);
+        return FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_SureOverwrite].hText);
     return NULL;
 }
 
 char* M2D_fn_szGetQuestionIfSnapShotExists(char* szName)
 {
     if (GLI_bDoesSnapShotExist(szName))
-        return FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[106].hText);
+        return FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_SureOverwrite].hText);
     return NULL;
 }
 
@@ -407,7 +407,7 @@ void M2D_fn_vClearNameForSavePage(void)
 
 void M2D_fn_vOpenMenu(void)
 {
-    aMenu2DPages[g_GamePage].abGrayed[2] = 0;
+    aMenu2DPages[g_GamePage].abGrayed[eGameEntry_QuitGame] = 0;
     if (!g_stEngineStructure.bEngineFrozen)
     {
         fn_vSaveEngineClock();
@@ -615,8 +615,8 @@ void fn_vInitMenuPages(void)
 
     srand(time(NULL));
 
-    g_FirstCineNameText = 9;
-    g_FirstArcadeNameText = 18;
+    g_FirstCineNameText = eMenuText_CineAndreSetsOut;
+    g_FirstArcadeNameText = eMenuText_Arcade2DMadness;
 
     M2D_fn_vInitSelectedFrameMaterial();
     fn_vR3ResetScores();
@@ -631,38 +631,38 @@ void fn_vInitMenuPages(void)
 
     g_BonusPage = 9;
     aMenu2DPages[g_BonusPage].eTypePage = eBonusTypePage;
-    strcpy(aMenu2DPages[g_BonusPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[43].hText));
-    aMenu2DPages[g_BonusPage].NbEntry = aMenu2DPages[g_BonusPage].NbSelection = 4;
-    strcpy(aMenu2DPages[g_BonusPage].aText[0], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[44].hText));
-    strcpy(aMenu2DPages[g_BonusPage].aText[1], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[45].hText));
-    strcpy(aMenu2DPages[g_BonusPage].aText[2], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[47].hText));
-    strcpy(aMenu2DPages[g_BonusPage].aText[3], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[49].hText));
+    strcpy(aMenu2DPages[g_BonusPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Bonus].hText));
+    aMenu2DPages[g_BonusPage].NbEntry = aMenu2DPages[g_BonusPage].NbSelection = eBonusEntry_Number;
+    strcpy(aMenu2DPages[g_BonusPage].aText[eBonusEntry_Arcade], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Arcade].hText));
+    strcpy(aMenu2DPages[g_BonusPage].aText[eBonusEntry_Cinematic], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Cinematic].hText));
+    strcpy(aMenu2DPages[g_BonusPage].aText[eBonusEntry_XTra], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Extra].hText));
+    strcpy(aMenu2DPages[g_BonusPage].aText[eBonusEntry_HallOfFame], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_LumsRace].hText));
     if (!g_EndOfGameIsDone)
-        aMenu2DPages[g_BonusPage].abGrayed[3] = 1;
+        aMenu2DPages[g_BonusPage].abGrayed[eBonusEntry_HallOfFame] = 1;
 
     g_GamePage = 10;
-    aMenu2DPages[10].eTypePage = eGameTypePage;
-    strcpy(aMenu2DPages[10].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[55].hText));
-    strcpy(aMenu2DPages[10].aText[0], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[51].hText));
-    strcpy(aMenu2DPages[10].aText[1], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[37].hText));
-    strcpy(aMenu2DPages[10].aText[2], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[56].hText));
-    strcpy(aMenu2DPages[10].aText[3], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[130].hText));
-    aMenu2DPages[10].NbEntry = aMenu2DPages[10].NbSelection = 4;
+    aMenu2DPages[g_GamePage].eTypePage = eGameTypePage;
+    strcpy(aMenu2DPages[g_GamePage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Game].hText));
+    strcpy(aMenu2DPages[g_GamePage].aText[eGameEntry_Options], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Options].hText));
+    strcpy(aMenu2DPages[g_GamePage].aText[eGameEntry_Load], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Load].hText));
+    strcpy(aMenu2DPages[g_GamePage].aText[eGameEntry_QuitGame], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_QuitGame].hText));
+    strcpy(aMenu2DPages[g_GamePage].aText[eGameEntry_QuitProgram], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_QuitProgram].hText));
+    aMenu2DPages[g_GamePage].NbEntry = aMenu2DPages[g_GamePage].NbSelection = eGameEntry_Number;
 
     IndSubMenuPage = g_NbMenu2DPages = 11;
     g_CurrentActionMenu2D = eActionBeginOfPage;
 
     g_OptionsPage = IndSubMenuPage;
     aMenu2DPages[g_OptionsPage].eTypePage = eOptionsTypePage;
-    strcpy(aMenu2DPages[g_OptionsPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[51].hText));
-    strcpy(aMenu2DPages[g_OptionsPage].aText[0], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[52].hText));
-    strcpy(aMenu2DPages[g_OptionsPage].aText[1], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[53].hText));
-    strcpy(aMenu2DPages[g_OptionsPage].aText[2], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[105].hText));
-    aMenu2DPages[g_OptionsPage].NbEntry = aMenu2DPages[g_OptionsPage].NbSelection = 3;
+    strcpy(aMenu2DPages[g_OptionsPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Options].hText));
+    strcpy(aMenu2DPages[g_OptionsPage].aText[eOptionsEntry_Controls], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Controls].hText));
+    strcpy(aMenu2DPages[g_OptionsPage].aText[eOptionsEntry_Audio], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Audio].hText));
+    strcpy(aMenu2DPages[g_OptionsPage].aText[eOptionsEntry_Save], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_SaveOptions].hText));
+    aMenu2DPages[g_OptionsPage].NbEntry = aMenu2DPages[g_OptionsPage].NbSelection = eOptionsEntry_Number;
 
     g_LoadPage = IndSubMenuPage + 1;
     aMenu2DPages[g_LoadPage].eTypePage = eLoadFileTypePage;
-    strcpy(aMenu2DPages[g_LoadPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[37].hText));
+    strcpy(aMenu2DPages[g_LoadPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Load].hText));
 
     g_SavePage = IndSubMenuPage + 2;
     g_PhotoMenuPage = g_SavePage;
@@ -671,78 +671,79 @@ void fn_vInitMenuPages(void)
 
     g_KeyConfigPage = IndSubMenuPage + 3;
     aMenu2DPages[g_KeyConfigPage].eTypePage = eKeyConfigTypePage;
-    strcpy(aMenu2DPages[g_KeyConfigPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[124].hText));
+    strcpy(aMenu2DPages[g_KeyConfigPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_KeyDefinition].hText));
     aMenu2DPages[g_KeyConfigPage].NbSelection = 4;
-    aMenu2DPages[g_KeyConfigPage].NbEntry = 13;
+    aMenu2DPages[g_KeyConfigPage].NbEntry = eMenuControl_Number;
 
     g_ControlMenuPage = IndSubMenuPage + 4;
     aMenu2DPages[g_ControlMenuPage].eTypePage = eControlMenuTypePage;
-    strcpy(aMenu2DPages[g_ControlMenuPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[52].hText));
-    aMenu2DPages[g_ControlMenuPage].NbEntry = aMenu2DPages[g_ControlMenuPage].NbSelection = 3;
-    strcpy(aMenu2DPages[g_ControlMenuPage].aText[0], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[124].hText));
-    strcpy(aMenu2DPages[g_ControlMenuPage].aText[1], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[125].hText));
-    strcpy(aMenu2DPages[g_ControlMenuPage].aText[2], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[126].hText));
+    strcpy(aMenu2DPages[g_ControlMenuPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Controls].hText));
+    aMenu2DPages[g_ControlMenuPage].NbEntry = aMenu2DPages[g_ControlMenuPage].NbSelection = eControlMenuEntry_Number;
+    strcpy(aMenu2DPages[g_ControlMenuPage].aText[eControlMenuEntry_KeyDefinition], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_KeyDefinition].hText));
+    strcpy(aMenu2DPages[g_ControlMenuPage].aText[eControlMenuEntry_Options], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_AdvancedOption].hText));
+    strcpy(aMenu2DPages[g_ControlMenuPage].aText[eControlMenuEntry_Reset], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_ResetToDefault].hText));
 
     g_ControlOptionPage = IndSubMenuPage + 5;
     aMenu2DPages[g_ControlOptionPage].eTypePage = eControlOptionTypePage;
-    strcpy(aMenu2DPages[g_ControlOptionPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[52].hText));
-    aMenu2DPages[g_ControlOptionPage].NbEntry = aMenu2DPages[g_ControlOptionPage].NbSelection = 3;
-    strcpy(aMenu2DPages[g_ControlOptionPage].aText[0], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[65].hText));
-    strcpy(aMenu2DPages[g_ControlOptionPage].aText[1], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[66].hText));
-    strcpy(aMenu2DPages[g_ControlOptionPage].aText[2], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[67].hText));
+    strcpy(aMenu2DPages[g_ControlOptionPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Controls].hText));
+    aMenu2DPages[g_ControlOptionPage].NbEntry = aMenu2DPages[g_ControlOptionPage].NbSelection = eControlOptionEntry_Number;
+    strcpy(aMenu2DPages[g_ControlOptionPage].aText[eControlOptionEntry_InversionVert], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_VerticalInversion].hText));
+    strcpy(aMenu2DPages[g_ControlOptionPage].aText[eControlOptionEntry_InversionHor], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_HorizontalInversion].hText));
+    strcpy(aMenu2DPages[g_ControlOptionPage].aText[eControlOptionEntry_Vibration], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Vibration].hText));
 
     g_AudioOptionPage = IndSubMenuPage + 6;
     aMenu2DPages[g_AudioOptionPage].eTypePage = eAudioOptionTypePage;
-    strcpy(aMenu2DPages[g_AudioOptionPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[53].hText));
-    strcpy(aMenu2DPages[g_AudioOptionPage].aText[0], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[62].hText));
-    strcpy(aMenu2DPages[g_AudioOptionPage].aText[1], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[63].hText));
-    strcpy(aMenu2DPages[g_AudioOptionPage].aText[2], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[64].hText));
-    aMenu2DPages[g_AudioOptionPage].NbEntry = aMenu2DPages[g_AudioOptionPage].NbSelection = 3;
+    strcpy(aMenu2DPages[g_AudioOptionPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Audio].hText));
+    strcpy(aMenu2DPages[g_AudioOptionPage].aText[eAudioOptionEntry_Music], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Music].hText));
+    strcpy(aMenu2DPages[g_AudioOptionPage].aText[eAudioOptionEntry_SpecialFX], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_SpecialFX].hText));
+    strcpy(aMenu2DPages[g_AudioOptionPage].aText[eAudioOptionEntry_Dialog], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Dialog].hText));
+    /* the stereo switch comes last and is not shown on the PC */
+    aMenu2DPages[g_AudioOptionPage].NbEntry = aMenu2DPages[g_AudioOptionPage].NbSelection = eAudioOptionEntry_Stereo;
 
     g_VideoOptionPage = IndSubMenuPage + 7;
     aMenu2DPages[g_VideoOptionPage].eTypePage = eVideoOptionTypePage;
-    strcpy(aMenu2DPages[g_VideoOptionPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[54].hText));
+    strcpy(aMenu2DPages[g_VideoOptionPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Video].hText));
     M2D_fn_vDefineVideoOptionPage();
 
     g_ArcadePage = IndSubMenuPage + 8;
     aMenu2DPages[g_ArcadePage].eTypePage = eArcadeTypePage;
-    strcpy(aMenu2DPages[g_ArcadePage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[44].hText));
+    strcpy(aMenu2DPages[g_ArcadePage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Arcade].hText));
     aMenu2DPages[g_ArcadePage].NbSelection = 4;
     aMenu2DPages[g_ArcadePage].NbEntry = 9;
 
     g_CinematicPage = IndSubMenuPage + 9;
     aMenu2DPages[g_CinematicPage].eTypePage = eCinematicTypePage;
-    strcpy(aMenu2DPages[g_CinematicPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[45].hText));
+    strcpy(aMenu2DPages[g_CinematicPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Cinematic].hText));
 
     g_XTraPage = IndSubMenuPage + 10;
     aMenu2DPages[g_XTraPage].eTypePage = eXTraTypePage;
-    strcpy(aMenu2DPages[g_XTraPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[47].hText));
+    strcpy(aMenu2DPages[g_XTraPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Extra].hText));
     aMenu2DPages[g_XTraPage].NbSelection = 4;
     aMenu2DPages[g_XTraPage].NbEntry = 9;
 
     g_AlbumPage = IndSubMenuPage + 11;
     aMenu2DPages[g_AlbumPage].eTypePage = eAlbumTypePage;
-    strcpy(aMenu2DPages[g_AlbumPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[46].hText));
+    strcpy(aMenu2DPages[g_AlbumPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Album].hText));
 
     g_HallOfFamePage = IndSubMenuPage + 12;
     aMenu2DPages[g_HallOfFamePage].eTypePage = eHallOfFameTypePage;
-    strcpy(aMenu2DPages[g_HallOfFamePage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[49].hText));
+    strcpy(aMenu2DPages[g_HallOfFamePage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_LumsRace].hText));
 
     g_StartMenuPage = IndSubMenuPage + 13;
     aMenu2DPages[g_StartMenuPage].eTypePage = eStartMenuTypePage;
     strcpy(aMenu2DPages[g_StartMenuPage].Title, "");
-    strcpy(aMenu2DPages[g_StartMenuPage].aText[0], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[71].hText));
-    strcpy(aMenu2DPages[g_StartMenuPage].aText[1], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[31].hText));
-    strcpy(aMenu2DPages[g_StartMenuPage].aText[2], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[51].hText));
-    strcpy(aMenu2DPages[g_StartMenuPage].aText[3], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[46].hText));
-    strcpy(aMenu2DPages[g_StartMenuPage].aText[4], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[56].hText));
-    aMenu2DPages[g_StartMenuPage].NbEntry = aMenu2DPages[g_StartMenuPage].NbSelection = 5;
+    strcpy(aMenu2DPages[g_StartMenuPage].aText[eStartMenuEntry_New], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_New].hText));
+    strcpy(aMenu2DPages[g_StartMenuPage].aText[eStartMenuEntry_Continue], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Continue].hText));
+    strcpy(aMenu2DPages[g_StartMenuPage].aText[eStartMenuEntry_Options], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Options].hText));
+    strcpy(aMenu2DPages[g_StartMenuPage].aText[eStartMenuEntry_Album], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Album].hText));
+    strcpy(aMenu2DPages[g_StartMenuPage].aText[eStartMenuEntry_Quit], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_QuitGame].hText));
+    aMenu2DPages[g_StartMenuPage].NbEntry = aMenu2DPages[g_StartMenuPage].NbSelection = eStartMenuEntry_Number;
 
     g_CenterScreenPage = IndSubMenuPage + 14;
     aMenu2DPages[g_CenterScreenPage].eTypePage = eCenterScreenTypePage;
     strcpy(aMenu2DPages[g_CenterScreenPage].Title, "");
     aMenu2DPages[g_CenterScreenPage].NbEntry = aMenu2DPages[g_CenterScreenPage].NbSelection = 0;
-    strcpy(aMenu2DPages[g_CenterScreenPage].aText[0], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[89].hText));
+    strcpy(aMenu2DPages[g_CenterScreenPage].aText[0], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_PleaseCenterScreen].hText));
 
     IndSubMenuPage = fn_vDefinePalVideoPages(IndSubMenuPage + 15);
     IndSubMenuPage = fn_vDefineProgressiveScanPages(IndSubMenuPage);
@@ -767,12 +768,12 @@ void fn_vReinitGrayedEntries(int PageNumber)
     for (i = 0; i < 10; i++)
         aMenu2DPages[PageNumber].abGrayed[i] = 0;
     if (g_2DMenuID == eMenu2DBonus || g_2DMenuID == eMenu2DStart)
-        aMenu2DPages[g_OptionsPage].abGrayed[2] = 1;
+        aMenu2DPages[g_OptionsPage].abGrayed[eOptionsEntry_Save] = 1;
     SAV2_fn_bActualizeExistingSave();
     if (!SAV2_fn_ucGetNumberOfExistingSave())
         M2D_fn_vGrayLoadEntry();
     if (!g_EndOfGameIsDone)
-        aMenu2DPages[g_BonusPage].abGrayed[3] = 1;
+        aMenu2DPages[g_BonusPage].abGrayed[eBonusEntry_HallOfFame] = 1;
     g_MustCheckMC = 1;
 }
 
@@ -995,8 +996,8 @@ void ReturnFromSubMenu(void)
 
 void M2D_fn_vGrayLoadEntry(void)
 {
-    aMenu2DPages[g_StartMenuPage].abGrayed[1] = 1;
-    if (g_CurrentSelection == 1)
+    aMenu2DPages[g_StartMenuPage].abGrayed[eStartMenuEntry_Continue] = 1;
+    if (g_CurrentSelection == eStartMenuEntry_Continue)
         fn_vPreviousSelection();
 }
 
@@ -1024,9 +1025,9 @@ void M2D_fn_vGotoShortcutPage(int Page)
 
 void M2D_fn_vStoreControlOptions(void)
 {
-    aMenu2DPages[g_ControlOptionPage].aValue[0] = MENU_g_bInversionVert;
-    aMenu2DPages[g_ControlOptionPage].aValue[1] = MENU_g_bInversionHor;
-    aMenu2DPages[g_ControlOptionPage].aValue[2] = MENU_g_bVibration;
+    aMenu2DPages[g_ControlOptionPage].aValue[eControlOptionEntry_InversionVert] = MENU_g_bInversionVert;
+    aMenu2DPages[g_ControlOptionPage].aValue[eControlOptionEntry_InversionHor] = MENU_g_bInversionHor;
+    aMenu2DPages[g_ControlOptionPage].aValue[eControlOptionEntry_Vibration] = MENU_g_bVibration;
     MENU_g_bVibrationSaved = MENU_g_bVibration;
     MENU_g_bInversionHorSaved = MENU_g_bInversionHor;
     MENU_g_bInversionVertSaved = MENU_g_bInversionVert;
@@ -1070,13 +1071,13 @@ void fn_vChangeCurrentValue(signed char Value)
     case eControlOptionTypePage:
         switch (g_CurrentSelection)
         {
-        case 0:
+        case eControlOptionEntry_InversionVert:
             MENU_g_bInversionVert = Value;
             break;
-        case 1:
+        case eControlOptionEntry_InversionHor:
             MENU_g_bInversionHor = Value;
             break;
-        case 2:
+        case eControlOptionEntry_Vibration:
             if (MENU_g_bVibration != Value)
             {
                 MENU_g_bVibration = Value;
@@ -1209,7 +1210,7 @@ void fn_vManageMenu2D(void)
                                 g_LoadingGame = 1;
                                 break;
                             case eGameTypePage:
-                                if (g_CurrentSelection == 2)
+                                if (g_CurrentSelection == eGameEntry_QuitGame)
                                 {
                                     g_RevisitMode = 0;
                                     g_RevisitEnvScoreAtBeginingOfLevel = 0;
@@ -1268,14 +1269,14 @@ void fn_vManageMenu2D(void)
                 }
                 else if (g_CurrentMenu2DPage == g_AudioOptionPage)
                 {
-                    if (g_CurrentSelection == 3)
+                    if (g_CurrentSelection == eAudioOptionEntry_Stereo)
                         fn_vChangeCurrentValue(1);
                     else
                         fn_vDecreaseGrad();
                 }
                 else if (g_CurrentMenu2DPage == g_VideoOptionPage)
                 {
-                    if (g_CurrentSelection == 1)
+                    if (g_CurrentSelection == eVideoOptionEntry_OnOff)
                         fn_vChangeCurrentValue(1);
                 }
                 else if (g_CurrentMenu2DPage == g_ControlOptionPage)
@@ -1296,14 +1297,14 @@ void fn_vManageMenu2D(void)
                 }
                 else if (g_CurrentMenu2DPage == g_AudioOptionPage)
                 {
-                    if (g_CurrentSelection == 3)
+                    if (g_CurrentSelection == eAudioOptionEntry_Stereo)
                         fn_vChangeCurrentValue(0);
                     else
                         fn_vIncreaseGrad();
                 }
                 else if (g_CurrentMenu2DPage == g_VideoOptionPage)
                 {
-                    if (g_CurrentSelection == 1)
+                    if (g_CurrentSelection == eVideoOptionEntry_OnOff)
                         fn_vChangeCurrentValue(0);
                 }
                 else if (g_CurrentMenu2DPage == g_ControlOptionPage)
@@ -1365,7 +1366,7 @@ void fn_vManageMenu2D(void)
                             if (!g_ExitForbidden)
                             {
                                 g_CurrentActionMenu2D = eActionAreYouSure;
-                                g_szAreYouSureQuestion = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[75].hText);
+                                g_szAreYouSureQuestion = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_SureLoadCinematic].hText);
                                 SetAreYouSureValue(0);
                             }
                             else
@@ -1382,7 +1383,7 @@ void fn_vManageMenu2D(void)
                             if (!g_ExitForbidden)
                             {
                                 g_CurrentActionMenu2D = eActionAreYouSure;
-                                g_szAreYouSureQuestion = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[74].hText);
+                                g_szAreYouSureQuestion = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_SureLoadBonus].hText);
                                 SetAreYouSureValue(0);
                             }
                             else
@@ -1395,7 +1396,7 @@ void fn_vManageMenu2D(void)
                             if (!g_ExitForbidden)
                             {
                                 g_CurrentActionMenu2D = eActionAreYouSure;
-                                g_szAreYouSureQuestion = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[76].hText);
+                                g_szAreYouSureQuestion = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_SureLoadBonusVideo].hText);
                                 SetAreYouSureValue(0);
                             }
                             else
@@ -1412,21 +1413,21 @@ void fn_vManageMenu2D(void)
                         {
                             if (g_EndOfGameIsDone)
                             {
-                                g_szAreYouSureQuestion = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[78].hText);
+                                g_szAreYouSureQuestion = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_SureRevisit].hText);
                                 g_CurrentActionMenu2D = eActionAreYouSure;
                                 SetAreYouSureValue(0);
                             }
                             else if (g_RevisitMode)
                             {
                                 g_EndRevisit = 1;
-                                g_szAreYouSureQuestion = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[79].hText);
+                                g_szAreYouSureQuestion = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_SureEndRevisit].hText);
                                 g_CurrentActionMenu2D = eActionAreYouSure;
                                 SetAreYouSureValue(0);
                             }
                         }
                         else
                         {
-                            g_szAreYouSureQuestion = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[78].hText);
+                            g_szAreYouSureQuestion = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_SureRevisit].hText);
                             g_CurrentActionMenu2D = eActionAreYouSure;
                             SetAreYouSureValue(0);
                         }
@@ -1440,7 +1441,7 @@ void fn_vManageMenu2D(void)
                         else
                         {
                             g_CurrentActionMenu2D = eActionAreYouSure;
-                            g_szAreYouSureQuestion = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[77].hText);
+                            g_szAreYouSureQuestion = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_SureLoadGame].hText);
                             SetAreYouSureValue(0);
                         }
                         fn_vPlaySoundInGameMenu2D(eSoundMenu2DValidate);
@@ -1448,21 +1449,21 @@ void fn_vManageMenu2D(void)
                     case eGameTypePage:
                         switch (g_CurrentSelection)
                         {
-                            case 0:
+                            case eGameEntry_Options:
                                 fn_vGotoSubMenu(g_OptionsPage);
                                 break;
-                            case 1:
+                            case eGameEntry_Load:
                                 M2D_fn_vListSaveFiles();
                                 fn_vGotoSubMenu(g_LoadPage);
                                 break;
-                            case 2:
+                            case eGameEntry_QuitGame:
                                 g_CurrentActionMenu2D = eActionAreYouSure;
-                                g_szAreYouSureQuestion = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[80].hText);
+                                g_szAreYouSureQuestion = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_SureQuitGame].hText);
                                 SetAreYouSureValue(0);
                                 break;
-                            case 3:
+                            case eGameEntry_QuitProgram:
                                 g_CurrentActionMenu2D = eActionAreYouSure;
-                                g_szAreYouSureQuestion = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[129].hText);
+                                g_szAreYouSureQuestion = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_SureQuitProgram].hText);
                                 SetAreYouSureValue(0);
                                 break;
                         }
@@ -1470,39 +1471,39 @@ void fn_vManageMenu2D(void)
                     case eOptionsTypePage:
                         switch (g_CurrentSelection)
                         {
-                            case 0:
+                            case eOptionsEntry_Controls:
                                 fn_vGotoSubMenu(g_ControlMenuPage);
                                 break;
-                            case 1:
+                            case eOptionsEntry_Audio:
                                 M2D_fn_vStoreVolumes();
                                 fn_vGotoSubMenu(g_AudioOptionPage);
                                 break;
-                            case 2:
+                            case eOptionsEntry_Save:
                                 M2D_fn_vSaveGame();
                                 g_CurrentActionMenu2D = eActionHelp;
-                                g_szHelp = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[108].hText);
+                                g_szHelp = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_OptionsSaved].hText);
                                 break;
                         }
                         break;
                     case eBonusTypePage:
                         switch (g_CurrentSelection)
                         {
-                            case 0:
+                            case eBonusEntry_Arcade:
                                 fn_vGotoSubMenu(g_ArcadePage);
                                 aMenu2DPages[g_ArcadePage].CurrentFirstEntry = 0;
                                 break;
-                            case 1:
+                            case eBonusEntry_Cinematic:
                                 fn_vGotoSubMenu(g_CinematicPage);
                                 g_CurrentColForSelection = 0;
                                 g_CurrentLineForSelection = 0;
                                 g_NbColForSelection = 3;
                                 g_NbLineForSelection = 3;
                                 break;
-                            case 2:
+                            case eBonusEntry_XTra:
                                 fn_vGotoSubMenu(g_XTraPage);
                                 aMenu2DPages[g_XTraPage].CurrentFirstEntry = 0;
                                 break;
-                            case 3:
+                            case eBonusEntry_HallOfFame:
                                 fn_vGotoSubMenu(g_HallOfFamePage);
                                 break;
                         }
@@ -1551,7 +1552,7 @@ void fn_vManageMenu2D(void)
                                     if (!SAV2_fn_bIsEnoughSpaceOnDisk(g_szCurrentDirectory, C_ulSizeOfSnapShot))
                                     {
                                         g_CurrentActionMenu2D = eActionHelp;
-                                        g_szHelp = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[128].hText);
+                                        g_szHelp = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_DiskFull].hText);
                                     }
                                     else
                                     {
@@ -1580,39 +1581,39 @@ void fn_vManageMenu2D(void)
                     case eControlMenuTypePage:
                         switch (g_CurrentSelection)
                         {
-                            case 0:
+                            case eControlMenuEntry_KeyDefinition:
                                 fn_vGotoSubMenu(g_KeyConfigPage);
                                 break;
-                            case 1:
+                            case eControlMenuEntry_Options:
                                 M2D_fn_vStoreControlOptions();
                                 fn_vGotoSubMenu(g_ControlOptionPage);
                                 break;
-                            case 2:
+                            case eControlMenuEntry_Reset:
                                 fn_vResetMenuControls();
                                 g_CurrentActionMenu2D = eActionHelp;
-                                g_szHelp = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[107].hText);
+                                g_szHelp = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_KeysReset].hText);
                                 break;
                         }
                         break;
                     case eVideoOptionTypePage:
                         switch (g_CurrentSelection)
                         {
-                            case 0:
+                            case eVideoOptionEntry_CenterScreen:
                                 fn_vGotoSubMenu(g_CenterScreenPage);
                                 break;
-                            case 1:
+                            case eVideoOptionEntry_OnOff:
                                 break;
                         }
                         break;
                     case eStartMenuTypePage:
                         switch (g_CurrentSelection)
                         {
-                            case 0:
+                            case eStartMenuEntry_New:
                                 _getcwd(g_szCurrentDirectory, sizeof(g_szCurrentDirectory));
                                 if (!SAV2_fn_bIsEnoughSpaceOnDisk(g_szCurrentDirectory, C_ulSizeOfSave))
                                 {
                                     g_CurrentActionMenu2D = eActionHelp;
-                                    g_szHelp = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[128].hText);
+                                    g_szHelp = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_DiskFull].hText);
                                 }
                                 else
                                 {
@@ -1625,20 +1626,20 @@ void fn_vManageMenu2D(void)
                                     fn_vGotoSubMenu(g_SavePage);
                                 }
                                 return;
-                            case 1:
+                            case eStartMenuEntry_Continue:
                                 M2D_fn_vListSaveFiles();
                                 fn_vGotoSubMenu(g_LoadPage);
                                 return;
-                            case 2:
+                            case eStartMenuEntry_Options:
                                 fn_vGotoSubMenu(g_OptionsPage);
                                 break;
-                            case 3:
+                            case eStartMenuEntry_Album:
                                 M2D_fn_vListSnapShots();
                                 fn_vGotoSubMenu(g_AlbumPage);
                                 return;
-                            case 4:
+                            case eStartMenuEntry_Quit:
                                 g_CurrentActionMenu2D = eActionAreYouSure;
-                                g_szAreYouSureQuestion = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[129].hText);
+                                g_szAreYouSureQuestion = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_SureQuitProgram].hText);
                                 SetAreYouSureValue(0);
                                 break;
                         }
