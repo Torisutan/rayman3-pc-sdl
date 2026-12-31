@@ -1,5 +1,6 @@
 #ifndef __GLD_GLD_PUB_H__
 #define __GLD_GLD_PUB_H__
+#include "MTH/MTH_Real.h"
 
 struct GLI_tdstSpecificAttributesFor3D_;
 
@@ -18,8 +19,8 @@ struct stRECT {
 struct GLD_tdstDeviceAttributes_ {
     unsigned int dwHeight;
     unsigned int dwWidth;
-    float xPixelDimensionX;
-    float xPixelDimensionY;
+    MTH_tdxReal xPixelDimensionX;
+    MTH_tdxReal xPixelDimensionY;
     char *p_cVirtualScreen;
     int lPitch;
     int p_sZBuffer;

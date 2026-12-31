@@ -187,7 +187,7 @@ struct MTH3D_tdstVector_ fn_stCollSetGetColliderVector(struct tdstCollSet_* _hCo
     return ((_wIndex >= 0) && (_wIndex < 2)) ? _hCollSet->stColliderInfo.a_stColliderVectors[_wIndex] : stNullVect;
 }
 
-float fn_xCollSetGetColliderReal(struct tdstCollSet_* _hCollSet, short _wIndex)
+MTH_tdxReal fn_xCollSetGetColliderReal(struct tdstCollSet_* _hCollSet, short _wIndex)
 {
     return (_wIndex >= 0 && _wIndex < C_wCollsetNbCollisionReals)
     ? _hCollSet->stColliderInfo.a_xColliderReals[_wIndex]
@@ -216,7 +216,7 @@ void fn_vCollSetSetColliderActor(struct tdstCollSet_* _hCollSet, short _wIndex, 
         _hCollSet->stColliderInfo.a_stColliderActors[_wIndex] = _hActor;
 }
 
-void fn_vCollSetSetColliderReal(struct tdstCollSet_* _hCollSet, short _wIndex, float _xReal)
+void fn_vCollSetSetColliderReal(struct tdstCollSet_* _hCollSet, short _wIndex, MTH_tdxReal _xReal)
 {
     if (_wIndex >= 0 && _wIndex < 2)
         _hCollSet->stColliderInfo.a_xColliderReals[_wIndex] = _xReal;

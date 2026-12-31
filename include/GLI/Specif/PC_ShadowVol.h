@@ -23,7 +23,7 @@ typedef struct GLI_tdstShadowVolume_ {
 } GLI_tdstShadowVolume;
 
 extern ACP_tdxHandleOfMaterial GLI_g_hShadowMaterial;
-extern unsigned char GLI_g_bDynShadowIsOn;
+extern ACP_tdxBool GLI_g_bDynShadowIsOn;
 
 unsigned char GLI_ucAddShadowVolume(void *p_vElement, long lNotUsed);
 void GLI_vResetShadowVolumes(void);

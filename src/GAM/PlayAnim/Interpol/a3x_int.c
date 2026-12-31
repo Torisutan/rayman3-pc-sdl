@@ -17,29 +17,29 @@ void fn_v_InitSinTab(void)
         ax_SinTab[slCnt1] = (short)(32767.0 * sin((6.28318530718f * slCnt1) / 8192) - 0.5);
 }
 
-void fn_v_ExpandQuat(float* _a4_xQuatD, short* _a4_xQuatS)
+void fn_v_ExpandQuat(MTH_tdxReal * _a4_xQuatD, short* _a4_xQuatS)
 {
-    float xCoef = 1.0f / 32767.0f;
+    MTH_tdxReal xCoef = 1.0f / 32767.0f;
     _a4_xQuatD[0] = _a4_xQuatS[0] * xCoef;
     _a4_xQuatD[1] = _a4_xQuatS[1] * xCoef;
     _a4_xQuatD[2] = _a4_xQuatS[2] * xCoef;
     _a4_xQuatD[3] = _a4_xQuatS[3] * xCoef;
 }
 
-void fn_v_QuatToMatrix(float (*_a3a3_xMtx)[3], float* _a4_xQuat)
+void fn_v_QuatToMatrix(float (*_a3a3_xMtx)[3], MTH_tdxReal * _a4_xQuat)
 {
-    float xXS;
-    float xYS;
-    float xZS;
-    static float xWX;
-    static float xWY;
-    static float xWZ;
-    static float xXX;
-    static float xXY;
-    static float xXZ;
-    static float xYY;
-    static float xYZ;
-    static float xZZ;
+    MTH_tdxReal xXS;
+    MTH_tdxReal xYS;
+    MTH_tdxReal xZS;
+    static MTH_tdxReal xWX;
+    static MTH_tdxReal xWY;
+    static MTH_tdxReal xWZ;
+    static MTH_tdxReal xXX;
+    static MTH_tdxReal xXY;
+    static MTH_tdxReal xXZ;
+    static MTH_tdxReal xYY;
+    static MTH_tdxReal xYZ;
+    static MTH_tdxReal xZZ;
 
     xXS = _a4_xQuat[0] + _a4_xQuat[0];
     xYS = _a4_xQuat[1] + _a4_xQuat[1];
@@ -65,9 +65,9 @@ void fn_v_QuatToMatrix(float (*_a3a3_xMtx)[3], float* _a4_xQuat)
     _a3a3_xMtx[2][2] = 1.0f - (xXX + xYY);
 }
 
-float fn_xRModulus(float xValue, float xModulus)
+MTH_tdxReal fn_xRModulus(MTH_tdxReal xValue, MTH_tdxReal xModulus)
 {
-    float xTempo;
+    MTH_tdxReal xTempo;
 
     xTempo = xModulus;
     if (xModulus <= xValue)
@@ -80,15 +80,15 @@ float fn_xRModulus(float xValue, float xModulus)
     return xValue - (xTempo - xModulus);
 }
 
-void fn_v_QuatSlerp(float* _a4_xQuatD, float* _a4_xQuatS1, float* _a4_xQuatS2, float _xT)
+void fn_v_QuatSlerp(MTH_tdxReal * _a4_xQuatD, MTH_tdxReal * _a4_xQuatS1, MTH_tdxReal * _a4_xQuatS2, MTH_tdxReal _xT)
 {
     double dOmega, dSinOmega;     /* not rounded: docs/PLAN.md, "Arithmetic" */
-    float xCosOmega;
-    float xSinOmega;
-    float xTbyOmega;
-    float xCoef1;
-    float xCoef2;
-    float xCoef3;
+    MTH_tdxReal xCosOmega;
+    MTH_tdxReal xSinOmega;
+    MTH_tdxReal xTbyOmega;
+    MTH_tdxReal xCoef1;
+    MTH_tdxReal xCoef2;
+    MTH_tdxReal xCoef3;
 
     xCosOmega = _a4_xQuatS1[0] * _a4_xQuatS2[0] + _a4_xQuatS1[2] * _a4_xQuatS2[2] + _a4_xQuatS1[1] * _a4_xQuatS2[1] + _a4_xQuatS1[3] * _a4_xQuatS2[3];     /* order: MTH_M_xAdd3 */
 

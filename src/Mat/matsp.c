@@ -30,7 +30,7 @@ static __inline void MTH4D_vScaleVector(struct MTH4D_tdstVector_* _p_stDest, str
     (_p_stDest)->xZ = _xZ; \
     (_p_stDest)->xY = _xY; \
     (_p_stDest)->xW = _xW; }
-__inline int MTH4D_bEqualVectorWithEpsilon(struct MTH4D_tdstVector_* _p_stA, struct MTH4D_tdstVector_* _p_stB, float _xEps)
+__inline int MTH4D_bEqualVectorWithEpsilon(struct MTH4D_tdstVector_* _p_stA, struct MTH4D_tdstVector_* _p_stB, MTH_tdxReal _xEps)
 {
     return MTH_M_bEqualWithEpsilon(_p_stA->xX, _p_stB->xX, _xEps) &&
         MTH_M_bEqualWithEpsilon(_p_stA->xY, _p_stB->xY, _xEps) &&
@@ -56,7 +56,7 @@ void MTH4D_fn_vInvertMatrix(struct MTH4D_tdstMatrix_ *MatDest, struct MTH4D_tdst
 } while (0)
 
 #define MAT_SCALE_COLUMN(_stDest, _stSource, _xScale) do { \
-    float _xS = (_xScale); \
+    MTH_tdxReal _xS = (_xScale); \
     (_stDest).xX = _xS * (_stSource).xX; \
     (_stDest).xY = _xS * (_stSource).xY; \
     (_stDest).xZ = _xS * (_stSource).xZ; \
@@ -74,8 +74,8 @@ void MTH4D_fn_vInvertMatrix(struct MTH4D_tdstMatrix_ *MatDest, struct MTH4D_tdst
 } while (0)
 
 #define MAT_SWAP_FLOATS(_xA, _xB) do { \
-    float _xTemp1 = (_xA); \
-    float _xTemp2 = (_xB); \
+    MTH_tdxReal _xTemp1 = (_xA); \
+    MTH_tdxReal _xTemp2 = (_xB); \
     (_xA) = _xTemp2; \
     (_xB) = _xTemp1; \
 } while (0)
@@ -167,7 +167,7 @@ __inline void MTH4D_M_vScaleVector(struct MTH4D_tdstVector_ *VectDest, float Coe
     VectDest->xW = 1.0f;
 }
 
-__inline void MTH4D_M_vSetVectorElements(struct MTH4D_tdstVector_ *VectDest, float xX, float xY, float xZ, float xW)
+__inline void MTH4D_M_vSetVectorElements(struct MTH4D_tdstVector_ *VectDest, MTH_tdxReal xX, MTH_tdxReal xY, MTH_tdxReal xZ, MTH_tdxReal xW)
 {
     VectDest->xX = xX;
     VectDest->xY = xY;
@@ -176,7 +176,7 @@ __inline void MTH4D_M_vSetVectorElements(struct MTH4D_tdstVector_ *VectDest, flo
 }
 
 
-__inline void MAT_vSetS(struct MTH4D_tdstVector_* d, float x, float y, float z) { d->xX=x; d->xY=y; d->xZ=z; d->xW=1.0f; }
+__inline void MAT_vSetS(struct MTH4D_tdstVector_* d, MTH_tdxReal x, MTH_tdxReal y, MTH_tdxReal z) { d->xX=x; d->xY=y; d->xZ=z; d->xW=1.0f; }
 
 void MAT_fn_vApplyOnVertex(struct MTH3D_tdstVector_ *VectDest, struct MAT_tdstTransformation_ *_hTransform, struct MTH3D_tdstVector_ *VectA)
 {
@@ -279,7 +279,7 @@ void MAT_fn_vRotateVector(struct MTH3D_tdstVector_ *VectDest, struct MAT_tdstTra
     case MAT_eTransform_ComplexRotationScale:
         {
             struct MTH4D_tdstMatrix_ TmpMat;
-            float xQX, xQY, xQZ, xQW;
+            MTH_tdxReal xQX, xQY, xQZ, xQW;
 
             xQX = _hTransform->stScaleVector.xX;
             xQY = _hTransform->stScaleVector.xY;
@@ -301,7 +301,7 @@ void MTH4D_fn_vRotateVectorWithoutBuffer(struct MTH3D_tdstVector_ *VectDest, str
 
 void MAT_fn_vInvert(struct MAT_tdstTransformation_ *_hDest, struct MAT_tdstTransformation_ *_hSource)
 {
-    float xQX, xQY, xQZ, xQW;
+    MTH_tdxReal xQX, xQY, xQZ, xQW;
 
     switch (_hSource->eType)
     {
@@ -355,7 +355,7 @@ void MAT_fn_vInvert(struct MAT_tdstTransformation_ *_hDest, struct MAT_tdstTrans
         {
             struct MTH4D_tdstMatrix_ *p_stMatrix = &_hDest->stTransformMatrix;
             struct MTH4D_tdstVector_ *p_stTrans = &_hDest->stTransformMatrix.stCol_3;
-            float xZoom;
+            MTH_tdxReal xZoom;
 
             _hDest->eType = MAT_eTransform_RotationZoom;
             MTH4D_M_vInvertRotationMatrix(p_stMatrix, &_hSource->stTransformMatrix);
@@ -416,7 +416,7 @@ void MTH4D_fn_vMulScalarVector(struct MTH4D_tdstVector_ *VectDest, float Coef, s
 
 void MTH4D_fn_vTransposeRotation(struct MTH4D_tdstMatrix_ *Mat)
 {
-    float xTemp;
+    MTH_tdxReal xTemp;
 
     xTemp = Mat->stCol_0.xY;
     Mat->stCol_0.xY = Mat->stCol_1.xX;
@@ -467,7 +467,7 @@ __inline void MTH4D_M_vMulMatrixVector4Buffered(struct MTH4D_tdstVector_ *VectDe
         MTH4D_M_vCopyMatrixWithoutTranslation(&(_hDest)->stTransformMatrix, &(_hSource)->stTransformMatrix); \
         (_hDest)->stScaleVector = (_hSource)->stScaleVector; \
     }
-__inline unsigned char MTH4D_M_bIsUniform(struct MTH4D_tdstVector_ *VectA, float Eps)
+__inline ACP_tdxBool MTH4D_M_bIsUniform(struct MTH4D_tdstVector_ *VectA, float Eps)
 {
     if (MTH_M_bEqualWithEpsilon(VectA->xX, VectA->xY, Eps) && MTH_M_bEqualWithEpsilon(VectA->xX, VectA->xZ, Eps))
         return 1;
@@ -525,7 +525,7 @@ __inline void MTH4D_M_vMulMatrixVertex4(struct MTH4D_tdstVector_ *VectDest, stru
 
 void MTH4D_fn_vInvertMatrix(struct MTH4D_tdstMatrix_ *MatDest, struct MTH4D_tdstMatrix_ *MatA)
 {
-    float xDet;
+    MTH_tdxReal xDet;
 
     MatDest->stCol_0.xX = MTH_M_xMulSubMul(MatA->stCol_1.xY, MatA->stCol_2.xZ, MatA->stCol_1.xZ, MatA->stCol_2.xY);
     xDet = MTH_M_xMul(MatA->stCol_0.xX, MatDest->stCol_0.xX);
@@ -602,7 +602,7 @@ void MAT_fn_vFastInvert(struct MAT_tdstTransformation_ *_hDest, struct MAT_tdstT
         {
             struct MTH4D_tdstMatrix_ *p_stMatrix = &_hDest->stTransformMatrix;
             struct MTH4D_tdstVector_ *p_stTrans = &_hDest->stTransformMatrix.stCol_3;
-            float xZoom;
+            MTH_tdxReal xZoom;
 
             _hDest->eType = MAT_eTransform_RotationZoom;
             MTH4D_M_vInvertRotationMatrix(p_stMatrix, &_hSource->stTransformMatrix);
@@ -652,9 +652,9 @@ void MAT_fn_vFastInvert(struct MAT_tdstTransformation_ *_hDest, struct MAT_tdstT
 void MAT_fn_vCompose(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTransformation_* _hA, struct MAT_tdstTransformation_* _hB)
 {
     struct MAT_tdstTransformation_* hResult;
-    unsigned char bComposeMatrixes;
-    unsigned char bComposeTranslations;
-    unsigned char bTestScale;
+    ACP_tdxBool bComposeMatrixes;
+    ACP_tdxBool bComposeTranslations;
+    ACP_tdxBool bTestScale;
     struct MAT_tdstTransformation_ stTemp;
     static unsigned int uiSimplification;
     static unsigned int uiTotal;
@@ -883,7 +883,7 @@ void MTH4D_fn_vMulMatrixVertexWithoutBuffer(struct MTH4D_tdstVector_ *_p_stResul
 }
 
 
-__inline void MTH4D_vSetScaleAndGet(struct MTH4D_tdstVector_* _p_stDest, float* _p_xX, float* _p_xY, float* _p_xZ, float _xX, float _xY, float _xZ)
+__inline void MTH4D_vSetScaleAndGet(struct MTH4D_tdstVector_* _p_stDest, MTH_tdxReal * _p_xX, MTH_tdxReal * _p_xY, MTH_tdxReal * _p_xZ, MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ)
 {
     *_p_xX = _xX;
     _p_stDest->xX = *_p_xX;
@@ -894,7 +894,7 @@ __inline void MTH4D_vSetScaleAndGet(struct MTH4D_tdstVector_* _p_stDest, float* 
     _p_stDest->xW = 1.0f;
 }
 
-__inline void MTH4D_vSetZoom(struct MTH4D_tdstVector_* _p_stDest, float _xZoom)
+__inline void MTH4D_vSetZoom(struct MTH4D_tdstVector_* _p_stDest, MTH_tdxReal _xZoom)
 {
     _p_stDest->xZ = _p_stDest->xY = _p_stDest->xX = _xZoom;
     _p_stDest->xW = 1.0f;
@@ -911,8 +911,8 @@ __inline void MTH4D_M_vScaleMatrixB(struct MTH4D_tdstMatrix_ *MatDest, struct MT
 void MAT_fn_vComposeWithoutTranslation(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTransformation_* _hA, struct MAT_tdstTransformation_* _hB)
 {
     struct MAT_tdstTransformation_* hResult;
-    unsigned char bComposeMatrixes;
-    unsigned char bTestScale;
+    ACP_tdxBool bComposeMatrixes;
+    ACP_tdxBool bTestScale;
     struct MAT_tdstTransformation_ stTemp;
     static unsigned int uiSimplification;
     static unsigned int uiTotal;
@@ -1134,12 +1134,12 @@ void MAT_fn_vComposeWithoutTranslation(struct MAT_tdstTransformation_* _hDest, s
 
 void MAT_fn_vComputeTransformationType(struct MAT_tdstTransformation_* _hTransform)
 {
-    unsigned char bDiagonal;
-    unsigned char bIdentity;
-    unsigned char bNullTranslation;
+    ACP_tdxBool bDiagonal;
+    ACP_tdxBool bIdentity;
+    ACP_tdxBool bNullTranslation;
     struct MTH4D_tdstMatrix_* p_stMatrix;
     struct MTH4D_tdstVector_* p_stScale;
-    float xSqrX, xSqrY, xSqrZ, xMax;
+    MTH_tdxReal xSqrX, xSqrY, xSqrZ, xMax;
 
     p_stMatrix = &_hTransform->stTransformMatrix;
     bDiagonal = MTH_M_bIsNullWithEpsilon(p_stMatrix->stCol_0.xY, MTH_C_EpsilonPlus) && MTH_M_bIsNullWithEpsilon(p_stMatrix->stCol_0.xZ, MTH_C_EpsilonPlus)
@@ -1280,9 +1280,9 @@ void MAT_fn_vInitTransformationAndType(struct MAT_tdstTransformation_* _hTransfo
     }
 }
 
-unsigned char MAT_fn_bAreEquivalent(struct MAT_tdstTransformation_* _hTransform1, struct MAT_tdstTransformation_* _hTransform2)
+ACP_tdxBool MAT_fn_bAreEquivalent(struct MAT_tdstTransformation_* _hTransform1, struct MAT_tdstTransformation_* _hTransform2)
 {
-    unsigned char bEquivalent;
+    ACP_tdxBool bEquivalent;
 
     if (_hTransform1->eType != _hTransform2->eType)
         return 0;
@@ -1332,9 +1332,9 @@ unsigned char MAT_fn_bAreEquivalent(struct MAT_tdstTransformation_* _hTransform1
     return bEquivalent;
 }
 
-unsigned char MAT_fn_bAreEquivalentWithEps(struct MAT_tdstTransformation_* _hTransform1, struct MAT_tdstTransformation_* _hTransform2, float _xEps)
+ACP_tdxBool MAT_fn_bAreEquivalentWithEps(struct MAT_tdstTransformation_* _hTransform1, struct MAT_tdstTransformation_* _hTransform2, MTH_tdxReal _xEps)
 {
-    unsigned char bEquivalent;
+    ACP_tdxBool bEquivalent;
 
     if (_hTransform1->eType != _hTransform2->eType)
         return 0;

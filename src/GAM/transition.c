@@ -3,20 +3,20 @@
 #include "SPO.h"
 
 int g_lTransitionBloc = 2;
-unsigned char g_bLoadNewLevel = 0;
-unsigned char g_bLevelHasTransitionMemory = 0;
+ACP_tdxBool g_bLoadNewLevel = 0;
+ACP_tdxBool g_bLevelHasTransitionMemory = 0;
 
-unsigned char fn_bLevelHasTransitionMemory(void)
+ACP_tdxBool fn_bLevelHasTransitionMemory(void)
 {
     return g_bLevelHasTransitionMemory;
 }
 
-void fn_vSetLevelHasTransitionMemory(unsigned char bValue)
+void fn_vSetLevelHasTransitionMemory(ACP_tdxBool bValue)
 {
     g_bLevelHasTransitionMemory = bValue;
 }
 
-unsigned char fn_bScriptTransitionDeallocationCondition(void)
+ACP_tdxBool fn_bScriptTransitionDeallocationCondition(void)
 {
     return 1;
 }

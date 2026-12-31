@@ -5,7 +5,7 @@
 
 struct DNM_stParsingDatas {
     struct MTH3D_tdstVector_ stPosition;
-    float xOutAlpha;
+    MTH_tdxReal xOutAlpha;
     struct MTH3D_tdstVector_ stVector;
 };
 

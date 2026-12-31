@@ -27,7 +27,7 @@ void SECT_fn_vIsolateCharListNode(struct SECT_tdstListOfSOCharacters_* hNode);
 void SECT_fn_vSetCharacterPointerInCharacterList(struct SECT_tdstListOfSOCharacters_* hCharacterElement, struct HIE_tdstSuperObject_* hSectorSuperObject);
 void SECT_fn_vSetHandleOfLightsInDNMLightsList(struct SECT_tdstListOfDNMLights_* hDNMLightsElement, GLI_tdxHandleToLight hDNMLights);
 signed char fn_cGetSectorCameraType(struct HIE_tdstSuperObject_* _hSprObjSector);
-float fn_xGetSectorZFar(struct HIE_tdstSuperObject_* _hSprObjSector);
+MTH_tdxReal fn_xGetSectorZFar(struct HIE_tdstSuperObject_* _hSprObjSector);
 void SECT_fn_vGetMinPointInBorder(struct SECT_tdstSector_* _hSector, struct MTH3D_tdstVector_* _p_stMinPoint);
 
 #define SCT_M_ForEachSoundEventNodeInSoundEventList(_hSector,_hSoundEventList,_i) \

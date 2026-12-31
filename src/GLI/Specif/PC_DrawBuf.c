@@ -25,8 +25,8 @@
 #include "GLI/Specif/PC_WaterFx.h"
 
 
-long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, long lNbPoints, unsigned char bWithLightMap);
-void GLI_vUpdateObjectVertices(ACP_tdxHandleOfObject hObject, unsigned char bWithNormals);
+long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, long lNbPoints, ACP_tdxBool bWithLightMap);
+void GLI_vUpdateObjectVertices(ACP_tdxHandleOfObject hObject, ACP_tdxBool bWithNormals);
 
 long GLI_lCreateEmptyElementBuffers(ACP_tdxHandleOfObject hObject, short xElement);
 
@@ -56,18 +56,18 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
     struct GEO_tdstElementIndexedTriangles_ *p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[xElement];
     unsigned long *d_ulColor = NULL;
     unsigned long *d_ulLightMapColor = NULL;
-    float *d_xLightMapU = NULL;
+    MTH_tdxReal *d_xLightMapU = NULL;
     struct GLI_tdstElementBuffers_ *p_stBuffers;
     IDirect3DIndexBuffer8 *p_stIndexBuffer;
     unsigned long *a5_p_ulColor[5];
-    float *p_xVertex;
-    short *p_xIndex;
-    short *p_xBufferIndex;
+    MTH_tdxReal *p_xVertex;
+    ACP_tdxIndex *p_xIndex;
+    ACP_tdxIndex *p_xBufferIndex;
     short *p_xPoint;
     short *p_xUV;
     short *p_xColor;
     unsigned long ulUsage;
-    short xNbMax, xNbVertices;
+    ACP_tdxIndex xNbMax, xNbVertices;
     short i, j, k, l, xFace;
     long lNbVertices;
     long bFound;
@@ -518,24 +518,24 @@ long GLI_lAddObjectToVertexBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, vo
 
 #include "ISI.h"
 
-long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, long lNbPoints, unsigned char bWithLightMap)
+long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, long lNbPoints, ACP_tdxBool bWithLightMap)
 {
     struct GEO_tdstElementIndexedTriangles_ *p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[xElement];
     unsigned long *d_ulColor;
-    float *d_xLightMapU;
+    MTH_tdxReal *d_xLightMapU;
     struct GLI_tdstElementBuffers_ *p_stBuffers;
     IDirect3DVertexBuffer8 *p_stVertexBuffer;
     IDirect3DIndexBuffer8 *p_stIndexBuffer;
-    float *p_xVertex;
-    float *d_xVertex;
-    short *p_xIndex;
+    MTH_tdxReal *p_xVertex;
+    MTH_tdxReal *d_xVertex;
+    ACP_tdxIndex *p_xIndex;
     unsigned short *p_xBufferIndex;
     short *p_xPoint;
     short *p_xUV;
     short *p_xColor;
     unsigned long ulVertexSize, ulSize;
     D3DVERTEXBUFFER_DESC stDesc;
-    short xNbMax, xNbVertices;
+    ACP_tdxIndex xNbMax, xNbVertices;
     short i, j, l, xFace;
     long lNbVertices;
     long bFound;
@@ -845,7 +845,7 @@ BOOL GLI_bCopyElementBuffers(ACP_tdxHandleOfObject hDestObject, ACP_tdxHandleOfO
     IDirect3DIndexBuffer8  *p_stNewIndexBuffer;
     unsigned long           ulUsage;
     float                  *p_fSource, *p_fDest;
-    short                  *p_xNewIndex, *p_xIndex;
+    ACP_tdxIndex                  *p_xNewIndex, *p_xIndex;
     long                    i;
 
     ulUsage = D3DUSAGE_DYNAMIC;
@@ -1179,7 +1179,7 @@ void GLI_vFillElementBuffers(short xElement, ACP_tdxHandleOfObject hObject)
     struct _D3DVERTEXBUFFER_DESC    stDesc;
     unsigned char           ucVertexSize = 6;
     float                  *p_fVertex;
-    short                  *p_xIndex;
+    ACP_tdxIndex                  *p_xIndex;
     struct MTH3D_tdstVector_       *p_stPoint, *p_stNormal;
     struct ACP_tdst2DUVValues_ *p_stUV;
     short                   i, j;
@@ -1221,13 +1221,13 @@ void GLI_vFillElementBuffers(short xElement, ACP_tdxHandleOfObject hObject)
     p_stIndexBuffer->lpVtbl->Unlock(p_stIndexBuffer);
 }
 
-void GLI_vUpdateElementVertices(short xElement, ACP_tdxHandleOfObject hObject, unsigned char bWithNormals)
+void GLI_vUpdateElementVertices(short xElement, ACP_tdxHandleOfObject hObject, ACP_tdxBool bWithNormals)
 {
     struct GEO_tdstElementIndexedTriangles_ *p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[xElement];
     struct GLI_tdstElementBuffers_ *p_stBuffers = (struct GLI_tdstElementBuffers_ *)p_stElement->p_xSpecialValue;
     IDirect3DVertexBuffer8 *p_stVertexBuffer = p_stBuffers->p_stVertexBuffer;
-    short *p_xIndex = p_stBuffers->a_xIndex;
-    float *p_xVertex;
+    ACP_tdxIndex *p_xIndex = p_stBuffers->a_xIndex;
+    MTH_tdxReal *p_xVertex;
     unsigned char ucSize;
     unsigned short uwNbPoints;
 
@@ -1258,15 +1258,15 @@ void GLI_vUpdateElementVertices(short xElement, ACP_tdxHandleOfObject hObject, u
     p_stVertexBuffer->lpVtbl->Unlock(p_stVertexBuffer);
 }
 
-void GLI_vUpdateObjectVertices(ACP_tdxHandleOfObject hObject, unsigned char bWithNormals)
+void GLI_vUpdateObjectVertices(ACP_tdxHandleOfObject hObject, ACP_tdxBool bWithNormals)
 {
     IDirect3DVertexBuffer8 *p_stVertexBuffer = NULL;
     struct GEO_tdstElementIndexedTriangles_ *p_stElement;
     struct GLI_tdstElementBuffers_ *p_stBuffers;
     D3DVERTEXBUFFER_DESC stDesc;
     BYTE *p_ucLocked;
-    float *p_xVertex;
-    short *p_xIndex;
+    MTH_tdxReal *p_xVertex;
+    ACP_tdxIndex *p_xIndex;
     unsigned char ucSize;
     unsigned short uwNbPoints;
     long bSeparate = 0;
@@ -1354,7 +1354,7 @@ void GLI_vFillObjectBuffers(ACP_tdxHandleOfObject hObject)
     }
 }
 
-void GLI_vApplyChangesToObjectVertices(ACP_tdxHandleOfObject hObject, unsigned char bWithNormals)
+void GLI_vApplyChangesToObjectVertices(ACP_tdxHandleOfObject hObject, ACP_tdxBool bWithNormals)
 {
     GLI_vUpdateObjectVertices(hObject, bWithNormals);
 }
@@ -1366,14 +1366,14 @@ void GLI_vResetVertexColorsForIPO(struct IPO_tdstInstanciatedPhysicalObject_ *p_
 void GLI_vApplySinusEffect(struct GEO_tdstGeometricObject_ *p_stObj)
 {
     struct MTH3D_tdstVector_ *d_stPoints = p_stObj->d_stListOfPoints;
-    float **d_d_xTransparency = p_stObj->d_dfVertexTransparency;
+    MTH_tdxReal **d_d_xTransparency = p_stObj->d_dfVertexTransparency;
     struct GEO_tdstElementIndexedTriangles_ *p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)p_stObj->d_stListOfElements[0];
     struct GLI_tdstElementBuffers_ *p_stBuffers = (struct GLI_tdstElementBuffers_ *)p_stElement->p_xSpecialValue;
     IDirect3DVertexBuffer8 *p_stVertexBuffer = p_stBuffers->p_stVertexBuffer;
     unsigned char ucVertexSize = 6;
-    float *p_xVertices, *p_xVertex, *p_xFirstVertex;
-    float *d_xTransparency;
-    short *p_xIndex;
+    MTH_tdxReal *p_xVertices, *p_xVertex, *p_xFirstVertex;
+    MTH_tdxReal *d_xTransparency;
+    ACP_tdxIndex *p_xIndex;
     short xElement, xStage, i;
     long bNormals, bNormalsDone;
 
@@ -1482,7 +1482,7 @@ void GLI_vReleaseBuffer(IDirect3DVertexBuffer8 *p_stVertexBuffer)
 
 void GLI_vFillPointBuffer(IDirect3DVertexBuffer8 *p_stVertexBuffer, struct MTH3D_tdstVector_ *d_stVertices, unsigned long ulNbVertices)
 {
-    float         *p_xVertex;
+    MTH_tdxReal         *p_xVertex;
     unsigned long  i;
     HRESULT        hr;
 
@@ -1518,9 +1518,9 @@ IDirect3DIndexBuffer8 *GLI_p_stCreateFaceBuffer(long lNbFaces)
     return p_stIndexBuffer;
 }
 
-void GLI_vFillFaceBuffer(IDirect3DIndexBuffer8 *p_stIndexBuffer, short *d_xIndex, long lNbFaces)
+void GLI_vFillFaceBuffer(IDirect3DIndexBuffer8 *p_stIndexBuffer, ACP_tdxIndex *d_xIndex, long lNbFaces)
 {
-    short   *p_xIndex;
+    ACP_tdxIndex   *p_xIndex;
     HRESULT  hr;
 
     hr = p_stIndexBuffer->lpVtbl->Lock(p_stIndexBuffer, 0, 0, (BYTE **)&p_xIndex, D3DLOCK_DISCARD);

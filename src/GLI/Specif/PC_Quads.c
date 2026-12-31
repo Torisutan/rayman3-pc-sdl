@@ -96,7 +96,7 @@ static __inline void GLI_vFlushQuads(void)
     GLI_g_ulNbQuadVertices = 0;
 }
 
-static void GLI_vGetSizeOfHatchSprites(struct GLI_tdstMaterial_ *hMaterial, float *p_xSizeX, float *p_xSizeY)
+static void GLI_vGetSizeOfHatchSprites(struct GLI_tdstMaterial_ *hMaterial, MTH_tdxReal *p_xSizeX, MTH_tdxReal *p_xSizeY)
 {
     *p_xSizeX = hMaterial->stAmbient.xR * C_xHatchSpriteSize;
     *p_xSizeY = hMaterial->stAmbient.xG * C_xHatchSpriteSize;
@@ -125,7 +125,7 @@ static void GLI_vGetFramesOfHatchSprites(struct GLI_tdstMaterial_ *hMaterial, un
         *p_ulNbFrames = 1;
 }
 
-void GLI_vStartDrawingHatchSprites(float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt)
+void GLI_vStartDrawingHatchSprites(MTH_tdxReal xSizeX, MTH_tdxReal xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     struct MAT_tdstTransformation_ stInverse;
 
@@ -159,7 +159,7 @@ void GLI_vStartDrawingHatchSprites(float xSizeX, float xSizeY, struct GLD_tdstVi
 __inline void GLI_fn_vAddQuad(struct MTH3D_tdstVector_ *p_stCenter, struct GEO_tdstColor_ *p_stColor)
 {
     struct MTH3D_tdstVector_ stInCamera;
-    float xAlpha, xDistance;
+    MTH_tdxReal xAlpha, xDistance;
     unsigned long ulColor;
 
     MTH4D_M_vMulMatrixVertexWithoutBuffer(&stInCamera, &GLI_g_p_stCurrentCam->stMatrix.stTransformMatrix, p_stCenter);
@@ -206,7 +206,7 @@ __inline void GLI_fn_vAddQuad(struct MTH3D_tdstVector_ *p_stCenter, struct GEO_t
 
 void GLI_vDrawHatchSprites(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_stParticles, unsigned long ulNbParticles)
 {
-    float xSizeX, xSizeY;
+    MTH_tdxReal xSizeX, xSizeY;
     unsigned long i;
 
     GLI_vGetSizeOfHatchSprites(hMaterial, &xSizeX, &xSizeY);
@@ -219,7 +219,7 @@ void GLI_vDrawHatchSprites(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatch
     GLI_v_StopDrawingRain(NULL);
 }
 
-void GLI_vComputeVectorsOfAlignedSprite(struct MAT_tdstTransformation_ *p_stTransform, struct tdstHatchLine_ *p_stParticle, float xSizeX, float xSizeY)
+void GLI_vComputeVectorsOfAlignedSprite(struct MAT_tdstTransformation_ *p_stTransform, struct tdstHatchLine_ *p_stParticle, MTH_tdxReal xSizeX, MTH_tdxReal xSizeY)
 {
     struct MTH3D_tdstVector_ stCross, stFront, stDirection;
 
@@ -248,9 +248,9 @@ void GLI_vDrawAnimatedHatchSprites(struct GLI_tdstMaterial_ *hMaterial, struct t
 {
     struct MAT_tdstTransformation_ stInverse;
     unsigned long ulNbColumns, ulNbRows, ulNbFrames, ulFrame, ulRow, ulColor, i, ulStep;
-    float xSizeX, xSizeY, xStepU, xStepV, xU, xV;
-    float xSumX, xSumY, xSumZ, xDiffX, xDiffY, xDiffZ;
-    float xX, xY, xZ;
+    MTH_tdxReal xSizeX, xSizeY, xStepU, xStepV, xU, xV;
+    MTH_tdxReal xSumX, xSumY, xSumZ, xDiffX, xDiffY, xDiffZ;
+    MTH_tdxReal xX, xY, xZ;
 
     GLI_vGetFramesOfHatchSprites(hMaterial, &ulNbColumns, &ulNbRows, &ulNbFrames);
     xStepU = 1.0f / (float)ulNbColumns;
@@ -320,9 +320,9 @@ void GLI_vDrawAnimatedHatchSprites(struct GLI_tdstMaterial_ *hMaterial, struct t
 void GLI_vDrawAlignedHatchSprites(struct GLI_tdstMaterial_ *hMaterial, struct tdstHatchLine_ *d_stParticles, unsigned long ulNbParticles)
 {
     struct MAT_tdstTransformation_ stInverse;
-    float xSizeX, xSizeY;
-    float xSumX, xSumY, xSumZ, xDiffX, xDiffY, xDiffZ;
-    float xX, xY, xZ;
+    MTH_tdxReal xSizeX, xSizeY;
+    MTH_tdxReal xSumX, xSumY, xSumZ, xDiffX, xDiffY, xDiffZ;
+    MTH_tdxReal xX, xY, xZ;
     unsigned long ulColor, i, j, ulStep;
     BOOL bNewAxis;
 
@@ -401,9 +401,9 @@ void GLI_vDrawAnimatedAlignedHatchSprites(struct GLI_tdstMaterial_ *hMaterial, s
 {
     struct MAT_tdstTransformation_ stInverse;
     unsigned long ulNbColumns, ulNbRows, ulNbFrames, ulFrame, ulRow, ulColor, i, ulStep;
-    float xSizeX, xSizeY, xStepU, xStepV, xU, xV;
-    float xSumX, xSumY, xSumZ, xDiffX, xDiffY, xDiffZ;
-    float xX, xY, xZ;
+    MTH_tdxReal xSizeX, xSizeY, xStepU, xStepV, xU, xV;
+    MTH_tdxReal xSumX, xSumY, xSumZ, xDiffX, xDiffY, xDiffZ;
+    MTH_tdxReal xX, xY, xZ;
     unsigned long j;
     BOOL bNewAxis;
 
@@ -490,7 +490,7 @@ void GLI_vDrawAnimatedAlignedHatchSprites(struct GLI_tdstMaterial_ *hMaterial, s
     GLI_v_StopDrawingRain(NULL);
 }
 
-float GLI_xGetDistanceToCamera(struct MTH3D_tdstVector_ *p_stCenter, float xRadius)
+MTH_tdxReal GLI_xGetDistanceToCamera(struct MTH3D_tdstVector_ *p_stCenter, MTH_tdxReal xRadius)
 {
     struct MTH3D_tdstVector_ stCamera, stCenter, stDelta;
     struct MAT_tdstTransformation_ stInverse;
@@ -519,8 +519,8 @@ void GLI_vDrawHatchedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
     long *p_lBuffer = (long *)p_stElement->p_xSpecialValue;
     unsigned long ulNbLines = 0;
     void *hISI;
-    float xDistance;
-    float xStepU, xStepV, xNoiseU, xNoiseV, xTransU, xTransV;
+    MTH_tdxReal xDistance;
+    MTH_tdxReal xStepU, xStepV, xNoiseU, xNoiseV, xTransU, xTransV;
     struct GEO_tdstTripledIndex_ *p_stFace, *p_stFaceUV;
     struct ACP_tdst2DUVValues_ *d_stUV;
     unsigned long i;
@@ -571,8 +571,8 @@ void GLI_vDrawHatchedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
         for (i = 0; i < (unsigned long)p_stElement->xNbFaces; i++)
         {
             struct ISI_tdstColor_ *p_stRLI;
-            float xAlpha = 1.0f;
-            float xR, xG, xB, xL, xCoef;
+            MTH_tdxReal xAlpha = 1.0f;
+            MTH_tdxReal xR, xG, xB, xL, xCoef;
 
             lPoint1 = p_stFace->a3_xIndex[0];
             lPoint2 = p_stFace->a3_xIndex[1];

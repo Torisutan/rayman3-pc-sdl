@@ -8,7 +8,7 @@ struct GMT_tdstGameMaterial_;
 struct HIE_tdstSuperObject_;
 
 struct DNM_stMecObstacle {
-    float m_xRate;
+    MTH_tdxReal m_xRate;
     struct MTH3D_tdstVector_ m_stNorm;
     struct MTH3D_tdstVector_ m_stContact;
     struct GMT_tdstGameMaterial_* hMyMaterial;
@@ -20,13 +20,13 @@ struct DNM_stMecObstacle {
     struct MTH3D_tdstVector_ m_stTranslation;
     struct MTH3D_tdstVector_ m_stZoneMove;
     struct MTH3D_tdstVector_ m_stZonePosition;
-    float m_xZoneRadius;
+    MTH_tdxReal m_xZoneRadius;
     struct DNM_stMecMatCharacteristics m_stProperties;
     struct DNM_stMecMatCharacteristics m_stMyProperties;
 };
 
 struct DNM_stObstacle {
-    float m_xRate;
+    MTH_tdxReal m_xRate;
     struct MTH3D_tdstVector_ m_stNorm;
     struct MTH3D_tdstVector_ m_stContact;
     struct GMT_tdstGameMaterial_* hMyMaterial;

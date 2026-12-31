@@ -1,6 +1,7 @@
 #ifndef __INO_SPECIF_PC_INO_H__
 #define __INO_SPECIF_PC_INO_H__
 
+#include "MTH/MTH_Real.h"
 #include "INO/inomain.h"
 
 #define INO_C_wStringMaxLength 32
@@ -121,6 +122,6 @@ short INO_fn_wGetNbDevices(unsigned short uwType);
 
 short INO_fn_wReleaseDevice(struct stDevice* hDevice);
 struct stDevice* INO_PC_hCreateMouseDevice(unsigned short uwHistoricSize);
-float INO_PC_fn_xGetJoyAxisValue(struct stDevice* _pDevice, long _lAxis);
+MTH_tdxReal INO_PC_fn_xGetJoyAxisValue(struct stDevice* _pDevice, long _lAxis);
 
 #endif

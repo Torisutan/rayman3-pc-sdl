@@ -21,7 +21,7 @@
 #include "SND.h"
 #include "SND/Inc/sndspace.h"
 
-unsigned char g_bUseMarkersForNextRequest = SND_E_NoMarkers;
+ACP_tdxBool g_bUseMarkersForNextRequest = SND_E_NoMarkers;
 
 #define SND_fn_p_stPS2ChangeReverb(_lChannels, _lMode, _lVol, _lDelay, _lFeedBack)
 
@@ -454,8 +454,8 @@ struct tdstNodeInterpret_* fn_p_stSetRollOffDistances(struct HIE_tdstSuperObject
     struct _RollOffParam st_RollOff;
     struct tdstGetSetParam_ stParam;
     enum tdeProcedureId_ eProcedureId;
-    float xSatur;
-    float xBackGround;
+    MTH_tdxReal xSatur;
+    MTH_tdxReal xBackGround;
 
     eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
 

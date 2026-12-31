@@ -882,7 +882,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stMiscCondition(
   return(p_stTree);
 }
 
-unsigned char fn_bPerso1Point1IntersectPerso2Point2(struct HIE_tdstSuperObject_* hPerso1, struct MTH3D_tdstVector_* p_stVertex1, struct HIE_tdstSuperObject_* hPerso2, struct MTH3D_tdstVector_* p_stVertex2)
+ACP_tdxBool fn_bPerso1Point1IntersectPerso2Point2(struct HIE_tdstSuperObject_* hPerso1, struct MTH3D_tdstVector_* p_stVertex1, struct HIE_tdstSuperObject_* hPerso2, struct MTH3D_tdstVector_* p_stVertex2)
 {
     struct MTH3D_tdstVector_ stTempVector;
     struct HIE_tdstSuperObject_* hSector1;

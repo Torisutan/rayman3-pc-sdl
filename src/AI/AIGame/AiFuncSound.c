@@ -98,7 +98,7 @@ struct tdstNodeInterpret_* fn_p_stOptionGetTypeVolume(struct HIE_tdstSuperObject
 struct tdstNodeInterpret_* fn_p_stIsSoundPlaying(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     union _SND_tduRefEvt u_RefEvt;
-    unsigned char bIsPlaying;
+    ACP_tdxBool bIsPlaying;
     struct tdstGetSetParam_ st_Param;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);

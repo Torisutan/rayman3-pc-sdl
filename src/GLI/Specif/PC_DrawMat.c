@@ -15,7 +15,7 @@
 #include "GLI/Specif/PC_GrassFx.h"
 #include "Erm/Specif/ErmBreak.h"
 
-float                    GLI_g_xAddedBrightness;
+MTH_tdxReal                    GLI_g_xAddedBrightness;
 D3DMATRIX GLI_g_stTextureMatrix =
 {
     1.0f, 0.0f, 0.0f, 0.0f,
@@ -34,7 +34,7 @@ static BOOL gs_bZFuncIsEqual = FALSE;
 
 void GLI_vSetFog(struct tdstFogParams_ *p_stFog)
 {
-    float xDepthStart, xStart, xEnd, xBlendStart, xBlendEnd;
+    MTH_tdxReal xDepthStart, xStart, xEnd, xBlendStart, xBlendEnd;
     struct GEO_tdstColor_ stColor;
     unsigned long ulFogColor;
 
@@ -309,7 +309,7 @@ static void GLI_vSelectMaterial(void)
     GLI_xRefreshAnimatedTexture(p_stGlobals->hCurrentMaterial);
 }
 
-static void GLI_vSetMaterialColors(unsigned long ulColor, float xAlpha)
+static void GLI_vSetMaterialColors(unsigned long ulColor, MTH_tdxReal xAlpha)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
     struct GLI_tdstMaterial_ *hMaterial = p_stGlobals->hCurrentMaterial;
@@ -364,7 +364,7 @@ void GLI_vPrepareMaterial(void)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
     unsigned long ulColor;
-    float xAlpha;
+    MTH_tdxReal xAlpha;
 
     GLI_vSelectMaterial();
     GLI_vSetMaterialStates();
@@ -685,8 +685,8 @@ void GLI_vPrepareMultiTextureMaterial(unsigned long ulFunction)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
     unsigned long ulColor;
-    float xAlpha;
-    float xTmp;
+    MTH_tdxReal xAlpha;
+    MTH_tdxReal xTmp;
 
     GLI_vSelectMaterial();
     GLI_vSetMultiTextureStates(ulFunction);

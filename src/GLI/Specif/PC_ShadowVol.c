@@ -25,8 +25,8 @@ unsigned long            GLI_g_ulNbShadowFaces;
 unsigned long            GLI_g_ulNbShadowPoints;
 unsigned long            GLI_g_ulShadowNotUsed;
 
-unsigned char            GLI_g_bDynShadowClosed;
-unsigned char            GLI_g_bDynShadowIsOn;
+ACP_tdxBool            GLI_g_bDynShadowClosed;
+ACP_tdxBool            GLI_g_bDynShadowIsOn;
 long GLI_g_lModifierIntensity = 100;
 struct MTH3D_tdstVector_ GLI_g_stDynShadowDirection = { 0.0f, 0.0f, -1.0f };
 float                    GLI_g_fDynShadowLenght = 10.0f;
@@ -49,10 +49,10 @@ void GLI_vComputeShadowVolumeOfObject(void);
 
 unsigned short GLI_uwGetIndexOfEdge(short xPoint1, short xPoint2, unsigned long *p_ulNbEdges, struct GEO_tdstDoubledIndex_ *p_stEdge);
 
-unsigned char GLI_g_bDynShadowsAreHidden = 0;
+ACP_tdxBool GLI_g_bDynShadowsAreHidden = 0;
 unsigned long GLI_g_ulNbHatchTextures = 0;
 int GLI_g_AnimatedTextureToUse = 0;
-unsigned char GLI_g_bDeviceHasStencil = 0;
+ACP_tdxBool GLI_g_bDeviceHasStencil = 0;
 
 void GLI_vSetModifierIntensity(long lIntensity1, long lIntensity2)
 {
@@ -86,10 +86,10 @@ void GLI_vCloseShadowVolumeAtNearPlane(GLI_tdstShadowVolume *p_stVolume)
     struct MTH3D_tdstVector_ *p_stPoint, *p_stNewPoint, *p_stPoint1;
     struct GEO_tdstTripledIndex_ *p_stFace, *p_stNewFace;
     struct GEO_tdstElementIndexedTriangles_ *p_stElement;
-    float *a_xDist;
-    float *p_xDist;
-    float xDist, xDist1, xDist2, xDist3, xRatio;
-    short xIndex1, xIndex2, xIndex3;
+    MTH_tdxReal *a_xDist;
+    MTH_tdxReal *p_xDist;
+    MTH_tdxReal xDist, xDist1, xDist2, xDist3, xRatio;
+    ACP_tdxIndex xIndex1, xIndex2, xIndex3;
     short xAlone, xOther1, xOther2;
 
     p_stVolume->ulNbPoints = 0;
@@ -182,9 +182,9 @@ void GLI_vCloseShadowVolumeAtNearPlane(GLI_tdstShadowVolume *p_stVolume)
     }
 }
 
-void GLI_vDrawShadowVolumes(unsigned char bFirstPass)
+void GLI_vDrawShadowVolumes(ACP_tdxBool bFirstPass)
 {
-    unsigned char bSaved = g_cSinusEffectState;
+    ACP_tdxBool bSaved = g_cSinusEffectState;
     unsigned long i;
 
     g_cSinusEffectState = FALSE;
@@ -206,14 +206,14 @@ void GLI_vDrawShadowVolumes(unsigned char bFirstPass)
     g_cSinusEffectState = bSaved;
 }
 
-void GLI_vSetDynShadowState(unsigned char bOnOff)
+void GLI_vSetDynShadowState(ACP_tdxBool bOnOff)
 {
     GLI_g_bDynShadowIsOn = bOnOff;
 }
 
-void GLI_vSetDynShadowParam(unsigned char bOnOff, struct MTH3D_tdstVector_ *p_stLightDir, int lLevel, float fLength, unsigned char ucCloseState)
+void GLI_vSetDynShadowParam(ACP_tdxBool bOnOff, struct MTH3D_tdstVector_ *p_stLightDir, int lLevel, float fLength, unsigned char ucCloseState)
 {
-    float xInvNorm;
+    MTH_tdxReal xInvNorm;
 
     GLI_g_bDynShadowIsOn = bOnOff;
     xInvNorm = MTH3D_M_xInvNormVector(p_stLightDir);
@@ -238,9 +238,9 @@ void GLI_vAddShadowVolumeOfClosedElement(struct GEO_tdstElementIndexedTriangles_
     struct MTH3D_tdstVector_ *d_stPoints, *p_stPoint, *p_stNewPoint;
     struct GEO_tdstTripledIndex_ *p_stFace, *p_stFaceEdges, *p_stNewFace;
     unsigned char *d_ucEdges;
-    unsigned char bLit;
+    ACP_tdxBool bLit;
     short *p_xLitFace, *d_xNewPoints;
-    short xNbLitFaces, xNbNewPoints, xFace;
+    ACP_tdxIndex xNbLitFaces, xNbNewPoints, xFace;
     short xPoint1, xPoint2, xPoint3;
     short xEdge1, xEdge2, xEdge3;
 
@@ -396,7 +396,7 @@ void GLI_vAddShadowVolumeOfOpenElement(struct GEO_tdstElementIndexedTriangles_ *
     struct GEO_tdstTripledIndex_ *p_stFace, *p_stFaceEdges, *p_stNewFace;
     unsigned char *d_ucEdges;
     short *p_xLitFace, *d_xNewPoints;
-    short xNbLitFaces, xNbNewPoints, xFace;
+    ACP_tdxIndex xNbLitFaces, xNbNewPoints, xFace;
     short xPoint1, xPoint2, xPoint3;
     short xEdge1, xEdge2, xEdge3;
 

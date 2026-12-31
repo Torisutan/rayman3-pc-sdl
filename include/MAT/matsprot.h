@@ -1,6 +1,7 @@
 #ifndef __MAT_MATSPROT_H__
 #define __MAT_MATSPROT_H__
 
+#include "acp_base.h"
 #include <math.h>
 #include "MTH.h"
 
@@ -10,10 +11,10 @@ struct MTH3D_tdstMatrix_;
 struct MTH3D_tdstVector_;
 
 struct MTH4D_tdstVector_ {
-    float xX;
-    float xY;
-    float xZ;
-    float xW;
+    MTH_tdxReal xX;
+    MTH_tdxReal xY;
+    MTH_tdxReal xZ;
+    MTH_tdxReal xW;
 };
 
 static __inline void MTH4D_fn_vCopy3DTo4DVector(struct MTH4D_tdstVector_ *_p_stDest, struct MTH3D_tdstVector_ *_p_stVector)
@@ -39,8 +40,8 @@ void MTH4D_fn_vMulMatrixVectorWithoutBuffer(struct MTH4D_tdstVector_* _p_stResul
 void MTH4D_fn_vSpecializedMulMatrixMatrixWithoutBuffer(struct MTH4D_tdstMatrix_* _p_stResult,
                                                        struct MTH4D_tdstMatrix_* _p_stA,
                                                        struct MTH4D_tdstMatrix_* _p_stB);
-void* ISI_hComputeBlendRLI(void* hRLI1, void* hRLI2, short xNumISILOD, float xPercent);
-unsigned char MAT_fn_bAreRotationEquivalent(struct MAT_tdstTransformation_* param0, struct MAT_tdstTransformation_* _hTransform2);
+void* ISI_hComputeBlendRLI(void* hRLI1, void* hRLI2, short xNumISILOD, MTH_tdxReal xPercent);
+ACP_tdxBool MAT_fn_bAreRotationEquivalent(struct MAT_tdstTransformation_* param0, struct MAT_tdstTransformation_* _hTransform2);
 void MAT_fn_vGetRotationMatrix(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstMatrix_* _p_stRotationMatrix);
 void MAT_fn_vGetRotationVectorBaseI(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stVecI);
 void MAT_fn_vGetRotationVectorBaseJ(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stVecJ);
@@ -48,12 +49,12 @@ void MAT_fn_vGetRotationVectorBaseK(struct MAT_tdstTransformation_* _hTransform,
 void MAT_fn_vGetRotationVectors(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stVecI, struct MTH3D_tdstVector_* _p_stVecJ, struct MTH3D_tdstVector_* _p_stVecK);
 void MAT_fn_vInvertRotation(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTransformation_* _hSource);
 void MAT_fn_vNormalize(struct MAT_tdstTransformation_* _hTransform);
-void MAT_fn_vRotateAroundAxis(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stAxisVector, float _xAngle);
-void MAT_fn_vRotateAroundAxisNoTranslation(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stAxisVector, float _xAngle);
+void MAT_fn_vRotateAroundAxis(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stAxisVector, MTH_tdxReal _xAngle);
+void MAT_fn_vRotateAroundAxisNoTranslation(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stAxisVector, MTH_tdxReal _xAngle);
 void MAT_fn_vSetRotationMatrix(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstMatrix_* _p_stRotationMatrix);
 void MAT_fn_vSetRotationVectors(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stVecI, struct MTH3D_tdstVector_* _p_stVecJ, struct MTH3D_tdstVector_* _p_stVecK);
-void MAT_fn_vSetXRotation(struct MAT_tdstTransformation_* _hTransform, float _xXAngle);
-void MAT_fn_vSetZRotation(struct MAT_tdstTransformation_* _hTransform, float _xXAngle);
+void MAT_fn_vSetXRotation(struct MAT_tdstTransformation_* _hTransform, MTH_tdxReal _xXAngle);
+void MAT_fn_vSetZRotation(struct MAT_tdstTransformation_* _hTransform, MTH_tdxReal _xXAngle);
 
 #include "MTH/MTH3d.h"
 #include "MTH/MTH_flt.h"
@@ -69,9 +70,9 @@ void MAT_fn_vSetZRotation(struct MAT_tdstTransformation_* _hTransform, float _xX
 /* VectDest = MatA * VectA + translation of MatA */
 __inline void MTH4D_M_vMulMatrixVertexWithoutBuffer(struct MTH3D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH3D_tdstVector_ *VectA)
 {
-    float xX = MatA->stCol_3.xX + VectA->xX * MatA->stCol_0.xX + VectA->xY * MatA->stCol_1.xX + VectA->xZ * MatA->stCol_2.xX;
-    float xY = MatA->stCol_3.xY + VectA->xX * MatA->stCol_0.xY + VectA->xY * MatA->stCol_1.xY + VectA->xZ * MatA->stCol_2.xY;
-    float xZ = MatA->stCol_3.xZ + VectA->xX * MatA->stCol_0.xZ + VectA->xY * MatA->stCol_1.xZ + VectA->xZ * MatA->stCol_2.xZ;
+    MTH_tdxReal xX = MatA->stCol_3.xX + VectA->xX * MatA->stCol_0.xX + VectA->xY * MatA->stCol_1.xX + VectA->xZ * MatA->stCol_2.xX;
+    MTH_tdxReal xY = MatA->stCol_3.xY + VectA->xX * MatA->stCol_0.xY + VectA->xY * MatA->stCol_1.xY + VectA->xZ * MatA->stCol_2.xY;
+    MTH_tdxReal xZ = MatA->stCol_3.xZ + VectA->xX * MatA->stCol_0.xZ + VectA->xY * MatA->stCol_1.xZ + VectA->xZ * MatA->stCol_2.xZ;
 
     VectDest->xX = xX;
     VectDest->xY = xY;

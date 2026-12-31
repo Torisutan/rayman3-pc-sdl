@@ -1,8 +1,9 @@
 #ifndef __GAM_TTROUBLE_SPECIF_DSPFIX_H__
 #define __GAM_TTROUBLE_SPECIF_DSPFIX_H__
+#include "acp_base.h"
 
 struct tdstDisplayVignetteDuringPlaying_ {
-    unsigned char bAskToDisplayVignette;
+    ACP_tdxBool bAskToDisplayVignette;
     char szName[256];
 };
 

@@ -92,38 +92,38 @@ struct CINE_tdstCineActor_ {
     struct tdstState_* p_stStateAfterCine;
     struct tdstState_* p_stStateDuringCine;
     struct tdstState_* p_stTmpStateForActor;
-    unsigned char bSkipIA;
-    unsigned char bSkipMeca;
-    unsigned char bPreviousIAState;
-    unsigned char bPreviousMecaState;
+    ACP_tdxBool bSkipIA;
+    ACP_tdxBool bSkipMeca;
+    ACP_tdxBool bPreviousIAState;
+    ACP_tdxBool bPreviousMecaState;
     unsigned char ucRepeatAnimation;
     signed char scSpeedAnim;
-    unsigned char bMoveActorAtTheBegin;
+    ACP_tdxBool bMoveActorAtTheBegin;
     struct HIE_tdstSuperObject_* hSPORef;
-    unsigned char bMoveActorAtTheEnd;
+    ACP_tdxBool bMoveActorAtTheEnd;
     unsigned short usChannel;
-    unsigned char bPlayingAnim;
-    unsigned char bIsASubAnim;
-    unsigned char bChangeComportBegin;
+    ACP_tdxBool bPlayingAnim;
+    ACP_tdxBool bIsASubAnim;
+    ACP_tdxBool bChangeComportBegin;
     struct tdstComport_* p_stIntelBegin;
-    unsigned char bChangeReflexBegin;
+    ACP_tdxBool bChangeReflexBegin;
     struct tdstComport_* p_stReflexBegin;
-    unsigned char bChangeComportEnd;
+    ACP_tdxBool bChangeComportEnd;
     struct tdstComport_* p_stIntelEnd;
-    unsigned char bChangeReflexEnd;
+    ACP_tdxBool bChangeReflexEnd;
     struct tdstComport_* p_stReflexEnd;
-    unsigned char bUseSoundRequestBegin;
-    unsigned char bUseVoiceRequestBegin;
-    unsigned char bUseMusicRequestBegin;
-    unsigned char bUseAmbianceRequestBegin;
+    ACP_tdxBool bUseSoundRequestBegin;
+    ACP_tdxBool bUseVoiceRequestBegin;
+    ACP_tdxBool bUseMusicRequestBegin;
+    ACP_tdxBool bUseAmbianceRequestBegin;
     struct _SND_tdstBlockEvent* pSoundRequestBegin;
     struct _SND_tdstBlockEvent* pVoiceRequestBegin;
     struct _SND_tdstBlockEvent* pMusicRequestBegin;
     struct _SND_tdstBlockEvent* pAmbianceRequestBegin;
-    unsigned char bUseSoundRequestEnd;
-    unsigned char bUseVoiceRequestEnd;
-    unsigned char bUseMusicRequestEnd;
-    unsigned char bUseAmbianceRequestEnd;
+    ACP_tdxBool bUseSoundRequestEnd;
+    ACP_tdxBool bUseVoiceRequestEnd;
+    ACP_tdxBool bUseMusicRequestEnd;
+    ACP_tdxBool bUseAmbianceRequestEnd;
     struct _SND_tdstBlockEvent* pSoundRequestEnd;
     struct _SND_tdstBlockEvent* pVoiceRequestEnd;
     struct _SND_tdstBlockEvent* pMusicRequestEnd;
@@ -146,7 +146,7 @@ struct CINE_tdstCine_ {
     struct CINE_tdstCine_* hNextBrotherDyn;
     struct CINE_tdstCine_* hPrevBrotherDyn;
     struct LST2_tdstAnchorToCINE_tdxHandleToCineDyn* hFatherDyn;
-    unsigned char bPlaying;
+    ACP_tdxBool bPlaying;
     int lGenerateEvent;
     char szName[255];
 };
@@ -158,7 +158,7 @@ struct HIE_tdstModifierObject_ {
 };
 
 union HIE_tduLinkedObject_ {
-    float xFloat;
+    MTH_tdxReal xFloat;
     struct HIE_tdstSuperObject_* p_stSuperObject;
     struct GEO_tdstGeometricObject_* p_stGeometricObject;
     struct PO_tdstPhysicalObject_* p_stPhysicalObject;
@@ -195,7 +195,7 @@ struct HIE_tdstSuperObject_ {
     struct MTH3D_tdstVector_ stIL_ParallelDirection;
     struct MTH3D_tdstVector_ stIL_ParallelColor;
     unsigned char ucSuperImposedOnWhichViewport;
-    unsigned char bIsSPO;
+    ACP_tdxBool bIsSPO;
     unsigned char xTransition;
 };
 
@@ -335,7 +335,7 @@ struct SECT_tdstSector_ {
     struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstSoundInteractionOpt stListOfSectorsInSoundInteraction;
     struct LST2_tdstAnchorToSCT_tdxHandleOfLstSoundEventOpt stListOfSoundEvent;
     struct MTH3D_tdstVector_ stMinMaxPoints[2];
-    float xZFar;
+    MTH_tdxReal xZFar;
     unsigned char xVirtual;
     signed char cCameraType;
     signed char cCounter;
@@ -362,7 +362,7 @@ struct tdst3dData_ {
     struct tdstFamilyList_* h_Family;
     struct MAT_tdstTransformation_ stGLIObjectMatrix;
     struct MAT_tdstTransformation_* p_stGLIObjectAbsoluteMatrix;
-    float xCurrentFrame;
+    MTH_tdxReal xCurrentFrame;
     unsigned char ucRepeatAnimation;
     unsigned char ucNextEvent;
     unsigned char* d_ucEventActivation;
@@ -371,7 +371,7 @@ struct tdst3dData_ {
     unsigned short wSizeOfArrayOfElts3d;
     struct tdstState_* h_StateInLastFrame;
     struct tdstState_* h_WantedState;
-    float xForcedFrame;
+    MTH_tdxReal xForcedFrame;
     unsigned char ucFlagEndState;
     unsigned char ucFlagEndOfAnim;
     struct tdstAChannel_* hArrayOfChannels;
@@ -382,13 +382,13 @@ struct tdst3dData_ {
     unsigned int ulStartTime;
     unsigned int ulTimeDelay;
     unsigned int ulTimePreviousFrame;
-    float xLastFrame;
-    unsigned char bStateJustModified;
-    unsigned char bSkipCurrentFrame;
+    MTH_tdxReal xLastFrame;
+    ACP_tdxBool bStateJustModified;
+    ACP_tdxBool bSkipCurrentFrame;
     struct GLI_tdstMaterial_* p_stShadowVisualMaterial;
     struct GLI_tdstTexture_* p_stShadowTexture;
-    float xShadowScaleX;
-    float xShadowScaleY;
+    MTH_tdxReal xShadowScaleX;
+    MTH_tdxReal xShadowScaleY;
     short xShadowQuality;   /* SHW_C_x... */
     unsigned short uwNbEngineFrameSinceLastMechEvent;
     unsigned char ucFrameRate;
@@ -397,28 +397,28 @@ struct tdst3dData_ {
     int lDrawMask;
     int lLastComputeFrame;
     struct MAT_tdstTransformation_ stLastEventGlobalPosition;
-    unsigned char bAnimMatrixChanged;
+    ACP_tdxBool bAnimMatrixChanged;
     unsigned char ucUserEventFlags;
     unsigned char ucBrainComputationFrequency;
     signed char cBrainCounter;
     unsigned short uwBrainMainCounter;
     unsigned char ucTransparency;
-    unsigned char bDiscreetSpeed;
+    ACP_tdxBool bDiscreetSpeed;
     struct MTH3D_tdstVector_ stLightDirForDynamicShadow;
     unsigned char ucIsShadowClosed;
     unsigned char ucShadowRecLevel;
     unsigned char ucLightComputationFrequency;
     signed char cLightCounter;
     struct MTH3D_tdstVector_ stSHWDeformationVector;
-    float xSHWHeight;
-    float xDistNoInterpol;
-    float xDistNoMorphing;
-    float xDistNoDEnv;
+    MTH_tdxReal xSHWHeight;
+    MTH_tdxReal xDistNoInterpol;
+    MTH_tdxReal xDistNoMorphing;
+    MTH_tdxReal xDistNoDEnv;
     struct LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn hForSubAnimInUseArray;
     struct CINE_tdstCineActor_* h_CurrentCineActor;
     ACP_tdxHandleOfMaterial hSkinMaterial[4];
     unsigned int NbSkinMaterials;
-    short xSkinIndex[4];
+    ACP_tdxIndex xSkinIndex[4];
 };
 
 struct tdstAChannel_ {
@@ -428,16 +428,16 @@ struct tdstAChannel_ {
     struct tdstAChannel_* p_stFatherChannel;
     struct stInterpolatedPosition ax_InterpolatedPositions[2];
     unsigned char ucNbInterpolatedPositions;
-    unsigned char bControlledChannel;
-    unsigned char bLipsChannel;
-    unsigned char bActiveChannel;
+    ACP_tdxBool bControlledChannel;
+    ACP_tdxBool bLipsChannel;
+    ACP_tdxBool bActiveChannel;
 };
 
 struct tdstBrain_ {
     struct AI_tdstMind_* p_stMind;
     struct GMT_tdstGameMaterial_* hLastCollidedGoThroughMaterial;
-    unsigned char bWarnMechanicsFlag;
-    unsigned char bActiveDuringTransition;
+    ACP_tdxBool bWarnMechanicsFlag;
+    ACP_tdxBool bActiveDuringTransition;
 };
 
 struct tdstCollideZdxList_ {
@@ -488,7 +488,7 @@ struct tdstStandardGame_ {
     unsigned char ucTooFarLimit;
     unsigned char ucImportance;
     unsigned char ucOptional;
-    float a_xCustomFloats[2];
+    MTH_tdxReal a_xCustomFloats[2];
     int a_lCustomLongs[2];
     struct MTH3D_tdstVector_ a_stCustomVectors[2];
 };
@@ -502,10 +502,10 @@ struct tdstSubAnimInUse_ {
     unsigned int ulStartFrame;
     unsigned int ulCustombit;
     unsigned int ulLoop;
-    float xFrameNumber;
+    MTH_tdxReal xFrameNumber;
     unsigned char ucNextEvent;
-    unsigned char bStop;
-    unsigned char bMerge;
+    ACP_tdxBool bStop;
+    ACP_tdxBool bMerge;
 };
 
 struct tdstZdxIndexList_ {

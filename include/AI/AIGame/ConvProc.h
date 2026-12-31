@@ -1,6 +1,7 @@
 #ifndef __AI_AIGAME_CONVPROC_H__
 #define __AI_AIGAME_CONVPROC_H__
 
+#include "acp_base.h"
 #include "AI/AIGame/EnumProc.h"
 
 struct HIE_tdstSuperObject_;
@@ -13,7 +14,7 @@ unsigned char fn_ucGetProcedureUltraOperator(enum tdeProcedureId_ eProcId);
 
 struct tdstProcedureEntry_ {
     struct tdstNodeInterpret_* (*p_fn_p_stProcedureFunction)(struct HIE_tdstSuperObject_*, struct tdstNodeInterpret_*);
-    unsigned char bUltraProcedureFlag;
+    ACP_tdxBool bUltraProcedureFlag;
 };
 
 #endif

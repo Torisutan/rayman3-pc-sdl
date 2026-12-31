@@ -172,7 +172,7 @@ long GLI_lSetViewMatrix(struct GLI_tdstCamera_ *p_stCam)
 long GLI_lSetProjectionMatrix(struct GLI_tdstCamera_ *p_stCam)
 {
     D3DMATRIX stProjection;
-    float xOffset;
+    MTH_tdxReal xOffset;
 
     memset(&stProjection, 0, sizeof(stProjection));
     stProjection.m[0][0] = p_stCam->xXProjectionRatio;
@@ -202,7 +202,7 @@ void GLI_vSendElementToViewport(ACP_tdxIndex xElement, void *p_vNotUsed, struct 
     GLI_vSendIndexedTriangles(xElement);
 }
 
-static __inline unsigned char GLI_fn_bIsScaledMatrix(struct MAT_tdstTransformation_ *p_stMatrix)
+static __inline ACP_tdxBool GLI_fn_bIsScaledMatrix(struct MAT_tdstTransformation_ *p_stMatrix)
 {
     return p_stMatrix->eType == MAT_eTransform_Scale || p_stMatrix->eType == MAT_eTransform_Zoom || p_stMatrix->eType == MAT_eTransform_RotationScale || p_stMatrix->eType == MAT_eTransform_RotationZoom || p_stMatrix->eType == MAT_eTransform_ComplexRotationScale;
 }
@@ -277,10 +277,10 @@ static __inline void GLI_vDrawSprites(ACP_tdxIndex xElement)
     struct GEO_tdstIndexedSprite_ *p_stSprite, *p_stEnd;
     D3DMATRIX stMatrix;
     struct MAT_tdstTransformation_ *p_stCamMatrix;
-    unsigned char bFirst = 1;
-    unsigned char bFirstInList = 1;
+    ACP_tdxBool bFirst = 1;
+    ACP_tdxBool bFirstInList = 1;
     long lSavedMask;
-    float xScale;
+    MTH_tdxReal xScale;
 
     p_stList = (struct GLI_tdstDrawSpriteList_ *)p_stGlobals->p_stObj->d_stListOfElements[xElement];
     lSavedMask = p_stGlobals->lDrawModeMask;
@@ -789,7 +789,7 @@ void GLI_vDrawIndexedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
                         unsigned long *p_ulVertex;
                         unsigned char ucSize = 7;
                         unsigned long i;
-                        short *p_xIndex;
+                        ACP_tdxIndex *p_xIndex;
 
                         bOpaque = TRUE;
                         p_xIndex = p_stBuffers->a_xIndex;

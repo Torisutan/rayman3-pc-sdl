@@ -17,7 +17,7 @@ void fn_vSetActionParamStateValue(unsigned char ucN, struct HIE_tdstSuperObject_
 void fn_vSetActionParamlValue(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso, int lValue);
 void fn_vSetActionParamp_stVertex(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso, struct MTH3D_tdstVector_* p_stVertex);
 struct tdstState_* fn_xGetActionParamStateValue(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso);
-float fn_xGetActionParamxValue(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso);
-void fn_vSetActionParamxValue(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso, float xValue);
+MTH_tdxReal fn_xGetActionParamxValue(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso);
+void fn_vSetActionParamxValue(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso, MTH_tdxReal xValue);
 
 #endif

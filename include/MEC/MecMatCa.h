@@ -1,9 +1,10 @@
 #ifndef __MEC_MECMATCA_H__
 #define __MEC_MECMATCA_H__
+#include "MTH/MTH_Real.h"
 
 struct DNM_stMecMatCharacteristics {
-    float m_xSlide;
-    float m_xRebound;
+    MTH_tdxReal m_xSlide;
+    MTH_tdxReal m_xRebound;
 };
 
 #endif

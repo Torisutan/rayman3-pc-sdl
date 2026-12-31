@@ -298,14 +298,14 @@ unsigned char fn_ucStandardGameGetTransparencyZoneMaxSO(struct HIE_tdstSuperObje
     return hStdGame ? hStdGame->ucTransparencyZoneMax : 0x50;
 }
 
-float fn_xStandardGameGetCustomFloatSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex)
+MTH_tdxReal fn_xStandardGameGetCustomFloatSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex)
 {
     if ((_lIndex < 2) && (_lIndex >= 0))
         return _hSO->hLinkedObject.p_stCharacter->h_StandardGame->a_xCustomFloats[_lIndex];
     return 0.0f;
 }
 
-void fn_vStandardGameSetCustomFloatSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex, float _xValue)
+void fn_vStandardGameSetCustomFloatSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex, MTH_tdxReal _xValue)
 {
     if ((_lIndex < 2) && (_lIndex >= 0))
         _hSO->hLinkedObject.p_stCharacter->h_StandardGame->a_xCustomFloats[_lIndex] = _xValue;

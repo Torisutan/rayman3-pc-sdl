@@ -1,6 +1,7 @@
 #ifndef __GAM_FAMILY_H__
 #define __GAM_FAMILY_H__
 
+#include "MTH/MTH_Real.h"
 #include "acp_base.h"
 
 struct COL_tdstBoundingSphere_;
@@ -54,15 +55,15 @@ struct tdstFamilyList_ {
 
 struct tdstLipsSynchValue_ {
     char cCode;
-    float xX;
-    float xY;
-    float xZ;
+    MTH_tdxReal xX;
+    MTH_tdxReal xY;
+    MTH_tdxReal xZ;
 };
 
 /* ucProperties: its animations are in a file of their own */
 #define GAM_C_ucFamilyOwnsAnimBank 1
 
-unsigned char fn_bGetFamilyProperty(struct tdstFamilyList_* h_Family, unsigned char ucPropertyMask);
+ACP_tdxBool fn_bGetFamilyProperty(struct tdstFamilyList_* h_Family, unsigned char ucPropertyMask);
 struct tdstObjectsTablesList_* fn_hGetObjectsTableOfFamilyByIndex(struct tdstFamilyList_* _hFamily, ACP_tdxIndex _xIndex);
 void fn_vDesinitFamilyStructureForPriority(unsigned char ucPriority);
 void fn_vEmptyFunction2(void);

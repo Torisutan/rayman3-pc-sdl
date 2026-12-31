@@ -55,8 +55,8 @@ struct tdstStructureHandleFunction_ g_a_stStructureHandleFunction[12] =
     { (td_p_fn_vCopyCloneMSFunction)1, (td_p_fn_ulSizeOfFunction)2, (td_p_fn_vAllocFunction)3, (td_p_fn_vFreeFunction)4, (td_p_fn_vInitFunction)5, (td_p_fn_vDesinitFunction)6 }
 };
 struct HIE_tdstSuperObject_* g_hLoadedSuperObjectRoot = NULL;
-unsigned char g_bBeginMapSoundEventFlag = FALSE;
-unsigned char g_bFrozenWhenStart = 0;
+ACP_tdxBool g_bBeginMapSoundEventFlag = FALSE;
+ACP_tdxBool g_bFrozenWhenStart = 0;
 unsigned long g_ulNbDynSpoInitialPos = 0;
 int g_bMinimalLoading = 0;
 union _SND_tduRefEvt g_stBeginMapSoundEvent;
@@ -129,7 +129,7 @@ void fn_vCreateVertexBuffersOfFamilies(long _lPass)
     struct PO_tdstPhysicalObject_* hPhysicalObject;
     struct GEO_tdstVisualSet_* hVisualSet;
     struct GEO_tdstGeometricObject_* hObject;
-    float xThreshold;
+    MTH_tdxReal xThreshold;
     long lNbObjects;
     long i, lFamily;
     unsigned long ulObject;

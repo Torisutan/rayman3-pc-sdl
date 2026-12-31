@@ -24,7 +24,7 @@ long                     GLI_g_lFirstInit = 1;
 unsigned long            GLI_g_ulFrameLength;
 
 struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
-float GLI_g_a_xLightMap[512];
+MTH_tdxReal GLI_g_a_xLightMap[512];
 struct GLI_tdstInternalGlobalValuesFor3dEngine_* GLI_BIG_GLOBALS;
 
 long GLI_xIsGliInit(void)
@@ -122,7 +122,7 @@ void GLI_vInitLightMap(struct GLI_tdstTexture_ *p_stTexture)
             Erm_fn_v_PrintErrMsg("Missing light map texture ...", "");
         for (i = 0; i < lNbValues; i++)
         {
-            float xValue;
+            MTH_tdxReal xValue;
 
             if (p_ucBuffer != NULL)
                 xValue = p_ucBuffer[i * p_stTexture->uwRealWidth * 4] * (1.0f / 255.0f);

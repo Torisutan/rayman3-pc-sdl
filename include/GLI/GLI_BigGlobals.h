@@ -15,15 +15,15 @@ struct tdstFogParams_;
 #define GLI_C_lMaxVertexPerObject 5000
 
 struct GLI_tdstAligned2DVector_ {
-    float xX;
-    float xY;
-    float xOoZ;
+    MTH_tdxReal xX;
+    MTH_tdxReal xY;
+    MTH_tdxReal xOoZ;
     unsigned int ulPackedColor;
 };
 
 struct GLI_tdst2DUVValues_ {
-    float xU;
-    float xV;
+    MTH_tdxReal xU;
+    MTH_tdxReal xV;
 };
 
 struct GLI_tdstInternalGlobalValuesFor3dEngine_ {
@@ -38,7 +38,7 @@ struct GLI_tdstInternalGlobalValuesFor3dEngine_ {
 
     struct GLI_tdstAligned3DVector_ GLI_TurnedScaledDisplecedPoint[GLI_C_lMaxVertexPerObject];
     struct GLI_tdstAligned2DVector_ GLI_ScreenPoint[GLI_C_lMaxVertexPerObject];
-    float GLI_aDEF_xWaterPlaneDepth[(GLI_C_lMaxVertexPerObject >> 1) - 8];
+    MTH_tdxReal GLI_aDEF_xWaterPlaneDepth[(GLI_C_lMaxVertexPerObject >> 1) - 8];
     struct GEO_tdstColor_ GLI_aDEF_stColorsRLID[GLI_C_lMaxVertexPerObject];
     struct GEO_tdstColor_ GLI_aDEF_stColorsRLIS[GLI_C_lMaxVertexPerObject];
     struct GEO_tdstColor_ GLI_aDEF_stColorsRLIA;
@@ -74,7 +74,7 @@ struct GLI_tdstInternalGlobalValuesFor3dEngine_ {
     int bDrawMirrorSymetric;
     int lDisplayMenuIsDetected;
 
-    float xGlobalAlpha;
+    MTH_tdxReal xGlobalAlpha;
     int lModifierIntensity1;
     int lModifierIntensity2;
     short xCurrentElement;

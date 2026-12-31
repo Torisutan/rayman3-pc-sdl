@@ -58,7 +58,7 @@ void __cdecl fn_vBuildVectorForAffectOperator(unsigned char ucXYZflag, struct td
 
 struct HIE_tdstSuperObject_ *g_hCurrentSuperObjPerso = NULL;
 
-__inline float MTH_xAbsInPlace(float xValue)
+__inline MTH_tdxReal MTH_xAbsInPlace(MTH_tdxReal xValue)
 {
     xValue = (float)fabs((double)(xValue));
     return xValue;
@@ -138,7 +138,7 @@ struct tdstNodeInterpret_* fn_p_stVectorScalarOperator(struct HIE_tdstSuperObjec
     struct tdstGetSetParam_ stParam2;
     enum tdeOperatorId_ eOperatorId;
     struct MTH3D_tdstVector_* p_stVector1;
-    float xFactor;
+    MTH_tdxReal xFactor;
     struct MTH3D_tdstVector_* p_stResult;
 
     eOperatorId = p_stTree[-1].uDummy.uId.eOperatorId;
@@ -694,7 +694,7 @@ void __cdecl fn_vOperatorSetField(enum tdeFieldId_ eFieldId,struct HIE_tdstSuper
    }
 }
 
-void fn_vSetVectorComponentForAffectOperator(unsigned char ucXYZflag, struct MTH3D_tdstVector_* p_stVector, float xReal)
+void fn_vSetVectorComponentForAffectOperator(unsigned char ucXYZflag, struct MTH3D_tdstVector_* p_stVector, MTH_tdxReal xReal)
 {
     switch (ucXYZflag)
     {
@@ -729,7 +729,7 @@ void fn_vSetUltraOperatorPerso(struct HIE_tdstSuperObject_* hCurrentSuperObjPers
         g_hCurrentSuperObjPerso = hNewCurrentSuperObjPerso;
 }
 
-void fn_vGetUltraOperatorPerso(unsigned char bYouHaveRightToUseThisFunction, struct HIE_tdstSuperObject_* hCurrentSuperObjPerso, struct HIE_tdstSuperObject_** hNewSuperObjPerso)
+void fn_vGetUltraOperatorPerso(ACP_tdxBool bYouHaveRightToUseThisFunction, struct HIE_tdstSuperObject_* hCurrentSuperObjPerso, struct HIE_tdstSuperObject_** hNewSuperObjPerso)
 {
     if (g_hCurrentSuperObjPerso != 0)
     {

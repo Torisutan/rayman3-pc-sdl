@@ -32,10 +32,10 @@
 struct tdstNodeInterpret_* fn_p_stPrepareMorph(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstGetSetParam_ stValue[5];
-    float xStart;
-    float xEnd;
+    MTH_tdxReal xStart;
+    MTH_tdxReal xEnd;
     struct HIE_tdstSuperObject_* hNewSuperObjPerso;
-    short xEndIndexInObjectTable;
+    ACP_tdxIndex xEndIndexInObjectTable;
     enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
@@ -61,13 +61,13 @@ struct tdstNodeInterpret_* fn_p_stPrepareMorph(struct HIE_tdstSuperObject_* p_Su
 
 struct tdstNodeInterpret_* fn_p_stPrepareMorphMT(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    short xStartIndexInObjectTable;
+    ACP_tdxIndex xStartIndexInObjectTable;
     int iNbMillisecond;
     unsigned char ucMorphType;
-    short xChannelIndex;
-    short axEndIndexInObjectTable[10];
-    float axStart[10];
-    float axEnd[10];
+    ACP_tdxIndex xChannelIndex;
+    ACP_tdxIndex axEndIndexInObjectTable[10];
+    MTH_tdxReal axStart[10];
+    MTH_tdxReal axEnd[10];
     struct tdstGetSetParam_ stValue[4];
     struct tdstGetSetParam_ stParam;
     struct HIE_tdstSuperObject_* hNewSuperObjPerso;
@@ -208,10 +208,10 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stMorphing(
 
 struct tdstNodeInterpret_* fn_p_stMorphingMT(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    short xStartIndexInObjectTable;
-    short axEndIndexInObjectTable[10];
-    float axRatio[10];
-    short xChannelIndex;
+    ACP_tdxIndex xStartIndexInObjectTable;
+    ACP_tdxIndex axEndIndexInObjectTable[10];
+    MTH_tdxReal axRatio[10];
+    ACP_tdxIndex xChannelIndex;
     struct tdstGetSetParam_ stValue[2];
     unsigned char ucArrayId1;
     unsigned char ucArrayId2;

@@ -21,7 +21,7 @@ unsigned char IPT_fn_ucGetFirstValidJoystick(void)
     return ucReturn;
 }
 
-struct ISI_tdstColor_* ISI_fn_hCreateISILOD(void* _hISI, short _xNumISILOD, short _xNbVertexRLI)
+struct ISI_tdstColor_* ISI_fn_hCreateISILOD(void* _hISI, short _xNumISILOD, ACP_tdxIndex _xNbVertexRLI)
 {
     short xI;
     struct ISI_tdstColor_* d_stColor;
@@ -40,7 +40,7 @@ struct ISI_tdstColor_* ISI_fn_hCreateISILOD(void* _hISI, short _xNumISILOD, shor
     return d_stColor;
 }
 
-float* ISI_fn_dCreateLightMapU(void* _hISI, short _xNumISILOD, short _xNbVertexRLI)
+float* ISI_fn_dCreateLightMapU(void* _hISI, short _xNumISILOD, ACP_tdxIndex _xNbVertexRLI)
 {
     short xI;
     float* d_fLightMapU;
@@ -52,7 +52,7 @@ float* ISI_fn_dCreateLightMapU(void* _hISI, short _xNumISILOD, short _xNbVertexR
     return d_fLightMapU;
 }
 
-void* ISI_fn_hCreateISI(short _xNbISILOD)
+void* ISI_fn_hCreateISI(ACP_tdxIndex _xNbISILOD)
 {
     short xI;
     struct ISI_tdstISI_* hISI;
@@ -69,14 +69,14 @@ void* ISI_fn_hCreateISI(short _xNbISILOD)
     return hISI;
 }
 
-void* ISI_hComputeBlendRLI(void* hRLI1, void* hRLI2, short xNumISILOD, float xPercent)
+void* ISI_hComputeBlendRLI(void* hRLI1, void* hRLI2, short xNumISILOD, MTH_tdxReal xPercent)
 {
     void* hReturnRad;
     struct ISI_tdstISI_ *hBlendISI, *hISI1, *hISI2;
     short xI, xNbVertex;
     struct ISI_tdstColor_ *p_stBlendTabCol, *p_stTabCol1, *p_stTabCol2;
     float *p_stBlendTabU, *p_stTabU1, *p_stTabU2;
-    float xPercentComplement;
+    MTH_tdxReal xPercentComplement;
 
     hISI1 = (struct ISI_tdstISI_*)hRLI1;
     hISI2 = (struct ISI_tdstISI_*)hRLI2;
@@ -126,7 +126,7 @@ void ISI_fn_vFreeISI(void* _hISI)
     HMU_fn_vFree((void**)&hCpyISI, 0);
 }
 
-short ISI_fn_xGetNbVertexRLILOD(void* _hISI, short _xNumISILOD)
+ACP_tdxIndex ISI_fn_xGetNbVertexRLILOD(void* _hISI, short _xNumISILOD)
 {
     struct ISI_tdstISI_* hISI;
 
@@ -154,7 +154,7 @@ int ISI_fn_dGetVertexRLILODLightMapU(void* _hISI, short _xNumISILOD)
     return ((int*)pcLOD)[iIndex = (int)_xNumISILOD * 3];
 }
 
-short ISI_fn_xGetNbVertexRLI(void* _hISI)
+ACP_tdxIndex ISI_fn_xGetNbVertexRLI(void* _hISI)
 {
     struct ISI_tdstISI_* hISI;
 

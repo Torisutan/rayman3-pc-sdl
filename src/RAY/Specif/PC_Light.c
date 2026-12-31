@@ -14,11 +14,11 @@ static struct GEO_tdstColor_ gs_a_stTabColor[10000];
 
 void RAY_vComputeAllSector(struct HIE_tdstSuperObject_ *p_stSuperObj, long bShadows);
 
-void RAY_vComputeLightMap(struct GEO_tdstColor_ *p_stColor, float *p_fLightMap, short xNbVertex)
+void RAY_vComputeLightMap(struct GEO_tdstColor_ *p_stColor, float *p_fLightMap, ACP_tdxIndex xNbVertex)
 {
     short i;
-    float xLum;
-    float xInv;
+    MTH_tdxReal xLum;
+    MTH_tdxReal xInv;
 
     for (i = 0; i < xNbVertex; i++)
     {
@@ -48,7 +48,7 @@ void RAY_vConvertIPOLights(struct HIE_tdstSuperObject_ *p_stNode, long bLightMap
     short sLOD;
     ACP_tdxIndex xNbVertex;
     ACP_tdxHandleToRadiosity hRLI;
-    float xThreshold;
+    MTH_tdxReal xThreshold;
     struct GEO_tdstGeometricObject_ *hObject;
     struct HIE_tdstSuperObject_ *p_stChild;
     struct ISI_tdstColor_ *d_stVertexColor;
@@ -84,7 +84,7 @@ void RAY_vComputeAllIPOInSector(struct HIE_tdstSuperObject_ *p_stNode, long bSha
     short          sLOD;
     ACP_tdxIndex   xNbVertex;
     ACP_tdxHandleToRadiosity hRLI;
-    float          xThreshold;
+    MTH_tdxReal          xThreshold;
     struct GEO_tdstGeometricObject_ *hObject;
     struct HIE_tdstSuperObject_ *p_stChild;
     float         *p_fLightMap;

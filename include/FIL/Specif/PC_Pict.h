@@ -1,5 +1,6 @@
 #ifndef _PC_PICT_H_
 #define _PC_PICT_H_
+#include "acp_base.h"
 
 /* ulFormat: the bits of the components */
 /* half of a pixel, all components at once: shifted by one, without the bits that fall into the next component */
@@ -34,7 +35,7 @@ struct FIL_tdstGF_
 
 struct FIL_tdstPictureFile_
 {
-    unsigned char bInMemory;
+    ACP_tdxBool bInMemory;
     char *p_cData;
     char *p_cStart;
 };

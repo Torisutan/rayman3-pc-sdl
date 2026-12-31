@@ -7,7 +7,7 @@
 void GLI_xSerialProjection(struct GLI_tdstCamera_ *p_stCam, long lNbOfVertex, struct GLI_tdstAligned3DVector_ *p_stSource, struct GLI_tdstAligned2DVector_ *p_stDest)
 {
     struct GLI_tdstAligned2DVector_ *p_stLast;
-    float xInter;
+    MTH_tdxReal xInter;
     long lIndex;
 
     p_stLast = p_stDest + lNbOfVertex;

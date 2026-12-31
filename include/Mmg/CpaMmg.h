@@ -1,6 +1,7 @@
 #ifndef __MMG_CPAMMG_H__
 #define __MMG_CPAMMG_H__
 
+#include "acp_base.h"
 #include <windows.h>
 #include <stddef.h>
 #include <stdlib.h>
@@ -28,7 +29,7 @@ struct tdstBlockInfoPriv_{
 extern unsigned char g_ucMmgModuleId;
 extern unsigned char g_ucErmNbOfModule;
 extern struct tdstBlockInfoPriv_* g_a_p_stMmgModuleBlocksInfo[255];
-extern unsigned char Mmg_g_bAllocationError;
+extern ACP_tdxBool Mmg_g_bAllocationError;
 extern CRITICAL_SECTION g_MmgCriticalSection;
 extern unsigned char g_a_ucBlocksNbInModule[255];
 extern int g_d_p_stMmgModuleDynInfo;

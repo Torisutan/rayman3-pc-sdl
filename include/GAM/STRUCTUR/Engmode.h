@@ -32,7 +32,7 @@ struct tdstEngineTimerStructure_ {
     unsigned int a_ulCounter[16];
     unsigned int ulUsefulDeltaTime;
     unsigned int ulPauseTime;
-    float xFrameLength;
+    MTH_tdxReal xFrameLength;
     struct _stTimerCount stRealTimeCount;
     struct _stTimerCount stPauseTime;
     unsigned int ulTickPerMS;
@@ -73,9 +73,9 @@ struct tdstEngineStructure_ {
     struct MAT_tdstTransformation_ stMainCharacterPosition;
     struct MAT_tdstTransformation_ stMainCameraPosition;
     int lSubMapNumber;
-    unsigned char bEngineIsInPaused;
-    unsigned char bEngineHasInPaused;
-    unsigned char bEngineIsInSaveGamePart;
+    ACP_tdxBool bEngineIsInPaused;
+    ACP_tdxBool bEngineHasInPaused;
+    ACP_tdxBool bEngineIsInSaveGamePart;
     char a_szLevelName[150][30];
     char a_szDemoName[30][12];
     char a_szDemoLevelName[30][12];
@@ -88,8 +88,8 @@ struct tdstEngineStructure_ {
     unsigned char xDemoMode;
     unsigned char ucCurrentLanguage;
     unsigned char ucNbLanguages;
-    unsigned char bEngineFrozen;
-    unsigned char bResurection;
+    ACP_tdxBool bEngineFrozen;
+    ACP_tdxBool bResurection;
     signed char cCameraMode;
     unsigned char ucCurrentImportance;
     unsigned int ulNumberOfSOLAllocated;

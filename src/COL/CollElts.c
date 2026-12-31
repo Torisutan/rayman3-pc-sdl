@@ -42,7 +42,7 @@ void COL_vCreateElementSpheres(
     hObject->d_stListOfElements[xElementToBuild] = GEO_p_stAllocElementSpheres(xNbSpheres);
 }
 
-struct GMT_tdstGameMaterial_* COL_hGetGameMaterialOfIndexedSphere(struct COL_tdstCollideObject_* hObject, short hElement, short xNumberOfSphere)
+struct GMT_tdstGameMaterial_* COL_hGetGameMaterialOfIndexedSphere(struct COL_tdstCollideObject_* hObject, short hElement, ACP_tdxIndex xNumberOfSphere)
 {
     char* pc;
     int iIndex;
@@ -62,7 +62,7 @@ short COL_lGetAlignedBoxNbBoxes(struct COL_tdstCollideObject_* hObject, short hE
     return *(short *)((char *)(*(struct COL_tdstElementAlignedBoxes_***)&hObject->d_stListOfElements)[hElement] + 4);
 }
 
-void COL_vSetRadiusOfIndexedSphere(struct COL_tdstCollideObject_* hObject, short hElement, short xNumberOfSphere, float xRadius)
+void COL_vSetRadiusOfIndexedSphere(struct COL_tdstCollideObject_* hObject, short hElement, ACP_tdxIndex xNumberOfSphere, MTH_tdxReal xRadius)
 {
     (*(struct COL_tdstElementSpheres_***)&hObject->d_stListOfElements)[hElement]->d_stListOfSpheres[xNumberOfSphere].xRadius = xRadius;
 }
@@ -86,13 +86,13 @@ void COL_vCreateElementAlignedBoxes(
     hObject->d_stListOfElements[xElementToBuild] = GEO_p_stAllocElementAlignedBoxes(xNbAlignedBoxes);
 }
 
-void COL_vGetMinMaxPointOfIndexedAlignedBox(struct COL_tdstCollideObject_* hObject, short hElement, short xNumberOfAlignedBox, short* p_xMinPoint, short* p_xMaxPoint)
+void COL_vGetMinMaxPointOfIndexedAlignedBox(struct COL_tdstCollideObject_* hObject, short hElement, ACP_tdxIndex xNumberOfAlignedBox, short* p_xMinPoint, short* p_xMaxPoint)
 {
     *p_xMinPoint = (*(struct COL_tdstElementAlignedBoxes_***)&hObject->d_stListOfElements)[hElement]->d_stListOfAlignedBoxes[xNumberOfAlignedBox].xMinPoint;
     *p_xMaxPoint = ((short *)((char *)(*(struct COL_tdstElementAlignedBoxes_***)&hObject->d_stListOfElements)[hElement]->d_stListOfAlignedBoxes + 2))[xNumberOfAlignedBox * 4];
 }
 
-struct GMT_tdstGameMaterial_* COL_hGetGameMaterialOfIndexedAlignedBox(struct COL_tdstCollideObject_* hObject, short hElement, short xNumberOfAlignedBox)
+struct GMT_tdstGameMaterial_* COL_hGetGameMaterialOfIndexedAlignedBox(struct COL_tdstCollideObject_* hObject, short hElement, ACP_tdxIndex xNumberOfAlignedBox)
 {
     char* pc;
     int iIndex;

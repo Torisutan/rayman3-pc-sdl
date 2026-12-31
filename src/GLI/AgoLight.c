@@ -13,7 +13,7 @@ unsigned int AGO_g_ulNbLights = 0;
 static unsigned int gs_uiLastAGOLightFrame = 0;
 struct GLI_tdstLight_ AGO_g_pLightList[AGO_C_ulMaxLights];
 
-void TestAddAGOLight(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct MTH3D_tdstVector_ *_p_stPosition, struct GEO_tdstColor_ *_p_stColor, float _xFar)
+void TestAddAGOLight(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct MTH3D_tdstVector_ *_p_stPosition, struct GEO_tdstColor_ *_p_stColor, MTH_tdxReal _xFar)
 {
     struct MAT_tdstTransformation_ stMatrix;
     unsigned int ulLight;

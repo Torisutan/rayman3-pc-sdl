@@ -257,9 +257,9 @@ struct CINE_Manager_ {
 
 struct VID_tdstNextVideoToPlay_ {
     unsigned char ucVideoNumber;
-    unsigned char bCanBeInterrupt;
-    unsigned char bLoop;
-    unsigned char bPlayAfterLevel;
+    ACP_tdxBool bCanBeInterrupt;
+    ACP_tdxBool bLoop;
+    ACP_tdxBool bPlayAfterLevel;
 };
 
 struct _tdstFixInfo {
@@ -400,7 +400,7 @@ void GLI_vLoadCarton(char* levelname);
 void GLI_vResetTempList(void);
 void GLI_vSetProgressCallBack(unsigned int SizeToRead);
 void LS_Create(void);
-unsigned char PLD_fn_bIsInFix(void* Ptr);
+ACP_tdxBool PLD_fn_bIsInFix(void* Ptr);
 char* PLD_fn_pcLoadArea(enum _tdeAreaName _eAreaId, char* _szAreaName);
 void PLD_fn_vClearAnimationsBanks(int iStartBank, int iNumberOfBanks);
 void PLD_fn_vLoadFix(void);

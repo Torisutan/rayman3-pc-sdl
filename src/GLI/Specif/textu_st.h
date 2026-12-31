@@ -1,5 +1,6 @@
 #ifndef __GLI_SPECIF_TEXTU_ST_H__
 #define __GLI_SPECIF_TEXTU_ST_H__
+#include "MTH/MTH_Real.h"
 
 /* ulTextureCaps */
 #define GLI_C_ulTextureIsTransparent  0x00000008
@@ -21,8 +22,8 @@ struct GLI_tdstTexture_ {
     unsigned short uwWidth;
     unsigned short uwRealHeight;
     unsigned short uwRealWidth;
-    float xAddU;
-    float xAddV;
+    MTH_tdxReal xAddU;
+    MTH_tdxReal xAddV;
     int lIncrementIsEnable;
     unsigned long ulChromakeyColorRGBA;
     unsigned long ulBlendColorRGBA;

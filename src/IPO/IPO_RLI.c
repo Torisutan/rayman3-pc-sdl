@@ -27,7 +27,7 @@ float IPO_g_fCurrentGlobalRatio = 0.0f;
 float IPO_g_fPreviousGlobalRatio = 0.0f;
 float IPO_g_fIncrementByMilliSecond = 0.0f;
 
-static unsigned char IPO_fn_bIsUpToDate(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO);
+static ACP_tdxBool IPO_fn_bIsUpToDate(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO);
 static float IPO_fn_fGetPreviousRatio(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO);
 
 signed char IPO_g_cBlockingTransitions = 1;
@@ -350,10 +350,10 @@ void IPO_fn_vInternalComputeRLI_Normal(struct IPO_tdstInstanciatedPhysicalObject
     struct ISI_tdstColor_* p_tdstUsedColor1;
     struct ISI_tdstColor_* p_tdstColor2;
     struct ISI_tdstColor_* p_tdstColor1;
-    short xNumberOfVerticesInCurrent;
-    short xNumberOfVertices2;
-    short xNumberOfVertices1;
-    short xNumberOfVerticesToUse;
+    ACP_tdxIndex xNumberOfVerticesInCurrent;
+    ACP_tdxIndex xNumberOfVertices2;
+    ACP_tdxIndex xNumberOfVertices1;
+    ACP_tdxIndex xNumberOfVerticesToUse;
     short xCurrentVertex;
     float fOtherRatio;
 
@@ -421,9 +421,9 @@ void IPO_fn_vInternalComputeRLI_Normal(struct IPO_tdstInstanciatedPhysicalObject
 
 void IPO_fn_vInternalComputeRLI_Add(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO, float _fRatio, float _fPreviousRatio)
 {
-    short xNumberOfVerticesToUse;
-    short xNumberOfVerticesInSource;
-    short xNumberOfVerticesInCurrent;
+    ACP_tdxIndex xNumberOfVerticesToUse;
+    ACP_tdxIndex xNumberOfVerticesInSource;
+    ACP_tdxIndex xNumberOfVerticesInCurrent;
     short xCurrentVertex;
     struct ISI_tdstColor_* p_tdstColor2;
     struct ISI_tdstColor_* p_tdstColor1;
@@ -459,7 +459,7 @@ void IPO_fn_vInternalComputeRLI_Add(struct IPO_tdstInstanciatedPhysicalObject_* 
     }
 }
 
-static unsigned char IPO_fn_bIsUpToDate(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO)
+static ACP_tdxBool IPO_fn_bIsUpToDate(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO)
 {
     if (_hIPO->ulLastTransitionID != IPO_g_ulCurrentTransitionID)
         return 0;
@@ -486,7 +486,7 @@ void IPO_fn_vSetRadiosityFromIndex(struct IPO_tdstInstanciatedPhysicalObject_ *_
 {
     struct ISI_tdstColor_ *p_tdstColor;
     float *p_fLMU;
-    short xCurrentIndex;
+    ACP_tdxIndex xCurrentIndex;
     short iNumberOfVerticesInSourceRLI;
     short iNumberOfVerticesInCurrentRLI;
 
@@ -536,7 +536,7 @@ void IPO_fn_vSetRadiosityFromIndex(struct IPO_tdstInstanciatedPhysicalObject_ *_
     }
 }
 
-unsigned char IPO_fn_bSaveCurrentRLI(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO, unsigned char _ucIndex)
+ACP_tdxBool IPO_fn_bSaveCurrentRLI(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO, unsigned char _ucIndex)
 {
 
     if (_ucIndex == 0)

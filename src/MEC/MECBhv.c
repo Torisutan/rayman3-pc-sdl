@@ -28,18 +28,18 @@ int (*MEC_fn_iComp2ObstForCorners)(void*, void*);
 #undef DNM_M_vSetEndFlags
 #define DNM_M_vSetEndFlags(_p, _ulValue) { unsigned int _ulFlags = (_ulValue); (_p)->m_tdstDynamicsBaseBlock.ulEndFlags = _ulFlags; (_p)->m_tdstDynamicsBaseBlock.ulEndFlags = _ulFlags; }
 
-#define MEC_M_vNormalizeVector(_d, _s) { float _xN = MTH_xSqrt(MTH_xSqr3((_s)->xX, (_s)->xY, (_s)->xZ)); if (_xN != 0.0f) { _xN = 1.0f / _xN; (_d)->xX = _xN * (_s)->xX; (_d)->xY = _xN * (_s)->xY; (_d)->xZ = _xN * (_s)->xZ; } else { *(_d) = *(_s); } }
+#define MEC_M_vNormalizeVector(_d, _s) { MTH_tdxReal _xN = MTH_xSqrt(MTH_xSqr3((_s)->xX, (_s)->xY, (_s)->xZ)); if (_xN != 0.0f) { _xN = 1.0f / _xN; (_d)->xX = _xN * (_s)->xX; (_d)->xY = _xN * (_s)->xY; (_d)->xZ = _xN * (_s)->xZ; } else { *(_d) = *(_s); } }
 
-void MEC_fn_vBaseObstacleManagement(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, float xDT);
+void MEC_fn_vBaseObstacleManagement(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, MTH_tdxReal xDT);
 void MEC_fn_vGroundObstacleManagement ( struct DNM_stDynamics *p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, MTH_tdxReal xDT );
 
 int NoTest = 1;
 struct DNM_stMecObstacle* g_a_stObstacle = (struct DNM_stMecObstacle*) COL_g_stCollisionCase;
-float g_xZWater = MTH_C_ZERO;
+MTH_tdxReal g_xZWater = MTH_C_ZERO;
 int lZWaterValidity = 0;
 struct MTH3D_tdstVector_ g_stFirstMove;
 
-__inline unsigned char MEC_fn_bIsNullVectorWithEps(struct MTH3D_tdstVector_* p_stVector, float xEps)
+__inline ACP_tdxBool MEC_fn_bIsNullVectorWithEps(struct MTH3D_tdstVector_* p_stVector, MTH_tdxReal xEps)
 {
     return (MTH_xAbs(p_stVector->xX) < xEps) && (MTH_xAbs(p_stVector->xY) < xEps) && (MTH_xAbs(p_stVector->xZ) < xEps);
 }
@@ -367,7 +367,7 @@ void MEC_fn_vWallObstacleManagement
 	struct MTH3D_tdstVector_* pstGroundNormal,
 	struct MTH3D_tdstVector_* pstWallNormal,
 	MTH_tdxReal xDT,
-	unsigned char bAngleLimit
+	ACP_tdxBool bAngleLimit
 )
 {
 	struct MTH3D_tdstVector_ stDirection;
@@ -442,7 +442,7 @@ void MEC_fn_vOrient(struct DNM_stDynamics *p_stDynamic, struct MTH3D_tdstVector_
 	MAT_fn_vSetScale(hCurrentMatrix, &DNM_M_pstGetBaseBlock(p_stDynamic)->m_stScale);
 }
 
-void MEC_fn_vBaseObstacleManagement(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, float xDT)
+void MEC_fn_vBaseObstacleManagement(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, MTH_tdxReal xDT)
 {
     struct MAT_tdstTransformation_ stInitialMatrix;
     struct MAT_tdstTransformation_* hInitialMatrix;

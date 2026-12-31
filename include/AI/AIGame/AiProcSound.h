@@ -1,6 +1,7 @@
 #ifndef __AI_AIGAME_AIPROCSOUND_H__
 #define __AI_AIGAME_AIPROCSOUND_H__
 
+#include "MTH/MTH_Real.h"
 #include "GAM/GameMenu2D/SoundMenu2D.h"
 #include "SND/sndmarker.h"
 #include "SND/sound3D.h"
@@ -23,7 +24,7 @@ int __stdcall SND_fn_s32SendRequestSemaphoreSound(int s32_SemaphoreId, int s32_O
 void SND_fn_vPauseAllObjectTypeSound(int s32_TypeId);
 void SND_fn_vResumeAllObjectTypeSound(int s32_TypeId);
 void __stdcall SND_fn_vSaveLastTheme(void);
-void SND_fn_vSetMusicFadeOut(float xFadeOut);
+void SND_fn_vSetMusicFadeOut(MTH_tdxReal xFadeOut);
 struct tdstNodeInterpret_* fn_p_stLipsChannelControl(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* fn_p_stMusicMarkerSlotControlProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* fn_p_stSaveCurrentSoundRequest(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);

@@ -33,31 +33,31 @@ tdstExtendDatas4Ray stExtendDatas4Ray;
 		M_EvalNextParameter(&stParam2);
 
 
-__inline float SPO_xCross(float _xA, float _xB, float _xC, float _xD)
+__inline MTH_tdxReal SPO_xCross(MTH_tdxReal _xA, MTH_tdxReal _xB, MTH_tdxReal _xC, MTH_tdxReal _xD)
 {
-    float _xResult;
+    MTH_tdxReal _xResult;
     _xResult = _xA * _xB - _xC * _xD;
     return _xResult;
 }
 
-__inline float AI_xSqr2(float _xA, float _xB)
+__inline MTH_tdxReal AI_xSqr2(MTH_tdxReal _xA, MTH_tdxReal _xB)
 {
-    float _xResult;
+    MTH_tdxReal _xResult;
     _xResult = _xA * _xA + _xB * _xB;
     return _xResult;
 }
 
-__inline float AI_xNorm3(float _xX, float _xY, float _xZ)
+__inline MTH_tdxReal AI_xNorm3(MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ)
 {
-    float _xResult;
+    MTH_tdxReal _xResult;
     MTH_SQR3_TO(_xResult, _xX, _xY, _xZ);
     MTH_SQRT_TO(_xResult, _xResult);
     return _xResult;
 }
 
-__inline float AI_xDot3(float _xAX, float _xBX, float _xAY, float _xBY, float _xAZ, float _xBZ)
+__inline MTH_tdxReal AI_xDot3(MTH_tdxReal _xAX, MTH_tdxReal _xBX, MTH_tdxReal _xAY, MTH_tdxReal _xBY, MTH_tdxReal _xAZ, MTH_tdxReal _xBZ)
 {
-    float _xResult;
+    MTH_tdxReal _xResult;
     _xResult = _xAX * _xBX + _xAY * _xBY + _xAZ * _xBZ;
     return _xResult;
 }
@@ -284,7 +284,7 @@ struct tdstNodeInterpret_ *fn_p_stCode4AirPointsProcedures(struct HIE_tdstSuperO
 	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
 	{
-	float xSign = 1.0f;
+	MTH_tdxReal xSign = 1.0f;
 	M_EvalNextParameter(&stParam);
 	switch (eProcedureId)
 	{
@@ -366,8 +366,8 @@ struct tdstNodeInterpret_* fn_p_stSetLocalLight(struct HIE_tdstSuperObject_* p_S
     enum tdeProcedureId_ eProcedureId;
     struct tdstMSLight_* hMSLight;
     struct HIE_tdstSuperObject_* p_SuperObjPersoTreated;
-    unsigned char bLocalLight;
-    unsigned char bOnlyLocalLight;
+    ACP_tdxBool bLocalLight;
+    ACP_tdxBool bOnlyLocalLight;
     struct HIE_tdstSuperObject_* hSector;
     eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
     if (eProcedureId == eProc_FixeLumierePersoLocal) {
@@ -408,7 +408,7 @@ struct tdstNodeInterpret_* fn_p_stSetLocalLight(struct HIE_tdstSuperObject_* p_S
 
 struct tdstNodeInterpret_* fn_p_stSetLocalLightOnOff(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    unsigned char bOnOff;
+    ACP_tdxBool bOnOff;
     struct HIE_tdstSuperObject_* p_SuperObjPersoTreated;
     struct tdstMSLight_* hMSLight;
     enum tdeProcedureId_ eProcedureId;
@@ -432,7 +432,7 @@ struct tdstNodeInterpret_* fn_p_stSetLight(struct HIE_tdstSuperObject_* p_SuperO
 {
 	struct tdstGetSetParam_ stParam;
 	GLI_tdxHandleToLight hLight = NULL;
-	float xNear, xFar;
+	MTH_tdxReal xNear, xFar;
 	struct GEO_tdstColor_ stColor;
 	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
@@ -536,7 +536,7 @@ struct tdstNodeInterpret_ *fn_p_stSetScrollSpeed(struct HIE_tdstSuperObject_ *p_
 	}
 	else if (eProcedureId == eProc_ScrollingOnOff)
 	{
-		unsigned char bOn;
+		ACP_tdxBool bOn;
 
 		M_EvalNextParameter(&stParam);
 		bOn = M_GetSetParam_ucValue(&stParam);
@@ -558,7 +558,7 @@ struct tdstNodeInterpret_ *fn_p_stSetScrollSpeed(struct HIE_tdstSuperObject_ *p_
 	}
 	else if (eProcedureId == eProc_ScrollingPause)
 	{
-		unsigned char bOn;
+		ACP_tdxBool bOn;
 
 		M_EvalNextParameter(&stParam);
 		bOn = M_GetSetParam_ucValue(&stParam);
@@ -687,7 +687,7 @@ struct tdstNodeInterpret_ *fn_p_stSPOSuperimpoed(struct HIE_tdstSuperObject_ *p_
 		{
 			struct MAT_tdstTransformation_ *hPersoGlobalMatrix;
 			int lX, lY, lZ;
-			float xX, xY, xZ;
+			MTH_tdxReal xX, xY, xZ;
 			struct MTH3D_tdstVector_ stVertex;
 			struct tdstDynam_ *h_Dynam = M_GetMSHandle(hNewSuperObjPerso, Dynam);
 
@@ -1002,8 +1002,8 @@ struct tdstNodeInterpret_* fn_p_stFixePositionFade(struct HIE_tdstSuperObject_* 
 {
     int lX;
     int lY;
-    float xX;
-    float xY;
+    MTH_tdxReal xX;
+    MTH_tdxReal xY;
     struct MTH3D_tdstVector_ stVertex;
     struct MTH3D_tdstVector_ stScale;
     struct HIE_tdstSuperObject_* hSpo;
@@ -1115,7 +1115,7 @@ struct tdstNodeInterpret_* fn_p_stSetZDxSize(struct HIE_tdstSuperObject_* p_Supe
 {
     struct tdstGetSetParam_ stParam;
     int lZoneNumber;
-    float xRadius;
+    MTH_tdxReal xRadius;
     struct COL_tdstCollideObject_* hGeoObj;
     enum tdeProcedureId_ eProcedureId;
     struct HIE_tdstSuperObject_* hNewSuperObjPerso;
@@ -1556,10 +1556,10 @@ struct tdstNodeInterpret_* fn_p_stSetSPOCoordinates(struct HIE_tdstSuperObject_*
 	return p_stTree;
 }
 
-void fn_vComputeRotationMatrix(int iProcId, float xRelativeAngle, struct MTH3D_tdstVector_* pstAxis, struct MAT_tdstTransformation_* hRotationMatrix)
+void fn_vComputeRotationMatrix(int iProcId, MTH_tdxReal xRelativeAngle, struct MTH3D_tdstVector_* pstAxis, struct MAT_tdstTransformation_* hRotationMatrix)
 {
-    float xCos;
-    float xSin;
+    MTH_tdxReal xCos;
+    MTH_tdxReal xSin;
     struct MTH3D_tdstVector_ stV1;
     struct MTH3D_tdstVector_ stV2;
     struct MTH3D_tdstVector_ stV3;
@@ -1665,7 +1665,7 @@ struct tdstNodeInterpret_ *fn_p_stSPORotate(struct HIE_tdstSuperObject_ *p_Super
 	struct MAT_tdstTransformation_ *hMatrix;
 	struct MAT_tdstTransformation_ stRotation;
 	unsigned char ucNbArrays;
-	float xAngle;
+	MTH_tdxReal xAngle;
 	struct MTH3D_tdstVector_ stAxis;
 	M_EvalNextParameter(&stParam);
 	hSpo = M_GetSetParam_SuperObjectValue(&stParam);
@@ -1964,7 +1964,7 @@ struct tdstNodeInterpret_* fn_p_stSubAnimProc(struct HIE_tdstSuperObject_* p_Sup
 	{
 	case eProc_StartSubAnim:
 		{
-			unsigned char bStop;
+			ACP_tdxBool bStop;
 
 			M_EvalNextParameter(&stParam);
 			bStop = (unsigned char)(M_GetSetParam_lValue(&stParam) != 0);
@@ -1974,7 +1974,7 @@ struct tdstNodeInterpret_* fn_p_stSubAnimProc(struct HIE_tdstSuperObject_* p_Sup
 		}
 	case eProc_StartSubAnimSmooth:
 		{
-			unsigned char bStop;
+			ACP_tdxBool bStop;
 			unsigned long ulLoop;
 			M_EvalNextParameter(&stParam);
 			bStop = (unsigned char)(M_GetSetParam_lValue(&stParam) != 0);
@@ -1986,7 +1986,7 @@ struct tdstNodeInterpret_* fn_p_stSubAnimProc(struct HIE_tdstSuperObject_* p_Sup
 		}
 	case eProc_StartSubAnimWithFrame:
 		{
-			unsigned char bStop;
+			ACP_tdxBool bStop;
 			unsigned long ulLoop;
 			MTH_tdxReal xFrame;
 			M_EvalNextParameter(&stParam);
@@ -2000,7 +2000,7 @@ struct tdstNodeInterpret_* fn_p_stSubAnimProc(struct HIE_tdstSuperObject_* p_Sup
 		}
 	case eProc_StartSubAnimSmoothWithFrame:
 		{
-			unsigned char bStop;
+			ACP_tdxBool bStop;
 			unsigned long ulLoop;
 			MTH_tdxReal xFrame;
 			M_EvalNextParameter(&stParam);
@@ -2121,7 +2121,7 @@ struct tdstNodeInterpret_* fn_p_stSetOutlineMode(struct HIE_tdstSuperObject_* p_
     struct HIE_tdstSuperObject_* hSuperObj;
     unsigned int ulRed;
     unsigned int ulGreen;
-    unsigned char bMode;
+    ACP_tdxBool bMode;
     eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
     switch (eProcedureId) {
     case eProc_SetOutlineMode:

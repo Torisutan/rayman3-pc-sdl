@@ -43,14 +43,14 @@ unsigned short AI_gs_uwNbrBatchOrder;
 struct AI_tdstBatchOrder_ AI_gs_a_stBatchSetPersoTab[20];
 
 
-__inline float AI_xSquareNorm(float _xX, float _xY, float _xZ)
+__inline MTH_tdxReal AI_xSquareNorm(MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ)
 {
-    float _xResult;
+    MTH_tdxReal _xResult;
     _xResult = _xX * _xX + _xY * _xY + _xZ * _xZ;
     return _xResult;
 }
 
-__inline unsigned char AI_M_bDynamicsIsBase(struct DNM_stDynamics* _p_stDynamic)
+__inline ACP_tdxBool AI_M_bDynamicsIsBase(struct DNM_stDynamics* _p_stDynamic)
 {
     int _bResult = _p_stDynamic->m_tdstDynamicsBaseBlock.m_pCurrentIdCard != 0;
     if (_bResult) _bResult = DNM_fn_eIdentityCardGetType((void*)_p_stDynamic->m_tdstDynamicsBaseBlock.m_pCurrentIdCard) == 1;
@@ -76,7 +76,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stCustomBitsProc(
     case eProc_ChangeOneCustomBit:
         {
             short wBit = (short)(M_GetSetParam_lValue(&stParam) - 1);
-            unsigned char bSet;
+            ACP_tdxBool bSet;
             unsigned long ulMask;
 
             M_EvalNextParameter(&stParam);
@@ -142,8 +142,8 @@ struct tdstNodeInterpret_* fn_p_stCustomValuesProc(struct HIE_tdstSuperObject_* 
     struct tdstGetSetParam_ stParam;
     enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     struct HIE_tdstSuperObject_* hNewSuperObjPerso;
-    short xIndex;
-    float xValue;
+    ACP_tdxIndex xIndex;
+    MTH_tdxReal xValue;
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
     switch (eProcedureId) {
     case eProc_ChangeOneCustomFloat:
@@ -173,8 +173,8 @@ struct tdstNodeInterpret_* fn_p_stCustomValuesProc(struct HIE_tdstSuperObject_* 
 
 struct tdstNodeInterpret_* fn_p_stChangeTextDefaultColor(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    float xR;
-    float xG;
+    MTH_tdxReal xR;
+    MTH_tdxReal xG;
     struct tdstGetSetParam_ stParam;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     xR = (float)stParam.uDummy.uParam.lValue * (1.0f / 255.0f);
@@ -302,7 +302,7 @@ struct tdstNodeInterpret_* fn_p_stIntToText(struct HIE_tdstSuperObject_* p_Super
 struct tdstNodeInterpret_* fn_p_stRealToText(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     long lPrecision;
-    float xValue;
+    MTH_tdxReal xValue;
     struct tdstGetSetParam_ stParam;
     char* pszString;
     char cFormater[32];
@@ -399,8 +399,8 @@ struct tdstNodeInterpret_ * fn_p_st3DProc_ForReorientation(struct HIE_tdstSuperO
 	unsigned char uwChannel = C_ucUnknownChannel;
 	unsigned char uwSecondaryMode;
 	struct MTH3D_tdstVector_ stImposedAxis, stProposedAxis, stGlobalTranslation, stInducedTranslation;
-	unsigned char bTranslationChanged = 0;
-	unsigned char bGlobalVectors = 1;
+	ACP_tdxBool bTranslationChanged = 0;
+	ACP_tdxBool bGlobalVectors = 1;
 	struct MTH3D_tdstVector_ stTmp;
 	struct HIE_tdstSuperObject_ * hChild;
 	struct MAT_tdstTransformation_ * hMatrix;
@@ -1605,9 +1605,9 @@ struct tdstNodeInterpret_* fn_p_stChangeLigthIntensity(struct HIE_tdstSuperObjec
 {
     struct tdstGetSetParam_ stParam;
     struct tdstMSLight_* h_MSLight;
-    float xR;
-    float xG;
-    float xB;
+    MTH_tdxReal xR;
+    MTH_tdxReal xG;
+    MTH_tdxReal xB;
     enum tdeProcedureId_ eProcedureId;
     eProcedureId = p_stTree[-1].uDummy.uId.eProcedureId;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -1615,7 +1615,7 @@ struct tdstNodeInterpret_* fn_p_stChangeLigthIntensity(struct HIE_tdstSuperObjec
     if (!h_MSLight)
         return p_stTree;
     if (eProcedureId == eProc_ChangeLightIntensity) {
-        float xFactor;
+        MTH_tdxReal xFactor;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         xR = stParam.uDummy.uParam.xValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -1746,9 +1746,9 @@ struct tdstNodeInterpret_ *__cdecl fn_p_SetMechanicRealParameter(
 struct tdstNodeInterpret_* fn_p_SetMechanic3RealParameter(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstGetSetParam_ stValue;
-    float xValue1;
-    float xValue2;
-    float xValue3;
+    MTH_tdxReal xValue1;
+    MTH_tdxReal xValue2;
+    MTH_tdxReal xValue3;
     struct DNM_stDynamics* pstDynamic;
     struct tdstDynam_* h_Dynam;
     struct HIE_tdstSuperObject_* hNewSuperObjPerso;
@@ -1916,9 +1916,9 @@ struct tdstNodeInterpret_* fn_p_SetMechanicSpeedReal(struct HIE_tdstSuperObject_
     struct DNM_stDynamics* pstDynamic;
     struct tdstDynam_* h_Dynam;
     struct HIE_tdstSuperObject_* hNewSuperObjPerso;
-    float xValueX;
-    float xValueY;
-    float xValueZ;
+    MTH_tdxReal xValueX;
+    MTH_tdxReal xValueY;
+    MTH_tdxReal xValueZ;
     enum tdeProcedureId_ eProcedureId = p_stTree[-1].uDummy.uId.eProcedureId;
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
     h_Dynam = ((struct tdstEngineObject_*)hNewSuperObjPerso->hLinkedObject.p_stCharacter)->h_Dynam;
@@ -2797,7 +2797,7 @@ struct tdstNodeInterpret_* fn_p_LinkControl(struct HIE_tdstSuperObject_* p_Super
 {
     struct tdstDynam_* h_Dynam;
     struct DNM_stDynamics* pstDynamic;
-    unsigned char bValue;
+    ACP_tdxBool bValue;
     unsigned int ulFlags;
     struct HIE_tdstSuperObject_* hPerso;
     struct tdstGetSetParam_ stParam;
@@ -2841,7 +2841,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stReadAnalogJoystickMario(
     int                         iXValue, iYValue;
     int                         iDt, iDeltaFrame;
     int                         iRotationAsked, iMovementPlane, iComputeStrafeSector;
-    unsigned char                        bWithKeyboard = 0;
+    ACP_tdxBool                        bWithKeyboard = 0;
     MTH_tdxReal                 xKeyboardInertia;
     MTH_tdxReal                 xKeyXValue = MTH_C_ZERO, xKeyYValue = MTH_C_ZERO;
     static MTH_tdxReal s_xPrevKeyXValue[16];
@@ -2850,7 +2850,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stReadAnalogJoystickMario(
     unsigned char               ucPadNumber;
     struct IPT_tdstEntryElement_        *hJoystickAxeX, *hJoystickAxeY;
     struct IPT_tdstEntryElement_        *hKeyUp, *hKeyDown, *hKeyLeft, *hKeyRight, *hKeySpeedUp;
-    unsigned char               bCancelKeyboardInertia;
+    ACP_tdxBool               bCancelKeyboardInertia;
     signed char                 cJoystickXmin, cJoystickXmax, cJoystickYmin, cJoystickYmax;
     signed char                 cJoystickXcenter, cJoystickYcenter;
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);

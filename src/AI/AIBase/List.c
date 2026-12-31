@@ -391,9 +391,9 @@ struct tdstNodeInterpret_* fn_p_stListSort(struct tdstList_* p_List, unsigned ch
     struct HIE_tdstSuperObject_* p_stPerso;
     unsigned char ucI;
     unsigned char ucJ;
-    float* a_xCriteraResult;
-    float* p_xCriteraResult;
-    float xValue;
+    MTH_tdxReal * a_xCriteraResult;
+    MTH_tdxReal * p_xCriteraResult;
+    MTH_tdxReal xValue;
     unsigned char ucId;
     struct tdstNodeInterpret_* p_stTreeSv;
     struct tdstGetSetParam_ stParam;

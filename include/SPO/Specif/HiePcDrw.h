@@ -1,13 +1,14 @@
 #ifndef __SPO_SPECIF_HIEPCDRW_H__
 #define __SPO_SPECIF_HIEPCDRW_H__
+#include "acp_base.h"
 
 struct GEO_tdstVisualSet_;
 struct GLD_tdstViewportAttributes_;
 struct MTH3D_tdstVector_;
 
-extern unsigned char bViewingInMirror;
+extern ACP_tdxBool bViewingInMirror;
 extern int Global_CharacterModuleBeingDisplayed;
-extern short g_xFixIndexSave;
+extern ACP_tdxIndex g_xFixIndexSave;
 extern unsigned char g_ucContext;
 extern int g_cDrawAModifier;
 extern long g_lDisplayPriority;

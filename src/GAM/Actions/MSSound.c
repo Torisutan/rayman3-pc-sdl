@@ -142,7 +142,7 @@ void __cdecl fn_vMSSoundFreeInitValueSAI(struct tdstMSSound_* h_MSSound)
     SAI_fn_bRemoveValueFromTable((void *)&h_MSSound->stRollOff.ucBackgroundVol, C_Sound_SAIInitFlags);
 }
 
-struct GEO_tdstGeometricObject_* fn_pCreateSphere(float x, float y, float z, float xRadius)
+struct GEO_tdstGeometricObject_* fn_pCreateSphere(MTH_tdxReal x, MTH_tdxReal y, MTH_tdxReal z, MTH_tdxReal xRadius)
 {
     struct GEO_tdstGeometricObject_* p_stSphere;
     struct MTH3D_tdstVector_ stCenter;

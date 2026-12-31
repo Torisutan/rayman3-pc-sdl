@@ -30,7 +30,7 @@ __inline short CHN_fn_hMorphListIndexInline(struct LST2_tdstAnchorToCHN_tdxHandl
     return -1;
 }
 
-__inline void CHN_fn_vUpdateSPOFlagsInline(struct HIE_tdstSuperObject_* _hSOChannel, unsigned char _bActivate)
+__inline void CHN_fn_vUpdateSPOFlagsInline(struct HIE_tdstSuperObject_* _hSOChannel, ACP_tdxBool _bActivate)
 {
     unsigned int ulSpoFlags;
 

@@ -33,7 +33,7 @@ static int bNotCreateDefaultMaterial = 1;
 
 #define SCT_M_lInOutMax(d) (((d) < 0.0f) ? -1 : 1)
 
-__inline float SCT_M_xAbs(float x)
+__inline MTH_tdxReal SCT_M_xAbs(MTH_tdxReal x)
 {
     float r = x;
     r = (float)fabs((double)(r));
@@ -262,7 +262,7 @@ void SCT_fn_vSendSectorToViewportDynamic(struct MTH3D_tdstVector_ *_p_stAbsolute
 			{
 				if (lDrawmaskOfCharacter & GLI_C_lDrawNothing)
 				{
-					unsigned char bSaved = GLI_g_bDynShadowIsOn;
+					ACP_tdxBool bSaved = GLI_g_bDynShadowIsOn;
 
 					HIE_fn_vSendCharacterToViewport(_p_stVpt, hCharacterSO, lDrawmaskOfCharacter & _lDrawMask, _lCullingResult);
 					GLI_g_bDynShadowIsOn = bSaved;

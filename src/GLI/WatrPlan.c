@@ -6,8 +6,8 @@
 int   a3_lSinEffectFreqRLISaved[3];
 long				a3_lSinEffectFreqSaved[3];
 MTH_tdxReal			a3_xSinEffectBase[3];
-float a3_xSinEffectBaseRLI[3];
-float a3_xSinEffectBaseRLISaved[3];
+MTH_tdxReal a3_xSinEffectBaseRLI[3];
+MTH_tdxReal a3_xSinEffectBaseRLISaved[3];
 MTH_tdxReal			a3_xSinEffectBaseSaved[3];
 signed char				g_cSinusEffectFlagSaved;
 signed char				g_cSinusEffectStateSaved;
@@ -17,13 +17,13 @@ struct MTH3D_tdstVector_	stSinEffectVectorSaved;
 long				xSinusEffectDepthStart;
 long				xSinusEffectDepthStartSaved;
 static float GLI_fSinEffectBase;
-float                GLI_PC_g_xFloatToIntMagic = 0.0f;
-static unsigned char GLI_PC_s_bCosTableNotInit = 1;
+MTH_tdxReal                GLI_PC_g_xFloatToIntMagic = 0.0f;
+static ACP_tdxBool GLI_PC_s_bCosTableNotInit = 1;
 #define C_ulSinTableMask 0x3f
 float a64_fSinTable[C_ulSinTableMask + 1];
-float g_xSinusSizeMulx = 1.0f;
-float g_xSinusSizeMuly = 1.0f;
-float g_xSinusSizeMulz = 1.0f;
+MTH_tdxReal g_xSinusSizeMulx = 1.0f;
+MTH_tdxReal g_xSinusSizeMuly = 1.0f;
+MTH_tdxReal g_xSinusSizeMulz = 1.0f;
 
 signed char g_cSinusEffectFlag;
 
@@ -133,7 +133,7 @@ void GLI_fn_vSetSinusPreMultiplier(float X, float Y, float Z)
 
 void GLI_vUpdateEffectData(unsigned long _ulDeltaT)
 {
-    float xFactor;
+    MTH_tdxReal xFactor;
 
     xFactor = 0.0128f * (float)_ulDeltaT;
     a3_xSinEffectBase[0] += a3_lSinEffectFreq[0] * xFactor;
@@ -196,7 +196,7 @@ void GLI_vApplySinusToVertexAndNormal(struct MTH3D_tdstVector_ *p_stOut, struct 
     MTH3D_M_vNormalizeVector(p_stNormal, p_stNormal);
 }
 
-void GLI_vApplySinusToVertexWithFactor(struct MTH3D_tdstVector_ *p_stOut, struct MTH3D_tdstVector_ *p_stIn, float xFactor)
+void GLI_vApplySinusToVertexWithFactor(struct MTH3D_tdstVector_ *p_stOut, struct MTH3D_tdstVector_ *p_stIn, MTH_tdxReal xFactor)
 {
     MTH_tdxReal xBase;
     MTH_tdxReal xNewX, xNewY, xNewZ;
@@ -251,11 +251,11 @@ void __cdecl GLI_vInitWaterplaneModule(void)
     g_cSinusEffectFlag = 0;
 }
 
-void GLI_vSetSinusEffectOnRLIAmp(float xRed, float xGreen, float xBlue)
+void GLI_vSetSinusEffectOnRLIAmp(MTH_tdxReal xRed, MTH_tdxReal xGreen, MTH_tdxReal xBlue)
 {
 }
 
-void GLI_vSetSinusEffectOnRLIBase(float xRed, float xGreen, float xBlue)
+void GLI_vSetSinusEffectOnRLIBase(MTH_tdxReal xRed, MTH_tdxReal xGreen, MTH_tdxReal xBlue)
 {
 }
 

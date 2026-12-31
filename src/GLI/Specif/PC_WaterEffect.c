@@ -177,7 +177,7 @@ void GLI_vReleaseWaterEffect(void)
     GLI_g_bWaterEffectIsCreated = FALSE;
 }
 
-void GLI_vCreateWaterEffect(unsigned long ulFVF, float *p_xSource, unsigned long ulPrimitiveType, unsigned long ulNbVertices, unsigned long ulNbPrimitives, IDirect3DIndexBuffer8 *p_stIndexBuffer)
+void GLI_vCreateWaterEffect(unsigned long ulFVF, MTH_tdxReal *p_xSource, unsigned long ulPrimitiveType, unsigned long ulNbVertices, unsigned long ulNbPrimitives, IDirect3DIndexBuffer8 *p_stIndexBuffer)
 {
     struct GLI_tdstSpriteVertex_ *p_stVertex;
     unsigned long i, j;

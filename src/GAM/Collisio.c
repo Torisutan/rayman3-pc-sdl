@@ -17,7 +17,7 @@ static __inline ACP_tdxBool HIE_fn_SO_bHasABoxBoundingVolume(struct HIE_tdstSupe
 	return (ACP_tdxBool)(_hSO->ulFlags & HIE_C_Flag_ulTypeOfBoundingVolume);
 }
 
-unsigned char fn_bIsGeometricObjectValidForCollision(struct COL_tdstCollideObject_* _hGeometricObject)
+ACP_tdxBool fn_bIsGeometricObjectValidForCollision(struct COL_tdstCollideObject_* _hGeometricObject)
 {
     return (unsigned char)(COL_xGetCollideObjectNumberOfPoints(_hGeometricObject) >= 1);
 }

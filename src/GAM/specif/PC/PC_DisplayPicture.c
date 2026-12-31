@@ -12,7 +12,7 @@
 #include "ago/AGO.h"
 
 
-unsigned char GAM_fn_bLoadBitmapForAGO(int lNum, char *p_szPicture, unsigned char ucType, int lViewport, struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stSize)
+ACP_tdxBool GAM_fn_bLoadBitmapForAGO(int lNum, char *p_szPicture, unsigned char ucType, int lViewport, struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stSize)
 {
     char *p_szPath;
     char *p_szFileName;

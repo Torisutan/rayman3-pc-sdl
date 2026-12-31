@@ -1,6 +1,7 @@
 #ifndef __GAM_ACTIONS_MS_MICRO_H__
 #define __GAM_ACTIONS_MS_MICRO_H__
 
+#include "acp_base.h"
 #include "GAM/InitEnum.h"
 #include "MTH/MTH3d.h"
 #include "SND/sndtype.h"
@@ -11,7 +12,7 @@ struct tdstEngineObject_;
 
 struct tdstMicro_ {
     struct MAT_tdstTransformation_* hMicroMatrix;
-    unsigned char bIsActive;
+    ACP_tdxBool bIsActive;
 };
 
 struct LST2_tdstAnchorToMIC_tdxHandleToMicroDyn {
@@ -55,7 +56,7 @@ void fn_vMicroCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdstEn
 void fn_vMicroDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);
 void fn_vMicroFree(struct tdstEngineObject_* p_stObject);
 void fn_vMicroInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);
-void fn_vMicroSetActivationFlag(struct tdstEngineObject_* hEngObj, struct tdstMicro_* h_MS_Micro, unsigned char _bActive);
+void fn_vMicroSetActivationFlag(struct tdstEngineObject_* hEngObj, struct tdstMicro_* h_MS_Micro, ACP_tdxBool _bActive);
 void fn_vRemoveAllMicros(void);
 unsigned int fn_ulMicroSizeOf(void);
 

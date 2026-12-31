@@ -25,7 +25,7 @@ void fn_vSaveSnapShot(void)
     char szFormat[4];
     struct FIL_tdstGF_ stGF;
     char szFileName[260];
-    unsigned char bFree;
+    ACP_tdxBool bFree;
 
     stGF.ulWidth = g_stEngineStructure.a_stViewportAttr[4].dwWidth;
     stGF.ulHeight = g_stEngineStructure.a_stViewportAttr[4].dwHeight;

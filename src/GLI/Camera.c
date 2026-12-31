@@ -58,14 +58,14 @@ void GLI_xAdjustCameraToViewport( GLD_tdhDevice hDevice, GLD_tdhViewport hViewpo
 	GLI_xAdjustCameraToViewport2( &stDevAttrib, &stViewAttrib, p_stCam );
 }
 
-void GLI_vGet3DVertexFromScreenPos(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stResult, float xX, float xY, float xDepth)
+void GLI_vGet3DVertexFromScreenPos(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stResult, MTH_tdxReal xX, MTH_tdxReal xY, MTH_tdxReal xDepth)
 {
     struct MAT_tdstTransformation_ stMatrix;
     struct MAT_tdstTransformation_ stInvMatrix;
     struct MTH3D_tdstVector_ stVertex;
     struct GLI_tdst2DVertex_ stScreen;
     struct GLI_tdstCamera_ *p_stCam;
-    float xWidth, xRatio, xScreen, xInvDepth;
+    MTH_tdxReal xWidth, xRatio, xScreen, xInvDepth;
 
     xWidth = (float)p_stVpt->dwWidth;
     xRatio = xWidth * (1.0f / 640.0f);
@@ -207,7 +207,7 @@ ACP_tdxBool GLI_vAdjustCameraToMirror(
     MTH_tdxReal              xClipLeft, xClipRight, xClipTop, xClipBottom;
     MTH_tdxReal              xMinX, xMaxX, xMinY, xMaxY;
     MTH_tdxReal              xZMin, xNear, xRatio;
-    short                    xPointIndex, xNbPoints, i, j;
+    ACP_tdxIndex                    xPointIndex, xNbPoints, i, j;
 
     bAllInFront = TRUE;
     xClipLeft   = (MTH_tdxReal)p_stVpt->dwClipLeftInPix;
@@ -320,7 +320,7 @@ void GLI_vCopyCamera ( struct GLI_tdstCamera_ *p_stCamDest ,struct GLI_tdstCamer
     memcpy(p_stCamDest, p_stCamSource, sizeof(struct GLI_tdstCamera_));
 }
 
-void GLI_xSetCameraNearFar(struct GLI_tdstCamera_* p_stCam, float xNear, float xFar)
+void GLI_xSetCameraNearFar(struct GLI_tdstCamera_* p_stCam, MTH_tdxReal xNear, MTH_tdxReal xFar)
 {
     p_stCam->xNear = 0.25f;
     if (xFar == 0.0f)
@@ -341,20 +341,20 @@ void __cdecl GLI_xSetCameraMatrix(struct GLI_tdstCamera_ *p_stCam, struct MAT_td
     p_stCam -> stMatrix = *p_stMatrix ;
 }
 
-void GLI_xSetCameraAspectAndRatio(struct GLI_tdstCamera_* p_stCam, float xAlphaX, float xRatio)
+void GLI_xSetCameraAspectAndRatio(struct GLI_tdstCamera_* p_stCam, MTH_tdxReal xAlphaX, MTH_tdxReal xRatio)
 {
     p_stCam->xAlphaX = xAlphaX;
     p_stCam->xRatio = xRatio;
     p_stCam->xAlphaY = xAlphaX * xRatio;
 }
 
-void __cdecl GLI_xGetCameraAspectAndRatio(struct GLI_tdstCamera_ *p_stCam, float *p_xAlphaX, float *p_xRatio)
+void __cdecl GLI_xGetCameraAspectAndRatio(struct GLI_tdstCamera_ *p_stCam, MTH_tdxReal *p_xAlphaX, MTH_tdxReal *p_xRatio)
 {
     *p_xAlphaX = p_stCam -> xAlphaX ;
     *p_xRatio  = p_stCam -> xRatio ;
 }
 
-void GLI_xSetCameraRatio(struct GLI_tdstCamera_* p_stCam, float xRatio)
+void GLI_xSetCameraRatio(struct GLI_tdstCamera_* p_stCam, MTH_tdxReal xRatio)
 {
     p_stCam->xRatio = xRatio;
     p_stCam->xAlphaY = MTH_M_xMul ( p_stCam->xAlphaX , xRatio );
@@ -388,7 +388,7 @@ void GLI_xGetViewportCamera(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, st
     (*p_stCam) = p_stSpecAttrib3D->p_stCam;
 }
 
-void GLI_fn_vSetCameraMirrorMode(struct GLI_tdstCamera_* p_stCam, unsigned char _bMirrorMode)
+void GLI_fn_vSetCameraMirrorMode(struct GLI_tdstCamera_* p_stCam, ACP_tdxBool _bMirrorMode)
 {
     p_stCam->bCameraIsMirrored = _bMirrorMode;
 }

@@ -15,33 +15,33 @@ struct GLI_tdstMaterial_;
 struct MTH3D_tdstVector_;
 
 struct GEO_tdstDoubledIndex_ {
-    short a2_xIndex[2];
+    ACP_tdxIndex a2_xIndex[2];
 };
 
 struct GEO_tdstElementAlignedBoxes_ {
     struct GEO_tdstIndexedAlignedBox_* d_stListOfAlignedBoxes;
-    short xNbAlignedBoxes;
-    short xIndexOfParallelBox;
+    ACP_tdxIndex xNbAlignedBoxes;
+    ACP_tdxIndex xIndexOfParallelBox;
 };
 
 struct GEO_tdstElementCones_ {
     struct GEO_tdstIndexedCone_* d_stListOfCones;
-    short xNbCones;
-    short xIndexOfParallelBox;
+    ACP_tdxIndex xNbCones;
+    ACP_tdxIndex xIndexOfParallelBox;
 };
 
 struct GEO_tdstElementFaceMapDescriptors_ {
-    short xNbFaces;
+    ACP_tdxIndex xNbFaces;
     struct GEO_tdstFaceMapTriangle_* d_stListOfFacesQuadrupled;
     struct MTH3D_tdstVector_* d_stListOfFacesNormals;
-    short xIndexOfParallelBox;
+    ACP_tdxIndex xIndexOfParallelBox;
 };
 
 struct GEO_tdstElementIndexedTriangles_ {
     struct GLI_tdstMaterial_* hVisualMaterial;
-    short xNbFaces;
-    short xNbElementUV;
-    short xNbUVStages;
+    ACP_tdxIndex xNbFaces;
+    ACP_tdxIndex xNbElementUV;
+    ACP_tdxIndex xNbUVStages;
     struct GEO_tdstTripledIndex_* d_stListOfFacesTripled;
     struct GEO_tdstTripledIndex_* d_stListOfFacesTripledIndexUV;
     struct MTH3D_tdstVector_* d_stListOfFacesNormals;
@@ -49,64 +49,64 @@ struct GEO_tdstElementIndexedTriangles_ {
     struct GEO_tdstTripledIndex_* d_stListOfFacesEdges;
     struct GEO_tdstTripledIndex_* d_stListOfFacesAdjacent;
     short* d_stListOfIndexUsedByThisElement;
-    short xNumberOfIndexsUsed;
-    short xIndexOfParallelBox;
+    ACP_tdxIndex xNumberOfIndexsUsed;
+    ACP_tdxIndex xIndexOfParallelBox;
     int p_xSpecialValue;
-    unsigned char bVisibleInPortal;
+    ACP_tdxBool bVisibleInPortal;
     unsigned char ucUnknown31;
-    short xNbOptimizedVertices;
+    ACP_tdxIndex xNbOptimizedVertices;
     short* a2_d_xOptimizedVertices[2];
-    short xNbStripIndices;
-    short xNbListTriangles;
+    ACP_tdxIndex xNbStripIndices;
+    ACP_tdxIndex xNbListTriangles;
     short* a2_d_xOptimizedIndices[2];
     unsigned long ulMultiTextureFunction;
     long lOnlyTextureStage;
 };
 
 struct GEO_tdstElementLines_ {
-    float xThickness;
+    MTH_tdxReal xThickness;
     struct GEO_tdstDoubledIndex_* d_stListOfLineIndex;
     struct GLI_tdstMaterial_** d_hListOfLinesVisualMaterial;
     struct GEO_tdstColor_* d_stListOfLinesReceivedLightIntensity;
-    short xNbLines;
-    short xIndexOfParallelBox;
+    ACP_tdxIndex xNbLines;
+    ACP_tdxIndex xIndexOfParallelBox;
 };
 
 struct GEO_tdstElementPoints_ {
-    float xFatness;
+    MTH_tdxReal xFatness;
     int d_xListOfPointIndex;
     struct GLI_tdstMaterial_* hVisualMaterial;
-    short xNbPoints;
-    short xIndexOfParallelBox;
+    ACP_tdxIndex xNbPoints;
+    ACP_tdxIndex xIndexOfParallelBox;
 };
 
 struct GEO_tdstElementSpheres_ {
     struct GEO_tdstIndexedSphere_* d_stListOfSpheres;
-    short xNbSpheres;
-    short xIndexOfParallelBox;
+    ACP_tdxIndex xNbSpheres;
+    ACP_tdxIndex xIndexOfParallelBox;
 };
 
 struct GEO_tdstElementSprite_ {
     struct GEO_tdstIndexedSprite_* d_stListOfSprites;
-    short xNbSprites;
-    short xIndexOfParallelBox;
+    ACP_tdxIndex xNbSprites;
+    ACP_tdxIndex xIndexOfParallelBox;
     signed char cFastDraw;
     int p_stOwnerObject;
 };
 
 struct GEO_tdstElementTMeshes_ {
     struct GLI_tdstMaterial_* hVisualMaterial;
-    short xNbMeshAtoms;
-    short xNbFaces;
-    short xNbUV;
+    ACP_tdxIndex xNbMeshAtoms;
+    ACP_tdxIndex xNbFaces;
+    ACP_tdxIndex xNbUV;
     int d_stListOfMeshAtoms;
     struct MTH3D_tdstVector_* d_stListOfFacesNormals;
     struct ACP_tdst2DUVValues_* d_stListOfElementUV;
-    short xIndexOfParallelBox;
+    ACP_tdxIndex xIndexOfParallelBox;
 };
 
 struct GEO_tdstTripledIndex_ {
-    short a3_xIndex[3];
+    ACP_tdxIndex a3_xIndex[3];
 };
 
 struct GEO_tdstFaceMapTriangle_ {
@@ -123,12 +123,12 @@ struct GEO_tdstIndexedAlignedBox_ {
 struct GEO_tdstIndexedCone_ {
     short xTopPoint;
     short xBasePoint;
-    float xBaseRadius;
+    MTH_tdxReal xBaseRadius;
     struct GLI_tdstMaterial_* hVisualMaterial;
 };
 
 struct GEO_tdstIndexedSphere_ {
-    float xRadius;
+    MTH_tdxReal xRadius;
     struct GLI_tdstMaterial_* hVisualMaterial;
     short xCenterPoint;
 };
@@ -144,21 +144,21 @@ struct GEO_tdstIndexedSprite_ {
 
 extern unsigned char g_ucGEOModuleId;
 
-struct GEO_tdstElementIndexedTriangles_* GEO_p_stAllocElementIndexedTriangles(ACP_tdxIndex xNbFaces, ACP_tdxIndex xNbElementUV, short xNbUVStages);
+struct GEO_tdstElementIndexedTriangles_* GEO_p_stAllocElementIndexedTriangles(ACP_tdxIndex xNbFaces, ACP_tdxIndex xNbElementUV, ACP_tdxIndex xNbUVStages);
 void GEO_vCreateElementCones(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement *p_hElement, ACP_tdxIndex xNbCones);
 void GEO_vCreateElementSpheres(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement *p_hElement, ACP_tdxIndex xNbSpheres);
 void GEO_vSetCenterPointOfIndexedSphere(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xNumberOfSphere, ACP_tdxIndex xIndexOfPoint);
 void GEO_vSetPointsOfIndexedCone(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xNumberOfCone, ACP_tdxIndex xTopPoint, ACP_tdxIndex xBasePoint);
-void GEO_vSetRadiusOfIndexedCone(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xNumberOfCone, float xRadius);
-void GEO_vSetRadiusOfIndexedSphere(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xNumberOfSphere, float xRadius);
-void GEO_vSetVisualMaterialOfIndexedCone(struct GEO_tdstGeometricObject_* hObject, short hElement, short xNumberOfCone, struct GLI_tdstMaterial_* hVisualMaterial);
-void GEO_vSetVisualMaterialOfIndexedSphere(struct GEO_tdstGeometricObject_* hObject, short hElement, short xNumberOfSphere, struct GLI_tdstMaterial_* hVisualMaterial);
+void GEO_vSetRadiusOfIndexedCone(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xNumberOfCone, MTH_tdxReal xRadius);
+void GEO_vSetRadiusOfIndexedSphere(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xNumberOfSphere, MTH_tdxReal xRadius);
+void GEO_vSetVisualMaterialOfIndexedCone(struct GEO_tdstGeometricObject_* hObject, short hElement, ACP_tdxIndex xNumberOfCone, struct GLI_tdstMaterial_* hVisualMaterial);
+void GEO_vSetVisualMaterialOfIndexedSphere(struct GEO_tdstGeometricObject_* hObject, short hElement, ACP_tdxIndex xNumberOfSphere, struct GLI_tdstMaterial_* hVisualMaterial);
 int GEO_lGetIndexedTriangleNbFaces(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement);
 void GEO_vGetFaceOfIndexedTriangles(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xIndexOfFace, short* p_xPoint1, short* p_xPoint2, short* p_xPoint3);
 void GEO_vSetIndexedUVOfFaceOfIndexedTriangles(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xIndexOfFace, ACP_tdxIndex xUV1, ACP_tdxIndex xUV2, ACP_tdxIndex xUV3);
 void GEO_vSetUVOfIndexedTriangles(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xIndexOfUV, struct ACP_tdst2DUVValues_* p_stUV);
 void GEO_vSetFaceOfIndexedTriangles(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xIndexOfFace, ACP_tdxIndex xPoint1, ACP_tdxIndex xPoint2, ACP_tdxIndex xPoint3);
-void GEO_vCreateElementIndexedTriangles(ACP_tdxHandleOfObject hObject, short* p_hElement, ACP_tdxIndex xNbFaces, ACP_tdxIndex xNbElementUV, short xNbUVStages);
+void GEO_vCreateElementIndexedTriangles(ACP_tdxHandleOfObject hObject, short* p_hElement, ACP_tdxIndex xNbFaces, ACP_tdxIndex xNbElementUV, ACP_tdxIndex xNbUVStages);
 
 #define GEO_C_xElementAlignedBoxes        8
 #define GEO_C_xElementCones								9
@@ -186,8 +186,8 @@ struct GEO_tdstInteriorPoints_ {
 
 struct GEO_tdstElementIndexedQuads_ {
     struct GLI_tdstMaterial_* hVisualMaterial;
-    short xNbFaces;
-    short xNbElementUV;
+    ACP_tdxIndex xNbFaces;
+    ACP_tdxIndex xNbElementUV;
     struct GEO_tdstQuadIndex_* d_stListOfFacesQuad;
     struct MTH3D_tdstVector_* d_stListOfFacesNormals;
     struct GEO_tdstQuadIndex_* d_stListOfFacesQuadIndexUV;
@@ -196,7 +196,7 @@ struct GEO_tdstElementIndexedQuads_ {
 };
 
 struct GEO_tdstQuadIndex_ {
-    short a4_xIndex[4];
+    ACP_tdxIndex a4_xIndex[4];
 };
 
 #endif

@@ -1,10 +1,11 @@
 #ifndef __GLI_PROJ_H__
 #define __GLI_PROJ_H__
+#include "MTH/MTH_Real.h"
 
 struct GLI_tdstAligned3DVector_ {
-    float xX;
-    float xY;
-    float xZ;
+    MTH_tdxReal xX;
+    MTH_tdxReal xY;
+    MTH_tdxReal xZ;
     float ALIGN;
 };
 

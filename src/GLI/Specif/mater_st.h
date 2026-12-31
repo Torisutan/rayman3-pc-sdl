@@ -1,13 +1,14 @@
 #ifndef __GLI_SPECIF_MATER_ST_H__
 #define __GLI_SPECIF_MATER_ST_H__
 
+#include "MTH/MTH_Real.h"
 #include "GEO/color.h"
 
 struct GLI_tdstTexture_;
 
 struct GLI_tdstAnimatedTextureNode_ {
     struct GLI_tdstTexture_* p_stTexture;
-    float xDisplayTime;
+    MTH_tdxReal xDisplayTime;
     struct GLI_tdstAnimatedTextureNode_* p_stNextDisplayNode;
 };
 
@@ -91,7 +92,7 @@ struct GLI_tdstMaterial_ {
     struct GLI_tdstAnimatedTextureNode_* p_stFistAnimatedTExtureNode;
     struct GLI_tdstAnimatedTextureNode_* p_stActualAnimatedTExtureNode;
     unsigned short uwNumberOfDisplayNode;
-    float xActualDisplayTimeSinceStartOfLastTexture;
+    MTH_tdxReal xActualDisplayTimeSinceStartOfLastTexture;
     unsigned short uwUnknown_58;
     unsigned short uwFlags;
     unsigned long ulCoefChangeCounter;

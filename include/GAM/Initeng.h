@@ -1,6 +1,7 @@
 #ifndef __GAM_INITENG_H__
 #define __GAM_INITENG_H__
 
+#include "acp_base.h"
 #include "MAT/matsprot.h"
 #include "GAM/GameMenu2D/SoundMenu2D.h"
 
@@ -22,11 +23,11 @@ enum tdeInputMode_
  IM_NumberOfMode
 };
 
-extern unsigned char g_bFrozenWhenStart;
+extern ACP_tdxBool g_bFrozenWhenStart;
 extern struct HIE_tdstSuperObject_* g_a_hSOCurrentMainSector[4];
 extern union _SND_tduRefEvt g_stBeginMapSoundEvent;
 extern int gp_lBeginMapSoundEventID;
-extern unsigned char g_bBeginMapSoundEventFlag;
+extern ACP_tdxBool g_bBeginMapSoundEventFlag;
 extern struct HIE_tdstSuperObject_* g_hLoadedSuperObjectRoot;
 
 int GLD_bClearViewportWithChoice(short hDev, short hVP, short sChoice);

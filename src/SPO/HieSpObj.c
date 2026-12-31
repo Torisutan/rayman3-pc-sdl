@@ -16,8 +16,8 @@
 
 unsigned char g_ucContext = 0;
 int HIE_g_lNbMatrixInStack = 0;
-short g_xFixIndex = 0;
-short g_xFixIndexSave = 0;
+ACP_tdxIndex g_xFixIndex = 0;
+ACP_tdxIndex g_xFixIndexSave = 0;
 struct HIE_tdstSuperObject_ *gd_hFixSPOSave[32];
 int HIE_gs_lCurrentFrame;
 struct MAT_tdstTransformation_* g_pstMatrix;
@@ -31,7 +31,7 @@ unsigned char gd_ucContextOfSPOSave[32];
             (p_stSprObj)->lLastComputeFrame = HIE_gs_lCurrentFrame - 2; \
     }
 
-unsigned char HIE_fn_bIsSuperObjectValid(struct HIE_tdstSuperObject_* hSuperObject)
+ACP_tdxBool HIE_fn_bIsSuperObjectValid(struct HIE_tdstSuperObject_* hSuperObject)
 {
     return hSuperObject != NULL;
 }
@@ -69,7 +69,7 @@ void HIE_fn_SO_vSetSuperimposedFlag(struct HIE_tdstSuperObject_* _hSO)
 
 void HIE_fn_SO_vClearSuperimposedFlag(struct HIE_tdstSuperObject_ *_hSO)
 {
-    short xIndex;
+    ACP_tdxIndex xIndex;
 
     if ((_hSO->ulFlags & HIE_C_Flag_ulSuperimposed) != HIE_C_Flag_ulSuperimposed)
     {
@@ -98,7 +98,7 @@ void HIE_fn_SO_vClearSuperimposedFlag(struct HIE_tdstSuperObject_ *_hSO)
     }
 }
 
-void HIE_fn_SO_vSetOutLineMode(struct HIE_tdstSuperObject_* _hSO, unsigned char bMode, unsigned int ulColor)
+void HIE_fn_SO_vSetOutLineMode(struct HIE_tdstSuperObject_* _hSO, ACP_tdxBool bMode, unsigned int ulColor)
 {
     if (bMode != 0) {
         _hSO->ulFlags |= HIE_C_Flag_ulOutLine;
@@ -150,7 +150,7 @@ void HIE_fn_SO_SwitchSuperImposedTab(int lParam)
 }
 
 void HIE_fn_vSetSuperObjectExcluLight(struct HIE_tdstSuperObject_ *_hSprObj,
-                                      unsigned char _bExcluLight)
+                                      ACP_tdxBool _bExcluLight)
 {
     if (_bExcluLight != 0)
     {
@@ -303,7 +303,7 @@ void HIE_fn_vComputeNewRelativeMatrix(struct HIE_tdstSuperObject_* _hSprObj)
 
 void HIE_fn_vChangeFather(struct HIE_tdstSuperObject_ *_hSprObj,
                           struct HIE_tdstSuperObject_ *_hNewFather,
-                          unsigned char _bAtHead)
+                          ACP_tdxBool _bAtHead)
 {
 
     HIE_M_vIsolate(_hSprObj);

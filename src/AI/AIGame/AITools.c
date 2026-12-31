@@ -126,9 +126,9 @@ MTH_tdxReal fn_xExtendedDistanceBetweenPerso(struct HIE_tdstSuperObject_ *p_Supe
     return (fn_xInternalDistance(&stVertex1, ucFlags));
 }
 
-float fn_xComputeDirectionAngle(struct MTH3D_tdstVector_* p_stVector)
+MTH_tdxReal fn_xComputeDirectionAngle(struct MTH3D_tdstVector_* p_stVector)
 {
-    float xRealX, xRealY;
+    MTH_tdxReal xRealX, xRealY;
     double xAngle;      /* the arctangent is not rounded, the sums are */
 
     xRealX = p_stVector->xX;
@@ -179,7 +179,7 @@ struct DNM_stReport* fn_pstGetDNMReport(struct HIE_tdstSuperObject_* p_SuperObjP
     p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam); return (p_stDynamics == NULL) ? NULL : p_stDynamics->m_tdstDynamicsBaseBlock.m_pstReport;
 }
 
-float fn_xRealModuloAround(float xFrom, float xModulus, float xValue)
+MTH_tdxReal fn_xRealModuloAround(MTH_tdxReal xFrom, MTH_tdxReal xModulus, MTH_tdxReal xValue)
 {
     xValue -= xFrom;
     while (xValue < 0.0f) {
@@ -235,7 +235,7 @@ unsigned char fn_ucAreThereFloatIfYesConvertThem(struct tdstGetSetParam_* p_stPa
     return ucIsThereFloat;
 }
 
-unsigned char fn_ucInternalTurn(struct HIE_tdstSuperObject_* p_SuperObjPerso, float xAngle)
+unsigned char fn_ucInternalTurn(struct HIE_tdstSuperObject_* p_SuperObjPerso, MTH_tdxReal xAngle)
 {
     struct tdstDynam_* h_Dynam;
     struct DNM_stDynamics* pstDynamic;

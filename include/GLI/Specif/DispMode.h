@@ -1,8 +1,9 @@
 #ifndef __GLI_SPECIF_DISPMODE_H__
 #define __GLI_SPECIF_DISPMODE_H__
+#include "acp_base.h"
 
 typedef struct GLI_tdstDisplayMode_ {
-    unsigned char bFullScreen;
+    ACP_tdxBool bFullScreen;
     long lWidth;
     long lHeight;
     long lBitsPerPixel;

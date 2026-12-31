@@ -68,8 +68,8 @@ void __cdecl PLA_fn_vReleaseSuperObjectInHeap(struct HIE_tdstSuperObject_* _hSup
 void PLA_fn_vInitAllChildInHeapNewAnim( struct HIE_tdstSuperObject_* p_stSuperObject , struct tdstAnim3d_* p_stCurrentAnim, unsigned short _uwFrameNumber);
 void PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy(struct HIE_tdstSuperObject_* _hSprObj);
 void PLA_fn_vRefreshGlobalMatrixUnderCharacter(struct HIE_tdstSuperObject_* _hSprObj);
-unsigned char PLA_fn_bHasDeformation(struct HIE_tdstSuperObject_* p_stSuperObject);
-struct tdstState_* fn_hMergeAnimForInterpolation(struct tdstAnim3d_* p_stPreviousAnim, unsigned short uwPreviousFrame, struct tdstState_* h_WantedState, unsigned short uwFirstFrameInWantedState, struct HIE_tdstSuperObject_* p_stSuperObject, unsigned int ulNbFramesForIntermAnim, float xNLParameter);
+ACP_tdxBool PLA_fn_bHasDeformation(struct HIE_tdstSuperObject_* p_stSuperObject);
+struct tdstState_* fn_hMergeAnimForInterpolation(struct tdstAnim3d_* p_stPreviousAnim, unsigned short uwPreviousFrame, struct tdstState_* h_WantedState, unsigned short uwFirstFrameInWantedState, struct HIE_tdstSuperObject_* p_stSuperObject, unsigned int ulNbFramesForIntermAnim, MTH_tdxReal xNLParameter);
 
 struct MTH3D_tdstVector_ stVectorStack[PLA_C_ulSizeOfVectorStack];
 unsigned int PLA_g_ulMaxOccupationOfChannels;
@@ -77,9 +77,9 @@ unsigned int PLA_g_ulMaxOccupationOfSupObjHeap;
 unsigned int g_Randomhandle;
 struct stMorphData* gp_stMorphData;
 
-__inline float MTH3D_M_xDotRow(float _xA0, float _xB0, float _xA1, float _xB1, float _xA2, float _xB2)
+__inline MTH_tdxReal MTH3D_M_xDotRow(MTH_tdxReal _xA0, MTH_tdxReal _xB0, MTH_tdxReal _xA1, MTH_tdxReal _xB1, MTH_tdxReal _xA2, MTH_tdxReal _xB2)
 {
-    float _xResult;
+    MTH_tdxReal _xResult;
     _xResult = _xA0 * _xB0 + _xA1 * _xB1 + _xA2 * _xB2;
     return _xResult;
 }
@@ -116,7 +116,7 @@ void PLA_fn_vInitStateOfSupObjHeap(void)
     memset(PLA_g_a_wStateOfSupObjHeap, 0, sizeof(PLA_g_a_wStateOfSupObjHeap));
 }
 
-static float PLA_fn_xGetDistance(struct HIE_tdstSuperObject_* p_stSuperObject1, struct HIE_tdstSuperObject_* p_stSuperObject2)
+static MTH_tdxReal PLA_fn_xGetDistance(struct HIE_tdstSuperObject_* p_stSuperObject1, struct HIE_tdstSuperObject_* p_stSuperObject2)
 {
     struct MTH3D_tdstVector_* p_stPosition;
     struct MTH3D_tdstVector_ stPosition1;
@@ -130,11 +130,11 @@ static float PLA_fn_xGetDistance(struct HIE_tdstSuperObject_* p_stSuperObject1, 
     return (float)sqrt((double)(MTH_M_xAdd(MTH_M_xAdd(MTH_M_xSqr(stPosition1.xX), MTH_M_xSqr(stPosition1.xY)), MTH_M_xSqr(stPosition1.xZ))));
 }
 
-static float PLA_fn_xGetDistanceOfNearestCamera(struct HIE_tdstSuperObject_* p_stActorSO)
+static MTH_tdxReal PLA_fn_xGetDistanceOfNearestCamera(struct HIE_tdstSuperObject_* p_stActorSO)
 {
     unsigned char i;
-    float xResult = 3.402822e38f;
-    float xNorm;
+    MTH_tdxReal xResult = 3.402822e38f;
+    MTH_tdxReal xNorm;
 
     for (i = 0; i < g_stEngineStructure.ucNumberOfPlayersInMultiMode; i++)
     {
@@ -145,17 +145,17 @@ static float PLA_fn_xGetDistanceOfNearestCamera(struct HIE_tdstSuperObject_* p_s
     return xResult;
 }
 
-unsigned char PLA_bCheckDistForMorph(struct HIE_tdstSuperObject_* p_stActorSO)
+ACP_tdxBool PLA_bCheckDistForMorph(struct HIE_tdstSuperObject_* p_stActorSO)
 {
     return p_stActorSO->hLinkedObject.p_stCharacter->h_3dData->xDistNoMorphing > PLA_fn_xGetDistanceOfNearestCamera(p_stActorSO);
 }
 
-unsigned char PLA_bCheckDistForDEnv(struct HIE_tdstSuperObject_* p_stActorSO)
+ACP_tdxBool PLA_bCheckDistForDEnv(struct HIE_tdstSuperObject_* p_stActorSO)
 {
     return p_stActorSO->hLinkedObject.p_stCharacter->h_3dData->xDistNoDEnv > PLA_fn_xGetDistanceOfNearestCamera(p_stActorSO);
 }
 
-unsigned char PLA_bCheckDistForInterpol(struct HIE_tdstSuperObject_* p_stActorSO)
+ACP_tdxBool PLA_bCheckDistForInterpol(struct HIE_tdstSuperObject_* p_stActorSO)
 {
     return p_stActorSO->hLinkedObject.p_stCharacter->h_3dData->xDistNoInterpol > PLA_fn_xGetDistanceOfNearestCamera(p_stActorSO);
 }
@@ -197,7 +197,7 @@ struct stMorphData* PLA_fn_p_stGetMorphData(struct tdstAnim3d_* p_stAnim, int uw
 }
 
 /* what every target of _p_stKF1 counts between this key frame and the next one, which may be missing */
-static void PLA_fn_vGetMorphRatios(float* _a_xRatio, struct stMorphData* _p_stKF1, struct stMorphData* _p_stKF2, float _xInterpolation)
+static void PLA_fn_vGetMorphRatios(MTH_tdxReal * _a_xRatio, struct stMorphData* _p_stKF1, struct stMorphData* _p_stKF2, MTH_tdxReal _xInterpolation)
 {
     unsigned char ucTarget;
     unsigned char ucNextTarget;
@@ -237,7 +237,7 @@ void PLA_fn_vStopCurrentMorphAnim(struct HIE_tdstSuperObject_* p_stSuperObject)
     }
 }
 
-void PLA_fn_vDoFrame(struct tdstAnim3d_* p_stCurrentAnim, float xCurrentFrame, struct HIE_tdstSuperObject_* p_stSuperObject)
+void PLA_fn_vDoFrame(struct tdstAnim3d_* p_stCurrentAnim, MTH_tdxReal xCurrentFrame, struct HIE_tdstSuperObject_* p_stSuperObject)
 {
     struct tdstElement3d_* p_stElt3d;
     struct tdstElement3d_* p_stElt3dStop;
@@ -252,16 +252,16 @@ void PLA_fn_vDoFrame(struct tdstAnim3d_* p_stCurrentAnim, float xCurrentFrame, s
     struct tdstAnim3d_* p_stActualAnim;
     unsigned short uwActualFrame;
     int iCameraChannel;
-    float xCurrentFrameForMorph;
+    MTH_tdxReal xCurrentFrameForMorph;
     struct tdstAChannel_* p_stLipsChannel;
     struct HIE_tdstSuperObject_* p_stSO_Child;
-    short xMorphTaskIndex;
+    ACP_tdxIndex xMorphTaskIndex;
     struct stMorphData* p_stMorphDataKF2;
     struct CINE_tdstChannelLink_* hElement;
     struct HIE_tdstSuperObject_* hChild;
     struct tdstAChannel_* p_stChannel;
     struct stMorphData* p_stMorphDataKF1;
-    float xTransparency;
+    MTH_tdxReal xTransparency;
     struct tdstFrame3d_* p_stFrame3d;
 
     iCameraChannel = -1;
@@ -398,7 +398,7 @@ void PLA_fn_vDoFrame(struct tdstAnim3d_* p_stCurrentAnim, float xCurrentFrame, s
                         {
                             if (p_stMorphDataKF1->a_ucMorphingAmountMT[0] < 100 || (p_stMorphDataKF2 && p_stMorphDataKF2->a_ucMorphingAmountMT[0] < 100) || p_stMorphDataKF1->ucNbTarget > 1)
                             {
-                                float axRatio[MOR_C_ucMaxTargets];
+                                MTH_tdxReal axRatio[MOR_C_ucMaxTargets];
 
                                 PLA_fn_vGetMorphRatios(axRatio, p_stMorphDataKF1, p_stMorphDataKF2, xCurrentFrameForMorph - (float)uwActualFrame);
                                 xMorphTaskIndex = MOR_fn_xMorphing(p_stSuperObject, wElement, p_stMorphDataKF1->a_xIndexTargetMT, p_stMorphDataKF1->ucNbTarget, axRatio, p_stElt3d->ucChannelNumber, 4);
@@ -424,7 +424,7 @@ void PLA_fn_vDoFrame(struct tdstAnim3d_* p_stCurrentAnim, float xCurrentFrame, s
                         }
                         else
                         {
-                            float axRatio[MOR_C_ucMaxTargets];
+                            MTH_tdxReal axRatio[MOR_C_ucMaxTargets];
 
                             PLA_fn_vGetMorphRatios(axRatio, p_stMorphDataKF1, p_stMorphDataKF2, xCurrentFrameForMorph - (float)uwActualFrame);
                             MOR_fn_xMorphing2(p_stSuperObject, wElement, p_stMorphDataKF1->a_xIndexTargetMT, p_stMorphDataKF1->ucNbTarget, axRatio, p_stElt3d->ucChannelNumber, 5);
@@ -556,7 +556,7 @@ void PLA_fn_vDoFrame(struct tdstAnim3d_* p_stCurrentAnim, float xCurrentFrame, s
     }
 }
 
-unsigned char PLA_fn_bSkipCurrentFrame(struct HIE_tdstSuperObject_* p_stSuperObject)
+ACP_tdxBool PLA_fn_bSkipCurrentFrame(struct HIE_tdstSuperObject_* p_stSuperObject)
 {
     struct tdst3dData_* h_Current3dData;
     struct tdstState_* p_stCurrentState;
@@ -611,7 +611,7 @@ void PLA_fn_vRefreshFrameNumber(struct HIE_tdstSuperObject_* p_stSuperObject)
 {
     struct tdst3dData_* h_Current3dData;
     struct tdstAnim3d_* p_stCurrentAnim;
-    float xNbFrames;
+    MTH_tdxReal xNbFrames;
 
     h_Current3dData = p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData;
     {
@@ -659,14 +659,14 @@ void PLA_fn_vRefreshFrameNumber(struct HIE_tdstSuperObject_* p_stSuperObject)
     }
 }
 
-unsigned char PLA_fn_bDoAnimPlayerForCharacter(struct HIE_tdstSuperObject_* p_stSuperObject, unsigned char bNoDisplay, unsigned char _bHandleSkippedEventsIfRelevant)
+ACP_tdxBool PLA_fn_bDoAnimPlayerForCharacter(struct HIE_tdstSuperObject_* p_stSuperObject, ACP_tdxBool bNoDisplay, ACP_tdxBool _bHandleSkippedEventsIfRelevant)
 {
     struct tdst3dData_* h_Current3dData = p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData;
     struct tdstState_* p_stCurrentState = fn_h3dDataGetCurrentState(h_Current3dData);
     struct tdstAnim3d_* p_stCurrentAnim;
-    unsigned char bDidChangeState;
-    float xAddFrames = 0.0f;
-    float xAddFrames2;
+    ACP_tdxBool bDidChangeState;
+    MTH_tdxReal xAddFrames = 0.0f;
+    MTH_tdxReal xAddFrames2;
     struct tdstSubAnimInUse_* hSubAnimInUse;
     struct tdstSubAnimInUse_* hNextSubAnim;
     struct tdstA3dGENERAL_* p_stCurrentA3dGENERAL;
@@ -676,7 +676,7 @@ unsigned char PLA_fn_bDoAnimPlayerForCharacter(struct HIE_tdstSuperObject_* p_st
     unsigned char ucEventCount;
     unsigned int ulAddFrame;
     int lValue;
-    unsigned char bBTLevel;
+    ACP_tdxBool bBTLevel;
     unsigned int ulAnimLength;
 
     if (p_stCurrentState == NULL)
@@ -946,7 +946,7 @@ void PLA_fn_vComputeNextFrame(struct HIE_tdstSuperObject_* p_stSuperObject)
 {
     struct tdst3dData_* h_Current3dData;
     struct tdstAnim3d_* p_stCurrentAnim;
-    float xNextFrameNumber;
+    MTH_tdxReal xNextFrameNumber;
 
     h_Current3dData = p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData;
     {
@@ -1431,21 +1431,21 @@ void PLA_fn_vRefreshGlobalMatrixUnderCharacter(struct HIE_tdstSuperObject_* _hSp
     }
 }
 
-__inline unsigned int PLA_fn_ulFrameTime(unsigned int ulStartTime, float xFrame, struct tdstState_* h_State)
+__inline unsigned int PLA_fn_ulFrameTime(unsigned int ulStartTime, MTH_tdxReal xFrame, struct tdstState_* h_State)
 {
     return (unsigned int)(MTH_tdllInteger)((float)ulStartTime + 1000.0f * xFrame / (float)fn_scGetSpeedInState(h_State));
 }
 
-unsigned char PLA_fn_bSetNewState(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstState_* h_WantedState, unsigned char _bForce, unsigned char _bHandleSkippedEventsIfRelevant, unsigned char _bIgnoreTransitions, unsigned int ulNbFrameForIntermAnim, float xNLParameter, unsigned char bProportionnal)
+ACP_tdxBool PLA_fn_bSetNewState(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstState_* h_WantedState, ACP_tdxBool _bForce, ACP_tdxBool _bHandleSkippedEventsIfRelevant, ACP_tdxBool _bIgnoreTransitions, unsigned int ulNbFrameForIntermAnim, MTH_tdxReal xNLParameter, ACP_tdxBool bProportionnal)
 {
     struct tdstState_* h_CurrentState;
     struct tdst3dData_* h_Current3dData;
     struct tdstState_* h_ResultState;
     struct tdstTransition_* h_Transition;
     unsigned short uwFirstFrameInTargetState;
-    float xFirstFrameInTargetState;
+    MTH_tdxReal xFirstFrameInTargetState;
     int lNewStartTime;
-    float xForcedFrame;
+    MTH_tdxReal xForcedFrame;
 
     h_Current3dData = p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData;
 
@@ -1479,7 +1479,7 @@ unsigned char PLA_fn_bSetNewState(struct HIE_tdstSuperObject_* p_stSuperObject, 
                 }
                 else if (bProportionnal == 2)
                 {
-                    float xCurrentFrame = h_Current3dData->xCurrentFrame;
+                    MTH_tdxReal xCurrentFrame = h_Current3dData->xCurrentFrame;
                     xFirstFrameInTargetState = 1.0f - xCurrentFrame / (float)h_CurrentState->p_stAnim->uwNumberOfFrames;
                     xFirstFrameInTargetState *= (float)h_WantedState->p_stAnim->uwNumberOfFrames;
                     uwFirstFrameInTargetState = MTH_M_xRealToLong(xFirstFrameInTargetState) + ulNbFrameForIntermAnim;
@@ -1680,7 +1680,7 @@ unsigned short PLA_fn_uwGetNbFrameInCurrAnim(struct HIE_tdstSuperObject_* p_stSu
 
 int PLA_fn_vInitNewState(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstState_* h_State)
 {
-    unsigned char bBTLevel;
+    ACP_tdxBool bBTLevel;
     struct tdst3dData_* h_Current3dData;
 
     h_Current3dData = p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData;
@@ -1750,7 +1750,7 @@ int PLA_fn_bTestCurrentAction(struct HIE_tdstSuperObject_* p_stSuperObject, stru
     return h_FirstStateOfAction == p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_FirstStateOfAction;
 }
 
-struct MTH3D_tdstVector_* PLA_fn_stGetLinearSpeedVector(struct HIE_tdstSuperObject_* p_stSuperObject, float xLastFrame)
+struct MTH3D_tdstVector_* PLA_fn_stGetLinearSpeedVector(struct HIE_tdstSuperObject_* p_stSuperObject, MTH_tdxReal xLastFrame)
 {
     int i;
     struct tdst3dData_* h_Current3dData;
@@ -1759,8 +1759,8 @@ struct MTH3D_tdstVector_* PLA_fn_stGetLinearSpeedVector(struct HIE_tdstSuperObje
     int iFramePassed;
     static struct MTH3D_tdstVector_ stSpeedVector;
     struct MTH3D_tdstVector_* p_stVector;
-    float xRatio;
-    float xInvFramePassed;
+    MTH_tdxReal xRatio;
+    MTH_tdxReal xInvFramePassed;
 
     wLastFrame = (short)xLastFrame;
 
@@ -1839,13 +1839,13 @@ struct MTH3D_tdstVector_* PLA_fn_stGetLinearSpeedVector(struct HIE_tdstSuperObje
     return NULL;
 }
 
-struct MTH3D_tdstMatrix_* PLA_fn_stGetAngularSpeedMatrix(struct HIE_tdstSuperObject_* p_stSuperObject, float xLastFrame)
+struct MTH3D_tdstMatrix_* PLA_fn_stGetAngularSpeedMatrix(struct HIE_tdstSuperObject_* p_stSuperObject, MTH_tdxReal xLastFrame)
 {
     static struct MTH3D_tdstMatrix_ stSpeedMatrix;
     struct tdst3dData_* h_Current3dData;
     struct tdstAnim3d_* p_stCurrentAnim;
     int i;
-    unsigned char bSpeedMatrix;
+    ACP_tdxBool bSpeedMatrix;
     unsigned short uwLastFrame;
     struct MTH3D_tdstMatrix_ stMatrix;
 
@@ -1897,7 +1897,7 @@ int PLA_fn_bTestIfActorIsInSmoothAnim(struct HIE_tdstSuperObject_* p_stSuperObje
     return pState->p_stAnim->ucFlagMergeAnim;
 }
 
-unsigned char PLA_fn_bHasDeformation(struct HIE_tdstSuperObject_* p_stSuperObject)
+ACP_tdxBool PLA_fn_bHasDeformation(struct HIE_tdstSuperObject_* p_stSuperObject)
 {
     if (p_stSuperObject->ulTypeOfLinkedObject == HIE_C_ulActor)
         return M_GetMSHandle(p_stSuperObject,3dData)->stFrame3d.stDeformation.ulNbOfDeformationLinks != 0;
@@ -2073,7 +2073,7 @@ void fn_vClearPlayanimTempGeometricObjects(void)
 
 struct GEO_tdstElementDeformationSetInfo_* PLA_fn_hGetDeformationSetInfo(struct GEO_tdstGeometricObject_* p_stGeoObj)
 {
-    short xIndex;
+    ACP_tdxIndex xIndex;
 
     for (xIndex = 0; xIndex < p_stGeoObj->xNbElements; xIndex++)
     {
@@ -2198,12 +2198,12 @@ void PLA_fn_vDeformObject(struct GEO_tdstGeometricObject_* p_stGeoObj, unsigned 
 void fn_vComputeGeometricJobs(struct HIE_tdstSuperObject_* p_stActorSO)
 {
     struct GEO_tdstElementDeformationSetInfo_* p_stDeformationSetInfo;
-    unsigned char bWithNormals;
+    ACP_tdxBool bWithNormals;
     struct HIE_tdstSuperObject_* p_stWorkSO;
     struct PO_tdstPhysicalObject_** pp_stPhysicalObject;
     unsigned int ulNbVertices;
     unsigned short uwCurrentChannel;
-    unsigned char bDeformationInAnim;
+    ACP_tdxBool bDeformationInAnim;
     short xMorphTask;
     struct GEO_tdstGeometricObject_* p_stGeoObj;
     struct GEO_tdstGeometricObject_* p_GeoObjToChange;
@@ -2278,10 +2278,10 @@ void fn_vComputeGeometricJobs(struct HIE_tdstSuperObject_* p_stActorSO)
     }
 }
 
-struct tdstState_* fn_hMergeAnimForInterpolation(struct tdstAnim3d_* p_stPreviousAnim, unsigned short uwPreviousFrame, struct tdstState_* h_WantedState, unsigned short uwFirstFrameInWantedState, struct HIE_tdstSuperObject_* p_stSuperObject, unsigned int ulNbFramesForIntermAnim, float xNLParameter)
+struct tdstState_* fn_hMergeAnimForInterpolation(struct tdstAnim3d_* p_stPreviousAnim, unsigned short uwPreviousFrame, struct tdstState_* h_WantedState, unsigned short uwFirstFrameInWantedState, struct HIE_tdstSuperObject_* p_stSuperObject, unsigned int ulNbFramesForIntermAnim, MTH_tdxReal xNLParameter)
 {
     struct tdstState_* h_Result;
-    unsigned char bBTLevel;
+    ACP_tdxBool bBTLevel;
     struct tdstAnim3d_* p_stNextAnim;
     struct tdstAnim3d_* p_stIntermediateAnim;
     unsigned int ulNewNbCouples;

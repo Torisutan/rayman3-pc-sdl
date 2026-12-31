@@ -1,6 +1,7 @@
 #ifndef __GLI_SPECIF_PC_DRAWLIST_H__
 #define __GLI_SPECIF_PC_DRAWLIST_H__
 
+#include "acp_base.h"
 #include "GLI/GLI_BigGlobals.h"
 #include "GLI/light.h"
 #include "GLI/Specif/d3d8.h"
@@ -26,7 +27,7 @@ typedef struct GLI_tdstDrawState_
     unsigned char ucNbLights;
     struct GLI_tdstLight_ *a8_p_stLight[GLI_C_lNbLightsPerDrawState];
     unsigned long ulAmbientColor;
-    float xGlobalAlpha;
+    MTH_tdxReal xGlobalAlpha;
     long lDrawModeMask;
 } GLI_tdstDrawState;
 
@@ -52,7 +53,7 @@ typedef struct GLI_tdstDrawElement_
 typedef struct GLI_tdstDrawSpriteList_
 {
     struct GEO_tdstIndexedSprite_ *d_stSprite;
-    short xNbSprites;
+    ACP_tdxIndex xNbSprites;
     unsigned long ulUnknown08;
     struct GEO_tdstGeometricObject_ *p_stObj;
 } GLI_tdstDrawSpriteList;
@@ -147,8 +148,8 @@ enum {
 typedef struct GLI_tdstSpriteVertex_ {
     struct MTH3D_tdstVector_ stPosition;
     unsigned long ulColor;
-    float xU;
-    float xV;
+    MTH_tdxReal xU;
+    MTH_tdxReal xV;
 } GLI_tdstSpriteVertex;
 
 struct GEO_tdstElementIndexedTriangles_;

@@ -50,7 +50,7 @@ void __cdecl FIL_fn_vDestroyOnElementInFileNameList(struct FIL_tdstFileNameListE
 unsigned char __cdecl FIL_fn_bIsFileExist(char *_szFileName)
 {
     FILE *p_stFile;
-    unsigned char bExists;
+    ACP_tdxBool bExists;
 
     bExists = 0;
     p_stFile = fopen(_szFileName, "rb");
@@ -67,7 +67,7 @@ unsigned char __cdecl FIL_fn_bValidatePath(char *_p_szStartPath, char *_p_szFile
     char *pcVar;
     char cSavedChar2;
     char cSavedChar3;
-    unsigned char bResult = 1;
+    ACP_tdxBool bResult = 1;
     char szFullPath[260];
     char szSavedCwd[260];
 

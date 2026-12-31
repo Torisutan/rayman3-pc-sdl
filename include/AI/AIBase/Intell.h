@@ -8,7 +8,7 @@ struct tdstGetSetParam_;
 struct tdstIntelligence_;
 struct tdstNodeInterpret_;
 
-extern unsigned char bSomethingDone;
+extern ACP_tdxBool bSomethingDone;
 extern unsigned char g_ucNRule;
 extern unsigned char ucIsInSchedule;
 extern unsigned char ucProcedureActionReturn;

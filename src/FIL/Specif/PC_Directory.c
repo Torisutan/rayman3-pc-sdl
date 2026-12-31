@@ -1,3 +1,4 @@
+#include "acp_base.h"
 #include <stdio.h>
 #include "FIL.h"
 #include "HMU.h"
@@ -53,7 +54,7 @@ void __cdecl FIL_fn_vSearchInFile(struct FIL_tdstFileNameList_* hFileNameList,
     }
 }
 
-void FIL_fn_vOpenPictureFile(struct FIL_tdstPictureFile_ *p_stFile, char *p_szName, char *p_szMode, unsigned char bInMemory)
+void FIL_fn_vOpenPictureFile(struct FIL_tdstPictureFile_ *p_stFile, char *p_szName, char *p_szMode, ACP_tdxBool bInMemory)
 {
     if (!bInMemory)
     {

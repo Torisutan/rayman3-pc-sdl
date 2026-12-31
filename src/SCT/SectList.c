@@ -75,7 +75,7 @@ void SECT_fnvInitGlobalsForActivity(void)
     SECT_g_hActiveSectorList_Head = SECT_g_hActiveSectorList_Tail = 0;
 }
 
-unsigned char SAI_fn_bInsertBoolInTable(void* _p_vValue, unsigned char ucMask, unsigned short _eFlags)
+ACP_tdxBool SAI_fn_bInsertBoolInTable(void* _p_vValue, unsigned char ucMask, unsigned short _eFlags)
 {
     return SAI_fn_bInsertAnElementInList(&SAI_g_stInternalStructure, _p_vValue, ucMask, 0x8000, _eFlags);
 }

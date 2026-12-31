@@ -7,7 +7,7 @@
 #include "AI/AIBase/Specif/ActTable.h"
 #include "SCT.h"
 
-float fn_xGetActionParamxValue(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso)
+MTH_tdxReal fn_xGetActionParamxValue(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso)
 {
     struct tdstActionTable_* p_stActionTable;
     p_stActionTable = (p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->bDoingIntel ? p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stIntelligence : p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stReflex)->p_stActionTable;

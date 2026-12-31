@@ -298,7 +298,7 @@ void fn_vInitObjectsWhenPlayerChangeSector(struct HIE_tdstSuperObject_* hCharact
     int i;
     struct SECT_tdstListOfSOSectorsInActivityInteraction_* hActivityListInActiveSector;
     struct SECT_tdstListOfSOSectorsInActivityInteraction_* hActivityListInPreviousSector;
-    unsigned char bSectorWasAndIsActive;
+    ACP_tdxBool bSectorWasAndIsActive;
 
     for (i = hCurrentSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.lNumberOfElementsSLk, hActivityListInActiveSector = hCurrentSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.hFirstElementSLk; i > 0; i--, hActivityListInActiveSector = hActivityListInActiveSector->hNextBrotherSLk)
     {
@@ -482,9 +482,9 @@ static void GAM_vAddIdToLoad(struct stListOfFamiliesToLoad_* pList, unsigned cha
     pList->a_ucId[pList->u32NbElements++] = ucId;
 }
 
-static unsigned char GAM_bIsIdToLoad(struct stListOfFamiliesToLoad_* pList, unsigned char ucId)
+static ACP_tdxBool GAM_bIsIdToLoad(struct stListOfFamiliesToLoad_* pList, unsigned char ucId)
 {
-    unsigned char bFound = 0;
+    ACP_tdxBool bFound = 0;
     unsigned int i = 0;
     for (; !bFound && i < pList->u32NbElements; i++) {
         bFound = pList->a_ucId[i] == ucId;
@@ -506,7 +506,7 @@ void GAM_fn_vSetFamilyToLoad(struct tdstFamilyList_* h_Family)
     GAM_vAddIdToLoad(&GAM_g_stTheListOfFamiliesToLoad, ucFamilyPermanentId);
 }
 
-unsigned char GAM_fn_bIsFamilyToLoad(unsigned char ucFamilyId)
+ACP_tdxBool GAM_fn_bIsFamilyToLoad(unsigned char ucFamilyId)
 {
     return GAM_bIsIdToLoad(&GAM_g_stTheListOfFamiliesToLoad, ucFamilyId);
 }
@@ -525,7 +525,7 @@ void GAM_fn_vSetActorToLoad(struct tdstEngineObject_* p_stEngineObject)
     GAM_vAddIdToLoad(&GAM_g_stTheListOfActorsToLoad, ucActorPermanentId);
 }
 
-unsigned char GAM_fn_bIsActorToLoad(unsigned char ucActorId)
+ACP_tdxBool GAM_fn_bIsActorToLoad(unsigned char ucActorId)
 {
     return GAM_bIsIdToLoad(&GAM_g_stTheListOfActorsToLoad, ucActorId);
 }

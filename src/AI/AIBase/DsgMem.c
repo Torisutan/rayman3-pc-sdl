@@ -19,7 +19,7 @@ unsigned char fn_ucGetDsgVarValue(void *pMyVarAddr, unsigned char ucIndex, enum 
 
 unsigned char fn_ucGetDsgVarFloat(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
-    float xValue = *(float*)pMyVarAddr;
+    MTH_tdxReal xValue = *(float*)pMyVarAddr;
 
     p_stGetSetParam->uDummy.uParam.xValue = xValue;
     p_stGetSetParam->eType = E_vt_Float;

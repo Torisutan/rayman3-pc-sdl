@@ -414,7 +414,7 @@ void fn_vChangeViewPortPercent(unsigned char _ucVPIndex, unsigned long _ulMode, 
     GAM_PC_M_bReleaseDrawSemaphore(g_stEngineStructure.hDrawSem);
 }
 
-void fn_vChangeViewportRatio(unsigned char _ucVPIndex, unsigned long ulMode, float xRatio)
+void fn_vChangeViewportRatio(unsigned char _ucVPIndex, unsigned long ulMode, MTH_tdxReal xRatio)
 {
     struct GLI_tdstCamera_ *p_stCam;
 

@@ -1,5 +1,6 @@
 #ifndef __GAM_CINEDEF_H__
 #define __GAM_CINEDEF_H__
+#include "acp_base.h"
 
 struct CINE_tdstCineActor_;
 struct CINE_tdstCine_;
@@ -10,7 +11,7 @@ struct tdstDemoCompressedTransform_ {
     short a_sCoef[20];
 };
 
-unsigned char CINE_bCheckEndAllActors(struct CINE_tdstCine_* hCine);
+ACP_tdxBool CINE_bCheckEndAllActors(struct CINE_tdstCine_* hCine);
 void CINE_CheckEndCineActor(struct CINE_tdstCineActor_* hCineActor);
 void CINE_SendRequestsBeginSounds(struct CINE_tdstCineActor_* hElement);
 void CINE_SendRequestsEndSounds(struct CINE_tdstCineActor_* hElement);

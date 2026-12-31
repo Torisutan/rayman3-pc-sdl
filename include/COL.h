@@ -20,11 +20,11 @@ struct COL_tdstGVForCollision_;
 
 extern int gs_hVisualMaterial;
 extern int COL_g_d_xSelectedFaceIndexList;
-extern short COL_g_xNumberOfFacesLimit;
+extern ACP_tdxIndex COL_g_xNumberOfFacesLimit;
 extern short COL_g_xOctreeMaxDepth;
-extern short COL_g_xTotalNumberOfFacesLimit;
+extern ACP_tdxIndex COL_g_xTotalNumberOfFacesLimit;
 
-unsigned char COL_fn_bIsCollisionPossibleStaticSphereWithStaticIndexedTriangle(struct COL_tdstGVForCollision_* p_stGV);
-float MTH_xDot3N(float _x1, float _x2, float _y1, float _y2, float _z1, float _z2);
+ACP_tdxBool COL_fn_bIsCollisionPossibleStaticSphereWithStaticIndexedTriangle(struct COL_tdstGVForCollision_* p_stGV);
+MTH_tdxReal MTH_xDot3N(MTH_tdxReal _x1, MTH_tdxReal _x2, MTH_tdxReal _y1, MTH_tdxReal _y2, MTH_tdxReal _z1, MTH_tdxReal _z2);
 
 #endif

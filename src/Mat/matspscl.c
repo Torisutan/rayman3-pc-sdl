@@ -10,9 +10,9 @@ __inline void MAT_vCopyVec4(struct MTH4D_tdstVector_* _p_stDest, struct MTH4D_td
     *(MAT_tdstVec4U_*)_p_stDest = *(MAT_tdstVec4U_*)_p_stSrc;
 }
 
-__inline float MTH4D_xSqr3(float xX, float yY, float zZ)
+__inline MTH_tdxReal MTH4D_xSqr3(MTH_tdxReal xX, MTH_tdxReal yY, MTH_tdxReal zZ)
 {
-    float xResult;
+    MTH_tdxReal xResult;
 
     xResult = xX * xX + yY * yY + zZ * zZ;
     return xResult;
@@ -76,7 +76,7 @@ void MAT_fn_vScale(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tds
     }
 }
 
-void MAT_fn_vSetZoom(struct MAT_tdstTransformation_* _hTransform, float _xZoomFactor)
+void MAT_fn_vSetZoom(struct MAT_tdstTransformation_* _hTransform, MTH_tdxReal _xZoomFactor)
 {
     struct MTH4D_tdstMatrix_* p_stMatrix;
     struct MTH4D_tdstMatrix_ TmpMat;
@@ -253,9 +253,9 @@ void MAT_fn_vGetScale(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_
     }
 }
 
-float MAT_fn_xGetMaxScale(struct MAT_tdstTransformation_* _hTransform)
+MTH_tdxReal MAT_fn_xGetMaxScale(struct MAT_tdstTransformation_* _hTransform)
 {
-    float xMax;
+    MTH_tdxReal xMax;
 
     switch (_hTransform->eType)
     {
@@ -278,9 +278,9 @@ float MAT_fn_xGetMaxScale(struct MAT_tdstTransformation_* _hTransform)
     return 0.0f;
 }
 
-float MAT_fn_xGetXScale(struct MAT_tdstTransformation_* _hTransform)
+MTH_tdxReal MAT_fn_xGetXScale(struct MAT_tdstTransformation_* _hTransform)
 {
-    float xScale;
+    MTH_tdxReal xScale;
 
     switch (_hTransform->eType)
     {
@@ -297,9 +297,9 @@ float MAT_fn_xGetXScale(struct MAT_tdstTransformation_* _hTransform)
     case MAT_eTransform_RotationScale:
     case MAT_eTransform_ComplexRotationScale:
         {
-            float x0 = _hTransform->stTransformMatrix.stCol_0.xX;
-            float x1 = _hTransform->stTransformMatrix.stCol_1.xX;
-            float x2 = _hTransform->stTransformMatrix.stCol_2.xX;
+            MTH_tdxReal x0 = _hTransform->stTransformMatrix.stCol_0.xX;
+            MTH_tdxReal x1 = _hTransform->stTransformMatrix.stCol_1.xX;
+            MTH_tdxReal x2 = _hTransform->stTransformMatrix.stCol_2.xX;
             xScale = (float)sqrt(x1 * x1 + x2 * x2 + x0 * x0);
         }
         break;

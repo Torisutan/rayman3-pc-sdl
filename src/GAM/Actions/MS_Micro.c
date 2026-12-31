@@ -22,7 +22,7 @@
 struct tdstIndexMicrosList_ g_stIndexMicrosList;
 
 struct tdstMicro_* fn_h_MicroRealAlloc();
-unsigned char fn_bMicroGetActivationFlag(struct tdstMicro_* h_MS_Micro);
+ACP_tdxBool fn_bMicroGetActivationFlag(struct tdstMicro_* h_MS_Micro);
 int fn_bGetMicroPosition(int s32_ObjectId, struct _stVector* pst_Vector);
 
 void fn_vMicroFree(struct tdstEngineObject_* p_stObject)
@@ -112,12 +112,12 @@ void fn_vMicroCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdstEn
     memcpy(_p_stObjectDest->h_Micro, _p_stObjectSrc->h_Micro, fn_ulMicroSizeOf());
 }
 
-unsigned char fn_bMicroGetActivationFlag(struct tdstMicro_* h_MS_Micro)
+ACP_tdxBool fn_bMicroGetActivationFlag(struct tdstMicro_* h_MS_Micro)
 {
     return h_MS_Micro->bIsActive;
 }
 
-void fn_vMicroSetActivationFlag(struct tdstEngineObject_* hEngObj, struct tdstMicro_* h_MS_Micro, unsigned char _bActive)
+void fn_vMicroSetActivationFlag(struct tdstEngineObject_* hEngObj, struct tdstMicro_* h_MS_Micro, ACP_tdxBool _bActive)
 {
     if (_bActive)
     {
@@ -281,7 +281,7 @@ long fn_rGetMicroCoordinateZ(long s32_ObjectId)
 
 int fn_bGetMicroVelocity(int s32_ObjectId, struct _stVector *pst_Vector)
 {
-    float xInvDTInSecond;
+    MTH_tdxReal xInvDTInSecond;
     struct MTH3D_tdstVector_ *p_stSpeed;
     struct MTH3D_tdstVector_ st_Velocity;
     struct DNM_stDynamics *p_stDynamics;

@@ -14,7 +14,7 @@ struct stMorphData {
     unsigned short uwFrameNumber;
     unsigned char ucNbTarget;
     unsigned char ucAlign[3];
-    short a_xIndexTargetMT[MOR_C_ucMaxTargets];
+    ACP_tdxIndex a_xIndexTargetMT[MOR_C_ucMaxTargets];
     unsigned char a_ucMorphingAmountMT[MOR_C_ucMaxTargets];
 };
 

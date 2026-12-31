@@ -1,5 +1,6 @@
 #ifndef __AI_AIBASE_WPGRAPHE_H__
 #define __AI_AIBASE_WPGRAPHE_H__
+#include "MTH/MTH_Real.h"
 
 #define WPG_C_lMaxWeight 0x7FFFFFFF        /* no way found yet */
 
@@ -51,6 +52,6 @@ void WPG_fn_vClearAllocMode(void);
 void WPG_fn_vDestroy(struct WP_tdstGraph_* hGraph);
 void WPG_fn_vReinitAllGraphs(void);
 void WPG_fn_vReinitGraph(struct WP_tdstGraph_* hGraph);
-float WPG_xGetCloserWPDistInGraph(struct WP_tdstGraph_* _hGraph, struct MTH3D_tdstVector_* _p_stPos);
+MTH_tdxReal WPG_xGetCloserWPDistInGraph(struct WP_tdstGraph_* _hGraph, struct MTH3D_tdstVector_* _p_stPos);
 
 #endif

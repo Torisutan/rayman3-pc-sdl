@@ -683,8 +683,8 @@ void __cdecl INO_PC_fn_vInitForceFeedBack(INO_stForceFeedBack *_p_stFFB)
     _p_stFFB->m_stEffect.dwStartDelay = 0;
 }
 
-signed char __cdecl INO_fn_cPreCreateConstantFFBEffect(struct stDevice* hDev, float xFadeInStartValue, float xFadeInTime,
-    float xConstantValue, float xConstantTime, float xFadeOutStopValue, float xFadeOutTime)
+signed char __cdecl INO_fn_cPreCreateConstantFFBEffect(struct stDevice* hDev, MTH_tdxReal xFadeInStartValue, MTH_tdxReal xFadeInTime,
+    MTH_tdxReal xConstantValue, MTH_tdxReal xConstantTime, MTH_tdxReal xFadeOutStopValue, MTH_tdxReal xFadeOutTime)
 {
     short                i;
     short                wEffectNumber;
@@ -857,8 +857,8 @@ void __cdecl INO_fn_vStopPreCreatedFFBEffect(unsigned long ulCurrentTime, struct
 }
 
 signed char __cdecl INO_fn_cCreateAndLaunchConstantFFBEffect(unsigned long ulCurrentTime, struct stDevice* hDev,
-    float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime,
-    float xFadeOutStopValue, float xFadeOutTime)
+    MTH_tdxReal xFadeInStartValue, MTH_tdxReal xFadeInTime, MTH_tdxReal xConstantValue, MTH_tdxReal xConstantTime,
+    MTH_tdxReal xFadeOutStopValue, MTH_tdxReal xFadeOutTime)
 {
     short                i;
     short                wEffectNumber;
@@ -982,10 +982,10 @@ void __cdecl INO_fn_vStopAllFFBEffectForAllDevice(unsigned long ulCurrentTime)
 }
 
 signed char __cdecl INO_fn_cStopFFBEffectWithFade(unsigned long ulCurrentTime, struct stDevice* hDev, signed char cEffectNumber,
-    float xFadeOutStopValue, float xFadeOutTime)
+    MTH_tdxReal xFadeOutStopValue, MTH_tdxReal xFadeOutTime)
 {
     short       i;
-    float       xConstantValue;
+    MTH_tdxReal       xConstantValue;
     signed char cNewEffectNumber;
 
     if (hDev == NULL || !hDev->m_p_stCaps->m_ucForceFeedBack)
@@ -1310,9 +1310,9 @@ unsigned long __cdecl INO_PC_ulGetHistoricRecordFirstDword(struct stDevice *pDev
         [((pDevice->m_wHistoricHead - wHistoryNum) + pDevice->m_wHistoricSize) % pDevice->m_wHistoricSize].ulButtons;
 }
 
-float INO_PC_fn_xGetJoyAxisValue(struct stDevice *_pDevice, long _lAxis)
+MTH_tdxReal INO_PC_fn_xGetJoyAxisValue(struct stDevice *_pDevice, long _lAxis)
 {
-    float xRange;
+    MTH_tdxReal xRange;
 
     xRange = (float)((struct INO_PC_tdstAxisDeviceCaps_ *)_pDevice->m_p_stCaps)->a_stAxis[_lAxis].m_lRange;
     if (xRange > 0.0f)

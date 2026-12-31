@@ -5,9 +5,9 @@
 #include "MTH/MTH_Real.h"
 
 struct MTH3D_tdstVector_ {
-    float xX;
-    float xY;
-    float xZ;
+    MTH_tdxReal xX;
+    MTH_tdxReal xY;
+    MTH_tdxReal xZ;
 };
 
 struct MTH3D_tdstMatrix_ {
@@ -48,9 +48,9 @@ __inline void MTH3D_M_vSubVector(struct MTH3D_tdstVector_ *VectDest, struct MTH3
 /* VectDest = VectA ^ VectB (VectDest may be one of them) */
 __inline void MTH3D_M_vCrossProductVector(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
 {
-    float xX = VectA->xY * VectB->xZ - VectA->xZ * VectB->xY;
-    float xY = VectA->xZ * VectB->xX - VectA->xX * VectB->xZ;
-    float xZ = VectA->xX * VectB->xY - VectA->xY * VectB->xX;
+    MTH_tdxReal xX = VectA->xY * VectB->xZ - VectA->xZ * VectB->xY;
+    MTH_tdxReal xY = VectA->xZ * VectB->xX - VectA->xX * VectB->xZ;
+    MTH_tdxReal xZ = VectA->xX * VectB->xY - VectA->xY * VectB->xX;
 
     VectDest->xX = xX;
     VectDest->xY = xY;
@@ -100,9 +100,9 @@ __inline void MTH3D_M_vScaleVector(struct MTH3D_tdstVector_ *VectDest, struct MT
 /* VectDest = MatA * VectA (VectDest may be VectA) */
 __inline void MTH3D_M_vMulMatrixVector(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstMatrix_ *MatA, struct MTH3D_tdstVector_ *VectA)
 {
-    float xX = VectA->xX * MatA->stCol_0.xX + VectA->xY * MatA->stCol_1.xX + VectA->xZ * MatA->stCol_2.xX;
-    float xY = VectA->xX * MatA->stCol_0.xY + VectA->xY * MatA->stCol_1.xY + VectA->xZ * MatA->stCol_2.xY;
-    float xZ = VectA->xX * MatA->stCol_0.xZ + VectA->xY * MatA->stCol_1.xZ + VectA->xZ * MatA->stCol_2.xZ;
+    MTH_tdxReal xX = VectA->xX * MatA->stCol_0.xX + VectA->xY * MatA->stCol_1.xX + VectA->xZ * MatA->stCol_2.xX;
+    MTH_tdxReal xY = VectA->xX * MatA->stCol_0.xY + VectA->xY * MatA->stCol_1.xY + VectA->xZ * MatA->stCol_2.xY;
+    MTH_tdxReal xZ = VectA->xX * MatA->stCol_0.xZ + VectA->xY * MatA->stCol_1.xZ + VectA->xZ * MatA->stCol_2.xZ;
 
     VectDest->xX = xX;
     VectDest->xY = xY;

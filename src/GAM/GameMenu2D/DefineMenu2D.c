@@ -191,7 +191,7 @@ void M2D_fn_vGetFreeSnapShotName(char* p_szLevelName, char* p_szSnapShotName)
         strcpy(p_szSnapShotName, "");
 }
 
-unsigned char fn_bIsSaveOK(void)
+ACP_tdxBool fn_bIsSaveOK(void)
 {
     return g_IsSaveOK;
 }

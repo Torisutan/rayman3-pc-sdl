@@ -1,6 +1,7 @@
 #ifndef __GAM_SOL_H__
 #define __GAM_SOL_H__
 
+#include "acp_base.h"
 #include "MAT/matsprot.h"
 #include "MTH/MTH3d.h"
 
@@ -46,7 +47,7 @@ extern unsigned char GAM_g_ucNbMovedOnes;
 
 void GLIPS2_vSetNoInterpolationForSPO(struct HIE_tdstSuperObject_*);
 unsigned int GAM_AlreadyReferencedInSOLinks(struct tdstSuperObjectLinks_* _hSOL, void* _pLinkedObj);
-unsigned char GAM_fn_bIsMovedOne(struct HIE_tdstSuperObject_* _hSpo, struct MTH3D_tdstVector_* _p_stMove);
+ACP_tdxBool GAM_fn_bIsMovedOne(struct HIE_tdstSuperObject_* _hSpo, struct MTH3D_tdstVector_* _p_stMove);
 void GAM_fn_vAddMovedOneToTable(struct HIE_tdstSuperObject_* _hSpo, struct MTH3D_tdstVector_* _p_stMove);
 void GAM_fn_vAddObjetToSOLinks(struct tdstSuperObjectLinks_* _hSOL, void* _pLinkedObj, enum tdeSOL_ObjType_ _eType, struct MAT_tdstTransformation_* p_MatrixInit, enum tdeSOL_ObjPersistence_ _ePersistence);
 void GAM_fn_vDeleteObjetFromSOLinks(struct tdstSuperObjectLinks_* _hSOL, unsigned int ulPos);

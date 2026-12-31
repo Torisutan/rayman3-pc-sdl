@@ -361,7 +361,7 @@ struct tdstNodeInterpret_* fn_p_stGetMyAbsolutePosition(struct HIE_tdstSuperObje
 
 struct tdstNodeInterpret_* fn_p_stGetRadiusWP(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    float xReal;
+    MTH_tdxReal xReal;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     xReal = WP_fnx_WayPoint_GetRadius(p_stValue->uDummy.uParam.m_hWayPoint);
@@ -386,12 +386,12 @@ struct tdstNodeInterpret_ *fn_p_stBezierBt3WP(struct HIE_tdstSuperObject_ *p_Sup
     struct MTH3D_tdstVector_ stP2;
     struct MTH3D_tdstVector_ stPosNext;
     struct MTH3D_tdstVector_ stParamatersVector;
-    float xA;
-    float xB;
-    float xC;
-    float xU;
-    float xInvU;
-    float xIncrementStepOfU;
+    MTH_tdxReal xA;
+    MTH_tdxReal xB;
+    MTH_tdxReal xC;
+    MTH_tdxReal xU;
+    MTH_tdxReal xInvU;
+    MTH_tdxReal xIncrementStepOfU;
     struct MTH3D_tdstVector_ stResult;
     struct MTH3D_tdstVector_ stDirection;
     struct HIE_tdstSuperObject_ *hNewSuperObjPerso;
@@ -477,9 +477,9 @@ struct tdstNodeInterpret_ *fn_p_stBezierBt3WP(struct HIE_tdstSuperObject_ *p_Sup
 struct tdstNodeInterpret_ *fn_p_stInterpolationBt3WP(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {
 	struct tdstGetSetParam_ stParam;
-	float xRadius;
-	float xRadiusPrevious;
-	float xRadiusNext;
+	MTH_tdxReal xRadius;
+	MTH_tdxReal xRadiusPrevious;
+	MTH_tdxReal xRadiusNext;
 	struct MTH3D_tdstVector_ stRadiusVec;
 	struct MTH3D_tdstVector_ stProjectedPos;
 	struct WP_tdstWayPoint_ *hPrevious;
@@ -494,14 +494,14 @@ struct tdstNodeInterpret_ *fn_p_stInterpolationBt3WP(struct HIE_tdstSuperObject_
 	struct MTH3D_tdstVector_ stPosNext;
 	struct MTH3D_tdstVector_ stPlaneNormal;
 	struct MTH3D_tdstVector_ stSighting;
-	float xPlaneDist;
-	float xDC1;
-	float xDC2;
-	float xTimeParameter;
-	float xReturnValue;
+	MTH_tdxReal xPlaneDist;
+	MTH_tdxReal xDC1;
+	MTH_tdxReal xDC2;
+	MTH_tdxReal xTimeParameter;
+	MTH_tdxReal xReturnValue;
 	unsigned char ucVarId1;
 	unsigned char ucVarId2;
-	unsigned char bWpAreAligned;
+	ACP_tdxBool bWpAreAligned;
 	struct AI_tdstMind_ *p_stMind;
 	struct HIE_tdstSuperObject_ *hNewSuperObjPerso;
 	struct MTH3D_tdstVector_ *p_stCharPos;
@@ -509,9 +509,9 @@ struct tdstNodeInterpret_ *fn_p_stInterpolationBt3WP(struct HIE_tdstSuperObject_
 	struct MTH3D_tdstVector_ stP2;
 	struct MTH3D_tdstVector_ stCentre;
 	struct MTH3D_tdstVector_ stTemp;
-	float xDP1;
-	float xDP2;
-	float xCos;
+	MTH_tdxReal xDP1;
+	MTH_tdxReal xDP2;
+	MTH_tdxReal xCos;
 	enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree-1);
 
 	bWpAreAligned = 0;
@@ -824,8 +824,8 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stDistanceFunction(
 
 struct tdstNodeInterpret_* fn_p_stMathTernarReal(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    unsigned char bTestResult;
-    float xRet;
+    ACP_tdxBool bTestResult;
+    MTH_tdxReal xRet;
     enum tdeFuncId_ eFuncId;
 
     eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
@@ -839,7 +839,7 @@ struct tdstNodeInterpret_* fn_p_stMathTernarReal(struct HIE_tdstSuperObject_* p_
         xRet = (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         {
-            float xValue = (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue;
+            MTH_tdxReal xValue = (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue;
             switch (eFuncId)
             {
             case eFunc_TernInf:
@@ -907,7 +907,7 @@ struct tdstNodeInterpret_* fn_p_stMathFunctionInt(struct HIE_tdstSuperObject_* p
 
 struct tdstNodeInterpret_* fn_p_stMathAbsoluteValue(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    float xValue;
+    MTH_tdxReal xValue;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     xValue = (p_stValue->eType == E_vt_Float) ? p_stValue->uDummy.uParam.xValue : (float)p_stValue->uDummy.uParam.lValue;

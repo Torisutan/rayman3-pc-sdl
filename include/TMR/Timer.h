@@ -1,6 +1,7 @@
 #ifndef __TMR_TIMER_H__
 #define __TMR_TIMER_H__
 
+#include "MTH/MTH_Real.h"
 #include "TMR/Struct.h"
 
 struct _stTimerCount;
@@ -18,7 +19,7 @@ struct _tdstTimer {
 extern unsigned char g_ucIndex1;
 extern unsigned char g_ucIndex2;
 extern unsigned char g_ucNbRLIUse;
-extern float g_xPercent;
+extern MTH_tdxReal g_xPercent;
 extern short TimerLibOk;
 extern struct _tdstTimer a_stTimerTab[16];
 extern unsigned char g_ucTmrModuleId;

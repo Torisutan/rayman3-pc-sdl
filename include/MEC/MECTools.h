@@ -72,20 +72,20 @@ void MEC_fn_vSlowMode(struct DNM_stDynamics *p_stDynamic, long lMode);
 void MEC_fn_vTranslateMatrixOff(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stMatrixTranslation);
 void MEC_fn_vTranslateMatrixOn(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stMatrixTranslation);
 MTH_tdxReal MEC_fn_xConvertScale(MTH_tdxReal xValue, ACP_tdxBool _bFrameComp);
-float MEC_fn_xGetRebound(struct DNM_stDynamics* p_stDynamic, struct DNM_stMecObstacle* p_stObstacle);
-float MEC_fn_xGetSlide(struct DNM_stDynamics* p_stDynamic, struct DNM_stMecObstacle* p_stObstacle);
-unsigned char fn_bIsOneEdgeInCommon(int i1, int i2);
-unsigned char fn_bIsTheSameCollidedEdge(int i, struct MTH3D_tdstVector_* pV1, struct MTH3D_tdstVector_* pV2, int* Ind);
+MTH_tdxReal MEC_fn_xGetRebound(struct DNM_stDynamics* p_stDynamic, struct DNM_stMecObstacle* p_stObstacle);
+MTH_tdxReal MEC_fn_xGetSlide(struct DNM_stDynamics* p_stDynamic, struct DNM_stMecObstacle* p_stObstacle);
+ACP_tdxBool fn_bIsOneEdgeInCommon(int i1, int i2);
+ACP_tdxBool fn_bIsTheSameCollidedEdge(int i, struct MTH3D_tdstVector_* pV1, struct MTH3D_tdstVector_* pV2, int* Ind);
 ACP_tdxBool MEC_fn_bWallNormal(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stNormal);
 
 #define C_ulDNM_RAYMAN_CUSTOM_BIT	(0x80000000)
 
-__inline float MEC_fn_xGroundLimit(struct DNM_stDynamics* p_stDynamic)
+__inline MTH_tdxReal MEC_fn_xGroundLimit(struct DNM_stDynamics* p_stDynamic)
 {
     return p_stDynamic->m_tdstDynamicsBaseBlock.m_xCosSlope;
 }
 
-__inline float MEC_fn_xWallLimit(struct DNM_stDynamics* p_stDynamic)
+__inline MTH_tdxReal MEC_fn_xWallLimit(struct DNM_stDynamics* p_stDynamic)
 {
     return MTH_M_xNeg(MEC_fn_xGroundLimit(p_stDynamic));
 }
@@ -125,7 +125,7 @@ static __inline ACP_tdxBool MEC_fn_bIsNullVector (struct MTH3D_tdstVector_ *p_st
 static __inline ACP_tdxBool MEC_fn_bIsObstacleValid (struct DNM_stMecObstacle *o)
 { return (ACP_tdxBool)(DNM_M_xObstacleGetCollidedEntity(o) != COL_C_xNoEntity); }
 
-static __inline unsigned char MEC_fn_bIsPlatform(struct DNM_stDynamics *p_stDynamic)
+static __inline ACP_tdxBool MEC_fn_bIsPlatform(struct DNM_stDynamics *p_stDynamic)
 {
     return (unsigned char)(DNM_M_hDynamicsGetPlatformSO(p_stDynamic) != NULL);
 }
@@ -199,13 +199,13 @@ static __inline MTH_tdxReal MEC_fn_xMaxSlope (struct DNM_stDynamics *p_stDynamic
 static __inline MTH_tdxReal MEC_fn_xMinSlope (struct DNM_stDynamics *p_stDynamic)
 { return MTH_M_xNeg(DNM_M_xDynamicsGetSlopeLimit(p_stDynamic)); }
 
-__inline float MTH_xAbs(float xValue)
+__inline MTH_tdxReal MTH_xAbs(MTH_tdxReal xValue)
 {
-    float xResult;
+    MTH_tdxReal xResult;
     xResult = (float)fabs((double)(xValue));
     return xResult;
 }
 
-__inline float MTH_xSqr3(float _x, float _y, float _z) { float _r; _r = _x * _x + _y * _y + _z * _z; return _r; }
+__inline MTH_tdxReal MTH_xSqr3(MTH_tdxReal _x, MTH_tdxReal _y, MTH_tdxReal _z) { float _r; _r = _x * _x + _y * _y + _z * _z; return _r; }
 
 #endif

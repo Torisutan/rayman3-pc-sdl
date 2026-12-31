@@ -75,7 +75,7 @@ unsigned char ucIsInSchedule = FALSE;
 unsigned char g_ucIsInMacro = 0;
 struct tdstNodeInterpret_* g_p_stTreeMacro = NULL;
 unsigned char ucProcedureActionReturn = 0;
-unsigned char bSomethingDone;
+ACP_tdxBool bSomethingDone;
 
 struct tdstNodeInterpret_* fn_p_stEvalMacro(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
@@ -102,7 +102,7 @@ struct tdstNodeInterpret_* fn_p_stEvalModelRef(struct HIE_tdstSuperObject_* p_Su
 
 struct tdstNodeInterpret_* fn_p_stEvalField(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    unsigned char bResult;
+    ACP_tdxBool bResult;
     bResult = fn_ucGetFieldValue(p_stTree->uDummy.uId.eFieldId, p_SuperObjPerso, p_stValue);
     if (!bResult)
         fn_vOnAIErm_M_UpdateLastError(10, 0);
@@ -186,9 +186,9 @@ struct tdstNodeInterpret_* fn_p_stEvalReal(struct HIE_tdstSuperObject_* p_SuperO
 struct tdstNodeInterpret_* fn_p_stEvalVector(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     struct tdstNodeInterpret_* p_stTreeInit;
-    float x;
-    float y;
-    float z;
+    MTH_tdxReal x;
+    MTH_tdxReal y;
+    MTH_tdxReal z;
 
     p_stTreeInit = p_stTree;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTreeInit + 1, p_stValue);

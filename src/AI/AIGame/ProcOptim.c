@@ -99,7 +99,7 @@ void AddCheapCharacterListAura(unsigned int ulInd, struct GLI_tdstMaterial_* hVi
     pCheapList->bAurasNeedToBeDrawn = 0;
 }
 
-void ActivateCheapCharacter(unsigned int ulInd, unsigned int ulIndChar, unsigned char bActivate)
+void ActivateCheapCharacter(unsigned int ulInd, unsigned int ulIndChar, ACP_tdxBool bActivate)
 {
     g_aListOfCheapCharacterList[ulInd].List[ulIndChar].cActivity = bActivate ? 1 : 0;
 }
@@ -108,7 +108,7 @@ unsigned int TestPositionOfCheapCharacter(unsigned int ulIndList, struct HIE_tds
 {
     struct _tdstCheapCharacterList* pCheapList;
     struct MTH3D_tdstVector_* pPos;
-    float x, y, z;
+    MTH_tdxReal x, y, z;
     float fSquaredDistance;
     float fMinSqDistance, fMaxSqDistance;
     unsigned int i;

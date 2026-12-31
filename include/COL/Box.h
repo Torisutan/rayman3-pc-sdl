@@ -7,7 +7,7 @@
 struct MTH3D_tdstVector_;
 
 struct COL_tdstDoubledIndex_ {
-    short a2_xIndex[2];
+    ACP_tdxIndex a2_xIndex[2];
 };
 
 extern struct COL_tdstDoubledIndex_ COL_g_a12_stBoxEdges[12];
@@ -15,8 +15,8 @@ typedef struct MTH3D_tdstVector_ COL_tda8st8VerticesBox[8];
 extern struct MTH3D_tdstVector_ COL_g_a6_stBoxSidesNormal[6];
 
 ACP_tdxBool COL_fn_bDetectCollisionBetweenTwoParallelBoxes(struct MTH3D_tdstVector_* _p_stFirstBoxMaxPoint, struct MTH3D_tdstVector_* _p_stFirstBoxMinPoint, struct MTH3D_tdstVector_* _p_stSecondBoxMaxPoint, struct MTH3D_tdstVector_* _p_stSecondBoxMinPoint);
-void COL_fn_vComputeBoundingBoxOfSphere(struct MTH3D_tdstVector_* p_stMinBounding, struct MTH3D_tdstVector_* p_stMaxBounding, struct MTH3D_tdstVector_* p_stSphereCenter, float xSphereRadius);
-void COL_fn_vComputeBoundingBoxOfSphereAndBox(struct MTH3D_tdstVector_* p_stMinBounding, struct MTH3D_tdstVector_* p_stMaxBounding, struct MTH3D_tdstVector_* p_stSphereCenter, float xSphereRadius, struct MTH3D_tdstVector_* p_stMinPoint, struct MTH3D_tdstVector_* p_stMaxPoint);
+void COL_fn_vComputeBoundingBoxOfSphere(struct MTH3D_tdstVector_* p_stMinBounding, struct MTH3D_tdstVector_* p_stMaxBounding, struct MTH3D_tdstVector_* p_stSphereCenter, MTH_tdxReal xSphereRadius);
+void COL_fn_vComputeBoundingBoxOfSphereAndBox(struct MTH3D_tdstVector_* p_stMinBounding, struct MTH3D_tdstVector_* p_stMaxBounding, struct MTH3D_tdstVector_* p_stSphereCenter, MTH_tdxReal xSphereRadius, struct MTH3D_tdstVector_* p_stMinPoint, struct MTH3D_tdstVector_* p_stMaxPoint);
 void COL_fn_vMinMaxBox2VerticesBox(COL_tda8st8VerticesBox a8_stBoxDest, struct MTH3D_tdstVector_ *p_stMinPoint, struct MTH3D_tdstVector_ *p_stMaxPoint);
 
 #define COL_C_ulNullMask 0x00

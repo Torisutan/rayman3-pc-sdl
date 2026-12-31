@@ -1,3 +1,4 @@
+#include "acp_base.h"
 #include <math.h>
 #include "ERM.h"
 #include "MatPriv.h"
@@ -16,7 +17,7 @@ unsigned char g_ucMATModuleId = C_ucModuleNotInitialized;
             (MatDest)->stCol_2.xY = MTH_C_ZERO;                                 \
             (MatDest)->stCol_2.xZ = MTH_C_ONE; }
 
-__inline unsigned char MAT_bIsScaled(struct MAT_tdstTransformation_* _hTransform)
+__inline ACP_tdxBool MAT_bIsScaled(struct MAT_tdstTransformation_* _hTransform)
 {
     return (unsigned char)(_hTransform->eType == MAT_eTransform_Scale || _hTransform->eType == MAT_eTransform_Zoom || _hTransform->eType == MAT_eTransform_RotationScale || _hTransform->eType == MAT_eTransform_RotationZoom || _hTransform->eType == MAT_eTransform_ComplexRotationScale);
 }
@@ -28,11 +29,11 @@ __inline void MTH4D_vCrossProductVector(struct MTH4D_tdstVector_ *_p_stDest, str
     _p_stDest->xZ = MTH_M_xMulSubMul(_p_stA->xX, _p_stB->xY, _p_stA->xY, _p_stB->xX);
     _p_stDest->xW = 1.0f;
 }
-__inline float MTH4D_fn_xNorm(struct MTH4D_tdstVector_ *_p_stVector)
+__inline MTH_tdxReal MTH4D_fn_xNorm(struct MTH4D_tdstVector_ *_p_stVector)
 {
     return MTH_M_xSqrt(MTH4D_fn_xSqrVector(_p_stVector));
 }
-__inline void MTH4D_vMulScalarVector3(struct MTH4D_tdstVector_ *_p_stDest, float _xScalar, struct MTH4D_tdstVector_ *_p_stVector)
+__inline void MTH4D_vMulScalarVector3(struct MTH4D_tdstVector_ *_p_stDest, MTH_tdxReal _xScalar, struct MTH4D_tdstVector_ *_p_stVector)
 {
     MTH3D_M_vMulScalarVector(_p_stDest, _xScalar, _p_stVector);
     _p_stDest->xW = 1.0f;
@@ -146,13 +147,13 @@ void MAT_fn_vInvertRotation(struct MAT_tdstTransformation_* _hDest, struct MAT_t
     }
 }
 
-void MAT_fn_vRotateAroundAxis(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stAxisVector, float _xAngle)
+void MAT_fn_vRotateAroundAxis(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stAxisVector, MTH_tdxReal _xAngle)
 {
     struct MTH4D_tdstMatrix_ stMatrix;
     double xSinAngle;
-    float xCosAngle;
+    MTH_tdxReal xCosAngle;
     struct MTH3D_tdstVector_ stQuat;
-    float xScale;
+    MTH_tdxReal xScale;
 
     _xAngle = 0.5f * _xAngle;
     xCosAngle = (float)cos(_xAngle);
@@ -207,13 +208,13 @@ void MAT_fn_vRotateAroundAxis(struct MAT_tdstTransformation_* _hTransform, struc
     }
 }
 
-void MAT_fn_vRotateAroundAxisNoTranslation(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stAxisVector, float _xAngle)
+void MAT_fn_vRotateAroundAxisNoTranslation(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stAxisVector, MTH_tdxReal _xAngle)
 {
     struct MTH4D_tdstMatrix_ stMatrix;
     double xSinAngle;
-    float xCosAngle;
+    MTH_tdxReal xCosAngle;
     struct MTH3D_tdstVector_ stQuat;
-    float xScale;
+    MTH_tdxReal xScale;
 
     _xAngle = 0.5f * _xAngle;
     xCosAngle = (float)cos(_xAngle);
@@ -274,10 +275,10 @@ void MAT_fn_vRotateAroundAxisNoTranslation(struct MAT_tdstTransformation_* _hTra
     }
 }
 
-void MAT_fn_vSetXRotation(struct MAT_tdstTransformation_* _hTransform, float _xXAngle)
+void MAT_fn_vSetXRotation(struct MAT_tdstTransformation_* _hTransform, MTH_tdxReal _xXAngle)
 {
-    float xSin = (float)sin(_xXAngle);
-    float xCos = (float)cos(_xXAngle);
+    MTH_tdxReal xSin = (float)sin(_xXAngle);
+    MTH_tdxReal xCos = (float)cos(_xXAngle);
 
     _hTransform->eType = MAT_eTransform_Rotation;
     MTH4D_vSetVector(&_hTransform->stTransformMatrix.stCol_0, 1.0f, 0.0f, 0.0f, 0.0f);
@@ -287,10 +288,10 @@ void MAT_fn_vSetXRotation(struct MAT_tdstTransformation_* _hTransform, float _xX
     MTH4D_vSetVector(&_hTransform->stScaleVector, 1.0f, 1.0f, 1.0f, 1.0f);
 }
 
-void MAT_fn_vSetZRotation(struct MAT_tdstTransformation_* _hTransform, float _xXAngle)
+void MAT_fn_vSetZRotation(struct MAT_tdstTransformation_* _hTransform, MTH_tdxReal _xXAngle)
 {
-    float xSin = (float)sin(_xXAngle);
-    float xCos = (float)cos(_xXAngle);
+    MTH_tdxReal xSin = (float)sin(_xXAngle);
+    MTH_tdxReal xCos = (float)cos(_xXAngle);
 
     _hTransform->eType = MAT_eTransform_Rotation;
     MTH4D_vSetVector(&_hTransform->stTransformMatrix.stCol_0, xCos, xSin, 0.0f, 0.0f);
@@ -368,7 +369,7 @@ void MAT_fn_vGetRotationVectors(struct MAT_tdstTransformation_* _hTransform, str
 
 void MAT_fn_vGetRotationVectorBaseI(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stVecI)
 {
-    float xInv;
+    MTH_tdxReal xInv;
 
     switch (_hTransform->eType)
     {
@@ -403,7 +404,7 @@ void MAT_fn_vGetRotationVectorBaseI(struct MAT_tdstTransformation_* _hTransform,
 void MAT_fn_vGetRotationVectorBaseJ(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stVecJ)
 {
     struct MTH4D_tdstMatrix_ TmpMat;
-    float xInv;
+    MTH_tdxReal xInv;
 
     switch (_hTransform->eType)
     {
@@ -435,7 +436,7 @@ void MAT_fn_vGetRotationVectorBaseJ(struct MAT_tdstTransformation_* _hTransform,
 
 void MAT_fn_vGetRotationVectorBaseK(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stVecK)
 {
-    float xInv;
+    MTH_tdxReal xInv;
 
     switch (_hTransform->eType)
     {
@@ -471,8 +472,8 @@ void MAT_fn_vSetRotationMatrix(struct MAT_tdstTransformation_* _hTransform, stru
 {
     struct MTH4D_tdstMatrix_ TmpMat;
     struct MTH4D_tdstMatrix_* p_stMatrix;
-    float xZoom;
-    float xQX, xQY, xQZ, xQW;
+    MTH_tdxReal xZoom;
+    MTH_tdxReal xQX, xQY, xQZ, xQW;
 
     switch (_hTransform->eType)
     {
@@ -523,7 +524,7 @@ void MAT_fn_vSetRotationMatrix(struct MAT_tdstTransformation_* _hTransform, stru
 
 void MAT_fn_vSetRotationVectors(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stVecI, struct MTH3D_tdstVector_* _p_stVecJ, struct MTH3D_tdstVector_* _p_stVecK)
 {
-    float xZoom;
+    MTH_tdxReal xZoom;
 
     switch (_hTransform->eType)
     {
@@ -568,13 +569,13 @@ void MAT_fn_vSetRotationVectors(struct MAT_tdstTransformation_* _hTransform, str
     }
 }
 
-unsigned char MAT_fn_bAreRotationEquivalent(struct MAT_tdstTransformation_* _hTransform1, struct MAT_tdstTransformation_* _hTransform2)
+ACP_tdxBool MAT_fn_bAreRotationEquivalent(struct MAT_tdstTransformation_* _hTransform1, struct MAT_tdstTransformation_* _hTransform2)
 {
     struct MAT_tdstTransformation_* hSource1;
     struct MAT_tdstTransformation_* hSource2;
     struct MAT_tdstTransformation_ stTemp1;
     struct MAT_tdstTransformation_ stTemp2;
-    unsigned char bUseEps = 0;
+    ACP_tdxBool bUseEps = 0;
 
     if (MAT_bIsScaled(_hTransform1))
     {

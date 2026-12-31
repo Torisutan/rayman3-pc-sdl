@@ -93,7 +93,7 @@ void __cdecl VIG_fn_vRefreshActualVignette(void)
         VIG_fn_vDisplayVignette(0);
 }
 
-void __cdecl VIG_fn_vDisplayVignette(unsigned char bFade)
+void __cdecl VIG_fn_vDisplayVignette(ACP_tdxBool bFade)
 {
     struct GLD_tdstViewportAttributes_ stViewAttrib;
 
@@ -130,9 +130,9 @@ void __cdecl GLI_RefreshUiSurfaceUnsynchronized(void)
     GLI_fn_vBlitSurfaceForBlitInBackBuffer(VIG_g_stActualVignette.p_stSurface, VIG_g_stActualVignette.lBufferDimC, VIG_g_stActualVignette.lBufferDim8, stViewAttrib.dwClipLeftInPix, stViewAttrib.dwClipTopInPix, stViewAttrib.dwClipRightInPix, stViewAttrib.dwClipBottomInPix, 0);
 }
 
-void __cdecl VIG_fn_vSetPointToMemoryBuffer(long lX, long lY, float *a_xColor)
+void __cdecl VIG_fn_vSetPointToMemoryBuffer(long lX, long lY, MTH_tdxReal *a_xColor)
 {
-    float a_xResult[4];
+    MTH_tdxReal a_xResult[4];
 
     if (lX >= 0 && lX < VIG_g_stActualVignette.lBufferDimC && lY >= 0 && lY < VIG_g_stActualVignette.lBufferDim8)
     {
@@ -209,7 +209,7 @@ void __cdecl VIG_fn_vRefreshBarToVignette(unsigned long old_progress, unsigned l
     unsigned long ulWidth, ulHeight;
     unsigned long ulX, ulY;
     unsigned long ulYUp, ulYDown, ulXLeft, ulXRight;
-    float         a_xColor[4];
+    MTH_tdxReal         a_xColor[4];
 
     if (old_progress < new_progress)
     {

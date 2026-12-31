@@ -23,7 +23,7 @@
 
 
 unsigned long SCT_g_ulDisplayingAgos = 0;
-unsigned char g_bMirrorOnly = 0;
+ACP_tdxBool g_bMirrorOnly = 0;
 unsigned int SCT_g_DrawingMirrored = 0;
 
 __inline void SCT_vSubVec3(struct MTH3D_tdstVector_* _p_stR, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
@@ -59,7 +59,7 @@ void SCT_fn_vFindAllMirrorsInVisibleSector(struct GLD_tdstViewportAttributes_* _
     }
 }
 
-void SCT_fn_vSetCameraPosition(struct HIE_tdstSuperObject_* _hCamera, float _xX, float _xY, float _xZ)
+void SCT_fn_vSetCameraPosition(struct HIE_tdstSuperObject_* _hCamera, MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ)
 {
     struct MTH3D_tdstVector_ stPosition;
 
@@ -78,7 +78,7 @@ void SCT_fn_vSetCameraPosition(struct HIE_tdstSuperObject_* _hCamera, float _xX,
 
 int fn_iZCompare(const void * arg1, const void * arg2)
 {
-    float x;
+    MTH_tdxReal x;
     x = ((struct MTH3D_tdstVector_*)arg2)->xZ -
         ((struct MTH3D_tdstVector_*)arg1)->xZ;
     return x;
@@ -89,7 +89,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p
     struct HIE_tdstSuperObject_* hHandleOfMirror[6];
     struct HIE_tdstSuperObject_* hSectorOfMirror[6];
     short shNbOfMirror;
-    unsigned char p_bIDrawTheMirror[6];
+    ACP_tdxBool p_bIDrawTheMirror[6];
     char bRejected[6];
     short i;
     struct GEO_tdstGeometricObject_* p_hHandleOfGeometricMirror[6];
@@ -102,7 +102,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p
     struct GLI_tdstCamera_ stSymCam;
     struct GLI_tdstCamera_ stCopyCam;
     struct GLI_tdstCamera_* p_stCpyCam;
-    float xWaterDistance;
+    MTH_tdxReal xWaterDistance;
     struct GLD_tdstDeviceAttributes_ stDevAttrib;
     struct HIE_tdstSuperObject_* hSprObjPortalSector;
     struct MTH3D_tdstVector_ stPreviousICam;
@@ -112,7 +112,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p
     struct HIE_tdstSuperObject_* hMainCamera;
     struct HIE_tdstSuperObject_* hPortalCamera;
     struct IPO_tdstInstanciatedPhysicalObject_ *hMirrorIPO;
-    unsigned char bTVMode;
+    ACP_tdxBool bTVMode;
     struct MTH3D_tdstVector_ stVector;
     unsigned long dwClipLeft, dwClipRight, dwClipTop, dwClipBottom;
     unsigned long dwMinLeft, dwMaxRight, dwMinTop, dwMaxBottom;
@@ -225,7 +225,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p
                         short idxPt2;
                         short idxPt3;
                         short idxPt[12];
-                        short xNbFaces;
+                        ACP_tdxIndex xNbFaces;
                         short k;
                         short kk;
                         struct MTH3D_tdstVector_ stVect1;
@@ -412,7 +412,7 @@ void SCT_fn_vPreClippingForOnePortal(struct HIE_tdstSuperObject_* _hIPOMirror)
     struct MTH3D_tdstVector_ stNormal;
     short i;
     short k;
-    short xNbFaces;
+    ACP_tdxIndex xNbFaces;
     short idxPt1;
     short idxPt2;
     short idxPt3;

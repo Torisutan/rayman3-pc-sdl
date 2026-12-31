@@ -16,7 +16,7 @@ struct tdstAlwaysActiveCharacter_ {
     struct tdstAlwaysActiveCharacter_* hPrevBrotherDyn;
     struct LST2_tdstAnchorTotdxHandleToAlwaysActiveCharacterNodeDyn* hFatherDyn;
     struct HIE_tdstSuperObject_* hAlwActSuperObject;
-    unsigned char bDynamicAlwaysActive;
+    ACP_tdxBool bDynamicAlwaysActive;
 };
 
 extern int GROS_ANTIBUG_DE_LA_MORT_QUI_TUE;
@@ -24,8 +24,8 @@ extern int GROS_ANTIBUG_DE_LA_MORT_QUI_TUE;
 ACP_tdxBool fn_bGetIfCharacterIsInAlwaysActiveCharacterList(struct HIE_tdstSuperObject_* hCharacter);
 ACP_tdxBool fn_bGetIfCharacterIsInAlwaysActiveCharacterListAndDynamicallyActived(struct HIE_tdstSuperObject_* hCharacter);
 struct tdstAlwaysActiveCharacter_* fn_hGetFirstAlwaysActiveCharNode(void);
-struct tdstAlwaysActiveCharacter_* fn_hGetNextAlwaysActiveCharNode(struct tdstAlwaysActiveCharacter_* hCharNode, unsigned char bTestDynamicAlwaysActive);
-void fn_vChangeDynamicAlwaysActiveState(struct HIE_tdstSuperObject_* hCharacter, unsigned char bNewState);
+struct tdstAlwaysActiveCharacter_* fn_hGetNextAlwaysActiveCharNode(struct tdstAlwaysActiveCharacter_* hCharNode, ACP_tdxBool bTestDynamicAlwaysActive);
+void fn_vChangeDynamicAlwaysActiveState(struct HIE_tdstSuperObject_* hCharacter, ACP_tdxBool bNewState);
 void fn_vReInitAllDynamicAlwaysActiveState(void);
 void fn_vReInitAllMiscFlagForAlwaysActiveState(void);
 struct HIE_tdstSuperObject_* fn_hGetCharacterInAlwaysActiveCharacterNode(struct tdstAlwaysActiveCharacter_* hCharNode);

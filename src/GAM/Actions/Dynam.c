@@ -199,8 +199,8 @@ void __cdecl fn_vDynamCopyClone(struct tdstEngineObject_ *_p_stObjectDest,
     struct tdstDynam_ *hDest, *hSrc;
     struct DNM_stDynamics *p_stSrcDynamic, *p_stDestDynamic;
     enum eDynamicSize_ eSize;
-    unsigned char bAlloc = 1;
-    unsigned char bAlways;
+    ACP_tdxBool bAlloc = 1;
+    ACP_tdxBool bAlways;
 
     hDest = _p_stObjectDest->h_Dynam;
     hSrc  = _p_stObjectSrc->h_Dynam;

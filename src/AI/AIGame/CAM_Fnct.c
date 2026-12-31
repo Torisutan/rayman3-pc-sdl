@@ -522,7 +522,7 @@ struct tdstNodeInterpret_* CAM_fn_p_stGetSetTransparencyFlag(struct HIE_tdstSupe
 struct tdstNodeInterpret_* CAM_fn_p_stGetSetMirrorFlag(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     enum tdeFuncId_ eFuncId;
-    unsigned char bValue;
+    ACP_tdxBool bValue;
     struct tdstCineinfo_* hCineinfo;
     struct HIE_tdstSuperObject_* hCamera;
 
@@ -556,8 +556,8 @@ void fn_vGetViewportCoordinates(struct MTH3D_tdstVector_* pDestination2D, struct
     struct GLI_tdstAligned3DVector_ stRotated;
     struct GLI_tdstAligned2DVector_ stProjected;
     struct GLI_tdstCamera_* p_stCamera;
-    float xRatioX;
-    float xRatioY;
+    MTH_tdxReal xRatioX;
+    MTH_tdxReal xRatioY;
 
     p_stCamera = ((struct GLI_tdstSpecificAttributesFor3D_*)_p_stViewport->p_vSpecificToXD)->p_stCam;
     GLI_xSerialLinearOp(1, pWorldPoint, &stRotated, &p_stCamera->stMatrix);

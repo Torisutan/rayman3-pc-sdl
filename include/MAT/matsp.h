@@ -1,5 +1,7 @@
 #ifndef __MAT_MATSP_H__
 #define __MAT_MATSP_H__
+#include "acp_base.h"
+#include "MTH/MTH_Real.h"
 
 struct MAT_tdstTransformation_;
 struct MTH3D_tdstVector_;
@@ -24,8 +26,8 @@ enum MAT_tdeTranformationType_ {
 
 struct MAT_v4 { float a, b, c, d; };
 
-unsigned char MAT_fn_bAreEquivalent(struct MAT_tdstTransformation_* _hTransform1, struct MAT_tdstTransformation_* _hTransform2);
-unsigned char MAT_fn_bAreEquivalentWithEps(struct MAT_tdstTransformation_* _hTransform1, struct MAT_tdstTransformation_* _hTransform2, float _xEps);
+ACP_tdxBool MAT_fn_bAreEquivalent(struct MAT_tdstTransformation_* _hTransform1, struct MAT_tdstTransformation_* _hTransform2);
+ACP_tdxBool MAT_fn_bAreEquivalentWithEps(struct MAT_tdstTransformation_* _hTransform1, struct MAT_tdstTransformation_* _hTransform2, MTH_tdxReal _xEps);
 void MAT_fn_vApplyOnVector(struct MTH3D_tdstVector_* _p_stDest, struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stSource);
 void MAT_fn_vCompose(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTransformation_* _hA, struct MAT_tdstTransformation_* _hB);
 void MAT_fn_vComposeWithoutTranslation(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTransformation_* _hA, struct MAT_tdstTransformation_* _hB);
@@ -47,7 +49,7 @@ void MTH4D_fn_vSetIdentityMatrix(struct MTH4D_tdstMatrix_* _p_stMatrix);
 	 (_hTransform)->eType == MAT_eTransform_RotationScale || (_hTransform)->eType == MAT_eTransform_RotationZoom || \
 	 (_hTransform)->eType == MAT_eTransform_ComplexRotationScale)
 
-__inline float MTH_xMulSubMul(float _a, float _b, float _c, float _d)
+__inline MTH_tdxReal MTH_xMulSubMul(float _a, float _b, float _c, float _d)
 {
     float _r;
     _r = _a * _b - _c * _d;

@@ -1,5 +1,6 @@
 #ifndef __FIL_SPECIF_PC_FILE_H__
 #define __FIL_SPECIF_PC_FILE_H__
+#include "acp_base.h"
 
 struct FIL_tdstFileNameListElement_;
 struct FIL_tdstFileNameList_;
@@ -11,7 +12,7 @@ struct FIL_tdstGF_;
 
 void FIL_fn_vDestroyOnElementInFileNameList(struct FIL_tdstFileNameListElement_* hFileNameListElement);
 struct FIL_tdstFileNameList_* FIL_fn_hSearchFile(char *_szFileName, unsigned long ulAttrib);
-unsigned char FIL_fn_bIsFileExist(char *_szFileName);
+ACP_tdxBool FIL_fn_bIsFileExist(char *_szFileName);
 unsigned long FIL_fn_ulGetNumberOfPixels(struct FIL_tdstGF_ *p_stGF);
 void FIL_fn_vFreePicture(struct FIL_tdstGF_ *p_stGF);
 void FIL_fn_vInvertPicture(struct FIL_tdstGF_ *p_stGF);

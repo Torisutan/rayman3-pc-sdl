@@ -1,5 +1,6 @@
 #ifndef __HMU_SCR_HMU_PUBLIC_H__
 #define __HMU_SCR_HMU_PUBLIC_H__
+#include "acp_base.h"
 
 enum e_ucHMUStaticBlocks {
     E_ucHMUFirstMemoryBlock = 0,
@@ -18,15 +19,15 @@ enum e_ucHMUStaticBlocks {
 struct HMU_tdstMemoryStructure_ {
     enum e_ucHMUStaticBlocks m_eActualNormalMemoryBlock;
     enum e_ucHMUStaticBlocks m_eActualTempMemoryBlock;
-    unsigned char bUseDynamicMemory[9];
-    unsigned char bIsInitialized[9];
+    ACP_tdxBool bUseDynamicMemory[9];
+    ACP_tdxBool bIsInitialized[9];
     unsigned int u32NumberOfAllocation[9];
 };
 
 extern unsigned char g_ucHMUModuleId;
 extern struct HMU_tdstMemoryStructure_ HMU_g_stMemoryStructure;
 
-void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc);
+void* HMU_fn_p_vMalloc(unsigned int u32Size, ACP_tdxBool bTempMalloc);
 unsigned char HMU_fn_ucGetActualNormalMemoryBlockUsed(void);
 unsigned char HMU_fn_ucGetActualTempMemoryBlockUsed(void);
 unsigned char HMU_fn_ucGetFixNormalMemoryBlock(void);

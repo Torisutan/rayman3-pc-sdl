@@ -1,5 +1,6 @@
 #ifndef __GAM_IA_DNM_H__
 #define __GAM_IA_DNM_H__
+#include "MTH/MTH_Real.h"
 
 struct DNM_stDynamics;
 struct DNM_stParsingDatas;
@@ -14,7 +15,7 @@ void InitArrayOfDynamicFunction(struct DNM_stDynamics* (**p_fnDynamicFunction)(s
 void *fn_h_GetCurrentDNMIdCard(struct HIE_tdstSuperObject_* p_SuperObjPerso);
 void fn_vMakeCharacterReact(struct HIE_tdstSuperObject_* p_stSuperObj);
 void fn_vMakeCharacterThink(struct HIE_tdstSuperObject_* p_stSuperObj);
-void fn_vTransferSpeedInformationPLA_DNM(struct HIE_tdstSuperObject_* p_SuperObjPerso, float xLastFrame);
+void fn_vTransferSpeedInformationPLA_DNM(struct HIE_tdstSuperObject_* p_SuperObjPerso, MTH_tdxReal xLastFrame);
 struct HIE_tdstSuperObject_* fn_hSuperObjectGetLastCollidedCharacter(struct HIE_tdstSuperObject_* hCharacter);
 void fn_vSuperObjectSetLastCollidedCharacter(struct HIE_tdstSuperObject_* hCharacter, struct HIE_tdstSuperObject_* _h_LastCollidedCharacter);
 

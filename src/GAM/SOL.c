@@ -23,7 +23,7 @@ void GAM_fn_vAddMovedOneToTable(struct HIE_tdstSuperObject_* _hSpo, struct MTH3D
     }
 }
 
-unsigned char GAM_fn_bIsMovedOne(struct HIE_tdstSuperObject_* _hSpo, struct MTH3D_tdstVector_* _p_stMove)
+ACP_tdxBool GAM_fn_bIsMovedOne(struct HIE_tdstSuperObject_* _hSpo, struct MTH3D_tdstVector_* _p_stMove)
 {
     unsigned char i;
     for (i = 0; i < GAM_g_ucNbMovedOnes; i++) {

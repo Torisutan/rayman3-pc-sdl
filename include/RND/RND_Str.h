@@ -1,12 +1,13 @@
 #ifndef __RND_RND_STR_H__
 #define __RND_RND_STR_H__
+#include "MTH/MTH_Real.h"
 
 struct RND_tdstRandom_ {
     unsigned int ulSizeOfTable;
     unsigned int a_ulIndex[50];
     unsigned int hLastUsedIndex;
     unsigned int ulMaxValueInTable;
-    float xInverseMaxValueInTable;
+    MTH_tdxReal xInverseMaxValueInTable;
     int p_ulTable;
 };
 

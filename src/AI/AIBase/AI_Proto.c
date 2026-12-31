@@ -27,7 +27,7 @@
 struct AI_tdstMind_* fn_pstAllocMind(void)
 {
     extern void* HMU_fn_p_vMalloc(unsigned int u32Size,
-                                  unsigned char bTempMalloc);
+                                  ACP_tdxBool bTempMalloc);
     struct AI_tdstMind_* p_stMind;
 
     p_stMind = HMU_fn_p_vMalloc(sizeof(struct AI_tdstMind_), 0);

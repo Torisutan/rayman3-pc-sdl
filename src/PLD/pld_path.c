@@ -70,7 +70,7 @@ char* (*a_p_fn_szNameFunction[217])(char*) =
     PLD_szLanguageName, PLD_szLanguageName, PLD_szLanguageName, PLD_szLanguageName,
     PLD_szLanguageName, PLD_szLanguageName
 };
-unsigned char bUseMultiPath = 0;
+ACP_tdxBool bUseMultiPath = 0;
 char PLD_g_szAreaFileName[256];
 
 char* PLD_szFixName(char *_szUnused)

@@ -43,9 +43,9 @@ tdst_PosPound gast_VectorArrayCpt[256];
 
 #define CAM_M_lRound(_x) (MTH_M_xRealToLong(2.0f * (_x)) - MTH_M_xRealToLong(_x))
 
-__inline float MTH3D_xVectorGap(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
+__inline MTH_tdxReal MTH3D_xVectorGap(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
-    float xX, xY, xZ, xResult;
+    MTH_tdxReal xX, xY, xZ, xResult;
     xX = _p_stA->xX - _p_stB->xX; xY = _p_stA->xY - _p_stB->xY; xZ = _p_stA->xZ - _p_stB->xZ;
     xResult = xX * xX + xY * xY + xZ * xZ;
     return MTH_xSqrt(xResult);
@@ -618,8 +618,8 @@ signed char CAM_fnc_IsDirectionCorrect
 
 int CAM_fni_ComparePositions(const void * _pv_Elem1, const void * _pv_Elem2)
 {
-    float xPound1;
-    float xPound2;
+    MTH_tdxReal xPound1;
+    MTH_tdxReal xPound2;
     xPound1 = *((float*)_pv_Elem1 + 3);
     xPound2 = *((float*)_pv_Elem2 + 3);
     return (xPound2 > xPound1) ? -1 : ((xPound2 == xPound1) ? 0 : 1);

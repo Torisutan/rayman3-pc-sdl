@@ -70,8 +70,8 @@ unsigned char g_ucIndex2 = 0;
 int g_cDrawAModifier = 0;
 int GLI_g_CurrentSkinMaterial;
 int GLI_g_CurrentSkinIndex;
-unsigned char bViewingInMirror;
-float g_xPercent;
+ACP_tdxBool bViewingInMirror;
+MTH_tdxReal g_xPercent;
 struct HIE_tdstSuperObject_* gd_hFixSPO[32];
 
 __inline void HIE_fn_vFastPS2PopMatrix(void)
@@ -87,8 +87,8 @@ __inline void HIE_fn_vFastPS2PopMatrix(void)
 
 __inline void HIE_fn_vSendCharacterModuleToViewPortPS2(struct GLD_tdstViewportAttributes_* _hVpt, struct HIE_tdstSuperObject_* _hSprObj, int _DrawMask)
 {
-    float xAlpha;
-    float xLevel;
+    MTH_tdxReal xAlpha;
+    MTH_tdxReal xLevel;
     void* hRLI;
 
     if (!(unsigned char)(_hSprObj->ulFlags & HIE_C_Flag_ulHidden))

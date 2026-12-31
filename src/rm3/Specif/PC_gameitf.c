@@ -35,7 +35,7 @@ char GAM_PC_g_szWindowTitle[256];
 char GAM_PC_g_szPauseTitle[256];
 char GAM_PC_g_szRestoreTitle[256];
 char GAM_PC_g_szRestoreText[256];
-unsigned char GAM_PC_g_bClipCursor = 0;
+ACP_tdxBool GAM_PC_g_bClipCursor = 0;
 HWND GAM_PC_g_hMessageBoxWindow = NULL;
 HBITMAP GAM_PC_g_hRestoreBitmap = NULL;
 int GAM_PC_g_bFullScreenBeforePause;

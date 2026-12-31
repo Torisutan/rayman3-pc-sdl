@@ -17,22 +17,22 @@ void WPG_fn_vSetAllocMode(void)
     GAM_fn_vPushAllocMode(2);
 }
 
-void fn_vSetDistanceWaypointMin(float xDistWP)
+void fn_vSetDistanceWaypointMin(MTH_tdxReal xDistWP)
 {
     g_DistanceWaypointMin = xDistWP;
 }
 
-void fn_vSetDistanceWaypointMax(float xDistWP)
+void fn_vSetDistanceWaypointMax(MTH_tdxReal xDistWP)
 {
     g_DistanceWaypointMax = xDistWP;
 }
 
-float fn_xGetDistanceWaypointMin(void)
+MTH_tdxReal fn_xGetDistanceWaypointMin(void)
 {
     return g_DistanceWaypointMin;
 }
 
-float fn_xGetDistanceWaypointMax(void)
+MTH_tdxReal fn_xGetDistanceWaypointMax(void)
 {
     return g_DistanceWaypointMax;
 }
@@ -47,7 +47,7 @@ void WP_fnv_WayPoint_SetVertex(struct WP_tdstWayPoint_* _hWayPoint, struct MTH3D
     _hWayPoint->m_stVertex = *_pstNewVector;
 }
 
-void WP_fnv_WayPoint_SetRadius(struct WP_tdstWayPoint_* _hWayPoint, float _xNewRadius)
+void WP_fnv_WayPoint_SetRadius(struct WP_tdstWayPoint_* _hWayPoint, MTH_tdxReal _xNewRadius)
 {
     _hWayPoint->m_xRadius = _xNewRadius;
 }

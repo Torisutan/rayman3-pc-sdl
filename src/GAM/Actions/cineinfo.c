@@ -258,7 +258,7 @@ signed char CAM_fn_cCineInfoGetChannel(struct tdstInternalStructurCineinfo_* _hI
     return _hIntCineinfo->cChannel;
 }
 
-unsigned char CAM_fn_bCineInfoGetIsDebugCamera(struct tdstInternalStructurCineinfo_* _hIntCineinfo)
+ACP_tdxBool CAM_fn_bCineInfoGetIsDebugCamera(struct tdstInternalStructurCineinfo_* _hIntCineinfo)
 {
     return _hIntCineinfo->bDebugCamera;
 }
@@ -360,7 +360,7 @@ void fn_vGetPersoSightAxisSystem
 void fn_vInitAveragePositionDatasIfNecessary(struct tdstCineinfo_* _hCineinfo)
 {
     unsigned int ulIndex;
-    float xBaseTime;
+    MTH_tdxReal xBaseTime;
     struct MTH4D_tdstVector_* p_stVectorPos;
 
     for (ulIndex = 0; ulIndex < 8; ulIndex++)
@@ -562,22 +562,22 @@ unsigned char CAM_fn_ucGetTransparencyFlag(struct tdstCineinfo_* _hCineinfo)
     return _hCineinfo->ucTransparencyFlag;
 }
 
-void CAM_fn_vSetMirrorFlag(struct tdstCineinfo_* _hCineinfo, unsigned char _bFlag)
+void CAM_fn_vSetMirrorFlag(struct tdstCineinfo_* _hCineinfo, ACP_tdxBool _bFlag)
 {
     _hCineinfo->bCameraIsMirrored = _bFlag;
 }
 
-unsigned char CAM_fn_bGetMirrorFlag(struct tdstCineinfo_* _hCineinfo)
+ACP_tdxBool CAM_fn_bGetMirrorFlag(struct tdstCineinfo_* _hCineinfo)
 {
     return _hCineinfo->bCameraIsMirrored;
 }
 
-unsigned char CAM_fn_bGetLightComputation(struct tdstCineinfo_* _hCineinfo)
+ACP_tdxBool CAM_fn_bGetLightComputation(struct tdstCineinfo_* _hCineinfo)
 {
     return _hCineinfo->bLightComputation;
 }
 
-void CAM_fn_vSetLightComputation(struct tdstCineinfo_* _hCineinfo, unsigned char _bLightComputation)
+void CAM_fn_vSetLightComputation(struct tdstCineinfo_* _hCineinfo, ACP_tdxBool _bLightComputation)
 {
     _hCineinfo->bLightComputation = _bLightComputation;
 }

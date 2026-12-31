@@ -330,7 +330,7 @@ void SECT_fn_vInitActivationSector(struct HIE_tdstSuperObject_* hSectorRoot)
     SECT_fnvInitGlobalsForActivity();
 }
 
-float fn_xGetSectorZFar(struct HIE_tdstSuperObject_* _hSprObjSector)
+MTH_tdxReal fn_xGetSectorZFar(struct HIE_tdstSuperObject_* _hSprObjSector)
 {
     return ((struct SECT_tdstSector_ *)_hSprObjSector->hLinkedObject.p_stSector)->xZFar;
 }

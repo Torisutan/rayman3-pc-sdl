@@ -13,7 +13,7 @@ unsigned int a3_ulTimerFrequency[3];
 unsigned int a3_ulEventFrequency[3];
 struct _tdstTimer a_stTimerTab[16];
 
-void HIE_vSetCharactereRLI(unsigned char ucNbRLI, unsigned char ucIndex1, unsigned char ucIndex2, float xPercent)
+void HIE_vSetCharactereRLI(unsigned char ucNbRLI, unsigned char ucIndex1, unsigned char ucIndex2, MTH_tdxReal xPercent)
 {
     g_ucNbRLIUse = ucNbRLI;
     g_ucIndex1 = (char)ucIndex1 - 1;

@@ -1,5 +1,6 @@
 #ifndef __INO_INOMAIN_H__
 #define __INO_INOMAIN_H__
+#include "acp_base.h"
 
 struct stDevice;
 
@@ -21,7 +22,7 @@ struct stDevState {
 
 extern int INO_gs_a_tdhDevice[2];
 extern unsigned char INO_gs_ucINOInitOK;
-extern short INO_gs_xNbDevice;
+extern ACP_tdxIndex INO_gs_xNbDevice;
 
 extern short INOPS2_fn_wJoyGetJoystickCaps(int _unused, void* _p_stJoyCaps);
 extern short INOPS2_fn_wReadJoystick(struct stDevice* _p_stDev);

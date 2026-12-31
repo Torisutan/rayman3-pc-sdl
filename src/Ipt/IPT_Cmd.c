@@ -142,9 +142,9 @@ void IPT_fn_vDecomposeCommandLine(void)
     }
 }
 
-unsigned char IPT_fn_bIsCommandValid(struct IPT_tdstCommandElement_ *hCommand)
+ACP_tdxBool IPT_fn_bIsCommandValid(struct IPT_tdstCommandElement_ *hCommand)
 {
-    unsigned char bReturn = 0;
+    ACP_tdxBool bReturn = 0;
 
     if (hCommand != NULL && hCommand->ucState)
         bReturn = 1;
@@ -221,8 +221,8 @@ signed char IPT_fn_cSearchCommandInCommandList(void)
 void IPT_fn_vSearchValidCommandByLetters(void)
 {
     struct IPT_tdstCommandElement_ *hCommand;
-    unsigned char bBegin = 0;
-    unsigned char bFound = 0;
+    ACP_tdxBool bBegin = 0;
+    ACP_tdxBool bFound = 0;
     unsigned long i;
 
     if (IPT_g_hInputStructure.hSearchedCommand == NULL)

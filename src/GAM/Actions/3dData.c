@@ -462,7 +462,7 @@ void fn_vFreeArrayOfElts3d(struct tdst3dData_* h_3dData)
     h_3dData->wSizeOfArrayOfElts3d = 0;
 }
 
-void fn_vAddSubAnimation(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim, unsigned char bStop, unsigned int ulLoop, unsigned char bMerge, float xFrame)
+void fn_vAddSubAnimation(struct HIE_tdstSuperObject_* _hCharacter, long ulNumberOfSubAnim, ACP_tdxBool bStop, unsigned int ulLoop, ACP_tdxBool bMerge, MTH_tdxReal xFrame)
 {
     struct tdst3dData_* h3dData;
     struct tdstSubAnimInUse_* hNewSubAnimInUse;

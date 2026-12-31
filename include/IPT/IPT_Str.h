@@ -20,8 +20,8 @@ struct IPT_tdstEntryElement_ {
     char *p_szActionName;
     char *p_szEntryName;
     int lState;
-    float xAnalogicValue;
-    unsigned char bIsActivate;
+    MTH_tdxReal xAnalogicValue;
+    ACP_tdxBool bIsActivate;
 };
 
 struct IPT_tdstHistoricElement_ {
@@ -43,7 +43,7 @@ struct IPT_tdstInput_ {
     struct IPT_tdstCommandElement_* d_stCommandElementArray;
     short sEventHistoricSize;
     struct IPT_tdstHistoricElement_* hEventHistoric;
-    unsigned char bAtLeastOneActionIsValidated;
+    ACP_tdxBool bAtLeastOneActionIsValidated;
     char szLineCommand[78];
     char szInternLineCommand[78];
     char szSearchedLineCommand[78];

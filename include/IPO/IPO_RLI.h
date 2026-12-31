@@ -53,7 +53,7 @@ void IPO_fn_vSetRLITransitionsBlocking(signed char _cBlocking);
 void IPO_fn_vSetRadiosityFromIndex(struct IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject, signed char _cRadiosityIndex);
 void IPO_fn_vUpdateAllIPOAfterTransition(struct HIE_tdstSuperObject_* _hSO);
 
-unsigned char IPO_fn_bSaveCurrentRLI(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO, unsigned char _ucIndex);
+ACP_tdxBool IPO_fn_bSaveCurrentRLI(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO, unsigned char _ucIndex);
 
 void IPO_fn_vSetRadiosity(struct IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject, ACP_tdxHandleToRadiosity _hRadiosity);
 

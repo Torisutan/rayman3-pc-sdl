@@ -21,7 +21,7 @@ struct COL_tdstGVForCollision_ {
     struct MTH3D_tdstVector_ stEdgeVector;
     struct MTH3D_tdstVector_* p_stVertex2;
     struct MTH3D_tdstVector_ stDinST0Point;
-    float xDynamicRadius;
+    MTH_tdxReal xDynamicRadius;
     struct MAT_tdstTransformation_* p_stStaticGeomObjMatrix;
     struct MTH3D_tdstVector_ stDinST1Point;
     struct MTH3D_tdstVector_ stDinST01Vector;
@@ -32,12 +32,12 @@ struct COL_tdstGVForCollision_ {
     struct COL_tdstCollideObject_* p_stStaticColObj;
     struct COL_tdstElementIndexedTriangles_* p_stStaticElementIndexedTriangles;
     unsigned int ulSelectedCollisionCases;
-    short xStaticElementIndex;
-    short xStaticIndexedTriangleIndex;
+    ACP_tdxIndex xStaticElementIndex;
+    ACP_tdxIndex xStaticIndexedTriangleIndex;
     struct COL_tdstIndexedSphere_* p_stDynamicIndexedSphere;
     struct COL_tdstOctree_* p_stOctree;
-    unsigned char bStaticGeomObjHasNoTransformationMatrix;
-    unsigned char bDynamicGeomObjHasZoomInsteadOfScale;
+    ACP_tdxBool bStaticGeomObjHasNoTransformationMatrix;
+    ACP_tdxBool bDynamicGeomObjHasZoomInsteadOfScale;
     struct COL_tdstCollideObject_* p_stDynamicColObj;
     struct MAT_tdstTransformation_* p_stT0DynamicGeomObjMatrix;
     struct MAT_tdstTransformation_* p_stT1DynamicGeomObjMatrix;
@@ -46,7 +46,7 @@ struct COL_tdstGVForCollision_ {
     struct MAT_tdstTransformation_ stD2ST1TransformMatrix;
     struct MAT_tdstTransformation_ stS2DT0TransformMatrix;
     struct MAT_tdstTransformation_ stS2DT1TransformMatrix;
-    float xStaticScale;
+    MTH_tdxReal xStaticScale;
     struct COL_tdstElementSpheres_* p_stDynamicElementSpheres;
     struct COL_tdstElementSpheres_* p_stStaticElementSpheres;
     int lBitsFieldOfIndexedSpheresInCollision;
@@ -54,13 +54,13 @@ struct COL_tdstGVForCollision_ {
     struct MTH3D_tdstVector_ stSwapDinST0Point;
     struct MTH3D_tdstVector_* p_stDynamicCenter;
     struct MTH3D_tdstVector_* p_stStaticCenter;
-    float xSwapRadius;
-    unsigned char bUseEnlargeSphere;
-    short xNumberOfSelectedNodes;
+    MTH_tdxReal xSwapRadius;
+    ACP_tdxBool bUseEnlargeSphere;
+    ACP_tdxIndex xNumberOfSelectedNodes;
     struct COL_tdstOctreeNode_* aDEF_pstSelectedNode[100];
-    float aDEF_xSelectedT[100];
+    MTH_tdxReal aDEF_xSelectedT[100];
     struct COL_tdstElementAlignedBoxes_* p_stDynamicElementAlignedBoxes;
-    short xDynamicIndexedAlignedBoxIndex;
+    ACP_tdxIndex xDynamicIndexedAlignedBoxIndex;
     struct COL_tdstIndexedAlignedBox_* p_stDynamicIndexedAlignedBox;
     struct MTH3D_tdstVector_* p_stDynamicMinPoint;
     struct MTH3D_tdstVector_* p_stDynamicMaxPoint;
@@ -71,7 +71,7 @@ struct COL_tdstGVForCollision_ {
     struct MTH3D_tdstVector_ a8_stDinST08VBox[8];
     struct MTH3D_tdstVector_ a8_stDinST18VBox[8];
     struct MTH3D_tdstVector_ a8_stDinST01Vect[8];
-    short xStaticIndexedSphereIndex;
+    ACP_tdxIndex xStaticIndexedSphereIndex;
     struct COL_tdstElementAlignedBoxes_* p_stStaticElementAlignedBoxes;
     struct COL_tdstIndexedAlignedBox_* p_stStaticIndexedBox;
     struct MTH3D_tdstVector_* p_stStaticMinPoint;
@@ -82,7 +82,7 @@ struct COL_tdstGVForCollision_ {
 };
 
 struct COL_tdstCollisionCase_ {
-    float xCollisionTime;
+    MTH_tdxReal xCollisionTime;
     struct MTH3D_tdstVector_ stCollisionNormal;
     struct MTH3D_tdstVector_ stCollisionPoint;
     struct GMT_tdstGameMaterial_* hDynamicMaterial;
@@ -94,11 +94,11 @@ struct COL_tdstCollisionCase_ {
     struct MTH3D_tdstVector_ stTranslation;
     struct MTH3D_tdstVector_ stMovement;
     struct MTH3D_tdstVector_ stEndPosition;
-    float xSphereRadius;
-    float m_xSlide1;
-    float m_xRebound1;
-    float m_xSlide2;
-    float m_xRebound2;
+    MTH_tdxReal xSphereRadius;
+    MTH_tdxReal m_xSlide1;
+    MTH_tdxReal m_xRebound1;
+    MTH_tdxReal m_xSlide2;
+    MTH_tdxReal m_xRebound2;
 };
 
 extern struct COL_tdstGVForCollision_ COL_g_stGVForCol;
@@ -109,7 +109,7 @@ extern struct COL_tdstCollisionCase_ COL_g_stCollisionCase[];
 extern int g_NbCollidedEdges;
 
 int COL_fn_iNbCollidedEdges(void);
-void COL_fn_vAddInStaticCollisionTable(float _xT, struct MTH3D_tdstVector_* _p_stTranslation, struct MTH3D_tdstVector_* _p_stHit, struct MTH3D_tdstVector_* _p_stNormal, struct GMT_tdstGameMaterial_* _hDynMat, struct GMT_tdstGameMaterial_* _hStatMat, ACP_tdxIndex _xDynamicGeomEntity, ACP_tdxIndex _xStaticGeomEntity, void* _p_vParameter1, short _sParameter2, struct MTH3D_tdstVector_* _p_stMovement, float _xSphereRadius, struct MTH3D_tdstVector_* _p_stEndPosition);
+void COL_fn_vAddInStaticCollisionTable(MTH_tdxReal _xT, struct MTH3D_tdstVector_* _p_stTranslation, struct MTH3D_tdstVector_* _p_stHit, struct MTH3D_tdstVector_* _p_stNormal, struct GMT_tdstGameMaterial_* _hDynMat, struct GMT_tdstGameMaterial_* _hStatMat, ACP_tdxIndex _xDynamicGeomEntity, ACP_tdxIndex _xStaticGeomEntity, void* _p_vParameter1, short _sParameter2, struct MTH3D_tdstVector_* _p_stMovement, MTH_tdxReal _xSphereRadius, struct MTH3D_tdstVector_* _p_stEndPosition);
 void COL_fn_vGetCollidedEgde(int Ind, struct MTH3D_tdstVector_* _pV1, struct MTH3D_tdstVector_* _pV2, int* i);
 void COL_fn_vResetNbCollidedEdges(void);
 

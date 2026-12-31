@@ -1,6 +1,7 @@
 #ifndef __SPO_HIEDRAW_H__
 #define __SPO_HIEDRAW_H__
 
+#include "MTH/MTH_Real.h"
 #include "GLD/GLD_Pub.h"
 #include "HDL.h"
 
@@ -26,11 +27,11 @@ extern struct GLI_tdstMaterial_* g_hShadowPolygonVisualMaterial;
 extern struct GEO_tdstGeometricObject_* g_p_hHandleOfGeometricShadowObject[10];
 extern struct GLI_tdstTexture_* g_p_stTextureOfTextureShadow;
 
-void GLIPS2_vManageLightsForThisCharacter(struct GLD_tdstViewportAttributes_* _hVpt, struct HIE_tdstSuperObject_* _hSprObj, int bBoundingSphere, struct MTH3D_tdstVector_* p_stSphereCenter, float xSphereRadius);
+void GLIPS2_vManageLightsForThisCharacter(struct GLD_tdstViewportAttributes_* _hVpt, struct HIE_tdstSuperObject_* _hSprObj, int bBoundingSphere, struct MTH3D_tdstVector_* p_stSphereCenter, MTH_tdxReal xSphereRadius);
 void GLIPS2_vSendCharacterVisualSetToViewport(struct GEO_tdstVisualSet_* p_stVisualSet, int lDrawModeMask);
 void GLI_vDrawVisualSetDynamicShadow(struct GEO_tdstVisualSet_* p_stVisualSet);
-void GLI_vSetDynShadowParam(unsigned char bOnOff, struct MTH3D_tdstVector_* p_stLightDir, int lLevel, float fLength, unsigned char ucCloseState);
-void GLI_vSetDynShadowState(unsigned char bOnOff);
+void GLI_vSetDynShadowParam(ACP_tdxBool bOnOff, struct MTH3D_tdstVector_* p_stLightDir, int lLevel, float fLength, unsigned char ucCloseState);
+void GLI_vSetDynShadowState(ACP_tdxBool bOnOff);
 void HIE_fn_SendListOfFakeInstanceToViewport(struct GLD_tdstViewportAttributes_* _hVpt, struct _tdstCheapCharacterList* pCharList);
 int HIE_fn_bFindMirrorInHierarchy(struct HIE_tdstSuperObject_* _hSprObj);
 ACP_tdxBool HIE_fn_bSendSPOToFixViewport(struct GLD_tdstViewportAttributes_* p_stFixViewportAttr, int _lDrawMask);
@@ -42,7 +43,7 @@ void HIE_fn_vSendCharacterModulesToViewPortPS2(struct GLD_tdstViewportAttributes
 void HIE_fn_vSendCharacterToViewportPS2(struct GLD_tdstViewportAttributes_* _hVpt, struct HIE_tdstSuperObject_* _hSprObj, int _DrawMask, int _lCullingResult);
 void HIE_fn_vSendSPOToFixViewport(GLD_tdxHandleToViewportAttributes _hVpt, struct HIE_tdstSuperObject_* _hSprObj, long _DrawMask, long _lCullingResult);
 void HIE_fn_vSendStaticWorldToViewport(GLD_tdxHandleToViewportAttributes _hVpt, struct HIE_tdstSuperObject_ *_hSprObj, long _DrawMask, long _lCullingResult);
-void HIE_vSetCharactereRLI(unsigned char ucNbRLI, unsigned char ucIndex1, unsigned char ucIndex2, float xPercent);
+void HIE_vSetCharactereRLI(unsigned char ucNbRLI, unsigned char ucIndex1, unsigned char ucIndex2, MTH_tdxReal xPercent);
 
 void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt, struct HIE_tdstSuperObject_ *_hSprObj , long _lDrawMask);
 

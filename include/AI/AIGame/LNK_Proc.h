@@ -88,11 +88,11 @@ struct LinkActorType_ {
     enum LinkState_ State;
     unsigned char ui_CutPointNb;
     unsigned char ui_Material;
-    float xLaunchSpeed;
+    MTH_tdxReal xLaunchSpeed;
     int bStraightLink;
-    float xEnergy;
-    float xRay;
-    float xGaugeSpeedFactor;
+    MTH_tdxReal xEnergy;
+    MTH_tdxReal xRay;
+    MTH_tdxReal xGaugeSpeedFactor;
     struct LNK_CutPoint_ a_Cutpoint[LNK_C_ucMaxCutPoints];
     unsigned char uiLag;
     unsigned int ulSendDataPeriod;
@@ -121,7 +121,7 @@ struct LNK_NetEvent_ {
 };
 
 struct IntersectionPoint_ {
-    float xDist;
+    MTH_tdxReal xDist;
     struct MTH3D_tdstVector_ Point;
 };
 
@@ -172,7 +172,7 @@ void fn_StateConstructor(struct LinkActorType_* p_link);
 void fn_StateDestructor(struct LinkActorType_* p_link);
 struct HIE_tdstSuperObject_* fn_p_Fisher2Fish(struct HIE_tdstSuperObject_* p_Fisher);
 struct IntersectionPoint_* fn_stSegmentDistance(struct LinkActorType_* p_link, unsigned short k, unsigned short i);
-float fn_xGetLinkLength(struct LinkActorType_* p_link, unsigned char ucFirst, unsigned char ucLast);
+MTH_tdxReal fn_xGetLinkLength(struct LinkActorType_* p_link, unsigned char ucFirst, unsigned char ucLast);
 void fn_CheckStraightCollision(struct LinkActorType_* p_link);
 void fn_CheckNewCutPoints(struct LinkActorType_* p_link);
 void fn_CheckDeletedCutPoints(struct LinkActorType_* p_link);

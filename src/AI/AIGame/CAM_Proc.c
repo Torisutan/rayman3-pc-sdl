@@ -25,9 +25,9 @@ struct CAM_tdstCameraConstants_ CAM_g_stCameraConstants;
 #define CAM_PROC_FP_HELPERS
 
 #define min(a,b)            (((a) < (b)) ? (a) : (b))
-__inline float CAM_xAbs(float _xValue)
+__inline MTH_tdxReal CAM_xAbs(MTH_tdxReal _xValue)
 {
-    float _xResult;
+    MTH_tdxReal _xResult;
     _xResult = (float)fabs((double)(_xValue));
     return _xResult;
 }
@@ -84,9 +84,9 @@ struct tdstNodeInterpret_ *CAM_fn_p_stUpdatePosition(
     return (p_stTree);
 }
 
-void CAM_fn_vChangeARealParameter(struct tdstCineinfo_* _hCineInfo, float* _p_xInitialValue, float* _p_xCurrentValue, float* _p_xVisibilityValue, float* _p_xWorkValue, int _lTypeOfChange, int _lChangingMode, float _xValue)
+void CAM_fn_vChangeARealParameter(struct tdstCineinfo_* _hCineInfo, MTH_tdxReal * _p_xInitialValue, MTH_tdxReal * _p_xCurrentValue, MTH_tdxReal * _p_xVisibilityValue, MTH_tdxReal * _p_xWorkValue, int _lTypeOfChange, int _lChangingMode, MTH_tdxReal _xValue)
 {
-    float xActualValue = 0.0f;
+    MTH_tdxReal xActualValue = 0.0f;
 
     if (_lTypeOfChange == CAM_C_lChangeWork)
     {
@@ -261,14 +261,14 @@ struct tdstNodeInterpret_* CAM_fn_p_stChangeRealParameter(struct HIE_tdstSuperOb
 {
     struct tdstCineinfo_* hCineInfo;
     struct HIE_tdstSuperObject_* hCamera;
-    float xValue;
+    MTH_tdxReal xValue;
     int lChangingMode;
     int lTypeOfChange;
     struct tdstGetSetParam_ stValue;
-    float* p_xInitialValue;
-    float* p_xCurrentValue;
-    float* p_xVisibilityValue;
-    float* p_xWorkValue;
+    MTH_tdxReal * p_xInitialValue;
+    MTH_tdxReal * p_xCurrentValue;
+    MTH_tdxReal * p_xVisibilityValue;
+    MTH_tdxReal * p_xWorkValue;
     enum tdeProcedureId_ eProcedureId;
 
     p_xInitialValue = NULL;
@@ -474,7 +474,7 @@ struct tdstNodeInterpret_* CAM_fn_p_stChangeTgtPerso(struct HIE_tdstSuperObject_
 struct tdstNodeInterpret_* CAM_fn_p_stChangeSecondTgtPerso(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstCineinfo_* hCineInfo;
-    float xRatio;
+    MTH_tdxReal xRatio;
     struct tdstInternalStructurCineinfo_* hCineInfoCurrent;
     struct HIE_tdstSuperObject_* hNewSuperObjectTargeted;
     struct HIE_tdstSuperObject_* hCamera;

@@ -18,10 +18,10 @@ struct tdstViewportManagement_ {
     struct HIE_tdstSuperObject_* hCamera;
     struct HIE_tdstSuperObject_* hTempCamera;
     struct GLI_tdstCamera_* p_stCamera;
-    unsigned char bValid;
+    ACP_tdxBool bValid;
 };
 
-void GLI_fn_vSetCameraMirrorMode(struct GLI_tdstCamera_* p_stCam, unsigned char _bMirrorMode);
+void GLI_fn_vSetCameraMirrorMode(struct GLI_tdstCamera_* p_stCam, ACP_tdxBool _bMirrorMode);
 ACP_tdxBool CAM_fn_bSuperObjectIsACamera(struct HIE_tdstSuperObject_* _h_SprObj);
 void CAM_fn_vActualizeAViewport(long _lViewport);
 void CAM_fn_vAssignCameraToAViewport(long _lViewportNumber, void *_hCamera);

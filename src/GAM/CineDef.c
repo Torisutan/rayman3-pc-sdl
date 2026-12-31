@@ -31,13 +31,13 @@ static __inline struct HIE_tdstSuperObject_* CINE_GetChannelSupObject(struct tds
     return NULL;
 }
 
-unsigned char CINE_bCheckEndAllActors(struct CINE_tdstCine_* hCine)
+ACP_tdxBool CINE_bCheckEndAllActors(struct CINE_tdstCine_* hCine)
 {
     struct CINE_tdstCineActor_* hActor;
     struct tdst3dData_* h_Current3dData;
     struct tdstAnim3d_* p_stCurrentAnim;
-    float xFrame;
-    float xElapsedTime;
+    MTH_tdxReal xFrame;
+    MTH_tdxReal xElapsedTime;
     int bEnd;
 
     bEnd = FALSE;
@@ -115,10 +115,10 @@ void CINE_CheckEndCineActor(struct CINE_tdstCineActor_* hCineActor)
     struct tdstSubAnimInUse_* hSubAnimInUse;
     struct tdst3dData_* h_Current3dData;
     struct tdstSubAnimInUse_* hNextSubAnimInUse;
-    unsigned char bEnd;
+    ACP_tdxBool bEnd;
     struct HIE_tdstSuperObject_* hCharacter;
     struct tdstDynam_* hDynam;
-    unsigned char bSubAnimRun;
+    ACP_tdxBool bSubAnimRun;
     long i;
 
     bEnd = FALSE;
@@ -411,7 +411,7 @@ void fn_vStopEngineCinematics(struct CINE_tdstCine_* hCine)
                     hStdGame->ulCustomBits &= ~GAM_C_CustBitNoMechanic;
                 if (hElement->bChangeComportEnd && (hElement->p_stIntelEnd != NULL))
                 {
-                    unsigned char bTest;
+                    ACP_tdxBool bTest;
 
                     p_stMind = M_GetMSHandle(p_stSuperObjCine, Brain)->p_stMind;
                     if (p_stMind->bDoingIntel)
@@ -422,7 +422,7 @@ void fn_vStopEngineCinematics(struct CINE_tdstCine_* hCine)
                 }
                 if (hElement->bChangeReflexEnd && (hElement->p_stReflexBegin != NULL))
                 {
-                    unsigned char bTest;
+                    ACP_tdxBool bTest;
 
                     p_stMind = M_GetMSHandle(p_stSuperObjCine, Brain)->p_stMind;
                     if (p_stMind->bDoingIntel)

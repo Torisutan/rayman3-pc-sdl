@@ -136,7 +136,7 @@ void *fn_h_GetCurrentDNMIdCard(struct HIE_tdstSuperObject_* p_SuperObjPerso)
     return fn_hGetStateMechanicsIdCard(h_State);
 }
 
-void fn_vTransferSpeedInformationPLA_DNM(struct HIE_tdstSuperObject_* p_SuperObjPerso, float xLastFrame)
+void fn_vTransferSpeedInformationPLA_DNM(struct HIE_tdstSuperObject_* p_SuperObjPerso, MTH_tdxReal xLastFrame)
 {
     struct tdstDynam_* h_Dynam;
     struct DNM_stDynamics* p_stDynamics;

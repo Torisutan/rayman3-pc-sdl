@@ -206,7 +206,7 @@ void fn_vReinitSpriteScale(void)
     g_CurrentSelectedSpriteScale = 1.0f;
 }
 
-void fn_vDraw2DSelectedSpriteWithPercentAndUVs(struct GLD_tdstViewportAttributes_* p_stVpt, float xXMin, float xYMin, float xXMax, float xYMax, float xUMin, float xUMax, float xVMin, float xVMax, struct GLI_tdstMaterial_* hMaterial)
+void fn_vDraw2DSelectedSpriteWithPercentAndUVs(struct GLD_tdstViewportAttributes_* p_stVpt, MTH_tdxReal xXMin, MTH_tdxReal xYMin, MTH_tdxReal xXMax, MTH_tdxReal xYMax, MTH_tdxReal xUMin, MTH_tdxReal xUMax, MTH_tdxReal xVMin, MTH_tdxReal xVMax, struct GLI_tdstMaterial_* hMaterial)
 {
     float H;
     float W1;
@@ -347,7 +347,7 @@ void fn_vDrawLevelPage(void)
     fn_vDrawTextWithShadow(10.0f * g_XText, 450.0f, szTmp, M2D_C_ulTextColor);
 }
 
-void fn_vDrawTitleFrame(float xX1, float xY1, float xX2, float xY2)
+void fn_vDrawTitleFrame(MTH_tdxReal xX1, MTH_tdxReal xY1, MTH_tdxReal xX2, MTH_tdxReal xY2)
 {
     GLI_vDraw2DSpriteWithPercentAndUVs(g_p_stVpt, xX1, xY1, xX1 + 3.0f, xY1 + 3.0f, 0.54f, 0.625f, 0.02f, 0.11f, g_hFixMaterialForMenu2D);
     GLI_vDraw2DSpriteWithPercentAndUVs(g_p_stVpt, xX1 + 3.0f, xY1, xX2 - 3.0f, xY1 + 3.0f, 0.625f, 0.88f, 0.02f, 0.11f, g_hFixMaterialForMenu2D);
@@ -811,7 +811,7 @@ void fn_vDrawKeyConfigPage(void)
     fn_vDrawScrollArrows();
 }
 
-void fn_vDrawGraduation(float xX, float yY, unsigned char NbGradOn)
+void fn_vDrawGraduation(MTH_tdxReal xX, MTH_tdxReal yY, unsigned char NbGradOn)
 {
     unsigned char i;
 

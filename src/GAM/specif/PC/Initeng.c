@@ -47,8 +47,8 @@
 #define C_ucUserInfoKey  0xE1
 
 char gs_szApplicationName[] = "Rayman3";
-unsigned char g_bNoLevelIsLoadedYet = 1;
-unsigned char g_bUserInfoIsDisplayed = 0;
+ACP_tdxBool g_bNoLevelIsLoadedYet = 1;
+ACP_tdxBool g_bUserInfoIsDisplayed = 0;
 unsigned char g_a64_ucUserName[C_UserInfoLength] =
 {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -348,7 +348,7 @@ void fn_vInitEngineWhenInitApplication(void)
 
 void fn_vLoadLevelAndKeepEngineData(void)
 {
-    float a_xNear[5];
+    MTH_tdxReal a_xNear[5];
     struct tdstEngineTimerStructure_ stEngineTimer;
     char szFirstLevelName[260];
     char szNextLevelName[260];

@@ -8,7 +8,7 @@ struct GMT_tdstCollideMaterial_ {
     short wTypeOfZone;
     unsigned short xIdentifier;
     struct MTH3D_tdstVector_ stDirection;
-    float xCoeff;
+    MTH_tdxReal xCoeff;
     unsigned short wTypeForAi;
 };
 

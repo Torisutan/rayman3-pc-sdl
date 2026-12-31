@@ -1,5 +1,6 @@
 #ifndef __AI_AIBASE_AI_STRUC_H__
 #define __AI_AIBASE_AI_STRUC_H__
+#include "acp_base.h"
 
 struct tdstDsgMem_;
 struct tdstDsgVar_;
@@ -20,7 +21,7 @@ struct AI_tdstMind_ {
     struct tdstIntelligence_* p_stIntelligence;
     struct tdstIntelligence_* p_stReflex;
     struct tdstDsgMem_* p_stDsgMem;
-    unsigned char bDoingIntel;
+    ACP_tdxBool bDoingIntel;
 };
 
 #define AI_M_SetAIModel(p_stMind, p_stModel)			((p_stMind)->p_stAIModel = (p_stModel))

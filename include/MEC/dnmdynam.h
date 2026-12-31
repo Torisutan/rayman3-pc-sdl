@@ -9,15 +9,15 @@ struct DNM_stReport;
 struct HIE_tdstSuperObject_;
 
 struct DNM_stDynamicsAdvancedBlock {
-    float m_xInertiaX;
-    float m_xInertiaY;
-    float m_xInertiaZ;
-    float m_xStreamPrority;
-    float m_xStreamFactor;
-    float m_xSlideFactorX;
-    float m_xSlideFactorY;
-    float m_xSlideFactorZ;
-    float m_xPreviousSlide;
+    MTH_tdxReal m_xInertiaX;
+    MTH_tdxReal m_xInertiaY;
+    MTH_tdxReal m_xInertiaZ;
+    MTH_tdxReal m_xStreamPrority;
+    MTH_tdxReal m_xStreamFactor;
+    MTH_tdxReal m_xSlideFactorX;
+    MTH_tdxReal m_xSlideFactorY;
+    MTH_tdxReal m_xSlideFactorZ;
+    MTH_tdxReal m_xPreviousSlide;
     struct MTH3D_tdstVector_ m_stMaxSpeed;
     struct MTH3D_tdstVector_ m_stStreamSpeed;
     struct MTH3D_tdstVector_ m_stAddSpeed;
@@ -34,11 +34,11 @@ struct DNM_stDynamicsBaseBlock {
     void *m_pCurrentIdCard;
     unsigned int ulFlags;
     unsigned int ulEndFlags;
-    float m_xGravity;
-    float m_xSlopeLimit;
-    float m_xCosSlope;
-    float m_xSlide;
-    float m_xRebound;
+    MTH_tdxReal m_xGravity;
+    MTH_tdxReal m_xSlopeLimit;
+    MTH_tdxReal m_xCosSlope;
+    MTH_tdxReal m_xSlide;
+    MTH_tdxReal m_xRebound;
     struct MTH3D_tdstVector_ m_stImposeSpeed;
     struct MTH3D_tdstVector_ m_stProposeSpeed;
     struct MTH3D_tdstVector_ m_stPreviousSpeed;
@@ -54,11 +54,11 @@ struct DNM_stDynamicsBaseBlock {
 };
 
 struct DNM_stDynamicsComplexBlock {
-    float m_xTiltIntensity;
-    float m_xTiltInertia;
-    float m_xTiltOrigin;
-    float m_xTiltAngle;
-    float m_xHangingLimit;
+    MTH_tdxReal m_xTiltIntensity;
+    MTH_tdxReal m_xTiltInertia;
+    MTH_tdxReal m_xTiltOrigin;
+    MTH_tdxReal m_xTiltAngle;
+    MTH_tdxReal m_xHangingLimit;
     struct MTH3D_tdstVector_ m_stContact;
     struct MTH3D_tdstVector_ m_stFallTranslation;
     struct stMACDPID m_stExternalDatas;
@@ -372,16 +372,16 @@ void DNM_fn_vDynamicsInitDefault(struct DNM_stDynamics* p_stDynamic);
 struct DNM_stMecBaseIdCard {
     int m_eIdentity;
     unsigned int ulFlags;
-    float m_xGravity;
-    float m_xSlide;
-    float m_xRebound;
-    float m_xSlopeLimit;
-    float m_xInertiaX;
-    float m_xInertiaY;
-    float m_xInertiaZ;
-    float m_xTiltIntensity;
-    float m_xTiltInertia;
-    float m_xTiltOrigin;
+    MTH_tdxReal m_xGravity;
+    MTH_tdxReal m_xSlide;
+    MTH_tdxReal m_xRebound;
+    MTH_tdxReal m_xSlopeLimit;
+    MTH_tdxReal m_xInertiaX;
+    MTH_tdxReal m_xInertiaY;
+    MTH_tdxReal m_xInertiaZ;
+    MTH_tdxReal m_xTiltIntensity;
+    MTH_tdxReal m_xTiltInertia;
+    MTH_tdxReal m_xTiltOrigin;
     struct MTH3D_tdstVector_ m_stMaxSpeed;
 };
 

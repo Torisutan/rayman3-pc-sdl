@@ -13,7 +13,7 @@ struct MTH3D_tdstVector_;
     _result = _ax * _bx + _ay * _by + _az * _bz;
 
 extern struct DNM_stMecObstacle* g_a_stObstacle;
-extern unsigned char MEC_bSoftActorCollision;
+extern ACP_tdxBool MEC_bSoftActorCollision;
 
 ACP_tdxBool MEC_fn_vComputeAdjustVector(struct MTH3D_tdstVector_ *p_stAdjustVector, struct DNM_stDynamics *p_stDynamic, long lObstacle, struct DNM_stMecObstacle *p_stObstacle, long lObstacleMin);
 void MEC_fn_vCrashAnalysis(struct DNM_stDynamics *p_stDynamic, long lObstacle, struct DNM_stMecObstacle *p_stObstacle);

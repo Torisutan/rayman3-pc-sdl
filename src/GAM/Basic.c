@@ -185,7 +185,7 @@ void fn_vFreeNextLevelName(void)
     g_stEngineStructure.szNextLevelName[0] = 0;
 }
 
-unsigned char fn_bIsNextLevelNameValid(void)
+ACP_tdxBool fn_bIsNextLevelNameValid(void)
 {
     if (g_stEngineStructure.szNextLevelName[0] == 0)
         return 0;
@@ -193,7 +193,7 @@ unsigned char fn_bIsNextLevelNameValid(void)
         return 1;
 }
 
-void GAM_fn_vAskToChangeLevel(char* szNewLevelName, unsigned char bSaveGame)
+void GAM_fn_vAskToChangeLevel(char* szNewLevelName, ACP_tdxBool bSaveGame)
 {
     long lSubMapNumber;
     char szLevelName[80];
@@ -314,12 +314,12 @@ void GAM_fn_vSetAllocMode(unsigned short usMode)
     }
 }
 
-unsigned char GAM_fn_bIsEngineInFixMode(void)
+ACP_tdxBool GAM_fn_bIsEngineInFixMode(void)
 {
     return GAM_gs_tdeLoadingMode == GAM_eFixLoading ? 1 : 0;
 }
 
-unsigned char GAM_fn_bIsEngineInTransitionMode(void)
+ACP_tdxBool GAM_fn_bIsEngineInTransitionMode(void)
 {
     return GAM_gs_tdeLoadingMode == GAM_eTransitionLoading ? 1 : 0;
 }
@@ -388,11 +388,11 @@ void GAM_fn_vSetLoadingLevel(char* _szLevelTag)
 
 unsigned char GAM_fn_vGetLoadingLevel(unsigned int _uiLevelTag)
 {
-    unsigned char bRet = (GAM_g_uwLoadingLevel & _uiLevelTag) != 0;
+    ACP_tdxBool bRet = (GAM_g_uwLoadingLevel & _uiLevelTag) != 0;
     return bRet;
 }
 
-unsigned char fn_bIsEngineInPause(void)
+ACP_tdxBool fn_bIsEngineInPause(void)
 {
     return g_stEngineStructure.bEngineIsInPaused;
 }

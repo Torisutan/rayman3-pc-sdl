@@ -85,11 +85,11 @@ struct SAI_tdstListEntry_* fn_hSearchAnElementInList(struct SAI_tdstInternalStru
     return NULL;
 }
 
-unsigned char SAI_fn_bFreeAnElementFromList(struct SAI_tdstInternalStructure_* p_stInternalStructure, void* p_stData, unsigned short eUserFlags)
+ACP_tdxBool SAI_fn_bFreeAnElementFromList(struct SAI_tdstInternalStructure_* p_stInternalStructure, void* p_stData, unsigned short eUserFlags)
 {
     struct SAI_tdstListEntry_* p_stPreviousListEntry = NULL;
     struct SAI_tdstListEntry_* p_stListEntry = p_stInternalStructure->p_stFirstEntry;
-    unsigned char bFound = 0;
+    ACP_tdxBool bFound = 0;
 
     eUserFlags = SAI_fn_eVerifyFlags(eUserFlags);
 
@@ -121,7 +121,7 @@ unsigned char __cdecl SAI_fn_bInsertAnElementInList(
     void *p_stData, unsigned int ulSizeOfData,
     SAI_tdeFlags eTypeOfData, SAI_tdeFlags eUserFlags)
 {
-    unsigned char bReturn = TRUE;
+    ACP_tdxBool bReturn = TRUE;
     struct SAI_tdstListEntry_ * hListEntry;
     unsigned short uwBlocId;
     void *p_vBeginBloc;
@@ -220,9 +220,9 @@ unsigned char __cdecl SAI_fn_bInsertAnElementInList(
     return bReturn;
 }
 
-unsigned char SAI_fn_bRestoreAnElementFromList(struct SAI_tdstListEntry_* hListEntry)
+ACP_tdxBool SAI_fn_bRestoreAnElementFromList(struct SAI_tdstListEntry_* hListEntry)
 {
-    unsigned char bReturn = TRUE;
+    ACP_tdxBool bReturn = TRUE;
 
     switch (hListEntry->eFlags & C_TypesFlags)
     {
@@ -256,7 +256,7 @@ unsigned char SAI_fn_bRestoreAnElementFromList(struct SAI_tdstListEntry_* hListE
     return bReturn;
 }
 
-unsigned char SAI_fn_bInitAllTableWhen(struct SAI_tdstInternalStructure_* p_stInternalStructure, unsigned short eUserFlags)
+ACP_tdxBool SAI_fn_bInitAllTableWhen(struct SAI_tdstInternalStructure_* p_stInternalStructure, unsigned short eUserFlags)
 {
     struct SAI_tdstListEntry_* hListEntry;
 

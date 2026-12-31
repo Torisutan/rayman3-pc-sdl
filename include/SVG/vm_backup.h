@@ -1,6 +1,7 @@
 #ifndef __SVG_VM_BACKUP_H__
 #define __SVG_VM_BACKUP_H__
 
+#include "acp_base.h"
 #include <stdlib.h>
 
 struct SVG_stMCStatus_ {
@@ -25,8 +26,8 @@ int VMS_lGetFilenameInList(int lFileIndex, char* pcFilename);
 int VMS_lGetVmsCommentFromFile(int drive, char* fileName, char* comment);
 int VMS_lInitFilenameList(int drive, int* lListSize);
 int VMS_lLoadFileAndExtractUnknowData(int drive, char* fname, void** bufData, int* fileSize);
-extern unsigned char fn_bLoadUnknowFileFromSlot();
-extern unsigned char fn_bSaveFileInSlot(int drive, int fileName, int vmsComment, int bootRomComment,
+extern ACP_tdxBool fn_bLoadUnknowFileFromSlot();
+extern ACP_tdxBool fn_bSaveFileInSlot(int drive, int fileName, int vmsComment, int bootRomComment,
     int gameName, int iconPalette, int iconData, unsigned short nbIcon, unsigned short iconSpeed,
     int visualData, unsigned short visualType, int saveBuffer, int saveSize);
 int fn_vCheckSum(unsigned char* p_ucBuffer, int lLen);

@@ -62,19 +62,19 @@ int GLI_g_50_or_60_HzMode = 50;
 unsigned char AI_g_ucLastMarioPadUsed = 0;
 unsigned int g_bNoInterpolationForThisSPOMove = 0;
 unsigned int g_lNbListOfCheapCharacterList = 0;
-unsigned char g_bNoSpeedForIntermAnim = 0;
+ACP_tdxBool g_bNoSpeedForIntermAnim = 0;
 int iNumLoop = 0;
 struct HIE_tdstSuperObject_ *AGO_g_SuperObjectForAGOs = NULL;
-unsigned char g_bInGameMenu = FALSE;
+ACP_tdxBool g_bInGameMenu = FALSE;
 char SAV2_g_LevelNameToSave[20];
 unsigned char g_a4_ucSectorDisplayPriority[4];
 struct GEO_tdstColor_ GLI_stFogColor;
-float GLI_xFogBlendFar;
-float GLI_xFogBlendNear;
-float GLI_xFogInfinite;
-float GLI_xFogFar;
-float GLI_xFogNear;
-unsigned char GLI_g_bSaveFog;
+MTH_tdxReal GLI_xFogBlendFar;
+MTH_tdxReal GLI_xFogBlendNear;
+MTH_tdxReal GLI_xFogInfinite;
+MTH_tdxReal GLI_xFogFar;
+MTH_tdxReal GLI_xFogNear;
+ACP_tdxBool GLI_g_bSaveFog;
 struct tdstFogParams_ GLI_g_stSaveFog;
 int GlobalLoopInit[50];
 int GlobalLoopTree[50];
@@ -691,7 +691,7 @@ struct tdstNodeInterpret_* fn_p_stListZDDZDEProcedure(struct HIE_tdstSuperObject
     unsigned short xMask;
     unsigned short xPersoMask;
     struct tdstList_* p_stList;
-    short xIndex;
+    ACP_tdxIndex xIndex;
     struct tdstGetSetParam_ stValue;
 
     eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
@@ -976,7 +976,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stBuildObjectTableFromTableAndStringProc
     {
     case eProc_BuildObjectTableFromFormattedString:
     {
-        float         xScreenWidth;
+        MTH_tdxReal         xScreenWidth;
         long          lStart, lEnd;
         struct stTfmtStatus_ stStatus;
 
@@ -1431,7 +1431,7 @@ void fn_vInternalChangeComportProcedure(struct tdstIntelligence_* p_stAimedPerso
 struct tdstNodeInterpret_* fn_p_stChangeComportIntelligenceProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct AI_tdstMind_* p_stMind;
-    unsigned char bTest;
+    ACP_tdxBool bTest;
     struct HIE_tdstSuperObject_* p_stAimedObject;
     struct tdstGetSetParam_ stParam;
 
@@ -1453,7 +1453,7 @@ struct tdstNodeInterpret_* fn_p_stChangeComportIntelligenceProcedure(struct HIE_
 
 struct tdstNodeInterpret_* fn_p_stChangeComportReflexProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    unsigned char bTest;
+    ACP_tdxBool bTest;
     struct AI_tdstMind_* p_stMind;
     struct HIE_tdstSuperObject_* p_stAimedObject;
     struct tdstGetSetParam_ stParam;
@@ -1520,8 +1520,8 @@ struct tdstNodeInterpret_* fn_p_stChangeMyComportIntelligenceAndReflexProcedure(
 struct tdstNodeInterpret_* fn_p_stTurnProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstGetSetParam_ stParam;
-    float xAngle;
-    float xAngleRad;
+    MTH_tdxReal xAngle;
+    MTH_tdxReal xAngleRad;
     enum tdeProcedureId_ eProcedureId;
     struct DNM_stDynamics* p_stDynamics;
     struct tdstDynam_* hDynam;
@@ -1711,7 +1711,7 @@ struct tdstNodeInterpret_* fn_p_stChangeActionProcedure(struct HIE_tdstSuperObje
     ACP_tdxBool bHandleSkippedEventsIfRelevant ;
     unsigned long ulNbFramesForMerging = 0;
     MTH_tdxReal xNLParameter = 0.0f;
-    unsigned char bProportional = 0;
+    ACP_tdxBool bProportional = 0;
 
         enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
@@ -1843,7 +1843,7 @@ struct tdstNodeInterpret_* fn_p_stDisplayProcedure(struct HIE_tdstSuperObject_* 
     return p_stTree;
 }
 
-void fn_vUpdateCharacterSkinList(struct tdst3dData_* h_3dData, struct GLI_tdstMaterial_* hMaterial, short _xSkinIndex)
+void fn_vUpdateCharacterSkinList(struct tdst3dData_* h_3dData, struct GLI_tdstMaterial_* hMaterial, ACP_tdxIndex _xSkinIndex)
 {
     unsigned int i;
 
@@ -1866,7 +1866,7 @@ void fn_vUpdateCharacterSkinList(struct tdst3dData_* h_3dData, struct GLI_tdstMa
 struct tdstNodeInterpret_* fn_p_stSkinMaterialProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct HIE_tdstSuperObject_* hNewSuperObjPerso;
-    short xIndex;
+    ACP_tdxIndex xIndex;
     struct tdstGetSetParam_ stParam;
     enum tdeProcedureId_ eProcedureId;
     static struct GLI_tdstMaterial_* hMaterial;
@@ -1896,9 +1896,9 @@ struct tdstNodeInterpret_* fn_p_stTransparenceProcedure(struct HIE_tdstSuperObje
 {
     enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
     struct tdstGetSetParam_ stParam;
-    float xValue;
+    MTH_tdxReal xValue;
     int lValue;
-    unsigned char bModule = 0;
+    ACP_tdxBool bModule = 0;
     struct HIE_tdstSuperObject_* hNewSuperObjPerso;
     struct HIE_tdstSuperObject_* hModule = NULL;
     unsigned short uwChannelNumber;
@@ -2019,7 +2019,7 @@ struct tdstNodeInterpret_* fn_p_stVisualMaterialProcedure(struct HIE_tdstSuperOb
 
     case eProc_SetVMTTextureScrollingCoef:
     {
-        float xU, xV;
+        MTH_tdxReal xU, xV;
 
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
         xU = (stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue;
@@ -2146,9 +2146,9 @@ struct tdstNodeInterpret_* fn_p_st_SinusEffect_SetAmplitude(struct HIE_tdstSuper
 
 struct tdstNodeInterpret_* fn_p_st_SinusEffect_SetRLIParams(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    float xRed;
-    float xGreen;
-    float xBlue;
+    MTH_tdxReal xRed;
+    MTH_tdxReal xGreen;
+    MTH_tdxReal xBlue;
     struct tdstGetSetParam_ stParam;
     enum tdeProcedureId_ eProcedureId;
 
@@ -2385,7 +2385,7 @@ struct tdstNodeInterpret_* fn_p_stAGOProcedure(struct HIE_tdstSuperObject_* p_Su
 		long NumeroVp;
 		long NumeroIcone;
 		struct MTH3D_tdstVector_ stV1, stV2;
-		float xTransparency;
+		MTH_tdxReal xTransparency;
 
 		M_EvalNextParameter(&stParam);
 		NumeroVp = M_GetSetParam_lValue(&stParam);
@@ -2408,7 +2408,7 @@ struct tdstNodeInterpret_* fn_p_stAGOProcedure(struct HIE_tdstSuperObject_* p_Su
 		long NumeroGauge;
 		struct GLI_tdstMaterial_ *hVisualMaterial1;
 		struct MTH3D_tdstVector_ stV1, stV2;
-		float xNiveau, xTransparency;
+		MTH_tdxReal xNiveau, xTransparency;
 
 		M_EvalNextParameter(&stParam);
 		NumeroVp = M_GetSetParam_lValue(&stParam);
@@ -2638,7 +2638,7 @@ struct tdstNodeInterpret_* fn_p_stJFFTXTProcedure(struct HIE_tdstSuperObject_* p
 	struct tdstGetSetParam_ stParam;
 	long StringNumber;
 	struct MTH3D_tdstVector_ stPosition;
-	float xParameter;
+	MTH_tdxReal xParameter;
 	long ID;
 	char *pszString;
 	long Position;
@@ -2669,7 +2669,7 @@ struct tdstNodeInterpret_* fn_p_stJFFTXTProcedure(struct HIE_tdstSuperObject_* p
 	{
 		long NumeroVp;
 		struct MTH3D_tdstVector_ stOffset;
-		float xSize;
+		MTH_tdxReal xSize;
 		M_EvalNextParameter(&stParam);
 		NumeroVp = M_GetSetParam_lValue(&stParam);
 		M_EvalNextParameter(&stParam);
@@ -2698,13 +2698,13 @@ struct tdstNodeInterpret_* fn_p_stJFFTXTProcedure(struct HIE_tdstSuperObject_* p
 	case eProc_MultiPlayer_JFFTXT_AfficheOver3DAttenuated:
 	{
 		long NumeroVp;
-		float xSize;
-		float xNear;
-		float xFar;
+		MTH_tdxReal xSize;
+		MTH_tdxReal xNear;
+		MTH_tdxReal xFar;
 		struct MTH3D_tdstVector_ stOffset;
 		struct MTH3D_tdstVector_ stCameraPosition;
-		float xSqDistance;
-		float xRatio, xRange;
+		MTH_tdxReal xSqDistance;
+		MTH_tdxReal xRatio, xRange;
 
 		M_EvalNextParameter(&stParam);
 		NumeroVp = M_GetSetParam_lValue(&stParam);
@@ -2736,7 +2736,7 @@ struct tdstNodeInterpret_* fn_p_stJFFTXTProcedure(struct HIE_tdstSuperObject_* p
 		xNear = xNear * xNear;
 		xFar = xFar * xFar;
 		{
-			float xDeltaX, xDeltaY, xDeltaZ;
+			MTH_tdxReal xDeltaX, xDeltaY, xDeltaZ;
 			xDeltaZ = stCameraPosition.xZ - stPosition.xZ;
 			xDeltaY = stCameraPosition.xY - stPosition.xY;
 			xDeltaX = stCameraPosition.xX - stPosition.xX;
@@ -3311,8 +3311,8 @@ struct tdstNodeInterpret_* fn_p_stSAV2SaveProcedure(struct HIE_tdstSuperObject_*
 	char *p_szElementName = NULL;
 	char *p_szElementOptions;
 	enum SAV2_tdeDataType_ ucType;
-	unsigned char bStatic;
-	unsigned char bSave;
+	ACP_tdxBool bStatic;
+	ACP_tdxBool bSave;
 	unsigned long i;
 	struct AI_tdstMind_ *p_stMind;
 	unsigned char ucArrayId;

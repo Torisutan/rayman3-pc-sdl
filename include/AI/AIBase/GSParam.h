@@ -34,7 +34,7 @@ union RGBAStruct_ {
 };
 
 union tduGetSetParam_ {
-    float xValue;
+    MTH_tdxReal xValue;
     int lValue;
     unsigned int ulValue;
     short wValue;
@@ -78,7 +78,7 @@ union tduGetSetParam_ {
 struct tdstGetSetParam_ {
     union {
         union tduGetSetParam_ uParam;
-        float xValue;
+        MTH_tdxReal xValue;
         int lValue;
         unsigned int ulValue;
         struct MTH3D_tdstVector_ stVectorValue;
@@ -87,7 +87,7 @@ struct tdstGetSetParam_ {
 };
 
 union tduGetSetParamForNode_ {
-    float xValue;
+    MTH_tdxReal xValue;
     int lValue;
     unsigned int ulValue;
     short wValue;

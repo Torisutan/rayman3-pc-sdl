@@ -5,7 +5,7 @@
 
 extern char PLD_g_szAreaFileName[256];
 extern char* (*a_p_fn_szNameFunction[217])(char*);
-extern unsigned char bUseMultiPath;
+extern ACP_tdxBool bUseMultiPath;
 
 char* MNC_fn_pcGetCurrentDirectory(void);
 char* PLD_szAnimationName(char* szName);

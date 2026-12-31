@@ -104,12 +104,12 @@ int fn_bCollideWithGround(struct HIE_tdstSuperObject_* hPerso)
     return (p_stDynamReport->m_ulCurrSurfaceState & C_WOT_ulGround) == C_WOT_ulGround;
 }
 
-float fn_xAngleVectorXOY(struct MTH3D_tdstVector_* stVectorU, struct MTH3D_tdstVector_* stVectorV)
+MTH_tdxReal fn_xAngleVectorXOY(struct MTH3D_tdstVector_* stVectorU, struct MTH3D_tdstVector_* stVectorV)
 {
     struct MTH3D_tdstVector_ vUtemp;
     struct MTH3D_tdstVector_ vUtemp2;
-    float xAngle;
-    float xCos;
+    MTH_tdxReal xAngle;
+    MTH_tdxReal xCos;
 
     vUtemp.xX = stVectorU->xX;
     vUtemp.xY = stVectorU->xY;
@@ -133,10 +133,10 @@ float fn_xAngleVectorXOY(struct MTH3D_tdstVector_* stVectorU, struct MTH3D_tdstV
     return xAngle;
 }
 
-float fn_xAngleVectorVertical(struct MTH3D_tdstVector_* stVectorU, struct MTH3D_tdstVector_* stVectorV)
+MTH_tdxReal fn_xAngleVectorVertical(struct MTH3D_tdstVector_* stVectorU, struct MTH3D_tdstVector_* stVectorV)
 {
-    float xCos;
-    float xAngle;
+    MTH_tdxReal xCos;
+    MTH_tdxReal xAngle;
     struct MTH3D_tdstVector_ vU;
     struct MTH3D_tdstVector_ vV;
     struct MTH3D_tdstVector_ vN;
@@ -177,7 +177,7 @@ float fn_xAngleVectorVertical(struct MTH3D_tdstVector_* stVectorU, struct MTH3D_
     return xAngle;
 }
 
-void fn_RotateVectorByAngle(struct MTH3D_tdstVector_* vector1, float xAngle, struct MTH3D_tdstVector_* vector2)
+void fn_RotateVectorByAngle(struct MTH3D_tdstVector_* vector1, MTH_tdxReal xAngle, struct MTH3D_tdstVector_* vector2)
 {
     struct MTH3D_tdstVector_ vTemp;
     struct MTH4D_tdstMatrix_ stMatrix;

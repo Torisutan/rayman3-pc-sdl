@@ -7,13 +7,13 @@
 
 #define GEO_M_vFaceNormal(_n, _p0, _p1, _p2)                        \
     {                                                                \
-        float _xAX = (_p1)->xX - (_p0)->xX;                          \
-        float _xAY = (_p1)->xY - (_p0)->xY;                          \
-        float _xAZ = (_p1)->xZ - (_p0)->xZ;                          \
-        float _xBX = (_p2)->xX - (_p0)->xX;                          \
-        float _xBY = (_p2)->xY - (_p0)->xY;                          \
-        float _xBZ = (_p2)->xZ - (_p0)->xZ;                          \
-        float _xResult;                                              \
+        MTH_tdxReal _xAX = (_p1)->xX - (_p0)->xX;                          \
+        MTH_tdxReal _xAY = (_p1)->xY - (_p0)->xY;                          \
+        MTH_tdxReal _xAZ = (_p1)->xZ - (_p0)->xZ;                          \
+        MTH_tdxReal _xBX = (_p2)->xX - (_p0)->xX;                          \
+        MTH_tdxReal _xBY = (_p2)->xY - (_p0)->xY;                          \
+        MTH_tdxReal _xBZ = (_p2)->xZ - (_p0)->xZ;                          \
+        MTH_tdxReal _xResult;                                              \
         _xResult = _xAY * _xBZ - _xAZ * _xBY;                          \
         (_n)->xX = _xResult;                                         \
         _xResult = _xAZ * _xBX - _xAX * _xBZ;                          \
@@ -32,8 +32,8 @@ void GEO_vComputeObjectParallelBox(ACP_tdxHandleOfObject hObject, ACP_tdxIndex x
     struct GEO_tdstElementAlignedBoxes_* p_stEAB;
     struct GEO_tdstElementCones_* p_stEC;
     struct GEO_tdstElementSprite_* p_stESt;
-    short xIndexElement;
-    short xIndexInElement;
+    ACP_tdxIndex xIndexElement;
+    ACP_tdxIndex xIndexInElement;
     struct MTH3D_tdstVector_* p_stMinPoint;
     struct MTH3D_tdstVector_* p_stMaxPoint;
     struct GEO_tdstParallelBox_* hParallelBox;

@@ -11,7 +11,7 @@
 #include "HMU.h"
 #include "LDR/Specif/u_memory.h"
 
-struct GEO_tdstGeometricObject_* GEO_hAllocTMPGeometricObject(short xNbPoints, short xNbElements)
+struct GEO_tdstGeometricObject_* GEO_hAllocTMPGeometricObject(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements)
 {
     struct GEO_tdstGeometricObject_* p_stLocalObject;
 
@@ -32,7 +32,7 @@ struct GEO_tdstGeometricObject_* GEO_hAllocTMPGeometricObject(short xNbPoints, s
     return p_stLocalObject;
 }
 
-struct GEO_tdstGeometricObject_* GEO_hAllocTMPGeometricObjectWithEdges(short xNbPoints, short xNbElements, short xNbEdges)
+struct GEO_tdstGeometricObject_* GEO_hAllocTMPGeometricObjectWithEdges(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements, ACP_tdxIndex xNbEdges)
 {
     struct GEO_tdstGeometricObject_* p_stLocalObject;
 
@@ -48,7 +48,7 @@ void GEO_vCreateTMPGeometricObject(struct GEO_tdstGeometricObject_** p_hObject, 
     (*p_hObject)->xNbEdges = 0;
 }
 
-void GEO_vCreateTMPGeometricObjectWithEdges(struct GEO_tdstGeometricObject_** p_hObject, short xNbPoints, short xNbElements, short xNbEdges)
+void GEO_vCreateTMPGeometricObjectWithEdges(struct GEO_tdstGeometricObject_** p_hObject, ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements, ACP_tdxIndex xNbEdges)
 {
     *p_hObject = GEO_hAllocTMPGeometricObjectWithEdges(xNbPoints, xNbElements, xNbEdges);
     GEO_vInitGeometricObject(*p_hObject, xNbPoints, xNbElements);

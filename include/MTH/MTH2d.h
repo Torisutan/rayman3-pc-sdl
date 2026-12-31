@@ -1,9 +1,10 @@
 #ifndef __MTH_MTH2D_H__
 #define __MTH_MTH2D_H__
+#include "MTH/MTH_Real.h"
 
 struct MTH2D_tdstVector_ {
-    float xX;
-    float xY;
+    MTH_tdxReal xX;
+    MTH_tdxReal xY;
 };
 
 struct MTH2D_tdstMatrix_

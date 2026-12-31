@@ -24,7 +24,7 @@
 #include "GLI/Specif/PC_DrawBuf.h"
 #include "GLI.h"
 
-__inline unsigned int MOR_fn_bIsMorphOver(struct MOR_stMorphStruct_* mp, float* axRate);
+__inline unsigned int MOR_fn_bIsMorphOver(struct MOR_stMorphStruct_* mp, MTH_tdxReal * axRate);
 
 #define HIE_fn_vSetSuperObjectObjectAndType(_hSprObj, _hObj, _lType) \
 {\
@@ -44,12 +44,12 @@ struct MOR_stMorphStruct_ g_MorphTasksList[50];
 unsigned char __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy( struct HIE_tdstSuperObject_ *hSuperObject, struct PO_tdstPhysicalObject_ *p_stPhysicalObjectToRemove, struct PO_tdstPhysicalObject_ *p_stPhysicalObjectToPut);
 ACP_tdxHandleOfObject MOR_fn_xCopyGeometricObjectForMorph(struct GEO_tdstGeometricObject_ *_pGeometricObjectToCopy);
 
-__inline unsigned int MOR_fn_bIsMorphOver(struct MOR_stMorphStruct_* mp, float* axRate)
+__inline unsigned int MOR_fn_bIsMorphOver(struct MOR_stMorphStruct_* mp, MTH_tdxReal * axRate)
 {
     return mp->axCurrent[0] * axRate[0] > mp->axEnd[0] * axRate[0];
 }
 
-ACP_tdxIndex __cdecl MOR_fn_xPrepareMorph(struct HIE_tdstSuperObject_ *_hActorSuperObject, ACP_tdxIndex _xStartIndexInObjectTable, ACP_tdxIndex *_axEndIndexInObjectTable, unsigned char _ucNbTarget, int _iNbMillisecond, float *_axStart, float *_axEnd, unsigned char _ucMorphType, ACP_tdxIndex _xChannelIndex)
+ACP_tdxIndex __cdecl MOR_fn_xPrepareMorph(struct HIE_tdstSuperObject_ *_hActorSuperObject, ACP_tdxIndex _xStartIndexInObjectTable, ACP_tdxIndex *_axEndIndexInObjectTable, unsigned char _ucNbTarget, int _iNbMillisecond, MTH_tdxReal *_axStart, MTH_tdxReal *_axEnd, unsigned char _ucMorphType, ACP_tdxIndex _xChannelIndex)
 {
     ACP_tdxIndex xMorphListIndex;
     ACP_tdxIndex xFreePosition = -1;
@@ -147,9 +147,9 @@ ACP_tdxIndex __cdecl MOR_fn_xPrepareMorph(struct HIE_tdstSuperObject_ *_hActorSu
     return xFreePosition;
 }
 
-short MOR_fn_xStopMorph(struct HIE_tdstSuperObject_* _hActorSuperObject, short _xChannelIndex)
+short MOR_fn_xStopMorph(struct HIE_tdstSuperObject_* _hActorSuperObject, ACP_tdxIndex _xChannelIndex)
 {
-    short xMorphListIndex;
+    ACP_tdxIndex xMorphListIndex;
     short j;
     struct MOR_stMorphStruct_* mp = NULL;
 
@@ -180,9 +180,9 @@ short MOR_fn_xStopMorph(struct HIE_tdstSuperObject_* _hActorSuperObject, short _
     return 0;
 }
 
-short MOR_fn_xMorphing(struct HIE_tdstSuperObject_ *_hActorSuperObject, short _xStartIndexInObjectTable, short *_xEndIndexInObjectTable, unsigned char _ucNbTargets, float *_xRatio, short _xChannelIndex, unsigned char _ucMorphType)
+short MOR_fn_xMorphing(struct HIE_tdstSuperObject_ *_hActorSuperObject, ACP_tdxIndex _xStartIndexInObjectTable, ACP_tdxIndex *_xEndIndexInObjectTable, unsigned char _ucNbTargets, MTH_tdxReal *_xRatio, ACP_tdxIndex _xChannelIndex, unsigned char _ucMorphType)
 {
-    short xMorphListIndex;
+    ACP_tdxIndex xMorphListIndex;
     short j;
     unsigned char uc;
     ACP_tdxBool bCreateObject;
@@ -317,9 +317,9 @@ short MOR_fn_xMorphing(struct HIE_tdstSuperObject_ *_hActorSuperObject, short _x
     return xMorphListIndex;
 }
 
-short MOR_fn_xMorphing2(struct HIE_tdstSuperObject_ *_hActorSuperObject, short _xStartIndexInObjectTable, short *_xEndIndexInObjectTable, unsigned char _ucNbTargets, float *_xRatio, short _xChannelIndex, unsigned char _ucMorphType)
+short MOR_fn_xMorphing2(struct HIE_tdstSuperObject_ *_hActorSuperObject, ACP_tdxIndex _xStartIndexInObjectTable, ACP_tdxIndex *_xEndIndexInObjectTable, unsigned char _ucNbTargets, MTH_tdxReal *_xRatio, ACP_tdxIndex _xChannelIndex, unsigned char _ucMorphType)
 {
-    short xMorphListIndex;
+    ACP_tdxIndex xMorphListIndex;
     short j;
     unsigned char uc;
     ACP_tdxBool bCreateObject;
@@ -452,7 +452,7 @@ short MOR_fn_xMorphing2(struct HIE_tdstSuperObject_ *_hActorSuperObject, short _
 
 void MOR_fn_vMorphTo(struct MOR_stMorphStruct_* mp)
 {
-    float xMorphRatio;
+    MTH_tdxReal xMorphRatio;
     short i;
     short j;
     short k;
@@ -568,12 +568,12 @@ void MOR_fn_vCleanMorph(struct MOR_stMorphStruct_* mp)
 
 void GEO_fn_vMorphAddInMainLoop(void)
 {
-    float axTmp[10];
-    float axRate[10];
-    float xDeltaTime;
+    MTH_tdxReal axTmp[10];
+    MTH_tdxReal axRate[10];
+    MTH_tdxReal xDeltaTime;
     short i;
     struct MOR_stMorphStruct_* mp;
-    float* p_xRate;
+    MTH_tdxReal * p_xRate;
     short j;
 
     for (i = 0; i < 50; i++)
@@ -674,7 +674,7 @@ ACP_tdxBool MOR_fn_bIsChannelMorphed(struct HIE_tdstSuperObject_* _hActorSuperOb
     return 0;
 }
 
-unsigned char MOR_fn_bIsCharacterMorphed(struct HIE_tdstSuperObject_* _hActorSuperObject)
+ACP_tdxBool MOR_fn_bIsCharacterMorphed(struct HIE_tdstSuperObject_* _hActorSuperObject)
 {
     short i;
     struct MOR_stMorphStruct_* mp;
@@ -688,7 +688,7 @@ unsigned char MOR_fn_bIsCharacterMorphed(struct HIE_tdstSuperObject_* _hActorSup
     return 0;
 }
 
-short MOR_fn_xGetMorphTaskIndex(struct HIE_tdstSuperObject_* _hActorSuperObject, short _xChannelIndex)
+ACP_tdxIndex MOR_fn_xGetMorphTaskIndex(struct HIE_tdstSuperObject_* _hActorSuperObject, ACP_tdxIndex _xChannelIndex)
 {
     short i;
     struct MOR_stMorphStruct_* mp;
@@ -784,9 +784,9 @@ void MOR_fn_vRemoveMorph2(struct HIE_tdstSuperObject_* hSuperObject)
 ACP_tdxHandleOfObject MOR_fn_xCopyGeometricObjectForMorph(struct GEO_tdstGeometricObject_ *_pGeometricObjectToCopy)
 {
     struct GEO_tdstGeometricObject_ *pNew;
-    short xNbPoints = _pGeometricObjectToCopy->xNbPoints;
-    short xNbElements = _pGeometricObjectToCopy->xNbElements;
-    short xNbEdges = _pGeometricObjectToCopy->xNbEdges;
+    ACP_tdxIndex xNbPoints = _pGeometricObjectToCopy->xNbPoints;
+    ACP_tdxIndex xNbElements = _pGeometricObjectToCopy->xNbElements;
+    ACP_tdxIndex xNbEdges = _pGeometricObjectToCopy->xNbEdges;
     short i;
 
     if (xNbEdges == 0)

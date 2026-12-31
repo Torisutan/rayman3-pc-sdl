@@ -31,9 +31,9 @@
 #define AI_FR2_xNormEpsilon (1.0e-9f)
 #define C_ucTypeNone 255        /* no kind of zone */
 
-__inline float MTH_M_xSqrNorm3(float _x, float _y, float _z) { return _x * _x + _y * _y + _z * _z; }
+__inline MTH_tdxReal MTH_M_xSqrNorm3(MTH_tdxReal _x, MTH_tdxReal _y, MTH_tdxReal _z) { return _x * _x + _y * _y + _z * _z; }
 
-__inline float MTH_xCross(float _a, float _b, float _c, float _d) { float _r; _r = _a * _b - _c * _d; return _r; }
+__inline MTH_tdxReal MTH_xCross(float _a, float _b, float _c, float _d) { float _r; _r = _a * _b - _c * _d; return _r; }
 
 __inline unsigned char fn_ucIsMaskedMiscFlag(struct tdstStandardGame_* _hStdGame) { return (unsigned char)((_hStdGame->ucMiscFlags & GAM_C_DesactivateAtAll) ? 1 : 0); }
 
@@ -43,22 +43,22 @@ void fn_vInitDistanceAct(void)
     g_DistanceActMax = 0.0f;
 }
 
-void fn_vSetDistanceActMin(float xDistACT)
+void fn_vSetDistanceActMin(MTH_tdxReal xDistACT)
 {
     g_DistanceActMin = xDistACT;
 }
 
-void fn_vSetDistanceActMax(float xDistACT)
+void fn_vSetDistanceActMax(MTH_tdxReal xDistACT)
 {
     g_DistanceActMax = xDistACT;
 }
 
-float fn_xGetDistanceActMin(void)
+MTH_tdxReal fn_xGetDistanceActMin(void)
 {
     return g_DistanceActMin;
 }
 
-float fn_xGetDistanceActMax(void)
+MTH_tdxReal fn_xGetDistanceActMax(void)
 {
     return g_DistanceActMax;
 }
@@ -511,7 +511,7 @@ int fn_bIsCharacterMaskedForResearch(struct HIE_tdstSuperObject_ *hCharacter)
     return g_hCharacterMaskedForResearch == hCharacter;
 }
 
-struct HIE_tdstSuperObject_* fn_hGetClosestPersoInSector(struct HIE_tdstSuperObject_* _hCloserSO, float* _p_xBestDist, float* _p_xPrevWeight, struct HIE_tdstSuperObject_* _hMe, struct MTH3D_tdstVector_* _p_stMyVector, struct MTH3D_tdstVector_* _p_stActorSighting, struct MAT_tdstTransformation_* _p_stGlobToPerso, struct HIE_tdstSuperObject_* _hSector, unsigned int _ulFilterCustomBits, float _xXWeight, float _x2DWeight, float _x3DWeight, GMT_tdxMask _xMask, float _xCosXoY, float _xCosYoZ, struct tdstFamilyList_* _hFamily, enum tdeFuncId_ _eFuncId)
+struct HIE_tdstSuperObject_* fn_hGetClosestPersoInSector(struct HIE_tdstSuperObject_* _hCloserSO, MTH_tdxReal * _p_xBestDist, MTH_tdxReal * _p_xPrevWeight, struct HIE_tdstSuperObject_* _hMe, struct MTH3D_tdstVector_* _p_stMyVector, struct MTH3D_tdstVector_* _p_stActorSighting, struct MAT_tdstTransformation_* _p_stGlobToPerso, struct HIE_tdstSuperObject_* _hSector, unsigned int _ulFilterCustomBits, MTH_tdxReal _xXWeight, float _x2DWeight, float _x3DWeight, GMT_tdxMask _xMask, MTH_tdxReal _xCosXoY, MTH_tdxReal _xCosYoZ, struct tdstFamilyList_* _hFamily, enum tdeFuncId_ _eFuncId)
 {
     struct SECT_tdstListOfSOCharacters_* hCharacterElement;
     struct HIE_tdstSuperObject_* hCharacterSO;
@@ -675,13 +675,13 @@ struct tdstNodeInterpret_* fn_p_stCode4PersoLePlusProche(struct HIE_tdstSuperObj
     struct SECT_tdstListOfSOSectorsInGraphicInteraction_* hGraphicElement;
     struct MTH3D_tdstVector_ stMyVector;
     struct MAT_tdstTransformation_ stGlobToPerso;
-    float xBestDist = MTH_C_InfinitPlus;
+    MTH_tdxReal xBestDist = MTH_C_InfinitPlus;
     unsigned long ulCustomBitValue;
-    float xXWeight = 0.0f, x2DWeight = 0.0f, x3DWeight = 0.0f;
-    float xPrevWeight = -1.70141102e38f;
+    MTH_tdxReal xXWeight = 0.0f, x2DWeight = 0.0f, x3DWeight = 0.0f;
+    MTH_tdxReal xPrevWeight = -1.70141102e38f;
     struct MTH3D_tdstVector_ stActorSighting, stDirection;
     GMT_tdxMask xMask = 0;
-    float xCosXoY = 0.8944f, xCosYoZ = 0.8944f;
+    MTH_tdxReal xCosXoY = 0.8944f, xCosYoZ = 0.8944f;
     struct tdstFamilyList_* hFamily = NULL;
     enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree - 1);
     int i;
@@ -1246,7 +1246,7 @@ struct tdstNodeInterpret_* fn_p_stCloserWPInGraph(struct HIE_tdstSuperObject_* p
 	struct MTH3D_tdstVector_ stCurrentWPVector, stPosPerso, stTempVector;
 	struct MTH3D_tdstVector_ stConeTop, stConeDir;
 	struct HIE_tdstSuperObject_ *hCurrentSectorPerso;
-	unsigned char bTestCollisionOk;
+	ACP_tdxBool bTestCollisionOk;
 	struct HIE_tdstSuperObject_ *hNewSuperObjPerso;
 
 	fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);

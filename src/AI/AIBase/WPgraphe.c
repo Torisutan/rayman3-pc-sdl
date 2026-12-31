@@ -245,10 +245,10 @@ void WPG_fn_vReinitAllGraphs(void)
     }
 }
 
-float WPG_xGetCloserWPDistInGraph(struct WP_tdstGraph_* _hGraph, struct MTH3D_tdstVector_* _p_stPos)
+MTH_tdxReal WPG_xGetCloserWPDistInGraph(struct WP_tdstGraph_* _hGraph, struct MTH3D_tdstVector_* _p_stPos)
 {
     struct MTH3D_tdstVector_ stWpPos;
-    float xDist, xDistMin;
+    MTH_tdxReal xDist, xDistMin;
     long lNbWp, lIndex, lType;
     struct WP_tdstWayPoint_* hWP;
 
@@ -274,8 +274,8 @@ struct WP_tdstGraph_* WPG_fn_hGetNearestGraph(struct MTH3D_tdstVector_* _p_stPos
 {
     struct tdstGraphChainedListNode_* p_stGraphListNode;
     struct WP_tdstGraph_* hCloserGraph;
-    float xTmp;
-    float xDistMin;
+    MTH_tdxReal xTmp;
+    MTH_tdxReal xDistMin;
 
     p_stGraphListNode = g_stEngineStructure.p_GraphChainedList;
     if (p_stGraphListNode == NULL)

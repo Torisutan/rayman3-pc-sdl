@@ -1,6 +1,7 @@
 #ifndef __GAM_GAMSAVE2_H__
 #define __GAM_GAMSAVE2_H__
 
+#include "acp_base.h"
 #include "AI/AIBase/VarType.h"
 
 struct FIL_tdstFileNameList_;
@@ -111,21 +112,21 @@ extern void PS2MC_fn_vLoadGame(char* _pFileName);
 void PS2MC_fn_vSaveGame(char* _pData, char* _pFileName, unsigned int SaveGameSizeInBytes);
 int SAV2_CheckMCStatus(int _id);
 int SAV2_LastError(void);
-unsigned char SAV2_fn_bIsExist(char* p_szElementName);
-unsigned char SAV2_fn_bReadAllFromDisk(char* p_szSaveName);
-unsigned char SAV2_fn_bSaveAllOnDisk(char* p_szSaveName);
-unsigned char SAV2_fn_bUpdateAllDataFromLoadedFile(void);
+ACP_tdxBool SAV2_fn_bIsExist(char* p_szElementName);
+ACP_tdxBool SAV2_fn_bReadAllFromDisk(char* p_szSaveName);
+ACP_tdxBool SAV2_fn_bSaveAllOnDisk(char* p_szSaveName);
+ACP_tdxBool SAV2_fn_bUpdateAllDataFromLoadedFile(void);
 enum SAV2_tdeDataType_ SAV2_fn_eGiveElementTypeFromAIType(enum tdeVariableType_ _eIAType);
 struct SAV2_tdstElement_* SAV2_fn_p_stFindElementByName(char* p_szElementName);
 struct SAV2_tdstElement_* SAV2_fn_p_stFindElementByNameExpanded(char* p_szElementName);
 unsigned char SAV2_fn_ucGetNumberOfExistingSave(void);
 void SAV2_fn_vActualizeMenuOptionsAfterLoad(void);
-void SAV2_fn_vDeclareAField(char* p_szElementName, int ucType, unsigned int ulNumberOfElement, unsigned char bStatic, unsigned char bSave);
+void SAV2_fn_vDeclareAField(char* p_szElementName, int ucType, unsigned int ulNumberOfElement, ACP_tdxBool bStatic, ACP_tdxBool bSave);
 void SAV2_fn_vDeleteAField(char* p_szElementName);
 void SAV2_fn_vDeleteAllList(void);
 void SAV2_fn_vDeleteAllPipeline(void);
 void SAV2_fn_vDeletePipelineElement(char* p_szElementName);
-void SAV2_fn_vFindGoodTypeAndOptionsFromString(char* p_szElementOptions, enum SAV2_tdeDataType_* p_ucType, unsigned char* p_bStatic, unsigned char* p_bSave);
+void SAV2_fn_vFindGoodTypeAndOptionsFromString(char* p_szElementOptions, enum SAV2_tdeDataType_* p_ucType, ACP_tdxBool * p_bStatic, ACP_tdxBool * p_bSave);
 void SAV2_fn_vFreeAnElement(struct SAV2_tdstElement_* p_stElement);
 void SAV2_fn_vSetASingleValue(char* p_szElementName, void* p_stParam);
 void SAV2_fn_vSetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumber, void* p_stParam);
@@ -138,7 +139,7 @@ void SAV2_fn_xGetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumb
 void SAV2_fn_vSaveAfterTransition(char *p_szName);
 
 struct _stat;
-unsigned char SAV2_fn_bReadHeaderFromDisk(char* p_szSaveName, struct SAV2_tdstHeader_* p_stHeader, struct _stat* p_stStat);
+ACP_tdxBool SAV2_fn_bReadHeaderFromDisk(char* p_szSaveName, struct SAV2_tdstHeader_* p_stHeader, struct _stat* p_stStat);
 void SAV2_fn_vFreeListOfExistingSaves(void);
 
 void SAV2_fn_vLastDesInit(void);

@@ -6,7 +6,7 @@
 struct MTH3D_tdstVector_;
 
 struct MTH_stRotation {
-    float m_xAngle;
+    MTH_tdxReal m_xAngle;
     struct MTH3D_tdstVector_ m_stAxis;
 };
 
@@ -48,9 +48,9 @@ void MTH_fn_vVectorPlaneProjection(struct MTH3D_tdstVector_* _p_stResult, struct
 #define MTH_M_xRotationGetAngle(_p_stRotation) ((_p_stRotation)->m_xAngle)
 #define MTH_M_xRotationSetAngle(_p_stRotation,_xValue) ((_p_stRotation)->m_xAngle = _xValue)
 
-__inline float MTH3D_xDotProductVector(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
+__inline MTH_tdxReal MTH3D_xDotProductVector(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
-    float xResult, xBZ, xAZ, xBY, xAY, xBX, xAX;
+    MTH_tdxReal xResult, xBZ, xAZ, xBY, xAY, xBX, xAX;
     xBX = _p_stB->xX; xAX = _p_stA->xX; xBY = _p_stB->xY; xAY = _p_stA->xY; xBZ = _p_stB->xZ; xAZ = _p_stA->xZ;
     xResult = xAX * xBX + xAY * xBY + xAZ * xBZ;
     return xResult;

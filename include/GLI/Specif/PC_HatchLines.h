@@ -6,8 +6,8 @@
 
 typedef struct tdstHatchTriangle_
 {
-    float a3_xPoint[3][4];
-    float a3_xColor[3][4];
+    MTH_tdxReal a3_xPoint[3][4];
+    MTH_tdxReal a3_xColor[3][4];
     struct MTH2D_tdstVector_ a3_stUV[3];
 } tdstHatchTriangle;
 
@@ -18,8 +18,8 @@ typedef struct tdstHatchTriangle_
 /* one end of a stroke; drawn as a quad (PC_Quads.c) */
 typedef struct tdstHatchLine_
 {
-    float a4_xPoint[4];
-    float a4_xColor[4];
+    MTH_tdxReal a4_xPoint[4];
+    MTH_tdxReal a4_xColor[4];
     unsigned char ucType;  /* GLI_C_ucHatch... */
     unsigned char ucNewAxis;
     struct MTH3D_tdstVector_ stAxis;
@@ -28,19 +28,19 @@ typedef struct tdstHatchLine_
 
 extern unsigned char GLI_g_ucOutlineIsOn;
 
-void GLI_vSetOutline(unsigned char ucActive, unsigned long ulColor, float xWidth);
+void GLI_vSetOutline(unsigned char ucActive, unsigned long ulColor, MTH_tdxReal xWidth);
 void GLI_vPrepareOutlineOfObject(void);
 
 extern unsigned long GLI_g_ulOutlineColor;
 void GLI_vMarkDoubledHatchLines(tdstHatchLine *a_stLine, unsigned long ulNumberOfLines);
-unsigned long GLI_ulComputeHatchLines(tdstHatchLine *a_stLine, unsigned long ulMaxLines, tdstHatchTriangle *p_stTriangle, float xStepU, float xStepV, float xNoise, float xNoiseZ);
+unsigned long GLI_ulComputeHatchLines(tdstHatchLine *a_stLine, unsigned long ulMaxLines, tdstHatchTriangle *p_stTriangle, MTH_tdxReal xStepU, MTH_tdxReal xStepV, MTH_tdxReal xNoise, MTH_tdxReal xNoiseZ);
 
 typedef struct tdstHatchEnd_
 {
-    float a4_xPoint[4];
-    float a4_xColor[4];
-    float xU;
-    float xV;
+    MTH_tdxReal a4_xPoint[4];
+    MTH_tdxReal a4_xColor[4];
+    MTH_tdxReal xU;
+    MTH_tdxReal xV;
 } tdstHatchEnd;
 
 #endif

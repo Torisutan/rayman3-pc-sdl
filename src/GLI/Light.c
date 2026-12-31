@@ -29,7 +29,7 @@ void __cdecl GLI_vSetLightActivityForChar(int iNum, unsigned char ucState)
     g_ucTableOfActiveLightsForChar[iNum] = ucState;
 }
 
-unsigned char GLI_bDoesLightAffectBV(struct GLI_tdstLight_ *p_stLight, struct MTH3D_tdstVector_ *p_stCenter, MTH_tdxReal xRadius)
+ACP_tdxBool GLI_bDoesLightAffectBV(struct GLI_tdstLight_ *p_stLight, struct MTH3D_tdstVector_ *p_stCenter, MTH_tdxReal xRadius)
 {
     switch (p_stLight->lTypeOfLight)
     {
@@ -89,7 +89,7 @@ void __cdecl GLI_vClearListOfLightInViewport(struct GLD_tdstViewportAttributes_ 
     gs_CurrentNumberOfLightInViewport = 0;
 }
 
-void GLI_xSetViewportLightsOnOff(unsigned char bOnOff)
+void GLI_xSetViewportLightsOnOff(ACP_tdxBool bOnOff)
 {
     int i;
 
@@ -208,7 +208,7 @@ void GLI_vSetLightNearFar(struct GLI_tdstLight_ *p_stLight, MTH_tdxReal xNear, M
     }
 }
 
-void GLI_vGetLightNearFar(struct GLI_tdstLight_* p_stLight, float* p_xNear, float* p_xFar)
+void GLI_vGetLightNearFar(struct GLI_tdstLight_* p_stLight, MTH_tdxReal * p_xNear, MTH_tdxReal * p_xFar)
 {
 
     *p_xNear = p_stLight->xNear;
@@ -223,7 +223,7 @@ void __cdecl GLI_vSetLightAlphas(struct GLI_tdstLight_ *p_stLight, MTH_tdxReal x
     p_stLight->xBigTangent = (float)tan(xBigAlpha    * 0.5f);
 }
 
-void GLI_vGetLightAlphas(struct GLI_tdstLight_* p_stLight, float* p_xLittleAlpha, float* p_xBigAlpha)
+void GLI_vGetLightAlphas(struct GLI_tdstLight_* p_stLight, MTH_tdxReal * p_xLittleAlpha, MTH_tdxReal * p_xBigAlpha)
 {
 
     *p_xLittleAlpha = p_stLight->xLittleAlpha;
@@ -256,12 +256,12 @@ void GLI_vSetObjectLighted(struct GLI_tdstLight_ *p_stLight, unsigned char ucObj
     p_stLight->ucObjectLighted = ucObjectLighted;
 }
 
-float GLI_fn_xFogGetInfinite(struct GLI_tdstLight_* p_stLight)
+MTH_tdxReal GLI_fn_xFogGetInfinite(struct GLI_tdstLight_* p_stLight)
 {
     return p_stLight->xLittleAlpha;
 }
 
-float GLI_fn_xFogGetBlendNear(struct GLI_tdstLight_* p_stLight)
+MTH_tdxReal GLI_fn_xFogGetBlendNear(struct GLI_tdstLight_* p_stLight)
 {
     return p_stLight->xBigAlpha;
 }

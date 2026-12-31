@@ -60,8 +60,8 @@ void CSH_fn_vComputeCurrentTheta(struct CAM_Shooter_* pcs);
 void CSH_fn_vSetCameraParameters(struct CAM_Shooter_* pcs);
 void CSH_fn_vAimInMarioMode(struct CAM_Shooter_* pcs);
 
-float xMouseSensitivityFactor[4] = { 160000.0f, 90000.0f, 50000.0f, 30000.0f };
-float xCameraDelayAlign = 2000.0f;
+MTH_tdxReal xMouseSensitivityFactor[4] = { 160000.0f, 90000.0f, 50000.0f, 30000.0f };
+MTH_tdxReal xCameraDelayAlign = 2000.0f;
 int bGCubeVersion = 0;
 struct tdstCineinfo_* CSH_g_hCineInfo;
 int lInputAxisV;
@@ -529,12 +529,12 @@ void fn_ChangeCameraVectorParameter(struct tdstCineinfo_* hCineInfo, enum tdePro
     CAM_fn_vChangeAVectorParameter(hCineInfo, p_vInitialVectorValue, p_vCurrentVectorValue, p_vVisibilityVectorValue, p_vWorkVectorValue, lTypeOfChange, lChangingMode, p_stValue);
 }
 
-void fn_ChangeCameraRealParameter(struct tdstCineinfo_* hCineInfo, enum tdeProcedureId_ eProcedureId, int lTypeOfChange, int lChangingMode, float xValue)
+void fn_ChangeCameraRealParameter(struct tdstCineinfo_* hCineInfo, enum tdeProcedureId_ eProcedureId, int lTypeOfChange, int lChangingMode, MTH_tdxReal xValue)
 {
-    float* p_xWorkValue;
-    float* p_xVisibilityValue;
-    float* p_xCurrentValue;
-    float* p_xInitialValue;
+    MTH_tdxReal * p_xWorkValue;
+    MTH_tdxReal * p_xVisibilityValue;
+    MTH_tdxReal * p_xCurrentValue;
+    MTH_tdxReal * p_xInitialValue;
 
     p_xInitialValue = NULL;
     p_xCurrentValue = NULL;
@@ -712,7 +712,7 @@ struct HIE_tdstSuperObject_* CSH_fn_hGetActorOfSkin(struct CAM_Shooter_* pcs, st
 unsigned char fn_BackMode(struct CAM_Shooter_* pcs)
 {
     struct MTH3D_tdstVector_ vPos;
-    float xDelta;
+    MTH_tdxReal xDelta;
 
     CSH_fn_vCheckRestart(pcs);
     fn_GetPersoSighting(&pcs->vCameraSighting, pcs->pCamera);
@@ -865,7 +865,7 @@ __inline void fn_InitBackMode(struct CAM_Shooter_* pcs)
 
 void CSH_fn_vComputeUserTheta(struct CAM_Shooter_* pcs)
 {
-    float xDelta;
+    MTH_tdxReal xDelta;
     int bReset = *pcs->abExternDsgVarBoolean[CSH_C_BooleanAlignCamera];
 
     if (bMovedCameraY && (lInputAxisZ <= 0 || MTH3D_M_bIsNullVector(&pcs->vCeilingCollisionPoint)) && !bReset)
@@ -905,7 +905,7 @@ void CSH_fn_vComputeUserTheta(struct CAM_Shooter_* pcs)
 
 void CSH_fn_vComputeUserAlpha(struct CAM_Shooter_* pcs)
 {
-    float xDelta;
+    MTH_tdxReal xDelta;
 
     if (!bMovedCameraX)
         pcs->xAlpha_User = 0.0f;
@@ -949,8 +949,8 @@ void CSH_fn_vCheckFastAlign(struct CAM_Shooter_* pcs)
 
 void CSH_fn_vFastAlign(struct CAM_Shooter_* pcs)
 {
-    float xAngle;
-    float xDist;
+    MTH_tdxReal xAngle;
+    MTH_tdxReal xDist;
 
     if (!pcs->bFastAlign)
         return;
@@ -986,8 +986,8 @@ void CSH_fn_vCheckObstacles(struct CAM_Shooter_* pcs)
     struct MTH3D_tdstVector_ vHorizon;
     struct MTH3D_tdstVector_ vCollidePoint;
     struct MTH3D_tdstVector_ vTemp;
-    float xNorm;
-    float xDist;
+    MTH_tdxReal xNorm;
+    MTH_tdxReal xDist;
 
     xNorm = pcs->xDistMax;
     MTH3D_M_vMulScalarVector(&vCameraDistance, xNorm, &pcs->vCameraSighting);
@@ -1078,7 +1078,7 @@ void CSH_fn_vCheckObstacles(struct CAM_Shooter_* pcs)
 void CSH_fn_vShortenDistance(struct CAM_Shooter_* pcs)
 {
     struct HIE_tdstSuperObject_* pTargetActor = pcs->pTargetActor;
-    float xDist;
+    MTH_tdxReal xDist;
 
     if (!CSH_fn_bIsInComport(pTargetActor, pcs->pMAComport_Climb) && !CSH_fn_bIsInComport(pTargetActor, pcs->pMAComport_Hang))
     {
@@ -1097,7 +1097,7 @@ void CSH_fn_vAimWithPad(struct CAM_Shooter_* pcs)
     struct MTH3D_tdstVector_ vIcon1;
     struct MTH3D_tdstVector_ vIcon2;
     struct MTH3D_tdstVector_ vOrigin;
-    float xNorm;
+    MTH_tdxReal xNorm;
     int bFound = 0;
 
     fn_GetPersoSighting(&vDir, pcs->pTargetActor);
@@ -1157,10 +1157,10 @@ void CSH_fn_vAimWithMouse(struct CAM_Shooter_* pcs)
     struct MTH3D_tdstVector_ vIntersect;
     struct MTH3D_tdstVector_ vCenter;
     struct MTH3D_tdstVector_ vNormal;
-    float xNorm;
-    float xDist;
-    float xT;
-    unsigned char bBack;
+    MTH_tdxReal xNorm;
+    MTH_tdxReal xDist;
+    MTH_tdxReal xT;
+    ACP_tdxBool bBack;
     int i;
     int bFound = 0;
 
@@ -1313,7 +1313,7 @@ void fn_GetTheoreticalPosition_UsingRealPosition(struct MTH3D_tdstVector_* vTPos
     struct MTH3D_tdstVector_ vDiff;
     struct MTH3D_tdstVector_ vCenter;
     struct MTH3D_tdstVector_* p_vShift;
-    float xNorm;
+    MTH_tdxReal xNorm;
 
     if (iMode == 0)
         p_vShift = &CSH_g_hCineInfo->hCurrent->stShiftPos;
@@ -1357,9 +1357,9 @@ void CSH_fn_vGetTheoreticalPosition(struct MTH3D_tdstVector_* vTPosition, struct
     MTH3D_M_vAddVector(vTPosition, &vCenter, &vDiff);
 }
 
-float CSH_fn_xGetDistanceForTheta(struct CAM_Shooter_* pcs)
+MTH_tdxReal CSH_fn_xGetDistanceForTheta(struct CAM_Shooter_* pcs)
 {
-    float xDist;
+    MTH_tdxReal xDist;
 
     if (pcs->xTheta_User < pcs->xTheta_Default)
         xDist = (pcs->xTheta_User - pcs->xTheta_Min) * (pcs->xDistMax_Default - 4.5f) / (pcs->xTheta_Default - pcs->xTheta_Min) + 4.5f;
@@ -1370,16 +1370,16 @@ float CSH_fn_xGetDistanceForTheta(struct CAM_Shooter_* pcs)
     return xDist;
 }
 
-void fn_PutCameraAgainstWall(struct CAM_Shooter_* pcs, struct MTH3D_tdstVector_* p_vOrigin, float xDistanceToTarget)
+void fn_PutCameraAgainstWall(struct CAM_Shooter_* pcs, struct MTH3D_tdstVector_* p_vOrigin, MTH_tdxReal xDistanceToTarget)
 {
     struct MTH3D_tdstVector_ vRayCast;
     struct MTH3D_tdstVector_ vTemp;
     struct MTH3D_tdstVector_ vHorizon;
-    float xFactor;
-    float xAngle;
-    float xTheoreticalDistance;
-    float xNewTheta;
-    static float xMultiplier = 1.0f;
+    MTH_tdxReal xFactor;
+    MTH_tdxReal xAngle;
+    MTH_tdxReal xTheoreticalDistance;
+    MTH_tdxReal xNewTheta;
+    static MTH_tdxReal xMultiplier = 1.0f;
 
     xAngle = MTH_M_xAbs(fn_xAngleVectorVertical(&pcs->vNormalCollision, &vVectorZ));
     if (xAngle < 0.7853982f || xAngle > 2.3561945f)
@@ -1429,7 +1429,7 @@ void fn_PutCameraAgainstWall(struct CAM_Shooter_* pcs, struct MTH3D_tdstVector_*
 void fn_CreateRaycastDirection(struct CAM_Shooter_* pcs, struct MTH3D_tdstVector_* vRayCastDirection, struct MTH3D_tdstVector_* vCentralSegment, struct MTH3D_tdstVector_* p_vShift)
 {
     struct MTH3D_tdstVector_ vTemp;
-    float xNorm;
+    MTH_tdxReal xNorm;
 
     MTH3D_M_vCopyVector(vRayCastDirection, vCentralSegment);
     if ((xNorm = MTH3D_M_xNormVector(vRayCastDirection)) != 0.0f)
@@ -1445,7 +1445,7 @@ void fn_CreateRaycastDirection(struct CAM_Shooter_* pcs, struct MTH3D_tdstVector
 
 unsigned char fn_MarioMode(struct CAM_Shooter_* pcs)
 {
-    float xSpeed;
+    MTH_tdxReal xSpeed;
 
     CSH_fn_vCheckRestart(pcs);
     if (*pcs->abExternDsgVarBoolean[CSH_C_BooleanStrafeLock] && !pcs->bIsBot)
@@ -1523,7 +1523,7 @@ unsigned char fn_MarioMode(struct CAM_Shooter_* pcs)
     return CSH_C_ucSameMode;
 }
 
-__inline float CSH_fn_xGetAngleTheta(struct tdstCineinfo_* hCineInfo)
+__inline MTH_tdxReal CSH_fn_xGetAngleTheta(struct tdstCineinfo_* hCineInfo)
 {
     return hCineInfo->hCurrent->xAngleTheta;
 }
@@ -1538,7 +1538,7 @@ __inline void CSH_fn_vUpdateViewFinder(struct CAM_Shooter_* pcs)
     struct MTH3D_tdstVector_ vSighting;
     struct MTH3D_tdstVector_ vHorizon;
     struct MTH3D_tdstVector_ vTemp;
-    float xNorm;
+    MTH_tdxReal xNorm;
 
     MTH3D_M_vCopyVector(&vPos, pcs->pTargetActor_position);
     vPos.xZ += 1.0f;
@@ -1609,8 +1609,8 @@ void CSH_fn_vComputeSpeeds(struct CAM_Shooter_* pcs)
 {
     struct MTH3D_tdstVector_ vTemp1;
     struct MTH3D_tdstVector_ vTemp2;
-    float xSpeedX;
-    float xSpeedY;
+    MTH_tdxReal xSpeedX;
+    MTH_tdxReal xSpeedY;
 
     if (bMovedCameraX)
     {
@@ -1661,8 +1661,8 @@ void CSH_fn_vComputeSpeeds(struct CAM_Shooter_* pcs)
 
 void CSH_fn_vComputeUserThetaMario(struct CAM_Shooter_* pcs)
 {
-    float xDelta;
-    float xDefault;
+    MTH_tdxReal xDelta;
+    MTH_tdxReal xDefault;
 
     if (!pcs->bIsDigitalInput)
     {
@@ -1730,8 +1730,8 @@ void CSH_fn_vShiftTarget(struct CAM_Shooter_* pcs)
     struct MTH3D_tdstVector_ vShift;
     struct MTH3D_tdstVector_ vDir;
     struct MTH3D_tdstVector_ vSighting;
-    float xAngle;
-    float xNorm;
+    MTH_tdxReal xAngle;
+    MTH_tdxReal xNorm;
 
     xAngle = MTH_M_xAbs(pcs->xTargetAngle);
     if (bGCubeVersion)
@@ -1778,13 +1778,13 @@ void CSH_fn_vCheckCollisions(struct CAM_Shooter_* pcs)
     struct MTH3D_tdstVector_ vOrigin1;
     struct MTH3D_tdstVector_ vOrigin2;
     struct MTH3D_tdstVector_ vShift;
-    float xAngle;
-    float xAngleXOY;
-    float xDist1;
-    float xDist2;
-    float xDistance;
+    MTH_tdxReal xAngle;
+    MTH_tdxReal xAngleXOY;
+    MTH_tdxReal xDist1;
+    MTH_tdxReal xDist2;
+    MTH_tdxReal xDistance;
     int bOk;
-    unsigned char bOtherWall;
+    ACP_tdxBool bOtherWall;
     int bWall;
     int bHit1;
     int bHit2;
@@ -2153,9 +2153,9 @@ __inline void fn_InitStrafeLockMode(struct CAM_Shooter_* pcs)
 
 unsigned char fn_StrafeLockMode(struct CAM_Shooter_* pcs)
 {
-    float xD2r;
-    float xTheta;
-    float xAlpha;
+    MTH_tdxReal xD2r;
+    MTH_tdxReal xTheta;
+    MTH_tdxReal xAlpha;
     struct MTH3D_tdstVector_ vTemp2;
     struct MTH3D_tdstVector_ vTemp1;
 
@@ -2213,7 +2213,7 @@ unsigned char fn_StrafeLockMode(struct CAM_Shooter_* pcs)
 
     if (!bGCubeVersion)
     {
-        float xStep;
+        MTH_tdxReal xStep;
 
         if (pcs->axExternDsgVarFloat[CSH_C_FloatViewFinderSpeed])
         {

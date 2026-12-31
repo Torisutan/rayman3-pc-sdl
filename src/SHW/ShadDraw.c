@@ -23,11 +23,11 @@
 void SHW_fn_vInitShadowCounter(void);
 void shw_fn_vInternalDrawShadow ( struct GLD_tdstViewportAttributes_ *_p_stVpt, struct HIE_tdstSuperObject_* _hHandleOfCharacter, struct HIE_tdstSuperObject_* _hSprObjSector, long _lSectorDrawmask);
 
-unsigned char SHW_g_bCurrentlyDrawingShadow = 0;
+ACP_tdxBool SHW_g_bCurrentlyDrawingShadow = 0;
 struct GLI_tdstMaterial_* g_hShadowPolygonVisualMaterial;
 struct GEO_tdstGeometricObject_* g_p_hHandleOfGeometricShadowObject[10];
 struct HIE_tdstSuperObject_* p_hHandleOfShadowedSuperObject[10];
-short g_xIndexOfShadow;
+ACP_tdxIndex g_xIndexOfShadow;
 short g_p_hHandleOfElementForShadow[10];
 struct GLD_tdstDeviceAttributes_ g_stDevAttrib;
 struct GLI_tdstTexture_* g_p_stTextureOfTextureShadow;
@@ -110,7 +110,7 @@ MTH_tdxReal SHW_fn_vComputeZofShadowPoint (struct MTH3D_tdstVector_	*_p_stPicked
 		   );
 }
 
-unsigned char SHW_bDidCharacterHaveAShadowLastFrame(struct HIE_tdstSuperObject_* _hHandleOfCharacter)
+ACP_tdxBool SHW_bDidCharacterHaveAShadowLastFrame(struct HIE_tdstSuperObject_* _hHandleOfCharacter)
 {
     int i;
     i = 0;
@@ -156,7 +156,7 @@ void shw_fn_vInternalDrawShadow (	struct GLD_tdstViewportAttributes_ *_p_stVpt,
 	long							lShadow;
 	struct GLI_tdstMaterial_		*hShadowMaterial;
 	short							xLevelOfQualityOfShadows;
-	unsigned char					bNoShadow;
+	ACP_tdxBool					bNoShadow;
 
 	hShadowMaterial = M_GetMSHandle(_hHandleOfCharacter,3dData)->p_stShadowVisualMaterial;
 	xLevelOfQualityOfShadows = M_GetMSHandle(_hHandleOfCharacter,3dData)->xShadowQuality;

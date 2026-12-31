@@ -42,12 +42,12 @@ void GEO_vSetVisualMaterialOfIndexedTriangles(struct GEO_tdstGeometricObject_* h
     ((struct GEO_tdstElementIndexedTriangles_*)hObject->d_stListOfElements[hElement])->hVisualMaterial = hVisualMaterial;
 }
 
-void GEO_vSetElementVisibleInPortalFlag(struct GEO_tdstGeometricObject_* hObject, short hElement, unsigned char bVisible)
+void GEO_vSetElementVisibleInPortalFlag(struct GEO_tdstGeometricObject_* hObject, short hElement, ACP_tdxBool bVisible)
 {
     ((struct GEO_tdstElementIndexedTriangles_*)hObject->d_stListOfElements[hElement])->bVisibleInPortal = bVisible;
 }
 
-int GEO_lCullingSphere(struct GLD_tdstViewportAttributes_* p_stVpt, struct MTH3D_tdstVector_* p_stSphereCenter, float xRadius, struct MAT_tdstTransformation_* p_stMatrix, int _lCullingResult)
+int GEO_lCullingSphere(struct GLD_tdstViewportAttributes_* p_stVpt, struct MTH3D_tdstVector_* p_stSphereCenter, MTH_tdxReal xRadius, struct MAT_tdstTransformation_* p_stMatrix, int _lCullingResult)
 {
     struct MAT_tdstTransformation_ stTempMatrix;
 

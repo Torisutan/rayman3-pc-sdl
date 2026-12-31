@@ -10,9 +10,9 @@
 struct GLD_tdstViewportAttributes_;
 struct SECT_tdstSector_;
 
-extern unsigned char g_bMirrorOnly;
+extern ACP_tdxBool g_bMirrorOnly;
 extern int SCT_a10_hSectorChangeHistory[10];
-extern short SCT_xNbChange;
+extern ACP_tdxIndex SCT_xNbChange;
 extern unsigned char g_ucSCTModuleId;
 
 void GLIPS2_vPrepareCullingForThisFrame(struct GLD_tdstViewportAttributes_* p_stVpt);

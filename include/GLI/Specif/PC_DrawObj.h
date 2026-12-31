@@ -64,8 +64,8 @@ typedef struct GLI_tdstSpriteToDraw_ {
     struct MTH3D_tdstVector_ stCenter;
     union {
         struct {
-            float xSizeX;
-            float xSizeY;
+            MTH_tdxReal xSizeX;
+            MTH_tdxReal xSizeY;
             struct MTH3D_tdstVector_ stAxisX;
             struct MTH3D_tdstVector_ stAxisZ;
         } stSize;
@@ -89,20 +89,20 @@ void GLI_vResetDelayedSprites(void);
 void GLI_vCreateDynamicBuffers(void);
 void GLI_vReleaseDynamicBuffers(void);
 void GLI_vDrawSpriteOfObject(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, struct GEO_tdstIndexedSprite_ *p_stSprite, struct GLI_tdstDrawMatrix_ *p_stMatrix);
-void GLI_vDrawWorldTwoTrianglesWithUVs(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct MTH3D_tdstVector_ *p_stC, float xU0, float xV0, float xU1, float xV1, struct MTH3D_tdstVector_ *p_stD, struct MTH3D_tdstVector_ *p_stE, struct MTH3D_tdstVector_ *p_stF, float xU2, float xV2, float xU3, float xV3, struct GLI_tdstMaterial_ *hMaterial);
+void GLI_vDrawWorldTwoTrianglesWithUVs(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct MTH3D_tdstVector_ *p_stC, MTH_tdxReal xU0, MTH_tdxReal xV0, MTH_tdxReal xU1, MTH_tdxReal xV1, struct MTH3D_tdstVector_ *p_stD, struct MTH3D_tdstVector_ *p_stE, struct MTH3D_tdstVector_ *p_stF, MTH_tdxReal xU2, MTH_tdxReal xV2, MTH_tdxReal xU3, MTH_tdxReal xV3, struct GLI_tdstMaterial_ *hMaterial);
 void GLI_vEnableDepthTest(void);
 void GLI_vDisableDepthTest(void);
-long GLI_vDrawWorldSpriteColor(struct MTH3D_tdstVector_ *p_stCenter, struct GLI_tdstMaterial_ *hMaterial, float xSizeX, float xSizeY, void *p_vViewport, unsigned long ulDepth, long lColor);
-long GLI_vDrawWorldOrthoPlanarSpriteColor(struct MTH3D_tdstVector_ *p_stCenter, struct GLI_tdstMaterial_ *hMaterial, float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulDepth, struct MTH3D_tdstVector_ *p_stAxisX, struct MTH3D_tdstVector_ *p_stAxisZ, unsigned long ulColor);
-void GLI_vDrawWorldOrthoPlanarOrientedSprite(struct MTH3D_tdstVector_ *p_stCenter, struct GLI_tdstMaterial_ *hMaterial, float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stAxisX, struct MTH3D_tdstVector_ *p_stAxisZ, float xAngle);
-void GLI_vDrawWorldSemiLookatSpriteWithUVs(struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct GLI_tdstMaterial_ *hMaterial, float xSize, struct GLD_tdstViewportAttributes_ *p_stVpt, float xU0, float xV0, float xU1, float xV1);
-void GLI_vDrawWorldQuadWithUVsAndAlpha(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct MTH3D_tdstVector_ *p_stC, struct MTH3D_tdstVector_ *p_stD, float xU0, float xV0, float xU1, float xV1, float xAlphaA, float xAlphaB, float xAlphaC, float xAlphaD, struct GLI_tdstMaterial_ *hMaterial);
-void GLI_vDrawWorldQuadWithUVsAndFade(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct MTH3D_tdstVector_ *p_stC, struct MTH3D_tdstVector_ *p_stD, float xU0, float xV0, float xU1, float xV1, struct GLI_tdstMaterial_ *hMaterial, float xAlpha, float xFade);
+long GLI_vDrawWorldSpriteColor(struct MTH3D_tdstVector_ *p_stCenter, struct GLI_tdstMaterial_ *hMaterial, MTH_tdxReal xSizeX, MTH_tdxReal xSizeY, void *p_vViewport, unsigned long ulDepth, long lColor);
+long GLI_vDrawWorldOrthoPlanarSpriteColor(struct MTH3D_tdstVector_ *p_stCenter, struct GLI_tdstMaterial_ *hMaterial, MTH_tdxReal xSizeX, MTH_tdxReal xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulDepth, struct MTH3D_tdstVector_ *p_stAxisX, struct MTH3D_tdstVector_ *p_stAxisZ, unsigned long ulColor);
+void GLI_vDrawWorldOrthoPlanarOrientedSprite(struct MTH3D_tdstVector_ *p_stCenter, struct GLI_tdstMaterial_ *hMaterial, MTH_tdxReal xSizeX, MTH_tdxReal xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stAxisX, struct MTH3D_tdstVector_ *p_stAxisZ, MTH_tdxReal xAngle);
+void GLI_vDrawWorldSemiLookatSpriteWithUVs(struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct GLI_tdstMaterial_ *hMaterial, MTH_tdxReal xSize, struct GLD_tdstViewportAttributes_ *p_stVpt, MTH_tdxReal xU0, MTH_tdxReal xV0, MTH_tdxReal xU1, MTH_tdxReal xV1);
+void GLI_vDrawWorldQuadWithUVsAndAlpha(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct MTH3D_tdstVector_ *p_stC, struct MTH3D_tdstVector_ *p_stD, MTH_tdxReal xU0, MTH_tdxReal xV0, MTH_tdxReal xU1, MTH_tdxReal xV1, MTH_tdxReal xAlphaA, MTH_tdxReal xAlphaB, MTH_tdxReal xAlphaC, MTH_tdxReal xAlphaD, struct GLI_tdstMaterial_ *hMaterial);
+void GLI_vDrawWorldQuadWithUVsAndFade(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct MTH3D_tdstVector_ *p_stC, struct MTH3D_tdstVector_ *p_stD, MTH_tdxReal xU0, MTH_tdxReal xV0, MTH_tdxReal xU1, MTH_tdxReal xV1, struct GLI_tdstMaterial_ *hMaterial, MTH_tdxReal xAlpha, MTH_tdxReal xFade);
 void GLI_vDrawScreenQuadWithUVs(float (*d_a4_xCorner)[4], float (*d_a2_xUV)[2]);
 void GLI_vAddLifeBars(float PosRightX, float PosBottomY, float CirclePerCent, float CurrentLife, float MaxLife, float CenterIcon, struct GLI_tdstMaterial_ *pMat, float fAlpha);
 void GLI_vAddBigBossLifeBars(float PosRightX, float PosBottomY, float CurrentLife, float MaxLife, float CenterIcon, struct GLI_tdstMaterial_ *pMat, float fAlpha);
 void GLI_vDrawCinemascopeBands(struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulTopInPercent, unsigned long ulHeightInPercent);
-void GLI_vBeginFade(BOOL bInvert, struct GEO_tdstColor_ *p_stColor, float xDepth);
+void GLI_vBeginFade(BOOL bInvert, struct GEO_tdstColor_ *p_stColor, MTH_tdxReal xDepth);
 void GLI_vDrawFade(struct GLD_tdstViewportAttributes_ *p_stVpt);
 void GLI_vReleaseColorBuffers(void);
 unsigned long GLI_ulComputeNbVerticesOfElement(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
@@ -112,7 +112,7 @@ struct tdstFamilyList_;
 void GLI_vAddObjectsOfFamilyToTable(struct tdstFamilyList_ *hFamily, void *p_vNotUsed, ACP_tdxHandleOfObject *d_hObjects, void **d_pvTransitions, long *p_lNbObjects, long lMaxObjects);
 void GLI_vAddObjectsOfHierarchyToTable(struct HIE_tdstSuperObject_ *hSprObj, ACP_tdxHandleOfObject *d_hObjects, void **d_hRadiosities, void **d_pvTransitions, long *p_lNbObjects, long lMaxObjects);
 
-void GLI_vDraw2DSpriteWithUVWithOptimization(struct GLD_tdstViewportAttributes_ *p_stVpt, float xLeft, float xRight, float xTop, float xBottom, float xU0, float xU1, float xV0, float xV1, struct GLI_tdstMaterial_ *hMaterial);
+void GLI_vDraw2DSpriteWithUVWithOptimization(struct GLD_tdstViewportAttributes_ *p_stVpt, MTH_tdxReal xLeft, MTH_tdxReal xRight, MTH_tdxReal xTop, MTH_tdxReal xBottom, MTH_tdxReal xU0, MTH_tdxReal xU1, MTH_tdxReal xV0, MTH_tdxReal xV1, struct GLI_tdstMaterial_ *hMaterial);
 
 struct GLI_tdst2DUVValues_;
 struct GLI_tdstDrawSpriteList_;
@@ -122,20 +122,20 @@ void GLI_vDrawDelayedSprite(GLI_tdstSpriteToDraw *p_stSprite);
 void GLI_vDrawSpriteList(struct GLI_tdstDrawSpriteList_ *p_stList);
 
 long GLI_lCreateObjectVertexBuffers(struct GEO_tdstGeometricObject_ **d_hObjects, void **d_hRadiosities, void **d_pvTransitions, long lNbObjects, void *pvTransition, long lDeformed);
-extern unsigned char GLI_g_bLightingIsOff;
+extern ACP_tdxBool GLI_g_bLightingIsOff;
 extern long GLI_g_lCurrentVertexBuffer;
 extern IDirect3DVertexBuffer8 * GLI_g_p_stDynamicVertexBuffer;
 extern unsigned long GLI_g_ulNextSpriteVertex;
 extern unsigned long GLI_g_ulFirstSpriteVertex;
 
 typedef struct GLI_tdstScreenVertex_ {
-    float xX;
-    float xY;
-    float xZ;
-    float xRHW;
+    MTH_tdxReal xX;
+    MTH_tdxReal xY;
+    MTH_tdxReal xZ;
+    MTH_tdxReal xRHW;
     unsigned long ulColor;
-    float xU;
-    float xV;
+    MTH_tdxReal xU;
+    MTH_tdxReal xV;
 } GLI_tdstScreenVertex;
 
 typedef struct LifeBarStruct_ {

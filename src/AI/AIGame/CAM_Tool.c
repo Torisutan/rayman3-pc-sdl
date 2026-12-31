@@ -13,27 +13,27 @@
 #include "POS.h"
 
 
-float CAM_fn_xSetAngleInInterval02Pi(float _xAngle);
+MTH_tdxReal CAM_fn_xSetAngleInInterval02Pi(MTH_tdxReal _xAngle);
 
-__inline float MTH_xDotProduct3(float _x1, float _x2, float _y1, float _y2, float _z1, float _z2)
+__inline MTH_tdxReal MTH_xDotProduct3(MTH_tdxReal _x1, MTH_tdxReal _x2, MTH_tdxReal _y1, MTH_tdxReal _y2, MTH_tdxReal _z1, MTH_tdxReal _z2)
 {
-    float xRet;
+    MTH_tdxReal xRet;
     xRet = _x1 * _x2 + _y1 * _y2 + _z1 * _z2;
     return xRet;
 }
 
-__inline float CAM_M_xVectorGapProj(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
+__inline MTH_tdxReal CAM_M_xVectorGapProj(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
-    float xResult, xSqr, xZ, xY, xX;
+    MTH_tdxReal xResult, xSqr, xZ, xY, xX;
     xX = _p_stA->xX - _p_stB->xX; xY = _p_stA->xY - _p_stB->xY; xZ = _p_stA->xZ - _p_stB->xZ;
     MTH_SQR3_TO(xSqr, xX, xY, xZ);
     xResult = (float)sqrt((double)(xSqr));
     return xResult;
 }
 
-__inline float CAM_M_xVectorGapProjZ(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
+__inline MTH_tdxReal CAM_M_xVectorGapProjZ(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
-    float xResult, xSqr, xZ, xY, xX;
+    MTH_tdxReal xResult, xSqr, xZ, xY, xX;
     xZ = _p_stA->xZ - _p_stB->xZ; xY = _p_stA->xY - _p_stB->xY; xX = _p_stA->xX - _p_stB->xX;
     MTH_SQR3_TO(xSqr, xX, xY, xZ);
     xResult = (float)sqrt((double)(xSqr));
@@ -45,7 +45,7 @@ __inline void CAM_M_vCopyVectorRail(struct MTH3D_tdstVector_* _p_stDest, struct 
     MTH3D_M_vCopyVector(_p_stDest, _p_stSrc);
 }
 
-__inline float CAM_M_xSqrDot(struct MTH3D_tdstVector_* _p_stA)
+__inline MTH_tdxReal CAM_M_xSqrDot(struct MTH3D_tdstVector_* _p_stA)
 {
     return MTH_xDotProduct3(_p_stA->xX, _p_stA->xX, _p_stA->xY, _p_stA->xY, _p_stA->xZ, _p_stA->xZ);
 }
@@ -55,7 +55,7 @@ __inline void CAM_M_vSubVectorPlain(struct MTH3D_tdstVector_* _p_stDest, struct 
     _p_stDest->xX = _p_stA->xX - _p_stB->xX; _p_stDest->xY = _p_stA->xY - _p_stB->xY; _p_stDest->xZ = _p_stA->xZ - _p_stB->xZ;
 }
 
-__inline void CAM_M_vMulScalarPlain(struct MTH3D_tdstVector_* _p_stDest, float _xK, struct MTH3D_tdstVector_* _p_stA)
+__inline void CAM_M_vMulScalarPlain(struct MTH3D_tdstVector_* _p_stDest, MTH_tdxReal _xK, struct MTH3D_tdstVector_* _p_stA)
 {
     _p_stDest->xX = _xK * _p_stA->xX; _p_stDest->xY = _xK * _p_stA->xY; _p_stDest->xZ = _xK * _p_stA->xZ;
 }
@@ -65,15 +65,15 @@ __inline void CAM_M_vAddVectorPlain(struct MTH3D_tdstVector_* _p_stDest, struct 
     _p_stDest->xX = _p_stA->xX + _p_stB->xX; _p_stDest->xY = _p_stA->xY + _p_stB->xY; _p_stDest->xZ = _p_stA->xZ + _p_stB->xZ;
 }
 
-__inline float CAM_M_xDotPlain(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
+__inline MTH_tdxReal CAM_M_xDotPlain(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
     return MTH_xDotProduct3(_p_stA->xX, _p_stB->xX, _p_stA->xY, _p_stB->xY, _p_stA->xZ, _p_stB->xZ);
 }
 
-__inline float CAM_M_xVectorGapSqrRail(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
+__inline MTH_tdxReal CAM_M_xVectorGapSqrRail(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
-    float xResult;
-    float xZ, xY, xX;
+    MTH_tdxReal xResult;
+    MTH_tdxReal xZ, xY, xX;
     xZ = _p_stA->xZ - _p_stB->xZ; xY = _p_stA->xY - _p_stB->xY; xX = _p_stA->xX - _p_stB->xX;
     MTH_SQR3_TO(xResult, xX, xY, xZ);
     return xResult;
@@ -86,19 +86,19 @@ __inline void CAM_M_vSubVectorRail(struct MTH3D_tdstVector_* _p_stDest, struct M
 
 __inline void CAM_M_vNormalizeVectorRail(struct MTH3D_tdstVector_* _p_stV)
 {
-    float xNorm;
+    MTH_tdxReal xNorm;
     xNorm = MTH_xSqrt(MTH3D_M_xSqrVector(_p_stV)); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; _p_stV->xX = xNorm * _p_stV->xX; _p_stV->xY = xNorm * _p_stV->xY; _p_stV->xZ = xNorm * _p_stV->xZ; }
 }
 
-__inline void CAM_M_vMulAddVectorRail(struct MTH3D_tdstVector_* _p_stDest, float _xK, struct MTH3D_tdstVector_* _p_stV, struct MTH3D_tdstVector_* _p_stA)
+__inline void CAM_M_vMulAddVectorRail(struct MTH3D_tdstVector_* _p_stDest, MTH_tdxReal _xK, struct MTH3D_tdstVector_* _p_stV, struct MTH3D_tdstVector_* _p_stA)
 {
     _p_stDest->xX = _p_stA->xX + _xK * _p_stV->xX; _p_stDest->xY = _p_stA->xY + _xK * _p_stV->xY; _p_stDest->xZ = _p_stA->xZ + _xK * _p_stV->xZ;
 }
 
-__inline unsigned char CAM_fn_bPersoIsMovingInline(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stMove)
+__inline ACP_tdxBool CAM_fn_bPersoIsMovingInline(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stMove)
 {
     struct MTH3D_tdstVector_ stMove;
-    float xNorm;
+    MTH_tdxReal xNorm;
 
     CAM_fn_vAverageSpeed(_p_stStruct->hCineinfo, CAM_g_stCameraConstants.xAverageForComputeLinearSpeed, &stMove);
     xNorm = MTH_xSqrt(MTH3D_M_xSqrVector(&stMove));
@@ -212,9 +212,9 @@ ACP_tdxBool CAM_fn_bPersoIsMoving(struct CAM_tdstUpdateCamera_* _p_stStruct, str
     return 0;
 }
 
-ACP_tdxBool CAM_fn_bPersoIsTurning(struct HIE_tdstSuperObject_* _h_SuperObjPerso, float* _p_xAngularSpeed)
+ACP_tdxBool CAM_fn_bPersoIsTurning(struct HIE_tdstSuperObject_* _h_SuperObjPerso, MTH_tdxReal * _p_xAngularSpeed)
 {
-    float xAngle;
+    MTH_tdxReal xAngle;
     struct DNM_stReport* p_stReport;
     struct DNM_stDynamics* p_stDynamics;
     struct tdstDynam_* h_Dynam;
@@ -332,7 +332,7 @@ double CAM_fn_xComputeRotation(struct MTH3D_tdstVector_* _p_stDestVector, struct
     return (MTH_M_xACos(xCos));
 }
 
-ACP_tdxBool CAM_fn_bEqualVectorWithEpsilon(struct MTH3D_tdstVector_* _p_stVector1, struct MTH3D_tdstVector_* _p_stVector2, float _xEpsilon)
+ACP_tdxBool CAM_fn_bEqualVectorWithEpsilon(struct MTH3D_tdstVector_* _p_stVector1, struct MTH3D_tdstVector_* _p_stVector2, MTH_tdxReal _xEpsilon)
 {
     struct MTH3D_tdstVector_ stDiffVector;
     MTH_tdxReal xDist;
@@ -365,7 +365,7 @@ void CAM_fn_vCheckValidityOfComputedAngles(struct tdstInternalStructurCineinfo_*
     *_p_xVerticalAngle = CAM_fn_xSetAngleInInterval02Pi(*_p_xVerticalAngle);
 }
 
-void CAM_fn_vComputeAnglesBetweenTwoVectors(struct tdstInternalStructurCineinfo_* _hCineinfoWork, struct MTH3D_tdstVector_* _p_stOrgVector, struct MTH3D_tdstVector_* _p_stDestVector, float* _p_xHorizontalAngle, float* _p_xVerticalAngle, struct MTH3D_tdstVector_* _p_stRefAxisZ)
+void CAM_fn_vComputeAnglesBetweenTwoVectors(struct tdstInternalStructurCineinfo_* _hCineinfoWork, struct MTH3D_tdstVector_* _p_stOrgVector, struct MTH3D_tdstVector_* _p_stDestVector, MTH_tdxReal * _p_xHorizontalAngle, MTH_tdxReal * _p_xVerticalAngle, struct MTH3D_tdstVector_* _p_stRefAxisZ)
 {
     *_p_xHorizontalAngle = CAM_fn_xComputeHorizontalAngle(_p_stOrgVector, _p_stDestVector, _p_stRefAxisZ);
     *_p_xVerticalAngle = CAM_fn_xComputeVerticalAngle(_p_stOrgVector, _p_stDestVector, _p_stRefAxisZ);
@@ -373,7 +373,7 @@ void CAM_fn_vComputeAnglesBetweenTwoVectors(struct tdstInternalStructurCineinfo_
     CAM_fn_vCheckValidityOfComputedAngles(_hCineinfoWork, _p_xHorizontalAngle, _p_xVerticalAngle);
 }
 
-float CAM_fn_xSetAngleInIntervalPiPi(float _xAngle)
+MTH_tdxReal CAM_fn_xSetAngleInIntervalPiPi(MTH_tdxReal _xAngle)
 {
     if (MTH_M_bGreater(_xAngle, MTH_C_Pi))
         return (MTH_M_xSub(_xAngle, MTH_C_2Pi));
@@ -383,7 +383,7 @@ float CAM_fn_xSetAngleInIntervalPiPi(float _xAngle)
         return (_xAngle);
 }
 
-float CAM_fn_xSetAngleInInterval02Pi(float _xAngle)
+MTH_tdxReal CAM_fn_xSetAngleInInterval02Pi(MTH_tdxReal _xAngle)
 {
     if (_xAngle < 0.0f)
         return (_xAngle + 6.2831855f);

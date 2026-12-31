@@ -10,10 +10,10 @@ typedef struct GLI_tdstRenderStates_
 {
     unsigned long ulSrcBlend;
     unsigned long ulDestBlend;
-    float xCullMode;
+    MTH_tdxReal xCullMode;
     unsigned long ulAmbient;
-    float xFogStart;
-    float xFogEnd;
+    MTH_tdxReal xFogStart;
+    MTH_tdxReal xFogEnd;
     unsigned long ulFogColor;
     unsigned long ulZFunc;
     unsigned long ulAmbientMaterialSource;
@@ -34,8 +34,8 @@ typedef struct GLI_tdstTextureStage_
     unsigned long a6_ulState[6];
     unsigned long ulAddressU;
     unsigned long ulAddressV;
-    float xTextureTransformFlags;
-    float xTexCoordIndex;
+    MTH_tdxReal xTextureTransformFlags;
+    MTH_tdxReal xTexCoordIndex;
     IDirect3DTexture8 *p_stTexture;
 } GLI_tdstTextureStage;
 

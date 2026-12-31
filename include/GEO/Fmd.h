@@ -1,11 +1,12 @@
 #ifndef __GEO_FMD_H__
 #define __GEO_FMD_H__
+#include "MTH/MTH_Real.h"
 
 struct GLI_tdstMaterial_;
 
 struct ACP_tdst2DUVValues_ {
-    float xU;
-    float xV;
+    MTH_tdxReal xU;
+    MTH_tdxReal xV;
 };
 
 struct GEO_tdstFaceMapDescriptor_ {

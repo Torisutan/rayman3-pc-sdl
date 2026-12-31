@@ -26,7 +26,7 @@ unsigned long GAM_g_ulMai = 0;
 unsigned int g_uiAnotherRandom;
 struct _stTimerCount g_stRealTimerCountPaused;
 struct _stTimerCount g_stRealTimerCount;
-float GAM_g_a_xMat[5];
+MTH_tdxReal GAM_g_a_xMat[5];
 
 void fn_vReinitEngineClock(void)
 {
@@ -53,10 +53,10 @@ void __cdecl fn_vInitFrameLenght(void)
 
 unsigned int fn_ulDetermineUsefulDT(void)
 {
-    float xAverage;
-    float xResult;
+    MTH_tdxReal xAverage;
+    MTH_tdxReal xResult;
     unsigned long i;
-    float xFrameLengthInMs;
+    MTH_tdxReal xFrameLengthInMs;
     int lResult;
 
     xFrameLengthInMs = 1000.0f * g_stEngineStructure.stEngineTimer.xFrameLength;

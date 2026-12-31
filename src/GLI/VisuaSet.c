@@ -43,7 +43,7 @@ struct GEO_tdstVisualSet_* GLI_p_stCreateTMPVisualSet(long lNbLOD)
     return (p_stLocalVS);
 }
 
-void GLI_vGetVisualSetLOD(struct GEO_tdstVisualSet_* p_stVisualSet, long lNumberOfLodToGet, float* p_xThreshold, struct GEO_tdstGeometricObject_** h_stObject)
+void GLI_vGetVisualSetLOD(struct GEO_tdstVisualSet_* p_stVisualSet, long lNumberOfLodToGet, MTH_tdxReal * p_xThreshold, struct GEO_tdstGeometricObject_** h_stObject)
 {
     if (lNumberOfLodToGet < p_stVisualSet->xNbLodDefinitions)
     {
@@ -65,7 +65,7 @@ int GLI_lGetVisualSetNumbertOfLOD(struct GEO_tdstVisualSet_* p_stVisualSet)
     return p_stVisualSet->xNbLodDefinitions;
 }
 
-struct GEO_tdstGeometricObject_* GLI_hGetVisualSetGeometricForADistance(struct GEO_tdstVisualSet_* p_stVSE, float xThreshold)
+struct GEO_tdstGeometricObject_* GLI_hGetVisualSetGeometricForADistance(struct GEO_tdstVisualSet_* p_stVSE, MTH_tdxReal xThreshold)
 {
     long i;
 
@@ -84,7 +84,7 @@ struct GEO_tdstGeometricObject_* GLI_hGetVisualSetGeometricForADistance(struct G
 void GLI_lSendVisualSetToViewportWithRLI2(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstVisualSet_ *p_stVisualSet, struct MTH3D_tdstVector_ *p_xCenter, int lDrawModeMask, ACP_tdxHandleToRadiosity hISI)
 {
     struct MTH3D_tdstVector_ stVector;
-    float xDistance;
+    MTH_tdxReal xDistance;
     short xLOD;
 
     GLI_xSetRLIForNextObjectToDraw(NULL, NULL);
@@ -119,7 +119,7 @@ void GLI_lSendVisualSetToViewportWithRLI2(struct GLD_tdstViewportAttributes_ *p_
 void GLI_lSendVisualSetToViewportWithRLI2Flag(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstVisualSet_ *p_stVisualSet, struct MTH3D_tdstVector_ *p_xCenter, int lDrawModeMask, ACP_tdxHandleToRadiosity hISI, unsigned int ulSuperObjectFlag)
 {
     struct MTH3D_tdstVector_ stVector;
-    float xDistance;
+    MTH_tdxReal xDistance;
     short xLOD;
 
     GLI_xSetRLIForNextObjectToDraw(NULL, NULL);
@@ -151,10 +151,10 @@ void GLI_lSendVisualSetToViewportWithRLI2Flag(struct GLD_tdstViewportAttributes_
         GLI_xSendObjectToViewportWithLightsFlag(p_stVpt, p_stVisualSet->d_p_stLodDefinitions[xLOD].p_stGeometricObject, lDrawModeMask, ulSuperObjectFlag);
 }
 
-void GLI_lSendVisualSetToViewportBV2(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstVisualSet_ *p_stVisualSet, struct MTH3D_tdstVector_ *p_xCenter, float xRadiusOfSphere, int lDrawModeMask)
+void GLI_lSendVisualSetToViewportBV2(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstVisualSet_ *p_stVisualSet, struct MTH3D_tdstVector_ *p_xCenter, MTH_tdxReal xRadiusOfSphere, int lDrawModeMask)
 {
     struct MTH3D_tdstVector_ stVector;
-    float xDistance;
+    MTH_tdxReal xDistance;
     long xLOD;
 
     GLI_xSetRLIForNextObjectToDraw(NULL, NULL);
@@ -184,7 +184,7 @@ void GLI_lSendVisualSetToViewportBV2(struct GLD_tdstViewportAttributes_ *p_stVpt
 void GLI_lSendVisualSetToViewport2(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstVisualSet_ *p_stVisualSet, struct MTH3D_tdstVector_ *p_xCenter, int lDrawModeMask)
 {
     struct MTH3D_tdstVector_ stVector;
-    float xDistance;
+    MTH_tdxReal xDistance;
     long xLOD;
 
     if (p_stVisualSet->xType == 0)
@@ -210,7 +210,7 @@ ACP_tdxHandleToRadiosity GLI_hGetRLI(struct GEO_tdstVisualSet_* hVisualSet, unsi
     return NULL;
 }
 
-void* GLI_hComputeBlendRLI(struct GEO_tdstVisualSet_* hVisualSet, unsigned char ucIndex1, unsigned char ucIndex2, short xNumISILOD, float xPercent)
+void* GLI_hComputeBlendRLI(struct GEO_tdstVisualSet_* hVisualSet, unsigned char ucIndex1, unsigned char ucIndex2, short xNumISILOD, MTH_tdxReal xPercent)
 {
     if ((ucIndex1 < hVisualSet->lNumberOfRLI) && (ucIndex2 < hVisualSet->lNumberOfRLI))
         return ISI_hComputeBlendRLI(hVisualSet->d_hRLI[ucIndex1], hVisualSet->d_hRLI[ucIndex2], xNumISILOD, xPercent);

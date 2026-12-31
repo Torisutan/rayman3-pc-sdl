@@ -1,6 +1,7 @@
 #ifndef _D3D8_H_
 #define _D3D8_H_
 
+#include "MTH/MTH_Real.h"
 #include <windows.h>
 #include <objbase.h>
 #include <limits.h>
@@ -394,9 +395,9 @@ typedef struct _D3DCOLORVALUE
 } D3DCOLORVALUE;
 typedef struct _D3DVECTOR
 {
-    float x;
-    float y;
-    float z;
+    MTH_tdxReal x;
+    MTH_tdxReal y;
+    MTH_tdxReal z;
 } D3DVECTOR;
 
 typedef struct _D3DLIGHT8

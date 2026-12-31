@@ -1,6 +1,7 @@
 #ifndef __FIL_SPECIF_PC_CONCATFILE_H__
 #define __FIL_SPECIF_PC_CONCATFILE_H__
 
+#include "acp_base.h"
 #include <stdio.h>
 
 struct FIL_tdstConcatFile_;
@@ -22,8 +23,8 @@ struct FIL_tdstConcatFile_
 
     unsigned long ulNumberOfPath;
     unsigned long ulNumberOfFile;
-    unsigned char bUseXorCode;
-    unsigned char bUseCheckSum;
+    ACP_tdxBool bUseXorCode;
+    ACP_tdxBool bUseCheckSum;
 
     unsigned char ucPathXorCode;
     unsigned char ucPathCheckSum;
@@ -34,9 +35,9 @@ struct FIL_tdstConcatFile_
 
 struct FIL_tdstFileInConcatFile_
 {
-    unsigned char bUseConcatFile;
-    unsigned char bTestCheckSum;
-    unsigned char bCacheIsEmpty;
+    ACP_tdxBool bUseConcatFile;
+    ACP_tdxBool bTestCheckSum;
+    ACP_tdxBool bCacheIsEmpty;
     FILE *p_stFile;
 
     unsigned long ulFileLength;

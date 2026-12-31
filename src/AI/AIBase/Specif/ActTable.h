@@ -1,6 +1,7 @@
 #ifndef __AI_AIBASE_SPECIF_ACTTABLE_H__
 #define __AI_AIBASE_SPECIF_ACTTABLE_H__
 
+#include "acp_base.h"
 #include "AI/AIBase/ActParam.h"
 
 struct tdstIntelligence_;
@@ -9,9 +10,9 @@ struct tdstNodeInterpret_;
 struct tdstActionTableEntry_ {
     struct tdstActionParam_ stActionParam;
     struct tdstNodeInterpret_* p_stNode;
-    unsigned char bUsed;
+    ACP_tdxBool bUsed;
     unsigned char ucNumRule;
-    unsigned char bUseDefaultActionReturn;
+    ACP_tdxBool bUseDefaultActionReturn;
     unsigned char ucNewActionReturn;
 };
 

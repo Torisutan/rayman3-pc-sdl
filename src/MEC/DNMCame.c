@@ -239,10 +239,10 @@ void __cdecl DNM_fn_vDynamicsCameraPositionParsing (
 	MTH3D_M_vAddVector(_p_stDestPos, _p_stActualPos, _p_stShiftingResult);
 }
 
-float DNM_fn_xDynamicsCameraAngleParsing(float _xSpeed, float _xIncSpeed, float _xDecSpeed, float _xRequestAngle, float _xLastAngle, signed char _cIgnoreParsing, signed char _cIgnoreInertia)
+MTH_tdxReal DNM_fn_xDynamicsCameraAngleParsing(MTH_tdxReal _xSpeed, MTH_tdxReal _xIncSpeed, MTH_tdxReal _xDecSpeed, MTH_tdxReal _xRequestAngle, MTH_tdxReal _xLastAngle, signed char _cIgnoreParsing, signed char _cIgnoreInertia)
 {
-    float xAngle;
-    float xRetAngle;
+    MTH_tdxReal xAngle;
+    MTH_tdxReal xRetAngle;
 
     if (_cIgnoreParsing || _xRequestAngle < 0.001f)
     {

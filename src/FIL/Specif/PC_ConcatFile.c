@@ -16,7 +16,7 @@
 struct FIL_tdstRiffChunk_ FIL_g_stRiffChunk;
 struct FIL_tdstRiffHeader_ FIL_g_stRiffHeader;
 
-unsigned char FIL_g_bBigFileIsReopened;
+ACP_tdxBool FIL_g_bBigFileIsReopened;
 
 void FIL_fn_vLoadGF(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 void FIL_fn_vLoadTGA(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
@@ -802,7 +802,7 @@ void __cdecl fn_vDestroyConcatFileHandle(struct FIL_tdstConcatFile_* hConcatFile
 
 unsigned char __cdecl FIL_fn_bSetConcatPathElement(struct FIL_tdstConcatFile_ *hConcatFile, unsigned long ulPathNumber, char *p_szPathName)
 {
-    unsigned char bResult;
+    ACP_tdxBool bResult;
 
     bResult = 0;
     if (ulPathNumber < hConcatFile->ulNumberOfPath)
@@ -816,7 +816,7 @@ unsigned char __cdecl FIL_fn_bSetConcatPathElement(struct FIL_tdstConcatFile_ *h
 
 unsigned char __cdecl FIL_fn_bSetConcatFileElement(struct FIL_tdstConcatFile_ *hConcatFile, unsigned long ulFileNumber, char *p_szFileName)
 {
-    unsigned char bResult;
+    ACP_tdxBool bResult;
 
     bResult = 0;
     if (ulFileNumber < hConcatFile->ulNumberOfFile)
@@ -1020,7 +1020,7 @@ struct FIL_tdstFileInConcatFile_ *__cdecl FIL_fn_hOpenFileInConcatFile(
     char *p_szPath,
     char *p_szFilename)
 {
-    unsigned char bFound;
+    ACP_tdxBool bFound;
     char *pcBasename;
     char *pcSlash;
     struct FIL_tdstFileInConcatFile_ *pHandle;

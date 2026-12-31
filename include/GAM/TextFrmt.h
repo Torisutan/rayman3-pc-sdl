@@ -24,16 +24,16 @@ struct stTfmtLineResults_ {
 };
 
 struct stTfmtStatus_ {
-    float xScreenWidth;
-    float xBaseCharX;
-    float xBaseCharZ;
-    float xBaseToAddX;
-    float xRandomPosRadius;
-    float xCharWidth;
-    float xLineHeight;
-    float xCharZoom;
-    float xCurCharZoom;
-    float xCurCharWidth;
+    MTH_tdxReal xScreenWidth;
+    MTH_tdxReal xBaseCharX;
+    MTH_tdxReal xBaseCharZ;
+    MTH_tdxReal xBaseToAddX;
+    MTH_tdxReal xRandomPosRadius;
+    MTH_tdxReal xCharWidth;
+    MTH_tdxReal xLineHeight;
+    MTH_tdxReal xCharZoom;
+    MTH_tdxReal xCurCharZoom;
+    MTH_tdxReal xCurCharWidth;
     struct tdstObjectsTablesList_* hSourceObjectTable;
     signed char cJustificationMode;
 };
@@ -47,21 +47,21 @@ extern unsigned int TFMT_ga_ulNbScale;
 extern int g_bFreeTextAfficheBlocs[30];
 
 void TEXT_vComputeLengthOgString(char* p_szString, struct stTfmtStatus_* p_stStatus);
-long TFMT_lProcessFormater(struct stTfmtStatus_ *p_stStatus, char *szString, unsigned char *p_bLineBreak, unsigned char *p_bStartLine);
-char* TFMT_pszReadNextChar(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, char* _pszCurrentChar, unsigned char* _p_ucReturnedChar, unsigned char* _p_bLineBreak);
-char* TFMT_pszReadNextChar2(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, char* _pszCurrentChar, unsigned char* _p_ucReturnedChar, unsigned char* _p_bLineBreak, int bDisplayFullString, short* wCurrentChar, unsigned int* ulEvent, unsigned long ** ulDelay, short* wCurrentChar4Channels, unsigned short* p_uwIndexOfChar);
+long TFMT_lProcessFormater(struct stTfmtStatus_ *p_stStatus, char *szString, ACP_tdxBool *p_bLineBreak, ACP_tdxBool *p_bStartLine);
+char* TFMT_pszReadNextChar(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, char* _pszCurrentChar, unsigned char* _p_ucReturnedChar, ACP_tdxBool * _p_bLineBreak);
+char* TFMT_pszReadNextChar2(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, char* _pszCurrentChar, unsigned char* _p_ucReturnedChar, ACP_tdxBool * _p_bLineBreak, int bDisplayFullString, short* wCurrentChar, unsigned int* ulEvent, unsigned long ** ulDelay, short* wCurrentChar4Channels, unsigned short* p_uwIndexOfChar);
 void TFMT_ucClearNumberOfCurrentTextAffiche(struct HIE_tdstSuperObject_* p_SuperObjPersoTreated);
 unsigned char TFMT_ucNumberOfCurrentTextAffiche(struct HIE_tdstSuperObject_* p_SuperObjPersoTreated);
 unsigned char TFMT_ucSetNumber4CurrentTextAffiche(void);
-unsigned short TFMT_uwGetNbCharsFillingALine(struct stTfmtStatus_* p_stStatus, struct HIE_tdstSuperObject_* hSuperObjPerso, char* pszText, float* p_xActualWidth);
+unsigned short TFMT_uwGetNbCharsFillingALine(struct stTfmtStatus_* p_stStatus, struct HIE_tdstSuperObject_* hSuperObjPerso, char* pszText, MTH_tdxReal * p_xActualWidth);
 void TFMT_vChangeLetter(struct HIE_tdstSuperObject_* hSuperObjPerso, unsigned char ucPosLetter, unsigned char ucLetter);
 void TFMT_vInitTextAfficheStructure(void);
-void TFMT_vSetDefaultValuesCharacter(float _xCharWidth, float _xLineHeight, float _xCharZoom);
+void TFMT_vSetDefaultValuesCharacter(MTH_tdxReal _xCharWidth, MTH_tdxReal _xLineHeight, MTH_tdxReal _xCharZoom);
 void TFMT_vUpdateScaleTable(char* szText);
 void TFMT_vUpdateSpacingTable(char* szText);
-short TFMT_wPositionModulesAccordingToText(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, char* _pszText, int _lStart, int _lEnd, float _xScreenWidth, struct stTfmtLineResults_* _d_stLineResults, short _wNbLines);
-unsigned int TFMT_wPositionModulesAccordingToText2(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, char* _pszText, int _lStart, int _lEnd, unsigned char* bFirstTimeZ, short* pwCurrentChar, unsigned long * ulDelay);
-void fn_vImplementChannelUpdate(struct HIE_tdstSuperObject_* _hSuperObjPerso, short _wCurrentChar4Channels, short _wSourceObject, float _xBaseCharX, float _xBaseCharZ, float _xCurCharWidth, float _xRandomPosRadius, float _xCurCharZoom);
+short TFMT_wPositionModulesAccordingToText(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, char* _pszText, int _lStart, int _lEnd, MTH_tdxReal _xScreenWidth, struct stTfmtLineResults_* _d_stLineResults, short _wNbLines);
+unsigned int TFMT_wPositionModulesAccordingToText2(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, char* _pszText, int _lStart, int _lEnd, ACP_tdxBool * bFirstTimeZ, short* pwCurrentChar, unsigned long * ulDelay);
+void fn_vImplementChannelUpdate(struct HIE_tdstSuperObject_* _hSuperObjPerso, short _wCurrentChar4Channels, short _wSourceObject, MTH_tdxReal _xBaseCharX, MTH_tdxReal _xBaseCharZ, MTH_tdxReal _xCurCharWidth, MTH_tdxReal _xRandomPosRadius, MTH_tdxReal _xCurCharZoom);
 
 void fn_vImplementFirstTimeChannelCreation(struct tdst3dData_* h_Current3dData, unsigned short uwNbChannels);
 #define TFMT_MAX_WIDTHTABLEELMENT 256
@@ -73,9 +73,9 @@ __inline struct HIE_tdstSuperObject_* fn_hGetChannelSuperObject(struct tdst3dDat
 }
 
 struct tdstDefaultValuesForCharacter_ {
-    float m_xCharWidth;
-    float m_xLineHeight;
-    float m_xCharZoom;
+    MTH_tdxReal m_xCharWidth;
+    MTH_tdxReal m_xLineHeight;
+    MTH_tdxReal m_xCharZoom;
 };
 
 #endif

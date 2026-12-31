@@ -1,6 +1,7 @@
 #ifndef __GAM_OBJINIT_H__
 #define __GAM_OBJINIT_H__
 
+#include "acp_base.h"
 #include "GAM/STRUCTUR/Objects.h"
 
 struct HIE_tdstSuperObject_;
@@ -12,8 +13,8 @@ extern struct tdstStructureHandleFunction_ g_a_stStructureHandleFunction[12];
 extern unsigned char g_ucGameModuleId;
 
 void fn_vDestroyAllHierarchy(struct HIE_tdstSuperObject_* p_stSuperObject);
-unsigned char GAM_fn_bIsActorToLoad(unsigned char ucActorId);
-unsigned char GAM_fn_bIsFamilyToLoad(unsigned char ucFamilyId);
+ACP_tdxBool GAM_fn_bIsActorToLoad(unsigned char ucActorId);
+ACP_tdxBool GAM_fn_bIsFamilyToLoad(unsigned char ucFamilyId);
 void GAM_fn_vInitActorsToLoad(void);
 void GAM_fn_vInitFamiliesToLoad(void);
 void GAM_fn_vSetActorToLoad(struct tdstEngineObject_* p_stEngineObject);

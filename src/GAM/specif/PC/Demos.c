@@ -18,7 +18,7 @@
 #include "GLI/Specif/PC_TextureFormat.h"
 
 
-__inline void MTH4D_vSetVector(struct MTH4D_tdstVector_ *_p_stDest, float _xX, float _xY, float _xZ, float _xW);
+__inline void MTH4D_vSetVector(struct MTH4D_tdstVector_ *_p_stDest, MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ, MTH_tdxReal _xW);
 
 #define DEMO_FLAG_NEW_ENGINE_FRAME      0x0001
 #define DEMO_FLAG_STATE_CHANGE          0x0002
@@ -66,7 +66,7 @@ unsigned char *g_aRemindedMoveModule[20];
 unsigned long g_ulDEMO_StartDEMO_EngineTimerCount;
 struct HIE_tdstSuperObject_* gp_stDynamicWorld;
 
-__inline short fn_sCompressNumber(float xValue)
+__inline short fn_sCompressNumber(MTH_tdxReal xValue)
 {
     char szBuffer[80];
     unsigned int ulValue;
@@ -147,7 +147,7 @@ __inline float fn_fUncompressNumber(short sValue)
     return *(float *)&ulValue;
 }
 
-__inline void MTH4D_vMulScalarVector(struct MTH4D_tdstVector_ *_p_stDest, float _xScalar, struct MTH4D_tdstVector_ *_p_stVector)
+__inline void MTH4D_vMulScalarVector(struct MTH4D_tdstVector_ *_p_stDest, MTH_tdxReal _xScalar, struct MTH4D_tdstVector_ *_p_stVector)
 {
     MTH3D_M_vMulScalarVector(_p_stDest, _xScalar, _p_stVector);
     _p_stDest->xW = 1.0f;
@@ -193,7 +193,7 @@ void fn_vDemoReadCompressedTransform(struct tdstDemoCompressedTransform_* _p_stC
     {
         struct MTH4D_tdstMatrix_ stMatrix;
         struct MTH4D_tdstVector_ *p_stVector;
-        float xTemp;
+        MTH_tdxReal xTemp;
 
         memcpy(&_p_stCompressedTransform->a_sCoef[12], gp_DEMO_CurrentPosInMemory, 6);
         gp_DEMO_CurrentPosInMemory += 6;
@@ -236,9 +236,9 @@ void fn_vDemoReadCompressedTransform(struct tdstDemoCompressedTransform_* _p_stC
     case eDemoTransform_RotationAndUniformScale:
     {
         struct MTH4D_tdstMatrix_ stMatrix;
-        float xScale;
+        MTH_tdxReal xScale;
         struct MTH4D_tdstVector_ *p_stVector;
-        float xTemp;
+        MTH_tdxReal xTemp;
 
         memcpy(&_p_stCompressedTransform->a_sCoef[12], gp_DEMO_CurrentPosInMemory, 6);
         gp_DEMO_CurrentPosInMemory += 6;
@@ -557,7 +557,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         struct MTH3D_tdstVector_ stPosition;
         struct MTH3D_tdstVector_ stDirection;
         short a3_fCompressedVector[3];
-        float xParameter;
+        MTH_tdxReal xParameter;
         void *hVisualMaterial;
 
         memcpy(&uwShort, gp_DEMO_CurrentPosInMemory, 2);
@@ -633,9 +633,9 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         long l2;
         long l3;
         struct MTH3D_tdstVector_ stV;
-        float x1;
-        float x2;
-        float x3;
+        MTH_tdxReal x1;
+        MTH_tdxReal x2;
+        MTH_tdxReal x3;
 
         memcpy(&ucSubCommand, gp_DEMO_CurrentPosInMemory, 1);
         gp_DEMO_CurrentPosInMemory += 1;
@@ -819,7 +819,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         long NumeroVp;
         long iStringNumber;
         unsigned long ulStringLen;
-        float xParameter;
+        MTH_tdxReal xParameter;
         long hText;
         struct MTH3D_tdstVector_ stPosition;
         char *p_szString;
@@ -1027,7 +1027,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         short wSO_Number;
         unsigned short u16Type;
         short s16CompressedFloat;
-        float xParameter;
+        MTH_tdxReal xParameter;
         struct MAT_tdstTransformation_ stRotationMatrix;
         struct MAT_tdstTransformation_ *hMatrix;
         struct HIE_tdstSuperObject_ *hSpo;
@@ -1073,7 +1073,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         unsigned short u16SubAnim;
         unsigned short u16LoopAndFlags;
         short s16Frame;
-        unsigned char bMerge;
+        ACP_tdxBool bMerge;
         unsigned long ulLoop;
         struct tdstDemoSOList_ *p_stListElement;
         long i;
@@ -1144,7 +1144,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     {
         unsigned char ucListIndex;
         unsigned char ucCharIndex;
-        unsigned char bActivate;
+        ACP_tdxBool bActivate;
 
         memcpy(&ucListIndex, gp_DEMO_CurrentPosInMemory, 1);
         gp_DEMO_CurrentPosInMemory += 1;
@@ -1159,7 +1159,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     {
         short wSO_Number;
         unsigned char ucBitIndex;
-        unsigned char bSetOrClear;
+        ACP_tdxBool bSetOrClear;
         unsigned long ulMask;
         unsigned long ulCurrentBits;
         struct tdstStandardGame_ *hStdGame;
@@ -1201,7 +1201,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         unsigned short uwFirstFrameInWantedState;
         unsigned short u16NbFrames;
         short s16CompressedNLParameter;
-        float xNLParameter;
+        MTH_tdxReal xNLParameter;
         struct HIE_tdstSuperObject_ *hSO;
         struct tdstState_ *h_PreviousState;
         struct tdstState_ *h_WantedState;
@@ -1341,10 +1341,10 @@ void DEMO_fn_vReadAlwaysActivationDesactivation(struct HIE_tdstSuperObject_* hSO
     }
 }
 
-__inline float MTH4D_fn_xSqrVector(struct MTH4D_tdstVector_ *_p_stVector)
+__inline MTH_tdxReal MTH4D_fn_xSqrVector(struct MTH4D_tdstVector_ *_p_stVector)
 {
-    float xX, xY, xZ;
-    float xResult;
+    MTH_tdxReal xX, xY, xZ;
+    MTH_tdxReal xResult;
 
     xX = _p_stVector->xX;
     xY = _p_stVector->xY;
@@ -1384,8 +1384,8 @@ void DEMO_fn_vGetACompleteCharacterPosition(struct HIE_tdstSuperObject_ *hSO)
     struct tdst3dData_ *h3dData;
     struct MAT_tdstTransformation_ *hMatrix;
     struct tdstState_ *p_stTmpState;
-    unsigned char bNoDisplay;
-    unsigned char bIsCamera;
+    ACP_tdxBool bNoDisplay;
+    ACP_tdxBool bIsCamera;
     int lOldConstantSpeed;
     long i;
 
@@ -1545,7 +1545,7 @@ struct tdstDemoSOList_ *DEMO_p_stFindSO(struct HIE_tdstSuperObject_ *_hSuperObje
     return NULL;
 }
 
-unsigned char DEMO_fn_bUpdateDynamicHierarchy(void)
+ACP_tdxBool DEMO_fn_bUpdateDynamicHierarchy(void)
 {
     unsigned long ulDEMO_ElapsedEngineTimerCount;
     int iEndOfUpdate;
@@ -1703,7 +1703,7 @@ void DEMO_fn_vDesInitGame(void)
     DEMO_fn_vForgetSOList();
 }
 
-__inline void MTH4D_vSetVector(struct MTH4D_tdstVector_ *_p_stDest, float _xX, float _xY, float _xZ, float _xW)
+__inline void MTH4D_vSetVector(struct MTH4D_tdstVector_ *_p_stDest, MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ, MTH_tdxReal _xW)
 {
     _p_stDest->xX = _xX;
     _p_stDest->xY = _xY;

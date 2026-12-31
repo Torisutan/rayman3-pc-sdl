@@ -13,7 +13,7 @@
 
 struct GEO_tdstElementSpheres_ *GEO_p_stAllocElementSpheres(ACP_tdxIndex xNbSpheres);
 
-float GEO_xGetZFar(void)
+MTH_tdxReal GEO_xGetZFar(void)
 {
     return GEO_g_xZFar;
 }
@@ -28,7 +28,7 @@ void GEO_vGetVisualMaterialOfIndexedTriangles(
              d_stListOfElements[hElement]) -> hVisualMaterial ;
 }
 
-struct GEO_tdstElementIndexedTriangles_* GEO_p_stAllocElementIndexedTriangles(ACP_tdxIndex xNbFaces, ACP_tdxIndex xNbElementUV, short xNbUVStages)
+struct GEO_tdstElementIndexedTriangles_* GEO_p_stAllocElementIndexedTriangles(ACP_tdxIndex xNbFaces, ACP_tdxIndex xNbElementUV, ACP_tdxIndex xNbUVStages)
 {
     struct GEO_tdstElementIndexedTriangles_* p_stLocalElement;
 
@@ -103,12 +103,12 @@ void GEO_vSetCenterPointOfIndexedSphere(ACP_tdxHandleOfObject hObject, ACP_tdxHa
     ((short*)pc)[iIndex = (int)xNumberOfSphere * 6] = xIndexOfPoint;
 }
 
-void GEO_vSetRadiusOfIndexedSphere(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xNumberOfSphere, float xRadius)
+void GEO_vSetRadiusOfIndexedSphere(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xNumberOfSphere, MTH_tdxReal xRadius)
 {
     (*(struct GEO_tdstElementSpheres_***)&hObject->d_stListOfElements)[hElement]->d_stListOfSpheres[xNumberOfSphere].xRadius = xRadius;
 }
 
-void GEO_vSetVisualMaterialOfIndexedSphere(struct GEO_tdstGeometricObject_* hObject, short hElement, short xNumberOfSphere, struct GLI_tdstMaterial_* hVisualMaterial)
+void GEO_vSetVisualMaterialOfIndexedSphere(struct GEO_tdstGeometricObject_* hObject, short hElement, ACP_tdxIndex xNumberOfSphere, struct GLI_tdstMaterial_* hVisualMaterial)
 {
     char* pc;
     int iIndex;
@@ -160,7 +160,7 @@ void GEO_vSetPointsOfIndexedCone(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfE
     ((short *)((char *)(*(struct GEO_tdstElementCones_***)&hObject->d_stListOfElements)[hElement]->d_stListOfCones + 2))[xNumberOfCone * 6] = xBasePoint;
 }
 
-void GEO_vSetRadiusOfIndexedCone(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xNumberOfCone, float xRadius)
+void GEO_vSetRadiusOfIndexedCone(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xNumberOfCone, MTH_tdxReal xRadius)
 {
     char* pc;
     int iIndex;
@@ -170,7 +170,7 @@ void GEO_vSetRadiusOfIndexedCone(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfE
     ((float*)pc)[iIndex = (int)xNumberOfCone * 3] = xRadius;
 }
 
-void GEO_vSetVisualMaterialOfIndexedCone(struct GEO_tdstGeometricObject_* hObject, short hElement, short xNumberOfCone, struct GLI_tdstMaterial_* hVisualMaterial)
+void GEO_vSetVisualMaterialOfIndexedCone(struct GEO_tdstGeometricObject_* hObject, short hElement, ACP_tdxIndex xNumberOfCone, struct GLI_tdstMaterial_* hVisualMaterial)
 {
     char* pc;
     int iIndex;

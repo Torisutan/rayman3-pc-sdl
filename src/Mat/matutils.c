@@ -1,13 +1,13 @@
 #include "MatPriv.h"
 #include "MTH.h"
 
-void MAT_fn_v_MatrixToQuat(struct MTH4D_tdstMatrix_* _p_stMatrix, float* _xX, float* _xY, float* _xZ, float* _xW)
+void MAT_fn_v_MatrixToQuat(struct MTH4D_tdstMatrix_* _p_stMatrix, MTH_tdxReal * _xX, MTH_tdxReal * _xY, MTH_tdxReal * _xZ, MTH_tdxReal * _xW)
 {
-    float xTrace;
-    float xS;
-    float xNum1;
-    float xNum2;
-    float xNum3;
+    MTH_tdxReal xTrace;
+    MTH_tdxReal xS;
+    MTH_tdxReal xNum1;
+    MTH_tdxReal xNum2;
+    MTH_tdxReal xNum3;
 
     xTrace = _p_stMatrix->stCol_2.xZ + _p_stMatrix->stCol_1.xY + _p_stMatrix->stCol_0.xX;
 
@@ -67,21 +67,21 @@ void MAT_fn_v_MatrixToQuat(struct MTH4D_tdstMatrix_* _p_stMatrix, float* _xX, fl
     }
 }
 
-void MAT_fn_vQuatToMatrix(struct MTH4D_tdstMatrix_* _p_stMatrix, float _xX, float _xY, float _xZ, float _xW)
+void MAT_fn_vQuatToMatrix(struct MTH4D_tdstMatrix_* _p_stMatrix, MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ, MTH_tdxReal _xW)
 {
-    float xXs;
-    float xYs;
-    float xZs;
-    float xWx;
-    float xWy;
-    float xWz;
-    float xXx;
-    float xXy;
-    float xXz;
-    float xYy;
-    float xYz;
-    float xZz;
-    float xInvNorm;
+    MTH_tdxReal xXs;
+    MTH_tdxReal xYs;
+    MTH_tdxReal xZs;
+    MTH_tdxReal xWx;
+    MTH_tdxReal xWy;
+    MTH_tdxReal xWz;
+    MTH_tdxReal xXx;
+    MTH_tdxReal xXy;
+    MTH_tdxReal xXz;
+    MTH_tdxReal xYy;
+    MTH_tdxReal xYz;
+    MTH_tdxReal xZz;
+    MTH_tdxReal xInvNorm;
 
     xInvNorm = MTH_M_xInvSqrt(MTH_M_xAdd(MTH_M_xSqrAddSqrAddSqr(_xX, _xY, _xZ), MTH_M_xSqr(_xW)));
     _xX = MTH_M_xMul(_xX, xInvNorm);
@@ -122,20 +122,20 @@ void MAT_fn_vQuatToMatrix(struct MTH4D_tdstMatrix_* _p_stMatrix, float _xX, floa
     _p_stMatrix->stCol_3.xW = 1.0f;
 }
 
-void MAT_fn_vNormQuatToMatrix(struct MTH4D_tdstMatrix_* _p_stMatrix, float _xX, float _xY, float _xZ, float _xW)
+void MAT_fn_vNormQuatToMatrix(struct MTH4D_tdstMatrix_* _p_stMatrix, MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ, MTH_tdxReal _xW)
 {
-    float xXs;
-    float xYs;
-    float xZs;
-    float xWx;
-    float xWy;
-    float xWz;
-    float xXx;
-    float xXy;
-    float xXz;
-    float xYy;
-    float xYz;
-    float xZz;
+    MTH_tdxReal xXs;
+    MTH_tdxReal xYs;
+    MTH_tdxReal xZs;
+    MTH_tdxReal xWx;
+    MTH_tdxReal xWy;
+    MTH_tdxReal xWz;
+    MTH_tdxReal xXx;
+    MTH_tdxReal xXy;
+    MTH_tdxReal xXz;
+    MTH_tdxReal xYy;
+    MTH_tdxReal xYz;
+    MTH_tdxReal xZz;
 
     xXs = MTH_M_xAdd(_xX, _xX);
     xYs = MTH_M_xAdd(_xY, _xY);
@@ -171,7 +171,7 @@ void MAT_fn_vNormQuatToMatrix(struct MTH4D_tdstMatrix_* _p_stMatrix, float _xX, 
     _p_stMatrix->stCol_3.xW = 1.0f;
 }
 
-void MAT_fn_vZoom(struct MAT_tdstTransformation_* _hTransform, float _xZoomFactor)
+void MAT_fn_vZoom(struct MAT_tdstTransformation_* _hTransform, MTH_tdxReal _xZoomFactor)
 {
     struct MTH4D_tdstMatrix_* p_stMatrix;
 

@@ -17,9 +17,9 @@ struct CAM_tdstComputedPosition_ {
     struct MTH3D_tdstVector_ stTarget;
     struct MTH3D_tdstVector_ stMovePos;
     struct MTH3D_tdstVector_ stRefAxisZ;
-    float xLinearSpeed;
-    float xAngularSpeed;
-    float xTargetSpeed;
+    MTH_tdxReal xLinearSpeed;
+    MTH_tdxReal xAngularSpeed;
+    MTH_tdxReal xTargetSpeed;
 };
 
 struct CAM_tdstUpdateCamera_ {
@@ -39,8 +39,8 @@ struct CAM_tdstUpdateCamera_ {
     struct MTH3D_tdstVector_ stSecondTargetedPersoRealPos;
     struct MTH3D_tdstVector_ stSecondTargetedPersoPos;
     signed char cHasCutAlpha;
-    float xAngleAlphaCut;
-    float xAngleDeltaAlphaCut;
+    MTH_tdxReal xAngleAlphaCut;
+    MTH_tdxReal xAngleDeltaAlphaCut;
     signed char cTgtPersoIsMovingAbsolute;
     struct MTH3D_tdstVector_ stTgtPersoMoveAbsolute;
     signed char cTgtPersoIsMovingRelative;
@@ -52,10 +52,10 @@ extern signed char cJustBetterPos;
 extern signed char cNoDynChangeTheta;
 extern signed char cRefAxisIsAlreadyComputed;
 
-signed char CAM_fn_cConstraintMoveCutTestAngle(struct CAM_tdstUpdateCamera_* _p_stStruct, float _xAngle);
+signed char CAM_fn_cConstraintMoveCutTestAngle(struct CAM_tdstUpdateCamera_* _p_stStruct, MTH_tdxReal _xAngle);
 signed char CAM_fn_cDynChangeTheta(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stTestedPos);
-void CAM_fn_vBoundAngleWithTolerance(struct CAM_tdstUpdateCamera_* _p_stStruct, float* _p_xAngleToBound, float* _p_xCutAngle, float* _p_xDeltaAngle, float _xRequestAngle, float _xTolerance);
-void CAM_fn_vComputeCameraAxisAngles(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stCameraAxis, struct MTH3D_tdstVector_* _p_stCamTargetAxis, float* _p_xHorAngle, float* _p_xVerAngle);
+void CAM_fn_vBoundAngleWithTolerance(struct CAM_tdstUpdateCamera_* _p_stStruct, MTH_tdxReal * _p_xAngleToBound, MTH_tdxReal * _p_xCutAngle, MTH_tdxReal * _p_xDeltaAngle, MTH_tdxReal _xRequestAngle, MTH_tdxReal _xTolerance);
+void CAM_fn_vComputeCameraAxisAngles(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stCameraAxis, struct MTH3D_tdstVector_* _p_stCamTargetAxis, MTH_tdxReal * _p_xHorAngle, MTH_tdxReal * _p_xVerAngle);
 void CAM_fn_vComputeMovePos(struct CAM_tdstUpdateCamera_* _p_stStruct);
 void CAM_fn_vComputeMovePosWithDynTheta(struct CAM_tdstUpdateCamera_* _p_stStruct);
 void CAM_fn_vComputeRealWantedPos(struct CAM_tdstUpdateCamera_* _p_stStruct);
@@ -67,7 +67,7 @@ void CAM_fn_vComputeTargetedPersoPos(struct CAM_tdstUpdateCamera_* _p_stStruct, 
 void CAM_fn_vConstraintMove(struct CAM_tdstUpdateCamera_* _p_stStruct);
 void CAM_fn_vConstraintMoveAfterVisFailure(struct CAM_tdstUpdateCamera_* _p_stStruct);
 void CAM_fn_vConstraintMoveCutAngles(struct CAM_tdstUpdateCamera_* _p_stStruct);
-void CAM_fn_vRotateCameraAxis(struct MTH3D_tdstVector_* _p_stCameraAxis, float _xHorAngle, float _xVerAngle, struct MTH3D_tdstVector_* _p_stRefAxisZ);
+void CAM_fn_vRotateCameraAxis(struct MTH3D_tdstVector_* _p_stCameraAxis, MTH_tdxReal _xHorAngle, MTH_tdxReal _xVerAngle, struct MTH3D_tdstVector_* _p_stRefAxisZ);
 void CAM_fn_vUpdateGeneralCamera(struct CAM_tdstUpdateCamera_* _p_stStruct);
 
 #define CAM_MTH_SQR3_TO(_result, _x, _y, _z) \
@@ -76,7 +76,7 @@ void CAM_fn_vUpdateGeneralCamera(struct CAM_tdstUpdateCamera_* _p_stStruct);
 #define CAM_MTH_SQRT_TO(_result, _value) \
     _result = (float)sqrt((double)(_value));
 
-__inline float CAM_xNorm3(float _x, float _y, float _z)
+__inline MTH_tdxReal CAM_xNorm3(MTH_tdxReal _x, MTH_tdxReal _y, MTH_tdxReal _z)
 {
     float _s, _r;
     CAM_MTH_SQR3_TO(_s, _x, _y, _z);

@@ -13,7 +13,7 @@ unsigned char g_ucHMUModuleId = C_ucModuleNotInitialized;
 unsigned int HMU_g_ulLastSndDirectAlloc;
 void* HMU_g_p_vSndDirectSoundAlloc[1000];
 
-void* HMU_fn_p_vRealloc(void* p_vPointer, unsigned int u32Size, unsigned char bTempMalloc)
+void* HMU_fn_p_vRealloc(void* p_vPointer, unsigned int u32Size, ACP_tdxBool bTempMalloc)
 {
     void* p_vReturn = NULL;
     enum e_ucHMUStaticBlocks eMemoryBlockUse;
@@ -66,7 +66,7 @@ void* HMU_fn_p_vRealloc(void* p_vPointer, unsigned int u32Size, unsigned char bT
     return p_vReturn;
 }
 
-void HMU_fn_vFree(void** p_vPointer, unsigned char bTempMalloc)
+void HMU_fn_vFree(void** p_vPointer, ACP_tdxBool bTempMalloc)
 {
     void* p_vBeginBloc;
     unsigned short uwBlocId;
@@ -108,7 +108,7 @@ void* HMU_fn_pvSndMalloc(unsigned int u32Size)
     unsigned int i;
     unsigned char ucOldHMUTempBloc;
     void* p_vReturn;
-    static unsigned char bFirstTime = 1;
+    static ACP_tdxBool bFirstTime = 1;
 
     HMU_fn_vEnterCriticalSection();
     if (bFirstTime)
@@ -149,7 +149,7 @@ void* HMU_fn_pvSndMalloc(unsigned int u32Size)
 
 void HMU_fn_vSndFree(void** p_vPointer)
 {
-    unsigned char bDirectFreeDone;
+    ACP_tdxBool bDirectFreeDone;
     unsigned int i;
     unsigned char ucOldHMUTempBloc;
     void* p_vBeginBloc;

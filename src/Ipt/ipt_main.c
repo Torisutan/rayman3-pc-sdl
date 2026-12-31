@@ -267,7 +267,7 @@ unsigned char (*IPT_p_fn_bIsKeyWordValid[IPT_E_NumberOfKeyWord & 0x00ff])(struct
     IPT_fn_bIsKeyWordValid_SequencePad,
     IPT_fn_bIsKeyWordValid_SequencePadEnd
 };
-unsigned char IPT_g_bInputEnabled = 1;
+ACP_tdxBool IPT_g_bInputEnabled = 1;
 char* IPT_g_p_szValidKey = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 void IPT_fn_vResetInputEntry(void);
 
@@ -468,7 +468,7 @@ void IPT_fn_vResetInputEntry(void)
         IPT_fn_vResetPadReadingOutput(&IPT_g_hInputStructure.a_stDevice[i].stPadReadingOutput);
 }
 
-void IPT_fn_vEnableInput(unsigned char bEnable)
+void IPT_fn_vEnableInput(ACP_tdxBool bEnable)
 {
     if (bEnable != IPT_g_bInputEnabled)
     {
@@ -478,7 +478,7 @@ void IPT_fn_vEnableInput(unsigned char bEnable)
     }
 }
 
-unsigned char IPT_fn_bIsEnabled(void)
+ACP_tdxBool IPT_fn_bIsEnabled(void)
 {
     return IPT_g_bInputEnabled;
 }
@@ -507,9 +507,9 @@ char *IPT_fn_szGetEntryActionName(struct IPT_tdstEntryElement_* hKeyActionHandle
     return NULL;
 }
 
-unsigned char IPT_fn_bIsAValidEntryActionHandle(struct IPT_tdstEntryElement_* hKeyActionHandle)
+ACP_tdxBool IPT_fn_bIsAValidEntryActionHandle(struct IPT_tdstEntryElement_* hKeyActionHandle)
 {
-    unsigned char bReturn = IPT_C_FALSE;
+    ACP_tdxBool bReturn = IPT_C_FALSE;
     unsigned long i;
 
     if (hKeyActionHandle != NULL)
@@ -575,7 +575,7 @@ void IPT_fn_vDesactivateEntryElement(struct IPT_tdstEntryElement_* _hEntryElemen
     }
 }
 
-unsigned char IPT_fn_bGetActivationFlagOfEntryElement(struct IPT_tdstEntryElement_* _hEntryElement)
+ACP_tdxBool IPT_fn_bGetActivationFlagOfEntryElement(struct IPT_tdstEntryElement_* _hEntryElement)
 {
     if (_hEntryElement != NULL)
         return _hEntryElement->bIsActivate;
@@ -602,27 +602,27 @@ char IPT_fn_cGetValidAsciiKey(char *p_szValideKey)
     return cKey;
 }
 
-unsigned char IPT_fn_bIsMouseControlAvailable(void)
+ACP_tdxBool IPT_fn_bIsMouseControlAvailable(void)
 {
-    unsigned char bReturn = IPT_C_FALSE;
+    ACP_tdxBool bReturn = IPT_C_FALSE;
 
     if (IPT_g_hInputStructure.a_stDevice[IPT_E_MouseDeviceEvent].ucValideAndActiveDevice == IPT_C_ActivateDevice)
         bReturn = IPT_C_TRUE;
     return bReturn;
 }
 
-unsigned char IPT_fn_bIsKeyboardControlAvailable(void)
+ACP_tdxBool IPT_fn_bIsKeyboardControlAvailable(void)
 {
-    unsigned char bReturn = IPT_C_FALSE;
+    ACP_tdxBool bReturn = IPT_C_FALSE;
 
     if (IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].ucValideAndActiveDevice == IPT_C_ActivateDevice)
         bReturn = IPT_C_TRUE;
     return bReturn;
 }
 
-unsigned char IPT_fn_bIsPaddleControlAvailable(void)
+ACP_tdxBool IPT_fn_bIsPaddleControlAvailable(void)
 {
-    unsigned char bReturn = IPT_C_FALSE;
+    ACP_tdxBool bReturn = IPT_C_FALSE;
     unsigned long i;
 
     for (i = IPT_E_Pad00DeviceEvent; i <= IPT_E_Pad15DeviceEvent; i++)
@@ -631,9 +631,9 @@ unsigned char IPT_fn_bIsPaddleControlAvailable(void)
     return bReturn;
 }
 
-unsigned char IPT_fn_bIsJoystickControlAvailable(void)
+ACP_tdxBool IPT_fn_bIsJoystickControlAvailable(void)
 {
-    unsigned char bReturn = IPT_C_FALSE;
+    ACP_tdxBool bReturn = IPT_C_FALSE;
     unsigned long i;
 
     for (i = IPT_E_Pad00DeviceEvent; i <= IPT_E_Pad15DeviceEvent; i++)
@@ -707,7 +707,7 @@ struct IPT_tdstEntryElement_* IPT_fn_hSearchElementInOptionWithKeyWord(short _sw
     return hAction;
 }
 
-unsigned char IPT_fn_bModifyIPTAction(struct IPT_tdstEntryElement_* _hElementToChange, struct IPT_tdstEntryElement_* _hReplacingElement)
+ACP_tdxBool IPT_fn_bModifyIPTAction(struct IPT_tdstEntryElement_* _hElementToChange, struct IPT_tdstEntryElement_* _hReplacingElement)
 {
     int lI;
 
@@ -739,12 +739,12 @@ void IPT_fn_vSetKeyOrPadAction(struct IPT_tdstEntryElement_* _hElement, short _s
         _hElement->d_stKeyWordElementArray[2].u_ElementUnion.swPadAction = _swValue;
 }
 
-unsigned char IPT_fn_bChangeIPTValue(struct IPT_tdstEntryElement_ *_hElement, unsigned char ucWhichTest)
+ACP_tdxBool IPT_fn_bChangeIPTValue(struct IPT_tdstEntryElement_ *_hElement, unsigned char ucWhichTest)
 {
     short                 swPadNumber;
     unsigned char         ucReturn = IPT_C_FALSE;
     unsigned long         i;
-    unsigned char         bFlag = IPT_C_FALSE;
+    ACP_tdxBool         bFlag = IPT_C_FALSE;
     struct stDevice *hPad;
     struct stDevice *hKeyboard = IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle;
     struct IPT_tdstEntryElement_ *hExchangeEntry;
@@ -999,7 +999,7 @@ unsigned char IPT_fn_ucGetLastKeyPressedForChat(void)
     return ucKey;
 }
 
-signed char IPT_fn_cPreCreateConstantFFBEffect(unsigned char ucPadNumber, float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime, float xFadeOutStopValue, float xFadeOutTime)
+signed char IPT_fn_cPreCreateConstantFFBEffect(unsigned char ucPadNumber, MTH_tdxReal xFadeInStartValue, MTH_tdxReal xFadeInTime, MTH_tdxReal xConstantValue, MTH_tdxReal xConstantTime, MTH_tdxReal xFadeOutStopValue, MTH_tdxReal xFadeOutTime)
 {
     return INO_fn_cPreCreateConstantFFBEffect(IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle, xFadeInStartValue, xFadeInTime, xConstantValue, xConstantTime, xFadeOutStopValue, xFadeOutTime);
 }
@@ -1029,7 +1029,7 @@ void IPT_fn_vStopPreCreatedFFBEffect(unsigned int ulCurrentTime, unsigned char u
     INO_fn_vStopPreCreatedFFBEffect(ulCurrentTime, IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle, cEffectNumber);
 }
 
-signed char IPT_fn_cCreateAndLaunchConstantFFBEffect(unsigned int ulCurrentTime, unsigned char ucPadNumber, float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime, float xFadeOutStopValue, float xFadeOutTime)
+signed char IPT_fn_cCreateAndLaunchConstantFFBEffect(unsigned int ulCurrentTime, unsigned char ucPadNumber, MTH_tdxReal xFadeInStartValue, MTH_tdxReal xFadeInTime, MTH_tdxReal xConstantValue, MTH_tdxReal xConstantTime, MTH_tdxReal xFadeOutStopValue, MTH_tdxReal xFadeOutTime)
 {
     return INO_fn_cCreateAndLaunchConstantFFBEffect(ulCurrentTime, IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle, xFadeInStartValue, xFadeInTime, xConstantValue, xConstantTime, xFadeOutStopValue, xFadeOutTime);
 }
@@ -1049,7 +1049,7 @@ void IPT_fn_vStopAllConstantFFBEffectForAllDevices(unsigned int ulCurrentTime)
     INO_fn_vStopAllFFBEffectForAllDevice(ulCurrentTime);
 }
 
-signed char IPT_fn_cStopFFBEffectWithFade(unsigned int ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber, float xFadeOutStopValue, float xFadeOutTime)
+signed char IPT_fn_cStopFFBEffectWithFade(unsigned int ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber, MTH_tdxReal xFadeOutStopValue, MTH_tdxReal xFadeOutTime)
 {
     return INO_fn_cStopFFBEffectWithFade(ulCurrentTime, IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hDeviceHandle, cEffectNumber, xFadeOutStopValue, xFadeOutTime);
 }

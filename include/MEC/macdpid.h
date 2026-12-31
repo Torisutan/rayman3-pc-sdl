@@ -1,31 +1,32 @@
 #ifndef __MEC_MACDPID_H__
 #define __MEC_MACDPID_H__
 
+#include "acp_base.h"
 #include "MTH/MTH3d.h"
 
 struct stMACDPID {
-    float m_xData0;
+    MTH_tdxReal m_xData0;
     struct MTH3D_tdstVector_ m_stData1;
     struct MTH3D_tdstVector_ m_stData2;
     struct MTH3D_tdstVector_ m_stData3;
-    float m_xData3;
-    float m_xData4;
-    float m_xData5;
+    MTH_tdxReal m_xData3;
+    MTH_tdxReal m_xData4;
+    MTH_tdxReal m_xData5;
     struct {
-        float m_xAngle;
+        MTH_tdxReal m_xAngle;
         struct MTH3D_tdstVector_ m_stAxis;
     } m_stData6;
     struct {
-        float m_xAngle;
+        MTH_tdxReal m_xAngle;
         struct MTH3D_tdstVector_ m_stAxis;
     } m_stData7;
     signed char m_cData8;
     unsigned short m_uwData9;
     struct MTH3D_tdstVector_ m_stData10;
-    float m_xData11;
+    MTH_tdxReal m_xData11;
     struct MTH3D_tdstVector_ m_stData12;
-    float m_xData13;
-    unsigned char m_bData14;
+    MTH_tdxReal m_xData13;
+    ACP_tdxBool m_bData14;
 };
 
 #define M_p_stMACDPIDGetMovePos(_p_stMACDPID)							(&(_p_stMACDPID)->m_stData2)

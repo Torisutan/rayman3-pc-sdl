@@ -785,7 +785,7 @@ struct tdstNodeInterpret_* fn_p_stNamesFunc(struct HIE_tdstSuperObject_* p_Super
         {
             unsigned char ucArrayStartCharId, ucArrayEndCharId, ucArrayPosVectorId;
             unsigned char ucMaxNbLines, ucCurrentLine;
-            float xScreenWidth;
+            MTH_tdxReal xScreenWidth;
             char *pszText;
             struct stTfmtStatus_ stStatus;
             struct stTfmtLineResults_ *d_stLineResults;
@@ -1248,7 +1248,7 @@ struct tdstNodeInterpret_ *fn_p_stGetFirstCollisionInfo(struct HIE_tdstSuperObje
 
 struct tdstNodeInterpret_* fn_p_stComputeRebondVector(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    float xDot, xCoef, xNorm;
+    MTH_tdxReal xDot, xCoef, xNorm;
     struct MTH3D_tdstVector_ stInitVector;
     struct MTH3D_tdstVector_ stNormalVector;
     struct MTH3D_tdstVector_ stReactionVector;
@@ -1745,7 +1745,7 @@ struct tdstNodeInterpret_* fn_p_GetCustomValuesFunc(struct HIE_tdstSuperObject_*
 {
     struct HIE_tdstSuperObject_* hPerso;
     struct tdstGetSetParam_ stParam;
-    short xIndex;
+    ACP_tdxIndex xIndex;
     enum tdeFuncId_ eFuncId;
     struct MTH3D_tdstVector_ stTmpVec;
     eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;

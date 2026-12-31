@@ -140,7 +140,7 @@ void MJ_JFFTXT_vAddText(int ViewportNumber, int StringNumber, struct MTH3D_tdstV
     }
 }
 
-void MJ_JFFTXT_vAddText3D(int ViewportNumber, int StringNumber, struct MTH3D_tdstVector_* p_stPosition, float xSize, unsigned char* pszString, unsigned char ucParameter, struct MTH3D_tdstVector_* p_stOffset)
+void MJ_JFFTXT_vAddText3D(int ViewportNumber, int StringNumber, struct MTH3D_tdstVector_* p_stPosition, MTH_tdxReal xSize, unsigned char* pszString, unsigned char ucParameter, struct MTH3D_tdstVector_* p_stOffset)
 {
     struct _JFFTXT_* p;
     if (StringNumber < 200)
@@ -222,7 +222,7 @@ void TXT_vDoFadeOut(int StringNumber)
     }
 }
 
-void TXT_vSetFrameMode(int StringNumber, unsigned char bOnOff)
+void TXT_vSetFrameMode(int StringNumber, ACP_tdxBool bOnOff)
 {
     struct _JFFTXT_* param0;
     if (StringNumber < 200) {
@@ -234,7 +234,7 @@ void TXT_vSetFrameMode(int StringNumber, unsigned char bOnOff)
     }
 }
 
-void JFFTXT_vExtendText(int StringNumber, int ID, float xParameter)
+void JFFTXT_vExtendText(int StringNumber, int ID, MTH_tdxReal xParameter)
 {
     struct _JFFTXT_* p;
     if (StringNumber < 200) {
@@ -387,7 +387,7 @@ void TXT_vInit(void)
     ucInitOnlyOnce = 0;
 }
 
-void TXT_ChangeDefaultColor(float xR, float xG, float xB)
+void TXT_ChangeDefaultColor(MTH_tdxReal xR, MTH_tdxReal xG, MTH_tdxReal xB)
 {
     TXT_g_ulDefaultColor = (int)(xR * 255.0f) << 16;
     TXT_g_ulDefaultColor |= (int)(xG * 255.0f) << 8;
@@ -1048,7 +1048,7 @@ void TXT_vReinitStates(void)
     g_ucCurrentNumFont = 0;
 }
 
-void TXT_vAfficheSimple(struct GLD_tdstViewportAttributes_* stVpt, char* String, float x, float y, float z)
+void TXT_vAfficheSimple(struct GLD_tdstViewportAttributes_* stVpt, char* String, MTH_tdxReal x, MTH_tdxReal y, MTH_tdxReal z)
 {
     struct _JFFTXT_* p;
     struct _JFFTXT_ DummyString;
@@ -1067,7 +1067,7 @@ void TXT_vAfficheSimple(struct GLD_tdstViewportAttributes_* stVpt, char* String,
     }
 }
 
-void TXT_vAfficheSimpleWithColor(struct GLD_tdstViewportAttributes_* stVpt, char* String, float x, float y, float z, unsigned int ulTextColor)
+void TXT_vAfficheSimpleWithColor(struct GLD_tdstViewportAttributes_* stVpt, char* String, MTH_tdxReal x, MTH_tdxReal y, MTH_tdxReal z, unsigned int ulTextColor)
 {
     unsigned int ulOldDefaultColor = TXT_g_ulDefaultColor;
 
@@ -1076,7 +1076,7 @@ void TXT_vAfficheSimpleWithColor(struct GLD_tdstViewportAttributes_* stVpt, char
     TXT_g_ulDefaultColor = ulOldDefaultColor;
 }
 
-int TXT_bAfficheMessage(char* String, float x, float y, float z, unsigned int ulTextColor)
+int TXT_bAfficheMessage(char* String, MTH_tdxReal x, MTH_tdxReal y, MTH_tdxReal z, unsigned int ulTextColor)
 {
     if (g_hMaterialForText)
     {
@@ -1086,7 +1086,7 @@ int TXT_bAfficheMessage(char* String, float x, float y, float z, unsigned int ul
     return FALSE;
 }
 
-void TXT_vAfficheSimpleWithShadow(struct GLD_tdstViewportAttributes_* stVpt, char* String, float x, float y, float z, unsigned int ulTextColor)
+void TXT_vAfficheSimpleWithShadow(struct GLD_tdstViewportAttributes_* stVpt, char* String, MTH_tdxReal x, MTH_tdxReal y, MTH_tdxReal z, unsigned int ulTextColor)
 {
     TXT_vAfficheSimpleWithColor(stVpt, String, x + 2.0f, y + 2.0f, z, 0xFF010101);
     TXT_vAfficheSimpleWithColor(stVpt, String, x, y, z, ulTextColor);

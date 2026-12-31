@@ -19,7 +19,7 @@ float gs_fCoefOfMultiplicationForAnimatedTexture = MTH_C_ZERO;
 int g_AlphabetCharacterPointer = 0;
 #define C_xMaxScrollingTimeStep 167.0f
 
-static float gs_xScrollingTimeStep;
+static MTH_tdxReal gs_xScrollingTimeStep;
 
 void GLI_vMakeMaterialOfFist(ACP_tdxHandleOfMaterial hMaterial)
 {
@@ -280,7 +280,7 @@ unsigned long __cdecl GLI_ulGetMaterialFlags(ACP_tdxHandleOfMaterial _hMaterial)
 	return _hMaterial->uwFlags;
 }
 
-void GLI_vRefreshAllCyclingTextures(float xValue)
+void GLI_vRefreshAllCyclingTextures(MTH_tdxReal xValue)
 {
     if (xValue < C_xMaxScrollingTimeStep)
         gs_xScrollingTimeStep = xValue;
@@ -295,10 +295,10 @@ void GLI_xRefreshAnimatedTexture(ACP_tdxHandleOfMaterial hMaterial)
     struct GLI_tdstMultiMaterial_ *p_stStage;
     unsigned long ulSavedMaterialType;
     unsigned long ulNbSteps;
-    float xCos, xSin, xTmp;
-    float xDisplayTime;
-    float xElapsedTime;
-    float xNbLoops;
+    MTH_tdxReal xCos, xSin, xTmp;
+    MTH_tdxReal xDisplayTime;
+    MTH_tdxReal xElapsedTime;
+    MTH_tdxReal xNbLoops;
     unsigned char c_Flags;
 
     if (hMaterial->dwActualRefreshNumber != gs_lActualRefreshNumberForScolledTextures)
@@ -321,8 +321,8 @@ void GLI_xRefreshAnimatedTexture(ACP_tdxHandleOfMaterial hMaterial)
                         xSin = 0.0f;
                         while (ulNbSteps >= 2)
                         {
-                            float xC = p_stStage->a2_fSpeedRot2[0];
-                            float xS = p_stStage->a2_fSpeedRot2[1];
+                            MTH_tdxReal xC = p_stStage->a2_fSpeedRot2[0];
+                            MTH_tdxReal xS = p_stStage->a2_fSpeedRot2[1];
 
                             xTmp = xC * xCos - xS * xSin;
                             xSin = xC * xSin + xS * xCos;
@@ -331,9 +331,9 @@ void GLI_xRefreshAnimatedTexture(ACP_tdxHandleOfMaterial hMaterial)
                         }
                         while (ulNbSteps >= 1)
                         {
-                            float xC = p_stStage->a2_fSpeedRot[0];
-                            float xS = p_stStage->a2_fSpeedRot[1];
-                            float xT = xC * xCos - xS * xSin;
+                            MTH_tdxReal xC = p_stStage->a2_fSpeedRot[0];
+                            MTH_tdxReal xS = p_stStage->a2_fSpeedRot[1];
+                            MTH_tdxReal xT = xC * xCos - xS * xSin;
                             xSin = xC * xSin + xS * xCos;
                             xCos = xT;
                             ulNbSteps -= 1;

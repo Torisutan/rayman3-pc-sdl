@@ -39,7 +39,7 @@ void fn_vInitAllEvents(struct HIE_tdstSuperObject_ *p_stSuperObject, unsigned sh
     struct tdstAnim3d_ *p_stAnim;
     struct tdstEvent_ *p_stEvent;
     unsigned char i;
-    unsigned char bBTLevel = 0;
+    ACP_tdxBool bBTLevel = 0;
     unsigned char ucMemoryType = 0;
 
     if (PLD_fn_bIsInFix(p_stSuperObject->ulTypeOfLinkedObject != HIE_C_ulActor ? NULL : p_stSuperObject->hLinkedObject.p_stCharacter) && !GAM_fn_bIsEngineInFixMode())
@@ -450,7 +450,7 @@ void fn_vInitAllSubEvents(struct HIE_tdstSuperObject_* _hCharacter, struct tdstS
 {
     struct tdstEvent_* p_stEvent;
     unsigned char i;
-    unsigned char bBTLevel;
+    ACP_tdxBool bBTLevel;
     unsigned char ucMemoryType;
     unsigned char lNbEvents;
 

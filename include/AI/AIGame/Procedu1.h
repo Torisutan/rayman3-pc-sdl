@@ -1,6 +1,7 @@
 #ifndef __AI_AIGAME_PROCEDU1_H__
 #define __AI_AIGAME_PROCEDU1_H__
 
+#include "acp_base.h"
 #include <math.h>
 #include "MTH/MTH3d.h"
 
@@ -26,15 +27,15 @@ struct AI_tdstBatchOrder_ {
             struct MTH3D_tdstVector_ stImposedAxis;
             struct MTH3D_tdstVector_ stProposedAxis;
             unsigned short uwMode;
-            unsigned char bGlobalVectors;
+            ACP_tdxBool bGlobalVectors;
         } SetPersoOrientation;
     } u;
     unsigned char ucBatchOrderType;
 };
 
 extern int COLANTIBUG_hHandleOfCharacter;
-extern float MEC_g_xBaseCoeff;
-extern float MEC_g_xWalkCoeff;
+extern MTH_tdxReal MEC_g_xBaseCoeff;
+extern MTH_tdxReal MEC_g_xWalkCoeff;
 
 void AI_vBatchProccessOrder(void);
 void AI_vComputeNewRotationMatrix(struct MAT_tdstTransformation_* hMatrix, struct MTH3D_tdstVector_ stImposedAxis, struct MTH3D_tdstVector_ stProposedAxis, unsigned short uwMode);

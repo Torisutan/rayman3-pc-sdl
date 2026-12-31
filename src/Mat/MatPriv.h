@@ -5,10 +5,10 @@
 #include "MTH.h"
 #include "MAT.h"
 
-void MAT_fn_vQuatToMatrix(struct MTH4D_tdstMatrix_* _p_stMatrix, float _xX, float _xY, float _xZ, float _xW);
+void MAT_fn_vQuatToMatrix(struct MTH4D_tdstMatrix_* _p_stMatrix, MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ, MTH_tdxReal _xW);
 void MAT_fn_vRemoveScale(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTransformation_* _hSource);
 
-__inline void MTH4D_vSetVector(struct MTH4D_tdstVector_ *_p_stDest, float _xX, float _xY, float _xZ, float _xW)
+__inline void MTH4D_vSetVector(struct MTH4D_tdstVector_ *_p_stDest, MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ, MTH_tdxReal _xW)
 {
     _p_stDest->xX = _xX;
     _p_stDest->xY = _xY;
@@ -16,18 +16,18 @@ __inline void MTH4D_vSetVector(struct MTH4D_tdstVector_ *_p_stDest, float _xX, f
     _p_stDest->xW = _xW;
 }
 
-__inline float MTH4D_fn_xSqrVector(struct MTH4D_tdstVector_ *_p_stVector)
+__inline MTH_tdxReal MTH4D_fn_xSqrVector(struct MTH4D_tdstVector_ *_p_stVector)
 {
     return MTH3D_M_xSqrVector(_p_stVector);
 }
 
-__inline void MTH4D_vMulScalarVector(struct MTH4D_tdstVector_ *_p_stDest, float _xScalar, struct MTH4D_tdstVector_ *_p_stVector)
+__inline void MTH4D_vMulScalarVector(struct MTH4D_tdstVector_ *_p_stDest, MTH_tdxReal _xScalar, struct MTH4D_tdstVector_ *_p_stVector)
 {
     MTH3D_M_vMulScalarVectorORG(_p_stDest, _xScalar, _p_stVector);
     _p_stDest->xW = 1.0f;
 }
 
-__inline void MTH4D_vDivScalarVector(struct MTH4D_tdstVector_ *_p_stDest, struct MTH4D_tdstVector_ *_p_stVector, float _xScalar)
+__inline void MTH4D_vDivScalarVector(struct MTH4D_tdstVector_ *_p_stDest, struct MTH4D_tdstVector_ *_p_stVector, MTH_tdxReal _xScalar)
 {
     MTH4D_vMulScalarVector(_p_stDest, MTH_M_xInv(_xScalar), _p_stVector);
 }
@@ -141,7 +141,7 @@ __inline void MTH4D_fn_vInvertRotationMatrix2(struct MTH4D_tdstMatrix_ *_p_stDes
 
 __inline void MTH4D_vTransposeRotationMatrix(struct MTH4D_tdstMatrix_ *_p_stMatrix)
 {
-    float xTemp;
+    MTH_tdxReal xTemp;
 
     xTemp = _p_stMatrix->stCol_0.xY; _p_stMatrix->stCol_0.xY = _p_stMatrix->stCol_1.xX; _p_stMatrix->stCol_1.xX = xTemp;
     xTemp = _p_stMatrix->stCol_0.xZ; _p_stMatrix->stCol_0.xZ = _p_stMatrix->stCol_2.xX; _p_stMatrix->stCol_2.xX = xTemp;
@@ -156,12 +156,12 @@ __inline void MTH4D_vInvertRotationMatrix(struct MTH4D_tdstMatrix_ *_p_stDest, s
         MTH4D_fn_vInvertRotationMatrix2(_p_stDest, _p_stA);
 }
 
-__inline void MTH4D_vMulScalarVector3D(struct MTH3D_tdstVector_* _p_stDest, float _xScalar, struct MTH4D_tdstVector_* _p_stVector)
+__inline void MTH4D_vMulScalarVector3D(struct MTH3D_tdstVector_* _p_stDest, MTH_tdxReal _xScalar, struct MTH4D_tdstVector_* _p_stVector)
 {
     MTH3D_M_vMulScalarVector(_p_stDest, _xScalar, _p_stVector);
 }
 
-__inline float MAT_xComponent(float _xValue) { return _xValue; }
+__inline MTH_tdxReal MAT_xComponent(MTH_tdxReal _xValue) { return _xValue; }
 
 __inline void MAT_vQuatToMatrix(struct MTH4D_tdstMatrix_* _p_stMatrix, struct MTH4D_tdstVector_* _p_stQuat)
 {

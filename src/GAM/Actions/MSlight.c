@@ -24,7 +24,7 @@ void __cdecl fn_vLightInitValueSAI(struct tdstMSLight_* _h_MSLight);
 void __cdecl fn_vLightFreeInitValueSAI(struct tdstMSLight_* _h_MSLight);
 void fn_vMSLightSetLightNodeInSector(struct tdstMSLight_* _hMSLight,struct SECT_tdstListOfDNMLights_* _hLightNode);
 
-unsigned char g_bShowLight = 0;
+ACP_tdxBool g_bShowLight = 0;
 
 static __inline void LU_vSetTranslation(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stTrans)
 {
@@ -60,7 +60,7 @@ void __cdecl fn_vMSLightSetLight(struct tdstMSLight_* h_MSLight, struct GLI_tdst
     h_MSLight->p_stLight = p_stLight;
 }
 
-float fn_xMSLightGetGiroStep(struct tdstMSLight_* h_MSLight)
+MTH_tdxReal fn_xMSLightGetGiroStep(struct tdstMSLight_* h_MSLight)
 {
     return(h_MSLight->xStepGiro);
 }
@@ -335,23 +335,23 @@ void fn_vMSLightSetOnOff(struct tdstMSLight_* h_MSLight, unsigned char ucOnOff)
     GLI_xSetLightState(fn_p_stMSLightGetLight(h_MSLight), ucOnOff);
 }
 
-void fn_vMSLightSetNearFar(struct tdstMSLight_* h_MSLight, float xNear, float xFar)
+void fn_vMSLightSetNearFar(struct tdstMSLight_* h_MSLight, MTH_tdxReal xNear, MTH_tdxReal xFar)
 {
     GLI_vSetLightNearFar(fn_p_stMSLightGetLight(h_MSLight), xNear, xFar);
 }
 
-void fn_vMSLightSetLittleAlpha(struct tdstMSLight_* h_MSLight, float xLittleAlpha)
+void fn_vMSLightSetLittleAlpha(struct tdstMSLight_* h_MSLight, MTH_tdxReal xLittleAlpha)
 {
-    float xLittleIni;
-    float xBigIni;
+    MTH_tdxReal xLittleIni;
+    MTH_tdxReal xBigIni;
     GLI_vGetLightAlphas(fn_p_stMSLightGetLight(h_MSLight), &xLittleIni, &xBigIni);
     GLI_vSetLightAlphas(fn_p_stMSLightGetLight(h_MSLight), xLittleAlpha, xBigIni);
 }
 
-void fn_vMSLightSetBigAlpha(struct tdstMSLight_* h_MSLight, float xBigAlpha)
+void fn_vMSLightSetBigAlpha(struct tdstMSLight_* h_MSLight, MTH_tdxReal xBigAlpha)
 {
-    float xLittleIni;
-    float xBigIni;
+    MTH_tdxReal xLittleIni;
+    MTH_tdxReal xBigIni;
     GLI_vGetLightAlphas(fn_p_stMSLightGetLight(h_MSLight), &xLittleIni, &xBigIni);
     GLI_vSetLightAlphas(fn_p_stMSLightGetLight(h_MSLight), xLittleIni, xBigAlpha);
 }
@@ -361,7 +361,7 @@ void fn_vMSLightSetColor(struct tdstMSLight_* h_MSLight, struct GEO_tdstColor_* 
     GLI_xSetLightColor(fn_p_stMSLightGetLight(h_MSLight), p_stColor);
 }
 
-void fn_vMSLightSetColorRGBA(struct tdstMSLight_* h_MSLight, float xR, float xG, float xB, float xA)
+void fn_vMSLightSetColorRGBA(struct tdstMSLight_* h_MSLight, MTH_tdxReal xR, MTH_tdxReal xG, MTH_tdxReal xB, MTH_tdxReal xA)
 {
     struct GEO_tdstColor_ stColor;
     stColor.xR = xR;
@@ -376,65 +376,65 @@ struct GLI_tdstLight_* fn_p_stMSLightGetLight(struct tdstMSLight_* h_MSLight)
     return h_MSLight->p_stLight;
 }
 
-void fn_vMSLightSetLocalLight(struct tdstMSLight_* h_MSLight, unsigned char bLocalLight)
+void fn_vMSLightSetLocalLight(struct tdstMSLight_* h_MSLight, ACP_tdxBool bLocalLight)
 {
     h_MSLight->bLocalLight = bLocalLight;
 }
 
-unsigned char fn_bMSLightGetLocalLight(struct tdstMSLight_* h_MSLight)
+ACP_tdxBool fn_bMSLightGetLocalLight(struct tdstMSLight_* h_MSLight)
 {
     return h_MSLight->bLocalLight;
 }
 
-void fn_vMSLightSetOnlyLocalLight(struct tdstMSLight_* h_MSLight, unsigned char bOnlyLocalLight)
+void fn_vMSLightSetOnlyLocalLight(struct tdstMSLight_* h_MSLight, ACP_tdxBool bOnlyLocalLight)
 {
     h_MSLight->bOnlyLocalLight = bOnlyLocalLight;
 }
 
-unsigned char fn_bMSLightGetOnlyLocalLight(struct tdstMSLight_* h_MSLight)
+ACP_tdxBool fn_bMSLightGetOnlyLocalLight(struct tdstMSLight_* h_MSLight)
 {
     return h_MSLight->bOnlyLocalLight;
 }
 
-void fn_vMSLightSetGiroPhare(struct tdstMSLight_* h_MSLight, unsigned char bOnOff, float xStep)
+void fn_vMSLightSetGiroPhare(struct tdstMSLight_* h_MSLight, ACP_tdxBool bOnOff, MTH_tdxReal xStep)
 {
     h_MSLight->bGiroPhare = bOnOff;
     h_MSLight->xStepGiro = xStep;
 }
 
-unsigned char fn_bMSLightGetGiroPhare(struct tdstMSLight_* h_MSLight)
+ACP_tdxBool fn_bMSLightGetGiroPhare(struct tdstMSLight_* h_MSLight)
 {
     return h_MSLight->bGiroPhare;
 }
 
-void fn_vMSLightSetPulse(struct tdstMSLight_* h_MSLight, unsigned char bOnOff, float xStep, float xMaxRange)
+void fn_vMSLightSetPulse(struct tdstMSLight_* h_MSLight, ACP_tdxBool bOnOff, MTH_tdxReal xStep, MTH_tdxReal xMaxRange)
 {
     h_MSLight->bPulsing = bOnOff;
     h_MSLight->xStepPulse = xStep;
     h_MSLight->xMaxRangePulse = xMaxRange;
 }
 
-unsigned char fn_bMSLightGetPulse(struct tdstMSLight_* h_MSLight)
+ACP_tdxBool fn_bMSLightGetPulse(struct tdstMSLight_* h_MSLight)
 {
     return h_MSLight->bPulsing;
 }
 
-void fn_vMSLightGetDirection(struct tdstMSLight_* h_MSLight, float* p_xX, float* p_xY, float* p_xZ)
+void fn_vMSLightGetDirection(struct tdstMSLight_* h_MSLight, MTH_tdxReal * p_xX, MTH_tdxReal * p_xY, MTH_tdxReal * p_xZ)
 {
 	*p_xX = MTH3D_M_xGetXofVector(&h_MSLight->stAngle);
 	*p_xY = MTH3D_M_xGetYofVector(&h_MSLight->stAngle);
 	*p_xZ = MTH3D_M_xGetZofVector(&h_MSLight->stAngle);
 }
 
-float fn_xComputeAngleOfPerso(struct HIE_tdstSuperObject_* p_SuperObjPerso)
+MTH_tdxReal fn_xComputeAngleOfPerso(struct HIE_tdstSuperObject_* p_SuperObjPerso)
 {
     struct MTH3D_tdstVector_ p_stI;
     struct MTH3D_tdstVector_ p_stJ;
     struct MTH3D_tdstVector_ p_stK;
-    float xAngle;
-    float xSin;
-    float xCos;
-    float xHalfPi = 1.57079632679489661923f;
+    MTH_tdxReal xAngle;
+    MTH_tdxReal xSin;
+    MTH_tdxReal xCos;
+    MTH_tdxReal xHalfPi = 1.57079632679489661923f;
 
     MAT_fn_vGetRotationVectors(p_SuperObjPerso->hLocalMatrix, &p_stI, &p_stJ, &p_stK);
     xCos = p_stI.xX;
@@ -472,9 +472,9 @@ void fn_vUpdateLight(struct HIE_tdstSuperObject_* hSupObject)
         struct MAT_tdstTransformation_ stMatrixD;
         struct MTH3D_tdstVector_ stDirection;
         struct MTH3D_tdstVector_ stTransVect, stOffsetVect;
-        static float x = 0, y = 0, z = 0;
+        static MTH_tdxReal x = 0, y = 0, z = 0;
         static float step = 0.2f;
-        float xAnglePerso;
+        MTH_tdxReal xAnglePerso;
 
         xAnglePerso = fn_xComputeAngleOfPerso(hSupObject);
         p_stMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(hSupObject);
@@ -560,7 +560,7 @@ void MTH4D_fn_vCopy4DTo3DVector(struct MTH3D_tdstVector_ *p_stDest, struct MTH4D
     p_stDest->xZ = p_stSrc->xZ;
 }
 
-static unsigned char fn_ucGetNumberOfRLI(struct tdstMSLight_* hMSLight, unsigned char* ucIndex1, unsigned char* ucIndex2, float* xPercent)
+static unsigned char fn_ucGetNumberOfRLI(struct tdstMSLight_* hMSLight, unsigned char* ucIndex1, unsigned char* ucIndex2, MTH_tdxReal * xPercent)
 {
     if (hMSLight)
     {
@@ -572,7 +572,7 @@ static unsigned char fn_ucGetNumberOfRLI(struct tdstMSLight_* hMSLight, unsigned
     return 0;
 }
 
-unsigned char fn_ucGetNumberOfRLIFromCharacter(struct HIE_tdstSuperObject_* hSprObj, unsigned char* p_ucIndex1, unsigned char* p_ucIndex2, float* p_xPercent)
+unsigned char fn_ucGetNumberOfRLIFromCharacter(struct HIE_tdstSuperObject_* hSprObj, unsigned char* p_ucIndex1, unsigned char* p_ucIndex2, MTH_tdxReal * p_xPercent)
 {
     unsigned char ucNbRLIUse = 0;
 

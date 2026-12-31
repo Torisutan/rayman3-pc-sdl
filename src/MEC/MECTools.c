@@ -137,9 +137,9 @@ int MEC_fn_bDynamicsNeedCollide(struct DNM_stDynamics* p_stDynamic)
     return !MAT_fn_bAreEquivalent(&p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix, &p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix);
 }
 
-float MEC_fn_xGetSlide(struct DNM_stDynamics* p_stDynamic, struct DNM_stMecObstacle* p_stObstacle)
+MTH_tdxReal MEC_fn_xGetSlide(struct DNM_stDynamics* p_stDynamic, struct DNM_stMecObstacle* p_stObstacle)
 {
-    float xSlide;
+    MTH_tdxReal xSlide;
 
     if (p_stObstacle == NULL)
         return 0.0f;
@@ -150,9 +150,9 @@ float MEC_fn_xGetSlide(struct DNM_stDynamics* p_stDynamic, struct DNM_stMecObsta
     return xSlide;
 }
 
-float MEC_fn_xGetRebound(struct DNM_stDynamics* p_stDynamic, struct DNM_stMecObstacle* p_stObstacle)
+MTH_tdxReal MEC_fn_xGetRebound(struct DNM_stDynamics* p_stDynamic, struct DNM_stMecObstacle* p_stObstacle)
 {
-    float xRebound;
+    MTH_tdxReal xRebound;
 
     if (p_stObstacle == NULL)
         return 0.0f;
@@ -292,7 +292,7 @@ void __cdecl MEC_fn_vDeleteUnderGroundWall ( long lObstacle, struct DNM_stMecObs
 	}
 }
 
-unsigned char fn_bIsTheSameCollidedEdge(int i, struct MTH3D_tdstVector_* pV1, struct MTH3D_tdstVector_* pV2, int* Ind)
+ACP_tdxBool fn_bIsTheSameCollidedEdge(int i, struct MTH3D_tdstVector_* pV1, struct MTH3D_tdstVector_* pV2, int* Ind)
 {
 	struct MTH3D_tdstVector_ V1, V2;
 
@@ -305,7 +305,7 @@ unsigned char fn_bIsTheSameCollidedEdge(int i, struct MTH3D_tdstVector_* pV1, st
 	return FALSE;
 }
 
-unsigned char fn_bIsOneEdgeInCommon(int i1, int i2)
+ACP_tdxBool fn_bIsOneEdgeInCommon(int i1, int i2)
 {
 	struct MTH3D_tdstVector_ V11, V12, V21, V22;
 	int Ind;
@@ -322,7 +322,7 @@ unsigned char fn_bIsOneEdgeInCommon(int i1, int i2)
 
 unsigned char MEC_fn_EdgeAnalysisForCliff(struct DNM_stDynamics* p_stDynamic, int lObstacle, struct DNM_stMecObstacle* p_stObstacle)
 {
-	unsigned char bThereIsAWallGround = FALSE;
+	ACP_tdxBool bThereIsAWallGround = FALSE;
 	int IndWallGround = 0;
 	unsigned short xM;
 	int i, j, Ind;
@@ -661,10 +661,10 @@ void MEC_fn_vAdjustSpeed (struct DNM_stDynamics* p_stDynamic, MTH_tdxReal xDT)
 	POS_fn_vSetTranslationVector (hCurrentMatrix, &stNewPosition);
 }
 
-float MEC_fn_vRoundReal(float xReal, float xEpsilon)
+float MEC_fn_vRoundReal(MTH_tdxReal xReal, MTH_tdxReal xEpsilon)
 {
     long lValue;
-    float xValue;
+    MTH_tdxReal xValue;
 
     xValue = xReal / xEpsilon;
     lValue = (long)xValue;

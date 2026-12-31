@@ -30,10 +30,10 @@ void GAM_fn_vUpdateDynamicHierarchy_New(void);
 void GAM_fn_vDesactivateSectorAndNeighbours(struct HIE_tdstSuperObject_* hSectorSO);
 void GAM_fn_vActivateSectorAndNeighbours(struct HIE_tdstSuperObject_* hSectorSO);
 void GAM_fn_vResolveSectorsActivity(void);
-void GAM_fn_vUpdateActorsOfSectors(unsigned char _bIsAnInit);
+void GAM_fn_vUpdateActorsOfSectors(ACP_tdxBool _bIsAnInit);
 void GAM_fn_vRemoveActorsFromNewlyInactiveSectors(void);
 void GAM_fn_vAddActorsFromNewlyActiveSectors(void);
-void GAM_fn_vAddAlwaysActiveActors(unsigned char _bIsAnInit);
+void GAM_fn_vAddAlwaysActiveActors(ACP_tdxBool _bIsAnInit);
 
 struct HIE_tdstSuperObject_* g_a_hSOCurrentMainSector[4];
 
@@ -93,7 +93,7 @@ __inline unsigned char GAM_ucTestMiscFlag(struct tdstStandardGame_* p_stGame, un
     return (p_stGame->ucMiscFlags & ucMask) ? 1 : 0;
 }
 
-__inline float GAM_xAbs(float x)
+__inline MTH_tdxReal GAM_xAbs(MTH_tdxReal x)
 {
     float r;
     r = (float)fabs((double)(x));
@@ -146,13 +146,13 @@ void fn_vUpdateCinemascope(void)
 
 void fn_vTreatCharactersInSector(struct HIE_tdstSuperObject_ *hCharacter)
 {
-    unsigned char bSectorChange = TRUE;
+    ACP_tdxBool bSectorChange = TRUE;
     struct tdst3dData_ *h_Current3dData;
     unsigned long ulCurrentBits;
-    unsigned char bNoDisplay;
+    ACP_tdxBool bNoDisplay;
     struct tdstAnim3d_ *p_stCurrentAnim;
     struct tdstState_ *p_stCurrentState;
-    unsigned char bSkip;
+    ACP_tdxBool bSkip;
     struct DNM_stDynamics *p_stDynamic;
     struct tdstDynam_ *h_Dynam;
 
@@ -424,8 +424,8 @@ void fn_vTreatCameraHierarchy(struct HIE_tdstSuperObject_* hSuperObj, ACP_tdxBoo
 
 void fn_vEngine(int lUnused)
 {
-    unsigned char bSectorChange = TRUE;
-    float xScale;
+    ACP_tdxBool bSectorChange = TRUE;
+    MTH_tdxReal xScale;
     struct tdstCineinfo_ *hCineInfo;
     struct HIE_tdstSuperObject_ *hSprObjCamera;
     struct HIE_tdstSuperObject_ *hMainChar;
@@ -615,7 +615,7 @@ long GAM_fn_lGetNbPersoActive()
     return lNbPerso;
 }
 
-unsigned char GAM_fn_bIsCharacterActive(struct HIE_tdstSuperObject_* hSuperObj)
+ACP_tdxBool GAM_fn_bIsCharacterActive(struct HIE_tdstSuperObject_* hSuperObj)
 {
     return (unsigned char)((hSuperObj->hFatherDyn == gp_stDynamicWorld || hSuperObj->hFatherDyn->hFatherDyn == gp_stDynamicWorld) && ((unsigned char)((((hSuperObj->ulTypeOfLinkedObject != HIE_C_ulActor) ? NULL : hSuperObj->hLinkedObject.p_stCharacter)->h_StandardGame->ucMiscFlags & GAM_C_Active) ? 1 : 0) == 1));
 }
@@ -683,7 +683,7 @@ void fn_vDesinitInactivePerso(void)
     }
 }
 
-void GAM_vActivateActor(struct HIE_tdstSuperObject_* hActor, unsigned char _bIsAnInit)
+void GAM_vActivateActor(struct HIE_tdstSuperObject_* hActor, ACP_tdxBool _bIsAnInit)
 {
     struct tdstEngineObject_* p_stCharacter;
     struct tdstStandardGame_* p_stStandardGame;
@@ -714,8 +714,8 @@ void GAM_vActivateActor(struct HIE_tdstSuperObject_* hActor, unsigned char _bIsA
 void GAM_fn_vUpdateDynamicHierarchy_New(void)
 {
     struct tdstNodeMainCharacter_* hMCN;
-    unsigned char bIsAnInit;
-    unsigned char bMustRebuildSectorList;
+    ACP_tdxBool bIsAnInit;
+    ACP_tdxBool bMustRebuildSectorList;
     struct HIE_tdstSuperObject_* hMainActor;
     struct HIE_tdstSuperObject_* hCurrentSector;
     unsigned char ucIndex;
@@ -797,7 +797,7 @@ void GAM_fn_vResolveSectorsActivity(void)
         ;
 }
 
-void GAM_fn_vUpdateActorsOfSectors(unsigned char _bIsAnInit)
+void GAM_fn_vUpdateActorsOfSectors(ACP_tdxBool _bIsAnInit)
 {
     GAM_fn_vRemoveActorsFromNewlyInactiveSectors();
     GAM_fn_vAddActorsFromNewlyActiveSectors();
@@ -850,13 +850,13 @@ void GAM_fn_vAddActorsFromNewlyActiveSectors(void)
     }
 }
 
-void GAM_fn_vAddAlwaysActiveActors(unsigned char _bIsAnInit)
+void GAM_fn_vAddAlwaysActiveActors(ACP_tdxBool _bIsAnInit)
 {
     struct HIE_tdstSuperObject_* hFixSPO;
     signed char cCounter;
-    unsigned char bNewSector;
-    short xIndex;
-    short xFixIndex;
+    ACP_tdxBool bNewSector;
+    ACP_tdxIndex xIndex;
+    ACP_tdxIndex xFixIndex;
     struct tdstAlwaysActiveCharacter_* hCharAlwaysActiveNode;
     struct HIE_tdstSuperObject_** p_hGenerator;
     struct HIE_tdstSuperObject_** p_hLastGenerator;

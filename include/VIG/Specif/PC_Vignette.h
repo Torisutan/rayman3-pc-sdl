@@ -1,5 +1,7 @@
 #ifndef __VIG_SPECIF_PC_VIGNETTE_H__
 #define __VIG_SPECIF_PC_VIGNETTE_H__
+#include "acp_base.h"
+#include "MTH/MTH_Real.h"
 
 struct GLI_PC_stProgressUi
 {
@@ -18,16 +20,16 @@ struct GLI_PC_stProgressUi
     unsigned long       ulBarYStart;
     unsigned long       ulBarXEnd;
     unsigned long       ulBarYEnd;
-    float               a_xBorderBlend[4];
-    float               a_xBackgroundBlend[4];
-    float               a_xCornerBlend[4][4];
+    MTH_tdxReal               a_xBorderBlend[4];
+    MTH_tdxReal               a_xBackgroundBlend[4];
+    MTH_tdxReal               a_xCornerBlend[4][4];
 };
 
 extern struct GLI_PC_stProgressUi VIG_g_stActualVignette;
 
-void VIG_fn_vDisplayVignette(unsigned char bFade);
+void VIG_fn_vDisplayVignette(ACP_tdxBool bFade);
 void VIG_fn_vRefreshBarToVignette(unsigned long old_progress, unsigned long new_progress);
-void VIG_fn_vSetPointToMemoryBuffer(long lX, long lY, float *a_xColor);
+void VIG_fn_vSetPointToMemoryBuffer(long lX, long lY, MTH_tdxReal *a_xColor);
 void VIG_fn_vAddBarToVignette(void);
 void VIG_fn_vFreeVignette(void);
 void VIG_fn_vOpenBigFileVignette(char *p_szArchivePath);

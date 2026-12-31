@@ -14,19 +14,19 @@
 #define M_GetCoord(p_stVect,Num) \
 	*( ((MTH_tdxReal*)p_stVect) + Num)
 
-__inline float MTH_xSqrtNoHazard(float _x)
+__inline MTH_tdxReal MTH_xSqrtNoHazard(MTH_tdxReal _x)
 {
     return (float)sqrt((double)(_x));
 }
 
-__inline float MTH_xDot3R(float _x1, float _x2, float _y1, float _y2, float _z1, float _z2)
+__inline MTH_tdxReal MTH_xDot3R(MTH_tdxReal _x1, MTH_tdxReal _x2, MTH_tdxReal _y1, MTH_tdxReal _y2, MTH_tdxReal _z1, MTH_tdxReal _z2)
 {
     float _r;
     _r = _x1 * _x2 + _y1 * _y2 + _z1 * _z2;
     return _r;
 }
 
-__inline float MTH_xDot3MinusMul(float _x1, float _x2, float _y1, float _y2, float _z1, float _z2, float _a, float _b)
+__inline MTH_tdxReal MTH_xDot3MinusMul(MTH_tdxReal _x1, MTH_tdxReal _x2, MTH_tdxReal _y1, MTH_tdxReal _y2, MTH_tdxReal _z1, MTH_tdxReal _z2, float _a, float _b)
 {
     float _r;
     _r = _x1 * _x2 + _y1 * _y2 + _z1 * _z2 - _a * _b;
@@ -128,9 +128,9 @@ INT_fn_bIntersectSphereWithBox(struct MTH3D_tdstVector_ *p_stCenter,
     return (MTH_M_bLess(xDist, MTH_M_xSqr(xRadius)));
 }
 
-ACP_tdxBool INT_fn_bIntersectSphereWithSphere(struct MTH3D_tdstVector_* p_stCenter1, float xRadius1, struct MTH3D_tdstVector_* p_stCenter2, float xRadius2)
+ACP_tdxBool INT_fn_bIntersectSphereWithSphere(struct MTH3D_tdstVector_* p_stCenter1, MTH_tdxReal xRadius1, struct MTH3D_tdstVector_* p_stCenter2, MTH_tdxReal xRadius2)
 {
-    float xDX; float xDY; float xDZ; float xDist;
+    MTH_tdxReal xDX; MTH_tdxReal xDY; MTH_tdxReal xDZ; MTH_tdxReal xDist;
     xDX = p_stCenter1->xX - p_stCenter2->xX; xDY = p_stCenter1->xY - p_stCenter2->xY; xDZ = p_stCenter1->xZ - p_stCenter2->xZ; MTH_SQR3_TO(xDist, xDY, xDZ, xDX); return xDist <= (xRadius1 + xRadius2) * (xRadius1 + xRadius2);
 }
 
@@ -442,7 +442,7 @@ INT_fn_bDetectIntersectSegmentWithBox(struct MTH3D_tdstVector_ *p_stVertex1,
     return FALSE;
 }
 
-unsigned char ucPlaneCrossingdetect(struct MTH3D_tdstVector_* p_stVertex1, struct MTH3D_tdstVector_* p_stVect12, struct MTH3D_tdstVector_* p_stMinPoint, struct MTH3D_tdstVector_* p_stMaxPoint, float xT, signed char cFace)
+unsigned char ucPlaneCrossingdetect(struct MTH3D_tdstVector_* p_stVertex1, struct MTH3D_tdstVector_* p_stVect12, struct MTH3D_tdstVector_* p_stMinPoint, struct MTH3D_tdstVector_* p_stMaxPoint, MTH_tdxReal xT, signed char cFace)
 {
 	unsigned long idx1 = 0, idx2 = 0;
 	MTH_tdxReal xTmp;
@@ -811,9 +811,9 @@ ACP_tdxBool INT_fn_bDetectIntersectSegmentWithTriangle ( struct MTH3D_tdstVector
   }
 }
 
-ACP_tdxBool INT_fn_bGetInclusionPointInSphere(struct MTH3D_tdstVector_* p_stPoint, struct MTH3D_tdstVector_* p_stSphereCenter, float xSphereRadius)
+ACP_tdxBool INT_fn_bGetInclusionPointInSphere(struct MTH3D_tdstVector_* p_stPoint, struct MTH3D_tdstVector_* p_stSphereCenter, MTH_tdxReal xSphereRadius)
 {
-    float xDx, xDy, xDz, xSqrNorm;
+    MTH_tdxReal xDx, xDy, xDz, xSqrNorm;
     xDx = p_stPoint->xX - p_stSphereCenter->xX; xDy = p_stPoint->xY - p_stSphereCenter->xY; xDz = p_stPoint->xZ - p_stSphereCenter->xZ; MTH_SQR3_TO(xSqrNorm, xDy, xDz, xDx); return (xSqrNorm <= xSphereRadius * xSphereRadius);
 }
 

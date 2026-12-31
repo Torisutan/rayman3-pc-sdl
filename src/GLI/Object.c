@@ -1,6 +1,6 @@
 #include "GLI.h"
 
-void __cdecl GLI_vSetGlobalAlpha(float xAlpha)
+void __cdecl GLI_vSetGlobalAlpha(MTH_tdxReal xAlpha)
 {
     if (xAlpha > 255.0f)
         GLI_BIG_GLOBALS->xGlobalAlpha = 1.0f;
@@ -10,7 +10,7 @@ void __cdecl GLI_vSetGlobalAlpha(float xAlpha)
         GLI_BIG_GLOBALS->xGlobalAlpha = xAlpha * (1.0f / 255.0f);
 }
 
-void GLI_vSetGlobalAlphaRatio(float xAlpha)
+void GLI_vSetGlobalAlphaRatio(MTH_tdxReal xAlpha)
 {
     if (xAlpha > 1.0f)
         GLI_BIG_GLOBALS->xGlobalAlpha = 1.0f;
@@ -25,7 +25,7 @@ MTH_tdxReal GLI_vGetGlobalAlpha(void)
     return GLI_BIG_GLOBALS->xGlobalAlpha * 255.0f;
 }
 
-float GLI_xGetGlobalAlpha(void)
+MTH_tdxReal GLI_xGetGlobalAlpha(void)
 {
     return GLI_BIG_GLOBALS->xGlobalAlpha;
 }

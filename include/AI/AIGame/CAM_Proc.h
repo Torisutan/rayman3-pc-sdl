@@ -1,6 +1,7 @@
 #ifndef __AI_AIGAME_CAM_PROC_H__
 #define __AI_AIGAME_CAM_PROC_H__
 
+#include "MTH/MTH_Real.h"
 #include "acp_base.h"
 
 struct HIE_tdstSuperObject_;
@@ -30,12 +31,12 @@ struct tdstNodeInterpret_* CAM_fn_p_stShowInfo(struct HIE_tdstSuperObject_* p_Su
 struct tdstNodeInterpret_* CAM_fn_p_stUpdatePosition(struct HIE_tdstSuperObject_* _hSuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* CAM_fn_p_stUpdatePosition2(struct HIE_tdstSuperObject_* _hSuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 void CAM_fn_vActivateCamera(struct tdstCineinfo_* _hCineInfo, int _lTypeOfChange, ACP_tdxBool _bActive);
-void CAM_fn_vChangeARealParameter(struct tdstCineinfo_* _hCineInfo, float* _p_xInitialValue, float* _p_xCurrentValue, float* _p_xVisibilityValue, float* _p_xWorkValue, int _lTypeOfChange, int _lChangingMode, float _xValue);
+void CAM_fn_vChangeARealParameter(struct tdstCineinfo_* _hCineInfo, MTH_tdxReal * _p_xInitialValue, MTH_tdxReal * _p_xCurrentValue, MTH_tdxReal * _p_xVisibilityValue, MTH_tdxReal * _p_xWorkValue, int _lTypeOfChange, int _lChangingMode, MTH_tdxReal _xValue);
 void CAM_fn_vChangeAVectorParameter(struct tdstCineinfo_* _hCineInfo, struct MTH3D_tdstVector_* _p_stInitialValue, struct MTH3D_tdstVector_* _p_stCurrentValue, struct MTH3D_tdstVector_* _p_stVisibilityValue, struct MTH3D_tdstVector_* _p_stWorkValue, long _lTypeOfChange, long _lChangingMode, struct MTH3D_tdstVector_* _p_stValue);
 
-__inline float CAM_xCrossComponent(float _xA, float _xB, float _xC, float _xD)
+__inline MTH_tdxReal CAM_xCrossComponent(MTH_tdxReal _xA, MTH_tdxReal _xB, MTH_tdxReal _xC, MTH_tdxReal _xD)
 {
-    float _xResult;
+    MTH_tdxReal _xResult;
     _xResult = _xA * _xB - _xC * _xD;
     return _xResult;
 }

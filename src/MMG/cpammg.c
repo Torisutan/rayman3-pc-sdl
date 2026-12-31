@@ -30,7 +30,7 @@ CRITICAL_SECTION g_MmgCriticalSection;
 #define CPA_FREE(ptr)		GlobalFree(ptr)
 
 unsigned char g_ucMmgModuleId = C_ucModuleNotInitialized;
-unsigned char Mmg_g_bAllocationError = 1;
+ACP_tdxBool Mmg_g_bAllocationError = 1;
 unsigned char g_a_ucBlocksNbInModule[255];
 struct tdstCurrentModeInfo_* g_d_stCurrentModeInfo;
 

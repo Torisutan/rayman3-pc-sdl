@@ -20,7 +20,7 @@
 #define C_Quads 2000
 
 
-__inline float GLI_xRandom(float xMin, float xMax)
+__inline MTH_tdxReal GLI_xRandom(MTH_tdxReal xMin, MTH_tdxReal xMax)
 {
     return xMin + (xMax - xMin) * (float)rand() * (1.0f / RAND_MAX);
 }
@@ -94,9 +94,9 @@ void GLI_v_CalculateVectorsFor3DRain(struct MAT_tdstTransformation_ *p_stInverte
 void GLI_vDisplaySerialParticleRain(struct GLD_tdstViewportAttributes_ *pViewport, struct AGO2_RainParticle_ *pParticleArray, int NumberOfParticles, void *pMaterial, float sx, float sy)
 {
     struct MAT_tdstTransformation_ InvertedCam;
-    float xAxisXX, xAxisXY, xAxisXZ;
-    float xAxisZX, xAxisZY, xAxisZZ;
-    float xX, xY, xZ;
+    MTH_tdxReal xAxisXX, xAxisXY, xAxisXZ;
+    MTH_tdxReal xAxisZX, xAxisZY, xAxisZZ;
+    MTH_tdxReal xX, xY, xZ;
     unsigned long ulColor;
     long i;
 
@@ -172,9 +172,9 @@ void GLI_vDisplaySerialParticleRain(struct GLD_tdstViewportAttributes_ *pViewpor
 void GLI_vDisplaySerialFlow(struct GLD_tdstViewportAttributes_ *pViewport, struct AGO2_RainParticle_ *pParticleArray, int NumberOfParticles, void *pMaterial, float sx, float sy)
 {
     struct MAT_tdstTransformation_ InvertedCam;
-    float xAxisXX, xAxisXY, xAxisXZ;
-    float xAxisZX, xAxisZY, xAxisZZ;
-    float xX, xY, xZ;
+    MTH_tdxReal xAxisXX, xAxisXY, xAxisXZ;
+    MTH_tdxReal xAxisZX, xAxisZY, xAxisZZ;
+    MTH_tdxReal xX, xY, xZ;
     unsigned long ulColor;
     long i;
 
@@ -252,13 +252,13 @@ void GLI_vDisplaySerialFlow(struct GLD_tdstViewportAttributes_ *pViewport, struc
     }
 }
 
-void GLI_v_DisplayLightning(struct GLD_tdstViewportAttributes_ *pViewport, struct MTH3D_tdstVector_ *pDestination, struct MTH3D_tdstVector_ *pSource, struct GLI_tdstMaterial_ *hMaterial, float xSize)
+void GLI_v_DisplayLightning(struct GLD_tdstViewportAttributes_ *pViewport, struct MTH3D_tdstVector_ *pDestination, struct MTH3D_tdstVector_ *pSource, struct GLI_tdstMaterial_ *hMaterial, MTH_tdxReal xSize)
 {
     D3DMATRIX stMatrix;
     struct MAT_tdstTransformation_ InvertedCam;
     struct MTH3D_tdstVector_ Pos2, Direction, Direction2, Pos1, DirectionStep, PosCurrent, Pos3;
     unsigned long ulColor, ulBranchColor;
-    float xAlpha, xLength, Length;
+    MTH_tdxReal xAlpha, xLength, Length;
     long i;
 
     stMatrix.m[0][1] = stMatrix.m[0][2] = stMatrix.m[0][3] = stMatrix.m[1][0] = stMatrix.m[1][2] = stMatrix.m[1][3] = 0.0f;
@@ -398,9 +398,9 @@ void GLI_v_DisplayLightning(struct GLD_tdstViewportAttributes_ *pViewport, struc
 
 void GLI_vDisplaySerialLeaves(struct GLD_tdstViewportAttributes_ *pViewport, struct AGO2_LeavesParticle_ *pParticleArray, int NumberOfParticles, void *pMaterial, float sx, float sy)
 {
-    float xV1X, xV1Y, xV1Z;
-    float xV2X, xV2Y, xV2Z;
-    float xX, xY, xZ;
+    MTH_tdxReal xV1X, xV1Y, xV1Z;
+    MTH_tdxReal xV2X, xV2Y, xV2Z;
+    MTH_tdxReal xX, xY, xZ;
     unsigned long ulColor;
     long i;
 
@@ -482,7 +482,7 @@ void GLI_vDisplaySerialBees(struct GLD_tdstViewportAttributes_ *pViewport, struc
     float PosX, PosY, PosZ;
     float XVX, XVY, XVZ;
     float YVX, YVY, YVZ;
-    float xRnd;
+    MTH_tdxReal xRnd;
     int i;
 
     GLI_BIG_GLOBALS->hCurrentMaterial = pMaterial2;

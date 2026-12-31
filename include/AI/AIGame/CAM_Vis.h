@@ -31,7 +31,7 @@ extern signed char cCanTestStatic;
 extern struct tdstInternalStructurCineinfo_ gst_Ideal;
 typedef struct tdst_PosPound_ {
     struct MTH3D_tdstVector_ stDir;
-    float xPound;
+    MTH_tdxReal xPound;
 } tdst_PosPound;
 
 extern tdst_PosPound gast_VectorArrayCpt[256];
@@ -42,7 +42,7 @@ signed char CAM_fn_cCameraCantSee(struct CAM_tdstUpdateCamera_* _p_stStruct, str
 signed char CAM_fn_cCanResetConstraintMoveVisFailure(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stWanted);
 signed char CAM_fn_cFindNewGoodIdealPos(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stComputeVector, signed char _cMode);
 signed char CAM_fn_cIsWantedPosIncorrect(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stWantedPos, signed char _cMode);
-signed char CAM_fn_cSendMultiSegment(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stSourcePos, struct MTH3D_tdstVector_* _p_stTargetPos, float _xRadiusCamera, float _xRadiusTarget, long _lNbRay, struct tdstCineinfo_* _hCineinfo);
+signed char CAM_fn_cSendMultiSegment(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stSourcePos, struct MTH3D_tdstVector_* _p_stTargetPos, MTH_tdxReal _xRadiusCamera, MTH_tdxReal _xRadiusTarget, long _lNbRay, struct tdstCineinfo_* _hCineinfo);
 signed char CAM_fn_cSendSegment(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stSource, struct MTH3D_tdstVector_* _p_stDest, struct tdstCineinfo_* _hCineinfo);
 signed char CAM_fn_cSendSegmentInDynamicWorld(struct MTH3D_tdstVector_* _p_stSource, struct MTH3D_tdstVector_* _p_stDest, struct HIE_tdstSuperObject_* _hSector, struct HIE_tdstSuperObject_* _hCamera, struct tdstCineinfo_* _hCineinfo);
 void CAM_fn_vCheckForABetterPos(struct CAM_tdstUpdateCamera_* _p_stStruct);
@@ -59,16 +59,16 @@ signed char CAM_fnc_IsDirectionCorrect(struct CAM_tdstUpdateCamera_* _p_stStruct
 int CAM_fni_ComparePositions(const void * _pv_Elem1, const void * _pv_Elem2);
 float CAM_fnx_ComputePosPound(struct CAM_tdstUpdateCamera_* _pst_Struct, struct MTH3D_tdstVector_* _pst_Dir);
 
-__inline float MTH_xSqrt(float _xValue)
+__inline MTH_tdxReal MTH_xSqrt(MTH_tdxReal _xValue)
 {
-    float xResult;
+    MTH_tdxReal xResult;
     xResult = (float)sqrt((double)(_xValue));
     return xResult;
 }
 
-__inline float MTH3D_xSqrVector(struct MTH3D_tdstVector_* _p_stV)
+__inline MTH_tdxReal MTH3D_xSqrVector(struct MTH3D_tdstVector_* _p_stV)
 {
-    float xZ, xY, xX, xResult;
+    MTH_tdxReal xZ, xY, xX, xResult;
     xZ = _p_stV->xZ; xY = _p_stV->xY; xX = _p_stV->xX;
     xResult = xX * xX + xY * xY + xZ * xZ;
     return xResult;

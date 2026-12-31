@@ -1,5 +1,6 @@
 #ifndef __AI_AIGAME_PROCOPTIM_H__
 #define __AI_AIGAME_PROCOPTIM_H__
+#include "acp_base.h"
 
 struct GLI_tdstMaterial_;
 struct HIE_tdstSuperObject_;
@@ -7,7 +8,7 @@ struct MTH3D_tdstVector_;
 struct tdstGetSetParam_;
 struct tdstNodeInterpret_;
 
-void ActivateCheapCharacter(unsigned int ulInd, unsigned int ulIndChar, unsigned char bActivate);
+void ActivateCheapCharacter(unsigned int ulInd, unsigned int ulIndChar, ACP_tdxBool bActivate);
 void AddCheapCharacter(unsigned int ulInd, struct MTH3D_tdstVector_* pPos);
 void AddCheapCharacterListAura(unsigned int ulInd, struct GLI_tdstMaterial_* hVisualMaterial, struct MTH3D_tdstVector_* pSizeParam, float fTransparencyParam, float fTransparencyBlinkParam);
 void InitCheapCharacterList(unsigned int ulInd, unsigned int ulMax, struct HIE_tdstSuperObject_* pRefObj);

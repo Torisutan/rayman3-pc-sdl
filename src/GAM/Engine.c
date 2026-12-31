@@ -43,10 +43,10 @@ void (*p_fn_vEngine)(int) = fn_vNoEngine;
 void (*p_fn_vDisplayAll)(unsigned char) = fn_vNoDisplay;
 int bChangedGamedataDirectory = 0;
 unsigned char g_ucCurrentViewport = 0;
-unsigned char g_bSectorDisplayPriorityFixed = 0;
+ACP_tdxBool g_bSectorDisplayPriorityFixed = 0;
 struct tdstDataPath_ g_stDataPath;
 
-__inline unsigned char ENG_bIsModeDeadLoop(void)
+__inline ACP_tdxBool ENG_bIsModeDeadLoop(void)
 {
     unsigned char b = 0;
     if (g_stEngineStructure.eEngineMode == EM_ModeStoppingProgram)
@@ -54,7 +54,7 @@ __inline unsigned char ENG_bIsModeDeadLoop(void)
     return b;
 }
 
-unsigned char fn_bEndOfGame(void)
+ACP_tdxBool fn_bEndOfGame(void)
 {
     unsigned char ucReturn;
     ucReturn = 0;
@@ -63,7 +63,7 @@ unsigned char fn_bEndOfGame(void)
     return ucReturn;
 }
 
-unsigned char fn_bEndOfOneStep(void)
+ACP_tdxBool fn_bEndOfOneStep(void)
 {
     unsigned char ucReturn;
     ucReturn = 0;

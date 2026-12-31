@@ -36,7 +36,7 @@ struct GLI_tdstMaterial_* LNK_g_a3_hVisualMaterial[3];
 struct MTH3D_tdstVector_ vNullVector;
 
 /* the end of the link that hangs at an actor */
-__inline void LNK_vSetEnd(struct LinkActorType_* p_link, int iCutPoint, struct HIE_tdstSuperObject_* hSPO, float xHeight)
+__inline void LNK_vSetEnd(struct LinkActorType_* p_link, int iCutPoint, struct HIE_tdstSuperObject_* hSPO, MTH_tdxReal xHeight)
 {
     MTH3D_M_vCopyVector(&p_link->a_Cutpoint[iCutPoint].Position, &hSPO->hGlobalMatrix->stTransformMatrix.stCol_3);
     p_link->a_Cutpoint[iCutPoint].Position.xZ += xHeight;
@@ -421,8 +421,8 @@ struct tdstNodeInterpret_* LNK_fn_p_FollowLinkDirection(struct HIE_tdstSuperObje
     struct HIE_tdstSuperObject_* hNewSuperObjPerso;
     unsigned char cp;
     struct MTH3D_tdstVector_ vDirection;
-    float xNorm;
-    float xSpeed;
+    MTH_tdxReal xNorm;
+    MTH_tdxReal xSpeed;
     struct tdstGetSetParam_ stValue;
     struct LinkActorType_* p_link;
 
@@ -520,7 +520,7 @@ void fn_StateDestructor(struct LinkActorType_* p_link)
 
 void fn_StateConstructor(struct LinkActorType_* p_link)
 {
-    float xTemp;
+    MTH_tdxReal xTemp;
     struct MTH3D_tdstVector_* vPointCP_K;
     struct MTH3D_tdstVector_* vPointK;
     unsigned char cp_2;
@@ -583,10 +583,10 @@ void fn_CollisionRayCastLnKProc(struct LinkActorType_* p_link, struct MTH3D_tdst
     fn_vComputeCollideResult(p_link->p_LinkSPO);
 }
 
-float fn_xGetLinkLength(struct LinkActorType_* p_link, unsigned char ucFirst, unsigned char ucLast)
+MTH_tdxReal fn_xGetLinkLength(struct LinkActorType_* p_link, unsigned char ucFirst, unsigned char ucLast)
 {
     struct MTH3D_tdstVector_ vGap;
-    float xLength;
+    MTH_tdxReal xLength;
     unsigned char k;
 
     xLength = 0.0f;
@@ -759,8 +759,8 @@ int fn_CheckDeletedCutPoint(struct LinkActorType_* p_link, int k)
     struct MTH3D_tdstVector_* p_stPointC;
     struct MTH3D_tdstVector_* p_stNormalB;
     struct MTH3D_tdstVector_ p_tempVector;
-    float xNorm;
-    float xAngle;
+    MTH_tdxReal xNorm;
+    MTH_tdxReal xAngle;
     int bRemoved;
 
     p_stPointA = &p_link->a_Cutpoint[k].Position;
@@ -1023,9 +1023,9 @@ void fn_SavePrevPositions(struct LinkActorType_* p_link)
 
 unsigned char fn_Launch(struct LinkActorType_* p_link)
 {
-    float xNorm;
+    MTH_tdxReal xNorm;
     struct MTH3D_tdstVector_ stDiff;
-    float xScale;
+    MTH_tdxReal xScale;
 
     xScale = (float)(p_link->ulCurrentTime - p_link->ulPrevFrameTime);
     if (xScale > 0.0f)
@@ -1056,11 +1056,11 @@ unsigned char fn_Launch(struct LinkActorType_* p_link)
 
 int fn_CrunchLink(struct LinkActorType_* p_link)
 {
-    float xScale;
+    MTH_tdxReal xScale;
     unsigned char cp;
     unsigned char k;
-    float xTempLength;
-    float xCurrentLength = 0.0f;
+    MTH_tdxReal xTempLength;
+    MTH_tdxReal xCurrentLength = 0.0f;
     struct MTH3D_tdstVector_ stSegment;
 
     cp = p_link->ui_CutPointNb;
@@ -1303,7 +1303,7 @@ int fn_IsInCircle(struct LinkActorType_* p_link)
 
 void fn_DisplaySegment(struct LinkActorType_* p_link, unsigned short a, unsigned short b)
 {
-    float xParam;
+    MTH_tdxReal xParam;
 
     if (agoType == LNK_C_ulLinkAgo)
     {

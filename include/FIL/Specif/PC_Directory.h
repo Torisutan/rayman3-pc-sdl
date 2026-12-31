@@ -1,9 +1,10 @@
 #ifndef __FIL_SPECIF_PC_DIRECTORY_H__
 #define __FIL_SPECIF_PC_DIRECTORY_H__
+#include "acp_base.h"
 
 struct FIL_tdstPictureFile_;
 
-void FIL_fn_vOpenPictureFile(struct FIL_tdstPictureFile_ *p_stFile, char *p_szName, char *p_szMode, unsigned char bInMemory);
+void FIL_fn_vOpenPictureFile(struct FIL_tdstPictureFile_ *p_stFile, char *p_szName, char *p_szMode, ACP_tdxBool bInMemory);
 void FIL_fn_vClosePictureFile(struct FIL_tdstPictureFile_ *p_stFile);
 unsigned long FIL_fn_ulReadPictureFile(void *p_vBuffer, unsigned long ulSize, unsigned long ulNumber, struct FIL_tdstPictureFile_ *p_stFile);
 

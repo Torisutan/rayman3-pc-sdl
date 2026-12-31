@@ -15,9 +15,9 @@ struct IPT_tdstPadReadingOutput_ {
     struct MTH3D_tdstVector_ stGlobalVector;
     short wHorizontalAxis;
     short wVerticalAxis;
-    float xAnalogForce;
-    float xTrueAnalogForce;
-    float xRotationAngle;
+    MTH_tdxReal xAnalogForce;
+    MTH_tdxReal xTrueAnalogForce;
+    MTH_tdxReal xRotationAngle;
     int lSector;
 };
 
@@ -41,7 +41,7 @@ struct IPT_tdstDevice_ {
     struct IPT_tdstEntryElement_* hKeyLeft;
     struct IPT_tdstEntryElement_* hKeyRight;
     struct IPT_tdstEntryElement_* hKeySpeedUp;
-    unsigned char bCancelKeyboardInertia;
+    ACP_tdxBool bCancelKeyboardInertia;
     unsigned char _unknown_01[3];
     int hJoystickButtons[16];
     int hKeyButtons[16];
@@ -49,16 +49,16 @@ struct IPT_tdstDevice_ {
 };
 
 extern struct IPT_tdstScriptValue_ IPT_g_hScriptKeyValue[];
-extern unsigned char IPT_g_bInputEnabled;
+extern ACP_tdxBool IPT_g_bInputEnabled;
 extern struct IPT_tdstScriptValue_ IPT_g_hScriptPadValue[86];
 extern char* IPT_g_p_szValidKey;
 
 void IPT_fn_vInitCommandLines(void);
 ACP_tdxBool IPT_fn_bAButtonPadJustPressed(void);
 ACP_tdxBool IPT_fn_bAKeyJustPressed(void);
-extern signed char INO_fn_cCreateAndLaunchConstantFFBEffect(unsigned long ulCurrentTime, struct stDevice* hDev, float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime, float xFadeOutStopValue, float xFadeOutTime);
+extern signed char INO_fn_cCreateAndLaunchConstantFFBEffect(unsigned long ulCurrentTime, struct stDevice* hDev, MTH_tdxReal xFadeInStartValue, MTH_tdxReal xFadeInTime, MTH_tdxReal xConstantValue, MTH_tdxReal xConstantTime, MTH_tdxReal xFadeOutStopValue, MTH_tdxReal xFadeOutTime);
 extern signed char INO_fn_cPreCreateConstantFFBEffect(struct stDevice*, float, float, float, float, float, float);
-extern signed char INO_fn_cStopFFBEffectWithFade(unsigned long ulCurrentTime, struct stDevice* hDev, signed char cEffectNumber, float xFadeOutStopValue, float xFadeOutTime);
+extern signed char INO_fn_cStopFFBEffectWithFade(unsigned long ulCurrentTime, struct stDevice* hDev, signed char cEffectNumber, MTH_tdxReal xFadeOutStopValue, MTH_tdxReal xFadeOutTime);
 extern void INO_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices(void);
 extern void INO_fn_vDeleteAllPreCreatedConstantFFBEffectForDevice(struct stDevice*);
 extern void INO_fn_vDeletePreCreatedConstantFFBEffect(struct stDevice*, signed char);
@@ -68,12 +68,12 @@ extern void INO_fn_vStopAllFFBEffectForAllDevice(unsigned long ulCurrentTime);
 extern void INO_fn_vStopAllFFBEffectForDevice(unsigned long ulCurrentTime, struct stDevice* hDev);
 extern void INO_fn_vStopFFBEffect(unsigned long ulCurrentTime, struct stDevice* hDev, signed char cEffectNumber);
 extern void INO_fn_vStopPreCreatedFFBEffect(unsigned long ulCurrentTime, struct stDevice* hDev, signed char cEffectNumber);
-unsigned char IPT_fn_bChangeIPTValue(struct IPT_tdstEntryElement_* _hElement, unsigned char ucWhichTest);
-unsigned char IPT_fn_bIsEnabled(void);
-unsigned char IPT_fn_bModifyIPTAction(struct IPT_tdstEntryElement_* _hElementToChange, struct IPT_tdstEntryElement_* _hReplacingElement);
-signed char IPT_fn_cCreateAndLaunchConstantFFBEffect(unsigned int ulCurrentTime, unsigned char ucPadNumber, float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime, float xFadeOutStopValue, float xFadeOutTime);
-signed char IPT_fn_cPreCreateConstantFFBEffect(unsigned char ucPadNumber, float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime, float xFadeOutStopValue, float xFadeOutTime);
-signed char IPT_fn_cStopFFBEffectWithFade(unsigned int ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber, float xFadeOutStopValue, float xFadeOutTime);
+ACP_tdxBool IPT_fn_bChangeIPTValue(struct IPT_tdstEntryElement_* _hElement, unsigned char ucWhichTest);
+ACP_tdxBool IPT_fn_bIsEnabled(void);
+ACP_tdxBool IPT_fn_bModifyIPTAction(struct IPT_tdstEntryElement_* _hElementToChange, struct IPT_tdstEntryElement_* _hReplacingElement);
+signed char IPT_fn_cCreateAndLaunchConstantFFBEffect(unsigned int ulCurrentTime, unsigned char ucPadNumber, MTH_tdxReal xFadeInStartValue, MTH_tdxReal xFadeInTime, MTH_tdxReal xConstantValue, MTH_tdxReal xConstantTime, MTH_tdxReal xFadeOutStopValue, MTH_tdxReal xFadeOutTime);
+signed char IPT_fn_cPreCreateConstantFFBEffect(unsigned char ucPadNumber, MTH_tdxReal xFadeInStartValue, MTH_tdxReal xFadeInTime, MTH_tdxReal xConstantValue, MTH_tdxReal xConstantTime, MTH_tdxReal xFadeOutStopValue, MTH_tdxReal xFadeOutTime);
+signed char IPT_fn_cStopFFBEffectWithFade(unsigned int ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber, MTH_tdxReal xFadeOutStopValue, MTH_tdxReal xFadeOutTime);
 struct IPT_tdstEntryElement_* IPT_fn_hSearchElementInOptionWithKeyWord(short _swEntryType, short swPadNumber, short _swKeyValue);
 char* IPT_fn_szGetStringOf(struct IPT_tdstEntryElement_* _hElement);
 unsigned char IPT_fn_ucScanForAnASCIIKey(void);
@@ -101,7 +101,7 @@ void IPT_fn_vStopFFBEffect(unsigned int ulCurrentTime, unsigned char ucPadNumber
 void IPT_fn_vStopPreCreatedFFBEffect(unsigned int ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber);
 void IPT_fn_vFirstInitInput(void);
 
-unsigned char IPT_fn_bIsJoystickControlAvailable(void);
+ACP_tdxBool IPT_fn_bIsJoystickControlAvailable(void);
 struct IPT_tdstEntryElement_ *__cdecl IPT_fn_hGetEntryActionHandleForOptions(char *szName);
 short IPT_fn_wGetKeyOrPadAction(struct IPT_tdstEntryElement_* _hElement);
 void IPT_fn_vSetKeyOrPadAction(struct IPT_tdstEntryElement_* _hElement, short _swValue);

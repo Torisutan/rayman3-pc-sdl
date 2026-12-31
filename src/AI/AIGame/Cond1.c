@@ -11,7 +11,7 @@
 #include "SPO.h"
 
 
-__inline int MTH_bIsNull(float xValue)
+__inline int MTH_bIsNull(MTH_tdxReal xValue)
 {
     int bResult = 1;
     if (!(MTH_M_xAbs(xValue) < 0.00001f))

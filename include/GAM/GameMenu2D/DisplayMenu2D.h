@@ -1,6 +1,7 @@
 #ifndef __GAM_GAMEMENU2D_DISPLAYMENU2D_H__
 #define __GAM_GAMEMENU2D_DISPLAYMENU2D_H__
 
+#include "MTH/MTH_Real.h"
 #include "GAM/GameMenu2D/DefineMenu2D.h"
 
 #include <stddef.h>
@@ -81,13 +82,13 @@ extern unsigned int g_aMaxHappyScoreByLevel[9];
 extern char g_aNumLesson[11][4];
 extern char g_szHallOfFameKeyString[20];
 
-extern void GLI_vDraw2DSpriteWithPercentAndUVs(struct GLD_tdstViewportAttributes_ *p_stVpt, float xLeft, float xTop, float xRight, float xBottom, float xULeft, float xURight, float xVTop, float xVBottom, struct GLI_tdstMaterial_ *hMaterial);
+extern void GLI_vDraw2DSpriteWithPercentAndUVs(struct GLD_tdstViewportAttributes_ *p_stVpt, MTH_tdxReal xLeft, MTH_tdxReal xTop, MTH_tdxReal xRight, MTH_tdxReal xBottom, MTH_tdxReal xULeft, MTH_tdxReal xURight, MTH_tdxReal xVTop, MTH_tdxReal xVBottom, struct GLI_tdstMaterial_ *hMaterial);
 void DisableAlphaTest(struct GLI_tdstMaterial_* p_stMaterial);
 void DrawCurrentPage(void);
 void DrawTitle(void);
 void EnableAlphaTest(struct GLI_tdstMaterial_* p_stMaterial);
-void GLI_vDraw2DRectangleWithColor(float xXMin, float xXMax, float xYMin, float xYMax, struct GLI_tdstMaterial_* hMaterial, unsigned int ulColor);
-void GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(struct GLD_tdstViewportAttributes_* p_stVpt, float XMin, float YMin, float XMax, float YMax, float u1, float u2, float v1, float v2, float xAngle, struct GLI_tdstMaterial_* hMaterial);
+void GLI_vDraw2DRectangleWithColor(MTH_tdxReal xXMin, MTH_tdxReal xXMax, MTH_tdxReal xYMin, MTH_tdxReal xYMax, struct GLI_tdstMaterial_* hMaterial, unsigned int ulColor);
+void GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(struct GLD_tdstViewportAttributes_* p_stVpt, float XMin, float YMin, float XMax, float YMax, float u1, float u2, float v1, float v2, MTH_tdxReal xAngle, struct GLI_tdstMaterial_* hMaterial);
 void SetAreYouSureValue(int Val);
 int fn_GetAreYouSureValue(void);
 int fn_dwFindNextSnappedPicture(int lSnapID, char* _szFileName);
@@ -99,14 +100,14 @@ void fn_vChangeAreYouSureValue(void);
 void fn_vChangeCurrentSelectedChar(void);
 void fn_vDecreaseGrad(void);
 void fn_vDisplayInGameMenu2D(struct GLD_tdstViewportAttributes_* p_stVpt);
-void fn_vDraw2DSelectedSpriteWithPercentAndUVs(struct GLD_tdstViewportAttributes_* p_stVpt, float xXMin, float xYMin, float xXMax, float xYMax, float xUMin, float xUMax, float xVMin, float xVMax, struct GLI_tdstMaterial_* hMaterial);
+void fn_vDraw2DSelectedSpriteWithPercentAndUVs(struct GLD_tdstViewportAttributes_* p_stVpt, MTH_tdxReal xXMin, MTH_tdxReal xYMin, MTH_tdxReal xXMax, MTH_tdxReal xYMax, MTH_tdxReal xUMin, MTH_tdxReal xUMax, MTH_tdxReal xVMin, MTH_tdxReal xVMax, struct GLI_tdstMaterial_* hMaterial);
 void fn_vDrawArcadePage(void);
 void fn_vDrawAreYouSurePage(void);
 void fn_vDrawCenteredYesNo(float X, float Y, int State);
 void fn_vDrawCinematicPage(void);
 void fn_vDrawClassicPage(void);
 void fn_vDrawGlobalInfo(void);
-void fn_vDrawGraduation(float xX, float yY, unsigned char NbGradOn);
+void fn_vDrawGraduation(MTH_tdxReal xX, MTH_tdxReal yY, unsigned char NbGradOn);
 void fn_vDrawOnOff(float X, float Y, int State);
 void fn_vDrawRecapPage(void);
 void fn_vDrawSavePage(void);

@@ -21,7 +21,7 @@ void fn_vSetHitPointsMaxToInitValue(struct tdstEngineObject_* _p_stObject);
 void fn_vSetHitPointsToInitValue(struct tdstEngineObject_* _p_stObject);
 void fn_vStandardGameGetCustomVectorSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex, struct MTH3D_tdstVector_* _p_stVec);
 void fn_vStandardGameSetCustomBitsSO(struct HIE_tdstSuperObject_* hSupObj, unsigned int ulCustomBits);
-void fn_vStandardGameSetCustomFloatSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex, float _xValue);
+void fn_vStandardGameSetCustomFloatSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex, MTH_tdxReal _xValue);
 void fn_vStandardGameSetCustomLongSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex, int _lValue);
 void fn_vStandardGameSetCustomVectorSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex, struct MTH3D_tdstVector_* _p_stVec);
 void fn_vStandardGameSetSuperObject(struct tdstStandardGame_* h_StdGame, struct HIE_tdstSuperObject_* h_SuperObject);
@@ -30,7 +30,7 @@ void fn_vStdGameCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdst
 void fn_vStdGameDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);
 void fn_vStdGameFree(struct tdstEngineObject_* p_stObject);
 void fn_vStdGameInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);
-float fn_xStandardGameGetCustomFloatSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex);
+MTH_tdxReal fn_xStandardGameGetCustomFloatSO(struct HIE_tdstSuperObject_* _hSO, long _lIndex);
 unsigned int fn_ulStdGameSizeOf(void);
 
 #define GAM_C_Always	0x10
@@ -65,11 +65,11 @@ typedef struct tdstStandardGame_ *MS_tdxHandleToStandardGame;
 #define GAM_C_UselessCulling		0x20
 
 INLINE
-unsigned char fn_bIsAllSecondPassDone(struct tdstStandardGame_* h_StdGame)
+ACP_tdxBool fn_bIsAllSecondPassDone(struct tdstStandardGame_* h_StdGame)
     { return(unsigned char)(h_StdGame->ucMiscFlags & GAM_C_AllSecondPassDone ? TRUE : FALSE); }
 
 INLINE
-unsigned char fn_bStandardGameIsTooFar(struct tdstStandardGame_* h_StdGame)
+ACP_tdxBool fn_bStandardGameIsTooFar(struct tdstStandardGame_* h_StdGame)
 	{ return(unsigned char)(h_StdGame->ucMiscFlags & GAM_C_TooFar ? TRUE : FALSE); }
 
 INLINE

@@ -36,7 +36,7 @@ struct tdstObjectsTablesList_* fn_hGetObjectsTableOfFamilyByIndex(struct tdstFam
     return hTable;
 }
 
-unsigned char fn_bGetFamilyProperty(struct tdstFamilyList_* h_Family, unsigned char ucPropertyMask)
+ACP_tdxBool fn_bGetFamilyProperty(struct tdstFamilyList_* h_Family, unsigned char ucPropertyMask)
 {
     return (unsigned char)(h_Family->ucProperties & ucPropertyMask);
 }

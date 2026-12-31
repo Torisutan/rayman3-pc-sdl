@@ -1,13 +1,15 @@
 #ifndef __GEO_GEOSPRIT_H__
 #define __GEO_GEOSPRIT_H__
+#include "acp_base.h"
+#include "MTH/MTH_Real.h"
 
 struct GLI_tdstMaterial_;
 struct MTH2D_tdstVector_;
 
 struct GEO_tdstSprite_ {
-    short xNbSprites;
+    ACP_tdxIndex xNbSprites;
     short* d_xSpriteDrawMode;
-    float* d_xThresholds;
+    MTH_tdxReal * d_xThresholds;
     struct MTH2D_tdstVector_* d_xSizeOfSprite;
     struct MTH2D_tdstVector_* d_xDisplacementOfSprite;
     struct GLI_tdstMaterial_** d_hVisualMaterial;

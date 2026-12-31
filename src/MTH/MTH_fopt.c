@@ -1,17 +1,18 @@
+#include "acp_base.h"
 #include "MTH.h"
 
 unsigned long MTH_g_a2048_fSquareRootTable[1024*2];
 unsigned long MTH_g_a2048_fInvSquareRootTable[2048];
 
 unsigned long MTH_g_a1024_fInverse[1024];
-unsigned char MTH_g_bTablesInitialised = 0;
+ACP_tdxBool MTH_g_bTablesInitialised = 0;
 double MTH_gs_dDecal;
 
 void MTH_PC_vBuildSquareRootTable(void)
 {
-    float xTmp;
-    float xSqrt2 = (float)sqrt(2.0);
-    float xSqrt;
+    MTH_tdxReal xTmp;
+    MTH_tdxReal xSqrt2 = (float)sqrt(2.0);
+    MTH_tdxReal xSqrt;
     int   i;
     for (i = 0; i < 1024; i++) {
         xTmp = xSqrt = (float)sqrt(i * (1.0f / 1024.0f) + 1.0f);
@@ -24,8 +25,8 @@ void MTH_PC_vBuildSquareRootTable(void)
 void MTH_PC_vBuildInverseTable(void)
 {
     long  i;
-    float xValue;
-    float xInverse;
+    MTH_tdxReal xValue;
+    MTH_tdxReal xInverse;
 
     for (i = 0; i < 1024; i++) {
         xValue = i / 1024.0f;
@@ -37,9 +38,9 @@ void MTH_PC_vBuildInverseTable(void)
 
 void MTH_PC_vBuildInvSquareRootTable(void)
 {
-    float xTmp;
-    float xSqrt2 = (float)sqrt(2.0);
-    float xSqrt;
+    MTH_tdxReal xTmp;
+    MTH_tdxReal xSqrt2 = (float)sqrt(2.0);
+    MTH_tdxReal xSqrt;
     int   i;
     for (i = 0; i < 1024; i++) {
         xSqrt = (float)sqrt(i * (1.0f / 1024.0f) + 1.0f);

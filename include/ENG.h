@@ -1,5 +1,6 @@
 #ifndef __ENG_H__
 #define __ENG_H__
+#include "acp_base.h"
 
 struct _sceDmaTag {
     unsigned short qwc;
@@ -45,8 +46,8 @@ struct tagGLtexindex {
 };
 
 struct tagGLtexname {
-    unsigned char bAllocated;
-    unsigned char bResident;
+    ACP_tdxBool bAllocated;
+    ACP_tdxBool bResident;
     float fPrioritize;
     unsigned int eDimension;
     int iTexBlock;
@@ -98,7 +99,7 @@ struct tag_GLtexture {
     int iClutOffset;
     int iClutSize;
     int clut;
-    unsigned char bClutUserMaintain;
+    ACP_tdxBool bClutUserMaintain;
 };
 
 struct tag_GLtexture_image {
@@ -112,8 +113,8 @@ struct tag_GLtexture_image {
     int cbPixels;
     int cbPixelsAux;
     unsigned char pixelsChanged;
-    unsigned char bConverted;
-    unsigned char bUserMaintain;
+    ACP_tdxBool bConverted;
+    ACP_tdxBool bUserMaintain;
     unsigned int uiSpan;
 };
 

@@ -25,7 +25,7 @@ struct MTH3D_tdstVector_* GMT_fn_p_stGetCollideMaterialDirectionHandle(struct GM
     return &hCollideMaterial->stDirection;
 }
 
-float GMT_fn_xGetCollideMaterialCoeff(struct GMT_tdstCollideMaterial_* hCollideMaterial)
+MTH_tdxReal GMT_fn_xGetCollideMaterialCoeff(struct GMT_tdstCollideMaterial_* hCollideMaterial)
 {
     return hCollideMaterial->xCoeff;
 }

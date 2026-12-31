@@ -7,21 +7,21 @@ struct GLD_tdstViewportAttributes_;
 struct MAT_tdstTransformation_;
 struct MTH3D_tdstVector_;
 
-extern float GEO_g_xOoZFarTransparencyZone;
-extern float GEO_g_xZFar;
-extern float GEO_g_xZFarTransparencyLevel;
-extern float GEO_g_xZFarTransparencyZone;
+extern MTH_tdxReal GEO_g_xOoZFarTransparencyZone;
+extern MTH_tdxReal GEO_g_xZFar;
+extern MTH_tdxReal GEO_g_xZFarTransparencyLevel;
+extern MTH_tdxReal GEO_g_xZFarTransparencyZone;
 extern struct MTH3D_tdstVector_ gs_stCameraPosInGlobal;
 
-void GEO_fn_vComputeCameraParametersForCulling(struct GLD_tdstViewportAttributes_* p_stVpt, float _xZFar);
+void GEO_fn_vComputeCameraParametersForCulling(struct GLD_tdstViewportAttributes_* p_stVpt, MTH_tdxReal _xZFar);
 long GEO_lCullingBox(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stMin, struct MTH3D_tdstVector_ *p_stMax, long _lCullingResult);
-void GEO_vSetZFar(float _xZ);
-void GEO_vSetZFarTransparencyZone(float _xZ);
-float GEO_xGetZFarTransparencyLevel(void);
-float GEO_xGetZFarTransparencyZone(void);
+void GEO_vSetZFar(MTH_tdxReal _xZ);
+void GEO_vSetZFarTransparencyZone(MTH_tdxReal _xZ);
+MTH_tdxReal GEO_xGetZFarTransparencyLevel(void);
+MTH_tdxReal GEO_xGetZFarTransparencyZone(void);
 void GEO_xReinitZFarTransparencyLevel(void);
-float GEO_xGetZFar(void);
-int GEO_lCullingSphere(struct GLD_tdstViewportAttributes_* p_stVpt, struct MTH3D_tdstVector_* p_stSphereCenter, float xRadius, struct MAT_tdstTransformation_* p_stMatrix, int _lCullingResult);
+MTH_tdxReal GEO_xGetZFar(void);
+int GEO_lCullingSphere(struct GLD_tdstViewportAttributes_* p_stVpt, struct MTH3D_tdstVector_* p_stSphereCenter, MTH_tdxReal xRadius, struct MAT_tdstTransformation_* p_stMatrix, int _lCullingResult);
 
 #define GEO_C_lCullingDown			0x08
 #define GEO_C_lCullingFar				0x20

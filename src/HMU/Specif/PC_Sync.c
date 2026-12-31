@@ -1,7 +1,8 @@
+#include "acp_base.h"
 #include <windows.h>
 #include "HMU.h"
 
-static unsigned char gs_bCriticalSectionCreated = 0;
+static ACP_tdxBool gs_bCriticalSectionCreated = 0;
 static CRITICAL_SECTION gs_stCriticalSection;
 
 void HMU_fn_vCreateCriticalSection(void)

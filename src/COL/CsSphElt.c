@@ -13,13 +13,13 @@
 #define COL_M_vSetBitOfLong( lValue, lBitNumber )		(lValue) |= ( 1U << (lBitNumber) )
 #define COL_M_bIsSetBitOfLong( lValue, lBitNumber )		( (lValue) & ( 1U << (lBitNumber) ) )
 
-static float COL_g_xEdgeCoeffForNewComputations;
+static MTH_tdxReal COL_g_xEdgeCoeffForNewComputations;
 struct MTH3D_tdstVector_* COL_g_p_stEdgeNormalForNewComputations;
 
 #define COL_M_vUseEnlargeSphere(_p_stGV)                         \
     if (!(_p_stGV)->bUseEnlargeSphere)                           \
     {                                                            \
-        float _xRadius;                                          \
+        MTH_tdxReal _xRadius;                                          \
         struct MTH3D_tdstVector_ _stCenter;                      \
         _xRadius = (_p_stGV)->xDynamicRadius;                    \
         (_p_stGV)->xDynamicRadius = (_p_stGV)->xSwapRadius;      \
@@ -34,9 +34,9 @@ ACP_tdxBool COL_fn_bCollideStaticElementSpheresWithStaticBoundingVolumes( struct
 void COL_fn_vCollideStaticElementSpheresWithStaticElementAlignedBoxes( struct COL_tdstGVForCollision_ *p_stGV );
 void COL_fn_vCollideStaticSphereWithStaticAlignedBox(struct COL_tdstGVForCollision_ * p_stGV);
 
-__inline float MTH_M_xSqrNorm(float _xX, float _xY, float _xZ)
+__inline MTH_tdxReal MTH_M_xSqrNorm(MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ)
 {
-    float _xResult;
+    MTH_tdxReal _xResult;
     _xResult = _xX * _xX + _xY * _xY + _xZ * _xZ;
     return _xResult;
 }
@@ -45,7 +45,7 @@ __inline void COL_fn_vUseRealSphere(struct COL_tdstGVForCollision_* p_stGV)
 {
     if (p_stGV->bUseEnlargeSphere)
     {
-        float xRadius;
+        MTH_tdxReal xRadius;
         struct MTH3D_tdstVector_ stCenter;
         xRadius = p_stGV->xDynamicRadius;
         p_stGV->xDynamicRadius = p_stGV->xSwapRadius;
@@ -376,8 +376,8 @@ ACP_tdxBool COL_fn_bCollideStaticSphereWithStaticIndexedTriangle(struct COL_tdst
 void COL_fn_vCollideStaticElementSpheresWithStaticElementIndexedTriangles(struct COL_tdstGVForCollision_* p_stGV)
 {
     struct MTH3D_tdstVector_* p_stEdgeNormal;
-    short xDynamicIndexedSphereIndex;
-    short xStaticEdgeIndex;
+    ACP_tdxIndex xDynamicIndexedSphereIndex;
+    ACP_tdxIndex xStaticEdgeIndex;
 
     for (xDynamicIndexedSphereIndex = 0; xDynamicIndexedSphereIndex < p_stGV->p_stDynamicElementSpheres->xNbSpheres; xDynamicIndexedSphereIndex++)
     {
@@ -508,8 +508,8 @@ void COL_fn_vCollideStaticSphereWithStaticSphere(struct COL_tdstGVForCollision_ 
 
 void COL_fn_vCollideStaticElementSpheresWithStaticElementSpheres(struct COL_tdstGVForCollision_* p_stGV)
 {
-    short xDynamicIndexedSphereIndex;
-    short xStaticIndexedSphereIndex;
+    ACP_tdxIndex xDynamicIndexedSphereIndex;
+    ACP_tdxIndex xStaticIndexedSphereIndex;
 
     g_pstGV = p_stGV;
 
@@ -684,7 +684,7 @@ void COL_fn_vCollideStaticElementSpheresWithStaticOctree ( struct COL_tdstGVForC
 
 void COL_fn_vCollideStaticElementSpheresWithStaticElements(struct COL_tdstGVForCollision_* p_stGV)
 {
-    short xIndexBox;
+    ACP_tdxIndex xIndexBox;
     int a_DEF_lBitsFieldOfCollisionsWithBoundingBox[50];
 
     g_pstGV = p_stGV;
@@ -847,15 +847,15 @@ void COL_fn_vCollideStaticSphereWithStaticAlignedBox(struct COL_tdstGVForCollisi
     struct MTH3D_tdstVector_ stNormal;
     struct MTH3D_tdstVector_ stTrans;
     struct MTH3D_tdstVector_ stMovementVector;
-    float xTrans;
+    MTH_tdxReal xTrans;
     float a6_Distance[6];
-    short xIndexClosest;
-    short xIndex;
+    ACP_tdxIndex xIndexClosest;
+    ACP_tdxIndex xIndex;
     struct MTH3D_tdstVector_ stEndPosition;
-    float xHalfEdge;
-    float yHalfEdge;
-    float zHalfEdge;
-    unsigned char bCollide = 0;
+    MTH_tdxReal xHalfEdge;
+    MTH_tdxReal yHalfEdge;
+    MTH_tdxReal zHalfEdge;
+    ACP_tdxBool bCollide = 0;
     float tempTime = 0.0f;
     struct MTH3D_tdstVector_ tempHit;
     struct MTH3D_tdstVector_ tempNormal;

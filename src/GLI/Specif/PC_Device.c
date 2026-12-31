@@ -35,8 +35,8 @@ long                         GLI_g_lDeviceIsFullScreen = 1;
 D3DFORMAT GLI_g_eAdapterFormat = D3DFMT_X8R8G8B8;
 static unsigned char         gs_ucFirstFrame = 1;
 static unsigned long         gs_ulTimerFrequency;
-static float                 gs_xRefreshRate;
-static float                 gs_a_xFrameRates[GLI_C_lNbFrameRates];
+static MTH_tdxReal                 gs_xRefreshRate;
+static MTH_tdxReal                 gs_a_xFrameRates[GLI_C_lNbFrameRates];
 static long                  gs_lDeviceWidth;
 static long                  gs_lDeviceHeight;
 HWND GLI_g_hWindow = NULL;
@@ -47,9 +47,9 @@ D3DMATERIAL8                 GLI_g_stD3DMaterial;
 GLI_tdstTextureStage GLI_g_a_stTextureStages[GLI_C_lNbTextureStages];
 char GLI_g_szD3DError[512];
 unsigned long GLI_g_ulAdapter;
-unsigned char GLI_g_bTnL;
-unsigned char GLI_g_bTexturesCompressed;
-unsigned char GLI_g_bTrilinear;
+ACP_tdxBool GLI_g_bTnL;
+ACP_tdxBool GLI_g_bTexturesCompressed;
+ACP_tdxBool GLI_g_bTrilinear;
 static struct _stTimerCount  gs_stLastFrameCount;
 static struct _stTimerCount  gs_stCurrentFrameCount;
 static short                 gs_wFrameTimer;
@@ -328,7 +328,7 @@ void GLI_vClearZBuffer(long lParam1, long lParam2, long lParam3, long lParam4)
 
 void GLI_DRV_vFlipDeviceWithSyncro(void)
 {
-    float xMaxRate = 60.0f;
+    MTH_tdxReal xMaxRate = 60.0f;
     struct _D3DDISPLAYMODE stMode;
 
     if (!GLI_xIsGliInit())
@@ -351,14 +351,14 @@ void GLI_DRV_vFlipDeviceWithSyncro(void)
     }
     else
     {
-        float xFrameTime;
+        MTH_tdxReal xFrameTime;
 
         TMR_fn_wReadTimer(gs_wFrameTimer, &gs_stCurrentFrameCount);
         xFrameTime = (float)(gs_stCurrentFrameCount.m_ulLowPart - gs_stLastFrameCount.m_ulLowPart) / gs_ulTimerFrequency;
         if (g_stEngineStructure.eEngineMode == EM_ModePlaying)
         {
-            float xMinRate = gs_xRefreshRate;
-            float xHalfRate;
+            MTH_tdxReal xMinRate = gs_xRefreshRate;
+            MTH_tdxReal xHalfRate;
             unsigned long i;
 
             for (i = 0; i < GLI_C_lNbFrameRates - 1; i++)
@@ -371,7 +371,7 @@ void GLI_DRV_vFlipDeviceWithSyncro(void)
                 xMaxRate = xHalfRate * 1.2f;
             if (xFrameTime != 0.0)
             {
-                float xRate = 1.0f / xFrameTime;
+                MTH_tdxReal xRate = 1.0f / xFrameTime;
 
                 if (xRate > gs_xRefreshRate * 0.1f)
                 {

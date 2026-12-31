@@ -1,5 +1,6 @@
 #ifndef __SVG_MCMNGR_H__
 #define __SVG_MCMNGR_H__
+#include "acp_base.h"
 
 extern int bSetMC;
 extern int SVG_g_iFreeClustersAfter;
@@ -10,8 +11,8 @@ extern int gs_iSceMcOpWarned;
 
 int SVG_fn_SetAsCurrentMemoryCard(int cmc);
 int SVG_fn_bGetActiveVms(void);
-unsigned char SVG_fn_bIsActivVmsConnected(void);
-unsigned char SVG_fn_bIsVmsConnected(int _lVmsNumber);
+ACP_tdxBool SVG_fn_bIsActivVmsConnected(void);
+ACP_tdxBool SVG_fn_bIsVmsConnected(int _lVmsNumber);
 int SVG_fn_iGetChangeInMC0(void);
 int SVG_fn_iGetChangeInMC0AndReset(void);
 int SVG_fn_s32CreateIconFilesForSave(int _iPort, int _iSlot, char* _szSonyCompliantDirName, char* _szTitleName);

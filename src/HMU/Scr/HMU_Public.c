@@ -7,10 +7,10 @@
 #include "MMG.h"
 #include "LDR/Specif/u_memory.h"
 
-unsigned char HMU_g_bInitialized = 0;
+ACP_tdxBool HMU_g_bInitialized = 0;
 struct HMU_tdstMemoryStructure_ HMU_g_stMemoryStructure;
 
-unsigned char HMU_fn_bIsInitialized(void)
+ACP_tdxBool HMU_fn_bIsInitialized(void)
 {
     return HMU_g_bInitialized;
 }
@@ -294,7 +294,7 @@ void HMU_fn_vSetMemoriesInBinaryMode(void)
     HMU_fn_vLeaveCriticalSection();
 }
 
-void* HMU_fn_p_vMalloc(unsigned int u32Size, unsigned char bTempMalloc)
+void* HMU_fn_p_vMalloc(unsigned int u32Size, ACP_tdxBool bTempMalloc)
 {
     void* p_vReturn;
     enum e_ucHMUStaticBlocks eMemoryBlockUse;

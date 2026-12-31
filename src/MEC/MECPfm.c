@@ -24,7 +24,7 @@
 
 #define MEC_M_vPfmNormalize(_v)                                                \
     {                                                                          \
-        float _xZ = (_v)->xZ, _xY = (_v)->xY, _xX = (_v)->xX; \
+        MTH_tdxReal _xZ = (_v)->xZ, _xY = (_v)->xY, _xX = (_v)->xX; \
         xNorm = MEC_xPfmSqrt(MEC_xPfmSqr3(_xX, _xY, _xZ)); \
         if (xNorm != 0.0f)                                                     \
         {                                                                      \
@@ -40,16 +40,16 @@ __inline void MEC_vPfmSubVector(struct MTH3D_tdstVector_* _p_stDst, struct MTH3D
     MTH3D_M_vSubVector(_p_stDst, _p_stA, _p_stB);
 }
 
-__inline float MEC_M_xPfmCrossComponent(float _xA, float _xB, float _xC, float _xD)
+__inline MTH_tdxReal MEC_M_xPfmCrossComponent(MTH_tdxReal _xA, MTH_tdxReal _xB, MTH_tdxReal _xC, MTH_tdxReal _xD)
 {
-    float _xResult;
+    MTH_tdxReal _xResult;
     _xResult = _xA * _xB - _xC * _xD;
     return _xResult;
 }
 
-__inline float MEC_xPfmSqrt(float _x) { float _r; _r = (float)sqrt((double)(_x)); return _r; }
+__inline MTH_tdxReal MEC_xPfmSqrt(MTH_tdxReal _x) { float _r; _r = (float)sqrt((double)(_x)); return _r; }
 
-__inline float MEC_xPfmSqr3(float _x, float _y, float _z) { float _r; _r = _x * _x + _y * _y + _z * _z; return _r; }
+__inline MTH_tdxReal MEC_xPfmSqr3(MTH_tdxReal _x, MTH_tdxReal _y, MTH_tdxReal _z) { float _r; _r = _x * _x + _y * _y + _z * _z; return _r; }
 
 void MEC_fn_vSetPlatformLink(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, struct HIE_tdstSuperObject_* hFatherSupObj)
 {

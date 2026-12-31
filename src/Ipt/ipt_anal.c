@@ -80,25 +80,25 @@ void __cdecl IPT_fn_vReadInput(unsigned int ulCurrentTime)
     }
 }
 
-unsigned char IPT_fn_bIsJustValidated(struct IPT_tdstEntryElement_* _hEntryElement)
+ACP_tdxBool IPT_fn_bIsJustValidated(struct IPT_tdstEntryElement_* _hEntryElement)
 {
     return (_hEntryElement && (_hEntryElement->lState == 1)) ? (unsigned char)1 : (unsigned char)0;
 
 }
 
-unsigned char IPT_fn_bIsValidated(struct IPT_tdstEntryElement_* _hEntryElement)
+ACP_tdxBool IPT_fn_bIsValidated(struct IPT_tdstEntryElement_* _hEntryElement)
 {
     return ((_hEntryElement != NULL) && (_hEntryElement->lState > 0)) ?
         (unsigned char)1 : (unsigned char)0;
 }
 
-unsigned char IPT_fn_bIsJustInvalidated(struct IPT_tdstEntryElement_* _hEntryElement)
+ACP_tdxBool IPT_fn_bIsJustInvalidated(struct IPT_tdstEntryElement_* _hEntryElement)
 {
     return ((_hEntryElement != NULL) && (_hEntryElement->lState == -1)) ?
         (unsigned char)1 : (unsigned char)0;
 }
 
-unsigned char IPT_fn_bIsInvalidated(struct IPT_tdstEntryElement_* _hEntryElement)
+ACP_tdxBool IPT_fn_bIsInvalidated(struct IPT_tdstEntryElement_* _hEntryElement)
 {
     return ((_hEntryElement == NULL) || (_hEntryElement->lState < 0)) ?
         (unsigned char)1 : (unsigned char)0;
@@ -114,7 +114,7 @@ unsigned long IPT_fn_ulHowManyAbsoluteFrame(struct IPT_tdstEntryElement_ *hEntry
     return hEntryElement != NULL ? (hEntryElement->lState >= 0 ? hEntryElement->lState : -hEntryElement->lState) : 0;
 }
 
-float IPT_fn_xGetAnalogicValue(struct IPT_tdstEntryElement_* _hEntryElement)
+MTH_tdxReal IPT_fn_xGetAnalogicValue(struct IPT_tdstEntryElement_* _hEntryElement)
 {
     if (_hEntryElement != NULL)
         return _hEntryElement->xAnalogicValue;
@@ -174,7 +174,7 @@ ACP_tdxBool IPT_fn_bAButtonPadJustPressed(void)
     return 0;
 }
 
-unsigned char IPT_fn_bAtLeastOneActionIsValidated(void)
+ACP_tdxBool IPT_fn_bAtLeastOneActionIsValidated(void)
 {
     return IPT_g_hInputStructure.bAtLeastOneActionIsValidated;
 }

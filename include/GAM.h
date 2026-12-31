@@ -162,7 +162,7 @@ struct tdstSaveGameSlot_ {
 };
 
 extern int g_BlackScreenUntilNextMap;
-extern unsigned char g_bDumpMemory;
+extern ACP_tdxBool g_bDumpMemory;
 extern int g_iComplete;
 extern int g_iSoundOnHD;
 extern char g_szCdRomExePath[256];
@@ -189,7 +189,7 @@ extern int GAM_g_bFirst;
 extern int g_AlphabetCharacterPointer;
 extern unsigned int g_FixMemHasBeenSet;
 extern int g_JustForSPR;
-extern unsigned char g_bLoadNewLevel;
+extern ACP_tdxBool g_bLoadNewLevel;
 extern int g_iArraySizes;
 extern int g_iCurrentSpo;
 extern unsigned char g_xA3bOff;
@@ -198,7 +198,7 @@ extern struct {
     int size;
 } last_video_fd;
 extern unsigned char g_ucDisplayActivatedGendoors;
-extern unsigned char s_bSnapEachFrame;
+extern ACP_tdxBool s_bSnapEachFrame;
 extern struct tdstEvent_* gp_stEvents;
 extern int g_i_CurrentStorageBank;
 extern unsigned int ulFirstTmpA3dGeneral;

@@ -29,14 +29,14 @@ struct GEO_tdstGeometricObject_ {
     struct GEO_tdstEdge_* d_stListOfEdges;
     struct GEO_tdstParallelBox_* d_stListOfParallelBoxes;
     unsigned int ulType;
-    short xNbPoints;
-    short xNbElements;
-    short xNbEdges;
-    short xNbParallelBoxes;
-    float xBoudingSphereRadius;
+    ACP_tdxIndex xNbPoints;
+    ACP_tdxIndex xNbElements;
+    ACP_tdxIndex xNbEdges;
+    ACP_tdxIndex xNbParallelBoxes;
+    MTH_tdxReal xBoudingSphereRadius;
     struct MTH3D_tdstVector_ xBoudingSphereCenter;
     struct GEO_tdstDoubledIndex_* d_stListOfEdgesDI;
-    short xNbEdgesDI;
+    ACP_tdxIndex xNbEdgesDI;
     unsigned char ucOutlined;
     unsigned char ucUnknown43;
     unsigned long ulUnknown44;
@@ -81,7 +81,7 @@ void GEO_xComputeObjectNormals(struct GEO_tdstGeometricObject_* p_stObj);
 #define GEO_C_ulDrawAllLights       0x40
 
 void GEO_xComputeNormalWeightedBySurf( struct MTH3D_tdstVector_ *p_stPResult, struct MTH3D_tdstVector_ *p_stPA, struct MTH3D_tdstVector_ *p_stPB, struct MTH3D_tdstVector_ *p_stPC);
-void GEO_xComputeObjectSphereBox(ACP_tdxHandleOfObject hObject, struct MTH3D_tdstVector_* p_stCenter, float* p_xRadius);
+void GEO_xComputeObjectSphereBox(ACP_tdxHandleOfObject hObject, struct MTH3D_tdstVector_* p_stCenter, MTH_tdxReal * p_xRadius);
 ACP_tdxHandleOfMaterial GEO_hGetMaterialOfElement(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xElement, ACP_tdxIndex xIndex);
 
 #endif

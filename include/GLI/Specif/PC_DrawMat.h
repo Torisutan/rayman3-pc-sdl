@@ -1,6 +1,7 @@
 #ifndef __GLI_SPECIF_PC_DRAWMAT_H__
 #define __GLI_SPECIF_PC_DRAWMAT_H__
 
+#include "MTH/MTH_Real.h"
 #include "GLI/Specif/d3d8.h"
 
 struct GLI_tdstElementBuffers_;
@@ -24,7 +25,7 @@ void GLI_vSelectMultiTextureFunctionWithoutRLI(struct GEO_tdstElementIndexedTria
 
 void GLI_vSetMaterialStates(void);
 
-extern float GLI_g_xAddedBrightness;
+extern MTH_tdxReal GLI_g_xAddedBrightness;
 extern int GLI_g_bTextureTransformIsOff;
 
 #endif

@@ -15,15 +15,15 @@
 #include "SCT.h"
 #include "LDR/Specif/u_memory.h"
 
-__inline unsigned int fn_ulFrameFromFloat(float xFrame);
+__inline unsigned int fn_ulFrameFromFloat(MTH_tdxReal xFrame);
 __inline void MAT_fn_vSetTranslationSub(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB);
 
 typedef signed short	tdxSShortQuater4[4];
 
-float a4_xQuater1[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+MTH_tdxReal a4_xQuater1[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
 struct MTH3D_tdstVector_ g_stTempoVector;
 
-__inline unsigned int fn_ulFrameFromFloat(float xFrame)
+__inline unsigned int fn_ulFrameFromFloat(MTH_tdxReal xFrame)
 {
     return (unsigned int)(MTH_tdllInteger)xFrame;
 }
@@ -40,10 +40,10 @@ struct tdstEvent_* fn_p_GetEventsAddress(struct tdstAnim3d_* _p_stAnim3d, int _l
     return _p_stAnim3d->d_stAnimEvent;
 }
 
-void fn_v_InterpolBetweenKeys(struct tdstKeyFrame_* _p_stKey1, struct tdstKeyFrame_* _p_stKey2, struct tdstChannel_* _p_stChannel, struct stInterpolatedPosition* _p_stResult, unsigned char _bHierarchized, float _xT)
+void fn_v_InterpolBetweenKeys(struct tdstKeyFrame_* _p_stKey1, struct tdstKeyFrame_* _p_stKey2, struct tdstChannel_* _p_stChannel, struct stInterpolatedPosition* _p_stResult, ACP_tdxBool _bHierarchized, MTH_tdxReal _xT)
 {
-    float a4_xQuatS1[4];
-    float a4_xQuatS2[4];
+    MTH_tdxReal a4_xQuatS1[4];
+    MTH_tdxReal a4_xQuatS2[4];
 
     if ((_xT == 0.0f) || (_p_stKey1->uwNumOfQuatOri == _p_stKey2->uwNumOfQuatOri) || ((_p_stKey1->uwMask & SEB_xTypeNotInterpolated) == SEB_xTypeNotInterpolated))
     {
@@ -120,7 +120,7 @@ void fn_vUpdateFrame(void* _p_stSuperObject, struct tdstFrame3d_* _p_stFrame, st
     unsigned short uwCnt1;
     unsigned short uwNumOfA3dGENERAL;
     struct tdstElement3d_* p_stCurrentElement3d;
-    float a4_xQuatOri[4];
+    MTH_tdxReal a4_xQuatOri[4];
     unsigned short* p_CurrentFrameNumOfNTTO;
     struct tdstChannel_* p_stCurrentChannel;
 
@@ -212,7 +212,7 @@ void fn_vUpdateFrame(void* _p_stSuperObject, struct tdstFrame3d_* _p_stFrame, st
     }
 }
 
-void fn_vUpdateFrameMatrix(void* _p_stSuperObject, struct tdstFrame3d_* _p_stFrame, struct tdstAnim3d_* _p_stAnim3d, float _xFrame, unsigned char ucForceUpdate, struct tdstAChannel_* d_stChannelArray)
+void fn_vUpdateFrameMatrix(void* _p_stSuperObject, struct tdstFrame3d_* _p_stFrame, struct tdstAnim3d_* _p_stAnim3d, MTH_tdxReal _xFrame, unsigned char ucForceUpdate, struct tdstAChannel_* d_stChannelArray)
 {
     unsigned short uwNumOfA3dGENERAL;
     struct tdstA3dGENERAL_* p_stCurrentA3dGENERAL;
@@ -220,13 +220,13 @@ void fn_vUpdateFrameMatrix(void* _p_stSuperObject, struct tdstFrame3d_* _p_stFra
     unsigned short uwNumOfSavedFrame;
     unsigned short uwFrameOffset;
     unsigned short uwCnt1;
-    unsigned char bHierarchized;
-    float xNoInterpol;
+    ACP_tdxBool bHierarchized;
+    MTH_tdxReal xNoInterpol;
     unsigned short* p_CurrentFrameNumOfNTTO;
     struct tdstKeyFrame_* p_stCurrentKeyFrame;
     struct tdstKeyFrame_* p_stOldKeyFrame;
-    float xDT;
-    float xTmp;
+    MTH_tdxReal xDT;
+    MTH_tdxReal xTmp;
 
     if (_p_stAnim3d->ucFlagMergeAnim)
     {
@@ -338,7 +338,7 @@ struct MTH3D_tdstMatrix_ *__cdecl fn_p_stGetAngularSpeedMatrix(struct tdstAnim3d
     }
     else
     {
-        float a4_xQuatOri[4];
+        MTH_tdxReal a4_xQuatOri[4];
 
         fn_v_ExpandQuat(a4_xQuatOri,gp_a4_xQuaternions[p_stCurrentOnlyFrame->uwNumOfAngularSpeedQuat]);
 
@@ -394,7 +394,7 @@ struct MTH3D_tdstVector_* fn_p_stGetLinearSpeedVectorForInterAnim(struct tdstAni
 
 void fn_vUpdateFrameForInterAnim(void* _p_stSuperObject, struct tdstFrame3d_* _p_stFrame, struct tdstAnim3d_* _p_stAnim3d, unsigned short _uwFrame)
 {
-    float a4_xQuatOri[4];
+    MTH_tdxReal a4_xQuatOri[4];
     unsigned short uwT_NTTO;
     unsigned short uwCnt1;
     struct tdstElement3d_* p_stCurrentElement3d;
@@ -484,7 +484,7 @@ void fn_vUpdateFrameForInterAnim(void* _p_stSuperObject, struct tdstFrame3d_* _p
     }
 }
 
-void fn_vUpdateFrameMatrixForInterAnim(void *_p_stSuperObject, struct tdstFrame3d_ *_p_stFrame, struct tdstAnim3d_ *_p_stAnim3d, float _xFrame, unsigned char ucForceUpdate, struct tdstAChannel_ *d_stChannelArray)
+void fn_vUpdateFrameMatrixForInterAnim(void *_p_stSuperObject, struct tdstFrame3d_ *_p_stFrame, struct tdstAnim3d_ *_p_stAnim3d, MTH_tdxReal _xFrame, unsigned char ucForceUpdate, struct tdstAChannel_ *d_stChannelArray)
 {
     struct tdstKeyFrame_ OldKeyFrame2;
     struct tdstKeyFrame_ CurrentKeyFrame2;
@@ -501,7 +501,7 @@ void fn_vUpdateFrameMatrixForInterAnim(void *_p_stSuperObject, struct tdstFrame3
     struct tdstKeyFrame_ *p_stCurrentKeyFrame;
     struct tdstKeyFrame_ *p_stOldKeyFrame;
     ACP_tdxBool bHierarchized;
-    float xDT;
+    MTH_tdxReal xDT;
     unsigned short uwNumOfA3dGENERAL;
     struct tdstAChannel_ *p_stAChannel;
     fn_vUpdateFrameForInterAnim(_p_stSuperObject, _p_stFrame, _p_stAnim3d, (unsigned short)(MTH_tdllInteger)_xFrame);
@@ -576,7 +576,7 @@ struct tdstCouple_* fn_p_stGetHierarchy(struct tdstAnim3d_* _p_stAnim3d, unsigne
     return NULL;
 }
 
-struct tdstAnim3d_* fn_p_stCreateIntermediateAnimation(struct tdstAnim3d_* p_stPreviousAnim, struct tdstAnim3d_* p_stNextAnim, unsigned short uwPreviousFrame, unsigned short uwNextFrame, unsigned int ulNumberOfFramesForIntermAnim, float xNLParameter)
+struct tdstAnim3d_* fn_p_stCreateIntermediateAnimation(struct tdstAnim3d_* p_stPreviousAnim, struct tdstAnim3d_* p_stNextAnim, unsigned short uwPreviousFrame, unsigned short uwNextFrame, unsigned int ulNumberOfFramesForIntermAnim, MTH_tdxReal xNLParameter)
 {
     unsigned short uwNumOfA3dGENERAL;
     unsigned short* p_NextFrameNumOfNTTO;
@@ -809,7 +809,7 @@ void fn_vUpdateFrameForSubAnim(void* _p_stSuperObject, struct tdstFrame3d_* _p_s
 /* how much the animation _p_stChannel already has and the sub animation count, _ulFrame frames from the start or the end of the latter */
 static void fn_vSetPercentOfMerge(struct tdstAChannel_* _p_stChannel, unsigned long _ulFrame)
 {
-    static const float a_xPercent[] = { 0.2f, 0.4f, 0.6f, 0.8f, 1.0f };
+    static const MTH_tdxReal a_xPercent[] = { 0.2f, 0.4f, 0.6f, 0.8f, 1.0f };
     unsigned long ulLast = sizeof(a_xPercent) / sizeof(a_xPercent[0]) - 1;
 
     if (_ulFrame > ulLast)
@@ -818,20 +818,20 @@ static void fn_vSetPercentOfMerge(struct tdstAChannel_* _p_stChannel, unsigned l
     _p_stChannel->ax_InterpolatedPositions[1].xPercent = a_xPercent[_ulFrame];
 }
 
-void fn_vUpdateFrameMatrixForSubAnim(void* _p_stSuperObject, struct tdstFrame3d_* _p_stFrame, struct tdstAnim3d_* _p_stAnim3d, float _xFrame, struct tdstAChannel_* d_stChannelArray, unsigned char _ucAnimLevel, unsigned char bMergeWithMainAnim)
+void fn_vUpdateFrameMatrixForSubAnim(void* _p_stSuperObject, struct tdstFrame3d_* _p_stFrame, struct tdstAnim3d_* _p_stAnim3d, MTH_tdxReal _xFrame, struct tdstAChannel_* d_stChannelArray, unsigned char _ucAnimLevel, ACP_tdxBool bMergeWithMainAnim)
 {
     unsigned short uwFrame;
     unsigned short uwNumOfA3dGENERAL;
     struct tdstChannel_* p_stCurrentChannel;
     struct tdstKeyFrame_* p_stCurrentKeyFrame;
-    float xDT;
+    MTH_tdxReal xDT;
     unsigned short* p_CurrentFrameNumOfNTTO;
     unsigned short uwT_NTTO;
-    float xTmp;
+    MTH_tdxReal xTmp;
     struct tdstA3dGENERAL_* p_stCurrentA3dGENERAL;
     unsigned short uwCnt1;
     struct tdstKeyFrame_* p_stOldKeyFrame;
-    unsigned char bHierarchized;
+    ACP_tdxBool bHierarchized;
 
     uwFrame = (unsigned short)fn_ulFrameFromFloat(_xFrame);
     uwNumOfA3dGENERAL = _p_stAnim3d->uwNumOfA3dGENERAL;
@@ -899,12 +899,12 @@ void fn_vUpdateFrameMatrixForSubAnim(void* _p_stSuperObject, struct tdstFrame3d_
     }
 }
 
-void fn_v_MergePositions(struct tdstChannel_* p_stChannel, struct tdstAChannel_* p_stCurrentChannel, unsigned char bHierarchized)
+void fn_v_MergePositions(struct tdstChannel_* p_stChannel, struct tdstAChannel_* p_stCurrentChannel, ACP_tdxBool bHierarchized)
 {
-    float xRatio;
+    MTH_tdxReal xRatio;
     struct MTH3D_tdstVector_ stVector;
     struct MTH3D_tdstVector_ stVector2;
-    float a4_xQuat[4];
+    MTH_tdxReal a4_xQuat[4];
     struct MAT_tdstTransformation_ stTempTransform;
     unsigned char i;
 
@@ -993,7 +993,7 @@ void fn_v_MergePositions(struct tdstChannel_* p_stChannel, struct tdstAChannel_*
     }
 }
 
-void fn_vComputeFinalFrameMatrix(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstAnim3d_* _p_stAnim3d, float _xFrame)
+void fn_vComputeFinalFrameMatrix(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstAnim3d_* _p_stAnim3d, MTH_tdxReal _xFrame)
 {
     unsigned short uwNumOfA3dGENERAL;
     unsigned short uwCnt1;
@@ -1001,7 +1001,7 @@ void fn_vComputeFinalFrameMatrix(struct HIE_tdstSuperObject_* p_stSuperObject, s
     struct tdstChannel_* p_stCurrentChannel;
     struct tdstAChannel_* hArrayOfChannels;
     unsigned short uwT_NTTO;
-    unsigned char bHierarchized;
+    ACP_tdxBool bHierarchized;
 
     uwT_NTTO = (unsigned short)fn_ulFrameFromFloat(_xFrame);
     if (uwT_NTTO >= _p_stAnim3d->uwNumberOfFrames)
@@ -1031,7 +1031,7 @@ void fn_vComputeFinalFrameMatrix(struct HIE_tdstSuperObject_* p_stSuperObject, s
         p_stCurrentChannel++;
     }
 }
-void fn_vComputeFinalFrameMatrixForInterAnim(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstAnim3d_* _p_stAnim3d, float _xFrame)
+void fn_vComputeFinalFrameMatrixForInterAnim(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstAnim3d_* _p_stAnim3d, MTH_tdxReal _xFrame)
 {
     struct tdstA3dGENERAL_ForTransitions_* p_stA3dGENERAL;
     struct tdstA3dGENERAL_* p_stPreviousA3dGeneral;
@@ -1039,7 +1039,7 @@ void fn_vComputeFinalFrameMatrixForInterAnim(struct HIE_tdstSuperObject_* p_stSu
     unsigned short uwNumOfA3dGENERAL;
     unsigned short uwPreviousT_NTTO;
     unsigned short uwCnt1;
-    unsigned char bHierarchized;
+    ACP_tdxBool bHierarchized;
     struct tdstAChannel_* hArrayOfChannels;
 
     hArrayOfChannels = p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels;

@@ -12,7 +12,7 @@
 
 unsigned char g_ucSAV2ModuleId = 0xFF;
 unsigned long SAV2_g_ulKey;
-unsigned char SAV2_g_bKeyIsInFile;
+ACP_tdxBool SAV2_g_bKeyIsInFile;
 char* SAV2_g_p_cBuffer;
 unsigned long SAV2_g_ulBufferSize;
 unsigned long SAV2_g_ulBufferPos;
@@ -70,7 +70,7 @@ void SAV2_fn_vFree(void *p_vData)
     }
 }
 
-void SAV2_fn_vFindGoodTypeAndOptionsFromString(char* p_szElementOptions, enum SAV2_tdeDataType_* p_ucType, unsigned char* p_bStatic, unsigned char* p_bSave)
+void SAV2_fn_vFindGoodTypeAndOptionsFromString(char* p_szElementOptions, enum SAV2_tdeDataType_* p_ucType, ACP_tdxBool * p_bStatic, ACP_tdxBool * p_bSave)
 {
     *p_ucType = SAV2_eU8;
     *p_bStatic = 0;
@@ -100,12 +100,12 @@ void SAV2_fn_vFindGoodTypeAndOptionsFromString(char* p_szElementOptions, enum SA
         *p_ucType = SAV2_eString;
 }
 
-void SAV2_fn_vSetDataInformation(struct SAV2_tdstElement_ *p_stElement, unsigned char bStatic, unsigned char bSave, unsigned char ucType)
+void SAV2_fn_vSetDataInformation(struct SAV2_tdstElement_ *p_stElement, ACP_tdxBool bStatic, ACP_tdxBool bSave, unsigned char ucType)
 {
     p_stElement->ucDataInformation = (unsigned char)((bStatic * SAV2_C_ucStatic) | (bSave * (SAV2_C_ucStatic | SAV2_C_ucForSave)) | ucType);
 }
 
-unsigned char SAV2_fn_bIsForSave(struct SAV2_tdstElement_ *p_stElement)
+ACP_tdxBool SAV2_fn_bIsForSave(struct SAV2_tdstElement_ *p_stElement)
 {
     return (unsigned char)(p_stElement->ucDataInformation & SAV2_C_ucForSave);
 }
@@ -130,16 +130,16 @@ enum SAV2_tdeDataType_ SAV2_fn_eGiveElementTypeFromAIType(enum tdeVariableType_ 
     return eDataType;
 }
 
-unsigned char SAV2_fn_bIsGoodType(enum SAV2_tdeDataType_ eType, enum tdeVariableType_ _eIAType)
+ACP_tdxBool SAV2_fn_bIsGoodType(enum SAV2_tdeDataType_ eType, enum tdeVariableType_ _eIAType)
 {
-    unsigned char bOk = 0;
+    ACP_tdxBool bOk = 0;
 
     if (eType == SAV2_fn_eGiveElementTypeFromAIType(_eIAType))
         bOk = 1;
     return bOk;
 }
 
-struct SAV2_tdstElement_ *SAV2_fn_p_stCreateElement(char *p_szElementName, unsigned char bStatic, unsigned char bSave, unsigned char ucType)
+struct SAV2_tdstElement_ *SAV2_fn_p_stCreateElement(char *p_szElementName, ACP_tdxBool bStatic, ACP_tdxBool bSave, unsigned char ucType)
 {
     struct SAV2_tdstElement_ *p_stElement;
 
@@ -191,12 +191,12 @@ struct SAV2_tdstElement_* SAV2_fn_p_stFindElementByName(char* p_szElementName)
     return NULL;
 }
 
-unsigned char SAV2_fn_bIsExist(char* p_szElementName)
+ACP_tdxBool SAV2_fn_bIsExist(char* p_szElementName)
 {
     return (SAV2_fn_p_stFindElementByName(p_szElementName) != NULL) ? 1 : 0;
 }
 
-void SAV2_fn_vDeclareAField(char* p_szElementName, int ucType, unsigned int ulNumberOfElement, unsigned char bStatic, unsigned char bSave)
+void SAV2_fn_vDeclareAField(char* p_szElementName, int ucType, unsigned int ulNumberOfElement, ACP_tdxBool bStatic, ACP_tdxBool bSave)
 {
     struct SAV2_tdstElement_* p_stElement;
 
@@ -613,7 +613,7 @@ void SAV2_fn_vReadFromBuffer(void* p_vData, unsigned long ulSize, unsigned long 
     SAV2_g_ulBufferPos += ulLength;
 }
 
-unsigned char SAV2_fn_bSaveAllOnDisk(char* p_szSaveName)
+ACP_tdxBool SAV2_fn_bSaveAllOnDisk(char* p_szSaveName)
 {
     char szPath[260];
     struct SAV2_tdstElement_* p_stElement;
@@ -734,7 +734,7 @@ unsigned char SAV2_fn_bSaveAllOnDisk(char* p_szSaveName)
     return 0;
 }
 
-unsigned char SAV2_fn_bReadHeaderFromDisk(char* p_szSaveName, struct SAV2_tdstHeader_* p_stHeader, struct _stat* p_stStat)
+ACP_tdxBool SAV2_fn_bReadHeaderFromDisk(char* p_szSaveName, struct SAV2_tdstHeader_* p_stHeader, struct _stat* p_stStat)
 {
     char szPath[260];
     FILE* hFile;
@@ -759,7 +759,7 @@ unsigned char SAV2_fn_bReadHeaderFromDisk(char* p_szSaveName, struct SAV2_tdstHe
     return 0;
 }
 
-unsigned char SAV2_fn_bReadAllFromDisk(char* p_szSaveName)
+ACP_tdxBool SAV2_fn_bReadAllFromDisk(char* p_szSaveName)
 {
     char szPath[260];
     char szElementName[256];
@@ -865,7 +865,7 @@ unsigned char SAV2_fn_bReadAllFromDisk(char* p_szSaveName)
     return 0;
 }
 
-unsigned char SAV2_fn_bRemoveSaveFromDisk(char* p_szSaveName)
+ACP_tdxBool SAV2_fn_bRemoveSaveFromDisk(char* p_szSaveName)
 {
     char szPath[260];
 
@@ -887,7 +887,7 @@ void SAV2_fn_vFreeListOfExistingSaves(void)
     SAV2_g_hExistSaveOnDisk = NULL;
 }
 
-unsigned char SAV2_fn_bActualizeExistingSave(void)
+ACP_tdxBool SAV2_fn_bActualizeExistingSave(void)
 {
     char szPath[260];
     struct FIL_tdstFileNameListElement_* hElement;

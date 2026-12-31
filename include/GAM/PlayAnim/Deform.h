@@ -25,7 +25,7 @@ struct stSwapInfo_ {
 };
 
 struct stDeformationMatricesInfo_ {
-    unsigned char bUsed;
+    ACP_tdxBool bUsed;
     struct MAT_tdstTransformation_ stMatrix;
     struct MAT_tdstTransformation_ stMatrixForNormalsInverted;
     struct MAT_tdstTransformation_ stMatrixForNormals;

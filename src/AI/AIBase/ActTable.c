@@ -181,7 +181,7 @@ struct tdstNodeInterpret_* fn_p_stGetTableAction(struct tdstIntelligence_* p_stI
     return *(struct tdstNodeInterpret_**)((unsigned char*)((unsigned char*)p_stIntelligence->p_stActionTable->p_stEntry + 0x60) + ucNEntry * sizeof(struct tdstActionTableEntry_));
 }
 
-void fn_vSetActionParamxValue(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso, float xValue)
+void fn_vSetActionParamxValue(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso, MTH_tdxReal xValue)
 {
     unsigned char* p;
     unsigned char* base;

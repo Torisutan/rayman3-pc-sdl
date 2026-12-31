@@ -49,7 +49,7 @@ void ISI_fn_vConvertColorsWithLightMap(unsigned long *p_ulDst, short *p_sSrc, lo
     unsigned long *p_ul = p_ulDst;
     unsigned long *p_ulEnd = p_ul + lCount;
     long lR, lG, lB, lA;
-    float x;
+    MTH_tdxReal x;
     short *p_sColor = p_sSrc;
 
     while (p_ul < p_ulEnd)
@@ -75,8 +75,8 @@ void ISI_fn_vConvertSquaredColors(unsigned long *p_ulDst, short *p_sSrc, long lC
     unsigned long *p_ul = p_ulDst;
     unsigned long *p_ulEnd = p_ul + lCount;
     long lR, lG, lB, lA;
-    float x;
-    float xR, xG, xB, xA;
+    MTH_tdxReal x;
+    MTH_tdxReal xR, xG, xB, xA;
     short *p_sColor = p_sSrc;
 
     if (p_fLightMap)
@@ -128,8 +128,8 @@ void ISI_fn_vConvertColors(unsigned long *p_ulDst, short *p_sSrc, long lCount, f
     unsigned long *p_ul = p_ulDst;
     unsigned long *p_ulEnd = p_ul + lCount;
     long lR, lG, lB, lA;
-    float xR, xG, xB;
-    float xLum, xCoef;
+    MTH_tdxReal xR, xG, xB;
+    MTH_tdxReal xLum, xCoef;
     short *p_sColor = p_sSrc;
 
     if (p_fTable == 0)

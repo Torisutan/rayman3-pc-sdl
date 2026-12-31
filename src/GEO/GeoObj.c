@@ -354,7 +354,7 @@ unsigned char GEO_vGetFaceSurfaceSpeed(ACP_tdxHandleOfObject hObject, ACP_tdxInd
 
 void GEO_vCreateObjectListOfParallelBox(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xNumberOfParallelBoxes)
 {
-    short xIndex;
+    ACP_tdxIndex xIndex;
 
     hObject->xNbParallelBoxes = xNumberOfParallelBoxes;
     if (hObject->xNbParallelBoxes != 0)
@@ -416,7 +416,7 @@ ACP_tdxIndex GEO_xGetParallelBoxIndexOfElement(ACP_tdxHandleOfObject hObject, AC
     }
 }
 
-void GEO_vCreateElementIndexedTriangles(ACP_tdxHandleOfObject hObject, short* p_hElement, ACP_tdxIndex xNbFaces, ACP_tdxIndex xNbElementUV, short xNbUVStages)
+void GEO_vCreateElementIndexedTriangles(ACP_tdxHandleOfObject hObject, short* p_hElement, ACP_tdxIndex xNbFaces, ACP_tdxIndex xNbElementUV, ACP_tdxIndex xNbUVStages)
 {
     short xElementToBuild;
 

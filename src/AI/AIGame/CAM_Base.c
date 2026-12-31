@@ -79,16 +79,16 @@ signed char cCanTestStatic = 1;
 signed char cJustBetterPos = 0;
 signed char cNoDynChangeTheta;
 signed char cRefAxisIsAlreadyComputed;
-__inline float CAM_xSqr3(float _x, float _y, float _z)
+__inline MTH_tdxReal CAM_xSqr3(MTH_tdxReal _x, MTH_tdxReal _y, MTH_tdxReal _z)
 {
     float _s;
     CAM_MTH_SQR3_TO(_s, _x, _y, _z);
     return _s;
 }
 
-__inline float CAM_xDot3(float _xAX, float _xBX, float _xAY, float _xBY, float _xAZ, float _xBZ)
+__inline MTH_tdxReal CAM_xDot3(MTH_tdxReal _xAX, MTH_tdxReal _xBX, MTH_tdxReal _xAY, MTH_tdxReal _xBY, MTH_tdxReal _xAZ, MTH_tdxReal _xBZ)
 {
-    float _xResult;
+    MTH_tdxReal _xResult;
     _xResult = _xAX * _xBX + _xAY * _xBY + _xAZ * _xBZ;
     return _xResult;
 }

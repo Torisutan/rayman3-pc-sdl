@@ -398,7 +398,7 @@ unsigned long CWaterFx::ComputeColorOfPoint(D3DXVECTOR3 *p_stPosition, D3DXVECTO
 
 void CWaterFx::GenerateWave(MTH3D_tdstVector_ *p_stPosition, float fForce)
 {
-    float         xX, xY;
+    MTH_tdxReal         xX, xY;
     unsigned long ulPlace, ulNbColumns, ulNbPlaces;
     float         fMin;
 
@@ -423,7 +423,7 @@ void CWaterFx::GenerateWave(MTH3D_tdstVector_ *p_stPosition, float fForce)
 BOOL CWaterFx::SetRain(MTH3D_tdstVector_ *p_stPosition, BOOL bRain, float fForce)
 {
     BOOL  bResult = FALSE;
-    float xX, xY;
+    MTH_tdxReal xX, xY;
 
     if (m_bPlaced)
     {
@@ -604,8 +604,8 @@ void CWaterFx::GenerateTrail(MTH3D_tdstVector_ *p_stPosition, float fForce)
 {
     unsigned long ulNbColumns = m_ulNbColumns;
     unsigned long ulNbPlaces = m_ulNbLines * ulNbColumns;
-    float         xX = p_stPosition->xX;
-    float         xY = p_stPosition->xY;
+    MTH_tdxReal         xX = p_stPosition->xX;
+    MTH_tdxReal         xY = p_stPosition->xY;
     unsigned long ulPlace;
     float         fMin;
 

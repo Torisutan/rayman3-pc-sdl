@@ -17,11 +17,11 @@ extern int gp_stLight;
 extern struct HIE_tdstSuperObject_* gp_stActualWorld;
 
 void fn_vDisplayAll(unsigned char _ucViewPortIndex);
-unsigned char DEMO_fn_bUpdateDynamicHierarchy(void);
-unsigned char GAM_fn_bIsCharacterActive(struct HIE_tdstSuperObject_* hSuperObj);
+ACP_tdxBool DEMO_fn_bUpdateDynamicHierarchy(void);
+ACP_tdxBool GAM_fn_bIsCharacterActive(struct HIE_tdstSuperObject_* hSuperObj);
 long GAM_fn_lGetNbPersoActive(void);
 void GAM_fn_vAddActorsFromNewlyActiveSectors(void);
-void GAM_fn_vAddAlwaysActiveActors(unsigned char _bIsAnInit);
+void GAM_fn_vAddAlwaysActiveActors(ACP_tdxBool _bIsAnInit);
 void GAM_fn_vRemoveActorsFromNewlyInactiveSectors(void);
 void GAM_fn_vUpdateDynamicHierarchy_New(void);
 void GAM_fn_vUpdateTooFarFlag(struct HIE_tdstSuperObject_* _hSO);

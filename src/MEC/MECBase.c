@@ -26,13 +26,13 @@
     }
 
 
-float MEC_g_xClimbSpeedLimit = MTH_M_xConstFloatToReal(0.7f);
-float MEC_g_xBaseCoeff = 1.0f;
-float MEC_g_xWalkCoeff = 1.0f;
+MTH_tdxReal MEC_g_xClimbSpeedLimit = MTH_M_xConstFloatToReal(0.7f);
+MTH_tdxReal MEC_g_xBaseCoeff = 1.0f;
+MTH_tdxReal MEC_g_xWalkCoeff = 1.0f;
 int g_iNewImpulseTribe = 0;
 int g_iNewMecaTribe = 0;
 int g_lCallCounter = 0;
-unsigned char g_bHighSpeed = FALSE;
+ACP_tdxBool g_bHighSpeed = FALSE;
 struct DNM_stMecReport g_stReport;
 __inline void MEC_vSetTranslation(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stVector)
 {
