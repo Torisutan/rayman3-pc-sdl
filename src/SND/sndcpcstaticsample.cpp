@@ -167,7 +167,7 @@ float usnd::CPCStaticSample::fv_fGetPan(unsigned int uiChannel)
     return poSound->f_fGetPan();
 }
 
-void usnd::CPCStaticSample::FUN_00429458(bool bLoop)
+void usnd::CPCStaticSample::f_vSetLooping(bool bLoop)
 {
     m_poSamples->f_vSetLoop(bLoop);
 }

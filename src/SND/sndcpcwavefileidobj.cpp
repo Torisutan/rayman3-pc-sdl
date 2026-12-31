@@ -37,10 +37,10 @@ void usnd::CPCWaveFileIdObj::fv_vReadFromFlow(CSrcFlow &ro_Flow)
 {
     CWaveFileIdObj::fv_vReadFromFlow(ro_Flow);
     if (!(m_ucFileFlags & E_Streamed) && !CFlowContext::fs_poGetFlowContext(ro_Flow)->f_bInEditor())
-        FUN_0041d590();
+        f_vCreateSample();
 }
 
-void usnd::CPCWaveFileIdObj::FUN_0041d590(void)
+void usnd::CPCWaveFileIdObj::f_vCreateSample(void)
 {
     if (!m_poSample)
     {
@@ -84,12 +84,12 @@ void usnd::CPCWaveFileIdObj::FUN_0041d590(void)
     }
 }
 
-C2DRenderer *usnd::CPCWaveFileIdObj::FUN_0041d790(void)
+C2DRenderer *usnd::CPCWaveFileIdObj::f_poGetSample(void)
 {
     if (m_ucFileFlags & E_Streamed)
         return NULL;
     if (!m_poSample)
-        FUN_0041d590();
+        f_vCreateSample();
     return m_poSample;
 }
 

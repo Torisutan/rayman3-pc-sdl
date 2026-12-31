@@ -599,7 +599,7 @@ public:
         }
     }
     bool FUN_00428afc(unsigned int uiChannel);
-    void FUN_00429458(bool bLoop);
+    void f_vSetLooping(bool bLoop);
     unsigned int   m_uiSourceOutput;
     CPulledBox  *m_poSource;
     CPCSamples *m_poSamples;
@@ -617,8 +617,8 @@ public:
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
     static CClassInfo ms_oClassInfo;
     static CRTTIClass *fs_poCreateObj(void);
-    void FUN_0041d590(void);
-    C2DRenderer *FUN_0041d790(void);
+    void f_vCreateSample(void);
+    C2DRenderer *f_poGetSample(void);
     C2DRenderer *m_poSample;
 };
 
@@ -631,12 +631,11 @@ public:
     virtual void fv_vReadFromFlow(CSrcFlow &ro_Flow);
     virtual void fv_vWriteToFlow(CDestFlow &ro_Flow);
     virtual CResObj *fv_poCreateResObj(void);
-    void FUN_0041d340(CResObj *po_Obj);
+    void f_vResObjDeleted(CResObj *po_Obj);
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
     static CClassInfo ms_oClassInfo;
     static CRTTIClass *fs_poCreateObj(void);
-    int  m_iUnknown44;
-    int  m_iUnknown48;
+    int  m_iNbStaticObjs;
 };
 
 class C2DParams
@@ -684,11 +683,11 @@ public:
     unsigned short m_uwUsedSources;
 };
 
-class CUnknownWav5 : public CWavResObj
+class CPCWavResObj : public CWavResObj
 {
 public:
-    CUnknownWav5(CPCWavResData &ro_ResData);
-    virtual ~CUnknownWav5();
+    CPCWavResObj(CPCWavResData &ro_ResData);
+    virtual ~CPCWavResObj();
 };
 
 class CConvertNotifToCB
@@ -700,21 +699,22 @@ public:
     static void fs_vCallback(void *pv_This);
 };
 
-class CUnknownWav7 : public CUnknownWav5
+/* its wave file is missing */
+class CPCSilentWavResObj : public CPCWavResObj
 {
 public:
-    CUnknownWav7(CPCWavResData &ro_ResData);
-    virtual ~CUnknownWav7();
+    CPCSilentWavResObj(CPCWavResData &ro_ResData);
+    virtual ~CPCSilentWavResObj();
 };
 
-class CUnknownWav8 : public CUnknownWav5, public CNotifTarget
+class CPCStaticWavResObj : public CPCWavResObj, public CNotifTarget
 {
 public:
-    CUnknownWav8(CPCWavResData &ro_ResData);
-    virtual ~CUnknownWav8();
+    CPCStaticWavResObj(CPCWavResData &ro_ResData);
+    virtual ~CPCStaticWavResObj();
     virtual void fv_vExecCmd(unsigned int uiCmd, void *pv_Param);
     virtual void fv_vNotify(void *pv_Sender, void *pv_Param);
-    CNotifTarget *m_poUnknown48;
+    CNotifTarget *m_poEndNotifTarget;
 };
 
 struct tdstWaitMarkerName

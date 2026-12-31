@@ -53,7 +53,7 @@ void usnd::CIdObjPtrMgr::CLookupTable::FUN_004167e0(CLookupElement &ro_Element)
     ro_Element.f_vReset();
 }
 
-usnd::CIdObjPtrMgr::CIdObjPtrMgr(void) : m_bUnknown18(true)
+usnd::CIdObjPtrMgr::CIdObjPtrMgr(void) : m_bIsActive(true)
 {
 }
 
@@ -72,13 +72,13 @@ CIdObjPtrMgr &usnd::CIdObjPtrMgr::fs_roGetInst(void)
 
 void usnd::CIdObjPtrMgr::f_vAddIdObj(CIdObj &ro_Obj)
 {
-    if (m_bUnknown18)
+    if (m_bIsActive)
         f_roFindOrCreateLUTElement(ro_Obj.m_oId).m_poObj = &ro_Obj;
 }
 
 void usnd::CIdObjPtrMgr::f_vRemoveIdObj(CIdObj &ro_Obj)
 {
-    if (m_bUnknown18)
+    if (m_bIsActive)
     {
         tdoElements::iterator o_It;
 

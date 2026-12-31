@@ -84,7 +84,7 @@ public:
 
 class CResObj;
 class CResType;
-class CUnknownResTarget;
+class CResObjCreationNotifTarget;
 
 class CResData : public CRefIdObj
 {
@@ -99,9 +99,9 @@ public:
     virtual void fv_vUpdateData(unsigned int uiUnknown, CSrcFlow &ro_Flow);
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
     static CClassInfo ms_oClassInfo;
-    static CUnknownResTarget *ms_poResObjCreationNotifTarget;
+    static CResObjCreationNotifTarget *ms_poResObjCreationNotifTarget;
     unsigned int m_uiVersion;
-    sstring      m_oUnknown14;
+    sstring      m_oResName;
 };
 
 /* where the volume and the pitch of a sound come from: the volumes are added, the pitches multiplied */
@@ -237,7 +237,7 @@ public:
     void f_vRemoveElement(CLookupElement &ro_Element);
     tdoTables   m_oTables;
     tdoElements m_oElements;
-    bool        m_bUnknown18;
+    bool        m_bIsActive;
 };
 
 class CLookupElement

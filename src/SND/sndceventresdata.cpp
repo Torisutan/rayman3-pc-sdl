@@ -28,7 +28,7 @@ CResObj *usnd::CEventResData::fv_poCreateResObj(void)
     CResObj *po_Obj = new CEventResObj(*this);
 
     if (ms_poResObjCreationNotifTarget)
-        ms_poResObjCreationNotifTarget->fv_vUnknown8(*this, po_Obj);
+        ms_poResObjCreationNotifTarget->fv_vResObjCreated(*this, po_Obj);
     return po_Obj;
 }
 
@@ -44,10 +44,10 @@ void usnd::CEventResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
     CResData::fv_vReadFromFlow(ro_Flow);
     if (m_uiVersion > 1)
     {
-        sstring o_Unknown;
+        sstring o_Name;
 
-        ReadFromFlow(ro_Flow, o_Unknown);
-        m_oUnknown14 = o_Unknown.c_str();
+        ReadFromFlow(ro_Flow, o_Name);
+        m_oResName = o_Name.c_str();
     }
     ReadFromFlow(ro_Flow, e_Type);
     m_eEventType = (tdeEventType)e_Type;
@@ -65,7 +65,7 @@ void usnd::CEventResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
     const CClassInfo &ro_Info = fv_roGetClassInfo();
 
     if (ro_Info.m_uiVersion > 1)
-        WriteToFlow(ro_Flow, m_oUnknown14.c_str());
+        WriteToFlow(ro_Flow, m_oResName.c_str());
     WriteToFlow(ro_Flow, (unsigned int)m_eEventType);
     m_oTargetRes.f_vWriteToFlow(ro_Flow);
     WriteToFlow(ro_Flow, m_fCoeffA);

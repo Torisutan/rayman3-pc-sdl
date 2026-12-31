@@ -30,10 +30,10 @@ void usnd::CWavResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
     CResData::fv_vReadFromFlow(ro_Flow);
     if (m_uiVersion > 1)
     {
-        sstring o_Unknown;
+        sstring o_Name;
 
-        ReadFromFlow(ro_Flow, o_Unknown);
-        m_oUnknown14 = o_Unknown.c_str();
+        ReadFromFlow(ro_Flow, o_Name);
+        m_oResName = o_Name.c_str();
     }
     ReadFromFlow(ro_Flow, m_fVolume);
     ReadFromFlow(ro_Flow, m_fPan);
@@ -138,7 +138,7 @@ void usnd::CWavResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
 {
     CResData::fv_vWriteToFlow(ro_Flow);
     if (fv_roGetClassInfo().m_uiVersion > 1)
-        WriteToFlow(ro_Flow, m_oUnknown14.c_str());
+        WriteToFlow(ro_Flow, m_oResName.c_str());
     WriteToFlow(ro_Flow, m_fVolume);
     WriteToFlow(ro_Flow, m_fPan);
     WriteToFlow(ro_Flow, m_fPitch);

@@ -26,12 +26,12 @@ CResType &usnd::CActorResData::fv_roGetResType(void)
 
 usnd::CActorResData::CActorResData(void) : m_b3D(true), m_oRolloff(CRolloffParam::ms_DefaultParams), m_poVarAccess(NULL)
 {
-    FUN_0041e7f0(&CGlobalVarAccess::fs_roGetInst());
+    f_vSetGlobalVarAccess(&CGlobalVarAccess::fs_roGetInst());
 }
 
 usnd::CActorResData::~CActorResData()
 {
-    FUN_0041eb50();
+    f_vDeleteVars();
 }
 
 CResObj *usnd::CActorResData::fv_poCreateResObj(void)
@@ -39,7 +39,7 @@ CResObj *usnd::CActorResData::fv_poCreateResObj(void)
     CActorResObj *po_Obj = new CActorResObj(*this);
 
     if (ms_poResObjCreationNotifTarget)
-        ms_poResObjCreationNotifTarget->fv_vUnknown8(*this, po_Obj);
+        ms_poResObjCreationNotifTarget->fv_vResObjCreated(*this, po_Obj);
     for (CProgramSet::iterator it = m_oPrograms.begin(); it != m_oPrograms.end(); it++)
     {
         CResObj *po_Program = (*it)->fv_poCreateResObj();
@@ -51,22 +51,22 @@ CResObj *usnd::CActorResData::fv_poCreateResObj(void)
     return po_Obj;
 }
 
-void usnd::CActorResData::FUN_0041e7f0(CVarAccess *po_VarAccess)
+void usnd::CActorResData::f_vSetGlobalVarAccess(CVarAccess *po_VarAccess)
 {
     m_poVarAccess = po_VarAccess;
 }
 
-void usnd::CActorResData::FUN_0041e8a0(const CUUID &ro_Id)
+void usnd::CActorResData::f_vAddProgram(const CUUID &ro_Id)
 {
     m_oPrograms.insert(CIdObjPtr<CProgramResData>(ro_Id));
 }
 
-void usnd::CActorResData::FUN_0041ea10(CVarData *po_Data, const char *cz_Name)
+void usnd::CActorResData::f_vAddVar(CVarData *po_Data, const char *cz_Name)
 {
     m_oVars.insert(CVarDataMap::V(cz_Name, po_Data));
 }
 
-CVarData *usnd::CActorResData::f_poUnknownGetVar(const char *cz_Name)
+CVarData *usnd::CActorResData::f_poGetVarData(const char *cz_Name)
 {
     CVarDataMap::iterator it = m_oVars.find(cz_Name);
 
@@ -75,7 +75,7 @@ CVarData *usnd::CActorResData::f_poUnknownGetVar(const char *cz_Name)
     return (*it).second;
 }
 
-void usnd::CActorResData::FUN_0041eb50(void)
+void usnd::CActorResData::f_vDeleteVars(void)
 {
     for (CVarDataMap::iterator it = m_oVars.begin(); it != m_oVars.end(); it++)
         delete (*it).second;
@@ -90,10 +90,10 @@ void usnd::CActorResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
     CResData::fv_vReadFromFlow(ro_Flow);
     if (m_uiVersion > 1)
     {
-        sstring o_Unknown;
+        sstring o_Name;
 
-        ReadFromFlow(ro_Flow, o_Unknown);
-        m_oUnknown14 = o_Unknown.c_str();
+        ReadFromFlow(ro_Flow, o_Name);
+        m_oResName = o_Name.c_str();
     }
     ReadFromFlow(ro_Flow, uiNb);
     for (ui = 0; ui < uiNb; ui++)
@@ -101,7 +101,7 @@ void usnd::CActorResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
         CUUID o_Id;
 
         o_Id.f_vReadFromFlow(ro_Flow);
-        FUN_0041e8a0(o_Id);
+        f_vAddProgram(o_Id);
     }
     ReadFromFlow(ro_Flow, uiNb);
     for (ui = 0; ui < uiNb; ui++)
@@ -111,7 +111,7 @@ void usnd::CActorResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
 
         ReadFromFlow(ro_Flow, o_Name);
         po_Data = CVarFactory::fs_roGetInst().f_poReadVarDataFromFlow(ro_Flow);
-        FUN_0041ea10(po_Data, o_Name.c_str());
+        f_vAddVar(po_Data, o_Name.c_str());
     }
     m_oRolloff.f_vReadFromFlow(ro_Flow);
     ReadFromFlow(ro_Flow, m_b3D);
@@ -121,7 +121,7 @@ void usnd::CActorResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
 {
     CResData::fv_vWriteToFlow(ro_Flow);
     if (fv_roGetClassInfo().m_uiVersion > 1)
-        WriteToFlow(ro_Flow, m_oUnknown14.c_str());
+        WriteToFlow(ro_Flow, m_oResName.c_str());
     WriteToFlow(ro_Flow, m_oPrograms.size());
     for (CProgramSet::iterator it = m_oPrograms.begin(); it != m_oPrograms.end(); it++)
         (*it).f_vWriteToFlow(ro_Flow);

@@ -76,6 +76,7 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 92 | `CMpegBox::fv_vPull` (`SND/sndcmpegsamples.cpp`, retail: 0x0042bb90) | Up to 576 samples of silence too many at the end of a sound of MPEG 2; none was seen. | How much of the last block belongs to the sound is counted from 1152 samples, even if only one frame of 576 was left. | It is counted from the samples that were decoded. |
 | 93 | `TOBY_vAddSprites` (`GLI/Specif/PC_Particle.c`, retail: 0x00590a60) | None in Rayman 3, no script creates a Toby. The sprites of a long one would be tiny and its spiral next to nothing. | The direction of a segment is divided by the square of its length, not by the length. | It is divided by the length. |
 | 94 | `TOBY_vDrawSegment` (`GLI/Specif/PC_Particle.c`, retail: 0x00590b20) | None in Rayman 3, see 93. A segment longer than about 1000 units would write behind the vertex buffer. | The number of sprites grows with the length, the buffer has 4000 vertices. | No sprite is added to a full buffer. |
+| 95 | `CPCWavResObj::CPCWavResObj` (`SND/sndcpcwavresobj.cpp`, retail: 0x0042d982) | Crash when a sound is played whose wave file was not loaded; none was seen, the files of the game are whole. | `CPCWavResData::fv_poCreateResObj` makes an object without a file for this case (`CPCSilentWavResObj`), but its base class asks the missing file for the sample. | Without a file there is no sample; the object stays silent. |
 
 ## Open: a fix would change what the player sees, decided when the game runs
 

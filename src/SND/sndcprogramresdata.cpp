@@ -31,17 +31,17 @@ CResObj *usnd::CProgramResData::fv_poCreateResObj(void)
     CResObj *po_Obj = new CProgramResObj(*this);
 
     if (ms_poResObjCreationNotifTarget)
-        ms_poResObjCreationNotifTarget->fv_vUnknown8(*this, po_Obj);
+        ms_poResObjCreationNotifTarget->fv_vResObjCreated(*this, po_Obj);
     return po_Obj;
 }
 
-usnd::CProgramResData::CProgramResData(void) : m_bUnknown18(false), m_p_uwObjectVars(0), m_p_ucData(0), m_uiFlags(0)
+usnd::CProgramResData::CProgramResData(void) : m_bHasCode(false), m_p_uwObjectVars(0), m_p_ucData(0), m_uiFlags(0)
 {
 }
 
 usnd::CProgramResData::~CProgramResData()
 {
-    FUN_004208b0();
+    f_vFreeData();
 }
 
 void usnd::CProgramResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
@@ -53,8 +53,8 @@ void usnd::CProgramResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
 
     CResData::fv_vReadFromFlow(ro_Flow);
     uiVersion = m_uiVersion;
-    m_oUnknown14 = "";
-    m_bUnknown18 = false;
+    m_oResName = "";
+    m_bHasCode = false;
     if (uiVersion < 6)
         return;
     ReadFromFlow(ro_Flow, uiHdrSize);
@@ -88,16 +88,16 @@ void usnd::CProgramResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
         ReadFromFlow(ro_Flow, m_uiFlags);
     if (uiVersion >= 9)
         ReadFromFlow(ro_Flow, m_oHdr.m_uiObjectVarNb);
-    uiSize = FUN_004206f0();
-    FUN_00420710();
+    uiSize = f_uiGetProgramSize();
+    f_vAllocData();
     if (!uiSize)
     {
-        m_bUnknown18 = false;
+        m_bHasCode = false;
         return;
     }
     for (unsigned int ui = 0; ui < uiSize; ui++)
         ro_Flow.fv_uiRead(&m_p_ucData[ui], 1, 1);
-    m_bUnknown18 = true;
+    m_bHasCode = true;
     if (uiVersion >= 9)
         ro_Flow.fv_uiRead(m_p_uwObjectVars, sizeof(unsigned short), m_oHdr.m_uiObjectVarNb);
     ReadFromFlow(ro_Flow, uiNb);
@@ -106,7 +106,7 @@ void usnd::CProgramResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
         CUUID o_Id;
 
         ReadFromFlow(ro_Flow, o_Id);
-        FUN_00420760(o_Id);
+        f_vAddReferencedObj(o_Id);
     }
     m_oHdr.f_vInitHandlers(m_p_ucData);
 }
@@ -141,7 +141,7 @@ void usnd::CProgramResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
     WriteToFlow(ro_Flow, m_oHdr.m_uiVarDescrSize);
     WriteToFlow(ro_Flow, m_oHdr.m_uiPreDestrCodePos);
     WriteToFlow(ro_Flow, m_oHdr.m_uiPreDestrCodeSize);
-    uiSize = FUN_004206f0();
+    uiSize = f_uiGetProgramSize();
     if (uiSize)
     {
         WriteToFlow(ro_Flow, m_uiFlags);
@@ -160,28 +160,28 @@ void usnd::CProgramResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
             WriteToFlow(ro_Flow, *p_uwObjectVar);
             p_uwObjectVar++;
         }
-        WriteToFlow(ro_Flow, m_oUnknown118.size());
+        WriteToFlow(ro_Flow, m_oReferencedObjs.size());
 
         slist< CIdObjPtr<CResData> >::iterator it;
 
-        for (it = m_oUnknown118.begin(); it != m_oUnknown118.end(); ++it)
+        for (it = m_oReferencedObjs.begin(); it != m_oReferencedObjs.end(); ++it)
             (*it).f_vWriteToFlow(ro_Flow);
     }
 }
 
-unsigned int usnd::CProgramResData::FUN_004206f0(void) const
+unsigned int usnd::CProgramResData::f_uiGetProgramSize(void) const
 {
     if (m_oHdr.m_uiFnDescrPos == -1)
         return 0;
     return m_oHdr.m_uiFnDescrPos + m_oHdr.m_uiFnDescrSize;
 }
 
-void usnd::CProgramResData::FUN_00420710(void)
+void usnd::CProgramResData::f_vAllocData(void)
 {
     unsigned int uiSize;
 
-    FUN_004208b0();
-    uiSize = FUN_004206f0();
+    f_vFreeData();
+    uiSize = f_uiGetProgramSize();
     if (uiSize)
         m_p_ucData = (unsigned char *)usnd_malloc(uiSize);
     if (m_oHdr.m_uiObjectVarNb)
@@ -193,9 +193,9 @@ unsigned char *usnd::CProgramResData::f_pcGetDataPtr(void)
     return m_p_ucData;
 }
 
-void usnd::CProgramResData::FUN_00420760(const CUUID &ro_Id)
+void usnd::CProgramResData::f_vAddReferencedObj(const CUUID &ro_Id)
 {
-    m_oUnknown118.push_back(CIdObjPtr<CResData>(ro_Id));
+    m_oReferencedObjs.push_back(CIdObjPtr<CResData>(ro_Id));
 }
 
 void usnd::CProgramResData::fv_vGetReferencedObjects(CRefIdObj **ppo_Objs, unsigned int &rui_NbObjs, CUUID *po_Ids, unsigned int &rui_NbIds)
@@ -203,7 +203,7 @@ void usnd::CProgramResData::fv_vGetReferencedObjects(CRefIdObj **ppo_Objs, unsig
     unsigned int uiNbIds = 0;
     unsigned int uiNbObjs = 0;
 
-    for (slist< CIdObjPtr<CResData> >::iterator it = m_oUnknown118.begin(); it != m_oUnknown118.end(); it++)
+    for (slist< CIdObjPtr<CResData> >::iterator it = m_oReferencedObjs.begin(); it != m_oReferencedObjs.end(); it++)
     {
         CRefIdObj *po_Obj = *it;
 
@@ -227,7 +227,7 @@ void usnd::CProgramResData::fv_vGetReferencedObjects(CRefIdObj **ppo_Objs, unsig
     rui_NbIds = uiNbIds;
 }
 
-void usnd::CProgramResData::FUN_004208b0(void)
+void usnd::CProgramResData::f_vFreeData(void)
 {
     if (m_p_ucData)
     {

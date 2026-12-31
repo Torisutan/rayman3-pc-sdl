@@ -14,7 +14,7 @@ CRTTIClass *usnd::CPCWavResData::fs_poCreateObj(void)
     return new CPCWavResData;
 }
 
-usnd::CPCWavResData::CPCWavResData(void) : m_iUnknown44(0), m_iUnknown48(0)
+usnd::CPCWavResData::CPCWavResData(void) : m_iNbStaticObjs(0)
 {
 }
 
@@ -38,22 +38,22 @@ CResObj *usnd::CPCWavResData::fv_poCreateResObj(void)
     CWaveFileIdObj *po_File = m_oWaveFile;
 
     if (!po_File)
-        po_Obj = new CUnknownWav7(*this);
+        po_Obj = new CPCSilentWavResObj(*this);
     else if (!(po_File->m_ucFileFlags & CWaveFileIdObj::E_Streamed))
     {
-        m_iUnknown44++;
-        po_Obj = new CUnknownWav8(*this);
+        m_iNbStaticObjs++;
+        po_Obj = new CPCStaticWavResObj(*this);
     }
     else
         po_Obj = new CPCStreamWavResObj(*this);
     if (ms_poResObjCreationNotifTarget)
-        ms_poResObjCreationNotifTarget->fv_vUnknown8(*this, po_Obj);
+        ms_poResObjCreationNotifTarget->fv_vResObjCreated(*this, po_Obj);
     return po_Obj;
 }
 
-void usnd::CPCWavResData::FUN_0041d340(CResObj *po_Obj)
+void usnd::CPCWavResData::f_vResObjDeleted(CResObj *po_Obj)
 {
-    m_iUnknown44--;
+    m_iNbStaticObjs--;
 }
 
 void usnd::CPCWavResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
