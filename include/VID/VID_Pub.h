@@ -27,7 +27,6 @@ void VID_fn_vNextVideoToPlay(char* p_szVideoName, unsigned char bCanBeInterrupt,
 void VID_fn_vPlayVideoAfterLevel(void);
 void VID_fn_vPlayVideoIfAskedAfterLevel(void);
 void VID_fn_vPlayVideoNow(void);
-void VID_fn_vSetVideoQuality(unsigned char ucBPP, unsigned char ucVideoQuality);
 void VID_fn_vSetVideoSoundVolume(unsigned int ulVideoSoundVolume);
 
 void VID_fn_vFirstInit(void);

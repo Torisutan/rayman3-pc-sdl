@@ -150,6 +150,13 @@ def addresses(retail, name="ours"):
     return sorted((int(a, 16), s) for s, a in re.findall(r"(?m)^ 000[1-5]:[0-9a-f]{8}\s+(\S+)\s+([0-9a-f]{8}) ", text))
 
 
+def video(which):
+    """what run.c replaces in the port instead of Bink's functions: "ADDRESS,ADDRESS", nothing for the other programs"""
+    table = {s: a for a, s in reversed(addresses(which == "Rayman3", which))}
+    names = ("_VID_fn_iGetNbPicturesDue", "_INO_fn_bIsKeyDown")
+    return "%08x,%08x" % tuple(table[x] for x in names) if names[0] in table else ""
+
+
 def home(name):
     """the folder a program runs in: links to the data, and saved games of its own, none at the start (R3_SAVES keeps them)"""
     path = os.path.join(RUN, "home-" + name)
@@ -187,6 +194,7 @@ def main():
             os.environ[option] = ",".join(x if re.fullmatch("[0-9a-f]{8}", x) else "%08x" % (table.get("_" + x) or table[x]) for x in what.split(","))
     if os.environ.get("R3_LEVEL"):
         os.environ["R3_LEVEL"] = "%08x:%s" % (next(a for a, s in addresses(retail, which) if s in ("g_aMapName", "_g_aMapName")), os.environ["R3_LEVEL"])
+    os.environ["R3_VIDEO"] = video(which)
     if b"clang_rt.asan" in open(exe, "rb").read():
         os.environ["R3_SANITIZER"] = "1"
     os.environ.setdefault("ASAN_OPTIONS", "continue_on_error=1")        # go on and collect

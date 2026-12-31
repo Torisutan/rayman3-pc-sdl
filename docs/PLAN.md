@@ -46,7 +46,7 @@ last build: 132 functions in 35 files on 2026-12-31, the start of Phase 2. For P
 | `Ino` | `Specif/sdl_ino.c` (done) | keyboard, mouse, gamepads, vibration |
 | `Tmr`, `HMU`, `MMG` | `Specif/U_timer.c`, `Specif/PC_Sync.c`, `Specif/PC_Mmg.c` | clocks, locks, number of the thread |
 | `SND` | `Specif/sdl_*`, `Specif/sndcpc*` | mixer and output, threads, streams (on SDL since 2026-12-31) |
-| `VID` | `Specif/` | Bink |
+| `VID` | `Specif/sdl_video.c` (done) | videos: FFmpeg reads and decodes, SDL plays the sound |
 | `GLI` | `Specif/PC_*` | Direct3D 8 |
 
 ## Arithmetic
@@ -135,7 +135,9 @@ not leave it.
       settings are written with defaults (800 x 600 in a window: Phase 3 decides anew). `tools/userdirtest.py` tests it, with letters of
       several languages (names of files are UTF-8, `PC_Rayman3.manifest`)
 - [ ] choosing the folder of the game in a dialog when it is not found, as in rayman2-pc-sdl
-- [ ] videos (Bink through FFmpeg; `VID_Specif.c` still asks Windows for its keys)
+- [x] videos (2026-12-31): `VID/Specif/sdl_video.c`, FFmpeg with only its Bink parts (`ports/ffmpeg`, as in raymanm-pc-sdl), no `binkw32.dll`. All pictures of
+      the 20 videos are bit-identical to Bink's (`tools/videotest.py`), its colour rounding and its volume `(v / 256 - 1) / 127` are measured. Recorded
+      beside Bink the sound has the same track and volume and no drift, and comes 0.1 s earlier. The settings `Video_*` are gone, they changed nothing visible
 - [ ] icon of the program: retail's resources 101 (icon) and 129 (picture while the device is made again) were never in this repository; the latter goes with Phase 3
 - [ ] proof: scenarios unchanged, sound level per second as before. `tools/mixtest.py` holds the mixer to retail's volume and left/right tables, to
       length, loops and half signals.

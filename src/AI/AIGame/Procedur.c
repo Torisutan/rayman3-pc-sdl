@@ -3097,8 +3097,7 @@ struct tdstNodeInterpret_* fn_p_stVideoProcedure(struct HIE_tdstSuperObject_* p_
         return p_stTree;
     case eProc_VideoQuality:
         M_EvalNextParameter(&stParam);
-        cParam2 = (char)((stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(M_GetSetParam_xValue(&stParam)) : M_GetSetParam_lValue(&stParam));
-        VID_fn_vSetVideoQuality(32, cParam2);
+        /* the quality changed nothing one could see */
         return p_stTree;
     case eProc_PlayVideo:
         VID_fn_vPlayVideoNow();

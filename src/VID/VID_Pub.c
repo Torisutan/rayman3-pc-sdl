@@ -12,13 +12,6 @@ struct VID_tdstGeneral_ VID_g_stGeneralVideos;
 void VID_fn_vFirstInit(void)
 {
     Erm_M_InitErrMsg(VID);
-    VIDSPE_fn_vFirstInit();
-    VIDSPE_fn_vInitSound();
-}
-
-void VID_fn_vSetVideoQuality(unsigned char ucBPP, unsigned char ucVideoQuality)
-{
-    VIDSPE_fn_vSetVideoQuality(ucBPP, ucVideoQuality);
 }
 
 void VID_fn_vSetVideoSoundVolume(unsigned int ulVideoSoundVolume)

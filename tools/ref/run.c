@@ -884,6 +884,21 @@ static HANDLE WINAPI h_CreateFileA(const char *szName, DWORD dwAccess, DWORD b, 
     return h;
 }
 
+/* the port has no Bink and does not ask Windows for keys: R3_VIDEO=ADDRESS,ADDRESS are its functions for the same, replaced here */
+static int h_iGetNbPicturesDue(void) { return 1; }
+static BYTE h_bIsKeyDown(BYTE ucKey) { return gs_bSkip && ucKey == 0x39; }      /* the space bar */
+static void fn_vJump(DWORD dwFrom, void *pvTo)
+{
+    BYTE *p = (BYTE *)dwFrom;
+    DWORD dwOld;
+
+    if (!p)
+        return;
+    VirtualProtect(p, 5, PAGE_EXECUTE_READWRITE, &dwOld);
+    p[0] = 0xE9;
+    *(DWORD *)(p + 1) = (DWORD)pvTo - dwFrom - 5;
+}
+
 static void (WINAPI *o_ExitProcess)(UINT);
 static void WINAPI h_ExitProcess(UINT uiCode)
 {
@@ -1023,6 +1038,16 @@ BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, void *pvUnused)
             strcpy(gs_szLevel, strchr(szValue, ':') + 1);
             fn_vLog("level %s instead of %s", gs_szLevel, ((char **)strtoul(szValue, NULL, 16))[1]);
             ((char **)strtoul(szValue, NULL, 16))[1] = gs_szLevel;
+        }
+        if (GetEnvironmentVariableA("R3_VIDEO", szValue, sizeof(szValue)))
+        {
+            DWORD dwDue = 0, dwKey = 0;
+
+            sscanf(szValue, "%lx,%lx", &dwDue, &dwKey);
+            if (gs_bVirtual)
+                fn_vJump(dwDue, h_iGetNbPicturesDue);
+            if (!gs_bVisible)
+                fn_vJump(dwKey, h_bIsKeyDown);
         }
         fn_vInstall();
         if (GetEnvironmentVariableA("R3_WHERE", szValue, sizeof(szValue)))

@@ -33,7 +33,7 @@ def pack(name="msvc"):
     keys = {k: open(os.path.join(run.r.ROOT, "docs", "keys-%s.txt" % k)).read().strip().split("=", 1)[1] for k in ("intro", "moves")}
     where = {w: "%08x" % next(a for a, s in run.addresses(w == "Rayman3", w) if s in ("g_aMapName", "_g_aMapName")) for w in ("msvc", "Rayman3")}
     config = os.path.join(run.RUN, "wine.json")
-    json.dump({"keys": keys, "level": where}, open(config, "w"))
+    json.dump({"keys": keys, "level": where, "video": {w: run.video(w) for w in where}}, open(config, "w"))
     with tarfile.open(os.path.join(run.r.REF, "wine.tar.gz"), "w:gz") as t:
         t.add(os.path.abspath(__file__), "wine.py")
         t.add(os.path.join(HERE, "paced.c"), "bin/paced.c")
@@ -92,7 +92,7 @@ def play(game, env, config, label, program, level):
         return "Z:" + path.replace("/", "\\")
     moves = level == "moves"
     env = dict(env, DISPLAY=":" + display, XDG_RUNTIME_DIR=os.path.join(folder, "xdg"), R3_SKIP="1", R3_FRAMES="1910" if moves else "1000", R3_SHOTS="0", R3_WHERE=str(SECONDS - 1),
-               R3_LEVEL=config["level"][program] + ":" + ("Intro_20" if moves else level), R3_KEYS=config["keys"]["moves"] if moves else config["keys"]["intro"] + "," + WALK,
+               R3_LEVEL=config["level"][program] + ":" + ("Intro_20" if moves else level), R3_VIDEO=config["video"][program], R3_KEYS=config["keys"]["moves"] if moves else config["keys"]["intro"] + "," + WALK,
                R3_HOME=windows(folder + "/home"), RAYMAN3_GAME_DIR=windows(folder + "/home"), RAYMAN3_USER_DIR=windows(folder + "/user"), COE_LOG_FILE=windows(folder + "/report.txt"), ASAN_OPTIONS="continue_on_error=1")
     if SOUND:       # what the game plays goes into files, see paced.c
         conf = os.path.join(folder, "asound.conf")

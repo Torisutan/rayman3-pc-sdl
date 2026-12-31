@@ -1,4 +1,4 @@
-# Rayman 3, built with a current compiler: 32 bits, SSE2, still on Direct3D 8 and Bink like the original.
+# Rayman 3, built with a current compiler: 32 bits, SSE2, still on Direct3D 8 like the original.
 #
 #   cmake -G Ninja -S . -B build/msvc -DCMAKE_BUILD_TYPE=Release      in an x86 prompt; tools/build.py does both
 #
@@ -63,6 +63,9 @@ if(R3_SANITIZE)
     target_compile_definitions(Rayman3 PRIVATE R3_SANITIZE)
 endif()
 target_include_directories(Rayman3 PRIVATE include src)
+find_library(AVFORMAT avformat REQUIRED)     # ports/ffmpeg: only what reads Bink files
+find_library(AVCODEC avcodec REQUIRED)
+find_library(AVUTIL avutil REQUIRED)
 find_package(SDL3 CONFIG REQUIRED)       # tools/build.py: from vcpkg.json, into build/vcpkg
 target_link_libraries(Rayman3 PRIVATE SDL3::SDL3)
 # a call without a declaration, or against it, is an error (tools/syntax.py)
@@ -102,5 +105,5 @@ target_compile_options(maplay PRIVATE /Zc:forScope-)
 file(WRITE "${CMAKE_BINARY_DIR}/old/iostream.h" "#include <iostream>\nusing namespace std;\n")     # maplay is older than the standard
 target_include_directories(maplay PRIVATE "${CMAKE_BINARY_DIR}/old")
 target_link_directories(Rayman3 PRIVATE "${R3_DX8}" "${R3_D3DX81}")
-target_link_libraries(Rayman3 PRIVATE d3d8 dxguid d3dx8 "${R3_THIRDPARTY}/binkw32.lib"
+target_link_libraries(Rayman3 PRIVATE d3d8 dxguid d3dx8 ${AVFORMAT} ${AVCODEC} ${AVUTIL} bcrypt
     legacy_stdio_definitions winmm shlwapi ole32 uuid)
