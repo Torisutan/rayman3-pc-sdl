@@ -2,7 +2,7 @@
 
 A NAME that starts with "clang" is built with the clang-cl that comes with Visual Studio.
 
-Paths of the DirectX 8 libraries from local.json. Low priority, six compilers."""
+Paths of the DirectX 8 libraries from local.json. Low priority, six compilers (R3_JOBS: another number)."""
 import json
 import os
 import re
@@ -34,7 +34,7 @@ def build(name="msvc", options=()):
         options = ["-DCMAKE_%s_COMPILER%s" % (x, y) for x in ("C", "CXX") for y in ("=" + clang, "_TARGET=i686-pc-windows-msvc")] + list(options)
     text = ""
     for command in (["cmake", "-G", "Ninja", "-S", ROOT, "-B", folder, "-DCMAKE_BUILD_TYPE=Release", "-DR3_DX8=" + LOCAL["dx8"], "-DR3_D3DX81=" + LOCAL["d3dx81"], *options],
-                    ["cmake", "--build", folder, "-j", "6", "--", "-k", "0"]):
+                    ["cmake", "--build", folder, "-j", os.environ.get("R3_JOBS", "6"), "--", "-k", "0"]):
         p = subprocess.run(command, env=env, capture_output=True, text=True, errors="replace")
         text += p.stdout + p.stderr
         if p.returncode:
