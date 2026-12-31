@@ -67,7 +67,7 @@ Step 2, state of 2026-12-31: the driver is there and draws everything the sessio
   `GLI_vAskToTakePicture`, called by a test build): 1 % of the pixels by more than 8, another filter makes them smaller.
 - The snapshot of the whole screen has no key in the data of the game (its entry has no key words): nobody can use it. Called by a test build it is right with
   OpenGL; Direct3D copies it from the desktop in a window, black where the window is hidden.
-- Not tested: a real monitor. Open: becoming the default.
+- Not tested: a real monitor.
 
 Step 3, state of 2026-12-31: the Vulkan 1.3 driver draws everything the sessions show. `Renderer=Vulkan` chooses it. Building it needs the Vulkan SDK
 (headers and `glslc`); without it the program is built without this renderer. SDL loads Vulkan, nothing is linked.
@@ -110,6 +110,9 @@ All ran to the end. Counted are pixels that differ by more than 8 of 255, in the
   earlier (`R3_CLOCK=-100`) one differs from the other two by 1.6 %. What strays is not known; not the start value of `rand`, which was the same.
 - Milliseconds a picture in the level (`moves`, 1100 pictures, one figure for each run), no waiting for the
   monitor. Intel UHD Graphics: Direct3D 8 8.1 and 7.1, OpenGL 4.7 and 5.0, Vulkan 1.6. NVIDIA GeForce MX130: Vulkan 2.2 and 2.0.
+
+Since 2027-01-01 Vulkan is the default; OpenGL takes its place where it cannot begin, then Direct3D 8 (tried with Vulkan's drivers switched off:
+`VK_LOADER_DRIVERS_DISABLE=*`). The test tools ask for Direct3D 8 (`tools/ref/run.py`), `R3_RENDERER=default` leaves the choice to the port.
 
 ## To watch
 - Textures with a palette: only the water circles and the heat haze have them, and no level of the game holds the textures that start these

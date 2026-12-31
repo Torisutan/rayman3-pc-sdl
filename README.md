@@ -12,7 +12,8 @@ The game runs on Windows, built with a current compiler (32 bits, SDL3 for windo
 Direct3D calls as the original.
 
 - Done: complete program, current compilers, SDL3, FFmpeg for the videos, a table of entry points for renderers
-- In work: own renderers, OpenGL 3.3 and Vulkan 1.3 (`Renderer=OpenGL3` or `Renderer=Vulkan` in `Ubi.ini`, or Alt+F11 in the game); Direct3D 8 is still the default
+- Renderers: Vulkan 1.3 (the default), OpenGL 3.3 and, on Windows, Direct3D 8; where one cannot begin the next takes its place. `Renderer=Vulkan`, `OpenGL3`
+  or `Direct3D8` in `Ubi.ini` chooses, Alt+F11 changes it in the game
 - In work: Linux (32 bits); menus and a first level look as on Windows, the others are being tested
 - Next: 64-bit
 

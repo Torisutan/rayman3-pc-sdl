@@ -119,8 +119,9 @@ def folder():
         if not os.path.exists(os.path.join(RUN, f)):
             shutil.copy2(os.path.join(retail, f), RUN)
     ini, wanted = os.path.join(RUN, "UbiSoft", "Ubi.ini"), INI
-    if os.environ.get("R3_RENDERER"):
-        wanted = INI.replace("[Rayman3]\n", "[Rayman3]\nRenderer=%s\n" % os.environ["R3_RENDERER"], 1)
+    renderer = os.environ.get("R3_RENDERER", "Direct3D8")       # the calls of Direct3D are compared with retail's; "default": what the port takes by itself
+    if renderer != "default":
+        wanted = INI.replace("[Rayman3]\n", "[Rayman3]\nRenderer=%s\n" % renderer, 1)
     if not os.path.exists(ini) or open(ini).read() != wanted:
         open(ini, "w").write(wanted)
 
