@@ -2,6 +2,7 @@
 #include "SND/sndresdata.hpp"
 #include <math.h>
 #include <stdlib.h>
+#include "acp_base.h"
 
 using namespace usnd;
 

@@ -169,7 +169,8 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
   - [x] linking and first start (2026-12-31): `cmake` with `tools/linux-i686.cmake`, 32 bits; SDL of the distribution, FFmpeg configured as in `ports/ffmpeg`.
         Logo video, loading screen and title screen on Mesa's software renderer
   - [ ] FFmpeg and the build in one command, as `tools/build.py` does on Windows
-  - [ ] levels: pictures equal to those of the Windows build; arithmetic (`tools/mathtest.py`); sound, gamepad, a real screen
+  - [x] random numbers of Microsoft's library (`src/ACP/Specif/LNX_CLib.c`): glibc's go up to 0x7FFFFFFF, parts of the sound engine count on 0x7FFF
+  - [ ] levels (`tools/ref/lnxrun.py`: clock, keys and pictures as under Wine; `flash_20` from the logo video to picture 1000 equal to the Windows build with OpenGL): pictures equal to those of the Windows build; arithmetic (`tools/mathtest.py`); sound, gamepad, a real screen
 - [ ] then aarch64 on a small ARM machine
 - [ ] level loader that widens the 32-bit data; Windows x64, Linux x86_64
 

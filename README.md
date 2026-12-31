@@ -13,7 +13,7 @@ Direct3D calls as the original.
 
 - Done: complete program, current compilers, SDL3, FFmpeg for the videos, a table of entry points for renderers
 - In work: own renderers, OpenGL 3.3 and Vulkan 1.3 (`Renderer=OpenGL3` or `Renderer=Vulkan` in `Ubi.ini`, or Alt+F11 in the game); Direct3D 8 is still the default
-- In work: Linux (32 bits); it starts and shows the title screen, levels are not tested yet
+- In work: Linux (32 bits); menus and a first level look as on Windows, the others are being tested
 - Next: 64-bit
 
 Plan, findings and state: [docs/PLAN.md](docs/PLAN.md). Current work and counts: [docs/LOOP.md](docs/LOOP.md). Renderer: [docs/RENDERER.md](docs/RENDERER.md). Bugs of the original engine: [docs/BUGS.md](docs/BUGS.md). Errors of the
@@ -47,6 +47,7 @@ Processor Pack, the retail `Rayman3.exe` (GOG) and a clone of the decompilation.
 | `python -I tools/ref/angles.py` | which sines and arcs retail rounds at once, and what our source does |
 | `python -I tools/ref/levels.py` | the same for the start of every level, also with `msvc` |
 | `python3 -I tools/ref/wine.py` | the same on Linux with Wine, several levels at a time; `wine.py pack` on Windows collects what it needs |
+| `python3 -I tools/ref/lnxrun.py PROGRAM GAME FOLDER LEVEL` | on Linux: a level of the Linux program with the clock and keys of `wine.py`, pictures as files |
 | `python -I tools/ref/order.py` | formulas whose terms the port calculates in another order than retail |
 | `python -I tools/reciprocal.py` | divisions by a constant, which retail does as a multiplication |
 | `python -I tools/ref/listing.py FUNCTION ..` | floating-point code of the original compiler |

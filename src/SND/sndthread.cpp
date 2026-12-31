@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include "acp_base.h"
 #include "SND/smap.hpp"
 #include "SND/sndthread.hpp"
 

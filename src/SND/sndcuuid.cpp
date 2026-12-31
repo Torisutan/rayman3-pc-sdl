@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include "acp_base.h"
 #include "SND/sndresdata.hpp"
 #include "SND/sndtime.hpp"
 
