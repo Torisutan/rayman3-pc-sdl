@@ -714,6 +714,12 @@ static HINSTANCE WINAPI h_ShellExecuteA(HWND h, const char *a, const char *szFil
     return (HINSTANCE)2;
 }
 
+static HINSTANCE WINAPI h_ShellExecuteW(HWND h, const WCHAR *a, const WCHAR *szFile, const WCHAR *b, const WCHAR *c, int i)
+{
+    fn_vLog("refused: open %S", szFile);
+    return (HINSTANCE)2;
+}
+
 static UINT WINAPI h_WinExec(const char *sz, UINT u)
 {
     fn_vLog("refused: run %s", sz);
@@ -803,7 +809,7 @@ static struct { const char *szName; void *pvNew; void **p_pvOld; } gs_a_stHook[]
     { "GetTickCount", h_GetTickCount }, { "timeGetTime", h_GetTickCount }, { "GetLocalTime", h_GetLocalTime }, { "GetSystemTime", h_GetSystemTime }, { "GetProcAddress", h_GetProcAddress }, { "DialogBoxIndirectParamW", h_DialogBoxIndirectParamW },
     { "GetSystemTimeAsFileTime", h_GetSystemTimeAsFileTime }, { "_BinkWait@4", h_BinkWaitReal, (void **)&o_BinkWait },
     { "DirectInput8Create", h_DirectInput8Create, (void **)&o_DirectInput8Create }, { "GetAsyncKeyState", h_GetAsyncKeyState }, { "GetKeyState", h_GetKeyState }, { "SetFocus", h_SetFocus }, { "GetFocus", h_GetFocus }, { "SetCursorPos", h_SetCursorPos }, { "SetForegroundWindow", h_SetForegroundWindow },
-    { "SystemParametersInfoA", h_SystemParametersInfoA }, { "ShellExecuteA", h_ShellExecuteA }, { "WinExec", h_WinExec },
+    { "SystemParametersInfoA", h_SystemParametersInfoA }, { "ShellExecuteA", h_ShellExecuteA }, { "ShellExecuteW", h_ShellExecuteW }, { "WinExec", h_WinExec },
     { "CreateProcessA", h_CreateProcessA }, { "OutputDebugStringA", h_OutputDebugStringA },
     { "RegOpenKeyExA", h_RegOpenKeyExA, (void **)&o_RegOpenKeyExA },
     { "RegQueryValueExA", h_RegQueryValueExA, (void **)&o_RegQueryValueExA },

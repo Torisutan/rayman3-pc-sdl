@@ -262,11 +262,7 @@ char GAM_PC_g_szMutexName[256];
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR p_szCmdLine, int iShowCmd)
 {
     BOOL bScreenSaverRunning;
-    HKEY hKey;
     BOOL bScreenSaverActive;
-    DWORD dwValue;
-    DWORD dwSize;
-    DWORD dwType;
     RECT stRect;
     char szPath[260];
     char szLanguage[256];
@@ -318,16 +314,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR p_szCmdLi
             return -1;
     }
     fclose(fp);
-
-    if (RegOpenKeyEx(HKEY_LOCAL_MACHINE, "SOFTWARE\\UBI SOFT\\RAYMAN 3", 0, KEY_READ, &hKey) == ERROR_SUCCESS)
-    {
-        dwSize = sizeof(dwValue);       /* FIX(BUGS.md#30) */
-        GAM_g_bCompleteInstall = RegQueryValueEx(hKey, "CompleteInstall", NULL, &dwType, (BYTE *)&dwValue, &dwSize) == ERROR_SUCCESS;
-        if (hKey)
-            RegCloseKey(hKey);
-    }
-    else
-        GAM_g_bCompleteInstall = 0;
 
     FIL_fn_ulGetProfileString("Rayman3", "Language", "English", szLanguage, 255, DPT_fn_szGetUbiIniFile());
     sprintf(GAM_PC_g_szMutexName, "%s", "Rayman3");

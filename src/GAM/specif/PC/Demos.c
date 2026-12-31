@@ -355,31 +355,20 @@ char *DEMO_fn_pcBuildDemoPath(char *szFilename)
 void DEMO_fn_vLoadFromFile(char *szDemoName)
 {
     char szFileName[260];
-    char szName[256];
     unsigned long ulSize;
     FILE *p_stFile;
 
     DEMO_fn_pcBuildDemoPath(szFileName);
     strcat(szFileName, szDemoName);
-    p_stFile = fopen(szFileName, "rb");
-    if (p_stFile == NULL)
+    while ((p_stFile = fopen(szFileName, "rb")) == NULL)
     {
-        strcpy(szName, szFileName);
-        sprintf(szFileName, "%s\\%s", g_szCDRomPath, szName);
-        while ((p_stFile = fopen(szFileName, "rb")) == NULL)
-        {
-            if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", Erm_C_uiMessageExclamation | Erm_C_uiMessageRetryCancel) == Erm_C_iMessageCancel)
-                exit(-1);
-        }
-        strcpy(szFileName, szName);
+        if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", Erm_C_uiMessageExclamation | Erm_C_uiMessageRetryCancel) == Erm_C_iMessageCancel)
+            exit(-1);
     }
-    if (p_stFile != NULL)
-    {
-        fread(&gl_DEMO_NumberOfFrames, 4, 1, p_stFile);
-        fread(&ulSize, 4, 1, p_stFile);
-        fread(gp_DEMO_AllocatedMemory, ulSize, 1, p_stFile);
-        fclose(p_stFile);
-    }
+    fread(&gl_DEMO_NumberOfFrames, 4, 1, p_stFile);
+    fread(&ulSize, 4, 1, p_stFile);
+    fread(gp_DEMO_AllocatedMemory, ulSize, 1, p_stFile);
+    fclose(p_stFile);
 }
 
 void DEMO_fn_vStopAutoPlay(void)

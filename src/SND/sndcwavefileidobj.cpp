@@ -164,12 +164,6 @@ void usnd::CWaveFileIdObj::fv_vWriteToFlow(CDestFlow &ro_Flow)
     WriteToFlow(ro_Flow, (char)m_ucFileFlags);
     if (m_ucFileFlags & E_ExternalFile)
     {
-        char cz_Path[256];
-        CFlowContext *po_Context = CFlowContext::fs_poGetFlowContext(ro_Flow);
-
-        if (!usnd_uiComputeRelativePath(po_Context->m_oName.c_str(), m_oFileName.c_str(), cz_Path, 0xFF))
-            m_oRelativeName.assign(cz_Path, strlen(cz_Path));
-
         unsigned int uiSize = m_oRelativeName.size();
 
         WriteToFlow(ro_Flow, uiSize);

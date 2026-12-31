@@ -38,10 +38,7 @@ struct tdstAlways_ g_stAlways = { 0 };
 
 struct stLoadingLevelProperty GAM_g_a_stLoadingLevel_Properties[2];
 
-char g_szCDRomPath[260] = "";
 char GAM_g_szGameDirectory[260] = "";
-long GAM_g_lSoundOnHD = 0;
-long GAM_g_lComplete = 0;
 unsigned short GAM_g_uwLoadingLevel = 0;
 
 void GAM_fn_vSetEngineInFixMode(void);
@@ -68,18 +65,6 @@ void GAM_fn_vCreateListOfLevel(void)
         LST2_M_DynamicForEachMovingElementOf(&hFileNameList->hFileNameListAnchor, hFileNameListElement, hNextFileNameListElement, i)
         {
             sprintf(szPath, "%s/%s/%s.%s", fn_szGetLevelsDataPath(), hFileNameListElement->szFileName, hFileNameListElement->szFileName, "dsc");
-            if (!FIL_fn_bIsFileExist(szPath))
-                FIL_fn_vDestroyOnElementInFileNameList(hFileNameListElement);
-        }
-    }
-    else
-    {
-        sprintf(szPath, "%s\\%s/*", g_szCDRomPath, fn_szGetLevelsDataPath());
-        hFileNameList = FIL_fn_hSearchFile(szPath, FIL_C_ulAttribDirectory);
-        g_stEngineStructure.hLevelNameList = hFileNameList;
-        LST2_M_DynamicForEachMovingElementOf(&hFileNameList->hFileNameListAnchor, hFileNameListElement, hNextFileNameListElement, i)
-        {
-            sprintf(szPath, "%s\\%s/%s/%s.%s", g_szCDRomPath, fn_szGetLevelsDataPath(), hFileNameListElement->szFileName, hFileNameListElement->szFileName, "dsc");
             if (!FIL_fn_bIsFileExist(szPath))
                 FIL_fn_vDestroyOnElementInFileNameList(hFileNameListElement);
         }

@@ -20,7 +20,7 @@ enum tdeMagicBox_
     eMagicBox_HadShadowLastFrame = 1000,
     eMagicBox_1530 = 1530,                      /* always 0 */
     eMagicBox_1531 = 1531,                      /* those without a name: always 1 */
-    eMagicBox_IsCDWrong = 1532,
+    eMagicBox_IsCDWrong = 1532,                 /* never: this version has no CD */
     eMagicBox_1612 = 1612,
     eMagicBox_1615 = 1615,
     eMagicBox_GotoWebSite = 2101,

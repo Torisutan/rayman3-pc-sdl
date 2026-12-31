@@ -1,5 +1,5 @@
-#ifndef SND_SPECIF_PC_FILES_HPP
-#define SND_SPECIF_PC_FILES_HPP
+#ifndef SND_SNDFILES_HPP
+#define SND_SNDFILES_HPP
 
 #include <stdio.h>
 

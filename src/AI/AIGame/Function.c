@@ -239,7 +239,7 @@ struct tdstNodeInterpret_ *fn_p_ExecuteVariable(
             M_EvalNextParameter(p_stValue);
             if (M_ReturnParam_lValue(p_stValue) != 0)
             {
-                *p_ucDatas = g_szCDRomPath[0];
+                *p_ucDatas = 0;       /* the letter of the CD drive */
             }
             lResult = pfnCode(p_ucDatas, a_ulTable);
         }

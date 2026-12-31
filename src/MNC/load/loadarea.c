@@ -1,3 +1,5 @@
+#include <stdlib.h>
+#include "ERM.h"
 #include <stddef.h>
 #include <string.h>
 #include <stdio.h>
@@ -6,7 +8,6 @@
 #include "GAM.h"
 #include "HMU.h"
 #include "MNC.h"
-#include "MNC/Specif/PC_CD.h"
 #include "PLD.h"
 
 struct MNC_tdstOldLinks_ g_a_stOldLinkPointers[MNC_C_NbMaxAreas];
@@ -44,6 +45,22 @@ static unsigned int MNC_fn_u32GetRealAreaId(unsigned int _u32AreaId)
 
 /* NAME.lvl: the number of links and the area itself.
  * NAME.ptr: the number of pointers, the pointers of this area and the links, which are pointers of other areas into any area. */
+/* _szName with _szExtension; asks until it is there */
+static FILE *MNC_fn_pOpenFile(char *_szName, char *_szExtension)
+{
+    char szFileName[256];
+    FILE *pFile;
+
+    sprintf(szFileName, "%s%s", _szName, _szExtension);
+    while ((pFile = fopen(szFileName, "rb")) == NULL)
+    {
+        /* FIX(BUGS.md#83) */
+        if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", Erm_C_uiMessageExclamation | Erm_C_uiMessageRetryCancel) == Erm_C_iMessageCancel)
+            exit(-1);
+    }
+    return pFile;
+}
+
 char* MNC_fn_pcLoadAreaWithAllocator(char* _szAreaName, unsigned int _u32AreaId, MNC_tfnAllocator_ _pfnAllocator)
 {
     FILE* pFile;

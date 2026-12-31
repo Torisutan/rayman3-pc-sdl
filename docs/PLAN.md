@@ -119,7 +119,7 @@ not leave it.
 - [ ] CMake with MSVC and clang; one declaration per function; contradictions are errors
 - [x] maths headers without assembly; first 56 functions and 3 tables bit-identical (`tools/mathtest.py`)
 - [ ] every other use of `sin`, `cos`, `acos` and every sum of three or more looked through
-- [ ] JPEG, PNG from vcpkg; the MPEG decoder of maplay (GPL) replaced; CD check and protection removed
+- [ ] JPEG, PNG from vcpkg; the MPEG decoder of maplay (GPL) replaced; protection removed (the CD check and the search for the CD are gone since 2026-12-31: nothing called the search, so neither ever found one)
 - [ ] proof: scenarios and a sweep of all levels equal the reference in every frame, with both compilers
 
 ### Phase 2: SDL3

@@ -11,7 +11,7 @@ void GAM_fn_vReadMapNames(void)
     char szPath[256];
 
     g_ucNbMapNames = 0;
-    sprintf(szPath, "%s\\GAMEDATAbin\\*.*", g_szCDRomPath);
+    strcpy(szPath, "\\GAMEDATAbin\\*.*");
     hFind = FindFirstFile(szPath, &stFindData);
     if (hFind != INVALID_HANDLE_VALUE)
     {

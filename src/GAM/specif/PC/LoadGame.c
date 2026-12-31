@@ -14,7 +14,6 @@
 
 
 
-char *GAM_fn_szGetCDVolumeName(void);
 
 char *GAM_g_a_szLevelsOnCD1[] =
 {
@@ -34,25 +33,6 @@ char *GAM_g_a_szLevelsOnCD3[] =
     "fact_50", "fact_55", "fact_34", "fact_22", "tower_10", "tower_20", "tower_30", "tower_40",
     "lept_15", "staff", "endgame", NULL
 };
-char *GAM_g_a_szVideosOnCD1[] =
-{
-    "ubi.bik", "trailer.bik", NULL
-};
-char *GAM_g_a_szVideosOnCD2[] =
-{
-    "intro.bik", "menu10.bik", "swamp51.bik", "balloon.bik", "bulb.bik", "harry.bik", "james.bik",
-    "toilet.bik", NULL
-};
-char *GAM_g_a_szVideosOnCD3[] =
-{
-    "fact22.bik", "kna60.bik", "menu20.bik", "menu30.bik", "mount4x.bik", "outro.bik",
-    "brkplier.bik", "crzplier.bik", "hammer.bik", "satyr.bik", NULL
-};
-unsigned char GAM_g_ucTexturesBPP = 32;
-long GAM_g_lModemQuality = -1;
-long GAM_g_lUDPPort = -2;
-long GAM_g_bCompleteInstall;
-char GAM_g_szCDDrive[4];
 
 void GAM_fn_vTreatExeParameters(void)
 {
@@ -118,160 +98,19 @@ int GAM_fn_iGetCDOfCurrentLevel(void)
     return GAM_C_iFirstCD;
 }
 
-int GAM_fn_iGetCDOfVideo(char *szVideoName)
-{
-    char *szCDVideoName;
-    int i;
-
-    if (GAM_g_bCompleteInstall)
-        return GAM_C_iFirstCD;
-    i = 0;
-    while (GAM_g_a_szVideosOnCD1[i])
-    {
-        szCDVideoName = GAM_g_a_szVideosOnCD1[i++];
-        if (_stricmp(szCDVideoName, szVideoName) == 0)
-            return GAM_C_iFirstCD;
-    }
-    i = 0;
-    while (GAM_g_a_szVideosOnCD2[i])
-    {
-        szCDVideoName = GAM_g_a_szVideosOnCD2[i++];
-        if (_stricmp(szCDVideoName, szVideoName) == 0)
-            return GAM_C_iSecondCD;
-    }
-    i = 0;
-    while (GAM_g_a_szVideosOnCD3[i])
-    {
-        szCDVideoName = GAM_g_a_szVideosOnCD3[i++];
-        if (_stricmp(szCDVideoName, szVideoName) == 0)
-            return GAM_C_iThirdCD;
-    }
-    return GAM_C_iNoCD;
-}
-
-void GAM_fn_vAskForCDOfVideo(char *szVideoName)
-{
-    char szLanguage[256];
-    char szTitle[256];
-    char szMessage[256];
-    char *szVolumeName;
-
-    FIL_fn_ulGetProfileString("Rayman3", "Language", "English", szLanguage, 255, DPT_fn_szGetUbiIniFile());
-    switch (GAM_fn_iGetCDOfVideo(szVideoName))
-    {
-    case GAM_C_iSecondCD:
-        szVolumeName = GAM_fn_szGetCDVolumeName();
-        if (_stricmp(szLanguage, "French") == 0)
-        {
-            sprintf(szMessage, "Veuillez insérer le CD 2 dans votre lecteur CD-ROM.");
-            sprintf(szTitle, "Impossible de trouver le CD de %s", "Rayman III");
-        }
-        else if (_stricmp(szLanguage, "Spanish") == 0)
-        {
-            sprintf(szMessage, "Introduce el CD 2 de Rayman 3 en la unidad de CD-ROM.");
-            sprintf(szTitle, "CD de %s no válido", "Rayman III");
-        }
-        else if (_stricmp(szLanguage, "Italian") == 0)
-        {
-            sprintf(szMessage, "Inserisci il CD 2 di Rayman 3 nel lettore CD-ROM.");
-            sprintf(szTitle, "Impossibile trovare il CD di %s", "Rayman III");
-        }
-        else if (_stricmp(szLanguage, "German") == 0)
-        {
-            sprintf(szMessage, "Bitte legen Sie CD 2 von Rayman 3 in Ihr CD-ROM Laufwerk ein.");
-            sprintf(szTitle, "Die %s CD-ROM kann nicht gelesen werden", "Rayman III");
-        }
-        else
-        {
-            sprintf(szMessage, "Please insert the CD 2 in the CD-ROM drive.");
-            sprintf(szTitle, "%s CD not found", "Rayman III");
-        }
-        while (_stricmp(szVolumeName, "R3_CD2") != 0)
-        {
-            if (Erm_fn_iMessageBox(szMessage, szTitle, Erm_C_uiMessageExclamation | Erm_C_uiMessageRetryCancel) == Erm_C_iMessageCancel)
-                exit(-1);
-            szVolumeName = GAM_fn_szGetCDVolumeName();
-        }
-        break;
-    case GAM_C_iThirdCD:
-        szVolumeName = GAM_fn_szGetCDVolumeName();
-        if (_stricmp(szLanguage, "French") == 0)
-        {
-            sprintf(szMessage, "Veuillez insérer le CD 3 dans votre lecteur CD-ROM.");
-            sprintf(szTitle, "Impossible de trouver le CD de %s", "Rayman III");
-        }
-        else if (_stricmp(szLanguage, "Spanish") == 0)
-        {
-            sprintf(szMessage, "Introduce el CD 3 de Rayman 3 en la unidad de CD-ROM.");
-            sprintf(szTitle, "CD de %s no válido", "Rayman III");
-        }
-        else if (_stricmp(szLanguage, "Italian") == 0)
-        {
-            sprintf(szMessage, "Inserisci il CD 3 di Rayman 3 nel lettore CD-ROM.");
-            sprintf(szTitle, "Impossibile trovare il CD di %s", "Rayman III");
-        }
-        else if (_stricmp(szLanguage, "German") == 0)
-        {
-            sprintf(szMessage, "Bitte legen Sie CD 3 von Rayman 3 in Ihr CD-ROM Laufwerk ein.");
-            sprintf(szTitle, "Die %s CD-ROM kann nicht gelesen werden", "Rayman III");
-        }
-        else
-        {
-            sprintf(szMessage, "Please insert the CD 3 in the CD-ROM drive.");
-            sprintf(szTitle, "%s CD not found", "Rayman III");
-        }
-        while (_stricmp(szVolumeName, "R3_CD3") != 0)
-        {
-            if (Erm_fn_iMessageBox(szMessage, szTitle, Erm_C_uiMessageExclamation | Erm_C_uiMessageRetryCancel) == Erm_C_iMessageCancel)
-                exit(-1);
-            szVolumeName = GAM_fn_szGetCDVolumeName();
-        }
-        break;
-    }
-}
-
+/* the textures are in two files, by the CD the level came on */
 char *GAM_fn_szGetTexturesFile(void)
 {
     static char szTexturesFile[256];
-    char szSection[256];
-    char szQuality[256];
-    char *szVolumeName;
 
-    strcpy(szSection, "Rayman3");
-    FIL_fn_ulGetProfileString(szSection, "TexturesQuality", "", szQuality, 255, DPT_fn_szGetUbiIniFile());
-    if (strlen(szQuality))
-        atoi(szQuality);
-    GAM_g_ucTexturesBPP = 32;
     switch (GAM_fn_iGetCDOfCurrentLevel())
     {
     case GAM_C_iFirstCD:
-        szVolumeName = GAM_fn_szGetCDVolumeName();
-        if (strcmp(szVolumeName, "R3_CD2") == 0)
-        {
-            if (GAM_g_ucTexturesBPP == 16)
-                sprintf(szTexturesFile, "Tex16_1.cnt");
-            else
-                sprintf(szTexturesFile, "Tex32_1.cnt");
-        }
-        else
-        {
-            if (GAM_g_ucTexturesBPP == 16)
-                sprintf(szTexturesFile, "Tex16_2.cnt");
-            else
-                sprintf(szTexturesFile, "Tex32_2.cnt");
-        }
+    case GAM_C_iThirdCD:
+        strcpy(szTexturesFile, "Tex32_2.cnt");
         break;
     case GAM_C_iSecondCD:
-        if (GAM_g_ucTexturesBPP == 16)
-            sprintf(szTexturesFile, "Tex16_1.cnt");
-        else
-            sprintf(szTexturesFile, "Tex32_1.cnt");
-        break;
-    case GAM_C_iThirdCD:
-        if (GAM_g_ucTexturesBPP == 16)
-            sprintf(szTexturesFile, "Tex16_2.cnt");
-        else
-            sprintf(szTexturesFile, "Tex32_2.cnt");
+        strcpy(szTexturesFile, "Tex32_1.cnt");
         break;
     }
     return szTexturesFile;
@@ -295,26 +134,6 @@ char *GAM_fn_szGetVignettesFile(void)
     return szVignettesFile;
 }
 
-long GAM_fn_lGetModemQuality(void)
-{
-
-    if (GAM_g_lModemQuality == -1)
-    {
-        GAM_g_lModemQuality = FIL_fn_lGetProfileInt("Rayman3", "ModemQuality", 1, DPT_fn_szGetUbiIniFile());
-    }
-    return GAM_g_lModemQuality;
-}
-
-long GAM_fn_lGetUDPPort(void)
-{
-
-    if (GAM_g_lUDPPort == -2)
-    {
-        GAM_g_lUDPPort = FIL_fn_lGetProfileInt("Rayman3", "UDPPort", -1, DPT_fn_szGetUbiIniFile());
-    }
-    return GAM_g_lUDPPort;
-}
-
 void GAM_fn_vReadUbiIniFileForGame(void)
 {
     char szSection[256];
@@ -331,10 +150,6 @@ void GAM_fn_vReadUbiIniFileForGame(void)
     GLI_vSetTrilinear(FIL_fn_lGetProfileInt(szSection, "TriLinear", 0, DPT_fn_szGetUbiIniFile()));
     FIL_fn_ulGetProfileString(szSection, "TexturesMem", "Agp", szValue, 255, DPT_fn_szGetUbiIniFile());
     GLI_PC_fn_vParseTexturesMemIni(szValue);
-    FIL_fn_ulGetProfileString(szSection, "SoundOnHD", "0", szValue, 255, DPT_fn_szGetUbiIniFile());   /* FIX(BUGS.md#11) */
-    sscanf(szValue, "%d", &GAM_g_lSoundOnHD);
-    FIL_fn_ulGetProfileString(szSection, "Complete", "1", szValue, 255, DPT_fn_szGetUbiIniFile());   /* FIX(BUGS.md#11) */
-    sscanf(szValue, "%d", &GAM_g_lComplete);
     IPT_g_lCameraHorizontalAxis = FIL_fn_lGetProfileInt(szSection, "Camera_HorizontalAxis", 2, DPT_fn_szGetUbiIniFile());
     IPT_g_lCameraVerticalAxis = FIL_fn_lGetProfileInt(szSection, "Camera_VerticalAxis", 5, DPT_fn_szGetUbiIniFile());
     FIL_fn_ulGetProfileString(szSection, "StartDirectory", "Gamedata", szValue, 255, DPT_fn_szGetUbiIniFile());   /* FIX(BUGS.md#11) */
@@ -342,81 +157,5 @@ void GAM_fn_vReadUbiIniFileForGame(void)
     FIL_fn_ulGetProfileString(szSection, "SingleProcessor", "No", szValue, 255, DPT_fn_szGetUbiIniFile());   /* FIX(BUGS.md#11) */
     if (_stricmp(szValue, "Yes") == 0)
         SetProcessAffinityMask(GetCurrentProcess(), 1);
-    GAM_fn_lGetModemQuality();
-    GAM_fn_lGetUDPPort();
 }
 
-char *GAM_fn_szGetCDVolumeName(void)
-{
-    static char szVolumeName[128];
-
-    strcpy(szVolumeName, "");
-    GetVolumeInformationA(GAM_g_szCDDrive, szVolumeName, 128, NULL, NULL, NULL, NULL, 0);
-    return szVolumeName;
-}
-
-void GAM_fn_vFindCD(void)
-{
-    DWORD dwDrives;
-    char szLanguage[256];
-    char szWindowTitle[260];
-    BOOL bFound;
-    char szErrorText[260];
-    int i;
-
-    dwDrives = GetLogicalDrives();
-    strcpy(GAM_g_szCDDrive, "A:\\");
-    bFound = FALSE;
-    g_szCDRomPath[0] = 0;
-    while (!bFound)
-    {
-        for (i = 0; i < 32; i++)
-        {
-            if (dwDrives & (1U << i))
-            {
-                GAM_g_szCDDrive[0] = (char)(i + 'A');
-                if (GetDriveTypeA(GAM_g_szCDDrive) == DRIVE_CDROM)
-                {
-                    char *szVolumeName = GAM_fn_szGetCDVolumeName();
-
-                    if (!stricmp(szVolumeName, "R3_CD2") || !stricmp(szVolumeName, "R3_CD3"))
-                    {
-                        sprintf(g_szCDRomPath, "%c:%s", i + 'A', "\\program files\\Ubi Soft\\Rayman3");
-                        bFound = TRUE;
-                        break;
-                    }
-                }
-            }
-        }
-        if (bFound)
-            break;
-        FIL_fn_ulGetProfileString("Rayman3", "Language", "English", szLanguage, 255, DPT_fn_szGetUbiIniFile());
-        if (!stricmp(szLanguage, "French"))
-        {
-            sprintf(szErrorText, "Veuillez insérer le CD 2 ou le CD 3 dans votre lecteur CD-ROM.");
-            sprintf(szWindowTitle, "Impossible de trouver le CD de %s", "Rayman III");
-        }
-        else if (!stricmp(szLanguage, "Spanish"))
-        {
-            sprintf(szErrorText, "Introduce el CD 2 o CD 3 de Rayman 3 en la unidad de CD-ROM.");
-            sprintf(szWindowTitle, "CD de %s no válido", "Rayman III");
-        }
-        else if (!stricmp(szLanguage, "Italian"))
-        {
-            sprintf(szErrorText, "Inserisci il CD 2 o CD 3 di Rayman 3 nel lettore CD-ROM.");
-            sprintf(szWindowTitle, "Impossibile trovare il CD di %s", "Rayman III");
-        }
-        else if (!stricmp(szLanguage, "German"))
-        {
-            sprintf(szErrorText, "Bitte legen Sie CD 2 oder CD 3 von Rayman 3 in Ihr CD-ROM Laufwerk ein..");
-            sprintf(szWindowTitle, "Die %s CD-ROM kann nicht gelesen werden", "Rayman III");
-        }
-        else
-        {
-            sprintf(szErrorText, "Please insert the CD 2 or the CD 3 in the CD-ROM drive.");
-            sprintf(szWindowTitle, "%s CD not found", "Rayman III");
-        }
-        if (Erm_fn_iMessageBox(szErrorText, szWindowTitle, Erm_C_uiMessageRetryCancel) == Erm_C_iMessageCancel)
-            exit(-1);
-    }
-}

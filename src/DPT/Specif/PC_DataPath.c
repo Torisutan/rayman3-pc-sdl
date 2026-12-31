@@ -22,11 +22,3 @@ char* fn_szGetSaveGamePathOfUbiIni(void)
     FIL_fn_ulGetProfileString("Rayman Arena", "SaveDir", g_stDataPath.szSaveGame, szSaveDir, sizeof(szSaveDir), DPT_fn_szGetUbiIniFile());
     return szSaveDir;
 }
-
-void fn_vComputeTempDataPath(void)
-{
-    GetTempPath(sizeof(g_stDataPath.szTemp), g_stDataPath.szTemp);
-
-    if (g_stDataPath.szTemp[strlen(g_stDataPath.szTemp) - 1] == '\\' || g_stDataPath.szTemp[strlen(g_stDataPath.szTemp) - 1] == '/')
-        g_stDataPath.szTemp[strlen(g_stDataPath.szTemp) - 1] = '\0';
-}

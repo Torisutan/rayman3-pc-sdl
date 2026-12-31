@@ -1,9 +1,14 @@
-#include "SND/Specif/PC_Files.hpp"
+#include "SND/sndfiles.hpp"
 
-#include <windows.h>
 #include <stdio.h>
 #include <string.h>
-#include <math.h>
+#include <math.h>      /* before the one inside extern "C" */
+#include <sys/stat.h>
+#ifdef _WIN32
+#include <direct.h>
+#else
+#include <unistd.h>
+#endif
 
 extern "C"
 {
@@ -13,21 +18,27 @@ extern "C"
 extern "C"
 {
 
+/* a name with its whole path is looked for there */
 bool SND_fn_bIsFileInDirectory(const char *czDir, const char *czName)
 {
-    return SearchPath(czDir, czName, NULL, 0, NULL, NULL) > 0;
+    char        cz_Path[520];
+    struct stat st_Stat;
+
+    if (czName[0] == '\\' || czName[0] == '/' || (czName[0] && czName[1] == ':'))
+        return stat(czName, &st_Stat) == 0;
+    sprintf(cz_Path, "%s\\%s", czDir, czName);
+    return stat(cz_Path, &st_Stat) == 0;
 }
 
 bool SND_fn_bGetCurrentDirectory(char *czDir, int iMaxChar)
 {
-    return GetCurrentDirectory(iMaxChar, czDir) != 0;
+    return getcwd(czDir, iMaxChar) != NULL;
 }
 
-/* as it is named, else from the folder of the game, else from the CD */
+/* as it is named, else from the folder of the game */
 FILE *SND_fn_pOpenFile(const char *czName, const char *czMode)
 {
     char          szLowerName[260];
-    char          szNameOnCD[520];
     char         *szName = szLowerName;
     FILE         *p_File = fopen(czName, czMode);
 
@@ -37,13 +48,7 @@ FILE *SND_fn_pOpenFile(const char *czName, const char *czMode)
     _strlwr(szLowerName);
     if (GAM_g_szGameDirectory[0] && strstr(szLowerName, GAM_g_szGameDirectory) == szLowerName)
         szName += strlen(GAM_g_szGameDirectory) + 1;
-    p_File = fopen(szName, czMode);
-    if (!p_File && g_szCDRomPath[0])
-    {
-        sprintf(szNameOnCD, "%s\\%s", g_szCDRomPath, szName);
-        p_File = fopen(szNameOnCD, czMode);
-    }
-    return p_File;
+    return fopen(szName, czMode);
 }
 
 int SND_fn_iCloseFile(FILE *p_File)

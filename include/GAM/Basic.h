@@ -63,14 +63,11 @@ void GAM_fn_vCreateListOfLevel(void);
 void fn_vSetDefaultGameDataPath(void);
 void fn_vSetFirstLevelName(char *_szName);
 
-extern char g_szCDRomPath[260];
 #define GAM_C_lMaxMapName 127           /* g_cChooseLevel is a char */
 #define GAM_C_lMaxLengthMapName 30
 extern char g_a_szMapName[GAM_C_lMaxMapName][GAM_C_lMaxLengthMapName];
 extern unsigned char g_ucNbMapNames;
 extern char GAM_g_szGameDirectory[260];
-extern long GAM_g_lSoundOnHD;
-extern long GAM_g_lComplete;
 typedef unsigned char tdeEngineMode;
 tdeEngineMode fn_eGetEngineMode(void);
 

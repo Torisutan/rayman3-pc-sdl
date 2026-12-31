@@ -181,24 +181,12 @@ void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound,
         sprintf(szFileName, "%s\\%s", fn_szGetVideosDataPath(), VID_g_stGeneralVideos.p_stVideos[ucVideoNumber].p_szVideoFileName);
         gs_hBink = VIDSPE_fn_hOpenVideo(szFileName, BINKIOSIZE | BINKNOSKIP);
         if (gs_hBink == NULL)
-        {
-            sprintf(szFileName, "%s\\%s\\%s", g_szCDRomPath, fn_szGetVideosDataPath(), VID_g_stGeneralVideos.p_stVideos[ucVideoNumber].p_szVideoFileName);
-            gs_hBink = VIDSPE_fn_hOpenVideo(szFileName, BINKNOSKIP | BINKPRELOADALL);
-            if (gs_hBink == NULL)
-                return;
-        }
+            return;
     }
     else
     {
         sprintf(szFileName, "%s\\%s", "Videos", p_szDirectFileName);
         gs_hBink = VIDSPE_fn_hOpenVideo(szFileName, BINKIOSIZE | BINKNOSKIP);
-        if (gs_hBink == NULL && g_szCDRomPath[0])
-        {
-            sprintf(szFileName, "%s\\%s\\%s", g_szCDRomPath, "Videos", p_szDirectFileName);
-            gs_hBink = VIDSPE_fn_hOpenVideo(szFileName, BINKNOSKIP | BINKPRELOADALL);
-            if (gs_hBink == NULL)
-                return;
-        }
     }
     gs_bStopVideo = 0;
     gs_ulNbSlowChecks = 0;

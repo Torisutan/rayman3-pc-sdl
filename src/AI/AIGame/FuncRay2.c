@@ -22,8 +22,7 @@
 #include "AI/AIGame/Specif/AITools.h"
 #include "MNC/load/loadarea.h"
 #include "ago.h"
-#include "MNC/Specif/PC_CD.h"
-#include "AI/AIGame/Specif/PC_URL.h"
+#include "AI/AIGame/AI_URL.h"
 
 #define AI_FR2_xNormEpsilon (1.0e-9f)
 #define C_ucTypeNone 255        /* no kind of zone */
@@ -2322,12 +2321,6 @@ struct tdstNodeInterpret_ *fn_p_stFunctPS2(struct HIE_tdstSuperObject_ *p_SuperO
             ulValue = 1;
             break;
         case eMagicBox_IsCDWrong:
-            if (MNC_fn_bChooseCDCheckFile())
-            {
-                MNC_fn_vOpenCDCheckFile();
-                if (MNC_fn_lGetSizeOfCDCheckFile() < g_lCDCheckSize + C_lCDCheckOffset)
-                    ulValue = 1;
-            }
             break;
         case eMagicBox_1612:
             ulValue = 1;
@@ -2336,7 +2329,7 @@ struct tdstNodeInterpret_ *fn_p_stFunctPS2(struct HIE_tdstSuperObject_ *p_SuperO
             ulValue = 1;
             break;
         case eMagicBox_GotoWebSite:
-            GotoURL("www.raymanzone.com");
+            AI_fn_vOpenURL("http://www.raymanzone.com");
             break;
         case eMagicBox_DoVarsNeedToBeSet:
             ulValue = SAV2_NotInitialized;

@@ -28,7 +28,7 @@
 #include "GLI/Specif/Init_Gli.h"
 #include "GLI/Specif/PC_WaterEffect.h"
 #include "GLI/Specif/PC_Device.h"
-#include "AI/AIGame/Specif/PC_URL.h"
+#include "AI/AIGame/AI_URL.h"
 #include "AI/AIGame/Specif/PC_Program.h"
 
 #define CHEAT_CODE_DELTA_TIME	1
@@ -1624,7 +1624,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stShellExecuteProcedure(
     }
     M_EvalNextParameter(&stParam);
     szFile = fn_szGetStringFromTextOrStringParam(&stParam);
-    AI_fn_vOpenFile(szFile);
+    AI_fn_vOpenURL(szFile);
     return(p_stTree);
 }
 

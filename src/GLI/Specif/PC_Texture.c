@@ -26,21 +26,10 @@
 
 void __cdecl GLI_fn_vOpenBigFileTextures(char *p_szArchivePath)
 {
-    char szOriginalPath[256];
-
-    GLI_g_hConcatTexturesFile = FIL_fn_vOpenConcatFile(p_szArchivePath);
-    if (GLI_g_hConcatTexturesFile == NULL)
+    while ((GLI_g_hConcatTexturesFile = FIL_fn_vOpenConcatFile(p_szArchivePath)) == NULL)
     {
-        strcpy(szOriginalPath, p_szArchivePath);
-        sprintf(p_szArchivePath, "%s\\%s", g_szCDRomPath, szOriginalPath);
-        GLI_g_hConcatTexturesFile = FIL_fn_vOpenConcatFile(p_szArchivePath);
-        while (GLI_g_hConcatTexturesFile == NULL)
-        {
-            if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", Erm_C_uiMessageExclamation | Erm_C_uiMessageRetryCancel) == Erm_C_iMessageCancel)
-                exit(-1);
-            GLI_g_hConcatTexturesFile = FIL_fn_vOpenConcatFile(p_szArchivePath);
-        }
-        strcpy(p_szArchivePath, szOriginalPath);
+        if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", Erm_C_uiMessageExclamation | Erm_C_uiMessageRetryCancel) == Erm_C_iMessageCancel)
+            exit(-1);
     }
 }
 

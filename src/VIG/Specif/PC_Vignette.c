@@ -57,21 +57,10 @@ void __cdecl VIG_fn_vInitVignette(void)
 
 void VIG_fn_vOpenBigFileVignette(char *p_szArchivePath)
 {
-    char szPath[256];
-
-    VIG_g_hConcatVignetteFile = FIL_fn_vOpenConcatFile(p_szArchivePath);
-    if (VIG_g_hConcatVignetteFile == NULL)
+    while ((VIG_g_hConcatVignetteFile = FIL_fn_vOpenConcatFile(p_szArchivePath)) == NULL)
     {
-        strcpy(szPath, p_szArchivePath);
-        sprintf(p_szArchivePath, "%s\\%s", g_szCDRomPath, szPath);
-        VIG_g_hConcatVignetteFile = FIL_fn_vOpenConcatFile(p_szArchivePath);
-        while (VIG_g_hConcatVignetteFile == NULL)
-        {
-            if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", Erm_C_uiMessageExclamation | Erm_C_uiMessageRetryCancel) == Erm_C_iMessageCancel)
-                exit(-1);
-            VIG_g_hConcatVignetteFile = FIL_fn_vOpenConcatFile(p_szArchivePath);
-        }
-        strcpy(p_szArchivePath, szPath);
+        if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", Erm_C_uiMessageExclamation | Erm_C_uiMessageRetryCancel) == Erm_C_iMessageCancel)
+            exit(-1);
     }
 }
 

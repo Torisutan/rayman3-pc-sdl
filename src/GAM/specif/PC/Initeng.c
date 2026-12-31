@@ -316,7 +316,6 @@ void fn_vInitEngineWhenInitApplication(void)
     HMU_fn_vFirstInit();
     if (g_ucGameModuleId == C_ucModuleNotInitialized)
         g_ucGameModuleId = Erm_fn_ucInitErrMsg();
-    fn_vComputeTempDataPath();
     GAM_fn_vReadUbiIniFileForGame();
     fn_vInitLoadingLevelProperties();
     GAM_fn_vTreatExeParameters();

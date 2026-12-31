@@ -3,7 +3,6 @@
 
 namespace usnd
 {
-int usnd_uiComputeRelativePath(const char *czFrom, const char *czTo, char *czResult, unsigned int uiSize);
 int usnd_uiComputeAbsolutePath(const char *czFrom, const char *czRelative, char *czResult, unsigned int uiSize);
 }
 
