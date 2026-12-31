@@ -43,7 +43,7 @@ last build: 132 functions in 35 files on 2026-12-31, the start of Phase 2. For P
 | Module | Files | For |
 |---|---|---|
 | `rm3`, `GAM`, `Erm`, `FIL`, `MNC` | `Specif/PC_*.c`, `GAM/specif/PC/*.c` | window, messages, threads, locks, date, folders, message boxes, CD |
-| `Ino` | `Specif/PC_INO.c` | DirectInput: keyboard, mouse, gamepads, force feedback |
+| `Ino` | `Specif/sdl_ino.c` (done) | keyboard, mouse, gamepads, vibration |
 | `Tmr`, `HMU`, `MMG` | `Specif/U_timer.c`, `Specif/PC_Sync.c`, `Specif/PC_Mmg.c` | clocks, locks, number of the thread |
 | `SND` | `Specif/sdl_*`, `Specif/sndcpc*` | mixer and output, threads, streams (on SDL since 2026-12-31) |
 | `VID` | `Specif/` | Bink |
@@ -126,7 +126,9 @@ not leave it.
 - [ ] order: SDL in the build, clocks and locks (as in rayman2-pc-sdl: `sdl_timer.c`, `sdl_mmg.c`), message boxes, folders and settings, threads and output of
       the sound, input, window, videos. The harness replaces the clocks among the program's imports: SDL's have to go through it, too
 - [x] threads, locks, clocks, message boxes, settings; sound output; window, cursor, pause (2026-12-31)
-- [ ] input, gamepads, files, per-user settings, videos (Bink through FFmpeg)
+- [x] keyboard, mouse, pads with vibration (2026-12-31): `INO/INO.c` the devices, `INO/effect.c` the vibration, `INO/Specif/sdl_ino.c` SDL. Buttons in the order of a PlayStation 2 pad, for which the data is made. `tools/inotest.py` tests pads with a virtual one; the sessions press their keys through the messages of the window
+- [ ] pads SDL has no layout for (old joysticks, wheels) do nothing; retail took any. Names of `INO_PC_*` without the `PC`
+- [ ] files, per-user settings, videos (Bink through FFmpeg; `VID_Specif.c` still asks Windows for its keys)
 - [ ] icon of the program: retail's resources 101 (icon) and 129 (picture while the device is made again) were never in this repository; the latter goes with Phase 3
 - [ ] proof: scenarios unchanged, sound level per second as before. `tools/mixtest.py` holds the mixer to retail's volume and left/right tables, to
       length, loops and half signals.

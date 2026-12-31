@@ -1,5 +1,5 @@
-#ifndef __INO_SPECIF_PC_INO_H__
-#define __INO_SPECIF_PC_INO_H__
+#ifndef __INO_DEVICE_H__
+#define __INO_DEVICE_H__
 
 #include "MTH/MTH_Real.h"
 #include "INO/inomain.h"
@@ -35,19 +35,12 @@ struct INO_PC_tdstJoyState_ {
 
 struct INO_PC_tdstMouseState_ {
     unsigned char m_ucStatus;
-    unsigned char aucPad1[3];
     unsigned long ulButtons;
     long lRawX;
     long lRawY;
     long lRawZ;
-    long a5_lNotUsed[5];
-    short hGLDDevice;
-    unsigned char aucPad3[2];
-    float fScale;
-    float fPosX;
+    float fPosX;    /* 0 to 1, over the window */
     float fPosY;
-    short (__cdecl *p_fnInitMouseState)(struct stDevice *pDevice, short hDev);
-    float fAxis;
 };
 
 #define INO_C_wMaxKeyDown 8
@@ -117,11 +110,26 @@ struct INO_PC_tdstMouseRecord_ {
 extern long IPT_g_lCameraHorizontalAxis;
 extern long IPT_g_lCameraVerticalAxis;
 
-short INO_fn_wGetNbDevices(unsigned short uwType);
 #define INO_C_ulDeadZone 1000   /* of 10000: a tenth of the way of an axis */
+#define INO_C_lMaxMouseMove 0xff
 
+short INO_fn_wInit(void);
 short INO_fn_wReleaseDevice(struct stDevice* hDevice);
-struct stDevice* INO_PC_hCreateMouseDevice(unsigned short uwHistoricSize);
+short INO_fn_wGetDeviceNumber(struct stDevice *hDev);
 MTH_tdxReal INO_PC_fn_xGetJoyAxisValue(struct stDevice* _pDevice, long _lAxis);
+
+/* Specif/: the devices themselves */
+ACP_tdxBool INO_fn_bInitDevices(void);
+void INO_fn_vReleaseDevices(void);
+short INO_fn_wGetNbDevices(unsigned short uwType);                  /* pads: those there were, too, their places are kept */
+ACP_tdxBool INO_fn_bOpenDevice(struct stDevice *pDevice);           /* fills in the caps */
+void INO_fn_vCloseDevice(struct stDevice *pDevice);
+short INO_fn_wReadKeyboard(struct stDevice *pDevice);
+short INO_fn_wReadMouse(struct stDevice *pDevice);
+short INO_fn_wReadJoystick(struct stDevice *pDevice);
+unsigned short INO_fn_uwGetAsciiOfKey(unsigned short uwKey);        /* on the user's keyboard, 0: none */
+ACP_tdxBool INO_fn_bIsKeyDown(unsigned char ucKey);                 /* right now, whatever was read */
+void INO_fn_vRumble(struct stDevice *pDevice, MTH_tdxReal xStrength);  /* 0 to 1, for a moment: to be repeated */
+unsigned long INO_fn_ulGetTime(void);                                /* milliseconds */
 
 #endif

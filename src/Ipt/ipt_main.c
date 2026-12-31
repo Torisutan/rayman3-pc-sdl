@@ -8,7 +8,6 @@
 #include "HMU.h"
 #include "INO.h"
 #include "INO/Keyboard.h"
-#include "INO/Specif/dinput.h"
 #include "IPT.h"
 #include "IPT/ErrIPT.h"
 
@@ -270,78 +269,13 @@ ACP_tdxBool IPT_g_bInputEnabled = 1;
 char* IPT_g_p_szValidKey = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 void IPT_fn_vResetInputEntry(void);
 
-void __cdecl IPT_fn_vCreateMouseDevice(long _lParam);
+void IPT_fn_vCreateMouseDevice(void);
 
 struct IPT_tdstKeyAndPadDefine_* IPT_gd_hKeyAndPadDefine;
 
 void __cdecl IPT_fn_vFirstInitInput(void)
 {
     Erm_M_InitErrMsg(IPT);
-}
-
-void __cdecl IPT_fn_vInitInput(short sHistoricSize, HINSTANCE hInstance, HWND hWindow, long lParam)
-{
-    struct stDevice* hDevice;
-    long          i;
-    long          j;
-
-    IPT_fn_vInitCommandLines();
-
-
-    IPT_g_hInputStructure.sEventHistoricSize = sHistoricSize;
-    IPT_g_hInputStructure.hEventHistoric = (struct IPT_tdstHistoricElement_*)HMU_fn_p_vMalloc(sHistoricSize * sizeof(struct IPT_tdstHistoricElement_), 0);
-    memset(IPT_g_hInputStructure.hEventHistoric, 0, sHistoricSize * sizeof(struct IPT_tdstHistoricElement_));
-
-    memset(IPT_g_hInputStructure.p_ucKeyboardCounter, 0, sizeof(IPT_g_hInputStructure.p_ucKeyboardCounter));
-    memset(IPT_g_hInputStructure.a_stDevice, 0, sizeof(IPT_g_hInputStructure.a_stDevice));
-    memset(IPT_g_hInputStructure.p_ucMouseButtonsCounter, 0, sizeof(IPT_g_hInputStructure.p_ucMouseButtonsCounter));
-    IPT_g_hInputStructure.ucOnePadActivate = 0;
-
-    if (INO_fn_wInit(hInstance, hWindow))
-    {
-        hDevice = INO_fn_hCreateDevice(INO_C_uwKeyboard, 2);
-        if (hDevice != NULL)
-        {
-            IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle = hDevice;
-            IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].ucValideAndActiveDevice = IPT_C_ValideDevice;
-            IPT_g_hInputStructure.ucKeyboardType = (unsigned char)(INO_PC_M_pKeyboardCaps(hDevice)->wIsAzerty ? 1 : 2);
-        }
-        IPT_g_hInputStructure.ucOnePadActivate = IPT_C_ValideDevice;
-        for (i = 0; i < INO_fn_wGetNbDevices(INO_C_uwJoystick); i++)
-        {
-            hDevice = INO_fn_hCreateDevice(INO_C_uwJoystick, 2);
-            if (hDevice != NULL)
-            {
-                if (INO_M_bIsConnected(hDevice))
-                {
-                    IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hDeviceHandle = hDevice;
-                    IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].ucValideAndActiveDevice = IPT_C_ValideDevice;
-                    IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickXmin = -IPT_C_cJoystickRange;
-                    IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickXmax = IPT_C_cJoystickRange;
-                    IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickYmin = -IPT_C_cJoystickRange;
-                    IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickYmax = IPT_C_cJoystickRange;
-                    IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickXcenter = 0;
-                    IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].cJoystickYcenter = 0;
-                    IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hJoystickAxeX = NULL;
-                    IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hJoystickAxeY = NULL;
-                    IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hKeyUp = NULL;
-                    IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hKeyDown = NULL;
-                    IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hKeyLeft = NULL;
-                    IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hKeyRight = NULL;
-                    IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hKeySpeedUp = NULL;
-                    IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].bCancelKeyboardInertia = 0;
-                    for (j = 0; j < 16; j++)
-                    {
-                        IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hJoystickButtons[j] = 0;
-                        IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hKeyButtons[j] = 0;
-                    }
-                }
-                else
-                    INO_fn_wReleaseDevice(hDevice);
-            }
-        }
-        IPT_fn_vCreateMouseDevice(lParam);
-    }
 }
 
 struct stDevice* __cdecl IPT_fn_hInitOnePad(long i, long bKeepMapping)
@@ -389,12 +323,22 @@ struct stDevice* __cdecl IPT_fn_hInitOnePad(long i, long bKeepMapping)
     return hDevice;
 }
 
-void __cdecl IPT_fn_vInitDevices(HINSTANCE hInstance, HWND hWindow, long lParam)
+/* the pads that are new since the last time; one that comes back has its old place */
+void IPT_fn_vInitNewPads(ACP_tdxBool bKeepMapping)
+{
+    int i, iNbPads = INO_fn_wGetNbDevices(INO_C_uwJoystick);
+
+    for (i = 0; i < iNbPads && i <= IPT_E_Pad15DeviceEvent - IPT_E_Pad00DeviceEvent; i++)
+        if (IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent + i].hDeviceHandle == NULL)
+            IPT_fn_hInitOnePad(i, bKeepMapping);
+}
+
+void IPT_fn_vInitDevices(void)
 {
     struct stDevice* hDevice;
     long          i;
 
-    if (INO_fn_wInit(hInstance, hWindow))
+    if (INO_fn_wInit())
     {
         hDevice = INO_fn_hCreateDevice(INO_C_uwKeyboard, 2);
         if (hDevice != NULL)
@@ -406,26 +350,23 @@ void __cdecl IPT_fn_vInitDevices(HINSTANCE hInstance, HWND hWindow, long lParam)
         IPT_g_hInputStructure.ucOnePadActivate = IPT_C_ValideDevice;
         for (i = IPT_E_Pad00DeviceEvent; i < IPT_E_NumberOfDeviceEvent; i++)        /* FIX(BUGS.md#26) */
             IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice = 0;
-        for (i = 0; i < INO_fn_wGetNbDevices(INO_C_uwJoystick); i++)
-            IPT_fn_hInitOnePad(i, FALSE);
+        IPT_fn_vInitNewPads(FALSE);
         IPT_PC_g_bMouseEnabled = 1;
-        IPT_fn_vCreateMouseDevice(lParam);
+        IPT_fn_vCreateMouseDevice();
     }
 }
 
-void __cdecl IPT_fn_vCreateMouseDevice(long _lParam)
+void IPT_fn_vCreateMouseDevice(void)
 {
     struct stDevice* hDevice;
 
     if (IPT_PC_g_bMouseEnabled != 0 && IPT_g_hInputStructure.a_stDevice[IPT_E_MouseDeviceEvent].hDeviceHandle == (void *)0)
     {
-        hDevice = INO_PC_hCreateMouseDevice(2);
+        hDevice = INO_fn_hCreateDevice(INO_C_uwMouse, 2);
         if (hDevice != (struct stDevice*)0 && INO_M_bIsConnected(hDevice))
         {
             IPT_g_hInputStructure.a_stDevice[IPT_E_MouseDeviceEvent].hDeviceHandle = hDevice;
             IPT_g_hInputStructure.a_stDevice[IPT_E_MouseDeviceEvent].ucValideAndActiveDevice = IPT_C_ActivateDevice;
-            ((struct INO_PC_tdstMouseState_ *)hDevice->m_p_stState)->p_fnInitMouseState = INO_PC_wInitMouseState;
-            ((struct INO_PC_tdstMouseState_ *)hDevice->m_p_stState)->p_fnInitMouseState(hDevice, (short)_lParam);
         }
     }
 }

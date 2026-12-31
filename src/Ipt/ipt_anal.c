@@ -1,7 +1,6 @@
 #include <stddef.h>
 #include "AI.h"
 #include "ERM.h"
-#include "INO/Specif/dinput.h"
 #include <limits.h>
 
 #include "IPT.h"
@@ -20,9 +19,10 @@ void __cdecl IPT_fn_vReadInput(unsigned int ulCurrentTime)
     unsigned char          ucAnyDeviceHasInput = IPT_C_FALSE;
     long                   lState;
 
+    IPT_fn_vInitNewPads(TRUE);
     if (IPT_g_hInputStructure.ucOnePadActivate == IPT_C_ActivateDevice)
     {
-        if ((short)INO_fn_wReadAllDevices(INO_C_uwJoystick, INO_C_wConnectedDevices) != 0)
+        if ((short)INO_fn_wReadAllDevices(INO_C_uwJoystick) != 0)
             ucAnyDeviceHasInput = IPT_C_TRUE;
     }
 
@@ -160,6 +160,8 @@ ACP_tdxBool IPT_fn_bAButtonPadJustPressed(void)
         {
             j = 12;
             hPad = IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle;
+            if (hPad == NULL || hPad->m_uwType != INO_C_uwJoystick)     /* FIX(BUGS.md#110) */
+                continue;
             do
             {
                 if (((IPT_g_ulPadAndJoyButtonFlag[j - 12] & INO_PC_M_pJoyState(hPad)->ulButtons) == IPT_g_ulPadAndJoyButtonFlag[j - 12]) &&

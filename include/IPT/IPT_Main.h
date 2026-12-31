@@ -1,8 +1,6 @@
 #ifndef __IPT_IPT_MAIN_H__
 #define __IPT_IPT_MAIN_H__
 
-struct HINSTANCE__;
-struct HWND__;
 
 #include "HDL.h"
 #include "IPT/IPT_KDef.h"
@@ -89,7 +87,8 @@ void IPT_fn_vDesactivateEntryElement(IPT_tdxHandleToEntryElement _hEntryElement)
 void IPT_fn_vDesactiveJoystickAndPadControl(void);
 void IPT_fn_vDesinitInput(void);
 void IPT_fn_vForceFeedBackRunTime(unsigned int ulCurrentTime);
-void IPT_fn_vInitInput(short _sHistoricSize, struct HINSTANCE__ *hInstance, struct HWND__ *hWindow, long lParam);
+void IPT_fn_vInitDevices(void);
+void IPT_fn_vInitNewPads(ACP_tdxBool bKeepMapping);
 void IPT_fn_vPauseAllConstantFFBEffectForAllDevices(unsigned int ulCurrentTime);
 void IPT_fn_vResetIPTValueToDefault(IPT_tdxHandleToEntryElement _hElement);
 void IPT_fn_vResetInputEntry(void);

@@ -9,17 +9,22 @@ import build  # noqa: E402
 SYSTEM = "winmm imm32 ole32 oleaut32 version uuid advapi32 setupapi shell32 user32 gdi32 cfgmgr32"
 
 
-def main():
+def run(name, sources, options=""):
+    """tests/NAME with some of the port's files and SDL -> build/NAME/, run; its exit code"""
     env = build.environment()
     lib = build.libraries(env)
-    out = os.path.join(build.ROOT, "build", "mixtest")
+    out = os.path.join(build.ROOT, "build", name)
     os.makedirs(out, exist_ok=True)
-    p = subprocess.run('cl /nologo /W3 /O2 /EHsc /MT /D_CRT_SECURE_NO_WARNINGS /Iinclude /I"%s/include" tests\\mixtest.cpp src\\SND\\Specif\\sdl_sndbuffer.cpp '
-                       '/Fo:build\\mixtest\\ /Fe:build\\mixtest\\mixtest.exe /link "%s/lib/SDL3-static.lib" %s' % (lib, lib, " ".join(x + ".lib" for x in SYSTEM.split())),
+    p = subprocess.run('cl /nologo /W3 /O2 /EHsc /MT /D_CRT_SECURE_NO_WARNINGS /Iinclude /I"%s/include" %s %s /Fo:build\\%s\\ /Fe:build\\%s\\%s.exe /link "%s/lib/SDL3-static.lib" %s'
+                       % (lib, options, " ".join(sources), name, name, name, lib, " ".join(x + ".lib" for x in SYSTEM.split())),
                        shell=True, cwd=build.ROOT, env=env, capture_output=True, text=True, errors="replace")
     if p.returncode:
         sys.exit(p.stdout[-3000:])
-    return subprocess.run([os.path.join(out, "mixtest.exe")]).returncode
+    return subprocess.run([os.path.join(out, name + ".exe")]).returncode
+
+
+def main():
+    return run("mixtest", ["tests/mixtest.cpp", "src/SND/Specif/sdl_sndbuffer.cpp"])
 
 
 if __name__ == "__main__":

@@ -521,9 +521,9 @@ static HRESULT WINAPI h_GetDeviceState(void *pDevice, DWORD dwSize, BYTE *p)
 static HRESULT WINAPI h_Acquire(void *pDevice) { return 0; }
 static HRESULT (WINAPI *o_EnumDevices)(void *, DWORD, void *, void *, DWORD);
 static BOOL (WINAPI *gs_pfnFound)(const DWORD *, void *);
-static BOOL WINAPI fn_bFound(const DWORD *p_stDevice, void *pvRef)       /* the user's mouse and joysticks are not there */
+static BOOL WINAPI fn_bFound(const DWORD *p_stDevice, void *pvRef)       /* the user's joysticks are not there, the mouse rests */
 {
-    return (p_stDevice[9] & 0xFF) == 0x13 ? gs_pfnFound(p_stDevice, pvRef) : TRUE;
+    return (p_stDevice[9] & 0xFF) == 0x13 || (p_stDevice[9] & 0xFF) == 0x12 ? gs_pfnFound(p_stDevice, pvRef) : TRUE;
 }
 static HRESULT WINAPI h_EnumDevices(void *p, DWORD a, void *b, void *c, DWORD d)
 {
@@ -564,6 +564,7 @@ static HWND gs_hGame;
 static BOOL gs_bInFront;
 static long gs_lAway, gs_lClose;
 static HWND WINAPI h_GetForegroundWindow(void) { return gs_bVisible || !gs_hGame ? GetForegroundWindow() : gs_bInFront ? gs_hGame : NULL; }
+static BOOL gs_bSDL;
 static void fn_vSetInFront(BOOL bInFront)
 {
     gs_bInFront = bInFront;
@@ -577,12 +578,37 @@ static DWORD WINAPI fn_dwComeBack(void *pv)
     fn_vSetInFront(TRUE);
     return 0;
 }
+/* the port has its keys from the messages of its window */
+static void fn_vSendKeys(void)
+{
+    int i;
+
+    for (i = 0; i < gs_iKeys; i++)
+    {
+        BOOL bPause = gs_a_stKeys[i].lKey == 0xC5, bNumLock = gs_a_stKeys[i].lKey == 0x45;     /* DirectInput has them the other way round */
+        UINT uiScan = bPause ? 0x45 : gs_a_stKeys[i].lKey & 0x7F;
+        LPARAM lParam = 1 | uiScan << 16 | ((gs_a_stKeys[i].lKey & 0x80 && !bPause) || bNumLock ? 1 << 24 : 0);
+        WPARAM wKey = MapVirtualKeyA(uiScan, 1);
+
+        if (gs_lFrame >= gs_a_stKeys[i].lFrame && gs_lFrame < gs_a_stKeys[i].lFrame + gs_a_stKeys[i].lFrames)
+            PostMessageA(gs_hGame, WM_KEYDOWN, wKey, lParam);
+        else if (gs_lFrame == gs_a_stKeys[i].lFrame + gs_a_stKeys[i].lFrames)
+            PostMessageA(gs_hGame, WM_KEYUP, wKey, lParam | 3 << 30);
+    }
+}
+
 static void fn_vStageEvents(void)
 {
     char szClass[32];
 
-    if (gs_lFrame == 1 && !gs_bVisible && GetClassNameA(gs_hGame, szClass, sizeof(szClass)) && !strcmp(szClass, "SDL_app"))
-        fn_vSetInFront(TRUE);
+    if (gs_lFrame == 1 && GetClassNameA(gs_hGame, szClass, sizeof(szClass)) && !strcmp(szClass, "SDL_app"))
+    {
+        gs_bSDL = TRUE;
+        if (!gs_bVisible)
+            fn_vSetInFront(TRUE);
+    }
+    if (gs_bSDL)
+        fn_vSendKeys();
     if (gs_lAway && gs_lFrame == gs_lAway)
     {
         fn_vSetInFront(FALSE);
@@ -963,6 +989,7 @@ BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, void *pvUnused)
             gs_pCalls = fopen(szPath, "w");
         }
         gs_bVisible = GetEnvironmentVariableA("R3_VISIBLE", szValue, sizeof(szValue)) != 0;
+        SetEnvironmentVariableA("SDL_GAMECONTROLLER_IGNORE_DEVICES_EXCEPT", "0x0000/0x0000");      /* no pad */
         gs_bSound = GetEnvironmentVariableA("R3_SOUND", szValue, sizeof(szValue)) != 0;
         if (GetEnvironmentVariableA("R3_AWAY", szValue, sizeof(szValue)))
             gs_lAway = atol(szValue);

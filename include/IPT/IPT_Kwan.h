@@ -6,20 +6,8 @@
 
 struct IPT_tdstEntryElement_;
 struct IPT_tdstKeyWordElement_;
-struct stDevCaps;
-struct stDevState;
 
-struct stDevice {
-    unsigned short m_uwType;
-    struct stDevCaps *m_p_stCaps;
-    struct stDevState *m_p_stState;
-    unsigned long m_ulLastTimeCount;
-    short m_wHistoricSize;
-    short m_wHistoricHead;
-    short m_wRecordNumber;
-    void *m_pvHistoric;
-    short (*m_pfnRead)(struct stDevice*);
-};
+#include "INO/inomain.h"
 
 extern IPT_tdxHandleToKeyWordElement IPT_g_hNextParameter;
 extern unsigned int IPT_g_ulPadAndJoyButtonFlag[32];

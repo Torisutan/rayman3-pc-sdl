@@ -86,15 +86,13 @@ void GAM_fn_vClipCursor(void)
 {
     if (gs_bClipCursor)
     {
-        SDL_SetWindowMouseGrab(gs_p_stWindow, true);
-        SDL_HideCursor();
+        SDL_SetWindowRelativeMouseMode(gs_p_stWindow, true);
     }
 }
 
 void GAM_fn_vUnclipCursor(void)
 {
-    SDL_SetWindowMouseGrab(gs_p_stWindow, false);
-    SDL_ShowCursor();
+    SDL_SetWindowRelativeMouseMode(gs_p_stWindow, false);
 }
 
 /* one thread draws at a time: the game or, while a level loads, the one of the loading picture */

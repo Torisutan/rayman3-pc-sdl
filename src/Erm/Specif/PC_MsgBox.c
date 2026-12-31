@@ -1,6 +1,7 @@
 #include <stdio.h>
-#include <windows.h>
 #include "ERM.h"
+#include "INO.h"
+#include "INO/Keyboard.h"
 #include "IPT.h"
 #include "GLI/Specif/PC_Device.h"
 #include "TXT/DisplayText.h"
@@ -14,7 +15,7 @@
 char Erm_g_szQuitText[64];
 char Erm_g_szQuitButton[64];
 static int gs_iButtonSize = C_iNormalTextSize;
-static BOOL gs_bButtonGrows = TRUE;
+static ACP_tdxBool gs_bButtonGrows = TRUE;
 
 static void fs_vPulseButton(void)
 {
@@ -49,5 +50,5 @@ int Erm_fn_iMessageBox(char *_szText, char *_szTitle, unsigned int _uiStyle)
     TXT_bAfficheMessage(szButton, 180.0f, 360.0f, 0.0f, C_ulTextColor);
     GLI_DRV_vFlipDeviceWithSyncro();
     IPT_fn_vReadInput(0);
-    return (GetAsyncKeyState(VK_ESCAPE) & 0x8000) ? Erm_C_iMessageCancel : Erm_C_iMessageOk;
+    return INO_fn_bIsKeyDown(DIK_ESCAPE) ? Erm_C_iMessageCancel : Erm_C_iMessageOk;
 }

@@ -28,7 +28,6 @@
 #include "GLI/Specif/PC_DisplayMode.h"
 #include "GLI/texture.h"
 #include "VIG/Specif/PC_Vignette.h"
-#include "IPT/Specif/PC_ipt.h"
 #include "RM3/Specif/PC_gameitf.h"
 #include "GLI/DevVpt.h"
 #include "SND/sound3D.h"
@@ -132,7 +131,7 @@ void fn_vChooseTheGoodInit(void)
                 IPT_fn_vDesinitInput();
                 PLD_fn_vUnLoadFix();
                 PLD_fn_vLoadFix();
-                IPT_fn_vInitDevices(GAM_PC_fn_hGetAppInstance(), GAM_fn_hGetMainWindow(), 0);
+                IPT_fn_vInitDevices();
                 GLI_fn_vCloseBigFileTextures();
                 VIG_fn_vCloseBigFileVignette();
                 sprintf(szFixName, "%sBIN\\%s", g_stDataPath.szGameData, GAM_fn_szGetTexturesFile());

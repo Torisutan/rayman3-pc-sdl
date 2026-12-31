@@ -88,6 +88,7 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 104 | `VIG_fn_vLoadBMPVignette` (`VIG/Specif/PC_Vignette.c`, retail: 0x004faeb0, +0x7d) | None in retail. With another C library the name of a loading picture that is chosen at random may be cut or empty, and the picture is missing. | `sprintf` writes into the text it reads the name from. | The number is put behind the name. |
 | 108 | `fn_p_stCreateBuffer` (now `SND/Specif/sdl_sndbuffer.cpp`, retail: 0x00424ed9) | The game crashes at its first sound when the computer has no sound device (seen on 2026-12-31, picture 235 of a new game). | The object of DirectSound is used without looking whether it was made. | Without a device SDL only keeps the time: nothing is heard, and the scripts that wait for the end of a sound go on. |
 | 109 | `GAM_fn_vTreatMessages` (`rm3/Specif/sdl_gameitf.c`, retail: `rm3/Specif/PC_gameitf.c`) | While another window is in front the game rests, but keeps a processor core busy. | The main loop goes round without a pause; `Sleep(0)`, and that only after a message, gives nothing away when no other program wants the core. | It sleeps 10 ms a round while it rests. |
+| 110 | `IPT_fn_bAButtonPadJustPressed` (`Ipt/ipt_anal.c`) | None seen: takes a pad and a script that asks whether one of its buttons was just pressed; then the game would crash. | As soon as there is one pad the loop looks at all 16 places, the empty ones too, and at the mouse. | Only places with a pad. |
 
 ## Open: a fix would change what the player sees, decided when the game runs
 

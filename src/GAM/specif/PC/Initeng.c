@@ -30,7 +30,6 @@
 #include "MEC/MecBase.h"
 #include "MTH/MTH_fopt.h"
 #include <direct.h>
-#include "IPT/Specif/PC_ipt.h"
 #include "RM3/Specif/PC_gameitf.h"
 
 
@@ -202,7 +201,7 @@ void fn_vFirstInitEngine(void)
     GAM_fn_vCreateListOfLevel();
     fn_vFirstInitObjectTypeStructure();
     PLD_fn_vLoadFix();
-    IPT_fn_vInitDevices(GAM_PC_fn_hGetAppInstance(), GAM_fn_hGetMainWindow(), 0);
+    IPT_fn_vInitDevices();
     GLI_vComputeTextures(HMU_fn_ucGetFixNormalMemoryBlock() + 1);
     GLI_vComputeTextures(HMU_fn_ucGetFixNormalMemoryBlock());
     PLA_fn_vCreateAndInitHeaps();
