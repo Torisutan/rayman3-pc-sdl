@@ -402,7 +402,7 @@ typedef struct GLI_tdstDriver_
 
 /* the colours of vertices and states: 0xAARRGGBB */
 #define GLI_M_ulDriverColor(ulAlpha, ulRed, ulGreen, ulBlue) \
-    ((unsigned long)((((ulAlpha) & 0xFF) << 24) | (((ulRed) & 0xFF) << 16) | (((ulGreen) & 0xFF) << 8) | ((ulBlue) & 0xFF)))
+    ((((unsigned long)(ulAlpha) & 0xFF) << 24) | (((ulRed) & 0xFF) << 16) | (((ulGreen) & 0xFF) << 8) | ((ulBlue) & 0xFF))
 
 extern const GLI_tdstDriver GLI_g_stDriverD3D8;
 extern const GLI_tdstDriver GLI_g_stDriverGL3;      /* GliGL3vf.dll/ */
