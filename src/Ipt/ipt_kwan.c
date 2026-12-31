@@ -395,28 +395,28 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAxeValue(struct IPT_tdstKey
         switch (ulActionNumber)
         {
             case IPT_E_JoyXValue:
-                dfPosition = FUN_005864a0(hDev, 0);
+                dfPosition = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisX);
                 break;
             case IPT_E_JoyYValue:
-                dfPosition = FUN_005864a0(hDev, 1);
+                dfPosition = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisY);
                 break;
             case IPT_E_JoyZValue:
-                dfPosition = (IPT_g_lCameraHorizontalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
+                dfPosition = (IPT_g_lCameraHorizontalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
                 break;
             case IPT_E_JoyRValue:
-                dfPosition = FUN_005864a0(hDev, 3);
+                dfPosition = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisR);
                 break;
             case IPT_E_JoyUValue:
-                dfPosition = FUN_005864a0(hDev, 4);
+                dfPosition = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisU);
                 break;
             case IPT_E_JoyVValue:
-                dfPosition = (IPT_g_lCameraVerticalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
+                dfPosition = (IPT_g_lCameraVerticalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
                 break;
             case IPT_E_JoyS0Value:
-                dfPosition = FUN_005864a0(hDev, 6);
+                dfPosition = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS0);
                 break;
             case IPT_E_JoyS1Value:
-                dfPosition = FUN_005864a0(hDev, 7);
+                dfPosition = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS1);
                 break;
         }
 
@@ -477,55 +477,55 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAngularValue(struct IPT_tds
         switch (ulActionNumberX)
         {
             case IPT_E_JoyXValue:
-                fAxisA = FUN_005864a0(hDev, 0);
+                fAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisX);
                 break;
             case IPT_E_JoyYValue:
-                fAxisA = FUN_005864a0(hDev, 1);
+                fAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisY);
                 break;
             case IPT_E_JoyZValue:
-                fAxisA = (IPT_g_lCameraHorizontalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
+                fAxisA = (IPT_g_lCameraHorizontalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
                 break;
             case IPT_E_JoyRValue:
-                fAxisA = FUN_005864a0(hDev, 3);
+                fAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisR);
                 break;
             case IPT_E_JoyUValue:
-                fAxisA = FUN_005864a0(hDev, 4);
+                fAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisU);
                 break;
             case IPT_E_JoyVValue:
-                fAxisA = (IPT_g_lCameraVerticalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
+                fAxisA = (IPT_g_lCameraVerticalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
                 break;
             case IPT_E_JoyS0Value:
-                fAxisA = FUN_005864a0(hDev, 6);
+                fAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS0);
                 break;
             case IPT_E_JoyS1Value:
-                fAxisA = FUN_005864a0(hDev, 7);
+                fAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS1);
                 break;
         }
         switch (ulActionNumberY)
         {
             case IPT_E_JoyXValue:
-                fAxisB = FUN_005864a0(hDev, 0);
+                fAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisX);
                 break;
             case IPT_E_JoyYValue:
-                fAxisB = FUN_005864a0(hDev, 1);
+                fAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisY);
                 break;
             case IPT_E_JoyZValue:
-                fAxisB = (IPT_g_lCameraHorizontalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
+                fAxisB = (IPT_g_lCameraHorizontalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
                 break;
             case IPT_E_JoyRValue:
-                fAxisB = FUN_005864a0(hDev, 3);
+                fAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisR);
                 break;
             case IPT_E_JoyUValue:
-                fAxisB = FUN_005864a0(hDev, 4);
+                fAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisU);
                 break;
             case IPT_E_JoyVValue:
-                fAxisB = (IPT_g_lCameraVerticalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
+                fAxisB = (IPT_g_lCameraVerticalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
                 break;
             case IPT_E_JoyS0Value:
-                fAxisB = FUN_005864a0(hDev, 6);
+                fAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS0);
                 break;
             case IPT_E_JoyS1Value:
-                fAxisB = FUN_005864a0(hDev, 7);
+                fAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS1);
                 break;
         }
 
@@ -576,55 +576,55 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickTrueNormValue(struct IPT_td
         switch (ulActionNumberX)
         {
             case IPT_E_JoyXValue:
-                xAxisA = FUN_005864a0(hDev, 0);
+                xAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisX);
                 break;
             case IPT_E_JoyYValue:
-                xAxisA = FUN_005864a0(hDev, 1);
+                xAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisY);
                 break;
             case IPT_E_JoyZValue:
-                xAxisA = (IPT_g_lCameraHorizontalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
+                xAxisA = (IPT_g_lCameraHorizontalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
                 break;
             case IPT_E_JoyRValue:
-                xAxisA = FUN_005864a0(hDev, 3);
+                xAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisR);
                 break;
             case IPT_E_JoyUValue:
-                xAxisA = FUN_005864a0(hDev, 4);
+                xAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisU);
                 break;
             case IPT_E_JoyVValue:
-                xAxisA = (IPT_g_lCameraVerticalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
+                xAxisA = (IPT_g_lCameraVerticalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
                 break;
             case IPT_E_JoyS0Value:
-                xAxisA = FUN_005864a0(hDev, 6);
+                xAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS0);
                 break;
             case IPT_E_JoyS1Value:
-                xAxisA = FUN_005864a0(hDev, 7);
+                xAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS1);
                 break;
         }
         switch (ulActionNumberY)
         {
             case IPT_E_JoyXValue:
-                xAxisB = FUN_005864a0(hDev, 0);
+                xAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisX);
                 break;
             case IPT_E_JoyYValue:
-                xAxisB = FUN_005864a0(hDev, 1);
+                xAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisY);
                 break;
             case IPT_E_JoyZValue:
-                xAxisB = (IPT_g_lCameraHorizontalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
+                xAxisB = (IPT_g_lCameraHorizontalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
                 break;
             case IPT_E_JoyRValue:
-                xAxisB = FUN_005864a0(hDev, 3);
+                xAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisR);
                 break;
             case IPT_E_JoyUValue:
-                xAxisB = FUN_005864a0(hDev, 4);
+                xAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisU);
                 break;
             case IPT_E_JoyVValue:
-                xAxisB = (IPT_g_lCameraVerticalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
+                xAxisB = (IPT_g_lCameraVerticalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
                 break;
             case IPT_E_JoyS0Value:
-                xAxisB = FUN_005864a0(hDev, 6);
+                xAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS0);
                 break;
             case IPT_E_JoyS1Value:
-                xAxisB = FUN_005864a0(hDev, 7);
+                xAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS1);
                 break;
         }
 
@@ -673,55 +673,55 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickCorrectedNormValue(struct I
         switch (ulActionNumberX)
         {
             case IPT_E_JoyXValue:
-                xAxisA = FUN_005864a0(hDev, 0);
+                xAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisX);
                 break;
             case IPT_E_JoyYValue:
-                xAxisA = FUN_005864a0(hDev, 1);
+                xAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisY);
                 break;
             case IPT_E_JoyZValue:
-                xAxisA = (IPT_g_lCameraHorizontalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
+                xAxisA = (IPT_g_lCameraHorizontalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
                 break;
             case IPT_E_JoyRValue:
-                xAxisA = FUN_005864a0(hDev, 3);
+                xAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisR);
                 break;
             case IPT_E_JoyUValue:
-                xAxisA = FUN_005864a0(hDev, 4);
+                xAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisU);
                 break;
             case IPT_E_JoyVValue:
-                xAxisA = (IPT_g_lCameraVerticalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
+                xAxisA = (IPT_g_lCameraVerticalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
                 break;
             case IPT_E_JoyS0Value:
-                xAxisA = FUN_005864a0(hDev, 6);
+                xAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS0);
                 break;
             case IPT_E_JoyS1Value:
-                xAxisA = FUN_005864a0(hDev, 7);
+                xAxisA = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS1);
                 break;
         }
         switch (ulActionNumberY)
         {
             case IPT_E_JoyXValue:
-                xAxisB = FUN_005864a0(hDev, 0);
+                xAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisX);
                 break;
             case IPT_E_JoyYValue:
-                xAxisB = FUN_005864a0(hDev, 1);
+                xAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisY);
                 break;
             case IPT_E_JoyZValue:
-                xAxisB = (IPT_g_lCameraHorizontalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
+                xAxisB = (IPT_g_lCameraHorizontalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraHorizontalAxis) : 0.0f;
                 break;
             case IPT_E_JoyRValue:
-                xAxisB = FUN_005864a0(hDev, 3);
+                xAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisR);
                 break;
             case IPT_E_JoyUValue:
-                xAxisB = FUN_005864a0(hDev, 4);
+                xAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisU);
                 break;
             case IPT_E_JoyVValue:
-                xAxisB = (IPT_g_lCameraVerticalAxis != -1) ? FUN_005864a0(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
+                xAxisB = (IPT_g_lCameraVerticalAxis != -1) ? INO_PC_fn_xGetJoyAxisValue(hDev, IPT_g_lCameraVerticalAxis) : 0.0f;
                 break;
             case IPT_E_JoyS0Value:
-                xAxisB = FUN_005864a0(hDev, 6);
+                xAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS0);
                 break;
             case IPT_E_JoyS1Value:
-                xAxisB = FUN_005864a0(hDev, 7);
+                xAxisB = INO_PC_fn_xGetJoyAxisValue(hDev, INO_PC_E_AxisS1);
                 break;
         }
 

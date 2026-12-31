@@ -1111,3 +1111,8 @@ FUN_0044c780	DEMO_fn_hGetStateFromNumber	use
 FUN_0044de70	MTH4D_vOrthonormalizeMatrix	use
 FUN_0044e8c0	DEMO_fn_vStop	use
 FUN_0044e8f0	DEMO_fn_vForgetSOList	use
+FUN_00584000	INO_fn_p_vAlloc	use
+FUN_00584060	INO_fn_vFree	use
+FUN_005849d0	INO_PC_fn_bEnumEffectsCallback	use
+FUN_00584c60	INO_PC_fn_vInitForceFeedBack	use
+FUN_005864a0	INO_PC_fn_xGetJoyAxisValue	use

@@ -57,6 +57,19 @@ struct INO_tdstKeyboardRecord_ {
     unsigned int ulDate;
 };
 
+/* the axes of a joystick, as in a_lAxis and a_stAxis; the order of DIJOYSTATE */
+enum INO_PC_tdeAxis_
+{
+    INO_PC_E_AxisX,
+    INO_PC_E_AxisY,
+    INO_PC_E_AxisZ,
+    INO_PC_E_AxisR,
+    INO_PC_E_AxisU,
+    INO_PC_E_AxisV,
+    INO_PC_E_AxisS0,
+    INO_PC_E_AxisS1
+};
+
 struct INO_PC_tdstAxisDeviceCaps_ {
     unsigned char m_ucNbButtons;
     unsigned long m_ulCapsFlags;
@@ -106,6 +119,6 @@ extern long IPT_g_lCameraVerticalAxis;
 short INO_fn_wGetNbDevices(unsigned short uwType);
 short INO_fn_wReleaseDevice(struct stDevice* hDevice);
 struct stDevice* INO_PC_hCreateMouseDevice(unsigned short uwHistoricSize);
-float FUN_005864a0(struct stDevice* _pDevice, long _lAxis);
+float INO_PC_fn_xGetJoyAxisValue(struct stDevice* _pDevice, long _lAxis);
 
 #endif
