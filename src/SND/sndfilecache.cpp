@@ -3,7 +3,7 @@
 
 using namespace usnd;
 
-unsigned int          g_uiFileCacheCritSect = usnd_uiCreateCritSect();
+void           *g_pvFileCacheCritSect = usnd_pvCreateCritSect();
 CCachedFile        *g_poFirstCachedFile = NULL;
 unsigned int          g_uiNbCachedFiles = 0;
 unsigned int          g_uiNbMaxCachedFiles = 6;
@@ -20,7 +20,7 @@ usnd::CCachedFile::~CCachedFile()
 
 CCachedFile *usnd::fn_poOpenCachedFile(const char *czName, const char *czMode)
 {
-    usnd_vEnterCritSect(g_uiFileCacheCritSect);
+    usnd_vEnterCritSect(g_pvFileCacheCritSect);
 
     CCachedFile *po_File = g_poFirstCachedFile;
 
@@ -53,13 +53,13 @@ CCachedFile *usnd::fn_poOpenCachedFile(const char *czName, const char *czMode)
 
         po_File = p_File ? new CCachedFile(czName, czMode, p_File) : NULL;
     }
-    usnd_vLeaveCritSect(g_uiFileCacheCritSect);
+    usnd_vLeaveCritSect(g_pvFileCacheCritSect);
     return po_File;
 }
 
 int usnd::fn_iCloseCachedFile(CCachedFile *po_File)
 {
-    usnd_vEnterCritSect(g_uiFileCacheCritSect);
+    usnd_vEnterCritSect(g_pvFileCacheCritSect);
     if (!g_uiNbMaxCachedFiles)
     {
         if (po_File)
@@ -90,7 +90,7 @@ int usnd::fn_iCloseCachedFile(CCachedFile *po_File)
         po_File->m_poNext = g_poFirstCachedFile;
         g_poFirstCachedFile = po_File;
     }
-    usnd_vLeaveCritSect(g_uiFileCacheCritSect);
+    usnd_vLeaveCritSect(g_pvFileCacheCritSect);
     return 0;
 }
 

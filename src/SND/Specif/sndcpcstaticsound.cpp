@@ -9,20 +9,17 @@ const int usnd::CPCSound::ms_iStatePaused = 8;
 const int usnd::CPCSound::ms_iStateToStop = 0x10;
 const int usnd::CPCSound::ms_iStateStopped = 0x20;
 
-CRITICAL_SECTION usnd::CPCSound::ms_stCritSect;
+void *usnd::CPCSound::ms_pvCritSect;
 unsigned int usnd::CPCSound::ms_uiBufferFlags = 0;
 CPCSound *usnd::CPCSound::ms_poFirst = NULL;
 CPCSound *usnd::CPCSound::ms_poToDelete = NULL;
 CEopCallback *usnd::CPCSound::ms_poProcsToDelete = NULL;
 CEopCallback *usnd::CPCSound::ms_poOldProcs = NULL;
 
-static HANDLE        gs_hThread;
-static HANDLE        gs_hThreadEnd;
+static void         *gs_pvThread;
 static volatile bool gs_bStopThread = false;
 
-void fn_vSoundThread(void *pv_Param);
-
-void fn_vSoundThread(void *pv_Param)
+static int __cdecl fn_iSoundThread(void *pv_Param)
 {
     CPCSound *po_Stopped = NULL;
     CPCSound *po_ToStart = NULL;
@@ -34,7 +31,7 @@ void fn_vSoundThread(void *pv_Param)
     {
         if (gs_bStopThread)
             break;
-        EnterCriticalSection(&CPCSound::ms_stCritSect);
+        usnd_vEnterCritSect(CPCSound::ms_pvCritSect);
         while (po_Stopped)
         {
             po_Stopped->f_vSetState(CPCSound::ms_iStateStopped);
@@ -93,7 +90,7 @@ void fn_vSoundThread(void *pv_Param)
             CPCSound::ms_poProcsToDelete = CPCSound::ms_poOldProcs;
             CPCSound::ms_poOldProcs = NULL;
         }
-        LeaveCriticalSection(&CPCSound::ms_stCritSect);
+        usnd_vLeaveCritSect(CPCSound::ms_pvCritSect);
         while (po_ToStop)
         {
             po_ToStop->f_vFadeOut();
@@ -154,49 +151,36 @@ void fn_vSoundThread(void *pv_Param)
             }
             po_ToUpdate = po_Next;
         }
-        Sleep(20);
+        SND_fn_vSleep(20);
     }
-    SetEvent(gs_hThreadEnd);
-}
-
-DWORD WINAPI fn_ulSoundThreadProc(void *pv_Param)
-{
-    fn_vSoundThread(pv_Param);
     return 0;
 }
 
 void usnd::fn_vInitSoundThread(unsigned int uiBufferFlags)
 {
-    DWORD ulId;
-
     CPCSound::ms_uiBufferFlags = uiBufferFlags;
-    gs_hThreadEnd = CreateEvent(NULL, FALSE, FALSE, NULL);
-    InitializeCriticalSection(&CPCSound::ms_stCritSect);
-    gs_hThread = CreateThread(NULL, 4000, fn_ulSoundThreadProc, NULL, CREATE_SUSPENDED, &ulId);
-    SetThreadPriority(gs_hThread, THREAD_PRIORITY_ABOVE_NORMAL);
-    ResumeThread(gs_hThread);
+    CPCSound::ms_pvCritSect = usnd_pvCreateCritSect();
+    gs_pvThread = SND_fn_pvStartThread(fn_iSoundThread, "sound");
 }
 
 void usnd::fn_vStopSoundThread(void)
 {
     int i = 0;
 
-    EnterCriticalSection(&CPCSound::ms_stCritSect);
+    usnd_vEnterCritSect(CPCSound::ms_pvCritSect);
     while (CPCSound::ms_poFirst && i < 100)
     {
         i++;
-        LeaveCriticalSection(&CPCSound::ms_stCritSect);
+        usnd_vLeaveCritSect(CPCSound::ms_pvCritSect);
         fn_vDeleteOldSounds();
-        Sleep(100);
-        EnterCriticalSection(&CPCSound::ms_stCritSect);
+        SND_fn_vSleep(100);
+        usnd_vEnterCritSect(CPCSound::ms_pvCritSect);
     }
-    LeaveCriticalSection(&CPCSound::ms_stCritSect);
+    usnd_vLeaveCritSect(CPCSound::ms_pvCritSect);
     gs_bStopThread = true;
     fn_vDeleteOldSounds();
-    WaitForSingleObject(gs_hThreadEnd, INFINITE);
-    CloseHandle(gs_hThreadEnd);
-    DeleteCriticalSection(&CPCSound::ms_stCritSect);
-    CloseHandle(gs_hThread);
+    SND_fn_vWaitForThread(gs_pvThread);
+    usnd_vDeleteCritSect(CPCSound::ms_pvCritSect);
 }
 
 bool usnd::CPCSound::fv_bStartBuffer(void)

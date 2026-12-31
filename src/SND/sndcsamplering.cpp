@@ -3,26 +3,26 @@
 
 using namespace usnd;
 
-unsigned int  usnd::CReadAheadBuffer::ms_uiCritSect;
+void *usnd::CReadAheadBuffer::ms_pvCritSect;
 CReadAheadBuffer *usnd::CReadAheadBuffer::ms_poNew = NULL;
 CReadAheadBuffer *usnd::CReadAheadBuffer::ms_poFirst = NULL;
 
 usnd::CReadAheadBuffer::CReadAheadBuffer(const sSampleFormat &ro_Format, unsigned int uiNbSamples)
     : m_uiSourceOutput(C_uiNoOutput), m_p_ucBuffer((unsigned char *)usnd_malloc(ro_Format.m_uwNbBlockBytes * uiNbSamples)),
       m_p_ucEnd(m_p_ucBuffer + ro_Format.m_uwNbBlockBytes * uiNbSamples), m_p_ucRead(m_p_ucBuffer), m_p_ucWrite(m_p_ucBuffer), m_uiNbBytes(0),
-      m_bEnd(false), m_bToDelete(false), m_uiCritSect(usnd_uiCreateCritSect()), m_oFormat(ro_Format), m_poSource(NULL), m_poNext(NULL)
+      m_bEnd(false), m_bToDelete(false), m_pvCritSect(usnd_pvCreateCritSect()), m_oFormat(ro_Format), m_poSource(NULL), m_poNext(NULL)
 {
 }
 
 usnd::CReadAheadBuffer::~CReadAheadBuffer()
 {
     usnd_free(m_p_ucBuffer);
-    usnd_vDeleteCritSect(m_uiCritSect);
+    usnd_vDeleteCritSect(m_pvCritSect);
 }
 
 void usnd::CReadAheadBuffer::fs_vReadAheadAll(void)
 {
-    usnd_vEnterCritSect(ms_uiCritSect);
+    usnd_vEnterCritSect(ms_pvCritSect);
     if (ms_poNew)
     {
         CReadAheadBuffer *po_Last = ms_poNew;
@@ -33,7 +33,7 @@ void usnd::CReadAheadBuffer::fs_vReadAheadAll(void)
         ms_poFirst = ms_poNew;
         ms_poNew = NULL;
     }
-    usnd_vLeaveCritSect(ms_uiCritSect);
+    usnd_vLeaveCritSect(ms_pvCritSect);
 
     CReadAheadBuffer **ppo_Buffer = &ms_poFirst;
 
@@ -53,9 +53,9 @@ void usnd::CReadAheadBuffer::fs_vReadAheadAll(void)
 
 void usnd::CReadAheadBuffer::f_vDeleteLater(void)
 {
-    usnd_vEnterCritSect(m_uiCritSect);
+    usnd_vEnterCritSect(m_pvCritSect);
     m_bToDelete = true;
-    usnd_vLeaveCritSect(m_uiCritSect);
+    usnd_vLeaveCritSect(m_pvCritSect);
 }
 
 void usnd::CReadAheadBuffer::fv_vConnectIn(CPulledBox *po_Source, unsigned int uiOutput, unsigned int uiInput)
@@ -66,7 +66,7 @@ void usnd::CReadAheadBuffer::fv_vConnectIn(CPulledBox *po_Source, unsigned int u
 
 void usnd::CReadAheadBuffer::fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int *pi_End)
 {
-    usnd_vEnterCritSect(m_uiCritSect);
+    usnd_vEnterCritSect(m_pvCritSect);
 
     unsigned int uiPart = m_uiNbBytes;
     unsigned int uiSize = ro_Data.m_p_stFormat->m_uwNbBlockBytes * ro_Data.m_uiNbSamples;
@@ -79,25 +79,25 @@ void usnd::CReadAheadBuffer::fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput
     m_uiNbBytes -= uiPart;
     if (pi_End)
         *pi_End = m_bEnd && !m_uiNbBytes ? E_PullEnd : E_PullMore;
-    usnd_vLeaveCritSect(m_uiCritSect);
+    usnd_vLeaveCritSect(m_pvCritSect);
 }
 
 void usnd::CReadAheadBuffer::f_vStartReadAhead(void)
 {
-    usnd_vEnterCritSect(ms_uiCritSect);
+    usnd_vEnterCritSect(ms_pvCritSect);
     if (ms_poNew)
         m_poNext = ms_poNew;
     ms_poNew = this;
-    usnd_vLeaveCritSect(ms_uiCritSect);
+    usnd_vLeaveCritSect(ms_pvCritSect);
 }
 
 unsigned int usnd::CReadAheadBuffer::f_uiGetNbBufferedSamples(void)
 {
     unsigned int uiNbSamples;
 
-    usnd_vEnterCritSect(m_uiCritSect);
+    usnd_vEnterCritSect(m_pvCritSect);
     uiNbSamples = m_uiNbBytes / m_oFormat.m_uwNbBlockBytes;
-    usnd_vLeaveCritSect(m_uiCritSect);
+    usnd_vLeaveCritSect(m_pvCritSect);
     return uiNbSamples;
 }
 
@@ -145,10 +145,10 @@ void usnd::CReadAheadBuffer::f_vFill(unsigned int uiSize)
     unsigned int uiDone = st_Data.m_p_stFormat->m_uwNbBlockBytes * st_Data.m_uiNbSamples;
 
     m_p_ucWrite += uiDone;
-    usnd_vEnterCritSect(m_uiCritSect);
+    usnd_vEnterCritSect(m_pvCritSect);
     m_bEnd = iEnd == E_PullEnd;
     m_uiNbBytes += uiDone;
-    usnd_vLeaveCritSect(m_uiCritSect);
+    usnd_vLeaveCritSect(m_pvCritSect);
     if (!m_bEnd && uiRest <= uiSize && uiPart == uiDone && m_p_ucWrite == m_p_ucEnd)
     {
         m_p_ucWrite = m_p_ucBuffer;
@@ -158,11 +158,11 @@ void usnd::CReadAheadBuffer::f_vFill(unsigned int uiSize)
 
 void usnd::CReadAheadBuffer::fs_vInitReadAhead(void)
 {
-    ms_uiCritSect = usnd_uiCreateCritSect();
+    ms_pvCritSect = usnd_pvCreateCritSect();
 }
 
 void usnd::CReadAheadBuffer::fs_vDesInitReadAhead(void)
 {
-    if (ms_uiCritSect)
-        usnd_vDeleteCritSect(ms_uiCritSect);
+    if (ms_pvCritSect)
+        usnd_vDeleteCritSect(ms_pvCritSect);
 }

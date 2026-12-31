@@ -426,11 +426,11 @@ public:
     unsigned int   m_uiNbBytes;
     bool           m_bEnd;
     bool           m_bToDelete;
-    unsigned int   m_uiCritSect;
+    void  *m_pvCritSect;
     sSampleFormat   m_oFormat;
     CPulledBox  *m_poSource;
     CReadAheadBuffer  *m_poNext;
-    static unsigned int  ms_uiCritSect;
+    static void *ms_pvCritSect;
     static CReadAheadBuffer *ms_poNew;
     static CReadAheadBuffer *ms_poFirst;
 };
@@ -449,7 +449,7 @@ public:
     bool f_bUpdateBuffer(void);
     void f_vTakeBytes(unsigned char *p_ucDest, unsigned int uiSize);
     void f_vFillBytes(unsigned int uiSize);
-    unsigned int   m_uiCritSect;
+    void  *m_pvCritSect;
     unsigned char *m_p_ucBuffer;
     unsigned char *m_p_ucEnd;
     unsigned char *m_p_ucRead;
@@ -461,7 +461,7 @@ public:
     CBaseSource  *m_poSource;
     sSampleFormat   m_oFormat;
     CReadAheadThreadBuffer  *m_poNext;
-    static unsigned int  ms_uiCritSect;     /* of the list */
+    static void *ms_pvCritSect;     /* of the list */
     static CReadAheadThreadBuffer *ms_poNew;
     static CReadAheadThreadBuffer *ms_poFirst;
     static bool          ms_bThread;

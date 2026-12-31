@@ -1,21 +1,21 @@
 #ifndef SND_SLOCK_HPP
 #define SND_SLOCK_HPP
 
-extern "C" void usnd_vDeleteCritSect(unsigned int uiCritSect);
+extern "C" void usnd_vDeleteCritSect(void *pvCritSect);
 
 namespace usnd
 {
 class CLockitMgr
 {
 public:
-    CLockitMgr(void) : m_uiCritSect(0) {}
+    CLockitMgr(void) : m_pvCritSect(0) {}
     ~CLockitMgr()
     {
-        if (m_uiCritSect)
-            usnd_vDeleteCritSect(m_uiCritSect);
+        if (m_pvCritSect)
+            usnd_vDeleteCritSect(m_pvCritSect);
     }
-    unsigned int f_uiGetCritSect(void);
-    unsigned int m_uiCritSect;
+    void *f_pvGetCritSect(void);
+    void *m_pvCritSect;
 };
 
 class _Lockit

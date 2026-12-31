@@ -4,11 +4,12 @@
 extern "C"
 {
 
-unsigned int usnd_uiCreateCritSect(void);
-void usnd_vDeleteCritSect(unsigned int uiCritSect);
-void usnd_vEnterCritSect(unsigned int uiCritSect);
-unsigned int usnd_uiTryToEnterCritSect(unsigned int uiCritSect);
-void usnd_vLeaveCritSect(unsigned int uiCritSect);
+/* a lock its thread may take again */
+void *usnd_pvCreateCritSect(void);
+void usnd_vDeleteCritSect(void *pvCritSect);
+void usnd_vEnterCritSect(void *pvCritSect);
+unsigned int usnd_uiTryToEnterCritSect(void *pvCritSect);
+void usnd_vLeaveCritSect(void *pvCritSect);
 
 unsigned int usnd_uiRand(unsigned int uiMax);
 
@@ -30,6 +31,12 @@ int usnd_uiDesinitTimers(void);
 void usnd_vUpdateTimers(void);
 unsigned int usnd_uiGetTime(void);
 
+/* they run before the game when both have something to do */
+typedef int (__cdecl *tdpfn_iThread)(void *pv_Param);
+void *SND_fn_pvStartThread(tdpfn_iThread pfn_iThread, const char *czName);
+void SND_fn_vWaitForThread(void *pv_Thread);
+void SND_fn_vSleep(unsigned int uiMilliSeconds);
+
 }
 
 namespace usnd
@@ -41,7 +48,7 @@ public:
     ~CCritSect();
     void f_vEnter(void);
     void f_vLeave(void);
-    unsigned int m_uiCritSect;
+    void *m_pvCritSect;
 };
 
 class CMutex

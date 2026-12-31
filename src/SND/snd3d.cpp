@@ -13,7 +13,7 @@ extern "C" long __stdcall SND_fn_s32SendRequestSound(long s32_ObjectId, long s32
 
 static SND_tduRefEvt g_oLastTheme;
 static SND_tduRefEvt g_oLastSavedTheme;
-static unsigned int gs_uiCritSect;
+static void *gs_pvCritSect;
 char g_szMarker[2] = "*";
 static int  g_bInStereo = 1;
 static int  gs_bNearestMicro = 1;
@@ -83,18 +83,18 @@ unsigned char fn_bLockSound(unsigned char bIgnoreIfCantAccess)
 {
     unsigned char bRet = 1;
 
-    if (!gs_uiCritSect)
-        gs_uiCritSect = usnd_uiCreateCritSect();
+    if (!gs_pvCritSect)
+        gs_pvCritSect = usnd_pvCreateCritSect();
     if (bIgnoreIfCantAccess)
-        bRet = usnd_uiTryToEnterCritSect(gs_uiCritSect) == 1;
+        bRet = usnd_uiTryToEnterCritSect(gs_pvCritSect) == 1;
     else
-        usnd_vEnterCritSect(gs_uiCritSect);
+        usnd_vEnterCritSect(gs_pvCritSect);
     return bRet;
 }
 
 void fn_vUnlockSound(void)
 {
-    usnd_vLeaveCritSect(gs_uiCritSect);
+    usnd_vLeaveCritSect(gs_pvCritSect);
 }
 
 extern "C" long __stdcall SND_fn_bGetLastTheme(SND_tduRefEvt *p_RefEvt)

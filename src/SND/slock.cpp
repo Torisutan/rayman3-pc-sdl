@@ -4,21 +4,21 @@
 
 using namespace usnd;
 
-unsigned int usnd::CLockitMgr::f_uiGetCritSect(void)
+void *usnd::CLockitMgr::f_pvGetCritSect(void)
 {
-    if (!m_uiCritSect)
-        m_uiCritSect = usnd_uiCreateCritSect();
-    return m_uiCritSect;
+    if (!m_pvCritSect)
+        m_pvCritSect = usnd_pvCreateCritSect();
+    return m_pvCritSect;
 }
 
 static CLockitMgr oLockitMgr;
 
 usnd::_Lockit::_Lockit(void)
 {
-    usnd_vEnterCritSect(oLockitMgr.f_uiGetCritSect());
+    usnd_vEnterCritSect(oLockitMgr.f_pvGetCritSect());
 }
 
 usnd::_Lockit::~_Lockit()
 {
-    usnd_vLeaveCritSect(oLockitMgr.f_uiGetCritSect());
+    usnd_vLeaveCritSect(oLockitMgr.f_pvGetCritSect());
 }

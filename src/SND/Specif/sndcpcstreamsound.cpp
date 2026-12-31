@@ -6,7 +6,7 @@ CObjPool<CPCStreamSound> usnd::CPCStreamSound::ms_oPool;
 
 void usnd::CPCStreamSound::f_vReadStream(void)
 {
-    EnterCriticalSection(&m_stCritSect);
+    usnd_vEnterCritSect(m_pvCritSect);
 
     unsigned char *p_ucData = m_poSamples->f_p_ucGetData();
     unsigned int uiSize = m_poSamples->f_uiGetSize();
@@ -23,7 +23,7 @@ void usnd::CPCStreamSound::f_vReadStream(void)
     }
     else
         usnd_memset(p_ucData, 0, uiSize);
-    LeaveCriticalSection(&m_stCritSect);
+    usnd_vLeaveCritSect(m_pvCritSect);
 }
 
 bool usnd::CPCStreamSound::fv_bStartBuffer(void)

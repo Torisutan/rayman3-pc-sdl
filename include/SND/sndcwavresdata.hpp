@@ -331,10 +331,10 @@ public:
         : m_lState(ms_iStateStopped), m_p_stBuffer(NULL), m_uiPos(0), m_bDeleteWhenStopped(false), m_fVolume(1.0f), m_fPitch(1.0f), m_fFade(1.0f),
           m_poSamples(po_Samples->f_poAddUser()), m_poProc(NULL), m_poNextWork(NULL)
     {
-        EnterCriticalSection(&ms_stCritSect);
+        usnd_vEnterCritSect(ms_pvCritSect);
         m_poNextSound = ms_poFirst;
         ms_poFirst = this;
-        LeaveCriticalSection(&ms_stCritSect);
+        usnd_vLeaveCritSect(ms_pvCritSect);
     }
     virtual ~CPCSound()
     {
@@ -415,20 +415,20 @@ public:
     static CPCSound   *ms_poToDelete;
     static CEopCallback   *ms_poProcsToDelete;
     static CEopCallback   *ms_poOldProcs;
-    static CRITICAL_SECTION ms_stCritSect;
+    static void *ms_pvCritSect;
     static unsigned int     ms_uiBufferFlags;
 };
 
 inline void fn_vDeleteOldSounds(void)
 {
-    EnterCriticalSection(&CPCSound::ms_stCritSect);
+    usnd_vEnterCritSect(CPCSound::ms_pvCritSect);
 
     CPCSound *po_Sound = CPCSound::ms_poToDelete;
     CEopCallback *po_Proc = CPCSound::ms_poProcsToDelete;
 
     CPCSound::ms_poToDelete = NULL;
     CPCSound::ms_poProcsToDelete = NULL;
-    LeaveCriticalSection(&CPCSound::ms_stCritSect);
+    usnd_vLeaveCritSect(CPCSound::ms_pvCritSect);
     while (po_Proc)
     {
         CEopCallback *po_Old = po_Proc;
@@ -443,7 +443,7 @@ inline void fn_vDeleteOldSounds(void)
         po_Sound = po_Sound->m_poNextSound;
         po_Old->fv_vDelete();
     }
-    Sleep(0);
+    SND_fn_vSleep(0);
 }
 
 class CPCStaticSound : public CPCSound
@@ -470,12 +470,12 @@ public:
     CPCStreamSound(CPCSamples *po_Samples)
         : CPCSound(po_Samples), m_fPan(0.5f), m_poStream(NULL), m_hEvent(NULL), m_iNbBytes(0), m_bSecondHalf(true), m_bSilent(false)
     {
-        InitializeCriticalSection(&m_stCritSect);
+        m_pvCritSect = usnd_pvCreateCritSect();
         m_hEvent = CreateEvent(NULL, FALSE, FALSE, NULL);
     }
     virtual ~CPCStreamSound()
     {
-        DeleteCriticalSection(&m_stCritSect);
+        usnd_vDeleteCritSect(m_pvCritSect);
         CloseHandle(m_hEvent);
     }
     virtual void fv_vDelete(void) { delete this; }
@@ -498,17 +498,17 @@ public:
     }
     bool f_bStart(CPCStreamSample *po_Stream)
     {
-        EnterCriticalSection(&m_stCritSect);
+        usnd_vEnterCritSect(m_pvCritSect);
         m_poStream = po_Stream;
         m_bSecondHalf = true;
-        LeaveCriticalSection(&m_stCritSect);
+        usnd_vLeaveCritSect(m_pvCritSect);
         return f_bChangeState(ms_iStateStopped, ms_iStateToStart);
     }
     void f_vSetStream(CPCStreamSample *po_Stream)
     {
-        EnterCriticalSection(&m_stCritSect);
+        usnd_vEnterCritSect(m_pvCritSect);
         m_poStream = po_Stream;
-        LeaveCriticalSection(&m_stCritSect);
+        usnd_vLeaveCritSect(m_pvCritSect);
     }
     void f_vStop(void)
     {
@@ -527,7 +527,7 @@ public:
     bool f_bFillNextHalf(void);
     bool f_bFillWithSilence(void);
     bool f_bWriteHalf(void *pv_Data, unsigned int uiSize);
-    CRITICAL_SECTION m_stCritSect;
+    void *m_pvCritSect;
     float            m_fPan;
     CPCStreamSample *volatile m_poStream;
     HANDLE           m_hEvent;
