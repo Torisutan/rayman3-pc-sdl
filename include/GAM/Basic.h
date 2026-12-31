@@ -31,6 +31,7 @@ unsigned char GAM_fn_vGetLoadingLevel(unsigned int _uiLevelTag);
 void GAM_fn_vGetRandomMapAndDemoName(char** pp_cMapName, char** pp_cDemoName);
 void GAM_fn_vPopAllocMode(void);
 void GAM_fn_vPushAllocMode(enum GAM_eLoadingMode eMode);
+void GAM_fn_vSetAllocMode(unsigned short usMode);
 void GAM_fn_vSetEngineInFixMode(void);
 void GAM_fn_vSetEngineInLevelMode(void);
 void GAM_fn_vSetEngineInTransitionMode(void);

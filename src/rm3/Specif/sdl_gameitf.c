@@ -10,6 +10,7 @@
 #include "GLI/Specif/DispMode.h"
 #include "GLI/Specif/GLI_Drivers.h"
 #include "GMT.h"
+#include "HMU.h"
 #include "IPT.h"
 #include "MMG.h"
 #include "MOR.h"
@@ -19,6 +20,7 @@
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DllInterface.h"
 #include "GLI/Specif/PC_DrawObj.h"
+#include "GLI/Specif/PC_Surface.h"
 #include "VIG/Specif/PC_Vignette.h"
 #include "SHW/ShadDraw.h"
 #include "SHW/ShwFunct.h"
@@ -42,6 +44,11 @@ static char           gs_szCmdLine[256];
 static char           gs_szPauseTitle[256];
 static char           gs_szRestoreTitle[256];
 static ACP_tdxBool    gs_bClipCursor = 0;
+/* the renderer to go on with, NULL: the same; the one before it while the new one begins */
+static const GLI_tdstDriver *gs_p_stWantedDriver = NULL;
+static const GLI_tdstDriver *gs_p_stLastDriver = NULL;
+
+static int fn_bReplaceMainWindow(void);
 
 void fn_v_EngMain_EmptyFunction__Fv(void)
 {
@@ -132,6 +139,9 @@ int GAM_fn_iPauseApplication(int _iReason)
 
 int GAM_fn_iRestoreApplication(int _iReason)
 {
+    unsigned short uwLoadingMode;
+    unsigned char ucNormalBlock, ucTempBlock;
+
     if (!GAM_PC_g_bApplicationRunning && gs_p_stWindow != NULL)
     {
         fn_vSetTitle(gs_szRestoreTitle);
@@ -142,10 +152,13 @@ int GAM_fn_iRestoreApplication(int _iReason)
             p_fn_vReadInput = fn_vEngineReadInput;
             IPT_fn_vActivateAllEntryElements();
         }
-        if (GLI_fn_lIsFullScreenMode())
+        if (GLI_fn_lIsFullScreenMode() || gs_p_stWantedDriver != NULL)
         {
             if (!SDL_WaitSemaphoreTimeout(gs_p_stDrawSemaphore, 500))
                 return 0;
+            uwLoadingMode = GAM_fn_uwGetEngineLoading();
+            ucNormalBlock = HMU_fn_ucGetActualNormalMemoryBlockUsed();
+            ucTempBlock = HMU_fn_ucGetActualTempMemoryBlockUsed();
             GLI_vReleaseDynamicBuffers();
             if (!VID_g_bIsPlaying)
                 GLI_vFreeVertexBuffersOfAllObjects();
@@ -153,10 +166,23 @@ int GAM_fn_iRestoreApplication(int _iReason)
             MOR_fn_vRemoveAllMorphedObjects();
             fn_vLastDeinitMorphTaskList();
             VIG_fn_vFreeVignette();
+            GLI_vReleaseSnapShotTextures();
+            GLI_vReleaseRenderSurface();
             GLI_vReleaseAllTextures();
             GLI_vCloseGli();
+            if (gs_p_stWantedDriver != NULL)
+            {
+                gs_p_stLastDriver = GLI_g_p_stDriver;
+                GLI_g_p_stDriver = gs_p_stWantedDriver;
+                gs_p_stWantedDriver = NULL;
+                if (!fn_bReplaceMainWindow())
+                    GAM_fn_bGoBackToLastDriver();
+            }
             GAM_fn_vSetEngineInFixMode();
             GLI_xInitGli();
+            if (gs_p_stLastDriver != NULL)
+                GAM_fn_vWriteStringInUbiIniFile("Rayman3", "Renderer", (char *)GLI_g_p_stDriver->szName);
+            gs_p_stLastDriver = NULL;
             GAM_fn_vSetEngineInLevelMode();
             SHW_fn_vInitShadow(g_stEngineStructure.hGLDDevice, 0);
             if (!VID_g_bIsPlaying)
@@ -169,7 +195,14 @@ int GAM_fn_iRestoreApplication(int _iReason)
             }
             if (VID_g_bIsPlaying)
                 GAM_fn_vSetEngineInFixMode();
+            else                                /* FIX(BUGS.md#116) */
+            {
+                GAM_fn_vSetAllocMode(uwLoadingMode);
+                HMU_fn_vSetActualNormalMemoryBlock(ucNormalBlock);
+                HMU_fn_vSetActualTempMemoryBlock(ucTempBlock);
+            }
             GLI_vDownLoadAllTextures();
+            GLI_vRestoreSnapShotTextures();
             switch (fn_eGetEngineMode())
             {
             case EM_ModeStartingProgram:
@@ -261,14 +294,12 @@ static int fn_bCreateMainDisplayScreen(void)
     return 0;
 }
 
-static int fn_bCreateMainWindow(int bFullScreen)
+static SDL_Window *fn_p_stCreateWindow(int bFullScreen)
 {
     SDL_WindowFlags ulFlags = 0;
     int             iWidth = GLI_fn_lDisplayModeWidth();
     int             iHeight = GLI_fn_lDisplayModeHeight();
 
-    if (!SDL_InitSubSystem(SDL_INIT_VIDEO))
-        return 0;
     if (bFullScreen)
         ulFlags = SDL_WINDOW_BORDERLESS;
     else
@@ -286,7 +317,40 @@ static int fn_bCreateMainWindow(int bFullScreen)
         ulFlags |= SDL_WINDOW_OPENGL;
     else if (GLI_g_p_stDriver->eWindow == GLI_E_WindowVulkan)
         ulFlags |= SDL_WINDOW_VULKAN;
-    gs_p_stWindow = SDL_CreateWindow(C_szTitle, iWidth, iHeight, ulFlags);
+    return SDL_CreateWindow(C_szTitle, iWidth, iHeight, ulFlags);
+}
+
+/* a window is made for one kind of renderer */
+static int fn_bReplaceMainWindow(void)
+{
+    SDL_Window *p_stNew = fn_p_stCreateWindow(GAM_PC_g_bFullScreen);
+    int         iLeft, iTop;
+
+    if (p_stNew == NULL)
+        return 0;
+    if (SDL_GetWindowPosition(gs_p_stWindow, &iLeft, &iTop))
+        SDL_SetWindowPosition(p_stNew, iLeft, iTop);
+    SDL_DestroyWindow(gs_p_stWindow);
+    gs_p_stWindow = p_stNew;
+    SDL_RaiseWindow(gs_p_stWindow);
+    return 1;
+}
+
+int GAM_fn_bGoBackToLastDriver(void)
+{
+    if (gs_p_stLastDriver == NULL)
+        return 0;
+    SDL_LogError(SDL_LOG_CATEGORY_RENDER, "the renderer %s cannot be used, %s goes on", GLI_g_p_stDriver->szName, gs_p_stLastDriver->szName);
+    GLI_g_p_stDriver = gs_p_stLastDriver;
+    gs_p_stLastDriver = NULL;
+    return fn_bReplaceMainWindow();
+}
+
+static int fn_bCreateMainWindow(int bFullScreen)
+{
+    if (!SDL_InitSubSystem(SDL_INIT_VIDEO))
+        return 0;
+    gs_p_stWindow = fn_p_stCreateWindow(bFullScreen);
     if (gs_p_stWindow == NULL)
         return 0;
     GAM_PC_g_bApplicationActive = 1;
@@ -329,6 +393,8 @@ void GAM_fn_vTreatMessages(void)
 
     if (!SDL_IsMainThread())
         return;
+    if (gs_p_stWantedDriver != NULL && !GAM_PC_g_bApplicationRunning && SDL_GetKeyboardFocus() == gs_p_stWindow)
+        GAM_PC_g_bApplicationActive = 1;
     while (SDL_PollEvent(&stEvent))
     {
         switch (stEvent.type)
@@ -337,7 +403,16 @@ void GAM_fn_vTreatMessages(void)
             GAM_PC_g_bApplicationActive = 1;
             break;
         case SDL_EVENT_WINDOW_FOCUS_LOST:
-            GAM_PC_g_bApplicationActive = 0;
+            if (stEvent.window.windowID == SDL_GetWindowID(gs_p_stWindow))
+                GAM_PC_g_bApplicationActive = 0;
+            break;
+        case SDL_EVENT_KEY_DOWN:
+            /* Alt+F11: the next renderer. The game pauses as if another window were in front and goes on with the new one */
+            if (stEvent.key.scancode == SDL_SCANCODE_F11 && (stEvent.key.mod & SDL_KMOD_ALT) && !stEvent.key.repeat && GAM_PC_g_bApplicationRunning)
+            {
+                gs_p_stWantedDriver = GLI_fn_p_stGetNextDriver();
+                GAM_PC_g_bApplicationActive = 0;
+            }
             break;
         case SDL_EVENT_QUIT:
             GAM_fn_vUnclipCursor();

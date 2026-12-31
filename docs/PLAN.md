@@ -157,7 +157,7 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
       It draws menu and levels like Direct3D (2026-12-31, `docs/RENDERER.md`); open: real graphics cards, full screen, then the default
 - [ ] `GliVKvf.dll/`: Vulkan 1.3 beside it, same picture; what both use in `GliShared/`; shaders are files compiled into the driver.
       It draws menu and levels like Direct3D (2026-12-31); open: a real monitor
-- [ ] changing the renderer while the game runs
+- [x] changing the renderer while the game runs (Alt+F11; 2026-12-31)
 - [ ] proof: scenarios unchanged, pictures compared with retail and between the drivers, frame time no worse
 - Later, off by default, the original picture stays frozen: per-pixel light, HDR, shadows and the rest of what Rayman 2 has.
 

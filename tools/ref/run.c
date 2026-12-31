@@ -771,9 +771,11 @@ static void fn_vSendKeys(void)
 
 static void fn_vStageEvents(void)
 {
+    static HWND s_hLast;
     char szClass[32];
 
-    if (gs_lFrame == 1 && GetClassNameA(gs_hGame, szClass, sizeof(szClass)) && !strcmp(szClass, "SDL_app"))
+    /* a new one when the renderer changes */
+    if (gs_hGame != s_hLast && (s_hLast = gs_hGame) != NULL && GetClassNameA(gs_hGame, szClass, sizeof(szClass)) && !strcmp(szClass, "SDL_app"))
     {
         gs_bSDL = TRUE;
         if (!gs_bVisible)
@@ -1131,6 +1133,7 @@ static void WINAPI h_ExitProcess(UINT uiCode)
 }
 
 static void WINAPI h_OutputDebugStringA(const char *sz) { fn_vLog("debug %s", sz); }
+static void WINAPI h_OutputDebugStringW(const WCHAR *wsz) { fn_vLog("debug %ls", wsz); }
 
 static struct { const char *szName; void *pvNew; void **p_pvOld; } gs_a_stHook[] =
 {
@@ -1141,7 +1144,7 @@ static struct { const char *szName; void *pvNew; void **p_pvOld; } gs_a_stHook[]
     { "GetSystemTimeAsFileTime", h_GetSystemTimeAsFileTime }, { "_BinkWait@4", h_BinkWaitReal, (void **)&o_BinkWait },
     { "DirectInput8Create", h_DirectInput8Create, (void **)&o_DirectInput8Create }, { "GetAsyncKeyState", h_GetAsyncKeyState }, { "GetKeyState", h_GetKeyState }, { "SetFocus", h_SetFocus }, { "GetFocus", h_GetFocus }, { "SetCursorPos", h_SetCursorPos }, { "SetForegroundWindow", h_SetForegroundWindow },
     { "SystemParametersInfoA", h_SystemParametersInfoA }, { "ShellExecuteA", h_ShellExecuteA }, { "ShellExecuteW", h_ShellExecuteW }, { "WinExec", h_WinExec },
-    { "CreateProcessA", h_CreateProcessA }, { "OutputDebugStringA", h_OutputDebugStringA },
+    { "CreateProcessA", h_CreateProcessA }, { "OutputDebugStringA", h_OutputDebugStringA }, { "OutputDebugStringW", h_OutputDebugStringW },
     { "RegOpenKeyExA", h_RegOpenKeyExA, (void **)&o_RegOpenKeyExA },
     { "RegQueryValueExA", h_RegQueryValueExA, (void **)&o_RegQueryValueExA },
     { "RegCloseKey", h_RegCloseKey, (void **)&o_RegCloseKey }, { "CreateFileA", h_CreateFileA, (void **)&o_CreateFileA },

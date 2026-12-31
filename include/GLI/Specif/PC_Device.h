@@ -20,7 +20,7 @@ extern ACP_tdxBool GLI_g_bTexturesCompressed;
 
 extern char GLI_g_szSnapShotFormat[];
 
-void GLI_vCreateDevice(void *hWindow, long bFullScreen, unsigned long ulWidth, unsigned long ulHeight, unsigned long ulBPP);
+void GLI_vCreateDevice(long bFullScreen, unsigned long ulWidth, unsigned long ulHeight, unsigned long ulBPP);
 void GLI_vCloseDevice(void);
 void GLI_vClearDevice(BOOL bClearZBuffer, BOOL bClearTarget, unsigned long ulColor);
 void GLI_vClearZBuffer(long lParam1, long lParam2, long lParam3, long lParam4);

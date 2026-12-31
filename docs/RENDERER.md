@@ -86,6 +86,15 @@ Step 3, state of 2026-12-31: the Vulkan 1.3 driver draws everything the sessions
 - Album as with OpenGL: mean difference at most 0.05 of 255.
 - Not tested: a real monitor, a window whose size changes.
 
+Step 4, state of 2026-12-31: changing the renderer while the game runs. Alt+F11 takes the next one of the list and writes it to `Ubi.ini`.
+- It goes the way the game has for full screen when another window was in front: pause, release everything, make it anew, go on
+  (`GAM_fn_iRestoreApplication`). In between the window is replaced, since one is made for one kind of renderer.
+- A renderer that cannot begin gives way to the one before it (`GAM_fn_bGoBackToLastDriver`); `Ubi.ini` keeps that one.
+- Compared with a run that stays on Direct3D 8, every 20th picture: Direct3D, OpenGL, Vulkan, Direct3D in a level, in a window and in full screen, and
+  with Vulkan missing: all equal. With the album open: equal but for the filter of the photos (0.04 of 255). During the video: some pictures later.
+- Direct3D counts what was not released when its device goes (a warning in the log): nothing.
+- That way had two bugs of retail (115, 116).
+
 ## To watch
 - Textures with a palette: only the water circles and the heat haze have them, and no level of the game holds the textures that start these
   effects (`watereffect`, `_heatfx`; searched in all of `Gamedatabin`). The code stays, no session can test it.

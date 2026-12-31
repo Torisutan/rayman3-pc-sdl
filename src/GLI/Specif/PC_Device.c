@@ -32,6 +32,8 @@
 #include "GLI/Specif/PC_FireFx.h"
 #include "GLI/Specif/PC_GrassFx.h"
 #include "GLI/Specif/PC_WaterFx.h"
+#include "RM3/Specif/PC_gameitf.h"
+#include "RM3/Specif/sdl_gameitf.h"
 
 #define GLI_C_lNbFrameRates 60
 long                         GLI_g_lDeviceIsFullScreen = 1;
@@ -61,7 +63,7 @@ char                 GLI_g_szSnapShotFormat[] = "Bmp";
 struct FIL_tdstGF_   GLI_g_stSnapShot;
 
 
-static ACP_tdxBool GLI_bCreateDriverDevice(void *hWindow, long bFullScreen, unsigned long ulWidth, unsigned long ulHeight, long lBPP);
+static ACP_tdxBool GLI_bCreateDriverDevice(long bFullScreen, unsigned long ulWidth, unsigned long ulHeight, long lBPP);
 void __cdecl GLI_vEnd2DSpritesWithUVs(void);
 
 static __inline long GLI_lGetTextureEffect(char* p_szName)
@@ -84,7 +86,7 @@ static __inline long GLI_lGetTextureEffect(char* p_szName)
     return GLI_C_lTextureEffectNone;
 }
 
-void GLI_vCreateDevice(void *hWindow, long bFullScreen, unsigned long ulWidth, unsigned long ulHeight, unsigned long ulBPP)
+void GLI_vCreateDevice(long bFullScreen, unsigned long ulWidth, unsigned long ulHeight, unsigned long ulBPP)
 {
 
     GAM_fn_vPushAllocMode(0);
@@ -99,8 +101,11 @@ void GLI_vCreateDevice(void *hWindow, long bFullScreen, unsigned long ulWidth, u
     GAM_fn_vPopAllocMode();
     memset(GLI_BIG_GLOBALS->p_stSortedDrawList, 0, sizeof(struct GLI_tdstDrawList_));
     GLI_vResetDrawLists();
-    if (!GLI_bCreateDriverDevice(hWindow, bFullScreen, ulWidth, ulHeight, ulBPP))      /* FIX(BUGS.md#114) */
+    while (!GLI_bCreateDriverDevice(bFullScreen, ulWidth, ulHeight, ulBPP))     /* FIX(BUGS.md#114) */
     {
+        GLI_g_p_stDriver->vReleaseDevice();
+        if (GAM_fn_bGoBackToLastDriver())
+            continue;
         Erm_fn_vShowError("Rayman 3 Error", "Rayman 3 cannot draw with this graphics card, its driver or the display mode chosen (Gli_Mode and Renderer in Ubi.ini).");
         exit(-1);
     }
@@ -110,7 +115,7 @@ void GLI_vCreateDevice(void *hWindow, long bFullScreen, unsigned long ulWidth, u
     GLI_g_p_stDriver->vSetViewport(0, 0, ulWidth, ulHeight);
 }
 
-static ACP_tdxBool GLI_bCreateDriverDevice(void *hWindow, long bFullScreen, unsigned long ulWidth, unsigned long ulHeight, long lBPP)
+static ACP_tdxBool GLI_bCreateDriverDevice(long bFullScreen, unsigned long ulWidth, unsigned long ulHeight, long lBPP)
 {
     struct GLI_tdstDriverDevice_ stDevice;
     long i;
@@ -140,7 +145,7 @@ static ACP_tdxBool GLI_bCreateDriverDevice(void *hWindow, long bFullScreen, unsi
             lBPP = GLI_g_lDeviceBPP;
     }
 
-    stDevice.hWindow = hWindow;
+    stDevice.hWindow = GAM_fn_hGetMainWindow();
     stDevice.ulAdapter = GLI_g_ulAdapter;
     stDevice.ulWidth = ulWidth;
     stDevice.ulHeight = ulHeight;

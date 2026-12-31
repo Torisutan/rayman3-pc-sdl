@@ -77,7 +77,7 @@ void GLI_xInitGli(void)
             GLI_vActivateEffects(GLI_C_lAllEffects, TRUE);
             GLI_vAllowEffects(GLI_C_lAllEffects, TRUE);
         }
-        GLI_vCreateDevice(GAM_fn_hGetMainWindow(), GLI_fn_lIsFullScreenMode(), GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight(), GLI_fn_lDisplayModeBPP());
+        GLI_vCreateDevice(GLI_fn_lIsFullScreenMode(), GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight(), GLI_fn_lDisplayModeBPP());
         GLI_g_lFirstInit = 0;
         if (GLI_g_stCaps.fRefreshRate < 40.0f || GLI_g_stCaps.fRefreshRate >= 210.0f)
             GLI_g_stCaps.fRefreshRate = 60.0f;

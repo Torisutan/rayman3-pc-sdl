@@ -412,5 +412,6 @@ extern const GLI_tdstDriver GLI_g_stDriverVK;       /* GliVKvf.dll/ */
 #endif
 extern const GLI_tdstDriver *GLI_g_p_stDriver;      /* the one in use */
 void GLI_fn_vSelectDriver(const char *szName);      /* before the window is made; a name nobody has changes nothing */
+const GLI_tdstDriver *GLI_fn_p_stGetNextDriver(void);       /* the one after the one in use, the first after the last */
 
 #endif

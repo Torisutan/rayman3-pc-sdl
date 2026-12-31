@@ -33,9 +33,71 @@ void __cdecl GLI_fn_vOpenBigFileTextures(char *p_szArchivePath)
     }
 }
 
+/* the pictures of the album: the materials that show them and their files */
+#define GLI_C_lNbSnapShots 2
+static ACP_tdxHandleOfMaterial gs_a_hSnapShots[GLI_C_lNbSnapShots];
+static char gs_a_szSnapShots[GLI_C_lNbSnapShots][260];
+
+/* hMaterial NULL: a free one */
+static long GLI_lFindSnapShot(ACP_tdxHandleOfMaterial hMaterial)
+{
+    long i;
+
+    for (i = 0; i < GLI_C_lNbSnapShots && gs_a_hSnapShots[i] != hMaterial; i++)
+        ;
+    return i;
+}
+
+static void GLI_vRememberSnapShot(ACP_tdxHandleOfMaterial hMaterial, char *p_szFileName)
+{
+    long lSnapShot = GLI_lFindSnapShot(hMaterial);
+
+    if (lSnapShot == GLI_C_lNbSnapShots)
+        lSnapShot = GLI_lFindSnapShot(NULL);
+    if (lSnapShot == GLI_C_lNbSnapShots)
+        return;
+    gs_a_hSnapShots[lSnapShot] = hMaterial;
+    sprintf(gs_a_szSnapShots[lSnapShot], "%.259s", p_szFileName);
+}
+
+/* FIX(BUGS.md#115): before the device goes */
+void GLI_vReleaseSnapShotTextures(void)
+{
+    struct GLI_tdstTexture_ *p_stTexture;
+    long i;
+
+    for (i = 0; i < GLI_C_lNbSnapShots; i++)
+    {
+        p_stTexture = gs_a_hSnapShots[i] != NULL ? GLI_Material_fn_hGetTexture(gs_a_hSnapShots[i], 0) : NULL;
+        if (p_stTexture != NULL && p_stTexture->p_stSpecParam != NULL)
+        {
+            GLI_g_p_stDriver->vReleaseTexture(p_stTexture->p_stSpecParam);
+            p_stTexture->p_stSpecParam = NULL;
+        }
+    }
+}
+
+void GLI_vRestoreSnapShotTextures(void)
+{
+    struct GLI_tdstTexture_ *p_stTexture;
+    unsigned long ulWidth, ulHeight;
+    long i;
+
+    for (i = 0; i < GLI_C_lNbSnapShots; i++)
+    {
+        p_stTexture = gs_a_hSnapShots[i] != NULL ? GLI_Material_fn_hGetTexture(gs_a_hSnapShots[i], 0) : NULL;
+        if (p_stTexture != NULL && p_stTexture->p_stSpecParam == NULL)
+            p_stTexture->p_stSpecParam = GLI_g_p_stDriver->p_stLoadTextureFromFile(gs_a_szSnapShots[i], &ulWidth, &ulHeight);
+    }
+}
+
 void GLI_vDeleteMaterialAndTexture(ACP_tdxHandleOfMaterial hMaterial)
 {
     struct GLI_tdstTexture_ *p_stTexture;
+    long lSnapShot = GLI_lFindSnapShot(hMaterial);
+
+    if (lSnapShot != GLI_C_lNbSnapShots)
+        gs_a_hSnapShots[lSnapShot] = NULL;
 
     p_stTexture = GLI_Material_fn_hGetTexture(hMaterial, 0);
     if (p_stTexture != NULL)
@@ -66,7 +128,8 @@ BOOL GLI_bLoadSnapShotTexture(char *p_szFileName, ACP_tdxHandleOfMaterial *p_hMa
             p_stTexture = GLI_Material_fn_hGetTexture(*p_hMaterial, 0);
             if (p_stTexture != NULL)
             {
-                GLI_g_p_stDriver->vReleaseTexture(p_stTexture->p_stSpecParam);
+                if (p_stTexture->p_stSpecParam != NULL)
+                    GLI_g_p_stDriver->vReleaseTexture(p_stTexture->p_stSpecParam);
                 p_stTexture->p_stSpecParam = NULL;
                 TMP_M_Free(p_stTexture);
             }
@@ -75,6 +138,7 @@ BOOL GLI_bLoadSnapShotTexture(char *p_szFileName, ACP_tdxHandleOfMaterial *p_hMa
         GLI_Material_fn_lSetTexture(*p_hMaterial, 0, p_stTexture);
         p_stTexture->p_stSpecParam = p_stDriverTexture;
         p_stTexture->ucIsLoaded = TRUE;
+        GLI_vRememberSnapShot(*p_hMaterial, p_szFileName);
         return TRUE;
     }
     if (*p_hMaterial != NULL)

@@ -1,5 +1,6 @@
 /* PC_DriverD3D8.c : the driver that passes everything on to Direct3D 8, as retail did */
 #include <string.h>
+#include <SDL3/SDL_log.h>
 #include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/DispMode.h"
@@ -88,14 +89,23 @@ static ACP_tdxBool fn_bCreateDevice(struct GLI_tdstDriverDevice_ *p_stDevice)
 /* until nothing holds them any more: full screen can only begin again when the old device is really gone */
 static void fn_vReleaseDevice(void)
 {
-    gs_p_stDevice->lpVtbl->EndScene(gs_p_stDevice);
-    gs_p_stBackBuffer->lpVtbl->Release(gs_p_stBackBuffer);
-    gs_p_stBackBuffer = NULL;
-    while (gs_p_stDevice->lpVtbl->Release(gs_p_stDevice) != 0)
-        ;
-    gs_p_stDevice = NULL;
-    while (gs_p_stD3D->lpVtbl->Release(gs_p_stD3D) != 0)
-        ;
+    unsigned long ulNbLeft;
+
+    if (gs_p_stDevice != NULL)
+    {
+        gs_p_stDevice->lpVtbl->EndScene(gs_p_stDevice);
+        gs_p_stBackBuffer->lpVtbl->Release(gs_p_stBackBuffer);
+        gs_p_stBackBuffer = NULL;
+        ulNbLeft = gs_p_stDevice->lpVtbl->Release(gs_p_stDevice);
+        if (ulNbLeft != 0)
+            SDL_LogWarn(SDL_LOG_CATEGORY_RENDER, "Direct3D: %lu textures and buffers were never released", ulNbLeft);
+        while (ulNbLeft != 0)
+            ulNbLeft = gs_p_stDevice->lpVtbl->Release(gs_p_stDevice);
+        gs_p_stDevice = NULL;
+    }
+    if (gs_p_stD3D != NULL)
+        while (gs_p_stD3D->lpVtbl->Release(gs_p_stD3D) != 0)
+            ;
     gs_p_stD3D = NULL;
 }
 
