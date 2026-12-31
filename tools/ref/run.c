@@ -298,6 +298,7 @@ static BOOL gs_bVirtual;
 static DWORD gs_dwMainThread;
 static __int64 gs_i64Clock;             /* 10 MHz */
 
+static long gs_lTimesFirst = -1, gs_lTimesLast = -2;        /* R3_TIMES=FIRST-LAST: who asks for the time in these pictures */
 static BOOL fn_bMain(void) { return GetCurrentThreadId() == gs_dwMainThread || !gs_dwMainThread; }
 static long gs_lLooks, gs_lLooksFrame;
 /* Once the game shows pictures a look moves the clock only when there were very many in one picture, so that something waits for it: how
@@ -330,7 +331,14 @@ static DWORD WINAPI h_GetTickCount(void) { return gs_bVirtual ? (DWORD)(fn_i64Lo
 static void WINAPI h_GetSystemTimeAsFileTime(FILETIME *p)
 {
     if (gs_bVirtual)
+    {
         *(__int64 *)p = 126890000000000000i64 + fn_i64Look(0);      /* in February 2003 */
+        if (gs_lFrame >= gs_lTimesFirst && gs_lFrame <= gs_lTimesLast)
+        {
+            fn_vLog("time %lu, looks %ld", (DWORD)(gs_i64Clock / 10), gs_lLooks);
+            fn_vLogStack((DWORD *)&p);
+        }
+    }
     else
         GetSystemTimeAsFileTime(p);
 }
@@ -1237,6 +1245,10 @@ BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, void *pvUnused)
         gs_bSkip = GetEnvironmentVariableA("R3_SKIP", szValue, sizeof(szValue)) != 0;
         if (GetEnvironmentVariableA("R3_FRAMES", szValue, sizeof(szValue)))
             gs_lEnd = atol(szValue);
+        if (GetEnvironmentVariableA("R3_TIMES", szValue, sizeof(szValue)))
+            sscanf(szValue, "%ld-%ld", &gs_lTimesFirst, &gs_lTimesLast);
+        if (GetEnvironmentVariableA("R3_CLOCK", szValue, sizeof(szValue)))       /* the clock starts that many microseconds later (or earlier) */
+            gs_i64Clock = atol(szValue) * 10;
         gs_bVirtual = !GetEnvironmentVariableA("R3_REAL_TIME", szValue, sizeof(szValue));
         if (GetEnvironmentVariableA("R3_KEYS", gs_szKeys, sizeof(gs_szKeys)))
         {

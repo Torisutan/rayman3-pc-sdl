@@ -100,6 +100,17 @@ Step 4, state of 2026-12-31: changing the renderer while the game runs. Alt+F11 
 - Direct3D counts what was not released when its device goes (a warning in the log): nothing.
 - That way had two bugs of retail (115, 116).
 
+Proof, 2026-12-31: all 61 levels, 1000 pictures each with Direct3D 8, OpenGL and Vulkan (software renderers), every 20th from picture 700 on compared.
+All ran to the end. Counted are pixels that differ by more than 8 of 255, in the worst picture of a level:
+- 55 levels: at most 0.11 %, 46 of them at most 0.02 %.
+- `sk8_00`, `sk8_10`, `sk8_20` (up to 58 %, pulsing light) and `staff` (3.3 %, dance and spotlights): two runs with Direct3D differ from each other just
+  as much (20, 39, 56 and 3.4 %).
+- `wood_50` (0.4 %, one picture): Globox's mouth while he speaks. Not repeated with Direct3D; `moor_19` showed the same.
+- `knaar_70` (1.7 %, sparks and flames of the torches): repeated, the three are alike. It strays by itself: of three Direct3D runs with the clock 0.1 ms
+  earlier (`R3_CLOCK=-100`) one differs from the other two by 1.6 %. What strays is not known; not the start value of `rand`, which was the same.
+- Milliseconds a picture in the level (`moves`, 1100 pictures, one figure for each run), no waiting for the
+  monitor. Intel UHD Graphics: Direct3D 8 8.1 and 7.1, OpenGL 4.7 and 5.0, Vulkan 1.6. NVIDIA GeForce MX130: Vulkan 2.2 and 2.0.
+
 ## To watch
 - Textures with a palette: only the water circles and the heat haze have them, and no level of the game holds the textures that start these
   effects (`watereffect`, `_heatfx`; searched in all of `Gamedatabin`). The code stays, no session can test it.
