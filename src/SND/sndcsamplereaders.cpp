@@ -31,7 +31,7 @@ void usnd::CMpegSource::fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int
     {
         ro_Data.m_uiNbSamples = 0;
         if (pi_End)
-            *pi_End = 1;
+            *pi_End = E_PullEnd;
     }
 }
 
@@ -117,7 +117,7 @@ void usnd::CAdpcmSource::fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, in
             m_uiPos += uiNb;
             bEnd = iResult == CAdpcmDecoder::E_End || m_uiPos == m_uiNbSamples;
             if (pi_End)
-                *pi_End = bEnd ? 1 : 0;
+                *pi_End = bEnd ? E_PullEnd : E_PullMore;
             uiNbDone += uiNb;
         }
         ro_Data.m_uiNbSamples = uiNbDone;
@@ -126,7 +126,7 @@ void usnd::CAdpcmSource::fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, in
     {
         ro_Data.m_uiNbSamples = 0;
         if (pi_End)
-            *pi_End = 1;
+            *pi_End = E_PullEnd;
     }
 }
 
@@ -161,7 +161,7 @@ void usnd::CPcmSource::fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int 
         m_uiPos = m_poFlow->fv_bIsEnd() ? m_uiNbSamples : m_uiPos + uiNb;
     }
     if (pi_End)
-        *pi_End = m_uiPos == m_uiNbSamples ? 1 : 0;
+        *pi_End = m_uiPos == m_uiNbSamples ? E_PullEnd : E_PullMore;
     ro_Data.m_uiNbSamples = uiNb;
 }
 

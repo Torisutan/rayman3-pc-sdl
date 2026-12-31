@@ -3,37 +3,37 @@
 
 using namespace usnd;
 
-unsigned int          DAT_005d2254 = usnd_uiCreateCritSect();
-CUnknownFile0        *DAT_005d2258 = NULL;
-unsigned int          DAT_005d225c = 0;
-unsigned int          DAT_005ba404 = 6;
+unsigned int          g_uiFileCacheCritSect = usnd_uiCreateCritSect();
+CCachedFile        *g_poFirstCachedFile = NULL;
+unsigned int          g_uiNbCachedFiles = 0;
+unsigned int          g_uiNbMaxCachedFiles = 6;
 
-usnd::CUnknownFile0::CUnknownFile0(const char *czName, const char *czMode, FILE *p_File)
+usnd::CCachedFile::CCachedFile(const char *czName, const char *czMode, FILE *p_File)
     : m_poNext(NULL), m_strName(czName), m_strMode(czMode), m_pFile(p_File), m_bStarted(true)
 {
 }
 
-usnd::CUnknownFile0::~CUnknownFile0()
+usnd::CCachedFile::~CCachedFile()
 {
     SND_fn_iCloseFile(m_pFile);
 }
 
-CUnknownFile0 *usnd::FUN_00426d60(const char *czName, const char *czMode)
+CCachedFile *usnd::fn_poOpenCachedFile(const char *czName, const char *czMode)
 {
-    usnd_vEnterCritSect(DAT_005d2254);
+    usnd_vEnterCritSect(g_uiFileCacheCritSect);
 
-    CUnknownFile0 *po_File = DAT_005d2258;
+    CCachedFile *po_File = g_poFirstCachedFile;
 
     if (po_File)
     {
-        if (po_File->FUN_00426f00(czName, czMode))
-            DAT_005d2258 = po_File->m_poNext;
+        if (po_File->f_bIsFile(czName, czMode))
+            g_poFirstCachedFile = po_File->m_poNext;
         else
         {
-            CUnknownFile0 *po_Prev = po_File;
+            CCachedFile *po_Prev = po_File;
 
             po_File = po_File->m_poNext;
-            while (po_File && !po_File->FUN_00426f00(czName, czMode))
+            while (po_File && !po_File->f_bIsFile(czName, czMode))
             {
                 po_Prev = po_File;
                 po_File = po_File->m_poNext;
@@ -44,23 +44,23 @@ CUnknownFile0 *usnd::FUN_00426d60(const char *czName, const char *czMode)
     }
     if (po_File)
     {
-        DAT_005d225c--;
+        g_uiNbCachedFiles--;
         po_File->m_poNext = NULL;
     }
     else
     {
         FILE *p_File = SND_fn_pOpenFile(czName, czMode);
 
-        po_File = p_File ? new CUnknownFile0(czName, czMode, p_File) : NULL;
+        po_File = p_File ? new CCachedFile(czName, czMode, p_File) : NULL;
     }
-    usnd_vLeaveCritSect(DAT_005d2254);
+    usnd_vLeaveCritSect(g_uiFileCacheCritSect);
     return po_File;
 }
 
-int usnd::FUN_00426e20(CUnknownFile0 *po_File)
+int usnd::fn_iCloseCachedFile(CCachedFile *po_File)
 {
-    usnd_vEnterCritSect(DAT_005d2254);
-    if (!DAT_005ba404)
+    usnd_vEnterCritSect(g_uiFileCacheCritSect);
+    if (!g_uiNbMaxCachedFiles)
     {
         if (po_File)
             delete po_File;
@@ -68,14 +68,14 @@ int usnd::FUN_00426e20(CUnknownFile0 *po_File)
     else
     {
         po_File->m_bStarted = false;
-        if (DAT_005d225c == DAT_005ba404)
+        if (g_uiNbCachedFiles == g_uiNbMaxCachedFiles)
         {
-            CUnknownFile0 *po_Last = DAT_005d2258;
+            CCachedFile *po_Last = g_poFirstCachedFile;
 
             if (!po_Last->m_poNext)
             {
                 delete po_Last;
-                DAT_005d2258 = NULL;
+                g_poFirstCachedFile = NULL;
             }
             else
             {
@@ -86,15 +86,15 @@ int usnd::FUN_00426e20(CUnknownFile0 *po_File)
             }
         }
         else
-            DAT_005d225c++;
-        po_File->m_poNext = DAT_005d2258;
-        DAT_005d2258 = po_File;
+            g_uiNbCachedFiles++;
+        po_File->m_poNext = g_poFirstCachedFile;
+        g_poFirstCachedFile = po_File;
     }
-    usnd_vLeaveCritSect(DAT_005d2254);
+    usnd_vLeaveCritSect(g_uiFileCacheCritSect);
     return 0;
 }
 
-bool usnd::CUnknownFile0::FUN_00426f00(const char *czName, const char *czMode)
+bool usnd::CCachedFile::f_bIsFile(const char *czName, const char *czMode)
 {
     if (m_strMode == czMode && m_strName == czName)
         return true;

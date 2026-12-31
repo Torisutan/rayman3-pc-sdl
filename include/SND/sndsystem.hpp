@@ -3,9 +3,9 @@
 
 #include <windows.h>
 
-struct sUnknownDS1
+struct sUsndParams
 {
-    sUnknownDS1(HWND hWnd);
+    sUsndParams(HWND hWnd);
     HWND           m_hWnd;
     int            m_iFormat;
     unsigned int   m_uiNbChannels;
@@ -16,8 +16,8 @@ struct sUnknownDS1
     unsigned int   m_uiReadAheadTime;
 };
 
-void FUN_0040b430(const sUnknownDS1 *p_stParams);
-void FUN_0040b4a0(void);
-extern "C" void FUN_0040b4b0(void);
+void usnd_vInitSystem(const sUsndParams *p_stParams);
+void usnd_vDesInitSystem(void);
+extern "C" void usnd_vUpdateSystem(void);
 
 #endif

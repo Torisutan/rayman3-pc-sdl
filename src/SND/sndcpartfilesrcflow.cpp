@@ -3,7 +3,7 @@
 using namespace usnd;
 
 usnd::CPartFileSrcFlow::CPartFileSrcFlow(const char *czName, unsigned int uiBegin, unsigned int uiSize)
-    : m_poFile(FUN_00426d60(czName, "rb")), m_uiBegin(uiBegin), m_uiSize(uiSize), m_uiPos(0)
+    : m_poFile(fn_poOpenCachedFile(czName, "rb")), m_uiBegin(uiBegin), m_uiSize(uiSize), m_uiPos(0)
 {
     if (m_poFile)
         m_poFile->f_uiSeek(uiBegin, SEEK_SET);
@@ -12,7 +12,7 @@ usnd::CPartFileSrcFlow::CPartFileSrcFlow(const char *czName, unsigned int uiBegi
 usnd::CPartFileSrcFlow::~CPartFileSrcFlow()
 {
     if (m_poFile)
-        FUN_00426e20(m_poFile);
+        fn_iCloseCachedFile(m_poFile);
 }
 
 unsigned int usnd::CPartFileSrcFlow::fv_uiRead(void *pv_Data, unsigned int uiSize, unsigned int uiCount)

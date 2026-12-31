@@ -8,13 +8,13 @@
 
 namespace usnd
 {
-class CUnknownFile0
+class CCachedFile
 {
 public:
     SND_M_UsndNewDelete
-    CUnknownFile0(const char *czName, const char *czMode, FILE *p_File);
-    ~CUnknownFile0();
-    bool FUN_00426f00(const char *czName, const char *czMode);
+    CCachedFile(const char *czName, const char *czMode, FILE *p_File);
+    ~CCachedFile();
+    bool f_bIsFile(const char *czName, const char *czMode);
 
     void f_vStart(int iFrom)
     {
@@ -39,15 +39,15 @@ public:
         f_vStart(SEEK_SET);
         return SND_fn_uiReadFile(pv_Data, uiSize, uiCount, m_pFile);
     }
-    CUnknownFile0 *m_poNext;
+    CCachedFile *m_poNext;
     sstring        m_strName;
     sstring        m_strMode;
     FILE          *m_pFile;
     bool           m_bStarted;
 };
 
-CUnknownFile0 *FUN_00426d60(const char *czName, const char *czMode);
-int FUN_00426e20(CUnknownFile0 *po_File);
+CCachedFile *fn_poOpenCachedFile(const char *czName, const char *czMode);
+int fn_iCloseCachedFile(CCachedFile *po_File);
 
 class CPartFileSrcFlow : public CSrcFlow
 {
@@ -59,7 +59,7 @@ public:
     virtual unsigned int fv_uiSetPos(int iOffset, ESEEKMODE e_Mode);
     virtual bool fv_bIsEnd(void);
     virtual unsigned int fv_uiRead(void *pv_Data, unsigned int uiSize, unsigned int uiCount);
-    CUnknownFile0 *m_poFile;
+    CCachedFile *m_poFile;
     unsigned int   m_uiBegin;
     unsigned int   m_uiSize;
     unsigned int   m_uiPos;

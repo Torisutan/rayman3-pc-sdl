@@ -38,7 +38,7 @@ bool usnd::CPCStaticSample::fv_bUnknown48(void)
 
     const sSampleFormat stFormat = m_poSamples->f_oGetFormat();         /* FIX(BUGS.md#19) */
     CWaveBlock stData(pvData, stFormat, m_poSamples->f_uiGetNbSamples());
-    int iEnd = 0;
+    int iEnd = E_PullMore;
 
     m_poSource->fv_vPull(stData, m_uiSourceOutput, &iEnd);
     if (stData.f_uiGet())

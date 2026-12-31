@@ -1,28 +1,26 @@
 #include "SND/sndsampledata.hpp"
 #include "SND/sndthread.hpp"
-#include <windows.h>
+#include "SND/Specif/PC_Thread.hpp"
 
 using namespace usnd;
 
-unsigned int  usnd::CUnknownSmp9::ms_uiCritSect = usnd_uiCreateCritSect();
-CUnknownSmp9 *usnd::CUnknownSmp9::ms_poNew = NULL;
-CUnknownSmp9 *usnd::CUnknownSmp9::ms_poFirst = NULL;
-bool          usnd::CUnknownSmp9::ms_bThread = false;
+#define C_uiReadAheadPeriod 16      /* milliseconds */
 
-DWORD WINAPI FUN_0041a460(void *pv_Param);
+unsigned int  usnd::CReadAheadThreadBuffer::ms_uiCritSect = usnd_uiCreateCritSect();
+CReadAheadThreadBuffer *usnd::CReadAheadThreadBuffer::ms_poNew = NULL;
+CReadAheadThreadBuffer *usnd::CReadAheadThreadBuffer::ms_poFirst = NULL;
+bool          usnd::CReadAheadThreadBuffer::ms_bThread = false;
 
-usnd::CUnknownSmp9::CUnknownSmp9(const sSampleFormat &ro_Format, unsigned int uiNbSamples, CBaseSource *po_Source)
+static unsigned long __stdcall fn_ulReadAheadThread(void *pv_Param);
+
+usnd::CReadAheadThreadBuffer::CReadAheadThreadBuffer(const sSampleFormat &ro_Format, unsigned int uiNbSamples, CBaseSource *po_Source)
     : m_uiCritSect(usnd_uiCreateCritSect()), m_p_ucBuffer((unsigned char *)usnd_malloc(ro_Format.m_uwNbBlockBytes * uiNbSamples)),
       m_p_ucEnd(m_p_ucBuffer + ro_Format.m_uwNbBlockBytes * uiNbSamples), m_p_ucRead(m_p_ucBuffer), m_p_ucWrite(m_p_ucBuffer), m_uiNbBytes(0),
-      m_bEnd(false), m_bToDelete(false), m_uiPos(0xFFFFFFFF), m_poSource(po_Source), m_oFormat(ro_Format), m_poNext(NULL)
+      m_bEnd(false), m_bToDelete(false), m_uiPos(C_uiNoNewPos), m_poSource(po_Source), m_oFormat(ro_Format), m_poNext(NULL)
 {
     if (!ms_bThread)
     {
-        DWORD ulId;
-        HANDLE hThread = CreateThread(NULL, 4000, FUN_0041a460, NULL, CREATE_SUSPENDED, &ulId);
-
-        SetThreadPriority(hThread, THREAD_PRIORITY_ABOVE_NORMAL);
-        ResumeThread(hThread);
+        SND_fn_vStartThread(fn_ulReadAheadThread, NULL);
         ms_bThread = true;
     }
     usnd_vEnterCritSect(ms_uiCritSect);
@@ -32,7 +30,7 @@ usnd::CUnknownSmp9::CUnknownSmp9(const sSampleFormat &ro_Format, unsigned int ui
     usnd_vLeaveCritSect(ms_uiCritSect);
 }
 
-usnd::CUnknownSmp9::~CUnknownSmp9()
+usnd::CReadAheadThreadBuffer::~CReadAheadThreadBuffer()
 {
     if (m_poSource)
         delete m_poSource;
@@ -40,74 +38,75 @@ usnd::CUnknownSmp9::~CUnknownSmp9()
     usnd_vDeleteCritSect(m_uiCritSect);
 }
 
-void usnd::CUnknownSmp9::FUN_0041a350(void)
+void usnd::CReadAheadThreadBuffer::f_vAskToDelete(void)
 {
     m_bToDelete = true;
 }
 
-void usnd::CUnknownSmp9::fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int *pi_End)
+void usnd::CReadAheadThreadBuffer::fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int *pi_End)
 {
+    usnd_vEnterCritSect(m_uiCritSect);          /* FIX(BUGS.md#96): held while the bytes are taken */
+
     unsigned int uiPart = m_uiNbBytes;
     unsigned int uiSize = ro_Data.m_p_stFormat->m_uwNbBlockBytes * ro_Data.m_uiNbSamples;
 
     if (uiSize < uiPart)
         uiPart = uiSize;
-    FUN_0041a550((unsigned char *)ro_Data.m_pvData, uiPart);
+    f_vTakeBytes((unsigned char *)ro_Data.m_pvData, uiPart);
     ro_Data.m_uiNbSamples = uiPart / m_oFormat.m_uwNbBlockBytes;
-    usnd_vEnterCritSect(m_uiCritSect);
     m_uiNbBytes -= uiPart;
     if (pi_End)
     {
         if (m_bEnd && !m_uiNbBytes)
-            *pi_End = 1;
+            *pi_End = E_PullEnd;
         else if (!m_uiNbBytes)
-            *pi_End = 2;
+            *pi_End = E_PullLate;
         else
-            *pi_End = 0;
+            *pi_End = E_PullMore;
     }
     usnd_vLeaveCritSect(m_uiCritSect);
 }
 
-unsigned int usnd::CUnknownSmp9::fv_uiSetPos(unsigned int uiPos)
+unsigned int usnd::CReadAheadThreadBuffer::fv_uiSetPos(unsigned int uiPos)
 {
-    usnd_vEnterCritSect(ms_uiCritSect);
+    /* FIX(BUGS.md#96): the lock of the buffer, not that of the list; the thread sets m_p_ucWrite, it may be filling */
+    usnd_vEnterCritSect(m_uiCritSect);
     m_p_ucRead = m_p_ucBuffer;
-    m_p_ucWrite = m_p_ucBuffer;
     m_uiPos = uiPos;
     m_uiNbBytes = 0;
     m_bEnd = false;
-    usnd_vLeaveCritSect(ms_uiCritSect);
+    usnd_vLeaveCritSect(m_uiCritSect);
     return uiPos;
 }
 
-const sSampleFormat &usnd::CUnknownSmp9::FUN_0041a450(void)
+const sSampleFormat &usnd::CReadAheadThreadBuffer::f_roGetBufferFormat(void)
 {
     return m_oFormat;
 }
 
-DWORD WINAPI FUN_0041a460(void *pv_Param)
+static unsigned long __stdcall fn_ulReadAheadThread(void *pv_Param)
 {
     for (;;)
     {
-        usnd_vEnterCritSect(CUnknownSmp9::ms_uiCritSect);
-        if (CUnknownSmp9::ms_poNew)
+        usnd_vEnterCritSect(CReadAheadThreadBuffer::ms_uiCritSect);
+        if (CReadAheadThreadBuffer::ms_poNew)
         {
-            CUnknownSmp9 *po_Last = CUnknownSmp9::ms_poNew;
+            CReadAheadThreadBuffer *po_Last = CReadAheadThreadBuffer::ms_poNew;
 
             while (po_Last->m_poNext)
                 po_Last = po_Last->m_poNext;
-            po_Last->m_poNext = CUnknownSmp9::ms_poFirst;
-            CUnknownSmp9::ms_poFirst = CUnknownSmp9::ms_poNew;
-            CUnknownSmp9::ms_poNew = NULL;
+            po_Last->m_poNext = CReadAheadThreadBuffer::ms_poFirst;
+            CReadAheadThreadBuffer::ms_poFirst = CReadAheadThreadBuffer::ms_poNew;
+            CReadAheadThreadBuffer::ms_poNew = NULL;
         }
-        usnd_vLeaveCritSect(CUnknownSmp9::ms_uiCritSect);
+        usnd_vLeaveCritSect(CReadAheadThreadBuffer::ms_uiCritSect);
 
-        CUnknownSmp9 *po_Prev = NULL;
-        CUnknownSmp9 *po_Buffer = CUnknownSmp9::ms_poFirst;
+        CReadAheadThreadBuffer *po_Prev = NULL;
+        CReadAheadThreadBuffer *po_Buffer = CReadAheadThreadBuffer::ms_poFirst;
 
         while (po_Buffer)
         {
-            if (po_Buffer->FUN_0041a520())
+            if (po_Buffer->f_bUpdateBuffer())
             {
                 po_Prev = po_Buffer;
                 po_Buffer = po_Buffer->m_poNext;
@@ -117,19 +116,19 @@ DWORD WINAPI FUN_0041a460(void *pv_Param)
                 if (po_Prev)
                     po_Prev->m_poNext = po_Buffer->m_poNext;
                 else
-                    CUnknownSmp9::ms_poFirst = po_Buffer->m_poNext;
+                    CReadAheadThreadBuffer::ms_poFirst = po_Buffer->m_poNext;
                 delete po_Buffer;
                 if (po_Prev)
                     po_Buffer = po_Prev->m_poNext;
                 else
-                    po_Buffer = CUnknownSmp9::ms_poFirst;
+                    po_Buffer = CReadAheadThreadBuffer::ms_poFirst;
             }
         }
-        Sleep(16);
+        SND_fn_vSleep(C_uiReadAheadPeriod);
     }
 }
 
-bool usnd::CUnknownSmp9::FUN_0041a520(void)
+bool usnd::CReadAheadThreadBuffer::f_bUpdateBuffer(void)
 {
     if (m_bToDelete)
         return false;
@@ -137,11 +136,11 @@ bool usnd::CUnknownSmp9::FUN_0041a520(void)
     unsigned int uiNbBytes = m_uiNbBytes;
 
     if (!m_bEnd && uiNbBytes < (unsigned int)(m_p_ucEnd - m_p_ucBuffer))
-        FUN_0041a5b0(m_p_ucEnd - m_p_ucBuffer - uiNbBytes);
+        f_vFillBytes(m_p_ucEnd - m_p_ucBuffer - uiNbBytes);
     return true;
 }
 
-void usnd::CUnknownSmp9::FUN_0041a550(unsigned char *p_ucDest, unsigned int uiSize)
+void usnd::CReadAheadThreadBuffer::f_vTakeBytes(unsigned char *p_ucDest, unsigned int uiSize)
 {
     unsigned int uiRest = m_p_ucEnd - m_p_ucRead;
 
@@ -157,12 +156,24 @@ void usnd::CUnknownSmp9::FUN_0041a550(unsigned char *p_ucDest, unsigned int uiSi
     m_p_ucRead += uiSize;
 }
 
-void usnd::CUnknownSmp9::FUN_0041a5b0(unsigned int uiSize)
+void usnd::CReadAheadThreadBuffer::f_vFillBytes(unsigned int uiSize)
 {
     if (!uiSize)
         return;
 
-    int iEnd = 0;
+    usnd_vEnterCritSect(m_uiCritSect);
+
+    unsigned int uiNewPos = m_uiPos;
+
+    m_uiPos = C_uiNoNewPos;
+    usnd_vLeaveCritSect(m_uiCritSect);
+    if (uiNewPos != C_uiNoNewPos)
+    {
+        m_p_ucWrite = m_p_ucBuffer;
+        m_poSource->fv_uiSetPos(uiNewPos);
+    }
+
+    int iEnd = E_PullMore;
     unsigned int uiPart = uiSize;
     unsigned int uiRest = m_p_ucEnd - m_p_ucWrite;
 
@@ -171,23 +182,24 @@ void usnd::CUnknownSmp9::FUN_0041a5b0(unsigned int uiSize)
 
     CWaveBlock st_Data(m_p_ucWrite, m_oFormat, uiPart / m_oFormat.m_uwNbBlockBytes);
 
-    if (m_uiPos != 0xFFFFFFFF)
-    {
-        m_poSource->fv_uiSetPos(m_uiPos);
-        m_uiPos = 0xFFFFFFFF;
-    }
     m_poSource->fv_vPull(st_Data, 0, &iEnd);
 
     unsigned int uiDone = st_Data.m_p_stFormat->m_uwNbBlockBytes * st_Data.m_uiNbSamples;
 
-    m_p_ucWrite += uiDone;
     usnd_vEnterCritSect(m_uiCritSect);
-    m_bEnd = iEnd == 1;
-    m_uiNbBytes += uiDone;
+
+    bool bOld = m_uiPos != C_uiNoNewPos;          /* a new position came meanwhile: these samples are not wanted */
+
+    if (!bOld)
+    {
+        m_p_ucWrite += uiDone;
+        m_bEnd = iEnd == E_PullEnd;
+        m_uiNbBytes += uiDone;
+    }
     usnd_vLeaveCritSect(m_uiCritSect);
-    if (!m_bEnd && uiRest <= uiSize)
+    if (!bOld && iEnd != E_PullEnd && uiRest <= uiSize)
     {
         m_p_ucWrite = m_p_ucBuffer;
-        FUN_0041a5b0(uiSize - uiDone);
+        f_vFillBytes(uiSize - uiDone);
     }
 }

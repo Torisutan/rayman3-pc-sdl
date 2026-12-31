@@ -20,10 +20,10 @@ void CActorResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
     case E_CmdSetOrientation:
         f_vExecCmdOnObjs(E_CmdSetOrientation, pv_Param);
         break;
-    case 1100:
+    case E_CmdSetRolloff:
         m_oRolloff = *(CRolloffParam *)pv_Param;
         break;
-    case 1101:
+    case E_CmdKill:
         f_vKill();
         break;
     case E_CmdStop:

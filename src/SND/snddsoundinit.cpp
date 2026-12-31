@@ -2,16 +2,16 @@
 
 using namespace usnd;
 
-usnd::sUnknownDS0::sUnknownDS0(void)
+usnd::sDirectSoundParams::sDirectSoundParams(void)
     : m_iFormat(sSampleFormat::ms_iFormatPcm), m_uiNbChannels(2), m_uiFrequency(44100), m_ucNbBits(16), m_uwNbBlockBytes(4), m_uiBufferFlags(DSBCAPS_GLOBALFOCUS)
 {
 }
 
-usnd::sUnknownDS0::~sUnknownDS0(void)
+usnd::sDirectSoundParams::~sDirectSoundParams(void)
 {
 }
 
-bool usnd::FUN_00419c30(sUnknownDS0 *p_stParams)
+bool usnd::fn_bInitSoundDevice(sDirectSoundParams *p_stParams)
 {
     WAVEFORMATEX st_Format;
 
@@ -26,13 +26,13 @@ bool usnd::FUN_00419c30(sUnknownDS0 *p_stParams)
     return fn_bInitDirectSound(p_stParams->m_hWnd, &st_Format);
 }
 
-void usnd::FUN_00419cb0(void)
+void usnd::fn_vDesInitSoundDevice(void)
 {
     fn_vStopSoundThread();
     fn_vReleaseDirectSound();
 }
 
-void usnd::FUN_00419cc0(void)
+void usnd::fn_vUpdateSoundDevice(void)
 {
     fn_vDeleteOldSounds();
 }

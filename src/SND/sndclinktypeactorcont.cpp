@@ -192,11 +192,11 @@ unsigned char CLinkTypeActorCont::mfn_bExecuteActorType(int s32_Cmd, int s32_Typ
 {
     unsigned char b_Answer = 0;
 
-    if (s32_TypeId != -2)
+    if (s32_TypeId != C_s32AllActors)
     {
         iterator it = find(s32_TypeId);
         if (it != end())
-            b_Answer = (*it).second->mfn_bExecuteActorInTypeActorInstance(s32_Cmd, -2);
+            b_Answer = (*it).second->mfn_bExecuteActorInTypeActorInstance(s32_Cmd, C_s32AllActors);
     }
     else
     {
@@ -221,7 +221,7 @@ unsigned char CLinkTypeActorCont::FUN_0040a8e0(int s32_Cmd, usnd::slist<int> &ro
         for (it = ro_Types.begin(); it != ro_Types.end(); it++)
         {
             b_Answer = mfn_bExecuteActorType(s32_Cmd, *it) && b_Answer;
-            if (*it == -2)
+            if (*it == C_s32AllActors)
                 break;
         }
     }

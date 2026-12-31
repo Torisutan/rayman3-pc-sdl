@@ -91,7 +91,7 @@ unsigned char CLinkActor::mfn_bExecuteActorInstance(int s32_CmdId, int s32_Chann
     CExtraEventActor *poEEActor;
 
     b_Answer = 1;
-    if (s32_ChannelId != -2)
+    if (s32_ChannelId != C_s32AllActors)
     {
         for (poEEActor = m_oExtraActors.m_poNext; poEEActor != NULL; poEEActor = poEEActor->m_poNext)
         {

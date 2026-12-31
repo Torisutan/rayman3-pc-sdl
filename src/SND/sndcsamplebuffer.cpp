@@ -40,7 +40,7 @@ void usnd::CBufferBox::FUN_0042bdc0(CWaveBlock &ro_Data, unsigned int uiSize)
 
 bool usnd::CBufferBox::FUN_0042be40(void)
 {
-    int iEnd = 0;
+    int iEnd = E_PullMore;
     CWaveBlock st_Data;
 
     st_Data.m_pvData = m_p_ucWrite;
@@ -51,7 +51,7 @@ bool usnd::CBufferBox::FUN_0042be40(void)
     m_p_ucWrite += st_Data.m_p_stFormat->m_uwNbBlockBytes * st_Data.m_uiNbSamples;
     if (m_p_ucWrite == m_p_ucEnd)
         m_p_ucWrite = m_p_ucBuffer;
-    return iEnd == 1;
+    return iEnd == E_PullEnd;
 }
 
 void usnd::CBufferBox::fv_vConnectIn(CPulledBox *po_Source, unsigned int uiOutput, unsigned int uiInput)
@@ -70,13 +70,13 @@ void usnd::CBufferBox::fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int 
     {
         FUN_0042bdc0(ro_Data, uiSize);
         if (pi_End)
-            *pi_End = 0;
+            *pi_End = E_PullMore;
     }
     else
     {
         ro_Data.m_uiNbSamples = m_uiNbBytes / m_oFormat.m_uwNbBlockBytes;
         FUN_0042bdc0(ro_Data, m_uiNbBytes);
         if (pi_End)
-            *pi_End = m_bEnd ? 1 : 0;
+            *pi_End = m_bEnd ? E_PullEnd : E_PullMore;
     }
 }

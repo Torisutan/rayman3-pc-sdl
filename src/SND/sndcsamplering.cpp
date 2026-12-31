@@ -78,7 +78,7 @@ void usnd::CReadAheadBuffer::fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput
     ro_Data.m_uiNbSamples = uiPart / m_oFormat.m_uwNbBlockBytes;
     m_uiNbBytes -= uiPart;
     if (pi_End)
-        *pi_End = m_bEnd && !m_uiNbBytes ? 1 : 0;
+        *pi_End = m_bEnd && !m_uiNbBytes ? E_PullEnd : E_PullMore;
     usnd_vLeaveCritSect(m_uiCritSect);
 }
 
@@ -131,7 +131,7 @@ void usnd::CReadAheadBuffer::f_vCopyOut(unsigned char *p_ucDest, unsigned int ui
 
 void usnd::CReadAheadBuffer::f_vFill(unsigned int uiSize)
 {
-    int iEnd = 0;
+    int iEnd = E_PullMore;
     unsigned int uiPart = uiSize;
     unsigned int uiRest = m_p_ucEnd - m_p_ucWrite;
 
@@ -146,7 +146,7 @@ void usnd::CReadAheadBuffer::f_vFill(unsigned int uiSize)
 
     m_p_ucWrite += uiDone;
     usnd_vEnterCritSect(m_uiCritSect);
-    m_bEnd = iEnd == 1;
+    m_bEnd = iEnd == E_PullEnd;
     m_uiNbBytes += uiDone;
     usnd_vLeaveCritSect(m_uiCritSect);
     if (!m_bEnd && uiRest <= uiSize && uiPart == uiDone && m_p_ucWrite == m_p_ucEnd)

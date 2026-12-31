@@ -77,17 +77,17 @@ unsigned char CLinkTypeActor::mfn_bExecuteActorInTypeActorInstance(int s32_CmdId
     unsigned char bAnswer;
 
     bAnswer = 0;
-    if (s32_ObjectId != -2)
+    if (s32_ObjectId != C_s32AllActors)
     {
         poActor = mfn_poGetActorFromIdInTypeActorInstance(s32_ObjectId);
         if (poActor)
-            bAnswer = poActor->mfn_bExecuteActorInstance(s32_CmdId, -2);
+            bAnswer = poActor->mfn_bExecuteActorInstance(s32_CmdId, C_s32AllActors);
     }
     else
     {
         for (poActor = m_oActors.m_poNext; poActor; poActor = poActor->m_poNext)
         {
-            bAnswer = poActor->mfn_bExecuteActorInstance(s32_CmdId, -2);
+            bAnswer = poActor->mfn_bExecuteActorInstance(s32_CmdId, C_s32AllActors);
             if (!bAnswer)
                 break;
         }

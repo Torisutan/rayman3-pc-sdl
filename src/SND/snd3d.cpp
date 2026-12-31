@@ -11,7 +11,6 @@ extern "C" long g_lSoundObjectTypeMusic;
 extern "C" long __stdcall SND_fn_s32SendRequestSound(long s32_ObjectId, long s32_ChannelId, long s32_TypeId, SND_tduRefEvt u_RefEvt, long s32_Prio, SND_td_pfn_vSoundCallback pfn_Proc);
 extern "C" long __stdcall SND_fn_s32GetSoundHandleState(long s32_ObjectId, long s32_TypeId, long s32_HandleId);
 extern "C" void SND_fn_vKillAllObjectTypeSound(long s32_TypeId);
-extern "C" void __stdcall SND_fn_vClearLastTheme(void);
 
 static SND_tduRefEvt g_oLastTheme;
 static SND_tduRefEvt g_oLastSavedTheme;
@@ -429,7 +428,7 @@ extern "C" void SND_fn_vSynchroSound(void)
         CLinkTypeActorCont::mfn_roGetInstance().mfn_vSynchroActorInstance();
         CSoundSemaphoreCont::mfn_roGetInstance().mfn_bSynchroSoundSemaphore();
         Jingle::fs_vSynchronise();
-        FUN_0040b4b0();
+        usnd_vUpdateSystem();
         fn_vUnlockSound();
     }
 }

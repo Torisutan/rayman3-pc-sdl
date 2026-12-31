@@ -15,7 +15,7 @@ usnd::CPCStreamSample::~CPCStreamSample()
 
 unsigned int usnd::CPCStreamSample::FUN_0041c940(void *pv_Data)
 {
-    int iEnd = 0;
+    int iEnd = E_PullMore;
     unsigned char *p_ucData = m_poSamples->f_p_ucGetData();
     CWaveBlock st_Data(p_ucData, m_oFormat, m_uiNbSamples);
 
@@ -30,7 +30,7 @@ unsigned int usnd::CPCStreamSample::FUN_0041c940(void *pv_Data)
         if (iEnd != 1)
             uiNbSamples = m_uiNbSamples;
     }
-    if (iEnd == 1 && !uiNbSamples)
+    if (iEnd == E_PullEnd && !uiNbSamples)
         return 0;
     return m_uiNbSamples * uiBlock;
 }

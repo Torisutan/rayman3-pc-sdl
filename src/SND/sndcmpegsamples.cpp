@@ -48,7 +48,7 @@ void usnd::CMpegBox::fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int *p
         {
             ro_Data.m_uiNbSamples = 0;
             if (pi_End)
-                *pi_End = 1;
+                *pi_End = E_PullEnd;
             m_uiPos = m_uiNbSamples;
             return;
         }
@@ -67,14 +67,14 @@ void usnd::CMpegBox::fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int *p
         else
         {
             if (pi_End)
-                *pi_End = 0;
+                *pi_End = E_PullMore;
             return;
         }
     }
     else
         ro_Data.m_uiNbSamples = 0;
     if (pi_End)
-        *pi_End = 1;
+        *pi_End = E_PullEnd;
 }
 
 void usnd::CMpegBox::f_vRestart(CSrcFlow *po_Flow, unsigned int uiNbSamples)

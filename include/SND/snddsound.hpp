@@ -30,10 +30,10 @@ void fn_vDSoundError(const char *cz_Function, long lResult);
 long fn_lVolumeToDSound(float f_Volume);
 long fn_lPanToDSound(float f_Pan);
 
-struct sUnknownDS0
+struct sDirectSoundParams
 {
-    sUnknownDS0(void);
-    ~sUnknownDS0(void);
+    sDirectSoundParams(void);
+    ~sDirectSoundParams(void);
     HWND           m_hWnd;
     int            m_iFormat;
     unsigned int   m_uiNbChannels;
@@ -42,11 +42,11 @@ struct sUnknownDS0
     unsigned short m_uwNbBlockBytes;
     unsigned int   m_uiBufferFlags;
 };
-bool FUN_00419c30(sUnknownDS0 *p_stParams);
+bool fn_bInitSoundDevice(sDirectSoundParams *p_stParams);
 
-struct sUnknownDS2
+struct sSoundSystemParams
 {
-    sUnknownDS2(HWND hWnd);
+    sSoundSystemParams(HWND hWnd);
     HWND           m_hWnd;
     int            m_iFormat;
     unsigned int   m_uiNbChannels;
@@ -55,14 +55,14 @@ struct sUnknownDS2
     unsigned short m_uwNbBlockBytes;
 };
 
-bool FUN_00412470(sUnknownDS2 *p_stParams);
-void FUN_004124e0(void);
-void FUN_00412500(void);
-void FUN_00419cb0(void);
+bool fn_bInitSoundSystem(sSoundSystemParams *p_stParams);
+void fn_vDesInitSoundSystem(void);
+void fn_vUpdateSoundSystem(void);
+void fn_vDesInitSoundDevice(void);
 
 void fn_vInitSoundThread(unsigned int uiBufferFlags);
 void fn_vStopSoundThread(void);
-void FUN_00419cc0(void);
+void fn_vUpdateSoundDevice(void);
 bool fn_bInitDirectSound(HWND hWnd, WAVEFORMATEX *p_stFormat);
 void fn_vReleaseDirectSound(void);
 IDirectSoundBuffer *fn_p_stCreatePrimaryBuffer(WAVEFORMATEX *p_stFormat, unsigned int uiFlags);

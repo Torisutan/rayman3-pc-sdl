@@ -27,22 +27,22 @@ void usnd::CSimpleTriggerBox::fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutpu
         {
             st_Data.m_uiNbSamples = 0;
             if (pi_End)
-                *pi_End = 1;
+                *pi_End = E_PullEnd;
         }
-        iEnd = 0;
+        iEnd = E_PullMore;
         m_poSource->fv_vPull(st_Data, uiOutput, &iEnd);
         m_uiPos += st_Data.m_uiNbSamples;
         m_uiNbGiven += st_Data.m_uiNbSamples;
-        if (iEnd == 2)
+        if (iEnd == E_PullLate)
         {
             if (pi_End)
-                *pi_End = 2;
+                *pi_End = E_PullLate;
             ro_Data.m_uiNbSamples = 0;
             m_uiNbGiven = 0;
             return;
         }
         if (pi_End)
-            *pi_End = 0;
+            *pi_End = E_PullMore;
         if (uiNbBefore > st_Data.m_uiNbSamples)
         {
             ro_Data.m_uiNbSamples = st_Data.m_uiNbSamples;
@@ -77,9 +77,9 @@ void usnd::CSimpleTriggerBox::fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutpu
         {
             st_Data.m_uiNbSamples = 0;
             if (pi_End)
-                *pi_End = 1;
+                *pi_End = E_PullEnd;
         }
-        if (m_poEndTarget && pi_End && *pi_End == 1)
+        if (m_poEndTarget && pi_End && *pi_End == E_PullEnd)
         {
             unsigned int  uiPos = m_uiPos;
             CPulledBox *po_Source = m_poSource;

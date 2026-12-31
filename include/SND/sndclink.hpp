@@ -16,6 +16,10 @@
 
 using namespace usnd;
 
+#define C_s32AllActors -2       /* in place of the number of a type, an actor or a channel */
+
+extern "C" void SND_fn_vSynchroSound(void);
+extern "C" void __stdcall SND_fn_vClearLastTheme(void);
 extern "C" long __stdcall SND_fn_s32GetSoundHandleState(long s32_ObjectId, long s32_TypeId, long s32_HandleId);
 
 struct stMiniStackDesc

@@ -38,7 +38,16 @@ struct CWaveBlock
 };
 
 /* The samples of a stream go through a chain of boxes: each pulls them from the one it is connected to. A box may have
- * several outputs and inputs; none has. pi_End: 1 if these were the last samples. */
+ * several outputs and inputs; none has. */
+
+/* pi_End */
+enum
+{
+    E_PullMore = 0,
+    E_PullEnd = 1,          /* these were the last samples */
+    E_PullLate = 2          /* the samples that come next are not read yet */
+};
+
 class CPulledBox
 {
 public:
@@ -426,18 +435,20 @@ public:
     static CReadAheadBuffer *ms_poFirst;
 };
 
-class CUnknownSmp9 : public CBaseSource
+#define C_uiNoNewPos 0xFFFFFFFFU     /* m_uiPos */
+
+class CReadAheadThreadBuffer : public CBaseSource
 {
 public:
-    CUnknownSmp9(const sSampleFormat &ro_Format, unsigned int uiNbSamples, CBaseSource *po_Source);
+    CReadAheadThreadBuffer(const sSampleFormat &ro_Format, unsigned int uiNbSamples, CBaseSource *po_Source);
     virtual void fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int *pi_End);
-    virtual ~CUnknownSmp9();
+    virtual ~CReadAheadThreadBuffer();
     virtual unsigned int fv_uiSetPos(unsigned int uiPos);
-    void FUN_0041a350(void);
-    const sSampleFormat &FUN_0041a450(void);
-    bool FUN_0041a520(void);
-    void FUN_0041a550(unsigned char *p_ucDest, unsigned int uiSize);
-    void FUN_0041a5b0(unsigned int uiSize);
+    void f_vAskToDelete(void);
+    const sSampleFormat &f_roGetBufferFormat(void);
+    bool f_bUpdateBuffer(void);
+    void f_vTakeBytes(unsigned char *p_ucDest, unsigned int uiSize);
+    void f_vFillBytes(unsigned int uiSize);
     unsigned int   m_uiCritSect;
     unsigned char *m_p_ucBuffer;
     unsigned char *m_p_ucEnd;
@@ -449,10 +460,10 @@ public:
     unsigned int   m_uiPos;
     CBaseSource  *m_poSource;
     sSampleFormat   m_oFormat;
-    CUnknownSmp9  *m_poNext;
-    static unsigned int  ms_uiCritSect;
-    static CUnknownSmp9 *ms_poNew;
-    static CUnknownSmp9 *ms_poFirst;
+    CReadAheadThreadBuffer  *m_poNext;
+    static unsigned int  ms_uiCritSect;     /* of the list */
+    static CReadAheadThreadBuffer *ms_poNew;
+    static CReadAheadThreadBuffer *ms_poFirst;
     static bool          ms_bThread;
 };
 
@@ -495,12 +506,12 @@ public:
 class CReadAheadSource : public CBaseSource
 {
 public:
-    CReadAheadSource(const sSampleFormat &ro_Format, unsigned int uiNbSamples, CBaseSource *po_Source) : m_poBuffer(new CUnknownSmp9(ro_Format, uiNbSamples, po_Source)) {}
-    virtual ~CReadAheadSource() { m_poBuffer->FUN_0041a350(); }
+    CReadAheadSource(const sSampleFormat &ro_Format, unsigned int uiNbSamples, CBaseSource *po_Source) : m_poBuffer(new CReadAheadThreadBuffer(ro_Format, uiNbSamples, po_Source)) {}
+    virtual ~CReadAheadSource() { m_poBuffer->f_vAskToDelete(); }
     virtual void fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int *pi_End) { m_poBuffer->fv_vPull(ro_Data, uiOutput, pi_End); }
     virtual unsigned int fv_uiSetPos(unsigned int uiPos) { return m_poBuffer->fv_uiSetPos(uiPos); }
-    const sSampleFormat &f_roGetFormat(void) { return m_poBuffer->FUN_0041a450(); }
-    CUnknownSmp9 *m_poBuffer;
+    const sSampleFormat &f_roGetFormat(void) { return m_poBuffer->f_roGetBufferFormat(); }
+    CReadAheadThreadBuffer *m_poBuffer;
 };
 
 }

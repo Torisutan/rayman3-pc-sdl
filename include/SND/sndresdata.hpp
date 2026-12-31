@@ -154,6 +154,13 @@ enum ECMD
     E_CmdCallHandler = 1001,
 };
 
+/* those of an actor */
+enum EACTORCMD
+{
+    E_CmdSetRolloff = 1100,
+    E_CmdKill = 1101,
+};
+
 /* those of a program */
 enum EPROGCMD
 {
