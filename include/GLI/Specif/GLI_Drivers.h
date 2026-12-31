@@ -230,6 +230,30 @@ struct GLI_tdstDriverMaterial_
     MTH_tdxReal xPower;
 };
 
+/* formats of textures and of the screen; the digits are the bits of alpha, red, green and blue */
+enum GLI_tdeTextureFormat_
+{
+    GLI_E_FormatNone = 0,
+    GLI_E_Format888 = 20,
+    GLI_E_Format8888 = 21,
+    GLI_E_FormatX888 = 22,                      /* 32 bits, 8 of them without a use */
+    GLI_E_Format565 = 23,
+    GLI_E_Format1555 = 25,
+    GLI_E_Format4444 = 26,
+    GLI_E_FormatPalette = 41,                   /* 8 bits, a colour of the palette selected */
+    GLI_E_FormatDXT1 = 0x31545844,
+    GLI_E_FormatDXT3 = 0x33545844
+};
+
+#define GLI_C_ulNbColorsOfPalette 256
+
+struct GLI_tdstPaletteColor_
+{
+    unsigned char ucRed, ucGreen, ucBlue, ucAlpha;
+};
+
+struct GLI_tdstDriverTexture_;                  /* only the driver knows what is in it */
+
 typedef struct GLI_tdstDriver_
 {
     void (*vSetRenderState)(enum GLI_tdeRenderState_ eState, unsigned long ulValue);
@@ -239,6 +263,24 @@ typedef struct GLI_tdstDriver_
     void (*vSetLight)(unsigned long ulLight, const struct GLI_tdstDriverLight_ *p_stLight);
     void (*vEnableLight)(unsigned long ulLight, ACP_tdxBool bOn);
     void (*vSetViewport)(unsigned long ulLeft, unsigned long ulTop, unsigned long ulWidth, unsigned long ulHeight);
+
+    enum GLI_tdeTextureFormat_ (*eGetScreenFormat)(void);
+    ACP_tdxBool (*bIsTextureFormatSupported)(enum GLI_tdeTextureFormat_ eFormat);
+    /* these three give NULL when it does not work */
+    struct GLI_tdstDriverTexture_ *(*p_stCreateTexture)(unsigned long ulWidth, unsigned long ulHeight, unsigned long ulNbLevels, enum GLI_tdeTextureFormat_ eFormat);
+    struct GLI_tdstDriverTexture_ *(*p_stCreateRenderTexture)(unsigned long ulWidth, unsigned long ulHeight);     /* as the screen, with depth; one at a time */
+    struct GLI_tdstDriverTexture_ *(*p_stLoadTextureFromFile)(const char *p_szFileName, unsigned long *p_ulWidth, unsigned long *p_ulHeight);
+    void (*vReleaseTexture)(struct GLI_tdstDriverTexture_ *p_stTexture);
+    /* one level, converted to the format of the texture; ulPitch: bytes of a line */
+    void (*vCopyInTexture)(struct GLI_tdstDriverTexture_ *p_stTexture, unsigned long ulLevel, const void *p_vPixels, unsigned long ulPitch, enum GLI_tdeTextureFormat_ eFormat);
+    /* the first level, what was in it is still there; NULL when it does not work */
+    void *(*p_vLockTexture)(struct GLI_tdstDriverTexture_ *p_stTexture, long *p_lPitch);
+    void (*vUnlockTexture)(struct GLI_tdstDriverTexture_ *p_stTexture);
+    void (*vSetTexture)(unsigned long ulStage, struct GLI_tdstDriverTexture_ *p_stTexture);
+    void (*vSetPalette)(unsigned long ulPalette, const struct GLI_tdstPaletteColor_ *a_stColors);
+    void (*vSelectPalette)(unsigned long ulPalette);
+    ACP_tdxBool (*bBeginRenderInTexture)(struct GLI_tdstDriverTexture_ *p_stTexture);
+    void (*vEndRenderInTexture)(void);
 } GLI_tdstDriver;
 
 extern const GLI_tdstDriver GLI_g_stDriverD3D8;

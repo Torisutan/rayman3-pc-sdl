@@ -75,7 +75,7 @@ void GLI_vBeginFrontOfShadowVolumes(struct GLD_tdstViewportAttributes_ *p_stVpt)
     }
     if (GLI_g_a_stTextureStages[0].p_stTexture != NULL)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, NULL);
+        GLI_g_p_stDriver->vSetTexture(0, NULL);
         GLI_g_a_stTextureStages[0].p_stTexture = NULL;
     }
     GLI_g_p_stDriver->vSetRenderState(GLI_E_StateStencilEnable, TRUE);

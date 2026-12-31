@@ -144,12 +144,12 @@ static void GLI_vSetTextureTransform(long _lStage, struct GLI_tdstMultiMaterial_
 
 static void GLI_vSetTexture(unsigned long ulStage, struct GLI_tdstTexture_ *p_stTexture)
 {
-    IDirect3DTexture8 *p_stD3DTexture = p_stTexture ? (IDirect3DTexture8 *)p_stTexture->p_stSpecParam : NULL;
+    struct GLI_tdstDriverTexture_ *p_stDriverTexture = p_stTexture ? p_stTexture->p_stSpecParam : NULL;
 
-    if (GLI_g_a_stTextureStages[ulStage].p_stTexture != p_stD3DTexture)
+    if (GLI_g_a_stTextureStages[ulStage].p_stTexture != p_stDriverTexture)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, ulStage, p_stD3DTexture);
-        GLI_g_a_stTextureStages[ulStage].p_stTexture = p_stD3DTexture;
+        GLI_g_p_stDriver->vSetTexture(ulStage, p_stDriverTexture);
+        GLI_g_a_stTextureStages[ulStage].p_stTexture = p_stDriverTexture;
     }
 }
 

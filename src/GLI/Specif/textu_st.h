@@ -10,13 +10,15 @@
 #define GLI_C_ulTextureIsInFile       0x00008000
 #define GLI_C_ulTextureIsGradient     0x00020000    /* the file holds one line, the square is computed from it */
 
+struct GLI_tdstDriverTexture_;
+
 struct GLI_tdstTexture_ {
     int bIsAvailable;
     unsigned char ucIsLoaded;
     unsigned char ucQualityLevel;
     void* p_vBitMap;
     void* p_vColorTable;
-    void* p_stSpecParam;
+    struct GLI_tdstDriverTexture_* p_stSpecParam;
     unsigned long ulTextureCaps;
     unsigned short uwHeight;
     unsigned short uwWidth;

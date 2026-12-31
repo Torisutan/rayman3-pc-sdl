@@ -288,12 +288,12 @@ void GLI_vReleaseD3DDevice(void)
     }
     if (GLI_g_a_stTextureStages[1].p_stTexture)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 1, NULL);
+        GLI_g_p_stDriver->vSetTexture(1, NULL);
         GLI_g_a_stTextureStages[1].p_stTexture = NULL;
     }
     if (GLI_g_a_stTextureStages[0].p_stTexture)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, NULL);
+        GLI_g_p_stDriver->vSetTexture(0, NULL);
         GLI_g_a_stTextureStages[0].p_stTexture = NULL;
     }
     while (GLI_g_p_stD3DDevice->lpVtbl->Release(GLI_g_p_stD3DDevice) != 0)

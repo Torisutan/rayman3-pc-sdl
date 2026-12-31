@@ -28,11 +28,11 @@
 #define C_ulRestTime         1         /* in ms, while nothing is to be done */
 #define C_ulPauseTime        10
 
-struct IDirect3DTexture8;
+struct GLI_tdstDriverTexture_;
 
 struct VID_tdstVideo_ *gs_p_stVideo;
 struct IPT_tdstEntryElement_ *gs_hStopVideo;
-struct IDirect3DTexture8 *gs_p_stTexture;
+struct GLI_tdstDriverTexture_ *gs_p_stTexture;
 long gs_lVideoVolume;
 struct VID_tdstRect_ gs_stVideoRect;
 unsigned char gs_bStopVideo;

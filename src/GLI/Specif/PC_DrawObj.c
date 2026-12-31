@@ -1525,7 +1525,7 @@ void GLI_vDraw2DRectangleWithColor(MTH_tdxReal xLeft, MTH_tdxReal xRight, MTH_td
     {
         if (GLI_g_a_stTextureStages[0].p_stTexture != NULL)
         {
-            GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, NULL);
+            GLI_g_p_stDriver->vSetTexture(0, NULL);
             GLI_g_a_stTextureStages[0].p_stTexture = NULL;
         }
         GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, GLI_E_StateAlphaTestEnable, FALSE);
@@ -2416,7 +2416,7 @@ void GLI_vDrawFade(struct GLD_tdstViewportAttributes_ *p_stVpt)
             GLI_vFogOff();
             if (GLI_g_a_stTextureStages[0].p_stTexture != NULL)
             {
-                GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, NULL);
+                GLI_g_p_stDriver->vSetTexture(0, NULL);
                 GLI_g_a_stTextureStages[0].p_stTexture = NULL;
             }
             if (GLI_g_stRenderStates.xCullMode != (float)GLI_E_CullNone)

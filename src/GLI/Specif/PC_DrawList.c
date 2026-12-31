@@ -450,10 +450,10 @@ void GLI_xSendObjectToViewportWithLightsFlag(struct GLD_tdstViewportAttributes_ 
         GLI_vLockAnimatedTexture((struct GLI_tdstMaterial_ *)p_stElement->hSkinMaterial); \
     }
 #define GLI_M_vSetTexture() \
-    if (GLI_g_a_stTextureStages[0].p_stTexture != (IDirect3DTexture8 *)GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam) \
+    if (GLI_g_a_stTextureStages[0].p_stTexture != GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam) \
     { \
-        GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, (IDirect3DTexture8 *)GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam); \
-        GLI_g_a_stTextureStages[0].p_stTexture = (IDirect3DTexture8 *)GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam; \
+        GLI_g_p_stDriver->vSetTexture(0, GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam); \
+        GLI_g_a_stTextureStages[0].p_stTexture = GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam; \
     }
 #define GLI_M_vSetWorldMatrix() \
     if (p_stMatrix != p_stElement->p_stMatrix && p_stElement->p_stMatrix != NULL) \

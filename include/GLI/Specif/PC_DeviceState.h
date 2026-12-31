@@ -37,7 +37,7 @@ typedef struct GLI_tdstTextureStage_
     unsigned long ulAddressV;
     MTH_tdxReal xTextureTransformFlags;
     MTH_tdxReal xTexCoordIndex;
-    IDirect3DTexture8 *p_stTexture;
+    struct GLI_tdstDriverTexture_ *p_stTexture;
 } GLI_tdstTextureStage;
 
 extern GLI_tdstRenderStates GLI_g_stRenderStates;

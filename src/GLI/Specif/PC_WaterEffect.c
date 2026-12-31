@@ -26,16 +26,14 @@ BOOL                      GLI_g_bWaterEffectIsCreated;
 BOOL                      GLI_g_bWaterEffectSupportIsKnown;
 BOOL                      GLI_g_bWaterEffectIsSupported;
 BOOL                      GLI_g_bWaterEffectIsInitialized;
-PALETTEENTRY             *GLI_g_d_stWaterDarkPalette;
-PALETTEENTRY             *GLI_g_d_stWaterLightPalette;
-IDirect3DTexture8        *GLI_g_a2_p_stWaterTextures[2];
+struct GLI_tdstDriverTexture_ *GLI_g_a2_p_stWaterTextures[2];
 IDirect3DVertexBuffer8   *GLI_g_p_stWaterVertexBuffer;
 IDirect3DIndexBuffer8    *GLI_g_p_stWaterIndexBuffer;
 unsigned long             GLI_g_ulRandomWaterImpulses;
 unsigned long             GLI_g_ulNbRandomWaterImpulses;
 unsigned long             GLI_g_ulWaterEffectStage;
-IDirect3DTexture8        *GLI_g_p_stCurrentWaterTexture;
-IDirect3DTexture8        *GLI_g_p_stNextWaterTexture;
+struct GLI_tdstDriverTexture_ *GLI_g_p_stCurrentWaterTexture;
+struct GLI_tdstDriverTexture_ *GLI_g_p_stNextWaterTexture;
 unsigned long             GLI_g_ulNbWaterVertices;
 unsigned long             GLI_g_ulNbWaterPrimitives;
 unsigned long             GLI_g_ulWaterPrimitiveType;
@@ -70,75 +68,51 @@ BOOL GLI_bIsWaterEffectSupported(D3DCAPS8 *p_stCaps)
 
 BOOL GLI_bInitWaterEffect(void)
 {
-    struct _D3DLOCKED_RECT stRect1, stRect2;
+    struct GLI_tdstPaletteColor_ a_stLight[GLI_C_ulNbColorsOfPalette], a_stDark[GLI_C_ulNbColorsOfPalette];
     long           i;
-    long           lColor;
+    long           lPitch;
+    unsigned char  ucColor;
     unsigned long  ulPixel;
 
     if (GLI_g_bWaterEffectIsInitialized)
         return TRUE;
 
     GLI_g_lCurrentWaterTexture = 0;
-    GLI_g_d_stWaterDarkPalette = (PALETTEENTRY *)HMU_fn_p_vMalloc(256 * sizeof(PALETTEENTRY), 1);
-    GLI_g_d_stWaterLightPalette = (PALETTEENTRY *)HMU_fn_p_vMalloc(256 * sizeof(PALETTEENTRY), 1);
-    for (i = 0; i < 127; i++)
+    /* one palette shows what is above the middle, the other what is below */
+    for (i = 0; i < GLI_C_ulNbColorsOfPalette; i++)
     {
-        lColor = i >> 1;
-        GLI_g_d_stWaterLightPalette[i].peRed = 0;
-        GLI_g_d_stWaterLightPalette[i].peGreen = 0;
-        GLI_g_d_stWaterLightPalette[i].peBlue = 0;
-        GLI_g_d_stWaterLightPalette[i].peFlags = (BYTE)(i * 2);
-        GLI_g_d_stWaterDarkPalette[i].peRed = (BYTE)lColor;
-        GLI_g_d_stWaterDarkPalette[i].peGreen = (BYTE)lColor;
-        GLI_g_d_stWaterDarkPalette[i].peBlue = (BYTE)lColor;
-        GLI_g_d_stWaterDarkPalette[i].peFlags = (BYTE)lColor;
+        ucColor = (unsigned char)(i < 127 ? 0 : (255 - i) * 2);
+        a_stLight[i].ucRed = a_stLight[i].ucGreen = a_stLight[i].ucBlue = ucColor;
+        a_stLight[i].ucAlpha = (unsigned char)(i < 127 ? i * 2 : ucColor);
+        ucColor = (unsigned char)(i < 127 ? i >> 1 : 0);
+        a_stDark[i].ucRed = a_stDark[i].ucGreen = a_stDark[i].ucBlue = ucColor;
+        a_stDark[i].ucAlpha = (unsigned char)(i < 127 ? ucColor : (255 - i) >> 1);
     }
-    for (i = 127; i < 256; i++)
+    GLI_g_p_stDriver->vSetPalette(GLI_C_ulWaterLightPalette, a_stLight);     /* FIX(BUGS.md#112) */
+    GLI_g_p_stDriver->vSetPalette(GLI_C_ulWaterDarkPalette, a_stDark);
+    for (i = 0; i < 2; i++)
     {
-        lColor = (255 - i) * 2;
-        GLI_g_d_stWaterDarkPalette[i].peRed = 0;
-        GLI_g_d_stWaterDarkPalette[i].peGreen = 0;
-        GLI_g_d_stWaterDarkPalette[i].peBlue = 0;
-        GLI_g_d_stWaterDarkPalette[i].peFlags = (BYTE)((255 - i) >> 1);
-        GLI_g_d_stWaterLightPalette[i].peRed = (BYTE)lColor;
-        GLI_g_d_stWaterLightPalette[i].peGreen = (BYTE)lColor;
-        GLI_g_d_stWaterLightPalette[i].peBlue = (BYTE)lColor;
-        GLI_g_d_stWaterLightPalette[i].peFlags = (BYTE)lColor;
+        GLI_g_a2_p_stWaterTextures[i] = GLI_g_p_stDriver->p_stCreateTexture(GLI_g_ulWaterTextureSize, GLI_g_ulWaterTextureSize, 1, GLI_E_FormatPalette);
+        if (GLI_g_a2_p_stWaterTextures[i] == NULL)
+        {
+            GLI_vReleaseWaterEffect();
+            return FALSE;
+        }
     }
-    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetPaletteEntries(GLI_g_p_stD3DDevice, GLI_C_ulWaterLightPalette, GLI_g_d_stWaterLightPalette)) || FAILED(GLI_g_p_stD3DDevice->lpVtbl->SetPaletteEntries(GLI_g_p_stD3DDevice, GLI_C_ulWaterDarkPalette, GLI_g_d_stWaterDarkPalette)))
+    GLI_g_d_cFirstWaterHeights = GLI_g_p_stDriver->p_vLockTexture(GLI_g_a2_p_stWaterTextures[0], &lPitch);
+    GLI_g_d_cSecondWaterHeights = GLI_g_p_stDriver->p_vLockTexture(GLI_g_a2_p_stWaterTextures[1], &lPitch);
+    if (GLI_g_d_cFirstWaterHeights == NULL || GLI_g_d_cSecondWaterHeights == NULL)
     {
         GLI_vReleaseWaterEffect();
         return FALSE;
     }
-    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->CreateTexture(GLI_g_p_stD3DDevice, GLI_g_ulWaterTextureSize, GLI_g_ulWaterTextureSize, 1, 0, D3DFMT_P8, D3DPOOL_MANAGED, &GLI_g_a2_p_stWaterTextures[0])))
-        return FALSE;
-    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->CreateTexture(GLI_g_p_stD3DDevice, GLI_g_ulWaterTextureSize, GLI_g_ulWaterTextureSize, 1, 0, D3DFMT_P8, D3DPOOL_MANAGED, &GLI_g_a2_p_stWaterTextures[1])))
-    {
-        GLI_vReleaseWaterEffect();
-        return FALSE;
-    }
-    if (FAILED(GLI_g_a2_p_stWaterTextures[0]->lpVtbl->LockRect(GLI_g_a2_p_stWaterTextures[0], 0, &stRect1, NULL, 0)))
-    {
-        GLI_vReleaseWaterEffect();
-        return FALSE;
-    }
-    GLI_g_d_cFirstWaterHeights = (signed char *)stRect1.pBits;
-    if (FAILED(GLI_g_a2_p_stWaterTextures[1]->lpVtbl->LockRect(GLI_g_a2_p_stWaterTextures[1], 0, &stRect2, NULL, 0)))
-    {
-        GLI_vReleaseWaterEffect();
-        return FALSE;
-    }
-    GLI_g_d_cSecondWaterHeights = (signed char *)stRect2.pBits;
     for (ulPixel = 0; ulPixel < GLI_g_ulWaterTextureSize * GLI_g_ulWaterTextureSize; ulPixel++)
     {
         GLI_g_d_cFirstWaterHeights[ulPixel] = (signed char)FLOAT_RANGED_RANDOM(-10.0f, 10.0f);
         GLI_g_d_cSecondWaterHeights[ulPixel] = (signed char)FLOAT_RANGED_RANDOM(-10.0f, 10.0f);
     }
-    if (FAILED(GLI_g_a2_p_stWaterTextures[0]->lpVtbl->UnlockRect(GLI_g_a2_p_stWaterTextures[0], 0)) || FAILED(GLI_g_a2_p_stWaterTextures[1]->lpVtbl->UnlockRect(GLI_g_a2_p_stWaterTextures[1], 0)))
-    {
-        GLI_vReleaseWaterEffect();
-        return FALSE;
-    }
+    GLI_g_p_stDriver->vUnlockTexture(GLI_g_a2_p_stWaterTextures[0]);
+    GLI_g_p_stDriver->vUnlockTexture(GLI_g_a2_p_stWaterTextures[1]);
     GLI_g_p_vCurrentWaterHeights = NULL;
     GLI_g_p_vNextWaterHeights = NULL;
     GLI_g_ulWaterEffectStage = 0;
@@ -150,23 +124,13 @@ void GLI_vReleaseWaterEffect(void)
 {
     if (GLI_g_a2_p_stWaterTextures[0] != NULL)
     {
-        GLI_g_a2_p_stWaterTextures[0]->lpVtbl->Release(GLI_g_a2_p_stWaterTextures[0]);
+        GLI_g_p_stDriver->vReleaseTexture(GLI_g_a2_p_stWaterTextures[0]);
         GLI_g_a2_p_stWaterTextures[0] = NULL;
     }
     if (GLI_g_a2_p_stWaterTextures[1] != NULL)
     {
-        GLI_g_a2_p_stWaterTextures[1]->lpVtbl->Release(GLI_g_a2_p_stWaterTextures[1]);
+        GLI_g_p_stDriver->vReleaseTexture(GLI_g_a2_p_stWaterTextures[1]);
         GLI_g_a2_p_stWaterTextures[1] = NULL;
-    }
-    if (GLI_g_d_stWaterDarkPalette != NULL)
-    {
-        HMU_fn_vFree((void **)&GLI_g_d_stWaterDarkPalette, 1);
-        GLI_g_d_stWaterDarkPalette = NULL;
-    }
-    if (GLI_g_d_stWaterLightPalette != NULL)
-    {
-        HMU_fn_vFree((void **)&GLI_g_d_stWaterLightPalette, 1);
-        GLI_g_d_stWaterLightPalette = NULL;
     }
     if (GLI_g_p_stWaterVertexBuffer != NULL)
     {
@@ -255,23 +219,21 @@ void GLI_vCreateWaterEffect(unsigned long ulFVF, MTH_tdxReal *p_xSource, unsigne
 
 void GLI_vLockWaterTextures(void)
 {
-    struct _D3DLOCKED_RECT stRect1, stRect2;
+    long lPitch;
 
     if (GLI_g_p_vCurrentWaterHeights == NULL)
     {
         GLI_g_p_stNextWaterTexture = GLI_g_a2_p_stWaterTextures[GLI_g_lCurrentWaterTexture ^ 1];
         GLI_g_p_stCurrentWaterTexture = GLI_g_a2_p_stWaterTextures[GLI_g_lCurrentWaterTexture];
-        GLI_g_p_stNextWaterTexture->lpVtbl->LockRect(GLI_g_p_stNextWaterTexture, 0, &stRect1, NULL, 0);
-        GLI_g_p_vNextWaterHeights = stRect1.pBits;
-        GLI_g_p_stCurrentWaterTexture->lpVtbl->LockRect(GLI_g_p_stCurrentWaterTexture, 0, &stRect2, NULL, 0);
-        GLI_g_p_vCurrentWaterHeights = stRect2.pBits;
+        GLI_g_p_vNextWaterHeights = GLI_g_p_stDriver->p_vLockTexture(GLI_g_p_stNextWaterTexture, &lPitch);
+        GLI_g_p_vCurrentWaterHeights = GLI_g_p_stDriver->p_vLockTexture(GLI_g_p_stCurrentWaterTexture, &lPitch);
     }
 }
 
 void GLI_vUnlockWaterTextures(void)
 {
-    GLI_g_p_stNextWaterTexture->lpVtbl->UnlockRect(GLI_g_p_stNextWaterTexture, 0);
-    GLI_g_p_stCurrentWaterTexture->lpVtbl->UnlockRect(GLI_g_p_stCurrentWaterTexture, 0);
+    GLI_g_p_stDriver->vUnlockTexture(GLI_g_p_stNextWaterTexture);
+    GLI_g_p_stDriver->vUnlockTexture(GLI_g_p_stCurrentWaterTexture);
     GLI_g_p_vCurrentWaterHeights = NULL;
     GLI_g_p_vNextWaterHeights = NULL;
 }
@@ -404,8 +366,8 @@ void GLI_vDrawWaterCircles(void)
         GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZEnable, GLI_E_StateZEnable, TRUE);
         GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressU, 0, GLI_E_StageAddressU, GLI_E_AddressWrap);
         GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressV, 0, GLI_E_StageAddressV, GLI_E_AddressWrap);
-        GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, GLI_g_p_stCurrentWaterTexture);
-        GLI_g_p_stD3DDevice->lpVtbl->SetCurrentTexturePalette(GLI_g_p_stD3DDevice, GLI_C_ulWaterLightPalette);
+        GLI_g_p_stDriver->vSetTexture(0, GLI_g_p_stCurrentWaterTexture);
+        GLI_g_p_stDriver->vSelectPalette(GLI_C_ulWaterLightPalette);
         GLI_M_vSetTextureBlendState(0, GLI_E_StageAlphaOp, GLI_E_OpModulate);
         GLI_M_vSetTextureBlendState(0, GLI_E_StageAlphaArg1, GLI_E_ArgTexture);
         GLI_M_vSetTextureBlendState(0, GLI_E_StageAlphaArg2, GLI_E_ArgDiffuse);
@@ -426,8 +388,8 @@ void GLI_vDrawWaterCircles(void)
         GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, GLI_g_ulWaterPrimitiveType, 0, GLI_g_ulNbWaterVertices, 0, GLI_g_ulNbWaterPrimitives);
 
         GLI_g_p_stDriver->vSetRenderState(GLI_E_StateBlendOp, GLI_E_BlendOpRevSubtract);
-        GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, GLI_g_p_stCurrentWaterTexture);
-        GLI_g_p_stD3DDevice->lpVtbl->SetCurrentTexturePalette(GLI_g_p_stD3DDevice, GLI_C_ulWaterDarkPalette);
+        GLI_g_p_stDriver->vSetTexture(0, GLI_g_p_stCurrentWaterTexture);
+        GLI_g_p_stDriver->vSelectPalette(GLI_C_ulWaterDarkPalette);
         GLI_M_vSetTextureBlendState(0, GLI_E_StageAlphaOp, GLI_E_OpModulate);
         GLI_M_vSetTextureBlendState(0, GLI_E_StageAlphaArg1, GLI_E_ArgTexture);
         GLI_M_vSetTextureBlendState(0, GLI_E_StageAlphaArg2, GLI_E_ArgDiffuse);

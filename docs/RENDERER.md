@@ -35,7 +35,12 @@ coordinates from the vertex or from the normal in camera space, with a matrix. F
 The order within step 1: states and stages, matrices and lights, textures and surfaces, buffers and draws, last the device and the window. After each,
 the sessions must show the same calls.
 
+Done: states and stages, matrices and lights, textures (with palettes and rendering into a texture). Open: the plain surfaces of `PC_Surface.c`
+and `PC_DisplayMode.c`, the shots of `PC_Device.c`, then buffers and draws, device and window.
+
 ## To watch
+- Textures with a palette: only the water circles and the heat haze have them, and no level of the game holds the textures that start these
+  effects (`watereffect`, `_heatfx`; searched in all of `Gamedatabin`). The code stays, no session can test it.
 - Pixel centres: Direct3D 8 has them at whole numbers, OpenGL at halves; `XYZRHW` coordinates have to move by half a pixel.
 - Depth goes from 0 to 1, in OpenGL from -1 to 1; textures drawn into are upside down there.
 - `D3DLOCK_DISCARD` and `NOOVERWRITE`: the engine writes on in buffers the card still reads.

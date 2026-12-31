@@ -90,6 +90,7 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 109 | `GAM_fn_vTreatMessages` (`rm3/Specif/sdl_gameitf.c`, retail: `rm3/Specif/PC_gameitf.c`) | While another window is in front the game rests, but keeps a processor core busy. | The main loop goes round without a pause; `Sleep(0)`, and that only after a message, gives nothing away when no other program wants the core. | It sleeps 10 ms a round while it rests. |
 | 110 | `IPT_fn_bAButtonPadJustPressed` (`Ipt/ipt_anal.c`) | None seen: takes a pad and a script that asks whether one of its buttons was just pressed; then the game would crash. | As soon as there is one pad the loop looks at all 16 places, the empty ones too, and at the mouse. | Only places with a pad. |
 | 111 | `VIDSPE_fn_vPlayFrames` (`VID/Specif/VID_Specif.c`) | Who closes the window while a video plays has to wait for its end: closed at picture 60 of the first one, retail goes on to picture 234. | The loop does not look at `GAM_PC_g_bQuitApplication`. | It does, and ends the video. |
+| 112 | `GLI_bInitWaterEffect` (`GLI/Specif/PC_WaterEffect.c`) | None: no level of the game has the texture ("watereffect") that starts this effect. With one, a card that has no textures with a palette would lose 2 KB at every try. | The two palettes come from the heap; when the first texture cannot be made they are not freed, and the next try makes new ones. | The palettes are local, the driver copies them. |
 
 ## Open: a fix would change what the player sees, decided when the game runs
 
