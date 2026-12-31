@@ -22,11 +22,6 @@
 #include "SND.h"
 #include "GLI.h"
 
-struct stListOfFamiliesToLoad_ {
-    unsigned char a_ucId[16];
-    unsigned int u32NbElements;
-};
-
 struct stListOfFamiliesToLoad_ GAM_g_stTheListOfActorsToLoad;
 
 struct stListOfFamiliesToLoad_ GAM_g_stTheListOfFamiliesToLoad;

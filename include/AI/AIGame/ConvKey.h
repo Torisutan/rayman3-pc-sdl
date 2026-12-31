@@ -10,4 +10,8 @@ struct tdstNodeInterpret_* fn_p_stEvalKeyWord(struct HIE_tdstSuperObject_* p_Sup
 typedef struct tdstNodeInterpret_ *(*tdp_fn_p_stKeyWordFunctionPtr)(struct HIE_tdstSuperObject_ *, struct tdstNodeInterpret_ *, struct tdstGetSetParam_ *);
 tdp_fn_p_stKeyWordFunctionPtr fn_p_fn_pGetKeyWordFunctionPtr(enum tdeKeyWordId_ eKeyWordId);
 
+struct tdstKeyWordEntry_ {
+    tdp_fn_p_stKeyWordFunctionPtr p_fn_p_stKeyWordFunction;
+};
+
 #endif

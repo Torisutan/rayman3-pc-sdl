@@ -66,11 +66,6 @@
         (_result) = _mthAX; \
     } while (0)
 
-#define CAM_MTH_WORDCOPY3(_d, _s) \
-    ((int*)(_d))[0] = ((int*)(_s))[0]; \
-    ((int*)(_d))[1] = ((int*)(_s))[1]; \
-    ((int*)(_d))[2] = ((int*)(_s))[2]
-
 #define CAM_M_vOppositeCutAngle(_xAngle, _p_stStruct) \
     do { \
         _xAngle = 2.0f * CAM_g_stCameraConstants.xBaseCutAngle; \
@@ -224,11 +219,11 @@ void CAM_fn_vComputeTarget(struct CAM_tdstUpdateCamera_* _p_stStruct)
 {
     unsigned char ucChannel;
     struct HIE_tdstSuperObject_* h_Perso;
-    tduCamWordVector stTempLook;
+    struct MTH3D_tdstVector_ stTempLook;
 
     if (_p_stStruct->hCineinfoWork->uwIAFlags & 0x1000)
     {
-        CAM_MTH_WORDCOPY3(&_p_stStruct->stCptPos.stTarget, &_p_stStruct->hCineinfo->stForceTarget);
+        MTH3D_M_vCopyVector(&_p_stStruct->stCptPos.stTarget, &_p_stStruct->hCineinfo->stForceTarget);
         return;
     }
 
@@ -243,7 +238,7 @@ void CAM_fn_vComputeTarget(struct CAM_tdstUpdateCamera_* _p_stStruct)
 
     if (_p_stStruct->hCineinfoWork->hSecondSuperObjectTargeted != NULL)
     {
-        CAM_MTH_WORDCOPY3(&_p_stStruct->stCptPos.stTarget, &_p_stStruct->stTargetedPersoPos);
+        MTH3D_M_vCopyVector(&_p_stStruct->stCptPos.stTarget, &_p_stStruct->stTargetedPersoPos);
         return;
     }
 
@@ -255,12 +250,10 @@ void CAM_fn_vComputeTarget(struct CAM_tdstUpdateCamera_* _p_stStruct)
             : NULL;
     }
 
-    stTempLook.i[0] = ((int*)&_p_stStruct->hCineinfoWork->stShiftTarget)[0];
-    stTempLook.i[1] = ((int*)&_p_stStruct->hCineinfoWork->stShiftTarget)[1];
-    stTempLook.i[2] = ((int*)&_p_stStruct->hCineinfoWork->stShiftTarget)[2];
-    MAT_fn_vRotateVector(&stTempLook.v, h_Perso->hGlobalMatrix, &stTempLook.v);
-    MTH3D_M_vAddVector(&_p_stStruct->stCptPos.stTarget, &_p_stStruct->stTargetedPersoPos, &stTempLook.v);
-    MTH3D_M_vAddVector(&_p_stStruct->stCptPos.stTarget, &_p_stStruct->stTargetedPersoPos, &stTempLook.v);
+    stTempLook = _p_stStruct->hCineinfoWork->stShiftTarget;
+    MAT_fn_vRotateVector(&stTempLook, h_Perso->hGlobalMatrix, &stTempLook);
+    MTH3D_M_vAddVector(&_p_stStruct->stCptPos.stTarget, &_p_stStruct->stTargetedPersoPos, &stTempLook);
+    MTH3D_M_vAddVector(&_p_stStruct->stCptPos.stTarget, &_p_stStruct->stTargetedPersoPos, &stTempLook);
 }
 
 void CAM_fn_vBoundAngleWithTolerance

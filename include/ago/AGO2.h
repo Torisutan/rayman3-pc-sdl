@@ -206,4 +206,22 @@ void GLI_v_DisplayLightning(struct GLD_tdstViewportAttributes_ *pViewport, struc
 void GLI_v_StartDrawingRain(struct GLD_tdstViewportAttributes_* p_stViewport);
 void GLI_v_StopDrawingRain(struct GLD_tdstViewportAttributes_* p_stViewport);
 
+struct AGO2_MiniStruct_Sprite_ {
+    struct AGO_V4D_ Position;
+    float xTransparency;
+    float xSize[2];
+    unsigned int AnimTime;
+    unsigned int ulType;
+};
+
+struct AGO2_Types_ {
+    unsigned char (*pCreationFunction)(unsigned int, struct AGO2_Part_*, struct AGO_V4D_*, struct AGO_V4D_*, struct AGO_V4D_*, struct AGO_V4D_*, struct AGO_V4D_*, struct AGO_V4D_*, void*, void*, float, float, float, float, struct HIE_tdstSuperObject_*, unsigned int);
+    void (*pStartDisplayFunction)(struct GLD_tdstViewportAttributes_*);
+    void (*pDisplayFunction)(struct AGO2_Part_*);
+    void (*pEndDisplayFunction)(struct GLD_tdstViewportAttributes_*);
+    void (*pProcessFunction)(struct AGO2_Part_*);
+    void (*pTransparencyFunction)(struct AGO2_Part_*);
+    void (*pSizingFunction)(struct AGO2_Part_*);
+};
+
 #endif

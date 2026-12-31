@@ -42,7 +42,6 @@ unsigned short AI_gs_uwNbrBatchOrder;
 
 struct AI_tdstBatchOrder_ AI_gs_a_stBatchSetPersoTab[20];
 
-union AI_tduFloatBits_ { float f; unsigned int u; };
 
 __inline float AI_xSquareNorm(float _xX, float _xY, float _xZ)
 {
@@ -56,19 +55,6 @@ __inline unsigned char AI_M_bDynamicsIsBase(struct DNM_stDynamics* _p_stDynamic)
     int _bResult = _p_stDynamic->m_tdstDynamicsBaseBlock.m_pCurrentIdCard != 0;
     if (_bResult) _bResult = DNM_fn_eIdentityCardGetType((void*)_p_stDynamic->m_tdstDynamicsBaseBlock.m_pCurrentIdCard) == 1;
     return (unsigned char)_bResult;
-}
-
-__inline float AI_xSign(float _xValue)
-{
-    union AI_tduFloatBits_ uValue;
-    union AI_tduFloatBits_ uSign;
-    uValue.f = _xValue;
-    if ((uValue.u & 0x7FFFFFFF) == 0)
-        return 0.0f;
-    uSign.u = uValue.u;
-    uSign.u &= 0x80000000;
-    uSign.u |= 0x3F800000;
-    return uSign.f;
 }
 
 struct tdstNodeInterpret_ *__cdecl fn_p_stCustomBitsProc(

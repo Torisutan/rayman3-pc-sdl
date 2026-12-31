@@ -97,17 +97,15 @@ __inline void CAM_M_vMulAddVectorRail(struct MTH3D_tdstVector_* _p_stDest, float
 
 __inline unsigned char CAM_fn_bPersoIsMovingInline(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stMove)
 {
-    union { struct MTH3D_tdstVector_ v; int i[3]; } stMove;
+    struct MTH3D_tdstVector_ stMove;
     float xNorm;
 
-    CAM_fn_vAverageSpeed(_p_stStruct->hCineinfo, CAM_g_stCameraConstants.xAverageForComputeLinearSpeed, &stMove.v);
-    xNorm = MTH_xSqrt(MTH3D_M_xSqrVector(&stMove.v));
+    CAM_fn_vAverageSpeed(_p_stStruct->hCineinfo, CAM_g_stCameraConstants.xAverageForComputeLinearSpeed, &stMove);
+    xNorm = MTH_xSqrt(MTH3D_M_xSqrVector(&stMove));
     if (xNorm > CAM_g_stCameraConstants.xMinLinearSpeedTgtPerso)
     {
         if (_p_stMove)
-        {
-            *(int*)&_p_stMove->xX = stMove.i[0]; *(int*)&_p_stMove->xY = stMove.i[1]; *(int*)&_p_stMove->xZ = stMove.i[2];
-        }
+            *_p_stMove = stMove;
         return 1;
     }
 

@@ -13,4 +13,10 @@ tdfn_MetaActionFunction_ fn_p_fn_pGetMetaActionFunctionPtr(enum tdeMetaActionId_
 tdfn_MetaActionInitFunction_ fn_p_fn_pGetMetaActionInitFunctionPtr(enum tdeMetaActionId_ eMetaActionId);
 char* szGetMetaActionTypeInParamFromId(enum tdeMetaActionId_ eMetaActionId);
 
+struct tdstMetaActionEntry_ {
+    struct tdstNodeInterpret_* (*p_fn_p_stMetaActionInitFunction)(struct HIE_tdstSuperObject_*, struct tdstNodeInterpret_*);
+    unsigned char (*p_fn_ucMetaActionFunction)(struct HIE_tdstSuperObject_*);
+    char szMetaActionTypeParam[9];
+};
+
 #endif

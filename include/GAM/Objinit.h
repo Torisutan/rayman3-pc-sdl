@@ -37,4 +37,9 @@ void fn_vRemoveWorldSectInfo(void);
 void fn_vSnifThePlayerIsDead(void);
 void fn_vSnifThePlayerIsDeadWithResurrectionAt(struct HIE_tdstSuperObject_* _hCharacterPositionOne, struct HIE_tdstSuperObject_* _hCharacterPositionTwo);
 
+struct stListOfFamiliesToLoad_ {
+    unsigned char a_ucId[16];
+    unsigned int u32NbElements;
+};
+
 #endif

@@ -35,4 +35,12 @@ extern unsigned long GLI_g_ulOutlineColor;
 void GLI_vMarkDoubledHatchLines(tdstHatchLine *a_stLine, unsigned long ulNumberOfLines);
 unsigned long GLI_ulComputeHatchLines(tdstHatchLine *a_stLine, unsigned long ulMaxLines, tdstHatchTriangle *p_stTriangle, float xStepU, float xStepV, float xNoise, float xNoiseZ);
 
+typedef struct tdstHatchEnd_
+{
+    float a4_xPoint[4];
+    float a4_xColor[4];
+    float xU;
+    float xV;
+} tdstHatchEnd;
+
 #endif

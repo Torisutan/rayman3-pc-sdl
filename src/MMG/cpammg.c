@@ -9,12 +9,6 @@
 #define C_uaCleanKey (0XAAAAAAAA)
 #define C_uaCleanKeyForBlockWithoutFree '\xAA'
 #define C_ucFreeHeaderSize (2)
-struct tdstInformationHeaderOfBolckWithoutFree_{
-        unsigned char ucBoundededHeaderSize;
-        unsigned char ucAlignment;
-        unsigned char ucMode;
-};
-
 #define C_ucMallocFooterSize (0)
 
 #ifdef R3_SANITIZE      /* AddressSanitizer knows only the whole blocks: it is told of every allocation inside them */
@@ -29,16 +23,7 @@ struct tdstInformationHeaderOfBolckWithoutFree_{
 #define Mmg_M_vOpenMemory(p, ulSize)
 #endif
 
-struct tdstGeneralChannelsInfo_{
-	unsigned char ucNbchannelUsed;
-	unsigned char ucMAxNbChannel;
-	struct tdstChannelInfo_ * d_stTabChannelInfo;
-};
 struct tdstGeneralChannelsInfo_ g_stGeneralChannelInfo;
-struct tdstChannelInfo_{
-	unsigned long ulThreadId;
-	unsigned char ucGroupId;
-};
 #define CPA_MALLOC(size)	GlobalAlloc(GMEM_FIXED,size)
 CRITICAL_SECTION g_MmgCriticalSection;
 

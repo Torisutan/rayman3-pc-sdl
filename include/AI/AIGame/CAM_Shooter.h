@@ -202,4 +202,25 @@ struct tdstNodeInterpret_* fn_p_SetGCubeVersion(struct HIE_tdstSuperObject_* p_S
 struct tdstNodeInterpret_* fn_p_SetSkin(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* fn_p_StrafeLockMode(struct HIE_tdstSuperObject_* hCamera, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 
+struct CAM_Shooter_CV_ {
+    float xTheta_Init;
+    float xDistMax_Init;
+    float xTheta_Init_mario;
+    float xDistMax_Init_mario;
+    float xTheta_Init_Climb;
+    float xDistMax_Init_Climb;
+    float xTheta_Init_Swim;
+    float xDistMax_Init_Swim;
+    float xMouseFactorX;
+    float xMouseFactorY;
+    struct GLI_tdstMaterial_* hVMTViewFinder_white;
+    struct GLI_tdstMaterial_* hVMTViewFinder_red;
+    struct MTH3D_tdstVector_ vViewFinderWhiteIconUV1;
+    struct MTH3D_tdstVector_ vViewFinderWhiteIconUV2;
+    struct MTH3D_tdstVector_ vViewFinderRedIconUV1;
+    struct MTH3D_tdstVector_ vViewFinderRedIconUV2;
+    float xAngleRotationCollisionShift[4];
+    int iMouseSensitivity;
+};
+
 #endif

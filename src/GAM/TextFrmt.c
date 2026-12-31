@@ -18,12 +18,6 @@
 
 #define TFMT_C_xZero                  (0.0f)
 
-struct tdstDefaultValuesForCharacter_ {
-    float m_xCharWidth;
-    float m_xLineHeight;
-    float m_xCharZoom;
-};
-
 static unsigned int gs_hRandomHandleForTFMT = (unsigned int)-1;
 
 struct tdstDefaultValuesForCharacter_ g_stDefaultValuesForCharacter = { MTH_C_ZERO, 2.0f, 0.0f };
@@ -57,21 +51,6 @@ __inline void TFMT_vInitStatus(struct stTfmtStatus_* _p_stStatus, struct HIE_tds
     _p_stStatus->cJustificationMode = 'l';
     _p_stStatus->hSourceObjectTable = fn_hGetObjectsTableOfFamilyByIndex(_hSuperObjPerso->hLinkedObject.p_stCharacter->h_3dData->h_Family, 0);
     _p_stStatus->xRandomPosRadius = 0.0f;
-}
-
-__inline void TFMT_vSetTranslation(struct MAT_tdstTransformation_* _hMatrix, tduTfmtV* _p_stVector)
-{
-    int* p_lDst;
-
-    if (_hMatrix->eType == 1)
-    {
-        _hMatrix->eType = 2;
-    }
-    p_lDst = (int*)&_hMatrix->stTransformMatrix.stCol_3;
-    p_lDst[0] = _p_stVector->i[0];
-    p_lDst[1] = _p_stVector->i[1];
-    p_lDst[2] = _p_stVector->i[2];
-    _hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
 }
 
 __inline unsigned char fn_ucToTableElement(int _n)

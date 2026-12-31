@@ -33,12 +33,6 @@
  } \
 }
 
-struct tdst_WhileInfo_ {
-    struct tdstNodeInterpret_* Tree;
-    struct tdstNodeInterpret_* TreeInit;
-    struct tdstNodeInterpret_* TreeCondition;
-};
-
 struct tdst_WhileInfo_ a_stWhileInfo[50];
 
 struct tdstNodeInterpret_ *__cdecl fn_p_stSkipThenElseParameter(struct tdstNodeInterpret_ *p_stTree, struct tdstNodeInterpret_ *p_stTreeInit);

@@ -16,10 +16,6 @@
 #define M_ActionTable(p_stInt)                ((p_stInt)->p_stActionTable)
 #define M_TableNbEntries(p_stTable)           ((p_stTable)->ucNbEntries)
 
-struct tdstTypeEntry_ {
-    struct tdstNodeInterpret_* (*p_fn_p_stEvalTypePtr)(struct HIE_tdstSuperObject_*, struct tdstNodeInterpret_*, struct tdstGetSetParam_*);
-};
-
 struct tdstTypeEntry_ a_stTypeTable[E_ti_NbTypes] =
 {
     { fn_p_stEvalKeyWord },

@@ -16,4 +16,18 @@ typedef unsigned char (*tdp_fn_ucSetDsgVarFunctionPtr)(void *, unsigned char, st
 tdp_fn_ucGetDsgVarFunctionPtr fn_p_fn_pGetDsgVarGetFunctionPtr(enum tdeDsgVarTypeId_ eDsgVarTypeId);
 tdp_fn_ucSetDsgVarFunctionPtr fn_p_fn_pGetDsgVarSetFunctionPtr(enum tdeDsgVarTypeId_ eDsgVarTypeId);
 
+struct tdstSaveTypeEntry_ {
+    unsigned short eFlags;
+};
+
+struct tdstInitTypeEntry_ {
+    enum tdeObjectTreeInit_ eFlags;
+};
+
+struct tdstDsgVarTypeTableEntry_ {
+    enum tdeVariableType_ eVariableType;
+    unsigned char (*p_fn_ucGetDsgVarFunction)(void*, unsigned char, struct tdstGetSetParam_*);
+    unsigned char (*p_fn_ucSetDsgVarFunction)(void*, unsigned char, struct tdstGetSetParam_*);
+};
+
 #endif

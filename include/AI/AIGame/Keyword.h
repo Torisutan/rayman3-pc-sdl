@@ -34,4 +34,10 @@ struct tdstNodeInterpret_* fn_p_stSkipWhile(struct tdstNodeInterpret_* p_stTreeI
 struct tdstNodeInterpret_* fn_p_stThenKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 struct tdstNodeInterpret_* fn_p_stWhileKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 
+struct tdst_WhileInfo_ {
+    struct tdstNodeInterpret_* Tree;
+    struct tdstNodeInterpret_* TreeInit;
+    struct tdstNodeInterpret_* TreeCondition;
+};
+
 #endif

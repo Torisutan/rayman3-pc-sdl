@@ -5,12 +5,6 @@
 
 #define Erm_M_PrintInfoWindow(szTxt1, szTxt2)
 
-struct tdstLastErrorInfo_ {
-    unsigned short uwLastErr;
-    unsigned char ucLastFailedModuleId;
-    unsigned int ulChannelId;
-};
-
 struct tdstLastErrorInfo_ g_stErmTheLastErrorInfo[C_ucErmNbOfErrorChannel];
 unsigned char g_ucErmModuleId = C_ucModuleNotInitialized;
 unsigned char g_ucErmNbOfModule = 0;

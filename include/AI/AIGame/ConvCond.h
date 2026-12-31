@@ -13,4 +13,9 @@ unsigned char fn_ucGetConditionUltraOperator(enum tdeCondId_ eCondId);
 typedef struct tdstNodeInterpret_ *(*tdp_fn_p_stConditionFunctionPtr)(struct HIE_tdstSuperObject_ *, struct tdstNodeInterpret_ *, long *);
 tdp_fn_p_stConditionFunctionPtr fn_p_fn_pGetConditionFunctionPtr(enum tdeCondId_ eCondId);
 
+struct tdstConditionEntry_ {
+    tdp_fn_p_stConditionFunctionPtr p_fn_p_stConditionFunction;
+    unsigned char bUltraCondtionFlag;
+};
+
 #endif

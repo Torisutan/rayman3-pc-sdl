@@ -9,8 +9,6 @@
 struct HIE_tdstSuperObject_;
 struct tdstObjectsTablesList_;
 
-typedef union { struct MTH3D_tdstVector_ v; int i[3]; } tduTfmtV;
-
 struct stInfoTextAffiche_ {
     int bFirstInit;
     unsigned int ulCurrentDelay;
@@ -73,5 +71,11 @@ __inline struct HIE_tdstSuperObject_* fn_hGetChannelSuperObject(struct tdst3dDat
     struct tdstAChannel_* a_hArrayOfChannels = h_3dData->hArrayOfChannels;
     return a_hArrayOfChannels ? a_hArrayOfChannels[uwChannel].hSupObject : NULL;
 }
+
+struct tdstDefaultValuesForCharacter_ {
+    float m_xCharWidth;
+    float m_xLineHeight;
+    float m_xCharZoom;
+};
 
 #endif

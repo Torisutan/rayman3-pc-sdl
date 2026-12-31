@@ -253,11 +253,6 @@ void GEO_vGetNormalOfGeometricObjectElement(ACP_tdxHandleOfObject hObject, ACP_t
 }
 
 #include "GLI/material.h"
-struct MTH2D_tdstMatrix_
-{
-    struct MTH2D_tdstVector_ stCol_0;
-    struct MTH2D_tdstVector_ stCol_1;
-};
 #define MTH2D_M_vMulScalarVector( VectDest, a, VectA)                   \
         {       (VectDest)->xX = MTH_M_xMul((a), (VectA)->xX);          \
                 (VectDest)->xY = MTH_M_xMul((a), (VectA)->xY); }

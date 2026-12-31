@@ -12,22 +12,6 @@
 
 #include "MEC.h"
 
-struct DNM_stMecBaseIdCard {
-    int m_eIdentity;
-    unsigned int ulFlags;
-    float m_xGravity;
-    float m_xSlide;
-    float m_xRebound;
-    float m_xSlopeLimit;
-    float m_xInertiaX;
-    float m_xInertiaY;
-    float m_xInertiaZ;
-    float m_xTiltIntensity;
-    float m_xTiltInertia;
-    float m_xTiltOrigin;
-    struct MTH3D_tdstVector_ m_stMaxSpeed;
-};
-
 #define DNM_M_vCopyFlag(_pulFlags, _ulSrcFlags, _ulSrcMask, _ulDstMask) \
     { \
         unsigned int _ulValue; \

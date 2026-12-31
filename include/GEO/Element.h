@@ -180,4 +180,23 @@ struct GMT_tdstGameMaterial_;
 void GEO_vGetGameMaterialOfIndexedTriangles(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, struct GMT_tdstGameMaterial_* *p_hMaterial);
 void GEO_vSetGameMaterialOfIndexedCone(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xNumberOfCone, struct GMT_tdstGameMaterial_* hMaterial);
 
+struct GEO_tdstInteriorPoints_ {
+    struct MTH3D_tdstVector_ st_4Points[4];
+};
+
+struct GEO_tdstElementIndexedQuads_ {
+    struct GLI_tdstMaterial_* hVisualMaterial;
+    short xNbFaces;
+    short xNbElementUV;
+    struct GEO_tdstQuadIndex_* d_stListOfFacesQuad;
+    struct MTH3D_tdstVector_* d_stListOfFacesNormals;
+    struct GEO_tdstQuadIndex_* d_stListOfFacesQuadIndexUV;
+    struct ACP_tdst2DUVValues_* d_stListOfElementUV;
+    struct GEO_tdstInteriorPoints_* d_stListOfInteriorPoints;
+};
+
+struct GEO_tdstQuadIndex_ {
+    short a4_xIndex[4];
+};
+
 #endif

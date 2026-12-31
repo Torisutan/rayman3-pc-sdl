@@ -1,10 +1,6 @@
 #include "AI.h"
 
 
-struct tdstKeyWordEntry_ {
-    tdp_fn_p_stKeyWordFunctionPtr p_fn_p_stKeyWordFunction;
-};
-
 struct tdstKeyWordEntry_ a_stKeyWordTable[eNbKeyWord] =
 {
     { fn_p_stIfKeyWord },

@@ -1,6 +1,7 @@
 #ifndef __GAM_INITENG_H__
 #define __GAM_INITENG_H__
 
+#include "MAT/matsprot.h"
 #include "GAM/GameMenu2D/SoundMenu2D.h"
 
 struct HIE_tdstSuperObject_;
@@ -49,5 +50,10 @@ void fn_vCreateVertexBuffersOfSectors(long _lPass);
 void fn_vVerifySomeProgramVariables(void);
 
 extern unsigned char g_ucCreatesBuffersOfFamilies;
+
+struct stDynSpoInitialPosition {
+    struct HIE_tdstSuperObject_* hDynSpo;
+    struct MAT_tdstTransformation_ stMatrix;
+};
 
 #endif

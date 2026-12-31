@@ -2,11 +2,6 @@
 #include "SCT.h"
 
 
-struct tdstConditionEntry_ {
-    tdp_fn_p_stConditionFunctionPtr p_fn_p_stConditionFunction;
-    unsigned char bUltraCondtionFlag;
-};
-
 struct tdstConditionEntry_ a_stConditionTable[eNbCond] =
 {
     { fn_p_stBooleanCondition, 0 },

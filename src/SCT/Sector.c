@@ -15,11 +15,6 @@
 #include "POS.h"
 #include "SPO.h"
 
-struct SCT_tdstCommonVertices_ {
-    short xVertexIndex;
-    struct GEO_tdstGeometricObject_* hPhysicalObject;
-};
-
 #define MTH3D_M_vMiddleVector(_d, _a, _b) { MTH3D_M_vAddVector((_d), (_a), (_b)); (_d)->xX /= 2.0f; (_d)->xY /= 2.0f; (_d)->xZ /= 2.0f; }
 
 

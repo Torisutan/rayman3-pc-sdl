@@ -12,7 +12,6 @@ struct MTH3D_tdstVector_;
 struct tdstCineinfo_;
 struct tdstInternalStructurCineinfo_;
 
-typedef union { struct MTH3D_tdstVector_ v; int i[3]; } tduCamWordVector;
 
 struct CAM_tdstComputedPosition_ {
     struct MTH3D_tdstVector_ stTarget;

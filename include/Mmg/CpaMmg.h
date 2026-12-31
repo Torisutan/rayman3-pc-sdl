@@ -94,4 +94,21 @@ void *__cdecl Mmg_fn_p_vGiveTheBeginingAddress(unsigned short uwModuleBlockId);
 unsigned char __cdecl Mmg_fn_ucGiveChannelId(unsigned long ulThreadId, unsigned char ucGroupId);
 void* fn_p_vGenRealloc(void* p_vMemBlock, unsigned long ulSize, unsigned char ucChannel);
 
+struct tdstInformationHeaderOfBolckWithoutFree_{
+        unsigned char ucBoundededHeaderSize;
+        unsigned char ucAlignment;
+        unsigned char ucMode;
+};
+
+struct tdstGeneralChannelsInfo_{
+	unsigned char ucNbchannelUsed;
+	unsigned char ucMAxNbChannel;
+	struct tdstChannelInfo_ * d_stTabChannelInfo;
+};
+
+struct tdstChannelInfo_{
+	unsigned long ulThreadId;
+	unsigned char ucGroupId;
+};
+
 #endif

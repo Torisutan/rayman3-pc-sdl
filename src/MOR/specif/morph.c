@@ -34,13 +34,6 @@ __inline unsigned int MOR_fn_bIsMorphOver(struct MOR_stMorphStruct_* mp, float* 
 
 struct MOR_stMorphStruct_ g_MorphTasksList[50];
 
-struct MOR_DEntry_ {
-    struct PO_tdstPhysicalObject_* hBaseObject;
-    unsigned char _unknown_00[52];
-};
-
-struct MOR_DEntry_ D_7D5384[50];
-
 #define MOR_M_CopyElement(_type) \
         pNew->d_stListOfElements[i] = HMU_fn_p_vMalloc(sizeof(_type), 1); \
         if (pNew->d_stListOfElements[i] == NULL) \

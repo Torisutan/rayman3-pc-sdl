@@ -47,9 +47,7 @@ unsigned short INO_g_a_wActiveKey[INO_PC_C_wMaxActiveKey];
 
 int INO_PC_g_lDInputVersion;
 short INO_PC_g_wEnumDeviceCount = 0;
-typedef struct DIDEVCAPS_DX3 DIDEVCAPS_DX3;
 struct DIDEVCAPS_DX3 INO_PC_stDevCapsDX3;
-typedef struct DIDEVCAPS DIDEVCAPS;
 struct DIDEVCAPS     INO_PC_stDevCapsDX5;
 #define INO_PC_M_xClampFFBValue(xValue) max(0.0, min(1.0, INO_PC_M_xFFBValue(xValue)))
 #define INO_PC_M_xFFBValue(xValue)      (((xValue) >= 2.0f) ? (xValue) - 2.0 : (xValue))

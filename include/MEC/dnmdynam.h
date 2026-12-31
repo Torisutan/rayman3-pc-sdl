@@ -8,11 +8,6 @@
 struct DNM_stReport;
 struct HIE_tdstSuperObject_;
 
-union CAM_tduVectorCopy_ {
-    struct MTH3D_tdstVector_ stVector;
-    unsigned int auWords[3];
-};
-
 struct DNM_stDynamicsAdvancedBlock {
     float m_xInertiaX;
     float m_xInertiaY;
@@ -373,5 +368,21 @@ void DNM_fn_vDynamicsInitDefault(struct DNM_stDynamics* p_stDynamic);
 #define DNM_M_xDynamicsGetTiltInertia(_p_stDynamics) (DNM_M_pstGetComplexBlock(_p_stDynamics)->m_xTiltInertia)
 #define DNM_M_xDynamicsGetTiltIntensity(_p_stDynamics) (DNM_M_pstGetComplexBlock(_p_stDynamics)->m_xTiltIntensity)
 #define DNM_M_xDynamicsGetTiltOrigin(_p_stDynamics) (DNM_M_pstGetComplexBlock(_p_stDynamics)->m_xTiltOrigin)
+
+struct DNM_stMecBaseIdCard {
+    int m_eIdentity;
+    unsigned int ulFlags;
+    float m_xGravity;
+    float m_xSlide;
+    float m_xRebound;
+    float m_xSlopeLimit;
+    float m_xInertiaX;
+    float m_xInertiaY;
+    float m_xInertiaZ;
+    float m_xTiltIntensity;
+    float m_xTiltInertia;
+    float m_xTiltOrigin;
+    struct MTH3D_tdstVector_ m_stMaxSpeed;
+};
 
 #endif

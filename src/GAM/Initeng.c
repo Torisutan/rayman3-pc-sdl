@@ -35,11 +35,6 @@
 
 void fn_vInitDeadLoop(void);
 
-struct stDynSpoInitialPosition {
-    struct HIE_tdstSuperObject_* hDynSpo;
-    struct MAT_tdstTransformation_ stMatrix;
-};
-
 struct stDynSpoInitialPosition g_a50_stDynSpoInitialPos[300];
 
 int GAM_g_bFirst = TRUE;

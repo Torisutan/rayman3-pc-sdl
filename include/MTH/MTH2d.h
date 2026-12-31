@@ -6,4 +6,10 @@ struct MTH2D_tdstVector_ {
     float xY;
 };
 
+struct MTH2D_tdstMatrix_
+{
+    struct MTH2D_tdstVector_ stCol_0;
+    struct MTH2D_tdstVector_ stCol_1;
+};
+
 #endif

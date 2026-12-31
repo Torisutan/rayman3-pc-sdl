@@ -3,11 +3,6 @@
 #include "IPT.h"
 #include "MEC.h"
 
-struct tdst3DOSLinkTable_ {
-    signed char cNotEmpty;
-};
-
-struct tdst3DOSLinkTable_ g_st3DOSLinkTable;
 
 signed char g_cIsLevelOk;
 signed char g_cChooseLevel;

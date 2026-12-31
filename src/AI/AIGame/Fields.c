@@ -16,16 +16,6 @@
 #include "POS.h"
 
 
-struct SYSTEMTIME_ {
-    unsigned short wYear;
-    unsigned short wMonth;
-    unsigned short wDay;
-    unsigned short wHour;
-    unsigned short wMinute;
-    unsigned short wSecond;
-    unsigned short wMilliseconds;
-};
-
 unsigned char fn_ucSetFieldDefaultFunction(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     return 0;
@@ -189,10 +179,11 @@ unsigned char fn_ucGetFieldAbsoluteAxisZ(struct HIE_tdstSuperObject_* hSuperObjP
 
 unsigned char fn_ucGetFieldPadGlobalVector(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
-    union { struct MTH3D_tdstVector_ stVector; unsigned int a3_ulWord[3]; } uVector;
+    struct MTH3D_tdstVector_ stVector;
 
-    IPT_fn_vGetGlobalVectorForPadNumber(AI_g_ucLastMarioPadUsed, &uVector.stVector);
-    ((unsigned int*)p_stGetSetParam)[0] = uVector.a3_ulWord[0]; ((unsigned int*)p_stGetSetParam)[1] = uVector.a3_ulWord[1]; ((unsigned int*)p_stGetSetParam)[2] = uVector.a3_ulWord[2]; p_stGetSetParam->eType = E_vt_Vector;
+    IPT_fn_vGetGlobalVectorForPadNumber(AI_g_ucLastMarioPadUsed, &stVector);
+    p_stGetSetParam->uDummy.uParam.stVectorValue = stVector;
+    p_stGetSetParam->eType = E_vt_Vector;
     return 1;
 }
 

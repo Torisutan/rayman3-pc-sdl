@@ -28,12 +28,6 @@
 #define C_ucPlanzOx 2
 
 
-struct SECT_tdstCharElement_ {
-    struct HIE_tdstSuperObject_* hSuperObject;
-    struct SECT_tdstCharElement_* p_stNextElement;
-};
-
-
 unsigned int g_ulCollideTimeCounter = 0;
 unsigned int g_ulTypeMode = 0;
 int g_CreditsVariables[5];

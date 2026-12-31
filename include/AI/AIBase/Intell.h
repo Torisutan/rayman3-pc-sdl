@@ -87,4 +87,8 @@ void fn_vSetProcedureActionReturn(unsigned char ucActionReturn);
   p_stTree ++; \
 }
 
+struct tdstTypeEntry_ {
+    struct tdstNodeInterpret_* (*p_fn_p_stEvalTypePtr)(struct HIE_tdstSuperObject_*, struct tdstNodeInterpret_*, struct tdstGetSetParam_*);
+};
+
 #endif

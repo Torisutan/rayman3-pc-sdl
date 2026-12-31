@@ -32,42 +32,9 @@
 #define CSH_M_vChangeDNMFlag(_lTypeOfChange, _lChangingMode, _uwFlag) \
     CAM_fn_vSetResetInternalFlag(CSH_g_hCineInfo, &CSH_g_hCineInfo->hCurrent->uwDNMFlags, &CSH_g_hCineInfo->hVisibility->uwDNMFlags, &CSH_g_hCineInfo->hWork->uwDNMFlags, _lTypeOfChange, _lChangingMode, _uwFlag)
 
-struct CAM_Shooter_CV_ {
-    float xTheta_Init;
-    float xDistMax_Init;
-    float xTheta_Init_mario;
-    float xDistMax_Init_mario;
-    float xTheta_Init_Climb;
-    float xDistMax_Init_Climb;
-    float xTheta_Init_Swim;
-    float xDistMax_Init_Swim;
-    float xMouseFactorX;
-    float xMouseFactorY;
-    struct GLI_tdstMaterial_* hVMTViewFinder_white;
-    struct GLI_tdstMaterial_* hVMTViewFinder_red;
-    struct MTH3D_tdstVector_ vViewFinderWhiteIconUV1;
-    struct MTH3D_tdstVector_ vViewFinderWhiteIconUV2;
-    struct MTH3D_tdstVector_ vViewFinderRedIconUV1;
-    struct MTH3D_tdstVector_ vViewFinderRedIconUV2;
-    float xAngleRotationCollisionShift[4];
-    int iMouseSensitivity;
-};
-
 struct CAM_Shooter_CV_ stCamShooter_CV;
 
 struct CAM_Shooter_ a_stCamShooter[CSH_C_NbCameras];
-
-union CSH_tduWordVector
-{
-    struct MTH3D_tdstVector_ v;
-    int i[3];
-};
-
-union CSH_tduFloatBits
-{
-    float f;
-    unsigned int u;
-};
 
 void CSH_fn_vForceRefAxis(struct tdstCineinfo_* hCineInfo, int lTypeOfChange, int lChangingMode, struct MTH3D_tdstVector_* p_stMin, struct MTH3D_tdstVector_* p_stMax);
 void CSH_fn_vResetFlags(struct CAM_Shooter_* pcs);
@@ -106,20 +73,6 @@ int bMovedCameraX;
 int bMovedY;
 int bMovedX;
 struct GMT_tdstCollideMaterial_* g_hColMatHit;
-
-__inline float CSH_MTH_xSign(float _xValue)
-{
-    union CSH_tduFloatBits uValue;
-    union CSH_tduFloatBits uSign;
-
-    uValue.f = _xValue;
-    if ((uValue.u & 0x7FFFFFFF) == 0)
-        return 0.0f;
-    uSign.u = uValue.u;
-    uSign.u &= 0x80000000;
-    uSign.u |= 0x3F800000;
-    return uSign.f;
-}
 
 __inline void CSH_fn_vCheckRestart(struct CAM_Shooter_* pcs)
 {
@@ -2226,7 +2179,7 @@ unsigned char fn_StrafeLockMode(struct CAM_Shooter_* pcs)
             vTemp2.xY = vTemp1.xY;
             vTemp2.xZ = 0.0f;
             xD2r = fn_xAngleVectorVertical(&vTemp1, &vTemp2);
-            fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngleTheta, CAM_C_lChangeAll, CAM_C_lModeSet, CSH_MTH_xSign(vTemp1.xZ) * MTH_M_xAbs(xD2r) + 0.15f);
+            fn_ChangeCameraRealParameter(CSH_g_hCineInfo, eProc_Cam_ChangeAngleTheta, CAM_C_lChangeAll, CAM_C_lModeSet, MTH_M_xSign(vTemp1.xZ) * MTH_M_xAbs(xD2r) + 0.15f);
             fn_GetPersoNegativeSighting(&vTemp2, pcs->pTargetActor);
             vTemp2.xZ = 0.0f;
             if (MTH3D_M_bIsNullVector(&vTemp2))

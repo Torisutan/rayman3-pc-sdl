@@ -13,8 +13,6 @@
 #include "GLI/Specif/PC_DrawMat.h"
 #include "GLI/DevVpt.h"
 
-typedef int     BOOL;
-
 #define MMG_PC_M_ulGetCurrentThreadId() GetCurrentThreadId()
 
 
@@ -31,7 +29,6 @@ static unsigned long g_bGLDSwapInProgress = 0;
 #define C_NB_MAX_DEVICES            16
 
 #define M_GLD_ParentDeviceHandle( hViewport ) (GLD_tdhDevice)((hViewport) / C_NB_MAX_VPT_IN_DEV);
-typedef unsigned long    DWORD;
 
 #define M_GLD_NewViewportHandleFromOld( hDevice, hViewport ) (GLD_tdhViewport)( ((hDevice) * C_NB_MAX_VPT_IN_DEV) + (hViewport) );
 #define M_GLD_OldViewportHandle( hViewport ) (GLD_tdhViewport)( (hViewport) % C_NB_MAX_VPT_IN_DEV );

@@ -1,10 +1,6 @@
 #include "AI.h"
 
 
-struct tdstOperatorEntry_ {
-    tdp_fn_p_stOperatorFunctionPtr p_fn_p_stOperatorFunction;
-};
-
 struct tdstOperatorEntry_ a_stOperatorTable[eNbOperator] =
 {
     { fn_p_stScalarOperator },

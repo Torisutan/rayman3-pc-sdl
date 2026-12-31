@@ -40,33 +40,6 @@
 #define MMG_PC_C_lTamperDsgMemShift        0x78
 #define MMG_PC_C_lTamperIntelligenceShift  0x60
 
-struct _stMenuPause {
-    int pauseEnabled;
-    int lIAmInTheInventory;
-    int NumeroVp;
-    float xXXXTransparency;
-    unsigned int ulTimer;
-    int iVmsStringNumber;
-    struct MTH3D_tdstVector_ stVmsPosition;
-    float xVmsParameterInit;
-    float xVmsParameter;
-    char* pszVmsString;
-    char szVmsStringToDraw[256];
-    long lVmsPad;
-    int iPadStringNumber;
-    struct MTH3D_tdstVector_ stPadPosition;
-    float xPadParameterInit;
-    float xPadParameter;
-    char pszPadString[256];
-    char szPadStringToDraw[256];
-    int iDemoStringNumber;
-    struct MTH3D_tdstVector_ stDemoPosition;
-    float xDemoParameterInit;
-    float xDemoParameter;
-    char* pszDemoString;
-    char szDemoStringToDraw[256];
-};
-
 struct _stMenuPause myMenuPause;
 
 

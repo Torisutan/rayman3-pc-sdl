@@ -67,4 +67,10 @@ unsigned short Erm_fn_uwCheckError(unsigned char ucModuleId, unsigned long ulCha
 extern char Erm_g_szQuitText[64];
 extern char Erm_g_szQuitButton[64];
 
+struct tdstLastErrorInfo_ {
+    unsigned short uwLastErr;
+    unsigned char ucLastFailedModuleId;
+    unsigned int ulChannelId;
+};
+
 #endif

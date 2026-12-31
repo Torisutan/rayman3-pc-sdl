@@ -16,24 +16,6 @@
 #define FRAC(a) (float)(unsigned int)(MTH_tdllInteger)(a)
 #define SIN(a) AGO2_g_pfCosTable[(128 - (int)((a) * -81.48733f)) & 511]
 
-struct AGO2_MiniStruct_Sprite_ {
-    struct AGO_V4D_ Position;
-    float xTransparency;
-    float xSize[2];
-    unsigned int AnimTime;
-    unsigned int ulType;
-};
-
-struct AGO2_Types_ {
-    unsigned char (*pCreationFunction)(unsigned int, struct AGO2_Part_*, struct AGO_V4D_*, struct AGO_V4D_*, struct AGO_V4D_*, struct AGO_V4D_*, struct AGO_V4D_*, struct AGO_V4D_*, void*, void*, float, float, float, float, struct HIE_tdstSuperObject_*, unsigned int);
-    void (*pStartDisplayFunction)(struct GLD_tdstViewportAttributes_*);
-    void (*pDisplayFunction)(struct AGO2_Part_*);
-    void (*pEndDisplayFunction)(struct GLD_tdstViewportAttributes_*);
-    void (*pProcessFunction)(struct AGO2_Part_*);
-    void (*pTransparencyFunction)(struct AGO2_Part_*);
-    void (*pSizingFunction)(struct AGO2_Part_*);
-};
-
 struct AGO2_Types_ g_pAGO2Types[50];
 
 unsigned int g_ulNumberOfAgos2 = 0;

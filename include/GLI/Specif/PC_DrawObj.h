@@ -128,4 +128,33 @@ extern IDirect3DVertexBuffer8 * GLI_g_p_stDynamicVertexBuffer;
 extern unsigned long GLI_g_ulNextSpriteVertex;
 extern unsigned long GLI_g_ulFirstSpriteVertex;
 
+typedef struct GLI_tdstScreenVertex_ {
+    float xX;
+    float xY;
+    float xZ;
+    float xRHW;
+    unsigned long ulColor;
+    float xU;
+    float xV;
+} GLI_tdstScreenVertex;
+
+typedef struct LifeBarStruct_ {
+    float PosRightX;
+    float PosBottomY;
+    float CirclePerCent;
+    float CurrentLife;
+    float MaxLife;
+    float CenterIcon;
+    struct GLI_tdstMaterial_ *pMat;
+} LifeBarStruct;
+
+typedef struct BigBossLifeBarStruct_ {
+    float PosRightX;
+    float PosBottomY;
+    float CurrentLife;
+    float MaxLife;
+    float CenterIcon;
+    struct GLI_tdstMaterial_ *pMat;
+} BigBossLifeBarStruct;
+
 #endif

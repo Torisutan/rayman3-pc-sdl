@@ -15,7 +15,7 @@ import names  # noqa: E402
 DOC = os.path.join(names.ROOT, "docs", "LOOP.md")
 PROTOTYPE = re.compile(r"(?m)^(?!typedef|return|else)(?:extern )?[A-Za-z_][^\n;{}=#()]*?\b([A-Za-z_]\w*)[ \t]*\([^\n;{}]*\)[ \t]*;")
 EXTERN = re.compile(r"(?m)^extern (?!\"C\")[^\n;(){}]*?\b([A-Za-z_]\w*)[ \t]*(?:\[[^\n;]*\])*[ \t]*;")
-STRUCT = re.compile(r"(?m)^(?:typedef )?(?:struct|union|enum|class) (\w+)[^\n;(]*\n?\{")
+STRUCT = re.compile(r"(?m)^(?:typedef )?(?:struct|union|enum|class)\b(?: \w+)?[^\n;(),=]*\n?\{")
 WINDOWS = re.compile(r"\b(?:CreateFile|GetPrivateProfile\w+|CreateThread|MessageBox|RegOpenKey\w*|GetWindowsDirectory|CreateSemaphore|"
                      r"WaitForSingleObject|(?:Enter|Leave|Initialize)CriticalSection|GetLogicalDrives|SystemParametersInfo|CreateWindow|"
                      r"lpVtbl|SetWindowText|CreateMutex|GetLocalTime|GetDiskFreeSpace\w*|ShellExecute|ClipCursor|PeekMessage)A?\b")

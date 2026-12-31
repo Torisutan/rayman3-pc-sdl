@@ -10,14 +10,6 @@
 #include "GLI/Specif/PC_DrawBuf.h"
 #include "GLI/Specif/PC_ShadowVol.h"
 
-typedef struct tdstHatchEnd_
-{
-    float a4_xPoint[4];
-    float a4_xColor[4];
-    float xU;
-    float xV;
-} tdstHatchEnd;
-
 #define C_HatchNoiseSize 2052
 
 float        *GLI_g_d_xHatchNoise;

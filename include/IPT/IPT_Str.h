@@ -87,4 +87,11 @@ struct IPT_tdstKeyWordElement_ {
 extern struct IPT_tdstInput_ IPT_g_hInputStructure;
 extern struct IPT_tdstKeyAndPadDefine_* IPT_gd_hKeyAndPadDefine;
 
+struct IPT_tdstLineCommand_ {
+    char szAction[78];
+    char szAllParameters[78];
+    char szParameters[10][78];
+    unsigned char ucNumberOfParameters;
+};
+
 #endif

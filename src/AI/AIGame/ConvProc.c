@@ -1,11 +1,6 @@
 #include "AI.h"
 #include "SCT.h"
 
-struct tdstProcedureEntry_ {
-    struct tdstNodeInterpret_* (*p_fn_p_stProcedureFunction)(struct HIE_tdstSuperObject_*, struct tdstNodeInterpret_*);
-    unsigned char bUltraProcedureFlag;
-};
-
 struct tdstProcedureEntry_ a_stProcedureTable[eNbProcedure] =
 {
     { fn_p_stHitPointsProcedure, 0 },

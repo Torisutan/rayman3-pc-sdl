@@ -45,15 +45,6 @@ unsigned char            g_bTakeCareOfAnimationCoordination;
 unsigned char            g_bOneShotAnim;
 
 #define C_ScreenVertices 1000
-typedef struct GLI_tdstScreenVertex_ {
-    float xX;
-    float xY;
-    float xZ;
-    float xRHW;
-    unsigned long ulColor;
-    float xU;
-    float xV;
-} GLI_tdstScreenVertex;
 struct GLI_tdstMaterial_ *GLI_g_hWorldSpriteMaterial;
 struct GLI_tdstTexture_  *GLI_g_hWorldSpriteTexture;
 unsigned long            GLI_g_ulFirstSpriteVertex;
@@ -115,23 +106,6 @@ struct GLI_tdstMaterial_ GLI_g_stCinemascopeMaterial;
     GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, 4, 0, 2); \
     GLI_g_ulNextScreenVertex += 4
 
-typedef struct LifeBarStruct_ {
-    float PosRightX;
-    float PosBottomY;
-    float CirclePerCent;
-    float CurrentLife;
-    float MaxLife;
-    float CenterIcon;
-    struct GLI_tdstMaterial_ *pMat;
-} LifeBarStruct;
-typedef struct BigBossLifeBarStruct_ {
-    float PosRightX;
-    float PosBottomY;
-    float CurrentLife;
-    float MaxLife;
-    float CenterIcon;
-    struct GLI_tdstMaterial_ *pMat;
-} BigBossLifeBarStruct;
 BigBossLifeBarStruct GLI_g_BigBossLifeBar;
 LifeBarStruct GLI_g_TheLifeBar;
 

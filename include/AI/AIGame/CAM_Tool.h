@@ -10,7 +10,6 @@ struct HIE_tdstSuperObject_;
 struct MTH3D_tdstVector_;
 struct tdstCineinfo_;
 
-typedef union { struct MTH3D_tdstVector_ stVector; int aiWords[3]; } CAMUV3;
 
 /* _lTypeOfChange */
 #define CAM_C_lChangeAll  0     /* the current values and with them the others */

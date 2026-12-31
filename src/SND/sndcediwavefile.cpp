@@ -15,19 +15,6 @@ using namespace usnd;
 #define SND_C_LabelId   0x6C62616C
 #define SND_C_TextId    0x7478746C
 
-struct sRiff
-{
-    unsigned int m_uiId;
-    unsigned int m_uiSize;
-    unsigned int m_uiType;
-};
-
-struct sChunk
-{
-    unsigned int m_uiId;
-    unsigned int m_uiSize;
-};
-
 static char gs_a1024_cName[1024];
 
 usnd::CEdiWaveFile::CCueDescriptor::CCueDescriptor(void) : m_p_stText(NULL)

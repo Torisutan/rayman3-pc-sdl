@@ -130,4 +130,10 @@ void COL_fn_vResetNbCollidedEdges(void);
 #define COL_C_xSphereEntity     3
 #define COL_C_xTriangleEntity   1
 
+struct COL_tdstCollidedEdge_ {
+    struct MTH3D_tdstVector_ A;
+    struct MTH3D_tdstVector_ B;
+    int Ind;
+};
+
 #endif

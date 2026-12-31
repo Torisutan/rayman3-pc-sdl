@@ -29,12 +29,6 @@ int (*MEC_fn_iComp2ObstForCorners)(void*, void*);
 #undef DNM_M_vSetEndFlags
 #define DNM_M_vSetEndFlags(_p, _ulValue) { unsigned int _ulFlags = (_ulValue); (_p)->m_tdstDynamicsBaseBlock.ulEndFlags = _ulFlags; (_p)->m_tdstDynamicsBaseBlock.ulEndFlags = _ulFlags; }
 
-union MEC_tduFloatBits
-{
-    float f;
-    unsigned int u;
-};
-
 #define MEC_M_vNormalizeVector(_d, _s) { float _xN = MTH_xSqrt(MTH_xSqr3((_s)->xX, (_s)->xY, (_s)->xZ)); if (_xN != 0.0f) { _xN = 1.0f / _xN; (_d)->xX = _xN * (_s)->xX; (_d)->xY = _xN * (_s)->xY; (_d)->xZ = _xN * (_s)->xZ; } else { *(_d) = *(_s); } }
 
 void MEC_fn_vBaseObstacleManagement(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, float xDT);
@@ -54,20 +48,6 @@ __inline unsigned char MEC_fn_bIsNullVectorWithEps(struct MTH3D_tdstVector_* p_s
 __inline void MEC_fn_vCrossProductVector(struct MTH3D_tdstVector_* p_stDest, struct MTH3D_tdstVector_* p_stA, struct MTH3D_tdstVector_* p_stB)
 {
     MTH3D_M_vCrossProductVectorWithoutBuffer(p_stDest, p_stA, p_stB);
-}
-
-__inline float MEC_M_xSign(float _xValue)
-{
-    union MEC_tduFloatBits uValue;
-    union MEC_tduFloatBits uSign;
-
-    uValue.f = _xValue;
-    if ((uValue.u & 0x7FFFFFFF) == 0)
-        return 0.0f;
-    uSign.u = uValue.u;
-    uSign.u &= 0x80000000;
-    uSign.u |= 0x3F800000;
-    return uSign.f;
 }
 
 static __inline void POS_fn_vCopyTranslation(struct MAT_tdstTransformation_* _hDst, struct MAT_tdstTransformation_* _hSrc)

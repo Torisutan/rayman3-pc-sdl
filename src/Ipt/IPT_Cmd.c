@@ -7,13 +7,6 @@
 #define IPT_C_lCommandLineLength      78
 static char *IPT_gs_szEmptyCommandLine = "";
 
-struct IPT_tdstLineCommand_ {
-    char szAction[78];
-    char szAllParameters[78];
-    char szParameters[10][78];
-    unsigned char ucNumberOfParameters;
-};
-
 struct IPT_tdstLineCommand_ IPT_g_hLineCommand;
 
 void IPT_fn_vDecomposeCommandLine(void);

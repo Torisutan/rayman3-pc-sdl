@@ -7,7 +7,6 @@ struct HIE_tdstSuperObject_;
 struct MTH3D_tdstVector_;
 struct tdstNodeInterpret_;
 
-typedef union { struct MTH3D_tdstVector_ v; int i[3]; } UV3;
 
 struct tdstNodeInterpret_* fn_p_stCamCineInit(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 unsigned char fn_ucCamCineMoveAToBTgtAC(struct HIE_tdstSuperObject_* p_SuperObjPerso);

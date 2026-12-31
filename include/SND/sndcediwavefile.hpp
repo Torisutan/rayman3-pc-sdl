@@ -84,4 +84,17 @@ public:
 };
 }
 
+struct sRiff
+{
+    unsigned int m_uiId;
+    unsigned int m_uiSize;
+    unsigned int m_uiType;
+};
+
+struct sChunk
+{
+    unsigned int m_uiId;
+    unsigned int m_uiSize;
+};
+
 #endif

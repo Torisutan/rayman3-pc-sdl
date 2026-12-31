@@ -12,4 +12,9 @@ typedef struct tdstNodeInterpret_* (*tdstFunctionPointer_)(struct HIE_tdstSuperO
 tdstFunctionPointer_ fn_p_fn_pGetFunctionFunctionPtr(enum tdeFuncId_ eFuncId);
 unsigned char fn_ucGetFunctionUltraOperator(enum tdeFuncId_ eFuncId);
 
+struct tdstFunctionEntry_ {
+    struct tdstNodeInterpret_* (*p_fn_p_stFunctionFunction)(struct HIE_tdstSuperObject_*, struct tdstNodeInterpret_*, struct tdstGetSetParam_*);
+    unsigned char bUltraFunctionFlag;
+};
+
 #endif

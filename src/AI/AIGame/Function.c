@@ -2229,14 +2229,12 @@ struct tdstNodeInterpret_* fn_p_stMonitoringSetVariable(struct HIE_tdstSuperObje
 
 struct tdstNodeInterpret_* fn_p_st_SinusEffect_GetPosition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    union { struct MTH3D_tdstVector_ stVector; unsigned int a3_ulWord[3]; } uVector;
+    struct MTH3D_tdstVector_ stVector;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
-    uVector.stVector = p_stValue->uDummy.uParam.stVectorValue;
-    GLI_vSinusEffetOn3DVertex(&uVector.stVector, &uVector.stVector);
-    ((unsigned int*)p_stValue)[0] = uVector.a3_ulWord[0];
-    ((unsigned int*)p_stValue)[1] = uVector.a3_ulWord[1];
-    ((unsigned int*)p_stValue)[2] = uVector.a3_ulWord[2];
+    stVector = p_stValue->uDummy.uParam.stVectorValue;
+    GLI_vSinusEffetOn3DVertex(&stVector, &stVector);
+    p_stValue->uDummy.uParam.stVectorValue = stVector;
     p_stValue->eType = E_vt_Vector;
     return p_stTree;
 }

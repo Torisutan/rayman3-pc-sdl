@@ -11,4 +11,9 @@ typedef struct tdstNodeInterpret_ *(*tdstProcedureFunction_)(struct HIE_tdstSupe
 tdstProcedureFunction_ fn_p_fn_pGetProcedureFunctionPtr(enum tdeProcedureId_ eProcedureId);
 unsigned char fn_ucGetProcedureUltraOperator(enum tdeProcedureId_ eProcId);
 
+struct tdstProcedureEntry_ {
+    struct tdstNodeInterpret_* (*p_fn_p_stProcedureFunction)(struct HIE_tdstSuperObject_*, struct tdstNodeInterpret_*);
+    unsigned char bUltraProcedureFlag;
+};
+
 #endif

@@ -9,11 +9,6 @@ struct HIE_tdstSuperObject_;
 struct MAT_tdstTransformation_;
 struct tdstEngineObject_;
 
-typedef union {
-    struct MTH3D_tdstVector_ v;
-    int i[3];
-} MSMicroVector;
-
 struct tdstMicro_ {
     struct MAT_tdstTransformation_* hMicroMatrix;
     unsigned char bIsActive;
@@ -65,5 +60,9 @@ void fn_vRemoveAllMicros(void);
 unsigned int fn_ulMicroSizeOf(void);
 
 typedef struct tdstIndexMicros_ *MIC_tdxHandleToMicro;
+
+struct tdstIndexMicrosList_ {
+    struct LST2_tdstAnchorToMIC_tdxHandleToMicroDyn hMicrosList;
+};
 
 #endif

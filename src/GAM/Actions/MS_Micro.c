@@ -19,10 +19,6 @@
 #include "SND.h"
 #include "POS.h"
 
-struct tdstIndexMicrosList_ {
-    struct LST2_tdstAnchorToMIC_tdxHandleToMicroDyn hMicrosList;
-};
-
 struct tdstIndexMicrosList_ g_stIndexMicrosList;
 
 struct tdstMicro_* fn_h_MicroRealAlloc();
