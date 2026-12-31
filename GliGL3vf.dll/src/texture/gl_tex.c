@@ -4,6 +4,7 @@
 #include "GLI/Specif/PC_Surface.h"
 
 #define C_ulNbPalettes 8
+#define C_iAllLevels 1000                      /* down to a single pixel; what OpenGL begins with */
 
 static struct GLI_tdstPaletteColor_ gs_a_a_stPalettes[C_ulNbPalettes][GLI_C_ulNbColorsOfPalette];
 static unsigned long gs_ulPalette, gs_ulPaletteState = 1;       /* gs_ulPaletteState: another number for every change */
@@ -117,6 +118,11 @@ struct GLI_tdstDriverTexture_ *GLI_GL3_fn_p_stLoadTextureFromFile(const char *p_
     if (p_stSurface != NULL && (p_stTexture = GLI_GL3_fn_p_stCreateTexture(p_stSurface->w, p_stSurface->h, 1, GLI_E_Format8888)) != NULL)
     {
         GLI_GL3_fn_vCopyInTexture(p_stTexture, 0, p_stSurface->pixels, p_stSurface->pitch, GLI_E_Format8888);
+        /* the album shows it smaller than it is */
+        M_GL(BindTexture)(GL_TEXTURE_2D, p_stTexture->uiTexture);
+        M_GL(TexParameteri)(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, C_iAllLevels);
+        M_GL(GenerateMipmap)(GL_TEXTURE_2D);
+        GLI_GL3_fn_vForgetTexture(NULL);
         *p_ulWidth = p_stSurface->w;
         *p_ulHeight = p_stSurface->h;
     }

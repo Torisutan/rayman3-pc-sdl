@@ -57,6 +57,7 @@
     M(void, GenSamplers, (GLsizei lNb, GLuint *d_uiSamplers)) \
     M(void, GenTextures, (GLsizei lNb, GLuint *d_uiTextures)) \
     M(void, GenVertexArrays, (GLsizei lNb, GLuint *d_uiArrays)) \
+    M(void, GenerateMipmap, (GLenum eTarget)) \
     M(GLenum, GetError, (void)) \
     M(void, GetProgramInfoLog, (GLuint uiProgram, GLsizei lSize, GLsizei *p_lLength, GLchar *szLog)) \
     M(void, GetProgramiv, (GLuint uiProgram, GLenum eWhat, GLint *p_iValue)) \

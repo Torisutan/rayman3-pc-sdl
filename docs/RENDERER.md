@@ -60,7 +60,11 @@ Step 2, state of 2026-12-31: the driver is there and draws everything the sessio
   With it the 19 pictures of `moves` up to 1900 differ from Direct3D's only by the compression of the textures (less than 1 % of the pixels by more
   than 8 in the level).
 - Without a device a message comes and the program ends (bug 114).
-- Not tested: a real monitor, the snapshot key and the album. Open: becoming the default.
+- Album (four pictures put into `SnapShot`, pages turned both ways): mean difference at most 0.05 of 255. The pictures the game takes for it (512 x 512,
+  `GLI_vAskToTakePicture`, called by a test build): 1 % of the pixels by more than 8, another filter makes them smaller.
+- The snapshot of the whole screen has no key in the data of the game (its entry has no key words): nobody can use it. Called by a test build it is right with
+  OpenGL; Direct3D copies it from the desktop in a window, black where the window is hidden.
+- Not tested: a real monitor. Open: becoming the default.
 
 ## To watch
 - Textures with a palette: only the water circles and the heat haze have them, and no level of the game holds the textures that start these
