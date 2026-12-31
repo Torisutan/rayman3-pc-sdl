@@ -1,4 +1,5 @@
 #include <windows.h>
+#include "GAM/specif/PC/DrawSem.h"
 #include <stdlib.h>
 #include "AI.h"
 #include "ERM.h"
@@ -135,6 +136,16 @@ void fn_vInitSoundStruct(struct SND_tdstInitStruct *p_stInitStruct)
 void *fn_hGetDrawSemaphore(void)
 {
     return GAM_PC_g_hSemDraw;
+}
+
+void GAM_fn_vWaitDrawSemaphore(void *hSemaphore)
+{
+    WaitForSingleObject(hSemaphore, INFINITE);
+}
+
+void GAM_fn_vReleaseDrawSemaphore(void *hSemaphore)
+{
+    ReleaseSemaphore(hSemaphore, 1, NULL);
 }
 
 HINSTANCE GAM_PC_fn_hGetAppInstance(void)

@@ -739,7 +739,7 @@ unsigned int TFMT_wPositionModulesAccordingToText2(struct stTfmtStatus_* _p_stSt
     short wCurrentChar = 0, wCurrentChar4Channels = 0;
     unsigned short uwLenOfString = 0, uwIndexOfChar;
     unsigned int ulEvent = 0;
-    BOOL bDisplayFullString = FALSE;
+    int bDisplayFullString = FALSE;
     char *pszEndText = _pszText + (_lEnd >= 0 ? _lEnd : strlen(_pszText));
 
     if (*bFirstTimeZ == TRUE)

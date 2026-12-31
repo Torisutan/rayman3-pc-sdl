@@ -37,13 +37,14 @@ As the original engine writes them; Rayman 3's own files are the first model, `r
 | types, constants, macros | `<MOD>_tdst...`, `<MOD>_tde...`; `<MOD>_C_...`; `<MOD>_M_...` |
 | text | `/* */` comments, `#endif /* NAME */` |
 
-No file outside `Specif` calls Windows or DirectX (`tools/trim.py` counts them, 0 since 2026-12-31). For Phase 2 and 3 a `Specif` file per system replaces the PC's:
+No file outside `Specif` calls Windows or DirectX. `tools/winapi.py` lists what the port takes from Windows, read from the objects of the
+last build: 132 functions in 35 files on 2026-12-31, the start of Phase 2. For Phase 2 and 3 a `Specif` file per system replaces the PC's:
 
 | Module | Files | For |
 |---|---|---|
 | `rm3`, `GAM`, `Erm`, `FIL`, `MNC` | `Specif/PC_*.c`, `GAM/specif/PC/*.c` | window, messages, threads, locks, date, folders, message boxes, CD |
 | `Ino` | `Specif/PC_INO.c` | DirectInput: keyboard, mouse, gamepads, force feedback |
-| `Tmr`, `HMU`, `Mmg` | `Specif/U_timer.c`, `Specif/PC_Sync.c` | clocks, locks |
+| `Tmr`, `HMU`, `MMG` | `Specif/U_timer.c`, `Specif/PC_Sync.c`, `Specif/PC_Mmg.c` | clocks, locks, number of the thread |
 | `SND` | `Specif/snddsound*`, `Specif/sndcpc*`, `Specif/PC_*` | DirectSound, streams, threads, files |
 | `VID` | `Specif/` | Bink |
 | `GLI` | `Specif/PC_*` | Direct3D 8 |
@@ -122,6 +123,8 @@ not leave it.
 - [ ] proof: scenarios and a sweep of all levels equal the reference in every frame, with both compilers
 
 ### Phase 2: SDL3
+- [ ] order: SDL in the build, clocks and locks (as in rayman2-pc-sdl: `sdl_timer.c`, `sdl_mmg.c`), message boxes, folders and settings, threads and output of
+      the sound, input, window, videos. The harness replaces the clocks among the program's imports: SDL's have to go through it, too
 - [ ] window, input, gamepads, files, per-user settings, sound output, videos (Bink through FFmpeg)
 - [ ] proof: scenarios unchanged, sound level per second as before
 

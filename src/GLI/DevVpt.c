@@ -13,7 +13,6 @@
 #include "GLI/Specif/PC_DrawMat.h"
 #include "GLI/DevVpt.h"
 
-#define MMG_PC_M_ulGetCurrentThreadId() GetCurrentThreadId()
 
 
 static unsigned long GLD_PC_s_bSmoothWaitArmed = 0;
@@ -149,8 +148,8 @@ BOOL GLD_bCreateDevice(struct GLD_tdstDeviceAttributes_ *pstDevAttrib, short *p_
         }
     }
 
-    Mmg_fn_v_SetModeAlloc(g_ucGLDModuleId, E_ucDynamic, Mmg_fn_ucGiveChannelId(MMG_PC_M_ulGetCurrentThreadId(), 0));
-    pDevice = (struct GLD_stDevice *)fn_p_vGenAlloc(sizeof(struct GLD_stDevice), Mmg_fn_ucGiveChannelId(MMG_PC_M_ulGetCurrentThreadId(), 0));
+    Mmg_fn_v_SetModeAlloc(g_ucGLDModuleId, E_ucDynamic, Mmg_fn_ucGiveChannelId(MMG_fn_ulGetCurrentThreadId(), 0));
+    pDevice = (struct GLD_stDevice *)fn_p_vGenAlloc(sizeof(struct GLD_stDevice), Mmg_fn_ucGiveChannelId(MMG_fn_ulGetCurrentThreadId(), 0));
 
     memset(pDevice, 0, sizeof(struct GLD_stDevice));
 
@@ -307,9 +306,9 @@ BOOL GLD_bCreateViewport(GLD_tdhDevice  hDev,
         return 0;
     }
 
-    Mmg_fn_v_SetModeAlloc(g_ucGLDModuleId, E_ucDynamic,Mmg_fn_ucGiveChannelId(MMG_PC_M_ulGetCurrentThreadId(), 0));
+    Mmg_fn_v_SetModeAlloc(g_ucGLDModuleId, E_ucDynamic,Mmg_fn_ucGiveChannelId(MMG_fn_ulGetCurrentThreadId(), 0));
     pstView = (struct GLD_stViewport *)fn_p_vGenAlloc(
-                  sizeof(struct GLD_stViewport), Mmg_fn_ucGiveChannelId(MMG_PC_M_ulGetCurrentThreadId(), 0));
+                  sizeof(struct GLD_stViewport), Mmg_fn_ucGiveChannelId(MMG_fn_ulGetCurrentThreadId(), 0));
     if (!pstView) {
         *p_hVP = -1;
         memset(pstViewAttrib, 0xCC, sizeof(struct GLD_tdstViewportAttributes_));
@@ -493,8 +492,8 @@ BOOL GLD_bDeleteViewport(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP)
 
     memset(pstView, 0xCC, sizeof(struct GLD_stViewport));
 
-    Mmg_fn_v_SetModeAlloc(g_ucGLDModuleId, E_ucDynamic, Mmg_fn_ucGiveChannelId(MMG_PC_M_ulGetCurrentThreadId(), 0));
-    fn_vGenFree(pstView, Mmg_fn_ucGiveChannelId(MMG_PC_M_ulGetCurrentThreadId(), 0));
+    Mmg_fn_v_SetModeAlloc(g_ucGLDModuleId, E_ucDynamic, Mmg_fn_ucGiveChannelId(MMG_fn_ulGetCurrentThreadId(), 0));
+    fn_vGenFree(pstView, Mmg_fn_ucGiveChannelId(MMG_fn_ulGetCurrentThreadId(), 0));
 
     p_stDev->pstViewports[hOldVP] = NULL;
 
@@ -523,8 +522,8 @@ BOOL GLD_bDeleteDevice(GLD_tdhDevice hDev)
 
     memset(p_stDev, 0xCC, sizeof(struct GLD_stDevice));
 
-    Mmg_fn_v_SetModeAlloc(g_ucGLDModuleId, E_ucDynamic, Mmg_fn_ucGiveChannelId(MMG_PC_M_ulGetCurrentThreadId(), 0));
-    fn_vGenFree(p_stDev, Mmg_fn_ucGiveChannelId(MMG_PC_M_ulGetCurrentThreadId(), 0));
+    Mmg_fn_v_SetModeAlloc(g_ucGLDModuleId, E_ucDynamic, Mmg_fn_ucGiveChannelId(MMG_fn_ulGetCurrentThreadId(), 0));
+    fn_vGenFree(p_stDev, Mmg_fn_ucGiveChannelId(MMG_fn_ulGetCurrentThreadId(), 0));
 
     g_pstGLDDevices[hDev] = NULL;
     return TRUE;

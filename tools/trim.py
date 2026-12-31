@@ -19,7 +19,7 @@ STRUCT = re.compile(r"(?m)^(?:typedef )?(?:struct|union|enum|class)\b(?: \w+)?[^
 WINDOWS = re.compile(r"\b(?:CreateFile|GetPrivateProfile\w+|CreateThread|MessageBox|RegOpenKey\w*|GetWindowsDirectory|CreateSemaphore|"
                      r"WaitForSingleObject|(?:Enter|Leave|Initialize)CriticalSection|GetLogicalDrives|SystemParametersInfo|CreateWindow|"
                      r"lpVtbl|SetWindowText|CreateMutex|GetLocalTime|GetDiskFreeSpace\w*|ShellExecute|ClipCursor|PeekMessage|"
-                     r"GetTempPath|FindFirstFile|GetModuleHandle|SetThreadPriority|GetSystemTimeAsFileTime|Sleep(?= *\())A?\b|#include <(?:windows|mmsystem)\.h>")
+                     r"GetTempPath|FindFirstFile|GetModuleHandle|SetThreadPriority|GetSystemTimeAsFileTime|GetCurrentThreadId|ReleaseSemaphore|GlobalAlloc|GlobalFree|ReadFile|CloseHandle|OutputDebugString|GetFileSize|Sleep(?= *\())A?\b|#include <(?:windows|mmsystem)\.h>")
 INNER = re.compile(r"(?m)^[ \t]+(?!return\b)(?:extern [^\n;]*|(?:unsigned |struct )?\w+[ \t*]+(?:__stdcall |__cdecl )?(?:FUN_\w+|\w*_fn_\w+)[ \t]*\([^\n;()]*(?:\b(?:void|int|long|char|float|short)\b|\*)[^\n;()]*\));")
 
 # a case that is a number; a mask in hexadecimal; a field compared with or set to more than 0 and 1

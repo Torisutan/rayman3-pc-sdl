@@ -1722,7 +1722,7 @@ int PLA_fn_vInitNewState(struct HIE_tdstSuperObject_* p_stSuperObject, tdxHandle
     return 1;
 }
 
-BOOL PLA_fn_bTestNewState(struct HIE_tdstSuperObject_ *p_stSuperObject,
+int PLA_fn_bTestNewState(struct HIE_tdstSuperObject_ *p_stSuperObject,
                                   tdxHandleToState h_WantedState)
 {
     MS_tdxHandleTo3dData h_Current3dData = M_GetMSHandle(p_stSuperObject, 3dData);
@@ -2042,7 +2042,7 @@ struct stSwapInfo_* PLA_fn_p_stAllocSwapInfo(void)
 }
 
 /* FIX(BUGS.md#81) */
-static BOOL PLA_fn_bIsRoomForSwapInfo(unsigned int ulNbVertices, int bWithNormals)
+static int PLA_fn_bIsRoomForSwapInfo(unsigned int ulNbVertices, int bWithNormals)
 {
     return gulSwapAllocationIndex < PLA_C_ulMaxSwapInfos && ulNbVertices <= PLA_C_ulMaxDeformedPoints
         && gulVectorAllocationIndex + (bWithNormals ? 2 : 1) * ulNbVertices <= PLA_C_ulSizeOfVectorStack;

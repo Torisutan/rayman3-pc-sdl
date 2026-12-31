@@ -1,3 +1,4 @@
+#include <string.h>
 #include "HDL.h"
 #include <fcntl.h>
 #include <io.h>

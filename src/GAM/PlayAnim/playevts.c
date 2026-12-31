@@ -91,7 +91,7 @@ void fn_vInitAllEvents(struct HIE_tdstSuperObject_ *p_stSuperObject, unsigned sh
     }
 }
 
-void fn_vDesInitAllEvents(struct HIE_tdstSuperObject_ *p_stSuperObject,tdxHandleToState hNextState,BOOL bStopEvents)
+void fn_vDesInitAllEvents(struct HIE_tdstSuperObject_ *p_stSuperObject,tdxHandleToState hNextState,int bStopEvents)
 {
 	struct tdst3dData_ *h_3dData;
 	tdxHandleToState h_State;

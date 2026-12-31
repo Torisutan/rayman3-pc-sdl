@@ -313,11 +313,11 @@ void VIDSPE_fn_vDoFrame(void)
             ;
     }
     ulFlags = g_stVideoQuality.lSurfaceType | g_stVideoQuality.ulCopyFlags | (g_stVideoQuality.ulNbFramesLate == 1 ? 0 : BINKCOPYALL);
-    GAM_PC_M_ulWaitDrawSemaphore(gs_hDrawSemaphore);
+    GAM_fn_vWaitDrawSemaphore(gs_hDrawSemaphore);
     gs_p_vBuffer = GLI_p_vLockVideoTexture(gs_p_stTexture, &lPitch);
     BinkCopyToBuffer(gs_hBink, gs_p_vBuffer, lPitch, gs_hBink->Height, 0, 0, ulFlags);
     GLI_vUnlockVideoTexture(gs_p_stTexture, &gs_p_vBuffer);
-    GAM_PC_M_bReleaseDrawSemaphore(gs_hDrawSemaphore);
+    GAM_fn_vReleaseDrawSemaphore(gs_hDrawSemaphore);
     VIDSPE_fn_vDisplayFrame();
     g_stVideoQuality.ulNbFramesLate = 1;
     BinkNextFrame(gs_hBink);
@@ -372,12 +372,12 @@ void VIDSPE_fn_vDoFrame(void)
 
 void VIDSPE_fn_vDisplayFrame(void)
 {
-    GAM_PC_M_ulWaitDrawSemaphore(gs_hDrawSemaphore);
+    GAM_fn_vWaitDrawSemaphore(gs_hDrawSemaphore);
     GLD_bClearViewportWithChoice(0, 0, GLD_C_sClearPicture);
     GLI_vDrawVideoTexture(gs_p_stTexture, gs_ulVideoWidth, gs_ulVideoHeight, gs_stRect.left, gs_stRect.top, gs_stRect.right, gs_stRect.bottom, 1);
     GLI_fn_vDoInstantFadeIn();
     GLD_bFlipDeviceWithSynchro(0, C_NoSynchro);
-    GAM_PC_M_bReleaseDrawSemaphore(gs_hDrawSemaphore);
+    GAM_fn_vReleaseDrawSemaphore(gs_hDrawSemaphore);
 }
 
 void VID_fn_vReleaseVideoTexture(void)

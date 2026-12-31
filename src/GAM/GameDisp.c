@@ -61,13 +61,13 @@ void fn_vDisplayAll(unsigned char _ucViewPortIndex)
     MS_tdxHandleToCineinfo h_CineInfo;
 
     fn_vUpdateCinemascope();
-    GAM_PC_M_ulWaitDrawSemaphore(g_stEngineStructure.hDrawSem);
+    GAM_fn_vWaitDrawSemaphore(g_stEngineStructure.hDrawSem);
     if (g_stEngineStructure.h_DbgCamCharacter && !g_ucDebugCamera && _ucViewPortIndex)
         return;
     if (g_InGameMenu2DActivated)
     {
         GLD_bEndWriteToDevice(g_stEngineStructure.hGLDDevice, &g_stEngineStructure.a_stViewportAttr[_ucViewPortIndex]);
-        GAM_PC_M_bReleaseDrawSemaphore(g_stEngineStructure.hDrawSem);
+        GAM_fn_vReleaseDrawSemaphore(g_stEngineStructure.hDrawSem);
         return;
     }
     GLI_vUpdateEffectData(g_stEngineStructure.bEngineFrozen ? 0 : g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime);
@@ -88,7 +88,7 @@ void fn_vDisplayAll(unsigned char _ucViewPortIndex)
     if (g_ucDebugCamera)
         GLI_vClearZBuffer(0, 0, 0, 0);
     GLD_bEndWriteToDevice(g_stEngineStructure.hGLDDevice, &g_stEngineStructure.a_stViewportAttr[_ucViewPortIndex]);
-    GAM_PC_M_bReleaseDrawSemaphore(g_stEngineStructure.hDrawSem);
+    GAM_fn_vReleaseDrawSemaphore(g_stEngineStructure.hDrawSem);
 }
 
 signed char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex)

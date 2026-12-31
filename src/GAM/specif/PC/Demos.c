@@ -1,3 +1,4 @@
+#include <windows.h>
 #include <stdio.h>
 #include "GAM.h"
 #include "GAM/specif/PC/Demos.h"

@@ -50,9 +50,9 @@ void __cdecl VIG_fn_vInitVignette(void)
 {
     struct GLD_tdstViewportAttributes_ stViewAttrib;
 
-    GAM_PC_M_ulWaitDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
+    GAM_fn_vWaitDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
     GLD_bGetViewportAttributes(VIG_g_hGLDDevice, VIG_g_hGLDViewport, &stViewAttrib);
-    GAM_PC_M_bReleaseDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
+    GAM_fn_vReleaseDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
 }
 
 void VIG_fn_vOpenBigFileVignette(char *p_szArchivePath)
@@ -101,17 +101,17 @@ void __cdecl VIG_fn_vDisplayVignette(ACP_tdxBool bFade)
     fn_vCheckIfApplicationIsActive();
     if (GAM_fn_bIsApplicationRunning())
     {
-        GAM_PC_M_ulWaitDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
+        GAM_fn_vWaitDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
         GLD_bGetViewportAttributes(VIG_g_hGLDDevice, VIG_g_hGLDViewport, &stViewAttrib);
         GLI_fn_vBlitSurfaceForBlitInBackBuffer(VIG_g_stActualVignette.p_stSurface, VIG_g_stActualVignette.lBufferDimC, VIG_g_stActualVignette.lBufferDim8, stViewAttrib.dwClipLeftInPix, stViewAttrib.dwClipTopInPix, stViewAttrib.dwClipRightInPix, stViewAttrib.dwClipBottomInPix, 0);
-        GAM_PC_M_bReleaseDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
+        GAM_fn_vReleaseDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
         if (bFade)
             GLI_fn_vDoCompleteFadeIn(4);
         else
         {
-            GAM_PC_M_ulWaitDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
+            GAM_fn_vWaitDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
             GLD_bFlipDeviceWithSynchro(VIG_g_hGLDDevice, C_NoSynchro);
-            GAM_PC_M_bReleaseDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
+            GAM_fn_vReleaseDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
         }
     }
 }

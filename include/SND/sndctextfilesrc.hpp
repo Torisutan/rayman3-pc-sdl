@@ -1,7 +1,7 @@
 #ifndef SND_SNDCTEXTFILESRC_HPP
 #define SND_SNDCTEXTFILESRC_HPP
 
-#include <windows.h>
+#include <stdio.h>
 #include "SND/sstring.hpp"
 
 #define M_MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -11,26 +11,26 @@ class CTextFile
 public:
     enum { E_INVALID_SIZE = 0xFFFFFFFF };
 
-    CTextFile(const char *pch_FilePath) : mostringName(pch_FilePath), m_hFile(INVALID_HANDLE_VALUE)
+    CTextFile(const char *pch_FilePath) : mostringName(pch_FilePath), m_pFile(NULL), m_dwSize((unsigned int)E_INVALID_SIZE)
     {
         if (mostringName.length())
-            m_hFile = CreateFile(mostringName.c_str(), GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_ARCHIVE, NULL);
+            m_pFile = fopen(mostringName.c_str(), "rb");
+        if (m_pFile)
+        {
+            fseek(m_pFile, 0, SEEK_END);
+            m_dwSize = (unsigned int)ftell(m_pFile);
+            fseek(m_pFile, 0, SEEK_SET);
+        }
     }
     ~CTextFile()
     {
-        if (m_hFile != INVALID_HANDLE_VALUE)
-            CloseHandle(m_hFile);
+        if (m_pFile)
+            fclose(m_pFile);
     }
-    unsigned int mfn_dwGetSize(void)
-    {
-        unsigned int dw_Size = (unsigned int)E_INVALID_SIZE;
-
-        if (m_hFile != INVALID_HANDLE_VALUE)
-            dw_Size = GetFileSize(m_hFile, NULL);
-        return dw_Size;
-    }
+    unsigned int mfn_dwGetSize(void) { return m_dwSize; }
     usnd::sstring mostringName;
-    HANDLE        m_hFile;
+    FILE         *m_pFile;
+    unsigned int  m_dwSize;
     int           eState;
 };
 

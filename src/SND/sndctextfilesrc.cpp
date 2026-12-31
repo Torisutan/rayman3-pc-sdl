@@ -19,13 +19,8 @@ bool CTextFileSrc::mfn_bRead(void *p_Buffer)
 {
     bool b_Answer = false;
 
-    if (m_hFile != INVALID_HANDLE_VALUE)
-    {
-        DWORD dw_Read;
-
-        ReadFile(m_hFile, p_Buffer, E_BUFFER_SIZE, &dw_Read, NULL);
-        b_Answer = dw_Read == E_BUFFER_SIZE;
-    }
+    if (m_pFile)
+        b_Answer = fread(p_Buffer, 1, E_BUFFER_SIZE, m_pFile) == E_BUFFER_SIZE;
     return b_Answer;
 }
 
@@ -61,7 +56,7 @@ bool CTextFileSrc::mfn_bRead(sstring &ro_Sentence)
     unsigned int dw_Size;
     bool         b_Answer = false;
 
-    if (m_hFile != INVALID_HANDLE_VALUE)
+    if (m_pFile)
     {
         ro_Sentence = "";
         while (!b_Answer && mdwPosition < mfn_dwGetSize())

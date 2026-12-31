@@ -84,7 +84,7 @@ SECT_tdxHandleOfElementLstDNMLights SECT_fn_hCreateElementLstDNMLights(void)
     return hDNMLightsElement;
 }
 
-BOOL SECT_fn_bIsInBorderBox (struct MTH3D_tdstVector_ *_p_stPosition, SECT_tdxHandleOfSectorObject _hSector)
+int SECT_fn_bIsInBorderBox (struct MTH3D_tdstVector_ *_p_stPosition, SECT_tdxHandleOfSectorObject _hSector)
 {
     struct MTH3D_tdstVector_ stMin, stMax;
 

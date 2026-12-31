@@ -2,7 +2,6 @@
 #define __MMG_CPAMMG_H__
 
 #include "acp_base.h"
-#include <windows.h>
 #include <stddef.h>
 #include <stdlib.h>
 
@@ -30,7 +29,6 @@ extern unsigned char g_ucMmgModuleId;
 extern unsigned char g_ucErmNbOfModule;
 extern struct tdstBlockInfoPriv_* g_a_p_stMmgModuleBlocksInfo[255];
 extern ACP_tdxBool Mmg_g_bAllocationError;
-extern CRITICAL_SECTION g_MmgCriticalSection;
 extern unsigned char g_a_ucBlocksNbInModule[255];
 extern struct tdstCurrentModeInfo_* g_d_stCurrentModeInfo;
 
@@ -49,6 +47,12 @@ void *fn_p_vStaAlloc(unsigned long ulSize, unsigned char ucChannel);
 void fn_vGenFree(void* p_vMemBlock, unsigned char ucChannel);
 void fn_vStaFree(void* p_vMemBlock, unsigned char ucChannel);
 
+/* Specif */
+void MMG_fn_vCreateCriticalSection(void);
+void MMG_fn_vEnterCriticalSection(void);
+void MMG_fn_vLeaveCriticalSection(void);
+unsigned long MMG_fn_ulGetCurrentThreadId(void);
+
 #define C_BlockWithFreeFlag 0
 #define C_BlockWithoutFreeFlag 1
 #define C_Check_AlignementFlag 4
@@ -63,9 +67,9 @@ void fn_vStaFree(void* p_vMemBlock, unsigned char ucChannel);
 #define C_uwAllocSize (4)
 #define C_uwShiftAllocSize (2)
 #define E_ucDynamic (0xFF)
-#define Mmg_MCreateCriticalSection() InitializeCriticalSection (&g_MmgCriticalSection)
-#define Mmg_MEnterCriticalSection() EnterCriticalSection (&g_MmgCriticalSection)
-#define Mmg_MLeaveCriticalSection() LeaveCriticalSection (&g_MmgCriticalSection)
+#define Mmg_MCreateCriticalSection() MMG_fn_vCreateCriticalSection()
+#define Mmg_MEnterCriticalSection() MMG_fn_vEnterCriticalSection()
+#define Mmg_MLeaveCriticalSection() MMG_fn_vLeaveCriticalSection()
 #define Mmg_M_BigBoundSize(ulSize, ucAlignment) \
  \
         \

@@ -24,10 +24,9 @@
 #endif
 
 struct tdstGeneralChannelsInfo_ g_stGeneralChannelInfo;
-#define CPA_MALLOC(size)	GlobalAlloc(GMEM_FIXED,size)
-CRITICAL_SECTION g_MmgCriticalSection;
+#define CPA_MALLOC(size)	malloc(size)
 
-#define CPA_FREE(ptr)		GlobalFree(ptr)
+#define CPA_FREE(ptr)		free(ptr)
 
 unsigned char g_ucMmgModuleId = C_ucModuleNotInitialized;
 ACP_tdxBool Mmg_g_bAllocationError = 1;
