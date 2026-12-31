@@ -8,7 +8,6 @@
 #include "GMT.h"
 #include "LDR/Specif/u_string.h"
 
-#define C_wDoubleEdge   2
 
 #define M_bIsVectorsEqualWithEpsilon( VectA, VectB, Eps ) \
         ( MTH_M_bEqualWithEpsilon( MTH3D_M_xGetXofVector( VectA ), MTH3D_M_xGetXofVector( VectB ), Eps ) && \

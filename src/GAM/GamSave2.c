@@ -1014,8 +1014,8 @@ void SAV2_fn_vSaveAfterTransition(char *p_szName)
 
 void fn_vInitLoadingLevelProperties(void)
 {
-    GAM_g_a_stLoadingLevel_Properties[0].uwMaskValue = 1;
+    GAM_g_a_stLoadingLevel_Properties[0].uwMaskValue = GAM_C_uwLevelSinglePlayer;
     strcpy(GAM_g_a_stLoadingLevel_Properties[0].szScriptTag, "S");
-    GAM_g_a_stLoadingLevel_Properties[1].uwMaskValue = 2;
+    GAM_g_a_stLoadingLevel_Properties[1].uwMaskValue = GAM_C_uwLevelMultiPlayer;
     strcpy(GAM_g_a_stLoadingLevel_Properties[1].szScriptTag, "M");
 }

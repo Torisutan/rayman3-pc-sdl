@@ -76,7 +76,7 @@ unsigned char fn_ucIsAnAlwaysModel(struct tdstEngineObject_* p_stEngineObject)
 {
     struct tdstAlwaysModelList_* h_AlwaysModelChild;
 
-    if (p_stEngineObject->h_StandardGame->otObjectPersonalType >= 0x10000)
+    if (p_stEngineObject->h_StandardGame->otObjectPersonalType >= C_AlwaysObjectType)
         return 1;
 
     for (h_AlwaysModelChild = g_stAlways.ALW_h_LstAlwaysModel.hFirstElementDyn; h_AlwaysModelChild; h_AlwaysModelChild = h_AlwaysModelChild->hNextBrotherDyn)
@@ -257,7 +257,7 @@ void fn_vKillAlwaysByPersonalType(int otPersonalType)
     struct HIE_tdstSuperObject_* h_Child;
     struct HIE_tdstSuperObject_* p_stAlwaysSuperObject;
 
-    ulRank = (unsigned int)otPersonalType - 0x10000;
+    ulRank = (unsigned int)otPersonalType - C_AlwaysObjectType;
     p_stAlwaysSuperObject = &g_stAlways.d_stAlwaysSuperObject[ulRank];
     TFMT_ucClearNumberOfCurrentTextAffiche(p_stAlwaysSuperObject);
     SND_fn_vKillObjectSound2(p_stAlwaysSuperObject, g_lSoundObjectTypeAnim);
@@ -302,9 +302,9 @@ void fn_vFreeAlwaysModel(int otPersonalType)
     struct HIE_tdstSuperObject_* p_stAlwaysSuperObject;
     struct tdstEngineObject_* p_stEngineObject;
 
-    p_stAlwaysSuperObject = &g_stAlways.d_stAlwaysSuperObject[otPersonalType - 0x10000];
+    p_stAlwaysSuperObject = &g_stAlways.d_stAlwaysSuperObject[otPersonalType - C_AlwaysObjectType];
     p_stEngineObject = p_stAlwaysSuperObject->hLinkedObject.p_stCharacter;
-    p_stEngineObject->h_StandardGame->otObjectPersonalType = 0x10000;
+    p_stEngineObject->h_StandardGame->otObjectPersonalType = C_AlwaysObjectType;
     PLA_fn_vDesInitAllChildOfCharacter(p_stAlwaysSuperObject, p_stAlwaysSuperObject->hLinkedObject.p_stCharacter);
     fn_vFreeMorphList(&p_stEngineObject->h_3dData->hMorphChannelList);
     PLA_fn_vCleanMorphTargets(p_stEngineObject);

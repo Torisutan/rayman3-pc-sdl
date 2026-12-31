@@ -13,6 +13,15 @@ struct tdstEngineObject_;
 struct tdstZdxList_;
 struct tdstZoneSetList_;
 
+/* ucCollisionFlag */
+#define C_ucCollSet_NO_COLLISION_WITH_MAP                  0x01
+#define C_ucCollSet_NO_COLLISION_WITH_PROJECTILE           0x02
+#define C_ucCollSet_NO_COLLISION_WITH_SECONDARY_CHARACTER  0x04
+#define C_ucCollSet_NO_COLLISION_WITH_MAIN_CHARACTER       0x08
+#define C_ucCollSet_FORCE_COLLISION_WHEN_NOT_MOVING        0x10
+#define C_ucCollSet_NO_COLLISION_WITH_OTHER_SECTORS        0x20
+#define C_ucCollSet_NO_COLLISION_ZDE_WITH_PROJECTILE       0x40
+
 struct stColliderInfo_ {
     struct HIE_tdstSuperObject_* a_stColliderActors[2];
     struct MTH3D_tdstVector_ a_stColliderVectors[2];

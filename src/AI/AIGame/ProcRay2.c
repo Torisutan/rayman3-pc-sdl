@@ -2009,7 +2009,7 @@ struct tdstNodeInterpret_* fn_p_stSubAnimProc(struct HIE_tdstSuperObject_* p_Sup
 			ulLoop = M_GetSetParam_ulValue(&stParam);
 			M_EvalNextParameter(&stParam);
 			xFrame = M_GetSetParam_xValue(&stParam);
-			fn_vAddSubAnimation(hNewSuperObjPerso, ulSubAnimNumber, bStop, ulLoop, 3, xFrame);
+			fn_vAddSubAnimation(hNewSuperObjPerso, ulSubAnimNumber, bStop, ulLoop, PLA_C_ucMergeAtStart | PLA_C_ucMergeAtEnd, xFrame);
 			return p_stTree;
 		}
 	case eProc_StopSubAnim:

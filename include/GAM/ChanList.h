@@ -28,6 +28,7 @@ void fn_vUpdateSPOFlagsOfChannelForActivation(struct HIE_tdstSuperObject_* _hSOC
 void fn_vInitCSOList(struct tdstAChannel_** p_hChannelArray, unsigned int ulNumberOfChannels);
 
 #define C_ucUnknownChannel  ((unsigned char)0xFF)
+#define C_ulFlagsOfInactiveChannel	(HIE_C_Flag_ulNotPickable | HIE_C_Flag_ulHidden | HIE_C_Flag_ulNoShadowOnMe)
 #define C_wMaskForZoom			((unsigned short)0x8000)
 
 static __inline

@@ -6,6 +6,10 @@
 
 struct MTH3D_tdstVector_;
 
+/* GAM_g_uwLoadingLevel */
+#define GAM_C_uwLevelSinglePlayer 0x0001
+#define GAM_C_uwLevelMultiPlayer  0x0002
+
 struct stLoadingLevelProperty {
     unsigned short uwMaskValue;
     char szScriptTag[2];
@@ -43,9 +47,7 @@ char* fn_p_szGetNextLevelName(void);
 void fn_vFreeNextLevelName(void);
 void fn_vInitAndRegisterAllScriptSections(void);
 void fn_vResetEngineFromPaused(void);
-void fn_vSetDisplayFlag(unsigned int ulFlag, unsigned char ucValue);
 void fn_vSetEngineInPaused(void);
-void fn_vSetGLIDisplayFlag(unsigned int* p_DisplayMode, unsigned int ulFlag, unsigned char ucValue);
 void fn_vSetLevelName(char* _szName);
 void fn_vChangeEngineMode(unsigned char eNewMode);
 void GAM_fn_vActualizeAllGameViewportSize(void);

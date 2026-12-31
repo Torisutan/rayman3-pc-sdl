@@ -36,6 +36,9 @@ __inline void MTH4D_vSetVector(struct MTH4D_tdstVector_ *_p_stDest, float _xX, f
 #define DEMO_FLAG_COMPRESS_ACTOR_NUMBER 0x2000
 #define DEMO_FLAG_EXTENDED              0x8000
 
+#define DEMO_C_uwLoopMask               0x3FFF  /* eDemoEvent_AddSubAnimation: the bits above are flags */
+#define DEMO_C_ucBitIsSet               0x80    /* custom bits: set, not cleared; the rest is the number of the bit */
+
 #define DEMO_M_bTestFlag(_uwFlag, _eFlag) (((_uwFlag) & (_eFlag)) == (_eFlag) ? OutputDebugStringA(#_eFlag "\n"), 1 : 0)
 
 
@@ -442,7 +445,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         return;
     memcpy(&Demo_Flag, gp_DEMO_CurrentPosInMemory, 2);
     gp_DEMO_CurrentPosInMemory += 2;
-    Demo_Flag &= 0x7FFF;
+    Demo_Flag &= ~DEMO_FLAG_EXTENDED;
     {
         char szOutputMsg[8];
 
@@ -1085,7 +1088,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         gp_DEMO_CurrentPosInMemory += 2;
         LST2_M_StaticGetElementNumber(g_hDemoSOList, p_stListElement, wSO_Number, i);
         bMerge = (u16LoopAndFlags >> 14) & 1;
-        ulLoop = u16LoopAndFlags & 0x3FFF;
+        ulLoop = u16LoopAndFlags & DEMO_C_uwLoopMask;
         fn_vAddSubAnimation(p_stListElement->hCharacterSupObject, u16SubAnim, FALSE, ulLoop, bMerge, fn_fUncompressNumber(s16Frame));
         break;
     }
@@ -1168,8 +1171,8 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         memcpy(&ucBitIndex, gp_DEMO_CurrentPosInMemory, 1);
         gp_DEMO_CurrentPosInMemory += 1;
         LST2_M_StaticGetElementNumber(g_hDemoSOList, p_stListElement, wSO_Number, i);
-        bSetOrClear = ucBitIndex & 0x80;
-        ulMask = 1U << (ucBitIndex & 0x7F);
+        bSetOrClear = ucBitIndex & DEMO_C_ucBitIsSet;
+        ulMask = 1U << (ucBitIndex & ~DEMO_C_ucBitIsSet);
         hStdGame = p_stListElement->hCharacterSupObject->hLinkedObject.p_stCharacter->h_StandardGame;
         ulCurrentBits = hStdGame->ulCustomBits;
         if (bSetOrClear)
@@ -1645,7 +1648,7 @@ unsigned char DEMO_fn_bUpdateDynamicHierarchy(void)
         gp_DEMO_CurrentPosInMemory = g_aRemindedMoveModule[ii];
         memcpy(&Demo_Flag, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
-        Demo_Flag &= 0x7FFF;
+        Demo_Flag &= ~DEMO_FLAG_EXTENDED;
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
         memcpy(&ucChannelNumber, gp_DEMO_CurrentPosInMemory, 1);

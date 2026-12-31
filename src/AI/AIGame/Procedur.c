@@ -3296,12 +3296,12 @@ struct tdstNodeInterpret_* fn_p_stSetGameMode(struct HIE_tdstSuperObject_* p_Sup
     eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
     switch (eProcedureId) {
     case eProc_SetSingleplayerMode:
-        GAM_g_uwLoadingLevel &= ~2;
-        GAM_g_uwLoadingLevel |= 1;
+        GAM_g_uwLoadingLevel &= ~GAM_C_uwLevelMultiPlayer;
+        GAM_g_uwLoadingLevel |= GAM_C_uwLevelSinglePlayer;
         break;
     case eProc_SetMultiplayerMode:
-        GAM_g_uwLoadingLevel &= ~1;
-        GAM_g_uwLoadingLevel |= 2;
+        GAM_g_uwLoadingLevel &= ~GAM_C_uwLevelSinglePlayer;
+        GAM_g_uwLoadingLevel |= GAM_C_uwLevelMultiPlayer;
         break;
     }
     return p_stTree;

@@ -180,11 +180,11 @@ long fn_s32ObjectTypeAnimationSwitch(long s32_ObjectId, long s32_InfoId)
                     if (pst_Report)
                     {
                         u32_State = pst_Report->m_ulCurrSurfaceState;
-                        if (u32_State & 1)
+                        if (u32_State & C_WOT_ulGround)
                             pst_Obstacle = &pst_Report->m_stGround;
-                        else if (u32_State & 0x10)
+                        else if (u32_State & C_WOT_ulCeiling)
                             pst_Obstacle = &pst_Report->m_stCeil;
-                        else if (u32_State & 4)
+                        else if (u32_State & C_WOT_ulWall)
                             pst_Obstacle = &pst_Report->m_stWall;
                         else
                             pst_Obstacle = NULL;

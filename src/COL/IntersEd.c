@@ -67,7 +67,7 @@ ACP_tdxBool INT_fn_bIntersectSemiAxeWithSphere(struct MTH3D_tdstVector_ *p_stVer
 
 	switch (INT_fn_xTrinomeResolution(xA, xB, xC, &xT1, &xT2))
 	{
-		case 2:
+		case INT_C_xTwoSolutions:
 			*p_xT = MTH_M_xMin(xT1, xT2);
 			if (0.0f <= *p_xT)
 			{
@@ -89,7 +89,7 @@ ACP_tdxBool INT_fn_bIntersectSemiAxeWithSphere(struct MTH3D_tdstVector_ *p_stVer
 				return TRUE;
 			}
 			break;
-		case 1:
+		case INT_C_xOneSolution:
 			if (0.0f <= xT1)
 			{
 				*p_bBack = TRUE;

@@ -413,12 +413,12 @@ void fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, struct HIE_tdstS
     p_stObject = p_stSupObject->hLinkedObject.p_stCharacter;
     ulType = p_stSupObject->ulTypeOfLinkedObject;
 
-    if (!p_stObject && !(ulType & 0x101))
+    if (!p_stObject && !(ulType & (HIE_C_ulSuperObject | HIE_C_ulNoAction)))
     {
         Erm_fn_ClearLastError(0); Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0xA, -1, 0xFF, 0xFF, NULL);
     }
 
-    if (ulType == 2)
+    if (ulType == HIE_C_ulActor)
     {
         switch (eObjIniType)
         {

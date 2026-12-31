@@ -151,7 +151,7 @@ char* PLD_szPrependGamedataName(char* szName)
 
 char *PLD_szAddMultiPlayerSuffix(char *szName)
 {
-    if (GAM_fn_vGetLoadingLevel(2))
+    if (GAM_fn_vGetLoadingLevel(GAM_C_uwLevelMultiPlayer))
         strcat(szName, "MP");
     return szName;
 }

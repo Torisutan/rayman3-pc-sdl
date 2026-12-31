@@ -179,7 +179,7 @@ void fn_vInsertLightInSectorList(struct HIE_tdstSuperObject_* hSector, struct HI
 
     if (fn_bMSLightGetLocalLight(hMSLight))
     {
-        if (fn_bMSLightGetOnlyLocalLight(hMSLight)) hCharacter->ulFlags |= 0x20000; else hCharacter->ulFlags &= ~0x20000;
+        if (fn_bMSLightGetOnlyLocalLight(hMSLight)) hCharacter->ulFlags |= HIE_C_Flag_ExcluLight; else hCharacter->ulFlags &= ~HIE_C_Flag_ExcluLight;
         return;
     }
 
@@ -275,7 +275,7 @@ void GAM_fn_vSectInfoTestChangeSectorForCharacter(struct HIE_tdstSuperObject_ * 
 
         if (!fn_ucIsAnAlwaysObject((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(_hCharacter)) &&
             !fn_bGetIfCharacterIsInAlwaysActiveCharacterListAndDynamicallyActived(_hCharacter) &&
-            p_stSectInfo->hCurrentSector->hLinkedObject.p_stSector->cCurrentActivity != 1)
+            p_stSectInfo->hCurrentSector->hLinkedObject.p_stSector->cCurrentActivity != SECT_C_cActive)
         {
             HIE_fn_vIsolate(_hCharacter);
             if (_hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType)

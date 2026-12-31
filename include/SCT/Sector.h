@@ -531,6 +531,11 @@ struct tdstZoneSetList_ {
 void SCT_fn_vGetSymMatrixOfCameraInMirror(struct MAT_tdstTransformation_* hMatrixOfCamera, struct MAT_tdstTransformation_* hMatrixOfSymCamera, struct MTH3D_tdstVector_* pstGlobalPositionOfSymCamera, struct MTH3D_tdstVector_* pstGlobalNormalOfMirror, struct MTH3D_tdstVector_* pstGlobalPointOfMirror);
 int SECT_fn_bIsSectorNewlyActive(struct HIE_tdstSuperObject_* _hSectorObject);
 int SECT_fn_bIsSectorNewlyInactive(struct HIE_tdstSuperObject_* _hSectorObject);
+/* cCurrentActivity, cWantedActivity */
+#define SECT_C_cActivityNotSet -1
+#define SECT_C_cInactive         0
+#define SECT_C_cActive           1
+
 int SECT_fn_cSetWantedActivity(struct HIE_tdstSuperObject_* _hSectorObject, signed char _cWantedActivity);
 struct SECT_tdstListOfSOCharacters_* SECT_fn_hCreateElementLstCharacter(void);
 struct HIE_tdstSuperObject_* SECT_fn_hResolveSectorNextActivity(struct HIE_tdstSuperObject_* _hSectorObject);

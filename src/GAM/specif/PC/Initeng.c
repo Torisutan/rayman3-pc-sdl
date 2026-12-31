@@ -410,7 +410,7 @@ void fn_vInitLevelLoop(void)
     GLD_bSetBackgroundColorForDevice(fn_hGetGLDDevice(0), 0);
     g_AlphabetCharacterPointer = 0;
     g_bInGameMenu = 0;
-    fn_vSetDisplayFlag(0, 1);
+    g_stEngineStructure.ulDisplayMode = GLI_C_lAllIsEnable;
     if (!fn_bLevelHasTransitionMemory())
         memset(g_a_hSOCurrentMainSector, 0, sizeof(g_a_hSOCurrentMainSector));
     LST2_M_DynamicInitAnchor(&g_stEngineStructure.hCameraList);

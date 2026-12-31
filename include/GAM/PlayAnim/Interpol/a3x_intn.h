@@ -54,6 +54,10 @@ void fn_vDeleteIntermediateAnimation(struct tdstAnim3d_* p_stTempoAnim);
 void fn_vUpdateFrame(void* _p_stSuperObject, struct tdstFrame3d_* _p_stFrame, struct tdstAnim3d_* _p_stAnim3d, unsigned short _uwFrame);
 void fn_vUpdateFrameForInterAnim(void* _p_stSuperObject, struct tdstFrame3d_* _p_stFrame, struct tdstAnim3d_* _p_stAnim3d, unsigned short _uwFrame);
 void fn_vUpdateFrameForSubAnim(void* _p_stSuperObject, struct tdstFrame3d_* _p_stFrame, struct tdstAnim3d_* _p_stAnim3d, unsigned short _uwFrame, unsigned char _ucAnimLevel);
+/* bMergeWithMainAnim: a sub animation comes in over four frames and goes out over four */
+#define PLA_C_ucMergeAtStart 0x01
+#define PLA_C_ucMergeAtEnd   0x02
+
 void fn_vUpdateFrameMatrix(void* _p_stSuperObject, struct tdstFrame3d_* _p_stFrame, struct tdstAnim3d_* _p_stAnim3d, float _xFrame, unsigned char ucForceUpdate, struct tdstAChannel_* d_stChannelArray);
 void fn_vUpdateFrameMatrixForInterAnim(void* _p_stSuperObject, struct tdstFrame3d_* _p_stFrame, struct tdstAnim3d_* _p_stAnim3d, float _xFrame, unsigned char ucForceUpdate, struct tdstAChannel_* d_stChannelArray);
 void fn_vUpdateFrameMatrixForSubAnim(void* _p_stSuperObject, struct tdstFrame3d_* _p_stFrame, struct tdstAnim3d_* _p_stAnim3d, float _xFrame, struct tdstAChannel_* d_stChannelArray, unsigned char _ucAnimLevel, unsigned char bMergeWithMainAnim);

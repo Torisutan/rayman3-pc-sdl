@@ -708,21 +708,21 @@ void COL_fn_vCollideStaticElementSpheresWithStaticElements(struct COL_tdstGVForC
                 switch (p_stGV->p_stStaticColObj->d_xListOfElementsTypes[p_stGV->xStaticElementIndex])
                 {
                     case GEO_C_xElementIndexedTriangles:
-                        if (p_stGV->ulSelectedCollisionCases & 0x20000)
+                        if (p_stGV->ulSelectedCollisionCases & COL_C_ulDynamicSphWithStaticITr)
                         {
                             p_stGV->p_stStaticElementIndexedTriangles = (struct COL_tdstElementIndexedTriangles_*)p_stGV->p_stStaticColObj->d_stListOfElements[p_stGV->xStaticElementIndex];
                             COL_fn_vCollideStaticElementSpheresWithStaticElementIndexedTriangles(p_stGV);
                         }
                         break;
                     case GEO_C_xElementSpheres:
-                        if (p_stGV->ulSelectedCollisionCases & 0x80000)
+                        if (p_stGV->ulSelectedCollisionCases & COL_C_ulDynamicSphWithStaticSph)
                         {
                             p_stGV->p_stStaticElementSpheres = (struct COL_tdstElementSpheres_*)p_stGV->p_stStaticColObj->d_stListOfElements[p_stGV->xStaticElementIndex];
                             COL_fn_vCollideStaticElementSpheresWithStaticElementSpheres(p_stGV);
                         }
                         break;
                     case GEO_C_xElementAlignedBoxes:
-                        if (p_stGV->ulSelectedCollisionCases & 0x100000)
+                        if (p_stGV->ulSelectedCollisionCases & COL_C_ulDynamicSphWithStaticAlB)
                         {
                             p_stGV->p_stStaticElementAlignedBoxes = (struct COL_tdstElementAlignedBoxes_*)p_stGV->p_stStaticColObj->d_stListOfElements[p_stGV->xStaticElementIndex];
                             COL_fn_vCollideStaticElementSpheresWithStaticElementAlignedBoxes(p_stGV);
@@ -731,7 +731,7 @@ void COL_fn_vCollideStaticElementSpheresWithStaticElements(struct COL_tdstGVForC
                 }
             }
         }
-        else if (p_stGV->ulSelectedCollisionCases & 0x1E0000)
+        else if (p_stGV->ulSelectedCollisionCases & COL_C_ulDynamicSphWithStaticElt)
         {
             COL_fn_vCollideStaticElementSpheresWithStaticOctree(p_stGV);
         }
@@ -937,42 +937,42 @@ void COL_fn_vCollideStaticSphereWithStaticAlignedBox(struct COL_tdstGVForCollisi
 
             if (xIndex == 3)
             {
-                a6_Distance[0] = MTH_M_xSub(p_stGV->StaticMaxPoint.xX, p_stGV->stDinST0Point.xX);
-                xIndexClosest = 0;
-                a6_Distance[1] = MTH_M_xSub(p_stGV->stDinST0Point.xX, p_stGV->StaticMinPoint.xX);
-                if (MTH_M_bLess(a6_Distance[1], a6_Distance[xIndexClosest]))
-                    xIndexClosest = 1;
-                a6_Distance[2] = MTH_M_xSub(p_stGV->StaticMaxPoint.xY, p_stGV->stDinST0Point.xY);
-                if (MTH_M_bLess(a6_Distance[2], a6_Distance[xIndexClosest]))
-                    xIndexClosest = 2;
-                a6_Distance[3] = MTH_M_xSub(p_stGV->stDinST0Point.xY, p_stGV->StaticMinPoint.xY);
-                if (MTH_M_bLess(a6_Distance[3], a6_Distance[xIndexClosest]))
-                    xIndexClosest = 3;
-                a6_Distance[4] = MTH_M_xSub(p_stGV->StaticMaxPoint.xZ, p_stGV->stDinST0Point.xZ);
-                if (MTH_M_bLess(a6_Distance[4], a6_Distance[xIndexClosest]))
-                    xIndexClosest = 4;
-                a6_Distance[5] = MTH_M_xSub(p_stGV->stDinST0Point.xZ, p_stGV->StaticMinPoint.xZ);
-                if (MTH_M_bLess(a6_Distance[5], a6_Distance[xIndexClosest]))
-                    xIndexClosest = 5;
+                a6_Distance[COL_C_xXMax] = MTH_M_xSub(p_stGV->StaticMaxPoint.xX, p_stGV->stDinST0Point.xX);
+                xIndexClosest = COL_C_xXMax;
+                a6_Distance[COL_C_xXMin] = MTH_M_xSub(p_stGV->stDinST0Point.xX, p_stGV->StaticMinPoint.xX);
+                if (MTH_M_bLess(a6_Distance[COL_C_xXMin], a6_Distance[xIndexClosest]))
+                    xIndexClosest = COL_C_xXMin;
+                a6_Distance[COL_C_xYMax] = MTH_M_xSub(p_stGV->StaticMaxPoint.xY, p_stGV->stDinST0Point.xY);
+                if (MTH_M_bLess(a6_Distance[COL_C_xYMax], a6_Distance[xIndexClosest]))
+                    xIndexClosest = COL_C_xYMax;
+                a6_Distance[COL_C_xYMin] = MTH_M_xSub(p_stGV->stDinST0Point.xY, p_stGV->StaticMinPoint.xY);
+                if (MTH_M_bLess(a6_Distance[COL_C_xYMin], a6_Distance[xIndexClosest]))
+                    xIndexClosest = COL_C_xYMin;
+                a6_Distance[COL_C_xZMax] = MTH_M_xSub(p_stGV->StaticMaxPoint.xZ, p_stGV->stDinST0Point.xZ);
+                if (MTH_M_bLess(a6_Distance[COL_C_xZMax], a6_Distance[xIndexClosest]))
+                    xIndexClosest = COL_C_xZMax;
+                a6_Distance[COL_C_xZMin] = MTH_M_xSub(p_stGV->stDinST0Point.xZ, p_stGV->StaticMinPoint.xZ);
+                if (MTH_M_bLess(a6_Distance[COL_C_xZMin], a6_Distance[xIndexClosest]))
+                    xIndexClosest = COL_C_xZMin;
 
                 switch (xIndexClosest)
                 {
-                    case 0:
+                    case COL_C_xXMax:
                         stPointBox.xX = p_stGV->StaticMaxPoint.xX;
                         break;
-                    case 1:
+                    case COL_C_xXMin:
                         stPointBox.xX = p_stGV->StaticMinPoint.xX;
                         break;
-                    case 2:
+                    case COL_C_xYMax:
                         stPointBox.xY = p_stGV->StaticMaxPoint.xY;
                         break;
-                    case 3:
+                    case COL_C_xYMin:
                         stPointBox.xY = p_stGV->StaticMinPoint.xY;
                         break;
-                    case 4:
+                    case COL_C_xZMax:
                         stPointBox.xZ = p_stGV->StaticMaxPoint.xZ;
                         break;
-                    case 5:
+                    case COL_C_xZMin:
                         stPointBox.xZ = p_stGV->StaticMinPoint.xZ;
                         break;
                 }

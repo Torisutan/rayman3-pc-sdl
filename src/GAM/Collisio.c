@@ -3,14 +3,13 @@
 #include "PCS.h"
 #include "COL.h"
 #include "SPO.h"
+#include "MEC.h"
 #include "PO.h"
 
 #include "MTH.h"
 #include "SCT.h"
 #include "GEO/GeoBdVol.h"
 
-#define COL_PC_C_wStaticObject         0
-#define COL_PC_C_wMobileObject         1
 
 int COL_g_lMaxNumberOfCollisions = COL_C_xMaxNumberOfCollisions;
 static __inline ACP_tdxBool HIE_fn_SO_bHasABoxBoundingVolume(struct HIE_tdstSuperObject_ *_hSO)
@@ -34,7 +33,7 @@ int COL_lHaveITakeSThgIntoTheMug(struct DNM_stMecObstacle* _a_stResultObstacle, 
 
     if (g_ucIsEdInGhostMode && CAM_fn_bSuperObjectIsACamera(_p_stSupObj))
     {
-        DNM_M_eObstacleGetType(&_a_stResultObstacle[0]) = 0;
+        DNM_M_eObstacleGetType(&_a_stResultObstacle[0]) = DNM_ObsType_Nothing;
         return 0;
     }
 
@@ -48,12 +47,12 @@ int COL_lHaveITakeSThgIntoTheMug(struct DNM_stMecObstacle* _a_stResultObstacle, 
         for (i = 0, p_stCurrentResultObstacle = _a_stResultObstacle; i < COL_g_lNbElementsInTable; i++, p_stCurrentResultObstacle++)
         {
             lParameter2 = p_stCurrentResultObstacle->m_eType;
-            if ((lParameter2 & 0x1) == COL_PC_C_wMobileObject)
-                p_stCurrentResultObstacle->m_eType = 2;
+            if ((lParameter2 & COL_PC_C_wMobileObject) == COL_PC_C_wMobileObject)
+                p_stCurrentResultObstacle->m_eType = DNM_ObsType_Mobile;
             else
-                p_stCurrentResultObstacle->m_eType = 1;
-            if (lParameter2 & 0x2)
-                p_stCurrentResultObstacle->m_eType |= 4;
+                p_stCurrentResultObstacle->m_eType = DNM_ObsType_Scenery;
+            if (lParameter2 & C_wDoubleEdge)
+                p_stCurrentResultObstacle->m_eType |= DNM_ObsType_DoubleEdge;
             p_stCurrentResultObstacle->m_stProperties.m_xSlide = xSlideCoef;
             p_stCurrentResultObstacle->m_stProperties.m_xRebound = xReboundCoef;
             lResult = i + 1;

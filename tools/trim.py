@@ -24,8 +24,8 @@ INNER = re.compile(r"(?m)^[ \t]+(?!return\b)(?:extern [^\n;]*|(?:unsigned |struc
 
 # a case that is a number; a mask in hexadecimal; a field compared with or set to more than 0 and 1
 # whole bytes and colours (0xff, 0xffffff, 0xff000000) stand for themselves: a name would only repeat them;
-# so do the sizes, shifts and masks in the fields of a pixel format
-RAW = re.compile(r"\bcase\s+(?:0x[0-9a-fA-F]+|\d+)(?=\s*:)|\w\)?\s*(?:&|\|=|&=)\s*~?\(?0x(?!(?:0*(?:ff){1,4}|ff0{2,6})\b)[0-9a-fA-F]+|(?:->|\.)(?!\w*(?:NbBits|BitsPerPixel|BitCount|BitDepth|NbBytes|BytesPerPixel|Shift|(?:Red|Green|Blue|Alpha)Mask|MapEntrySize)\b)\w+\s*[=!]?=\s*(?:0x(?!(?:0*(?:ff){1,4}|ff0{2,6})\b)[0-9a-fA-F]+|[2-9]|\d\d+)\b(?!\.)", re.I)
+# so do percentages and the sizes, shifts and masks in the fields of a pixel format
+RAW = re.compile(r"\bcase\s+(?:0x[0-9a-fA-F]+|\d+)(?=\s*:)|\w\)?\s*(?:&|\|=|&=)\s*~?\(?0x(?!(?:0*(?:ff){1,4}|ff0{2,6})\b)[0-9a-fA-F]+|(?:->|\.)(?!\w*(?:InPercent|InPerMille|NbBits|BitsPerPixel|BitCount|BitDepth|NbBytes|BytesPerPixel|Shift|(?:Red|Green|Blue|Alpha)Mask|MapEntrySize)\b)\w+\s*[=!]?=\s*(?:0x(?!(?:0*(?:ff){1,4}|ff0{2,6})\b)[0-9a-fA-F]+|[2-9]|\d\d+)\b(?!\.)", re.I)
 
 
 def bare(text):

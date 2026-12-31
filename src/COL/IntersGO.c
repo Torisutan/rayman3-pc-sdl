@@ -6,6 +6,7 @@
 #include "GEO.h"
 
 #include "GMT.h"
+#include "MEC/MECDef.h"
 #include <stddef.h>
 
 #include "MTH.h"
@@ -511,7 +512,7 @@ ACP_tdxBool INT_fn_bDetectIntersectSegmentWithFaceOfCollideObject
                 if
                 (
                     (hCollidedCollideMaterial != GMT_C_InvalidCollideMaterial)
-                &&  (GMT_fn_hGetCollideMaterialIdentifier(hCollidedCollideMaterial) & 0xC000)
+                &&  (GMT_fn_hGetCollideMaterialIdentifier(hCollidedCollideMaterial) & (C_xDNM_NO_COLLISION_TYPE_GAME_MATERIAL | C_xDNM_WATER_TYPE_GAME_MATERIAL))
                 )
                     break;
 
@@ -551,7 +552,7 @@ ACP_tdxBool INT_fn_bDetectIntersectSegmentWithFaceOfCollideObject
                     if
                     (
                         (hCollidedCollideMaterial != GMT_C_InvalidCollideMaterial)
-                    &&  (GMT_fn_hGetCollideMaterialIdentifier(hCollidedCollideMaterial) & 0xC000)
+                    &&  (GMT_fn_hGetCollideMaterialIdentifier(hCollidedCollideMaterial) & (C_xDNM_NO_COLLISION_TYPE_GAME_MATERIAL | C_xDNM_WATER_TYPE_GAME_MATERIAL))
                     )
                         continue;
 
@@ -585,7 +586,7 @@ ACP_tdxBool INT_fn_bDetectIntersectSegmentWithFaceOfCollideObject
                     if
                     (
                         (hCollidedCollideMaterial != GMT_C_InvalidCollideMaterial)
-                    &&  (GMT_fn_hGetCollideMaterialIdentifier(hCollidedCollideMaterial) & 0xC000)
+                    &&  (GMT_fn_hGetCollideMaterialIdentifier(hCollidedCollideMaterial) & (C_xDNM_NO_COLLISION_TYPE_GAME_MATERIAL | C_xDNM_WATER_TYPE_GAME_MATERIAL))
                     )
                         continue;
 
@@ -664,7 +665,7 @@ ACP_tdxBool INT_fn_bDetectIntersectSegmentWithFaceOfCollideObject
                         if
                         (
                             (hCollidedCollideMaterial != GMT_C_InvalidCollideMaterial)
-                        &&  (GMT_fn_hGetCollideMaterialIdentifier(hCollidedCollideMaterial) & 0xC000)
+                        &&  (GMT_fn_hGetCollideMaterialIdentifier(hCollidedCollideMaterial) & (C_xDNM_NO_COLLISION_TYPE_GAME_MATERIAL | C_xDNM_WATER_TYPE_GAME_MATERIAL))
                         )
                             break;
 
@@ -696,7 +697,7 @@ ACP_tdxBool INT_fn_bDetectIntersectSegmentWithFaceOfCollideObject
                         if
                         (
                             (hCollidedCollideMaterial != GMT_C_InvalidCollideMaterial)
-                        &&  (GMT_fn_hGetCollideMaterialIdentifier(hCollidedCollideMaterial) & 0xC000)
+                        &&  (GMT_fn_hGetCollideMaterialIdentifier(hCollidedCollideMaterial) & (C_xDNM_NO_COLLISION_TYPE_GAME_MATERIAL | C_xDNM_WATER_TYPE_GAME_MATERIAL))
                         )
                             break;
 
@@ -721,7 +722,7 @@ ACP_tdxBool INT_fn_bDetectIntersectSegmentWithFaceOfCollideObject
                         if
                         (
                             (hCollidedCollideMaterial != GMT_C_InvalidCollideMaterial)
-                        &&  (GMT_fn_hGetCollideMaterialIdentifier(hCollidedCollideMaterial) & 0xC000)
+                        &&  (GMT_fn_hGetCollideMaterialIdentifier(hCollidedCollideMaterial) & (C_xDNM_NO_COLLISION_TYPE_GAME_MATERIAL | C_xDNM_WATER_TYPE_GAME_MATERIAL))
                         )
                             break;
 

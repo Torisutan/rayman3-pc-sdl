@@ -45,7 +45,7 @@ void fn_v_InterpolBetweenKeys(struct tdstKeyFrame_* _p_stKey1, struct tdstKeyFra
     float a4_xQuatS1[4];
     float a4_xQuatS2[4];
 
-    if ((_xT == 0.0f) || (_p_stKey1->uwNumOfQuatOri == _p_stKey2->uwNumOfQuatOri) || ((_p_stKey1->uwMask & 0x2000) == 0x2000))
+    if ((_xT == 0.0f) || (_p_stKey1->uwNumOfQuatOri == _p_stKey2->uwNumOfQuatOri) || ((_p_stKey1->uwMask & SEB_xTypeNotInterpolated) == SEB_xTypeNotInterpolated))
     {
         if (!(_p_stKey1->uwMask & SEB_xMaskIdQuatOri))
         {
@@ -63,7 +63,7 @@ void fn_v_InterpolBetweenKeys(struct tdstKeyFrame_* _p_stKey1, struct tdstKeyFra
         fn_v_QuatSlerp(_p_stResult->stRot, a4_xQuatS1, a4_xQuatS2, _xT);
     }
 
-    if ((_xT != 0.0f) || !(_p_stKey1->uwMask & SEB_xMaskIdScaleValues) || !(_p_stKey1->uwMask & 0x2000))
+    if ((_xT != 0.0f) || !(_p_stKey1->uwMask & SEB_xMaskIdScaleValues) || !(_p_stKey1->uwMask & SEB_xTypeNotInterpolated))
     {
         MTH3D_M_vLinearInterpolVector(&_p_stResult->stVecSca, &gp_a3_xVectors[_p_stKey1->uwNumOfScaleValues], &gp_a3_xVectors[_p_stKey2->uwNumOfScaleValues], _xT);
         if ((_xT == 0.0f) || (_p_stKey1->uwMask & SEB_xMaskQuatSca))
@@ -98,7 +98,7 @@ void fn_v_InterpolBetweenKeys(struct tdstKeyFrame_* _p_stKey1, struct tdstKeyFra
         }
     }
 
-    if ((_xT == 0.0f) || (_p_stKey1->uwNumOfPosition == _p_stKey2->uwNumOfPosition) || ((_p_stKey1->uwMask & 0x2000) == 0x2000))
+    if ((_xT == 0.0f) || (_p_stKey1->uwNumOfPosition == _p_stKey2->uwNumOfPosition) || ((_p_stKey1->uwMask & SEB_xTypeNotInterpolated) == SEB_xTypeNotInterpolated))
     {
         _p_stResult->stPos = gp_a3_xVectors[_p_stKey1->uwNumOfPosition];
         MTH3D_M_vAddVector(&_p_stResult->stPos, &_p_stResult->stPos, &gp_a3_xVectors[_p_stChannel->uwNumOfLocalPivotPos]);
@@ -522,9 +522,9 @@ void fn_vUpdateFrameMatrixForInterAnim(void *_p_stSuperObject, struct tdstFrame3
             p_stAChannel = &d_stChannelArray[p_stPreviousChannel->uwChannelNumber];
             p_PreviousFrameNumOfNTTO = &gp_FramesNumOfNTTO[p_stPreviousChannel->uwNumOfFirstFrame + uwPreviousT_NTTO];
             p_stOldKeyFrame = &gp_stKeyFrames[gp_FramesKFIndex[p_stPreviousChannel->ulNumOfFirstFrameKF + p_stA3dGENERAL->uwPreviousFrame]];
-            if (p_stOldKeyFrame->uwMask & 0x80)
+            if (p_stOldKeyFrame->uwMask & SEB_xMaskLastKey)
             {
-                if (p_stOldKeyFrame->uwMask & 0x200)
+                if (p_stOldKeyFrame->uwMask & SEB_xTypeWrapLastKey)
                     p_stPreviousKeyFrame = &gp_stKeyFrames[gp_FramesKFIndex[p_stPreviousChannel->ulNumOfFirstFrameKF]];
                 else
                     p_stPreviousKeyFrame = p_stOldKeyFrame;
@@ -532,9 +532,9 @@ void fn_vUpdateFrameMatrixForInterAnim(void *_p_stSuperObject, struct tdstFrame3
             else
                 p_stPreviousKeyFrame = p_stOldKeyFrame;
             p_stCurrentKeyFrame = &gp_stKeyFrames[gp_FramesKFIndex[p_stNextChannel->ulNumOfFirstFrameKF + p_stA3dGENERAL->uwNextFrame]];
-            if (p_stCurrentKeyFrame->uwMask & 0x80)
+            if (p_stCurrentKeyFrame->uwMask & SEB_xMaskLastKey)
             {
-                if (p_stCurrentKeyFrame->uwMask & 0x200)
+                if (p_stCurrentKeyFrame->uwMask & SEB_xTypeWrapLastKey)
                     p_stNextKeyFrame = &gp_stKeyFrames[gp_FramesKFIndex[p_stNextChannel->ulNumOfFirstFrameKF]];
                 else
                     p_stNextKeyFrame = p_stCurrentKeyFrame;
@@ -544,14 +544,14 @@ void fn_vUpdateFrameMatrixForInterAnim(void *_p_stSuperObject, struct tdstFrame3
             xDT = _xFrame / _p_stAnim3d->uwNumberOfFrames;
             if (xDT != 0.0f)
                 xDT = xDT * (1.0f + xDT * p_stA3dGENERAL->xNLParameter - p_stA3dGENERAL->xNLParameter);
-            if (gp_stNTTO[*p_PreviousFrameNumOfNTTO].uwTypeOfObject != (unsigned short)0xFFFF)
-                bHierarchized = (ACP_tdxBool)(gp_stNTTO[*p_PreviousFrameNumOfNTTO].uwTypeOfObject & 0x0800);
+            if (gp_stNTTO[*p_PreviousFrameNumOfNTTO].uwTypeOfObject != SEB_Invalid)
+                bHierarchized = (ACP_tdxBool)(gp_stNTTO[*p_PreviousFrameNumOfNTTO].uwTypeOfObject & SEB_xTypeHierarchized);
             else
                 bHierarchized = FALSE;
             memcpy(&OldKeyFrame2, p_stPreviousKeyFrame, sizeof(struct tdstKeyFrame_));
             memcpy(&CurrentKeyFrame2, p_stNextKeyFrame, sizeof(struct tdstKeyFrame_));
-            OldKeyFrame2.uwMask = 0x380;
-            CurrentKeyFrame2.uwMask = 0x380;
+            OldKeyFrame2.uwMask = SEB_xMaskLastKey | SEB_xMaskZeroAngCentre | SEB_xTypeWrapLastKey;
+            CurrentKeyFrame2.uwMask = SEB_xMaskLastKey | SEB_xMaskZeroAngCentre | SEB_xTypeWrapLastKey;
             fn_v_InterpolBetweenKeys(&OldKeyFrame2, &CurrentKeyFrame2, p_stPreviousChannel, &p_stAChannel->ax_InterpolatedPositions[0], bHierarchized, xDT);
             d_stChannelArray[p_stPreviousChannel->uwChannelNumber].ax_InterpolatedPositions[0].xPercent = 1.0f;
             d_stChannelArray[p_stPreviousChannel->uwChannelNumber].ucNbInterpolatedPositions = 1;
@@ -806,6 +806,18 @@ void fn_vUpdateFrameForSubAnim(void* _p_stSuperObject, struct tdstFrame3d_* _p_s
     }
 }
 
+/* how much the animation _p_stChannel already has and the sub animation count, _ulFrame frames from the start or the end of the latter */
+static void fn_vSetPercentOfMerge(struct tdstAChannel_* _p_stChannel, unsigned long _ulFrame)
+{
+    static const float a_xPercent[] = { 0.2f, 0.4f, 0.6f, 0.8f, 1.0f };
+    unsigned long ulLast = sizeof(a_xPercent) / sizeof(a_xPercent[0]) - 1;
+
+    if (_ulFrame > ulLast)
+        _ulFrame = ulLast;
+    _p_stChannel->ax_InterpolatedPositions[0].xPercent = _ulFrame == ulLast ? 0.0f : a_xPercent[ulLast - 1 - _ulFrame];
+    _p_stChannel->ax_InterpolatedPositions[1].xPercent = a_xPercent[_ulFrame];
+}
+
 void fn_vUpdateFrameMatrixForSubAnim(void* _p_stSuperObject, struct tdstFrame3d_* _p_stFrame, struct tdstAnim3d_* _p_stAnim3d, float _xFrame, struct tdstAChannel_* d_stChannelArray, unsigned char _ucAnimLevel, unsigned char bMergeWithMainAnim)
 {
     unsigned short uwFrame;
@@ -869,59 +881,11 @@ void fn_vUpdateFrameMatrixForSubAnim(void* _p_stSuperObject, struct tdstFrame3d_
 
             fn_v_InterpolBetweenKeys(p_stOldKeyFrame, p_stCurrentKeyFrame, p_stCurrentChannel, &d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ax_InterpolatedPositions[1], bHierarchized, xDT);
 
-            if (bMergeWithMainAnim & 1)
-            {
-                switch (uwFrame)
-                {
-                case 0:
-                d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ax_InterpolatedPositions[0].xPercent = 0.8f;
-                d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ax_InterpolatedPositions[1].xPercent = 0.2f;
-                break;
-                case 1:
-                d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ax_InterpolatedPositions[0].xPercent = 0.6f;
-                d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ax_InterpolatedPositions[1].xPercent = 0.4f;
-                break;
-                case 2:
-                d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ax_InterpolatedPositions[0].xPercent = 0.4f;
-                d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ax_InterpolatedPositions[1].xPercent = 0.6f;
-                break;
-                case 3:
-                d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ax_InterpolatedPositions[0].xPercent = 0.2f;
-                d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ax_InterpolatedPositions[1].xPercent = 0.8f;
-                break;
-                default:
-                d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ax_InterpolatedPositions[0].xPercent = 0.0f;
-                d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ax_InterpolatedPositions[1].xPercent = 1.0f;
-                break;
-                }
-            }
+            if (bMergeWithMainAnim & PLA_C_ucMergeAtStart)
+                fn_vSetPercentOfMerge(&d_stChannelArray[p_stCurrentChannel->uwChannelNumber], uwFrame);
 
-            if (bMergeWithMainAnim & 2)
-            {
-                switch (_p_stAnim3d->uwNumberOfFrames - uwFrame)
-                {
-                case 1:
-                d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ax_InterpolatedPositions[0].xPercent = 0.8f;
-                d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ax_InterpolatedPositions[1].xPercent = 0.2f;
-                break;
-                case 2:
-                d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ax_InterpolatedPositions[0].xPercent = 0.6f;
-                d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ax_InterpolatedPositions[1].xPercent = 0.4f;
-                break;
-                case 3:
-                d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ax_InterpolatedPositions[0].xPercent = 0.4f;
-                d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ax_InterpolatedPositions[1].xPercent = 0.6f;
-                break;
-                case 4:
-                d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ax_InterpolatedPositions[0].xPercent = 0.2f;
-                d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ax_InterpolatedPositions[1].xPercent = 0.8f;
-                break;
-                default:
-                d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ax_InterpolatedPositions[0].xPercent = 0.0f;
-                d_stChannelArray[p_stCurrentChannel->uwChannelNumber].ax_InterpolatedPositions[1].xPercent = 1.0f;
-                break;
-                }
-            }
+            if (bMergeWithMainAnim & PLA_C_ucMergeAtEnd)
+                fn_vSetPercentOfMerge(&d_stChannelArray[p_stCurrentChannel->uwChannelNumber], _p_stAnim3d->uwNumberOfFrames - uwFrame - 1);
 
             if (bMergeWithMainAnim == 0)
             {

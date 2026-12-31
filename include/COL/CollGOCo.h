@@ -113,12 +113,18 @@ void COL_fn_vAddInStaticCollisionTable(float _xT, struct MTH3D_tdstVector_* _p_s
 void COL_fn_vGetCollidedEgde(int Ind, struct MTH3D_tdstVector_* _pV1, struct MTH3D_tdstVector_* _pV2, int* i);
 void COL_fn_vResetNbCollidedEdges(void);
 
+/* sParameter2 of a collision case */
+#define COL_PC_C_wStaticObject         0
+#define COL_PC_C_wMobileObject         1
+#define C_wDoubleEdge                  2
+
 #define COL_C_ulDynamicAllWithStaticAll 0x01FFFFFF
 #define COL_C_ulDynamicEdgWithStaticEdg 0x00000100
 #define COL_C_ulDynamicEdgWithStaticElt 0x00000600
 #define COL_C_ulDynamicEltWithStaticEdg 0x00001800
 #define COL_C_ulDynamicEltWithStaticElt 0x01FFE000
 #define COL_C_ulDynamicEltWithStaticPts 0x000000F0
+#define COL_C_ulDynamicSphWithStaticAlB 0x00100000
 #define COL_C_ulDynamicSphWithStaticEdg 0x00000800
 #define COL_C_ulDynamicSphWithStaticElt 0x001E0000
 #define COL_C_ulDynamicSphWithStaticITr 0x00020000

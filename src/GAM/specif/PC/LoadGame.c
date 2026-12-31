@@ -1,4 +1,5 @@
 #include "GAM.h"
+#include "GAM/specif/PC/LoadGame.h"
 
 #include "SVG.h"
 #include "DPT.h"
@@ -93,23 +94,23 @@ int GAM_fn_iGetCDOfLevel(char *szLevelName)
     {
         szCDLevelName = GAM_g_a_szLevelsOnCD1[i++];
         if (_stricmp(szCDLevelName, szLevelName) == 0)
-            return 0;
+            return GAM_C_iFirstCD;
     }
     i = 0;
     while (GAM_g_a_szLevelsOnCD2[i])
     {
         szCDLevelName = GAM_g_a_szLevelsOnCD2[i++];
         if (_stricmp(szCDLevelName, szLevelName) == 0)
-            return 1;
+            return GAM_C_iSecondCD;
     }
     i = 0;
     while (GAM_g_a_szLevelsOnCD3[i])
     {
         szCDLevelName = GAM_g_a_szLevelsOnCD3[i++];
         if (_stricmp(szCDLevelName, szLevelName) == 0)
-            return 2;
+            return GAM_C_iThirdCD;
     }
-    return 3;
+    return GAM_C_iNoCD;
 }
 
 int GAM_fn_iGetCDOfCurrentLevel(void)
@@ -118,7 +119,7 @@ int GAM_fn_iGetCDOfCurrentLevel(void)
         return GAM_fn_iGetCDOfLevel(g_stEngineStructure.szNextLevelName);
     if (strlen(g_stEngineStructure.szLevelName))
         return GAM_fn_iGetCDOfLevel(g_stEngineStructure.szLevelName);
-    return 0;
+    return GAM_C_iFirstCD;
 }
 
 int GAM_fn_iGetCDOfVideo(char *szVideoName)
@@ -127,29 +128,29 @@ int GAM_fn_iGetCDOfVideo(char *szVideoName)
     int i;
 
     if (GAM_g_bCompleteInstall)
-        return 0;
+        return GAM_C_iFirstCD;
     i = 0;
     while (GAM_g_a_szVideosOnCD1[i])
     {
         szCDVideoName = GAM_g_a_szVideosOnCD1[i++];
         if (_stricmp(szCDVideoName, szVideoName) == 0)
-            return 0;
+            return GAM_C_iFirstCD;
     }
     i = 0;
     while (GAM_g_a_szVideosOnCD2[i])
     {
         szCDVideoName = GAM_g_a_szVideosOnCD2[i++];
         if (_stricmp(szCDVideoName, szVideoName) == 0)
-            return 1;
+            return GAM_C_iSecondCD;
     }
     i = 0;
     while (GAM_g_a_szVideosOnCD3[i])
     {
         szCDVideoName = GAM_g_a_szVideosOnCD3[i++];
         if (_stricmp(szCDVideoName, szVideoName) == 0)
-            return 2;
+            return GAM_C_iThirdCD;
     }
-    return 3;
+    return GAM_C_iNoCD;
 }
 
 void GAM_fn_vAskForCDOfVideo(char *szVideoName)
@@ -165,7 +166,7 @@ void GAM_fn_vAskForCDOfVideo(char *szVideoName)
     GetPrivateProfileStringA("Rayman3", "Language", "English", szLanguage, 255, szIniFile);
     switch (GAM_fn_iGetCDOfVideo(szVideoName))
     {
-    case 1:
+    case GAM_C_iSecondCD:
         szVolumeName = GAM_fn_szGetCDVolumeName();
         if (_stricmp(szLanguage, "French") == 0)
         {
@@ -199,7 +200,7 @@ void GAM_fn_vAskForCDOfVideo(char *szVideoName)
             szVolumeName = GAM_fn_szGetCDVolumeName();
         }
         break;
-    case 2:
+    case GAM_C_iThirdCD:
         szVolumeName = GAM_fn_szGetCDVolumeName();
         if (_stricmp(szLanguage, "French") == 0)
         {
@@ -253,7 +254,7 @@ char *GAM_fn_szGetTexturesFile(void)
     GAM_g_ucTexturesBPP = 32;
     switch (GAM_fn_iGetCDOfCurrentLevel())
     {
-    case 0:
+    case GAM_C_iFirstCD:
         szVolumeName = GAM_fn_szGetCDVolumeName();
         if (strcmp(szVolumeName, "R3_CD2") == 0)
         {
@@ -270,13 +271,13 @@ char *GAM_fn_szGetTexturesFile(void)
                 sprintf(szTexturesFile, "Tex32_2.cnt");
         }
         break;
-    case 1:
+    case GAM_C_iSecondCD:
         if (GAM_g_ucTexturesBPP == 16)
             sprintf(szTexturesFile, "Tex16_1.cnt");
         else
             sprintf(szTexturesFile, "Tex32_1.cnt");
         break;
-    case 2:
+    case GAM_C_iThirdCD:
         if (GAM_g_ucTexturesBPP == 16)
             sprintf(szTexturesFile, "Tex16_2.cnt");
         else

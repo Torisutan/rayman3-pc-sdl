@@ -13,9 +13,9 @@ void SECT_fn_vActivateSector(struct HIE_tdstSuperObject_* _hSectorSO)
     struct SECT_tdstSector_* hSector;
     hSector = _hSectorSO->hLinkedObject.p_stSector;
 
-    if (hSector->cCurrentActivity != 1)
+    if (hSector->cCurrentActivity != SECT_C_cActive)
     {
-        hSector->cCurrentActivity = 1;
+        hSector->cCurrentActivity = SECT_C_cActive;
     }
 }
 
@@ -54,9 +54,9 @@ void SECT_fn_vDesactivateSector(struct HIE_tdstSuperObject_* _hSectorSO)
     struct SECT_tdstSector_* param0;
     param0 = _hSectorSO->hLinkedObject.p_stSector;
 
-    if (param0->cCurrentActivity != 0)
+    if (param0->cCurrentActivity != SECT_C_cInactive)
     {
-        param0->cCurrentActivity = 0;
+        param0->cCurrentActivity = SECT_C_cInactive;
     }
 }
 

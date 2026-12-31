@@ -38,9 +38,9 @@ __inline void CHN_fn_vUpdateSPOFlagsInline(struct HIE_tdstSuperObject_* _hSOChan
     {
         ulSpoFlags = _hSOChannel->ulFlags;
         if (_bActivate)
-            _hSOChannel->ulFlags = ulSpoFlags & ~0x83;
+            _hSOChannel->ulFlags = ulSpoFlags & ~C_ulFlagsOfInactiveChannel;
         else
-            _hSOChannel->ulFlags = ulSpoFlags | 0x83;
+            _hSOChannel->ulFlags = ulSpoFlags | C_ulFlagsOfInactiveChannel;
     }
 }
 
@@ -126,16 +126,7 @@ void fn_vLooseControlOfLipChannel(struct tdstEngineObject_* _hActor, unsigned sh
 
 void fn_vUpdateSPOFlagsOfChannelForActivation(struct HIE_tdstSuperObject_* _hSOChannel, ACP_tdxBool _bActivate)
 {
-    unsigned int ulSpoFlags;
-
-    if (g_DEMO_KeybTest != 2 && _hSOChannel)
-    {
-        ulSpoFlags = _hSOChannel->ulFlags;
-        if (_bActivate)
-            _hSOChannel->ulFlags = ulSpoFlags & ~0x83;
-        else
-            _hSOChannel->ulFlags = ulSpoFlags | 0x83;
-    }
+    CHN_fn_vUpdateSPOFlagsInline(_hSOChannel, _bActivate);
 }
 
 void fn_vActivateChannel(struct HIE_tdstSuperObject_* _hPerso, unsigned short _uwChannel, ACP_tdxBool _bActivate)

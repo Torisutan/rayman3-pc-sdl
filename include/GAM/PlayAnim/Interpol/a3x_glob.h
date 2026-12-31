@@ -93,6 +93,7 @@ struct tdstStackInfos_ {
 #define	SEB_xMaskZeroAngCentre	0x0100
 #define	SEB_xTypeChangeOfHierarchy	0x0400
 #define	SEB_xTypeHierarchized	0x0800
+#define	SEB_xTypeNotInterpolated	0x2000
 #define	SEB_xTypeSoundEvent	0x1000
 #define	SEB_xTypeWrapLastKey	0x0200
 

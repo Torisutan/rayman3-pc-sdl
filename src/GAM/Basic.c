@@ -46,7 +46,6 @@ long GAM_g_lSoundOnHD = 0;
 long GAM_g_lComplete = 0;
 unsigned short GAM_g_uwLoadingLevel = 0;
 
-void fn_vSetGLIDisplayFlag(unsigned int* p_DisplayMode, unsigned int ulFlag, unsigned char ucValue);
 void GAM_fn_vSetEngineInFixMode(void);
 void GAM_fn_vSetEngineInLevelMode(void);
 void GAM_fn_vSetEngineInTransitionMode(void);
@@ -192,64 +191,6 @@ unsigned char fn_bIsNextLevelNameValid(void)
         return 0;
     else
         return 1;
-}
-
-void fn_vSetDisplayFlag(unsigned int ulFlag, unsigned char ucValue)
-{
-    fn_vSetGLIDisplayFlag(&g_stEngineStructure.ulDisplayMode, ulFlag, ucValue);
-}
-
-void fn_vSetGLIDisplayFlag(unsigned int* p_DisplayMode, unsigned int ulFlag, unsigned char ucValue)
-{
-    if (ulFlag == 0)
-    {
-        if (ucValue == 1)
-            *p_DisplayMode |= 0xFFFFFFFF;
-        else
-            *p_DisplayMode &= 0;
-    }
-    else if (ulFlag == 2)
-    {
-        if (ucValue == 1)
-            *p_DisplayMode |= 1;
-        else
-            *p_DisplayMode &= ~1;
-    }
-    else if (ulFlag == 1)
-    {
-        if (ucValue == 1)
-            *p_DisplayMode |= 2;
-        else
-            *p_DisplayMode &= ~2;
-    }
-    else if (ulFlag == 3)
-    {
-        if (ucValue == 0)
-            *p_DisplayMode |= 0x8000;
-        else
-            *p_DisplayMode &= ~0x8000;
-    }
-    else if (ulFlag == 4)
-    {
-        if (ucValue == 1)
-            *p_DisplayMode |= 0x1000;
-        else
-            *p_DisplayMode &= ~0x1000;
-    }
-    else if (ulFlag == 5)
-    {
-        if (ucValue == 0)
-            *p_DisplayMode |= 4;
-        else
-            *p_DisplayMode &= ~4;
-    }
-    else if (ulFlag == 6)
-    {
-        if (ucValue == 0)
-            *p_DisplayMode |= 0x400000;
-        else
-            *p_DisplayMode &= ~0x400000;
-    }
 }
 
 void GAM_fn_vAskToChangeLevel(char* szNewLevelName, unsigned char bSaveGame)

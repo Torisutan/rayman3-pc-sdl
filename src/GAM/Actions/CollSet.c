@@ -278,86 +278,86 @@ void CS_fn_vSetCharacterPriority(struct tdstCollSet_* hCollSet, unsigned char _u
 
 ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithMap(struct tdstCollSet_* _hCollSet)
 {
-    return _hCollSet->ucCollisionFlag & 1;
+    return _hCollSet->ucCollisionFlag & C_ucCollSet_NO_COLLISION_WITH_MAP;
 }
 
 ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithProjectile(struct tdstCollSet_* _hCollSet)
 {
-    return _hCollSet->ucCollisionFlag & 2;
+    return _hCollSet->ucCollisionFlag & C_ucCollSet_NO_COLLISION_WITH_PROJECTILE;
 }
 
 ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithSecondaryCharacter(struct tdstCollSet_* _hCollSet)
 {
-    return _hCollSet->ucCollisionFlag & 4;
+    return _hCollSet->ucCollisionFlag & C_ucCollSet_NO_COLLISION_WITH_SECONDARY_CHARACTER;
 }
 
 ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithMainCharacter(struct tdstCollSet_* _hCollSet)
 {
-    return _hCollSet->ucCollisionFlag & 8;
+    return _hCollSet->ucCollisionFlag & C_ucCollSet_NO_COLLISION_WITH_MAIN_CHARACTER;
 }
 
 ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithOtherSectors(struct tdstCollSet_* _hCollSet)
 {
-    return _hCollSet->ucCollisionFlag & 0x20;
+    return _hCollSet->ucCollisionFlag & C_ucCollSet_NO_COLLISION_WITH_OTHER_SECTORS;
 }
 
 ACP_tdxBool fn_bCollSetGetCharacterNoCollisionZdeWithProjectile(struct tdstCollSet_* _hCollSet)
 {
-    return _hCollSet->ucCollisionFlag & 0x40;
+    return _hCollSet->ucCollisionFlag & C_ucCollSet_NO_COLLISION_ZDE_WITH_PROJECTILE;
 }
 
 void fn_vCollSetSetCharacterNoCollisionWithMap(struct tdstCollSet_* _hCollSet, ACP_tdxBool _bValue)
 {
     if (_bValue != 0)
-        _hCollSet->ucCollisionFlag |= 1;
+        _hCollSet->ucCollisionFlag |= C_ucCollSet_NO_COLLISION_WITH_MAP;
     else
-        _hCollSet->ucCollisionFlag &= 0xfe;
+        _hCollSet->ucCollisionFlag &= ~C_ucCollSet_NO_COLLISION_WITH_MAP;
 }
 
 void fn_vCollSetSetCharacterNoCollisionWithProjectile(struct tdstCollSet_* _hCollSet, ACP_tdxBool _bValue)
 {
     if (_bValue != 0)
-        _hCollSet->ucCollisionFlag |= 2;
+        _hCollSet->ucCollisionFlag |= C_ucCollSet_NO_COLLISION_WITH_PROJECTILE;
     else
-        _hCollSet->ucCollisionFlag &= 0xfd;
+        _hCollSet->ucCollisionFlag &= ~C_ucCollSet_NO_COLLISION_WITH_PROJECTILE;
 }
 
 void fn_vCollSetSetCharacterNoCollisionWithSecondaryCharacter(struct tdstCollSet_* _hCollSet, ACP_tdxBool _bValue)
 {
     if (_bValue != 0)
-        _hCollSet->ucCollisionFlag |= 4;
+        _hCollSet->ucCollisionFlag |= C_ucCollSet_NO_COLLISION_WITH_SECONDARY_CHARACTER;
     else
-        _hCollSet->ucCollisionFlag &= 0xfb;
+        _hCollSet->ucCollisionFlag &= ~C_ucCollSet_NO_COLLISION_WITH_SECONDARY_CHARACTER;
 }
 
 void fn_vCollSetSetCharacterNoCollisionWithMainCharacter(struct tdstCollSet_* _hCollSet, ACP_tdxBool _bValue)
 {
     if (_bValue != 0)
-        _hCollSet->ucCollisionFlag |= 8;
+        _hCollSet->ucCollisionFlag |= C_ucCollSet_NO_COLLISION_WITH_MAIN_CHARACTER;
     else
-        _hCollSet->ucCollisionFlag &= 0xf7;
+        _hCollSet->ucCollisionFlag &= ~C_ucCollSet_NO_COLLISION_WITH_MAIN_CHARACTER;
 }
 
 void fn_vCollSetSetCharacterNoCollisionWithOtherSectors(struct tdstCollSet_* _hCollSet, ACP_tdxBool _bValue)
 {
     if (_bValue != 0)
-        _hCollSet->ucCollisionFlag |= 0x20;
+        _hCollSet->ucCollisionFlag |= C_ucCollSet_NO_COLLISION_WITH_OTHER_SECTORS;
     else
-        _hCollSet->ucCollisionFlag &= 0xdf;
+        _hCollSet->ucCollisionFlag &= ~C_ucCollSet_NO_COLLISION_WITH_OTHER_SECTORS;
 }
 
 void fn_vCollSetSetCharacterNoCollisionZdeWithProjectile(struct tdstCollSet_* _hCollSet, ACP_tdxBool _bValue)
 {
     if (_bValue != 0)
-        _hCollSet->ucCollisionFlag |= 0x40;
+        _hCollSet->ucCollisionFlag |= C_ucCollSet_NO_COLLISION_ZDE_WITH_PROJECTILE;
     else
-        _hCollSet->ucCollisionFlag &= 0xbf;
+        _hCollSet->ucCollisionFlag &= ~C_ucCollSet_NO_COLLISION_ZDE_WITH_PROJECTILE;
 }
 
 ACP_tdxBool fn_bGetCharacterForceCollisionWhenNotMoving(struct HIE_tdstSuperObject_* _hSuperObject)
 {
     struct tdstCollSet_* hCollSet = _hSuperObject != NULL ? _hSuperObject->hLinkedObject.p_stCharacter->h_CollSet : NULL;
-    unsigned int bResult = hCollSet != NULL ? hCollSet->ucCollisionFlag & 0x10 : 0;
+    unsigned int bResult = hCollSet != NULL ? hCollSet->ucCollisionFlag & C_ucCollSet_FORCE_COLLISION_WHEN_NOT_MOVING : 0;
     return bResult;
 }
 

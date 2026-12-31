@@ -376,13 +376,13 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p
                     ulTextureOp = GLI_Material_fn_ulGetTextureOp(hMaterial, 0);
                     GLI_xSetMaterialTexture(hMaterial, GLI_p_stGetRenderTexture());
                     GLI_Material_fn_lSetTextureOp(hMaterial, 0, GLI_C_ucOperatorOpaque);
-                    fn_vSendOneModuleToViewPort(_p_stVpt, hHandleOfMirror[i], _lDrawMask & 0xF7FFFFFF);
+                    fn_vSendOneModuleToViewPort(_p_stVpt, hHandleOfMirror[i], _lDrawMask & ~GLI_C_lIsWriteZBuffer);
                     GLI_xSendListToViewport(_p_stVpt);
                     GLI_xSetMaterialTexture(hMaterial, p_stTexture);
                     GLI_Material_fn_lSetTextureOp(hMaterial, 0, ulTextureOp);
                 }
                 else
-                    fn_vSendOneModuleToViewPort(_p_stVpt, hHandleOfMirror[i], _lDrawMask & 0xF7FFFFFF);
+                    fn_vSendOneModuleToViewPort(_p_stVpt, hHandleOfMirror[i], _lDrawMask & ~GLI_C_lIsWriteZBuffer);
                 GLI_xSendListToViewport(_p_stVpt);
                 GLI_vResetDrawLists();
                 GLI_vClearListOfLightInViewport(_p_stVpt);
@@ -470,7 +470,7 @@ void SCT_fn_vDoPreClippingForPortal(struct HIE_tdstSuperObject_* _hSector)
 
     LST2_M_DynamicForEachElementOf(_hSector, hChild, i)
     {
-        if (hChild->ulTypeOfLinkedObject & 0x40)
+        if (hChild->ulTypeOfLinkedObject & HIE_C_ulIPO_Mirror)
             SCT_fn_vPreClippingForOnePortal(hChild);
         else
             SCT_fn_vDoPreClippingForPortal(hChild);

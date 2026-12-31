@@ -348,7 +348,7 @@ struct COL_tdstCollideObject_* COL_fn_hTransformTableOfObjectInOneObjectForGAM(s
             {
                 switch (*p_xCurrentElementTypeSource)
                 {
-                case 7:
+                case GEO_C_xElementSpheres:
                     xNbSubElt = ((struct COL_tdstElementSpheres_*)*p_hCurrentElementSource)->xNbSpheres;
                     memcpy(p_stISTarget, ((struct COL_tdstElementSpheres_*)*p_hCurrentElementSource)->d_stListOfSpheres, xNbSubElt * sizeof(struct COL_tdstIndexedSphere_));
                     if (xNbPoints)
@@ -365,7 +365,7 @@ struct COL_tdstCollideObject_* COL_fn_hTransformTableOfObjectInOneObjectForGAM(s
                     p_stESTarget->xNbSpheres += xNbSubElt;
                     break;
 
-                case 8:
+                case GEO_C_xElementAlignedBoxes:
                     xNbSubElt = ((struct COL_tdstElementAlignedBoxes_*)*p_hCurrentElementSource)->xNbAlignedBoxes;
                     memcpy(p_stIBTarget, ((struct COL_tdstElementAlignedBoxes_*)*p_hCurrentElementSource)->d_stListOfAlignedBoxes, xNbSubElt * sizeof(struct COL_tdstIndexedAlignedBox_));
                     if (xNbPoints)

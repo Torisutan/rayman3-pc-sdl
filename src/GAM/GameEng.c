@@ -774,9 +774,9 @@ void GAM_fn_vDesactivateSectorAndNeighbours(struct HIE_tdstSuperObject_* hSector
     struct SECT_tdstListOfSOSectorsInActivityInteraction_* hNode;
     long i;
 
-    SECT_fn_cSetWantedActivity(hSectorSO, 0);
+    SECT_fn_cSetWantedActivity(hSectorSO, SECT_C_cInactive);
     SECT_M_ForEachActivityNodeInActivityInteractionList(hSectorSO, hNode, i)
-        SECT_fn_cSetWantedActivity(hNode->hPointerOfSectorSO, 0);
+        SECT_fn_cSetWantedActivity(hNode->hPointerOfSectorSO, SECT_C_cInactive);
 }
 
 void GAM_fn_vActivateSectorAndNeighbours(struct HIE_tdstSuperObject_* hSectorSO)
@@ -784,9 +784,9 @@ void GAM_fn_vActivateSectorAndNeighbours(struct HIE_tdstSuperObject_* hSectorSO)
     struct SECT_tdstListOfSOSectorsInActivityInteraction_* hNode;
     long i;
 
-    SECT_fn_cSetWantedActivity(hSectorSO, 1);
+    SECT_fn_cSetWantedActivity(hSectorSO, SECT_C_cActive);
     SECT_M_ForEachActivityNodeInActivityInteractionList(hSectorSO, hNode, i)
-        SECT_fn_cSetWantedActivity(hNode->hPointerOfSectorSO, 1);
+        SECT_fn_cSetWantedActivity(hNode->hPointerOfSectorSO, SECT_C_cActive);
 }
 
 void GAM_fn_vResolveSectorsActivity(void)
