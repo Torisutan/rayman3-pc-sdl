@@ -2,19 +2,25 @@
 
 A NAME that starts with "clang" is built with the clang-cl that comes with Visual Studio.
 
+On Linux: the 32-bit Linux program with gcc -> build/NAME/Rayman3 (NAME: linux), FFmpeg first if it is not there yet. Needs cmake, ninja, glslc,
+gcc-multilib, g++-multilib, libsdl3-dev:i386, the headers of Vulkan, and build/ref/lib, which tools/ref/libs.py makes on Windows.
+
 Paths of the DirectX 8 libraries from local.json. Low priority, six compilers (R3_JOBS: another number)."""
+import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import lowprio  # noqa: E402,F401
 
 ROOT = os.path.dirname(HERE)
-LOCAL = json.load(open(os.path.join(ROOT, "local.json")))
+LOCAL = json.load(open(os.path.join(ROOT, "local.json"))) if sys.platform == "win32" else {}
 VSWHERE = "C:/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe"
 
 
@@ -55,7 +61,52 @@ def build(name="msvc", options=()):
     return p.returncode, text
 
 
+def ffmpeg():
+    """FFmpeg as ports/ffmpeg describes it, 32 bits for Linux -> build/ffmpeg/out; again when the description changes"""
+    port, folder = open(os.path.join(ROOT, "ports", "ffmpeg", "portfile.cmake")).read(), os.path.join(ROOT, "build", "ffmpeg")
+    version = json.load(open(os.path.join(ROOT, "ports", "ffmpeg", "vcpkg.json")))["version"]
+    done, out = os.path.join(folder, "done.txt"), os.path.join(folder, "out")
+    if os.path.exists(done) and open(done).read() == port + version:
+        return out
+    archive, objects = os.path.join(folder, "ffmpeg-%s.tar.gz" % version), os.path.join(folder, "objects")
+    os.makedirs(folder, exist_ok=True)
+    if not os.path.exists(archive):
+        urllib.request.urlretrieve("https://github.com/FFmpeg/FFmpeg/archive/n%s.tar.gz" % version, archive)
+    if hashlib.sha512(open(archive, "rb").read()).hexdigest() != re.search(r"SHA512 (\w+)", port)[1]:
+        sys.exit("%s is not the archive ports/ffmpeg names" % archive)
+    for d in (objects, out):
+        shutil.rmtree(d, ignore_errors=True)
+    os.makedirs(objects)
+    options = [x for x in re.search(r"set\(OPTIONS (.*?)\)", port, re.S)[1].split()]
+    with open(os.path.join(folder, "build.log"), "w") as log:
+        for command, where in ((["tar", "xzf", archive, "-C", folder], folder),
+                               ([os.path.join(folder, "FFmpeg-n%s" % version, "configure"), "--prefix=" + out, *options, "--arch=x86_32", "--extra-cflags=-m32 -msse2 -mfpmath=sse", "--extra-ldflags=-m32"], objects),
+                               (["make", "-j", os.environ.get("R3_JOBS", "6")], objects), (["make", "install"], objects)):
+            if subprocess.run(command, cwd=where, stdout=log, stderr=subprocess.STDOUT).returncode:
+                sys.exit("FFmpeg: %s failed, see %s" % (os.path.basename(command[0]), log.name))
+    open(done, "w").write(port + version)
+    return out
+
+
+def linux(name="linux", options=()):
+    """the Linux program -> build/NAME/Rayman3: (exit code, output)"""
+    folder = os.path.join(ROOT, "build", name)
+    text = ""
+    for command in (["cmake", "-G", "Ninja", "-S", ROOT, "-B", folder, "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_TOOLCHAIN_FILE=" + os.path.join(ROOT, "tools", "linux-i686.cmake"), "-DCMAKE_PREFIX_PATH=" + ffmpeg(), *options],
+                    ["cmake", "--build", folder, "-j", os.environ.get("R3_JOBS", "6"), "--", "-k", "0"]):
+        p = subprocess.run(command, capture_output=True, text=True, errors="replace")
+        text += p.stdout + p.stderr
+        if p.returncode:
+            break
+    open(os.path.join(folder, "build.log"), "w", encoding="utf8").write(text)
+    return p.returncode, text
+
+
 def main():
+    if sys.platform == "linux":
+        code, text = linux(*[x for x in sys.argv[1:] if x[:2] != "-D"][:1], options=[x for x in sys.argv[1:] if x[:2] == "-D"])
+        print("\n".join(dict.fromkeys(x[:220] for x in text.splitlines() if re.search(r"\berror\b|undefined reference|multiple definition|Error at", x) and "Building" not in x)) or text.splitlines()[-1])
+        sys.exit(code)
     code, text = build(*[x for x in sys.argv[1:] if x[:2] != "-D"][:1], options=[x for x in sys.argv[1:] if x[:2] == "-D"])
     bad, missing = [], {}
     for x in text.splitlines():
