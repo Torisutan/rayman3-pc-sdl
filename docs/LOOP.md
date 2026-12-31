@@ -92,13 +92,13 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 |---|---|---|
 | generic names | 1303 | 35 |
 | prototypes of other files' functions in .c files | 384 | 0 |
-| variables of other files declared in .c files | 102 | 1 |
+| variables of other files declared in .c files | 102 | 0 |
 | types defined in .c files | 157 | 11 |
-| declarations inside functions | 36 | 7 |
+| declarations inside functions | 36 | 0 |
 | calls of the folded empty function | 39 | 0 |
 | inline assembly | 21 | 5 |
 | volatile, register | 43 | 4 |
-| files outside Specif that use Windows | 21 | 10 |
+| files outside Specif that use Windows | 29 | 6 |
 | files the current MSVC refuses | 260 | 0 |
 | distinct errors of the current MSVC | 801 | 0 |
 | maths functions that differ from the original | 0 | 0 |
@@ -110,16 +110,16 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 <!-- files -->
 | File | Left | Most of it |
 |---|---|---|
+| `src/SND/sndcuuid.cpp` | 5 | 3 inline assembly, 1 types defined in .c files |
 | `src/GLI/Specif/PC_FireFx.cpp` | 4 | 4 types defined in .c files, 0 generic |
 | `src/GLI/Specif/PC_WaterFx.cpp` | 4 | 4 types defined in .c files, 0 generic |
-| `src/SND/sndcuuid.cpp` | 4 | 3 inline assembly, 1 types defined in .c files |
-| `src/GAM/PlayAnim/Interpol/a3x_intn.c` | 3 | 3 declarations inside functions, 0 generic |
-| `src/folded/folded.c` | 3 | 3 declarations inside functions, 0 generic |
 | `src/GAM/transition.c` | 2 | 1 volatile, register, 1 files outside Specif that use Windows |
 | `src/GLI/Specif/PC_GrassFx.cpp` | 2 | 2 types defined in .c files, 0 generic |
-| `src/SND/sndcpcstaticsound.cpp` | 2 | 1 volatile, register, 1 files outside Specif that use Windows |
-| `src/AI/AIGame/Fields.c` | 1 | 1 files outside Specif that use Windows, 0 generic |
+| `src/AI/AIGame/Functio1.c` | 1 | 1 files outside Specif that use Windows, 0 generic |
 | `src/AI/AIGame/Procedur.c` | 1 | 1 files outside Specif that use Windows, 0 generic |
-| `src/DPT/DPT.c` | 1 | 1 files outside Specif that use Windows, 0 generic |
 | `src/GAM/AlwAct.c` | 1 | 1 generic |
+| `src/GAM/Always.c` | 1 | 1 generic |
+| `src/GAM/Basic.c` | 1 | 1 files outside Specif that use Windows, 0 generic |
+| `src/GLI/Tex.c` | 1 | 1 generic |
+| `src/Ipt/ipt_kwan.c` | 1 | 1 generic |
 <!-- end -->

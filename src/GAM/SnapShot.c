@@ -1,4 +1,3 @@
-#include <windows.h>
 #include <io.h>
 #include <stdio.h>
 #include <string.h>

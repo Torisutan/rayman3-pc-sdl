@@ -41,12 +41,12 @@ Files outside `Specif` that call Windows or DirectX today, moved behind their mo
 
 | Module | Files | For |
 |---|---|---|
-| `rm3`, `GAM` | `gameitf.c`, `engmain.c`, `transition.c`, `Basic.c`, `Clock.c`, `GamSave2.c`, `GameDisp.c`, `MultiVP.c` | window, messages, threads, locks, date, folders, free space |
+| `rm3`, `GAM` | `Specif/PC_gameitf.c`, `engmain.c`, `transition.c`, `Basic.c`, `Clock.c`, `GamSave2.c`, `GameDisp.c`, `MultiVP.c` | window, messages, threads, locks, date, folders, free space |
 | `AI` | `Fields.c`, `FuncRay2.c`, `Functio1.c`, `Procedur.c` | date, registry, starting other programs |
 | `Ino` | `INO.c` | DirectInput, keyboard layout, mouse |
 | `GLI` | `DevVpt.c`, `Tex.c` | thread, Direct3D textures |
-| `SND` | `sndactor`, `sndcpcstaticsound`, `sndcpcstreamsound`, `sndcsamplethread`, `sndctextfilesrc`, `sndcuuid`, `snddatadirectory`, `sndmemory`, `sndpath`, `sndthread` | DirectSound, threads, locks, paths, files |
-| `DPT`, `MNC`, `Erm`, `HMU`, `MMG`, `PLD` | `DPT.c`, `loadarea.c`, `CpaError.c`, `HMU_Sync.c`, `cpammg.c`, `pld_call.c` | `ubi.ini`, message boxes, locks, memory |
+| `SND` | `sndactor`, `Specif/sndcpcstaticsound`, `Specif/sndcpcstreamsound`, `Specif/sndpath`, `sndcsamplethread`, `sndctextfilesrc`, `sndcuuid`, `snddatadirectory`, `sndthread` | DirectSound, threads, locks, paths, files |
+| `DPT`, `MNC`, `Erm`, `HMU`, `MMG`, `PLD` | `Specif/PC_DataPath.c`, `loadarea.c`, `CpaError.c`, `Specif/PC_Sync.c`, `cpammg.c`, `pld_call.c` | `ubi.ini`, message boxes, locks, memory |
 
 ## Arithmetic
 

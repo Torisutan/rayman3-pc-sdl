@@ -97,6 +97,7 @@ def main():
     old, new = tree(old_root), tree(r.ROOT)
     total = bad = 0
     broken = collections.defaultdict(list)
+    gone, come = collections.defaultdict(list), collections.defaultdict(list)
     for path in sorted(set(old) | set(new)):
         a, b = old.get(path, {}), new.get(path, {})
         if isinstance(a, str) or isinstance(b, str):
@@ -105,11 +106,26 @@ def main():
             continue
         a = {new_name(k): (c, [(o, t, new_name(s)) for o, t, s in rel]) for k, (c, rel) in a.items()}
         total += len(b)
-        lines = ["%s only %s" % (k, "before" if k in a else "now") for k in sorted(set(a) ^ set(b))]
-        lines += ["%s differs" % k for k in sorted(set(a) & set(b)) if a[k] != b[k]]
+        for k in set(a) - set(b):
+            gone[k].append((path, a[k]))
+        for k in set(b) - set(a):
+            come[k].append((path, b[k]))
+        lines = ["%s differs" % k for k in sorted(set(a) & set(b)) if a[k] != b[k]]
         bad += len(lines)
         for x in lines:
             print("%s: %s" % (path, x))
+    moved = 0
+    for k in sorted(set(gone) | set(come)):
+        if len(gone[k]) == len(come[k]) == 1:     # in another file now
+            moved += 1
+            lines = [] if gone[k][0][1] == come[k][0][1] else ["%s: %s differs, was in %s" % (come[k][0][0], k, gone[k][0][0])]
+        else:
+            lines = ["%s: %s only %s" % (x[0], k, w) for w, xs in (("before", gone[k]), ("now", come[k])) for x in xs]
+        bad += len(lines)
+        for x in lines:
+            print(x)
+    if moved:
+        print("%d functions in another file now" % moved)
     for cause, paths in broken.items():
         print("%d files, %s ...: %s" % (len(paths), ", ".join(paths[:3]), cause))
     print("%d functions, %d differences to %s" % (total, bad, commit))

@@ -30,6 +30,8 @@ short __stdcall TMR_fn_wSetTimerValue(short wTimerHandle, struct _stTimerCount* 
 short __stdcall TMR_fn_wStartTimer(short wTimerHandle);
 short __stdcall TMR_fn_wWait(unsigned int ulTimeToWait);
 short __stdcall TMR_fn_wInitLibrary(void);
+long TMR_fn_lGetSystemDate(void);
+long TMR_fn_lGetSystemTime(void);
 
 #define C_uwTimerMaxCount       16
 #define C_wTimerError			      32767

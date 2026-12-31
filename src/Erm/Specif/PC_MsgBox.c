@@ -52,3 +52,9 @@ int Erm_fn_iMessageBox(char *_szText, char *_szTitle, unsigned int _uiStyle)
     IPT_fn_vReadInput(0);
     return (GetAsyncKeyState(VK_ESCAPE) & 0x8000) ? IDCANCEL : IDOK;
 }
+
+/* before the game can draw */
+void Erm_fn_vShowError(char *_szText)
+{
+    MessageBox(NULL, _szText, "error", MB_OK);
+}

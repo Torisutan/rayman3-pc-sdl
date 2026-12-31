@@ -31,6 +31,7 @@
 #include "GLI/Specif/Init_Gli.h"
 #include "GLI/Specif/PC_WaterEffect.h"
 #include "GLI/Specif/PC_Device.h"
+#include "AI/AIGame/Specif/PC_URL.h"
 
 #define CHEAT_CODE_DELTA_TIME	1
 #define CHEAT_CODE_INVERT_PAD	2
@@ -1625,7 +1626,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stShellExecuteProcedure(
     }
     M_EvalNextParameter(&stParam);
     szFile = fn_szGetStringFromTextOrStringParam(&stParam);
-    ShellExecuteA(NULL, NULL, szFile, NULL, NULL, 0);
+    AI_fn_vOpenFile(szFile);
     return(p_stTree);
 }
 

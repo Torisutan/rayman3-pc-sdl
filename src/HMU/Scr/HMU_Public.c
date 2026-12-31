@@ -10,6 +10,11 @@
 unsigned char HMU_g_bInitialized = 0;
 struct HMU_tdstMemoryStructure_ HMU_g_stMemoryStructure;
 
+unsigned char HMU_fn_bIsInitialized(void)
+{
+    return HMU_g_bInitialized;
+}
+
 void HMU_fn_vFirstInit(void)
 {
     HMU_fn_vCreateCriticalSection();

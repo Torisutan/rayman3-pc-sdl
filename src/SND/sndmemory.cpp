@@ -1,19 +1,9 @@
-#include <windows.h>
-#include <stdio.h>
 #include <string.h>
 #include "SND/smap.hpp"
 
 extern "C"
 {
 #include "HMU/Scr/HMU_Mem.h"
-}
-
-void fn_vShowSoundError(const char *czMessage, const char *czFile, int iLine)
-{
-    char cz_Title[512];
-
-    sprintf(cz_Title, "Error detected in file %s at line %d\r\n", czFile, iLine);
-    MessageBox(NULL, cz_Title, czMessage, MB_OKCANCEL);
 }
 
 extern "C" void *usnd_memcpy(void *pv_Dest, const void *pv_Src, unsigned int uiSize)

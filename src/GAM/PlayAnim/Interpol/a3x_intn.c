@@ -405,7 +405,6 @@ void fn_vUpdateFrameForInterAnim(void* _p_stSuperObject, struct tdstFrame3d_* _p
     struct tdstOnlyFrame_* p_stCurrentOnlyFrame;
     struct tdstChannel_* p_stCurrentChannel;
     unsigned short uwNumOfSavedFrame;
-    extern struct tdstA3dGENERAL_ForTransitions_* fn_p_GetA3dGENERALForTransitions(unsigned short);
 
     uwNumOfA3dGENERAL = _p_stAnim3d->uwNumOfA3dGENERAL;
 
@@ -594,7 +593,6 @@ struct tdstAnim3d_* fn_p_stCreateIntermediateAnimation(struct tdstAnim3d_* p_stP
     struct tdstA3dGENERAL_* p_stCurrentA3dGENERAL;
     struct tdstA3dGENERAL_ForTransitions_* p_stA3dGENERAL;
     struct tdstAnim3d_* p_stNewAnim;
-    extern struct tdstA3dGENERAL_ForTransitions_* fn_p_stFindFreeMergeA3dGeneral(unsigned short*);
 
     if (p_stPreviousAnim->ucFlagMergeAnim == TRUE)
         return NULL;
@@ -679,7 +677,6 @@ void fn_vDeleteIntermediateAnimation(struct tdstAnim3d_* p_stTempoAnim)
 unsigned short fn_uwGetFrameInNextAnimForIntermAnim(struct tdstAnim3d_* p_stTempoAnim)
 {
     struct tdstA3dGENERAL_ForTransitions_* p_stA3dGENERAL;
-    extern struct tdstA3dGENERAL_ForTransitions_* fn_p_GetA3dGENERALForTransitions(unsigned short);
     p_stA3dGENERAL = fn_p_GetA3dGENERALForTransitions(p_stTempoAnim->uwNumOfA3dGENERAL);
     return p_stA3dGENERAL->uwNextFrame;
 }

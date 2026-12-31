@@ -44,3 +44,21 @@ void fn_vTimerWait(unsigned int ulTicksToWait)
     while (timeGetTime() - ulStart < ulTicksToWait)
         ;
 }
+
+/* days, every month with 31 of them */
+long TMR_fn_lGetSystemDate(void)
+{
+    SYSTEMTIME stTime;
+
+    GetLocalTime(&stTime);
+    return (stTime.wYear * 12 + stTime.wMonth) * 31 + stTime.wDay;
+}
+
+/* milliseconds since midnight */
+long TMR_fn_lGetSystemTime(void)
+{
+    SYSTEMTIME stTime;
+
+    GetLocalTime(&stTime);
+    return ((stTime.wHour * 60 + stTime.wMinute) * 60 + stTime.wSecond) * 1000 + stTime.wMilliseconds;
+}

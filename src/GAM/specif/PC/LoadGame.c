@@ -376,7 +376,6 @@ char *GAM_fn_szGetCDVolumeName(void)
     return szVolumeName;
 }
 
-extern char GAM_g_szCDDrive[];
 void GAM_fn_vFindCD(void)
 {
     DWORD dwDrives;

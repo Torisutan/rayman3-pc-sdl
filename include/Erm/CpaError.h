@@ -8,6 +8,7 @@ void Erm_fn_v_UpdateLastError(unsigned short uwStartOfWarningsId, unsigned char 
 void Erm_fn_v_PrintErrMsg(char* p_cTxt1, char* p_cTxt2);
 void Erm_fn_v_PrintErrMsgWithPersonalMsg(char* param0, char* p_cTxt2, char* p_cTxt3);
 int Erm_fn_iMessageBox(char* _szText, char* _szTitle, unsigned int _uiStyle);
+void Erm_fn_vShowError(char* _szText);
 
 enum e_uwErmErrNumber_
 {

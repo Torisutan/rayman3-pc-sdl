@@ -238,13 +238,11 @@ void HIE_fn_vPopMatrix(void)
 
 void HIE_fn_vPopOnCameraMatrixStack()
 {
-    ACP_tdxBool HIE_fn_bPopOnCameraMatrixStack(void);
     HIE_fn_bPopOnCameraMatrixStack();
 }
 
 ACP_tdxBool INT_fn_bGetInclusionPointInGeometricObject(struct MTH3D_tdstVector_ *p_stPoint, struct COL_tdstCollideObject_ *p_stGeomObj)
 {
-    ACP_tdxBool INT_fn_bGetInclusionPointInCollideObject(struct MTH3D_tdstVector_ *p_stPoint, struct COL_tdstCollideObject_ *p_stGeomObj);
     return INT_fn_bGetInclusionPointInCollideObject(p_stPoint, p_stGeomObj);
 }
 
@@ -305,7 +303,6 @@ void POS_fn_vSetRotationMatrix(struct MAT_tdstTransformation_* _hMatrix, struct 
 
 MTH_tdxReal POS_fn_xGetMaxScale(struct MAT_tdstTransformation_* _hMatrix)
 {
-    MTH_tdxReal MAT_fn_xGetMaxScale(struct MAT_tdstTransformation_ *_hTransform);
     return MAT_fn_xGetMaxScale(_hMatrix);
 }
 

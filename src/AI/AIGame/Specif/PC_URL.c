@@ -54,3 +54,9 @@ void GotoURL(const char *url)
         }
     }
 }
+
+/* with the program Windows has for it, without a window of its own */
+void AI_fn_vOpenFile(const char *_szFile)
+{
+    ShellExecute(NULL, NULL, _szFile, NULL, NULL, SW_HIDE);
+}

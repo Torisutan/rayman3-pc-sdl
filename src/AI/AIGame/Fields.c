@@ -14,6 +14,7 @@
 #include "SPO.h"
 #include "AI/AIBase/Specif/ActTable.h"
 #include "POS.h"
+#include "TMR.h"
 
 
 unsigned char fn_ucSetFieldDefaultFunction(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
@@ -281,20 +282,14 @@ unsigned char fn_ucSetFieldSystemTime(struct HIE_tdstSuperObject_* hSuperObjPers
 
 unsigned char fn_ucGetFieldSystemDate(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
-    SYSTEMTIME stTime;
-
-    GetLocalTime(&stTime);
-    M_GetSetParam_lValue(p_stGetSetParam) = (stTime.wYear * 12 + stTime.wMonth) * 31 + stTime.wDay;
+    M_GetSetParam_lValue(p_stGetSetParam) = TMR_fn_lGetSystemDate();
     M_GetSetParam_Type(p_stGetSetParam) = E_vt_Integer;
     return 1;
 }
 
 unsigned char fn_ucGetFieldSystemTime(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
-    SYSTEMTIME stTime;
-
-    GetLocalTime(&stTime);
-    M_GetSetParam_lValue(p_stGetSetParam) = ((stTime.wHour * 60 + stTime.wMinute) * 60 + stTime.wSecond) * 1000 + stTime.wMilliseconds;
+    M_GetSetParam_lValue(p_stGetSetParam) = TMR_fn_lGetSystemTime();
     M_GetSetParam_Type(p_stGetSetParam) = E_vt_Integer;
     return 1;
 }
