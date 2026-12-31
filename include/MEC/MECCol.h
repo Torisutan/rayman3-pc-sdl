@@ -1,6 +1,7 @@
 #ifndef __MEC_MECCOL_H__
 #define __MEC_MECCOL_H__
 
+#include "HDL.h"
 #include "acp_base.h"
 
 struct DNM_stDynamics;
@@ -19,8 +20,8 @@ ACP_tdxBool MEC_fn_vComputeAdjustVector(struct MTH3D_tdstVector_ *p_stAdjustVect
 void MEC_fn_vCrashAnalysis(struct DNM_stDynamics *p_stDynamic, long lObstacle, struct DNM_stMecObstacle *p_stObstacle);
 void MEC_fn_vEdgeAnalysis(struct DNM_stDynamics *p_stDynamic, long lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stMecObstacle *p_stGround);
 void MEC_fn_vFillCollisionReport(struct DNM_stDynamics* p_stDynamic);
-void MEC_fn_vReportCollideActor(struct HIE_tdstSuperObject_* hCollideSupObj, struct DNM_stMecObstacle* p_stCollideObstacle);
-void MEC_fn_vReportCollision(struct DNM_stDynamics *p_stDynamic, struct HIE_tdstSuperObject_ *hSupObj, long lNbObstacle, struct DNM_stMecObstacle *a_stObstacle, long lObstacle);
+void MEC_fn_vReportCollideActor(HIE_tdxHandleToSuperObject hCollideSupObj, struct DNM_stMecObstacle* p_stCollideObstacle);
+void MEC_fn_vReportCollision(struct DNM_stDynamics *p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, long lNbObstacle, struct DNM_stMecObstacle *a_stObstacle, long lObstacle);
 ACP_tdxBool MEC_fn_bCollision(long * p_lObstacle, struct DNM_stMecObstacle* p_stObstacle, struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* p_stSupObj, struct MAT_tdstTransformation_* p_stStartPosition, struct MAT_tdstTransformation_* p_stEndPosition, ACP_tdxBool bBackFace);
 
 #endif

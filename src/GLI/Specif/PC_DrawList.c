@@ -86,7 +86,7 @@ struct GEO_tdstColor_ GLI_g_a50_stSavedLightColors[50];
 struct MAT_tdstTransformation_ GLI_g_stInvertedCameraMatrix;
 struct GLI_tdstMultiMaterial_ *GLI_g_p_stCurrentMultiMaterial;
 struct ISI_tdstColor_ *GLI_g_p_stCurrentRLI;
-struct IPO_tdstInstanciatedPhysicalObject_ *GLI_g_hCurrentIPO;
+IPO_tdxHandleToInstanciatedPhysicalObject GLI_g_hCurrentIPO;
 
 void GLI_vDrawAurasOfCheapCharacters(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
@@ -536,7 +536,7 @@ void GLI_xSendListToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
         {
             struct GEO_tdstElementIndexedTriangles_ *p_stTriangles;
             struct GLI_tdstElementBuffers_ *p_stBuffers;
-            struct GLI_tdstMaterial_ *hMaterial;
+            ACP_tdxHandleOfMaterial hMaterial;
 
             p_stGlobals->lCurrentDrawMask = p_stElement->lCurrentDrawMask;
             p_stList->stStates.lFlags = 0;

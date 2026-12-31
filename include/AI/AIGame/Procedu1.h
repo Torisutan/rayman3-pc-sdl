@@ -1,6 +1,7 @@
 #ifndef __AI_AIGAME_PROCEDU1_H__
 #define __AI_AIGAME_PROCEDU1_H__
 
+#include "HDL.h"
 #include "acp_base.h"
 #include <math.h>
 #include "MTH/MTH3d.h"
@@ -17,13 +18,13 @@ struct tdstNodeInterpret_;
 struct AI_tdstBatchOrder_ {
     union {
         struct {
-            struct HIE_tdstSuperObject_* hPersoToMove;
-            struct HIE_tdstSuperObject_* hRefPerso;
+            HIE_tdxHandleToSuperObject hPersoToMove;
+            HIE_tdxHandleToSuperObject hRefPerso;
             unsigned char ucRefChannel;
             struct MTH3D_tdstVector_ stShift;
         } SetPersoAtModPos;
         struct {
-            struct HIE_tdstSuperObject_* hPerso;
+            HIE_tdxHandleToSuperObject hPerso;
             struct MTH3D_tdstVector_ stImposedAxis;
             struct MTH3D_tdstVector_ stProposedAxis;
             unsigned short uwMode;
@@ -38,7 +39,7 @@ extern MTH_tdxReal MEC_g_xBaseCoeff;
 extern MTH_tdxReal MEC_g_xWalkCoeff;
 
 void AI_vBatchProccessOrder(void);
-void AI_vComputeNewRotationMatrix(struct MAT_tdstTransformation_* hMatrix, struct MTH3D_tdstVector_ stImposedAxis, struct MTH3D_tdstVector_ stProposedAxis, unsigned short uwMode);
+void AI_vComputeNewRotationMatrix(POS_tdxHandleToPosition hMatrix, struct MTH3D_tdstVector_ stImposedAxis, struct MTH3D_tdstVector_ stProposedAxis, unsigned short uwMode);
 void AI_vProcessSetPersoAtModulePosition(struct AI_tdstBatchOrder_* p_stBatchOrder);
 void AI_vProcessSetPersoOrientation(struct AI_tdstBatchOrder_* p_stBatchOrder);
 void AI_vProcessSetPersoWithPerso(struct AI_tdstBatchOrder_* p_stBatchOrder);

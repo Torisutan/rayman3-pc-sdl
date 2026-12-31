@@ -33,7 +33,7 @@ void GLI_vDownLoadAllTextures(void);
 void GLI_xCreateTexture(struct GLI_tdstTexture_ **h_stTexture);
 
 struct FIL_tdstConcatFile_;
-extern struct FIL_tdstConcatFile_ * GLI_g_hConcatTexturesFile;
+extern FIL_tdxHandleToConcatFile GLI_g_hConcatTexturesFile;
 int GLI_bLoadSnapShotTexture(char *p_szFileName, ACP_tdxHandleOfMaterial *p_hMaterial);
 
 #endif

@@ -1,5 +1,6 @@
 #ifndef __MAT_MATSP_H__
 #define __MAT_MATSP_H__
+#include "HDL.h"
 #include "acp_base.h"
 #include "MTH/MTH_Real.h"
 
@@ -26,18 +27,18 @@ enum MAT_tdeTranformationType_ {
 
 struct MAT_v4 { float a, b, c, d; };
 
-ACP_tdxBool MAT_fn_bAreEquivalent(struct MAT_tdstTransformation_* _hTransform1, struct MAT_tdstTransformation_* _hTransform2);
-ACP_tdxBool MAT_fn_bAreEquivalentWithEps(struct MAT_tdstTransformation_* _hTransform1, struct MAT_tdstTransformation_* _hTransform2, MTH_tdxReal _xEps);
-void MAT_fn_vApplyOnVector(struct MTH3D_tdstVector_* _p_stDest, struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stSource);
-void MAT_fn_vCompose(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTransformation_* _hA, struct MAT_tdstTransformation_* _hB);
-void MAT_fn_vComposeWithoutTranslation(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTransformation_* _hA, struct MAT_tdstTransformation_* _hB);
-void MAT_fn_vFastInvert(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTransformation_* _hSource);
-void MAT_fn_vInitTransformationAndType(struct MAT_tdstTransformation_* _hTransform, enum MAT_tdeTranformationType_ _eType, struct MTH3D_tdstVector_* _p_stI, struct MTH3D_tdstVector_* _p_stJ, struct MTH3D_tdstVector_* _p_stK, struct MTH3D_tdstVector_* _p_stTranslation);
-void MAT_fn_vInitTransformationWithNonDiagonalScale(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stScale, struct MTH4D_tdstVector_* _p_stQuat);
-void MAT_fn_vInvert(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTransformation_* _hSource);
+ACP_tdxBool MAT_fn_bAreEquivalent(POS_tdxHandleToPosition _hTransform1, POS_tdxHandleToPosition _hTransform2);
+ACP_tdxBool MAT_fn_bAreEquivalentWithEps(POS_tdxHandleToPosition _hTransform1, POS_tdxHandleToPosition _hTransform2, MTH_tdxReal _xEps);
+void MAT_fn_vApplyOnVector(struct MTH3D_tdstVector_* _p_stDest, POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stSource);
+void MAT_fn_vCompose(POS_tdxHandleToPosition _hDest, POS_tdxHandleToPosition _hA, POS_tdxHandleToPosition _hB);
+void MAT_fn_vComposeWithoutTranslation(POS_tdxHandleToPosition _hDest, POS_tdxHandleToPosition _hA, POS_tdxHandleToPosition _hB);
+void MAT_fn_vFastInvert(POS_tdxHandleToPosition _hDest, POS_tdxHandleToPosition _hSource);
+void MAT_fn_vInitTransformationAndType(POS_tdxHandleToPosition _hTransform, enum MAT_tdeTranformationType_ _eType, struct MTH3D_tdstVector_* _p_stI, struct MTH3D_tdstVector_* _p_stJ, struct MTH3D_tdstVector_* _p_stK, struct MTH3D_tdstVector_* _p_stTranslation);
+void MAT_fn_vInitTransformationWithNonDiagonalScale(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stScale, struct MTH4D_tdstVector_* _p_stQuat);
+void MAT_fn_vInvert(POS_tdxHandleToPosition _hDest, POS_tdxHandleToPosition _hSource);
 void MAT_fn_vMulScaleTranspose(struct MTH4D_tdstMatrix_* _p_stDest, struct MTH4D_tdstMatrix_* _p_stSrc, struct MTH4D_tdstVector_* _p_stScale);
-void MAT_fn_vRotateVector(struct MTH3D_tdstVector_* _p_stDest, struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stSource);
-void MAT_fn_vTranslate(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stTranslation);
+void MAT_fn_vRotateVector(struct MTH3D_tdstVector_* _p_stDest, POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stSource);
+void MAT_fn_vTranslate(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stTranslation);
 void MTH4D_fn_vInvertRotationMatrix2(struct MTH4D_tdstMatrix_* _p_stDest, struct MTH4D_tdstMatrix_* _p_stSource);
 void MTH4D_fn_vMulMatrixVertexWithoutBuffer(struct MTH4D_tdstVector_* _p_stResult,
                                             struct MTH4D_tdstMatrix_* _p_stMatrix,
@@ -57,6 +58,6 @@ __inline MTH_tdxReal MTH_xMulSubMul(float _a, float _b, float _c, float _d)
 }
 
 struct MTH3D_tdstMatrix_;
-void MAT_fn_vSetTransformation(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstMatrix_* _p_stMatrix, struct MTH3D_tdstVector_* _p_stTranslation);
+void MAT_fn_vSetTransformation(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstMatrix_* _p_stMatrix, struct MTH3D_tdstVector_* _p_stTranslation);
 
 #endif

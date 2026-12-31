@@ -1,16 +1,17 @@
 #ifndef __SCT_SECTLIST_H__
 #define __SCT_SECTLIST_H__
+#include "HDL.h"
 
 struct HIE_tdstSuperObject_;
 
-extern struct HIE_tdstSuperObject_* SECT_g_hActiveSectorList_Head;
-extern struct HIE_tdstSuperObject_* SECT_g_hActiveSectorList_Tail;
+extern HIE_tdxHandleToSuperObject SECT_g_hActiveSectorList_Head;
+extern HIE_tdxHandleToSuperObject SECT_g_hActiveSectorList_Tail;
 
-struct HIE_tdstSuperObject_* SECT_fn_hGetActiveSectorListHead(void);
-struct HIE_tdstSuperObject_* SECT_fn_hGetActiveSectorListNext(struct HIE_tdstSuperObject_* _hCurrentSO);
-void SECT_fn_vActivateSector(struct HIE_tdstSuperObject_* _hSectorSO);
-void SECT_fn_vDesactivateSector(struct HIE_tdstSuperObject_* _hSectorSO);
-void SECT_fn_vRemoveSectorFromList(struct HIE_tdstSuperObject_* _hSectorSO);
+HIE_tdxHandleToSuperObject SECT_fn_hGetActiveSectorListHead(void);
+HIE_tdxHandleToSuperObject SECT_fn_hGetActiveSectorListNext(HIE_tdxHandleToSuperObject _hCurrentSO);
+void SECT_fn_vActivateSector(HIE_tdxHandleToSuperObject _hSectorSO);
+void SECT_fn_vDesactivateSector(HIE_tdxHandleToSuperObject _hSectorSO);
+void SECT_fn_vRemoveSectorFromList(HIE_tdxHandleToSuperObject _hSectorSO);
 void SECT_fnvInitGlobalsForActivity(void);
 
 #endif

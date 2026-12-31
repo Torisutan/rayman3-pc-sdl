@@ -9,10 +9,10 @@ struct HIE_tdstSuperObject_;
 struct PO_tdstPhysicalObject_;
 
 struct IPO_tdstInstanciatedPhysicalObject_ {
-    struct PO_tdstPhysicalObject_* _hPhysicalObject;
+    PO_tdxHandleToPhysicalObject _hPhysicalObject;
     void* _hCurrentRadiosity;
     void** a_hRadiosity;
-    struct HIE_tdstSuperObject_* hPortalCamera;
+    HIE_tdxHandleToSuperObject hPortalCamera;
     unsigned int ulLastTransitionID;
     float fLastRatioUsed;
 };
@@ -37,24 +37,24 @@ extern unsigned int IPO_g_ulCurrentTime;
 extern unsigned int IPO_g_ulCurrentTransitionID;
 
 signed char IPO_fn_bRLITransitionInProgress(void);
-struct PO_tdstPhysicalObject_* IPO_fn_hGetPhysicalObject(struct IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject);
+PO_tdxHandleToPhysicalObject IPO_fn_hGetPhysicalObject(IPO_tdxHandleToInstanciatedPhysicalObject _hInstanciatedPhysicalObject);
 unsigned char IPO_fn_ucGetRLITableIndex(char* _szRLITableName);
-void IPO_fn_vComputeRadiosity(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO);
+void IPO_fn_vComputeRadiosity(IPO_tdxHandleToInstanciatedPhysicalObject _hIPO);
 void IPO_fn_vFrameEndForRLITables(void);
 void IPO_fn_vFrameInitForRLITables(void);
-void IPO_fn_vInternalComputeRLI(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO, float _fRatio);
-void IPO_fn_vInternalComputeRLI_Add(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO, float _fRatio, float _fPreviousRatio);
-void IPO_fn_vInternalComputeRLI_Normal(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO, float _fRatio);
+void IPO_fn_vInternalComputeRLI(IPO_tdxHandleToInstanciatedPhysicalObject _hIPO, float _fRatio);
+void IPO_fn_vInternalComputeRLI_Add(IPO_tdxHandleToInstanciatedPhysicalObject _hIPO, float _fRatio, float _fPreviousRatio);
+void IPO_fn_vInternalComputeRLI_Normal(IPO_tdxHandleToInstanciatedPhysicalObject _hIPO, float _fRatio);
 void IPO_fn_vLevelReInitRLI(void);
-void IPO_fn_vReInitIPO(struct HIE_tdstSuperObject_* _hSO);
+void IPO_fn_vReInitIPO(HIE_tdxHandleToSuperObject _hSO);
 void IPO_fn_vSetAddRLITable(signed char _cIndexToReach, unsigned int _ulChangeDuration, float _fFinalRatio);
 void IPO_fn_vSetChangeOfRLITable(signed char _cIndexToReach, unsigned int _ulChangeDuration, signed char _cIncrementOrJump);
 void IPO_fn_vSetRLITransitionsBlocking(signed char _cBlocking);
-void IPO_fn_vSetRadiosityFromIndex(struct IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject, signed char _cRadiosityIndex);
-void IPO_fn_vUpdateAllIPOAfterTransition(struct HIE_tdstSuperObject_* _hSO);
+void IPO_fn_vSetRadiosityFromIndex(IPO_tdxHandleToInstanciatedPhysicalObject _hInstanciatedPhysicalObject, signed char _cRadiosityIndex);
+void IPO_fn_vUpdateAllIPOAfterTransition(HIE_tdxHandleToSuperObject _hSO);
 
-ACP_tdxBool IPO_fn_bSaveCurrentRLI(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO, unsigned char _ucIndex);
+ACP_tdxBool IPO_fn_bSaveCurrentRLI(IPO_tdxHandleToInstanciatedPhysicalObject _hIPO, unsigned char _ucIndex);
 
-void IPO_fn_vSetRadiosity(struct IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject, ACP_tdxHandleToRadiosity _hRadiosity);
+void IPO_fn_vSetRadiosity(IPO_tdxHandleToInstanciatedPhysicalObject _hInstanciatedPhysicalObject, ACP_tdxHandleToRadiosity _hRadiosity);
 
 #endif

@@ -10,25 +10,25 @@ struct SECT_tdstListOfDNMLights_;
 struct SECT_tdstListOfSOCharacters_;
 struct SECT_tdstSector_;
 
-void SCT_fn_vSendSectorWhereIAmToViewport(struct MTH3D_tdstVector_ *_p_stAbsolutePositionOfCamera, struct GLD_tdstViewportAttributes_ *_p_stVpt, struct HIE_tdstSuperObject_ *_hSprObjSector, long _lDrawMask);
-void SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(struct GLD_tdstViewportAttributes_* _p_stVpt, struct HIE_tdstSuperObject_* _hSprObjSector);
+void SCT_fn_vSendSectorWhereIAmToViewport(struct MTH3D_tdstVector_ *_p_stAbsolutePositionOfCamera, struct GLD_tdstViewportAttributes_ *_p_stVpt, HIE_tdxHandleToSuperObject _hSprObjSector, long _lDrawMask);
+void SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(struct GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdxHandleToSuperObject _hSprObjSector);
 void SCT_fn_vInitMaterialForGoThrough(void);
-void SCT_fn_vInitMirrorFlagForAllSectors(struct HIE_tdstSuperObject_* _hStaticRoot);
-void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p_stAbsolutePositionOfCamera, short _hDevice, short _hViewport, struct GLD_tdstViewportAttributes_* _p_stVpt, struct HIE_tdstSuperObject_* _hSprObjSector, long _lDrawMask);
-void SCT_fn_vTestChangeSectorWithHistory(void* _pUnused, struct MTH3D_tdstVector_* _p_stAfterAbsolutePosition, struct HIE_tdstSuperObject_** _p_hSectorSOWhereIWas);
-int SECT_fn_bIsInBorderBox(struct MTH3D_tdstVector_* _p_stPosition, struct SECT_tdstSector_* _hSector);
-ACP_tdxBool SECT_fn_bIsThisSectorVirtual(struct HIE_tdstSuperObject_* _hSprObjSector);
-struct SECT_tdstListOfDNMLights_* SECT_fn_hCreateElementLstDNMLights(void);
-struct HIE_tdstSuperObject_* SECT_fn_hResearchInWhatSectorIAm(struct HIE_tdstSuperObject_* SECT_hFatherSector, struct MTH3D_tdstVector_* p_stAbsolutePosition);
-struct MTH3D_tdstVector_* SECT_fn_p_stGetMaxPointInBorder(struct SECT_tdstSector_* _hSector);
-struct MTH3D_tdstVector_* SECT_fn_p_stGetMinPointInBorder(struct SECT_tdstSector_* _hSector);
-void SECT_fn_vGetMaxPointInBorder(struct SECT_tdstSector_* _hSector, struct MTH3D_tdstVector_* _p_stMaxPoint);
-void SECT_fn_vIsolateCharListNode(struct SECT_tdstListOfSOCharacters_* hNode);
-void SECT_fn_vSetCharacterPointerInCharacterList(struct SECT_tdstListOfSOCharacters_* hCharacterElement, struct HIE_tdstSuperObject_* hSectorSuperObject);
-void SECT_fn_vSetHandleOfLightsInDNMLightsList(struct SECT_tdstListOfDNMLights_* hDNMLightsElement, GLI_tdxHandleToLight hDNMLights);
-signed char fn_cGetSectorCameraType(struct HIE_tdstSuperObject_* _hSprObjSector);
-MTH_tdxReal fn_xGetSectorZFar(struct HIE_tdstSuperObject_* _hSprObjSector);
-void SECT_fn_vGetMinPointInBorder(struct SECT_tdstSector_* _hSector, struct MTH3D_tdstVector_* _p_stMinPoint);
+void SCT_fn_vInitMirrorFlagForAllSectors(HIE_tdxHandleToSuperObject _hStaticRoot);
+void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p_stAbsolutePositionOfCamera, short _hDevice, short _hViewport, struct GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdxHandleToSuperObject _hSprObjSector, long _lDrawMask);
+void SCT_fn_vTestChangeSectorWithHistory(void* _pUnused, struct MTH3D_tdstVector_* _p_stAfterAbsolutePosition, HIE_tdxHandleToSuperObject *_p_hSectorSOWhereIWas);
+int SECT_fn_bIsInBorderBox(struct MTH3D_tdstVector_* _p_stPosition, SECT_tdxHandleOfSectorObject _hSector);
+ACP_tdxBool SECT_fn_bIsThisSectorVirtual(HIE_tdxHandleToSuperObject _hSprObjSector);
+SECT_tdxHandleOfElementLstDNMLights SECT_fn_hCreateElementLstDNMLights(void);
+HIE_tdxHandleToSuperObject SECT_fn_hResearchInWhatSectorIAm(HIE_tdxHandleToSuperObject SECT_hFatherSector, struct MTH3D_tdstVector_* p_stAbsolutePosition);
+struct MTH3D_tdstVector_* SECT_fn_p_stGetMaxPointInBorder(SECT_tdxHandleOfSectorObject _hSector);
+struct MTH3D_tdstVector_* SECT_fn_p_stGetMinPointInBorder(SECT_tdxHandleOfSectorObject _hSector);
+void SECT_fn_vGetMaxPointInBorder(SECT_tdxHandleOfSectorObject _hSector, struct MTH3D_tdstVector_* _p_stMaxPoint);
+void SECT_fn_vIsolateCharListNode(SECT_tdxHandleOfElementLstCharacter hNode);
+void SECT_fn_vSetCharacterPointerInCharacterList(SECT_tdxHandleOfElementLstCharacter hCharacterElement, HIE_tdxHandleToSuperObject hSectorSuperObject);
+void SECT_fn_vSetHandleOfLightsInDNMLightsList(SECT_tdxHandleOfElementLstDNMLights hDNMLightsElement, GLI_tdxHandleToLight hDNMLights);
+signed char fn_cGetSectorCameraType(HIE_tdxHandleToSuperObject _hSprObjSector);
+MTH_tdxReal fn_xGetSectorZFar(HIE_tdxHandleToSuperObject _hSprObjSector);
+void SECT_fn_vGetMinPointInBorder(SECT_tdxHandleOfSectorObject _hSector, struct MTH3D_tdstVector_* _p_stMinPoint);
 
 #define SCT_M_ForEachSoundEventNodeInSoundEventList(_hSector,_hSoundEventList,_i) \
 for														\
@@ -71,25 +71,25 @@ for														\
 )
 
 static
-__inline int SECT_fn_iGetNumberOfNodesInActivityInteractionList(struct HIE_tdstSuperObject_ *hSector)
+__inline int SECT_fn_iGetNumberOfNodesInActivityInteractionList(HIE_tdxHandleToSuperObject hSector)
 {
 	return LST2_M_StaticGetNumberOfElements(&((struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(hSector))->stListOfSectorsInActivityInteraction);
 }
 
 static
-__inline int SECT_fn_iGetNumberOfNodesInCollisionList(struct HIE_tdstSuperObject_* hSector)
+__inline int SECT_fn_iGetNumberOfNodesInCollisionList(HIE_tdxHandleToSuperObject hSector)
 {
 	return LST2_M_StaticGetNumberOfElements(&((struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(hSector))->stListOfSectorsInCollisionInteraction);
 }
 
 static
-__inline int SECT_fn_iGetNumberOfNodesInSoundEventList(struct HIE_tdstSuperObject_* hSector)
+__inline int SECT_fn_iGetNumberOfNodesInSoundEventList(HIE_tdxHandleToSuperObject hSector)
 {
 	return LST2_M_StaticGetNumberOfElements(&((struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(hSector))->stListOfSoundEvent);
 }
 
 static
-__inline int SECT_fn_iGetNumberOfNodesInSoundInteractionList(struct HIE_tdstSuperObject_ *hSector)
+__inline int SECT_fn_iGetNumberOfNodesInSoundInteractionList(HIE_tdxHandleToSuperObject hSector)
 {
 	return LST2_M_StaticGetNumberOfElements(&((struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(hSector))->stListOfSectorsInSoundInteraction);
 }

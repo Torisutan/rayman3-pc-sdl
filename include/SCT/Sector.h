@@ -74,19 +74,19 @@ typedef union {
 } SECT_tduVectorWords_;
 
 struct LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn {
-    struct CINE_tdstChannelLink_* hFirstElementDyn;
-    struct CINE_tdstChannelLink_* hLastElementDyn;
+    CINE_tdxHandleToChannelLink hFirstElementDyn;
+    CINE_tdxHandleToChannelLink hLastElementDyn;
     int lNumberOfElementsDyn;
 };
 
 struct tdstSubAnim_ {
-    struct tdstSubAnim_* hNextBrotherSLk;
+    tdxHandleToSubAnim hNextBrotherSLk;
     struct tdstAnim3d_* p_stSubAnim;
 };
 
 struct CINE_tdstCineActor_ {
     struct tdstSubAnim_ stSubAnim;
-    struct tdstSubAnimInUse_* hSubAnimInUse;
+    tdxHandleToSubAnimInUse hSubAnimInUse;
     char szAnimation[255];
     struct tdstEngineObject_* p_stActor;
     struct tdstState_* p_stStateAfterCine;
@@ -99,7 +99,7 @@ struct CINE_tdstCineActor_ {
     unsigned char ucRepeatAnimation;
     signed char scSpeedAnim;
     ACP_tdxBool bMoveActorAtTheBegin;
-    struct HIE_tdstSuperObject_* hSPORef;
+    HIE_tdxHandleToSuperObject hSPORef;
     ACP_tdxBool bMoveActorAtTheEnd;
     unsigned short usChannel;
     ACP_tdxBool bPlayingAnim;
@@ -130,21 +130,21 @@ struct CINE_tdstCineActor_ {
     struct _SND_tdstBlockEvent* pAmbianceRequestEnd;
     struct CINE_tdstCine_* pCine;
     struct LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn hChannelLink;
-    struct CINE_tdstCineActor_* hNextBrotherDyn;
-    struct CINE_tdstCineActor_* hPrevBrotherDyn;
+    CINE_tdxHandleToCineActor hNextBrotherDyn;
+    CINE_tdxHandleToCineActor hPrevBrotherDyn;
     struct LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn* hFatherDyn;
 };
 
 struct LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn {
-    struct CINE_tdstCineActor_* hFirstElementDyn;
-    struct CINE_tdstCineActor_* hLastElementDyn;
+    CINE_tdxHandleToCineActor hFirstElementDyn;
+    CINE_tdxHandleToCineActor hLastElementDyn;
     int lNumberOfElementsDyn;
 };
 
 struct CINE_tdstCine_ {
     struct LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn hActorList;
-    struct CINE_tdstCine_* hNextBrotherDyn;
-    struct CINE_tdstCine_* hPrevBrotherDyn;
+    CINE_tdxHandleToCine hNextBrotherDyn;
+    CINE_tdxHandleToCine hPrevBrotherDyn;
     struct LST2_tdstAnchorToCINE_tdxHandleToCineDyn* hFatherDyn;
     ACP_tdxBool bPlaying;
     int lGenerateEvent;
@@ -173,14 +173,14 @@ union HIE_tduLinkedObject_ {
 struct HIE_tdstSuperObject_ {
     unsigned int ulTypeOfLinkedObject;
     union HIE_tduLinkedObject_ hLinkedObject;
-    struct HIE_tdstSuperObject_* hFirstElementDyn;
-    struct HIE_tdstSuperObject_* hLastElementDyn;
+    HIE_tdxHandleToSuperObject hFirstElementDyn;
+    HIE_tdxHandleToSuperObject hLastElementDyn;
     int lNumberOfElementsDyn;
-    struct HIE_tdstSuperObject_* hNextBrotherDyn;
-    struct HIE_tdstSuperObject_* hPrevBrotherDyn;
-    struct HIE_tdstSuperObject_* hFatherDyn;
-    struct MAT_tdstTransformation_* hLocalMatrix;
-    struct MAT_tdstTransformation_* hGlobalMatrix;
+    HIE_tdxHandleToSuperObject hNextBrotherDyn;
+    HIE_tdxHandleToSuperObject hPrevBrotherDyn;
+    HIE_tdxHandleToSuperObject hFatherDyn;
+    POS_tdxHandleToPosition hLocalMatrix;
+    POS_tdxHandleToPosition hGlobalMatrix;
     int lLastComputeFrame;
     int lDrawModeMask;
     unsigned int ulFlags;
@@ -200,56 +200,56 @@ struct HIE_tdstSuperObject_ {
 };
 
 struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn {
-    struct tdstMorphChannelList_* hFirstElementDyn;
-    struct tdstMorphChannelList_* hLastElementDyn;
+    CHN_tdxHandleToMorphElement hFirstElementDyn;
+    CHN_tdxHandleToMorphElement hLastElementDyn;
     int lNumberOfElementsDyn;
 };
 
 struct LST2_tdstAnchorToCINE_tdxHandleToCineDyn {
-    struct CINE_tdstCine_* hFirstElementDyn;
-    struct CINE_tdstCine_* hLastElementDyn;
+    CINE_tdxHandleToCine hFirstElementDyn;
+    CINE_tdxHandleToCine hLastElementDyn;
     int lNumberOfElementsDyn;
 };
 
 struct LST2_tdstAnchorToSCT_tdxHandleOfLstSoundEventOpt {
-    struct SCT_tdstListOfSoundEvent_* hFirstElementSLk;
-    struct SCT_tdstListOfSoundEvent_* hLastElementSLk;
+    SCT_tdxHandleOfLstSoundEvent hFirstElementSLk;
+    SCT_tdxHandleOfLstSoundEvent hLastElementSLk;
     int lNumberOfElementsSLk;
 };
 
 struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstActivityInteractionOpt {
-    struct SECT_tdstListOfSOSectorsInActivityInteraction_* hFirstElementSLk;
-    struct SECT_tdstListOfSOSectorsInActivityInteraction_* hLastElementSLk;
+    SECT_tdxHandleOfElementLstActivityInteraction hFirstElementSLk;
+    SECT_tdxHandleOfElementLstActivityInteraction hLastElementSLk;
     int lNumberOfElementsSLk;
 };
 
 struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn {
-    struct SECT_tdstListOfSOCharacters_* hFirstElementDyn;
-    struct SECT_tdstListOfSOCharacters_* hLastElementDyn;
+    SECT_tdxHandleOfElementLstCharacter hFirstElementDyn;
+    SECT_tdxHandleOfElementLstCharacter hLastElementDyn;
     int lNumberOfElementsDyn;
 };
 
 struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCollisionInteractionOpt {
-    struct SECT_tdstListOfSOSectorsInCollisionInteraction_* hFirstElementSLk;
-    struct SECT_tdstListOfSOSectorsInCollisionInteraction_* hLastElementSLk;
+    SECT_tdxHandleOfElementLstCollisionInteraction hFirstElementSLk;
+    SECT_tdxHandleOfElementLstCollisionInteraction hLastElementSLk;
     int lNumberOfElementsSLk;
 };
 
 struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstDNMLightsDyn {
-    struct SECT_tdstListOfDNMLights_* hFirstElementDyn;
-    struct SECT_tdstListOfDNMLights_* hLastElementDyn;
+    SECT_tdxHandleOfElementLstDNMLights hFirstElementDyn;
+    SECT_tdxHandleOfElementLstDNMLights hLastElementDyn;
     int lNumberOfElementsDyn;
 };
 
 struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstGraphicInteractionOpt {
-    struct SECT_tdstListOfSOSectorsInGraphicInteraction_* hFirstElementSLk;
-    struct SECT_tdstListOfSOSectorsInGraphicInteraction_* hLastElementSLk;
+    SECT_tdxHandleOfElementLstGraphicInteraction hFirstElementSLk;
+    SECT_tdxHandleOfElementLstGraphicInteraction hLastElementSLk;
     int lNumberOfElementsSLk;
 };
 
 struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstStaticLightsOpt {
-    struct SECT_tdstListOfStaticLights_* hFirstElementSLk;
-    struct SECT_tdstListOfStaticLights_* hLastElementSLk;
+    SECT_tdxHandleOfElementLstStaticLights hFirstElementSLk;
+    SECT_tdxHandleOfElementLstStaticLights hLastElementSLk;
     int lNumberOfElementsSLk;
 };
 
@@ -260,69 +260,69 @@ struct LST2_tdstAnchorToZDX_tdxHandleToGeoZdxListOpt {
 };
 
 struct LST2_tdstAnchorToZDX_tdxHandleToZdxIndexListOpt {
-    struct tdstZdxIndexList_* hFirstElementSLk;
-    struct tdstZdxIndexList_* hLastElementSLk;
+    ZDX_tdxHandleToZdxIndexList hFirstElementSLk;
+    ZDX_tdxHandleToZdxIndexList hLastElementSLk;
     int lNumberOfElementsSLk;
 };
 
 struct LST2_tdstAnchorToZDX_tdxHandleToZoneSetEncapsulationOpt {
-    struct tdstZoneSetEncapsulation_* hFirstElementSLk;
-    struct tdstZoneSetEncapsulation_* hLastElementSLk;
+    ZDX_tdxHandleToZoneSetEncapsulation hFirstElementSLk;
+    ZDX_tdxHandleToZoneSetEncapsulation hLastElementSLk;
     int lNumberOfElementsSLk;
 };
 
 struct LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn {
-    struct tdstSubAnimInUse_* hFirstElementDyn;
-    struct tdstSubAnimInUse_* hLastElementDyn;
+    tdxHandleToSubAnimInUse hFirstElementDyn;
+    tdxHandleToSubAnimInUse hLastElementDyn;
     int lNumberOfElementsDyn;
 };
 
 struct SCT_tdstListOfSoundEvent_ {
-    struct HIE_tdstSuperObject_* hPointerOfSectorSO;
+    HIE_tdxHandleToSuperObject hPointerOfSectorSO;
     union _SND_tduRefEvt uSoundEvent;
-    struct SCT_tdstListOfSoundEvent_* hNextBrotherSLk;
+    SCT_tdxHandleOfLstSoundEvent hNextBrotherSLk;
 };
 
 struct SECT_tdstListOfDNMLights_ {
-    struct GLI_tdstLight_* hDNMLights;
-    struct SECT_tdstListOfDNMLights_* hNextBrotherDyn;
-    struct SECT_tdstListOfDNMLights_* hPrevBrotherDyn;
+    GLI_tdxHandleToLight hDNMLights;
+    SECT_tdxHandleOfElementLstDNMLights hNextBrotherDyn;
+    SECT_tdxHandleOfElementLstDNMLights hPrevBrotherDyn;
     struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstDNMLightsDyn* hFatherDyn;
 };
 
 struct SECT_tdstListOfSOCharacters_ {
-    struct HIE_tdstSuperObject_* hPointerOfCharacter;
-    struct SECT_tdstListOfSOCharacters_* hNextBrotherDyn;
-    struct SECT_tdstListOfSOCharacters_* hPrevBrotherDyn;
+    HIE_tdxHandleToSuperObject hPointerOfCharacter;
+    SECT_tdxHandleOfElementLstCharacter hNextBrotherDyn;
+    SECT_tdxHandleOfElementLstCharacter hPrevBrotherDyn;
     struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstCharacterDyn* hFatherDyn;
 };
 
 struct SECT_tdstListOfSOSectorsInActivityInteraction_ {
-    struct HIE_tdstSuperObject_* hPointerOfSectorSO;
-    struct SECT_tdstListOfSOSectorsInActivityInteraction_* hNextBrotherSLk;
+    HIE_tdxHandleToSuperObject hPointerOfSectorSO;
+    SECT_tdxHandleOfElementLstActivityInteraction hNextBrotherSLk;
 };
 
 struct SECT_tdstListOfSOSectorsInCollisionInteraction_ {
-    struct HIE_tdstSuperObject_* hPointerOfSectorSO;
-    struct SECT_tdstListOfSOSectorsInCollisionInteraction_* hNextBrotherSLk;
+    HIE_tdxHandleToSuperObject hPointerOfSectorSO;
+    SECT_tdxHandleOfElementLstCollisionInteraction hNextBrotherSLk;
 };
 
 struct SECT_tdstListOfSOSectorsInGraphicInteraction_ {
     short wLevelOfDetail;
     signed char cDisplayMode;
-    struct HIE_tdstSuperObject_* hPointerOfSectorSO;
-    struct SECT_tdstListOfSOSectorsInGraphicInteraction_* hNextBrotherSLk;
+    HIE_tdxHandleToSuperObject hPointerOfSectorSO;
+    SECT_tdxHandleOfElementLstGraphicInteraction hNextBrotherSLk;
 };
 
 struct SECT_tdstListOfSOSectorsInSoundInteraction_ {
-    struct HIE_tdstSuperObject_* hPointerOfSectorSO;
+    HIE_tdxHandleToSuperObject hPointerOfSectorSO;
     int lVolume;
-    struct SECT_tdstListOfSOSectorsInSoundInteraction_* hNextBrotherSLk;
+    SECT_tdxHandleOfElementLstSoundInteraction hNextBrotherSLk;
 };
 
 struct SECT_tdstListOfStaticLights_ {
-    struct GLI_tdstLight_* hStaticLights;
-    struct SECT_tdstListOfStaticLights_* hNextBrotherSLk;
+    GLI_tdxHandleToLight hStaticLights;
+    SECT_tdxHandleOfElementLstStaticLights hNextBrotherSLk;
 };
 
 struct SECT_tdstSector_ {
@@ -342,8 +342,8 @@ struct SECT_tdstSector_ {
     signed char cPriority;
     void* pSkyVisualMaterial;
     unsigned char FogIntensity;
-    struct HIE_tdstSuperObject_* h_PreviousSectorInList;
-    struct HIE_tdstSuperObject_* h_NextSectorInList;
+    HIE_tdxHandleToSuperObject h_PreviousSectorInList;
+    HIE_tdxHandleToSuperObject h_NextSectorInList;
     int lModifierMulIntensity;
     int lModifierAddIntensity;
     signed char cCurrentActivity;
@@ -354,12 +354,12 @@ struct SECT_tdstSector_ {
 };
 
 struct tdst3dData_ {
-    struct tdstState_* h_InitialState;
-    struct tdstState_* h_CurrentState;
-    struct tdstState_* h_FirstStateOfAction;
-    struct tdstObjectsTablesList_* h_InitialObjectsTable;
-    struct tdstObjectsTablesList_* h_CurrentObjectsTable;
-    struct tdstFamilyList_* h_Family;
+    tdxHandleToState h_InitialState;
+    tdxHandleToState h_CurrentState;
+    tdxHandleToState h_FirstStateOfAction;
+    tdxHandleToObjectsTablesList h_InitialObjectsTable;
+    tdxHandleToObjectsTablesList h_CurrentObjectsTable;
+    tdxHandleToFamilyList h_Family;
     struct MAT_tdstTransformation_ stGLIObjectMatrix;
     struct MAT_tdstTransformation_* p_stGLIObjectAbsoluteMatrix;
     MTH_tdxReal xCurrentFrame;
@@ -369,14 +369,14 @@ struct tdst3dData_ {
     struct tdstCouple_* p_stCurrentHieCouples;
     unsigned short wCurrentHieNbCouples;
     unsigned short wSizeOfArrayOfElts3d;
-    struct tdstState_* h_StateInLastFrame;
-    struct tdstState_* h_WantedState;
+    tdxHandleToState h_StateInLastFrame;
+    tdxHandleToState h_WantedState;
     MTH_tdxReal xForcedFrame;
     unsigned char ucFlagEndState;
     unsigned char ucFlagEndOfAnim;
-    struct tdstAChannel_* hArrayOfChannels;
+    CHN_tdxHandleToChannel hArrayOfChannels;
     unsigned int ulNumberOfChannels;
-    struct tdstAChannel_* hFirstActiveChannel;
+    CHN_tdxHandleToChannel hFirstActiveChannel;
     struct tdstFrame3d_ stFrame3d;
     struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn* hMorphChannelList;
     unsigned int ulStartTime;
@@ -415,15 +415,15 @@ struct tdst3dData_ {
     MTH_tdxReal xDistNoMorphing;
     MTH_tdxReal xDistNoDEnv;
     struct LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn hForSubAnimInUseArray;
-    struct CINE_tdstCineActor_* h_CurrentCineActor;
+    CINE_tdxHandleToCineActor h_CurrentCineActor;
     ACP_tdxHandleOfMaterial hSkinMaterial[4];
     unsigned int NbSkinMaterials;
     ACP_tdxIndex xSkinIndex[4];
 };
 
 struct tdstAChannel_ {
-    struct HIE_tdstSuperObject_* hSupObject;
-    struct HIE_tdstSuperObject_* hZoomSupObject;
+    HIE_tdxHandleToSuperObject hSupObject;
+    HIE_tdxHandleToSuperObject hZoomSupObject;
     struct tdstAChannel_* p_stNextActiveChannel;
     struct tdstAChannel_* p_stFatherChannel;
     struct stInterpolatedPosition ax_InterpolatedPositions[2];
@@ -435,7 +435,7 @@ struct tdstAChannel_ {
 
 struct tdstBrain_ {
     struct AI_tdstMind_* p_stMind;
-    struct GMT_tdstGameMaterial_* hLastCollidedGoThroughMaterial;
+    GMT_tdxHandleToGameMaterial hLastCollidedGoThroughMaterial;
     ACP_tdxBool bWarnMechanicsFlag;
     ACP_tdxBool bActiveDuringTransition;
 };
@@ -450,8 +450,8 @@ struct tdstCsaList_ {
 };
 
 struct tdstMorphChannelList_ {
-    struct tdstMorphChannelList_* hNextBrotherDyn;
-    struct tdstMorphChannelList_* hPrevBrotherDyn;
+    CHN_tdxHandleToMorphElement hNextBrotherDyn;
+    CHN_tdxHandleToMorphElement hPrevBrotherDyn;
     struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn* hFatherDyn;
     unsigned short uwChannelNumber;
     short MorphListIndex;
@@ -465,7 +465,7 @@ struct tdstStandardGame_ {
     int otObjectFamilyType;
     int otObjectModelType;
     int otObjectPersonalType;
-    struct HIE_tdstSuperObject_* h_SuperObject;
+    HIE_tdxHandleToSuperObject h_SuperObject;
     unsigned char eInitFlagWhenOutOfZone;
     unsigned char eInitFlagWhenDeadOrTaken;
     unsigned int ulLastTrame;
@@ -494,8 +494,8 @@ struct tdstStandardGame_ {
 };
 
 struct tdstSubAnimInUse_ {
-    struct tdstSubAnimInUse_* hNextBrotherDyn;
-    struct tdstSubAnimInUse_* hPrevBrotherDyn;
+    tdxHandleToSubAnimInUse hNextBrotherDyn;
+    tdxHandleToSubAnimInUse hPrevBrotherDyn;
     struct LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn* hFatherDyn;
     struct tdstSubAnim_* p_stTheSubAnim;
     unsigned char* d_ucEventActivation;
@@ -509,7 +509,7 @@ struct tdstSubAnimInUse_ {
 };
 
 struct tdstZdxIndexList_ {
-    struct tdstZdxIndexList_* hNextBrotherSLk;
+    ZDX_tdxHandleToZdxIndexList hNextBrotherSLk;
     unsigned short uwZdxIndex;
 };
 
@@ -519,7 +519,7 @@ struct tdstZdxList_ {
 };
 
 struct tdstZoneSetEncapsulation_ {
-    struct tdstZoneSetEncapsulation_* hNextBrotherSLk;
+    ZDX_tdxHandleToZoneSetEncapsulation hNextBrotherSLk;
     struct tdstZoneSetList_* p_stZoneSetList;
     unsigned short uwIndex;
 };
@@ -528,89 +528,89 @@ struct tdstZoneSetList_ {
     struct LST2_tdstAnchorToZDX_tdxHandleToZdxIndexListOpt hZdxIndexList;
 };
 
-void SCT_fn_vGetSymMatrixOfCameraInMirror(struct MAT_tdstTransformation_* hMatrixOfCamera, struct MAT_tdstTransformation_* hMatrixOfSymCamera, struct MTH3D_tdstVector_* pstGlobalPositionOfSymCamera, struct MTH3D_tdstVector_* pstGlobalNormalOfMirror, struct MTH3D_tdstVector_* pstGlobalPointOfMirror);
-int SECT_fn_bIsSectorNewlyActive(struct HIE_tdstSuperObject_* _hSectorObject);
-int SECT_fn_bIsSectorNewlyInactive(struct HIE_tdstSuperObject_* _hSectorObject);
+void SCT_fn_vGetSymMatrixOfCameraInMirror(POS_tdxHandleToPosition hMatrixOfCamera, POS_tdxHandleToPosition hMatrixOfSymCamera, struct MTH3D_tdstVector_* pstGlobalPositionOfSymCamera, struct MTH3D_tdstVector_* pstGlobalNormalOfMirror, struct MTH3D_tdstVector_* pstGlobalPointOfMirror);
+int SECT_fn_bIsSectorNewlyActive(HIE_tdxHandleToSuperObject _hSectorObject);
+int SECT_fn_bIsSectorNewlyInactive(HIE_tdxHandleToSuperObject _hSectorObject);
 /* cCurrentActivity, cWantedActivity */
 #define SECT_C_cActivityNotSet -1
 #define SECT_C_cInactive         0
 #define SECT_C_cActive           1
 
-int SECT_fn_cSetWantedActivity(struct HIE_tdstSuperObject_* _hSectorObject, signed char _cWantedActivity);
-struct SECT_tdstListOfSOCharacters_* SECT_fn_hCreateElementLstCharacter(void);
-struct HIE_tdstSuperObject_* SECT_fn_hResolveSectorNextActivity(struct HIE_tdstSuperObject_* _hSectorObject);
-void SECT_fn_vAddHeadCharListNode(struct HIE_tdstSuperObject_* hSector, struct SECT_tdstListOfSOCharacters_* hNode);
-void SECT_fn_vAddTailCharListNode(struct HIE_tdstSuperObject_* hSector, struct SECT_tdstListOfSOCharacters_* hNode);
-void SECT_fn_vAddTailDNMLightsListNode(struct HIE_tdstSuperObject_* hSector, struct SECT_tdstListOfDNMLights_* hNode);
-void SECT_fn_vInitActivationSector(struct HIE_tdstSuperObject_* hSectorRoot);
-void SECT_fn_vIsolateDNMLightsListNode(struct SECT_tdstListOfDNMLights_* hNode);
+int SECT_fn_cSetWantedActivity(HIE_tdxHandleToSuperObject _hSectorObject, signed char _cWantedActivity);
+SECT_tdxHandleOfElementLstCharacter SECT_fn_hCreateElementLstCharacter(void);
+HIE_tdxHandleToSuperObject SECT_fn_hResolveSectorNextActivity(HIE_tdxHandleToSuperObject _hSectorObject);
+void SECT_fn_vAddHeadCharListNode(HIE_tdxHandleToSuperObject hSector, SECT_tdxHandleOfElementLstCharacter hNode);
+void SECT_fn_vAddTailCharListNode(HIE_tdxHandleToSuperObject hSector, SECT_tdxHandleOfElementLstCharacter hNode);
+void SECT_fn_vAddTailDNMLightsListNode(HIE_tdxHandleToSuperObject hSector, SECT_tdxHandleOfElementLstDNMLights hNode);
+void SECT_fn_vInitActivationSector(HIE_tdxHandleToSuperObject hSectorRoot);
+void SECT_fn_vIsolateDNMLightsListNode(SECT_tdxHandleOfElementLstDNMLights hNode);
 
 #define C_SECT_ModeLookOnly	2
 #define C_SectorMinPriority 0
 
-static __inline HIE_tdxHandleToVoid HIE_fn_hGetSuperObjectObject(struct HIE_tdstSuperObject_ *_hSprObj)
+static __inline HIE_tdxHandleToVoid HIE_fn_hGetSuperObjectObject(HIE_tdxHandleToSuperObject _hSprObj)
 {
 	return HIE_M_xGetSuperObjectMember(_hSprObj,hLinkedObject.p_Void);
 }
 
 static
-__inline struct SCT_tdstListOfSoundEvent_* SCT_fn_hGetFirstSoundEventNodeInSoundEventList(struct HIE_tdstSuperObject_* _hSector)
+__inline SCT_tdxHandleOfLstSoundEvent SCT_fn_hGetFirstSoundEventNodeInSoundEventList(HIE_tdxHandleToSuperObject _hSector)
     { return(LST2_M_StaticGetFirstElement( &((struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSector))->stListOfSoundEvent)); }
 
 static
-__inline struct SCT_tdstListOfSoundEvent_* SCT_fn_hGetNextSoundEventNodeInSoundEventList(struct SCT_tdstListOfSoundEvent_* _hSoundEventNode)
+__inline SCT_tdxHandleOfLstSoundEvent SCT_fn_hGetNextSoundEventNodeInSoundEventList(SCT_tdxHandleOfLstSoundEvent _hSoundEventNode)
     { return(LST2_M_StaticGetNextElement( _hSoundEventNode)); }
 
 static
-__inline struct HIE_tdstSuperObject_* SCT_fn_hGetSectorInSoundEventList(struct SCT_tdstListOfSoundEvent_* hSoundEventList)
+__inline HIE_tdxHandleToSuperObject SCT_fn_hGetSectorInSoundEventList(SCT_tdxHandleOfLstSoundEvent hSoundEventList)
     { return(hSoundEventList->hPointerOfSectorSO); }
 
 static
-__inline struct _SND_tdstBlockEvent* SCT_fn_uGetSoundEventInSoundEventList(struct SCT_tdstListOfSoundEvent_* hSoundEventList)
+__inline struct _SND_tdstBlockEvent* SCT_fn_uGetSoundEventInSoundEventList(SCT_tdxHandleOfLstSoundEvent hSoundEventList)
     { return(hSoundEventList->uSoundEvent.pstPtr); }
 
 static
-__inline struct HIE_tdstSuperObject_ *SECT_GetCharacterInList(struct SECT_tdstListOfSOCharacters_* hCharacterList)
+__inline struct HIE_tdstSuperObject_ *SECT_GetCharacterInList(SECT_tdxHandleOfElementLstCharacter hCharacterList)
     { return(hCharacterList->hPointerOfCharacter); }
 
 static
-__inline struct HIE_tdstSuperObject_ *SECT_GetSectorInActivityList(struct SECT_tdstListOfSOSectorsInActivityInteraction_* hActivityList)
+__inline struct HIE_tdstSuperObject_ *SECT_GetSectorInActivityList(SECT_tdxHandleOfElementLstActivityInteraction hActivityList)
     { return(hActivityList->hPointerOfSectorSO); }
 
 static
-__inline struct HIE_tdstSuperObject_* SECT_GetSectorInCollisionList(struct SECT_tdstListOfSOSectorsInCollisionInteraction_* hCollisionList)
+__inline struct HIE_tdstSuperObject_* SECT_GetSectorInCollisionList(SECT_tdxHandleOfElementLstCollisionInteraction hCollisionList)
     { return(hCollisionList->hPointerOfSectorSO); }
 
 static
-__inline struct SECT_tdstListOfSOSectorsInActivityInteraction_* SECT_fn_hGetFirstActivityNodeInActivityList(struct HIE_tdstSuperObject_ *_hSector)
+__inline SECT_tdxHandleOfElementLstActivityInteraction SECT_fn_hGetFirstActivityNodeInActivityList(HIE_tdxHandleToSuperObject _hSector)
     { return(LST2_M_StaticGetFirstElement( &((struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSector))->stListOfSectorsInActivityInteraction)); }
 
 static
-__inline struct SECT_tdstListOfSOCharacters_* SECT_fn_hGetFirstCharListInSector(struct HIE_tdstSuperObject_ *_hSector)
+__inline SECT_tdxHandleOfElementLstCharacter SECT_fn_hGetFirstCharListInSector(HIE_tdxHandleToSuperObject _hSector)
     { return(LST2_M_DynamicGetFirstElement( &((struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSector))->stListOfCharacters)); }
 
 static
-__inline struct SECT_tdstListOfSOSectorsInCollisionInteraction_* SECT_fn_hGetFirstCollisionNodeInCollisionList(struct HIE_tdstSuperObject_* _hSector)
+__inline SECT_tdxHandleOfElementLstCollisionInteraction SECT_fn_hGetFirstCollisionNodeInCollisionList(HIE_tdxHandleToSuperObject _hSector)
     { return(LST2_M_StaticGetFirstElement( &((struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSector))->stListOfSectorsInCollisionInteraction)); }
 
-static __inline struct SECT_tdstListOfSOSectorsInSoundInteraction_* SECT_fn_hGetFirstSoundNodeInSoundList(struct HIE_tdstSuperObject_ *_hSector)
+static __inline SECT_tdxHandleOfElementLstSoundInteraction SECT_fn_hGetFirstSoundNodeInSoundList(HIE_tdxHandleToSuperObject _hSector)
 {
   return(LST2_M_StaticGetFirstElement( &((struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSector))->stListOfSectorsInSoundInteraction));
 }
 
 static
-__inline struct SECT_tdstListOfSOSectorsInActivityInteraction_* SECT_fn_hGetNextActivityNodeInActivityList(struct SECT_tdstListOfSOSectorsInActivityInteraction_* _hActNode)
+__inline SECT_tdxHandleOfElementLstActivityInteraction SECT_fn_hGetNextActivityNodeInActivityList(SECT_tdxHandleOfElementLstActivityInteraction _hActNode)
     { return(LST2_M_StaticGetNextElement( _hActNode)); }
 
 static
-__inline struct SECT_tdstListOfSOCharacters_* SECT_fn_hGetNextCharListInSector(struct SECT_tdstListOfSOCharacters_* _hCharList)
+__inline SECT_tdxHandleOfElementLstCharacter SECT_fn_hGetNextCharListInSector(SECT_tdxHandleOfElementLstCharacter _hCharList)
     { return(LST2_M_DynamicGetNextElement( _hCharList)); }
 
 static
-__inline struct SECT_tdstListOfSOSectorsInCollisionInteraction_* SECT_fn_hGetNextCollisionNodeInCollisionList(struct SECT_tdstListOfSOSectorsInCollisionInteraction_* _hCollNode)
+__inline SECT_tdxHandleOfElementLstCollisionInteraction SECT_fn_hGetNextCollisionNodeInCollisionList(SECT_tdxHandleOfElementLstCollisionInteraction _hCollNode)
     { return(LST2_M_StaticGetNextElement( _hCollNode)); }
 
-static __inline struct SECT_tdstListOfSOSectorsInSoundInteraction_* SECT_fn_hGetNextSoundNodeInSoundList(struct SECT_tdstListOfSOSectorsInSoundInteraction_* _hSoundNode)
+static __inline SECT_tdxHandleOfElementLstSoundInteraction SECT_fn_hGetNextSoundNodeInSoundList(SECT_tdxHandleOfElementLstSoundInteraction _hSoundNode)
 {
   return(LST2_M_StaticGetNextElement( _hSoundNode));
 }

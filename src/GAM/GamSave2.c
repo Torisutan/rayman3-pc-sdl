@@ -23,7 +23,7 @@ void SAV2_fn_vActualizeMenuOptionsBeforeSave(void);
 char SAV2_g_szSaveAfterTransition[256] = "";
 struct tdstEnvValue_ g_aEnvValue[C_NbEnv];
 unsigned char SAV2_ExitCode = 0;
-struct FIL_tdstFileNameList_* SAV2_g_hExistSaveOnDisk = NULL;
+FIL_tdxHandleToFileNameList SAV2_g_hExistSaveOnDisk = NULL;
 unsigned int g_UserWarnedAboutAutoSave = 0;
 struct tdstBlockInfoPriv_* g_a_p_stMmgModuleBlocksInfo[255];
 unsigned char SAV2_g_ulSizeByType[7];
@@ -890,7 +890,7 @@ void SAV2_fn_vFreeListOfExistingSaves(void)
 ACP_tdxBool SAV2_fn_bActualizeExistingSave(void)
 {
     char szPath[260];
-    struct FIL_tdstFileNameListElement_* hElement;
+    FIL_tdxHandleToFileNameListElement hElement;
     int i;
 
     if (SAV2_g_hExistSaveOnDisk != NULL)
@@ -917,7 +917,7 @@ unsigned char SAV2_fn_ucGetNumberOfExistingSave(void)
 
 char* SAV2_fn_p_szGetSaveNameOfSaveNumber(unsigned char ucNumber)
 {
-    struct FIL_tdstFileNameListElement_* hElement;
+    FIL_tdxHandleToFileNameListElement hElement;
     unsigned int i;
 
     if (ucNumber < SAV2_fn_ucGetNumberOfExistingSave())

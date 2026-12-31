@@ -444,7 +444,7 @@ void GLI_vDrawWaterCircles(void)
 
 long GLI_lIsWaterEffectElement(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
 {
-    struct GLI_tdstMaterial_ *hMaterial = p_stElement->hVisualMaterial;
+    ACP_tdxHandleOfMaterial hMaterial = p_stElement->hVisualMaterial;
     BOOL bFound = FALSE;
     unsigned long i;
     char *p_szName;

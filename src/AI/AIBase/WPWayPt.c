@@ -7,7 +7,7 @@
 float g_DistanceWaypointMin = 0.0f;
 float g_DistanceWaypointMax = 0.0f;
 
-float WP_fnx_WayPoint_GetRadius(struct WP_tdstWayPoint_* _hWayPoint)
+float WP_fnx_WayPoint_GetRadius(WP_tdhWayPoint _hWayPoint)
 {
     return _hWayPoint->m_xRadius;
 }
@@ -37,27 +37,27 @@ MTH_tdxReal fn_xGetDistanceWaypointMax(void)
     return g_DistanceWaypointMax;
 }
 
-void WP_fnv_WayPoint_GetVertex(struct WP_tdstWayPoint_* _hWayPoint, struct MTH3D_tdstVector_* _pstVector)
+void WP_fnv_WayPoint_GetVertex(WP_tdhWayPoint _hWayPoint, struct MTH3D_tdstVector_* _pstVector)
 {
     *_pstVector = _hWayPoint->m_stVertex;
 }
 
-void WP_fnv_WayPoint_SetVertex(struct WP_tdstWayPoint_* _hWayPoint, struct MTH3D_tdstVector_* _pstNewVector)
+void WP_fnv_WayPoint_SetVertex(WP_tdhWayPoint _hWayPoint, struct MTH3D_tdstVector_* _pstNewVector)
 {
     _hWayPoint->m_stVertex = *_pstNewVector;
 }
 
-void WP_fnv_WayPoint_SetRadius(struct WP_tdstWayPoint_* _hWayPoint, MTH_tdxReal _xNewRadius)
+void WP_fnv_WayPoint_SetRadius(WP_tdhWayPoint _hWayPoint, MTH_tdxReal _xNewRadius)
 {
     _hWayPoint->m_xRadius = _xNewRadius;
 }
 
-ACP_tdxBool WP_fnb_WayPoint_IsDynamic(struct WP_tdstWayPoint_* _hWayPoint)
+ACP_tdxBool WP_fnb_WayPoint_IsDynamic(WP_tdhWayPoint _hWayPoint)
 {
     return _hWayPoint->m_hSuperObject != NULL;
 }
 
-void WP_fnv_WayPoint_ComputeLocation(struct WP_tdstWayPoint_* _hWayPoint, struct MTH3D_tdstVector_* _p_stVertex)
+void WP_fnv_WayPoint_ComputeLocation(WP_tdhWayPoint _hWayPoint, struct MTH3D_tdstVector_* _p_stVertex)
 {
     struct MTH3D_tdstVector_ stWPVertex;
 

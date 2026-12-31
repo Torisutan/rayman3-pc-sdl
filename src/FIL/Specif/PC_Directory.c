@@ -1,3 +1,4 @@
+#include "HDL.h"
 #include "acp_base.h"
 #include <stdio.h>
 #include "FIL.h"
@@ -10,7 +11,7 @@
 
 #define FIL_g_szSearchPathPrefix ("")
 
-void __cdecl FIL_PC_fn_vAddMatchToFileNameList(struct FIL_tdstFileNameList_* hFileNameList,
+void __cdecl FIL_PC_fn_vAddMatchToFileNameList(FIL_tdxHandleToFileNameList hFileNameList,
                                                 char *szBase,
                                                 struct _finddata_t *p_stFindData,
                                                 unsigned long ulAttribMask)
@@ -35,7 +36,7 @@ void __cdecl FIL_PC_fn_vAddMatchToFileNameList(struct FIL_tdstFileNameList_* hFi
     }
 }
 
-void __cdecl FIL_fn_vSearchInFile(struct FIL_tdstFileNameList_* hFileNameList,
+void __cdecl FIL_fn_vSearchInFile(FIL_tdxHandleToFileNameList hFileNameList,
                                             char *szPattern,
                                             unsigned long ulAttrib)
 {

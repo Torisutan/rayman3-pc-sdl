@@ -61,7 +61,7 @@ void GLI_v_StopDrawingRain(struct GLD_tdstViewportAttributes_ *pViewport)
         GLI_g_p_stQuadVertexBuffer->lpVtbl->Unlock(GLI_g_p_stQuadVertexBuffer);
 }
 
-long GLI_xRefreshAnimatedTextureIfNeeded(struct GLI_tdstMaterial_ *hMaterial)
+long GLI_xRefreshAnimatedTextureIfNeeded(ACP_tdxHandleOfMaterial hMaterial)
 {
     if (hMaterial != NULL && hMaterial->uwNumberOfDisplayNode > 1)
     {
@@ -252,7 +252,7 @@ void GLI_vDisplaySerialFlow(struct GLD_tdstViewportAttributes_ *pViewport, struc
     }
 }
 
-void GLI_v_DisplayLightning(struct GLD_tdstViewportAttributes_ *pViewport, struct MTH3D_tdstVector_ *pDestination, struct MTH3D_tdstVector_ *pSource, struct GLI_tdstMaterial_ *hMaterial, MTH_tdxReal xSize)
+void GLI_v_DisplayLightning(struct GLD_tdstViewportAttributes_ *pViewport, struct MTH3D_tdstVector_ *pDestination, struct MTH3D_tdstVector_ *pSource, ACP_tdxHandleOfMaterial hMaterial, MTH_tdxReal xSize)
 {
     D3DMATRIX stMatrix;
     struct MAT_tdstTransformation_ InvertedCam;

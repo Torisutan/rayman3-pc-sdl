@@ -25,8 +25,8 @@
 
 GAM_tdstMenuControl             g_aMenuControl[eMenuControl_Number];
 int                             g_IsWaitingForControl;
-struct IPT_tdstEntryElement_*   g_hWaitingKeyEntry;
-struct IPT_tdstEntryElement_*   g_hWaitingPadEntry;
+IPT_tdxHandleToEntryElement g_hWaitingKeyEntry;
+IPT_tdxHandleToEntryElement g_hWaitingPadEntry;
 unsigned int                    g_NbWaitingDots;
 unsigned int                    g_LastWaitingDotTime;
 float g_OffsetStepForScroll = 1.5f;
@@ -206,7 +206,7 @@ void fn_vReinitSpriteScale(void)
     g_CurrentSelectedSpriteScale = 1.0f;
 }
 
-void fn_vDraw2DSelectedSpriteWithPercentAndUVs(struct GLD_tdstViewportAttributes_* p_stVpt, MTH_tdxReal xXMin, MTH_tdxReal xYMin, MTH_tdxReal xXMax, MTH_tdxReal xYMax, MTH_tdxReal xUMin, MTH_tdxReal xUMax, MTH_tdxReal xVMin, MTH_tdxReal xVMax, struct GLI_tdstMaterial_* hMaterial)
+void fn_vDraw2DSelectedSpriteWithPercentAndUVs(struct GLD_tdstViewportAttributes_* p_stVpt, MTH_tdxReal xXMin, MTH_tdxReal xYMin, MTH_tdxReal xXMax, MTH_tdxReal xYMax, MTH_tdxReal xUMin, MTH_tdxReal xUMax, MTH_tdxReal xVMin, MTH_tdxReal xVMax, ACP_tdxHandleOfMaterial hMaterial)
 {
     float H;
     float W1;
@@ -736,7 +736,7 @@ void fn_vChangeWaitForControl(void)
     }
 }
 
-char* fn_szGetNameOfEntry(struct IPT_tdstEntryElement_* hEntryElement)
+char* fn_szGetNameOfEntry(IPT_tdxHandleToEntryElement hEntryElement)
 {
     char* p_szName = IPT_fn_szGetStringOf(hEntryElement);
 

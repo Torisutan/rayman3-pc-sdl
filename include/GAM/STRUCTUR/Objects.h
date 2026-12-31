@@ -1,6 +1,7 @@
 #ifndef __GAM_STRUCTUR_OBJECTS_H__
 #define __GAM_STRUCTUR_OBJECTS_H__
 
+#include "HDL.h"
 #include "GAM/InitEnum.h"
 
 struct tdst3dData_;
@@ -17,16 +18,16 @@ struct tdstStandardGame_;
 
 struct tdstEngineObject_ {
     struct tdst3dData_* h_3dData;
-    struct tdstStandardGame_* h_StandardGame;
-    struct tdstDynam_* h_Dynam;
-    struct tdstBrain_* h_Brain;
-    struct tdstCineinfo_* h_Cineinfo;
-    struct tdstCollSet_* h_CollSet;
-    struct tdstMSWay_* h_MSWay;
-    struct tdstMSLight_* h_MSLight;
-    struct tdstSectInfo_* h_SectInfo;
-    struct tdstMicro_* h_Micro;
-    struct tdstMSSound_* h_MSSound;
+    MS_tdxHandleToStandardGame h_StandardGame;
+    MS_tdxHandleToDynam h_Dynam;
+    MS_tdxHandleToBrain h_Brain;
+    MS_tdxHandleToCineinfo h_Cineinfo;
+    MS_tdxHandleToCollSet h_CollSet;
+    MS_tdxHandleToMSWay h_MSWay;
+    MS_tdxHandleToMSLight h_MSLight;
+    MS_tdxHandleToSectInfo h_SectInfo;
+    MS_tdxHandleToMicro h_Micro;
+    MS_tdxHandleToMSSound h_MSSound;
 };
 
 typedef void (*td_p_fn_vCopyCloneMSFunction)(struct tdstEngineObject_*, struct tdstEngineObject_*);

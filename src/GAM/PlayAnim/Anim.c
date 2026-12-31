@@ -21,9 +21,9 @@ static __inline unsigned char fn_uc3dDataGetFrameRate(struct tdst3dData_* h_3dDa
     return h_3dData->ucFrameRate;
 }
 
-void ANI_fn_vUnFreeze(struct HIE_tdstSuperObject_* hSuperObjPerso)
+void ANI_fn_vUnFreeze(HIE_tdxHandleToSuperObject hSuperObjPerso)
 {
-    struct tdst3dData_* h_Current3dData = hSuperObjPerso->hLinkedObject.p_stCharacter->h_3dData;
+    MS_tdxHandleTo3dData h_Current3dData = hSuperObjPerso->hLinkedObject.p_stCharacter->h_3dData;
 
     if (!fn_uc3dDataGetFrameRate(h_Current3dData))
     {

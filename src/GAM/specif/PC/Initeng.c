@@ -352,7 +352,7 @@ void fn_vLoadLevelAndKeepEngineData(void)
     struct tdstEngineTimerStructure_ stEngineTimer;
     char szFirstLevelName[260];
     char szNextLevelName[260];
-    struct FIL_tdstFileNameList_* hLevelNameList;
+    FIL_tdxHandleToFileNameList hLevelNameList;
     unsigned char eEngineMode;
     unsigned char ucPreviousLevel, ucExitIdToQuitPrevLevel;
     unsigned char ucIndex;

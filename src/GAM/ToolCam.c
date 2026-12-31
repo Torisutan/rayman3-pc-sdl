@@ -26,9 +26,9 @@ struct tdstViewportManagement_ *CAM_fn_p_stGetViewPortManagement(long lViewport)
     return &g_stEngineStructure.a_hViewportArray[lViewport];
 }
 
-struct HIE_tdstSuperObject_ *__cdecl CAM_fn_hGetActiveCamera(long _lViewportNumber)
+HIE_tdxHandleToSuperObject __cdecl CAM_fn_hGetActiveCamera(long _lViewportNumber)
 {
-	struct tdstViewportManagement_*	hViewport;
+	tdxHandleToViewportManagement hViewport;
 
 	hViewport = CAM_fn_p_stGetViewPortManagement(_lViewportNumber);
 	return (hViewport->hCamera);
@@ -36,7 +36,7 @@ struct HIE_tdstSuperObject_ *__cdecl CAM_fn_hGetActiveCamera(long _lViewportNumb
 
 void __cdecl CAM_fn_vAssignCameraToAViewport(long _lViewportNumber, void *_hCamera)
 {
-	struct tdstViewportManagement_*	hViewport;
+	tdxHandleToViewportManagement hViewport;
 
 	hViewport = CAM_fn_p_stGetViewPortManagement(_lViewportNumber);
 	hViewport->hCamera = _hCamera;
@@ -49,7 +49,7 @@ void CAM_fn_vReInitCameras(void)
     struct tdstNodeCamera_* p_stNodeCamera;
     struct tdstNodeCamera_* p_stNextNodeCamera;
     struct tdstViewportManagement_ *p_stViewport;
-    struct tdstInternalStructurCineinfo_ *hIntCineinfo;
+    MS_tdxHandleToInternalCineinfo hIntCineinfo;
 
     for (i = 0; i <= 4; i++)
     {
@@ -96,9 +96,9 @@ void CAM_fn_vInitCameras(void)
         GAM_fn_vSetEngineInLevelMode();
 }
 
-ACP_tdxBool CAM_fn_bSuperObjectIsACamera(struct HIE_tdstSuperObject_* _h_SprObj)
+ACP_tdxBool CAM_fn_bSuperObjectIsACamera(HIE_tdxHandleToSuperObject _h_SprObj)
 {
-    struct tdstCineinfo_* h_Cineinfo;
+    MS_tdxHandleToCineinfo h_Cineinfo;
 
     if (_h_SprObj->ulTypeOfLinkedObject != HIE_C_ulActor)
         return 0;
@@ -115,7 +115,7 @@ ACP_tdxBool CAM_fn_bSuperObjectIsACamera(struct HIE_tdstSuperObject_* _h_SprObj)
 void CAM_fn_vActualizeAViewport(long _lViewport)
 {
     struct tdstViewportManagement_ *p_stViewport;
-    struct HIE_tdstSuperObject_* hCamera;
+    HIE_tdxHandleToSuperObject hCamera;
     struct MTH3D_tdstVector_ K;
     struct MTH3D_tdstVector_ J;
     MTH_tdxReal xFocal;
@@ -157,10 +157,10 @@ void CAM_fn_vActualizeAViewport(long _lViewport)
     }
 }
 
-struct HIE_tdstSuperObject_* fn_hGetDebugCamera(int index)
+HIE_tdxHandleToSuperObject fn_hGetDebugCamera(int index)
 {
     struct tdstNodeCamera_* p_stNodeCamera;
-    struct tdstCineinfo_* hCineinfo;
+    MS_tdxHandleToCineinfo hCineinfo;
     int j;
 
     j = 0;
@@ -178,8 +178,8 @@ struct HIE_tdstSuperObject_* fn_hGetDebugCamera(int index)
 
 void CAM_fn_vCameraManagement(void)
 {
-    struct tdstInternalStructurCineinfo_ *hIntCineinfo;
-    struct HIE_tdstSuperObject_* hCamera;
+    MS_tdxHandleToInternalCineinfo hIntCineinfo;
+    HIE_tdxHandleToSuperObject hCamera;
     struct tdstNodeCamera_* p_stNodeCamera;
     long i;
     struct tdstViewportManagement_ *p_stViewport;

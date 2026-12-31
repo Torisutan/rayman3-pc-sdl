@@ -1,6 +1,7 @@
 #ifndef __TXT_DISPLAYTEXT_H__
 #define __TXT_DISPLAYTEXT_H__
 
+#include "HDL.h"
 #include "acp_base.h"
 #include "MTH/MTH_Real.h"
 #include "GEO/color.h"
@@ -77,7 +78,7 @@ struct _JFFTXT_ {
 };
 
 extern signed char g_bCanResize2DSpriteWithPercentAccordingToViewportRatio;
-extern struct GLI_tdstMaterial_ *g_hMaterialForText;
+extern ACP_tdxHandleOfMaterial g_hMaterialForText;
 extern unsigned char g_NbFont;
 extern struct _tdstBitmapFont g_TabBitmapFont[50];
 extern unsigned char g_ucNbFontBitmap;
@@ -107,7 +108,7 @@ extern unsigned char g_ucPreviousChar;
 
 void GLI_vEnd2DSpritesWithUVs(void);
 void ComputePixelWidthAndHeightOfString(unsigned char* szText, float* W, float* H);
-void GLI_vDraw2DSpriteWithUVWithOptimization(struct GLD_tdstViewportAttributes_* p_stVpt, MTH_tdxReal xXMin, MTH_tdxReal xXMax, MTH_tdxReal xYMin, MTH_tdxReal xYMax, MTH_tdxReal xUMin, MTH_tdxReal xUMax, MTH_tdxReal xVMin, MTH_tdxReal xVMax, struct GLI_tdstMaterial_ *hMaterial);
+void GLI_vDraw2DSpriteWithUVWithOptimization(struct GLD_tdstViewportAttributes_* p_stVpt, MTH_tdxReal xXMin, MTH_tdxReal xXMax, MTH_tdxReal xYMin, MTH_tdxReal xYMax, MTH_tdxReal xUMin, MTH_tdxReal xUMax, MTH_tdxReal xVMin, MTH_tdxReal xVMax, ACP_tdxHandleOfMaterial hMaterial);
 void GLI_xSetMaterialTextureForTXT(int hMaterial, int p_stTexture);
 void MJ_JFFTXT_vAddText(int ViewportNumber, int StringNumber, struct MTH3D_tdstVector_* p_stPosition, unsigned char* pszString, unsigned char ucParameter);
 void MJ_JFFTXT_vAddText3D(int ViewportNumber, int StringNumber, struct MTH3D_tdstVector_* p_stPosition, MTH_tdxReal xSize, unsigned char* pszString, unsigned char ucParameter, struct MTH3D_tdstVector_* p_stOffset);

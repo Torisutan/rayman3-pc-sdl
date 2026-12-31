@@ -268,12 +268,12 @@ struct _tdstFixInfo {
 };
 
 struct _stSPOLinks {
-    struct HIE_tdstSuperObject_* hFirstElementDyn;
-    struct HIE_tdstSuperObject_* hLastElementDyn;
+    HIE_tdxHandleToSuperObject hFirstElementDyn;
+    HIE_tdxHandleToSuperObject hLastElementDyn;
     int lNumberOfElementsDyn;
-    struct HIE_tdstSuperObject_* hNextBrotherDyn;
-    struct HIE_tdstSuperObject_* hPrevBrotherDyn;
-    struct HIE_tdstSuperObject_* hFatherDyn;
+    HIE_tdxHandleToSuperObject hNextBrotherDyn;
+    HIE_tdxHandleToSuperObject hPrevBrotherDyn;
+    HIE_tdxHandleToSuperObject hFatherDyn;
 };
 
 struct stStructDef_ {
@@ -281,7 +281,7 @@ struct stStructDef_ {
 };
 
 struct stCharSettings {
-    struct HIE_tdstSuperObject_* hCharacter;
+    HIE_tdxHandleToSuperObject hCharacter;
     struct MAT_tdstTransformation_ tdstMatrix;
     unsigned long ulFlags;
     unsigned char ucTransparency;
@@ -313,7 +313,7 @@ enum
 #define PLD_C_lSizeOfTimeStamp 40
 
 extern int COL_g_lMaxNumberOfTaggedFaces;
-extern struct HIE_tdstSuperObject_ *g_hCharacterLauchingSoundEvents;
+extern HIE_tdxHandleToSuperObject g_hCharacterLauchingSoundEvents;
 extern char szLastFixLoaded[256];
 extern int g_iLinkNumberA;
 extern struct _tdstFixInfo g_stFixInfo;

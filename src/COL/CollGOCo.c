@@ -68,8 +68,8 @@ void COL_fn_vAddInStaticCollisionTable (MTH_tdxReal _xT,
                                         struct MTH3D_tdstVector_ *_p_stTranslation,
                                         struct MTH3D_tdstVector_ *_p_stHit,
                                         struct MTH3D_tdstVector_ *_p_stNormal,
-                                        struct GMT_tdstGameMaterial_* _hDynMat,
-                                        struct GMT_tdstGameMaterial_* _hStatMat,
+                                        GMT_tdxHandleToGameMaterial _hDynMat,
+                                        GMT_tdxHandleToGameMaterial _hStatMat,
                                         ACP_tdxIndex _xDynamicGeomEntity,
                                         ACP_tdxIndex _xStaticGeomEntity,
                                         void *_p_vParameter1,
@@ -81,7 +81,7 @@ void COL_fn_vAddInStaticCollisionTable (MTH_tdxReal _xT,
     long            i;
     struct COL_tdstCollisionCase_ * p_stCollisionCase;
 
-	struct GMT_tdstCollideMaterial_* hCollideMaterial;
+	GMT_tdxHandleToCollideMaterial hCollideMaterial;
 
 	hCollideMaterial = GMT_fn_hGetCollideMaterial (_hDynMat);
 

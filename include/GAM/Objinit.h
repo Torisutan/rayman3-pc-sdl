@@ -1,6 +1,7 @@
 #ifndef __GAM_OBJINIT_H__
 #define __GAM_OBJINIT_H__
 
+#include "HDL.h"
 #include "acp_base.h"
 #include "GAM/STRUCTUR/Objects.h"
 
@@ -18,7 +19,7 @@ ACP_tdxBool GAM_fn_bIsFamilyToLoad(unsigned char ucFamilyId);
 void GAM_fn_vInitActorsToLoad(void);
 void GAM_fn_vInitFamiliesToLoad(void);
 void GAM_fn_vSetActorToLoad(struct tdstEngineObject_* p_stEngineObject);
-void GAM_fn_vSetFamilyToLoad(struct tdstFamilyList_* h_Family);
+void GAM_fn_vSetFamilyToLoad(tdxHandleToFamilyList h_Family);
 void fn_vDesactiveAnObject(struct tdstEngineObject_* p_stObject);
 void fn_vDesinitOneObject(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjIniType);
 void fn_vForceActiveAnObject(struct tdstEngineObject_* p_stObject);
@@ -28,12 +29,12 @@ void fn_vInitAllObjectsWhenMapJustLoaded(void);
 void fn_vInitAllObjectsWhenNewGameStart(void);
 void fn_vInitAllObjectsWhenPlayerDead(void);
 void fn_vInitAllObjectsWhenSavedGameJustLoaded(void);
-void fn_vInitObjectsWhenPlayerChangeSector(struct HIE_tdstSuperObject_* hCharacter, struct HIE_tdstSuperObject_* hCurrentSector, struct HIE_tdstSuperObject_* hPreviousSector);
+void fn_vInitObjectsWhenPlayerChangeSector(HIE_tdxHandleToSuperObject hCharacter, HIE_tdxHandleToSuperObject hCurrentSector, HIE_tdxHandleToSuperObject hPreviousSector);
 void fn_vInitOneObject(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjIniType);
 void fn_vKillEngineObjectOrAlwaysByPointer(struct tdstEngineObject_* p_stObject);
-void fn_vReInitActorsWhenSectorBecomesActive(struct HIE_tdstSuperObject_* _hSector);
+void fn_vReInitActorsWhenSectorBecomesActive(HIE_tdxHandleToSuperObject _hSector);
 void fn_vSnifThePlayerIsDead(void);
-void fn_vSnifThePlayerIsDeadWithResurrectionAt(struct HIE_tdstSuperObject_* _hCharacterPositionOne, struct HIE_tdstSuperObject_* _hCharacterPositionTwo);
+void fn_vSnifThePlayerIsDeadWithResurrectionAt(HIE_tdxHandleToSuperObject _hCharacterPositionOne, HIE_tdxHandleToSuperObject _hCharacterPositionTwo);
 
 struct stListOfFamiliesToLoad_ {
     unsigned char a_ucId[16];

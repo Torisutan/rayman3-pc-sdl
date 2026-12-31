@@ -1,6 +1,7 @@
 #ifndef __AI_AIBASE_ACTPARAM_H__
 #define __AI_AIBASE_ACTPARAM_H__
 
+#include "HDL.h"
 #include "AI/AIBase/GSParam.h"
 
 struct HIE_tdstSuperObject_;
@@ -13,7 +14,7 @@ struct tdstActionParam_ {
 
 int fn_lGetActionParamlValue(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso);
 struct MTH3D_tdstVector_* fn_p_stGetActionParamp_stVertex(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso);
-void fn_vSetActionParamStateValue(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstState_* hState);
+void fn_vSetActionParamStateValue(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso, tdxHandleToState hState);
 void fn_vSetActionParamlValue(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso, int lValue);
 void fn_vSetActionParamp_stVertex(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso, struct MTH3D_tdstVector_* p_stVertex);
 struct tdstState_* fn_xGetActionParamStateValue(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso);

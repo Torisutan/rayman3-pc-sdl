@@ -1,6 +1,7 @@
 #ifndef __GAM_PLAYANIM_PLAYANIM_H__
 #define __GAM_PLAYANIM_PLAYANIM_H__
 
+#include "HDL.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -20,10 +21,10 @@ struct tdstEngineObject_;
 struct tdstState_;
 
 struct CINE_tdstChannelLink_ {
-    struct HIE_tdstSuperObject_* hSPOLinked;
+    HIE_tdxHandleToSuperObject hSPOLinked;
     int lIndexOfChannel;
-    struct CINE_tdstChannelLink_* hNextBrotherDyn;
-    struct CINE_tdstChannelLink_* hPrevBrotherDyn;
+    CINE_tdxHandleToChannelLink hNextBrotherDyn;
+    CINE_tdxHandleToChannelLink hPrevBrotherDyn;
     struct LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn* hFatherDyn;
 };
 
@@ -83,19 +84,19 @@ void fn_vComputeDeformationPS2(struct GEO_tdstGeometricObject_* p_stGeoObj, unsi
 void FastPS2Copy(void* pDest_, void* pSrc_, unsigned int NbChars);
 void GLI_PS2GL_CleanSpecifForPO(struct PO_tdstPhysicalObject_* PO);
 void GLI_vApplyChangesToObjectVertices(struct GEO_tdstGeometricObject_* p_stObject, ACP_tdxBool bWithNormals);
-void GLI_vCleanDispTemporaryDataSPO(struct HIE_tdstSuperObject_* h_SuperObject);
+void GLI_vCleanDispTemporaryDataSPO(HIE_tdxHandleToSuperObject h_SuperObject);
 ACP_tdxBool PLA_bCheckDistForDEnv(struct HIE_tdstSuperObject_* p_stActorSO);
 ACP_tdxBool PLA_bCheckDistForMorph(struct HIE_tdstSuperObject_* p_stActorSO);
 ACP_tdxBool PLA_fn_bDoAnimPlayerForCharacter(struct HIE_tdstSuperObject_* p_stSuperObject, ACP_tdxBool bNoDisplay, ACP_tdxBool _bHandleSkippedEventsIfRelevant);
-ACP_tdxBool PLA_fn_bSetNewState(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstState_* h_WantedState, ACP_tdxBool _bForce, ACP_tdxBool _bHandleSkippedEventsIfRelevant, ACP_tdxBool _bIgnoreTransitions, unsigned int ulNbFrameForIntermAnim, MTH_tdxReal xNLParameter, ACP_tdxBool bProportionnal);
-ACP_tdxBool PLA_fn_bSetNewStateWithRandom(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstState_* h_WantedState);
+ACP_tdxBool PLA_fn_bSetNewState(struct HIE_tdstSuperObject_* p_stSuperObject, tdxHandleToState h_WantedState, ACP_tdxBool _bForce, ACP_tdxBool _bHandleSkippedEventsIfRelevant, ACP_tdxBool _bIgnoreTransitions, unsigned int ulNbFrameForIntermAnim, MTH_tdxReal xNLParameter, ACP_tdxBool bProportionnal);
+ACP_tdxBool PLA_fn_bSetNewStateWithRandom(struct HIE_tdstSuperObject_* p_stSuperObject, tdxHandleToState h_WantedState);
 ACP_tdxBool PLA_fn_bSkipCurrentFrame(struct HIE_tdstSuperObject_* p_stSuperObject);
-int PLA_fn_bTestCurrentAction(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstState_* h_FirstStateOfAction);
+int PLA_fn_bTestCurrentAction(struct HIE_tdstSuperObject_* p_stSuperObject, tdxHandleToState h_FirstStateOfAction);
 int PLA_fn_bTestIfActorIsInSmoothAnim(struct HIE_tdstSuperObject_* p_stSuperObject);
 int PLA_fn_bTestIfEndOfAction(struct HIE_tdstSuperObject_* p_stSuperObject);
 int PLA_fn_bTestIfEndOfAnim(struct HIE_tdstSuperObject_* p_stSuperObject);
-int PLA_fn_bTestNewState(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstState_* h_WantedState);
-struct HIE_tdstSuperObject_* PLA_fn_hFindNextFreeSupObj(void);
+int PLA_fn_bTestNewState(struct HIE_tdstSuperObject_* p_stSuperObject, tdxHandleToState h_WantedState);
+HIE_tdxHandleToSuperObject PLA_fn_hFindNextFreeSupObj(void);
 struct MTH3D_tdstMatrix_* PLA_fn_stGetAngularSpeedMatrix(struct HIE_tdstSuperObject_* p_stSuperObject, MTH_tdxReal xLastFrame);
 struct MTH3D_tdstVector_* PLA_fn_stGetLinearSpeedVector(struct HIE_tdstSuperObject_* p_stSuperObject, MTH_tdxReal xLastFrame);
 unsigned short PLA_fn_uwGetNbFrameInCurrAnim(struct HIE_tdstSuperObject_* p_stSuperObject);
@@ -106,15 +107,15 @@ void PLA_fn_vDesInitAllChildOfCharacter(struct HIE_tdstSuperObject_* p_stSuperOb
 void PLA_fn_vDoFrame(struct tdstAnim3d_* p_stCurrentAnim, MTH_tdxReal xCurrentFrame, struct HIE_tdstSuperObject_* p_stSuperObject);
 void PLA_fn_vInitAllChildInHeapNewAnim(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstAnim3d_* p_stCurrentAnim, unsigned short _uwFrameNumber);
 void PLA_fn_vInitHeaps(void);
-int PLA_fn_vInitNewState(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstState_* h_State);
+int PLA_fn_vInitNewState(struct HIE_tdstSuperObject_* p_stSuperObject, tdxHandleToState h_State);
 void PLA_fn_vRefreshFrameNumber(struct HIE_tdstSuperObject_* p_stSuperObject);
-void PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy(struct HIE_tdstSuperObject_* _hSprObj);
-void PLA_fn_vRefreshGlobalMatrixUnderCharacter(struct HIE_tdstSuperObject_* _hSprObj);
+void PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy(HIE_tdxHandleToSuperObject _hSprObj);
+void PLA_fn_vRefreshGlobalMatrixUnderCharacter(HIE_tdxHandleToSuperObject _hSprObj);
 void PLA_fn_vReleaseAllObjectsInHeap(void);
 void PLA_fn_vSetCurrFrame(struct HIE_tdstSuperObject_* p_stSuperObject, short _wFrame);
 void PLA_fn_vStopCurrentMorphAnim(struct HIE_tdstSuperObject_* p_stSuperObject);
 void PLA_fn_vUpdateTransparencyForModules(struct HIE_tdstSuperObject_* p_stSuperObject);
-struct tdstState_* fn_hMergeAnimForInterpolation(struct tdstAnim3d_* p_stPreviousAnim, unsigned short uwPreviousFrame, struct tdstState_* h_WantedState, unsigned short uwFirstFrameInWantedState, struct HIE_tdstSuperObject_* p_stSuperObject, unsigned int ulNbFramesForIntermAnim, MTH_tdxReal xNLParameter);
+tdxHandleToState fn_hMergeAnimForInterpolation(struct tdstAnim3d_* p_stPreviousAnim, unsigned short uwPreviousFrame, tdxHandleToState h_WantedState, unsigned short uwFirstFrameInWantedState, struct HIE_tdstSuperObject_* p_stSuperObject, unsigned int ulNbFramesForIntermAnim, MTH_tdxReal xNLParameter);
 int fn_iCompareMorphData(struct stMorphData* p_stFirstElement, struct stMorphData* p_stSecondElement);
 void fn_vChangeStorageBank(unsigned char ucStorageBank);
 void fn_vClearPlayanimTempGeometricObjects(void);

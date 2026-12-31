@@ -1,6 +1,7 @@
 #ifndef __AI_AIGAME_LNK_PROC_H__
 #define __AI_AIGAME_LNK_PROC_H__
 
+#include "HDL.h"
 #include <math.h>
 #include "MTH/MTH3d.h"
 
@@ -129,7 +130,7 @@ extern struct MTH3D_tdstVector_ g_stCollideParameterPoint;
 extern struct MTH3D_tdstVector_ g_stCollideParameterVector;
 extern unsigned int g_ulCollideTimeCounter;
 extern unsigned int g_ulMode;
-extern struct HIE_tdstSuperObject_* g_hSuperObjectHit;
+extern HIE_tdxHandleToSuperObject g_hSuperObjectHit;
 extern int agoType;
 extern float agoXParam;
 extern int bSendData;
@@ -138,7 +139,7 @@ extern unsigned short ui_BCPindexRead;
 extern unsigned short ui_BCPindexWrite;
 extern struct MTH3D_tdstVector_ vNullVector;
 
-void fn_vComputeCollideResult(struct HIE_tdstSuperObject_* hSender);
+void fn_vComputeCollideResult(HIE_tdxHandleToSuperObject hSender);
 void fn_SetState(struct LinkActorType_* p_link, enum LinkState_ eState, int bInit);
 struct tdstNodeInterpret_* LNK_fn_SetFlagStraight(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* LNK_fn_SetLaunchSpeed(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
@@ -180,7 +181,7 @@ void fn_SavePrevPositions(struct LinkActorType_* p_link);
 void fn_NetMechanics(struct LinkActorType_* p_link);
 int fn_IsInCircle(struct LinkActorType_* p_link);
 void fn_DisplaySegment(struct LinkActorType_* p_link, unsigned short a, unsigned short b);
-struct LinkActorType_* fn_p_NewLink(struct HIE_tdstSuperObject_* hSPO);
-struct LinkActorType_* fn_p_SPO2Link(struct HIE_tdstSuperObject_* hSPO);
+struct LinkActorType_* fn_p_NewLink(HIE_tdxHandleToSuperObject hSPO);
+struct LinkActorType_* fn_p_SPO2Link(HIE_tdxHandleToSuperObject hSPO);
 
 #endif

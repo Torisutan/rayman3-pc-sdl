@@ -1,6 +1,7 @@
 #ifndef __GAM_GAMEMENU2D_DISPLAYMENU2D_H__
 #define __GAM_GAMEMENU2D_DISPLAYMENU2D_H__
 
+#include "HDL.h"
 #include "MTH/MTH_Real.h"
 #include "GAM/GameMenu2D/DefineMenu2D.h"
 
@@ -54,10 +55,10 @@ extern float g_XText;
 extern struct _tdstBinarizedDataForMenu g_aBinDataForMenu[eMenuText_Number];
 extern int g_bAlbumIsWorking;
 extern int g_bAlbumLoadInProgress;
-extern struct GLI_tdstMaterial_* g_hBGMaterialForMenu2D;
-extern struct GLI_tdstMaterial_* g_hFixMaterialForAlbum[2];
-extern struct GLI_tdstMaterial_* g_hFixMaterialForMenu2D;
-extern struct GLI_tdstMaterial_* g_hSelectedFrameMaterialForMenu2D;
+extern ACP_tdxHandleOfMaterial g_hBGMaterialForMenu2D;
+extern ACP_tdxHandleOfMaterial g_hFixMaterialForAlbum[2];
+extern ACP_tdxHandleOfMaterial g_hFixMaterialForMenu2D;
+extern ACP_tdxHandleOfMaterial g_hSelectedFrameMaterialForMenu2D;
 extern struct GLD_tdstViewportAttributes_* g_p_stVpt;
 extern struct tdst_Album_ g_stAlbum;
 extern char* g_szAreYouSureQuestion;
@@ -82,13 +83,13 @@ extern unsigned int g_aMaxHappyScoreByLevel[9];
 extern char g_aNumLesson[11][4];
 extern char g_szHallOfFameKeyString[20];
 
-extern void GLI_vDraw2DSpriteWithPercentAndUVs(struct GLD_tdstViewportAttributes_ *p_stVpt, MTH_tdxReal xLeft, MTH_tdxReal xTop, MTH_tdxReal xRight, MTH_tdxReal xBottom, MTH_tdxReal xULeft, MTH_tdxReal xURight, MTH_tdxReal xVTop, MTH_tdxReal xVBottom, struct GLI_tdstMaterial_ *hMaterial);
+extern void GLI_vDraw2DSpriteWithPercentAndUVs(struct GLD_tdstViewportAttributes_ *p_stVpt, MTH_tdxReal xLeft, MTH_tdxReal xTop, MTH_tdxReal xRight, MTH_tdxReal xBottom, MTH_tdxReal xULeft, MTH_tdxReal xURight, MTH_tdxReal xVTop, MTH_tdxReal xVBottom, ACP_tdxHandleOfMaterial hMaterial);
 void DisableAlphaTest(struct GLI_tdstMaterial_* p_stMaterial);
 void DrawCurrentPage(void);
 void DrawTitle(void);
 void EnableAlphaTest(struct GLI_tdstMaterial_* p_stMaterial);
-void GLI_vDraw2DRectangleWithColor(MTH_tdxReal xXMin, MTH_tdxReal xXMax, MTH_tdxReal xYMin, MTH_tdxReal xYMax, struct GLI_tdstMaterial_* hMaterial, unsigned int ulColor);
-void GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(struct GLD_tdstViewportAttributes_* p_stVpt, float XMin, float YMin, float XMax, float YMax, float u1, float u2, float v1, float v2, MTH_tdxReal xAngle, struct GLI_tdstMaterial_* hMaterial);
+void GLI_vDraw2DRectangleWithColor(MTH_tdxReal xXMin, MTH_tdxReal xXMax, MTH_tdxReal xYMin, MTH_tdxReal xYMax, ACP_tdxHandleOfMaterial hMaterial, unsigned int ulColor);
+void GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(struct GLD_tdstViewportAttributes_* p_stVpt, float XMin, float YMin, float XMax, float YMax, float u1, float u2, float v1, float v2, MTH_tdxReal xAngle, ACP_tdxHandleOfMaterial hMaterial);
 void SetAreYouSureValue(int Val);
 int fn_GetAreYouSureValue(void);
 int fn_dwFindNextSnappedPicture(int lSnapID, char* _szFileName);
@@ -100,7 +101,7 @@ void fn_vChangeAreYouSureValue(void);
 void fn_vChangeCurrentSelectedChar(void);
 void fn_vDecreaseGrad(void);
 void fn_vDisplayInGameMenu2D(struct GLD_tdstViewportAttributes_* p_stVpt);
-void fn_vDraw2DSelectedSpriteWithPercentAndUVs(struct GLD_tdstViewportAttributes_* p_stVpt, MTH_tdxReal xXMin, MTH_tdxReal xYMin, MTH_tdxReal xXMax, MTH_tdxReal xYMax, MTH_tdxReal xUMin, MTH_tdxReal xUMax, MTH_tdxReal xVMin, MTH_tdxReal xVMax, struct GLI_tdstMaterial_* hMaterial);
+void fn_vDraw2DSelectedSpriteWithPercentAndUVs(struct GLD_tdstViewportAttributes_* p_stVpt, MTH_tdxReal xXMin, MTH_tdxReal xYMin, MTH_tdxReal xXMax, MTH_tdxReal xYMax, MTH_tdxReal xUMin, MTH_tdxReal xUMax, MTH_tdxReal xVMin, MTH_tdxReal xVMax, ACP_tdxHandleOfMaterial hMaterial);
 void fn_vDrawArcadePage(void);
 void fn_vDrawAreYouSurePage(void);
 void fn_vDrawCenteredYesNo(float X, float Y, int State);
@@ -130,8 +131,8 @@ void fn_vResetMenuControls(void);
 void fn_vChangeWaitForControl(void);
 
 struct IPT_tdstEntryElement_;
-extern struct IPT_tdstEntryElement_* g_hWaitingKeyEntry;
-extern struct IPT_tdstEntryElement_* g_hWaitingPadEntry;
+extern IPT_tdxHandleToEntryElement g_hWaitingKeyEntry;
+extern IPT_tdxHandleToEntryElement g_hWaitingPadEntry;
 extern int g_IsWaitingForControl;
 extern int g_NumScrollText;
 extern int g_bAlbumMustBeReloaded;

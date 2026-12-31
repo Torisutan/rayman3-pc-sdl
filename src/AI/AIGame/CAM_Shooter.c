@@ -36,10 +36,10 @@ struct CAM_Shooter_CV_ stCamShooter_CV;
 
 struct CAM_Shooter_ a_stCamShooter[CSH_C_NbCameras];
 
-void CSH_fn_vForceRefAxis(struct tdstCineinfo_* hCineInfo, int lTypeOfChange, int lChangingMode, struct MTH3D_tdstVector_* p_stMin, struct MTH3D_tdstVector_* p_stMax);
+void CSH_fn_vForceRefAxis(MS_tdxHandleToCineinfo hCineInfo, int lTypeOfChange, int lChangingMode, struct MTH3D_tdstVector_* p_stMin, struct MTH3D_tdstVector_* p_stMax);
 void CSH_fn_vResetFlags(struct CAM_Shooter_* pcs);
-int CSH_fn_bIsInComport(struct HIE_tdstSuperObject_* hPerso, struct tdstComport_* p_stComport);
-void CSH_fn_vSetTarget(struct tdstCineinfo_* hCineInfo, struct HIE_tdstSuperObject_* hSuperObject);
+int CSH_fn_bIsInComport(HIE_tdxHandleToSuperObject hPerso, struct tdstComport_* p_stComport);
+void CSH_fn_vSetTarget(MS_tdxHandleToCineinfo hCineInfo, HIE_tdxHandleToSuperObject hSuperObject);
 void CSH_fn_vComputePosition(struct MTH3D_tdstVector_* p_vPos, struct CAM_Shooter_* pcs);
 void CSH_fn_vComputeUserTheta(struct CAM_Shooter_* pcs);
 void CSH_fn_vComputeUserAlpha(struct CAM_Shooter_* pcs);
@@ -63,7 +63,7 @@ void CSH_fn_vAimInMarioMode(struct CAM_Shooter_* pcs);
 MTH_tdxReal xMouseSensitivityFactor[4] = { 160000.0f, 90000.0f, 50000.0f, 30000.0f };
 MTH_tdxReal xCameraDelayAlign = 2000.0f;
 int bGCubeVersion = 0;
-struct tdstCineinfo_* CSH_g_hCineInfo;
+MS_tdxHandleToCineinfo CSH_g_hCineInfo;
 int lInputAxisV;
 int lInputAxisZ;
 int lInputAxisY;
@@ -72,7 +72,7 @@ int bMovedCameraY;
 int bMovedCameraX;
 int bMovedY;
 int bMovedX;
-struct GMT_tdstCollideMaterial_* g_hColMatHit;
+GMT_tdxHandleToCollideMaterial g_hColMatHit;
 
 __inline void CSH_fn_vCheckRestart(struct CAM_Shooter_* pcs)
 {
@@ -141,9 +141,9 @@ __inline int CSH_fn_bIsHangingOrClimbing(struct CAM_Shooter_* pcs, struct HIE_td
 struct tdstNodeInterpret_* fn_p_InitCamShooter(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct DNM_stDynamics* p_stDynamic;
-    struct HIE_tdstSuperObject_* hCamera;
+    HIE_tdxHandleToSuperObject hCamera;
     struct GLD_tdstViewportAttributes_* _p_stViewport;
-    struct tdstDynam_* h_Dynam;
+    MS_tdxHandleToDynam h_Dynam;
     struct tdstGetSetParam_ stValue;
     struct CAM_Shooter_* pcs;
     enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
@@ -213,7 +213,7 @@ struct tdstNodeInterpret_* fn_p_InitCamShooter(struct HIE_tdstSuperObject_* p_Su
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_InitBackMode(struct HIE_tdstSuperObject_* hCamera, struct tdstNodeInterpret_* p_stTree)
+struct tdstNodeInterpret_* fn_p_InitBackMode(HIE_tdxHandleToSuperObject hCamera, struct tdstNodeInterpret_* p_stTree)
 {
     struct CAM_Shooter_* pcs;
 
@@ -224,7 +224,7 @@ struct tdstNodeInterpret_* fn_p_InitBackMode(struct HIE_tdstSuperObject_* hCamer
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_BackMode(struct HIE_tdstSuperObject_* hCamera, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+struct tdstNodeInterpret_* fn_p_BackMode(HIE_tdxHandleToSuperObject hCamera, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     struct CAM_Shooter_* pcs;
 
@@ -235,7 +235,7 @@ struct tdstNodeInterpret_* fn_p_BackMode(struct HIE_tdstSuperObject_* hCamera, s
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_InitMarioMode(struct HIE_tdstSuperObject_* hCamera, struct tdstNodeInterpret_* p_stTree)
+struct tdstNodeInterpret_* fn_p_InitMarioMode(HIE_tdxHandleToSuperObject hCamera, struct tdstNodeInterpret_* p_stTree)
 {
     struct CAM_Shooter_* pcs;
 
@@ -246,7 +246,7 @@ struct tdstNodeInterpret_* fn_p_InitMarioMode(struct HIE_tdstSuperObject_* hCame
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_MarioMode(struct HIE_tdstSuperObject_* hCamera, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+struct tdstNodeInterpret_* fn_p_MarioMode(HIE_tdxHandleToSuperObject hCamera, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     struct CAM_Shooter_* pcs;
 
@@ -257,7 +257,7 @@ struct tdstNodeInterpret_* fn_p_MarioMode(struct HIE_tdstSuperObject_* hCamera, 
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_InitStrafeLockMode(struct HIE_tdstSuperObject_* hCamera, struct tdstNodeInterpret_* p_stTree)
+struct tdstNodeInterpret_* fn_p_InitStrafeLockMode(HIE_tdxHandleToSuperObject hCamera, struct tdstNodeInterpret_* p_stTree)
 {
     struct CAM_Shooter_* pcs;
 
@@ -268,7 +268,7 @@ struct tdstNodeInterpret_* fn_p_InitStrafeLockMode(struct HIE_tdstSuperObject_* 
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_StrafeLockMode(struct HIE_tdstSuperObject_* hCamera, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
+struct tdstNodeInterpret_* fn_p_StrafeLockMode(HIE_tdxHandleToSuperObject hCamera, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     struct CAM_Shooter_* pcs;
 
@@ -281,7 +281,7 @@ struct tdstNodeInterpret_* fn_p_StrafeLockMode(struct HIE_tdstSuperObject_* hCam
 
 struct tdstNodeInterpret_* fn_p_GetMainActorComports(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    struct HIE_tdstSuperObject_* hCamera;
+    HIE_tdxHandleToSuperObject hCamera;
     struct tdstGetSetParam_ stValue;
     struct CAM_Shooter_* pcs;
     enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
@@ -307,7 +307,7 @@ struct tdstNodeInterpret_* fn_p_GetMainActorComports(struct HIE_tdstSuperObject_
 struct tdstNodeInterpret_* fn_p_GetViewFinderDistance(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     enum tdeProcedureId_ eProcedureId;
-    struct HIE_tdstSuperObject_* hCamera;
+    HIE_tdxHandleToSuperObject hCamera;
     struct CAM_Shooter_* pcs;
     struct MTH3D_tdstVector_ vTemp;
 
@@ -341,7 +341,7 @@ struct tdstNodeInterpret_* fn_p_RegisterDesignVar(struct HIE_tdstSuperObject_* p
     unsigned char ucVarId;
     struct AI_tdstMind_* p_stMind;
     enum tdeProcedureId_ eProcedureId;
-    struct HIE_tdstSuperObject_* hCamera;
+    HIE_tdxHandleToSuperObject hCamera;
     struct HIE_tdstSuperObject_* p_stResultOwnerPerso;
 
     eProcedureId = M_GetSetParam_ulValue(p_stTree - 1);
@@ -498,7 +498,7 @@ void fn_InitCSH_Common(void)
     stCamShooter_CV.vViewFinderWhiteIconUV2.xX = 0.625f; stCamShooter_CV.vViewFinderWhiteIconUV2.xY = 0.125f; stCamShooter_CV.vViewFinderWhiteIconUV2.xZ = 0.0f;
 }
 
-void fn_ChangeCameraVectorParameter(struct tdstCineinfo_* hCineInfo, enum tdeProcedureId_ eProcedureId, int lTypeOfChange, int lChangingMode, struct MTH3D_tdstVector_* p_stValue)
+void fn_ChangeCameraVectorParameter(MS_tdxHandleToCineinfo hCineInfo, enum tdeProcedureId_ eProcedureId, int lTypeOfChange, int lChangingMode, struct MTH3D_tdstVector_* p_stValue)
 {
     struct MTH3D_tdstVector_* p_vWorkVectorValue;
     struct MTH3D_tdstVector_* p_vVisibilityVectorValue;
@@ -529,7 +529,7 @@ void fn_ChangeCameraVectorParameter(struct tdstCineinfo_* hCineInfo, enum tdePro
     CAM_fn_vChangeAVectorParameter(hCineInfo, p_vInitialVectorValue, p_vCurrentVectorValue, p_vVisibilityVectorValue, p_vWorkVectorValue, lTypeOfChange, lChangingMode, p_stValue);
 }
 
-void fn_ChangeCameraRealParameter(struct tdstCineinfo_* hCineInfo, enum tdeProcedureId_ eProcedureId, int lTypeOfChange, int lChangingMode, MTH_tdxReal xValue)
+void fn_ChangeCameraRealParameter(MS_tdxHandleToCineinfo hCineInfo, enum tdeProcedureId_ eProcedureId, int lTypeOfChange, int lChangingMode, MTH_tdxReal xValue)
 {
     MTH_tdxReal * p_xWorkValue;
     MTH_tdxReal * p_xVisibilityValue;
@@ -656,7 +656,7 @@ void fn_ChangeCameraRealParameter(struct tdstCineinfo_* hCineInfo, enum tdeProce
     CAM_fn_vChangeARealParameter(hCineInfo, p_xInitialValue, p_xCurrentValue, p_xVisibilityValue, p_xWorkValue, lTypeOfChange, lChangingMode, xValue);
 }
 
-void CSH_fn_vForceRefAxis(struct tdstCineinfo_* hCineInfo, int lTypeOfChange, int lChangingMode, struct MTH3D_tdstVector_* p_stMin, struct MTH3D_tdstVector_* p_stMax)
+void CSH_fn_vForceRefAxis(MS_tdxHandleToCineinfo hCineInfo, int lTypeOfChange, int lChangingMode, struct MTH3D_tdstVector_* p_stMin, struct MTH3D_tdstVector_* p_stMax)
 {
     if (lChangingMode == CAM_C_lFlagSet)
     {
@@ -680,7 +680,7 @@ void CSH_fn_vForcePosition(struct CAM_Shooter_* pcs, int lTypeOfChange, int lCha
     CAM_fn_vSetResetInternalFlag(pcs->hCineInfo, &pcs->hCineInfo->hCurrent->uwIAFlags, &pcs->hCineInfo->hVisibility->uwIAFlags, &pcs->hCineInfo->hWork->uwIAFlags, lTypeOfChange, lChangingMode, C_IAFlags_PositionIsAlreadyComputed);
 }
 
-int CSH_fn_bIsInComport(struct HIE_tdstSuperObject_* hPerso, struct tdstComport_* p_stComport)
+int CSH_fn_bIsInComport(HIE_tdxHandleToSuperObject hPerso, struct tdstComport_* p_stComport)
 {
     struct AI_tdstMind_* p_stMind = hPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
 
@@ -689,7 +689,7 @@ int CSH_fn_bIsInComport(struct HIE_tdstSuperObject_* hPerso, struct tdstComport_
     return 0;
 }
 
-void CSH_fn_vSetTarget(struct tdstCineinfo_* hCineInfo, struct HIE_tdstSuperObject_* hSuperObject)
+void CSH_fn_vSetTarget(MS_tdxHandleToCineinfo hCineInfo, HIE_tdxHandleToSuperObject hSuperObject)
 {
     hCineInfo->hCurrent->hSuperObjectTargeted = hSuperObject;
     hCineInfo->hVisibility->hSuperObjectTargeted = hSuperObject;
@@ -697,7 +697,7 @@ void CSH_fn_vSetTarget(struct tdstCineinfo_* hCineInfo, struct HIE_tdstSuperObje
     CAM_fn_vUpdateTargetPosition(hCineInfo);
 }
 
-struct HIE_tdstSuperObject_* CSH_fn_hGetActorOfSkin(struct CAM_Shooter_* pcs, struct HIE_tdstSuperObject_* pSkin)
+HIE_tdxHandleToSuperObject CSH_fn_hGetActorOfSkin(struct CAM_Shooter_* pcs, struct HIE_tdstSuperObject_* pSkin)
 {
     int i;
 
@@ -1523,7 +1523,7 @@ unsigned char fn_MarioMode(struct CAM_Shooter_* pcs)
     return CSH_C_ucSameMode;
 }
 
-__inline MTH_tdxReal CSH_fn_xGetAngleTheta(struct tdstCineinfo_* hCineInfo)
+__inline MTH_tdxReal CSH_fn_xGetAngleTheta(MS_tdxHandleToCineinfo hCineInfo)
 {
     return hCineInfo->hCurrent->xAngleTheta;
 }

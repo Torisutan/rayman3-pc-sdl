@@ -28,56 +28,56 @@ extern struct MAT_tdstTransformation_* g_pstMatrix;
 extern unsigned char gd_ucContextOfSPOSave[32];
 extern struct HIE_tdstSuperObject_* gd_hFixSPO[32];
 
-void HIE_fn_SO_SetSuperImposedClipping(struct HIE_tdstSuperObject_* _hSO, int _lTop, int _lLeft, int _lBottom, int _lRight);
-void HIE_fn_SO_UnsetSuperImposedClipping(struct HIE_tdstSuperObject_* _hSO);
-void HIE_fn_SO_vSetOutLineMode(struct HIE_tdstSuperObject_* _hSO, ACP_tdxBool bMode, unsigned int ulColor);
+void HIE_fn_SO_SetSuperImposedClipping(HIE_tdxHandleToSuperObject _hSO, int _lTop, int _lLeft, int _lBottom, int _lRight);
+void HIE_fn_SO_UnsetSuperImposedClipping(HIE_tdxHandleToSuperObject _hSO);
+void HIE_fn_SO_vSetOutLineMode(HIE_tdxHandleToSuperObject _hSO, ACP_tdxBool bMode, unsigned int ulColor);
 struct MAT_tdstTransformation_* HIE_fn_pGetCurrentInCamCoordsMatrixFastPS2(void);
-void HIE_fn_vApplyFunctionOnHierarchy(struct HIE_tdstSuperObject_* _hSprObj, void (*_fn_vApplyFunction)(struct HIE_tdstSuperObject_*));
+void HIE_fn_vApplyFunctionOnHierarchy(HIE_tdxHandleToSuperObject _hSprObj, void (*_fn_vApplyFunction)(struct HIE_tdstSuperObject_*));
 void HIE_fn_vInitPS2MatStack(void);
-void HIE_fn_vRecUpdateGlobalMatrix(struct HIE_tdstSuperObject_* hSO);
+void HIE_fn_vRecUpdateGlobalMatrix(HIE_tdxHandleToSuperObject hSO);
 void HIE_fn_vStartPS2MatStack(void);
-void HIE_fn_vUpdateGlobalMatrix(struct HIE_tdstSuperObject_* hSO);
-void MAT_M_vApplyOnVertex(struct MTH3D_tdstVector_* VectDest, struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* VectA);
-short fn_xIntersectSegmentWithRepositioningSuperObject(struct MTH3D_tdstVector_* p_stVertexA, struct MTH3D_tdstVector_* p_stVectAB, struct HIE_tdstSuperObject_* _hSprObj, struct HIE_tdstPickInfo_* p_stPickInfo, ACP_tdxIndex * p_xNbPickInfo);
+void HIE_fn_vUpdateGlobalMatrix(HIE_tdxHandleToSuperObject hSO);
+void MAT_M_vApplyOnVertex(struct MTH3D_tdstVector_* VectDest, POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* VectA);
+short fn_xIntersectSegmentWithRepositioningSuperObject(struct MTH3D_tdstVector_* p_stVertexA, struct MTH3D_tdstVector_* p_stVectAB, HIE_tdxHandleToSuperObject _hSprObj, struct HIE_tdstPickInfo_* p_stPickInfo, ACP_tdxIndex * p_xNbPickInfo);
 
 #define HIE_fn_vInvalidateSuperObject(hSuperObject) {(*hSuperObject)=HIE_C_InvalidSuperObject;}
 
-static __inline ACP_tdxBool HIE_fn_SO_bCheckChildren (struct HIE_tdstSuperObject_ *_hSO)
+static __inline ACP_tdxBool HIE_fn_SO_bCheckChildren (HIE_tdxHandleToSuperObject _hSO)
 {
 	return (ACP_tdxBool)((_hSO->ulFlags & HIE_C_Flag_ulCheckChildren) >> 8);
 }
 
-static __inline ACP_tdxBool HIE_fn_SO_bHasNoTransformationMatrix(struct HIE_tdstSuperObject_ *_hSO)
+static __inline ACP_tdxBool HIE_fn_SO_bHasNoTransformationMatrix(HIE_tdxHandleToSuperObject _hSO)
 {
 	return (ACP_tdxBool) (_hSO->ulFlags & HIE_C_Flag_ulNoTransformationMatrix);
 }
 
-static __inline ACP_tdxBool HIE_fn_SO_bIsHidden(struct HIE_tdstSuperObject_ *_hSO)
+static __inline ACP_tdxBool HIE_fn_SO_bIsHidden(HIE_tdxHandleToSuperObject _hSO)
 {
     return (ACP_tdxBool)(_hSO->ulFlags & HIE_C_Flag_ulHidden);
 }
 
-static __inline ACP_tdxBool HIE_fn_SO_bIsNotPickable(struct HIE_tdstSuperObject_ *_hSO)
+static __inline ACP_tdxBool HIE_fn_SO_bIsNotPickable(HIE_tdxHandleToSuperObject _hSO)
 {
     return (ACP_tdxBool)(_hSO->ulFlags & HIE_C_Flag_ulNotPickable);
 }
 
-static __inline ACP_tdxBool HIE_fn_SO_bIsSuperimposed(struct HIE_tdstSuperObject_ *_hSO)
+static __inline ACP_tdxBool HIE_fn_SO_bIsSuperimposed(HIE_tdxHandleToSuperObject _hSO)
 {
     return (ACP_tdxBool)(_hSO->ulFlags & HIE_C_Flag_ulSuperimposed);
 }
 
-static __inline unsigned long HIE_fn_SO_ulGetFlags( struct HIE_tdstSuperObject_ *_hSO )
+static __inline unsigned long HIE_fn_SO_ulGetFlags( HIE_tdxHandleToSuperObject _hSO )
 {
 	return _hSO->ulFlags;
 }
 
-static __inline ACP_tdxBool HIE_fn_bGetSuperObjectExcluLight(struct HIE_tdstSuperObject_ *_hSprObj)
+static __inline ACP_tdxBool HIE_fn_bGetSuperObjectExcluLight(HIE_tdxHandleToSuperObject _hSprObj)
 {
 	return (unsigned char)((_hSprObj->ulFlags & HIE_C_Flag_ExcluLight) >> 16);
 }
 
-static __inline ACP_tdxBool HIE_fn_bIsGlobalMatrixValid(struct HIE_tdstSuperObject_ *_hSprObj)
+static __inline ACP_tdxBool HIE_fn_bIsGlobalMatrixValid(HIE_tdxHandleToSuperObject _hSprObj)
 {
 	long lFrame;
 
@@ -85,91 +85,91 @@ static __inline ACP_tdxBool HIE_fn_bIsGlobalMatrixValid(struct HIE_tdstSuperObje
 	return (ACP_tdxBool) (lFrame == HIE_gs_lCurrentFrame || lFrame == HIE_C_lCounterNotValid);
 }
 
-static __inline MTH_tdxReal HIE_fn_fGetSuperObjectTransparenceLevel(struct HIE_tdstSuperObject_ *_hSuperObj)
+static __inline MTH_tdxReal HIE_fn_fGetSuperObjectTransparenceLevel(HIE_tdxHandleToSuperObject _hSuperObj)
 {
 	return( HIE_M_xGetSuperObjectMember( _hSuperObj,fTransparenceLevel ) );
 }
 
-static __inline long HIE_fn_hGetIndexFromSuperObjectTabAndElement(struct HIE_tdstSuperObject_ *_hTab, struct HIE_tdstSuperObject_ *_hElement)
+static __inline long HIE_fn_hGetIndexFromSuperObjectTabAndElement(HIE_tdxHandleToSuperObject _hTab, HIE_tdxHandleToSuperObject _hElement)
 {
 	return _hElement-_hTab;
 }
 
-static __inline void * HIE_fn_hGetSuperObjectBoundingVolume(struct HIE_tdstSuperObject_ *_hSprObj)
+static __inline void * HIE_fn_hGetSuperObjectBoundingVolume(HIE_tdxHandleToSuperObject _hSprObj)
 {
 		return (HIE_M_xGetSuperObjectMember(_hSprObj, hCollideBoundingVolume));
 }
 
-static __inline struct HIE_tdstSuperObject_ *HIE_fn_hGetSuperObjectFather(struct HIE_tdstSuperObject_ *_hSprObj)
+static __inline HIE_tdxHandleToSuperObject HIE_fn_hGetSuperObjectFather(HIE_tdxHandleToSuperObject _hSprObj)
 {
 	return HIE_M_hGetSuperObjectFather(_hSprObj);
 }
 
-static __inline struct HIE_tdstSuperObject_ *HIE_fn_hGetSuperObjectFirstChild(struct HIE_tdstSuperObject_ *_hSprObj)
+static __inline HIE_tdxHandleToSuperObject HIE_fn_hGetSuperObjectFirstChild(HIE_tdxHandleToSuperObject _hSprObj)
 {
 	return HIE_M_hFirstChild(_hSprObj);
 }
 
-static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
+static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectGlobalMatrix(HIE_tdxHandleToSuperObject _hSprObj)
 {
 	return HIE_M_xGetSuperObjectMember(_hSprObj,hGlobalMatrix);
 }
 
-static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
+static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectMatrix(HIE_tdxHandleToSuperObject _hSprObj)
 {
 	return HIE_M_xGetSuperObjectMember(_hSprObj,hLocalMatrix);
 }
 
 static
-__inline long HIE_fn_lGetNumberOfChildren(struct HIE_tdstSuperObject_ *_hSprObj)
+__inline long HIE_fn_lGetNumberOfChildren(HIE_tdxHandleToSuperObject _hSprObj)
 {
 	return HIE_M_lGetNumberOfChildren(_hSprObj);
 }
 
-static __inline long HIE_fn_lGetSuperObjectDrawMask(struct HIE_tdstSuperObject_ *_hSprObj)
+static __inline long HIE_fn_lGetSuperObjectDrawMask(HIE_tdxHandleToSuperObject _hSprObj)
 {
 	return HIE_M_xGetSuperObjectMember(_hSprObj, lDrawModeMask);
 }
 
-static __inline unsigned long HIE_fn_ulGetSuperObjectType(struct HIE_tdstSuperObject_ *_hSprObj)
+static __inline unsigned long HIE_fn_ulGetSuperObjectType(HIE_tdxHandleToSuperObject _hSprObj)
 {
     return HIE_M_xGetSuperObjectMember(_hSprObj,ulTypeOfLinkedObject);
 }
 
-static __inline void HIE_fn_vSetSuperObjectDrawMask(struct HIE_tdstSuperObject_ *_hSprObj, long _lDrawMask)
+static __inline void HIE_fn_vSetSuperObjectDrawMask(HIE_tdxHandleToSuperObject _hSprObj, long _lDrawMask)
 {
 	_hSprObj->lDrawModeMask = _lDrawMask;
 }
 
-static __inline void HIE_fn_vSetSuperObjectTransparenceLevel(struct HIE_tdstSuperObject_ *_hSuperObj, float _fTransparenceLevel)
+static __inline void HIE_fn_vSetSuperObjectTransparenceLevel(HIE_tdxHandleToSuperObject _hSuperObj, float _fTransparenceLevel)
 {
 	_hSuperObj->fTransparenceLevel = _fTransparenceLevel;
 }
 
-static __inline void HIE_fn_vSuperObjectAddHead(struct HIE_tdstSuperObject_ *_hNewFather, struct HIE_tdstSuperObject_ *_hSprObj)
+static __inline void HIE_fn_vSuperObjectAddHead(HIE_tdxHandleToSuperObject _hNewFather, HIE_tdxHandleToSuperObject _hSprObj)
 {
 	HIE_M_vAddHead(_hNewFather, _hSprObj);
 }
 
-static __inline void HIE_fn_vSuperObjectAddTail(struct HIE_tdstSuperObject_ *_hNewFather, struct HIE_tdstSuperObject_ *_hSprObj)
+static __inline void HIE_fn_vSuperObjectAddTail(HIE_tdxHandleToSuperObject _hNewFather, HIE_tdxHandleToSuperObject _hSprObj)
 {
 	HIE_M_vAddTail(_hNewFather, _hSprObj);
 }
 
-static __inline void HIE_fn_vValidateGlobalMatrix(struct HIE_tdstSuperObject_ *_hSprObj)
+static __inline void HIE_fn_vValidateGlobalMatrix(HIE_tdxHandleToSuperObject _hSprObj)
 {
 	HIE_M_vSetSuperObjectMember(_hSprObj, lLastComputeFrame, HIE_gs_lCurrentFrame);
 }
 
-__inline MTH_tdxReal MAT_M_xGetMaxScale(struct MAT_tdstTransformation_* _hTransform)
+__inline MTH_tdxReal MAT_M_xGetMaxScale(POS_tdxHandleToPosition _hTransform)
 {
     if ((unsigned int)(_hTransform->eType - MAT_eTransform_Identity) <= 1 || _hTransform->eType == MAT_eTransform_Rotation)
         return 1.0f;
     return MAT_fn_xGetMaxScaleNonOpt(_hTransform);
 }
 
-void HIE_fn_vPushOnCameraMatrixStack(struct HIE_tdstSuperObject_ *_hSprObj);
+void HIE_fn_vPushOnCameraMatrixStack(HIE_tdxHandleToSuperObject _hSprObj);
 
-void HIE_fn_vComputeNewRelativeScaleMatrix(struct HIE_tdstSuperObject_* _hSprObj);
+void HIE_fn_vComputeNewRelativeScaleMatrix(HIE_tdxHandleToSuperObject _hSprObj);
 
 #endif

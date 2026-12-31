@@ -10,7 +10,7 @@ struct tdstObjectType_ g_stObjectTypes;
 
 unsigned char fn_ucFindFamilyIdOfFamilyType(int otType)
 {
-    struct tdstObjectTypeElement_* hHandleToObjectTypeElement;
+    tdhHandleToObjectTypeElement hHandleToObjectTypeElement;
     unsigned int i;
     LST2_M_DynamicGetElementNumber(&g_stObjectTypes.hFamilyType, hHandleToObjectTypeElement, (unsigned int)otType, i);
     return hHandleToObjectTypeElement->ucPermanentId;
@@ -18,7 +18,7 @@ unsigned char fn_ucFindFamilyIdOfFamilyType(int otType)
 
 unsigned char fn_ucFindPersonalIdOfPersonalType(int otType)
 {
-    struct tdstObjectTypeElement_* hHandleToObjectTypeElement;
+    tdhHandleToObjectTypeElement hHandleToObjectTypeElement;
     unsigned int i;
     LST2_M_DynamicGetElementNumber(&g_stObjectTypes.hPersonalType, hHandleToObjectTypeElement, (unsigned int)otType, i);
     return hHandleToObjectTypeElement->ucPermanentId;
@@ -26,7 +26,7 @@ unsigned char fn_ucFindPersonalIdOfPersonalType(int otType)
 
 char* fn_szFindPersonalTypeNameOfPersonalType(int otType)
 {
-    struct tdstObjectTypeElement_* hHandleToObjectTypeElement;
+    tdhHandleToObjectTypeElement hHandleToObjectTypeElement;
     unsigned int i;
     LST2_M_DynamicGetElementNumber(&g_stObjectTypes.hPersonalType, hHandleToObjectTypeElement, (unsigned int)otType, i);
     if (hHandleToObjectTypeElement)

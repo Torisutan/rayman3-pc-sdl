@@ -1,6 +1,7 @@
 #ifndef __AI_AIBASE_LIST_H__
 #define __AI_AIBASE_LIST_H__
 
+#include "HDL.h"
 #include "acp_base.h"
 
 struct AI_tdstAIModel_;
@@ -13,14 +14,14 @@ struct tdstNodeInterpret_;
 struct tdstList_ {
     unsigned char ucNbElt;
     unsigned char ucMaxSize;
-    struct HIE_tdstSuperObject_** p_hTabElt;
+    HIE_tdxHandleToSuperObject *p_hTabElt;
 };
 
 extern unsigned char g_ucIsInMacro;
-extern struct HIE_tdstSuperObject_ *g_a_hPersoInZone[256];
+extern HIE_tdxHandleToSuperObject g_a_hPersoInZone[256];
 extern struct tdstNodeInterpret_* g_p_stTreeMacro;
 
-signed char fn_bFindFamilyInList(struct tdstList_* p_List, struct tdstFamilyList_* hFamily);
+signed char fn_bFindFamilyInList(struct tdstList_* p_List, tdxHandleToFamilyList hFamily);
 signed char fn_bFindModelInList(struct tdstList_* p_List, struct AI_tdstAIModel_* _p_stModel);
 signed char fn_bFindPersoAndDeleteInList(struct tdstList_* p_List, struct HIE_tdstSuperObject_* p_Perso);
 signed char fn_bFindPersoInList(struct tdstList_* p_List, struct HIE_tdstSuperObject_* p_Perso);
@@ -38,7 +39,7 @@ void fn_vDeletePersoAtPositionInList(struct tdstList_* p_List, unsigned char ucP
 void fn_vDiffList(struct tdstList_* p_ListA, struct tdstList_* p_ListB, struct tdstList_* p_ListC);
 void fn_vInsertPersoAtPositionInList(struct tdstList_* p_List, struct HIE_tdstSuperObject_* p_Perso, unsigned char ucPosition);
 void fn_vInterList(struct tdstList_* p_ListA, struct tdstList_* p_ListB, struct tdstList_* p_ListC);
-void fn_vSortListByFamily(struct tdstList_* p_List, struct tdstFamilyList_* hFamily);
+void fn_vSortListByFamily(struct tdstList_* p_List, tdxHandleToFamilyList hFamily);
 void fn_vSortListByModel(struct tdstList_* p_stList, struct AI_tdstAIModel_* _p_stModel);
 void fn_vUnionList(struct tdstList_* p_ListA, struct tdstList_* p_ListB, struct tdstList_* p_ListC);
 void fn_vPutInList(struct tdstList_* p_List, struct HIE_tdstSuperObject_* p_Perso);

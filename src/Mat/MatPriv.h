@@ -1,12 +1,13 @@
 #ifndef __MATPRIV_H__
 #define __MATPRIV_H__
 
+#include "HDL.h"
 #include <math.h>
 #include "MTH.h"
 #include "MAT.h"
 
 void MAT_fn_vQuatToMatrix(struct MTH4D_tdstMatrix_* _p_stMatrix, MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ, MTH_tdxReal _xW);
-void MAT_fn_vRemoveScale(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTransformation_* _hSource);
+void MAT_fn_vRemoveScale(POS_tdxHandleToPosition _hDest, POS_tdxHandleToPosition _hSource);
 
 __inline void MTH4D_vSetVector(struct MTH4D_tdstVector_ *_p_stDest, MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ, MTH_tdxReal _xW)
 {
@@ -168,7 +169,7 @@ __inline void MAT_vQuatToMatrix(struct MTH4D_tdstMatrix_* _p_stMatrix, struct MT
     MAT_fn_vQuatToMatrix(_p_stMatrix, MAT_xComponent(_p_stQuat->xX), MAT_xComponent(_p_stQuat->xY), MAT_xComponent(_p_stQuat->xZ), MAT_xComponent(_p_stQuat->xW));
 }
 
-__inline void MAT_vSetIdentityRotation(struct MAT_tdstTransformation_* _hTransform)
+__inline void MAT_vSetIdentityRotation(POS_tdxHandleToPosition _hTransform)
 {
     MTH4D_vSetVector(&_hTransform->stTransformMatrix.stCol_0, 1.0f, 0.0f, 0.0f, 0.0f);
     MTH4D_vSetVector(&_hTransform->stTransformMatrix.stCol_1, 0.0f, 1.0f, 0.0f, 0.0f);

@@ -49,7 +49,7 @@ void RAY_vConvertIPOLights(struct HIE_tdstSuperObject_ *p_stNode, long bLightMap
     ACP_tdxIndex xNbVertex;
     ACP_tdxHandleToRadiosity hRLI;
     MTH_tdxReal xThreshold;
-    struct GEO_tdstGeometricObject_ *hObject;
+    ACP_tdxHandleOfObject hObject;
     struct HIE_tdstSuperObject_ *p_stChild;
     struct ISI_tdstColor_ *d_stVertexColor;
 
@@ -85,7 +85,7 @@ void RAY_vComputeAllIPOInSector(struct HIE_tdstSuperObject_ *p_stNode, long bSha
     ACP_tdxIndex   xNbVertex;
     ACP_tdxHandleToRadiosity hRLI;
     MTH_tdxReal          xThreshold;
-    struct GEO_tdstGeometricObject_ *hObject;
+    ACP_tdxHandleOfObject hObject;
     struct HIE_tdstSuperObject_ *p_stChild;
     float         *p_fLightMap;
     ACP_tdxIndex   i;
@@ -128,8 +128,8 @@ void RAY_vComputeAllIPOInSector(struct HIE_tdstSuperObject_ *p_stNode, long bSha
 
 void RAY_vComputeAllSectorRec(struct HIE_tdstSuperObject_ *p_stSuperObj, long bShadows)
 {
-    struct SECT_tdstListOfStaticLights_* hStaticLightsElement;
-    struct GLI_tdstLight_ *hLight;
+    SECT_tdxHandleOfElementLstStaticLights hStaticLightsElement;
+    GLI_tdxHandleToLight hLight;
     struct HIE_tdstSuperObject_ *p_stChild;
     ACP_tdxIndex xNbLights;
     ACP_tdxIndex i;

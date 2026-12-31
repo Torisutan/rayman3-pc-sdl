@@ -19,17 +19,17 @@
 #include "MEC.h"
 #include "AIMacros.h"
 
-struct WP_tdstArc_ *WPARC_CreateArc(struct WP_tdstGraphNode_ *hNode, long lWeight, unsigned long ulCapability);
-void WPARC_fn_vDestroyArc(struct WP_tdstArc_ *hArc);
+struct WP_tdstArc_ *WPARC_CreateArc(WP_tdhGraphNode hNode, long lWeight, unsigned long ulCapability);
+void WPARC_fn_vDestroyArc(WP_tdHandleOfArc hArc);
 
 void fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum, char* szMsg)
 {
     Erm_fn_v_UpdateLastError(67, g_ucAIModuleId, 0, FatalErrorNum, -1, 255, 255, szMsg);
 }
 
-void WPARCLST_fn_vDestroy(struct WP_tdstListOfArc_ *hList)
+void WPARCLST_fn_vDestroy(WP_tdHandleOfListOfArc hList)
 {
-    struct WP_tdstArc_ *hElement, *hNextElement;
+    WP_tdHandleOfArc hElement, hNextElement;
     int i;
 
     if (fn_bScriptTransitionDeallocationCondition())
@@ -49,13 +49,13 @@ void WPARCLST_fn_vDestroy(struct WP_tdstListOfArc_ *hList)
     }
 }
 
-void __cdecl WPARCLST_fn_vAdd(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode,
+void __cdecl WPARCLST_fn_vAdd(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode,
                               long lWeight, unsigned long ulCapability)
 {
-    struct WP_tdstArc_* hNewArc;
+    WP_tdHandleOfArc hNewArc;
     signed char bOK = 0;
     int i;
-    struct WP_tdstArc_* hElement;
+    WP_tdHandleOfArc hElement;
 
     if (hListOfArc) {
         LST2_M_DynamicForEachElementOf(&hListOfArc->m_hArc, hElement, i)
@@ -78,7 +78,7 @@ void __cdecl WPARCLST_fn_vAdd(struct WP_tdstListOfArc_* hListOfArc, struct WP_td
     }
 }
 
-int WPARCLST_fn_lChangeCapabilities(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode, unsigned int ulCapability, int lValue)
+int WPARCLST_fn_lChangeCapabilities(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, unsigned int ulCapability, int lValue)
 {
     struct WP_tdstArc_* param0;
 
@@ -112,9 +112,9 @@ int WPARCLST_fn_lChangeCapabilities(struct WP_tdstListOfArc_* hListOfArc, struct
     return -1;
 }
 
-int WPARCLST_fn_lGetCapabilities(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode, unsigned long * p_ulCapability)
+int WPARCLST_fn_lGetCapabilities(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, unsigned long * p_ulCapability)
 {
-    struct WP_tdstArc_* hElement;
+    WP_tdHandleOfArc hElement;
 
     if (hListOfArc && hNode)
     {
@@ -130,9 +130,9 @@ int WPARCLST_fn_lGetCapabilities(struct WP_tdstListOfArc_* hListOfArc, struct WP
     return -1;
 }
 
-int WPARCLST_fn_lChangeWeight(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode, int lWeight)
+int WPARCLST_fn_lChangeWeight(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, int lWeight)
 {
-    struct WP_tdstArc_* hElement;
+    WP_tdHandleOfArc hElement;
     if (hListOfArc && hNode) {
         hElement = hListOfArc->m_hArc.hFirstElementDyn;
         if (hElement) {
@@ -148,9 +148,9 @@ int WPARCLST_fn_lChangeWeight(struct WP_tdstListOfArc_* hListOfArc, struct WP_td
     return -1;
 }
 
-int WPARCLST_fn_lGetWeight(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode, long * p_lWeight)
+int WPARCLST_fn_lGetWeight(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, long * p_lWeight)
 {
-    struct WP_tdstArc_* hElement;
+    WP_tdHandleOfArc hElement;
     if (hListOfArc && hNode) {
         hElement = hListOfArc->m_hArc.hFirstElementDyn;
         if (hElement) {
@@ -166,9 +166,9 @@ int WPARCLST_fn_lGetWeight(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstG
     return -1;
 }
 
-struct WP_tdstArc_ *WPARC_CreateArc(struct WP_tdstGraphNode_ *hNode, long lWeight, unsigned long ulCapability)
+struct WP_tdstArc_ *WPARC_CreateArc(WP_tdhGraphNode hNode, long lWeight, unsigned long ulCapability)
 {
-    struct WP_tdstArc_ *hNewArc;
+    WP_tdHandleOfArc hNewArc;
 
     WPG_fn_vSetAllocMode();
     hNewArc = (struct WP_tdstArc_ *)HMU_fn_p_vMalloc(sizeof(struct WP_tdstArc_), 1);
@@ -186,7 +186,7 @@ struct WP_tdstArc_ *WPARC_CreateArc(struct WP_tdstGraphNode_ *hNode, long lWeigh
     return (hNewArc);
 }
 
-void WPARC_fn_vDestroyArc(struct WP_tdstArc_ *hArc)
+void WPARC_fn_vDestroyArc(WP_tdHandleOfArc hArc)
 {
     WPG_fn_vSetAllocMode();
     if (hArc != NULL)

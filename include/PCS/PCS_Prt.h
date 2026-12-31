@@ -1,12 +1,13 @@
 #ifndef __PCS_PCS_PRT_H__
 #define __PCS_PCS_PRT_H__
+#include "HDL.h"
 
 struct COL_tdstCollideObject_;
 struct tdstPhysicalCollSet_;
 
-struct COL_tdstCollideObject_* PCS_fn_hGetZdeGeoObjOfPhysicalCollSet(struct tdstPhysicalCollSet_* _hPhyCollSet);
-struct COL_tdstCollideObject_* PCS_fn_hGetZdmGeoObjOfPhysicalCollSet(struct tdstPhysicalCollSet_* _hPhyCollSet);
-struct COL_tdstCollideObject_* PCS_fn_hGetZdrGeoObjOfPhysicalCollSet(struct tdstPhysicalCollSet_* _hPhyCollSet);
-struct COL_tdstCollideObject_* PCS_fn_hGetZddGeoObjOfPhysicalCollSet(struct tdstPhysicalCollSet_* _hPhyCollSet);
+struct COL_tdstCollideObject_* PCS_fn_hGetZdeGeoObjOfPhysicalCollSet(PCS_tdxHandleToPhysicalCollSet _hPhyCollSet);
+struct COL_tdstCollideObject_* PCS_fn_hGetZdmGeoObjOfPhysicalCollSet(PCS_tdxHandleToPhysicalCollSet _hPhyCollSet);
+struct COL_tdstCollideObject_* PCS_fn_hGetZdrGeoObjOfPhysicalCollSet(PCS_tdxHandleToPhysicalCollSet _hPhyCollSet);
+struct COL_tdstCollideObject_* PCS_fn_hGetZddGeoObjOfPhysicalCollSet(PCS_tdxHandleToPhysicalCollSet _hPhyCollSet);
 
 #endif

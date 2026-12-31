@@ -54,26 +54,26 @@ int g_MaxLinePerChapter = 0;
 float g_DistanceActMin = 0.0f;
 float g_DistanceActMax = 0.0f;
 unsigned char g_ucDisplayWaypoints = 0;
-struct HIE_tdstSuperObject_* g_hCharacterMaskedForResearch;
+HIE_tdxHandleToSuperObject g_hCharacterMaskedForResearch;
 char g_CreditsPath[256];
 char** g_ppCreditsCurrentChapter;
-struct HIE_tdstSuperObject_* g_hSuperObjectHit;
+HIE_tdxHandleToSuperObject g_hSuperObjectHit;
 struct MTH3D_tdstVector_ g_stCollideResultVector;
 struct MTH3D_tdstVector_ g_stCollideResultPoint;
 struct MTH3D_tdstVector_ g_stCollideParameterVector;
 struct MTH3D_tdstVector_ g_stCollideParameterPoint;
 
-void fn_vComputeCollideResult(struct HIE_tdstSuperObject_ *hSender)
+void fn_vComputeCollideResult(HIE_tdxHandleToSuperObject hSender)
 {
-    struct HIE_tdstSuperObject_ *hSuperObjectHit;
-    struct SECT_tdstListOfSOCharacters_* hCharacterList;
-    struct HIE_tdstSuperObject_ *hSector1;
-    struct SECT_tdstListOfSOSectorsInGraphicInteraction_* hList;
-    struct HIE_tdstSuperObject_ *hSector;
+    HIE_tdxHandleToSuperObject hSuperObjectHit;
+    SECT_tdxHandleOfElementLstCharacter hCharacterList;
+    HIE_tdxHandleToSuperObject hSector1;
+    SECT_tdxHandleOfElementLstGraphicInteraction hList;
+    HIE_tdxHandleToSuperObject hSector;
     long i;
-    struct GMT_tdstCollideMaterial_ *hColMatHit = NULL;
-    struct SECT_tdstListOfSOSectorsInActivityInteraction_* hInterList;
-    struct HIE_tdstSuperObject_ *hCurrentPerso;
+    GMT_tdxHandleToCollideMaterial hColMatHit = NULL;
+    SECT_tdxHandleOfElementLstActivityInteraction hInterList;
+    HIE_tdxHandleToSuperObject hCurrentPerso;
 
     MTH3D_M_vNullVector(&g_stCollideResultPoint);
     MTH3D_M_vNullVector(&g_stCollideResultVector);
@@ -125,7 +125,7 @@ void fn_vComputeCollideResult(struct HIE_tdstSuperObject_ *hSender)
     for (i = LST2_M_StaticGetNumberOfElements(&hSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction), hInterList = LST2_M_StaticGetFirstElement(&hSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction); i > 0; i--, hInterList = LST2_M_StaticGetNextElement(hInterList))
     {
         struct MTH3D_tdstVector_ stMin, stMax;
-        struct SECT_tdstSector_ *hSectorObject;
+        SECT_tdxHandleOfSectorObject hSectorObject;
 
         hSector1 = hInterList->hPointerOfSectorSO;
         hSectorObject = hSector1->hLinkedObject.p_stSector;
@@ -202,10 +202,10 @@ unsigned short __cdecl fn_xMaskOfObstacle(struct DNM_stObstacle *_p_stObstacle)
 {
     if (_p_stObstacle != (void *)0)
     {
-        struct GMT_tdstGameMaterial_* hGameMaterial = DNM_M_hObstacleGetCollidedMaterial(_p_stObstacle);
+        GMT_tdxHandleToGameMaterial hGameMaterial = DNM_M_hObstacleGetCollidedMaterial(_p_stObstacle);
         if (GMT_fn_b_ulIsValid(hGameMaterial))
         {
-            struct GMT_tdstCollideMaterial_* hMaterialCollide = GMT_fn_hGetCollideMaterial(hGameMaterial);
+            GMT_tdxHandleToCollideMaterial hMaterialCollide = GMT_fn_hGetCollideMaterial(hGameMaterial);
             if (hMaterialCollide != 0 && hMaterialCollide != (struct GMT_tdstCollideMaterial_*)-1)
                 return GMT_fn_hGetCollideMaterialIdentifier(hMaterialCollide);
         }
@@ -290,7 +290,7 @@ struct tdstNodeInterpret_* fn_p_stDistanceToPersoCenter(
 	struct MTH3D_tdstVector_				stCenter2, *p_stCenter2;
 	struct MTH3D_tdstVector_				stVect;
 	struct HIE_tdstSuperObject_ *		p_SuperObjTarget;
-	struct HIE_tdstSuperObject_ * hNewSuperObjPerso;
+	HIE_tdxHandleToSuperObject hNewSuperObjPerso;
 	fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId),p_SuperObjPerso,&hNewSuperObjPerso);
 	M_EvalNextParameter(p_stValue);
 	p_SuperObjTarget=M_GetSetParam_p_stSupObjValue(p_stValue);
@@ -323,7 +323,7 @@ struct tdstNodeInterpret_* fn_p_stDistanceToPerso(
     struct HIE_tdstSuperObject_  *p_SuperObjTarget;
     struct MTH3D_tdstVector_     *p_stTargetPos, *p_stPersoPos;
 
-    struct HIE_tdstSuperObject_  *hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId),p_SuperObjPerso,&hNewSuperObjPerso);
 
     M_EvalNextParameter(p_stValue);
@@ -345,7 +345,7 @@ struct tdstNodeInterpret_* fn_p_stDistanceToPerso(
 
 struct tdstNodeInterpret_* fn_p_stGetPersoAbsolutePosition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     enum tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
 
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
@@ -377,9 +377,9 @@ struct tdstNodeInterpret_ *fn_p_stBezierBt3WP(struct HIE_tdstSuperObject_ *p_Sup
     unsigned char ucVarId1;
     unsigned char ucVarId2;
     struct AI_tdstMind_ *p_stMind;
-    struct WP_tdstWayPoint_ *hPrevious;
-    struct WP_tdstWayPoint_ *hCurrent;
-    struct WP_tdstWayPoint_ *hNext;
+    WP_tdhWayPoint hPrevious;
+    WP_tdhWayPoint hCurrent;
+    WP_tdhWayPoint hNext;
     struct MTH3D_tdstVector_ stPosPrevious;
     struct MTH3D_tdstVector_ stP0;
     struct MTH3D_tdstVector_ stP1;
@@ -394,7 +394,7 @@ struct tdstNodeInterpret_ *fn_p_stBezierBt3WP(struct HIE_tdstSuperObject_ *p_Sup
     MTH_tdxReal xIncrementStepOfU;
     struct MTH3D_tdstVector_ stResult;
     struct MTH3D_tdstVector_ stDirection;
-    struct HIE_tdstSuperObject_ *hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
 
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
 
@@ -482,9 +482,9 @@ struct tdstNodeInterpret_ *fn_p_stInterpolationBt3WP(struct HIE_tdstSuperObject_
 	MTH_tdxReal xRadiusNext;
 	struct MTH3D_tdstVector_ stRadiusVec;
 	struct MTH3D_tdstVector_ stProjectedPos;
-	struct WP_tdstWayPoint_ *hPrevious;
-	struct WP_tdstWayPoint_ *hCurrent;
-	struct WP_tdstWayPoint_ *hNext;
+	WP_tdhWayPoint hPrevious;
+	WP_tdhWayPoint hCurrent;
+	WP_tdhWayPoint hNext;
 	struct MTH3D_tdstVector_ stV1;
 	struct MTH3D_tdstVector_ stPV1;
 	struct MTH3D_tdstVector_ stV2;
@@ -503,7 +503,7 @@ struct tdstNodeInterpret_ *fn_p_stInterpolationBt3WP(struct HIE_tdstSuperObject_
 	unsigned char ucVarId2;
 	ACP_tdxBool bWpAreAligned;
 	struct AI_tdstMind_ *p_stMind;
-	struct HIE_tdstSuperObject_ *hNewSuperObjPerso;
+	HIE_tdxHandleToSuperObject hNewSuperObjPerso;
 	struct MTH3D_tdstVector_ *p_stCharPos;
 	struct MTH3D_tdstVector_ stP1;
 	struct MTH3D_tdstVector_ stP2;
@@ -709,7 +709,7 @@ struct tdstNodeInterpret_ *fn_p_stInterpolationBt3WP(struct HIE_tdstSuperObject_
 
 struct tdstNodeInterpret_* fn_p_stGetWpAbsolutePosition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    struct WP_tdstWayPoint_* hWP;
+    WP_tdhWayPoint hWP;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     hWP = p_stValue->uDummy.uParam.m_hWayPoint;
@@ -738,7 +738,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stDistanceFunction(
     enum tdeFuncId_       eFuncId = M_eFuncIdInterpret(p_stTree-1);
     unsigned char         ucFlags;
     MTH_tdxReal           xReal = 0.0f;
-    struct HIE_tdstSuperObject_  *hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
 
     fn_vGetUltraOperatorPerso(
         fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
@@ -759,7 +759,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stDistanceFunction(
         {
             struct MTH3D_tdstVector_     stVector1, stVector2;
             MTH_tdxReal          xAngleEnd, xAngleStart, xDeltaAngle;
-            struct HIE_tdstSuperObject_ *hAimedPerso;
+            HIE_tdxHandleToSuperObject hAimedPerso;
 
             p_stTree    = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
             hAimedPerso = M_GetSetParam_p_stSupObjValue(p_stValue);
@@ -1029,7 +1029,7 @@ struct tdstNodeInterpret_* fn_p_stMathFunctionReal(
 
 struct tdstNodeInterpret_* fn_p_stLocalToGlobal(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     enum tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
 
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
@@ -1046,7 +1046,7 @@ struct tdstNodeInterpret_* fn_p_stDummyFunction(struct HIE_tdstSuperObject_* p_S
 struct tdstNodeInterpret_* fn_p_stGlobalToLocal(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     struct MAT_tdstTransformation_ stInvertRotation;
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     enum tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
 
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
@@ -1330,8 +1330,8 @@ struct tdstNodeInterpret_* fn_p_stListFunction(struct HIE_tdstSuperObject_* p_Su
 
 struct tdstNodeInterpret_ *fn_p_stInputFunction(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {
-	struct IPT_tdstEntryElement_ *hJoystickAxeX;
-	struct IPT_tdstEntryElement_ *hJoystickAxeY;
+	IPT_tdxHandleToEntryElement hJoystickAxeX;
+	IPT_tdxHandleToEntryElement hJoystickAxeY;
 	enum tdeFuncId_ eFuncId;
 
 	eFuncId = M_eFuncIdInterpret(p_stTree-1);
@@ -1340,7 +1340,7 @@ struct tdstNodeInterpret_ *fn_p_stInputFunction(struct HIE_tdstSuperObject_ *p_S
 	{
 	case eFunc_PAD2_GetLongDescValue:
 	{
-		struct IPT_tdstEntryElement_ *hEntryElement;
+		IPT_tdxHandleToEntryElement hEntryElement;
 
 		M_EvalNextParameter(p_stValue);
 		hEntryElement = (struct IPT_tdstEntryElement_*)M_GetSetParam_lValue(p_stValue);
@@ -1510,11 +1510,11 @@ struct tdstNodeInterpret_ *fn_p_stReturn97512(struct HIE_tdstSuperObject_ *p_Sup
 struct tdstNodeInterpret_* fn_p_stGameMaterialFunction(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     unsigned short xMask;
-    struct GMT_tdstCollideMaterial_* hMaterialCollide;
-    struct tdstBrain_* hBrain;
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    GMT_tdxHandleToCollideMaterial hMaterialCollide;
+    MS_tdxHandleToBrain hBrain;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     struct DNM_stReport* p_stDynamReport;
-    struct GMT_tdstGameMaterial_* hGameMaterial;
+    GMT_tdxHandleToGameMaterial hGameMaterial;
     enum tdeFuncId_ eFuncId;
 
     hGameMaterial = (struct GMT_tdstGameMaterial_*)0xcdcdcdcd;
@@ -1560,7 +1560,7 @@ struct tdstNodeInterpret_* fn_p_stGameMaterialFunction(struct HIE_tdstSuperObjec
 struct tdstNodeInterpret_* fn_p_stVisualMaterialFunction(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {
 	enum tdeFuncId_ eFuncId;
-	struct GLI_tdstMaterial_ *hVisualMaterial;
+	ACP_tdxHandleOfMaterial hVisualMaterial;
 	struct GEO_tdstColor_ stColor;
 	long lValue;
 	float fU;
@@ -1811,7 +1811,7 @@ int fn_lAddColor(int color1, int color2)
 struct tdstNodeInterpret_* fn_p_st_SPO_GetDrawFlag(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     int lBit;
-    struct HIE_tdstSuperObject_* hSpo;
+    HIE_tdxHandleToSuperObject hSpo;
     int lReturn;
     struct tdstGetSetParam_ stParam;
 
@@ -1841,14 +1841,14 @@ void fn_vReInitAllDynamicActors(void)
     fn_vReinitActors(gp_stInactiveDynamicWorld);
 }
 
-void fn_vReinitActors(struct HIE_tdstSuperObject_* hSuperObj)
+void fn_vReinitActors(HIE_tdxHandleToSuperObject hSuperObj)
 {
-    struct HIE_tdstSuperObject_* hChild;
-    struct HIE_tdstSuperObject_* hNextChild;
+    HIE_tdxHandleToSuperObject hChild;
+    HIE_tdxHandleToSuperObject hNextChild;
 
     if (hSuperObj->ulTypeOfLinkedObject == HIE_C_ulActor)
     {
-        struct tdstBrain_* hBrain = ((hSuperObj->ulTypeOfLinkedObject != HIE_C_ulActor) ? NULL : hSuperObj->hLinkedObject.p_stCharacter)->h_Brain; if (hBrain)
+        MS_tdxHandleToBrain hBrain = ((hSuperObj->ulTypeOfLinkedObject != HIE_C_ulActor) ? NULL : hSuperObj->hLinkedObject.p_stCharacter)->h_Brain; if (hBrain)
             fn_vReinitAIWithFlags(hBrain->p_stMind, 0);
     }
     else
@@ -1887,8 +1887,8 @@ int fn_iGetActiveMainActors(struct HIE_tdstSuperObject_ **pp_SuperObjArray)
 {
     struct tdstEngineObject_ *p_stEngObj;
     int i;
-    struct HIE_tdstSuperObject_ *hMainChar;
-    struct tdstNodeMainCharacter_ * hMCN;
+    HIE_tdxHandleToSuperObject hMainChar;
+    MC_tdxHandleToMainCharacterNode hMCN;
     for (i = 0; i < 4; i++)
         pp_SuperObjArray[i] = NULL;
     i = 0;

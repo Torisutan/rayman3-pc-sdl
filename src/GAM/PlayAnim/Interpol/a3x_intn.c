@@ -16,7 +16,7 @@
 #include "LDR/Specif/u_memory.h"
 
 __inline unsigned int fn_ulFrameFromFloat(MTH_tdxReal xFrame);
-__inline void MAT_fn_vSetTranslationSub(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB);
+__inline void MAT_fn_vSetTranslationSub(POS_tdxHandleToPosition _hMatrix, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB);
 
 typedef signed short	tdxSShortQuater4[4];
 
@@ -28,14 +28,14 @@ __inline unsigned int fn_ulFrameFromFloat(MTH_tdxReal xFrame)
     return (unsigned int)(MTH_tdllInteger)xFrame;
 }
 
-__inline void MAT_fn_vSetTranslationSub(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
+__inline void MAT_fn_vSetTranslationSub(POS_tdxHandleToPosition _hMatrix, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
     struct MTH3D_tdstVector_ stTranslation;
     MTH3D_M_vSubVector(&stTranslation, _p_stA, _p_stB);
     MAT_M_vSetTranslation(_hMatrix, &stTranslation);
 }
 
-struct tdstEvent_* fn_p_GetEventsAddress(struct tdstAnim3d_* _p_stAnim3d, int _lFrame, struct tdstObjectsTablesList_* _hObjectsTable)
+struct tdstEvent_* fn_p_GetEventsAddress(struct tdstAnim3d_* _p_stAnim3d, int _lFrame, tdxHandleToObjectsTablesList _hObjectsTable)
 {
     return _p_stAnim3d->d_stAnimEvent;
 }
@@ -988,7 +988,7 @@ void fn_v_MergePositions(struct tdstChannel_* p_stChannel, struct tdstAChannel_*
     }
     else
     {
-        struct MAT_tdstTransformation_* hMatrix = p_stCurrentChannel->hSupObject->hLocalMatrix;
+        POS_tdxHandleToPosition hMatrix = p_stCurrentChannel->hSupObject->hLocalMatrix;
         MAT_M_vSetTranslation(hMatrix, &stVector);
     }
 }
@@ -999,7 +999,7 @@ void fn_vComputeFinalFrameMatrix(struct HIE_tdstSuperObject_* p_stSuperObject, s
     unsigned short uwCnt1;
     struct tdstA3dGENERAL_* p_stCurrentA3dGENERAL;
     struct tdstChannel_* p_stCurrentChannel;
-    struct tdstAChannel_* hArrayOfChannels;
+    CHN_tdxHandleToChannel hArrayOfChannels;
     unsigned short uwT_NTTO;
     ACP_tdxBool bHierarchized;
 
@@ -1040,7 +1040,7 @@ void fn_vComputeFinalFrameMatrixForInterAnim(struct HIE_tdstSuperObject_* p_stSu
     unsigned short uwPreviousT_NTTO;
     unsigned short uwCnt1;
     ACP_tdxBool bHierarchized;
-    struct tdstAChannel_* hArrayOfChannels;
+    CHN_tdxHandleToChannel hArrayOfChannels;
 
     hArrayOfChannels = p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->hArrayOfChannels;
 

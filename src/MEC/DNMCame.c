@@ -269,7 +269,7 @@ MTH_tdxReal DNM_fn_xDynamicsCameraAngleParsing(MTH_tdxReal _xSpeed, MTH_tdxReal 
 
 struct DNM_stDynamics * __cdecl DNM_p_stDynamicsCameraParsing (
 	struct DNM_stDynamics *_p_stDynamics,
-	struct HIE_tdstSuperObject_* _h_SupObj,
+	HIE_tdxHandleToSuperObject _h_SupObj,
 	struct DNM_stParsingDatas *_p_stExternData,
 	DNM_tdxHandleToMecIdentityCard _h_MecIdCard,
 	MTH_tdxReal _xDT)
@@ -428,8 +428,8 @@ long CAM_lHaveITakeSThgIntoTheMug(
 	long lCollision;
 	struct DNM_stMecObstacle *p_stObstacle;
 	struct DNM_stMecObstacle *p_stReturnObstacle = NULL;
-	struct GMT_tdstGameMaterial_* hGameMat;
-	struct GMT_tdstCollideMaterial_* hCollMat;
+	GMT_tdxHandleToGameMaterial hGameMat;
+	GMT_tdxHandleToCollideMaterial hCollMat;
 	GMT_tdxMask xCollMask;
 	ACP_tdxBool bWater;
 	signed char bLessDetected = 0;
@@ -529,7 +529,7 @@ struct DNM_stMecObstacle * __cdecl DNM_p_stObstacleCameraObstacle (
 	struct DNM_stMecObstacle *_p_stObstacle,
 	struct DNM_stDynamics *_p_stDynamics,
 	struct DNM_stParsingDatas *_p_stExternData,
-	struct HIE_tdstSuperObject_ *_hSupObj,
+	HIE_tdxHandleToSuperObject _hSupObj,
 	struct MTH3D_tdstVector_ *_p_stWantedPosition,
 	struct MTH3D_tdstVector_ *_p_stNewPosition,
 	MTH_tdxReal _xDT)
@@ -758,7 +758,7 @@ struct DNM_stMecObstacle * __cdecl DNM_p_stObstacleCameraObstacle (
 	return _p_stObstacle;
 }
 
-void __cdecl CAM_fn_vComputeCameraSystemAxis (struct DNM_stDynamics *_p_stDynamics, struct HIE_tdstSuperObject_* _h_SupObj, struct MTH3D_tdstVector_ *_p_stNewPosition, struct MTH3D_tdstVector_ *_p_stNewTarget, struct MTH3D_tdstVector_ *_p_stAxisX, struct MTH3D_tdstVector_ *_p_stAxisY, struct MTH3D_tdstVector_ *_p_stAxisZ)
+void __cdecl CAM_fn_vComputeCameraSystemAxis (struct DNM_stDynamics *_p_stDynamics, HIE_tdxHandleToSuperObject _h_SupObj, struct MTH3D_tdstVector_ *_p_stNewPosition, struct MTH3D_tdstVector_ *_p_stNewTarget, struct MTH3D_tdstVector_ *_p_stAxisX, struct MTH3D_tdstVector_ *_p_stAxisY, struct MTH3D_tdstVector_ *_p_stAxisZ)
 {
     struct MTH3D_tdstVector_ stYVector;
 
@@ -790,13 +790,13 @@ void __cdecl CAM_fn_vComputeCameraSystemAxis (struct DNM_stDynamics *_p_stDynami
 struct DNM_stDynamics * __cdecl DNM_p_stDynamicsCameraUpdate (
 	struct DNM_stDynamics *_p_stDynamics,
 	struct DNM_stParsingDatas *_p_stExternData,
-	struct HIE_tdstSuperObject_ *_h_SupObj,
+	HIE_tdxHandleToSuperObject _h_SupObj,
 	struct DNM_stMecObstacle *_p_stObstacle,
 	struct MTH3D_tdstVector_ *_p_stNewPosition,
 	struct MTH3D_tdstVector_ *_p_stNewTarget)
 {
 	struct MTH3D_tdstVector_ stXVector, stYVector, stZVector;
-	struct MAT_tdstTransformation_* hMatrix;
+	POS_tdxHandleToPosition hMatrix;
 	struct stMACDPID *p_stMACDPID;
 
 	(void)_p_stExternData;
@@ -823,7 +823,7 @@ struct DNM_stDynamics * __cdecl DNM_p_stDynamicsCameraUpdate (
 
 struct DNM_stDynamics * __cdecl DNM_p_stDynamicsCameraMechanics(
     struct DNM_stDynamics *_p_stDynamics,
-    struct HIE_tdstSuperObject_ *_hSupObj,
+    HIE_tdxHandleToSuperObject _hSupObj,
     struct DNM_stParsingDatas *_p_stParsingDatas,
     DNM_tdxHandleToMecIdentityCard _h_MecIdCard,
     MTH_tdxReal _xDT)

@@ -1,6 +1,7 @@
 #ifndef __GLI_SPECIF_PC_QUADS_H__
 #define __GLI_SPECIF_PC_QUADS_H__
 
+#include "HDL.h"
 #include "GLI/Specif/PC_DrawList.h"
 #include "GLI/Specif/d3d8.h"
 #include "MTH/MTH3d.h"
@@ -10,7 +11,7 @@ struct GLD_tdstViewportAttributes_;
 struct GLI_tdstMaterial_;
 struct MAT_tdstTransformation_;
 
-extern struct GLI_tdstMaterial_ *GLI_g_hQuadMaterial;
+extern ACP_tdxHandleOfMaterial GLI_g_hQuadMaterial;
 extern GLI_tdstSpriteVertex *GLI_g_p_stQuadVertex;
 extern GLI_tdstSpriteVertex *GLI_g_p_stQuadVertices;
 extern struct MTH3D_tdstVector_ GLI_g_stXVect;

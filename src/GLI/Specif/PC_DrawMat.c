@@ -312,8 +312,8 @@ static void GLI_vSelectMaterial(void)
 static void GLI_vSetMaterialColors(unsigned long ulColor, MTH_tdxReal xAlpha)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
-    struct GLI_tdstMaterial_ *hMaterial = p_stGlobals->hCurrentMaterial;
-    struct GLI_tdstTexture_ *hTexture = hMaterial->a_stMultiMaterial[0].pst_Texture;
+    ACP_tdxHandleOfMaterial hMaterial = p_stGlobals->hCurrentMaterial;
+    ACP_tdxHandleOfTexture hTexture = hMaterial->a_stMultiMaterial[0].pst_Texture;
 
     if (hTexture && (hTexture->ulTextureCaps & GLI_C_ulTextureUsesAmbient))
         ulColor = (ulColor & 0xFF000000) | GLI_M_ulColor(0, hMaterial->stAmbient.xR * 255.0f, hMaterial->stAmbient.xG * 255.0f, hMaterial->stAmbient.xB * 255.0f);

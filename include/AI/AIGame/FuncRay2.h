@@ -1,6 +1,7 @@
 #ifndef __AI_AIGAME_FUNCRAY2_H__
 #define __AI_AIGAME_FUNCRAY2_H__
 
+#include "HDL.h"
 #include "acp_base.h"
 #include "MTH/MTH_Real.h"
 #include "AI/AIGame/EnumFunc.h"
@@ -34,11 +35,11 @@ enum tdeMagicBox_
 
 extern float g_DistanceActMax;
 extern float g_DistanceActMin;
-extern struct HIE_tdstSuperObject_* g_hCharacterMaskedForResearch;
+extern HIE_tdxHandleToSuperObject g_hCharacterMaskedForResearch;
 
 int fn_bAutoSaveFinished(void);
-struct HIE_tdstSuperObject_* fn_hGetClosestPersoInSector(struct HIE_tdstSuperObject_* _hCloserSO, MTH_tdxReal * _p_xBestDist, MTH_tdxReal * _p_xPrevWeight, struct HIE_tdstSuperObject_* _hMe, struct MTH3D_tdstVector_* _p_stMyVector, struct MTH3D_tdstVector_* _p_stActorSighting, struct MAT_tdstTransformation_* _p_stGlobToPerso, struct HIE_tdstSuperObject_* _hSector, unsigned int _ulFilterCustomBits, MTH_tdxReal _xXWeight, float _x2DWeight, float _x3DWeight, unsigned short _xMask, MTH_tdxReal _xCosXoY, MTH_tdxReal _xCosYoZ, struct tdstFamilyList_* _hFamily, enum tdeFuncId_ _eFuncId);
-struct HIE_tdstSuperObject_* fn_hGetNearestActorInSectorWithAnyCustombit(struct HIE_tdstSuperObject_* _hMe, struct HIE_tdstSuperObject_* _hSector, unsigned int _ulFilterCustomBits, enum tdeFuncId_ _eFuncId);
+HIE_tdxHandleToSuperObject fn_hGetClosestPersoInSector(HIE_tdxHandleToSuperObject _hCloserSO, MTH_tdxReal * _p_xBestDist, MTH_tdxReal * _p_xPrevWeight, HIE_tdxHandleToSuperObject _hMe, struct MTH3D_tdstVector_* _p_stMyVector, struct MTH3D_tdstVector_* _p_stActorSighting, struct MAT_tdstTransformation_* _p_stGlobToPerso, HIE_tdxHandleToSuperObject _hSector, unsigned int _ulFilterCustomBits, MTH_tdxReal _xXWeight, float _x2DWeight, float _x3DWeight, unsigned short _xMask, MTH_tdxReal _xCosXoY, MTH_tdxReal _xCosYoZ, tdxHandleToFamilyList _hFamily, enum tdeFuncId_ _eFuncId);
+HIE_tdxHandleToSuperObject fn_hGetNearestActorInSectorWithAnyCustombit(HIE_tdxHandleToSuperObject _hMe, HIE_tdxHandleToSuperObject _hSector, unsigned int _ulFilterCustomBits, enum tdeFuncId_ _eFuncId);
 struct tdstNodeInterpret_* fn_p_stCINEGetGenerateEvent(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 struct tdstNodeInterpret_* fn_p_stCapabilityFunction(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 struct tdstNodeInterpret_* fn_p_stCloserAndCollisionWPInGraph(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
@@ -74,8 +75,8 @@ struct tdstNodeInterpret_* fn_p_stWayFunction(struct HIE_tdstSuperObject_* p_Sup
 unsigned char fn_vGetZoneCenter(struct COL_tdstCollideObject_* _hGeoObj, struct MTH3D_tdstVector_* _hZoneCenter);
 void fn_vInitDistanceAct(void);
 void fn_vInitRecherchePerso(void);
-void fn_vInternGetZDxCenter(struct HIE_tdstSuperObject_* _hCharacter, unsigned short _xMask, unsigned char _ucZoneType, ACP_tdxBool _bInGlobalCoordinates, struct MTH3D_tdstVector_* _p_stReturnVector);
-void fn_vSetCharacterMaskedForResearch(struct HIE_tdstSuperObject_* hCharacter);
+void fn_vInternGetZDxCenter(HIE_tdxHandleToSuperObject _hCharacter, unsigned short _xMask, unsigned char _ucZoneType, ACP_tdxBool _bInGlobalCoordinates, struct MTH3D_tdstVector_* _p_stReturnVector);
+void fn_vSetCharacterMaskedForResearch(HIE_tdxHandleToSuperObject hCharacter);
 void fn_vSetDistanceActMax(MTH_tdxReal xDistACT);
 void fn_vSetDistanceActMin(MTH_tdxReal xDistACT);
 

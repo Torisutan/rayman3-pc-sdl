@@ -88,8 +88,8 @@ void __cdecl MMG_PC_fn_vTamperRandomEntry(void)
     struct HIE_tdstSuperObject_ *p_stNode;
     struct HIE_tdstSuperObject_ *p_stRoot;
     struct tdstEngineObject_ *p_stObj;
-    struct tdstStandardGame_* hStdGame;
-    struct tdstBrain_* hBrain;
+    MS_tdxHandleToStandardGame hStdGame;
+    MS_tdxHandleToBrain hBrain;
     struct AI_tdstMind_ *p_stMind;
     int iLeft;
 
@@ -200,7 +200,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stMiscUltraProcedure(
     enum tdeProcedureId_  eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
     struct tdstGetSetParam_    stParam;
 
-    struct HIE_tdstSuperObject_  *hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId),p_SuperObjPerso,&hNewSuperObjPerso);
 
     switch(eProcedureId)
@@ -249,7 +249,7 @@ struct tdstNodeInterpret_* fn_p_stMiscNoProcedure(struct HIE_tdstSuperObject_* p
 {
     void* hMecIdCard;
     struct DNM_stDynamics* p_stDynamics;
-    struct tdstDynam_* h_Dynam;
+    MS_tdxHandleToDynam h_Dynam;
     struct tdstComport_* p_stComport;
     struct tdstIntelligence_* p_stIntelligence;
     enum tdeProcedureId_ eProcedureId;
@@ -373,11 +373,11 @@ struct tdstNodeInterpret_ *fn_p_stMiscProcedure(struct HIE_tdstSuperObject_ *p_S
     struct tdstGetSetParam_ stValue;
     struct tdstEngineObject_ *p_stObj;
     ACP_tdxBool bFreeze;
-    struct tdstStandardGame_ *hStdGame;
+    MS_tdxHandleToStandardGame hStdGame;
     ACP_tdxBool bPlatform;
-    struct HIE_tdstSuperObject_ *hChild;
+    HIE_tdxHandleToSuperObject hChild;
     struct DNM_stDynamics *p_stDynamic;
-    struct tdstDynam_ *hDynam;
+    MS_tdxHandleToDynam hDynam;
     long lIndex;
     char *pMapName;
     M_EvalNextParameter(&stValue);
@@ -497,8 +497,8 @@ struct tdstNodeInterpret_* fn_p_stMiscMoreProcedure(struct HIE_tdstSuperObject_*
 struct tdstNodeInterpret_* fn_p_stDynamProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     unsigned int ulIndex;
-    struct tdstCineinfo_* hCineinfo;
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    MS_tdxHandleToCineinfo hCineinfo;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     enum tdeProcedureId_ eProcedureId;
 
     eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
@@ -744,9 +744,9 @@ struct tdstNodeInterpret_* fn_p_stListZDDZDEProcedure(struct HIE_tdstSuperObject
     return p_stTree;
 }
 
-void fn_vFillListWithAllPersoOfAFamilly(struct tdstList_* _p_stList, struct HIE_tdstSuperObject_* _hFather, struct tdstFamilyList_* _hFamily)
+void fn_vFillListWithAllPersoOfAFamilly(struct tdstList_* _p_stList, HIE_tdxHandleToSuperObject _hFather, tdxHandleToFamilyList _hFamily)
 {
-    struct HIE_tdstSuperObject_* hChild;
+    HIE_tdxHandleToSuperObject hChild;
 
     if (_p_stList->ucNbElt >= _p_stList->ucMaxSize)
         return;
@@ -756,10 +756,10 @@ void fn_vFillListWithAllPersoOfAFamilly(struct tdstList_* _p_stList, struct HIE_
         fn_vFillListWithAllPersoOfAFamilly(_p_stList, hChild, _hFamily);
 }
 
-void fn_vFillListWithAllPersoOfAModel(struct tdstList_* _p_stList, struct HIE_tdstSuperObject_* _hFather, struct AI_tdstAIModel_* _p_stModel)
+void fn_vFillListWithAllPersoOfAModel(struct tdstList_* _p_stList, HIE_tdxHandleToSuperObject _hFather, struct AI_tdstAIModel_* _p_stModel)
 {
-    struct tdstBrain_* hBrain;
-    struct HIE_tdstSuperObject_* hChild;
+    MS_tdxHandleToBrain hBrain;
+    HIE_tdxHandleToSuperObject hChild;
 
     if (_p_stList->ucNbElt >= _p_stList->ucMaxSize)
         return;
@@ -779,11 +779,11 @@ struct tdstNodeInterpret_* fn_p_stListProcedure(struct HIE_tdstSuperObject_* p_S
     struct tdstGetSetParam_ stParam2;
     enum tdeProcedureId_ eProcedureId;
     struct tdstList_* p_stList;
-    struct tdstFamilyList_* hFamily;
-    struct HIE_tdstSuperObject_* hPerso;
+    tdxHandleToFamilyList hFamily;
+    HIE_tdxHandleToSuperObject hPerso;
     struct AI_tdstAIModel_* p_stModel;
     unsigned char ucPos;
-    struct tdstBrain_* hBrain;
+    MS_tdxHandleToBrain hBrain;
 
     eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
 
@@ -929,7 +929,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stListEnsembleProcedure(
 
 struct tdstNodeInterpret_* fn_p_stLinkTableProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    struct tdstObjectsTablesList_* hTable;
+    tdxHandleToObjectsTablesList hTable;
     unsigned char ucObj1;
     enum tdeProcedureId_ eProcedureId;
     struct tdstGetSetParam_ stParam;
@@ -1001,9 +1001,9 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stBuildObjectTableFromTableAndStringProc
 			short wNbObjectsInTargetTable = 0, wNbObjectsInSourceTable = 0;
 			short wTargetObject = 0;
 
-			struct tdstObjectsTablesList_* hSourceObjectTable = M_GetSetParam_hObjectTable(&stParam);
+			tdxHandleToObjectsTablesList hSourceObjectTable = M_GetSetParam_hObjectTable(&stParam);
 
-			struct tdstObjectsTablesList_* hTargetObjectTable = fn_h3dDataGetCurrentObjectsTable(M_GetMSHandle(p_SuperObjPerso,3dData));
+			tdxHandleToObjectsTablesList hTargetObjectTable = fn_h3dDataGetCurrentObjectsTable(M_GetMSHandle(p_SuperObjPerso,3dData));
 			wNbObjectsInTargetTable = fn_uwGetObjectTableNumberOfelements(hTargetObjectTable);
 			wNbObjectsInSourceTable = fn_uwGetObjectTableNumberOfelements(hSourceObjectTable);
 
@@ -1090,7 +1090,7 @@ struct tdstNodeInterpret_* fn_p_stSaveGameProcedure(struct HIE_tdstSuperObject_*
 
 struct tdstNodeInterpret_* fn_p_stChangeActivationChannelProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     enum tdeProcedureId_ eProcedureId;
     unsigned short uwChannelNumber;
     struct tdstGetSetParam_ stParam;
@@ -1240,7 +1240,7 @@ struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTre
     enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
     MS_tdxHandleToMSLight h_MSLight = NULL;
 
-    struct HIE_tdstSuperObject_  *hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
 
     h_MSLight = M_GetEngineObject(hNewSuperObjPerso)->h_MSLight;
@@ -1524,8 +1524,8 @@ struct tdstNodeInterpret_* fn_p_stTurnProcedure(struct HIE_tdstSuperObject_* p_S
     MTH_tdxReal xAngleRad;
     enum tdeProcedureId_ eProcedureId;
     struct DNM_stDynamics* p_stDynamics;
-    struct tdstDynam_* hDynam;
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    MS_tdxHandleToDynam hDynam;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
 
     eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
@@ -1557,7 +1557,7 @@ struct tdstNodeInterpret_* fn_p_stTurnProcedure(struct HIE_tdstSuperObject_* p_S
 }
 
 void __cdecl fn_vUpdateSuperObjectAfter3DChanges(
-    struct HIE_tdstSuperObject_ *_p_SuperObj, struct MAT_tdstTransformation_ *_hGLobalMovedMatrix,
+    struct HIE_tdstSuperObject_ *_p_SuperObj, POS_tdxHandleToPosition _hGLobalMovedMatrix,
     struct MTH3D_tdstVector_ *_p_stNewPosition, ACP_tdxBool _bIsAnActor)
 {
 
@@ -1649,7 +1649,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stTurnPersoProcedure(
     struct HIE_tdstSuperObject_  *p_stAimedObject;
     struct MTH3D_tdstVector_      stVertexDirection, stVertex1;
     enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
-    struct HIE_tdstSuperObject_  *hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
 
@@ -1707,7 +1707,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stTurnPersoProcedure(
 struct tdstNodeInterpret_* fn_p_stChangeActionProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstGetSetParam_ stParam;
-    struct tdstState_ *h_WantedState;
+    tdxHandleToState h_WantedState;
     ACP_tdxBool bHandleSkippedEventsIfRelevant ;
     unsigned long ulNbFramesForMerging = 0;
     MTH_tdxReal xNLParameter = 0.0f;
@@ -1715,7 +1715,7 @@ struct tdstNodeInterpret_* fn_p_stChangeActionProcedure(struct HIE_tdstSuperObje
 
         enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
-        struct HIE_tdstSuperObject_ *hNewSuperObjPerso;
+        HIE_tdxHandleToSuperObject hNewSuperObjPerso;
         fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId),p_SuperObjPerso,&hNewSuperObjPerso);
 
     M_EvalNextParameter(&stParam);
@@ -1763,7 +1763,7 @@ struct tdstNodeInterpret_* fn_p_stChangeActionProcedure(struct HIE_tdstSuperObje
 
     if ( PLA_fn_bSetNewState ( hNewSuperObjPerso , h_WantedState , ( ACP_tdxBool ) ( eProcedureId == eProc_ChangeActionForce ) , bHandleSkippedEventsIfRelevant , FALSE , ulNbFramesForMerging , xNLParameter , bProportional ) )
     {
-        struct tdstDynam_* h_Dynam = M_GetMSHandle(hNewSuperObjPerso,Dynam);
+        MS_tdxHandleToDynam h_Dynam = M_GetMSHandle(hNewSuperObjPerso,Dynam);
 
     if ( h_Dynam )
     {
@@ -1790,8 +1790,8 @@ else
 struct tdstNodeInterpret_* fn_p_stChangeActionRandomProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     void* hIdCard;
-    struct tdstDynam_* h_Dynam;
-    struct tdstState_* h_WantedState;
+    MS_tdxHandleToDynam h_Dynam;
+    tdxHandleToState h_WantedState;
     struct DNM_stDynamics* p_stDynamics;
     struct tdstGetSetParam_ stParam;
 
@@ -1822,7 +1822,7 @@ struct tdstNodeInterpret_* fn_p_stChangeActionRandomProcedure(struct HIE_tdstSup
 
 struct tdstNodeInterpret_* fn_p_stDisplayProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     enum tdeProcedureId_ eProcedureId;
 
     eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
@@ -1843,7 +1843,7 @@ struct tdstNodeInterpret_* fn_p_stDisplayProcedure(struct HIE_tdstSuperObject_* 
     return p_stTree;
 }
 
-void fn_vUpdateCharacterSkinList(struct tdst3dData_* h_3dData, struct GLI_tdstMaterial_* hMaterial, ACP_tdxIndex _xSkinIndex)
+void fn_vUpdateCharacterSkinList(struct tdst3dData_* h_3dData, ACP_tdxHandleOfMaterial hMaterial, ACP_tdxIndex _xSkinIndex)
 {
     unsigned int i;
 
@@ -1865,11 +1865,11 @@ void fn_vUpdateCharacterSkinList(struct tdst3dData_* h_3dData, struct GLI_tdstMa
 
 struct tdstNodeInterpret_* fn_p_stSkinMaterialProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     ACP_tdxIndex xIndex;
     struct tdstGetSetParam_ stParam;
     enum tdeProcedureId_ eProcedureId;
-    static struct GLI_tdstMaterial_* hMaterial;
+    static ACP_tdxHandleOfMaterial hMaterial;
 
     eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
@@ -1899,8 +1899,8 @@ struct tdstNodeInterpret_* fn_p_stTransparenceProcedure(struct HIE_tdstSuperObje
     MTH_tdxReal xValue;
     int lValue;
     ACP_tdxBool bModule = 0;
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
-    struct HIE_tdstSuperObject_* hModule = NULL;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hModule = NULL;
     unsigned short uwChannelNumber;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
@@ -1969,7 +1969,7 @@ struct tdstNodeInterpret_* fn_p_stVisualMaterialProcedure(struct HIE_tdstSuperOb
 {
     enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
     struct tdstGetSetParam_ stParam;
-    struct GLI_tdstMaterial_* hVisualMaterial;
+    ACP_tdxHandleOfMaterial hVisualMaterial;
     struct tdstNodeInterpret_* p_stTreeOrg = p_stTree;
     struct GEO_tdstColor_ stColor;
     long lValue = 0;
@@ -2225,7 +2225,7 @@ struct tdstNodeInterpret_* fn_p_st_SPO_SetDrawFlag(struct HIE_tdstSuperObject_* 
     int lType;
     int lDrawMask;
     int lBit;
-    struct HIE_tdstSuperObject_* hSpo;
+    HIE_tdxHandleToSuperObject hSpo;
     struct tdstGetSetParam_ stParam;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -2269,7 +2269,7 @@ struct tdstNodeInterpret_* fn_p_st_ACT_SetDrawFlag(struct HIE_tdstSuperObject_* 
     int lType;
     int lDrawMask;
     int lBit;
-    struct HIE_tdstSuperObject_* hCharact;
+    HIE_tdxHandleToSuperObject hCharact;
     struct tdstGetSetParam_ stParam;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -2406,7 +2406,7 @@ struct tdstNodeInterpret_* fn_p_stAGOProcedure(struct HIE_tdstSuperObject_* p_Su
 	{
 		long NumeroVp;
 		long NumeroGauge;
-		struct GLI_tdstMaterial_ *hVisualMaterial1;
+		ACP_tdxHandleOfMaterial hVisualMaterial1;
 		struct MTH3D_tdstVector_ stV1, stV2;
 		MTH_tdxReal xNiveau, xTransparency;
 
@@ -2463,7 +2463,7 @@ struct tdstNodeInterpret_* fn_p_stAGOProcedure(struct HIE_tdstSuperObject_* p_Su
 
 	case eProc_LaunchAGO:
 	{
-		struct GLI_tdstMaterial_ *hVisualMaterial;
+		ACP_tdxHandleOfMaterial hVisualMaterial;
 		unsigned long PartType;
 		float fRate;
 
@@ -2533,7 +2533,7 @@ struct tdstNodeInterpret_* fn_p_stAGOProcedure(struct HIE_tdstSuperObject_* p_Su
 	{
 		unsigned int dwHandle;
 		unsigned int dwPartNumber;
-		struct GLI_tdstMaterial_ *hVisualMaterial;
+		ACP_tdxHandleOfMaterial hVisualMaterial;
 		M_EvalNextParameter(&stParam);
 		dwHandle = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(M_GetSetParam_xValue(&stParam)) : M_GetSetParam_lValue(&stParam);
 		M_EvalNextParameter(&stParam);
@@ -3136,7 +3136,7 @@ struct tdstNodeInterpret_* fn_p_stSetVSyncWait(struct HIE_tdstSuperObject_* p_Su
 struct tdstNodeInterpret_* fn_p_stBrainActivationProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     enum tdeProcedureId_ eProcedureId;
-    struct tdstBrain_* h_Brain;
+    MS_tdxHandleToBrain h_Brain;
     struct tdstGetSetParam_ stParam;
 
     eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
@@ -3186,7 +3186,7 @@ struct tdstNodeInterpret_* fn_p_stStartCine(struct HIE_tdstSuperObject_* p_Super
     enum tdeProcedureId_ eProcedureId;
     char* p_szString;
     struct tdstGetSetParam_ stParam;
-    struct CINE_tdstCine_* hCine;
+    CINE_tdxHandleToCine hCine;
 
     eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
 
@@ -3460,7 +3460,7 @@ struct tdstNodeInterpret_* fn_p_stSAV2SaveProcedure(struct HIE_tdstSuperObject_*
 
 struct tdstNodeInterpret_* fn_p_stSCT_UltraProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     struct tdstGetSetParam_ stParam;
     enum tdeProcedureId_ eProcedureId;
 
@@ -3569,7 +3569,7 @@ struct tdstNodeInterpret_* fn_p_stFFBProcedures(struct HIE_tdstSuperObject_* p_S
 
 struct tdstNodeInterpret_* fn_p_stHandleFamilyDynamicLoad(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    struct tdstFamilyList_* hFamily;
+    tdxHandleToFamilyList hFamily;
     enum tdeProcedureId_ eProcedureId;
     struct tdstGetSetParam_ stParam;
 
@@ -3789,7 +3789,7 @@ struct tdstNodeInterpret_* fn_p_stDemoProc(struct HIE_tdstSuperObject_* p_SuperO
 
 struct tdstNodeInterpret_* fn_p_stSetCurrentValueAsInit(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     struct HIE_tdstSuperObject_* p_stResultOwnerPerso;
     enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
 

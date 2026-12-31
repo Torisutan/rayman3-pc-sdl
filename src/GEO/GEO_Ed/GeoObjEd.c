@@ -11,7 +11,7 @@
 #include "HMU.h"
 #include "LDR/Specif/u_memory.h"
 
-struct GEO_tdstGeometricObject_* GEO_hAllocTMPGeometricObject(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements)
+ACP_tdxHandleOfObject GEO_hAllocTMPGeometricObject(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements)
 {
     struct GEO_tdstGeometricObject_* p_stLocalObject;
 
@@ -32,7 +32,7 @@ struct GEO_tdstGeometricObject_* GEO_hAllocTMPGeometricObject(ACP_tdxIndex xNbPo
     return p_stLocalObject;
 }
 
-struct GEO_tdstGeometricObject_* GEO_hAllocTMPGeometricObjectWithEdges(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements, ACP_tdxIndex xNbEdges)
+ACP_tdxHandleOfObject GEO_hAllocTMPGeometricObjectWithEdges(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements, ACP_tdxIndex xNbEdges)
 {
     struct GEO_tdstGeometricObject_* p_stLocalObject;
 
@@ -41,14 +41,14 @@ struct GEO_tdstGeometricObject_* GEO_hAllocTMPGeometricObjectWithEdges(ACP_tdxIn
     return p_stLocalObject;
 }
 
-void GEO_vCreateTMPGeometricObject(struct GEO_tdstGeometricObject_** p_hObject, ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements)
+void GEO_vCreateTMPGeometricObject(ACP_tdxHandleOfObject *p_hObject, ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements)
 {
     *p_hObject = GEO_hAllocTMPGeometricObject(xNbPoints, xNbElements);
     GEO_vInitGeometricObject(*p_hObject, xNbPoints, xNbElements);
     (*p_hObject)->xNbEdges = 0;
 }
 
-void GEO_vCreateTMPGeometricObjectWithEdges(struct GEO_tdstGeometricObject_** p_hObject, ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements, ACP_tdxIndex xNbEdges)
+void GEO_vCreateTMPGeometricObjectWithEdges(ACP_tdxHandleOfObject *p_hObject, ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements, ACP_tdxIndex xNbEdges)
 {
     *p_hObject = GEO_hAllocTMPGeometricObjectWithEdges(xNbPoints, xNbElements, xNbEdges);
     GEO_vInitGeometricObject(*p_hObject, xNbPoints, xNbElements);
@@ -60,7 +60,7 @@ ACP_tdxBool GEO_bIsLookAt(struct GEO_tdstGeometricObject_* p_stObj)
     return p_stObj->ulType;
 }
 
-void GEO_vTurnLookAt(struct GEO_tdstGeometricObject_ *p_stObj, struct GLD_tdstViewportAttributes_ *hVpt, struct GLI_tdstCamera_ *_pstCameraFromPushBuffer, struct MAT_tdstTransformation_ *p_stCurrentMatrix)
+void GEO_vTurnLookAt(struct GEO_tdstGeometricObject_ *p_stObj, GLD_tdxHandleToViewportAttributes hVpt, struct GLI_tdstCamera_ *_pstCameraFromPushBuffer, struct MAT_tdstTransformation_ *p_stCurrentMatrix)
 {
     struct MAT_tdstTransformation_ hCameraPosInv;
     struct MTH3D_tdstVector_ stX, stY, stZ;

@@ -27,13 +27,13 @@ float IPO_g_fCurrentGlobalRatio = 0.0f;
 float IPO_g_fPreviousGlobalRatio = 0.0f;
 float IPO_g_fIncrementByMilliSecond = 0.0f;
 
-static ACP_tdxBool IPO_fn_bIsUpToDate(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO);
-static float IPO_fn_fGetPreviousRatio(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO);
+static ACP_tdxBool IPO_fn_bIsUpToDate(IPO_tdxHandleToInstanciatedPhysicalObject _hIPO);
+static float IPO_fn_fGetPreviousRatio(IPO_tdxHandleToInstanciatedPhysicalObject _hIPO);
 
 signed char IPO_g_cBlockingTransitions = 1;
 char* IPO_g_a_szAdditionnalRLITables[10];
 
-struct PO_tdstPhysicalObject_* IPO_fn_hGetPhysicalObject(struct IPO_tdstInstanciatedPhysicalObject_* _hInstanciatedPhysicalObject)
+PO_tdxHandleToPhysicalObject IPO_fn_hGetPhysicalObject(IPO_tdxHandleToInstanciatedPhysicalObject _hInstanciatedPhysicalObject)
 {
     return _hInstanciatedPhysicalObject->_hPhysicalObject;
 }
@@ -68,10 +68,10 @@ void IPO_fn_vLevelReInitRLI(void)
     IPO_fn_vReInitIPO(gp_stActualWorld);
 }
 
-void IPO_fn_vReInitIPO(struct HIE_tdstSuperObject_* _hSO)
+void IPO_fn_vReInitIPO(HIE_tdxHandleToSuperObject _hSO)
 {
-    struct IPO_tdstInstanciatedPhysicalObject_* hIPO;
-    struct HIE_tdstSuperObject_* hChild;
+    IPO_tdxHandleToInstanciatedPhysicalObject hIPO;
+    HIE_tdxHandleToSuperObject hChild;
 
     for (hChild = _hSO->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
     {
@@ -291,10 +291,10 @@ void IPO_fn_vFrameEndForRLITables(void)
     }
 }
 
-void IPO_fn_vUpdateAllIPOAfterTransition(struct HIE_tdstSuperObject_* _hSO)
+void IPO_fn_vUpdateAllIPOAfterTransition(HIE_tdxHandleToSuperObject _hSO)
 {
-    struct IPO_tdstInstanciatedPhysicalObject_* hIPO;
-    struct HIE_tdstSuperObject_* hChild;
+    IPO_tdxHandleToInstanciatedPhysicalObject hIPO;
+    HIE_tdxHandleToSuperObject hChild;
 
     for (hChild = _hSO->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
     {
@@ -310,7 +310,7 @@ void IPO_fn_vUpdateAllIPOAfterTransition(struct HIE_tdstSuperObject_* _hSO)
     }
 }
 
-void IPO_fn_vComputeRadiosity(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO)
+void IPO_fn_vComputeRadiosity(IPO_tdxHandleToInstanciatedPhysicalObject _hIPO)
 {
     if (IPO_g_cTransitionInProgress)
     {
@@ -318,7 +318,7 @@ void IPO_fn_vComputeRadiosity(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO)
     }
 }
 
-void IPO_fn_vInternalComputeRLI(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO, float _fRatio)
+void IPO_fn_vInternalComputeRLI(IPO_tdxHandleToInstanciatedPhysicalObject _hIPO, float _fRatio)
 {
     if (IPO_g_cChangeMode == 1)
     {
@@ -340,7 +340,7 @@ void IPO_fn_vInternalComputeRLI(struct IPO_tdstInstanciatedPhysicalObject_* _hIP
     }
 }
 
-void IPO_fn_vInternalComputeRLI_Normal(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO, float _fRatio)
+void IPO_fn_vInternalComputeRLI_Normal(IPO_tdxHandleToInstanciatedPhysicalObject _hIPO, float _fRatio)
 {
     float* p_fUV_LM2;
     float* p_fUV_LM1;
@@ -419,7 +419,7 @@ void IPO_fn_vInternalComputeRLI_Normal(struct IPO_tdstInstanciatedPhysicalObject
     }
 }
 
-void IPO_fn_vInternalComputeRLI_Add(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO, float _fRatio, float _fPreviousRatio)
+void IPO_fn_vInternalComputeRLI_Add(IPO_tdxHandleToInstanciatedPhysicalObject _hIPO, float _fRatio, float _fPreviousRatio)
 {
     ACP_tdxIndex xNumberOfVerticesToUse;
     ACP_tdxIndex xNumberOfVerticesInSource;
@@ -459,7 +459,7 @@ void IPO_fn_vInternalComputeRLI_Add(struct IPO_tdstInstanciatedPhysicalObject_* 
     }
 }
 
-static ACP_tdxBool IPO_fn_bIsUpToDate(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO)
+static ACP_tdxBool IPO_fn_bIsUpToDate(IPO_tdxHandleToInstanciatedPhysicalObject _hIPO)
 {
     if (_hIPO->ulLastTransitionID != IPO_g_ulCurrentTransitionID)
         return 0;
@@ -468,7 +468,7 @@ static ACP_tdxBool IPO_fn_bIsUpToDate(struct IPO_tdstInstanciatedPhysicalObject_
     return 1;
 }
 
-static float IPO_fn_fGetPreviousRatio(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO)
+static float IPO_fn_fGetPreviousRatio(IPO_tdxHandleToInstanciatedPhysicalObject _hIPO)
 {
     if (IPO_g_cChangeMode == 2)
     {
@@ -482,7 +482,7 @@ static float IPO_fn_fGetPreviousRatio(struct IPO_tdstInstanciatedPhysicalObject_
     return 0.0f;
 }
 
-void IPO_fn_vSetRadiosityFromIndex(struct IPO_tdstInstanciatedPhysicalObject_ *_hInstanciatedPhysicalObject, signed char _cRadiosityIndex)
+void IPO_fn_vSetRadiosityFromIndex(IPO_tdxHandleToInstanciatedPhysicalObject _hInstanciatedPhysicalObject, signed char _cRadiosityIndex)
 {
     struct ISI_tdstColor_ *p_tdstColor;
     float *p_fLMU;
@@ -536,7 +536,7 @@ void IPO_fn_vSetRadiosityFromIndex(struct IPO_tdstInstanciatedPhysicalObject_ *_
     }
 }
 
-ACP_tdxBool IPO_fn_bSaveCurrentRLI(struct IPO_tdstInstanciatedPhysicalObject_* _hIPO, unsigned char _ucIndex)
+ACP_tdxBool IPO_fn_bSaveCurrentRLI(IPO_tdxHandleToInstanciatedPhysicalObject _hIPO, unsigned char _ucIndex)
 {
 
     if (_ucIndex == 0)

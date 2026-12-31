@@ -15,7 +15,7 @@
 void __cdecl IPT_fn_vReadInput(unsigned int ulCurrentTime)
 {
     unsigned long          i;
-    struct IPT_tdstEntryElement_  *hEntryElement;
+    IPT_tdxHandleToEntryElement hEntryElement;
     unsigned char          ucIsActionValid;
     unsigned char          ucAnyDeviceHasInput = IPT_C_FALSE;
     long                   lState;
@@ -80,41 +80,41 @@ void __cdecl IPT_fn_vReadInput(unsigned int ulCurrentTime)
     }
 }
 
-ACP_tdxBool IPT_fn_bIsJustValidated(struct IPT_tdstEntryElement_* _hEntryElement)
+ACP_tdxBool IPT_fn_bIsJustValidated(IPT_tdxHandleToEntryElement _hEntryElement)
 {
     return (_hEntryElement && (_hEntryElement->lState == 1)) ? (unsigned char)1 : (unsigned char)0;
 
 }
 
-ACP_tdxBool IPT_fn_bIsValidated(struct IPT_tdstEntryElement_* _hEntryElement)
+ACP_tdxBool IPT_fn_bIsValidated(IPT_tdxHandleToEntryElement _hEntryElement)
 {
     return ((_hEntryElement != NULL) && (_hEntryElement->lState > 0)) ?
         (unsigned char)1 : (unsigned char)0;
 }
 
-ACP_tdxBool IPT_fn_bIsJustInvalidated(struct IPT_tdstEntryElement_* _hEntryElement)
+ACP_tdxBool IPT_fn_bIsJustInvalidated(IPT_tdxHandleToEntryElement _hEntryElement)
 {
     return ((_hEntryElement != NULL) && (_hEntryElement->lState == -1)) ?
         (unsigned char)1 : (unsigned char)0;
 }
 
-ACP_tdxBool IPT_fn_bIsInvalidated(struct IPT_tdstEntryElement_* _hEntryElement)
+ACP_tdxBool IPT_fn_bIsInvalidated(IPT_tdxHandleToEntryElement _hEntryElement)
 {
     return ((_hEntryElement == NULL) || (_hEntryElement->lState < 0)) ?
         (unsigned char)1 : (unsigned char)0;
 }
 
-long IPT_fn_lHowManyFrame(struct IPT_tdstEntryElement_ *hEntryElement)
+long IPT_fn_lHowManyFrame(IPT_tdxHandleToEntryElement hEntryElement)
 {
     return hEntryElement != NULL ? hEntryElement->lState : -2;
 }
 
-unsigned long IPT_fn_ulHowManyAbsoluteFrame(struct IPT_tdstEntryElement_ *hEntryElement)
+unsigned long IPT_fn_ulHowManyAbsoluteFrame(IPT_tdxHandleToEntryElement hEntryElement)
 {
     return hEntryElement != NULL ? (hEntryElement->lState >= 0 ? hEntryElement->lState : -hEntryElement->lState) : 0;
 }
 
-MTH_tdxReal IPT_fn_xGetAnalogicValue(struct IPT_tdstEntryElement_* _hEntryElement)
+MTH_tdxReal IPT_fn_xGetAnalogicValue(IPT_tdxHandleToEntryElement _hEntryElement)
 {
     if (_hEntryElement != NULL)
         return _hEntryElement->xAnalogicValue;

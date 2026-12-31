@@ -18,7 +18,7 @@
 struct tdstNodeInterpret_* fn_p_stExecuteActionInit(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     long lNbFrame;
-    struct tdstState_* h_WantedState;
+    tdxHandleToState h_WantedState;
     enum tdeMetaActionId_ eMetaActionId;
 
     eMetaActionId = (p_stTree-1)->uDummy.uId.eMetaActionId;
@@ -41,7 +41,7 @@ struct tdstNodeInterpret_* fn_p_stExecuteActionInit(struct HIE_tdstSuperObject_*
 
 unsigned char fn_ucExecuteAction(struct HIE_tdstSuperObject_* p_SuperObjPerso)
 {
-    struct tdstState_* h_WantedState;
+    tdxHandleToState h_WantedState;
 
     h_WantedState = fn_xGetActionParamStateValue(1, p_SuperObjPerso);
     if (fn_lGetActionParamlValue(0, p_SuperObjPerso) == 0)

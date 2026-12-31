@@ -20,7 +20,7 @@ void GLI_vDMASendObject(unsigned int hSdl);
 void GLI_vDMASendTransparentObject(unsigned int DisplayList);
 void GLI_vSetModifierIntensity(long lParam1, long lParam2);
 void GLI_vSetOptimizedSDC(int flag);
-void GLI_vUpdateFogFromSector(struct SECT_tdstSector_* hSectorObject);
+void GLI_vUpdateFogFromSector(SECT_tdxHandleOfSectorObject hSectorObject);
 void SCT_vClearCop0Register24Open(void);
 
 #endif

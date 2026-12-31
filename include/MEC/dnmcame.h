@@ -14,15 +14,15 @@ struct MTH3D_tdstVector_;
 #define MTH_ABS_TO(_result, _value) \
     _result = (float)fabs((double)(_value));
 
-void CAM_fn_vComputeCameraSystemAxis(struct DNM_stDynamics* _p_stDynamics, struct HIE_tdstSuperObject_* _h_SupObj, struct MTH3D_tdstVector_* _p_stNewPosition, struct MTH3D_tdstVector_* _p_stNewTarget, struct MTH3D_tdstVector_* _p_stAxisX, struct MTH3D_tdstVector_* _p_stAxisY, struct MTH3D_tdstVector_* _p_stAxisZ);
+void CAM_fn_vComputeCameraSystemAxis(struct DNM_stDynamics* _p_stDynamics, HIE_tdxHandleToSuperObject _h_SupObj, struct MTH3D_tdstVector_* _p_stNewPosition, struct MTH3D_tdstVector_* _p_stNewTarget, struct MTH3D_tdstVector_* _p_stAxisX, struct MTH3D_tdstVector_* _p_stAxisY, struct MTH3D_tdstVector_* _p_stAxisZ);
 MTH_tdxReal CAM_fn_xComputeVerticalAngle(struct MTH3D_tdstVector_* _p_stOrgVector, struct MTH3D_tdstVector_* _p_stDestVector, struct MTH3D_tdstVector_* _p_stAxisZ);
 long CAM_lHaveITakeSThgIntoTheMug(struct DNM_stMecObstacle *_p_stResultObstacle, struct HIE_tdstSuperObject_ *_p_stSupObj, struct MAT_tdstTransformation_ *_p_stStartPosition, struct MAT_tdstTransformation_ *_p_stEndPosition);
 void DNM_fn_vDynamicsCameraPositionParsing(MTH_tdxReal _xSpeed, MTH_tdxReal _xIncSpeed, MTH_tdxReal _xDecSpeed, MTH_tdxReal _xLastNorm, signed char _cIgnoreParsing, signed char _cIgnoreInertia, struct MTH3D_tdstVector_* _p_stActualPos, struct MTH3D_tdstVector_* _p_stShiftingSrc, struct MTH3D_tdstVector_* _p_stDestPos, struct MTH3D_tdstVector_* _p_stShiftingResult);
 void DNM_fn_vDynamicsTakeCareOfLastMove(struct MTH3D_tdstVector_* _p_stShiftingResult, struct MTH3D_tdstVector_* _p_stLastShifting, MTH_tdxReal _xCutAngleFactor);
 MTH_tdxReal DNM_fn_xDynamicsCameraAngleParsing(MTH_tdxReal _xSpeed, MTH_tdxReal _xIncSpeed, MTH_tdxReal _xDecSpeed, MTH_tdxReal _xRequestAngle, MTH_tdxReal _xLastAngle, signed char _cIgnoreParsing, signed char _cIgnoreInertia);
-struct DNM_stDynamics* DNM_p_stDynamicsCameraMechanics(struct DNM_stDynamics* _p_stDynamics, struct HIE_tdstSuperObject_* _hSupObj, struct DNM_stParsingDatas* _p_stParsingDatas, DNM_tdxHandleToMecIdentityCard _h_MecIdCard, MTH_tdxReal _xDT);
-struct DNM_stDynamics* DNM_p_stDynamicsCameraParsing(struct DNM_stDynamics* _p_stDynamics, struct HIE_tdstSuperObject_* _h_SupObj, struct DNM_stParsingDatas* _p_stExternData, DNM_tdxHandleToMecIdentityCard _h_MecIdCard, MTH_tdxReal _xDT);
-struct DNM_stMecObstacle* DNM_p_stObstacleCameraObstacle(struct DNM_stMecObstacle* _p_stObstacle, struct DNM_stDynamics* _p_stDynamics, struct DNM_stParsingDatas* _p_stExternData, struct HIE_tdstSuperObject_* _hSupObj, struct MTH3D_tdstVector_* _p_stWantedPosition, struct MTH3D_tdstVector_* _p_stNewPosition, MTH_tdxReal _xDT);
+struct DNM_stDynamics* DNM_p_stDynamicsCameraMechanics(struct DNM_stDynamics* _p_stDynamics, HIE_tdxHandleToSuperObject _hSupObj, struct DNM_stParsingDatas* _p_stParsingDatas, DNM_tdxHandleToMecIdentityCard _h_MecIdCard, MTH_tdxReal _xDT);
+struct DNM_stDynamics* DNM_p_stDynamicsCameraParsing(struct DNM_stDynamics* _p_stDynamics, HIE_tdxHandleToSuperObject _h_SupObj, struct DNM_stParsingDatas* _p_stExternData, DNM_tdxHandleToMecIdentityCard _h_MecIdCard, MTH_tdxReal _xDT);
+struct DNM_stMecObstacle* DNM_p_stObstacleCameraObstacle(struct DNM_stMecObstacle* _p_stObstacle, struct DNM_stDynamics* _p_stDynamics, struct DNM_stParsingDatas* _p_stExternData, HIE_tdxHandleToSuperObject _hSupObj, struct MTH3D_tdstVector_* _p_stWantedPosition, struct MTH3D_tdstVector_* _p_stNewPosition, MTH_tdxReal _xDT);
 MTH_tdxReal CAM_fn_xComputeHorizontalAngle(struct MTH3D_tdstVector_* _p_stOrgVector, struct MTH3D_tdstVector_* _p_stDestVector, struct MTH3D_tdstVector_* _p_stAxisZ);
 
 #define DNM_CAM_C_FixedOrientation				0x0080

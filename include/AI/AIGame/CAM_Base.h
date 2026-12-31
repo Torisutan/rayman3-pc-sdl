@@ -1,6 +1,7 @@
 #ifndef __AI_AIGAME_CAM_BASE_H__
 #define __AI_AIGAME_CAM_BASE_H__
 
+#include "HDL.h"
 #include <math.h>
 
 #include "MTH/MTH3d.h"
@@ -25,12 +26,12 @@ struct CAM_tdstComputedPosition_ {
 struct CAM_tdstUpdateCamera_ {
     struct DNM_stReport* p_stReport;
     struct DNM_stDynamics* p_stDynamics;
-    struct tdstCineinfo_* hCineinfo;
-    struct tdstInternalStructurCineinfo_* hCineinfoWork;
-    struct tdstInternalStructurCineinfo_* hCineinfoCurrent;
-    struct tdstInternalStructurCineinfo_* hCineinfoInit;
-    struct tdstInternalStructurCineinfo_* hCineinfoVisibility;
-    struct HIE_tdstSuperObject_* hSuperObjCamera;
+    MS_tdxHandleToCineinfo hCineinfo;
+    MS_tdxHandleToInternalCineinfo hCineinfoWork;
+    MS_tdxHandleToInternalCineinfo hCineinfoCurrent;
+    MS_tdxHandleToInternalCineinfo hCineinfoInit;
+    MS_tdxHandleToInternalCineinfo hCineinfoVisibility;
+    HIE_tdxHandleToSuperObject hSuperObjCamera;
     struct MTH3D_tdstVector_ stCurrentCameraPos;
     struct MTH3D_tdstVector_ stWantedCameraPos;
     struct MTH3D_tdstVector_ stRealWantedCameraPos;
@@ -63,7 +64,7 @@ void CAM_fn_vComputeRefAxis(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MT
 void CAM_fn_vComputeReferencePoint(struct CAM_tdstUpdateCamera_* _p_stStruct);
 void CAM_fn_vComputeSpeed(struct CAM_tdstUpdateCamera_* _p_stStruct);
 void CAM_fn_vComputeTarget(struct CAM_tdstUpdateCamera_* _p_stStruct);
-void CAM_fn_vComputeTargetedPersoPos(struct CAM_tdstUpdateCamera_* _p_stStruct, struct HIE_tdstSuperObject_* _hPerso, struct MTH3D_tdstVector_* _p_stTargetedPersoPos, struct MTH3D_tdstVector_* _p_stTargetedPersoRealPos);
+void CAM_fn_vComputeTargetedPersoPos(struct CAM_tdstUpdateCamera_* _p_stStruct, HIE_tdxHandleToSuperObject _hPerso, struct MTH3D_tdstVector_* _p_stTargetedPersoPos, struct MTH3D_tdstVector_* _p_stTargetedPersoRealPos);
 void CAM_fn_vConstraintMove(struct CAM_tdstUpdateCamera_* _p_stStruct);
 void CAM_fn_vConstraintMoveAfterVisFailure(struct CAM_tdstUpdateCamera_* _p_stStruct);
 void CAM_fn_vConstraintMoveCutAngles(struct CAM_tdstUpdateCamera_* _p_stStruct);

@@ -60,7 +60,7 @@ struct MTH3D_tdstVector_;
 
 typedef struct GLI_tdstSpriteToDraw_ {
     signed char cType;  /* GLI_C_cSprite... */
-    struct GLI_tdstMaterial_ *hMaterial;
+    ACP_tdxHandleOfMaterial hMaterial;
     struct MTH3D_tdstVector_ stCenter;
     union {
         struct {
@@ -89,15 +89,15 @@ void GLI_vResetDelayedSprites(void);
 void GLI_vCreateDynamicBuffers(void);
 void GLI_vReleaseDynamicBuffers(void);
 void GLI_vDrawSpriteOfObject(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, struct GEO_tdstIndexedSprite_ *p_stSprite, struct GLI_tdstDrawMatrix_ *p_stMatrix);
-void GLI_vDrawWorldTwoTrianglesWithUVs(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct MTH3D_tdstVector_ *p_stC, MTH_tdxReal xU0, MTH_tdxReal xV0, MTH_tdxReal xU1, MTH_tdxReal xV1, struct MTH3D_tdstVector_ *p_stD, struct MTH3D_tdstVector_ *p_stE, struct MTH3D_tdstVector_ *p_stF, MTH_tdxReal xU2, MTH_tdxReal xV2, MTH_tdxReal xU3, MTH_tdxReal xV3, struct GLI_tdstMaterial_ *hMaterial);
+void GLI_vDrawWorldTwoTrianglesWithUVs(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct MTH3D_tdstVector_ *p_stC, MTH_tdxReal xU0, MTH_tdxReal xV0, MTH_tdxReal xU1, MTH_tdxReal xV1, struct MTH3D_tdstVector_ *p_stD, struct MTH3D_tdstVector_ *p_stE, struct MTH3D_tdstVector_ *p_stF, MTH_tdxReal xU2, MTH_tdxReal xV2, MTH_tdxReal xU3, MTH_tdxReal xV3, ACP_tdxHandleOfMaterial hMaterial);
 void GLI_vEnableDepthTest(void);
 void GLI_vDisableDepthTest(void);
-long GLI_vDrawWorldSpriteColor(struct MTH3D_tdstVector_ *p_stCenter, struct GLI_tdstMaterial_ *hMaterial, MTH_tdxReal xSizeX, MTH_tdxReal xSizeY, void *p_vViewport, unsigned long ulDepth, long lColor);
-long GLI_vDrawWorldOrthoPlanarSpriteColor(struct MTH3D_tdstVector_ *p_stCenter, struct GLI_tdstMaterial_ *hMaterial, MTH_tdxReal xSizeX, MTH_tdxReal xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulDepth, struct MTH3D_tdstVector_ *p_stAxisX, struct MTH3D_tdstVector_ *p_stAxisZ, unsigned long ulColor);
-void GLI_vDrawWorldOrthoPlanarOrientedSprite(struct MTH3D_tdstVector_ *p_stCenter, struct GLI_tdstMaterial_ *hMaterial, MTH_tdxReal xSizeX, MTH_tdxReal xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stAxisX, struct MTH3D_tdstVector_ *p_stAxisZ, MTH_tdxReal xAngle);
-void GLI_vDrawWorldSemiLookatSpriteWithUVs(struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct GLI_tdstMaterial_ *hMaterial, MTH_tdxReal xSize, struct GLD_tdstViewportAttributes_ *p_stVpt, MTH_tdxReal xU0, MTH_tdxReal xV0, MTH_tdxReal xU1, MTH_tdxReal xV1);
-void GLI_vDrawWorldQuadWithUVsAndAlpha(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct MTH3D_tdstVector_ *p_stC, struct MTH3D_tdstVector_ *p_stD, MTH_tdxReal xU0, MTH_tdxReal xV0, MTH_tdxReal xU1, MTH_tdxReal xV1, MTH_tdxReal xAlphaA, MTH_tdxReal xAlphaB, MTH_tdxReal xAlphaC, MTH_tdxReal xAlphaD, struct GLI_tdstMaterial_ *hMaterial);
-void GLI_vDrawWorldQuadWithUVsAndFade(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct MTH3D_tdstVector_ *p_stC, struct MTH3D_tdstVector_ *p_stD, MTH_tdxReal xU0, MTH_tdxReal xV0, MTH_tdxReal xU1, MTH_tdxReal xV1, struct GLI_tdstMaterial_ *hMaterial, MTH_tdxReal xAlpha, MTH_tdxReal xFade);
+long GLI_vDrawWorldSpriteColor(struct MTH3D_tdstVector_ *p_stCenter, ACP_tdxHandleOfMaterial hMaterial, MTH_tdxReal xSizeX, MTH_tdxReal xSizeY, void *p_vViewport, unsigned long ulDepth, long lColor);
+long GLI_vDrawWorldOrthoPlanarSpriteColor(struct MTH3D_tdstVector_ *p_stCenter, ACP_tdxHandleOfMaterial hMaterial, MTH_tdxReal xSizeX, MTH_tdxReal xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulDepth, struct MTH3D_tdstVector_ *p_stAxisX, struct MTH3D_tdstVector_ *p_stAxisZ, unsigned long ulColor);
+void GLI_vDrawWorldOrthoPlanarOrientedSprite(struct MTH3D_tdstVector_ *p_stCenter, ACP_tdxHandleOfMaterial hMaterial, MTH_tdxReal xSizeX, MTH_tdxReal xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stAxisX, struct MTH3D_tdstVector_ *p_stAxisZ, MTH_tdxReal xAngle);
+void GLI_vDrawWorldSemiLookatSpriteWithUVs(struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, ACP_tdxHandleOfMaterial hMaterial, MTH_tdxReal xSize, struct GLD_tdstViewportAttributes_ *p_stVpt, MTH_tdxReal xU0, MTH_tdxReal xV0, MTH_tdxReal xU1, MTH_tdxReal xV1);
+void GLI_vDrawWorldQuadWithUVsAndAlpha(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct MTH3D_tdstVector_ *p_stC, struct MTH3D_tdstVector_ *p_stD, MTH_tdxReal xU0, MTH_tdxReal xV0, MTH_tdxReal xU1, MTH_tdxReal xV1, MTH_tdxReal xAlphaA, MTH_tdxReal xAlphaB, MTH_tdxReal xAlphaC, MTH_tdxReal xAlphaD, ACP_tdxHandleOfMaterial hMaterial);
+void GLI_vDrawWorldQuadWithUVsAndFade(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct MTH3D_tdstVector_ *p_stC, struct MTH3D_tdstVector_ *p_stD, MTH_tdxReal xU0, MTH_tdxReal xV0, MTH_tdxReal xU1, MTH_tdxReal xV1, ACP_tdxHandleOfMaterial hMaterial, MTH_tdxReal xAlpha, MTH_tdxReal xFade);
 void GLI_vDrawScreenQuadWithUVs(float (*d_a4_xCorner)[4], float (*d_a2_xUV)[2]);
 void GLI_vAddLifeBars(float PosRightX, float PosBottomY, float CirclePerCent, float CurrentLife, float MaxLife, float CenterIcon, struct GLI_tdstMaterial_ *pMat, float fAlpha);
 void GLI_vAddBigBossLifeBars(float PosRightX, float PosBottomY, float CurrentLife, float MaxLife, float CenterIcon, struct GLI_tdstMaterial_ *pMat, float fAlpha);
@@ -109,19 +109,19 @@ unsigned long GLI_ulComputeNbVerticesOfElement(struct GEO_tdstElementIndexedTria
 long GLI_lHasObjectOnlyTriangles(struct GEO_tdstGeometricObject_ *p_stObj);
 void GLI_vCopyObjectVertexBuffers(void);
 struct tdstFamilyList_;
-void GLI_vAddObjectsOfFamilyToTable(struct tdstFamilyList_ *hFamily, void *p_vNotUsed, ACP_tdxHandleOfObject *d_hObjects, void **d_pvTransitions, long *p_lNbObjects, long lMaxObjects);
-void GLI_vAddObjectsOfHierarchyToTable(struct HIE_tdstSuperObject_ *hSprObj, ACP_tdxHandleOfObject *d_hObjects, void **d_hRadiosities, void **d_pvTransitions, long *p_lNbObjects, long lMaxObjects);
+void GLI_vAddObjectsOfFamilyToTable(tdxHandleToFamilyList hFamily, void *p_vNotUsed, ACP_tdxHandleOfObject *d_hObjects, void **d_pvTransitions, long *p_lNbObjects, long lMaxObjects);
+void GLI_vAddObjectsOfHierarchyToTable(HIE_tdxHandleToSuperObject hSprObj, ACP_tdxHandleOfObject *d_hObjects, void **d_hRadiosities, void **d_pvTransitions, long *p_lNbObjects, long lMaxObjects);
 
-void GLI_vDraw2DSpriteWithUVWithOptimization(struct GLD_tdstViewportAttributes_ *p_stVpt, MTH_tdxReal xLeft, MTH_tdxReal xRight, MTH_tdxReal xTop, MTH_tdxReal xBottom, MTH_tdxReal xU0, MTH_tdxReal xU1, MTH_tdxReal xV0, MTH_tdxReal xV1, struct GLI_tdstMaterial_ *hMaterial);
+void GLI_vDraw2DSpriteWithUVWithOptimization(struct GLD_tdstViewportAttributes_ *p_stVpt, MTH_tdxReal xLeft, MTH_tdxReal xRight, MTH_tdxReal xTop, MTH_tdxReal xBottom, MTH_tdxReal xU0, MTH_tdxReal xU1, MTH_tdxReal xV0, MTH_tdxReal xV1, ACP_tdxHandleOfMaterial hMaterial);
 
 struct GLI_tdst2DUVValues_;
 struct GLI_tdstDrawSpriteList_;
 void GLI_vDeleteVertexShader(void);
-void GLI_vDrawWorldTriangleWithUVs(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *a3_stPoint, struct GLI_tdst2DUVValues_ *a3_stUV, struct GLI_tdstMaterial_ *hMaterial);
+void GLI_vDrawWorldTriangleWithUVs(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *a3_stPoint, struct GLI_tdst2DUVValues_ *a3_stUV, ACP_tdxHandleOfMaterial hMaterial);
 void GLI_vDrawDelayedSprite(GLI_tdstSpriteToDraw *p_stSprite);
 void GLI_vDrawSpriteList(struct GLI_tdstDrawSpriteList_ *p_stList);
 
-long GLI_lCreateObjectVertexBuffers(struct GEO_tdstGeometricObject_ **d_hObjects, void **d_hRadiosities, void **d_pvTransitions, long lNbObjects, void *pvTransition, long lDeformed);
+long GLI_lCreateObjectVertexBuffers(ACP_tdxHandleOfObject *d_hObjects, void **d_hRadiosities, void **d_pvTransitions, long lNbObjects, void *pvTransition, long lDeformed);
 extern ACP_tdxBool GLI_g_bLightingIsOff;
 extern long GLI_g_lCurrentVertexBuffer;
 extern IDirect3DVertexBuffer8 * GLI_g_p_stDynamicVertexBuffer;

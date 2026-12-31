@@ -62,9 +62,9 @@ void GAM_MultiVP_fn_vSetNumberOfPlayers(unsigned char _ucNumberOfPlayers, unsign
     GAM_MultiVP_fn_vAdjustViewPortSizeAndPosition(g_stEngineStructure.ucNumberOfPlayersInMultiMode, g_stEngineStructure.ucNumberOfColumnsInMultiMode);
 }
 
-void GAM_MultiVP_fn_vSetPlayerForViewPort(unsigned char _ucViewPortIndex, struct HIE_tdstSuperObject_* hCameraTargetSO)
+void GAM_MultiVP_fn_vSetPlayerForViewPort(unsigned char _ucViewPortIndex, HIE_tdxHandleToSuperObject hCameraTargetSO)
 {
-    struct HIE_tdstSuperObject_* hSprObjCamera;
+    HIE_tdxHandleToSuperObject hSprObjCamera;
 
     if (_ucViewPortIndex > g_stEngineStructure.ucNumberOfPlayersInMultiMode)
         return;
@@ -76,7 +76,7 @@ void GAM_MultiVP_fn_vSetPlayerForViewPort(unsigned char _ucViewPortIndex, struct
     g_stEngineStructure.a_hSO_CurrentMainPlayers[_ucViewPortIndex] = (int)hCameraTargetSO;
 }
 
-unsigned char GAM_MultiVP_fn_vGetViewPortFromPlayer(struct HIE_tdstSuperObject_* hCameraTargetSO)
+unsigned char GAM_MultiVP_fn_vGetViewPortFromPlayer(HIE_tdxHandleToSuperObject hCameraTargetSO)
 {
     int i;
     int Found;
@@ -116,7 +116,7 @@ void GAM_MultiVP_fn_vInvertViewPorts(unsigned char _ucVPIndex1, unsigned char _u
 
 void GAM_MultiVP_fn_vAutoAssociateMainPlayersForViewPorts(void)
 {
-    struct tdstNodeMainCharacter_* hMCN;
+    MC_tdxHandleToMainCharacterNode hMCN;
     unsigned char uc_ViewPortIndex;
 
     hMCN = MC_fn_hGetFirstMainCharNode();

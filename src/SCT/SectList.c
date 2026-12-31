@@ -4,13 +4,13 @@
 #include "SCT.h"
 #include "SAI/Sai_str.h"
 
-struct HIE_tdstSuperObject_* SECT_g_hActiveSectorList_Head = NULL;
-struct HIE_tdstSuperObject_* SECT_g_hActiveSectorList_Tail = NULL;
+HIE_tdxHandleToSuperObject SECT_g_hActiveSectorList_Head = NULL;
+HIE_tdxHandleToSuperObject SECT_g_hActiveSectorList_Tail = NULL;
 unsigned short SECT_g_uwActiveSectorList_NumberOfElements = 0;
 
-void SECT_fn_vActivateSector(struct HIE_tdstSuperObject_* _hSectorSO)
+void SECT_fn_vActivateSector(HIE_tdxHandleToSuperObject _hSectorSO)
 {
-    struct SECT_tdstSector_* hSector;
+    SECT_tdxHandleOfSectorObject hSector;
     hSector = _hSectorSO->hLinkedObject.p_stSector;
 
     if (hSector->cCurrentActivity != SECT_C_cActive)
@@ -19,9 +19,9 @@ void SECT_fn_vActivateSector(struct HIE_tdstSuperObject_* _hSectorSO)
     }
 }
 
-void SECT_fn_vRemoveSectorFromList(struct HIE_tdstSuperObject_* _hSectorSO)
+void SECT_fn_vRemoveSectorFromList(HIE_tdxHandleToSuperObject _hSectorSO)
 {
-    struct SECT_tdstSector_* hSector;
+    SECT_tdxHandleOfSectorObject hSector;
 
     hSector = _hSectorSO->hLinkedObject.p_stSector;
     if (hSector->ucInList)
@@ -49,7 +49,7 @@ void SECT_fn_vRemoveSectorFromList(struct HIE_tdstSuperObject_* _hSectorSO)
     }
 }
 
-void SECT_fn_vDesactivateSector(struct HIE_tdstSuperObject_* _hSectorSO)
+void SECT_fn_vDesactivateSector(HIE_tdxHandleToSuperObject _hSectorSO)
 {
     struct SECT_tdstSector_* param0;
     param0 = _hSectorSO->hLinkedObject.p_stSector;
@@ -60,12 +60,12 @@ void SECT_fn_vDesactivateSector(struct HIE_tdstSuperObject_* _hSectorSO)
     }
 }
 
-struct HIE_tdstSuperObject_* SECT_fn_hGetActiveSectorListHead(void)
+HIE_tdxHandleToSuperObject SECT_fn_hGetActiveSectorListHead(void)
 {
     return (struct HIE_tdstSuperObject_ *)SECT_g_hActiveSectorList_Head;
 }
 
-struct HIE_tdstSuperObject_* SECT_fn_hGetActiveSectorListNext(struct HIE_tdstSuperObject_* _hCurrentSO)
+HIE_tdxHandleToSuperObject SECT_fn_hGetActiveSectorListNext(HIE_tdxHandleToSuperObject _hCurrentSO)
 {
     return _hCurrentSO->hLinkedObject.p_stSector->h_NextSectorInList;
 }

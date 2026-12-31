@@ -1,6 +1,7 @@
 #ifndef __FIL_SPECIF_PC_CONCATFILE_H__
 #define __FIL_SPECIF_PC_CONCATFILE_H__
 
+#include "HDL.h"
 #include "acp_base.h"
 #include <stdio.h>
 
@@ -69,10 +70,10 @@ struct FIL_tdstRiffHeader_
     char a4_cType[4];
 };
 
-void FIL_fn_vLoadGFFromConcatFile(struct FIL_tdstConcatFile_ *hConcatFile, char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
+void FIL_fn_vLoadGFFromConcatFile(FIL_tdxHandleToConcatFile hConcatFile, char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 void FIL_fn_vSaveGF(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 void FIL_fn_vLoadGFWithoutInvertPicture(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-void FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(struct FIL_tdstConcatFile_ *hConcatFile, char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
+void FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(FIL_tdxHandleToConcatFile hConcatFile, char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 void FIL_fn_vLoadTGAWithoutInvertPicture(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 void FIL_fn_vSaveBMP(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 void FIL_fn_vLoadBMPWithoutInvertPicture(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
@@ -81,6 +82,6 @@ void FIL_fn_vLoadPNG(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_s
 void FIL_fn_vSaveJPG(char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 void FIL_fn_vLoadJPG(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 struct FIL_tdstConcatFile_* FIL_fn_vOpenConcatFile(char *p_szFilename);
-void FIL_fn_vCloseConcatFile(struct FIL_tdstConcatFile_* *hConcatFile);
+void FIL_fn_vCloseConcatFile(FIL_tdxHandleToConcatFile *hConcatFile);
 
 #endif

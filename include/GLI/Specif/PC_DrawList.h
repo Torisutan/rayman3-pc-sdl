@@ -1,6 +1,7 @@
 #ifndef __GLI_SPECIF_PC_DRAWLIST_H__
 #define __GLI_SPECIF_PC_DRAWLIST_H__
 
+#include "HDL.h"
 #include "acp_base.h"
 #include "GLI/GLI_BigGlobals.h"
 #include "GLI/light.h"
@@ -34,7 +35,7 @@ typedef struct GLI_tdstDrawState_
 typedef struct GLI_tdstDrawElement_
 {
     long lType;
-    struct IPO_tdstInstanciatedPhysicalObject_ *hIPO;
+    IPO_tdxHandleToInstanciatedPhysicalObject hIPO;
     void *p_vElement;
     struct GEO_tdstGeometricObject_ *p_stObj;
     D3DMATRIX *p_stMatrix;
@@ -163,7 +164,7 @@ struct MTH3D_tdstVector_;
 struct MTH4D_tdstMatrix_;
 
 extern D3DMATRIX GLI_g_stIdentityMatrix;
-extern struct IPO_tdstInstanciatedPhysicalObject_ *GLI_g_hCurrentIPO;
+extern IPO_tdxHandleToInstanciatedPhysicalObject GLI_g_hCurrentIPO;
 extern struct ISI_tdstColor_ *GLI_g_p_stCurrentRLI;
 
 void GLI_vDrawIndexedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElement);

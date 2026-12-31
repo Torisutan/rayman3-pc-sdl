@@ -28,7 +28,7 @@ unsigned char fn_ucGetDsgVarFloat(void* pMyVarAddr, unsigned char ucIndex, struc
 
 unsigned char fn_ucGetDsgVarPerso(void *pMyVarAddr,unsigned char ucIndex,struct tdstGetSetParam_ *p_stGetSetParam)
 {
-    struct HIE_tdstSuperObject_ *hSuperObjectPerso =*(struct HIE_tdstSuperObject_ **)pMyVarAddr;
+    HIE_tdxHandleToSuperObject hSuperObjectPerso =*(struct HIE_tdstSuperObject_ **)pMyVarAddr;
 	M_Full_GetSetParam_Perso(p_stGetSetParam,hSuperObjectPerso);
 	if (hSuperObjectPerso==NULL)
 		return(C_INVALID_GET);
@@ -37,7 +37,7 @@ unsigned char fn_ucGetDsgVarPerso(void *pMyVarAddr,unsigned char ucIndex,struct 
 
 unsigned char fn_ucGetDsgVarInput(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
-    struct IPT_tdstEntryElement_* hEntryElement = *(struct IPT_tdstEntryElement_**)pMyVarAddr;
+    IPT_tdxHandleToEntryElement hEntryElement = *(struct IPT_tdstEntryElement_**)pMyVarAddr;
 
     *(struct IPT_tdstEntryElement_**)&p_stGetSetParam->uDummy.uParam = hEntryElement; p_stGetSetParam->eType = E_vt_Button;
 
@@ -59,7 +59,7 @@ unsigned char fn_ucGetDsgVarSoundEvent(void* pMyVarAddr, unsigned char ucIndex, 
 
 unsigned char fn_ucGetDsgVarLight(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
-    struct GLI_tdstLight_* hEntryElement;
+    GLI_tdxHandleToLight hEntryElement;
     int eType;
     hEntryElement = *(struct GLI_tdstLight_**)pMyVarAddr;
     eType = E_vt_Light;
@@ -72,7 +72,7 @@ unsigned char fn_ucGetDsgVarLight(void* pMyVarAddr, unsigned char ucIndex, struc
 
 unsigned char fn_ucGetDsgVarSuperObject(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
-    struct HIE_tdstSuperObject_* hSuperObject;
+    HIE_tdxHandleToSuperObject hSuperObject;
     int eType;
     hSuperObject = *(struct HIE_tdstSuperObject_**)pMyVarAddr;
     eType = E_vt_SuperObject;
@@ -130,7 +130,7 @@ unsigned char fn_ucGetDsgVarWayPoint(void* pMyVarAddr, unsigned char ucIndex, st
 
 unsigned char fn_ucGetDsgVarAction(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
-    struct tdstState_* hAction = *(struct tdstState_**)pMyVarAddr;
+    tdxHandleToState hAction = *(struct tdstState_**)pMyVarAddr;
     p_stGetSetParam->uDummy.uParam.tdxstHandleToState = hAction; p_stGetSetParam->eType = E_vt_Action;
 
     return (hAction != NULL) ? C_VALID_GET : C_INVALID_GET;
@@ -218,7 +218,7 @@ unsigned char fn_ucGetDsgVarPositiveInteger(void* pMyVarAddr, unsigned char ucIn
 
 unsigned char fn_ucGetDsgVarGameMaterial(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
-    struct GMT_tdstGameMaterial_* hGameMaterial;
+    GMT_tdxHandleToGameMaterial hGameMaterial;
     hGameMaterial = *(struct GMT_tdstGameMaterial_**)pMyVarAddr;
     *(struct GMT_tdstGameMaterial_**)p_stGetSetParam = hGameMaterial;
     *(&p_stGetSetParam->eType) = E_vt_GameMaterial;
@@ -227,7 +227,7 @@ unsigned char fn_ucGetDsgVarGameMaterial(void* pMyVarAddr, unsigned char ucIndex
 
 unsigned char fn_ucGetDsgVarVisualMaterial(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
-    struct GLI_tdstMaterial_* hVisualMaterial;
+    ACP_tdxHandleOfMaterial hVisualMaterial;
     hVisualMaterial = *(struct GLI_tdstMaterial_**)pMyVarAddr;
     p_stGetSetParam->uDummy.uParam.hVisualMaterial = hVisualMaterial;
     p_stGetSetParam->eType = E_vt_VisualMaterial;
@@ -306,7 +306,7 @@ unsigned char fn_ucSetDsgVarSOLinks(void* pMyVarAddr, unsigned char ucIndex, str
 
 unsigned char fn_ucSetDsgVarInput(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
-    struct IPT_tdstEntryElement_* hEntryElement;
+    IPT_tdxHandleToEntryElement hEntryElement;
     hEntryElement = *(struct IPT_tdstEntryElement_**)p_stGetSetParam;
     *(struct IPT_tdstEntryElement_**)pMyVarAddr = hEntryElement;
     return 1;
@@ -330,7 +330,7 @@ unsigned char fn_ucSetDsgVarLight(void* pMyVarAddr, unsigned char ucIndex, struc
 
 unsigned char fn_ucSetDsgVarAction(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
-    struct tdstState_* hAction;
+    tdxHandleToState hAction;
     hAction = p_stGetSetParam->uDummy.uParam.tdxstHandleToState;
     *(struct tdstState_**)pMyVarAddr = hAction;
     return 1;
@@ -370,7 +370,7 @@ unsigned char fn_ucSetDsgVarCaps(void* pMyVarAddr, unsigned char ucIndex, struct
 
 unsigned char fn_ucSetDsgVarGraph(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
-    struct WP_tdstGraph_* hGraph;
+    WP_tdHandleOfGraph hGraph;
     hGraph = p_stGetSetParam->uDummy.uParam.hGraph;
     *(struct WP_tdstGraph_**)pMyVarAddr = hGraph;
     return 1;
@@ -378,7 +378,7 @@ unsigned char fn_ucSetDsgVarGraph(void* pMyVarAddr, unsigned char ucIndex, struc
 
 unsigned char fn_ucSetDsgVarWayPoint(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
-    struct WP_tdstWayPoint_* m_hWayPoint;
+    WP_tdhWayPoint m_hWayPoint;
     m_hWayPoint = p_stGetSetParam->uDummy.uParam.m_hWayPoint;
     *(struct WP_tdstWayPoint_**)pMyVarAddr = m_hWayPoint;
     return 1;
@@ -445,7 +445,7 @@ unsigned char fn_ucSetDsgVarPositiveInteger(void* pMyVarAddr, unsigned char ucIn
 
 unsigned char fn_ucSetDsgVarGameMaterial(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
-    struct GMT_tdstGameMaterial_* hGameMaterial = p_stGetSetParam->uDummy.uParam.hGameMaterial;
+    GMT_tdxHandleToGameMaterial hGameMaterial = p_stGetSetParam->uDummy.uParam.hGameMaterial;
 
     *(struct GMT_tdstGameMaterial_**)pMyVarAddr = hGameMaterial;
     if (hGameMaterial == NULL)
@@ -455,7 +455,7 @@ unsigned char fn_ucSetDsgVarGameMaterial(void* pMyVarAddr, unsigned char ucIndex
 
 unsigned char fn_ucSetDsgVarVisualMaterial(void* pMyVarAddr, unsigned char ucIndex, struct tdstGetSetParam_* p_stGetSetParam)
 {
-    struct GLI_tdstMaterial_* hVisualMaterial = p_stGetSetParam->uDummy.uParam.hVisualMaterial;
+    ACP_tdxHandleOfMaterial hVisualMaterial = p_stGetSetParam->uDummy.uParam.hVisualMaterial;
 
     *(struct GLI_tdstMaterial_**)pMyVarAddr = hVisualMaterial;
     if (hVisualMaterial == NULL)

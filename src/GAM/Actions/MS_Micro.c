@@ -21,8 +21,8 @@
 
 struct tdstIndexMicrosList_ g_stIndexMicrosList;
 
-struct tdstMicro_* fn_h_MicroRealAlloc();
-ACP_tdxBool fn_bMicroGetActivationFlag(struct tdstMicro_* h_MS_Micro);
+MS_tdxHandleToMicro fn_h_MicroRealAlloc();
+ACP_tdxBool fn_bMicroGetActivationFlag(MS_tdxHandleToMicro h_MS_Micro);
 int fn_bGetMicroPosition(int s32_ObjectId, struct _stVector* pst_Vector);
 
 void fn_vMicroFree(struct tdstEngineObject_* p_stObject)
@@ -64,9 +64,9 @@ void fn_vMicroAlloc(struct tdstEngineObject_ *p_stObject)
 
 }
 
-struct tdstMicro_* fn_h_MicroRealAlloc()
+MS_tdxHandleToMicro fn_h_MicroRealAlloc()
 {
-   struct tdstMicro_* h_MS_Micro;
+   MS_tdxHandleToMicro h_MS_Micro;
 
    h_MS_Micro = (struct tdstMicro_*)M_p_GameMallocInHLM(fn_ulMicroSizeOf());
    h_MS_Micro->hMicroMatrix = GEO_fn_hCreateMatrix();
@@ -112,12 +112,12 @@ void fn_vMicroCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdstEn
     memcpy(_p_stObjectDest->h_Micro, _p_stObjectSrc->h_Micro, fn_ulMicroSizeOf());
 }
 
-ACP_tdxBool fn_bMicroGetActivationFlag(struct tdstMicro_* h_MS_Micro)
+ACP_tdxBool fn_bMicroGetActivationFlag(MS_tdxHandleToMicro h_MS_Micro)
 {
     return h_MS_Micro->bIsActive;
 }
 
-void fn_vMicroSetActivationFlag(struct tdstEngineObject_* hEngObj, struct tdstMicro_* h_MS_Micro, ACP_tdxBool _bActive)
+void fn_vMicroSetActivationFlag(struct tdstEngineObject_* hEngObj, MS_tdxHandleToMicro h_MS_Micro, ACP_tdxBool _bActive)
 {
     if (_bActive)
     {
@@ -139,7 +139,7 @@ void fn_vMicroSetActivationFlag(struct tdstEngineObject_* hEngObj, struct tdstMi
 
 struct tdstEngineObject_* fn_hReturnHandleMicroFromIndex(int lIndex)
 {
-    struct tdstIndexMicros_* hMicro;
+    MIC_tdxHandleToMicro hMicro;
 
     for (hMicro = g_stIndexMicrosList.hMicrosList.hFirstElementDyn; hMicro != NULL; hMicro = hMicro->hNextBrotherDyn)
         if (hMicro->lIndex == lIndex)
@@ -149,7 +149,7 @@ struct tdstEngineObject_* fn_hReturnHandleMicroFromIndex(int lIndex)
 
 void fn_vAddMicro(struct tdstEngineObject_* hEngObj)
 {
-    struct tdstIndexMicros_* hMicro;
+    MIC_tdxHandleToMicro hMicro;
 
     hMicro = (struct tdstIndexMicros_*)HMU_fn_p_vMalloc(sizeof(struct tdstIndexMicros_), 0);
     LST2_M_DynamicInitElement(hMicro);
@@ -161,8 +161,8 @@ void fn_vAddMicro(struct tdstEngineObject_* hEngObj)
 
 void fn_vDeleteMicro(struct tdstEngineObject_* _hEngObj)
 {
-    struct tdstIndexMicros_* hCurrentMicro;
-    struct tdstIndexMicros_* hMicro;
+    MIC_tdxHandleToMicro hCurrentMicro;
+    MIC_tdxHandleToMicro hMicro;
 
     hMicro = NULL;
     for (hCurrentMicro = g_stIndexMicrosList.hMicrosList.hFirstElementDyn; hCurrentMicro != NULL; hCurrentMicro = hCurrentMicro->hNextBrotherDyn)
@@ -222,7 +222,7 @@ void fn_vInitMicrosFunction(void)
 int fn_bGetMicroPosition(int s32_ObjectId, struct _stVector* pst_Vector)
 {
     struct tdstEngineObject_* h_Micro;
-    struct HIE_tdstSuperObject_* h_SuperObj;
+    HIE_tdxHandleToSuperObject h_SuperObj;
     struct MTH3D_tdstVector_ st_Vertex;
     int b_Answer;
 
@@ -285,9 +285,9 @@ int fn_bGetMicroVelocity(int s32_ObjectId, struct _stVector *pst_Vector)
     struct MTH3D_tdstVector_ *p_stSpeed;
     struct MTH3D_tdstVector_ st_Velocity;
     struct DNM_stDynamics *p_stDynamics;
-    struct tdstDynam_* h_Dynam;
+    MS_tdxHandleToDynam h_Dynam;
     struct tdstEngineObject_ *h_Micro;
-    struct HIE_tdstSuperObject_ *h_SuperObj;
+    HIE_tdxHandleToSuperObject h_SuperObj;
     int b_Answer;
 
     b_Answer = 0;
@@ -373,8 +373,8 @@ int fn_bGetMicroNormal(int s32_ObjectId, struct _stVector* pst_Vector)
     struct MTH3D_tdstVector_ stW2;
     struct MTH3D_tdstVector_ stW3;
     struct MAT_tdstTransformation_* pMatrix2;
-    struct tdstMicro_* h_MSMicro;
-    struct HIE_tdstSuperObject_* h_SuperObj;
+    MS_tdxHandleToMicro h_MSMicro;
+    HIE_tdxHandleToSuperObject h_SuperObj;
     int b_Answer;
     b_Answer = 0;
     if (pst_Vector != NULL)
@@ -452,8 +452,8 @@ int fn_bGetMicroTangent(int s32_ObjectId, struct _stVector* pst_Vector)
     struct MTH3D_tdstVector_ stW2;
     struct MTH3D_tdstVector_ stW3;
     struct MAT_tdstTransformation_* pMatrix2;
-    struct tdstMicro_* h_MSMicro;
-    struct HIE_tdstSuperObject_* h_SuperObj;
+    MS_tdxHandleToMicro h_MSMicro;
+    HIE_tdxHandleToSuperObject h_SuperObj;
     int b_Answer;
     b_Answer = 0;
     if (pst_Vector != NULL)
@@ -529,7 +529,7 @@ long RetMicroSonoreFILTRE(long s32_ObjectId)
     return 0;
 }
 
-void GAM_fn_vChangeCharacterForMicro(struct HIE_tdstSuperObject_* _hCharacter)
+void GAM_fn_vChangeCharacterForMicro(HIE_tdxHandleToSuperObject _hCharacter)
 {
     g_stIndexMicrosList.hMicrosList.hFirstElementDyn->hMicroObj = _hCharacter->hLinkedObject.p_stCharacter;
 }

@@ -30,7 +30,7 @@ __inline short CHN_fn_hMorphListIndexInline(struct LST2_tdstAnchorToCHN_tdxHandl
     return -1;
 }
 
-__inline void CHN_fn_vUpdateSPOFlagsInline(struct HIE_tdstSuperObject_* _hSOChannel, ACP_tdxBool _bActivate)
+__inline void CHN_fn_vUpdateSPOFlagsInline(HIE_tdxHandleToSuperObject _hSOChannel, ACP_tdxBool _bActivate)
 {
     unsigned int ulSpoFlags;
 
@@ -49,9 +49,9 @@ __inline unsigned char* inline_fn(unsigned char* arg0, unsigned int arg1)
     return ((unsigned char*)arg0) + arg1;
 }
 
-void fn_vFreeCSOList(struct tdstAChannel_** p_hChannelArray)
+void fn_vFreeCSOList(CHN_tdxHandleToChannel *p_hChannelArray)
 {
-    struct tdstAChannel_* hArray;
+    CHN_tdxHandleToChannel hArray;
     hArray = *p_hChannelArray;
     if (hArray != NULL)
     {
@@ -64,7 +64,7 @@ void fn_vTakeControlOfChannel(struct tdstEngineObject_* _hActor, unsigned short 
 {
     unsigned int ulI;
     struct tdstAChannel_* p_stChannel;
-    struct tdst3dData_* hCurrent3dData;
+    MS_tdxHandleTo3dData hCurrent3dData;
     unsigned int ulNumberOfChannels;
 
     hCurrent3dData = _hActor->h_3dData;
@@ -124,19 +124,19 @@ void fn_vLooseControlOfLipChannel(struct tdstEngineObject_* _hActor, unsigned sh
     }
 }
 
-void fn_vUpdateSPOFlagsOfChannelForActivation(struct HIE_tdstSuperObject_* _hSOChannel, ACP_tdxBool _bActivate)
+void fn_vUpdateSPOFlagsOfChannelForActivation(HIE_tdxHandleToSuperObject _hSOChannel, ACP_tdxBool _bActivate)
 {
     CHN_fn_vUpdateSPOFlagsInline(_hSOChannel, _bActivate);
 }
 
-void fn_vActivateChannel(struct HIE_tdstSuperObject_* _hPerso, unsigned short _uwChannel, ACP_tdxBool _bActivate)
+void fn_vActivateChannel(HIE_tdxHandleToSuperObject _hPerso, unsigned short _uwChannel, ACP_tdxBool _bActivate)
 {
     struct tdst3dData_* h_3dData = M_GetMSHandle(_hPerso, 3dData);
     struct tdstAChannel_* p_stChannel;
-    struct HIE_tdstSuperObject_* hModule;
+    HIE_tdxHandleToSuperObject hModule;
 
     unsigned long ulNbChannels;
-    struct tdstAChannel_* hChannelArray = fn_h3dDataGetChannelSOList(h_3dData);
+    CHN_tdxHandleToChannel hChannelArray = fn_h3dDataGetChannelSOList(h_3dData);
 
     if (hChannelArray == NULL)
     {
@@ -284,7 +284,7 @@ ACP_tdxIndex fn_hMorphListIndex(struct LST2_tdstAnchorToCHN_tdxHandleToMorphElem
     return -1;
 }
 
-struct PO_tdstPhysicalObject_* __cdecl fn_hGetMorphedObjectInChannel(struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn * hMorphList, unsigned short uwChannel)
+PO_tdxHandleToPhysicalObject __cdecl fn_hGetMorphedObjectInChannel(struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn * hMorphList, unsigned short uwChannel)
 {
     ACP_tdxIndex xIndex = fn_hMorphListIndex(hMorphList, uwChannel);
     return xIndex != -1 ? MOR_fn_hGetMorphedObject(xIndex) : NULL;

@@ -23,9 +23,9 @@ unsigned int g_ulSpoMask = 0;
 struct GEO_tdstGeometricObject_* GeoHandle;
 float VoidReal;
 
-struct MAT_tdstTransformation_* GEO_fn_hCreateMatrix(void)
+POS_tdxHandleToPosition GEO_fn_hCreateMatrix(void)
 {
-    struct MAT_tdstTransformation_* hReturn;
+    POS_tdxHandleToPosition hReturn;
 
     hReturn = (struct MAT_tdstTransformation_ *)HMU_fn_p_vMalloc(sizeof(struct MAT_tdstTransformation_), 0);
     MAT_fn_vSetIdentity(hReturn);
@@ -46,7 +46,7 @@ ACP_tdxBool fn_bDetectIntersectSegmentWithBoundingSphere(struct MAT_tdstTransfor
 short HIE_bIntersectSegmentWithSuperObject(
     struct MTH3D_tdstVector_    *p_stVertexA,
     struct MTH3D_tdstVector_    *p_stVectAB,
-    struct HIE_tdstSuperObject_ *hSprObj,
+    HIE_tdxHandleToSuperObject hSprObj,
     struct HIE_tdstPickInfo_    *p_stPickInfo)
 {
     ACP_tdxIndex xNbPickInfo = 0, xReturnValue;
@@ -58,7 +58,7 @@ short HIE_bIntersectSegmentWithSuperObject(
     return xReturnValue;
 }
 
-short fn_xIntersectSegmentWithRepositioningSuperObject(struct MTH3D_tdstVector_* p_stVertexA, struct MTH3D_tdstVector_* p_stVectAB, struct HIE_tdstSuperObject_* _hSprObj, struct HIE_tdstPickInfo_* p_stPickInfo, ACP_tdxIndex * p_xNbPickInfo)
+short fn_xIntersectSegmentWithRepositioningSuperObject(struct MTH3D_tdstVector_* p_stVertexA, struct MTH3D_tdstVector_* p_stVectAB, HIE_tdxHandleToSuperObject _hSprObj, struct HIE_tdstPickInfo_* p_stPickInfo, ACP_tdxIndex * p_xNbPickInfo)
 {
     static void* hBoundingSphere;
     static void* hParallelBox;
@@ -76,7 +76,7 @@ short fn_xIntersectSegmentWithRepositioningSuperObject(struct MTH3D_tdstVector_*
     struct MTH3D_tdstVector_* p_stMaxPoint;
     struct MTH3D_tdstVector_* p_stMinPoint;
     unsigned long ulSpoFlags;
-    struct HIE_tdstSuperObject_* hChild;
+    HIE_tdxHandleToSuperObject hChild;
 
     ulSpoFlags = _hSprObj->ulFlags;
     if (!SHW_g_bCurrentlyDrawingShadow && HIE_fn_SO_bIsNotPickable(_hSprObj))
@@ -175,7 +175,7 @@ short fn_xIntersectSegmentWithRepositioningSuperObject(struct MTH3D_tdstVector_*
     return *p_xNbPickInfo;
 }
 
-ACP_tdxBool HIE_bIntersectSegmentWithFirstSuperObject(struct MTH3D_tdstVector_ *_p_stVertexA, struct MTH3D_tdstVector_ *_p_stVectAB, struct HIE_tdstSuperObject_ *hSprObj, struct MTH3D_tdstVector_ *_p_stHit, struct MTH3D_tdstVector_ *_p_stNormal, struct HIE_tdstSuperObject_ **_p_hSprObjHit, struct GMT_tdstCollideMaterial_ **_p_hColMat)
+ACP_tdxBool HIE_bIntersectSegmentWithFirstSuperObject(struct MTH3D_tdstVector_ *_p_stVertexA, struct MTH3D_tdstVector_ *_p_stVectAB, HIE_tdxHandleToSuperObject hSprObj, struct MTH3D_tdstVector_ *_p_stHit, struct MTH3D_tdstVector_ *_p_stNormal, HIE_tdxHandleToSuperObject *_p_hSprObjHit, GMT_tdxHandleToCollideMaterial *_p_hColMat)
 {
     struct HIE_tdstPickInfo_ aDEF_stIntersInfo[HIE_C_DepthPickingObjects];
     struct COL_tdstCollideObject_ *p_stCollObject;
@@ -208,7 +208,7 @@ ACP_tdxBool HIE_bIntersectSegmentWithFirstSuperObject(struct MTH3D_tdstVector_ *
         }
         if (_p_hColMat)
         {
-            struct GMT_tdstGameMaterial_ *hMaterial = NULL;
+            GMT_tdxHandleToGameMaterial hMaterial = NULL;
 
             COL_vGetGameMaterialOfIndexedTriangles(p_stCollObject, p_stDataOfElement->xElements, &hMaterial);
             if (hMaterial)
@@ -219,7 +219,7 @@ ACP_tdxBool HIE_bIntersectSegmentWithFirstSuperObject(struct MTH3D_tdstVector_ *
     return 0;
 }
 
-signed char HIE_cDetectObjectIntersectSegmentWithSuperObject(struct MTH3D_tdstVector_ *p_stVertexA, struct MTH3D_tdstVector_ *p_stVectAB, struct HIE_tdstSuperObject_ *_hSprObj, signed char cTypeOfSearch, long *a_lHandleOnResult, short *p_NbOfObjectsFound)
+signed char HIE_cDetectObjectIntersectSegmentWithSuperObject(struct MTH3D_tdstVector_ *p_stVertexA, struct MTH3D_tdstVector_ *p_stVectAB, HIE_tdxHandleToSuperObject _hSprObj, signed char cTypeOfSearch, long *a_lHandleOnResult, short *p_NbOfObjectsFound)
 {
     static void *hBoundingSphere;
     static void *hParallelBox;
@@ -234,7 +234,7 @@ signed char HIE_cDetectObjectIntersectSegmentWithSuperObject(struct MTH3D_tdstVe
     static struct MTH3D_tdstVector_ stVertexALocal, stVectAB;
     static struct MAT_tdstTransformation_ stInvMatrix;
     void *hCollSet;
-    struct HIE_tdstSuperObject_ *hChild;
+    HIE_tdxHandleToSuperObject hChild;
     GLI_tdstPickedObject stPickedObject;
     long a_lTempHandleOnResult[50];
 
@@ -374,7 +374,7 @@ signed char HIE_cDetectObjectIntersectSegmentWithSuperObject(struct MTH3D_tdstVe
     return 3;
 }
 
-ACP_tdxBool HIE_bDetectIntersectSegmentWithSuperObject(struct MTH3D_tdstVector_ *p_stVertexA, struct MTH3D_tdstVector_ *p_stVectAB, struct HIE_tdstSuperObject_ *_hSprObj)
+ACP_tdxBool HIE_bDetectIntersectSegmentWithSuperObject(struct MTH3D_tdstVector_ *p_stVertexA, struct MTH3D_tdstVector_ *p_stVectAB, HIE_tdxHandleToSuperObject _hSprObj)
 {
     short NumberOfObjectsFound = 0;
     long lResult;

@@ -10,7 +10,7 @@
 #include "GLI/Specif/PC_TextureFormat.h"
 
 
-long GLI_lCompressTexturesSizeInX(struct GLI_tdstTexture_ *hTexture, long lFormat)
+long GLI_lCompressTexturesSizeInX(ACP_tdxHandleOfTexture hTexture, long lFormat)
 {
     long lSizeBefore;
 
@@ -19,7 +19,7 @@ long GLI_lCompressTexturesSizeInX(struct GLI_tdstTexture_ *hTexture, long lForma
     return lSizeBefore - GLI_DRV_lGetTextureSize(hTexture, lFormat);
 }
 
-long GLI_lCompressTexturesSizeInY(struct GLI_tdstTexture_ *hTexture, long lFormat)
+long GLI_lCompressTexturesSizeInY(ACP_tdxHandleOfTexture hTexture, long lFormat)
 {
     long lSizeBefore;
 
@@ -28,7 +28,7 @@ long GLI_lCompressTexturesSizeInY(struct GLI_tdstTexture_ *hTexture, long lForma
     return lSizeBefore - GLI_DRV_lGetTextureSize(hTexture, lFormat);
 }
 
-long GLI_lCompressTextureSize(struct GLI_tdstTexture_ *hTexture, long lFormat)
+long GLI_lCompressTextureSize(ACP_tdxHandleOfTexture hTexture, long lFormat)
 {
     long lSize;
 

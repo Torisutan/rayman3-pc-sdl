@@ -1,6 +1,7 @@
 #ifndef __GAM_SOL_H__
 #define __GAM_SOL_H__
 
+#include "HDL.h"
 #include "acp_base.h"
 #include "MAT/matsprot.h"
 #include "MTH/MTH3d.h"
@@ -30,7 +31,7 @@ enum tdeSOL_ObjType_ {
 /* The objects that move together with a super-object: other super-objects, characters and way points.
  * No script of Rayman 3 uses the links themselves; platforms move and turn what stands on them with the functions for one object. */
 struct tdstSuperObjectLinks_ {
-    struct HIE_tdstSuperObject_* h_SPORef;
+    HIE_tdxHandleToSuperObject h_SPORef;
     struct MAT_tdstTransformation_ POS_SPO_Init;
     unsigned int ulNbLinkedObjects;
     unsigned int ulNbLinksAllocated;
@@ -41,37 +42,37 @@ struct tdstSuperObjectLinks_ {
 };
 
 extern unsigned int g_bNoInterpolationForThisSPOMove;
-extern struct HIE_tdstSuperObject_* GAM_a_hSolTableOfMovedOnesInTrame[GAM_C_ucMaxMovedOnes];
+extern HIE_tdxHandleToSuperObject GAM_a_hSolTableOfMovedOnesInTrame[GAM_C_ucMaxMovedOnes];
 extern struct MTH3D_tdstVector_ GAM_a_stSolTableOfMoves[GAM_C_ucMaxMovedOnes];
 extern unsigned char GAM_g_ucNbMovedOnes;
 
 void GLIPS2_vSetNoInterpolationForSPO(struct HIE_tdstSuperObject_*);
 unsigned int GAM_AlreadyReferencedInSOLinks(struct tdstSuperObjectLinks_* _hSOL, void* _pLinkedObj);
-ACP_tdxBool GAM_fn_bIsMovedOne(struct HIE_tdstSuperObject_* _hSpo, struct MTH3D_tdstVector_* _p_stMove);
-void GAM_fn_vAddMovedOneToTable(struct HIE_tdstSuperObject_* _hSpo, struct MTH3D_tdstVector_* _p_stMove);
+ACP_tdxBool GAM_fn_bIsMovedOne(HIE_tdxHandleToSuperObject _hSpo, struct MTH3D_tdstVector_* _p_stMove);
+void GAM_fn_vAddMovedOneToTable(HIE_tdxHandleToSuperObject _hSpo, struct MTH3D_tdstVector_* _p_stMove);
 void GAM_fn_vAddObjetToSOLinks(struct tdstSuperObjectLinks_* _hSOL, void* _pLinkedObj, enum tdeSOL_ObjType_ _eType, struct MAT_tdstTransformation_* p_MatrixInit, enum tdeSOL_ObjPersistence_ _ePersistence);
 void GAM_fn_vDeleteObjetFromSOLinks(struct tdstSuperObjectLinks_* _hSOL, unsigned int ulPos);
 void GAM_fn_vReAllocSOL(struct tdstSuperObjectLinks_* _hSOL, unsigned int Increment);
 void MTH4D_fn_vCopy4DTo3DVector(struct MTH3D_tdstVector_*, struct MTH4D_tdstVector_*);
-struct tdstSuperObjectLinks_* SOL_SearchSOLFromSPO(struct HIE_tdstSuperObject_* _hSPO);
+struct tdstSuperObjectLinks_* SOL_SearchSOLFromSPO(HIE_tdxHandleToSuperObject _hSPO);
 int fn_b_ObjectAlreadyTreatedWithSPO(int _iNbOfTreatedObjects, void** _p_a_TreatedObjects, void* hObject);
 void fn_vReinitSOL(struct tdstSuperObjectLinks_* _hSOL);
 void fn_vReinitSOLRotation(struct tdstSuperObjectLinks_* _hSOL);
 void fn_vReinitSOLTranslation(struct tdstSuperObjectLinks_* _hSOL);
 void fn_v_RotateMechanicsLinkedToOneSPO(struct DNM_stDynamics* _p_stDynamic, struct MAT_tdstTransformation_* _p_Transformation);
-void fn_v_RotateOneCharacterLinkedToOneSPO(struct HIE_tdstSuperObject_* _hPerso, struct MAT_tdstTransformation_* _p_Transformation);
-void fn_v_RotateOneSpoLinkedToOneSPO(struct HIE_tdstSuperObject_* _hLinkedSpo, struct MAT_tdstTransformation_* p_Transformation);
-void fn_v_SetOneSpoImmediateTeleportation(struct HIE_tdstSuperObject_* _hLinkedSpo, struct MTH3D_tdstVector_* _p_stTranslation);
+void fn_v_RotateOneCharacterLinkedToOneSPO(HIE_tdxHandleToSuperObject _hPerso, struct MAT_tdstTransformation_* _p_Transformation);
+void fn_v_RotateOneSpoLinkedToOneSPO(HIE_tdxHandleToSuperObject _hLinkedSpo, struct MAT_tdstTransformation_* p_Transformation);
+void fn_v_SetOneSpoImmediateTeleportation(HIE_tdxHandleToSuperObject _hLinkedSpo, struct MTH3D_tdstVector_* _p_stTranslation);
 void fn_v_SetRotationMechanicsImmediateTeleportation(struct DNM_stDynamics* _p_stDynamic, struct HIE_tdstSuperObject_* _p_stSpo, struct MTH3D_tdstVector_* _p_stI, struct MTH3D_tdstVector_* _p_stJ, struct MTH3D_tdstVector_* _p_stK);
-void fn_v_SetRotationOneCharacterImmediateTeleportation(struct HIE_tdstSuperObject_* _hPerso, struct MTH3D_tdstVector_* _p_stI, struct MTH3D_tdstVector_* _p_stJ, struct MTH3D_tdstVector_* _p_stK);
+void fn_v_SetRotationOneCharacterImmediateTeleportation(HIE_tdxHandleToSuperObject _hPerso, struct MTH3D_tdstVector_* _p_stI, struct MTH3D_tdstVector_* _p_stJ, struct MTH3D_tdstVector_* _p_stK);
 void fn_v_TranslateMechanicsImmediateTeleportation(struct DNM_stDynamics* _p_stDynamic, struct MTH3D_tdstVector_* _p_stVector);
-void fn_v_TranslateOneCharacterImmediateTeleportation(struct HIE_tdstSuperObject_* _hPerso, struct MTH3D_tdstVector_* _p_stTranslation);
-void fn_v_TranslateOneCharacterWithMechanicsImmediateTeleportation(struct HIE_tdstSuperObject_* _hPerso, struct MTH3D_tdstVector_* _p_stTranslation);
-void fn_v_TranslateOneSpoImmediateTeleportation(struct HIE_tdstSuperObject_* _hLinkedSpo, struct MTH3D_tdstVector_* _p_stTranslation);
-void fn_v_TranslateOneWaypointImmediateTeleportation(struct WP_tdstWayPoint_* _hWP, struct MTH3D_tdstVector_* _p_stTranslation);
+void fn_v_TranslateOneCharacterImmediateTeleportation(HIE_tdxHandleToSuperObject _hPerso, struct MTH3D_tdstVector_* _p_stTranslation);
+void fn_v_TranslateOneCharacterWithMechanicsImmediateTeleportation(HIE_tdxHandleToSuperObject _hPerso, struct MTH3D_tdstVector_* _p_stTranslation);
+void fn_v_TranslateOneSpoImmediateTeleportation(HIE_tdxHandleToSuperObject _hLinkedSpo, struct MTH3D_tdstVector_* _p_stTranslation);
+void fn_v_TranslateOneWaypointImmediateTeleportation(WP_tdhWayPoint _hWP, struct MTH3D_tdstVector_* _p_stTranslation);
 void fn_v_TranslateSOL(struct tdstSuperObjectLinks_* _hSOL, struct MTH3D_tdstVector_* _p_stTranslation);
 
-__inline void MAT_M_vGetTranslation(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stTrans)
+__inline void MAT_M_vGetTranslation(POS_tdxHandleToPosition _hMatrix, struct MTH3D_tdstVector_* _p_stTrans)
 {
     MTH3D_M_vCopyVector(_p_stTrans, &_hMatrix->stTransformMatrix.stCol_3);
 }

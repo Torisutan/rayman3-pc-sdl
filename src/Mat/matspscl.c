@@ -24,14 +24,14 @@ void MAT_fn_vFirstInit(void)
         g_ucMATModuleId = Erm_fn_ucInitErrMsg();
 }
 
-void MAT_fn_vSetIdentity(struct MAT_tdstTransformation_* _hTransform)
+void MAT_fn_vSetIdentity(POS_tdxHandleToPosition _hTransform)
 {
     _hTransform->eType = MAT_eTransform_Identity;
     _hTransform->stTransformMatrix.stCol_0.xX = 1.0f; _hTransform->stTransformMatrix.stCol_0.xY = 0.0f; _hTransform->stTransformMatrix.stCol_0.xZ = 0.0f; _hTransform->stTransformMatrix.stCol_0.xW = 0.0f; _hTransform->stTransformMatrix.stCol_1.xX = 0.0f; _hTransform->stTransformMatrix.stCol_1.xY = 1.0f; _hTransform->stTransformMatrix.stCol_1.xZ = 0.0f; _hTransform->stTransformMatrix.stCol_1.xW = 0.0f; _hTransform->stTransformMatrix.stCol_2.xX = 0.0f; _hTransform->stTransformMatrix.stCol_2.xY = 0.0f; _hTransform->stTransformMatrix.stCol_2.xZ = 1.0f; _hTransform->stTransformMatrix.stCol_2.xW = 0.0f; _hTransform->stTransformMatrix.stCol_3.xX = 0.0f; _hTransform->stTransformMatrix.stCol_3.xY = 0.0f; _hTransform->stTransformMatrix.stCol_3.xZ = 0.0f; _hTransform->stTransformMatrix.stCol_3.xW = 1.0f;
     _hTransform->stScaleVector.xX = 1.0f; _hTransform->stScaleVector.xY = 1.0f; _hTransform->stScaleVector.xZ = 1.0f; _hTransform->stScaleVector.xW = 1.0f;
 }
 
-void MAT_fn_vScale(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stScale)
+void MAT_fn_vScale(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stScale)
 {
     struct MTH4D_tdstMatrix_* p_stMatrix;
 
@@ -76,7 +76,7 @@ void MAT_fn_vScale(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tds
     }
 }
 
-void MAT_fn_vSetZoom(struct MAT_tdstTransformation_* _hTransform, MTH_tdxReal _xZoomFactor)
+void MAT_fn_vSetZoom(POS_tdxHandleToPosition _hTransform, MTH_tdxReal _xZoomFactor)
 {
     struct MTH4D_tdstMatrix_* p_stMatrix;
     struct MTH4D_tdstMatrix_ TmpMat;
@@ -131,7 +131,7 @@ void MAT_fn_vSetZoom(struct MAT_tdstTransformation_* _hTransform, MTH_tdxReal _x
     }
 }
 
-void MAT_fn_vSetScale(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stScale)
+void MAT_fn_vSetScale(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stScale)
 {
     struct MTH4D_tdstMatrix_ TmpMat;
     struct MTH4D_tdstMatrix_* p_stMatrix;
@@ -186,7 +186,7 @@ void MAT_fn_vSetScale(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_
     }
 }
 
-void MAT_fn_vRemoveScale(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTransformation_* _hSource)
+void MAT_fn_vRemoveScale(POS_tdxHandleToPosition _hDest, POS_tdxHandleToPosition _hSource)
 {
     struct MTH4D_tdstMatrix_ TmpMat;
     struct MTH4D_tdstMatrix_* p_stMatrix;
@@ -229,7 +229,7 @@ void MAT_fn_vRemoveScale(struct MAT_tdstTransformation_* _hDest, struct MAT_tdst
     }
 }
 
-void MAT_fn_vGetScale(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stScaleVector)
+void MAT_fn_vGetScale(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stScaleVector)
 {
     switch (_hTransform->eType)
     {
@@ -253,7 +253,7 @@ void MAT_fn_vGetScale(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_
     }
 }
 
-MTH_tdxReal MAT_fn_xGetMaxScale(struct MAT_tdstTransformation_* _hTransform)
+MTH_tdxReal MAT_fn_xGetMaxScale(POS_tdxHandleToPosition _hTransform)
 {
     MTH_tdxReal xMax;
 
@@ -278,7 +278,7 @@ MTH_tdxReal MAT_fn_xGetMaxScale(struct MAT_tdstTransformation_* _hTransform)
     return 0.0f;
 }
 
-MTH_tdxReal MAT_fn_xGetXScale(struct MAT_tdstTransformation_* _hTransform)
+MTH_tdxReal MAT_fn_xGetXScale(POS_tdxHandleToPosition _hTransform)
 {
     MTH_tdxReal xScale;
 

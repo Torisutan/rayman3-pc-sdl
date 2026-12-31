@@ -15,27 +15,27 @@ void (*GMT_p_fn_vVirtualDestroy)(struct GMT_tdstGameMaterial_*);
 
 void (*GMT_p_fn_vVirtualCopy)(struct GMT_tdstGameMaterial_*, struct GMT_tdstGameMaterial_*);
 
-unsigned short GMT_fn_hGetCollideMaterialIdentifier(struct GMT_tdstCollideMaterial_* hCollideMaterial)
+unsigned short GMT_fn_hGetCollideMaterialIdentifier(GMT_tdxHandleToCollideMaterial hCollideMaterial)
 {
     return hCollideMaterial->xIdentifier;
 }
 
-struct MTH3D_tdstVector_* GMT_fn_p_stGetCollideMaterialDirectionHandle(struct GMT_tdstCollideMaterial_* hCollideMaterial)
+struct MTH3D_tdstVector_* GMT_fn_p_stGetCollideMaterialDirectionHandle(GMT_tdxHandleToCollideMaterial hCollideMaterial)
 {
     return &hCollideMaterial->stDirection;
 }
 
-MTH_tdxReal GMT_fn_xGetCollideMaterialCoeff(struct GMT_tdstCollideMaterial_* hCollideMaterial)
+MTH_tdxReal GMT_fn_xGetCollideMaterialCoeff(GMT_tdxHandleToCollideMaterial hCollideMaterial)
 {
     return hCollideMaterial->xCoeff;
 }
 
-unsigned short GMT_fn_wGetCollideMaterialTypeForAi(struct GMT_tdstCollideMaterial_* hCollideMaterial)
+unsigned short GMT_fn_wGetCollideMaterialTypeForAi(GMT_tdxHandleToCollideMaterial hCollideMaterial)
 {
     return hCollideMaterial->wTypeForAi;
 }
 
-ACP_tdxBool GMT_fn_xMultipleTestCollideIdentifier(struct GMT_tdstCollideMaterial_* hCollideMaterial, unsigned short xMask)
+ACP_tdxBool GMT_fn_xMultipleTestCollideIdentifier(GMT_tdxHandleToCollideMaterial hCollideMaterial, unsigned short xMask)
 {
     unsigned short xIdentifier;
 
@@ -61,9 +61,9 @@ void GMT_fn_vInitFor3DOS(void)
     GMT_fn_vInitGameMaterialErrorAndMemory();
 }
 
-struct GMT_tdstGameMaterial_* GMT_fn_hCreateFor3DOS(void)
+GMT_tdxHandleToGameMaterial GMT_fn_hCreateFor3DOS(void)
 {
-    struct GMT_tdstGameMaterial_* hGameMat;
+    GMT_tdxHandleToGameMaterial hGameMat;
 
     hGameMat = (struct GMT_tdstGameMaterial_*)HMU_fn_p_vMalloc(sizeof(struct GMT_tdstGameMaterial_), 0);
     if (hGameMat != NULL) {
@@ -74,13 +74,13 @@ struct GMT_tdstGameMaterial_* GMT_fn_hCreateFor3DOS(void)
     return NULL;
 }
 
-void GMT_fn_vCopyFor3DOS(struct GMT_tdstGameMaterial_* hDst, struct GMT_tdstGameMaterial_* hSrc)
+void GMT_fn_vCopyFor3DOS(GMT_tdxHandleToGameMaterial hDst, GMT_tdxHandleToGameMaterial hSrc)
 {
     hDst->hSoundMaterial = hSrc->hSoundMaterial;
     hDst->hCollideMaterial = hSrc->hCollideMaterial;
 }
 
-void GMT_fn_vDestroyFor3DOS(struct GMT_tdstGameMaterial_* hGameMat)
+void GMT_fn_vDestroyFor3DOS(GMT_tdxHandleToGameMaterial hGameMat)
 {
     HMU_fn_vFree((void**)&hGameMat, 0);
 }
@@ -91,24 +91,24 @@ void GMT_fn_vInitGameMaterialErrorAndMemory(void)
         g_ucGmtModuleId = Erm_fn_ucInitErrMsg();
 }
 
-int GMT_fn_b_ulIsValid(struct GMT_tdstGameMaterial_* hGameMat)
+int GMT_fn_b_ulIsValid(GMT_tdxHandleToGameMaterial hGameMat)
 {
     return hGameMat != (struct GMT_tdstGameMaterial_*)0xCDCDCDCD && hGameMat != NULL;
 }
 
-int GMT_fn_hGetSoundMaterial(struct GMT_tdstGameMaterial_* hGameMat)
+int GMT_fn_hGetSoundMaterial(GMT_tdxHandleToGameMaterial hGameMat)
 {
     return hGameMat->hSoundMaterial;
 }
 
-struct GMT_tdstCollideMaterial_* GMT_fn_hGetCollideMaterial(struct GMT_tdstGameMaterial_* hGameMat)
+GMT_tdxHandleToCollideMaterial GMT_fn_hGetCollideMaterial(GMT_tdxHandleToGameMaterial hGameMat)
 {
     return hGameMat->hCollideMaterial;
 }
 
-ACP_tdxBool GMT_fn_xTestCollideIdentifierTypeOfGameMaterial(struct GMT_tdstGameMaterial_* hGameMat, short wType)
+ACP_tdxBool GMT_fn_xTestCollideIdentifierTypeOfGameMaterial(GMT_tdxHandleToGameMaterial hGameMat, short wType)
 {
-    struct GMT_tdstCollideMaterial_* hCollideMaterial;
+    GMT_tdxHandleToCollideMaterial hCollideMaterial;
 
     hCollideMaterial = GMT_fn_hGetCollideMaterial(hGameMat);
     if (hCollideMaterial == GMT_C_InvalidCollideMaterial)
@@ -116,9 +116,9 @@ ACP_tdxBool GMT_fn_xTestCollideIdentifierTypeOfGameMaterial(struct GMT_tdstGameM
     return GMT_fn_xTestCollideMaterialTypeOfIdentifier(hCollideMaterial, wType);
 }
 
-ACP_tdxBool GMT_fn_xMultipleTestCollideIdentifierFromGameMaterial(struct GMT_tdstGameMaterial_* hGameMat, unsigned short xMask)
+ACP_tdxBool GMT_fn_xMultipleTestCollideIdentifierFromGameMaterial(GMT_tdxHandleToGameMaterial hGameMat, unsigned short xMask)
 {
-    struct GMT_tdstCollideMaterial_* hCollideMaterial;
+    GMT_tdxHandleToCollideMaterial hCollideMaterial;
 
     if (xMask == 0)
         return 1;

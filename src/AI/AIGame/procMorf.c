@@ -34,7 +34,7 @@ struct tdstNodeInterpret_* fn_p_stPrepareMorph(struct HIE_tdstSuperObject_* p_Su
     struct tdstGetSetParam_ stValue[5];
     MTH_tdxReal xStart;
     MTH_tdxReal xEnd;
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     ACP_tdxIndex xEndIndexInObjectTable;
     enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
 
@@ -70,7 +70,7 @@ struct tdstNodeInterpret_* fn_p_stPrepareMorphMT(struct HIE_tdstSuperObject_* p_
     MTH_tdxReal axEnd[10];
     struct tdstGetSetParam_ stValue[4];
     struct tdstGetSetParam_ stParam;
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     unsigned char iMaxArraySize;
     enum tdeProcedureId_ eProcedureId;
     short i;
@@ -128,7 +128,7 @@ struct tdstNodeInterpret_* fn_p_stStopMorph(struct HIE_tdstSuperObject_* p_Super
 {
     struct tdstMorphChannelList_* p_stMorph_Next;
     struct tdstMorphChannelList_* p_stMorph;
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     enum tdeProcedureId_ eProcId;
     struct tdstGetSetParam_ stValue;
 
@@ -159,7 +159,7 @@ struct tdstNodeInterpret_* fn_p_stStopMorph(struct HIE_tdstSuperObject_* p_Super
 
 struct tdstNodeInterpret_* fn_p_stIsMorphing(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
 {
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     struct tdstGetSetParam_ stValue;
     enum tdeCondId_ eCondId = (p_stTree - 1)->uDummy.uId.eCondId;
 
@@ -177,7 +177,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stMorphing(
 {
     enum tdeProcedureId_  eProcId = M_eProcedureIdInterpret(p_stTree-1);
     struct tdstGetSetParam_       stValue[4];
-    struct HIE_tdstSuperObject_  *hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     long                  xStartIndexInObjectTable, xChannelIndex;
     ACP_tdxIndex          xEndIndexInObjectTable;
     MTH_tdxReal           xRatio;
@@ -220,7 +220,7 @@ struct tdstNodeInterpret_* fn_p_stMorphingMT(struct HIE_tdstSuperObject_* p_Supe
     struct AI_tdstMind_* p_stMind1;
     struct AI_tdstMind_* p_stMind2;
     struct tdstGetSetParam_ stParam;
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     enum tdeProcedureId_ eProcedureId;
 
     eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);

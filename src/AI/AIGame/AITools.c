@@ -38,7 +38,7 @@ char* fn_szGetStringFromTextOrStringParam(struct tdstGetSetParam_* p_stValue)
     return pszString;
 }
 
-void fn_vGetCenterOfBoundingVolume(struct HIE_tdstSuperObject_* hPerso, struct MTH3D_tdstVector_* p_stVertex)
+void fn_vGetCenterOfBoundingVolume(HIE_tdxHandleToSuperObject hPerso, struct MTH3D_tdstVector_* p_stVertex)
 {
     struct COL_tdstBoundingSphere_* hBoundingSphere;
     hBoundingSphere = (struct COL_tdstBoundingSphere_*)hPerso->hCollideBoundingVolume;
@@ -49,7 +49,7 @@ void fn_vGetCenterOfBoundingVolume(struct HIE_tdstSuperObject_* hPerso, struct M
     }
 }
 
-MTH_tdxReal __cdecl fn_xDistanceBetweenPersoAndWP(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct WP_tdstWayPoint_* hWP)
+MTH_tdxReal __cdecl fn_xDistanceBetweenPersoAndWP(struct HIE_tdstSuperObject_ *p_SuperObjPerso, WP_tdhWayPoint hWP)
 {
     struct MTH3D_tdstVector_ stVertex1, stVertex2;
     struct MTH3D_tdstVector_ *p_stTranslation;
@@ -171,7 +171,7 @@ MTH_tdxReal __cdecl fn_xComputeBestEcartDirectionAngle(MTH_tdxReal xAngleFollowe
 struct DNM_stReport* fn_pstGetDNMReport(struct HIE_tdstSuperObject_* p_SuperObjPerso)
 {
     struct DNM_stDynamics* p_stDynamics;
-    struct tdstDynam_* h_Dynam;
+    MS_tdxHandleToDynam h_Dynam;
 
     if (!(h_Dynam = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Dynam))
         return NULL;
@@ -237,7 +237,7 @@ unsigned char fn_ucAreThereFloatIfYesConvertThem(struct tdstGetSetParam_* p_stPa
 
 unsigned char fn_ucInternalTurn(struct HIE_tdstSuperObject_* p_SuperObjPerso, MTH_tdxReal xAngle)
 {
-    struct tdstDynam_* h_Dynam;
+    MS_tdxHandleToDynam h_Dynam;
     struct DNM_stDynamics* pstDynamic;
 
     h_Dynam = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Dynam;

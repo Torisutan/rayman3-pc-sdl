@@ -1,15 +1,16 @@
 #ifndef __GAM_OBJTYPE_H__
 #define __GAM_OBJTYPE_H__
+#include "HDL.h"
 
 struct LST2_tdstAnchorTotdhHandleToObjectTypeElementDyn {
-    struct tdstObjectTypeElement_* hFirstElementDyn;
-    struct tdstObjectTypeElement_* hLastElementDyn;
+    tdhHandleToObjectTypeElement hFirstElementDyn;
+    tdhHandleToObjectTypeElement hLastElementDyn;
     int lNumberOfElementsDyn;
 };
 
 struct tdstObjectTypeElement_ {
-    struct tdstObjectTypeElement_* hNextBrotherDyn;
-    struct tdstObjectTypeElement_* hPrevBrotherDyn;
+    tdhHandleToObjectTypeElement hNextBrotherDyn;
+    tdhHandleToObjectTypeElement hPrevBrotherDyn;
     struct LST2_tdstAnchorTotdhHandleToObjectTypeElementDyn* hFatherDyn;
     int szName;
     unsigned char ucElementPriority;

@@ -1,5 +1,6 @@
 #ifndef __AI_AIGAME_FUNCTION_H__
 #define __AI_AIGAME_FUNCTION_H__
+#include "HDL.h"
 #include "MTH/MTH_Real.h"
 
 struct HIE_tdstSuperObject_;
@@ -60,7 +61,7 @@ struct tdstNodeInterpret_* fn_p_st_SPO_GetDrawFlag(struct HIE_tdstSuperObject_* 
 struct tdstNodeInterpret_* fn_p_st_SinusEffect_GetPosition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 struct tdstNodeInterpret_* fn_p_st_TXT_Function(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 void fn_vReInitAllDynamicActors(void);
-void fn_vReinitActors(struct HIE_tdstSuperObject_* hSuperObj);
+void fn_vReinitActors(HIE_tdxHandleToSuperObject hSuperObj);
 
 struct tdstNodeInterpret_ *fn_p_ExecuteVariable( struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);
 struct tdstNodeInterpret_ *fn_p_stReturn1(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue);

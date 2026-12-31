@@ -23,32 +23,32 @@ extern unsigned int GLI_g_NbSkinsForThisCharacter;
 extern short GLI_g_SkinIndice[4];
 extern int GLI_g_SkinMaterials[4];
 extern int Global_CharacterBeingDisplayed;
-extern struct GLI_tdstMaterial_* g_hShadowPolygonVisualMaterial;
+extern ACP_tdxHandleOfMaterial g_hShadowPolygonVisualMaterial;
 extern struct GEO_tdstGeometricObject_* g_p_hHandleOfGeometricShadowObject[10];
 extern struct GLI_tdstTexture_* g_p_stTextureOfTextureShadow;
 
-void GLIPS2_vManageLightsForThisCharacter(struct GLD_tdstViewportAttributes_* _hVpt, struct HIE_tdstSuperObject_* _hSprObj, int bBoundingSphere, struct MTH3D_tdstVector_* p_stSphereCenter, MTH_tdxReal xSphereRadius);
+void GLIPS2_vManageLightsForThisCharacter(GLD_tdxHandleToViewportAttributes _hVpt, HIE_tdxHandleToSuperObject _hSprObj, int bBoundingSphere, struct MTH3D_tdstVector_* p_stSphereCenter, MTH_tdxReal xSphereRadius);
 void GLIPS2_vSendCharacterVisualSetToViewport(struct GEO_tdstVisualSet_* p_stVisualSet, int lDrawModeMask);
 void GLI_vDrawVisualSetDynamicShadow(struct GEO_tdstVisualSet_* p_stVisualSet);
 void GLI_vSetDynShadowParam(ACP_tdxBool bOnOff, struct MTH3D_tdstVector_* p_stLightDir, int lLevel, float fLength, unsigned char ucCloseState);
 void GLI_vSetDynShadowState(ACP_tdxBool bOnOff);
-void HIE_fn_SendListOfFakeInstanceToViewport(struct GLD_tdstViewportAttributes_* _hVpt, struct _tdstCheapCharacterList* pCharList);
-int HIE_fn_bFindMirrorInHierarchy(struct HIE_tdstSuperObject_* _hSprObj);
+void HIE_fn_SendListOfFakeInstanceToViewport(GLD_tdxHandleToViewportAttributes _hVpt, struct _tdstCheapCharacterList* pCharList);
+int HIE_fn_bFindMirrorInHierarchy(HIE_tdxHandleToSuperObject _hSprObj);
 ACP_tdxBool HIE_fn_bSendSPOToFixViewport(struct GLD_tdstViewportAttributes_* p_stFixViewportAttr, int _lDrawMask);
-void HIE_fn_hFindAllMirrorsInHierarchy(GLD_tdxHandleToViewportAttributes _hVpt, struct HIE_tdstSuperObject_* _hSprObj, struct HIE_tdstSuperObject_** p_hHandleOfMirror, struct GEO_tdstGeometricObject_** p_hHandleOfGeometricMirror, short* p_shNbOfMirrors, short shNbMaxOfMirrors);
-struct GEO_tdstGeometricObject_* HIE_fn_p_stGetGeometricObjectFromSuperObject(struct HIE_tdstSuperObject_* h_SuperObject);
-void HIE_fn_vFastPS2PushMatrix(struct HIE_tdstSuperObject_* _hSprObj);
-void HIE_fn_vSendCharacterDynShadowToViewPort(struct GLD_tdstViewportAttributes_* _hVpt, struct HIE_tdstSuperObject_* _hSprObj, int _DrawMask);
-void HIE_fn_vSendCharacterModulesToViewPortPS2(struct GLD_tdstViewportAttributes_* _hVpt, struct HIE_tdstSuperObject_* _hSprObj, int _DrawMask);
-void HIE_fn_vSendCharacterToViewportPS2(struct GLD_tdstViewportAttributes_* _hVpt, struct HIE_tdstSuperObject_* _hSprObj, int _DrawMask, int _lCullingResult);
-void HIE_fn_vSendSPOToFixViewport(GLD_tdxHandleToViewportAttributes _hVpt, struct HIE_tdstSuperObject_* _hSprObj, long _DrawMask, long _lCullingResult);
-void HIE_fn_vSendStaticWorldToViewport(GLD_tdxHandleToViewportAttributes _hVpt, struct HIE_tdstSuperObject_ *_hSprObj, long _DrawMask, long _lCullingResult);
+void HIE_fn_hFindAllMirrorsInHierarchy(GLD_tdxHandleToViewportAttributes _hVpt, HIE_tdxHandleToSuperObject _hSprObj, HIE_tdxHandleToSuperObject *p_hHandleOfMirror, ACP_tdxHandleOfObject *p_hHandleOfGeometricMirror, short* p_shNbOfMirrors, short shNbMaxOfMirrors);
+struct GEO_tdstGeometricObject_* HIE_fn_p_stGetGeometricObjectFromSuperObject(HIE_tdxHandleToSuperObject h_SuperObject);
+void HIE_fn_vFastPS2PushMatrix(HIE_tdxHandleToSuperObject _hSprObj);
+void HIE_fn_vSendCharacterDynShadowToViewPort(GLD_tdxHandleToViewportAttributes _hVpt, HIE_tdxHandleToSuperObject _hSprObj, int _DrawMask);
+void HIE_fn_vSendCharacterModulesToViewPortPS2(GLD_tdxHandleToViewportAttributes _hVpt, HIE_tdxHandleToSuperObject _hSprObj, int _DrawMask);
+void HIE_fn_vSendCharacterToViewportPS2(GLD_tdxHandleToViewportAttributes _hVpt, HIE_tdxHandleToSuperObject _hSprObj, int _DrawMask, int _lCullingResult);
+void HIE_fn_vSendSPOToFixViewport(GLD_tdxHandleToViewportAttributes _hVpt, HIE_tdxHandleToSuperObject _hSprObj, long _DrawMask, long _lCullingResult);
+void HIE_fn_vSendStaticWorldToViewport(GLD_tdxHandleToViewportAttributes _hVpt, HIE_tdxHandleToSuperObject _hSprObj, long _DrawMask, long _lCullingResult);
 void HIE_vSetCharactereRLI(unsigned char ucNbRLI, unsigned char ucIndex1, unsigned char ucIndex2, MTH_tdxReal xPercent);
 
-void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt, struct HIE_tdstSuperObject_ *_hSprObj , long _lDrawMask);
+void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt, HIE_tdxHandleToSuperObject _hSprObj , long _lDrawMask);
 
 struct MAT_tdstTransformation_;
-struct MAT_tdstTransformation_* HIE_hRetrieveCurrentMatrix(void);
-void HIE_fn_vSendCharacterToViewport(struct GLD_tdstViewportAttributes_ *_hVpt, struct HIE_tdstSuperObject_ *_hSprObj, long _DrawMask, long _lCullingResult);
+POS_tdxHandleToPosition HIE_hRetrieveCurrentMatrix(void);
+void HIE_fn_vSendCharacterToViewport(GLD_tdxHandleToViewportAttributes _hVpt, HIE_tdxHandleToSuperObject _hSprObj, long _DrawMask, long _lCullingResult);
 
 #endif

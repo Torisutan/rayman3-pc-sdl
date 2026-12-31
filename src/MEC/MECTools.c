@@ -20,11 +20,11 @@
 
 
 struct MTH3D_tdstVector_ g_stPersoMoveForCollision;
-void MEC_fn_vUpdatePlatform(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, struct MAT_tdstTransformation_* hPreviousReferenceMatrix, struct MAT_tdstTransformation_* hInvPreviousReferenceMatrix)
+void MEC_fn_vUpdatePlatform(struct DNM_stDynamics* p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, POS_tdxHandleToPosition hPreviousReferenceMatrix, POS_tdxHandleToPosition hInvPreviousReferenceMatrix)
 {
     void* hIdCard;
-    struct MAT_tdstTransformation_* hCurrentMatrix;
-    struct HIE_tdstSuperObject_* hChild;
+    POS_tdxHandleToPosition hCurrentMatrix;
+    HIE_tdxHandleToSuperObject hChild;
     struct DNM_stDynamics* p_stChildDynamic;
 
     hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
@@ -43,11 +43,11 @@ void MEC_fn_vUpdatePlatform(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstS
     }
 }
 
-ACP_tdxBool __cdecl MEC_fn_vBasePlatformManagement ( struct DNM_stDynamics *p_stDynamic, struct HIE_tdstSuperObject_ *hSupObj )
+ACP_tdxBool __cdecl MEC_fn_vBasePlatformManagement ( struct DNM_stDynamics *p_stDynamic, HIE_tdxHandleToSuperObject hSupObj )
 {
 	struct DNM_stMecObstacle* p_stObstacle;
-	struct HIE_tdstSuperObject_ *hGeomSuperObject;
-	struct HIE_tdstSuperObject_ *hObstacleSuperObject;
+	HIE_tdxHandleToSuperObject hGeomSuperObject;
+	HIE_tdxHandleToSuperObject hObstacleSuperObject;
 
 	if (!MEC_fn_bIsBaseMechanic(p_stDynamic)) return FALSE;
 
@@ -123,7 +123,7 @@ ACP_tdxBool MEC_fn_bCeilObstacle(struct DNM_stDynamics* p_stDynamic, struct DNM_
 
 ACP_tdxBool MEC_fn_bCanCrashActor (struct DNM_stMecObstacle* p_stCollideObstacle)
 {
-	struct HIE_tdstSuperObject_* hSupObj;
+	HIE_tdxHandleToSuperObject hSupObj;
 
 	hSupObj = DNM_M_p_stObstacleGetObject (p_stCollideObstacle);
 	if (!HIE_fn_bIsSuperObjectValid(hSupObj))
@@ -345,7 +345,7 @@ unsigned char MEC_fn_EdgeAnalysisForCliff(struct DNM_stDynamics* p_stDynamic, in
 			p_stTmpObstacle = p_stObstacle + lCounter;
 			if (p_stTmpObstacle->hCollidedMaterial != NULL)
 			{
-				struct GMT_tdstCollideMaterial_* hCollideMaterial = p_stTmpObstacle->hCollidedMaterial->hCollideMaterial;
+				GMT_tdxHandleToCollideMaterial hCollideMaterial = p_stTmpObstacle->hCollidedMaterial->hCollideMaterial;
 				if ((hCollideMaterial != GMT_C_InvalidCollideMaterial) && (hCollideMaterial != NULL))
 				{
 					xM = GMT_fn_hGetCollideMaterialIdentifier(hCollideMaterial);
@@ -556,7 +556,7 @@ void __cdecl MEC_fn_vComputeSpeed (struct DNM_stDynamics *p_stDynamic, MTH_tdxRe
 {
 	struct MTH3D_tdstVector_ stSpeed;
 
-	struct MAT_tdstTransformation_ *hPreviousMatrix, *hCurrentMatrix;
+	POS_tdxHandleToPosition hPreviousMatrix, hCurrentMatrix;
 	struct MTH3D_tdstVector_ *p_stCurrentTranslation, *p_stPreviousTranslation;
 
 	hPreviousMatrix = DNM_M_p_stDynamicsGetPreviousMatrix (p_stDynamic);
@@ -574,8 +574,8 @@ void __cdecl MEC_fn_vComputeSpeed (struct DNM_stDynamics *p_stDynamic, MTH_tdxRe
 
 void MEC_fn_vInitMatrix(struct DNM_stDynamics* p_stDynamic)
 {
-    struct MAT_tdstTransformation_* hCurrentMatrix;
-    struct MAT_tdstTransformation_* hPreviousMatrix;
+    POS_tdxHandleToPosition hCurrentMatrix;
+    POS_tdxHandleToPosition hPreviousMatrix;
 
     hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
     hPreviousMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix;
@@ -587,7 +587,7 @@ void MEC_fn_vInitMatrix(struct DNM_stDynamics* p_stDynamic)
     *hPreviousMatrix = *hCurrentMatrix;
 }
 
-void MEC_fn_vCorrectMatrix(struct DNM_stDynamics* p_stDynamic, struct MAT_tdstTransformation_* hMatrix)
+void MEC_fn_vCorrectMatrix(struct DNM_stDynamics* p_stDynamic, POS_tdxHandleToPosition hMatrix)
 {
     MAT_fn_vNormalize(hMatrix);
     MAT_fn_vSetScale(hMatrix, &p_stDynamic->m_tdstDynamicsBaseBlock.m_stScale);
@@ -600,7 +600,7 @@ void MEC_fn_vTranslateMatrixOff(struct DNM_stDynamics* p_stDynamic, struct MTH3D
 
 void __cdecl MEC_fn_vTranslateMatrixOn (struct DNM_stDynamics *p_stDynamic, struct MTH3D_tdstVector_ *p_stMatrixTranslation)
 {
-	struct MAT_tdstTransformation_ *hCurrentMatrix, *hPreviousMatrix;
+	POS_tdxHandleToPosition hCurrentMatrix, hPreviousMatrix;
 	struct MTH3D_tdstVector_ *p_stCurrentVector, *p_stPreviousVector;
 	struct MTH3D_tdstVector_ stVector;
 	long lx, ly, lz;
@@ -634,7 +634,7 @@ void MEC_fn_vAdjustScaleVector(struct DNM_stDynamics* p_stDynamic, struct MTH3D_
 
 void MEC_fn_vAdjustSpeed (struct DNM_stDynamics* p_stDynamic, MTH_tdxReal xDT)
 {
-	struct MAT_tdstTransformation_ *hPreviousMatrix, *hCurrentMatrix;
+	POS_tdxHandleToPosition hPreviousMatrix, hCurrentMatrix;
 	struct MTH3D_tdstVector_ *p_stPreviousPosition, *p_stCurrentPosition;
 	struct MTH3D_tdstVector_ stTranslation, stNewPosition;
 	MTH_tdxReal xDotProd;
@@ -794,7 +794,7 @@ void __cdecl MEC_fn_vDeleteClimbBackFace ( long lObstacle, struct DNM_stMecObsta
 
 		if (MEC_fn_bIsObstacleValid(p_stCurrentObstacle))
 		{
-			struct MAT_tdstTransformation_* hCurrentMatrix;
+			POS_tdxHandleToPosition hCurrentMatrix;
 			struct MTH3D_tdstVector_ stY;
 
 			hCurrentMatrix = DNM_M_p_stDynamicsGetCurrentMatrix (p_stDynamic);
@@ -957,9 +957,9 @@ void __cdecl MEC_fn_vDeleteNullTranslationObstacle ( long lObstacle, struct DNM_
 	}
 }
 
-struct HIE_tdstSuperObject_* MEC_fn_hGetFatherActor(struct HIE_tdstSuperObject_* hSupObj)
+HIE_tdxHandleToSuperObject MEC_fn_hGetFatherActor(HIE_tdxHandleToSuperObject hSupObj)
 {
-    struct HIE_tdstSuperObject_* hActor;
+    HIE_tdxHandleToSuperObject hActor;
 
     for (hActor = hSupObj; hActor->ulTypeOfLinkedObject != HIE_C_ulActor; )
     {
@@ -998,7 +998,7 @@ void __cdecl MEC_fn_vComputeInertiaTranslation ( struct DNM_stDynamics *p_stDyna
 	DNM_M_vDynamicsSetInertiaTranslation ( p_stDynamic, &stVector );
 }
 
-ACP_tdxBool MEC_fn_bMainActor(struct HIE_tdstSuperObject_* hSupObj)
+ACP_tdxBool MEC_fn_bMainActor(HIE_tdxHandleToSuperObject hSupObj)
 {
 
     return (fn_ulStandardGameGetCustomBitsSO(hSupObj) & C_ulDNM_RAYMAN_CUSTOM_BIT) == C_ulDNM_RAYMAN_CUSTOM_BIT;
@@ -1028,7 +1028,7 @@ ACP_tdxBool MEC_fn_bNoMove(struct DNM_stDynamics* p_stDynamic)
 
 void __cdecl MEC_fn_vSlowMode (struct DNM_stDynamics *p_stDynamic, long lMode)
 {
-	struct MAT_tdstTransformation_ *hPreviousMatrix, *hCurrentMatrix;
+	POS_tdxHandleToPosition hPreviousMatrix, hCurrentMatrix;
 	struct MTH3D_tdstVector_ *p_stPreviousPosition, *p_stCurrentPosition;
 	struct MTH3D_tdstVector_ *p_stSpeed;
 	struct MTH3D_tdstVector_ stVector, stNewPosition;
@@ -1051,7 +1051,7 @@ void __cdecl MEC_fn_vSlowMode (struct DNM_stDynamics *p_stDynamic, long lMode)
 
 void __cdecl MEC_fn_vNormalMode (struct DNM_stDynamics *p_stDynamic, long lMode)
 {
-	struct MAT_tdstTransformation_ *hPreviousMatrix, *hCurrentMatrix;
+	POS_tdxHandleToPosition hPreviousMatrix, hCurrentMatrix;
 	struct MTH3D_tdstVector_ *p_stPreviousPosition, *p_stCurrentPosition;
 	struct MTH3D_tdstVector_ *p_stSpeed;
 	struct MTH3D_tdstVector_ stVector, stNewPosition;
@@ -1072,7 +1072,7 @@ void __cdecl MEC_fn_vNormalMode (struct DNM_stDynamics *p_stDynamic, long lMode)
 
 void __cdecl MEC_fn_vRepeatMove (struct DNM_stDynamics *p_stDynamic)
 {
-	struct MAT_tdstTransformation_ *hPreviousMatrix, *hCurrentMatrix;
+	POS_tdxHandleToPosition hPreviousMatrix, hCurrentMatrix;
 	struct MTH3D_tdstVector_ *p_stPreviousPosition, *p_stCurrentPosition;
 	struct MTH3D_tdstVector_ stVector;
 

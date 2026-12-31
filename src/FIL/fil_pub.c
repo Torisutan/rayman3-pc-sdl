@@ -4,7 +4,7 @@
 #include "FIL.h"
 #include "ago.h"
 
-unsigned int FIL_fn_ulGetNumberOfFiles(struct FIL_tdstFileNameList_* hHandleToFileNameList)
+unsigned int FIL_fn_ulGetNumberOfFiles(FIL_tdxHandleToFileNameList hHandleToFileNameList)
 {
     return hHandleToFileNameList->hFileNameListAnchor.lNumberOfElementsDyn;
 }

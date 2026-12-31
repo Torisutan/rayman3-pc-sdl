@@ -1,4 +1,5 @@
 
+#include "HDL.h"
 #include <string.h>
 #include "ERM.h"
 #include "IPT.h"
@@ -15,7 +16,7 @@ signed short IPT_fn_swConvertAZERTYtoQWERTY(signed short _swKeyValue)
     return _swKeyValue;
 }
 
-signed short IPT_fn_swGetKeyValue(char *_szKeyName, struct IPT_tdstScriptValue_* _hScriptValue)
+signed short IPT_fn_swGetKeyValue(char *_szKeyName, IPT_tdxHandleToScriptValue _hScriptValue)
 {
     long i;
     signed short swReturn = -1;
@@ -30,7 +31,7 @@ signed short IPT_fn_swGetKeyValue(char *_szKeyName, struct IPT_tdstScriptValue_*
     return swReturn;
 }
 
-char *IPT_fn_szGetKeyName(signed short _swKeyValue, struct IPT_tdstScriptValue_* _hScriptValue)
+char *IPT_fn_szGetKeyName(signed short _swKeyValue, IPT_tdxHandleToScriptValue _hScriptValue)
 {
     char *szName = NULL;
     long  i;
@@ -45,7 +46,7 @@ char *IPT_fn_szGetKeyName(signed short _swKeyValue, struct IPT_tdstScriptValue_*
     return szName;
 }
 
-char *IPT_fn_p_szGetKeyPointerOfName(char *_szKeyName, struct IPT_tdstScriptValue_* _hScriptValue)
+char *IPT_fn_p_szGetKeyPointerOfName(char *_szKeyName, IPT_tdxHandleToScriptValue _hScriptValue)
 {
     char *szName = NULL;
     long i;
@@ -56,9 +57,9 @@ char *IPT_fn_p_szGetKeyPointerOfName(char *_szKeyName, struct IPT_tdstScriptValu
     return szName;
 }
 
-struct IPT_tdstEntryElement_* IPT_fn_hGetEntryActionHandle(char *_szKeyActionName)
+IPT_tdxHandleToEntryElement IPT_fn_hGetEntryActionHandle(char *_szKeyActionName)
 {
-    struct IPT_tdstEntryElement_* hEntryElement = NULL;
+    IPT_tdxHandleToEntryElement hEntryElement = NULL;
     unsigned long               i;
 
     for (i = 0; hEntryElement == NULL && i < IPT_g_hInputStructure.ulNumberOfEntryElement; i++)

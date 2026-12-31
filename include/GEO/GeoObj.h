@@ -55,8 +55,8 @@ struct GEO_tdstParallelBox_ {
 struct GLD_tdstViewportAttributes_;
 
 ACP_tdxBool GEO_bIsLookAt(struct GEO_tdstGeometricObject_* p_stObj);
-void GEO_vCreateTMPGeometricObject(struct GEO_tdstGeometricObject_** p_hObject, ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements);
-void GEO_vTurnLookAt(struct GEO_tdstGeometricObject_ *p_stObj, struct GLD_tdstViewportAttributes_ *hVpt, struct GLI_tdstCamera_ *_pstCameraFromPushBuffer, struct MAT_tdstTransformation_ *p_stCurrentMatrix);
+void GEO_vCreateTMPGeometricObject(ACP_tdxHandleOfObject *p_hObject, ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements);
+void GEO_vTurnLookAt(struct GEO_tdstGeometricObject_ *p_stObj, GLD_tdxHandleToViewportAttributes hVpt, struct GLI_tdstCamera_ *_pstCameraFromPushBuffer, struct MAT_tdstTransformation_ *p_stCurrentMatrix);
 struct GEO_tdstParallelBox_* GEO_hGetParallelBox(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xParallelBox);
 void GEO_vCreateGeometricObject(ACP_tdxHandleOfObject *p_hObject, ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements);
 void GEO_vCreateObjectListOfParallelBox(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xNumberOfParallelBoxes);

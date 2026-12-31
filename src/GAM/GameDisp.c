@@ -33,7 +33,7 @@
 
 
 
-void fn_vSendBackGroundColor(struct HIE_tdstSuperObject_ *_hSprObjSector);
+void fn_vSendBackGroundColor(HIE_tdxHandleToSuperObject _hSprObjSector);
 
 unsigned char g_ucGameModuleId = C_ucModuleNotInitialized;
 unsigned int g_ulMinSize = 76;
@@ -47,7 +47,7 @@ void fn_vSetCinemascopeRatio(unsigned int ulRatio)
         g_ulMinSize = ulRatio;
 }
 
-void GAM_fn_vCheckIfDebugCamera(struct HIE_tdstSuperObject_** hCamera)
+void GAM_fn_vCheckIfDebugCamera(HIE_tdxHandleToSuperObject *hCamera)
 {
     if (g_ucDebugCamera != 0)
         *hCamera = g_stEngineStructure.h_StdCamCaracter;
@@ -58,7 +58,7 @@ void fn_vDisplayAll(unsigned char _ucViewPortIndex)
     struct tdstNodeCamera_ *p_stNodeCamera;
     int i;
     int j;
-    struct tdstCineinfo_ *h_CineInfo;
+    MS_tdxHandleToCineinfo h_CineInfo;
 
     fn_vUpdateCinemascope();
     GAM_PC_M_ulWaitDrawSemaphore(g_stEngineStructure.hDrawSem);
@@ -97,8 +97,8 @@ signed char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex)
     int bWriteEnabled;
     struct MTH3D_tdstVector_ *p_stTranslation;
     signed char cReturn;
-    struct HIE_tdstSuperObject_ *hSprObjCamera;
-    struct HIE_tdstSuperObject_ *hCamCurrentSector;
+    HIE_tdxHandleToSuperObject hSprObjCamera;
+    HIE_tdxHandleToSuperObject hCamCurrentSector;
 
     cReturn = 1;
     GLD_bBeginWriteToDevice(g_stEngineStructure.hGLDDevice);
@@ -140,10 +140,10 @@ signed char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex)
     return cReturn;
 }
 
-void fn_vSendBackGroundColor(struct HIE_tdstSuperObject_ *_hSprObjSector)
+void fn_vSendBackGroundColor(HIE_tdxHandleToSuperObject _hSprObjSector)
 {
-    struct SECT_tdstSector_ *hSectorObject;
-    struct SECT_tdstListOfStaticLights_ *hStaticLightsElement;
+    SECT_tdxHandleOfSectorObject hSectorObject;
+    SECT_tdxHandleOfElementLstStaticLights hStaticLightsElement;
     int xI;
 
     hSectorObject = _hSprObjSector->hLinkedObject.p_stSector;

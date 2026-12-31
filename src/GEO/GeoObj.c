@@ -170,7 +170,7 @@ void GEO_xComputeIndexUsedByElements(struct GEO_tdstGeometricObject_ *p_stObj)
     }
 }
 
-struct GEO_tdstGeometricObject_* GEO_hAllocGeometricObject(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements)
+ACP_tdxHandleOfObject GEO_hAllocGeometricObject(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements)
 {
     struct GEO_tdstGeometricObject_* p_stLocalObject;
 

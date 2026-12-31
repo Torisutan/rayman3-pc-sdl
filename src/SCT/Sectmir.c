@@ -31,9 +31,9 @@ __inline void SCT_vSubVec3(struct MTH3D_tdstVector_* _p_stR, struct MTH3D_tdstVe
     MTH3D_M_vSubVector(_p_stR, _p_stA, _p_stB);
 }
 
-void SCT_fn_vFindAllMirrorsInVisibleSector(struct GLD_tdstViewportAttributes_* _p_stVpt, struct HIE_tdstSuperObject_* _hSprObjSector, struct HIE_tdstSuperObject_** p_hHandleOfMirror, struct GEO_tdstGeometricObject_** p_hHandleOfGometricMirror, struct HIE_tdstSuperObject_** p_hSectorOfMirror, short* p_shNbOfMirrors)
+void SCT_fn_vFindAllMirrorsInVisibleSector(struct GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdxHandleToSuperObject _hSprObjSector, HIE_tdxHandleToSuperObject *p_hHandleOfMirror, ACP_tdxHandleOfObject *p_hHandleOfGometricMirror, HIE_tdxHandleToSuperObject *p_hSectorOfMirror, short* p_shNbOfMirrors)
 {
-    struct SECT_tdstListOfSOSectorsInGraphicInteraction_* hGraphicElement;
+    SECT_tdxHandleOfElementLstGraphicInteraction hGraphicElement;
     short xI;
     short i;
     short shTempNbOfMirrors;
@@ -59,14 +59,14 @@ void SCT_fn_vFindAllMirrorsInVisibleSector(struct GLD_tdstViewportAttributes_* _
     }
 }
 
-void SCT_fn_vSetCameraPosition(struct HIE_tdstSuperObject_* _hCamera, MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ)
+void SCT_fn_vSetCameraPosition(HIE_tdxHandleToSuperObject _hCamera, MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ)
 {
     struct MTH3D_tdstVector_ stPosition;
 
     fn_vReputCharacterSuperObjectAtTheWorld(_hCamera);
     MTH3D_M_vSetVectorElements(&stPosition, _xX, _xY, _xZ);
     {
-        struct MAT_tdstTransformation_* hMatrix = _hCamera->hLocalMatrix;
+        POS_tdxHandleToPosition hMatrix = _hCamera->hLocalMatrix;
 
         if (hMatrix->eType == MAT_eTransform_Identity)
             hMatrix->eType = MAT_eTransform_Translation;
@@ -84,10 +84,10 @@ int fn_iZCompare(const void * arg1, const void * arg2)
     return x;
 }
 
-void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p_stAbsolutePositionOfCamera, short _hDevice, short _hViewport, struct GLD_tdstViewportAttributes_* _p_stVpt, struct HIE_tdstSuperObject_* _hSprObjSector, long _lDrawMask)
+void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p_stAbsolutePositionOfCamera, short _hDevice, short _hViewport, struct GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdxHandleToSuperObject _hSprObjSector, long _lDrawMask)
 {
-    struct HIE_tdstSuperObject_* hHandleOfMirror[6];
-    struct HIE_tdstSuperObject_* hSectorOfMirror[6];
+    HIE_tdxHandleToSuperObject hHandleOfMirror[6];
+    HIE_tdxHandleToSuperObject hSectorOfMirror[6];
     short shNbOfMirror;
     ACP_tdxBool p_bIDrawTheMirror[6];
     char bRejected[6];
@@ -104,14 +104,14 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p
     struct GLI_tdstCamera_* p_stCpyCam;
     MTH_tdxReal xWaterDistance;
     struct GLD_tdstDeviceAttributes_ stDevAttrib;
-    struct HIE_tdstSuperObject_* hSprObjPortalSector;
+    HIE_tdxHandleToSuperObject hSprObjPortalSector;
     struct MTH3D_tdstVector_ stPreviousICam;
     struct MTH3D_tdstVector_ stPreviousJCam;
     struct MTH3D_tdstVector_ stPreviousKCam;
     struct MTH3D_tdstVector_ stPreviousPos = { 0.0f, 0.0f, 0.0f };
-    struct HIE_tdstSuperObject_* hMainCamera;
-    struct HIE_tdstSuperObject_* hPortalCamera;
-    struct IPO_tdstInstanciatedPhysicalObject_ *hMirrorIPO;
+    HIE_tdxHandleToSuperObject hMainCamera;
+    HIE_tdxHandleToSuperObject hPortalCamera;
+    IPO_tdxHandleToInstanciatedPhysicalObject hMirrorIPO;
     ACP_tdxBool bTVMode;
     struct MTH3D_tdstVector_ stVector;
     unsigned long dwClipLeft, dwClipRight, dwClipTop, dwClipBottom;
@@ -186,7 +186,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p
                     GLD_vActivateViewport(_p_stVpt);
                     if (!bRejected[i])
                     {
-                        struct SECT_tdstSector_* hSectorObject;
+                        SECT_tdxHandleOfSectorObject hSectorObject;
 
                         hSectorObject = hSectorOfMirror[i]->hLinkedObject.p_stSector;
                         if (p_hHandleOfGeometricMirror[i]->xNbElements != 1)
@@ -207,7 +207,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p
                 }
                 else
                 {
-                    struct MAT_tdstTransformation_* hMatrix;
+                    POS_tdxHandleToPosition hMatrix;
                     struct MTH3D_tdstVector_ stICam;
                     struct MTH3D_tdstVector_ stJCam;
                     struct MTH3D_tdstVector_ stKCam;
@@ -297,7 +297,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p
                     GLD_vActivateViewport(_p_stVpt);
                     hSprObjPortalSector = GAM_fn_hGetCurrentSector(hPortalCamera);
                     {
-                        struct SECT_tdstSector_* hSectorObject;
+                        SECT_tdxHandleOfSectorObject hSectorObject;
 
                         hSectorObject = hSprObjPortalSector->hLinkedObject.p_stSector;
                         if (hSectorObject->xVirtual)
@@ -362,8 +362,8 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p
                 SECT_fn_vSendFogToViewport(_p_stVpt, hSectorOfMirror[i]);
                 if (bTVMode)
                 {
-                    struct GEO_tdstVisualSet_ *hVisualSet;
-                    struct GEO_tdstGeometricObject_* hObject;
+                    GEO_tdxHandleToVisualSet hVisualSet;
+                    ACP_tdxHandleOfObject hObject;
                     MTH_tdxReal xThreshold;
                     ACP_tdxHandleOfMaterial hMaterial;
                     struct GLI_tdstTexture_* p_stTexture;
@@ -398,12 +398,12 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p
         SCT_fn_vSendSectorWhereIAmToViewport(_p_stAbsolutePositionOfCamera, _p_stVpt, _hSprObjSector, _lDrawMask);
 }
 
-void SCT_fn_vPreClippingForOnePortal(struct HIE_tdstSuperObject_* _hIPOMirror)
+void SCT_fn_vPreClippingForOnePortal(HIE_tdxHandleToSuperObject _hIPOMirror)
 {
-    struct HIE_tdstSuperObject_* hPortalCamera;
-    struct HIE_tdstSuperObject_* hChild;
-    struct HIE_tdstSuperObject_* hSprObjPortalSector;
-    struct PO_tdstPhysicalObject_* hPO;
+    HIE_tdxHandleToSuperObject hPortalCamera;
+    HIE_tdxHandleToSuperObject hChild;
+    HIE_tdxHandleToSuperObject hSprObjPortalSector;
+    PO_tdxHandleToPhysicalObject hPO;
     struct GEO_tdstGeometricObject_* p_stObject;
     struct MAT_tdstTransformation_ stTransMatrix;
     struct MTH3D_tdstVector_ stPoint;
@@ -463,9 +463,9 @@ void SCT_fn_vPreClippingForOnePortal(struct HIE_tdstSuperObject_* _hIPOMirror)
     }
 }
 
-void SCT_fn_vDoPreClippingForPortal(struct HIE_tdstSuperObject_* _hSector)
+void SCT_fn_vDoPreClippingForPortal(HIE_tdxHandleToSuperObject _hSector)
 {
-    struct HIE_tdstSuperObject_* hChild;
+    HIE_tdxHandleToSuperObject hChild;
     long i;
 
     LST2_M_DynamicForEachElementOf(_hSector, hChild, i)
@@ -477,9 +477,9 @@ void SCT_fn_vDoPreClippingForPortal(struct HIE_tdstSuperObject_* _hSector)
     }
 }
 
-void SCT_fn_vInitMirrorFlagForAllSectors(struct HIE_tdstSuperObject_* _hStaticRoot)
+void SCT_fn_vInitMirrorFlagForAllSectors(HIE_tdxHandleToSuperObject _hStaticRoot)
 {
-    struct HIE_tdstSuperObject_* hSector;
+    HIE_tdxHandleToSuperObject hSector;
     long i;
 
     LST2_M_DynamicForEachElementOf(_hStaticRoot, hSector, i)

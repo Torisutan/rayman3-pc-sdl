@@ -2,6 +2,7 @@
 #define __AI_AIGAME_CAM_TOOL_H__
 struct tdstInternalStructurCineinfo_;
 
+#include "HDL.h"
 #include "MTH/MTH3d.h"
 #include "acp_base.h"
 
@@ -27,18 +28,18 @@ struct tdstCineinfo_;
 
 ACP_tdxBool CAM_fn_bEqualVectorWithEpsilon(struct MTH3D_tdstVector_* _p_stVector1, struct MTH3D_tdstVector_* _p_stVector2, MTH_tdxReal _xEpsilon);
 ACP_tdxBool CAM_fn_bPersoIsMoving(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stMove);
-ACP_tdxBool CAM_fn_bPersoIsTurning(struct HIE_tdstSuperObject_* _h_SuperObjPerso, MTH_tdxReal * _p_xAngularSpeed);
-ACP_tdxBool CAM_fn_bPersoOnFace(struct HIE_tdstSuperObject_* _h_SuperObjPerso, struct MTH3D_tdstVector_* _p_stNormal);
-struct HIE_tdstSuperObject_* CAM_fn_hGetFather(struct HIE_tdstSuperObject_* _h_SuperObjPerso);
-void CAM_fn_vComputeAnglesBetweenTwoVectors(struct tdstInternalStructurCineinfo_* _hCineinfoWork, struct MTH3D_tdstVector_* _p_stOrgVector, struct MTH3D_tdstVector_* _p_stDestVector, MTH_tdxReal * _p_xHorizontalAngle, MTH_tdxReal * _p_xVerticalAngle, struct MTH3D_tdstVector_* _p_stRefAxisZ);
+ACP_tdxBool CAM_fn_bPersoIsTurning(HIE_tdxHandleToSuperObject _h_SuperObjPerso, MTH_tdxReal * _p_xAngularSpeed);
+ACP_tdxBool CAM_fn_bPersoOnFace(HIE_tdxHandleToSuperObject _h_SuperObjPerso, struct MTH3D_tdstVector_* _p_stNormal);
+HIE_tdxHandleToSuperObject CAM_fn_hGetFather(HIE_tdxHandleToSuperObject _h_SuperObjPerso);
+void CAM_fn_vComputeAnglesBetweenTwoVectors(MS_tdxHandleToInternalCineinfo _hCineinfoWork, struct MTH3D_tdstVector_* _p_stOrgVector, struct MTH3D_tdstVector_* _p_stDestVector, MTH_tdxReal * _p_xHorizontalAngle, MTH_tdxReal * _p_xVerticalAngle, struct MTH3D_tdstVector_* _p_stRefAxisZ);
 void CAM_fn_vComputeProjection(struct MTH3D_tdstVector_* _p_sDestVector, struct MTH3D_tdstVector_* _p_sSrcVector, struct MTH3D_tdstVector_* _p_sNormVector);
-void CAM_fn_vForceBestPosition(struct HIE_tdstSuperObject_* _hCamera);
-void CAM_fn_vForceCameraPos(struct HIE_tdstSuperObject_* _hSuperObjCamera, struct MTH3D_tdstVector_* _p_stPosition);
-void CAM_fn_vForceCameraTgt(struct HIE_tdstSuperObject_* _hSuperObjCamera, struct MTH3D_tdstVector_* _p_stPosition, struct MTH3D_tdstVector_* _p_stRefAxisZ);
+void CAM_fn_vForceBestPosition(HIE_tdxHandleToSuperObject _hCamera);
+void CAM_fn_vForceCameraPos(HIE_tdxHandleToSuperObject _hSuperObjCamera, struct MTH3D_tdstVector_* _p_stPosition);
+void CAM_fn_vForceCameraTgt(HIE_tdxHandleToSuperObject _hSuperObjCamera, struct MTH3D_tdstVector_* _p_stPosition, struct MTH3D_tdstVector_* _p_stRefAxisZ);
 void CAM_fn_vGetPersoSightAxis(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stAxis, struct MTH3D_tdstVector_* _p_stAxisZ);
-void CAM_fn_vInitCameraStructure(struct HIE_tdstSuperObject_* _hSuperObjPerso, struct CAM_tdstUpdateCamera_* _p_stStruct);
+void CAM_fn_vInitCameraStructure(HIE_tdxHandleToSuperObject _hSuperObjPerso, struct CAM_tdstUpdateCamera_* _p_stStruct);
 void CAM_fn_vSendParametersToParsing(struct CAM_tdstUpdateCamera_* _p_stStruct);
-void CAM_fn_vSetResetInternalFlag(struct tdstCineinfo_* _hCineInfo, unsigned short* _p_uwCurrentValue, unsigned short* _p_uwVisibilityValue, unsigned short* _p_uwWorkValue, int _lTypeOfChange, int _lChangingMode, unsigned short _uwFlag);
+void CAM_fn_vSetResetInternalFlag(MS_tdxHandleToCineinfo _hCineInfo, unsigned short* _p_uwCurrentValue, unsigned short* _p_uwVisibilityValue, unsigned short* _p_uwWorkValue, int _lTypeOfChange, int _lChangingMode, unsigned short _uwFlag);
 /* double: the angle is not rounded before the caller calculates with it (docs/PLAN.md, "Arithmetic") */
 double CAM_fn_xComputeRotation(struct MTH3D_tdstVector_* _p_stDestVector, struct MTH3D_tdstVector_* _p_stSrcVector, struct MTH3D_tdstVector_* _p_stAxisVector);
 MTH_tdxReal CAM_fn_xSetAngleInInterval02Pi(MTH_tdxReal _xAngle);

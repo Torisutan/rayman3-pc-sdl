@@ -3,7 +3,7 @@
 #include "SCT.h"
 #include "SVG.h"
 
-struct HIE_tdstSuperObject_* fn_hGetPortalCamera(struct IPO_tdstInstanciatedPhysicalObject_* hIPO)
+HIE_tdxHandleToSuperObject fn_hGetPortalCamera(IPO_tdxHandleToInstanciatedPhysicalObject hIPO)
 {
     return hIPO->hPortalCamera;
 }

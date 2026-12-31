@@ -51,7 +51,7 @@ __inline MTH_tdxReal MEC_xPfmSqrt(MTH_tdxReal _x) { float _r; _r = (float)sqrt((
 
 __inline MTH_tdxReal MEC_xPfmSqr3(MTH_tdxReal _x, MTH_tdxReal _y, MTH_tdxReal _z) { float _r; _r = _x * _x + _y * _y + _z * _z; return _r; }
 
-void MEC_fn_vSetPlatformLink(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, struct HIE_tdstSuperObject_* hFatherSupObj)
+void MEC_fn_vSetPlatformLink(struct DNM_stDynamics* p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, HIE_tdxHandleToSuperObject hFatherSupObj)
 {
     if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & DNM_C_LockPlatform) ? 1 : 0))
     {
@@ -61,14 +61,14 @@ void MEC_fn_vSetPlatformLink(struct DNM_stDynamics* p_stDynamic, struct HIE_tdst
     }
 }
 
-void __cdecl MEC_fn_vCutPlatformLink (struct DNM_stDynamics *p_stDynamic, struct HIE_tdstSuperObject_ *hSupObj)
+void __cdecl MEC_fn_vCutPlatformLink (struct DNM_stDynamics *p_stDynamic, HIE_tdxHandleToSuperObject hSupObj)
 {
 	if (DNM_M_bDynamicsIsLockPlatform (p_stDynamic)) return;
 	HIE_fn_vInvalidateSuperObject (&DNM_M_hDynamicsGetPlatformSO (p_stDynamic));
 	fn_vReputCharacterSuperObjectAtTheWorld (hSupObj);
 }
 
-void MEC_fn_vForcePlatformLink(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, struct HIE_tdstSuperObject_* hFatherSupObj)
+void MEC_fn_vForcePlatformLink(struct DNM_stDynamics* p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, HIE_tdxHandleToSuperObject hFatherSupObj)
 {
     unsigned int ulFlags;
 
@@ -79,7 +79,7 @@ void MEC_fn_vForcePlatformLink(struct DNM_stDynamics* p_stDynamic, struct HIE_td
     p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags = ulFlags;
 }
 
-void MEC_fn_vFreePlatformLink(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj)
+void MEC_fn_vFreePlatformLink(struct DNM_stDynamics* p_stDynamic, HIE_tdxHandleToSuperObject hSupObj)
 {
 	DNM_M_bDynamicsSetLockPlatform (p_stDynamic, FALSE);
 	MEC_fn_vCutPlatformLink ( p_stDynamic, hSupObj );
@@ -87,14 +87,14 @@ void MEC_fn_vFreePlatformLink(struct DNM_stDynamics* p_stDynamic, struct HIE_tds
 
 void MEC_fn_vDynamicComputeAbsoluteMatrix (
 	struct DNM_stDynamics *p_stDynamic,
-	struct HIE_tdstSuperObject_* hSupObj,
-	struct MAT_tdstTransformation_* hPreviousMatrix,
-	struct MAT_tdstTransformation_* hInvPreviousMatrix,
-	struct MAT_tdstTransformation_* hCurrentMatrix )
+	HIE_tdxHandleToSuperObject hSupObj,
+	POS_tdxHandleToPosition hPreviousMatrix,
+	POS_tdxHandleToPosition hInvPreviousMatrix,
+	POS_tdxHandleToPosition hCurrentMatrix )
 {
 	struct MAT_tdstTransformation_ stMatrix;
-	struct MAT_tdstTransformation_ *hMatrix;
-	struct MAT_tdstTransformation_ *hPreviousDynamicMatrix, *hCurrentDynamicMatrix;
+	POS_tdxHandleToPosition hMatrix;
+	POS_tdxHandleToPosition hPreviousDynamicMatrix, hCurrentDynamicMatrix;
 	struct MTH3D_tdstVector_ stVector;
 	struct MTH3D_tdstVector_ stI, stJ, stK;
 	struct MTH3D_tdstVector_ *p_stContact;
@@ -141,10 +141,10 @@ void MEC_fn_vDynamicComputeAbsoluteMatrix (
 
 void MEC_fn_vInertiaCoeff(struct DNM_stDynamics *p_stDynamic, MTH_tdxReal xDT,
 MTH_tdxReal xInertiaX, MTH_tdxReal xInertiaY, MTH_tdxReal xInertiaZ,
-struct MAT_tdstTransformation_* hMatrix, struct MAT_tdstTransformation_* hInvMatrix)
+POS_tdxHandleToPosition hMatrix, POS_tdxHandleToPosition hInvMatrix)
 {
     struct MTH3D_tdstVector_ stTranslation, stPreviousTranslation, stMove, stNewPosition;
-    struct MAT_tdstTransformation_ *hPreviousMatrix, *hCurrentMatrix;
+    POS_tdxHandleToPosition hPreviousMatrix, hCurrentMatrix;
     struct MTH3D_tdstVector_ *p_stCurrentPosition, *p_stPreviousPosition;
     struct MTH3D_tdstVector_ *p_stSpeed;
 

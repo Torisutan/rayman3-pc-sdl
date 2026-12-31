@@ -29,7 +29,7 @@ void __cdecl VIG_fn_vLoadBMPVignette(char *p_szName);
 
 
 
-static struct FIL_tdstConcatFile_ *VIG_g_hConcatVignetteFile;
+static FIL_tdxHandleToConcatFile VIG_g_hConcatVignetteFile;
 
 struct GLI_PC_stProgressUi VIG_g_stActualVignette;
 static char VIG_gs_szVignettesPath[MAX_PATH];

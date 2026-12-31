@@ -1,6 +1,7 @@
 #ifndef __MAT_MATSPROT_H__
 #define __MAT_MATSPROT_H__
 
+#include "HDL.h"
 #include "acp_base.h"
 #include <math.h>
 #include "MTH.h"
@@ -41,20 +42,20 @@ void MTH4D_fn_vSpecializedMulMatrixMatrixWithoutBuffer(struct MTH4D_tdstMatrix_*
                                                        struct MTH4D_tdstMatrix_* _p_stA,
                                                        struct MTH4D_tdstMatrix_* _p_stB);
 void* ISI_hComputeBlendRLI(void* hRLI1, void* hRLI2, short xNumISILOD, MTH_tdxReal xPercent);
-ACP_tdxBool MAT_fn_bAreRotationEquivalent(struct MAT_tdstTransformation_* param0, struct MAT_tdstTransformation_* _hTransform2);
-void MAT_fn_vGetRotationMatrix(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstMatrix_* _p_stRotationMatrix);
-void MAT_fn_vGetRotationVectorBaseI(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stVecI);
-void MAT_fn_vGetRotationVectorBaseJ(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stVecJ);
-void MAT_fn_vGetRotationVectorBaseK(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stVecK);
-void MAT_fn_vGetRotationVectors(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stVecI, struct MTH3D_tdstVector_* _p_stVecJ, struct MTH3D_tdstVector_* _p_stVecK);
-void MAT_fn_vInvertRotation(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTransformation_* _hSource);
-void MAT_fn_vNormalize(struct MAT_tdstTransformation_* _hTransform);
-void MAT_fn_vRotateAroundAxis(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stAxisVector, MTH_tdxReal _xAngle);
-void MAT_fn_vRotateAroundAxisNoTranslation(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stAxisVector, MTH_tdxReal _xAngle);
-void MAT_fn_vSetRotationMatrix(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstMatrix_* _p_stRotationMatrix);
-void MAT_fn_vSetRotationVectors(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stVecI, struct MTH3D_tdstVector_* _p_stVecJ, struct MTH3D_tdstVector_* _p_stVecK);
-void MAT_fn_vSetXRotation(struct MAT_tdstTransformation_* _hTransform, MTH_tdxReal _xXAngle);
-void MAT_fn_vSetZRotation(struct MAT_tdstTransformation_* _hTransform, MTH_tdxReal _xXAngle);
+ACP_tdxBool MAT_fn_bAreRotationEquivalent(struct MAT_tdstTransformation_* param0, POS_tdxHandleToPosition _hTransform2);
+void MAT_fn_vGetRotationMatrix(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstMatrix_* _p_stRotationMatrix);
+void MAT_fn_vGetRotationVectorBaseI(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stVecI);
+void MAT_fn_vGetRotationVectorBaseJ(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stVecJ);
+void MAT_fn_vGetRotationVectorBaseK(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stVecK);
+void MAT_fn_vGetRotationVectors(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stVecI, struct MTH3D_tdstVector_* _p_stVecJ, struct MTH3D_tdstVector_* _p_stVecK);
+void MAT_fn_vInvertRotation(POS_tdxHandleToPosition _hDest, POS_tdxHandleToPosition _hSource);
+void MAT_fn_vNormalize(POS_tdxHandleToPosition _hTransform);
+void MAT_fn_vRotateAroundAxis(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stAxisVector, MTH_tdxReal _xAngle);
+void MAT_fn_vRotateAroundAxisNoTranslation(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stAxisVector, MTH_tdxReal _xAngle);
+void MAT_fn_vSetRotationMatrix(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstMatrix_* _p_stRotationMatrix);
+void MAT_fn_vSetRotationVectors(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stVecI, struct MTH3D_tdstVector_* _p_stVecJ, struct MTH3D_tdstVector_* _p_stVecK);
+void MAT_fn_vSetXRotation(POS_tdxHandleToPosition _hTransform, MTH_tdxReal _xXAngle);
+void MAT_fn_vSetZRotation(POS_tdxHandleToPosition _hTransform, MTH_tdxReal _xXAngle);
 
 #include "MTH/MTH3d.h"
 #include "MTH/MTH_flt.h"

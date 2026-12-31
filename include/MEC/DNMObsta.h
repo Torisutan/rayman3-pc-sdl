@@ -1,6 +1,7 @@
 #ifndef __MEC_DNMOBSTA_H__
 #define __MEC_DNMOBSTA_H__
 
+#include "HDL.h"
 #include "MEC/MecMatCa.h"
 #include "MTH/MTH3d.h"
 
@@ -11,8 +12,8 @@ struct DNM_stMecObstacle {
     MTH_tdxReal m_xRate;
     struct MTH3D_tdstVector_ m_stNorm;
     struct MTH3D_tdstVector_ m_stContact;
-    struct GMT_tdstGameMaterial_* hMyMaterial;
-    struct GMT_tdstGameMaterial_* hCollidedMaterial;
+    GMT_tdxHandleToGameMaterial hMyMaterial;
+    GMT_tdxHandleToGameMaterial hCollidedMaterial;
     struct HIE_tdstSuperObject_* mp_stSupObj;
     int m_eType;
     short m_xMyEntity;
@@ -29,8 +30,8 @@ struct DNM_stObstacle {
     MTH_tdxReal m_xRate;
     struct MTH3D_tdstVector_ m_stNorm;
     struct MTH3D_tdstVector_ m_stContact;
-    struct GMT_tdstGameMaterial_* hMyMaterial;
-    struct GMT_tdstGameMaterial_* hCollidedMaterial;
+    GMT_tdxHandleToGameMaterial hMyMaterial;
+    GMT_tdxHandleToGameMaterial hCollidedMaterial;
     struct HIE_tdstSuperObject_* mp_stSupObj;
 };
 

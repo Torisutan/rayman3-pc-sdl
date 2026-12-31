@@ -23,7 +23,7 @@ long                     g_lGliInit;
 long                     GLI_g_lFirstInit = 1;
 unsigned long            GLI_g_ulFrameLength;
 
-struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
+ACP_tdxHandleOfMaterial gs_hDefaultMaterial;
 MTH_tdxReal GLI_g_a_xLightMap[512];
 struct GLI_tdstInternalGlobalValuesFor3dEngine_* GLI_BIG_GLOBALS;
 

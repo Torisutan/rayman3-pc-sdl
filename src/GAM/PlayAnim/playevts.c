@@ -35,7 +35,7 @@ unsigned int GAM_fn_ulGetBinaryEventIdOfEvent(struct tdstEvent_* _p_stEvent);
 void fn_vInitAllEvents(struct HIE_tdstSuperObject_ *p_stSuperObject, unsigned short uwFirstFrame)
 {
     struct tdst3dData_ *h_3dData;
-    struct tdstState_ *h_State;
+    tdxHandleToState h_State;
     struct tdstAnim3d_ *p_stAnim;
     struct tdstEvent_ *p_stEvent;
     unsigned char i;
@@ -91,10 +91,10 @@ void fn_vInitAllEvents(struct HIE_tdstSuperObject_ *p_stSuperObject, unsigned sh
     }
 }
 
-void fn_vDesInitAllEvents(struct HIE_tdstSuperObject_ *p_stSuperObject,struct tdstState_* hNextState,BOOL bStopEvents)
+void fn_vDesInitAllEvents(struct HIE_tdstSuperObject_ *p_stSuperObject,tdxHandleToState hNextState,BOOL bStopEvents)
 {
 	struct tdst3dData_ *h_3dData;
-	struct tdstState_ *h_State;
+	tdxHandleToState h_State;
 	struct tdstAnim3d_ * p_stAnim;
 	struct tdstEvent_ * p_stEvent;
 	int i,j;
@@ -201,7 +201,7 @@ unsigned char GAM_fn_ucGetPeriodOfEvent(struct tdstEvent_ *_p_stEvent);
 void fn_vPlayEventsSinceLastOneNoLoop( struct HIE_tdstSuperObject_ *p_stSuperObject )
 {
 	struct tdst3dData_* h_3dData;
-	struct tdstState_* h_State;
+	tdxHandleToState h_State;
 	struct tdstAnim3d_ * p_stAnim;
 	struct tdstEvent_ * p_stEvent;
 
@@ -265,7 +265,7 @@ void fn_vPlayEventsSinceLastOneNoLoop( struct HIE_tdstSuperObject_ *p_stSuperObj
 void fn_vPlayLastEventsBeforeRestart(struct HIE_tdstSuperObject_ *p_stSuperObject)
 {
     struct tdst3dData_ * h_3dData;
-    struct tdstState_ * h_State;
+    tdxHandleToState h_State;
     struct tdstAnim3d_ *p_stAnim;
     struct tdstEvent_ *p_stEvent;
     signed char i;
@@ -375,7 +375,7 @@ void fn_vPlayEvent(struct tdstEvent_* p_stEvent, unsigned char ucMode, struct HI
 		{
 			int lEvent;
 			unsigned char ucTypeOfEvent;
-			struct HIE_tdstSuperObject_ *hSupObjTakenObject;
+			HIE_tdxHandleToSuperObject hSupObjTakenObject;
 
 			lEvent=(int)GAM_fn_p_xGetEventOfEvent(p_stEvent);
 			ucTypeOfEvent=(unsigned char)(lEvent&0xff);
@@ -446,7 +446,7 @@ unsigned int GAM_fn_ulGetBinaryEventIdOfEvent(struct tdstEvent_* _p_stEvent)
 	return _p_stEvent->p_stfEventInTBL->u32SemaphoreId;
 }
 
-void fn_vInitAllSubEvents(struct HIE_tdstSuperObject_* _hCharacter, struct tdstSubAnimInUse_* hNewSubAnimInUse)
+void fn_vInitAllSubEvents(HIE_tdxHandleToSuperObject _hCharacter, tdxHandleToSubAnimInUse hNewSubAnimInUse)
 {
     struct tdstEvent_* p_stEvent;
     unsigned char i;
@@ -487,7 +487,7 @@ void fn_vInitAllSubEvents(struct HIE_tdstSuperObject_* _hCharacter, struct tdstS
     }
 }
 
-void fn_vDesInitAllSubEvents(struct HIE_tdstSuperObject_ *_hCharacter, struct tdstSubAnimInUse_ *hNewSubAnimInUse)
+void fn_vDesInitAllSubEvents(HIE_tdxHandleToSuperObject _hCharacter, tdxHandleToSubAnimInUse hNewSubAnimInUse)
 {
     struct tdstEvent_ *p_stEvent;
     unsigned char ucNumberOfEvents;
@@ -508,7 +508,7 @@ void fn_vDesInitAllSubEvents(struct HIE_tdstSuperObject_ *_hCharacter, struct td
     }
 }
 
-void fn_vPlaySubEventsSinceLastOneNoLoop(struct HIE_tdstSuperObject_* _hCharacter, struct tdstSubAnimInUse_* hNewSubAnimInUse)
+void fn_vPlaySubEventsSinceLastOneNoLoop(HIE_tdxHandleToSuperObject _hCharacter, tdxHandleToSubAnimInUse hNewSubAnimInUse)
 {
     struct tdstEvent_* p_stEvent;
     unsigned char ucNumberOfEvents;
@@ -534,7 +534,7 @@ void fn_vPlaySubEventsSinceLastOneNoLoop(struct HIE_tdstSuperObject_* _hCharacte
     }
 }
 
-void fn_vPlayLastSubEventsBeforeRestart(struct HIE_tdstSuperObject_* _hCharacter, struct tdstSubAnimInUse_* hNewSubAnimInUse)
+void fn_vPlayLastSubEventsBeforeRestart(HIE_tdxHandleToSuperObject _hCharacter, tdxHandleToSubAnimInUse hNewSubAnimInUse)
 {
     struct tdstEvent_* p_stEvent;
     unsigned char ucNumberOfEvents;

@@ -118,7 +118,7 @@ struct tdstA3dGENERAL_* g_ax_pA3dGENERAL[C_NbAnimBanks];
 struct tdstStackInfos_ g_tdstStackInfos[C_NbAnimBanks][eNbAnimStack];
 struct tdst_EntryActions_ g_st_3DOS_EntryActions;
 int gp_stLight;
-struct HIE_tdstSuperObject_* SECT_g_hFatherSector;
+HIE_tdxHandleToSuperObject SECT_g_hFatherSector;
 struct HIE_tdstSuperObject_* gp_stInactiveDynamicWorld;
 struct HIE_tdstSuperObject_* gp_stActualWorld;
 int G_DMM_CurrentAllocMode;
@@ -206,7 +206,7 @@ void PLD_fn_vLoadFix(void)
     unsigned long ulClass;
     unsigned long ulRandomIndex;
     long lNbSlots;
-    struct HIE_tdstSuperObject_ *hSuperObject;
+    HIE_tdxHandleToSuperObject hSuperObject;
 
     p_cAddress = p_cStart = PLD_fn_pcLoadArea(E_FixArea, NULL);
     HMU_fn_vSetMemoriesInFixMode();
@@ -398,7 +398,7 @@ void PLD_fn_vUnLoadFamilyAnimations(unsigned char ucId)
 
 void PLD_fn_vLoadLevel(char *_szLevelName)
 {
-    struct HIE_tdstSuperObject_ *hNewDynamicWorld;
+    HIE_tdxHandleToSuperObject hNewDynamicWorld;
     struct CINE_Manager_ *hNewCineManager;
     char *p_cAddress;
     char *p_cStart;
@@ -420,9 +420,9 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
     unsigned char ucTransitionBlock;
     unsigned char ucId;
     long lIndex;
-    struct tdstFamilyList_ *hFamily;
-    struct HIE_tdstSuperObject_ *hSuperObject;
-    struct HIE_tdstSuperObject_ *hNextSuperObject;
+    tdxHandleToFamilyList hFamily;
+    HIE_tdxHandleToSuperObject hSuperObject;
+    HIE_tdxHandleToSuperObject hNextSuperObject;
 
     G_DMM_CurrentAllocMode++;
     for (i = 0; i < g_stFixInfo.ulNbObject; i++)
@@ -628,7 +628,7 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
         {
             if (hSuperObject->ulTypeOfLinkedObject == HIE_C_ulActor)
             {
-                struct HIE_tdstSuperObject_ *hFather;
+                HIE_tdxHandleToSuperObject hFather;
 
                 hFather = hNewDynamicWorld;
                 HIE_M_vAddTail(hFather, hSuperObject);
@@ -724,7 +724,7 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
 
 void PLD_fn_vUnLoadActorBanks(void)
 {
-    struct HIE_tdstSuperObject_ *hSprObj;
+    HIE_tdxHandleToSuperObject hSprObj;
     unsigned char ucId;
 
     for (hSprObj = gp_stDynamicWorld->hFirstElementDyn; hSprObj; hSprObj = hSprObj->hNextBrotherDyn)

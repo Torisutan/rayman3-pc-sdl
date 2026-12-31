@@ -1,6 +1,7 @@
 #ifndef __GAM_GAMSAVE2_H__
 #define __GAM_GAMSAVE2_H__
 
+#include "HDL.h"
 #include "acp_base.h"
 #include "AI/AIBase/VarType.h"
 
@@ -31,8 +32,8 @@ enum SAV2_tdeDataType_ {
 #define SAV2_C_NbControls 13
 
 struct LST2_tdstAnchorToSAV2_tdxHandleToElementDyn {
-    struct SAV2_tdstElement_* hFirstElementDyn;
-    struct SAV2_tdstElement_* hLastElementDyn;
+    SAV2_tdxHandleToElement hFirstElementDyn;
+    SAV2_tdxHandleToElement hLastElementDyn;
     int lNumberOfElementsDyn;
 };
 
@@ -58,8 +59,8 @@ union SAV2_tduData_ {
 };
 
 struct SAV2_tdstElement_ {
-    struct SAV2_tdstElement_* hNextBrotherDyn;
-    struct SAV2_tdstElement_* hPrevBrotherDyn;
+    SAV2_tdxHandleToElement hNextBrotherDyn;
+    SAV2_tdxHandleToElement hPrevBrotherDyn;
     struct LST2_tdstAnchorToSAV2_tdxHandleToElementDyn* hFatherDyn;
     int p_szElementName;
     unsigned char ucDataInformation;
@@ -98,7 +99,7 @@ extern float GLI_g_ScreenPos_DY;
 extern int PS2_g_SaveBloc;
 extern unsigned char SAV2_ExitCode;
 extern char SAV2_g_LevelNameAfterReinitToSave[20];
-extern struct FIL_tdstFileNameList_* SAV2_g_hExistSaveOnDisk;
+extern FIL_tdxHandleToFileNameList SAV2_g_hExistSaveOnDisk;
 extern struct SAV2_tdstList_ SAV2_g_stList;
 extern int g_RevisitIndEnvironementFromWhereWeCome;
 extern unsigned int g_UserWarnedAboutAutoSave;

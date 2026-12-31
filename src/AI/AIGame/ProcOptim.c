@@ -78,7 +78,7 @@ void AddCheapCharacter(unsigned int ulInd, struct MTH3D_tdstVector_* pPos)
     }
 }
 
-void AddCheapCharacterListAura(unsigned int ulInd, struct GLI_tdstMaterial_* hVisualMaterial, struct MTH3D_tdstVector_* pSizeParam, float fTransparencyParam, float fTransparencyBlinkParam)
+void AddCheapCharacterListAura(unsigned int ulInd, ACP_tdxHandleOfMaterial hVisualMaterial, struct MTH3D_tdstVector_* pSizeParam, float fTransparencyParam, float fTransparencyBlinkParam)
 {
     struct _tdstCheapCharacterList* pCheapList;
     pCheapList = &g_aListOfCheapCharacterList[ulInd];
@@ -104,7 +104,7 @@ void ActivateCheapCharacter(unsigned int ulInd, unsigned int ulIndChar, ACP_tdxB
     g_aListOfCheapCharacterList[ulInd].List[ulIndChar].cActivity = bActivate ? 1 : 0;
 }
 
-unsigned int TestPositionOfCheapCharacter(unsigned int ulIndList, struct HIE_tdstSuperObject_* hCharacter)
+unsigned int TestPositionOfCheapCharacter(unsigned int ulIndList, HIE_tdxHandleToSuperObject hCharacter)
 {
     struct _tdstCheapCharacterList* pCheapList;
     struct MTH3D_tdstVector_* pPos;
@@ -186,7 +186,7 @@ unsigned int fn_ulReactivateCheapCharacter(unsigned int ulIndList)
 struct tdstNodeInterpret_* fn_p_stCreateCheapCharacterList(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     enum tdeFuncId_ eFuncId;
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     struct tdstGetSetParam_ stParam;
     int lListIndex;
 
@@ -207,7 +207,7 @@ struct tdstNodeInterpret_* fn_p_stCreateCheapCharacterList(struct HIE_tdstSuperO
 
 struct tdstNodeInterpret_* fn_p_stTestCheapCharacterList(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    struct HIE_tdstSuperObject_* hCharacter;
+    HIE_tdxHandleToSuperObject hCharacter;
     unsigned int ulInd;
     unsigned int ulTestRes;
     struct tdstGetSetParam_ stParam;
@@ -284,7 +284,7 @@ struct tdstNodeInterpret_* fn_p_stSetCheapCharacterTimer(struct HIE_tdstSuperObj
 struct tdstNodeInterpret_* fn_p_stSetCheapCharacterRefObj(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     unsigned int ulInd;
-    struct HIE_tdstSuperObject_* hCharacter;
+    HIE_tdxHandleToSuperObject hCharacter;
     struct tdstGetSetParam_ stParam;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -393,7 +393,7 @@ struct tdstNodeInterpret_* fn_p_stSetCheapCharacterListAura(struct HIE_tdstSuper
     float fTransparencyBlinkParam;
     float fTransparencyParam;
     unsigned int ulInd;
-    struct GLI_tdstMaterial_* hVisualMaterial;
+    ACP_tdxHandleOfMaterial hVisualMaterial;
     struct MTH3D_tdstVector_ vSizeParam;
     struct tdstGetSetParam_ stParam;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);

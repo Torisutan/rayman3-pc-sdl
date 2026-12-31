@@ -21,9 +21,9 @@ ACP_tdxBool FIL_g_bBigFileIsReopened;
 void FIL_fn_vLoadGF(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 void FIL_fn_vLoadTGA(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 void FIL_fn_vLoadBMP(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
-struct FIL_tdstFileInConcatFile_ *__cdecl FIL_fn_hOpenFileInConcatFile( struct FIL_tdstConcatFile_ *hConcatFile, char *p_szPath, char *p_szFilename);
-void __cdecl FIL_fn_vCloseFileInConcatFile(struct FIL_tdstFileInConcatFile_ **hHandleToFile);
-long __cdecl FIL_fn_lReadFileInConcatFile(void *p_vBuffer, long lSize, long lNumber, struct FIL_tdstFileInConcatFile_ *hHandleToFile);
+FIL_tdxHandleToFileInConcatFile __cdecl FIL_fn_hOpenFileInConcatFile( FIL_tdxHandleToConcatFile hConcatFile, char *p_szPath, char *p_szFilename);
+void __cdecl FIL_fn_vCloseFileInConcatFile(FIL_tdxHandleToFileInConcatFile *hHandleToFile);
+long __cdecl FIL_fn_lReadFileInConcatFile(void *p_vBuffer, long lSize, long lNumber, FIL_tdxHandleToFileInConcatFile hHandleToFile);
 
 unsigned char g_ucFILModuleId = C_ucModuleNotInitialized;
 
@@ -229,16 +229,16 @@ void FIL_fn_vReopenBigFileTextures(void)
     GLI_fn_vOpenBigFileTextures(GAM_fn_szGetTexturesPath());
 }
 
-void FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(struct FIL_tdstConcatFile_ *hConcatFile, char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF)
+void FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(FIL_tdxHandleToConcatFile hConcatFile, char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF)
 {
     FIL_fn_vLoadGFFromConcatFile(hConcatFile, p_szPath, p_szFileName, p_stGF);
     if (p_stGF->p_ucBitMap)
         FIL_fn_vInvertPicture(p_stGF);
 }
 
-void FIL_fn_vLoadGFFromConcatFile(struct FIL_tdstConcatFile_ *hConcatFile, char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF)
+void FIL_fn_vLoadGFFromConcatFile(FIL_tdxHandleToConcatFile hConcatFile, char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF)
 {
-    struct FIL_tdstFileInConcatFile_ *hFile;
+    FIL_tdxHandleToFileInConcatFile hFile;
     struct FIL_tdstGFHeader_ stHeader;
     unsigned long ulSize, ulPaletteSize, ulComponent, i, j;
     unsigned char ucByte, ucValue, ucCount;
@@ -764,9 +764,9 @@ void FIL_fn_vLoadJPG(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_s
     }
 }
 
-struct FIL_tdstConcatFile_* FIL_fn_hCreateConcatFileHandle(unsigned long ulNumberOfPath,unsigned long ulNumberOfFiles)
+FIL_tdxHandleToConcatFile FIL_fn_hCreateConcatFileHandle(unsigned long ulNumberOfPath,unsigned long ulNumberOfFiles)
 {
-    struct FIL_tdstConcatFile_* hConcatFile;
+    FIL_tdxHandleToConcatFile hConcatFile;
 
     hConcatFile = (struct FIL_tdstConcatFile_*)HMU_fn_p_vMalloc(sizeof(*hConcatFile), 1);
     hConcatFile->ulNumberOfPath = ulNumberOfPath;
@@ -779,7 +779,7 @@ struct FIL_tdstConcatFile_* FIL_fn_hCreateConcatFileHandle(unsigned long ulNumbe
     return hConcatFile;
 }
 
-void __cdecl fn_vDestroyConcatFileHandle(struct FIL_tdstConcatFile_* hConcatFile)
+void __cdecl fn_vDestroyConcatFileHandle(FIL_tdxHandleToConcatFile hConcatFile)
 {
     unsigned long i;
 
@@ -800,7 +800,7 @@ void __cdecl fn_vDestroyConcatFileHandle(struct FIL_tdstConcatFile_* hConcatFile
     HMU_fn_vFree((void **)&hConcatFile, 1);
 }
 
-unsigned char __cdecl FIL_fn_bSetConcatPathElement(struct FIL_tdstConcatFile_ *hConcatFile, unsigned long ulPathNumber, char *p_szPathName)
+unsigned char __cdecl FIL_fn_bSetConcatPathElement(FIL_tdxHandleToConcatFile hConcatFile, unsigned long ulPathNumber, char *p_szPathName)
 {
     ACP_tdxBool bResult;
 
@@ -814,7 +814,7 @@ unsigned char __cdecl FIL_fn_bSetConcatPathElement(struct FIL_tdstConcatFile_ *h
     return bResult;
 }
 
-unsigned char __cdecl FIL_fn_bSetConcatFileElement(struct FIL_tdstConcatFile_ *hConcatFile, unsigned long ulFileNumber, char *p_szFileName)
+unsigned char __cdecl FIL_fn_bSetConcatFileElement(FIL_tdxHandleToConcatFile hConcatFile, unsigned long ulFileNumber, char *p_szFileName)
 {
     ACP_tdxBool bResult;
 
@@ -829,7 +829,7 @@ unsigned char __cdecl FIL_fn_bSetConcatFileElement(struct FIL_tdstConcatFile_ *h
 }
 
 void __cdecl FIL_fn_vBuildConcatCompleteFileName(char *szCompleteFilename,
-                                                  struct FIL_tdstConcatFile_* hConcatFile,
+                                                  FIL_tdxHandleToConcatFile hConcatFile,
                                                   unsigned long ulIndex)
 {
     struct FIL_tdstConcatFile_ *pConcatFile = (struct FIL_tdstConcatFile_ *)hConcatFile;
@@ -937,7 +937,7 @@ struct FIL_tdstConcatFile_* __cdecl FIL_fn_vOpenConcatFile(char *p_szFilename)
     long                lSectionBase;
     unsigned long       ulNumberOfPath;
     unsigned long       ulNumberOfFile;
-    struct FIL_tdstConcatFile_* hConcatFile;
+    FIL_tdxHandleToConcatFile hConcatFile;
     unsigned char       ucComputedCheckSum;
     unsigned long       i, j;
     unsigned long       ulNameLen;
@@ -1006,7 +1006,7 @@ struct FIL_tdstConcatFile_* __cdecl FIL_fn_vOpenConcatFile(char *p_szFilename)
     return hConcatFile;
 }
 
-void __cdecl FIL_fn_vCloseConcatFile(struct FIL_tdstConcatFile_* *hConcatFile)
+void __cdecl FIL_fn_vCloseConcatFile(FIL_tdxHandleToConcatFile *hConcatFile)
 {
     if (*hConcatFile != NULL) {
         fclose(((struct FIL_tdstConcatFile_ *)*hConcatFile)->p_stFile);
@@ -1015,8 +1015,8 @@ void __cdecl FIL_fn_vCloseConcatFile(struct FIL_tdstConcatFile_* *hConcatFile)
     }
 }
 
-struct FIL_tdstFileInConcatFile_ *__cdecl FIL_fn_hOpenFileInConcatFile(
-    struct FIL_tdstConcatFile_ *hConcatFile,
+FIL_tdxHandleToFileInConcatFile __cdecl FIL_fn_hOpenFileInConcatFile(
+    FIL_tdxHandleToConcatFile hConcatFile,
     char *p_szPath,
     char *p_szFilename)
 {
@@ -1118,7 +1118,7 @@ struct FIL_tdstFileInConcatFile_ *__cdecl FIL_fn_hOpenFileInConcatFile(
     return pHandle;
 }
 
-unsigned long __cdecl FIL_vFillCacheFromFile(struct FIL_tdstFileInConcatFile_ *hHandleToFile)
+unsigned long __cdecl FIL_vFillCacheFromFile(FIL_tdxHandleToFileInConcatFile hHandleToFile)
 {
     unsigned long ulBytesRead;
     unsigned long ulIdx;
@@ -1154,7 +1154,7 @@ unsigned long __cdecl FIL_vFillCacheFromFile(struct FIL_tdstFileInConcatFile_ *h
     return ulBytesRead;
 }
 
-void __cdecl FIL_fn_vCloseFileInConcatFile(struct FIL_tdstFileInConcatFile_ **hHandleToFile)
+void __cdecl FIL_fn_vCloseFileInConcatFile(FIL_tdxHandleToFileInConcatFile *hHandleToFile)
 {
 
     if ((*hHandleToFile)->bTestCheckSum &&
@@ -1177,7 +1177,7 @@ void __cdecl FIL_fn_vCloseFileInConcatFile(struct FIL_tdstFileInConcatFile_ **hH
 }
 
 long __cdecl FIL_fn_lReadFileInConcatFile(void *p_vBuffer, long lSize, long lNumber,
-                                          struct FIL_tdstFileInConcatFile_ *hHandleToFile)
+                                          FIL_tdxHandleToFileInConcatFile hHandleToFile)
 {
     unsigned long ulBytesAsked;
     unsigned long ulBytesNeeded;

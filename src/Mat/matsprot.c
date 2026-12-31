@@ -1,3 +1,4 @@
+#include "HDL.h"
 #include "acp_base.h"
 #include <math.h>
 #include "ERM.h"
@@ -17,7 +18,7 @@ unsigned char g_ucMATModuleId = C_ucModuleNotInitialized;
             (MatDest)->stCol_2.xY = MTH_C_ZERO;                                 \
             (MatDest)->stCol_2.xZ = MTH_C_ONE; }
 
-__inline ACP_tdxBool MAT_bIsScaled(struct MAT_tdstTransformation_* _hTransform)
+__inline ACP_tdxBool MAT_bIsScaled(POS_tdxHandleToPosition _hTransform)
 {
     return (unsigned char)(_hTransform->eType == MAT_eTransform_Scale || _hTransform->eType == MAT_eTransform_Zoom || _hTransform->eType == MAT_eTransform_RotationScale || _hTransform->eType == MAT_eTransform_RotationZoom || _hTransform->eType == MAT_eTransform_ComplexRotationScale);
 }
@@ -42,14 +43,14 @@ __inline void MTH4D_vNormalizeVector(struct MTH4D_tdstVector_ *_p_stVector)
 {
     MTH4D_vMulScalarVector3(_p_stVector, 1.0f / MTH4D_fn_xNorm(_p_stVector), _p_stVector);
 }
-__inline void MAT_vSetUnitScale(struct MAT_tdstTransformation_* _hTransform)
+__inline void MAT_vSetUnitScale(POS_tdxHandleToPosition _hTransform)
 {
     _hTransform->stScaleVector.xX = 1.0f;
     _hTransform->stScaleVector.xY = 1.0f;
     _hTransform->stScaleVector.xZ = 1.0f;
     _hTransform->stScaleVector.xW = 1.0f;
 }
-void MAT_fn_vNormalize(struct MAT_tdstTransformation_* _hTransform)
+void MAT_fn_vNormalize(POS_tdxHandleToPosition _hTransform)
 {
     struct MTH4D_tdstMatrix_ TmpMat;
     struct MTH4D_tdstMatrix_* p_stMatrix;
@@ -97,7 +98,7 @@ void MAT_fn_vNormalize(struct MAT_tdstTransformation_* _hTransform)
     }
 }
 
-void MAT_fn_vInvertRotation(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTransformation_* _hSource)
+void MAT_fn_vInvertRotation(POS_tdxHandleToPosition _hDest, POS_tdxHandleToPosition _hSource)
 {
     struct MTH4D_tdstVector_* p_stVec;
     struct MTH4D_tdstMatrix_* p_stTranspMatrix;
@@ -147,7 +148,7 @@ void MAT_fn_vInvertRotation(struct MAT_tdstTransformation_* _hDest, struct MAT_t
     }
 }
 
-void MAT_fn_vRotateAroundAxis(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stAxisVector, MTH_tdxReal _xAngle)
+void MAT_fn_vRotateAroundAxis(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stAxisVector, MTH_tdxReal _xAngle)
 {
     struct MTH4D_tdstMatrix_ stMatrix;
     double xSinAngle;
@@ -208,7 +209,7 @@ void MAT_fn_vRotateAroundAxis(struct MAT_tdstTransformation_* _hTransform, struc
     }
 }
 
-void MAT_fn_vRotateAroundAxisNoTranslation(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stAxisVector, MTH_tdxReal _xAngle)
+void MAT_fn_vRotateAroundAxisNoTranslation(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stAxisVector, MTH_tdxReal _xAngle)
 {
     struct MTH4D_tdstMatrix_ stMatrix;
     double xSinAngle;
@@ -275,7 +276,7 @@ void MAT_fn_vRotateAroundAxisNoTranslation(struct MAT_tdstTransformation_* _hTra
     }
 }
 
-void MAT_fn_vSetXRotation(struct MAT_tdstTransformation_* _hTransform, MTH_tdxReal _xXAngle)
+void MAT_fn_vSetXRotation(POS_tdxHandleToPosition _hTransform, MTH_tdxReal _xXAngle)
 {
     MTH_tdxReal xSin = (float)sin(_xXAngle);
     MTH_tdxReal xCos = (float)cos(_xXAngle);
@@ -288,7 +289,7 @@ void MAT_fn_vSetXRotation(struct MAT_tdstTransformation_* _hTransform, MTH_tdxRe
     MTH4D_vSetVector(&_hTransform->stScaleVector, 1.0f, 1.0f, 1.0f, 1.0f);
 }
 
-void MAT_fn_vSetZRotation(struct MAT_tdstTransformation_* _hTransform, MTH_tdxReal _xXAngle)
+void MAT_fn_vSetZRotation(POS_tdxHandleToPosition _hTransform, MTH_tdxReal _xXAngle)
 {
     MTH_tdxReal xSin = (float)sin(_xXAngle);
     MTH_tdxReal xCos = (float)cos(_xXAngle);
@@ -301,7 +302,7 @@ void MAT_fn_vSetZRotation(struct MAT_tdstTransformation_* _hTransform, MTH_tdxRe
     MTH4D_vSetVector(&_hTransform->stScaleVector, 1.0f, 1.0f, 1.0f, 1.0f);
 }
 
-void MAT_fn_vGetRotationMatrix(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstMatrix_* _p_stRotationMatrix)
+void MAT_fn_vGetRotationMatrix(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstMatrix_* _p_stRotationMatrix)
 {
     struct MTH4D_tdstMatrix_ TmpMat;
 
@@ -333,7 +334,7 @@ void MAT_fn_vGetRotationMatrix(struct MAT_tdstTransformation_* _hTransform, stru
     }
 }
 
-void MAT_fn_vGetRotationVectors(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stVecI, struct MTH3D_tdstVector_* _p_stVecJ, struct MTH3D_tdstVector_* _p_stVecK)
+void MAT_fn_vGetRotationVectors(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stVecI, struct MTH3D_tdstVector_* _p_stVecJ, struct MTH3D_tdstVector_* _p_stVecK)
 {
     struct MTH4D_tdstMatrix_ TmpMat;
 
@@ -367,7 +368,7 @@ void MAT_fn_vGetRotationVectors(struct MAT_tdstTransformation_* _hTransform, str
     }
 }
 
-void MAT_fn_vGetRotationVectorBaseI(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stVecI)
+void MAT_fn_vGetRotationVectorBaseI(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stVecI)
 {
     MTH_tdxReal xInv;
 
@@ -401,7 +402,7 @@ void MAT_fn_vGetRotationVectorBaseI(struct MAT_tdstTransformation_* _hTransform,
     }
 }
 
-void MAT_fn_vGetRotationVectorBaseJ(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stVecJ)
+void MAT_fn_vGetRotationVectorBaseJ(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stVecJ)
 {
     struct MTH4D_tdstMatrix_ TmpMat;
     MTH_tdxReal xInv;
@@ -434,7 +435,7 @@ void MAT_fn_vGetRotationVectorBaseJ(struct MAT_tdstTransformation_* _hTransform,
     }
 }
 
-void MAT_fn_vGetRotationVectorBaseK(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stVecK)
+void MAT_fn_vGetRotationVectorBaseK(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stVecK)
 {
     MTH_tdxReal xInv;
 
@@ -468,7 +469,7 @@ void MAT_fn_vGetRotationVectorBaseK(struct MAT_tdstTransformation_* _hTransform,
     }
 }
 
-void MAT_fn_vSetRotationMatrix(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstMatrix_* _p_stRotationMatrix)
+void MAT_fn_vSetRotationMatrix(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstMatrix_* _p_stRotationMatrix)
 {
     struct MTH4D_tdstMatrix_ TmpMat;
     struct MTH4D_tdstMatrix_* p_stMatrix;
@@ -522,7 +523,7 @@ void MAT_fn_vSetRotationMatrix(struct MAT_tdstTransformation_* _hTransform, stru
     }
 }
 
-void MAT_fn_vSetRotationVectors(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stVecI, struct MTH3D_tdstVector_* _p_stVecJ, struct MTH3D_tdstVector_* _p_stVecK)
+void MAT_fn_vSetRotationVectors(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stVecI, struct MTH3D_tdstVector_* _p_stVecJ, struct MTH3D_tdstVector_* _p_stVecK)
 {
     MTH_tdxReal xZoom;
 
@@ -569,10 +570,10 @@ void MAT_fn_vSetRotationVectors(struct MAT_tdstTransformation_* _hTransform, str
     }
 }
 
-ACP_tdxBool MAT_fn_bAreRotationEquivalent(struct MAT_tdstTransformation_* _hTransform1, struct MAT_tdstTransformation_* _hTransform2)
+ACP_tdxBool MAT_fn_bAreRotationEquivalent(POS_tdxHandleToPosition _hTransform1, POS_tdxHandleToPosition _hTransform2)
 {
-    struct MAT_tdstTransformation_* hSource1;
-    struct MAT_tdstTransformation_* hSource2;
+    POS_tdxHandleToPosition hSource1;
+    POS_tdxHandleToPosition hSource2;
     struct MAT_tdstTransformation_ stTemp1;
     struct MAT_tdstTransformation_ stTemp2;
     ACP_tdxBool bUseEps = 0;

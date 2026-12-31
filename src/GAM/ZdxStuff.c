@@ -21,28 +21,28 @@
 #include "HMU.h"
 #include "POS.h"
 
-struct tdstZoneSetList_* fn_p_stGetCurrentZoneSetOfType2(unsigned char ucZoneType,struct HIE_tdstSuperObject_* hSuperObj);
+struct tdstZoneSetList_* fn_p_stGetCurrentZoneSetOfType2(unsigned char ucZoneType,HIE_tdxHandleToSuperObject hSuperObj);
 unsigned short fn_uwGetIndexFromZdxIndexList(struct tdstZdxIndexList_ * p_stZdxIndexList);
-void fn_vGetAllCharacterInContactWithThisGeoObj( struct HIE_tdstSuperObject_ *_hSuperObj, struct COL_tdstCollideObject_ *_hGeoObj, struct MAT_tdstTransformation_ *_hMatrix, struct HIE_tdstSuperObject_ **_hSuperObjTable, GMT_tdxMask _wMaterialMask, long _lMaxNumberOfObjects, long *_p_lCurrentNumberOfObjects);
-void fn_vGetAllCharactersInContactWithThisModuleZde( struct HIE_tdstSuperObject_ *_hSuperObj, unsigned char _ucChannelNumber, struct HIE_tdstSuperObject_ **_hSuperObjTable, GMT_tdxMask _wMaterialMask, long _lMaxNumberOfObjects, long *_p_lCurrentNumberofObjects);
-ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(struct COL_tdstCollideObject_ *_hGeoObj, struct MAT_tdstTransformation_ *_hMatrix, struct HIE_tdstSuperObject_ *_hCharacter, GMT_tdxMask _wMaterialMask);
-ACP_tdxBool fn_bThisTypeFromOneVsThisTypeFromTwo( struct HIE_tdstSuperObject_ *_hCharacterONE, GMT_tdxMask _wMaterialMaskOfONE, struct HIE_tdstSuperObject_ *_hCharacterTWO, GMT_tdxMask _wMaterialMaskOfTWO);
-void fn_vDetectAllObjectsInThisModule( struct HIE_tdstSuperObject_ *_hCharacter, struct COL_tdstCollideObject_ *_hModule, struct MAT_tdstTransformation_ * _p_stMatrix, struct HIE_tdstSuperObject_ * * _p_hSuperObjTable, long _lMaxNumberOfObjects, long * _lCurrentNumberOfObjects);
-struct COL_tdstCollideObject_ *fn_hMakeOneObjectFromManyOthers(unsigned char _ucZoneType, struct HIE_tdstSuperObject_* _hCharacter, struct COL_tdstCollideObject_ *_hTargetObject);
+void fn_vGetAllCharacterInContactWithThisGeoObj( HIE_tdxHandleToSuperObject _hSuperObj, struct COL_tdstCollideObject_ *_hGeoObj, POS_tdxHandleToPosition _hMatrix, HIE_tdxHandleToSuperObject *_hSuperObjTable, GMT_tdxMask _wMaterialMask, long _lMaxNumberOfObjects, long *_p_lCurrentNumberOfObjects);
+void fn_vGetAllCharactersInContactWithThisModuleZde( HIE_tdxHandleToSuperObject _hSuperObj, unsigned char _ucChannelNumber, HIE_tdxHandleToSuperObject *_hSuperObjTable, GMT_tdxMask _wMaterialMask, long _lMaxNumberOfObjects, long *_p_lCurrentNumberofObjects);
+ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(struct COL_tdstCollideObject_ *_hGeoObj, POS_tdxHandleToPosition _hMatrix, HIE_tdxHandleToSuperObject _hCharacter, GMT_tdxMask _wMaterialMask);
+ACP_tdxBool fn_bThisTypeFromOneVsThisTypeFromTwo( HIE_tdxHandleToSuperObject _hCharacterONE, GMT_tdxMask _wMaterialMaskOfONE, HIE_tdxHandleToSuperObject _hCharacterTWO, GMT_tdxMask _wMaterialMaskOfTWO);
+void fn_vDetectAllObjectsInThisModule( HIE_tdxHandleToSuperObject _hCharacter, struct COL_tdstCollideObject_ *_hModule, struct MAT_tdstTransformation_ * _p_stMatrix, HIE_tdxHandleToSuperObject *_p_hSuperObjTable, long _lMaxNumberOfObjects, long * _lCurrentNumberOfObjects);
+struct COL_tdstCollideObject_ *fn_hMakeOneObjectFromManyOthers(unsigned char _ucZoneType, HIE_tdxHandleToSuperObject _hCharacter, struct COL_tdstCollideObject_ *_hTargetObject);
 unsigned char fn_eGetPrivilegedActivationZoneOfCharacter(unsigned char ucZoneType, void *hCharacter, ACP_tdxIndex xIndex);
 ACP_tdxBool fn_bIsAllDefaultPrivilegedActivationZoneOfCharacter(unsigned char ucZoneType, void *hCharacter);
-int fn_lGetZdxListNumberOfElements(unsigned char ucZoneType, struct HIE_tdstSuperObject_* hSuperObj);
+int fn_lGetZdxListNumberOfElements(unsigned char ucZoneType, HIE_tdxHandleToSuperObject hSuperObj);
 struct tdstZoneSetEncapsulation_* fn_p_stCreateZoneSetEncapsulation(void);
 
 int g_hCollisionGeoObj;
 int g_hStaticCollisionGeoObj;
 
-__inline struct tdstZoneSetList_* ZDX_hGetZoneSet(struct HIE_tdstSuperObject_* _hCharacter, unsigned char _ucType)
+__inline ZDX_tdxHandleToZoneSetList ZDX_hGetZoneSet(HIE_tdxHandleToSuperObject _hCharacter, unsigned char _ucType)
 {
     return _hCharacter->hLinkedObject.p_stCharacter->h_CollSet ? fn_hGetCurrentZoneSetOfType(_ucType, _hCharacter->hLinkedObject.p_stCharacter->h_CollSet) : NULL;
 }
 
-__inline ACP_tdxBool fn_bIsCharacterInGeoObj(struct HIE_tdstSuperObject_* _hCharacter, struct COL_tdstCollideObject_* _hGeoObj, struct MAT_tdstTransformation_* _p_stMatrix)
+__inline ACP_tdxBool fn_bIsCharacterInGeoObj(HIE_tdxHandleToSuperObject _hCharacter, struct COL_tdstCollideObject_* _hGeoObj, struct MAT_tdstTransformation_* _p_stMatrix)
 {
     struct MTH3D_tdstVector_ stPoint;
     struct MAT_tdstTransformation_ stMatrix;
@@ -54,7 +54,7 @@ __inline ACP_tdxBool fn_bIsCharacterInGeoObj(struct HIE_tdstSuperObject_* _hChar
     return INT_fn_bGetInclusionPointInCollideObject(&stPoint, _hGeoObj);
 }
 
-struct COL_tdstCollideObject_ *fn_hIsThisZoneActive(struct HIE_tdstSuperObject_ *_hCharacter,
+struct COL_tdstCollideObject_ *fn_hIsThisZoneActive(HIE_tdxHandleToSuperObject _hCharacter,
                                            unsigned char _ucZoneType,
                                            unsigned char _ucZoneNumber)
 {
@@ -102,11 +102,11 @@ struct COL_tdstCollideObject_ *fn_hIsThisZoneActive(struct HIE_tdstSuperObject_ 
     return NULL;
 }
 
-struct GMT_tdstGameMaterial_* fn_hIsTypeExistsInGeoObj(struct COL_tdstCollideObject_* _hGeoObj, unsigned short _wMaterialMask)
+GMT_tdxHandleToGameMaterial fn_hIsTypeExistsInGeoObj(struct COL_tdstCollideObject_* _hGeoObj, unsigned short _wMaterialMask)
 {
     ACP_tdxIndex xIndex;
     ACP_tdxIndex xIndexMax;
-    struct GMT_tdstGameMaterial_* hGMT;
+    GMT_tdxHandleToGameMaterial hGMT;
     ACP_tdxIndex xNbElements;
     ACP_tdxIndex xNbElementsMax;
 
@@ -155,7 +155,7 @@ struct GMT_tdstGameMaterial_* fn_hIsTypeExistsInGeoObj(struct COL_tdstCollideObj
     return NULL;
 }
 
-ACP_tdxBool fn_bIsCharacterInZdd(struct COL_tdstCollideObject_ *_hGeoObj,struct MAT_tdstTransformation_ * _p_stMatrix,struct HIE_tdstSuperObject_ *_hCharacter)
+ACP_tdxBool fn_bIsCharacterInZdd(struct COL_tdstCollideObject_ *_hGeoObj,struct MAT_tdstTransformation_ * _p_stMatrix,HIE_tdxHandleToSuperObject _hCharacter)
 {
    struct MAT_tdstTransformation_ stMatrix;
    struct MTH3D_tdstVector_ stPosition;
@@ -172,19 +172,19 @@ ACP_tdxBool fn_bIsCharacterInZdd(struct COL_tdstCollideObject_ *_hGeoObj,struct 
    return( INT_fn_bGetInclusionPointInGeometricObject(&stPosition,_hGeoObj) );
 }
 
-struct tdstZoneSetList_* fn_p_stGetCurrentZoneSetOfType2(unsigned char ucZoneType,struct HIE_tdstSuperObject_* hSuperObj)
+struct tdstZoneSetList_* fn_p_stGetCurrentZoneSetOfType2(unsigned char ucZoneType,HIE_tdxHandleToSuperObject hSuperObj)
 {
    if( M_GetMSHandle(hSuperObj,CollSet) )
       return( fn_hGetCurrentZoneSetOfType(ucZoneType,M_GetMSHandle(hSuperObj,CollSet)) );
    return NULL;
 }
 
-void __cdecl fn_vUpdateCurrentActivationForCharacter(struct HIE_tdstSuperObject_ *_hCharacter)
+void __cdecl fn_vUpdateCurrentActivationForCharacter(HIE_tdxHandleToSuperObject _hCharacter)
 {
    ACP_tdxIndex xIndex,xI;
    struct tdstZoneSetEncapsulation_ * p_stZSE;
-   struct tdstCsaList_* hCsaList = NULL;
-   struct tdstState_ *hStateTmp, *hFirstState;
+   ZDX_tdxHandleToCsaList hCsaList = NULL;
+   tdxHandleToState hStateTmp, hFirstState;
    MS_tdxHandleToCollSet hCollSet;
    struct LST2_tdstAnchorTotdxHandleToStateOpt *hAnchor;
 
@@ -327,7 +327,7 @@ unsigned short fn_uwGetIndexFromZdxIndexList(struct tdstZdxIndexList_ * p_stZdxI
 struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(
                   unsigned char ucZoneType,
                   unsigned short uwIndex,
-                  struct HIE_tdstSuperObject_* hSuperObj)
+                  HIE_tdxHandleToSuperObject hSuperObj)
 {
    struct tdstCollideZdxList_ * p_stGeoZdxList;
    struct tdstZdxList_ * p_stZdxList;
@@ -339,7 +339,7 @@ struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(
    return(p_stGeoZdxList->hGeoObj);
 }
 
-void fn_vGetAllCharactersInContactWithThisZde(struct HIE_tdstSuperObject_* _hSuperObj, unsigned char _ucModuleOrCharacter, unsigned char _ucChannelNumber, struct HIE_tdstSuperObject_** _hSuperObjTable, unsigned short* _p_uwNumber, unsigned short _wMaterialMask)
+void fn_vGetAllCharactersInContactWithThisZde(HIE_tdxHandleToSuperObject _hSuperObj, unsigned char _ucModuleOrCharacter, unsigned char _ucChannelNumber, HIE_tdxHandleToSuperObject *_hSuperObjTable, unsigned short* _p_uwNumber, unsigned short _wMaterialMask)
 {
     long lCurrentNumberOfObjects;
     int lMaxNumberOfObjects;
@@ -364,18 +364,18 @@ void fn_vGetAllCharactersInContactWithThisZde(struct HIE_tdstSuperObject_* _hSup
 }
 
 void fn_vGetAllCharacterInContactWithThisGeoObj(
-   struct HIE_tdstSuperObject_ *_hSuperObj,
+   HIE_tdxHandleToSuperObject _hSuperObj,
    struct COL_tdstCollideObject_ *_hGeoObj,
-   struct MAT_tdstTransformation_ *_hMatrix,
-   struct HIE_tdstSuperObject_ **_hSuperObjTable,
+   POS_tdxHandleToPosition _hMatrix,
+   HIE_tdxHandleToSuperObject *_hSuperObjTable,
    GMT_tdxMask _wMaterialMask,
    long _lMaxNumberOfObjects,
    long *_p_lCurrentNumberOfObjects)
 {
-    struct SECT_tdstListOfSOCharacters_* hCharacterList;
-    struct SECT_tdstListOfSOSectorsInCollisionInteraction_* hCollisionList;
+    SECT_tdxHandleOfElementLstCharacter hCharacterList;
+    SECT_tdxHandleOfElementLstCollisionInteraction hCollisionList;
     unsigned long ulI, ulJ;
-    struct HIE_tdstSuperObject_ *hCharInList;
+    HIE_tdxHandleToSuperObject hCharInList;
 
     int bThisActorIsAProjectile    = fn_ulStandardGameGetCustomBits(M_GetMSHandle(_hSuperObj,StandardGame)) & GAM_C_CustBitProjectile;
     int bNoCollisionWithProjectile = fn_bCollSetGetCharacterNoCollisionZdeWithProjectile(M_GetMSHandle(_hSuperObj,CollSet));
@@ -392,7 +392,7 @@ void fn_vGetAllCharacterInContactWithThisGeoObj(
                 {
                     {
 
-                        struct tdstCollSet_* hCollSet;
+                        MS_tdxHandleToCollSet hCollSet;
                         if (bThisActorIsAProjectile && ((hCollSet = M_GetMSHandle(hCharInList,CollSet)) != 0) && fn_bCollSetGetCharacterNoCollisionZdeWithProjectile(hCollSet))
                             continue;
 
@@ -429,7 +429,7 @@ void fn_vGetAllCharacterInContactWithThisGeoObj(
                     {
                         {
 
-                            struct tdstCollSet_* hCollSet;
+                            MS_tdxHandleToCollSet hCollSet;
                             if (bThisActorIsAProjectile && ((hCollSet = M_GetMSHandle(hCharInList,CollSet)) != 0) && fn_bCollSetGetCharacterNoCollisionZdeWithProjectile(hCollSet))
                                 continue;
 
@@ -455,14 +455,14 @@ void fn_vGetAllCharacterInContactWithThisGeoObj(
 }
 
 void fn_vGetAllCharactersInContactWithThisModuleZde(
- struct HIE_tdstSuperObject_ *_hSuperObj,
+ HIE_tdxHandleToSuperObject _hSuperObj,
  unsigned char _ucChannelNumber,
- struct HIE_tdstSuperObject_ **_hSuperObjTable,
+ HIE_tdxHandleToSuperObject *_hSuperObjTable,
  GMT_tdxMask _wMaterialMask,
  long _lMaxNumberOfObjects,
  long *_p_lCurrentNumberofObjects)
 {
-    struct HIE_tdstSuperObject_ *hModule;
+    HIE_tdxHandleToSuperObject hModule;
     struct COL_tdstCollideObject_ *hGeoObj;
     void *hPhysical;
     void *hPhyCollSet;
@@ -486,8 +486,8 @@ void fn_vGetAllCharactersInContactWithThisModuleZde(
 }
 
 ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(struct COL_tdstCollideObject_ *_hGeoObj,
-                                                        struct MAT_tdstTransformation_ *_hMatrix,
-                                                        struct HIE_tdstSuperObject_ *_hCharacter,
+                                                        POS_tdxHandleToPosition _hMatrix,
+                                                        HIE_tdxHandleToSuperObject _hCharacter,
                                                         GMT_tdxMask _wMaterialMask)
 {
     ACP_tdxIndex xI;
@@ -496,10 +496,10 @@ ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(struct COL_tdstCollideOb
     struct COL_tdstCollideObject_ *hStaticGeoObj;
     void *hPhysical;
     void *hPhyCollSet;
-    struct GMT_tdstGameMaterial_ *hMat1, *hMat2;
-    struct tdstAChannel_* hChannel;
+    GMT_tdxHandleToGameMaterial hMat1, hMat2;
+    CHN_tdxHandleToChannel hChannel;
     ACP_tdxIndex xIndex;
-    struct HIE_tdstSuperObject_ *hModule;
+    HIE_tdxHandleToSuperObject hModule;
     long lType;
     tdeCollSetPrivilegedActivation ePrivilege;
     unsigned short uwCurrentIndexInActivation;
@@ -581,7 +581,7 @@ ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(struct COL_tdstCollideOb
 
 
     {
-        struct tdstObjectsTablesList_* hObjectTable;
+        tdxHandleToObjectsTablesList hObjectTable;
         if ((hObjectTable = fn_h3dDataGetCurrentObjectsTable(M_GetMSHandle(_hCharacter, 3dData))) == NULL ||
             fn_bObjectTableHasZde(hObjectTable) == FALSE)
         {
@@ -625,14 +625,14 @@ ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(struct COL_tdstCollideOb
 }
 
 struct COL_tdstCollideObject_ * ZDX_fn_hGetGeoObjOfTypeAndMatrixFromZdxInfos(
-            struct HIE_tdstSuperObject_* _hCharacter,
+            HIE_tdxHandleToSuperObject _hCharacter,
             unsigned char _ucZoneType,
             unsigned char _ucModuleOrCharacter,
             unsigned char _ucChannelNumber,
-            struct MAT_tdstTransformation_ **_p_hMatrix)
+            POS_tdxHandleToPosition *_p_hMatrix)
 {
     struct COL_tdstCollideObject_ * hGeoObj;
-    struct HIE_tdstSuperObject_  *hModule, *hModuleIfZoom;
+    HIE_tdxHandleToSuperObject hModule, hModuleIfZoom;
     long                  lType;
     void                 *hPhysical;
     void                 *hPhyCollSet;
@@ -677,10 +677,10 @@ struct COL_tdstCollideObject_ * ZDX_fn_hGetGeoObjOfTypeAndMatrixFromZdxInfos(
 }
 
 ACP_tdxBool fn_bThisZdeFromOneVsAllZdeFromTwo(
-            struct HIE_tdstSuperObject_ *_hCharacterONE,
+            HIE_tdxHandleToSuperObject _hCharacterONE,
             unsigned char _ucModuleOrCharacter,
             unsigned char _ucChannelNumber,
-            struct HIE_tdstSuperObject_ *_hCharacterTWO,
+            HIE_tdxHandleToSuperObject _hCharacterTWO,
             GMT_tdxMask _wMaterialMask)
 {
    struct MAT_tdstTransformation_ *p_stMatrix;
@@ -693,16 +693,16 @@ ACP_tdxBool fn_bThisZdeFromOneVsAllZdeFromTwo(
 }
 
 ACP_tdxBool fn_bThisZdeFromOneVsThisZdeFromTwo(
-            struct HIE_tdstSuperObject_ *_hCharacterONE,
+            HIE_tdxHandleToSuperObject _hCharacterONE,
             unsigned char _ucModuleOrCharacterForONE,
             unsigned char _ucChannelNumberForONE,
-            struct HIE_tdstSuperObject_ *_hCharacterTWO,
+            HIE_tdxHandleToSuperObject _hCharacterTWO,
             unsigned char _ucModuleOrCharacterForTWO,
             unsigned char _ucChannelNumberForTWO)
 {
    struct MAT_tdstTransformation_ *p_stMatrix1,*p_stMatrix2;
    struct COL_tdstCollideObject_ *hGeoObj1, *hGeoObj2;
-   struct GMT_tdstGameMaterial_ *hMat1, *hMat2;
+   GMT_tdxHandleToGameMaterial hMat1, hMat2;
 
    hGeoObj1 = ZDX_fn_hGetGeoObjOfTypeAndMatrixFromZdxInfos(_hCharacterONE,C_ucTypeZde,_ucModuleOrCharacterForONE,_ucChannelNumberForONE,&p_stMatrix1);
    hGeoObj2 = ZDX_fn_hGetGeoObjOfTypeAndMatrixFromZdxInfos(_hCharacterTWO,C_ucTypeZde,_ucModuleOrCharacterForTWO,_ucChannelNumberForTWO,&p_stMatrix2);
@@ -715,15 +715,15 @@ ACP_tdxBool fn_bThisZdeFromOneVsThisZdeFromTwo(
 }
 
 void fn_vThisTypeVsThisType(
-   struct HIE_tdstSuperObject_* _hCharacter,
+   HIE_tdxHandleToSuperObject _hCharacter,
    GMT_tdxMask _wCharacterMask,
    GMT_tdxMask _wOthersMask,
-   struct HIE_tdstSuperObject_* * _p_hObjectTable,
+   HIE_tdxHandleToSuperObject *_p_hObjectTable,
    unsigned short * _p_uwNumber)
 {
-   struct SECT_tdstListOfSOCharacters_* hCharacterList;
-   struct HIE_tdstSuperObject_* hSOTmp;
-   struct SECT_tdstListOfSOSectorsInCollisionInteraction_* hCollisionList;
+   SECT_tdxHandleOfElementLstCharacter hCharacterList;
+   HIE_tdxHandleToSuperObject hSOTmp;
+   SECT_tdxHandleOfElementLstCollisionInteraction hCollisionList;
    unsigned long ulI,ulJ;
    unsigned short uwCurrentNumber = 0;
    unsigned short uwMaxNumber = *_p_uwNumber;
@@ -779,9 +779,9 @@ void fn_vThisTypeVsThisType(
 }
 
 ACP_tdxBool fn_bThisTypeFromOneVsThisTypeFromTwo(
-            struct HIE_tdstSuperObject_ *_hCharacterONE,
+            HIE_tdxHandleToSuperObject _hCharacterONE,
             GMT_tdxMask _wMaterialMaskOfONE,
-            struct HIE_tdstSuperObject_ *_hCharacterTWO,
+            HIE_tdxHandleToSuperObject _hCharacterTWO,
             GMT_tdxMask _wMaterialMaskOfTWO)
 {
     ACP_tdxIndex xI;
@@ -790,10 +790,10 @@ ACP_tdxBool fn_bThisTypeFromOneVsThisTypeFromTwo(
     struct COL_tdstCollideObject_ *hGeoObj1;
     void *hPhysical;
     void *hPhyCollSet;
-    struct tdstAChannel_* hChannel;
+    CHN_tdxHandleToChannel hChannel;
     ACP_tdxIndex xIndex;
     long lType;
-    struct HIE_tdstSuperObject_ *hModule;
+    HIE_tdxHandleToSuperObject hModule;
 
     tdeCollSetPrivilegedActivation ePrivilege;
     unsigned short uwCurrentIndexInActivation;
@@ -884,10 +884,10 @@ ACP_tdxBool fn_bThisTypeFromOneVsThisTypeFromTwo(
 }
 
 ACP_tdxBool fn_bIsCharacterTWODetectedByThisZddOfCharacterOne(
-            struct HIE_tdstSuperObject_ *_hCharacterONE,
+            HIE_tdxHandleToSuperObject _hCharacterONE,
             unsigned char _ucModuleOrCharacter,
             unsigned char _ucChannelNumber,
-            struct HIE_tdstSuperObject_ *_hCharacterTWO)
+            HIE_tdxHandleToSuperObject _hCharacterTWO)
 {
    struct MAT_tdstTransformation_ * p_stMatrix;
    struct COL_tdstCollideObject_ *hGeoObj;
@@ -899,8 +899,8 @@ ACP_tdxBool fn_bIsCharacterTWODetectedByThisZddOfCharacterOne(
 }
 
 ACP_tdxBool fn_bIsCharacterTWODetectedByCharacterOne(
-            struct HIE_tdstSuperObject_ *_hCharacterONE,
-            struct HIE_tdstSuperObject_ *_hCharacterTWO)
+            HIE_tdxHandleToSuperObject _hCharacterONE,
+            HIE_tdxHandleToSuperObject _hCharacterTWO)
 {
 	ACP_tdxIndex xI;
 	struct tdstZdxIndexList_ *p_stZdxIndex;
@@ -908,10 +908,10 @@ ACP_tdxBool fn_bIsCharacterTWODetectedByCharacterOne(
 	struct COL_tdstCollideObject_ *hGeoObj1;
 	void *hPhysical;
 	void *hPhyCollSet;
-	struct tdstAChannel_* hChannel;
+	CHN_tdxHandleToChannel hChannel;
 	ACP_tdxIndex xIndex;
 	long lType;
-	struct HIE_tdstSuperObject_ *hModule;
+	HIE_tdxHandleToSuperObject hModule;
 
 	tdeCollSetPrivilegedActivation ePrivilege;
 	unsigned short uwCurrentIndexInActivation;
@@ -982,13 +982,13 @@ ACP_tdxBool fn_bIsCharacterTWODetectedByCharacterOne(
 }
 
 void fn_vGetAllObjectsInModuleZdd(
-   struct HIE_tdstSuperObject_ *hSuperObj,
+   HIE_tdxHandleToSuperObject hSuperObj,
    unsigned char _ucChannelNumber,
-   struct HIE_tdstSuperObject_ * * p_hSuperObjTable,
+   HIE_tdxHandleToSuperObject *p_hSuperObjTable,
    long _lNumberMaxOfObjects,
    long * _p_lCurrentNumberOfObjects)
 {
-	struct HIE_tdstSuperObject_ *hModule,*hModuleIfZoom;
+	HIE_tdxHandleToSuperObject hModule,hModuleIfZoom;
 	struct MAT_tdstTransformation_ * p_stMatrix;
 	struct COL_tdstCollideObject_ *hGeoObj;
 	void *hPhysical;
@@ -1012,17 +1012,17 @@ void fn_vGetAllObjectsInModuleZdd(
 }
 
 void fn_vDetectAllObjectsInThisModule(
-   struct HIE_tdstSuperObject_ *_hCharacter,
+   HIE_tdxHandleToSuperObject _hCharacter,
    struct COL_tdstCollideObject_ *_hModule,
    struct MAT_tdstTransformation_ * _p_stMatrix,
-   struct HIE_tdstSuperObject_ * * _p_hSuperObjTable,
+   HIE_tdxHandleToSuperObject *_p_hSuperObjTable,
    long _lMaxNumberOfObjects,
    long * _lCurrentNumberOfObjects)
 {
-	struct SECT_tdstListOfSOCharacters_* hCharacterList;
-	struct SECT_tdstListOfSOSectorsInActivityInteraction_* hActivityList;
+	SECT_tdxHandleOfElementLstCharacter hCharacterList;
+	SECT_tdxHandleOfElementLstActivityInteraction hActivityList;
 	long i,j;
-	struct HIE_tdstSuperObject_ *hCharInList;
+	HIE_tdxHandleToSuperObject hCharInList;
 
 
 	SECT_M_ForEachCharListInSector(fn_h_SectInfoGetCurrentSector(M_GetMSHandle(_hCharacter,SectInfo)),hCharacterList,i)
@@ -1075,10 +1075,10 @@ void fn_vDetectAllObjectsInThisModule(
 	}
 }
 
-void fn_vGetAllObjectsInZdd(struct HIE_tdstSuperObject_ *_hSuperObj,
+void fn_vGetAllObjectsInZdd(HIE_tdxHandleToSuperObject _hSuperObj,
 							unsigned char _ucModuleOrCharacter,
 							unsigned char _ucChannelNumber,
-							struct HIE_tdstSuperObject_ * * _p_hSuperObjTable,
+							HIE_tdxHandleToSuperObject *_p_hSuperObjTable,
 							unsigned short * _p_uwNumber)
 {
    struct COL_tdstCollideObject_ *hGeoObj;
@@ -1104,19 +1104,19 @@ void fn_vGetAllObjectsInZdd(struct HIE_tdstSuperObject_ *_hSuperObj,
    *_p_uwNumber = (unsigned short)lCurrentNumberOfObjects;
 }
 
-struct COL_tdstCollideObject_* fn_hMakeOneObjectFromManyZdx(unsigned char _ucZoneType, struct HIE_tdstSuperObject_* _hCharacter)
+struct COL_tdstCollideObject_* fn_hMakeOneObjectFromManyZdx(unsigned char _ucZoneType, HIE_tdxHandleToSuperObject _hCharacter)
 {
     return fn_hMakeOneObjectFromManyOthers(_ucZoneType, _hCharacter,
         (struct COL_tdstCollideObject_*)g_hCollisionGeoObj);
 }
 
-struct COL_tdstCollideObject_* fn_hStaticMakeOneObjectFromManyZdx(unsigned char _ucZoneType, struct HIE_tdstSuperObject_* _hCharacter)
+struct COL_tdstCollideObject_* fn_hStaticMakeOneObjectFromManyZdx(unsigned char _ucZoneType, HIE_tdxHandleToSuperObject _hCharacter)
 {
     return fn_hMakeOneObjectFromManyOthers(_ucZoneType, _hCharacter,
         (struct COL_tdstCollideObject_*)g_hStaticCollisionGeoObj);
 }
 
-struct COL_tdstCollideObject_ *fn_hMakeOneObjectFromManyOthers(unsigned char _ucZoneType, struct HIE_tdstSuperObject_* _hCharacter, struct COL_tdstCollideObject_ *_hTargetObject)
+struct COL_tdstCollideObject_ *fn_hMakeOneObjectFromManyOthers(unsigned char _ucZoneType, HIE_tdxHandleToSuperObject _hCharacter, struct COL_tdstCollideObject_ *_hTargetObject)
 {
     ACP_tdxIndex xIndex;
     struct COL_tdstCollideObject_ *a10_hTable[10];
@@ -1184,7 +1184,7 @@ void fn_vFirstTimeInitCollisionGeometricObject(void)
 unsigned char fn_eGetPrivilegedActivationZoneOfCharacter(unsigned char ucZoneType,
                                                          void *hCharacter, ACP_tdxIndex xIndex)
 {
-   struct tdstCollSet_* hCollSet = M_GetMSHandle(hCharacter,CollSet);
+   MS_tdxHandleToCollSet hCollSet = M_GetMSHandle(hCharacter,CollSet);
 
    if( hCollSet )
       return( CS_fn_eGetPrivilegedActivationZone(ucZoneType,hCollSet,xIndex) );
@@ -1195,7 +1195,7 @@ unsigned char fn_eGetPrivilegedActivationZoneOfCharacter(unsigned char ucZoneTyp
 ACP_tdxBool fn_bIsAllDefaultPrivilegedActivationZoneOfCharacter(unsigned char ucZoneType,
                                                                 void *hCharacter)
 {
-   struct tdstCollSet_* hCollSet = M_GetMSHandle(hCharacter,CollSet);
+   MS_tdxHandleToCollSet hCollSet = M_GetMSHandle(hCharacter,CollSet);
 
    if( hCollSet )
       return((ACP_tdxBool)( CS_fn_ulGetPrivilegedActivationZoneInCollSet(ucZoneType,hCollSet) == 0 ));
@@ -1203,9 +1203,9 @@ ACP_tdxBool fn_bIsAllDefaultPrivilegedActivationZoneOfCharacter(unsigned char uc
    return TRUE;
 }
 
-int fn_lGetZdxListNumberOfElements(unsigned char ucZoneType, struct HIE_tdstSuperObject_* hSuperObj)
+int fn_lGetZdxListNumberOfElements(unsigned char ucZoneType, HIE_tdxHandleToSuperObject hSuperObj)
 {
-    struct tdstZdxList_* hZdxList;
+    ZDX_tdxHandleToZdxList hZdxList;
     hZdxList = CS_fn_hGetZdxList(ucZoneType, hSuperObj);
     return hZdxList ? hZdxList->hGeoZdxList.lNumberOfElementsSLk : 0;
 }

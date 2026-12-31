@@ -1,6 +1,7 @@
 #ifndef __COL_COLLGOCO_H__
 #define __COL_COLLGOCO_H__
 
+#include "HDL.h"
 #include "MAT/matsprot.h"
 #include "MTH/MTH3d.h"
 #include "acp_base.h"
@@ -25,8 +26,8 @@ struct COL_tdstGVForCollision_ {
     struct MAT_tdstTransformation_* p_stStaticGeomObjMatrix;
     struct MTH3D_tdstVector_ stDinST1Point;
     struct MTH3D_tdstVector_ stDinST01Vector;
-    struct GMT_tdstGameMaterial_* hDynamicMaterial;
-    struct GMT_tdstGameMaterial_* hStaticMaterial;
+    GMT_tdxHandleToGameMaterial hDynamicMaterial;
+    GMT_tdxHandleToGameMaterial hStaticMaterial;
     void* p_vParameter1;
     short sParameter2;
     struct COL_tdstCollideObject_* p_stStaticColObj;
@@ -85,8 +86,8 @@ struct COL_tdstCollisionCase_ {
     MTH_tdxReal xCollisionTime;
     struct MTH3D_tdstVector_ stCollisionNormal;
     struct MTH3D_tdstVector_ stCollisionPoint;
-    struct GMT_tdstGameMaterial_* hDynamicMaterial;
-    struct GMT_tdstGameMaterial_* hStaticMaterial;
+    GMT_tdxHandleToGameMaterial hDynamicMaterial;
+    GMT_tdxHandleToGameMaterial hStaticMaterial;
     void* p_vParameter1;
     int sParameter2;
     short xDynamicGeomEntity;
@@ -109,7 +110,7 @@ extern struct COL_tdstCollisionCase_ COL_g_stCollisionCase[];
 extern int g_NbCollidedEdges;
 
 int COL_fn_iNbCollidedEdges(void);
-void COL_fn_vAddInStaticCollisionTable(MTH_tdxReal _xT, struct MTH3D_tdstVector_* _p_stTranslation, struct MTH3D_tdstVector_* _p_stHit, struct MTH3D_tdstVector_* _p_stNormal, struct GMT_tdstGameMaterial_* _hDynMat, struct GMT_tdstGameMaterial_* _hStatMat, ACP_tdxIndex _xDynamicGeomEntity, ACP_tdxIndex _xStaticGeomEntity, void* _p_vParameter1, short _sParameter2, struct MTH3D_tdstVector_* _p_stMovement, MTH_tdxReal _xSphereRadius, struct MTH3D_tdstVector_* _p_stEndPosition);
+void COL_fn_vAddInStaticCollisionTable(MTH_tdxReal _xT, struct MTH3D_tdstVector_* _p_stTranslation, struct MTH3D_tdstVector_* _p_stHit, struct MTH3D_tdstVector_* _p_stNormal, GMT_tdxHandleToGameMaterial _hDynMat, GMT_tdxHandleToGameMaterial _hStatMat, ACP_tdxIndex _xDynamicGeomEntity, ACP_tdxIndex _xStaticGeomEntity, void* _p_vParameter1, short _sParameter2, struct MTH3D_tdstVector_* _p_stMovement, MTH_tdxReal _xSphereRadius, struct MTH3D_tdstVector_* _p_stEndPosition);
 void COL_fn_vGetCollidedEgde(int Ind, struct MTH3D_tdstVector_* _pV1, struct MTH3D_tdstVector_* _pV2, int* i);
 void COL_fn_vResetNbCollidedEdges(void);
 

@@ -483,9 +483,9 @@ ACP_tdxBool IPT_fn_bIsEnabled(void)
     return IPT_g_bInputEnabled;
 }
 
-struct IPT_tdstEntryElement_ *__cdecl IPT_fn_hGetEntryActionHandleForOptions(char *szName)
+IPT_tdxHandleToEntryElement __cdecl IPT_fn_hGetEntryActionHandleForOptions(char *szName)
 {
-    struct IPT_tdstEntryElement_ *hFound;
+    IPT_tdxHandleToEntryElement hFound;
     unsigned long         ulI;
 
     hFound = NULL;
@@ -500,14 +500,14 @@ struct IPT_tdstEntryElement_ *__cdecl IPT_fn_hGetEntryActionHandleForOptions(cha
     return hFound;
 }
 
-char *IPT_fn_szGetEntryActionName(struct IPT_tdstEntryElement_* hKeyActionHandle)
+char *IPT_fn_szGetEntryActionName(IPT_tdxHandleToEntryElement hKeyActionHandle)
 {
     if (hKeyActionHandle != NULL)
         return hKeyActionHandle->p_szActionName;
     return NULL;
 }
 
-ACP_tdxBool IPT_fn_bIsAValidEntryActionHandle(struct IPT_tdstEntryElement_* hKeyActionHandle)
+ACP_tdxBool IPT_fn_bIsAValidEntryActionHandle(IPT_tdxHandleToEntryElement hKeyActionHandle)
 {
     ACP_tdxBool bReturn = IPT_C_FALSE;
     unsigned long i;
@@ -535,7 +535,7 @@ char *IPT_fn_szEntryActionNumber(unsigned long _ulEntryAction)
 
 void IPT_fn_vActivateAllEntryElements(void)
 {
-    struct IPT_tdstEntryElement_* hEntryElement;
+    IPT_tdxHandleToEntryElement hEntryElement;
     unsigned int ulI;
 
     for (ulI = 0, hEntryElement = IPT_g_hInputStructure.d_stEntryElementArray;
@@ -546,7 +546,7 @@ void IPT_fn_vActivateAllEntryElements(void)
 
 void __cdecl IPT_fn_vDesactivateAllEntryElements(void)
 {
-    struct IPT_tdstEntryElement_ *hEntryElement;
+    IPT_tdxHandleToEntryElement hEntryElement;
     unsigned long         ulI;
 
     for (ulI = 0, hEntryElement = IPT_g_hInputStructure.d_stEntryElementArray;
@@ -557,7 +557,7 @@ void __cdecl IPT_fn_vDesactivateAllEntryElements(void)
     }
 }
 
-void IPT_fn_vActivateEntryElement(struct IPT_tdstEntryElement_* _hEntryElement)
+void IPT_fn_vActivateEntryElement(IPT_tdxHandleToEntryElement _hEntryElement)
 {
     if (_hEntryElement != NULL)
     {
@@ -566,7 +566,7 @@ void IPT_fn_vActivateEntryElement(struct IPT_tdstEntryElement_* _hEntryElement)
     }
 }
 
-void IPT_fn_vDesactivateEntryElement(struct IPT_tdstEntryElement_* _hEntryElement)
+void IPT_fn_vDesactivateEntryElement(IPT_tdxHandleToEntryElement _hEntryElement)
 {
     if (_hEntryElement != NULL)
     {
@@ -575,7 +575,7 @@ void IPT_fn_vDesactivateEntryElement(struct IPT_tdstEntryElement_* _hEntryElemen
     }
 }
 
-ACP_tdxBool IPT_fn_bGetActivationFlagOfEntryElement(struct IPT_tdstEntryElement_* _hEntryElement)
+ACP_tdxBool IPT_fn_bGetActivationFlagOfEntryElement(IPT_tdxHandleToEntryElement _hEntryElement)
 {
     if (_hEntryElement != NULL)
         return _hEntryElement->bIsActivate;
@@ -666,12 +666,12 @@ void IPT_fn_vActiveJoystickControl(void)
     }
 }
 
-struct IPT_tdstEntryElement_* IPT_fn_hSearchElementInOptionWithKeyWord(short _swEntryType, short swPadNumber, short _swKeyValue)
+IPT_tdxHandleToEntryElement IPT_fn_hSearchElementInOptionWithKeyWord(short _swEntryType, short swPadNumber, short _swKeyValue)
 {
     unsigned int i;
-    struct IPT_tdstEntryElement_* hEntryElement;
-    struct IPT_tdstEntryElement_* hAction = NULL;
-    struct IPT_tdstKeyWordElement_* hNextElement;
+    IPT_tdxHandleToEntryElement hEntryElement;
+    IPT_tdxHandleToEntryElement hAction = NULL;
+    IPT_tdxHandleToKeyWordElement hNextElement;
 
     for (i = 0; i < IPT_g_hInputStructure.ulNumberOfEntryElement; i++)
     {
@@ -707,7 +707,7 @@ struct IPT_tdstEntryElement_* IPT_fn_hSearchElementInOptionWithKeyWord(short _sw
     return hAction;
 }
 
-ACP_tdxBool IPT_fn_bModifyIPTAction(struct IPT_tdstEntryElement_* _hElementToChange, struct IPT_tdstEntryElement_* _hReplacingElement)
+ACP_tdxBool IPT_fn_bModifyIPTAction(IPT_tdxHandleToEntryElement _hElementToChange, IPT_tdxHandleToEntryElement _hReplacingElement)
 {
     int lI;
 
@@ -720,7 +720,7 @@ ACP_tdxBool IPT_fn_bModifyIPTAction(struct IPT_tdstEntryElement_* _hElementToCha
     return 0;
 }
 
-short IPT_fn_wGetKeyOrPadAction(struct IPT_tdstEntryElement_* _hElement)
+short IPT_fn_wGetKeyOrPadAction(IPT_tdxHandleToEntryElement _hElement)
 {
     short swValue = 0;
 
@@ -731,7 +731,7 @@ short IPT_fn_wGetKeyOrPadAction(struct IPT_tdstEntryElement_* _hElement)
     return swValue;
 }
 
-void IPT_fn_vSetKeyOrPadAction(struct IPT_tdstEntryElement_* _hElement, short _swValue)
+void IPT_fn_vSetKeyOrPadAction(IPT_tdxHandleToEntryElement _hElement, short _swValue)
 {
     if (_hElement->d_stKeyWordElementArray[0].u_ElementUnion.swKeyWord == IPT_E_KeyWord_KeyPressed)
         _hElement->d_stKeyWordElementArray[1].u_ElementUnion.swKey = _swValue;
@@ -739,7 +739,7 @@ void IPT_fn_vSetKeyOrPadAction(struct IPT_tdstEntryElement_* _hElement, short _s
         _hElement->d_stKeyWordElementArray[2].u_ElementUnion.swPadAction = _swValue;
 }
 
-ACP_tdxBool IPT_fn_bChangeIPTValue(struct IPT_tdstEntryElement_ *_hElement, unsigned char ucWhichTest)
+ACP_tdxBool IPT_fn_bChangeIPTValue(IPT_tdxHandleToEntryElement _hElement, unsigned char ucWhichTest)
 {
     short                 swPadNumber;
     unsigned char         ucReturn = IPT_C_FALSE;
@@ -747,8 +747,8 @@ ACP_tdxBool IPT_fn_bChangeIPTValue(struct IPT_tdstEntryElement_ *_hElement, unsi
     ACP_tdxBool         bFlag = IPT_C_FALSE;
     struct stDevice *hPad;
     struct stDevice *hKeyboard = IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle;
-    struct IPT_tdstEntryElement_ *hExchangeEntry;
-    struct IPT_tdstKeyWordElement_ *hNextElement;
+    IPT_tdxHandleToEntryElement hExchangeEntry;
+    IPT_tdxHandleToKeyWordElement hNextElement;
 
     if (_hElement == NULL)
         return IPT_C_FALSE;
@@ -833,7 +833,7 @@ ACP_tdxBool IPT_fn_bChangeIPTValue(struct IPT_tdstEntryElement_ *_hElement, unsi
     return ucReturn;
 }
 
-void IPT_fn_vResetIPTValueToDefault(struct IPT_tdstEntryElement_* _hElement)
+void IPT_fn_vResetIPTValueToDefault(IPT_tdxHandleToEntryElement _hElement)
 {
     unsigned long i;
 
@@ -844,9 +844,9 @@ void IPT_fn_vResetIPTValueToDefault(struct IPT_tdstEntryElement_* _hElement)
     }
 }
 
-char* IPT_fn_szGetStringOf(struct IPT_tdstEntryElement_* _hElement)
+char* IPT_fn_szGetStringOf(IPT_tdxHandleToEntryElement _hElement)
 {
-    struct IPT_tdstKeyWordElement_* hNextElement;
+    IPT_tdxHandleToKeyWordElement hNextElement;
 
     hNextElement = &(_hElement->d_stKeyWordElementArray)[0];
     if (hNextElement->u_ElementUnion.swKeyWord == IPT_E_KeyWord_KeyPressed)
@@ -864,10 +864,10 @@ char* IPT_fn_szGetStringOf(struct IPT_tdstEntryElement_* _hElement)
     return NULL;
 }
 
-unsigned long IPT_fn_ulGetUniqueValueForHandle(struct IPT_tdstEntryElement_* _hElement)
+unsigned long IPT_fn_ulGetUniqueValueForHandle(IPT_tdxHandleToEntryElement _hElement)
 {
     unsigned long                 ulReturn;
-    struct IPT_tdstKeyWordElement_* hNextElement;
+    IPT_tdxHandleToKeyWordElement hNextElement;
 
     if (_hElement == NULL)
         return (unsigned long)-1;
@@ -905,9 +905,9 @@ unsigned long IPT_fn_ulGetUniqueValueForHandle(struct IPT_tdstEntryElement_* _hE
     return (unsigned long)-1;
 }
 
-void IPT_fn_vSetUniqueValueForHandle(struct IPT_tdstEntryElement_* _hElement, unsigned long _ulValue)
+void IPT_fn_vSetUniqueValueForHandle(IPT_tdxHandleToEntryElement _hElement, unsigned long _ulValue)
 {
-    struct IPT_tdstKeyWordElement_* hNextElement;
+    IPT_tdxHandleToKeyWordElement hNextElement;
 
     if (_hElement == NULL || _ulValue == 0 || _ulValue == -1)
         return;
@@ -943,7 +943,7 @@ void IPT_fn_vSetUniqueValueForHandle(struct IPT_tdstEntryElement_* _hElement, un
     }
 }
 
-struct IPT_tdstKeyWordElement_* IPT_fn_hAllocKeyWord(void)
+IPT_tdxHandleToKeyWordElement IPT_fn_hAllocKeyWord(void)
 {
     return (struct IPT_tdstKeyWordElement_*)HMU_fn_p_vMalloc(sizeof(struct IPT_tdstKeyWordElement_), 1);
 }

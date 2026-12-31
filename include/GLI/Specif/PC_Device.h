@@ -48,7 +48,7 @@ struct GLI_tdst2DUVValues_;
 struct GLI_tdstMaterial_;
 struct MTH3D_tdstVector_;
 void GLI_vAskToTakePicture(void);
-void GLI_vDisplayWorldTriangle(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *a3_stPoint, struct GLI_tdst2DUVValues_ *a3_stUV, struct GLI_tdstMaterial_ *hMaterial);
+void GLI_vDisplayWorldTriangle(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *a3_stPoint, struct GLI_tdst2DUVValues_ *a3_stUV, ACP_tdxHandleOfMaterial hMaterial);
 void GLI_vSaveSnapShot(char *p_szName);
 BOOL GLI_bGetFrontBuffer(unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer);
 BOOL GLI_bGetReducedBackBuffer(unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer);

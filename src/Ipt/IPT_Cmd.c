@@ -1,3 +1,4 @@
+#include "HDL.h"
 #include "INO.h"
 #include "IPT.h"
 #include <stddef.h>
@@ -101,12 +102,12 @@ void IPT_fn_vClearCommandLines(void)
         IPT_g_hInputStructure.szLastLineCommand[i][0] = 0;
 }
 
-void IPT_fn_vInitCommandClearLines(struct IPT_tdstEntryElement_ *hClearCommandMode)
+void IPT_fn_vInitCommandClearLines(IPT_tdxHandleToEntryElement hClearCommandMode)
 {
     IPT_g_hInputStructure.hClearCommandMode = hClearCommandMode;
 }
 
-void IPT_fn_vInitCommandLinesSwapper(struct IPT_tdstEntryElement_ *hSwapCommandMode)
+void IPT_fn_vInitCommandLinesSwapper(IPT_tdxHandleToEntryElement hSwapCommandMode)
 {
     IPT_g_hInputStructure.hSwapCommandMode = hSwapCommandMode;
 }

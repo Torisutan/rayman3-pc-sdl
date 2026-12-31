@@ -94,8 +94,8 @@ ACP_tdxBool INT_fn_bIntersectSegmentWithFaceOfCollideObject ( struct MTH3D_tdstV
 	struct COL_tdstOctreeNode_*				aDEF_pstSelectedNode[COL_C_xMaxSelectedNodes];
 	MTH_tdxReal						aDEF_xSelectedT[COL_C_xMaxSelectedNodes];
 	ACP_tdxIndex					xNbElements;
-	struct GMT_tdstGameMaterial_*		hMaterial = NULL;
-	struct GMT_tdstCollideMaterial_*	hCM = NULL;
+	GMT_tdxHandleToGameMaterial hMaterial = NULL;
+	GMT_tdxHandleToCollideMaterial hCM = NULL;
 
 	*p_xNbElements = 0;
 
@@ -494,7 +494,7 @@ ACP_tdxBool INT_fn_bDetectIntersectSegmentWithFaceOfCollideObject
     ACP_tdxIndex                          xNumberOfSelectedNodes;
     struct COL_tdstOctreeNode_*                   aDEF_pstSelectedNode[COL_C_xMaxSelectedNodes];
     MTH_tdxReal                           aDEF_xSelectedT[COL_C_xMaxSelectedNodes];
-    struct GMT_tdstCollideMaterial_*        hCollidedCollideMaterial;
+    GMT_tdxHandleToCollideMaterial hCollidedCollideMaterial;
     ACP_tdxIndex                          xNbElements;
 
     if ( p_stGeomObj->p_stOctree == NULL )
@@ -860,8 +860,8 @@ ACP_tdxBool INT_fn_bDetectIntersectGeomObjWithGeomObj ( struct COL_tdstCollideOb
                                                         struct MAT_tdstTransformation_ *_p_stMatrix1,
                                                         struct COL_tdstCollideObject_ *p_stGeomObj2,
                                                         struct MAT_tdstTransformation_ *_p_stMatrix2,
-                                                        struct GMT_tdstGameMaterial_* *_p_hMat1,
-                                                        struct GMT_tdstGameMaterial_* *_p_hMat2 )
+                                                        GMT_tdxHandleToGameMaterial *_p_hMat1,
+                                                        GMT_tdxHandleToGameMaterial *_p_hMat2 )
 {
   struct MAT_tdstTransformation_ stInvMatrix2;
   struct MAT_tdstTransformation_ st12TransformMatrix;

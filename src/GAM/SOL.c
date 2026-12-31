@@ -12,9 +12,9 @@
 
 unsigned char GAM_g_ucNbMovedOnes;
 struct MTH3D_tdstVector_ GAM_a_stSolTableOfMoves[GAM_C_ucMaxMovedOnes];
-struct HIE_tdstSuperObject_* GAM_a_hSolTableOfMovedOnesInTrame[GAM_C_ucMaxMovedOnes];
+HIE_tdxHandleToSuperObject GAM_a_hSolTableOfMovedOnesInTrame[GAM_C_ucMaxMovedOnes];
 
-void GAM_fn_vAddMovedOneToTable(struct HIE_tdstSuperObject_* _hSpo, struct MTH3D_tdstVector_* _p_stMove)
+void GAM_fn_vAddMovedOneToTable(HIE_tdxHandleToSuperObject _hSpo, struct MTH3D_tdstVector_* _p_stMove)
 {
     if (GAM_g_ucNbMovedOnes < GAM_C_ucMaxMovedOnes) {
         GAM_a_hSolTableOfMovedOnesInTrame[GAM_g_ucNbMovedOnes] = _hSpo;
@@ -23,7 +23,7 @@ void GAM_fn_vAddMovedOneToTable(struct HIE_tdstSuperObject_* _hSpo, struct MTH3D
     }
 }
 
-ACP_tdxBool GAM_fn_bIsMovedOne(struct HIE_tdstSuperObject_* _hSpo, struct MTH3D_tdstVector_* _p_stMove)
+ACP_tdxBool GAM_fn_bIsMovedOne(HIE_tdxHandleToSuperObject _hSpo, struct MTH3D_tdstVector_* _p_stMove)
 {
     unsigned char i;
     for (i = 0; i < GAM_g_ucNbMovedOnes; i++) {
@@ -114,7 +114,7 @@ void GAM_fn_vDeleteObjetFromSOLinks(struct tdstSuperObjectLinks_* _hSOL, unsigne
     }
 }
 
-struct tdstSuperObjectLinks_* SOL_SearchSOLFromSPO(struct HIE_tdstSuperObject_* _hSPO)
+struct tdstSuperObjectLinks_* SOL_SearchSOLFromSPO(HIE_tdxHandleToSuperObject _hSPO)
 {
     struct tdstSuperObjectLinks_* hSOL;
     unsigned int i;
@@ -136,14 +136,14 @@ int fn_b_ObjectAlreadyTreatedWithSPO(int _iNbOfTreatedObjects, void** _p_a_Treat
     return FALSE;
 }
 
-void fn_v_SetOneSpoImmediateTeleportation(struct HIE_tdstSuperObject_* _hLinkedSpo, struct MTH3D_tdstVector_* _p_stTranslation)
+void fn_v_SetOneSpoImmediateTeleportation(HIE_tdxHandleToSuperObject _hLinkedSpo, struct MTH3D_tdstVector_* _p_stTranslation)
 {
     POS_fn_vSetTranslationVectorInlined(_hLinkedSpo->hGlobalMatrix, _p_stTranslation);
     _hLinkedSpo->lLastComputeFrame = HIE_gs_lCurrentFrame;
     HIE_fn_vComputeNewRelativeMatrix(_hLinkedSpo);
 }
 
-void fn_v_SetOneWaypointImmediateTeleportation(struct WP_tdstWayPoint_* _hWP, struct MTH3D_tdstVector_* _p_stPosition)
+void fn_v_SetOneWaypointImmediateTeleportation(WP_tdhWayPoint _hWP, struct MTH3D_tdstVector_* _p_stPosition)
 {
     if (_hWP->m_hSuperObject)
     {
@@ -167,7 +167,7 @@ void fn_v_SetMechanicsImmediateTeleportation(struct DNM_stDynamics* _p_stDynamic
     fn_v_TranslateMechanicsImmediateTeleportation(_p_stDynamic, &stTranslation);
 }
 
-void fn_v_SetOneCharacterWithMechanicsImmediateTeleportation(struct HIE_tdstSuperObject_* _hPerso, struct MTH3D_tdstVector_* _p_stTranslation)
+void fn_v_SetOneCharacterWithMechanicsImmediateTeleportation(HIE_tdxHandleToSuperObject _hPerso, struct MTH3D_tdstVector_* _p_stTranslation)
 {
     struct DNM_stDynamics* p_stDynamics;
 
@@ -177,13 +177,13 @@ void fn_v_SetOneCharacterWithMechanicsImmediateTeleportation(struct HIE_tdstSupe
     fn_v_SetMechanicsImmediateTeleportation(p_stDynamics, _p_stTranslation);
 }
 
-void fn_v_SetOneCharacterWithoutMechanicsImmediateTeleportation(struct HIE_tdstSuperObject_* _hPerso, struct MTH3D_tdstVector_* _p_stTranslation)
+void fn_v_SetOneCharacterWithoutMechanicsImmediateTeleportation(HIE_tdxHandleToSuperObject _hPerso, struct MTH3D_tdstVector_* _p_stTranslation)
 {
     POS_fn_vSetTranslationVectorInlined(_hPerso->hGlobalMatrix, _p_stTranslation);
     HIE_fn_vComputeNewRelativeMatrix(_hPerso);
 }
 
-void fn_v_SetOneCharacterImmediateTeleportation(struct HIE_tdstSuperObject_* _hPerso, struct MTH3D_tdstVector_* _p_stTranslation)
+void fn_v_SetOneCharacterImmediateTeleportation(HIE_tdxHandleToSuperObject _hPerso, struct MTH3D_tdstVector_* _p_stTranslation)
 {
     if (_hPerso->hLinkedObject.p_stCharacter->h_Dynam)
         fn_v_SetOneCharacterWithMechanicsImmediateTeleportation(_hPerso, _p_stTranslation);
@@ -191,7 +191,7 @@ void fn_v_SetOneCharacterImmediateTeleportation(struct HIE_tdstSuperObject_* _hP
         fn_v_SetOneCharacterWithoutMechanicsImmediateTeleportation(_hPerso, _p_stTranslation);
 }
 
-void fn_v_SetRotationOneSpoImmediateTeleportation(struct HIE_tdstSuperObject_* _hSpo, struct MTH3D_tdstVector_* _p_stI, struct MTH3D_tdstVector_* _p_stJ, struct MTH3D_tdstVector_* _p_stK)
+void fn_v_SetRotationOneSpoImmediateTeleportation(HIE_tdxHandleToSuperObject _hSpo, struct MTH3D_tdstVector_* _p_stI, struct MTH3D_tdstVector_* _p_stJ, struct MTH3D_tdstVector_* _p_stK)
 {
     MAT_fn_vSetRotationVectors(_hSpo->hLocalMatrix, _p_stI, _p_stJ, _p_stK);
 }
@@ -208,7 +208,7 @@ void fn_v_SetRotationMechanicsImmediateTeleportation(struct DNM_stDynamics* _p_s
     }
 }
 
-void fn_v_SetRotationOneCharacterWithMechanicsImmediateTeleportation(struct HIE_tdstSuperObject_* _hPerso, struct MTH3D_tdstVector_* _p_stI, struct MTH3D_tdstVector_* _p_stJ, struct MTH3D_tdstVector_* _p_stK)
+void fn_v_SetRotationOneCharacterWithMechanicsImmediateTeleportation(HIE_tdxHandleToSuperObject _hPerso, struct MTH3D_tdstVector_* _p_stI, struct MTH3D_tdstVector_* _p_stJ, struct MTH3D_tdstVector_* _p_stK)
 {
     struct DNM_stDynamics* p_stDynamics;
 
@@ -218,13 +218,13 @@ void fn_v_SetRotationOneCharacterWithMechanicsImmediateTeleportation(struct HIE_
     fn_v_SetRotationMechanicsImmediateTeleportation(p_stDynamics, _hPerso, _p_stI, _p_stJ, _p_stK);
 }
 
-void fn_v_SetRotationOneCharacterWithoutMechanicsImmediateTeleportation(struct HIE_tdstSuperObject_* _hPerso, struct MTH3D_tdstVector_* _p_stI, struct MTH3D_tdstVector_* _p_stJ, struct MTH3D_tdstVector_* _p_stK)
+void fn_v_SetRotationOneCharacterWithoutMechanicsImmediateTeleportation(HIE_tdxHandleToSuperObject _hPerso, struct MTH3D_tdstVector_* _p_stI, struct MTH3D_tdstVector_* _p_stJ, struct MTH3D_tdstVector_* _p_stK)
 {
     MAT_fn_vSetRotationVectors(_hPerso->hGlobalMatrix, _p_stI, _p_stJ, _p_stK);
     HIE_fn_vComputeNewRelativeMatrix(_hPerso);
 }
 
-void fn_v_SetRotationOneCharacterImmediateTeleportation(struct HIE_tdstSuperObject_* _hPerso, struct MTH3D_tdstVector_* _p_stI, struct MTH3D_tdstVector_* _p_stJ, struct MTH3D_tdstVector_* _p_stK)
+void fn_v_SetRotationOneCharacterImmediateTeleportation(HIE_tdxHandleToSuperObject _hPerso, struct MTH3D_tdstVector_* _p_stI, struct MTH3D_tdstVector_* _p_stJ, struct MTH3D_tdstVector_* _p_stK)
 {
     if (_hPerso->hLinkedObject.p_stCharacter->h_Dynam)
         fn_v_SetRotationOneCharacterWithMechanicsImmediateTeleportation(_hPerso, _p_stI, _p_stJ, _p_stK);
@@ -232,7 +232,7 @@ void fn_v_SetRotationOneCharacterImmediateTeleportation(struct HIE_tdstSuperObje
         fn_v_SetRotationOneCharacterWithoutMechanicsImmediateTeleportation(_hPerso, _p_stI, _p_stJ, _p_stK);
 }
 
-void fn_v_TranslateOneSpoImmediateTeleportation(struct HIE_tdstSuperObject_* _hLinkedSpo, struct MTH3D_tdstVector_* _p_stTranslation)
+void fn_v_TranslateOneSpoImmediateTeleportation(HIE_tdxHandleToSuperObject _hLinkedSpo, struct MTH3D_tdstVector_* _p_stTranslation)
 {
     struct MTH3D_tdstVector_ stV1;
     struct MTH3D_tdstVector_ stV2;
@@ -246,7 +246,7 @@ void fn_v_TranslateOneSpoImmediateTeleportation(struct HIE_tdstSuperObject_* _hL
     fn_v_SetOneSpoImmediateTeleportation(_hLinkedSpo, &stV2);
 }
 
-void fn_v_TranslateOneWaypointImmediateTeleportation(struct WP_tdstWayPoint_* _hWP, struct MTH3D_tdstVector_* _p_stTranslation)
+void fn_v_TranslateOneWaypointImmediateTeleportation(WP_tdhWayPoint _hWP, struct MTH3D_tdstVector_* _p_stTranslation)
 {
     struct MTH3D_tdstVector_ stV1;
     struct MTH3D_tdstVector_ stV2;
@@ -256,7 +256,7 @@ void fn_v_TranslateOneWaypointImmediateTeleportation(struct WP_tdstWayPoint_* _h
     fn_v_SetOneWaypointImmediateTeleportation(_hWP, &stV2);
 }
 
-void fn_v_RotateOneWayPointLinkedToOneSPO(struct WP_tdstWayPoint_* _hWP, struct MAT_tdstTransformation_* p_Transformation)
+void fn_v_RotateOneWayPointLinkedToOneSPO(WP_tdhWayPoint _hWP, struct MAT_tdstTransformation_* p_Transformation)
 {
     struct MAT_tdstTransformation_ stTemp;
     struct MTH3D_tdstVector_ stV1;
@@ -268,7 +268,7 @@ void fn_v_RotateOneWayPointLinkedToOneSPO(struct WP_tdstWayPoint_* _hWP, struct 
     fn_v_SetOneWaypointImmediateTeleportation(_hWP, (struct MTH3D_tdstVector_ *)&stTemp.stTransformMatrix.stCol_3);
 }
 
-__inline void SOL_vTranslateMatrix(struct MAT_tdstTransformation_* _hMatrix, struct MTH3D_tdstVector_* _p_stVector)
+__inline void SOL_vTranslateMatrix(POS_tdxHandleToPosition _hMatrix, struct MTH3D_tdstVector_* _p_stVector)
 {
     struct MTH3D_tdstVector_ stTranslation;
 
@@ -277,7 +277,7 @@ __inline void SOL_vTranslateMatrix(struct MAT_tdstTransformation_* _hMatrix, str
     MAT_M_vSetTranslation(_hMatrix, &stTranslation);
 }
 
-__inline void SOL_vRotateMatrix(struct MAT_tdstTransformation_* _hMatrix, struct MAT_tdstTransformation_* _p_Transformation)
+__inline void SOL_vRotateMatrix(POS_tdxHandleToPosition _hMatrix, struct MAT_tdstTransformation_* _p_Transformation)
 {
     MAT_fn_vCompose(_hMatrix, _p_Transformation, _hMatrix);
     MAT_fn_vNormalize(_hMatrix);
@@ -307,7 +307,7 @@ void fn_v_RotateMechanicsLinkedToOneSPO(struct DNM_stDynamics* _p_stDynamic, str
     }
 }
 
-void fn_v_TranslateOneCharacterWithMechanicsImmediateTeleportation(struct HIE_tdstSuperObject_* _hPerso, struct MTH3D_tdstVector_* _p_stTranslation)
+void fn_v_TranslateOneCharacterWithMechanicsImmediateTeleportation(HIE_tdxHandleToSuperObject _hPerso, struct MTH3D_tdstVector_* _p_stTranslation)
 {
     struct DNM_stDynamics* p_stDynamics;
     struct MTH3D_tdstVector_ stCoordinatesBefore;
@@ -324,7 +324,7 @@ void fn_v_TranslateOneCharacterWithMechanicsImmediateTeleportation(struct HIE_td
     fn_v_TranslateMechanicsImmediateTeleportation(p_stDynamics, _p_stTranslation);
 }
 
-void fn_v_RotateOneCharacterWithMechanicsLinkedToOneSPO(struct HIE_tdstSuperObject_* _hPerso, struct MAT_tdstTransformation_* _p_Transformation)
+void fn_v_RotateOneCharacterWithMechanicsLinkedToOneSPO(HIE_tdxHandleToSuperObject _hPerso, struct MAT_tdstTransformation_* _p_Transformation)
 {
     struct DNM_stDynamics* p_stDynamics;
 
@@ -335,7 +335,7 @@ void fn_v_RotateOneCharacterWithMechanicsLinkedToOneSPO(struct HIE_tdstSuperObje
     fn_v_RotateMechanicsLinkedToOneSPO(p_stDynamics, _p_Transformation);
 }
 
-void fn_v_TranslateOneCharacterWithoutMechanicsImmediateTeleportation(struct HIE_tdstSuperObject_* _hPerso, struct MTH3D_tdstVector_* _p_stTranslation)
+void fn_v_TranslateOneCharacterWithoutMechanicsImmediateTeleportation(HIE_tdxHandleToSuperObject _hPerso, struct MTH3D_tdstVector_* _p_stTranslation)
 {
     struct MTH3D_tdstVector_ stCoordinatesBefore;
     struct MTH3D_tdstVector_ stCoordinatesAfter;
@@ -349,14 +349,14 @@ void fn_v_TranslateOneCharacterWithoutMechanicsImmediateTeleportation(struct HIE
     HIE_fn_vComputeNewRelativeMatrix(_hPerso);
 }
 
-void fn_v_RotateOneSpoLinkedToOneSPO(struct HIE_tdstSuperObject_* _hLinkedSpo, struct MAT_tdstTransformation_* p_Transformation)
+void fn_v_RotateOneSpoLinkedToOneSPO(HIE_tdxHandleToSuperObject _hLinkedSpo, struct MAT_tdstTransformation_* p_Transformation)
 {
     SOL_vRotateMatrix(_hLinkedSpo->hGlobalMatrix, p_Transformation);
     _hLinkedSpo->lLastComputeFrame = HIE_gs_lCurrentFrame;
     HIE_fn_vComputeNewRelativeMatrix(_hLinkedSpo);
 }
 
-void fn_v_TranslateOneCharacterImmediateTeleportation(struct HIE_tdstSuperObject_* _hPerso, struct MTH3D_tdstVector_* _p_stTranslation)
+void fn_v_TranslateOneCharacterImmediateTeleportation(HIE_tdxHandleToSuperObject _hPerso, struct MTH3D_tdstVector_* _p_stTranslation)
 {
     if (_hPerso->hLinkedObject.p_stCharacter->h_Dynam)
         fn_v_TranslateOneCharacterWithMechanicsImmediateTeleportation(_hPerso, _p_stTranslation);
@@ -364,7 +364,7 @@ void fn_v_TranslateOneCharacterImmediateTeleportation(struct HIE_tdstSuperObject
         fn_v_TranslateOneCharacterWithoutMechanicsImmediateTeleportation(_hPerso, _p_stTranslation);
 }
 
-void fn_v_RotateOneCharacterLinkedToOneSPO(struct HIE_tdstSuperObject_* _hPerso, struct MAT_tdstTransformation_* _p_Transformation)
+void fn_v_RotateOneCharacterLinkedToOneSPO(HIE_tdxHandleToSuperObject _hPerso, struct MAT_tdstTransformation_* _p_Transformation)
 {
     if (_hPerso->hLinkedObject.p_stCharacter->h_Dynam)
         fn_v_RotateOneCharacterWithMechanicsLinkedToOneSPO(_hPerso, _p_Transformation);
@@ -375,7 +375,7 @@ void fn_v_RotateOneCharacterLinkedToOneSPO(struct HIE_tdstSuperObject_* _hPerso,
 void fn_v_TranslateSOL(struct tdstSuperObjectLinks_* _hSOL, struct MTH3D_tdstVector_* _p_stTranslation)
 {
     unsigned long ul;
-    struct HIE_tdstSuperObject_* hCharacter;
+    HIE_tdxHandleToSuperObject hCharacter;
 
     fn_v_TranslateOneSpoImmediateTeleportation(_hSOL->h_SPORef, _p_stTranslation);
     for (ul = 0; ul < _hSOL->ulNbLinkedObjects; ul++)
@@ -402,7 +402,7 @@ void fn_v_TranslateSOL(struct tdstSuperObjectLinks_* _hSOL, struct MTH3D_tdstVec
 void fn_vReinitSOLTranslation(struct tdstSuperObjectLinks_* _hSOL)
 {
     unsigned long ul;
-    struct HIE_tdstSuperObject_* hSuperObj;
+    HIE_tdxHandleToSuperObject hSuperObj;
     struct MTH3D_tdstVector_ stPosition;
 
     MAT_M_vGetTranslation(&_hSOL->POS_SPO_Init, &stPosition);
@@ -437,7 +437,7 @@ void fn_vReinitSOLRotation(struct tdstSuperObjectLinks_* _hSOL)
     struct MTH3D_tdstVector_ stJ;
     struct MTH3D_tdstVector_ stK;
     unsigned long ul;
-    struct HIE_tdstSuperObject_* hSuperObj;
+    HIE_tdxHandleToSuperObject hSuperObj;
 
     MAT_fn_vGetRotationVectors(&_hSOL->POS_SPO_Init, &stI, &stJ, &stK);
     fn_v_SetRotationOneSpoImmediateTeleportation(_hSOL->h_SPORef, &stI, &stJ, &stK);

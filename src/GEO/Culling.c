@@ -26,7 +26,7 @@ MTH_tdxReal GEO_g_xZFarTransparencyZone = MTH_M_xLongToReal(10);
 MTH_tdxReal GEO_g_xOoZFarTransparencyZone = MTH_M_xConstFloatToReal(0.1f);
 MTH_tdxReal GEO_g_xZFarTransparencyLevel = MTH_M_xLongToReal(1);
 MTH_tdxReal GEO_g_xZFar = MTH_C_ZERO;
-struct GLI_tdstMaterial_ *GEO_g_hCullingMaterial;
+ACP_tdxHandleOfMaterial GEO_g_hCullingMaterial;
 
 void GEO_vCreateCullingMaterial(void)
 {
@@ -80,7 +80,7 @@ long _lCullingResult
 
     struct GLI_tdstSpecificAttributesFor3D_	*p_stSpecifAttrib3D;
     struct MTH3D_tdstVector_				stCenter;
-    struct GLI_tdstCamera_*			hCamera;
+    GLI_tdxHandleToCamera hCamera;
     MTH_tdxReal						xDotProduct = MTH_C_ZERO;
 
     if (p_stMatrix->eType == MAT_eTransform_Scale || p_stMatrix->eType == MAT_eTransform_Zoom || p_stMatrix->eType == MAT_eTransform_RotationScale || p_stMatrix->eType == MAT_eTransform_RotationZoom || p_stMatrix->eType == MAT_eTransform_ComplexRotationScale)
@@ -202,7 +202,7 @@ long _lCullingResult
 
 void GEO_fn_vComputeCameraParametersForCulling(struct GLD_tdstViewportAttributes_* p_stVpt, MTH_tdxReal _xZFar)
 {
-    struct GLI_tdstCamera_* hCamera;
+    GLI_tdxHandleToCamera hCamera;
     struct MAT_tdstTransformation_ stMatrixInverse;
 
     hCamera = *(struct GLI_tdstCamera_**)p_stVpt->p_vSpecificToXD;
@@ -245,7 +245,7 @@ long GEO_lCullingBox(
 {
 	struct MTH3D_tdstVector_				stMinWithCamera, stMaxWithCamera;
 	MTH_tdxReal						xCompute = 0.0f, xValue0, xValue1, xValue2, xValue3, xValue4, xValue5;
-	struct GLI_tdstCamera_*			hCamera;
+	GLI_tdxHandleToCamera hCamera;
 	ACP_tdxBool						bComputed = FALSE;
 
 	hCamera = ((struct GLI_tdstSpecificAttributesFor3D_ *) p_stVpt->p_vSpecificToXD)->p_stCam;

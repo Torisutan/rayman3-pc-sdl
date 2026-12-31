@@ -23,7 +23,7 @@ signed char              *GLI_g_d_cHeatSteps;
 unsigned long             GLI_g_ulNbHeatSteps;
 unsigned long             GLI_g_ulHeatFxNotUsed;
 unsigned long             GLI_g_ulHeatFxStage;
-struct GLI_tdstMaterial_ *GLI_g_hHeatMaterial;
+ACP_tdxHandleOfMaterial GLI_g_hHeatMaterial;
 signed char              *GLI_g_d_cHeatTexels;
 unsigned long             GLI_g_ulHeatTextureSize = 32;
 
@@ -44,7 +44,7 @@ BOOL GLI_bIsHeatFxSupported(D3DCAPS8 *p_stCaps)
     return GLI_g_bHeatFxIsSupported;
 }
 
-BOOL GLI_bCreateHeatFx(struct GLI_tdstMaterial_ *hMaterial)
+BOOL GLI_bCreateHeatFx(ACP_tdxHandleOfMaterial hMaterial)
 {
     long i;
     long lColor;

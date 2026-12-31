@@ -1,6 +1,7 @@
 #ifndef __COL_CSSPHELT_H__
 #define __COL_CSSPHELT_H__
 
+#include "HDL.h"
 #include "acp_base.h"
 
 struct COL_tdstGVForCollision_;
@@ -10,7 +11,7 @@ struct MTH3D_tdstVector_;
 extern struct COL_tdstGVForCollision_* g_pstGV;
 extern struct MTH3D_tdstVector_* COL_g_p_stEdgeNormalForNewComputations;
 
-void MAT_fn_vApplyOnVertex(struct MTH3D_tdstVector_* VectDest, struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* VectA);
+void MAT_fn_vApplyOnVertex(struct MTH3D_tdstVector_* VectDest, POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* VectA);
 ACP_tdxBool COL_fn_bCollideStaticElementSpheresWithStaticBoundingVolumes(struct COL_tdstGVForCollision_* p_stGV, int* _aDEF_lBitsFieldInCollision, ACP_tdxBool _bPartialResult);
 ACP_tdxBool COL_fn_bCollideStaticSphereWithStaticIndexedTriangle(struct COL_tdstGVForCollision_ *p_stGV, ACP_tdxBool bFaceMapInsteadOfIndexedTriangle);
 void COL_fn_vCollideStaticElementSpheresWithStaticElementAlignedBoxes(struct COL_tdstGVForCollision_* p_stGV);

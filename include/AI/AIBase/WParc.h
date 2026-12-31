@@ -1,19 +1,20 @@
 #ifndef __AI_AIBASE_WPARC_H__
 #define __AI_AIBASE_WPARC_H__
+#include "HDL.h"
 
 struct WP_tdstGraphNode_;
 
 struct LST2_tdstAnchorToWP_tdHandleOfArcDyn {
-    struct WP_tdstArc_* hFirstElementDyn;
-    struct WP_tdstArc_* hLastElementDyn;
+    WP_tdHandleOfArc hFirstElementDyn;
+    WP_tdHandleOfArc hLastElementDyn;
     int lNumberOfElementsDyn;
 };
 
 struct WP_tdstArc_ {
-    struct WP_tdstArc_* hNextBrotherDyn;
-    struct WP_tdstArc_* hPrevBrotherDyn;
+    WP_tdHandleOfArc hNextBrotherDyn;
+    WP_tdHandleOfArc hPrevBrotherDyn;
     struct LST2_tdstAnchorToWP_tdHandleOfArcDyn* hFatherDyn;
-    struct WP_tdstGraphNode_* m_hNode;
+    WP_tdhGraphNode m_hNode;
     unsigned int m_ulCapability;
     unsigned int m_ulCapabilityInit;
     int m_lWeight;
@@ -24,12 +25,12 @@ struct WP_tdstListOfArc_ {
     struct LST2_tdstAnchorToWP_tdHandleOfArcDyn m_hArc;
 };
 
-int WPARCLST_fn_lChangeCapabilities(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode, unsigned int ulCapability, int lValue);
-int WPARCLST_fn_lChangeWeight(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode, int lWeight);
-int WPARCLST_fn_lGetCapabilities(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode, unsigned long * p_ulCapability);
-int WPARCLST_fn_lGetWeight(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode, long * p_lWeight);
-void WPARCLST_fn_vAdd(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode, long lWeight, unsigned long ulCapability);
-void WPARCLST_fn_vDestroy(struct WP_tdstListOfArc_* hList);
-struct WP_tdstListOfArc_* WPARCLST_fn_hInit(void);
+int WPARCLST_fn_lChangeCapabilities(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, unsigned int ulCapability, int lValue);
+int WPARCLST_fn_lChangeWeight(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, int lWeight);
+int WPARCLST_fn_lGetCapabilities(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, unsigned long * p_ulCapability);
+int WPARCLST_fn_lGetWeight(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, long * p_lWeight);
+void WPARCLST_fn_vAdd(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, long lWeight, unsigned long ulCapability);
+void WPARCLST_fn_vDestroy(WP_tdHandleOfListOfArc hList);
+WP_tdHandleOfListOfArc WPARCLST_fn_hInit(void);
 
 #endif

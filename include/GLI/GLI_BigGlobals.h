@@ -1,6 +1,7 @@
 #ifndef __GLI_GLI_BIGGLOBALS_H__
 #define __GLI_GLI_BIGGLOBALS_H__
 
+#include "HDL.h"
 #include "GEO/color.h"
 #include "GLI/proj.h"
 #include "MTH/MTH3d.h"
@@ -55,7 +56,7 @@ struct GLI_tdstInternalGlobalValuesFor3dEngine_ {
     struct MAT_tdstTransformation_ gs_st_CurrentMatrixInverted;
     struct MAT_tdstTransformation_ gs_st_CurrentMatrixMultiplyedWithCameraMatrix;
 
-    struct GLI_tdstMaterial_* hCurrentMaterial;
+    ACP_tdxHandleOfMaterial hCurrentMaterial;
     struct GLI_tdstCamera_* p_stCurrentCamera;
     int xWaterPlaneDistance;
     struct GLI_tdstAligned3DVector_ stWaterPlanNormale;

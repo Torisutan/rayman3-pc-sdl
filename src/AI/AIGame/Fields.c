@@ -17,50 +17,50 @@
 #include "TMR.h"
 
 
-unsigned char fn_ucSetFieldDefaultFunction(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetFieldDefaultFunction(HIE_tdxHandleToSuperObject hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     return 0;
 }
 
-unsigned char fn_ucGetFieldPrevComportIntell(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetFieldPrevComportIntell(HIE_tdxHandleToSuperObject hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     p_stGetSetParam->uDummy.uParam.pComport = hSuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stIntelligence->p_stPrevComport; p_stGetSetParam->eType = E_vt_Comport;
     return 1;
 }
 
-unsigned char fn_ucGetFieldPrevComportReflex(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetFieldPrevComportReflex(HIE_tdxHandleToSuperObject hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     p_stGetSetParam->uDummy.uParam.pComport = hSuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stReflex->p_stPrevComport; p_stGetSetParam->eType = E_vt_Comport;
     return 1;
 }
 
-unsigned char fn_ucGetFieldShadowScaleX(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetFieldShadowScaleX(HIE_tdxHandleToSuperObject hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     p_stGetSetParam->uDummy.uParam.xValue = fn_x3dDataGetShadowScaleX(M_GetMSHandle(hSuperObjPerso,3dData));
     p_stGetSetParam->eType = E_vt_Float;
     return 1;
 }
 
-unsigned char fn_ucSetFieldShadowScaleX(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetFieldShadowScaleX(HIE_tdxHandleToSuperObject hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     fn_v3dDataSetShadowScaleX(M_GetMSHandle(hSuperObjPerso,3dData), p_stGetSetParam->uDummy.uParam.xValue);
     return 1;
 }
 
-unsigned char fn_ucGetFieldShadowScaleY(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetFieldShadowScaleY(HIE_tdxHandleToSuperObject hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     p_stGetSetParam->uDummy.uParam.xValue = fn_x3dDataGetShadowScaleY(M_GetMSHandle(hSuperObjPerso,3dData));
     p_stGetSetParam->eType = E_vt_Float;
     return 1;
 }
 
-unsigned char fn_ucSetFieldShadowScaleY(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetFieldShadowScaleY(HIE_tdxHandleToSuperObject hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     fn_v3dDataSetShadowScaleY(M_GetMSHandle(hSuperObjPerso,3dData), p_stGetSetParam->uDummy.uParam.xValue);
     return 1;
 }
 
-unsigned char fn_ucGetFieldPosition(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetFieldPosition(HIE_tdxHandleToSuperObject hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     MTH3D_M_vCopyVector(p_stGetSetParam, &hSuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3);
     p_stGetSetParam->eType = E_vt_Vector;
@@ -72,7 +72,7 @@ unsigned char fn_ucSetFieldOrientation(void)
     return 0;
 }
 
-unsigned char fn_ucGetFieldOrientation(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_ *p_stGetSetParam)
+unsigned char fn_ucGetFieldOrientation(HIE_tdxHandleToSuperObject hSuperObjPerso, struct tdstGetSetParam_ *p_stGetSetParam)
 {
 
 	struct MTH3D_tdstVector_ stVertexDirection, stVertex;
@@ -89,10 +89,10 @@ unsigned char fn_ucGetFieldOrientation(struct HIE_tdstSuperObject_* hSuperObjPer
     return(C_VALID_GET);
 }
 
-unsigned char fn_ucGetFieldSpeed(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetFieldSpeed(HIE_tdxHandleToSuperObject hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     struct DNM_stDynamics* p_stDynamic;
-    struct tdstDynam_* h_Dynam;
+    MS_tdxHandleToDynam h_Dynam;
 
     h_Dynam = hSuperObjPerso->hLinkedObject.p_stCharacter->h_Dynam;
 
@@ -114,7 +114,7 @@ unsigned char fn_ucGetFieldSpeed(struct HIE_tdstSuperObject_* hSuperObjPerso, st
     return 1;
 }
 
-unsigned char fn_ucGetFieldAbsoluteAxisX(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetFieldAbsoluteAxisX(HIE_tdxHandleToSuperObject hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
 
     /* FIX(BUGS.md#3) */
@@ -127,7 +127,7 @@ unsigned char fn_ucGetFieldAbsoluteAxisX(struct HIE_tdstSuperObject_* hSuperObjP
     return 1;
 }
 
-unsigned char fn_ucGetFieldAbsoluteAxisY(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetFieldAbsoluteAxisY(HIE_tdxHandleToSuperObject hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
 
     /* FIX(BUGS.md#3) */
@@ -140,9 +140,9 @@ unsigned char fn_ucGetFieldAbsoluteAxisY(struct HIE_tdstSuperObject_* hSuperObjP
     return 1;
 }
 
-unsigned char fn_ucGetFieldNormSpeed(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_ *p_stGetSetParam)
+unsigned char fn_ucGetFieldNormSpeed(HIE_tdxHandleToSuperObject hSuperObjPerso, struct tdstGetSetParam_ *p_stGetSetParam)
 {
-	struct tdstDynam_* h_Dynam;
+	MS_tdxHandleToDynam h_Dynam;
 
 	h_Dynam = M_GetMSHandle(hSuperObjPerso,Dynam);
 
@@ -165,7 +165,7 @@ unsigned char fn_ucGetFieldNormSpeed(struct HIE_tdstSuperObject_* hSuperObjPerso
 	return(C_VALID_GET);
 }
 
-unsigned char fn_ucGetFieldAbsoluteAxisZ(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucGetFieldAbsoluteAxisZ(HIE_tdxHandleToSuperObject hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
 
     /* FIX(BUGS.md#3) */
@@ -270,12 +270,12 @@ unsigned char fn_ucSetFieldPadSector(struct HIE_tdstSuperObject_* p_SuperObjPers
     return 1;
 }
 
-unsigned char fn_ucSetFieldSystemDate(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetFieldSystemDate(HIE_tdxHandleToSuperObject hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     return 1;
 }
 
-unsigned char fn_ucSetFieldSystemTime(struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetFieldSystemTime(HIE_tdxHandleToSuperObject hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     return 1;
 }

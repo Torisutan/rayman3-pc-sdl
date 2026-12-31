@@ -3,6 +3,7 @@
 
 #define IPT_C_cNoSearchedCommand ((char)-1)       /* in szSearchedLineCommand[0]: no command is being searched */
 
+#include "HDL.h"
 #include "IPT/IPT_Main.h"
 
 struct IPT_tdstCommandElement_ {
@@ -42,7 +43,7 @@ struct IPT_tdstInput_ {
     unsigned int ulNumberOfCommandElement;
     struct IPT_tdstCommandElement_* d_stCommandElementArray;
     short sEventHistoricSize;
-    struct IPT_tdstHistoricElement_* hEventHistoric;
+    IPT_tdxHandleToHistoricElement hEventHistoric;
     ACP_tdxBool bAtLeastOneActionIsValidated;
     char szLineCommand[78];
     char szInternLineCommand[78];
@@ -50,8 +51,8 @@ struct IPT_tdstInput_ {
     char szLastLineCommand[10][78];
     int lIndexInHistoricCommand;
     struct IPT_tdstCommandElement_* hSearchedCommand;
-    struct IPT_tdstEntryElement_* hSwapCommandMode;
-    struct IPT_tdstEntryElement_* hClearCommandMode;
+    IPT_tdxHandleToEntryElement hSwapCommandMode;
+    IPT_tdxHandleToEntryElement hClearCommandMode;
 };
 
 struct IPT_tdstKeyAndPadDefine_ {
@@ -72,7 +73,7 @@ union tdu_KeyWordElementUnion_ {
     short swMouseAction;
     short swMouseValueMin;
     short swMouseValueMax;
-    struct IPT_tdstEntryElement_* hEntryElement;
+    IPT_tdxHandleToEntryElement hEntryElement;
     unsigned int ulNumberOfSequence;
 };
 

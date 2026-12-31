@@ -1,6 +1,8 @@
 #ifndef __GAM_ACTIONS_MS_MICRO_H__
 #define __GAM_ACTIONS_MS_MICRO_H__
 
+#include "HDL.h"
+
 #include "acp_base.h"
 #include "GAM/InitEnum.h"
 #include "MTH/MTH3d.h"
@@ -11,25 +13,25 @@ struct MAT_tdstTransformation_;
 struct tdstEngineObject_;
 
 struct tdstMicro_ {
-    struct MAT_tdstTransformation_* hMicroMatrix;
+    POS_tdxHandleToPosition hMicroMatrix;
     ACP_tdxBool bIsActive;
 };
 
 struct LST2_tdstAnchorToMIC_tdxHandleToMicroDyn {
-    struct tdstIndexMicros_* hFirstElementDyn;
-    struct tdstIndexMicros_* hLastElementDyn;
+    MIC_tdxHandleToMicro hFirstElementDyn;
+    MIC_tdxHandleToMicro hLastElementDyn;
     int lNumberOfElementsDyn;
 };
 
 struct tdstIndexMicros_ {
-    struct tdstIndexMicros_* hNextBrotherDyn;
-    struct tdstIndexMicros_* hPrevBrotherDyn;
+    MIC_tdxHandleToMicro hNextBrotherDyn;
+    MIC_tdxHandleToMicro hPrevBrotherDyn;
     struct LST2_tdstAnchorToMIC_tdxHandleToMicroDyn* hFatherDyn;
     int lIndex;
     struct tdstEngineObject_* hMicroObj;
 };
 
-void GAM_fn_vChangeCharacterForMicro(struct HIE_tdstSuperObject_* _hCharacter);
+void GAM_fn_vChangeCharacterForMicro(HIE_tdxHandleToSuperObject _hCharacter);
 long RetMicroSonoreFILTRE(long s32_ObjectId);
 int fn_bGetMicroNormal(int s32_ObjectId, struct _stVector* pst_Vector);
 int fn_bGetMicroTangent(int s32_ObjectId, struct _stVector* pst_Vector);
@@ -56,11 +58,10 @@ void fn_vMicroCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdstEn
 void fn_vMicroDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);
 void fn_vMicroFree(struct tdstEngineObject_* p_stObject);
 void fn_vMicroInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);
-void fn_vMicroSetActivationFlag(struct tdstEngineObject_* hEngObj, struct tdstMicro_* h_MS_Micro, ACP_tdxBool _bActive);
+void fn_vMicroSetActivationFlag(struct tdstEngineObject_* hEngObj, MS_tdxHandleToMicro h_MS_Micro, ACP_tdxBool _bActive);
 void fn_vRemoveAllMicros(void);
 unsigned int fn_ulMicroSizeOf(void);
 
-typedef struct tdstIndexMicros_ *MIC_tdxHandleToMicro;
 
 struct tdstIndexMicrosList_ {
     struct LST2_tdstAnchorToMIC_tdxHandleToMicroDyn hMicrosList;

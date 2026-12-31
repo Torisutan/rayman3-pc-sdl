@@ -12,7 +12,7 @@
 
 
 int COL_g_lMaxNumberOfCollisions = COL_C_xMaxNumberOfCollisions;
-static __inline ACP_tdxBool HIE_fn_SO_bHasABoxBoundingVolume(struct HIE_tdstSuperObject_ *_hSO)
+static __inline ACP_tdxBool HIE_fn_SO_bHasABoxBoundingVolume(HIE_tdxHandleToSuperObject _hSO)
 {
 	return (ACP_tdxBool)(_hSO->ulFlags & HIE_C_Flag_ulTypeOfBoundingVolume);
 }
@@ -62,13 +62,13 @@ int COL_lHaveITakeSThgIntoTheMug(struct DNM_stMecObstacle* _a_stResultObstacle, 
 }
 
 void fn_vCollideStaticCharacterWithStaticPhysicals(
-    struct HIE_tdstSuperObject_      *_hDynamicCharacter,
+    HIE_tdxHandleToSuperObject _hDynamicCharacter,
     struct COL_tdstCollideObject_ *_hDynamicGeoCol,
-    struct HIE_tdstSuperObject_      *_hModule,
+    HIE_tdxHandleToSuperObject _hModule,
     struct MAT_tdstTransformation_ *p_stStartMatrix,
     struct MAT_tdstTransformation_ *p_stEndMatrix)
 {
-	struct tdstPhysicalCollSet_* hStaticCollSet = PO_fn_hGetCollideSet ( ( struct PO_tdstPhysicalObject_* ) HIE_fn_hGetSuperObjectObject ( _hModule ) ) ;
+	PCS_tdxHandleToPhysicalCollSet hStaticCollSet = PO_fn_hGetCollideSet ( ( struct PO_tdstPhysicalObject_* ) HIE_fn_hGetSuperObjectObject ( _hModule ) ) ;
 
     if (hStaticCollSet)
     {
@@ -86,14 +86,14 @@ void fn_vCollideStaticCharacterWithStaticPhysicals(
     }
 }
 
-void fn_vNewTestStaticCollideFor2Characters(struct HIE_tdstSuperObject_* hCharacter, struct COL_tdstCollideObject_* _hDynamicZdm, struct HIE_tdstSuperObject_* hStaticCharacter, struct MAT_tdstTransformation_* p_stStartMatrix, struct MAT_tdstTransformation_* p_stEndMatrix)
+void fn_vNewTestStaticCollideFor2Characters(HIE_tdxHandleToSuperObject hCharacter, struct COL_tdstCollideObject_* _hDynamicZdm, HIE_tdxHandleToSuperObject hStaticCharacter, struct MAT_tdstTransformation_* p_stStartMatrix, struct MAT_tdstTransformation_* p_stEndMatrix)
 {
     struct COL_tdstBoundingSphere_* hBoundingVolumeCharacter;
     struct COL_tdstBoundingSphere_* hBoundingVolumeStaticCharacter;
-    struct tdstAChannel_* hChannel;
-    struct tdstCollSet_* hStaticCollSet;
-    struct tdstCollSet_* hDynamicCollSet;
-    struct HIE_tdstSuperObject_* hMainChar;
+    CHN_tdxHandleToChannel hChannel;
+    MS_tdxHandleToCollSet hStaticCollSet;
+    MS_tdxHandleToCollSet hDynamicCollSet;
+    HIE_tdxHandleToSuperObject hMainChar;
 
     if (!M_ObjectIsActive((struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hStaticCharacter)))
         return;
@@ -174,7 +174,7 @@ void fn_vNewTestStaticCollideFor2Characters(struct HIE_tdstSuperObject_* hCharac
     hChannel = fn_h3dDataGetFirstActiveChannel(M_GetMSHandle(hStaticCharacter, 3dData));
     while (hChannel)
     {
-        struct HIE_tdstSuperObject_* hModule = hChannel->hZoomSupObject ? hChannel->hZoomSupObject : hChannel->hSupObject;
+        HIE_tdxHandleToSuperObject hModule = hChannel->hZoomSupObject ? hChannel->hZoomSupObject : hChannel->hSupObject;
 
         if ((HIE_fn_ulGetSuperObjectType(hModule) == HIE_C_ulPO) && !(HIE_M_xGetSuperObjectMember(hModule, ulFlags) & HIE_C_Flag_ulHidden))
         {
@@ -184,16 +184,16 @@ void fn_vNewTestStaticCollideFor2Characters(struct HIE_tdstSuperObject_* hCharac
     }
 }
 
-void __cdecl COL_fn_vNewStaticCollisionForCharacter(struct HIE_tdstSuperObject_ *_hCharacter,
-                                                   struct HIE_tdstSuperObject_ *_hSector,
+void __cdecl COL_fn_vNewStaticCollisionForCharacter(HIE_tdxHandleToSuperObject _hCharacter,
+                                                   HIE_tdxHandleToSuperObject _hSector,
                                                    struct MAT_tdstTransformation_ *_p_stStartMatrix,
                                                    struct MAT_tdstTransformation_ *_p_stEndMatrix)
 {
-    struct tdstCollSet_* hCollSet;
-    struct SECT_tdstListOfSOCharacters_* hCharacterList;
-    struct SECT_tdstListOfSOSectorsInCollisionInteraction_* hCollisionList;
+    MS_tdxHandleToCollSet hCollSet;
+    SECT_tdxHandleOfElementLstCharacter hCharacterList;
+    SECT_tdxHandleOfElementLstCollisionInteraction hCollisionList;
     struct COL_tdstCollideObject_ *hDynamicZDM;
-    struct HIE_tdstSuperObject_ *hStaticCharacter;
+    HIE_tdxHandleToSuperObject hStaticCharacter;
     struct GEO_tdstParallelBox_* hParallelBoxStatic = NULL;
     struct GEO_tdstBoundingSphere_* hBoundingSphereStatic = NULL;
     struct MTH3D_tdstVector_ stMove;
@@ -280,7 +280,7 @@ void __cdecl COL_fn_vNewStaticCollisionForCharacter(struct HIE_tdstSuperObject_ 
         {
             SECT_M_ForEachCollisionNodeInCollisionInteractionList ( _hSector, hCollisionList, i )
             {
-                struct HIE_tdstSuperObject_ *hSectorToCollide = SECT_GetSectorInCollisionList (hCollisionList);
+                HIE_tdxHandleToSuperObject hSectorToCollide = SECT_GetSectorInCollisionList (hCollisionList);
                 if (! SECT_fn_bIsThisSectorVirtual (hSectorToCollide))
                 {
                     COL_fn_vStaticCollisionWithPartOfTreeForSector (_hCharacter, hSectorToCollide, hDynamicZDM,

@@ -559,7 +559,7 @@ unsigned char __cdecl GLI_bIsTnL(void)
     return GLI_g_bTnL;
 }
 
-void GLI_vDisplayWorldTriangle(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *a3_stPoint, struct GLI_tdst2DUVValues_ *a3_stUV, struct GLI_tdstMaterial_ *hMaterial)
+void GLI_vDisplayWorldTriangle(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *a3_stPoint, struct GLI_tdst2DUVValues_ *a3_stUV, ACP_tdxHandleOfMaterial hMaterial)
 {
     GLI_vDrawWorldTriangleWithUVs(p_stVpt, a3_stPoint, a3_stUV, hMaterial);
 }

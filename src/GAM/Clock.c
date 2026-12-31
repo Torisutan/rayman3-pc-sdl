@@ -203,7 +203,7 @@ void fn_vLoadEngineClock(void)
     TMR_fn_wStartTimer(g_stEngineStructure.stEngineTimer.sTimerHandle);
 }
 
-void fn_vInitCSOList(struct tdstAChannel_** p_hChannelArray, unsigned int ulNumberOfChannels)
+void fn_vInitCSOList(CHN_tdxHandleToChannel *p_hChannelArray, unsigned int ulNumberOfChannels)
 {
     unsigned int ulI;
 

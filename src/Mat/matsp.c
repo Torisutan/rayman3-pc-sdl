@@ -178,7 +178,7 @@ __inline void MTH4D_M_vSetVectorElements(struct MTH4D_tdstVector_ *VectDest, MTH
 
 __inline void MAT_vSetS(struct MTH4D_tdstVector_* d, MTH_tdxReal x, MTH_tdxReal y, MTH_tdxReal z) { d->xX=x; d->xY=y; d->xZ=z; d->xW=1.0f; }
 
-void MAT_fn_vApplyOnVertex(struct MTH3D_tdstVector_ *VectDest, struct MAT_tdstTransformation_ *_hTransform, struct MTH3D_tdstVector_ *VectA)
+void MAT_fn_vApplyOnVertex(struct MTH3D_tdstVector_ *VectDest, POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_ *VectA)
 {
     switch (_hTransform->eType)
     {
@@ -206,7 +206,7 @@ void MAT_fn_vApplyOnVertex(struct MTH3D_tdstVector_ *VectDest, struct MAT_tdstTr
     }
 }
 
-void MAT_fn_vApplyOnVector(struct MTH3D_tdstVector_ *VectDest, struct MAT_tdstTransformation_ *_hTransform, struct MTH3D_tdstVector_ *VectA)
+void MAT_fn_vApplyOnVector(struct MTH3D_tdstVector_ *VectDest, POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_ *VectA)
 {
     switch (_hTransform->eType)
     {
@@ -230,7 +230,7 @@ void MAT_fn_vApplyOnVector(struct MTH3D_tdstVector_ *VectDest, struct MAT_tdstTr
     }
 }
 
-void MAT_fn_vRotateVector(struct MTH3D_tdstVector_ *VectDest, struct MAT_tdstTransformation_ *_hTransform, struct MTH3D_tdstVector_ *VectA)
+void MAT_fn_vRotateVector(struct MTH3D_tdstVector_ *VectDest, POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_ *VectA)
 {
     switch (_hTransform->eType)
     {
@@ -299,7 +299,7 @@ void MTH4D_fn_vRotateVectorWithoutBuffer(struct MTH3D_tdstVector_ *VectDest, str
     VectDest->xZ = MTH_M_xAdd3(MTH_M_xMul(MatA->stCol_0.xZ, VectA->xX), MTH_M_xMul(MatA->stCol_1.xZ, VectA->xY), MTH_M_xMul(MatA->stCol_2.xZ, VectA->xZ));
 }
 
-void MAT_fn_vInvert(struct MAT_tdstTransformation_ *_hDest, struct MAT_tdstTransformation_ *_hSource)
+void MAT_fn_vInvert(POS_tdxHandleToPosition _hDest, POS_tdxHandleToPosition _hSource)
 {
     MTH_tdxReal xQX, xQY, xQZ, xQW;
 
@@ -430,7 +430,7 @@ void MTH4D_fn_vTransposeRotation(struct MTH4D_tdstMatrix_ *Mat)
 }
 
 
-void MAT_fn_vTranslate(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stTranslation)
+void MAT_fn_vTranslate(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stTranslation)
 {
     switch (_hTransform->eType)
     {
@@ -548,7 +548,7 @@ void MTH4D_fn_vInvertMatrix(struct MTH4D_tdstMatrix_ *MatDest, struct MTH4D_tdst
     MTH4D_M_vMulMatrixVector4Buffered(&MatDest->stCol_3, MatDest, &MatDest->stCol_3);
 }
 
-void MAT_fn_vFastInvert(struct MAT_tdstTransformation_ *_hDest, struct MAT_tdstTransformation_ *_hSource)
+void MAT_fn_vFastInvert(POS_tdxHandleToPosition _hDest, POS_tdxHandleToPosition _hSource)
 {
     switch (_hSource->eType)
     {
@@ -649,9 +649,9 @@ void MAT_fn_vFastInvert(struct MAT_tdstTransformation_ *_hDest, struct MAT_tdstT
     }
 }
 
-void MAT_fn_vCompose(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTransformation_* _hA, struct MAT_tdstTransformation_* _hB)
+void MAT_fn_vCompose(POS_tdxHandleToPosition _hDest, POS_tdxHandleToPosition _hA, POS_tdxHandleToPosition _hB)
 {
-    struct MAT_tdstTransformation_* hResult;
+    POS_tdxHandleToPosition hResult;
     ACP_tdxBool bComposeMatrixes;
     ACP_tdxBool bComposeTranslations;
     ACP_tdxBool bTestScale;
@@ -908,9 +908,9 @@ __inline void MTH4D_M_vScaleMatrixB(struct MTH4D_tdstMatrix_ *MatDest, struct MT
     MatDest->stCol_3 = MatA->stCol_3;
     MTH4D_M_vResetW(MatDest);
 }
-void MAT_fn_vComposeWithoutTranslation(struct MAT_tdstTransformation_* _hDest, struct MAT_tdstTransformation_* _hA, struct MAT_tdstTransformation_* _hB)
+void MAT_fn_vComposeWithoutTranslation(POS_tdxHandleToPosition _hDest, POS_tdxHandleToPosition _hA, POS_tdxHandleToPosition _hB)
 {
-    struct MAT_tdstTransformation_* hResult;
+    POS_tdxHandleToPosition hResult;
     ACP_tdxBool bComposeMatrixes;
     ACP_tdxBool bTestScale;
     struct MAT_tdstTransformation_ stTemp;
@@ -1132,7 +1132,7 @@ void MAT_fn_vComposeWithoutTranslation(struct MAT_tdstTransformation_* _hDest, s
     }
 }
 
-void MAT_fn_vComputeTransformationType(struct MAT_tdstTransformation_* _hTransform)
+void MAT_fn_vComputeTransformationType(POS_tdxHandleToPosition _hTransform)
 {
     ACP_tdxBool bDiagonal;
     ACP_tdxBool bIdentity;
@@ -1225,7 +1225,7 @@ void MAT_fn_vComputeTransformationType(struct MAT_tdstTransformation_* _hTransfo
     }
 }
 
-void MAT_fn_vSetTransformation(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstMatrix_* _p_stMatrix, struct MTH3D_tdstVector_* _p_stTranslation)
+void MAT_fn_vSetTransformation(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstMatrix_* _p_stMatrix, struct MTH3D_tdstVector_* _p_stTranslation)
 {
     MTH4D_fn_vCopy3DTo4DVector(&_hTransform->stTransformMatrix.stCol_0, &_p_stMatrix->stCol_0);
     MTH4D_fn_vCopy3DTo4DVector(&_hTransform->stTransformMatrix.stCol_1, &_p_stMatrix->stCol_1);
@@ -1235,7 +1235,7 @@ void MAT_fn_vSetTransformation(struct MAT_tdstTransformation_* _hTransform, stru
     MAT_fn_vComputeTransformationType(_hTransform);
 }
 
-void MAT_fn_vInitTransformationAndType(struct MAT_tdstTransformation_* _hTransform, enum MAT_tdeTranformationType_ _eType, struct MTH3D_tdstVector_* _p_stI, struct MTH3D_tdstVector_* _p_stJ, struct MTH3D_tdstVector_* _p_stK, struct MTH3D_tdstVector_* _p_stTranslation)
+void MAT_fn_vInitTransformationAndType(POS_tdxHandleToPosition _hTransform, enum MAT_tdeTranformationType_ _eType, struct MTH3D_tdstVector_* _p_stI, struct MTH3D_tdstVector_* _p_stJ, struct MTH3D_tdstVector_* _p_stK, struct MTH3D_tdstVector_* _p_stTranslation)
 {
     _hTransform->eType = _eType;
 
@@ -1280,7 +1280,7 @@ void MAT_fn_vInitTransformationAndType(struct MAT_tdstTransformation_* _hTransfo
     }
 }
 
-ACP_tdxBool MAT_fn_bAreEquivalent(struct MAT_tdstTransformation_* _hTransform1, struct MAT_tdstTransformation_* _hTransform2)
+ACP_tdxBool MAT_fn_bAreEquivalent(POS_tdxHandleToPosition _hTransform1, POS_tdxHandleToPosition _hTransform2)
 {
     ACP_tdxBool bEquivalent;
 
@@ -1332,7 +1332,7 @@ ACP_tdxBool MAT_fn_bAreEquivalent(struct MAT_tdstTransformation_* _hTransform1, 
     return bEquivalent;
 }
 
-ACP_tdxBool MAT_fn_bAreEquivalentWithEps(struct MAT_tdstTransformation_* _hTransform1, struct MAT_tdstTransformation_* _hTransform2, MTH_tdxReal _xEps)
+ACP_tdxBool MAT_fn_bAreEquivalentWithEps(POS_tdxHandleToPosition _hTransform1, POS_tdxHandleToPosition _hTransform2, MTH_tdxReal _xEps)
 {
     ACP_tdxBool bEquivalent;
 
@@ -1380,7 +1380,7 @@ ACP_tdxBool MAT_fn_bAreEquivalentWithEps(struct MAT_tdstTransformation_* _hTrans
     return bEquivalent;
 }
 
-void MAT_fn_vInitTransformationWithNonDiagonalScale(struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* _p_stScale, struct MTH4D_tdstVector_* _p_stQuat)
+void MAT_fn_vInitTransformationWithNonDiagonalScale(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stScale, struct MTH4D_tdstVector_* _p_stQuat)
 {
     struct MTH4D_tdstVector_ stScale;
     struct MTH4D_tdstMatrix_ stRotation;

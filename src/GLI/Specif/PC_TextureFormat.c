@@ -7,7 +7,7 @@
 
 char GLI_gs_szTexturesPath[256];
 
-struct GLI_tdstMaterial_ *GLI_gs_a_hVisualMaterials[320];
+ACP_tdxHandleOfMaterial GLI_gs_a_hVisualMaterials[320];
 struct GLI_tdstMaterial_ **GLI_g_pArrayOfVisualMaterial = GLI_gs_a_hVisualMaterials;
 
 long __cdecl TEX_fn_lGetTextureRealHeight(struct GLI_tdstTexture_ *p_stTexture)
@@ -69,7 +69,7 @@ char *GLI_fn_p_szGetTexturesPath(void)
     return GLI_gs_szTexturesPath;
 }
 
-struct GLI_tdstMaterial_ *fn_hGetVisualMaterialFromIndex(unsigned short uwIndex)
+ACP_tdxHandleOfMaterial fn_hGetVisualMaterialFromIndex(unsigned short uwIndex)
 {
     return GLI_g_pArrayOfVisualMaterial[uwIndex];
 }

@@ -117,7 +117,7 @@ __inline ACP_tdxBool CAM_fn_bPersoIsMovingInline(struct CAM_tdstUpdateCamera_* _
     return 0;
 }
 
-void CAM_fn_vSetResetInternalFlag(struct tdstCineinfo_* _hCineInfo, unsigned short* _p_uwCurrentValue, unsigned short* _p_uwVisibilityValue, unsigned short* _p_uwWorkValue, int _lTypeOfChange, int _lChangingMode, unsigned short _uwFlag)
+void CAM_fn_vSetResetInternalFlag(MS_tdxHandleToCineinfo _hCineInfo, unsigned short* _p_uwCurrentValue, unsigned short* _p_uwVisibilityValue, unsigned short* _p_uwWorkValue, int _lTypeOfChange, int _lChangingMode, unsigned short _uwFlag)
 {
     if (_lTypeOfChange == CAM_C_lChangeWork)
     {
@@ -144,7 +144,7 @@ void CAM_fn_vSetResetInternalFlag(struct tdstCineinfo_* _hCineInfo, unsigned sho
     }
 }
 
-void CAM_fn_vForceCameraPos(struct HIE_tdstSuperObject_* _hSuperObjCamera, struct MTH3D_tdstVector_* _p_stPosition)
+void CAM_fn_vForceCameraPos(HIE_tdxHandleToSuperObject _hSuperObjCamera, struct MTH3D_tdstVector_* _p_stPosition)
 {
     struct DNM_stReport* p_stReport;
 
@@ -158,9 +158,9 @@ void CAM_fn_vForceCameraPos(struct HIE_tdstSuperObject_* _hSuperObjCamera, struc
     fn_vSectInfoInitForSingleCharacter(_hSuperObjCamera, _p_stPosition);
 }
 
-void CAM_fn_vForceCameraTgt(struct HIE_tdstSuperObject_ *_hSuperObjCamera, struct MTH3D_tdstVector_ *_p_stPosition, struct MTH3D_tdstVector_ *_p_stRefAxisZ)
+void CAM_fn_vForceCameraTgt(HIE_tdxHandleToSuperObject _hSuperObjCamera, struct MTH3D_tdstVector_ *_p_stPosition, struct MTH3D_tdstVector_ *_p_stRefAxisZ)
 {
-	struct tdstDynam_*		h_Dynam;
+	MS_tdxHandleToDynam h_Dynam;
 	struct DNM_stParsingDatas	*p_stParsingDatas;
 	struct DNM_stReport			*p_stReport;
 	struct MTH3D_tdstVector_		stX, stY, stZ;
@@ -212,12 +212,12 @@ ACP_tdxBool CAM_fn_bPersoIsMoving(struct CAM_tdstUpdateCamera_* _p_stStruct, str
     return 0;
 }
 
-ACP_tdxBool CAM_fn_bPersoIsTurning(struct HIE_tdstSuperObject_* _h_SuperObjPerso, MTH_tdxReal * _p_xAngularSpeed)
+ACP_tdxBool CAM_fn_bPersoIsTurning(HIE_tdxHandleToSuperObject _h_SuperObjPerso, MTH_tdxReal * _p_xAngularSpeed)
 {
     MTH_tdxReal xAngle;
     struct DNM_stReport* p_stReport;
     struct DNM_stDynamics* p_stDynamics;
-    struct tdstDynam_* h_Dynam;
+    MS_tdxHandleToDynam h_Dynam;
 
     if (_p_xAngularSpeed)
         *_p_xAngularSpeed = 0.0f;
@@ -244,11 +244,11 @@ ACP_tdxBool CAM_fn_bPersoIsTurning(struct HIE_tdstSuperObject_* _h_SuperObjPerso
     return 0;
 }
 
-ACP_tdxBool CAM_fn_bPersoOnFace(struct HIE_tdstSuperObject_* _h_SuperObjPerso, struct MTH3D_tdstVector_* _p_stNormal)
+ACP_tdxBool CAM_fn_bPersoOnFace(HIE_tdxHandleToSuperObject _h_SuperObjPerso, struct MTH3D_tdstVector_* _p_stNormal)
 {
     struct DNM_stReport* param0;
     struct DNM_stDynamics* p_stDynamics;
-    struct tdstDynam_* h_Dynam;
+    MS_tdxHandleToDynam h_Dynam;
 
     h_Dynam = _h_SuperObjPerso->hLinkedObject.p_stCharacter->h_Dynam;
     if (h_Dynam == NULL)
@@ -267,10 +267,10 @@ ACP_tdxBool CAM_fn_bPersoOnFace(struct HIE_tdstSuperObject_* _h_SuperObjPerso, s
     return 1;
 }
 
-struct HIE_tdstSuperObject_* CAM_fn_hGetFather(struct HIE_tdstSuperObject_* _h_SuperObjPerso)
+HIE_tdxHandleToSuperObject CAM_fn_hGetFather(HIE_tdxHandleToSuperObject _h_SuperObjPerso)
 {
     struct DNM_stDynamics* p_stDynamics;
-    struct tdstDynam_* h_Dynam;
+    MS_tdxHandleToDynam h_Dynam;
 
     if (_h_SuperObjPerso == NULL)
         return NULL;
@@ -345,7 +345,7 @@ ACP_tdxBool CAM_fn_bEqualVectorWithEpsilon(struct MTH3D_tdstVector_* _p_stVector
     return 1;
 }
 
-void CAM_fn_vCheckValidityOfComputedAngles(struct tdstInternalStructurCineinfo_* _hCineinfoWork, MTH_tdxReal* _p_xHorizontalAngle, MTH_tdxReal* _p_xVerticalAngle)
+void CAM_fn_vCheckValidityOfComputedAngles(MS_tdxHandleToInternalCineinfo _hCineinfoWork, MTH_tdxReal* _p_xHorizontalAngle, MTH_tdxReal* _p_xVerticalAngle)
 {
     MTH_tdxReal xAbsHorizontalAngle, xAbsVerticalAngle;
 
@@ -365,7 +365,7 @@ void CAM_fn_vCheckValidityOfComputedAngles(struct tdstInternalStructurCineinfo_*
     *_p_xVerticalAngle = CAM_fn_xSetAngleInInterval02Pi(*_p_xVerticalAngle);
 }
 
-void CAM_fn_vComputeAnglesBetweenTwoVectors(struct tdstInternalStructurCineinfo_* _hCineinfoWork, struct MTH3D_tdstVector_* _p_stOrgVector, struct MTH3D_tdstVector_* _p_stDestVector, MTH_tdxReal * _p_xHorizontalAngle, MTH_tdxReal * _p_xVerticalAngle, struct MTH3D_tdstVector_* _p_stRefAxisZ)
+void CAM_fn_vComputeAnglesBetweenTwoVectors(MS_tdxHandleToInternalCineinfo _hCineinfoWork, struct MTH3D_tdstVector_* _p_stOrgVector, struct MTH3D_tdstVector_* _p_stDestVector, MTH_tdxReal * _p_xHorizontalAngle, MTH_tdxReal * _p_xVerticalAngle, struct MTH3D_tdstVector_* _p_stRefAxisZ)
 {
     *_p_xHorizontalAngle = CAM_fn_xComputeHorizontalAngle(_p_stOrgVector, _p_stDestVector, _p_stRefAxisZ);
     *_p_xVerticalAngle = CAM_fn_xComputeVerticalAngle(_p_stOrgVector, _p_stDestVector, _p_stRefAxisZ);
@@ -400,9 +400,9 @@ void CAM_fn_vGetPersoSightAxis(struct CAM_tdstUpdateCamera_ *_p_stStruct, struct
 	struct MAT_tdstTransformation_	*p_stPersoGlobalMatrix;
 	struct MTH3D_tdstVector_			stTmpVector1, stTmpVector2;
 	unsigned char						ucChannel;
-	struct HIE_tdstSuperObject_			*hPerso;
+	HIE_tdxHandleToSuperObject hPerso;
 	struct tdst3dData_*		h3dData;
-	struct tdstAChannel_*	hChannelList;
+	CHN_tdxHandleToChannel hChannelList;
 
 	hPerso = _p_stStruct->hCineinfoWork->hSuperObjectTargeted;
 
@@ -580,10 +580,10 @@ void Cam_fn_vComputeMovingOnRail
 	}
 }
 
-void CAM_fn_vInitCameraStructure(struct HIE_tdstSuperObject_* _hSuperObjPerso, struct CAM_tdstUpdateCamera_ *_p_stStruct)
+void CAM_fn_vInitCameraStructure(HIE_tdxHandleToSuperObject _hSuperObjPerso, struct CAM_tdstUpdateCamera_ *_p_stStruct)
 {
 
-	struct tdstDynam_*			hDynam;
+	MS_tdxHandleToDynam hDynam;
 	struct MTH3D_tdstVector_			stTempVector;
 	struct DNM_stDynamics			*p_stDynamics;
 
@@ -642,7 +642,7 @@ void CAM_fn_vSendParametersToParsing(struct CAM_tdstUpdateCamera_ *_p_stStruct)
 
 	struct stMACDPID				*p_stMACDPID;
 	struct DNM_stDynamics		*p_stDynamics;
-	struct tdstDynam_*		h_Dynam;
+	MS_tdxHandleToDynam h_Dynam;
 
 	if((h_Dynam = M_GetMSHandle(_p_stStruct->hSuperObjCamera, Dynam)) == NULL )
 	  return;
@@ -736,7 +736,7 @@ void CAM_fn_vSendParametersToParsing(struct CAM_tdstUpdateCamera_ *_p_stStruct)
 	}
 }
 
-void CAM_fn_vForceBestPosition(struct HIE_tdstSuperObject_* _hCamera)
+void CAM_fn_vForceBestPosition(HIE_tdxHandleToSuperObject _hCamera)
 {
     struct CAM_tdstUpdateCamera_ stStruct;
 

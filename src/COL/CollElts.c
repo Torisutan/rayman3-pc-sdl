@@ -18,7 +18,7 @@ void COL_fn_vFirstInit(void)
         g_ucCOLModuleId = Erm_fn_ucInitErrMsg();
 }
 
-void COL_vGetGameMaterialOfIndexedTriangles(struct COL_tdstCollideObject_* hObject, short hElement, struct GMT_tdstGameMaterial_** p_hMaterial)
+void COL_vGetGameMaterialOfIndexedTriangles(struct COL_tdstCollideObject_* hObject, short hElement, GMT_tdxHandleToGameMaterial *p_hMaterial)
 {
     *(struct GMT_tdstGameMaterial_**)p_hMaterial = (*(struct COL_tdstElementIndexedTriangles_***)&hObject->d_stListOfElements)[hElement]->hMaterial;
 }
@@ -42,7 +42,7 @@ void COL_vCreateElementSpheres(
     hObject->d_stListOfElements[xElementToBuild] = GEO_p_stAllocElementSpheres(xNbSpheres);
 }
 
-struct GMT_tdstGameMaterial_* COL_hGetGameMaterialOfIndexedSphere(struct COL_tdstCollideObject_* hObject, short hElement, ACP_tdxIndex xNumberOfSphere)
+GMT_tdxHandleToGameMaterial COL_hGetGameMaterialOfIndexedSphere(struct COL_tdstCollideObject_* hObject, short hElement, ACP_tdxIndex xNumberOfSphere)
 {
     char* pc;
     int iIndex;
@@ -92,7 +92,7 @@ void COL_vGetMinMaxPointOfIndexedAlignedBox(struct COL_tdstCollideObject_* hObje
     *p_xMaxPoint = ((short *)((char *)(*(struct COL_tdstElementAlignedBoxes_***)&hObject->d_stListOfElements)[hElement]->d_stListOfAlignedBoxes + 2))[xNumberOfAlignedBox * 4];
 }
 
-struct GMT_tdstGameMaterial_* COL_hGetGameMaterialOfIndexedAlignedBox(struct COL_tdstCollideObject_* hObject, short hElement, ACP_tdxIndex xNumberOfAlignedBox)
+GMT_tdxHandleToGameMaterial COL_hGetGameMaterialOfIndexedAlignedBox(struct COL_tdstCollideObject_* hObject, short hElement, ACP_tdxIndex xNumberOfAlignedBox)
 {
     char* pc;
     int iIndex;

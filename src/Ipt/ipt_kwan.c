@@ -1,4 +1,5 @@
 
+#include "HDL.h"
 #include "ERM.h"
 #include "IPT.h"
 #include "IPT/ErrIPT.h"
@@ -72,11 +73,11 @@ float IPT_g_fNormCorrectionTable[46] =
     1.308849f, 1.323296f, 1.337955f, 1.352821f, 1.367886f, 1.383144f, 1.398588f, 1.414214f
 };
 unsigned int IPT_g_ulSequenceAnalyseNumber;
-struct IPT_tdstKeyWordElement_* IPT_g_hNextParameter;
-struct IPT_tdstEntryElement_* g_h_ActualEntryInput;
+IPT_tdxHandleToKeyWordElement IPT_g_hNextParameter;
+IPT_tdxHandleToEntryElement g_h_ActualEntryInput;
 struct IPT_tdstInput_ IPT_g_hInputStructure;
 
-unsigned char __cdecl IPT_fn_bIsEntryActionValid(struct IPT_tdstEntryElement_ *_hEntryElement)
+unsigned char __cdecl IPT_fn_bIsEntryActionValid(IPT_tdxHandleToEntryElement _hEntryElement)
 {
     unsigned char ucIsValid = IPT_C_FALSE;
 
@@ -91,7 +92,7 @@ unsigned char __cdecl IPT_fn_bIsEntryActionValid(struct IPT_tdstEntryElement_ *_
     return ucIsValid;
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char ucReturn = IPT_C_FALSE;
     IPT_tdfn_bIsKeyWordValid *p_fn_bFunction;
@@ -105,7 +106,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid(struct IPT_tdstKeyWordElement_ *_hK
     return ucReturn;
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_And(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_And(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char ucReturn;
 
@@ -117,7 +118,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_And(struct IPT_tdstKeyWordElement_ 
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_Or(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_Or(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char ucReturn;
 
@@ -129,7 +130,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_Or(struct IPT_tdstKeyWordElement_ *
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_Not(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_Not(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char ucReturn;
 
@@ -139,7 +140,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_Not(struct IPT_tdstKeyWordElement_ 
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_KeyJustPressed(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_KeyJustPressed(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     struct stDevice *hDev = (struct stDevice *)IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle;
     unsigned char   ucReturn;
@@ -154,7 +155,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_KeyJustPressed(struct IPT_tdstKeyWo
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_KeyJustReleased(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_KeyJustReleased(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     struct stDevice *hDev = (struct stDevice *)IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle;
     unsigned char   ucReturn;
@@ -169,7 +170,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_KeyJustReleased(struct IPT_tdstKeyW
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_KeyPressed(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_KeyPressed(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     struct stDevice *hDev = (struct stDevice *)IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle;
     unsigned char   ucReturn;
@@ -188,7 +189,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_KeyPressed(struct IPT_tdstKeyWordEl
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_KeyReleased(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_KeyReleased(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     struct stDevice *hDev = (struct stDevice *)IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle;
     unsigned char   ucReturn;
@@ -207,7 +208,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_KeyReleased(struct IPT_tdstKeyWordE
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadJustPressed(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadJustPressed(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulPadNumber;
@@ -240,7 +241,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadJustPressed(struct IPT_tdstKeyWo
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadJustReleased(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadJustReleased(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulPadNumber;
@@ -273,7 +274,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadJustReleased(struct IPT_tdstKeyW
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadPressed(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadPressed(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulPadNumber;
@@ -328,7 +329,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadPressed(struct IPT_tdstKeyWordEl
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadReleased(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadReleased(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulPadNumber;
@@ -370,7 +371,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadReleased(struct IPT_tdstKeyWordE
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAxeValue(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAxeValue(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
     long           ulJoyNumber;
@@ -447,7 +448,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAxeValue(struct IPT_tdstKey
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAngularValue(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAngularValue(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char   ucReturn = IPT_C_FALSE;
     unsigned long   ulJoyNumber;
@@ -546,7 +547,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAngularValue(struct IPT_tds
     return ucReturn;
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickTrueNormValue(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickTrueNormValue(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char   ucReturn = IPT_C_FALSE;
     unsigned long   ulJoyNumber;
@@ -639,7 +640,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickTrueNormValue(struct IPT_td
     return ucReturn;
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickCorrectedNormValue(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickCorrectedNormValue(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char   ucReturn = IPT_C_FALSE;
     unsigned long   ulJoyNumber;
@@ -745,7 +746,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickCorrectedNormValue(struct I
     return ucReturn;
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickJustPressed(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickJustPressed(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulJoyNumber;
@@ -766,7 +767,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickJustPressed(struct IPT_tdst
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickJustReleased(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickJustReleased(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulJoyNumber;
@@ -787,7 +788,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickJustReleased(struct IPT_tds
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickPressed(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickPressed(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulJoyNumber;
@@ -808,7 +809,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickPressed(struct IPT_tdstKeyW
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickReleased(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickReleased(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulJoyNumber;
@@ -829,7 +830,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickReleased(struct IPT_tdstKey
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadJustPressed(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadJustPressed(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulPadNumber;
@@ -862,7 +863,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadJustPressed(struct IPT
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadJustReleased(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadJustReleased(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulPadNumber;
@@ -896,7 +897,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadJustReleased(struct IP
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadPressed(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadPressed(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulPadNumber;
@@ -933,7 +934,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadPressed(struct IPT_tds
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadReleased(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadReleased(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
     unsigned long  ulPadNumber;
@@ -970,7 +971,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadReleased(struct IPT_td
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_ActionJustValidated(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_ActionJustValidated(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char ucReturn;
 
@@ -983,7 +984,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_ActionJustValidated(struct IPT_tdst
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_ActionValidated(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_ActionValidated(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char ucReturn;
 
@@ -996,7 +997,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_ActionValidated(struct IPT_tdstKeyW
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_ActionJustInvalidated(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_ActionJustInvalidated(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char ucReturn;
 
@@ -1009,7 +1010,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_ActionJustInvalidated(struct IPT_td
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_ActionInvalidated(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_ActionInvalidated(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char ucReturn;
 
@@ -1022,7 +1023,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_ActionInvalidated(struct IPT_tdstKe
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_Sequence(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_Sequence(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char ucReturn = IPT_C_TRUE;
     unsigned long i;
@@ -1036,7 +1037,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_Sequence(struct IPT_tdstKeyWordElem
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_SequenceKey(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_SequenceKey(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char ucReturn = IPT_C_FALSE;
 
@@ -1056,7 +1057,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_SequenceKey(struct IPT_tdstKeyWordE
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_SequenceKeyEnd(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_SequenceKeyEnd(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char ucReturn = IPT_C_FALSE;
 
@@ -1076,7 +1077,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_SequenceKeyEnd(struct IPT_tdstKeyWo
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_SequencePad(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_SequencePad(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char ucReturn = IPT_C_FALSE;
     unsigned long ulPadNumber;
@@ -1099,7 +1100,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_SequencePad(struct IPT_tdstKeyWordE
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_SequencePadEnd(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_SequencePadEnd(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char ucReturn = IPT_C_FALSE;
     unsigned long ulPadNumber;
@@ -1122,7 +1123,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_SequencePadEnd(struct IPT_tdstKeyWo
     return (ucReturn);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseAxeValue(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseAxeValue(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char ucReturn;
     struct stDevice *hDevice;
@@ -1178,7 +1179,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseAxeValue(struct IPT_tdstKeyWor
     return ucReturn;
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseAxePosition(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseAxePosition(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char ucReturn = IPT_C_FALSE;
     struct stDevice *hDevice;
@@ -1226,14 +1227,14 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseAxePosition(struct IPT_tdstKey
     return ucReturn;
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseJustPressed(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseJustPressed(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     if (IPT_PC_g_bMouseEnabled == 0)
         IPT_g_hNextParameter = _hKeyWordElement + 2;
     return IPT_C_FALSE;
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseJustReleased(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseJustReleased(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     long            bReturn = IPT_C_FALSE;
     struct stDevice *hDev;
@@ -1263,7 +1264,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseJustReleased(struct IPT_tdstKe
     return (unsigned char)(bReturn != 0);
 }
 
-unsigned char __cdecl IPT_fn_bIsKeyWordValid_MousePressed(struct IPT_tdstKeyWordElement_ *_hKeyWordElement)
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_MousePressed(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     long            bReturn = IPT_C_FALSE;
     struct stDevice *hDev;

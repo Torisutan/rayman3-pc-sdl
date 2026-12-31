@@ -5,10 +5,10 @@
 #include "SCT.h"
 #include "SPO/HieConst.h"
 
-void fn_vSuperObjectSetLastCollidedCharacter(struct HIE_tdstSuperObject_* hCharacter, struct HIE_tdstSuperObject_* _h_LastCollidedCharacter)
+void fn_vSuperObjectSetLastCollidedCharacter(HIE_tdxHandleToSuperObject hCharacter, HIE_tdxHandleToSuperObject _h_LastCollidedCharacter)
 {
     struct DNM_stDynamics* p_stDynamics;
-    struct tdstDynam_* h_Dynam;
+    MS_tdxHandleToDynam h_Dynam;
     struct DNM_stReport* p_stDynamReport;
 
     h_Dynam = hCharacter->hLinkedObject.p_stCharacter->h_Dynam;
@@ -28,11 +28,11 @@ void fn_vSuperObjectSetLastCollidedCharacter(struct HIE_tdstSuperObject_* hChara
     }
 }
 
-struct HIE_tdstSuperObject_* fn_hSuperObjectGetLastCollidedCharacter(struct HIE_tdstSuperObject_* hCharacter)
+HIE_tdxHandleToSuperObject fn_hSuperObjectGetLastCollidedCharacter(HIE_tdxHandleToSuperObject hCharacter)
 {
     struct HIE_tdstSuperObject_* p_stObjectCollided;
     struct DNM_stDynamics* p_stDynamics;
-    struct tdstDynam_* h_Dynam;
+    MS_tdxHandleToDynam h_Dynam;
     struct DNM_stReport* p_stDynamReport;
 
     h_Dynam = hCharacter->hLinkedObject.p_stCharacter->h_Dynam;

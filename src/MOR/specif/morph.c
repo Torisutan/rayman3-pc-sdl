@@ -41,7 +41,7 @@ struct MOR_stMorphStruct_ g_MorphTasksList[50];
         pNew->d_xListOfElementsTypes[i] = _pGeometricObjectToCopy->d_xListOfElementsTypes[i]; \
         *(_type *)pNew->d_stListOfElements[i] = *(_type *)_pGeometricObjectToCopy->d_stListOfElements[i]
 
-unsigned char __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy( struct HIE_tdstSuperObject_ *hSuperObject, struct PO_tdstPhysicalObject_ *p_stPhysicalObjectToRemove, struct PO_tdstPhysicalObject_ *p_stPhysicalObjectToPut);
+unsigned char __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy( HIE_tdxHandleToSuperObject hSuperObject, struct PO_tdstPhysicalObject_ *p_stPhysicalObjectToRemove, struct PO_tdstPhysicalObject_ *p_stPhysicalObjectToPut);
 ACP_tdxHandleOfObject MOR_fn_xCopyGeometricObjectForMorph(struct GEO_tdstGeometricObject_ *_pGeometricObjectToCopy);
 
 __inline unsigned int MOR_fn_bIsMorphOver(struct MOR_stMorphStruct_* mp, MTH_tdxReal * axRate)
@@ -49,7 +49,7 @@ __inline unsigned int MOR_fn_bIsMorphOver(struct MOR_stMorphStruct_* mp, MTH_tdx
     return mp->axCurrent[0] * axRate[0] > mp->axEnd[0] * axRate[0];
 }
 
-ACP_tdxIndex __cdecl MOR_fn_xPrepareMorph(struct HIE_tdstSuperObject_ *_hActorSuperObject, ACP_tdxIndex _xStartIndexInObjectTable, ACP_tdxIndex *_axEndIndexInObjectTable, unsigned char _ucNbTarget, int _iNbMillisecond, MTH_tdxReal *_axStart, MTH_tdxReal *_axEnd, unsigned char _ucMorphType, ACP_tdxIndex _xChannelIndex)
+ACP_tdxIndex __cdecl MOR_fn_xPrepareMorph(HIE_tdxHandleToSuperObject _hActorSuperObject, ACP_tdxIndex _xStartIndexInObjectTable, ACP_tdxIndex *_axEndIndexInObjectTable, unsigned char _ucNbTarget, int _iNbMillisecond, MTH_tdxReal *_axStart, MTH_tdxReal *_axEnd, unsigned char _ucMorphType, ACP_tdxIndex _xChannelIndex)
 {
     ACP_tdxIndex xMorphListIndex;
     ACP_tdxIndex xFreePosition = -1;
@@ -147,7 +147,7 @@ ACP_tdxIndex __cdecl MOR_fn_xPrepareMorph(struct HIE_tdstSuperObject_ *_hActorSu
     return xFreePosition;
 }
 
-short MOR_fn_xStopMorph(struct HIE_tdstSuperObject_* _hActorSuperObject, ACP_tdxIndex _xChannelIndex)
+short MOR_fn_xStopMorph(HIE_tdxHandleToSuperObject _hActorSuperObject, ACP_tdxIndex _xChannelIndex)
 {
     ACP_tdxIndex xMorphListIndex;
     short j;
@@ -180,7 +180,7 @@ short MOR_fn_xStopMorph(struct HIE_tdstSuperObject_* _hActorSuperObject, ACP_tdx
     return 0;
 }
 
-short MOR_fn_xMorphing(struct HIE_tdstSuperObject_ *_hActorSuperObject, ACP_tdxIndex _xStartIndexInObjectTable, ACP_tdxIndex *_xEndIndexInObjectTable, unsigned char _ucNbTargets, MTH_tdxReal *_xRatio, ACP_tdxIndex _xChannelIndex, unsigned char _ucMorphType)
+short MOR_fn_xMorphing(HIE_tdxHandleToSuperObject _hActorSuperObject, ACP_tdxIndex _xStartIndexInObjectTable, ACP_tdxIndex *_xEndIndexInObjectTable, unsigned char _ucNbTargets, MTH_tdxReal *_xRatio, ACP_tdxIndex _xChannelIndex, unsigned char _ucMorphType)
 {
     ACP_tdxIndex xMorphListIndex;
     short j;
@@ -317,7 +317,7 @@ short MOR_fn_xMorphing(struct HIE_tdstSuperObject_ *_hActorSuperObject, ACP_tdxI
     return xMorphListIndex;
 }
 
-short MOR_fn_xMorphing2(struct HIE_tdstSuperObject_ *_hActorSuperObject, ACP_tdxIndex _xStartIndexInObjectTable, ACP_tdxIndex *_xEndIndexInObjectTable, unsigned char _ucNbTargets, MTH_tdxReal *_xRatio, ACP_tdxIndex _xChannelIndex, unsigned char _ucMorphType)
+short MOR_fn_xMorphing2(HIE_tdxHandleToSuperObject _hActorSuperObject, ACP_tdxIndex _xStartIndexInObjectTable, ACP_tdxIndex *_xEndIndexInObjectTable, unsigned char _ucNbTargets, MTH_tdxReal *_xRatio, ACP_tdxIndex _xChannelIndex, unsigned char _ucMorphType)
 {
     ACP_tdxIndex xMorphListIndex;
     short j;
@@ -457,7 +457,7 @@ void MOR_fn_vMorphTo(struct MOR_stMorphStruct_* mp)
     short j;
     short k;
     struct PO_tdstPhysicalObject_* phy1;
-    struct PO_tdstPhysicalObject_* hMorphedPO;
+    PO_tdxHandleToPhysicalObject hMorphedPO;
     struct GEO_tdstGeometricObject_* geo1;
     struct GEO_tdstGeometricObject_* geo2;
     struct GEO_tdstGeometricObject_* geo3;
@@ -528,7 +528,7 @@ void MOR_fn_vMorphTo2(struct MOR_stMorphStruct_ *mp)
     short k;
     unsigned long j;
     struct PO_tdstPhysicalObject_ *phy1;
-    struct PO_tdstPhysicalObject_ *hMorphedPO;
+    PO_tdxHandleToPhysicalObject hMorphedPO;
     struct GEO_tdstGeometricObject_ *geo1;
     struct GEO_tdstGeometricObject_ *geo3;
     struct MOR_stMorphObject_ *param0;
@@ -648,7 +648,7 @@ void fn_vLastDeinitMorphTaskList(void)
     }
 }
 
-ACP_tdxBool MOR_fn_bIsChannelMorphed(struct HIE_tdstSuperObject_* _hActorSuperObject, ACP_tdxIndex _xChannelIndex)
+ACP_tdxBool MOR_fn_bIsChannelMorphed(HIE_tdxHandleToSuperObject _hActorSuperObject, ACP_tdxIndex _xChannelIndex)
 {
     short i;
     struct MOR_stMorphStruct_* mp;
@@ -674,7 +674,7 @@ ACP_tdxBool MOR_fn_bIsChannelMorphed(struct HIE_tdstSuperObject_* _hActorSuperOb
     return 0;
 }
 
-ACP_tdxBool MOR_fn_bIsCharacterMorphed(struct HIE_tdstSuperObject_* _hActorSuperObject)
+ACP_tdxBool MOR_fn_bIsCharacterMorphed(HIE_tdxHandleToSuperObject _hActorSuperObject)
 {
     short i;
     struct MOR_stMorphStruct_* mp;
@@ -688,7 +688,7 @@ ACP_tdxBool MOR_fn_bIsCharacterMorphed(struct HIE_tdstSuperObject_* _hActorSuper
     return 0;
 }
 
-ACP_tdxIndex MOR_fn_xGetMorphTaskIndex(struct HIE_tdstSuperObject_* _hActorSuperObject, ACP_tdxIndex _xChannelIndex)
+ACP_tdxIndex MOR_fn_xGetMorphTaskIndex(HIE_tdxHandleToSuperObject _hActorSuperObject, ACP_tdxIndex _xChannelIndex)
 {
     short i;
     struct MOR_stMorphStruct_* mp;
@@ -724,10 +724,10 @@ void MOR_fn_vRemoveAllMorphedObjects(void)
 }
 
 unsigned char __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy(
-    struct HIE_tdstSuperObject_ *hSuperObject, struct PO_tdstPhysicalObject_ *p_stPhysicalObjectToRemove,
+    HIE_tdxHandleToSuperObject hSuperObject, struct PO_tdstPhysicalObject_ *p_stPhysicalObjectToRemove,
     struct PO_tdstPhysicalObject_ *p_stPhysicalObjectToPut)
 {
-    struct HIE_tdstSuperObject_* hChildSuperObject;
+    HIE_tdxHandleToSuperObject hChildSuperObject;
     ACP_tdxIndex i;
 
     if (HIE_fn_hGetSuperObjectObject(hSuperObject) == p_stPhysicalObjectToRemove)
@@ -746,7 +746,7 @@ unsigned char __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy(
     return FALSE;
 }
 
-struct PO_tdstPhysicalObject_* MOR_fn_hGetMorphedObject(ACP_tdxIndex _xIndex)
+PO_tdxHandleToPhysicalObject MOR_fn_hGetMorphedObject(ACP_tdxIndex _xIndex)
 {
     return g_MorphTasksList[(int)_xIndex].pMorphedPhysicalObject;
 }
@@ -762,7 +762,7 @@ void MOR_fn_vDoMorph(ACP_tdxIndex _xIndex)
         MOR_fn_vMorphTo2(mp);
 }
 
-void MOR_fn_vRemoveMorph2(struct HIE_tdstSuperObject_* hSuperObject)
+void MOR_fn_vRemoveMorph2(HIE_tdxHandleToSuperObject hSuperObject)
 {
     short i;
     struct MOR_stMorphStruct_* mp;

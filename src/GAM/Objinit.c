@@ -35,7 +35,7 @@ void fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, struct HIE_tdstS
 
 signed char g_cInitializingTransitionSPO = 0;
 
-static __inline unsigned char fn_ucGetInitFlagWhenDeadOrTaken(struct tdstStandardGame_* h_StdGame)
+static __inline unsigned char fn_ucGetInitFlagWhenDeadOrTaken(MS_tdxHandleToStandardGame h_StdGame)
 {
     return h_StdGame->eInitFlagWhenDeadOrTaken;
 }
@@ -139,23 +139,23 @@ void fn_vInitAllObjectsWhenNewGameStart(void)
 void fn_vForceActiveAnObject(struct tdstEngineObject_* p_stObject)
 {
     struct MTH3D_tdstVector_ hPosition;
-    struct MAT_tdstTransformation_* hMatrix;
-    struct HIE_tdstSuperObject_* hFather;
+    POS_tdxHandleToPosition hMatrix;
+    HIE_tdxHandleToSuperObject hFather;
 
     hFather = HIE_fn_hGetSuperObjectFather(M_GetSuperObject(p_stObject));
     if (hFather == gp_stInactiveDynamicWorld)
     {
         if (fn_ucStandardGameGetPlatFormType(M_GetMSHandle(M_GetSuperObject(p_stObject), StandardGame)))
         {
-            struct HIE_tdstSuperObject_* hChild = M_GetSuperObject(p_stObject);
-            struct HIE_tdstSuperObject_* hWorld = gp_stDynamicWorld;
+            HIE_tdxHandleToSuperObject hChild = M_GetSuperObject(p_stObject);
+            HIE_tdxHandleToSuperObject hWorld = gp_stDynamicWorld;
             HIE_M_vIsolate(hChild);
             HIE_M_vAddHead(hWorld, hChild);
         }
         else
         {
-            struct HIE_tdstSuperObject_* hChild = M_GetSuperObject(p_stObject);
-            struct HIE_tdstSuperObject_* hWorld = gp_stDynamicWorld;
+            HIE_tdxHandleToSuperObject hChild = M_GetSuperObject(p_stObject);
+            HIE_tdxHandleToSuperObject hWorld = gp_stDynamicWorld;
             HIE_M_vIsolate(hChild);
             HIE_M_vAddTail(hWorld, hChild);
         }
@@ -228,7 +228,7 @@ void __cdecl fn_vKillEngineObjectNotAlways(struct tdstEngineObject_ *p_stObject)
 
 void fn_vKillEngineObjectOrAlwaysByPointer(struct tdstEngineObject_ *p_stEngObj)
 {
-    struct tdstStandardGame_* hStdGame = p_stEngObj->h_StandardGame;
+    MS_tdxHandleToStandardGame hStdGame = p_stEngObj->h_StandardGame;
 
     if (hStdGame->otObjectFamilyType != C_InvalidObjectType)
     {
@@ -256,10 +256,10 @@ void fn_vInitAllObjectsWorld(int eObjIniType)
     fn_vInitAllObjectTree(eObjIniType, gp_stInactiveDynamicWorld);
 }
 
-void __cdecl fn_vReInitActorsWhenSectorBecomesActive(struct HIE_tdstSuperObject_ *_hSector)
+void __cdecl fn_vReInitActorsWhenSectorBecomesActive(HIE_tdxHandleToSuperObject _hSector)
 {
-	struct SECT_tdstListOfSOCharacters_ *hCharacterList, *hNextCharacterList;
-	struct HIE_tdstSuperObject_ *hTreatCharacter;
+	SECT_tdxHandleOfElementLstCharacter hCharacterList, hNextCharacterList;
+	HIE_tdxHandleToSuperObject hTreatCharacter;
 	struct tdstEngineObject_ *p_stTreatObject;
 	long j;
 
@@ -292,12 +292,12 @@ void __cdecl fn_vReInitActorsWhenSectorBecomesActive(struct HIE_tdstSuperObject_
 	}
 }
 
-void fn_vInitObjectsWhenPlayerChangeSector(struct HIE_tdstSuperObject_* hCharacter, struct HIE_tdstSuperObject_* hCurrentSector, struct HIE_tdstSuperObject_* hPreviousSector)
+void fn_vInitObjectsWhenPlayerChangeSector(HIE_tdxHandleToSuperObject hCharacter, HIE_tdxHandleToSuperObject hCurrentSector, HIE_tdxHandleToSuperObject hPreviousSector)
 {
     int j;
     int i;
-    struct SECT_tdstListOfSOSectorsInActivityInteraction_* hActivityListInActiveSector;
-    struct SECT_tdstListOfSOSectorsInActivityInteraction_* hActivityListInPreviousSector;
+    SECT_tdxHandleOfElementLstActivityInteraction hActivityListInActiveSector;
+    SECT_tdxHandleOfElementLstActivityInteraction hActivityListInPreviousSector;
     ACP_tdxBool bSectorWasAndIsActive;
 
     for (i = hCurrentSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.lNumberOfElementsSLk, hActivityListInActiveSector = hCurrentSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.hFirstElementSLk; i > 0; i--, hActivityListInActiveSector = hActivityListInActiveSector->hNextBrotherSLk)
@@ -346,9 +346,9 @@ void fn_vSnifThePlayerIsDead(void)
     fn_vChangeEngineMode(8);
 }
 
-void fn_vSnifThePlayerIsDeadWithResurrectionAt(struct HIE_tdstSuperObject_* _hCharacterPositionOne, struct HIE_tdstSuperObject_* _hCharacterPositionTwo)
+void fn_vSnifThePlayerIsDeadWithResurrectionAt(HIE_tdxHandleToSuperObject _hCharacterPositionOne, HIE_tdxHandleToSuperObject _hCharacterPositionTwo)
 {
-    struct HIE_tdstSuperObject_* hMaincharacter = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
+    HIE_tdxHandleToSuperObject hMaincharacter = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
 
     g_stEngineStructure.bResurection = FALSE;
 
@@ -439,7 +439,7 @@ void fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, struct HIE_tdstS
                 fn_vDesinitOneObject(p_stObject, eObjIniType);
             }
             {
-                struct tdstFamilyList_* h_Family = p_stSupObject->hLinkedObject.p_stCharacter->h_3dData->h_Family;
+                tdxHandleToFamilyList h_Family = p_stSupObject->hLinkedObject.p_stCharacter->h_3dData->h_Family;
 
                 p_stSupObject->hVisualBoundingVolume = h_Family->hBoundingSphere;
                 p_stSupObject->hCollideBoundingVolume = h_Family->hBoundingSphere;
@@ -497,7 +497,7 @@ void GAM_fn_vInitFamiliesToLoad(void)
     GAM_vEmptyListToLoad(&GAM_g_stTheListOfFamiliesToLoad);
 }
 
-void GAM_fn_vSetFamilyToLoad(struct tdstFamilyList_* h_Family)
+void GAM_fn_vSetFamilyToLoad(tdxHandleToFamilyList h_Family)
 {
     unsigned char ucFamilyPermanentId;
 

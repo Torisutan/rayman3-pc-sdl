@@ -143,7 +143,7 @@ void CAM_fn_vComputeRefAxis(struct CAM_tdstUpdateCamera_ *_p_stStruct, struct MT
 
 void CAM_fn_vComputeTargetedPersoPos(
 	struct CAM_tdstUpdateCamera_		*_p_stStruct,
-	struct HIE_tdstSuperObject_			*_hPerso,
+	HIE_tdxHandleToSuperObject _hPerso,
 	struct MTH3D_tdstVector_			*_p_stTargetedPersoPos,
 	struct MTH3D_tdstVector_			*_p_stTargetedPersoRealPos)
 {
@@ -218,7 +218,7 @@ void CAM_fn_vComputeReferencePoint(struct CAM_tdstUpdateCamera_ *_p_stStruct)
 void CAM_fn_vComputeTarget(struct CAM_tdstUpdateCamera_* _p_stStruct)
 {
     unsigned char ucChannel;
-    struct HIE_tdstSuperObject_* h_Perso;
+    HIE_tdxHandleToSuperObject h_Perso;
     struct MTH3D_tdstVector_ stTempLook;
 
     if (_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_TargetIsAlreadyComputed)
@@ -340,7 +340,7 @@ void CAM_fn_vComputeCameraAxisAngles
 
 	MTH_tdxReal							xTemp, xShiftAlpha, xShiftTheta;
 	MTH_tdxReal							xAngleTheta;
-	struct tdstInternalStructurCineinfo_*		hCineInfoWork;
+	MS_tdxHandleToInternalCineinfo hCineInfoWork;
 
 	hCineInfoWork = _p_stStruct->hCineinfoWork;
 
@@ -459,7 +459,7 @@ signed char CAM_fn_cDynChangeTheta(struct CAM_tdstUpdateCamera_ *_p_stStruct, st
 	return 1;
 }
 
-void CAM_fn_vTakeCareOfCameraAltitude(struct tdstCineinfo_* _hCineinfo, struct MTH3D_tdstVector_ *_p_stNewCameraPosition)
+void CAM_fn_vTakeCareOfCameraAltitude(MS_tdxHandleToCineinfo _hCineinfo, struct MTH3D_tdstVector_ *_p_stNewCameraPosition)
 {
 	MTH_tdxReal		xZCamera;
 
@@ -847,7 +847,7 @@ void CAM_fn_vConstraintMove(struct CAM_tdstUpdateCamera_* _p_stStruct)
 
 void CAM_fn_vTakeCareOfFather(struct CAM_tdstUpdateCamera_ *_p_stStruct)
 {
-	struct HIE_tdstSuperObject_			*hFather;
+	HIE_tdxHandleToSuperObject hFather;
 
 	hFather = CAM_fn_hGetFather(_p_stStruct->hCineinfoWork->hSuperObjectTargeted);
 }

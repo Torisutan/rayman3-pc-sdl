@@ -11,7 +11,7 @@
 
 unsigned long fn_ulStateSizeOf();
 
-void fn_vSetAnimInState(struct tdstState_* h_State, struct tdstAnim3d_* p_stAnim)
+void fn_vSetAnimInState(tdxHandleToState h_State, struct tdstAnim3d_* p_stAnim)
 {
     h_State->p_stAnim = p_stAnim;
 }
@@ -21,44 +21,44 @@ unsigned long fn_ulStateSizeOf()
 	return (sizeof(struct tdstState_));
 }
 
-struct tdstState_* fn_hGetNextStateInState(struct tdstState_* h_State)
+tdxHandleToState fn_hGetNextStateInState(tdxHandleToState h_State)
 {
     return h_State->h_NextState;
 }
 
-void fn_vSetNextStateInState(struct tdstState_* h_State, struct tdstState_* h_NextState)
+void fn_vSetNextStateInState(tdxHandleToState h_State, tdxHandleToState h_NextState)
 {
     h_State->h_NextState = h_NextState;
 }
 
-void fn_vSetRepeatAnimationInState(struct tdstState_* h_State, unsigned char ucRepeatAnimation)
+void fn_vSetRepeatAnimationInState(tdxHandleToState h_State, unsigned char ucRepeatAnimation)
 {
     h_State->ucRepeatAnimation = ucRepeatAnimation;
 }
 
-signed char fn_scGetSpeedInState(struct tdstState_* h_State)
+signed char fn_scGetSpeedInState(tdxHandleToState h_State)
 {
     return h_State->scSpeedAnim;
 }
 
-void fn_vSetSpeedInState(struct tdstState_* h_State, signed char scSpeedAnim)
+void fn_vSetSpeedInState(tdxHandleToState h_State, signed char scSpeedAnim)
 {
     h_State->scSpeedAnim = scSpeedAnim;
 }
 
-void *fn_hGetStateMechanicsIdCard(struct tdstState_* h_State)
+void *fn_hGetStateMechanicsIdCard(tdxHandleToState h_State)
 {
     return h_State->h_LinkedMechanicsIdCard;
 }
 
-unsigned char fn_ucGetStateCustomBits(struct tdstState_* h_State)
+unsigned char fn_ucGetStateCustomBits(tdxHandleToState h_State)
 {
     return h_State->ucCustomBits;
 }
 
-struct tdstState_* fn_h_TmpStateAlloc(void)
+tdxHandleToState fn_h_TmpStateAlloc(void)
 {
-    struct tdstState_* h_State;
+    tdxHandleToState h_State;
     unsigned long ulSize;
 
     ulSize = fn_ulStateSizeOf();
@@ -73,22 +73,22 @@ struct tdstState_* fn_h_TmpStateAlloc(void)
     return h_State;
 }
 
-struct tdstState_* fn_hGetStateToGoInTransition(struct tdstTransition_* h_Transition)
+tdxHandleToState fn_hGetStateToGoInTransition(tdxHandleToTransition h_Transition)
 {
     return h_Transition->h_StateToGo;
 }
 
-struct tdstState_* fn_hGetTargetStateInTransition(struct tdstTransition_* h_Transition)
+tdxHandleToState fn_hGetTargetStateInTransition(tdxHandleToTransition h_Transition)
 {
     return h_Transition->h_TargetState;
 }
 
-unsigned char fn_ucGetLinkingTypeInTransition(struct tdstTransition_* h_Transition)
+unsigned char fn_ucGetLinkingTypeInTransition(tdxHandleToTransition h_Transition)
 {
     return h_Transition->ucLinkingType;
 }
 
-struct tdstTransition_* fn_hIfExistTransitionalWithTargetState(struct tdstState_* h_State, struct tdstState_* h_TargetState)
+tdxHandleToTransition fn_hIfExistTransitionalWithTargetState(tdxHandleToState h_State, tdxHandleToState h_TargetState)
 {
     int i;
     struct tdstTransition_* p_stTransition;
@@ -103,7 +103,7 @@ struct tdstTransition_* fn_hIfExistTransitionalWithTargetState(struct tdstState_
     return NULL;
 }
 
-int fn_hIfExistProhibitedState(struct tdstState_* h_State, struct tdstState_* h_TargetState)
+int fn_hIfExistProhibitedState(tdxHandleToState h_State, tdxHandleToState h_TargetState)
 {
     struct tdstProhibit_* p_stProhibit;
     int i;
@@ -119,7 +119,7 @@ int fn_hIfExistProhibitedState(struct tdstState_* h_State, struct tdstState_* h_
     return 0;
 }
 
-void fn_h_TmpStateFree(struct tdstState_* h_State)
+void fn_h_TmpStateFree(tdxHandleToState h_State)
 {
     HMU_fn_vFree((void **)&h_State, 1);
 }

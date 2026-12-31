@@ -21,10 +21,10 @@
 #define SHW_C_xMinZValueForShadowedFace  MTH_M_xConstFloatToReal(0.5f)
 
 void SHW_fn_vInitShadowCounter(void);
-void shw_fn_vInternalDrawShadow ( struct GLD_tdstViewportAttributes_ *_p_stVpt, struct HIE_tdstSuperObject_* _hHandleOfCharacter, struct HIE_tdstSuperObject_* _hSprObjSector, long _lSectorDrawmask);
+void shw_fn_vInternalDrawShadow ( struct GLD_tdstViewportAttributes_ *_p_stVpt, HIE_tdxHandleToSuperObject _hHandleOfCharacter, HIE_tdxHandleToSuperObject _hSprObjSector, long _lSectorDrawmask);
 
 ACP_tdxBool SHW_g_bCurrentlyDrawingShadow = 0;
-struct GLI_tdstMaterial_* g_hShadowPolygonVisualMaterial;
+ACP_tdxHandleOfMaterial g_hShadowPolygonVisualMaterial;
 struct GEO_tdstGeometricObject_* g_p_hHandleOfGeometricShadowObject[10];
 struct HIE_tdstSuperObject_* p_hHandleOfShadowedSuperObject[10];
 ACP_tdxIndex g_xIndexOfShadow;
@@ -35,7 +35,7 @@ struct GLI_tdstTexture_* g_p_stTextureOfTextureShadow;
 void SHW_fn_vCloseShadow(short hDevice)
 {
     long i;
-    struct GEO_tdstGeometricObject_ **p_hHandleGeoShwObj = g_p_hHandleOfGeometricShadowObject;
+    ACP_tdxHandleOfObject *p_hHandleGeoShwObj = g_p_hHandleOfGeometricShadowObject;
 
     for (i = 10; i != 0; i--, p_hHandleGeoShwObj++)
     {
@@ -55,7 +55,7 @@ void SHW_fn_vInitShadowCounter(void)
     g_xIndexOfShadow = 0;
 }
 
-void SHW_fn_vSentToViewPort(struct GLD_tdstViewportAttributes_* _p_stVpt, struct HIE_tdstSuperObject_* _hHandleOfCharacter, void* _p_vUnused, int _lSectorDrawmask, ACP_tdxHandleOfObject _hHandleOfGeometricShadowObject)
+void SHW_fn_vSentToViewPort(struct GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdxHandleToSuperObject _hHandleOfCharacter, void* _p_vUnused, int _lSectorDrawmask, ACP_tdxHandleOfObject _hHandleOfGeometricShadowObject)
 {
     int lAdditionnalDrawMask = 0;
     float fGlobalAlphaTemp;
@@ -110,7 +110,7 @@ MTH_tdxReal SHW_fn_vComputeZofShadowPoint (struct MTH3D_tdstVector_	*_p_stPicked
 		   );
 }
 
-ACP_tdxBool SHW_bDidCharacterHaveAShadowLastFrame(struct HIE_tdstSuperObject_* _hHandleOfCharacter)
+ACP_tdxBool SHW_bDidCharacterHaveAShadowLastFrame(HIE_tdxHandleToSuperObject _hHandleOfCharacter)
 {
     int i;
     i = 0;
@@ -123,7 +123,7 @@ ACP_tdxBool SHW_bDidCharacterHaveAShadowLastFrame(struct HIE_tdstSuperObject_* _
     return 0;
 }
 
-void SHW_fn_vDrawShadow(struct GLD_tdstViewportAttributes_* _p_stVpt, struct HIE_tdstSuperObject_* _hHandleOfCharacter, struct HIE_tdstSuperObject_* _hSprObjSector, int _lSectorDrawmask)
+void SHW_fn_vDrawShadow(struct GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdxHandleToSuperObject _hHandleOfCharacter, HIE_tdxHandleToSuperObject _hSprObjSector, int _lSectorDrawmask)
 {
     short xLevelOfQualityOfShadows;
     unsigned long ulCustomBits;
@@ -142,8 +142,8 @@ void SHW_fn_vDrawShadow(struct GLD_tdstViewportAttributes_* _p_stVpt, struct HIE
 }
 
 void shw_fn_vInternalDrawShadow (	struct GLD_tdstViewportAttributes_ *_p_stVpt,
-							struct HIE_tdstSuperObject_*			_hHandleOfCharacter,
-							struct HIE_tdstSuperObject_*			_hSprObjSector,
+							HIE_tdxHandleToSuperObject _hHandleOfCharacter,
+							HIE_tdxHandleToSuperObject _hSprObjSector,
 							long								_lSectorDrawmask)
 {
 	struct MTH3D_tdstVector_                stGlobalNormalOfPickedFace,stStartPicking,stVertexAB,stPickedPoint;
@@ -152,9 +152,9 @@ void shw_fn_vInternalDrawShadow (	struct GLD_tdstViewportAttributes_ *_p_stVpt,
 	MTH_tdxReal                     xScaleX;
 	MTH_tdxReal                     xScaleY;
 	ACP_tdxHandleOfObject			hHandleOfGeometricShadowObject;
-	struct HIE_tdstSuperObject_*		hTest = NULL;
+	HIE_tdxHandleToSuperObject hTest = NULL;
 	long							lShadow;
-	struct GLI_tdstMaterial_		*hShadowMaterial;
+	ACP_tdxHandleOfMaterial hShadowMaterial;
 	short							xLevelOfQualityOfShadows;
 	ACP_tdxBool					bNoShadow;
 
@@ -193,10 +193,10 @@ void shw_fn_vInternalDrawShadow (	struct GLD_tdstViewportAttributes_ *_p_stVpt,
 	SHW_g_bCurrentlyDrawingShadow = TRUE;
 	if (g_xIndexOfShadow < SHW_C_xNbMaxOfShadows)
 	{
-		struct HIE_tdstSuperObject_ *hCurrentPerso, *hHandleOfFather;
-		struct SECT_tdstListOfSOCharacters_*				hCharacterList;
-		struct SECT_tdstListOfSOSectorsInCollisionInteraction_*	hCollisionElement;
-		struct SECT_tdstListOfSOSectorsInActivityInteraction_*	hInteractionElement;
+		HIE_tdxHandleToSuperObject hCurrentPerso, hHandleOfFather;
+		SECT_tdxHandleOfElementLstCharacter hCharacterList;
+		SECT_tdxHandleOfElementLstCollisionInteraction hCollisionElement;
+		SECT_tdxHandleOfElementLstActivityInteraction hInteractionElement;
 		long											i,j;
 		int												bFound = FALSE;
 
@@ -256,8 +256,8 @@ void shw_fn_vInternalDrawShadow (	struct GLD_tdstViewportAttributes_ *_p_stVpt,
 			SECT_M_ForEachActivityNodeInActivityInteractionList(_hSprObjSector,hInteractionElement,i)
 			{
 				struct MTH3D_tdstVector_				stMin, stMax;
-				struct HIE_tdstSuperObject_*		hSector;
-				struct SECT_tdstSector_*	hSectorObject;
+				HIE_tdxHandleToSuperObject hSector;
+				SECT_tdxHandleOfSectorObject hSectorObject;
 
 				hSector = SECT_GetSectorInActivityList(hInteractionElement);
 				hSectorObject = (struct SECT_tdstSector_*) HIE_fn_hGetSuperObjectObject(hSector);
@@ -284,7 +284,7 @@ void shw_fn_vInternalDrawShadow (	struct GLD_tdstViewportAttributes_ *_p_stVpt,
 			g_ulSpoMask = HIE_C_Flag_ulNoShadowOnMe;
 			SECT_M_ForEachCollisionNodeInCollisionInteractionList(_hSprObjSector,hCollisionElement,i)
 			{
-				struct HIE_tdstSuperObject_* hSector;
+				HIE_tdxHandleToSuperObject hSector;
 				hSector = SECT_GetSectorInCollisionList(hCollisionElement);
 				if (HIE_bIntersectSegmentWithFirstSuperObject(&stStartPicking, &stVertexAB, hSector, &stPickedPoint, &stGlobalNormalOfPickedFace, &hTest, NULL))
 				{

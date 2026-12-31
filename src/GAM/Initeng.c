@@ -54,7 +54,7 @@ struct tdstStructureHandleFunction_ g_a_stStructureHandleFunction[12] =
     /* end mark, see fn_vVerifySomeProgramVariables */
     { (td_p_fn_vCopyCloneMSFunction)1, (td_p_fn_ulSizeOfFunction)2, (td_p_fn_vAllocFunction)3, (td_p_fn_vFreeFunction)4, (td_p_fn_vInitFunction)5, (td_p_fn_vDesinitFunction)6 }
 };
-struct HIE_tdstSuperObject_* g_hLoadedSuperObjectRoot = NULL;
+HIE_tdxHandleToSuperObject g_hLoadedSuperObjectRoot = NULL;
 ACP_tdxBool g_bBeginMapSoundEventFlag = FALSE;
 ACP_tdxBool g_bFrozenWhenStart = 0;
 unsigned long g_ulNbDynSpoInitialPos = 0;
@@ -63,11 +63,11 @@ union _SND_tduRefEvt g_stBeginMapSoundEvent;
 unsigned char g_ucCreatesBuffersOfFamilies;
 void* g_a512_pvBufferedTransitions[512];
 void* g_a512_hBufferedRadiosities[512];
-struct GEO_tdstGeometricObject_* g_a512_hBufferedObjects[512];
+ACP_tdxHandleOfObject g_a512_hBufferedObjects[512];
 
-void fn_vSaveInitialPosOfDynSpo(struct HIE_tdstSuperObject_* _hSuperObject)
+void fn_vSaveInitialPosOfDynSpo(HIE_tdxHandleToSuperObject _hSuperObject)
 {
-    struct HIE_tdstSuperObject_* hChild;
+    HIE_tdxHandleToSuperObject hChild;
     long i;
 
     if (!(_hSuperObject->ulFlags & HIE_C_Flag_ulNoTransformationMatrix))
@@ -123,12 +123,12 @@ void fn_vInitGameLoop(void)
 
 void fn_vCreateVertexBuffersOfFamilies(long _lPass)
 {
-    struct tdstFamilyList_* hFamily;
-    struct tdstFamilyList_* hNextFamily;
-    struct tdstObjectsTablesList_* hTable;
-    struct PO_tdstPhysicalObject_* hPhysicalObject;
-    struct GEO_tdstVisualSet_* hVisualSet;
-    struct GEO_tdstGeometricObject_* hObject;
+    tdxHandleToFamilyList hFamily;
+    tdxHandleToFamilyList hNextFamily;
+    tdxHandleToObjectsTablesList hTable;
+    PO_tdxHandleToPhysicalObject hPhysicalObject;
+    GEO_tdxHandleToVisualSet hVisualSet;
+    ACP_tdxHandleOfObject hObject;
     MTH_tdxReal xThreshold;
     long lNbObjects;
     long i, lFamily;
@@ -174,7 +174,7 @@ void fn_vCreateVertexBuffersOfFamilies(long _lPass)
 
 void fn_vCreateVertexBuffersOfSectors(long _lPass)
 {
-    struct HIE_tdstSuperObject_* hChild;
+    HIE_tdxHandleToSuperObject hChild;
     long lNbObjects;
     long i;
 
@@ -217,7 +217,7 @@ void fn_vInitDeadLoop(void)
     int i;
     union _SND_tduRefEvt uSoundEvent;
     unsigned char uc_ViewPortIndex;
-    struct HIE_tdstSuperObject_* hMaincharacter;
+    HIE_tdxHandleToSuperObject hMaincharacter;
 
     g_stEngineStructure.stEngineTimer.ulTrameNumber = 0;
     g_stEngineStructure.bEngineFrozen = 0;
@@ -372,9 +372,9 @@ void fn_vReinitTheMap(void)
     GLI_fn_vInitInstantFadeIn(4);
 }
 
-void fn_vReinitTheStaticHierarchie(struct HIE_tdstSuperObject_* hSuperObject)
+void fn_vReinitTheStaticHierarchie(HIE_tdxHandleToSuperObject hSuperObject)
 {
-    struct HIE_tdstSuperObject_* hChild;
+    HIE_tdxHandleToSuperObject hChild;
 
     hSuperObject->lDrawModeMask |= ~(GLI_C_lIsNotVisibleInRealWorld | GLI_C_lIsNotVisibleInSymetricWorld | GLI_C_lHasNoMirror);
     for (hChild = hSuperObject->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)

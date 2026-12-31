@@ -53,7 +53,7 @@ void TXT_vReinitStates(void);
 int TXT_g_GettingExtents = 0;
 float g_fOOTexWidth = 0.0f;
 float g_fOOTexHeight = 0.0f;
-struct GLI_tdstMaterial_ *g_hMaterialForText = NULL;
+ACP_tdxHandleOfMaterial g_hMaterialForText = NULL;
 int TXT_g_WeirdThing = 0;
 float TXT_Time = 0.0f;
 unsigned char g_NbFont = 0;

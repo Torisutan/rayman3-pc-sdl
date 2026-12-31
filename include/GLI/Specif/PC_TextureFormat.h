@@ -1,5 +1,6 @@
 #ifndef __GLI_SPECIF_PC_TEXTUREFORMAT_H__
 #define __GLI_SPECIF_PC_TEXTUREFORMAT_H__
+#include "HDL.h"
 
 struct GLI_tdstMaterial_;
 struct GLI_tdstTexture_;
@@ -13,7 +14,7 @@ extern struct GLI_tdstMaterial_ **GLI_g_pArrayOfVisualMaterial;
 
 void TEX_vSetTextureQualityLevel(struct GLI_tdstTexture_ *p_stTexture, unsigned char ucValue);
 char *GLI_fn_p_szGetTexturesPath(void);
-struct GLI_tdstMaterial_ *fn_hGetVisualMaterialFromIndex(unsigned short uwIndex);
+ACP_tdxHandleOfMaterial fn_hGetVisualMaterialFromIndex(unsigned short uwIndex);
 void GLI_fn_vUnallocTextureInChannel(unsigned char ucChannel);
 void GLI_fn_vUnallocAllTextures(void);
 long GLI_lComputeTexturesSize(unsigned char ucChannel);

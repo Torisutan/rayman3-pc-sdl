@@ -1,3 +1,4 @@
+#include "HDL.h"
 #include "MatPriv.h"
 #include "MTH.h"
 
@@ -171,7 +172,7 @@ void MAT_fn_vNormQuatToMatrix(struct MTH4D_tdstMatrix_* _p_stMatrix, MTH_tdxReal
     _p_stMatrix->stCol_3.xW = 1.0f;
 }
 
-void MAT_fn_vZoom(struct MAT_tdstTransformation_* _hTransform, MTH_tdxReal _xZoomFactor)
+void MAT_fn_vZoom(POS_tdxHandleToPosition _hTransform, MTH_tdxReal _xZoomFactor)
 {
     struct MTH4D_tdstMatrix_* p_stMatrix;
 

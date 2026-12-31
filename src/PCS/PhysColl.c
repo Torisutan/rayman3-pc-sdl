@@ -3,7 +3,7 @@
 #include "GAM.h"
 #include <stddef.h>
 
-struct COL_tdstCollideObject_ * PCS_fn_hGetGeoObjOfPhysicalCollSet(unsigned char ucZoneType,struct tdstPhysicalCollSet_* _hPhyCollSet)
+struct COL_tdstCollideObject_ * PCS_fn_hGetGeoObjOfPhysicalCollSet(unsigned char ucZoneType,PCS_tdxHandleToPhysicalCollSet _hPhyCollSet)
 {
    switch( ucZoneType )
    {

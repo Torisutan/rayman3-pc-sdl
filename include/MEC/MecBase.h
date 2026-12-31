@@ -15,16 +15,16 @@ extern MTH_tdxReal MEC_g_xClimbSpeedLimit;
 extern int g_iNewMecaTribe;
 
 void DNM_fn_vSetHangingLimit(struct DNM_stDynamics* p_stDynamic, MTH_tdxReal xValue);
-void MEC_fn_vImposeActorMatrix(struct HIE_tdstSuperObject_* hSupObj);
-void MEC_fn_vUpdateSpeed(struct HIE_tdstSuperObject_* hSupObj);
-struct DNM_stDynamics* MEC_p_stDynamicsBaseMechanics(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, struct DNM_stParsingDatas* p_stParsingDatas, DNM_tdxHandleToMecIdentityCard h_MecIdCard, MTH_tdxReal xDT);
+void MEC_fn_vImposeActorMatrix(HIE_tdxHandleToSuperObject hSupObj);
+void MEC_fn_vUpdateSpeed(HIE_tdxHandleToSuperObject hSupObj);
+struct DNM_stDynamics* MEC_p_stDynamicsBaseMechanics(struct DNM_stDynamics* p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, struct DNM_stParsingDatas* p_stParsingDatas, DNM_tdxHandleToMecIdentityCard h_MecIdCard, MTH_tdxReal xDT);
 void MEC_vImposeRelativeRotation(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstMatrix_* p_stRotationMatrix);
-void MEC_vImposeRotationMatrix(struct DNM_stDynamics* p_stDynamic, struct MAT_tdstTransformation_* hRotationMatrix);
+void MEC_vImposeRotationMatrix(struct DNM_stDynamics* p_stDynamic, POS_tdxHandleToPosition hRotationMatrix);
 void MEC_vImposeRotationVector(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stX, struct MTH3D_tdstVector_* p_stY, struct MTH3D_tdstVector_* p_stZ);
 void MEC_vImposeTranslation(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stVector);
-void MEC_vInitTranslation(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, struct MTH3D_tdstVector_* p_stVector);
+void MEC_vInitTranslation(struct DNM_stDynamics* p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, struct MTH3D_tdstVector_* p_stVector);
 void MEC_vTurnAbsolute(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stVector);
 void MEC_vTurnAroundZAxis(struct DNM_stDynamics* p_stDynamic, MTH_tdxReal xAngle);
-void MEC_fn_vSwimObstacleManagement(struct DNM_stDynamics* p_stDynamic, struct HIE_tdstSuperObject_* hSupObj, MTH_tdxReal xDT);
+void MEC_fn_vSwimObstacleManagement(struct DNM_stDynamics* p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, MTH_tdxReal xDT);
 
 #endif

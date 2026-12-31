@@ -12,7 +12,7 @@
 
 #define MSWay_M_vDesinitPath(_hWay)                                            \
     {                                                                          \
-        struct tdstMSWay_* _hMacroWay = (_hWay);                                      \
+        MS_tdxHandleToMSWay _hMacroWay = (_hWay);                                      \
         if (_hMacroWay)                                                        \
         {                                                                      \
             if (fn_bScriptTransitionDeallocationCondition())                   \
@@ -26,7 +26,7 @@
         }                                                                      \
     }
 
-struct tdstMSWay_* __cdecl fn_h_MSWayRealAlloc(void);
+MS_tdxHandleToMSWay __cdecl fn_h_MSWayRealAlloc(void);
 
 unsigned int fn_ulMSSoundSizeOf(void)
 {
@@ -44,9 +44,9 @@ void fn_vMSWayAlloc(struct tdstEngineObject_ *p_stObject)
   MSWAY_M_hGetMSWayFromEngineObject(p_stObject) = fn_h_MSWayRealAlloc();
 }
 
-struct tdstMSWay_* __cdecl fn_h_MSWayRealAlloc(void)
+MS_tdxHandleToMSWay __cdecl fn_h_MSWayRealAlloc(void)
 {
-    struct tdstMSWay_* h_MSWay;
+    MS_tdxHandleToMSWay h_MSWay;
 
     h_MSWay = (struct tdstMSWay_*)M_p_GameMallocInHLM(fn_ulMSWaySizeOf());
     MSWay_fn_vInitPath(h_MSWay);
@@ -56,7 +56,7 @@ struct tdstMSWay_* __cdecl fn_h_MSWayRealAlloc(void)
 
 void fn_vMSWayFree(struct tdstEngineObject_ *p_stObject)
 {
-  struct tdstMSWay_* hMSWay;
+  MS_tdxHandleToMSWay hMSWay;
 
   if (p_stObject==NULL)
     M_GameFatalError(E_uwGameMiniStructObjectNull);
@@ -70,7 +70,7 @@ void fn_vMSWayFree(struct tdstEngineObject_ *p_stObject)
 
 void fn_vMSWayDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit)
 {
-  struct tdstMSWay_* hMSWay;
+  MS_tdxHandleToMSWay hMSWay;
 
   if (p_stObject==NULL)
     M_GameFatalError(E_uwGameMiniStructObjectNull);
@@ -84,7 +84,7 @@ void fn_vMSWayDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeIni
 
 void fn_vMSWayInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
-    struct tdstMSWay_* hMSWay;
+    MS_tdxHandleToMSWay hMSWay;
 
     fn_vPushAllocModeAccordingToEngineObject(p_stObject);
 
@@ -109,12 +109,12 @@ void __cdecl fn_vMSWayCopyClone(struct tdstEngineObject_ *_p_stObjectDest, struc
     MSWay_fn_vInitPath(_p_stObjectDest->h_MSWay);
 }
 
-void MSWay_fn_vInitPath(struct tdstMSWay_* hWay)
+void MSWay_fn_vInitPath(MS_tdxHandleToMSWay hWay)
 {
     MSWay_fn_vDesinitPath(hWay);
 }
 
-void MSWay_fn_vDesinitPath(struct tdstMSWay_* hWay)
+void MSWay_fn_vDesinitPath(MS_tdxHandleToMSWay hWay)
 {
     if (hWay)
     {
@@ -133,7 +133,7 @@ void MSWay_fn_vDesinitPath(struct tdstMSWay_* hWay)
     }
 }
 
-void MSWay_fn_vSetPath(struct tdstMSWay_* hWay, struct WP_tdstGraph_* hPath, signed char _bIsCircular)
+void MSWay_fn_vSetPath(MS_tdxHandleToMSWay hWay, WP_tdHandleOfGraph hPath, signed char _bIsCircular)
 {
     if ((hWay != 0) && (hPath != 0)) {
         if (hWay->m_hPath != 0) {
@@ -145,7 +145,7 @@ void MSWay_fn_vSetPath(struct tdstMSWay_* hWay, struct WP_tdstGraph_* hPath, sig
     }
 }
 
-int MSWay_fn_lGetNumberWayPointInPath(struct tdstMSWay_* hWay)
+int MSWay_fn_lGetNumberWayPointInPath(MS_tdxHandleToMSWay hWay)
 {
     if (hWay != NULL)
     {
@@ -155,7 +155,7 @@ int MSWay_fn_lGetNumberWayPointInPath(struct tdstMSWay_* hWay)
     return -1;
 }
 
-int MSWay_fn_lGetCurrentIndexInPath(struct tdstMSWay_* hWay)
+int MSWay_fn_lGetCurrentIndexInPath(MS_tdxHandleToMSWay hWay)
 {
     if (hWay != NULL)
     {
@@ -165,7 +165,7 @@ int MSWay_fn_lGetCurrentIndexInPath(struct tdstMSWay_* hWay)
     return -1;
 }
 
-int MSWay_fn_lGetLastIndexInPath(struct tdstMSWay_* hWay)
+int MSWay_fn_lGetLastIndexInPath(MS_tdxHandleToMSWay hWay)
 {
     if (hWay != NULL)
     {
@@ -175,7 +175,7 @@ int MSWay_fn_lGetLastIndexInPath(struct tdstMSWay_* hWay)
     return -1;
 }
 
-int MSWay_fn_lGetFirstIndexInPath(struct tdstMSWay_* hWay)
+int MSWay_fn_lGetFirstIndexInPath(MS_tdxHandleToMSWay hWay)
 {
     if (hWay != NULL)
     {
@@ -185,7 +185,7 @@ int MSWay_fn_lGetFirstIndexInPath(struct tdstMSWay_* hWay)
     return -1;
 }
 
-int MSWay_fn_lSetCurrentIndexInPath(struct tdstMSWay_* hWay, int _lIndex)
+int MSWay_fn_lSetCurrentIndexInPath(MS_tdxHandleToMSWay hWay, int _lIndex)
 {
     int lNbOfElts;
 
@@ -208,12 +208,12 @@ int MSWay_fn_lSetCurrentIndexInPath(struct tdstMSWay_* hWay, int _lIndex)
     return -1;
 }
 
-int MSWay_fn_lLookForWPInMSWay(struct tdstMSWay_* _hWay, struct WP_tdstWayPoint_* _hWayPoint)
+int MSWay_fn_lLookForWPInMSWay(MS_tdxHandleToMSWay _hWay, WP_tdhWayPoint _hWayPoint)
 {
 {
     int lNbOfElts;
     int iIndex;
-    struct WP_tdstGraphNode_* hElement;
+    WP_tdhGraphNode hElement;
     if ((_hWay != NULL) && (_hWay->m_hPath != NULL))
     {
         lNbOfElts = _hWay->m_hPath->m_hListOfNode.lNumberOfElementsDyn;
@@ -227,7 +227,7 @@ int MSWay_fn_lLookForWPInMSWay(struct tdstMSWay_* _hWay, struct WP_tdstWayPoint_
 }
 }
 
-int MSWay_fn_lIncrementCurrentIndexInPath(struct tdstMSWay_* hWay, int iStep)
+int MSWay_fn_lIncrementCurrentIndexInPath(MS_tdxHandleToMSWay hWay, int iStep)
 {
     int lNbOfElts;
 
@@ -256,10 +256,10 @@ int MSWay_fn_lIncrementCurrentIndexInPath(struct tdstMSWay_* hWay, int iStep)
     return -1;
 }
 
-struct WP_tdstWayPoint_* MSWay_fn_hGetWayPointOfPath(struct tdstMSWay_* hWay, int iIndex)
+WP_tdhWayPoint MSWay_fn_hGetWayPointOfPath(MS_tdxHandleToMSWay hWay, int iIndex)
 {
     int lNbOfElts;
-    struct WP_tdstGraphNode_* hElement;
+    WP_tdhGraphNode hElement;
     int i;
     int k;
 
@@ -286,12 +286,12 @@ struct WP_tdstWayPoint_* MSWay_fn_hGetWayPointOfPath(struct tdstMSWay_* hWay, in
     return NULL;
 }
 
-unsigned int MSWay_fn_ulGetCapsForNextWayPointOfPath(struct tdstMSWay_* hWay, int iIndex)
+unsigned int MSWay_fn_ulGetCapsForNextWayPointOfPath(MS_tdxHandleToMSWay hWay, int iIndex)
 {
     int lNbOfElts;
     unsigned long ulNewCaps;
-    struct WP_tdstWayPoint_* hWayPoint2;
-    struct WP_tdstWayPoint_* hWayPoint1;
+    WP_tdhWayPoint hWayPoint2;
+    WP_tdhWayPoint hWayPoint1;
 
     if ((hWay != NULL) && (hWay->m_hPath != NULL))
     {
@@ -315,11 +315,11 @@ unsigned int MSWay_fn_ulGetCapsForNextWayPointOfPath(struct tdstMSWay_* hWay, in
     return 0;
 }
 
-int MSWay_fn_lChangeCapsForNextWayPointOfPath(struct tdstMSWay_* hWay, int iIndex, unsigned int ulNewCaps, int lValue)
+int MSWay_fn_lChangeCapsForNextWayPointOfPath(MS_tdxHandleToMSWay hWay, int iIndex, unsigned int ulNewCaps, int lValue)
 {
     int lNbOfElts;
-    struct WP_tdstWayPoint_* hWayPoint2;
-    struct WP_tdstWayPoint_* hWayPoint1;
+    WP_tdhWayPoint hWayPoint2;
+    WP_tdhWayPoint hWayPoint1;
 
     if ((hWay != NULL) && (hWay->m_hPath != NULL))
     {
@@ -343,12 +343,12 @@ int MSWay_fn_lChangeCapsForNextWayPointOfPath(struct tdstMSWay_* hWay, int iInde
     return -1;
 }
 
-int MSWay_fn_lGetWeightForNextWayPointOfPath(struct tdstMSWay_* hWay, int iIndex)
+int MSWay_fn_lGetWeightForNextWayPointOfPath(MS_tdxHandleToMSWay hWay, int iIndex)
 {
     int lNbOfElts;
     long lValue;
-    struct WP_tdstWayPoint_* hWayPoint2;
-    struct WP_tdstWayPoint_* hWayPoint1;
+    WP_tdhWayPoint hWayPoint2;
+    WP_tdhWayPoint hWayPoint1;
 
     if ((hWay != NULL) && (hWay->m_hPath != NULL))
     {
@@ -372,11 +372,11 @@ int MSWay_fn_lGetWeightForNextWayPointOfPath(struct tdstMSWay_* hWay, int iIndex
     return 0;
 }
 
-int MSWay_fn_lChangeWeightForNextWayPointOfPath(struct tdstMSWay_* hWay, int iIndex, int lWeight)
+int MSWay_fn_lChangeWeightForNextWayPointOfPath(MS_tdxHandleToMSWay hWay, int iIndex, int lWeight)
 {
     int lNbOfElts;
-    struct WP_tdstWayPoint_* hWayPoint2;
-    struct WP_tdstWayPoint_* hWayPoint1;
+    WP_tdhWayPoint hWayPoint2;
+    WP_tdhWayPoint hWayPoint1;
 
     if ((hWay != NULL) && (hWay->m_hPath != NULL))
     {

@@ -96,7 +96,7 @@ void fnIncDeltaTime(void)
 void fn_vAnalyse3DOSSpecialInputActions(void)
 {
     static char s_szLastKeys[256];
-    struct HIE_tdstSuperObject_* hCamera;
+    HIE_tdxHandleToSuperObject hCamera;
     struct tdstNodeCamera_* p_stNodeCamera;
     unsigned char ucKey;
 
@@ -107,7 +107,7 @@ void fn_vAnalyse3DOSSpecialInputActions(void)
         s_szLastKeys[0] = ucKey;
         if (!strncmp(s_szLastKeys, "esrever", strlen("esrever")))
         {
-            struct tdstCineinfo_* hCineinfo = M_GetMSHandle(g_stEngineStructure.hCameraList.hFirstElementDyn->p_stSuperObjectCamera, Cineinfo);
+            MS_tdxHandleToCineinfo hCineinfo = M_GetMSHandle(g_stEngineStructure.hCameraList.hFirstElementDyn->p_stSuperObjectCamera, Cineinfo);
             if (CAM_fn_bGetMirrorFlag(hCineinfo))
             {
                 for (p_stNodeCamera = g_stEngineStructure.hCameraList.hFirstElementDyn; p_stNodeCamera; p_stNodeCamera = p_stNodeCamera->hNextBrotherDyn)

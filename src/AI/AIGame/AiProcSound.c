@@ -29,11 +29,11 @@ struct tdstNodeInterpret_* fn_p_stSoundProcedureSendRequest(struct HIE_tdstSuper
 {
     enum tdeProcedureId_ e_ProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     struct tdstGetSetParam_ st_Param;
-    struct HIE_tdstSuperObject_* h_UltraAbleObject;
+    HIE_tdxHandleToSuperObject h_UltraAbleObject;
     int s32_SemaphoreId;
     int s32_ObjectId;
     int s32_ChannelId;
-    struct tdstFamilyList_* h_Family;
+    tdxHandleToFamilyList h_Family;
     struct tdstGetSetParam_ stParam1 = {0};
     int s32_TypeId;
     union _SND_tduRefEvt u_RefEvt;
@@ -135,7 +135,7 @@ struct tdstNodeInterpret_* fn_p_stSoundProcedureChangeVolumeId(struct HIE_tdstSu
     int s32_TypeId;
     int s32_Volume;
     int s32_Handle;
-    struct HIE_tdstSuperObject_* h_UltraAbleObject;
+    HIE_tdxHandleToSuperObject h_UltraAbleObject;
 
     e_ProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(e_ProcedureId), p_SuperObjPerso, &h_UltraAbleObject);
@@ -284,11 +284,11 @@ struct tdstNodeInterpret_* fn_p_stSoundProcedureResume(struct HIE_tdstSuperObjec
 
 struct tdstNodeInterpret_* fn_p_stSoundProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    struct HIE_tdstSuperObject_* h_MechaCharacter;
+    HIE_tdxHandleToSuperObject h_MechaCharacter;
     struct tdstEngineObject_* pst_Object;
     int s32_SemaphoreId;
     char* pch_BankName;
-    struct HIE_tdstSuperObject_* h_UltraAbleObject;
+    HIE_tdxHandleToSuperObject h_UltraAbleObject;
     union _SND_tduRefEvt u_RefEvtSaved;
     struct tdstGetSetParam_ st_Param;
     enum tdeProcedureId_ e_ProcedureId;
@@ -350,7 +350,7 @@ struct tdstNodeInterpret_* fn_p_stSoundProcedureChangeVolume(struct HIE_tdstSupe
 {
     int s32_LineId;
     int s32_Volume;
-    struct HIE_tdstSuperObject_* h_UltraAbleObject;
+    HIE_tdxHandleToSuperObject h_UltraAbleObject;
     struct tdstGetSetParam_ st_Param;
     enum tdeProcedureId_ e_ProcedureId;
 
@@ -450,7 +450,7 @@ struct tdstNodeInterpret_* fn_p_stSetPrevMusicFadeOut(struct HIE_tdstSuperObject
 
 struct tdstNodeInterpret_* fn_p_stSetRollOffDistances(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    struct tdstMSSound_* h_MSSound;
+    MS_tdxHandleToMSSound h_MSSound;
     struct _RollOffParam st_RollOff;
     struct tdstGetSetParam_ stParam;
     enum tdeProcedureId_ eProcedureId;
@@ -471,7 +471,7 @@ struct tdstNodeInterpret_* fn_p_stSetRollOffDistances(struct HIE_tdstSuperObject
     {
     case eProc_SND_SetRollOffDistances:
         {
-            struct HIE_tdstSuperObject_* h_UltraAbleObject;
+            HIE_tdxHandleToSuperObject h_UltraAbleObject;
 
             fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &h_UltraAbleObject);
             h_MSSound = h_UltraAbleObject->hLinkedObject.p_stCharacter->h_MSSound;
@@ -528,7 +528,7 @@ struct tdstNodeInterpret_* fn_p_stLipsChannelControl(struct HIE_tdstSuperObject_
 {
     enum tdeProcedureId_ e_ProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
     struct tdstGetSetParam_ stParam1 = {0};
-    struct HIE_tdstSuperObject_* h_UltraAbleObject;
+    HIE_tdxHandleToSuperObject h_UltraAbleObject;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(e_ProcedureId), p_SuperObjPerso, &h_UltraAbleObject);
 

@@ -1,6 +1,7 @@
 #ifndef __AI_AIGAME_PROCRAY2_H__
 #define __AI_AIGAME_PROCRAY2_H__
 
+#include "HDL.h"
 #include "MTH/MTH_Real.h"
 #include "AI/AIGame/EnumProc.h"
 
@@ -73,15 +74,15 @@ struct tdstNodeInterpret_* fn_p_stToggleCinemascope(struct HIE_tdstSuperObject_*
 struct tdstNodeInterpret_* fn_p_stTractionFactorProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* fn_p_stTurnToPosition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* fn_p_stWPSetRangeValue(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
-void fn_vComputeRotationMatrix(int iProcId, MTH_tdxReal xRelativeAngle, struct MTH3D_tdstVector_* pstAxis, struct MAT_tdstTransformation_* hRotationMatrix);
-struct tdstNodeInterpret_* fn_v_RotateObjectsLinkedToSpos(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stParam, struct MAT_tdstTransformation_* p_stLocalSPORotation, struct HIE_tdstSuperObject_* _hSpo, unsigned char _ucNbArrays);
-struct tdstNodeInterpret_* fn_v_TranslateObjectsLinkedToSpos(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stParam, struct MTH3D_tdstVector_* _p_stTranslation, struct HIE_tdstSuperObject_* _hSpo, unsigned char _ucNbArrays);
+void fn_vComputeRotationMatrix(int iProcId, MTH_tdxReal xRelativeAngle, struct MTH3D_tdstVector_* pstAxis, POS_tdxHandleToPosition hRotationMatrix);
+struct tdstNodeInterpret_* fn_v_RotateObjectsLinkedToSpos(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stParam, struct MAT_tdstTransformation_* p_stLocalSPORotation, HIE_tdxHandleToSuperObject _hSpo, unsigned char _ucNbArrays);
+struct tdstNodeInterpret_* fn_v_TranslateObjectsLinkedToSpos(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stParam, struct MTH3D_tdstVector_* _p_stTranslation, HIE_tdxHandleToSuperObject _hSpo, unsigned char _ucNbArrays);
 void fn_v_TranslateSOL_FromWhere(struct tdstSuperObjectLinks_* _hSOL, struct MTH3D_tdstVector_* _p_stCoordinatesAfter, enum tdeProcedureId_ _eProcId);
 int fni_CompareFloatGreater(const void * _pv_Elem1, const void * _pv_Elem2);
 int fni_CompareFloatLess(const void * _pv_Elem1, const void * _pv_Elem2);
 int fni_CompareIntegerGreater(const void * _pv_Elem1, const void * _pv_Elem2);
 int fni_CompareIntegerLess(const void * _pv_Elem1, const void * _pv_Elem2);
-void fn_v_RotateOneWayPointLinkedToOneSPO(struct WP_tdstWayPoint_* _hWP, struct MAT_tdstTransformation_* p_Transformation);
+void fn_v_RotateOneWayPointLinkedToOneSPO(WP_tdhWayPoint _hWP, struct MAT_tdstTransformation_* p_Transformation);
 
 __inline MTH_tdxReal AI_xCrossComponent(MTH_tdxReal _xA, MTH_tdxReal _xB, MTH_tdxReal _xC, MTH_tdxReal _xD)
 {

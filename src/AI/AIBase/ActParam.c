@@ -28,7 +28,7 @@ int fn_lGetActionParamlValue(unsigned char ucN, struct HIE_tdstSuperObject_* p_S
     return p_stActionTable->p_stEntry[p_stActionTable->ucCurrentEntry].stActionParam.a_uParam[ucN].lValue;
 }
 
-void fn_vSetActionParamStateValue(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstState_* hState)
+void fn_vSetActionParamStateValue(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso, tdxHandleToState hState)
 {
     struct tdstIntelligence_* p_stIntelligence;
 

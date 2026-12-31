@@ -48,15 +48,15 @@ else \
 #define AI_MTH_M_xDiv(A,B) MTH_M_xDiv(A,B)
 #define AI_MTH_M_lDiv(A,B) ( (A)/(B) )
 
-void __cdecl fn_vOperatorGetDsgVar(unsigned char ucVarId, unsigned char ucIndex, struct HIE_tdstSuperObject_ *hSuperObjPerso, struct tdstGetSetParam_ *p_stValue);
-void __cdecl fn_vOperatorGetField(enum tdeFieldId_ eFieldId, struct HIE_tdstSuperObject_ *hSuperObjPerso, struct tdstGetSetParam_ *p_stValue);
-void __cdecl fn_vOperatorSetDsgVar(unsigned char ucVarId, unsigned char ucIndex, struct HIE_tdstSuperObject_ *hSuperObjPerso, struct tdstGetSetParam_ *p_stValue);
-void __cdecl fn_vGetFieldOrDsgVarForAffectOperator(struct HIE_tdstSuperObject_ *hSuperObjPerso,enum tdeTypeInterpret_ eTypeInterpret,unsigned char ucVarId,unsigned char ucIndex,enum tdeFieldId_ eFieldId,struct tdstGetSetParam_ *p_stValue);
-void __cdecl fn_vSetFieldOrDsgVarForAffectOperator(struct HIE_tdstSuperObject_ *hSuperObjPerso,enum tdeTypeInterpret_ eTypeInterpret,unsigned char ucVarId,unsigned char ucIndex,enum tdeFieldId_ eFieldId,struct tdstGetSetParam_ *p_stValue);
-void __cdecl fn_vOperatorSetField(enum tdeFieldId_ eFieldId,struct HIE_tdstSuperObject_ *hSuperObjPerso,struct tdstGetSetParam_ *p_stValue);
+void __cdecl fn_vOperatorGetDsgVar(unsigned char ucVarId, unsigned char ucIndex, HIE_tdxHandleToSuperObject hSuperObjPerso, struct tdstGetSetParam_ *p_stValue);
+void __cdecl fn_vOperatorGetField(enum tdeFieldId_ eFieldId, HIE_tdxHandleToSuperObject hSuperObjPerso, struct tdstGetSetParam_ *p_stValue);
+void __cdecl fn_vOperatorSetDsgVar(unsigned char ucVarId, unsigned char ucIndex, HIE_tdxHandleToSuperObject hSuperObjPerso, struct tdstGetSetParam_ *p_stValue);
+void __cdecl fn_vGetFieldOrDsgVarForAffectOperator(HIE_tdxHandleToSuperObject hSuperObjPerso,enum tdeTypeInterpret_ eTypeInterpret,unsigned char ucVarId,unsigned char ucIndex,enum tdeFieldId_ eFieldId,struct tdstGetSetParam_ *p_stValue);
+void __cdecl fn_vSetFieldOrDsgVarForAffectOperator(HIE_tdxHandleToSuperObject hSuperObjPerso,enum tdeTypeInterpret_ eTypeInterpret,unsigned char ucVarId,unsigned char ucIndex,enum tdeFieldId_ eFieldId,struct tdstGetSetParam_ *p_stValue);
+void __cdecl fn_vOperatorSetField(enum tdeFieldId_ eFieldId,HIE_tdxHandleToSuperObject hSuperObjPerso,struct tdstGetSetParam_ *p_stValue);
 void __cdecl fn_vBuildVectorForAffectOperator(unsigned char ucXYZflag, struct tdstGetSetParam_ *p_stParam, MTH_tdxReal xReal);
 
-struct HIE_tdstSuperObject_ *g_hCurrentSuperObjPerso = NULL;
+HIE_tdxHandleToSuperObject g_hCurrentSuperObjPerso = NULL;
 
 __inline MTH_tdxReal MTH_xAbsInPlace(MTH_tdxReal xValue)
 {
@@ -216,7 +216,7 @@ struct tdstNodeInterpret_* fn_p_stVectorOperator(struct HIE_tdstSuperObject_* p_
     }
 }
 
-struct tdstNodeInterpret_* fn_p_stOperatorGetPerso(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct HIE_tdstSuperObject_** hSuperObjPersoFound)
+struct tdstNodeInterpret_* fn_p_stOperatorGetPerso(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, HIE_tdxHandleToSuperObject *hSuperObjPersoFound)
 {
     struct { struct tdstEngineObject_* p_stEngObjValue; unsigned char pad[12]; } stValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, (struct tdstGetSetParam_ *)&stValue);
@@ -228,7 +228,7 @@ struct tdstNodeInterpret_* fn_p_stArrayOperator(struct HIE_tdstSuperObject_* p_S
 {
 	unsigned char ucVarId=0;
 	unsigned char ucIndex=0;
-	struct HIE_tdstSuperObject_ *hSuperObjPerso=p_SuperObjPerso;
+	HIE_tdxHandleToSuperObject hSuperObjPerso=p_SuperObjPerso;
 	enum tdeTypeInterpret_ eTypeInterpret = M_GetTypeInterpret(p_stTree);
 
 	if (eTypeInterpret==E_ti_Operator)
@@ -249,7 +249,7 @@ struct tdstNodeInterpret_* fn_p_stArrayOperator(struct HIE_tdstSuperObject_* p_S
 }
 
 void __cdecl fn_vOperatorGetDsgVar(unsigned char ucVarId, unsigned char ucIndex,
-                                   struct HIE_tdstSuperObject_ *hSuperObjPerso, struct tdstGetSetParam_ *p_stValue)
+                                   HIE_tdxHandleToSuperObject hSuperObjPerso, struct tdstGetSetParam_ *p_stValue)
 {
    if (fn_ucGetDsgVar(ucVarId, ucIndex, AI_M_stGetMindOfSuperObj(hSuperObjPerso), p_stValue)==C_INVALID_GET)
    {
@@ -258,7 +258,7 @@ void __cdecl fn_vOperatorGetDsgVar(unsigned char ucVarId, unsigned char ucIndex,
 
 struct tdstNodeInterpret_ *fn_p_stDotOperator(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {
-	struct HIE_tdstSuperObject_* hSuperObjPerso;
+	HIE_tdxHandleToSuperObject hSuperObjPerso;
 	enum tdeTypeInterpret_ eTypeInterpret;
 	unsigned char ucIndex=0;
 
@@ -286,7 +286,7 @@ struct tdstNodeInterpret_ *fn_p_stDotOperator(struct HIE_tdstSuperObject_* p_Sup
     return(p_stTree);
 }
 
-void __cdecl fn_vOperatorGetField(enum tdeFieldId_ eFieldId, struct HIE_tdstSuperObject_ *hSuperObjPerso, struct tdstGetSetParam_ *p_stValue)
+void __cdecl fn_vOperatorGetField(enum tdeFieldId_ eFieldId, HIE_tdxHandleToSuperObject hSuperObjPerso, struct tdstGetSetParam_ *p_stValue)
 {
    if (fn_ucGetFieldValue(eFieldId, hSuperObjPerso, p_stValue) == C_INVALID_GET)
    {
@@ -332,7 +332,7 @@ struct tdstNodeInterpret_ *fn_p_stAffectOperator(struct HIE_tdstSuperObject_ *p_
   unsigned char ucXYZflag=0;
   unsigned char ucNbParam=0;
 
-  struct HIE_tdstSuperObject_ *hSuperObjPerso = p_SuperObjPerso;
+  HIE_tdxHandleToSuperObject hSuperObjPerso = p_SuperObjPerso;
   enum tdeOperatorId_ eOperatorId = M_eOperatorIdInterpret(p_stTree-1);
   enum tdeTypeInterpret_ eTypeInterpret = M_GetTypeInterpret(p_stTree);
 
@@ -650,7 +650,7 @@ struct tdstNodeInterpret_ *fn_p_stAffectOperator(struct HIE_tdstSuperObject_ *p_
 }
 
 void __cdecl fn_vOperatorSetDsgVar(unsigned char ucVarId, unsigned char ucIndex,
-                                   struct HIE_tdstSuperObject_ *hSuperObjPerso, struct tdstGetSetParam_ *p_stValue)
+                                   HIE_tdxHandleToSuperObject hSuperObjPerso, struct tdstGetSetParam_ *p_stValue)
 {
    if (fn_ucSetDsgVar(ucVarId, ucIndex, AI_M_stGetMindOfSuperObj(hSuperObjPerso), p_stValue)==C_INVALID_SET)
    {
@@ -658,7 +658,7 @@ void __cdecl fn_vOperatorSetDsgVar(unsigned char ucVarId, unsigned char ucIndex,
    }
 }
 
-void __cdecl fn_vGetFieldOrDsgVarForAffectOperator(struct HIE_tdstSuperObject_ *hSuperObjPerso,enum tdeTypeInterpret_ eTypeInterpret,unsigned char ucVarId,unsigned char ucIndex,enum tdeFieldId_ eFieldId,struct tdstGetSetParam_ *p_stValue)
+void __cdecl fn_vGetFieldOrDsgVarForAffectOperator(HIE_tdxHandleToSuperObject hSuperObjPerso,enum tdeTypeInterpret_ eTypeInterpret,unsigned char ucVarId,unsigned char ucIndex,enum tdeFieldId_ eFieldId,struct tdstGetSetParam_ *p_stValue)
 {
 	if (eTypeInterpret==E_ti_DsgVarRef)
 	{
@@ -672,7 +672,7 @@ void __cdecl fn_vGetFieldOrDsgVarForAffectOperator(struct HIE_tdstSuperObject_ *
 	}
 }
 
-void __cdecl fn_vSetFieldOrDsgVarForAffectOperator(struct HIE_tdstSuperObject_ *hSuperObjPerso,enum tdeTypeInterpret_ eTypeInterpret,unsigned char ucVarId,unsigned char ucIndex,enum tdeFieldId_ eFieldId,struct tdstGetSetParam_ *p_stValue)
+void __cdecl fn_vSetFieldOrDsgVarForAffectOperator(HIE_tdxHandleToSuperObject hSuperObjPerso,enum tdeTypeInterpret_ eTypeInterpret,unsigned char ucVarId,unsigned char ucIndex,enum tdeFieldId_ eFieldId,struct tdstGetSetParam_ *p_stValue)
 {
   if (eTypeInterpret==E_ti_DsgVarRef)
   {
@@ -686,7 +686,7 @@ void __cdecl fn_vSetFieldOrDsgVarForAffectOperator(struct HIE_tdstSuperObject_ *
   }
 }
 
-void __cdecl fn_vOperatorSetField(enum tdeFieldId_ eFieldId,struct HIE_tdstSuperObject_ *hSuperObjPerso,struct tdstGetSetParam_ *p_stValue)
+void __cdecl fn_vOperatorSetField(enum tdeFieldId_ eFieldId,HIE_tdxHandleToSuperObject hSuperObjPerso,struct tdstGetSetParam_ *p_stValue)
 {
    if (fn_ucSetFieldValue(eFieldId, hSuperObjPerso, p_stValue) == C_INVALID_SET)
    {
@@ -721,7 +721,7 @@ void __cdecl fn_vBuildVectorForAffectOperator(unsigned char ucXYZflag, struct td
 	M_GetSetParam_Type(p_stParam)=E_vt_Vector;
 }
 
-void fn_vSetUltraOperatorPerso(struct HIE_tdstSuperObject_* hCurrentSuperObjPerso, struct HIE_tdstSuperObject_* hNewCurrentSuperObjPerso)
+void fn_vSetUltraOperatorPerso(HIE_tdxHandleToSuperObject hCurrentSuperObjPerso, HIE_tdxHandleToSuperObject hNewCurrentSuperObjPerso)
 {
     if (hCurrentSuperObjPerso == hNewCurrentSuperObjPerso)
         g_hCurrentSuperObjPerso = 0;
@@ -729,7 +729,7 @@ void fn_vSetUltraOperatorPerso(struct HIE_tdstSuperObject_* hCurrentSuperObjPers
         g_hCurrentSuperObjPerso = hNewCurrentSuperObjPerso;
 }
 
-void fn_vGetUltraOperatorPerso(ACP_tdxBool bYouHaveRightToUseThisFunction, struct HIE_tdstSuperObject_* hCurrentSuperObjPerso, struct HIE_tdstSuperObject_** hNewSuperObjPerso)
+void fn_vGetUltraOperatorPerso(ACP_tdxBool bYouHaveRightToUseThisFunction, HIE_tdxHandleToSuperObject hCurrentSuperObjPerso, HIE_tdxHandleToSuperObject *hNewSuperObjPerso)
 {
     if (g_hCurrentSuperObjPerso != 0)
     {
@@ -743,9 +743,9 @@ void fn_vGetUltraOperatorPerso(ACP_tdxBool bYouHaveRightToUseThisFunction, struc
         *hNewSuperObjPerso = hCurrentSuperObjPerso;
 }
 
-struct tdstNodeInterpret_ *__cdecl fn_p_stUltraOperator(struct HIE_tdstSuperObject_ *hCurrentSuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
+struct tdstNodeInterpret_ *__cdecl fn_p_stUltraOperator(HIE_tdxHandleToSuperObject hCurrentSuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {
-	struct HIE_tdstSuperObject_ *hNewCurrentSuperObjPerso;
+	HIE_tdxHandleToSuperObject hNewCurrentSuperObjPerso;
 
     p_stTree=fn_p_stOperatorGetPerso(hCurrentSuperObjPerso,p_stTree,&hNewCurrentSuperObjPerso);
 
@@ -756,7 +756,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stUltraOperator(struct HIE_tdstSuperObje
 
 struct tdstNodeInterpret_* fn_p_stModelCastOperator(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    struct HIE_tdstSuperObject_* hSuperObjPersoToCast;
+    HIE_tdxHandleToSuperObject hSuperObjPersoToCast;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree, &hSuperObjPersoToCast);

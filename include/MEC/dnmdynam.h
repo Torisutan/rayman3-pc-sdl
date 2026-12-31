@@ -62,7 +62,7 @@ struct DNM_stDynamicsComplexBlock {
     struct MTH3D_tdstVector_ m_stContact;
     struct MTH3D_tdstVector_ m_stFallTranslation;
     struct stMACDPID m_stExternalDatas;
-    struct HIE_tdstSuperObject_* m_hPlatform;
+    HIE_tdxHandleToSuperObject m_hPlatform;
     struct MAT_tdstTransformation_ m_stAbsolutePreviousMatrix;
     struct MAT_tdstTransformation_ m_stPrevPreviousMatrix;
 };

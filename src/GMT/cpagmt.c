@@ -1,6 +1,7 @@
+#include "HDL.h"
 #include "GMT.h"
 
-ACP_tdxBool __cdecl GMT_fn_xTestCollideMaterialTypeOfIdentifier(struct GMT_tdstCollideMaterial_* _hCollideMat,
+ACP_tdxBool __cdecl GMT_fn_xTestCollideMaterialTypeOfIdentifier(GMT_tdxHandleToCollideMaterial _hCollideMat,
                                                                 unsigned short _uwType)
 {
     unsigned short uwMask;

@@ -52,7 +52,7 @@ void GLI_Material_fn_vInitMultiTexturePart(ACP_tdxHandleOfMaterial _hVisualMat);
 long __cdecl GLI_lIsAnimatedHatchedMaterial(ACP_tdxHandleOfMaterial _hMaterial);
 long __cdecl GLI_lIsAlignedHatchedMaterial(ACP_tdxHandleOfMaterial _hMaterial);
 long __cdecl GLI_Material_fn_lSetTexture(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex, struct GLI_tdstTexture_ *_p_stTexture);
-struct GLI_tdstTexture_ *__cdecl GLI_Material_fn_hGetTexture(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex);
+ACP_tdxHandleOfTexture __cdecl GLI_Material_fn_hGetTexture(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex);
 void __cdecl GLI_xDeleteMaterial( ACP_tdxHandleOfMaterial hMaterial );
 void GLI_vInitMaterialAnimation(struct GLI_tdstMaterial_ *p_stMaterial);
 

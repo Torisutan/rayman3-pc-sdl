@@ -143,8 +143,8 @@ enum {
 } ;
 
 typedef struct {
-    struct tdstNodeMainCharacter_* hFirstElementDyn;
-    struct tdstNodeMainCharacter_* hLastElementDyn;
+    MC_tdxHandleToMainCharacterNode hFirstElementDyn;
+    MC_tdxHandleToMainCharacterNode hLastElementDyn;
     int lNumberOfElementsDyn;
 } tdstMainCharacterList;
 
@@ -214,6 +214,6 @@ extern unsigned char g_ucEngineState;
 
 void VU0_fn_vLoadPrgPlayAnim(void);
 void VU0_fn_vWaitEndLoadVU0(void);
-void MAT_vApplyOnVertexOnVU0(struct MTH3D_tdstVector_* VectDest, struct MAT_tdstTransformation_* _hTransform, struct MTH3D_tdstVector_* VectA);
+void MAT_vApplyOnVertexOnVU0(struct MTH3D_tdstVector_* VectDest, POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* VectA);
 
 #endif

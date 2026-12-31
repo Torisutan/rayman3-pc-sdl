@@ -21,40 +21,40 @@
 
 #include "GLI.h"
 
-static __inline struct HIE_tdstSuperObject_ *fn_hGetFixedCamera(void);
+static __inline HIE_tdxHandleToSuperObject fn_hGetFixedCamera(void);
 
 #define HIE_fn_bIsSuperObjectValid(hSuperObject) ((hSuperObject)!=HIE_C_InvalidSuperObject)
 
-void GAM_fn_vUpdateTooFarFlag(struct HIE_tdstSuperObject_ *_hSO);
+void GAM_fn_vUpdateTooFarFlag(HIE_tdxHandleToSuperObject _hSO);
 void GAM_fn_vUpdateDynamicHierarchy_New(void);
-void GAM_fn_vDesactivateSectorAndNeighbours(struct HIE_tdstSuperObject_* hSectorSO);
-void GAM_fn_vActivateSectorAndNeighbours(struct HIE_tdstSuperObject_* hSectorSO);
+void GAM_fn_vDesactivateSectorAndNeighbours(HIE_tdxHandleToSuperObject hSectorSO);
+void GAM_fn_vActivateSectorAndNeighbours(HIE_tdxHandleToSuperObject hSectorSO);
 void GAM_fn_vResolveSectorsActivity(void);
 void GAM_fn_vUpdateActorsOfSectors(ACP_tdxBool _bIsAnInit);
 void GAM_fn_vRemoveActorsFromNewlyInactiveSectors(void);
 void GAM_fn_vAddActorsFromNewlyActiveSectors(void);
 void GAM_fn_vAddAlwaysActiveActors(ACP_tdxBool _bIsAnInit);
 
-struct HIE_tdstSuperObject_* g_a_hSOCurrentMainSector[4];
+HIE_tdxHandleToSuperObject g_a_hSOCurrentMainSector[4];
 
-__inline int GAM_bCounterDiffers(struct HIE_tdstSuperObject_* hSector, signed char cCounter)
+__inline int GAM_bCounterDiffers(HIE_tdxHandleToSuperObject hSector, signed char cCounter)
 {
     return cCounter != hSector->hLinkedObject.p_stSector->cCounter;
 }
 
-__inline void GAM_vSetSectorActivity(struct HIE_tdstSuperObject_* hSector, signed char cActivity)
+__inline void GAM_vSetSectorActivity(HIE_tdxHandleToSuperObject hSector, signed char cActivity)
 {
     int i;
-    struct SECT_tdstListOfSOSectorsInActivityInteraction_* hActivityList;
+    SECT_tdxHandleOfElementLstActivityInteraction hActivityList;
 
     SECT_fn_cSetWantedActivity(hSector, cActivity);
     for (i = hSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.lNumberOfElementsSLk, hActivityList = hSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.hFirstElementSLk; i > 0; i--, hActivityList++)
         SECT_fn_cSetWantedActivity(hActivityList->hPointerOfSectorSO, cActivity);
 }
 
-__inline int GAM_fn_lGetNbPersoActiveInSector(struct SECT_tdstSector_* hSector)
+__inline int GAM_fn_lGetNbPersoActiveInSector(SECT_tdxHandleOfSectorObject hSector)
 {
-    struct SECT_tdstListOfSOCharacters_* hCharList;
+    SECT_tdxHandleOfElementLstCharacter hCharList;
     int lCount;
 
     lCount = 0;
@@ -66,12 +66,12 @@ __inline int GAM_fn_lGetNbPersoActiveInSector(struct SECT_tdstSector_* hSector)
     return lCount;
 }
 
-__inline void fn_vDestructFatherSonLinksOfWorld(struct HIE_tdstSuperObject_* hWorld)
+__inline void fn_vDestructFatherSonLinksOfWorld(HIE_tdxHandleToSuperObject hWorld)
 {
-    struct HIE_tdstSuperObject_* hChild;
-    struct HIE_tdstSuperObject_* hNextChild;
-    struct HIE_tdstSuperObject_* hGrandChild;
-    struct HIE_tdstSuperObject_* hNextGrandChild;
+    HIE_tdxHandleToSuperObject hChild;
+    HIE_tdxHandleToSuperObject hNextChild;
+    HIE_tdxHandleToSuperObject hGrandChild;
+    HIE_tdxHandleToSuperObject hNextGrandChild;
 
     for (hChild = hWorld->hFirstElementDyn, hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild); hChild != NULL; hChild = hNextChild, hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hNextChild))
     {
@@ -100,9 +100,9 @@ __inline MTH_tdxReal GAM_xAbs(MTH_tdxReal x)
     return r;
 }
 
-static __inline struct HIE_tdstSuperObject_ *fn_hGetFixedCamera(void)
+static __inline HIE_tdxHandleToSuperObject fn_hGetFixedCamera(void)
 {
-    struct HIE_tdstSuperObject_ *hCamera;
+    HIE_tdxHandleToSuperObject hCamera;
     if (g_stEngineStructure.stCineManager == NULL)
         hCamera = NULL;
     else
@@ -144,17 +144,17 @@ void fn_vUpdateCinemascope(void)
     }
 }
 
-void fn_vTreatCharactersInSector(struct HIE_tdstSuperObject_ *hCharacter)
+void fn_vTreatCharactersInSector(HIE_tdxHandleToSuperObject hCharacter)
 {
     ACP_tdxBool bSectorChange = TRUE;
-    struct tdst3dData_ *h_Current3dData;
+    MS_tdxHandleTo3dData h_Current3dData;
     unsigned long ulCurrentBits;
     ACP_tdxBool bNoDisplay;
     struct tdstAnim3d_ *p_stCurrentAnim;
     struct tdstState_ *p_stCurrentState;
     ACP_tdxBool bSkip;
     struct DNM_stDynamics *p_stDynamic;
-    struct tdstDynam_ *h_Dynam;
+    MS_tdxHandleToDynam h_Dynam;
 
     M_GetMSHandle(hCharacter, StandardGame)->ulLastTrame = g_stEngineStructure.stEngineTimer.ulTrameNumber;
 
@@ -227,13 +227,13 @@ void fn_vTreatCharactersInSector(struct HIE_tdstSuperObject_ *hCharacter)
     }
 }
 
-void fn_vTreatDynamicHierarchy(struct HIE_tdstSuperObject_* hSuperObj, struct HIE_tdstSuperObject_* hMainChar, struct MTH3D_tdstVector_* p_stMainCharTranslation)
+void fn_vTreatDynamicHierarchy(HIE_tdxHandleToSuperObject hSuperObj, HIE_tdxHandleToSuperObject hMainChar, struct MTH3D_tdstVector_* p_stMainCharTranslation)
 {
-    struct tdstStandardGame_* hStdGame;
+    MS_tdxHandleToStandardGame hStdGame;
     struct tdstEngineObject_* p_stObj;
-    struct HIE_tdstSuperObject_* hPrevChild;
-    struct HIE_tdstSuperObject_* hNextChild;
-    struct HIE_tdstSuperObject_* hChild;
+    HIE_tdxHandleToSuperObject hPrevChild;
+    HIE_tdxHandleToSuperObject hNextChild;
+    HIE_tdxHandleToSuperObject hChild;
 
     if (hSuperObj->ulTypeOfLinkedObject == HIE_C_ulActor)
     {
@@ -298,11 +298,11 @@ void fn_vTreatDynamicHierarchy(struct HIE_tdstSuperObject_* hSuperObj, struct HI
     HIE_fn_bPopMatrix();
 }
 
-void GAM_fn_vUpdateTooFarFlag(struct HIE_tdstSuperObject_ *_hSO)
+void GAM_fn_vUpdateTooFarFlag(HIE_tdxHandleToSuperObject _hSO)
 {
 	MS_tdxHandleToStandardGame hStdGame;
-	struct tdstNodeMainCharacter_* hMCN;
-	struct HIE_tdstSuperObject_ *hMainActor;
+	MC_tdxHandleToMainCharacterNode hMCN;
+	HIE_tdxHandleToSuperObject hMainActor;
 	struct MTH3D_tdstVector_ stDiff;
 
 	hStdGame = M_GetMSHandle(_hSO, StandardGame);
@@ -336,14 +336,14 @@ void GAM_fn_vUpdateTooFarFlag(struct HIE_tdstSuperObject_ *_hSO)
 	}
 }
 
-void fn_vTreatDynamicHierarchyOfPlatForms(struct HIE_tdstSuperObject_* hSuperObj)
+void fn_vTreatDynamicHierarchyOfPlatForms(HIE_tdxHandleToSuperObject hSuperObj)
 {
-    struct HIE_tdstSuperObject_* hSprObjCamera;
-    struct HIE_tdstSuperObject_* hNextChild;
-    struct HIE_tdstSuperObject_* hMainChar;
+    HIE_tdxHandleToSuperObject hSprObjCamera;
+    HIE_tdxHandleToSuperObject hNextChild;
+    HIE_tdxHandleToSuperObject hMainChar;
     struct tdstEngineObject_* p_stObj;
-    struct tdstStandardGame_* hStdGame;
-    struct HIE_tdstSuperObject_* hChild;
+    MS_tdxHandleToStandardGame hStdGame;
+    HIE_tdxHandleToSuperObject hChild;
 
     hMainChar = NULL;
     hSprObjCamera = CAM_fn_hGetActiveCamera(0);
@@ -377,13 +377,13 @@ void fn_vTreatDynamicHierarchyOfPlatForms(struct HIE_tdstSuperObject_* hSuperObj
     HIE_fn_bPopMatrix();
 }
 
-void fn_vTreatCameraHierarchy(struct HIE_tdstSuperObject_* hSuperObj, ACP_tdxBool bForcedActivity)
+void fn_vTreatCameraHierarchy(HIE_tdxHandleToSuperObject hSuperObj, ACP_tdxBool bForcedActivity)
 {
-    struct HIE_tdstSuperObject_* hSprObjCamera;
-    struct tdstStandardGame_* hStdGame;
+    HIE_tdxHandleToSuperObject hSprObjCamera;
+    MS_tdxHandleToStandardGame hStdGame;
     ACP_tdxBool bTmp = FALSE;
     struct tdstEngineObject_* p_stObj;
-    struct HIE_tdstSuperObject_* hChild;
+    HIE_tdxHandleToSuperObject hChild;
     long i;
 
     HIE_fn_vPushMatrix(hSuperObj);
@@ -426,11 +426,11 @@ void fn_vEngine(int lUnused)
 {
     ACP_tdxBool bSectorChange = TRUE;
     MTH_tdxReal xScale;
-    struct tdstCineinfo_ *hCineInfo;
-    struct HIE_tdstSuperObject_ *hSprObjCamera;
-    struct HIE_tdstSuperObject_ *hMainChar;
+    MS_tdxHandleToCineinfo hCineInfo;
+    HIE_tdxHandleToSuperObject hSprObjCamera;
+    HIE_tdxHandleToSuperObject hMainChar;
     struct DNM_stDynamics *p_stDynamic;
-    struct tdstDynam_ *h_Dynam;
+    MS_tdxHandleToDynam h_Dynam;
 
     GAM_fn_vInitTableOfMovedOnes();
     SND_fn_vSynchroSound();
@@ -530,17 +530,17 @@ void fn_vEngine(int lUnused)
     }
 }
 
-void fn_vReputCharacterSuperObjectAtTheWorld(struct HIE_tdstSuperObject_* h_SupObject)
+void fn_vReputCharacterSuperObjectAtTheWorld(HIE_tdxHandleToSuperObject h_SupObject)
 {
-    struct HIE_tdstSuperObject_* h_Character = h_SupObject->hLinkedObject.p_stSuperObject;
+    HIE_tdxHandleToSuperObject h_Character = h_SupObject->hLinkedObject.p_stSuperObject;
     HIE_fn_vChangeFather(h_SupObject,
                          gp_stDynamicWorld,
                          *(unsigned char*)((char*)h_Character->hLinkedObject.p_stSuperObject + 0x28));
 }
 
-void fn_vRecurseDestructChildLink(struct HIE_tdstSuperObject_ *_hSuperObjRoot)
+void fn_vRecurseDestructChildLink(HIE_tdxHandleToSuperObject _hSuperObjRoot)
 {
-    struct HIE_tdstSuperObject_ *hChild, *hNextChild, *hPlatformChild, *hPlatformNextChild;
+    HIE_tdxHandleToSuperObject hChild, hNextChild, hPlatformChild, hPlatformNextChild;
 
     for (hChild = _hSuperObjRoot->hFirstElementDyn,
          hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild);
@@ -568,7 +568,7 @@ void fn_vRecurseDestructChildLink(struct HIE_tdstSuperObject_ *_hSuperObjRoot)
 
 void fn_vDestructAllFatherSonLinks(void)
 {
-	struct HIE_tdstSuperObject_ *hChild, *hNextChild, *hMainCharacter;
+	HIE_tdxHandleToSuperObject hChild, hNextChild, hMainCharacter;
 	long xI;
 
 	hMainCharacter = MC_fn_hGetCharacterInMainCharacterNode( MC_fn_hGetFirstMainCharNode());
@@ -585,10 +585,10 @@ void fn_vDestructAllFatherSonLinks(void)
 	fn_vRecurseDestructChildLink(gp_stInactiveDynamicWorld);
 }
 
-long GAM_fn_lGetNbPersoActivableInSector(struct HIE_tdstSuperObject_ *hSector)
+long GAM_fn_lGetNbPersoActivableInSector(HIE_tdxHandleToSuperObject hSector)
 {
 	long lNbPerso=0;
-	struct SECT_tdstListOfSOCharacters_* hCharacterList;
+	SECT_tdxHandleOfElementLstCharacter hCharacterList;
 	int i;
 
 	SECT_M_ForEachCharListInSector(hSector,hCharacterList,i) {
@@ -601,8 +601,8 @@ long GAM_fn_lGetNbPersoActivableInSector(struct HIE_tdstSuperObject_ *hSector)
 
 long GAM_fn_lGetNbPersoActive()
 {
-    struct HIE_tdstSuperObject_ *hActiveSector;
-    struct SECT_tdstListOfSOSectorsInActivityInteraction_* hActivityList;
+    HIE_tdxHandleToSuperObject hActiveSector;
+    SECT_tdxHandleOfElementLstActivityInteraction hActivityList;
     long lNbPerso;
     int i;
 
@@ -615,18 +615,18 @@ long GAM_fn_lGetNbPersoActive()
     return lNbPerso;
 }
 
-ACP_tdxBool GAM_fn_bIsCharacterActive(struct HIE_tdstSuperObject_* hSuperObj)
+ACP_tdxBool GAM_fn_bIsCharacterActive(HIE_tdxHandleToSuperObject hSuperObj)
 {
     return (unsigned char)((hSuperObj->hFatherDyn == gp_stDynamicWorld || hSuperObj->hFatherDyn->hFatherDyn == gp_stDynamicWorld) && ((unsigned char)((((hSuperObj->ulTypeOfLinkedObject != HIE_C_ulActor) ? NULL : hSuperObj->hLinkedObject.p_stCharacter)->h_StandardGame->ucMiscFlags & GAM_C_Active) ? 1 : 0) == 1));
 }
 
-void fn_vClearDynamicHierarchy(struct HIE_tdstSuperObject_* _hSOCurrentSector)
+void fn_vClearDynamicHierarchy(HIE_tdxHandleToSuperObject _hSOCurrentSector)
 {
     signed char cCounter;
-    struct HIE_tdstSuperObject_* hNextCharacter;
+    HIE_tdxHandleToSuperObject hNextCharacter;
     int i;
     struct SECT_tdstListOfSOSectorsInActivityInteraction_* param0;
-    struct HIE_tdstSuperObject_* hCharacter;
+    HIE_tdxHandleToSuperObject hCharacter;
 
     i = 0;
     for (hCharacter = gp_stDynamicWorld->hFirstElementDyn, hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter); hCharacter != NULL; i++, hCharacter = hNextCharacter, hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hNextCharacter))
@@ -636,12 +636,12 @@ void fn_vClearDynamicHierarchy(struct HIE_tdstSuperObject_* _hSOCurrentSector)
             HIE_fn_vIsolate(hCharacter);
             if (hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType)
             {
-                struct HIE_tdstSuperObject_* hWorld = gp_stInactiveDynamicWorld;
+                HIE_tdxHandleToSuperObject hWorld = gp_stInactiveDynamicWorld;
                 LST2_M_DynamicAddHead(hWorld, hCharacter);
             }
             else
             {
-                struct HIE_tdstSuperObject_* hWorld = gp_stInactiveDynamicWorld;
+                HIE_tdxHandleToSuperObject hWorld = gp_stInactiveDynamicWorld;
                 LST2_M_DynamicAddTail(hWorld, hCharacter);
             }
         }
@@ -657,8 +657,8 @@ void fn_vClearDynamicHierarchy(struct HIE_tdstSuperObject_* _hSOCurrentSector)
 
 void fn_vDesinitInactivePerso(void)
 {
-    struct HIE_tdstSuperObject_* hCharacter;
-    struct HIE_tdstSuperObject_* hChild;
+    HIE_tdxHandleToSuperObject hCharacter;
+    HIE_tdxHandleToSuperObject hChild;
 
     for (hCharacter = gp_stInactiveDynamicWorld->hFirstElementDyn; hCharacter != NULL; hCharacter = hCharacter->hNextBrotherDyn)
     {
@@ -683,7 +683,7 @@ void fn_vDesinitInactivePerso(void)
     }
 }
 
-void GAM_vActivateActor(struct HIE_tdstSuperObject_* hActor, ACP_tdxBool _bIsAnInit)
+void GAM_vActivateActor(HIE_tdxHandleToSuperObject hActor, ACP_tdxBool _bIsAnInit)
 {
     struct tdstEngineObject_* p_stCharacter;
     struct tdstStandardGame_* p_stStandardGame;
@@ -697,13 +697,13 @@ void GAM_vActivateActor(struct HIE_tdstSuperObject_* hActor, ACP_tdxBool _bIsAnI
     {
         if (fn_ucStandardGameGetPlatFormType(M_GetMSHandle(hActor, StandardGame)))
         {
-            struct HIE_tdstSuperObject_* hWorld = gp_stDynamicWorld;
+            HIE_tdxHandleToSuperObject hWorld = gp_stDynamicWorld;
             HIE_M_vIsolate(hActor);
             HIE_M_vAddHead(hWorld, hActor);
         }
         else
         {
-            struct HIE_tdstSuperObject_* hWorld = gp_stDynamicWorld;
+            HIE_tdxHandleToSuperObject hWorld = gp_stDynamicWorld;
             HIE_M_vIsolate(hActor);
             HIE_M_vAddTail(hWorld, hActor);
         }
@@ -713,11 +713,11 @@ void GAM_vActivateActor(struct HIE_tdstSuperObject_* hActor, ACP_tdxBool _bIsAnI
 
 void GAM_fn_vUpdateDynamicHierarchy_New(void)
 {
-    struct tdstNodeMainCharacter_* hMCN;
+    MC_tdxHandleToMainCharacterNode hMCN;
     ACP_tdxBool bIsAnInit;
     ACP_tdxBool bMustRebuildSectorList;
-    struct HIE_tdstSuperObject_* hMainActor;
-    struct HIE_tdstSuperObject_* hCurrentSector;
+    HIE_tdxHandleToSuperObject hMainActor;
+    HIE_tdxHandleToSuperObject hCurrentSector;
     unsigned char ucIndex;
 
     bMustRebuildSectorList = FALSE;
@@ -769,9 +769,9 @@ void GAM_fn_vUpdateDynamicHierarchy_New(void)
     }
 }
 
-void GAM_fn_vDesactivateSectorAndNeighbours(struct HIE_tdstSuperObject_* hSectorSO)
+void GAM_fn_vDesactivateSectorAndNeighbours(HIE_tdxHandleToSuperObject hSectorSO)
 {
-    struct SECT_tdstListOfSOSectorsInActivityInteraction_* hNode;
+    SECT_tdxHandleOfElementLstActivityInteraction hNode;
     long i;
 
     SECT_fn_cSetWantedActivity(hSectorSO, SECT_C_cInactive);
@@ -779,9 +779,9 @@ void GAM_fn_vDesactivateSectorAndNeighbours(struct HIE_tdstSuperObject_* hSector
         SECT_fn_cSetWantedActivity(hNode->hPointerOfSectorSO, SECT_C_cInactive);
 }
 
-void GAM_fn_vActivateSectorAndNeighbours(struct HIE_tdstSuperObject_* hSectorSO)
+void GAM_fn_vActivateSectorAndNeighbours(HIE_tdxHandleToSuperObject hSectorSO)
 {
-    struct SECT_tdstListOfSOSectorsInActivityInteraction_* hNode;
+    SECT_tdxHandleOfElementLstActivityInteraction hNode;
     long i;
 
     SECT_fn_cSetWantedActivity(hSectorSO, SECT_C_cActive);
@@ -807,8 +807,8 @@ void GAM_fn_vUpdateActorsOfSectors(ACP_tdxBool _bIsAnInit)
 
 void GAM_fn_vRemoveActorsFromNewlyInactiveSectors(void)
 {
-    struct HIE_tdstSuperObject_* hNextCharacter;
-    struct HIE_tdstSuperObject_* hCharacter;
+    HIE_tdxHandleToSuperObject hNextCharacter;
+    HIE_tdxHandleToSuperObject hCharacter;
 
     for (hCharacter = gp_stDynamicWorld->hFirstElementDyn, hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter); hCharacter != NULL; hCharacter = hNextCharacter, hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hNextCharacter))
     {
@@ -819,13 +819,13 @@ void GAM_fn_vRemoveActorsFromNewlyInactiveSectors(void)
                 HIE_fn_vIsolate(hCharacter);
                 if (hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType)
                 {
-                    struct HIE_tdstSuperObject_* hWorld = gp_stInactiveDynamicWorld;
+                    HIE_tdxHandleToSuperObject hWorld = gp_stInactiveDynamicWorld;
                     HIE_M_vIsolate(hCharacter);
                     HIE_M_vAddHead(hWorld, hCharacter);
                 }
                 else
                 {
-                    struct HIE_tdstSuperObject_* hWorld = gp_stInactiveDynamicWorld;
+                    HIE_tdxHandleToSuperObject hWorld = gp_stInactiveDynamicWorld;
                     HIE_M_vIsolate(hCharacter);
                     HIE_M_vAddTail(hWorld, hCharacter);
                 }
@@ -837,8 +837,8 @@ void GAM_fn_vRemoveActorsFromNewlyInactiveSectors(void)
 
 void GAM_fn_vAddActorsFromNewlyActiveSectors(void)
 {
-    struct SECT_tdstListOfSOCharacters_* hCharacterList;
-    struct HIE_tdstSuperObject_* hSectorSO;
+    SECT_tdxHandleOfElementLstCharacter hCharacterList;
+    HIE_tdxHandleToSuperObject hSectorSO;
 
     for (hSectorSO = SECT_fn_hGetActiveSectorListHead(); hSectorSO != NULL; hSectorSO = SECT_fn_hGetActiveSectorListNext(hSectorSO))
     {
@@ -852,15 +852,15 @@ void GAM_fn_vAddActorsFromNewlyActiveSectors(void)
 
 void GAM_fn_vAddAlwaysActiveActors(ACP_tdxBool _bIsAnInit)
 {
-    struct HIE_tdstSuperObject_* hFixSPO;
+    HIE_tdxHandleToSuperObject hFixSPO;
     signed char cCounter;
     ACP_tdxBool bNewSector;
     ACP_tdxIndex xIndex;
     ACP_tdxIndex xFixIndex;
-    struct tdstAlwaysActiveCharacter_* hCharAlwaysActiveNode;
-    struct HIE_tdstSuperObject_** p_hGenerator;
-    struct HIE_tdstSuperObject_** p_hLastGenerator;
-    struct HIE_tdstSuperObject_* hCharacter;
+    tdxHandleToAlwaysActiveCharacterNode hCharAlwaysActiveNode;
+    HIE_tdxHandleToSuperObject *p_hGenerator;
+    HIE_tdxHandleToSuperObject *p_hLastGenerator;
+    HIE_tdxHandleToSuperObject hCharacter;
 
     cCounter = (char)g_stEngineStructure.stEngineTimer.ulTrameNumber;
     for (hCharAlwaysActiveNode = fn_hGetFirstAlwaysActiveCharNode(); hCharAlwaysActiveNode != NULL; hCharAlwaysActiveNode = fn_hGetNextAlwaysActiveCharNode(hCharAlwaysActiveNode, 1))

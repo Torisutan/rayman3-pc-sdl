@@ -65,7 +65,7 @@ int GLI_lGetVisualSetNumbertOfLOD(struct GEO_tdstVisualSet_* p_stVisualSet)
     return p_stVisualSet->xNbLodDefinitions;
 }
 
-struct GEO_tdstGeometricObject_* GLI_hGetVisualSetGeometricForADistance(struct GEO_tdstVisualSet_* p_stVSE, MTH_tdxReal xThreshold)
+ACP_tdxHandleOfObject GLI_hGetVisualSetGeometricForADistance(struct GEO_tdstVisualSet_* p_stVSE, MTH_tdxReal xThreshold)
 {
     long i;
 
@@ -203,14 +203,14 @@ void GLI_lSendVisualSetToViewport2(struct GLD_tdstViewportAttributes_ *p_stVpt, 
     }
 }
 
-ACP_tdxHandleToRadiosity GLI_hGetRLI(struct GEO_tdstVisualSet_* hVisualSet, unsigned char ucIndex)
+ACP_tdxHandleToRadiosity GLI_hGetRLI(GEO_tdxHandleToVisualSet hVisualSet, unsigned char ucIndex)
 {
     if (ucIndex < hVisualSet->lNumberOfRLI)
         return hVisualSet->d_hRLI[ucIndex];
     return NULL;
 }
 
-void* GLI_hComputeBlendRLI(struct GEO_tdstVisualSet_* hVisualSet, unsigned char ucIndex1, unsigned char ucIndex2, short xNumISILOD, MTH_tdxReal xPercent)
+void* GLI_hComputeBlendRLI(GEO_tdxHandleToVisualSet hVisualSet, unsigned char ucIndex1, unsigned char ucIndex2, short xNumISILOD, MTH_tdxReal xPercent)
 {
     if ((ucIndex1 < hVisualSet->lNumberOfRLI) && (ucIndex2 < hVisualSet->lNumberOfRLI))
         return ISI_hComputeBlendRLI(hVisualSet->d_hRLI[ucIndex1], hVisualSet->d_hRLI[ucIndex2], xNumISILOD, xPercent);

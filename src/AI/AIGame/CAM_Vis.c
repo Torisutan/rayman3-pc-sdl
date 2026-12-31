@@ -51,11 +51,11 @@ __inline MTH_tdxReal MTH3D_xVectorGap(struct MTH3D_tdstVector_* _p_stA, struct M
     return MTH_xSqrt(xResult);
 }
 
-signed char CAM_fn_cIsSectorInCollisionList(struct HIE_tdstSuperObject_*	_hFirstSector, struct HIE_tdstSuperObject_* _hTestSector)
+signed char CAM_fn_cIsSectorInCollisionList(HIE_tdxHandleToSuperObject _hFirstSector, HIE_tdxHandleToSuperObject _hTestSector)
 {
 
 	int												i;
-	struct SECT_tdstListOfSOSectorsInCollisionInteraction_*	hList;
+	SECT_tdxHandleOfElementLstCollisionInteraction hList;
 
 	SECT_M_ForEachCollisionNodeInCollisionInteractionList(_hFirstSector, hList, i)
 	{
@@ -69,19 +69,19 @@ signed char CAM_fn_cSendSegmentInDynamicWorld
 (
 	struct MTH3D_tdstVector_			*_p_stSource,
 	struct MTH3D_tdstVector_			*_p_stDest,
-	struct HIE_tdstSuperObject_*  _hSector,
-	struct HIE_tdstSuperObject_*  _hCamera,
-	struct tdstCineinfo_*  _hCineinfo
+	HIE_tdxHandleToSuperObject _hSector,
+	HIE_tdxHandleToSuperObject _hCamera,
+	MS_tdxHandleToCineinfo _hCineinfo
 )
 {
 
 	long								j;
-	struct SECT_tdstListOfSOCharacters_* hCharacterList;
-	struct HIE_tdstSuperObject_*			hTreatCharacter;
+	SECT_tdxHandleOfElementLstCharacter hCharacterList;
+	HIE_tdxHandleToSuperObject hTreatCharacter;
 	unsigned char						ucCameraPriority;
 	struct MTH3D_tdstVector_					stTempVector;
-	struct tdstCollSet_*				hCollset;
-	struct tdstStandardGame_*			hStdGame;
+	MS_tdxHandleToCollSet hCollset;
+	MS_tdxHandleToStandardGame hStdGame;
 
 	ucCameraPriority = CS_fn_ucGetCharacterPriority(M_GetMSHandle(_hCamera, CollSet));
 	MTH3D_M_vSubVector(&stTempVector, _p_stDest, _p_stSource);
@@ -123,21 +123,21 @@ signed char CAM_fn_cSendSegment
 	struct CAM_tdstUpdateCamera_	*_p_stStruct,
 	struct MTH3D_tdstVector_		*_p_stSource,
 	struct MTH3D_tdstVector_		*_p_stDest,
-	struct tdstCineinfo_*	_hCineinfo
+	MS_tdxHandleToCineinfo _hCineinfo
 )
 {
 
 	struct MTH3D_tdstVector_								stTempVector;
 	int												i;
-	struct tdstSectInfo_*							hPersoCineinfo;
-	struct tdstSectInfo_*							hCamCineinfo;
-	struct SECT_tdstListOfSOSectorsInCollisionInteraction_*	hList;
+	MS_tdxHandleToSectInfo hPersoCineinfo;
+	MS_tdxHandleToSectInfo hCamCineinfo;
+	SECT_tdxHandleOfElementLstCollisionInteraction hList;
 	struct MTH3D_tdstVector_								stSource, stDest;
-	struct HIE_tdstSuperObject_*						hPersoTargeted;
-	struct HIE_tdstSuperObject_*						hCamera;
-	struct HIE_tdstSuperObject_*						hCurrentSectorPerso;
-	struct HIE_tdstSuperObject_*						hCurrentSectorCamera;
-	struct HIE_tdstSuperObject_*						hSectorInCollision;
+	HIE_tdxHandleToSuperObject hPersoTargeted;
+	HIE_tdxHandleToSuperObject hCamera;
+	HIE_tdxHandleToSuperObject hCurrentSectorPerso;
+	HIE_tdxHandleToSuperObject hCurrentSectorCamera;
+	HIE_tdxHandleToSuperObject hSectorInCollision;
 	signed char											cVisibilityWithDynWorld;
 
 	if(MTH3D_M_bEqualVector(_p_stSource, _p_stDest))
@@ -330,7 +330,7 @@ struct MTH3D_tdstVector_		*_p_stTargetPos,
 MTH_tdxReal				_xRadiusCamera,
 MTH_tdxReal				_xRadiusTarget,
 long					_lNbRay,
-struct tdstCineinfo_*	_hCineinfo
+MS_tdxHandleToCineinfo _hCineinfo
 )
 {
 

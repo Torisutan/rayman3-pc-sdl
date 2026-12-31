@@ -32,11 +32,11 @@ float agoXParam;
 int agoType;
 unsigned short ui_BCPindexWrite;
 unsigned short ui_BCPindexRead;
-struct GLI_tdstMaterial_* LNK_g_a3_hVisualMaterial[3];
+ACP_tdxHandleOfMaterial LNK_g_a3_hVisualMaterial[3];
 struct MTH3D_tdstVector_ vNullVector;
 
 /* the end of the link that hangs at an actor */
-__inline void LNK_vSetEnd(struct LinkActorType_* p_link, int iCutPoint, struct HIE_tdstSuperObject_* hSPO, MTH_tdxReal xHeight)
+__inline void LNK_vSetEnd(struct LinkActorType_* p_link, int iCutPoint, HIE_tdxHandleToSuperObject hSPO, MTH_tdxReal xHeight)
 {
     MTH3D_M_vCopyVector(&p_link->a_Cutpoint[iCutPoint].Position, &hSPO->hGlobalMatrix->stTransformMatrix.stCol_3);
     p_link->a_Cutpoint[iCutPoint].Position.xZ += xHeight;
@@ -285,7 +285,7 @@ struct tdstNodeInterpret_* LNK_fn_p_DoBehaviour(struct HIE_tdstSuperObject_* p_S
 struct tdstNodeInterpret_* LNK_fn_p_Kill(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     struct LinkActorType_* p_link;
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     enum tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
 
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
@@ -304,7 +304,7 @@ struct tdstNodeInterpret_* LNK_fn_p_Kill(struct HIE_tdstSuperObject_* p_SuperObj
 
 struct tdstNodeInterpret_* LNK_fn_p_GetNoCutPoints(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     struct LinkActorType_* p_link;
     unsigned short uwNb;
     enum tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
@@ -320,7 +320,7 @@ struct tdstNodeInterpret_* LNK_fn_p_GetNoCutPoints(struct HIE_tdstSuperObject_* 
 struct tdstNodeInterpret_* LNK_fn_p_GetCutPoint(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     enum tdeFuncId_ eFuncId;
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     struct tdstGetSetParam_ stValue;
     unsigned short i;
     struct LinkActorType_* p_link;
@@ -355,7 +355,7 @@ struct tdstNodeInterpret_* LNK_fn_p_SetGaugeSpeed(struct HIE_tdstSuperObject_* p
 {
     struct LinkActorType_* p_link;
     struct tdstGetSetParam_ stValue;
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
@@ -371,7 +371,7 @@ struct tdstNodeInterpret_* LNK_fn_SetLaunchSpeed(struct HIE_tdstSuperObject_* p_
 {
     struct LinkActorType_* p_link;
     struct tdstGetSetParam_ stValue;
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
@@ -388,7 +388,7 @@ struct tdstNodeInterpret_* LNK_fn_SetFlagStraight(struct HIE_tdstSuperObject_* p
 {
     struct LinkActorType_* p_link;
     struct tdstGetSetParam_ stValue;
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
@@ -403,7 +403,7 @@ struct tdstNodeInterpret_* LNK_fn_SetFlagStraight(struct HIE_tdstSuperObject_* p
 
 struct tdstNodeInterpret_* LNK_fn_SetUnlaunch(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     struct LinkActorType_* p_link;
     enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
 
@@ -418,7 +418,7 @@ struct tdstNodeInterpret_* LNK_fn_SetUnlaunch(struct HIE_tdstSuperObject_* p_Sup
 struct tdstNodeInterpret_* LNK_fn_p_FollowLinkDirection(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     enum tdeFuncId_ eFuncId;
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     unsigned char cp;
     struct MTH3D_tdstVector_ vDirection;
     MTH_tdxReal xNorm;
@@ -473,7 +473,7 @@ struct tdstNodeInterpret_* LNK_fn_p_FollowLinkDirection(struct HIE_tdstSuperObje
     return p_stTree;
 }
 
-struct LinkActorType_* fn_p_NewLink(struct HIE_tdstSuperObject_* hSPO)
+struct LinkActorType_* fn_p_NewLink(HIE_tdxHandleToSuperObject hSPO)
 {
     unsigned char k;
 
@@ -489,7 +489,7 @@ struct LinkActorType_* fn_p_NewLink(struct HIE_tdstSuperObject_* hSPO)
     return NULL;
 }
 
-struct LinkActorType_* fn_p_SPO2Link(struct HIE_tdstSuperObject_* hSPO)
+struct LinkActorType_* fn_p_SPO2Link(HIE_tdxHandleToSuperObject hSPO)
 {
     unsigned char k;
 
@@ -1101,7 +1101,7 @@ struct tdstNodeInterpret_* LNK_fn_SetSendDataRate(struct HIE_tdstSuperObject_* p
 {
     struct LinkActorType_* p_link;
     struct tdstGetSetParam_ stValue;
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
@@ -1122,7 +1122,7 @@ struct tdstNodeInterpret_* LNK_fn_SetSendStatusPeriod(struct HIE_tdstSuperObject
     struct LinkActorType_* p_link;
     struct tdstGetSetParam_ stValue;
     unsigned int k;
-    struct HIE_tdstSuperObject_* hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);

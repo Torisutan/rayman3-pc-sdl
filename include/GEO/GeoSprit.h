@@ -1,5 +1,6 @@
 #ifndef __GEO_GEOSPRIT_H__
 #define __GEO_GEOSPRIT_H__
+#include "HDL.h"
 #include "acp_base.h"
 #include "MTH/MTH_Real.h"
 
@@ -12,7 +13,7 @@ struct GEO_tdstSprite_ {
     MTH_tdxReal * d_xThresholds;
     struct MTH2D_tdstVector_* d_xSizeOfSprite;
     struct MTH2D_tdstVector_* d_xDisplacementOfSprite;
-    struct GLI_tdstMaterial_** d_hVisualMaterial;
+    ACP_tdxHandleOfMaterial *d_hVisualMaterial;
 };
 
 #define GEO_C_lSpriteDrawDisable       4

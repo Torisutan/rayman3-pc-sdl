@@ -1,6 +1,7 @@
 #ifndef __GEO_GEO_ED_GEOOBJED_H__
 #define __GEO_GEO_ED_GEOOBJED_H__
 
+#include "HDL.h"
 #include "acp_base.h"
 #include "MTH/MTH3d.h"
 
@@ -11,7 +12,7 @@ struct GEO_tdstEdge_ {
     struct MTH3D_tdstVector_ st_VectorPoints[2];
 };
 
-struct GEO_tdstGeometricObject_* GEO_hAllocTMPGeometricObject(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements);
-void GEO_vCreateTMPGeometricObjectWithEdges(struct GEO_tdstGeometricObject_** p_hObject, ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements, ACP_tdxIndex xNbEdges);
+ACP_tdxHandleOfObject GEO_hAllocTMPGeometricObject(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements);
+void GEO_vCreateTMPGeometricObjectWithEdges(ACP_tdxHandleOfObject *p_hObject, ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements, ACP_tdxIndex xNbEdges);
 
 #endif

@@ -25,9 +25,9 @@ void fn_vFreeLevelAllowedMemory(void)
     HMU_fn_vSetMemoriesInFixMode();
 }
 
-struct tdstBrain_* __cdecl fn_h_BrainRealAlloc(void)
+MS_tdxHandleToBrain __cdecl fn_h_BrainRealAlloc(void)
 {
-    struct tdstBrain_* h_Brain;
+    MS_tdxHandleToBrain h_Brain;
 
     h_Brain = (struct tdstBrain_*)M_p_GameMallocInHLM(fn_ulBrainSizeOf());
     fn_vFirstInitBrain(h_Brain);

@@ -33,15 +33,15 @@ __inline MTH_tdxReal CAM_xAbs(MTH_tdxReal _xValue)
 }
 
 struct tdstNodeInterpret_ *CAM_fn_p_stUpdatePosition(
-    struct HIE_tdstSuperObject_ *_hSuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+    HIE_tdxHandleToSuperObject _hSuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
 {
-    struct tdstCineinfo_      *hCineinfo;
+    MS_tdxHandleToCineinfo hCineinfo;
     struct CAM_tdstUpdateCamera_        stStruct;
-    struct tdstDynam_         *h_Dynam;
+    MS_tdxHandleToDynam h_Dynam;
     struct DNM_stDynamics            *p_stDynamics;
 
     enum tdeProcedureId_        eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
-    struct HIE_tdstSuperObject_         *hNewSuperObjPerso;
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), _hSuperObjPerso, &hNewSuperObjPerso);
 
@@ -84,7 +84,7 @@ struct tdstNodeInterpret_ *CAM_fn_p_stUpdatePosition(
     return (p_stTree);
 }
 
-void CAM_fn_vChangeARealParameter(struct tdstCineinfo_* _hCineInfo, MTH_tdxReal * _p_xInitialValue, MTH_tdxReal * _p_xCurrentValue, MTH_tdxReal * _p_xVisibilityValue, MTH_tdxReal * _p_xWorkValue, int _lTypeOfChange, int _lChangingMode, MTH_tdxReal _xValue)
+void CAM_fn_vChangeARealParameter(MS_tdxHandleToCineinfo _hCineInfo, MTH_tdxReal * _p_xInitialValue, MTH_tdxReal * _p_xCurrentValue, MTH_tdxReal * _p_xVisibilityValue, MTH_tdxReal * _p_xWorkValue, int _lTypeOfChange, int _lChangingMode, MTH_tdxReal _xValue)
 {
     MTH_tdxReal xActualValue = 0.0f;
 
@@ -116,9 +116,9 @@ void CAM_fn_vChangeARealParameter(struct tdstCineinfo_* _hCineInfo, MTH_tdxReal 
     }
 }
 
-void CAM_fn_vActivateCamera(struct tdstCineinfo_* _hCineInfo, int _lTypeOfChange, ACP_tdxBool _bActive)
+void CAM_fn_vActivateCamera(MS_tdxHandleToCineinfo _hCineInfo, int _lTypeOfChange, ACP_tdxBool _bActive)
 {
-    struct tdstInternalStructurCineinfo_* hCineInfoTest;
+    MS_tdxHandleToInternalCineinfo hCineInfoTest;
     struct tdstInternalStructurCineinfo_* param0;
 
     if (_lTypeOfChange == CAM_C_lChangeWork)
@@ -157,7 +157,7 @@ void CAM_fn_vActivateCamera(struct tdstCineinfo_* _hCineInfo, int _lTypeOfChange
 
 void CAM_fn_vChangeAVectorParameter
 (
-	struct tdstCineinfo_*		_hCineInfo,
+	MS_tdxHandleToCineinfo _hCineInfo,
 	struct MTH3D_tdstVector_			*_p_stInitialValue,
 	struct MTH3D_tdstVector_			*_p_stCurrentValue,
 	struct MTH3D_tdstVector_			*_p_stVisibilityValue,
@@ -209,8 +209,8 @@ void CAM_fn_vChangeAVectorParameter
 
 struct tdstNodeInterpret_* CAM_fn_p_stChangeVectorParameter(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    struct tdstCineinfo_* hCineInfo;
-    struct HIE_tdstSuperObject_* hCamera;
+    MS_tdxHandleToCineinfo hCineInfo;
+    HIE_tdxHandleToSuperObject hCamera;
     int lChangingMode;
     int lTypeOfChange;
     struct tdstGetSetParam_ stValue;
@@ -259,8 +259,8 @@ struct tdstNodeInterpret_* CAM_fn_p_stChangeVectorParameter(struct HIE_tdstSuper
 
 struct tdstNodeInterpret_* CAM_fn_p_stChangeRealParameter(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    struct tdstCineinfo_* hCineInfo;
-    struct HIE_tdstSuperObject_* hCamera;
+    MS_tdxHandleToCineinfo hCineInfo;
+    HIE_tdxHandleToSuperObject hCamera;
     MTH_tdxReal xValue;
     int lChangingMode;
     int lTypeOfChange;
@@ -413,10 +413,10 @@ struct tdstNodeInterpret_* CAM_fn_p_stChangeRealParameter(struct HIE_tdstSuperOb
 
 struct tdstNodeInterpret_* CAM_fn_p_stChangeTgtPerso(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    struct tdstCineinfo_* hCineInfo;
-    struct tdstInternalStructurCineinfo_* hCineInfoCurrent;
-    struct HIE_tdstSuperObject_* hCamera;
-    struct HIE_tdstSuperObject_* hNewSuperObjectTargeted;
+    MS_tdxHandleToCineinfo hCineInfo;
+    MS_tdxHandleToInternalCineinfo hCineInfoCurrent;
+    HIE_tdxHandleToSuperObject hCamera;
+    HIE_tdxHandleToSuperObject hNewSuperObjectTargeted;
     int lChangingMode;
     int lTypeOfChange;
     struct tdstGetSetParam_ stValue;
@@ -473,11 +473,11 @@ struct tdstNodeInterpret_* CAM_fn_p_stChangeTgtPerso(struct HIE_tdstSuperObject_
 
 struct tdstNodeInterpret_* CAM_fn_p_stChangeSecondTgtPerso(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    struct tdstCineinfo_* hCineInfo;
+    MS_tdxHandleToCineinfo hCineInfo;
     MTH_tdxReal xRatio;
-    struct tdstInternalStructurCineinfo_* hCineInfoCurrent;
-    struct HIE_tdstSuperObject_* hNewSuperObjectTargeted;
-    struct HIE_tdstSuperObject_* hCamera;
+    MS_tdxHandleToInternalCineinfo hCineInfoCurrent;
+    HIE_tdxHandleToSuperObject hNewSuperObjectTargeted;
+    HIE_tdxHandleToSuperObject hCamera;
     struct tdstGetSetParam_ stValue;
     int lChangingMode;
     int lTypeOfChange;
@@ -531,13 +531,13 @@ struct tdstNodeInterpret_* CAM_fn_p_stChangeSecondTgtPerso(struct HIE_tdstSuperO
 
 struct tdstNodeInterpret_* CAM_fn_p_stChangeChannel(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    struct tdstCineinfo_* hCineInfo;
-    struct tdstInternalStructurCineinfo_* hCineInfoCurrent;
+    MS_tdxHandleToCineinfo hCineInfo;
+    MS_tdxHandleToInternalCineinfo hCineInfoCurrent;
     int lChangingMode;
     int lTypeOfChange;
     signed char cChannelNumber;
     struct tdstGetSetParam_ stValue;
-    struct HIE_tdstSuperObject_* hCamera;
+    HIE_tdxHandleToSuperObject hCamera;
     enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
@@ -581,8 +581,8 @@ struct tdstNodeInterpret_ *__cdecl CAM_fn_p_stActivate(
     struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
 {
 
-    struct tdstCineinfo_*  hCineInfo;
-    struct HIE_tdstSuperObject_    *hCamera;
+    MS_tdxHandleToCineinfo hCineInfo;
+    HIE_tdxHandleToSuperObject hCamera;
     struct tdstGetSetParam_      stValue;
     ACP_tdxBool             bActive;
     long                    lTypeOfChange;
@@ -613,10 +613,10 @@ struct tdstNodeInterpret_* CAM_fn_p_stAssociateViewport(struct HIE_tdstSuperObje
     struct tdstGetSetParam_ stValue;
     int lViewport;
     int lDeactived;
-    struct tdstCineinfo_* hNewCineInfo;
-    struct tdstCineinfo_* hOldCineInfo;
-    struct HIE_tdstSuperObject_* hNewCamera;
-    struct HIE_tdstSuperObject_* hOldCamera;
+    MS_tdxHandleToCineinfo hNewCineInfo;
+    MS_tdxHandleToCineinfo hOldCineInfo;
+    HIE_tdxHandleToSuperObject hNewCamera;
+    HIE_tdxHandleToSuperObject hOldCamera;
 
     hNewCineInfo = NULL;
     hOldCineInfo = NULL;
@@ -662,8 +662,8 @@ struct tdstNodeInterpret_* CAM_fn_p_stAssociateViewport(struct HIE_tdstSuperObje
 
 struct tdstNodeInterpret_* CAM_fn_p_stSetIAFlags(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    struct tdstCineinfo_* hCineInfo;
-    struct HIE_tdstSuperObject_* hCamera;
+    MS_tdxHandleToCineinfo hCineInfo;
+    HIE_tdxHandleToSuperObject hCamera;
     int lTypeOfChange;
     int lChangingMode;
     unsigned short uwFlag;
@@ -770,8 +770,8 @@ struct tdstNodeInterpret_* CAM_fn_p_stSetIAFlags(struct HIE_tdstSuperObject_* p_
 
 struct tdstNodeInterpret_* CAM_fn_p_stSetDNMFlags(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    struct tdstCineinfo_* hCineInfo;
-    struct HIE_tdstSuperObject_* hCamera;
+    MS_tdxHandleToCineinfo hCineInfo;
+    HIE_tdxHandleToSuperObject hCamera;
     int lTypeOfChange;
     int lChangingMode;
     unsigned short uwFlag;
@@ -888,8 +888,8 @@ struct tdstNodeInterpret_* CAM_fn_p_stSetDNMFlags(struct HIE_tdstSuperObject_* p
 
 struct tdstNodeInterpret_* CAM_fn_p_stShowInfo(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    struct tdstCineinfo_* hCineInfo;
-    struct HIE_tdstSuperObject_* hCamera;
+    MS_tdxHandleToCineinfo hCineInfo;
+    HIE_tdxHandleToSuperObject hCamera;
     struct tdstGetSetParam_ stValue;
     enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
 
@@ -907,8 +907,8 @@ struct tdstNodeInterpret_* CAM_fn_p_stShowInfo(struct HIE_tdstSuperObject_* p_Su
 struct tdstNodeInterpret_ *__cdecl CAM_fn_p_stChangeConstants(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
 {
 
-    struct tdstCineinfo_*		hCineInfo;
-	struct HIE_tdstSuperObject_			*hCamera;
+    MS_tdxHandleToCineinfo hCineInfo;
+	HIE_tdxHandleToSuperObject hCamera;
 	long				lMode;
 	MTH_tdxReal					xVal;
 
@@ -1007,8 +1007,8 @@ struct tdstNodeInterpret_* CAM_fn_p_stConstants(struct HIE_tdstSuperObject_* p_S
 
 struct tdstNodeInterpret_* CAM_fn_p_stSetForce(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    struct tdstCineinfo_          *hCineInfo;
-    struct HIE_tdstSuperObject_             *hCamera;
+    MS_tdxHandleToCineinfo hCineInfo;
+    HIE_tdxHandleToSuperObject hCamera;
     long                            lChangingMode;
     long                            lTypeOfChange;
     struct tdstGetSetParam_              stValue;
@@ -1080,7 +1080,7 @@ struct tdstNodeInterpret_* CAM_fn_p_stSetForce(struct HIE_tdstSuperObject_* p_Su
 
 struct tdstNodeInterpret_* CAM_fn_p_stReset(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    struct HIE_tdstSuperObject_* hCamera;
+    HIE_tdxHandleToSuperObject hCamera;
     enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
@@ -1092,8 +1092,8 @@ struct tdstNodeInterpret_* CAM_fn_p_stReset(struct HIE_tdstSuperObject_* p_Super
 
 struct tdstNodeInterpret_* CAM_fn_p_stForceBestPos(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    struct HIE_tdstSuperObject_* hCamera;
-    struct tdstCineinfo_* hCineinfo;
+    HIE_tdxHandleToSuperObject hCamera;
+    MS_tdxHandleToCineinfo hCineinfo;
     struct CAM_tdstUpdateCamera_ stStruct;
     enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
 
@@ -1125,8 +1125,8 @@ struct tdstNodeInterpret_* CAM_fn_p_stForceBestPos(struct HIE_tdstSuperObject_* 
 
 struct tdstNodeInterpret_* CAM_fn_p_stForceNormalState(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    struct tdstCineinfo_* hCineinfo;
-    struct HIE_tdstSuperObject_* hCamera;
+    MS_tdxHandleToCineinfo hCineinfo;
+    HIE_tdxHandleToSuperObject hCamera;
     enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
@@ -1145,16 +1145,16 @@ struct tdstNodeInterpret_* CAM_fn_p_stForceNormalState(struct HIE_tdstSuperObjec
 struct tdstNodeInterpret_ *CAM_fn_p_stForceMovingOnRail(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
 {
 
-	struct HIE_tdstSuperObject_*	hCamera;
-    struct tdstCineinfo_*		hCineinfo;
+	HIE_tdxHandleToSuperObject hCamera;
+    MS_tdxHandleToCineinfo hCineinfo;
  	struct CAM_tdstUpdateCamera_		stStruct;
 	long						lCurrentIndex;
 	long						lNbWp;
-	struct WP_tdstWayPoint_*				hWayPoint;
-	struct WP_tdstWayPoint_*				hNextWayPoint =  NULL;
-	struct WP_tdstWayPoint_*				hPreviousWayPoint = NULL;
-	struct WP_tdstWayPoint_*				hOldPreviousWayPoint = NULL;
-	struct tdstMSWay_*			h_MSWay;
+	WP_tdhWayPoint hWayPoint;
+	WP_tdhWayPoint hNextWayPoint =  NULL;
+	WP_tdhWayPoint hPreviousWayPoint = NULL;
+	WP_tdhWayPoint hOldPreviousWayPoint = NULL;
+	MS_tdxHandleToMSWay h_MSWay;
 	struct MTH3D_tdstVector_			stTargetPosition;
 	struct MTH3D_tdstVector_			stWpPosition;
 	struct MTH3D_tdstVector_			stPreviousWpPosition;
@@ -1379,8 +1379,8 @@ struct tdstNodeInterpret_* CAM_fn_p_stCameraMode(struct HIE_tdstSuperObject_* p_
 struct tdstNodeInterpret_* CAM_fn_p_stCameraSetTransparencyFlag(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstGetSetParam_ stValue;
-    struct tdstCineinfo_* hCineinfo;
-    struct HIE_tdstSuperObject_* hCamera;
+    MS_tdxHandleToCineinfo hCineinfo;
+    HIE_tdxHandleToSuperObject hCamera;
     enum tdeProcedureId_ eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
@@ -1394,12 +1394,12 @@ struct tdstNodeInterpret_* CAM_fn_p_stCameraSetTransparencyFlag(struct HIE_tdstS
     return p_stTree;
 }
 
-struct tdstNodeInterpret_ *CAM_fn_p_stUpdatePosition2(struct HIE_tdstSuperObject_ *_hSuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
+struct tdstNodeInterpret_ *CAM_fn_p_stUpdatePosition2(HIE_tdxHandleToSuperObject _hSuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
 {
-	struct tdstCineinfo_ *hCineinfo;
-	struct tdstDynam_ *hDynam;
+	MS_tdxHandleToCineinfo hCineinfo;
+	MS_tdxHandleToDynam hDynam;
 	struct MTH3D_tdstVector_ stVertical, stHorizontal, stSight;
-	struct MAT_tdstTransformation_ *hLocal, *hGlobal;
+	POS_tdxHandleToPosition hLocal, hGlobal;
 
 	hCineinfo = M_GetMSHandle(_hSuperObjPerso, Cineinfo);
 	hLocal = _hSuperObjPerso->hLocalMatrix;

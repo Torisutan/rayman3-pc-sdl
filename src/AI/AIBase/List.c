@@ -9,7 +9,7 @@
 #include "HMU.h"
 #include "AIMacros.h"
 
-struct HIE_tdstSuperObject_ *g_a_hPersoInZone[256];
+HIE_tdxHandleToSuperObject g_a_hPersoInZone[256];
 
 struct tdstNodeInterpret_* fn_p_stEvalSubRoutine(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue, struct tdstMacro_* p_stMacro)
 {
@@ -102,7 +102,7 @@ signed char fn_bFindModelInList(struct tdstList_* p_List, struct AI_tdstAIModel_
     return (char)(ucPosition < p_List->ucNbElt);
 }
 
-signed char fn_bFindFamilyInList(struct tdstList_* p_List, struct tdstFamilyList_* hFamily)
+signed char fn_bFindFamilyInList(struct tdstList_* p_List, tdxHandleToFamilyList hFamily)
 {
     unsigned char ucPosition;
 
@@ -148,12 +148,12 @@ void fn_vDeletePersoAtPositionInList(struct tdstList_* p_List, unsigned char ucP
         Erm_fn_v_UpdateLastError(67, g_ucAIModuleId, 0, 16, -1, 255, 255, NULL);
 }
 
-void fn_vSortListByFamily(struct tdstList_* p_List, struct tdstFamilyList_* hFamily)
+void fn_vSortListByFamily(struct tdstList_* p_List, tdxHandleToFamilyList hFamily)
 {
     unsigned char ucI;
     unsigned char ucJ;
-    struct HIE_tdstSuperObject_** p_hSupObjElt;
-    struct HIE_tdstSuperObject_* hSupObjElt;
+    HIE_tdxHandleToSuperObject *p_hSupObjElt;
+    HIE_tdxHandleToSuperObject hSupObjElt;
 
     ucJ = 0;
     p_hSupObjElt = (struct HIE_tdstSuperObject_**)HMU_fn_p_vMalloc(p_List->ucNbElt * sizeof(struct HIE_tdstSuperObject_*), 1);   /* FIX(BUGS.md#1) */
@@ -175,9 +175,9 @@ void fn_vSortListByFamily(struct tdstList_* p_List, struct tdstFamilyList_* hFam
 
 void fn_vSortListByModel(struct tdstList_* p_stList, struct AI_tdstAIModel_* _p_stModel)
 {
-    struct HIE_tdstSuperObject_* hPerso;
+    HIE_tdxHandleToSuperObject hPerso;
     unsigned char ucPos;
-    struct HIE_tdstSuperObject_** p_hSupObjElt;
+    HIE_tdxHandleToSuperObject *p_hSupObjElt;
     unsigned char ucI;
     unsigned char ucJ;
 
@@ -264,7 +264,7 @@ void fn_vDiffList(struct tdstList_* p_ListA, struct tdstList_* p_ListB, struct t
 void fn_vAddList (struct tdstList_ *p_ListA, struct tdstList_ *p_ListB)
 {
     unsigned char ucA, ucB, ucSizeA;
-    struct HIE_tdstSuperObject_* hPerso;
+    HIE_tdxHandleToSuperObject hPerso;
 
     ucSizeA = p_ListA->ucNbElt;
     for (ucB = 0; ucB < p_ListB->ucNbElt; ucB++)
@@ -358,7 +358,7 @@ struct tdstNodeInterpret_ * fn_p_stListSelect(struct tdstList_ * p_List, signed 
 {
     struct HIE_tdstSuperObject_* *p_p_stPerso;
     struct tdstList_ stWorkList;
-    struct HIE_tdstSuperObject_* a_hWorkElt[UCHAR_MAX];
+    HIE_tdxHandleToSuperObject a_hWorkElt[UCHAR_MAX];
     signed char b_cCondResult;
     struct tdstNodeInterpret_ * p_stTreeSv = p_stTree;
     struct tdstGetSetParam_ stParam;

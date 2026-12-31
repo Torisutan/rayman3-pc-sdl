@@ -1,6 +1,7 @@
 #ifndef __GAM_MICROS_H__
 #define __GAM_MICROS_H__
 
+#include "HDL.h"
 #include "GAM/GameMenu2D/SoundMenu2D.h"
 
 struct HIE_tdstSuperObject_;
@@ -9,8 +10,8 @@ struct _RollOffParam;
 struct _stVector;
 
 struct LST2_tdstAnchorToSECT_tdxHandleOfElementLstSoundInteractionOpt {
-    struct SECT_tdstListOfSOSectorsInSoundInteraction_* hFirstElementSLk;
-    struct SECT_tdstListOfSOSectorsInSoundInteraction_* hLastElementSLk;
+    SECT_tdxHandleOfElementLstSoundInteraction hFirstElementSLk;
+    SECT_tdxHandleOfElementLstSoundInteraction hLastElementSLk;
     int lNumberOfElementsSLk;
 };
 
@@ -39,7 +40,7 @@ int fn_bObjectTypeVoiceInfo(int s32_ObjectId, int s32_Unused, char* pch_String, 
 int fn_bRetObjectLinkBisNull(int s32_ObjectId, int s32_MicroId, int s32_InfoId);
 long fn_bRetObjectLinkNull(long s32_ObjectId, long s32_MicroId);
 int fn_bRetObjectRollOffNull(int s32_Unused0, int s32_Unused1, struct _RollOffParam* pst_RollOff);
-struct HIE_tdstSuperObject_* fn_hGetSuperObjectActorHandle(int s32_ObjectId);
+HIE_tdxHandleToSuperObject fn_hGetSuperObjectActorHandle(int s32_ObjectId);
 void fn_s32ObjectTypeAnimationExtraCoef(long s32_ObjectId, union _SND_tduRefEvt u_RefEvt, long* pr_Pitch, long* pr_Pan, long* pr_Vol);
 long fn_s32ObjectTypeAnimationSwitch(long s32_ObjectId, long s32_InfoId);
 long fn_s32ObjectTypeAnimationVX(long s32_ObjectId);

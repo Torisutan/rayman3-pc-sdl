@@ -78,7 +78,7 @@ void fn_vSetFieldType0To255(struct tdstGetSetParam_* p_stGetSetParam)
     fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam);
 }
 
-unsigned char fn_ucSetFieldValue(enum tdeFieldId_ eFieldId, struct HIE_tdstSuperObject_* hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
+unsigned char fn_ucSetFieldValue(enum tdeFieldId_ eFieldId, HIE_tdxHandleToSuperObject hSuperObjPerso, struct tdstGetSetParam_* p_stGetSetParam)
 {
     void (*p_fn_vSetFieldTypeFunction)(struct tdstGetSetParam_*);
     unsigned char (*p_fn_cSetFieldFunction)(struct HIE_tdstSuperObject_*, struct tdstGetSetParam_*);
@@ -122,7 +122,7 @@ void fn_vGetFieldType0To255(struct tdstGetSetParam_* p_stGetSetParam)
     }
 }
 
-unsigned char fn_ucGetFieldValue(enum tdeFieldId_ eFieldId, struct HIE_tdstSuperObject_ *hSuperObjPerso, struct tdstGetSetParam_ *p_stGetSetParam)
+unsigned char fn_ucGetFieldValue(enum tdeFieldId_ eFieldId, HIE_tdxHandleToSuperObject hSuperObjPerso, struct tdstGetSetParam_ *p_stGetSetParam)
 {
     enum tdeFieldTypeId_ eFieldType=fn_eGetEngineFieldType(eFieldId);
 	tdp_fn_cGetFunctionPtr p_fn_cGetFieldFunction=fn_p_fn_pGetFieldGetFunctionPtr(eFieldId);

@@ -19,7 +19,7 @@
 
 
 unsigned char g_ucSCTModuleId = C_ucModuleNotInitialized;
-__inline int SECT_M_bIsInBorderBox(struct MTH3D_tdstVector_* _p_stPosition, struct SECT_tdstSector_* _hSector)
+__inline int SECT_M_bIsInBorderBox(struct MTH3D_tdstVector_* _p_stPosition, SECT_tdxHandleOfSectorObject _hSector)
 {
     struct MTH3D_tdstVector_ stMin;
     struct MTH3D_tdstVector_ stMax;
@@ -34,57 +34,57 @@ __inline int SECT_M_bIsInBorderBox(struct MTH3D_tdstVector_* _p_stPosition, stru
     return 1;
 }
 
-void SECT_fn_vSetHandleOfLightsInDNMLightsList(struct SECT_tdstListOfDNMLights_* hDNMLightsElement, GLI_tdxHandleToLight hDNMLights)
+void SECT_fn_vSetHandleOfLightsInDNMLightsList(SECT_tdxHandleOfElementLstDNMLights hDNMLightsElement, GLI_tdxHandleToLight hDNMLights)
 {
     hDNMLightsElement->hDNMLights = hDNMLights;
 }
 
-void SECT_fn_vIsolateCharListNode(struct SECT_tdstListOfSOCharacters_* hNode)
+void SECT_fn_vIsolateCharListNode(SECT_tdxHandleOfElementLstCharacter hNode)
 {
     LST2_M_DynamicIsolate(hNode);
 }
 
-void SECT_fn_vSetCharacterPointerInCharacterList(struct SECT_tdstListOfSOCharacters_* hCharacterElement, struct HIE_tdstSuperObject_* hSectorSuperObject)
+void SECT_fn_vSetCharacterPointerInCharacterList(SECT_tdxHandleOfElementLstCharacter hCharacterElement, HIE_tdxHandleToSuperObject hSectorSuperObject)
 {
     hCharacterElement->hPointerOfCharacter = hSectorSuperObject;
 }
 
-void SECT_fn_vGetMinPointInBorder(struct SECT_tdstSector_* _hSector, struct MTH3D_tdstVector_* _p_stMinPoint)
+void SECT_fn_vGetMinPointInBorder(SECT_tdxHandleOfSectorObject _hSector, struct MTH3D_tdstVector_* _p_stMinPoint)
 {
     MTH3D_M_vCopyVector(_p_stMinPoint, &_hSector->stMinMaxPoints[0]);
 }
 
-void SECT_fn_vGetMaxPointInBorder(struct SECT_tdstSector_* _hSector, struct MTH3D_tdstVector_* _p_stMaxPoint)
+void SECT_fn_vGetMaxPointInBorder(SECT_tdxHandleOfSectorObject _hSector, struct MTH3D_tdstVector_* _p_stMaxPoint)
 {
     MTH3D_M_vCopyVector(_p_stMaxPoint, &_hSector->stMinMaxPoints[1]);
 }
 
-struct SECT_tdstListOfSOCharacters_* SECT_fn_hCreateElementLstCharacter(void)
+SECT_tdxHandleOfElementLstCharacter SECT_fn_hCreateElementLstCharacter(void)
 {
-    struct SECT_tdstListOfSOCharacters_* hCharacterElement;
+    SECT_tdxHandleOfElementLstCharacter hCharacterElement;
 
     hCharacterElement = (struct SECT_tdstListOfSOCharacters_ *)HMU_fn_p_vMalloc(sizeof(struct SECT_tdstListOfSOCharacters_), 0);
     LST2_M_DynamicInitElement(hCharacterElement);
     return hCharacterElement;
 }
 
-void SECT_fn_vGetCenterOfBorder (struct SECT_tdstSector_* _hSector,
+void SECT_fn_vGetCenterOfBorder (SECT_tdxHandleOfSectorObject _hSector,
 								 struct MTH3D_tdstVector_			 *_p_stCenter)
 {
     MTH3D_M_vAddVector(_p_stCenter, &_hSector->stMinMaxPoints[0], &_hSector->stMinMaxPoints[1]);
     MTH3D_M_vDivScalarVector(_p_stCenter, _p_stCenter, MTH_C_2);
 }
 
-struct SECT_tdstListOfDNMLights_* SECT_fn_hCreateElementLstDNMLights(void)
+SECT_tdxHandleOfElementLstDNMLights SECT_fn_hCreateElementLstDNMLights(void)
 {
-    struct SECT_tdstListOfDNMLights_* hDNMLightsElement;
+    SECT_tdxHandleOfElementLstDNMLights hDNMLightsElement;
 
     hDNMLightsElement = (struct SECT_tdstListOfDNMLights_ *)HMU_fn_p_vMalloc(sizeof(struct SECT_tdstListOfDNMLights_), 0);
     LST2_M_DynamicInitElement(hDNMLightsElement);
     return hDNMLightsElement;
 }
 
-BOOL SECT_fn_bIsInBorderBox (struct MTH3D_tdstVector_ *_p_stPosition, struct SECT_tdstSector_* _hSector)
+BOOL SECT_fn_bIsInBorderBox (struct MTH3D_tdstVector_ *_p_stPosition, SECT_tdxHandleOfSectorObject _hSector)
 {
     struct MTH3D_tdstVector_ stMin, stMax;
 
@@ -103,13 +103,13 @@ BOOL SECT_fn_bIsInBorderBox (struct MTH3D_tdstVector_ *_p_stPosition, struct SEC
     return TRUE;
 }
 
-struct HIE_tdstSuperObject_* SECT_fn_hResearchInWhatSectorIAm(struct HIE_tdstSuperObject_* SECT_hFatherSector, struct MTH3D_tdstVector_* p_stAbsolutePosition)
+HIE_tdxHandleToSuperObject SECT_fn_hResearchInWhatSectorIAm(HIE_tdxHandleToSuperObject SECT_hFatherSector, struct MTH3D_tdstVector_* p_stAbsolutePosition)
 {
-    struct SECT_tdstSector_ *hSectorObject;
-    struct HIE_tdstSuperObject_ *hSectorWhereIAm;
-    struct HIE_tdstSuperObject_ *hVirtualSectorWhereIAm;
-    struct HIE_tdstSuperObject_ *hCurrentSector;
-    struct HIE_tdstSuperObject_ *hLastSector = NULL;
+    SECT_tdxHandleOfSectorObject hSectorObject;
+    HIE_tdxHandleToSuperObject hSectorWhereIAm;
+    HIE_tdxHandleToSuperObject hVirtualSectorWhereIAm;
+    HIE_tdxHandleToSuperObject hCurrentSector;
+    HIE_tdxHandleToSuperObject hLastSector = NULL;
     struct MTH3D_tdstVector_ stDistance;
     ACP_tdxIndex xInd;
     MTH_tdxReal xNearDistance;
@@ -178,13 +178,13 @@ struct HIE_tdstSuperObject_* SECT_fn_hResearchInWhatSectorIAm(struct HIE_tdstSup
     return hSectorWhereIAm;
 }
 
-void SCT_fn_vTestChangeSectorWithHistory(void* _pUnused, struct MTH3D_tdstVector_* _p_stAfterAbsolutePosition, struct HIE_tdstSuperObject_** _p_hSectorSOWhereIWas)
+void SCT_fn_vTestChangeSectorWithHistory(void* _pUnused, struct MTH3D_tdstVector_* _p_stAfterAbsolutePosition, HIE_tdxHandleToSuperObject *_p_hSectorSOWhereIWas)
 {
-    struct SECT_tdstListOfSOSectorsInCollisionInteraction_* hCollisionNode;
-    struct SECT_tdstSector_* hSectorObject;
-    struct SECT_tdstSector_* hCurrentSectorObject;
-    struct HIE_tdstSuperObject_* hCurrentSector;
-    struct HIE_tdstSuperObject_* hCollideSector;
+    SECT_tdxHandleOfElementLstCollisionInteraction hCollisionNode;
+    SECT_tdxHandleOfSectorObject hSectorObject;
+    SECT_tdxHandleOfSectorObject hCurrentSectorObject;
+    HIE_tdxHandleToSuperObject hCurrentSector;
+    HIE_tdxHandleToSuperObject hCollideSector;
     long iInd;
 
     hCurrentSector = *_p_hSectorSOWhereIWas;
@@ -219,39 +219,39 @@ void SCT_fn_vTestChangeSectorWithHistory(void* _pUnused, struct MTH3D_tdstVector
     *_p_hSectorSOWhereIWas = SECT_fn_hResearchInWhatSectorIAm(HIE_fn_hGetSuperObjectFather(hCurrentSector), _p_stAfterAbsolutePosition);
 }
 
-void SECT_fn_vIsolateDNMLightsListNode(struct SECT_tdstListOfDNMLights_* hNode)
+void SECT_fn_vIsolateDNMLightsListNode(SECT_tdxHandleOfElementLstDNMLights hNode)
 {
     LST2_M_DynamicIsolate(hNode);
 }
 
-void SECT_fn_vAddTailCharListNode(struct HIE_tdstSuperObject_* hSector, struct SECT_tdstListOfSOCharacters_* hNode)
+void SECT_fn_vAddTailCharListNode(HIE_tdxHandleToSuperObject hSector, SECT_tdxHandleOfElementLstCharacter hNode)
 {
     LST2_M_DynamicAddTail(&hSector->hLinkedObject.p_stSector->stListOfCharacters, hNode);
 }
 
-void SECT_fn_vAddHeadCharListNode(struct HIE_tdstSuperObject_* hSector, struct SECT_tdstListOfSOCharacters_* hNode)
+void SECT_fn_vAddHeadCharListNode(HIE_tdxHandleToSuperObject hSector, SECT_tdxHandleOfElementLstCharacter hNode)
 {
     LST2_M_DynamicAddHead(&hSector->hLinkedObject.p_stSector->stListOfCharacters, hNode);
 }
 
-void SECT_fn_vAddTailDNMLightsListNode(struct HIE_tdstSuperObject_* hSector, struct SECT_tdstListOfDNMLights_* hNode)
+void SECT_fn_vAddTailDNMLightsListNode(HIE_tdxHandleToSuperObject hSector, SECT_tdxHandleOfElementLstDNMLights hNode)
 {
     LST2_M_DynamicAddTail(&hSector->hLinkedObject.p_stSector->stListOfDNMLights, hNode);
 }
 
-ACP_tdxBool SECT_fn_bIsThisSectorVirtual(struct HIE_tdstSuperObject_* _hSprObjSector)
+ACP_tdxBool SECT_fn_bIsThisSectorVirtual(HIE_tdxHandleToSuperObject _hSprObjSector)
 {
     return ((struct SECT_tdstSector_ *)_hSprObjSector->hLinkedObject.p_stSector)->xVirtual;
 }
 
-signed char fn_cGetSectorCameraType(struct HIE_tdstSuperObject_* _hSprObjSector)
+signed char fn_cGetSectorCameraType(HIE_tdxHandleToSuperObject _hSprObjSector)
 {
     return ((struct SECT_tdstSector_ *)_hSprObjSector->hLinkedObject.p_stSector)->cCameraType;
 }
 
-int SECT_fn_cSetWantedActivity(struct HIE_tdstSuperObject_* _hSectorObject, signed char _cWantedActivity)
+int SECT_fn_cSetWantedActivity(HIE_tdxHandleToSuperObject _hSectorObject, signed char _cWantedActivity)
 {
-    struct SECT_tdstSector_* hSector;
+    SECT_tdxHandleOfSectorObject hSector;
 
     hSector = _hSectorObject->hLinkedObject.p_stSector;
     if (_cWantedActivity == SECT_C_cActivityNotSet)
@@ -277,22 +277,22 @@ int SECT_fn_cSetWantedActivity(struct HIE_tdstSuperObject_* _hSectorObject, sign
     return 1;
 }
 
-int SECT_fn_bIsSectorNewlyActive(struct HIE_tdstSuperObject_* _hSectorObject)
+int SECT_fn_bIsSectorNewlyActive(HIE_tdxHandleToSuperObject _hSectorObject)
 {
     struct SECT_tdstSector_* param0 = _hSectorObject->hLinkedObject.p_stSector;
     return (param0->cWantedActivity == SECT_C_cActive) && (param0->cCurrentActivity != param0->cWantedActivity);
 }
 
-int SECT_fn_bIsSectorNewlyInactive(struct HIE_tdstSuperObject_* _hSectorObject)
+int SECT_fn_bIsSectorNewlyInactive(HIE_tdxHandleToSuperObject _hSectorObject)
 {
     struct SECT_tdstSector_* param0 = _hSectorObject->hLinkedObject.p_stSector;
     return (param0->cWantedActivity == SECT_C_cInactive) && (param0->cCurrentActivity != param0->cWantedActivity);
 }
 
-struct HIE_tdstSuperObject_* SECT_fn_hResolveSectorNextActivity(struct HIE_tdstSuperObject_* _hSectorObject)
+HIE_tdxHandleToSuperObject SECT_fn_hResolveSectorNextActivity(HIE_tdxHandleToSuperObject _hSectorObject)
 {
-    struct SECT_tdstSector_* hSector;
-    struct HIE_tdstSuperObject_* hNextSector;
+    SECT_tdxHandleOfSectorObject hSector;
+    HIE_tdxHandleToSuperObject hNextSector;
 
     hSector = _hSectorObject->hLinkedObject.p_stSector;
     if (!hSector->ucInList)
@@ -309,9 +309,9 @@ struct HIE_tdstSuperObject_* SECT_fn_hResolveSectorNextActivity(struct HIE_tdstS
     return hNextSector;
 }
 
-void SECT_fn_vInitActivationSector(struct HIE_tdstSuperObject_* hSectorRoot)
+void SECT_fn_vInitActivationSector(HIE_tdxHandleToSuperObject hSectorRoot)
 {
-    struct HIE_tdstSuperObject_* hCurrentSector;
+    HIE_tdxHandleToSuperObject hCurrentSector;
     struct SECT_tdstSector_* param0;
 
     hCurrentSector = hSectorRoot->hFirstElementDyn;
@@ -330,17 +330,17 @@ void SECT_fn_vInitActivationSector(struct HIE_tdstSuperObject_* hSectorRoot)
     SECT_fnvInitGlobalsForActivity();
 }
 
-MTH_tdxReal fn_xGetSectorZFar(struct HIE_tdstSuperObject_* _hSprObjSector)
+MTH_tdxReal fn_xGetSectorZFar(HIE_tdxHandleToSuperObject _hSprObjSector)
 {
     return ((struct SECT_tdstSector_ *)_hSprObjSector->hLinkedObject.p_stSector)->xZFar;
 }
 
-struct MTH3D_tdstVector_* SECT_fn_p_stGetMinPointInBorder(struct SECT_tdstSector_* _hSector)
+struct MTH3D_tdstVector_* SECT_fn_p_stGetMinPointInBorder(SECT_tdxHandleOfSectorObject _hSector)
 {
     return &_hSector->stMinMaxPoints[0];
 }
 
-struct MTH3D_tdstVector_* SECT_fn_p_stGetMaxPointInBorder(struct SECT_tdstSector_* _hSector)
+struct MTH3D_tdstVector_* SECT_fn_p_stGetMaxPointInBorder(SECT_tdxHandleOfSectorObject _hSector)
 {
     return &_hSector->stMinMaxPoints[1];
 }

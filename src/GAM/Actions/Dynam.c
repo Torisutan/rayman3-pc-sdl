@@ -19,9 +19,9 @@
 #include "MEC.h"
 #include "TMP.h"
 
-struct tdstDynam_* __cdecl fn_h_DynamRealAlloc(void);
-void __cdecl fn_v_DynamicAlloc(struct tdstDynam_* h_Dynam, enum eDynamicSize_ eSize, ACP_tdxBool bCollision, ACP_tdxBool bAlways);
-struct DNM_stDynamics* fn_p_stDynamGetDynamics(struct tdstDynam_* h_Dynam);
+MS_tdxHandleToDynam __cdecl fn_h_DynamRealAlloc(void);
+void __cdecl fn_v_DynamicAlloc(MS_tdxHandleToDynam h_Dynam, enum eDynamicSize_ eSize, ACP_tdxBool bCollision, ACP_tdxBool bAlways);
+struct DNM_stDynamics* fn_p_stDynamGetDynamics(MS_tdxHandleToDynam h_Dynam);
 
 unsigned int fn_ulCollSetSizeOf(void)
 {
@@ -42,16 +42,16 @@ void __cdecl fn_vDynamAlloc(struct tdstEngineObject_ *p_stObject)
 	fn_v_DynamicAlloc ( p_stObject->h_Dynam, eDynamicSizeBase, FALSE, (ACP_tdxBool)fn_ucIsAnAlwaysObject(p_stObject)  );
 }
 
-struct tdstDynam_* __cdecl fn_h_DynamRealAlloc(void)
+MS_tdxHandleToDynam __cdecl fn_h_DynamRealAlloc(void)
 {
-	struct tdstDynam_* h_Dynam;
+	MS_tdxHandleToDynam h_Dynam;
 
 	h_Dynam = (struct tdstDynam_*)M_p_GameMallocInHLM(fn_ulDynamSizeOf());
 	fn_vDynamSetParsingDatas(h_Dynam,(struct DNM_stParsingDatas *)M_p_GameMallocInHLM(sizeof(struct DNM_stParsingDatas)));
 	return(h_Dynam);
 }
 
-void __cdecl fn_v_DynamicAlloc(struct tdstDynam_* h_Dynam, enum eDynamicSize_ eSize,
+void __cdecl fn_v_DynamicAlloc(MS_tdxHandleToDynam h_Dynam, enum eDynamicSize_ eSize,
                                ACP_tdxBool bCollision, ACP_tdxBool bAlways)
 {
     struct DNM_stDynamics *p_stDynamic = NULL;
@@ -110,7 +110,7 @@ void __cdecl fn_v_DynamicAlloc(struct tdstDynam_* h_Dynam, enum eDynamicSize_ eS
     DNM_M_vDynamicsSetCollisionReport ( p_stDynamic, bCollision );
 }
 
-void fn_v_DynamicFree(struct tdstDynam_* h_Dynam)
+void fn_v_DynamicFree(MS_tdxHandleToDynam h_Dynam)
 {
     struct DNM_stDynamics* p_stDynamic;
 
@@ -196,7 +196,7 @@ void fn_vDynamDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeIn
 void __cdecl fn_vDynamCopyClone(struct tdstEngineObject_ *_p_stObjectDest,
                                     struct tdstEngineObject_ *_p_stObjectSrc)
 {
-    struct tdstDynam_ *hDest, *hSrc;
+    MS_tdxHandleToDynam hDest, hSrc;
     struct DNM_stDynamics *p_stSrcDynamic, *p_stDestDynamic;
     enum eDynamicSize_ eSize;
     ACP_tdxBool bAlloc = 1;
@@ -255,12 +255,12 @@ void __cdecl fn_vDynamCopyClone(struct tdstEngineObject_ *_p_stObjectDest,
     DNM_M_vDynamicsSetAlways(hDest->p_stDynamics, bAlways);
 }
 
-void fn_vDynamSetUsedMechanics(struct tdstDynam_* h_Dynam, int eUsedMechanics)
+void fn_vDynamSetUsedMechanics(MS_tdxHandleToDynam h_Dynam, int eUsedMechanics)
 {
     h_Dynam->eUsedMechanics = eUsedMechanics;
 }
 
-struct DNM_stDynamics* fn_p_stDynamGetDynamicsSO(struct HIE_tdstSuperObject_* hSupObj)
+struct DNM_stDynamics* fn_p_stDynamGetDynamicsSO(HIE_tdxHandleToSuperObject hSupObj)
 {
     struct DNM_stDynamics* p_stDynamics = NULL;
 
@@ -272,12 +272,12 @@ struct DNM_stDynamics* fn_p_stDynamGetDynamicsSO(struct HIE_tdstSuperObject_* hS
     return p_stDynamics;
 }
 
-struct DNM_stDynamics* fn_p_stDynamGetDynamics(struct tdstDynam_* h_Dynam)
+struct DNM_stDynamics* fn_p_stDynamGetDynamics(MS_tdxHandleToDynam h_Dynam)
 {
     return h_Dynam->p_stDynamics;
 }
 
-struct DNM_stParsingDatas* fn_p_stDynamGetParsingDatas(struct tdstDynam_* h_Dynam)
+struct DNM_stParsingDatas* fn_p_stDynamGetParsingDatas(MS_tdxHandleToDynam h_Dynam)
 {
     return h_Dynam->p_stParsingDatas;
 }

@@ -95,7 +95,7 @@ void fnv_TurnAWithB(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct MTH3D_t
 struct tdstNodeInterpret_ *fn_p_stCamCineInit(struct HIE_tdstSuperObject_ *p_SuperObjPerso,
 struct tdstNodeInterpret_ *p_stTree)
 {
-    struct tdstCineinfo_ * hCineinfo;
+    MS_tdxHandleToCineinfo hCineinfo;
     struct MTH3D_tdstVector_        stTempVector;
     enum tdeMetaActionId_   eMetaActionId = (enum tdeMetaActionId_) M_eMetaActionIdInterpret(p_stTree - 1);
     struct tdstGetSetParam_      stParam;
@@ -182,7 +182,7 @@ struct tdstNodeInterpret_ *p_stTree)
 
 unsigned char fn_ucCamCineMoveAToBTgtC(struct HIE_tdstSuperObject_* p_SuperObjPerso)
 {
-    struct tdstCineinfo_*  hCineinfo;
+    MS_tdxHandleToCineinfo hCineinfo;
     struct MTH3D_tdstVector_        stTempVector, stCurrentCameraPos;
     unsigned long           ulEndTimer;
 
@@ -224,7 +224,7 @@ unsigned char fn_ucCamCineMoveAToBTgtC(struct HIE_tdstSuperObject_* p_SuperObjPe
 
 unsigned char fn_ucCamCineMoveAToBTgtAC(struct HIE_tdstSuperObject_* p_SuperObjPerso)
 {
-    struct tdstCineinfo_  *hCineinfo;
+    MS_tdxHandleToCineinfo hCineinfo;
     struct MTH3D_tdstVector_        stTempVector, stTempVector1, stCurrentCameraPos;
     unsigned long           ulEndTimer;
 
@@ -344,7 +344,7 @@ unsigned char fn_ucCamCinePosAMoveTgtBToC(struct HIE_tdstSuperObject_* p_SuperOb
 
 unsigned char fn_ucCamCinePosATgtBTurnPosH(struct HIE_tdstSuperObject_* p_SuperObjPerso)
 {
-    struct tdstCineinfo_*      hCineinfo;
+    MS_tdxHandleToCineinfo hCineinfo;
     struct MTH3D_tdstVector_            stTempVector, stCurrentCameraPos, stAxis;
     struct MAT_tdstTransformation_   *p_stPersoGlobalMatrix;
     unsigned long               ulEndTimer;
@@ -386,7 +386,7 @@ unsigned char fn_ucCamCinePosATgtBTurnPosH(struct HIE_tdstSuperObject_* p_SuperO
 
 unsigned char fn_ucCamCinePosATgtBTurnPosV(struct HIE_tdstSuperObject_* p_SuperObjPerso)
 {
-    struct tdstCineinfo_*      hCineinfo;
+    MS_tdxHandleToCineinfo hCineinfo;
     struct MTH3D_tdstVector_            stTempVector, stCurrentCameraPos, stAxis;
     struct MAT_tdstTransformation_   *p_stPersoGlobalMatrix;
     unsigned long               ulEndTimer;
@@ -428,7 +428,7 @@ unsigned char fn_ucCamCinePosATgtBTurnPosV(struct HIE_tdstSuperObject_* p_SuperO
 
 unsigned char fn_ucCamCinePosATgtBTurnTgtH(struct HIE_tdstSuperObject_* p_SuperObjPerso)
 {
-    struct tdstCineinfo_*      hCineinfo;
+    MS_tdxHandleToCineinfo hCineinfo;
     struct MTH3D_tdstVector_            stCurrentCameraPos, stTempVector, stTempVector1, stAxis;
     struct MAT_tdstTransformation_   *p_stPersoGlobalMatrix;
     unsigned long               ulEndTimer;
@@ -471,7 +471,7 @@ unsigned char fn_ucCamCinePosATgtBTurnTgtH(struct HIE_tdstSuperObject_* p_SuperO
 
 unsigned char fn_ucCamCinePosATgtBTurnTgtV(struct HIE_tdstSuperObject_* p_SuperObjPerso)
 {
-    struct tdstCineinfo_*      hCineinfo;
+    MS_tdxHandleToCineinfo hCineinfo;
     struct MTH3D_tdstVector_            stCurrentCameraPos, stTempVector, stTempVector1, stAxis;
     struct MAT_tdstTransformation_   *p_stPersoGlobalMatrix;
     unsigned long               ulEndTimer;

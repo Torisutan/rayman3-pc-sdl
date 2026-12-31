@@ -1,6 +1,8 @@
 #ifndef __GAM_ACTIONS_CINEINFO_H__
 #define __GAM_ACTIONS_CINEINFO_H__
 
+#include "HDL.h"
+
 #include "acp_base.h"
 #include <stddef.h>
 #include <string.h>
@@ -75,7 +77,7 @@ struct tdstSightAxisSystem_ {
 };
 
 struct tdstTransparentSuperObjectForCamera_ {
-    struct HIE_tdstSuperObject_* hSuperObject;
+    HIE_tdxHandleToSuperObject hSuperObject;
     int lInitialDrawMask;
     float fInitialTransparenceLevel;
     float fCurrentTransparencyLevel;
@@ -83,10 +85,10 @@ struct tdstTransparentSuperObjectForCamera_ {
 };
 
 struct tdstCineinfo_ {
-    struct tdstInternalStructurCineinfo_* hInit;
-    struct tdstInternalStructurCineinfo_* hCurrent;
-    struct tdstInternalStructurCineinfo_* hVisibility;
-    struct tdstInternalStructurCineinfo_* hWork;
+    MS_tdxHandleToInternalCineinfo hInit;
+    MS_tdxHandleToInternalCineinfo hCurrent;
+    MS_tdxHandleToInternalCineinfo hVisibility;
+    MS_tdxHandleToInternalCineinfo hWork;
     struct MTH3D_tdstVector_ stLastFailedOrigin;
     struct MTH3D_tdstVector_ stLastFailedWanted;
     struct MTH3D_tdstVector_ stForceTarget;
@@ -138,8 +140,8 @@ struct tdstInternalStructurCineinfo_ {
     MTH_tdxReal xFocal;
     MTH_tdxReal xZMin;
     MTH_tdxReal xZMax;
-    struct HIE_tdstSuperObject_* hSuperObjectTargeted;
-    struct HIE_tdstSuperObject_* hSecondSuperObjectTargeted;
+    HIE_tdxHandleToSuperObject hSuperObjectTargeted;
+    HIE_tdxHandleToSuperObject hSecondSuperObjectTargeted;
     unsigned short uwDNMFlags;
     unsigned short uwIAFlags;
     enum e_ucListViewport_ eTypeOfViewport;
@@ -152,41 +154,40 @@ extern struct CAM_tdstCameraConstants_ CAM_g_stCameraConstants;
 extern struct CAM_tdstCameraConstants_ CAM_g_stCopyCameraConstants;
 
 void CAM_fn_vLoadCameraConstants(void);
-ACP_tdxBool CAM_fn_bCineInfoGetIsDebugCamera(struct tdstInternalStructurCineinfo_* _hIntCineinfo);
-ACP_tdxBool CAM_fn_bGetLightComputation(struct tdstCineinfo_* _hCineinfo);
-ACP_tdxBool CAM_fn_bGetMirrorFlag(struct tdstCineinfo_* _hCineinfo);
-signed char CAM_fn_cCineInfoGetChannel(struct tdstInternalStructurCineinfo_* _hIntCineinfo);
-struct HIE_tdstSuperObject_* CAM_fn_hCineInfoGetSuperObjectTargeted(struct tdstInternalStructurCineinfo_* _hIntCineinfo);
-unsigned char CAM_fn_ucGetTransparencyFlag(struct tdstCineinfo_* _hCineinfo);
+ACP_tdxBool CAM_fn_bCineInfoGetIsDebugCamera(MS_tdxHandleToInternalCineinfo _hIntCineinfo);
+ACP_tdxBool CAM_fn_bGetLightComputation(MS_tdxHandleToCineinfo _hCineinfo);
+ACP_tdxBool CAM_fn_bGetMirrorFlag(MS_tdxHandleToCineinfo _hCineinfo);
+signed char CAM_fn_cCineInfoGetChannel(MS_tdxHandleToInternalCineinfo _hIntCineinfo);
+HIE_tdxHandleToSuperObject CAM_fn_hCineInfoGetSuperObjectTargeted(MS_tdxHandleToInternalCineinfo _hIntCineinfo);
+unsigned char CAM_fn_ucGetTransparencyFlag(MS_tdxHandleToCineinfo _hCineinfo);
 unsigned int CAM_fn_ulCineinfoSizeOf(void);
-void CAM_fn_vApplyTransparencyOnSuperObject(struct tdstCineinfo_* _hCineinfo);
-void CAM_fn_vAveragePosition(struct tdstCineinfo_* _hCineinfo, MTH_tdxReal xTimeWindow, struct MTH3D_tdstVector_* p_result);
-void CAM_fn_vAverageSpeed(struct tdstCineinfo_* _hCineinfo, MTH_tdxReal xTimeWindow, struct MTH3D_tdstVector_* p_result);
-void CAM_fn_vCineInfoSetSuperObjectTargeted(struct tdstInternalStructurCineinfo_* _hIntCineinfo, struct HIE_tdstSuperObject_* _hSuperObject);
+void CAM_fn_vApplyTransparencyOnSuperObject(MS_tdxHandleToCineinfo _hCineinfo);
+void CAM_fn_vAveragePosition(MS_tdxHandleToCineinfo _hCineinfo, MTH_tdxReal xTimeWindow, struct MTH3D_tdstVector_* p_result);
+void CAM_fn_vAverageSpeed(MS_tdxHandleToCineinfo _hCineinfo, MTH_tdxReal xTimeWindow, struct MTH3D_tdstVector_* p_result);
+void CAM_fn_vCineInfoSetSuperObjectTargeted(MS_tdxHandleToInternalCineinfo _hIntCineinfo, HIE_tdxHandleToSuperObject _hSuperObject);
 void CAM_fn_vCineinfoAlloc(struct tdstEngineObject_* _p_stObject);
 void CAM_fn_vCineinfoCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdstEngineObject_* _p_stObjectSrc);
 void CAM_fn_vCineinfoDesinit(struct tdstEngineObject_* _p_stObject, enum tdeObjectTreeInit_ eObjectInit);
 void CAM_fn_vCineinfoFree(struct tdstEngineObject_* _p_stObject);
 void CAM_fn_vCineinfoInit(struct tdstEngineObject_* _p_stObject, enum tdeObjectTreeInit_ eObjectInit);
-void CAM_fn_vInitCompleteCineinfo(struct tdstCineinfo_* _hCineinfo);
-void CAM_fn_vRemindPos(struct tdstCineinfo_* _hCineinfo, struct MTH_stMove* _p_Pos);
-void CAM_fn_vRemindSpeed(struct tdstCineinfo_* _hCineinfo, struct MTH_stMove* _p_Speed);
-void CAM_fn_vRemindTime(struct tdstCineinfo_* _hCineinfo, float _dt);
-void CAM_fn_vResetArrayOfTransparentSuperObject(struct tdstCineinfo_* _hCineinfo);
-void CAM_fn_vRestoreTransparencyOnSuperObject(struct tdstCineinfo_* _hCineinfo);
-void CAM_fn_vSetCameraInList(struct HIE_tdstSuperObject_* _hSupObjectCamera);
-void CAM_fn_vSetCineinfoCurrentFromVisibility(struct tdstCineinfo_* _hCineinfo);
-void CAM_fn_vSetCineinfoVisibilityFromCurrent(struct tdstCineinfo_* _hCineinfo);
-void CAM_fn_vSetCineinfoWorkFromCurrent(struct tdstCineinfo_* _hCineinfo);
+void CAM_fn_vInitCompleteCineinfo(MS_tdxHandleToCineinfo _hCineinfo);
+void CAM_fn_vRemindPos(MS_tdxHandleToCineinfo _hCineinfo, struct MTH_stMove* _p_Pos);
+void CAM_fn_vRemindSpeed(MS_tdxHandleToCineinfo _hCineinfo, struct MTH_stMove* _p_Speed);
+void CAM_fn_vRemindTime(MS_tdxHandleToCineinfo _hCineinfo, float _dt);
+void CAM_fn_vResetArrayOfTransparentSuperObject(MS_tdxHandleToCineinfo _hCineinfo);
+void CAM_fn_vRestoreTransparencyOnSuperObject(MS_tdxHandleToCineinfo _hCineinfo);
+void CAM_fn_vSetCameraInList(HIE_tdxHandleToSuperObject _hSupObjectCamera);
+void CAM_fn_vSetCineinfoCurrentFromVisibility(MS_tdxHandleToCineinfo _hCineinfo);
+void CAM_fn_vSetCineinfoVisibilityFromCurrent(MS_tdxHandleToCineinfo _hCineinfo);
+void CAM_fn_vSetCineinfoWorkFromCurrent(MS_tdxHandleToCineinfo _hCineinfo);
 void CAM_fn_vSetCineinfoWorkFromVisibility(struct tdstCineinfo_* param0);
-void CAM_fn_vSetLightComputation(struct tdstCineinfo_* _hCineinfo, ACP_tdxBool _bLightComputation);
-void CAM_fn_vSetMirrorFlag(struct tdstCineinfo_* _hCineinfo, ACP_tdxBool _bFlag);
-void CAM_fn_vSetTransparencyFlag(struct tdstCineinfo_* _hCineinfo, unsigned char _ucValue);
-void CAM_fn_vUpdateTargetPosition(struct tdstCineinfo_* _hCineinfo);
-void fn_vGetPersoSightAxisSystem(struct tdstCineinfo_* _hCineinfo, struct MTH3D_tdstVector_* _p_stSightAxis, struct MTH3D_tdstVector_* _p_stFirstComplementaryAxis, struct MTH3D_tdstVector_* _p_stSecondComplementaryAxis);
-void fn_vInitAveragePositionDatasIfNecessary(struct tdstCineinfo_* _hCineinfo);
+void CAM_fn_vSetLightComputation(MS_tdxHandleToCineinfo _hCineinfo, ACP_tdxBool _bLightComputation);
+void CAM_fn_vSetMirrorFlag(MS_tdxHandleToCineinfo _hCineinfo, ACP_tdxBool _bFlag);
+void CAM_fn_vSetTransparencyFlag(MS_tdxHandleToCineinfo _hCineinfo, unsigned char _ucValue);
+void CAM_fn_vUpdateTargetPosition(MS_tdxHandleToCineinfo _hCineinfo);
+void fn_vGetPersoSightAxisSystem(MS_tdxHandleToCineinfo _hCineinfo, struct MTH3D_tdstVector_* _p_stSightAxis, struct MTH3D_tdstVector_* _p_stFirstComplementaryAxis, struct MTH3D_tdstVector_* _p_stSecondComplementaryAxis);
+void fn_vInitAveragePositionDatasIfNecessary(MS_tdxHandleToCineinfo _hCineinfo);
 
-typedef struct tdstCineinfo_ *MS_tdxHandleToCineinfo;
 #define CAM_C_xAverageForComputePos							(CAM_g_stCameraConstants.xAverageForComputePos)
 #define CAM_C_xBaseAngleComputePosFailure					(CAM_g_stCameraConstants.xBaseAngleComputePosFailure)
 #define CAM_C_xBaseAngleComputePosNormal					(CAM_g_stCameraConstants.xBaseAngleComputePosNormal)

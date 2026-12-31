@@ -7,9 +7,9 @@
 
 struct tdstNodeInterpret_* CAM_fn_p_stIs(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
 {
-    struct HIE_tdstSuperObject_* hCamera;
-    struct tdstCineinfo_* hCineInfo;
-    struct tdstInternalStructurCineinfo_* hIntCineInfo;
+    HIE_tdxHandleToSuperObject hCamera;
+    MS_tdxHandleToCineinfo hCineInfo;
+    MS_tdxHandleToInternalCineinfo hIntCineInfo;
     struct tdstGetSetParam_ stValue;
     int lCurrentValue;
     enum tdeCondId_ eCondId;

@@ -49,28 +49,28 @@ struct MTH3D_tdstVector_ vVectorZ = { 0.0f, 0.0f, 1.0f };
         _result = _mthAX * _mthBY - _mthAY * _mthBX; \
     } while (0)
 
-void fn_GetPersoSighting(struct MTH3D_tdstVector_* p_stDest, struct HIE_tdstSuperObject_* hSuperObjPerso)
+void fn_GetPersoSighting(struct MTH3D_tdstVector_* p_stDest, HIE_tdxHandleToSuperObject hSuperObjPerso)
 {
     MAT_fn_vGetRotationVectorBaseJ(hSuperObjPerso->hGlobalMatrix, p_stDest);
     MTH3D_M_vNegVector(p_stDest, p_stDest);
 }
 
-void fn_GetPersoNegativeSighting(struct MTH3D_tdstVector_* p_stDest, struct HIE_tdstSuperObject_* hSuperObjPerso)
+void fn_GetPersoNegativeSighting(struct MTH3D_tdstVector_* p_stDest, HIE_tdxHandleToSuperObject hSuperObjPerso)
 {
     MAT_fn_vGetRotationVectorBaseJ(hSuperObjPerso->hGlobalMatrix, p_stDest);
 }
 
-void fn_GetPersoHorizon(struct MTH3D_tdstVector_* p_stDest, struct HIE_tdstSuperObject_* hSuperObjPerso)
+void fn_GetPersoHorizon(struct MTH3D_tdstVector_* p_stDest, HIE_tdxHandleToSuperObject hSuperObjPerso)
 {
     HIE_fn_vUpdateGlobalMatrix(hSuperObjPerso);
     MAT_fn_vGetRotationVectorBaseI(hSuperObjPerso->hGlobalMatrix, p_stDest);
 }
 
-void fn_GetPersoBanking(struct MTH3D_tdstVector_* p_stDest, struct HIE_tdstSuperObject_* hSuperObjPerso)
+void fn_GetPersoBanking(struct MTH3D_tdstVector_* p_stDest, HIE_tdxHandleToSuperObject hSuperObjPerso)
 {
-    struct tdstDynam_* h_Dynam;
+    MS_tdxHandleToDynam h_Dynam;
     struct DNM_stDynamics* p_stDynamic;
-    struct MAT_tdstTransformation_* hGlobalMatrix;
+    POS_tdxHandleToPosition hGlobalMatrix;
     struct MTH3D_tdstVector_ stV1;
     struct MTH3D_tdstVector_ stV2;
 
@@ -94,7 +94,7 @@ void fn_GetPersoBanking(struct MTH3D_tdstVector_* p_stDest, struct HIE_tdstSuper
     MAT_fn_vGetRotationVectors(hGlobalMatrix, &stV1, &stV2, p_stDest);
 }
 
-int fn_bCollideWithGround(struct HIE_tdstSuperObject_* hPerso)
+int fn_bCollideWithGround(HIE_tdxHandleToSuperObject hPerso)
 {
     struct DNM_stReport* p_stDynamReport;
     p_stDynamReport = fn_pstGetDNMReport(hPerso);
@@ -193,7 +193,7 @@ void fn_RotateVectorByAngle(struct MTH3D_tdstVector_* vector1, MTH_tdxReal xAngl
     }
 }
 
-void fn_CollisionRayCast(struct HIE_tdstSuperObject_* hSender, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode)
+void fn_CollisionRayCast(HIE_tdxHandleToSuperObject hSender, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode)
 {
     MTH3D_M_vCopyVector(&g_stCollideParameterPoint, p_vPoint);
     MTH3D_M_vCopyVector(&g_stCollideParameterVector, p_vDirection);

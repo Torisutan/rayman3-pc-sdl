@@ -24,9 +24,9 @@
 
 #define C_Sound_SAIInitFlags ((unsigned short)0x0032)
 
-struct tdstMSSound_* __cdecl fn_h_MSSoundRealAlloc(void);
-void __cdecl fn_vMSSoundInitValueSAI(struct tdstMSSound_* h_MSSound);
-void __cdecl fn_vMSSoundFreeInitValueSAI(struct tdstMSSound_* h_MSSound);
+MS_tdxHandleToMSSound __cdecl fn_h_MSSoundRealAlloc(void);
+void __cdecl fn_vMSSoundInitValueSAI(MS_tdxHandleToMSSound h_MSSound);
+void __cdecl fn_vMSSoundFreeInitValueSAI(MS_tdxHandleToMSSound h_MSSound);
 
 void __cdecl fn_vMSSoundAlloc(struct tdstEngineObject_ *p_stObject)
 {
@@ -40,9 +40,9 @@ void __cdecl fn_vMSSoundAlloc(struct tdstEngineObject_ *p_stObject)
     fn_vMSSoundInitValueSAI(p_stObject->h_MSSound);
 }
 
-struct tdstMSSound_* __cdecl fn_h_MSSoundRealAlloc(void)
+MS_tdxHandleToMSSound __cdecl fn_h_MSSoundRealAlloc(void)
 {
-    struct tdstMSSound_* h_MSSound;
+    MS_tdxHandleToMSSound h_MSSound;
 
     h_MSSound = (struct tdstMSSound_*)M_p_GameMallocInHLM(fn_ulMSSoundSizeOf());
     SND_fn_vGetDefaultRollOff(&h_MSSound->stRollOff);
@@ -98,22 +98,22 @@ void fn_vMSSoundDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTree
     }
 }
 
-int fn_xMSSoundGetSaturationDistance(struct tdstMSSound_* h_MSSound)
+int fn_xMSSoundGetSaturationDistance(MS_tdxHandleToMSSound h_MSSound)
 {
     return h_MSSound->stRollOff.rDistSatur;
 }
 
-void fn_vMSSoundSetSaturationDistance(struct tdstMSSound_* h_MSSound, int _xSaturationDistance)
+void fn_vMSSoundSetSaturationDistance(MS_tdxHandleToMSSound h_MSSound, int _xSaturationDistance)
 {
     h_MSSound->stRollOff.rDistSatur = _xSaturationDistance;
 }
 
-void fn_vMSSoundSetBackGroundDistance(struct tdstMSSound_* h_MSSound, int _xBackGroundDistance)
+void fn_vMSSoundSetBackGroundDistance(MS_tdxHandleToMSSound h_MSSound, int _xBackGroundDistance)
 {
     h_MSSound->stRollOff.rDistBackGround = _xBackGroundDistance;
 }
 
-struct HIE_tdstSuperObject_* fn_hMSSoundGetMechaCharacter(struct tdstMSSound_* h_MSSound)
+HIE_tdxHandleToSuperObject fn_hMSSoundGetMechaCharacter(MS_tdxHandleToMSSound h_MSSound)
 {
     return *(struct HIE_tdstSuperObject_* *)((unsigned char*)h_MSSound + 0xC);
 }
@@ -123,19 +123,19 @@ void fn_vMSSoundCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdst
     memcpy(_p_stObjectDest->h_MSSound, _p_stObjectSrc->h_MSSound, fn_ulMSSoundSizeOf());
 }
 
-void fn_vMSSoundSetMechaCharacter(struct tdstMSSound_* h_MSSound, struct HIE_tdstSuperObject_* _hMechaCharacter)
+void fn_vMSSoundSetMechaCharacter(MS_tdxHandleToMSSound h_MSSound, HIE_tdxHandleToSuperObject _hMechaCharacter)
 {
     *(struct HIE_tdstSuperObject_* *)((unsigned char*)h_MSSound + 0xC) = _hMechaCharacter;
 }
 
-void __cdecl fn_vMSSoundInitValueSAI(struct tdstMSSound_* h_MSSound)
+void __cdecl fn_vMSSoundInitValueSAI(MS_tdxHandleToMSSound h_MSSound)
 {
     SAI_fn_bInsertLongInTable((void *)&h_MSSound->stRollOff.rDistSatur, C_Sound_SAIInitFlags);
     SAI_fn_bInsertLongInTable((void *)&h_MSSound->stRollOff.rDistBackGround, C_Sound_SAIInitFlags);
     SAI_fn_bInsertCharInTable((void *)&h_MSSound->stRollOff.ucBackgroundVol, C_Sound_SAIInitFlags);
 }
 
-void __cdecl fn_vMSSoundFreeInitValueSAI(struct tdstMSSound_* h_MSSound)
+void __cdecl fn_vMSSoundFreeInitValueSAI(MS_tdxHandleToMSSound h_MSSound)
 {
     SAI_fn_bRemoveValueFromTable((void *)&h_MSSound->stRollOff.rDistSatur, C_Sound_SAIInitFlags);
     SAI_fn_bRemoveValueFromTable((void *)&h_MSSound->stRollOff.rDistBackGround, C_Sound_SAIInitFlags);
@@ -147,7 +147,7 @@ struct GEO_tdstGeometricObject_* fn_pCreateSphere(MTH_tdxReal x, MTH_tdxReal y, 
     struct GEO_tdstGeometricObject_* p_stSphere;
     struct MTH3D_tdstVector_ stCenter;
     short hElement;
-    struct GLI_tdstMaterial_* hMaterial;
+    ACP_tdxHandleOfMaterial hMaterial;
     struct GEO_tdstColor_ stColor;
 
     GEO_vCreateGeometricObject(&p_stSphere, 1, 1);

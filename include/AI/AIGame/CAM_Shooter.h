@@ -1,6 +1,7 @@
 #ifndef __AI_AIGAME_CAM_SHOOTER_H__
 #define __AI_AIGAME_CAM_SHOOTER_H__
 
+#include "HDL.h"
 #include <math.h>
 #include "AI/AIGame/EnumProc.h"
 #include "MTH/MTH3d.h"
@@ -68,7 +69,7 @@ struct CAM_Shooter_ {
     struct HIE_tdstSuperObject_* apSkins[CSH_C_NbMainActors];
     short iNumberOfMainActors;
     struct GLD_tdstViewportAttributes_* p_stViewport;
-    struct tdstCineinfo_* hCineInfo;
+    MS_tdxHandleToCineinfo hCineInfo;
     struct HIE_tdstSuperObject_* pLockedActor;
     struct MTH3D_tdstVector_* pTargetActor_position;
     struct MTH3D_tdstVector_* pTargetActor_speed;
@@ -152,7 +153,7 @@ struct CAM_Shooter_ {
     unsigned int m_ulOldButtons;
     int m_ulButtons;
     unsigned int m_ulJustPressedButtons;
-    struct GMT_tdstGameMaterial_* hWaterGMT;
+    GMT_tdxHandleToGameMaterial hWaterGMT;
     MTH_tdxReal xViewFinderWidth_2;
     MTH_tdxReal xViewFinderHeight_2;
 };
@@ -165,18 +166,18 @@ extern int bMovedX;
 extern int bMovedY;
 extern struct MTH3D_tdstVector_ g_stCollideResultPoint;
 extern struct MTH3D_tdstVector_ g_stCollideResultVector;
-extern struct tdstCineinfo_* CSH_g_hCineInfo;
+extern MS_tdxHandleToCineinfo CSH_g_hCineInfo;
 extern int lInputAxisV;
 extern int lInputAxisX;
 extern int lInputAxisY;
 extern int lInputAxisZ;
 extern MTH_tdxReal xCameraDelayAlign;
 extern MTH_tdxReal xMouseSensitivityFactor[4];
-extern struct GMT_tdstCollideMaterial_* g_hColMatHit;
+extern GMT_tdxHandleToCollideMaterial g_hColMatHit;
 
 unsigned char fn_BackMode(struct CAM_Shooter_* pcs);
-void fn_ChangeCameraRealParameter(struct tdstCineinfo_* hCineInfo, enum tdeProcedureId_ eProcedureId, int lTypeOfChange, int lChangingMode, MTH_tdxReal xValue);
-void fn_ChangeCameraVectorParameter(struct tdstCineinfo_* hCineInfo, enum tdeProcedureId_ eProcedureId, int lTypeOfChange, int lChangingMode, struct MTH3D_tdstVector_* p_stValue);
+void fn_ChangeCameraRealParameter(MS_tdxHandleToCineinfo hCineInfo, enum tdeProcedureId_ eProcedureId, int lTypeOfChange, int lChangingMode, MTH_tdxReal xValue);
+void fn_ChangeCameraVectorParameter(MS_tdxHandleToCineinfo hCineInfo, enum tdeProcedureId_ eProcedureId, int lTypeOfChange, int lChangingMode, struct MTH3D_tdstVector_* p_stValue);
 void fn_CreateRaycastDirection(struct CAM_Shooter_* pcs, struct MTH3D_tdstVector_* vRayCastDirection, struct MTH3D_tdstVector_* vCentralSegment, struct MTH3D_tdstVector_* p_vShift);
 void fn_GetTheoreticalPosition_UsingRealPosition(struct MTH3D_tdstVector_* vTPosition, struct CAM_Shooter_* pcs, unsigned int iMode);
 void fn_InitBackMode(struct CAM_Shooter_* pcs);
@@ -187,20 +188,20 @@ unsigned char fn_MarioMode(struct CAM_Shooter_* pcs);
 void fn_PutCameraAgainstWall(struct CAM_Shooter_* pcs, struct MTH3D_tdstVector_* p_vOrigin, MTH_tdxReal xDistanceToTarget);
 unsigned char fn_StrafeLockMode(struct CAM_Shooter_* pcs);
 struct tdstNodeInterpret_* fn_p_AddMainActor(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
-struct tdstNodeInterpret_* fn_p_BackMode(struct HIE_tdstSuperObject_* hCamera, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
+struct tdstNodeInterpret_* fn_p_BackMode(HIE_tdxHandleToSuperObject hCamera, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 struct tdstNodeInterpret_* fn_p_GetMainActorComports(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* fn_p_GetViewFinderDistance(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 struct tdstNodeInterpret_* fn_p_GetViewFinderVMT(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
-struct tdstNodeInterpret_* fn_p_InitBackMode(struct HIE_tdstSuperObject_* hCamera, struct tdstNodeInterpret_* p_stTree);
+struct tdstNodeInterpret_* fn_p_InitBackMode(HIE_tdxHandleToSuperObject hCamera, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* fn_p_InitCamShooter(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
-struct tdstNodeInterpret_* fn_p_InitMarioMode(struct HIE_tdstSuperObject_* hCamera, struct tdstNodeInterpret_* p_stTree);
-struct tdstNodeInterpret_* fn_p_InitStrafeLockMode(struct HIE_tdstSuperObject_* hCamera, struct tdstNodeInterpret_* p_stTree);
-struct tdstNodeInterpret_* fn_p_MarioMode(struct HIE_tdstSuperObject_* hCamera, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
+struct tdstNodeInterpret_* fn_p_InitMarioMode(HIE_tdxHandleToSuperObject hCamera, struct tdstNodeInterpret_* p_stTree);
+struct tdstNodeInterpret_* fn_p_InitStrafeLockMode(HIE_tdxHandleToSuperObject hCamera, struct tdstNodeInterpret_* p_stTree);
+struct tdstNodeInterpret_* fn_p_MarioMode(HIE_tdxHandleToSuperObject hCamera, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 struct tdstNodeInterpret_* fn_p_RegisterDesignVar(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* fn_p_RemoveMainActor(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* fn_p_SetGCubeVersion(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* fn_p_SetSkin(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
-struct tdstNodeInterpret_* fn_p_StrafeLockMode(struct HIE_tdstSuperObject_* hCamera, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
+struct tdstNodeInterpret_* fn_p_StrafeLockMode(HIE_tdxHandleToSuperObject hCamera, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 
 struct CAM_Shooter_CV_ {
     MTH_tdxReal xTheta_Init;
@@ -213,8 +214,8 @@ struct CAM_Shooter_CV_ {
     MTH_tdxReal xDistMax_Init_Swim;
     MTH_tdxReal xMouseFactorX;
     MTH_tdxReal xMouseFactorY;
-    struct GLI_tdstMaterial_* hVMTViewFinder_white;
-    struct GLI_tdstMaterial_* hVMTViewFinder_red;
+    ACP_tdxHandleOfMaterial hVMTViewFinder_white;
+    ACP_tdxHandleOfMaterial hVMTViewFinder_red;
     struct MTH3D_tdstVector_ vViewFinderWhiteIconUV1;
     struct MTH3D_tdstVector_ vViewFinderWhiteIconUV2;
     struct MTH3D_tdstVector_ vViewFinderRedIconUV1;

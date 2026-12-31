@@ -35,10 +35,10 @@ int g_lSoundVolumeLineAmbiance = -1;
 int g_lSoundVolumeLineMenu = -1;
 int ga_pstBlockEventSlotMemory[10];
 
-__inline struct HIE_tdstSuperObject_* fn_hGetActorInline(int s32_ObjectId)
+__inline HIE_tdxHandleToSuperObject fn_hGetActorInline(int s32_ObjectId)
 {
-    struct HIE_tdstSuperObject_* h_Object;
-    struct HIE_tdstSuperObject_* h_Answer;
+    HIE_tdxHandleToSuperObject h_Object;
+    HIE_tdxHandleToSuperObject h_Answer;
 
     h_Answer = NULL;
     if (s32_ObjectId != 0 && s32_ObjectId != -1)
@@ -78,7 +78,7 @@ void fn_s32ObjectTypeAnimationExtraCoef(long s32_ObjectId, union _SND_tduRefEvt 
 
     if (((struct HIE_tdstSuperObject_ *)s32_ObjectId)->ulTypeOfLinkedObject != HIE_C_ulActor)
     {
-        struct HIE_tdstSuperObject_ *hFather = ((struct HIE_tdstSuperObject_ *)s32_ObjectId)->hFatherDyn;
+        HIE_tdxHandleToSuperObject hFather = ((struct HIE_tdstSuperObject_ *)s32_ObjectId)->hFatherDyn;
 
         while (hFather && hFather->ulTypeOfLinkedObject != HIE_C_ulActor)
             hFather = hFather->hFatherDyn;
@@ -150,13 +150,13 @@ void fn_s32ObjectTypeAnimationExtraCoef(long s32_ObjectId, union _SND_tduRefEvt 
 long fn_s32ObjectTypeAnimationSwitch(long s32_ObjectId, long s32_InfoId)
 {
     int s32_Answer;
-    struct HIE_tdstSuperObject_ *h_Micro;
+    HIE_tdxHandleToSuperObject h_Micro;
     struct DNM_stDynamics *pst_Dynamics;
     struct DNM_stReport *pst_Report;
     struct DNM_stObstacle *pst_Obstacle;
     unsigned long u32_State;
-    struct tdstMSSound_ *h_Sound;
-    struct tdstDynam_ *h_Dynam;
+    MS_tdxHandleToMSSound h_Sound;
+    MS_tdxHandleToDynam h_Dynam;
 
     s32_Answer = 0;
 
@@ -203,10 +203,10 @@ long fn_s32ObjectTypeAnimationSwitch(long s32_ObjectId, long s32_InfoId)
     return s32_Answer;
 }
 
-struct HIE_tdstSuperObject_* fn_hGetSuperObjectActorHandle(int s32_ObjectId)
+HIE_tdxHandleToSuperObject fn_hGetSuperObjectActorHandle(int s32_ObjectId)
 {
-    struct HIE_tdstSuperObject_* h_Object;
-    struct HIE_tdstSuperObject_* h_Answer;
+    HIE_tdxHandleToSuperObject h_Object;
+    HIE_tdxHandleToSuperObject h_Answer;
 
     h_Answer = NULL;
     if (s32_ObjectId != 0 && s32_ObjectId != -1)
@@ -225,16 +225,16 @@ struct HIE_tdstSuperObject_* fn_hGetSuperObjectActorHandle(int s32_ObjectId)
 
 long fn_bObjectTypeAnimationLink(long objet, long micro)
 {
-    struct HIE_tdstSuperObject_ *hMicroSector;
-    struct HIE_tdstSuperObject_ *hMainActor;
-    struct HIE_tdstSuperObject_ *hObjectSector;
-    struct tdstNodeMainCharacter_* hMCN;
-    struct SECT_tdstListOfSOSectorsInSoundInteraction_* hSoundList;
+    HIE_tdxHandleToSuperObject hMicroSector;
+    HIE_tdxHandleToSuperObject hMainActor;
+    HIE_tdxHandleToSuperObject hObjectSector;
+    MC_tdxHandleToMainCharacterNode hMCN;
+    SECT_tdxHandleOfElementLstSoundInteraction hSoundList;
     unsigned long ulI;
 
     if (((struct HIE_tdstSuperObject_ *)objet)->ulTypeOfLinkedObject != HIE_C_ulActor)
     {
-        struct HIE_tdstSuperObject_ *hFather = ((struct HIE_tdstSuperObject_ *)objet)->hFatherDyn;
+        HIE_tdxHandleToSuperObject hFather = ((struct HIE_tdstSuperObject_ *)objet)->hFatherDyn;
 
         while (hFather && hFather->ulTypeOfLinkedObject != HIE_C_ulActor)
             hFather = hFather->hFatherDyn;
@@ -267,7 +267,7 @@ long fn_bObjectTypeAnimationLink(long objet, long micro)
 
 int fn_bObjectTypeVoiceInfo(int s32_ObjectId, int s32_Unused, char* pch_String, int s32_Size)
 {
-    struct HIE_tdstSuperObject_* h_Actor;
+    HIE_tdxHandleToSuperObject h_Actor;
     struct tdstEngineObject_* pst_Character;
     char* pch_StringToCat;
     int b_Answer;
@@ -416,8 +416,8 @@ int fn_bRetObjectRollOffNull(int s32_Unused0, int s32_Unused1, struct _RollOffPa
 int fn_bObjectTypeAnimationPosition(int s32_ObjectId, int s32_ChannelId, struct _stVector* pst_Vector)
 {
     struct MTH3D_tdstVector_ st_Vertex;
-    struct HIE_tdstSuperObject_* h_Object;
-    struct HIE_tdstSuperObject_* h_Channel;
+    HIE_tdxHandleToSuperObject h_Object;
+    HIE_tdxHandleToSuperObject h_Channel;
     int b_Answer = 0;
 
     if (pst_Vector != NULL)
@@ -444,10 +444,10 @@ int fn_bObjectTypeAnimationPosition(int s32_ObjectId, int s32_ChannelId, struct 
 int fn_bObjectTypeAnimationVelocity(int s32_ObjectId, int s32_ChannelId, struct _stVector* pst_Vector)
 {
     struct MTH3D_tdstVector_ st_Vertex;
-    struct HIE_tdstSuperObject_* h_Object;
-    struct HIE_tdstSuperObject_* h_Channel;
+    HIE_tdxHandleToSuperObject h_Object;
+    HIE_tdxHandleToSuperObject h_Channel;
     struct DNM_stDynamics* pst_Dynamics;
-    struct tdstDynam_* h_Dynamic;
+    MS_tdxHandleToDynam h_Dynamic;
     int b_Answer = 0;
 
     if (pst_Vector != NULL)
@@ -554,8 +554,8 @@ int fn_bObjectTypeAnimationRollOff(int s32_ObjectId, int s32_Unused, struct _Rol
 
 int fn_bGetRollOffOfObject(int s32_ObjectId, struct _RollOffParam* pst_RollOff)
 {
-    struct HIE_tdstSuperObject_* h_Object;
-    struct tdstMSSound_* h_MSSound;
+    HIE_tdxHandleToSuperObject h_Object;
+    MS_tdxHandleToMSSound h_MSSound;
     int b_Answer = 0;
 
     h_Object = fn_hGetSuperObjectActorHandle(s32_ObjectId);
@@ -581,7 +581,7 @@ int fn_bObjectTypeAnimationInfo(int s32_ObjectId, int s32_Unused, char* pch_Stri
 {
     struct tdstEngineObject_* pst_Character;
     int b_Answer;
-    struct HIE_tdstSuperObject_* h_Link;
+    HIE_tdxHandleToSuperObject h_Link;
     char* pch_PersoName;
 
     b_Answer = 0;
@@ -638,9 +638,9 @@ struct _SND_tdstBlockEvent* GAM_p_stGetBlockEventSlotMemory(int s32_Index)
     return (struct _SND_tdstBlockEvent*)ga_pstBlockEventSlotMemory[s32_Index];
 }
 
-unsigned char MC_fn_ucIsCharacterInMainCharacterList(struct HIE_tdstSuperObject_* hCharacter)
+unsigned char MC_fn_ucIsCharacterInMainCharacterList(HIE_tdxHandleToSuperObject hCharacter)
 {
-    struct tdstNodeMainCharacter_* hMainCharNode;
+    MC_tdxHandleToMainCharacterNode hMainCharNode;
 
     for (hMainCharNode = LST2_M_DynamicGetFirstElement(&g_stEngineStructure.hMainCharacterList); hMainCharNode != NULL; hMainCharNode = LST2_M_DynamicGetNextElement(hMainCharNode))
     {

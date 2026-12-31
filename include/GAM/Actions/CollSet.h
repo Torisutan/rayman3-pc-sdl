@@ -1,5 +1,7 @@
 #ifndef __GAM_ACTIONS_COLLSET_H__
 #define __GAM_ACTIONS_COLLSET_H__
+
+#include "HDL.h"
 typedef unsigned char tdeCollSetPrivilegedActivation;
 
 #include "GAM/InitEnum.h"
@@ -32,18 +34,18 @@ struct stColliderInfo_ {
 };
 
 struct tdstCollSet_ {
-    struct tdstZdxList_* hZddList;
-    struct tdstZdxList_* hZdeList;
-    struct tdstZdxList_* hZdmList;
-    struct tdstZdxList_* hZdrList;
-    struct tdstCsaList_* hZddActivationList;
-    struct tdstCsaList_* hZdeActivationList;
-    struct tdstCsaList_* hZdmActivationList;
-    struct tdstCsaList_* hZdrActivationList;
-    struct tdstZoneSetList_* hZddCurrentActivation;
-    struct tdstZoneSetList_* hZdeCurrentActivation;
-    struct tdstZoneSetList_* hZdrCurrentActivation;
-    struct tdstZoneSetList_* hZdmCurrentActivation;
+    ZDX_tdxHandleToZdxList hZddList;
+    ZDX_tdxHandleToZdxList hZdeList;
+    ZDX_tdxHandleToZdxList hZdmList;
+    ZDX_tdxHandleToZdxList hZdrList;
+    ZDX_tdxHandleToCsaList hZddActivationList;
+    ZDX_tdxHandleToCsaList hZdeActivationList;
+    ZDX_tdxHandleToCsaList hZdmActivationList;
+    ZDX_tdxHandleToCsaList hZdrActivationList;
+    ZDX_tdxHandleToZoneSetList hZddCurrentActivation;
+    ZDX_tdxHandleToZoneSetList hZdeCurrentActivation;
+    ZDX_tdxHandleToZoneSetList hZdrCurrentActivation;
+    ZDX_tdxHandleToZoneSetList hZdmCurrentActivation;
     unsigned int ulFBZddPriviligedZones;
     unsigned int ulFBZdePriviligedZones;
     unsigned int ulFBZdmPriviligedZones;
@@ -54,55 +56,54 @@ struct tdstCollSet_ {
     struct stColliderInfo_ stColliderInfo;
 };
 
-unsigned char CS_fn_eGetPrivilegedActivationZone(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet, short _wIndex);
-struct tdstCsaList_* CS_fn_hGetActivationList(unsigned char ucZoneType, struct HIE_tdstSuperObject_* hSuperObj);
-struct tdstZdxList_* CS_fn_hGetZdxList(unsigned char ucZoneType, struct HIE_tdstSuperObject_* hSuperObj);
-unsigned char CS_fn_ucGetCharacterPriority(struct tdstCollSet_* _hCollSet);
-unsigned int CS_fn_ulGetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet);
-void CS_fn_vSetCharacterPriority(struct tdstCollSet_* hCollSet, unsigned char _ucPriority);
-void CS_fn_vSetPrivilegedActivationZone(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet, short _wIndex, tdeCollSetPrivilegedActivation _ePrivilege);
-ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithMainCharacter(struct tdstCollSet_* _hCollSet);
-ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithMap(struct tdstCollSet_* _hCollSet);
-ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithOtherSectors(struct tdstCollSet_* _hCollSet);
-ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithProjectile(struct tdstCollSet_* _hCollSet);
-ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithSecondaryCharacter(struct tdstCollSet_* _hCollSet);
-ACP_tdxBool fn_bCollSetGetCharacterNoCollisionZdeWithProjectile(struct tdstCollSet_* _hCollSet);
-ACP_tdxBool fn_bGetCharacterForceCollisionWhenNotMoving(struct HIE_tdstSuperObject_* _hSuperObject);
-struct tdstZoneSetList_* fn_hGetCurrentZoneSetOfType(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet);
-struct tdstCollSet_* fn_h_CollSetRealAlloc(void);
-struct HIE_tdstSuperObject_* fn_stCollSetGetColliderActor(struct tdstCollSet_* _hCollSet, short _wIndex);
-struct MTH3D_tdstVector_ fn_stCollSetGetColliderVector(struct tdstCollSet_* _hCollSet, short _wIndex);
-unsigned char fn_ucCollSetGetCollComputeFrequency(struct tdstCollSet_* _hCollSet);
-unsigned char fn_ucCollSetGetCollComputeFrequencySO(struct HIE_tdstSuperObject_* hSuperObj);
-unsigned char fn_ucCollSetGetColliderPriority(struct tdstCollSet_* _hCollSet);
-unsigned char fn_ucCollSetGetColliderType(struct tdstCollSet_* _hCollSet);
+unsigned char CS_fn_eGetPrivilegedActivationZone(unsigned char _ucZoneType, MS_tdxHandleToCollSet _hCollSet, short _wIndex);
+ZDX_tdxHandleToCsaList CS_fn_hGetActivationList(unsigned char ucZoneType, HIE_tdxHandleToSuperObject hSuperObj);
+ZDX_tdxHandleToZdxList CS_fn_hGetZdxList(unsigned char ucZoneType, HIE_tdxHandleToSuperObject hSuperObj);
+unsigned char CS_fn_ucGetCharacterPriority(MS_tdxHandleToCollSet _hCollSet);
+unsigned int CS_fn_ulGetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType, MS_tdxHandleToCollSet _hCollSet);
+void CS_fn_vSetCharacterPriority(MS_tdxHandleToCollSet hCollSet, unsigned char _ucPriority);
+void CS_fn_vSetPrivilegedActivationZone(unsigned char _ucZoneType, MS_tdxHandleToCollSet _hCollSet, short _wIndex, tdeCollSetPrivilegedActivation _ePrivilege);
+ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithMainCharacter(MS_tdxHandleToCollSet _hCollSet);
+ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithMap(MS_tdxHandleToCollSet _hCollSet);
+ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithOtherSectors(MS_tdxHandleToCollSet _hCollSet);
+ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithProjectile(MS_tdxHandleToCollSet _hCollSet);
+ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithSecondaryCharacter(MS_tdxHandleToCollSet _hCollSet);
+ACP_tdxBool fn_bCollSetGetCharacterNoCollisionZdeWithProjectile(MS_tdxHandleToCollSet _hCollSet);
+ACP_tdxBool fn_bGetCharacterForceCollisionWhenNotMoving(HIE_tdxHandleToSuperObject _hSuperObject);
+ZDX_tdxHandleToZoneSetList fn_hGetCurrentZoneSetOfType(unsigned char _ucZoneType, MS_tdxHandleToCollSet _hCollSet);
+MS_tdxHandleToCollSet fn_h_CollSetRealAlloc(void);
+struct HIE_tdstSuperObject_* fn_stCollSetGetColliderActor(MS_tdxHandleToCollSet _hCollSet, short _wIndex);
+struct MTH3D_tdstVector_ fn_stCollSetGetColliderVector(MS_tdxHandleToCollSet _hCollSet, short _wIndex);
+unsigned char fn_ucCollSetGetCollComputeFrequency(MS_tdxHandleToCollSet _hCollSet);
+unsigned char fn_ucCollSetGetCollComputeFrequencySO(HIE_tdxHandleToSuperObject hSuperObj);
+unsigned char fn_ucCollSetGetColliderPriority(MS_tdxHandleToCollSet _hCollSet);
+unsigned char fn_ucCollSetGetColliderType(MS_tdxHandleToCollSet _hCollSet);
 void fn_vCollSetAlloc(struct tdstEngineObject_* p_stObject);
 void fn_vCollSetCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdstEngineObject_* _p_stObjectSrc);
 void fn_vCollSetDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);
 void fn_vCollSetFree(struct tdstEngineObject_* p_stObject);
 void fn_vCollSetInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);
-void fn_vCollSetSetCharacterNoCollisionWithMainCharacter(struct tdstCollSet_* _hCollSet, ACP_tdxBool _bValue);
-void fn_vCollSetSetCharacterNoCollisionWithMap(struct tdstCollSet_* _hCollSet, ACP_tdxBool _bValue);
-void fn_vCollSetSetCharacterNoCollisionWithOtherSectors(struct tdstCollSet_* _hCollSet, ACP_tdxBool _bValue);
-void fn_vCollSetSetCharacterNoCollisionWithProjectile(struct tdstCollSet_* _hCollSet, ACP_tdxBool _bValue);
-void fn_vCollSetSetCharacterNoCollisionWithSecondaryCharacter(struct tdstCollSet_* _hCollSet, ACP_tdxBool _bValue);
-void fn_vCollSetSetCharacterNoCollisionZdeWithProjectile(struct tdstCollSet_* _hCollSet, ACP_tdxBool _bValue);
-void fn_vCollSetSetCollComputeFrequency(struct tdstCollSet_* _hCollSet, unsigned char _ucFrequency);
-void fn_vCollSetSetColliderActor(struct tdstCollSet_* _hCollSet, short _wIndex, struct HIE_tdstSuperObject_* _hActor);
-void fn_vCollSetSetColliderPriority(struct tdstCollSet_* _hCollSet, unsigned char _ucPri);
-void fn_vCollSetSetColliderReal(struct tdstCollSet_* _hCollSet, short _wIndex, MTH_tdxReal _xReal);
-void fn_vCollSetSetColliderType(struct tdstCollSet_* _hCollSet, unsigned char _ucType);
-void fn_vCollSetSetColliderVector(struct tdstCollSet_* _hCollSet, short _wIndex, struct MTH3D_tdstVector_* _p_stVector);
+void fn_vCollSetSetCharacterNoCollisionWithMainCharacter(MS_tdxHandleToCollSet _hCollSet, ACP_tdxBool _bValue);
+void fn_vCollSetSetCharacterNoCollisionWithMap(MS_tdxHandleToCollSet _hCollSet, ACP_tdxBool _bValue);
+void fn_vCollSetSetCharacterNoCollisionWithOtherSectors(MS_tdxHandleToCollSet _hCollSet, ACP_tdxBool _bValue);
+void fn_vCollSetSetCharacterNoCollisionWithProjectile(MS_tdxHandleToCollSet _hCollSet, ACP_tdxBool _bValue);
+void fn_vCollSetSetCharacterNoCollisionWithSecondaryCharacter(MS_tdxHandleToCollSet _hCollSet, ACP_tdxBool _bValue);
+void fn_vCollSetSetCharacterNoCollisionZdeWithProjectile(MS_tdxHandleToCollSet _hCollSet, ACP_tdxBool _bValue);
+void fn_vCollSetSetCollComputeFrequency(MS_tdxHandleToCollSet _hCollSet, unsigned char _ucFrequency);
+void fn_vCollSetSetColliderActor(MS_tdxHandleToCollSet _hCollSet, short _wIndex, HIE_tdxHandleToSuperObject _hActor);
+void fn_vCollSetSetColliderPriority(MS_tdxHandleToCollSet _hCollSet, unsigned char _ucPri);
+void fn_vCollSetSetColliderReal(MS_tdxHandleToCollSet _hCollSet, short _wIndex, MTH_tdxReal _xReal);
+void fn_vCollSetSetColliderType(MS_tdxHandleToCollSet _hCollSet, unsigned char _ucType);
+void fn_vCollSetSetColliderVector(MS_tdxHandleToCollSet _hCollSet, short _wIndex, struct MTH3D_tdstVector_* _p_stVector);
 void fn_vCorrectAllActivationLists(struct tdstEngineObject_* _p_stObject);
-void fn_vSetCurrentZoneSetOfType(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet, struct tdstZoneSetList_* _hCurrentZoneSet);
-MTH_tdxReal fn_xCollSetGetColliderReal(struct tdstCollSet_* _hCollSet, short _wIndex);
+void fn_vSetCurrentZoneSetOfType(unsigned char _ucZoneType, MS_tdxHandleToCollSet _hCollSet, ZDX_tdxHandleToZoneSetList _hCurrentZoneSet);
+MTH_tdxReal fn_xCollSetGetColliderReal(MS_tdxHandleToCollSet _hCollSet, short _wIndex);
 unsigned int fn_ulCollSetSizeOf(void);
 
 #define C_wCollsetNbCollisionReals	2
 
-struct tdstCsaList_* CS_fn_hGetActivationListInCollSet(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet);
-void CS_fn_vSetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet, unsigned int _ulFB);
-typedef struct tdstCollSet_ *MS_tdxHandleToCollSet;
+ZDX_tdxHandleToCsaList CS_fn_hGetActivationListInCollSet(unsigned char _ucZoneType, MS_tdxHandleToCollSet _hCollSet);
+void CS_fn_vSetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType, MS_tdxHandleToCollSet _hCollSet, unsigned int _ulFB);
 enum tdeCollSetPrivilegedActivation_
 {
  edmPriviligedDefault		= 0x00,

@@ -18,7 +18,7 @@ long GLI_gs_lConvertBufferMipMappingSizeInBytes;
 void *GLI_gs_p_ConvertBufferMipMapping;
 
 unsigned long         GLI_gsCurrentMemoryChannel;
-struct FIL_tdstConcatFile_ *GLI_g_hConcatTexturesFile = NULL;
+FIL_tdxHandleToConcatFile GLI_g_hConcatTexturesFile = NULL;
 
 /* the key TexturesMem of the ini file; read, but nothing is done with it on the PC */
 long g_lTextureMode = GLI_C_lTextureModeAgp;

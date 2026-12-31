@@ -31,10 +31,10 @@ static __inline struct HIE_tdstSuperObject_* CINE_GetChannelSupObject(struct tds
     return NULL;
 }
 
-ACP_tdxBool CINE_bCheckEndAllActors(struct CINE_tdstCine_* hCine)
+ACP_tdxBool CINE_bCheckEndAllActors(CINE_tdxHandleToCine hCine)
 {
-    struct CINE_tdstCineActor_* hActor;
-    struct tdst3dData_* h_Current3dData;
+    CINE_tdxHandleToCineActor hActor;
+    MS_tdxHandleTo3dData h_Current3dData;
     struct tdstAnim3d_* p_stCurrentAnim;
     MTH_tdxReal xFrame;
     MTH_tdxReal xElapsedTime;
@@ -85,7 +85,7 @@ ACP_tdxBool CINE_bCheckEndAllActors(struct CINE_tdstCine_* hCine)
 
 struct CINE_tdstCine_* CINE_fn_pFindCine(char* szName)
 {
-    struct CINE_tdstCine_* hElement;
+    CINE_tdxHandleToCine hElement;
 
     if ((g_stEngineStructure.stCineManager == NULL) || (szName == NULL))
     {
@@ -108,16 +108,16 @@ void CINE_fn_pResetCineList(void)
     g_stEngineStructure.stCineManager = NULL;
 }
 
-void CINE_CheckEndCineActor(struct CINE_tdstCineActor_* hCineActor)
+void CINE_CheckEndCineActor(CINE_tdxHandleToCineActor hCineActor)
 {
-    struct HIE_tdstSuperObject_* hSuperObj;
-    struct tdstStandardGame_* hStdGame;
-    struct tdstSubAnimInUse_* hSubAnimInUse;
-    struct tdst3dData_* h_Current3dData;
-    struct tdstSubAnimInUse_* hNextSubAnimInUse;
+    HIE_tdxHandleToSuperObject hSuperObj;
+    MS_tdxHandleToStandardGame hStdGame;
+    tdxHandleToSubAnimInUse hSubAnimInUse;
+    MS_tdxHandleTo3dData h_Current3dData;
+    tdxHandleToSubAnimInUse hNextSubAnimInUse;
     ACP_tdxBool bEnd;
-    struct HIE_tdstSuperObject_* hCharacter;
-    struct tdstDynam_* hDynam;
+    HIE_tdxHandleToSuperObject hCharacter;
+    MS_tdxHandleToDynam hDynam;
     ACP_tdxBool bSubAnimRun;
     long i;
 
@@ -186,7 +186,7 @@ void fn_vChangeComportIfDifferent(struct tdstIntelligence_* p_stIntelligence, st
         fn_ucChangeComportIntell(p_stIntelligence, p_stComport);
 }
 
-void CINE_SendRequestsEndSounds(struct CINE_tdstCineActor_* hElement)
+void CINE_SendRequestsEndSounds(CINE_tdxHandleToCineActor hElement)
 {
     struct HIE_tdstSuperObject_* p_stSuperObjCine;
     union _SND_tduRefEvt uRefEvt;
@@ -236,7 +236,7 @@ void CINE_SendRequestsEndSounds(struct CINE_tdstCineActor_* hElement)
     }
 }
 
-void CINE_SendRequestsBeginSounds(struct CINE_tdstCineActor_* hElement)
+void CINE_SendRequestsBeginSounds(CINE_tdxHandleToCineActor hElement)
 {
     struct HIE_tdstSuperObject_* p_stSuperObjCine;
     union _SND_tduRefEvt uRefEvt;
@@ -286,14 +286,14 @@ void CINE_SendRequestsBeginSounds(struct CINE_tdstCineActor_* hElement)
     }
 }
 
-void fn_vLaunchEngineCinematics(struct CINE_tdstCine_* hCine)
+void fn_vLaunchEngineCinematics(CINE_tdxHandleToCine hCine)
 {
-    struct CINE_tdstCineActor_* hElement;
-    struct HIE_tdstSuperObject_* hCharacter;
-    struct HIE_tdstSuperObject_* hChild;
-    struct tdst3dData_* h_Current3dData;
-    struct tdstStandardGame_* hStdGame;
-    struct tdstDynam_* hDynam;
+    CINE_tdxHandleToCineActor hElement;
+    HIE_tdxHandleToSuperObject hCharacter;
+    HIE_tdxHandleToSuperObject hChild;
+    MS_tdxHandleTo3dData h_Current3dData;
+    MS_tdxHandleToStandardGame hStdGame;
+    MS_tdxHandleToDynam hDynam;
     unsigned long ulCurrentBits;
 
     if (CINE_bCheckEndAllActors(hCine))
@@ -369,15 +369,15 @@ void fn_vLaunchEngineCinematics(struct CINE_tdstCine_* hCine)
     hCine->bPlaying = TRUE;
 }
 
-void fn_vStopEngineCinematics(struct CINE_tdstCine_* hCine)
+void fn_vStopEngineCinematics(CINE_tdxHandleToCine hCine)
 {
-    struct CINE_tdstCineActor_* hElement;
+    CINE_tdxHandleToCineActor hElement;
     struct HIE_tdstSuperObject_* p_stSuperObjCine;
-    struct tdst3dData_* h_Current3dData;
-    struct tdstStandardGame_* hStdGame;
+    MS_tdxHandleTo3dData h_Current3dData;
+    MS_tdxHandleToStandardGame hStdGame;
     struct AI_tdstMind_* p_stMind;
-    struct tdstSubAnimInUse_* hNextSubAnimInUse;
-    struct tdstSubAnimInUse_* hSubAnimInUse;
+    tdxHandleToSubAnimInUse hNextSubAnimInUse;
+    tdxHandleToSubAnimInUse hSubAnimInUse;
     long i;
 
     if (!CINE_bCheckEndAllActors(hCine))
@@ -439,10 +439,10 @@ void fn_vStopEngineCinematics(struct CINE_tdstCine_* hCine)
     }
 }
 
-struct CINE_tdstCine_* CINE_fn_hGetCineAtIndex(int iPos)
+CINE_tdxHandleToCine CINE_fn_hGetCineAtIndex(int iPos)
 {
     int iIndex;
-    struct CINE_tdstCine_* hCine;
+    CINE_tdxHandleToCine hCine;
     hCine = g_stEngineStructure.stCineManager->hCineList.hFirstElementDyn;
     for (iIndex = 0; iIndex < iPos; iIndex++)
         hCine = hCine->hNextBrotherDyn;

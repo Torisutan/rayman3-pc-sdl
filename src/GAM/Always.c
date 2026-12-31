@@ -23,20 +23,20 @@
 
 static int g_swAlwaysNumber = -1;
 
-static __inline void HIE_fn_SO_vSetFlags( struct HIE_tdstSuperObject_ *_hSO, unsigned long _ulFlags )
+static __inline void HIE_fn_SO_vSetFlags( HIE_tdxHandleToSuperObject _hSO, unsigned long _ulFlags )
 {
 	_hSO->ulFlags = _ulFlags;
 }
 
-static __inline struct HIE_tdstSuperObject_ *HIE_fn_hGetElementFromSuperObjectTab(struct HIE_tdstSuperObject_ *_hTab, long _lIndex)
+static __inline HIE_tdxHandleToSuperObject HIE_fn_hGetElementFromSuperObjectTab(HIE_tdxHandleToSuperObject _hTab, long _lIndex)
 {
 	return _hTab+_lIndex;
 }
 
 void fn_vKillAllAlwaysModel(void)
 {
-    struct tdstAlwaysModelList_* h_AlwaysModelChild;
-    struct tdstAlwaysModelList_* h_AlwaysModelNextChild;
+    ALW_tdxHandleToModelList h_AlwaysModelChild;
+    ALW_tdxHandleToModelList h_AlwaysModelNextChild;
 
     h_AlwaysModelChild = g_stAlways.ALW_h_LstAlwaysModel.hFirstElementDyn;
     h_AlwaysModelNextChild = (h_AlwaysModelChild != NULL) ? h_AlwaysModelChild->hNextBrotherDyn : NULL;
@@ -53,7 +53,7 @@ void fn_vKillAllAlwaysModel(void)
 
 void fn_vInitAlwaysModel(enum tdeObjectTreeInit_ eObjIniType)
 {
-    struct tdstAlwaysModelList_* h_AlwaysModelChild;
+    ALW_tdxHandleToModelList h_AlwaysModelChild;
 
     for (h_AlwaysModelChild = g_stAlways.ALW_h_LstAlwaysModel.hFirstElementDyn; h_AlwaysModelChild != NULL; h_AlwaysModelChild = h_AlwaysModelChild->hNextBrotherDyn)
     {
@@ -62,7 +62,7 @@ void fn_vInitAlwaysModel(enum tdeObjectTreeInit_ eObjIniType)
 }
 
 
-static __inline ACP_tdxBool fn_bStandardGameIsAlways(struct tdstStandardGame_* h_StdGame)
+static __inline ACP_tdxBool fn_bStandardGameIsAlways(MS_tdxHandleToStandardGame h_StdGame)
 {
     return (unsigned char)(h_StdGame->ucMiscFlags & GAM_C_Always ? 1 : 0);
 }
@@ -74,7 +74,7 @@ unsigned char fn_ucIsAnAlwaysObject(struct tdstEngineObject_* p_stEngineObject)
 
 unsigned char fn_ucIsAnAlwaysModel(struct tdstEngineObject_* p_stEngineObject)
 {
-    struct tdstAlwaysModelList_* h_AlwaysModelChild;
+    ALW_tdxHandleToModelList h_AlwaysModelChild;
 
     if (p_stEngineObject->h_StandardGame->otObjectPersonalType >= C_AlwaysObjectType)
         return 1;
@@ -88,19 +88,19 @@ unsigned char fn_ucIsAnAlwaysModel(struct tdstEngineObject_* p_stEngineObject)
     return 0;
 }
 
-struct HIE_tdstSuperObject_* fn_p_stDemoAllocateAlways(int otObjectModelType, struct HIE_tdstSuperObject_* p_stFatherSuperObject, struct HIE_tdstSuperObject_* _hGenerator, unsigned short uwAction, struct MAT_tdstTransformation_* p_stMatrix, short wAlwaysNumber)
+struct HIE_tdstSuperObject_* fn_p_stDemoAllocateAlways(int otObjectModelType, struct HIE_tdstSuperObject_* p_stFatherSuperObject, HIE_tdxHandleToSuperObject _hGenerator, unsigned short uwAction, struct MAT_tdstTransformation_* p_stMatrix, short wAlwaysNumber)
 {
     g_swAlwaysNumber = wAlwaysNumber;
     return fn_p_stAllocateAlways(otObjectModelType, p_stFatherSuperObject, _hGenerator, uwAction, p_stMatrix);
 }
 
-struct HIE_tdstSuperObject_* fn_p_stAllocateAlways(int otObjectModelType, struct HIE_tdstSuperObject_* p_stFatherSuperObject, struct HIE_tdstSuperObject_* _hGenerator, unsigned short uwAction, struct MAT_tdstTransformation_* p_stMatrix)
+struct HIE_tdstSuperObject_* fn_p_stAllocateAlways(int otObjectModelType, struct HIE_tdstSuperObject_* p_stFatherSuperObject, HIE_tdxHandleToSuperObject _hGenerator, unsigned short uwAction, struct MAT_tdstTransformation_* p_stMatrix)
 {
     struct HIE_tdstSuperObject_* h_stSuperObject;
-    struct HIE_tdstSuperObject_* h_SOSector;
+    HIE_tdxHandleToSuperObject h_SOSector;
     unsigned int InstNb;
     unsigned int MsNb;
-    struct tdstAlwaysModelList_* h_AlwaysModelChild;
+    ALW_tdxHandleToModelList h_AlwaysModelChild;
     struct tdstEngineObject_* p_stEngineObject;
     int bChangeGeometric = TRUE;
     unsigned int BetterInstNb;
@@ -253,8 +253,8 @@ void fn_vKillAlwaysByPersonalType(int otPersonalType)
 {
     struct tdstEngineObject_* p_stEngineObject;
     unsigned int ulRank;
-    struct HIE_tdstSuperObject_* h_NextChild;
-    struct HIE_tdstSuperObject_* h_Child;
+    HIE_tdxHandleToSuperObject h_NextChild;
+    HIE_tdxHandleToSuperObject h_Child;
     struct HIE_tdstSuperObject_* p_stAlwaysSuperObject;
 
     ulRank = (unsigned int)otPersonalType - C_AlwaysObjectType;
@@ -315,7 +315,7 @@ void fn_vKillAllAlways(void)
 {
     unsigned long i;
     struct tdstEngineObject_ *p_stEngineObject;
-    struct HIE_tdstSuperObject_ *hSO;
+    HIE_tdxHandleToSuperObject hSO;
 
     for (i = 0; i < g_stAlways.ulMaxNumberOfAlways; i++)
     {
@@ -341,7 +341,7 @@ void fn_vKillAllAlways(void)
     }
 }
 
-unsigned int fn_ulGetNumberOfAlwaysBelongingToMe(struct HIE_tdstSuperObject_* _hGenerator)
+unsigned int fn_ulGetNumberOfAlwaysBelongingToMe(HIE_tdxHandleToSuperObject _hGenerator)
 {
     struct tdstEngineObject_* hAlwaysObject;
     unsigned int ulReturn;
@@ -370,9 +370,9 @@ unsigned int fn_ulGetNumberOfAlwaysBelongingToMe(struct HIE_tdstSuperObject_* _h
 void fn_vKillAllAlwaysInNonActiveSectors(void)
 {
     struct tdstEngineObject_* p_stAlwaysEngObj;
-    struct HIE_tdstSuperObject_** p_hGenerator;
-    struct HIE_tdstSuperObject_** p_hLastGenerator;
-    struct HIE_tdstSuperObject_* hAlwaysSuperObject;
+    HIE_tdxHandleToSuperObject *p_hGenerator;
+    HIE_tdxHandleToSuperObject *p_hLastGenerator;
+    HIE_tdxHandleToSuperObject hAlwaysSuperObject;
 
     hAlwaysSuperObject = g_stAlways.d_stAlwaysSuperObject;
     p_hGenerator = g_stAlways.d_hAlwaysGenerator;
@@ -398,14 +398,14 @@ void fn_vKillAllAlwaysInNonActiveSectors(void)
     }
 }
 
-unsigned char fn_ucIsAlwaysGeneratedByMe(struct HIE_tdstSuperObject_* _hAlways, struct HIE_tdstSuperObject_* _hGenerator)
+unsigned char fn_ucIsAlwaysGeneratedByMe(HIE_tdxHandleToSuperObject _hAlways, HIE_tdxHandleToSuperObject _hGenerator)
 {
     if (_hGenerator == NULL)
         return 0;
     return (unsigned char)(fn_hGetAlwaysGenerator(_hAlways) == _hGenerator);
 }
 
-struct HIE_tdstSuperObject_* fn_hGetAlwaysGenerator(struct HIE_tdstSuperObject_* _hAlways)
+HIE_tdxHandleToSuperObject fn_hGetAlwaysGenerator(HIE_tdxHandleToSuperObject _hAlways)
 {
     if (_hAlways != NULL && M_GetMSHandle(_hAlways, StandardGame) != NULL)
     {
@@ -420,8 +420,8 @@ struct HIE_tdstSuperObject_* fn_hGetAlwaysGenerator(struct HIE_tdstSuperObject_*
 void fn_vClearUnusedAlwaysInDemoMode(void)
 {
     struct HIE_tdstSuperObject_** param0;
-    struct HIE_tdstSuperObject_** p_hLastGenerator;
-    struct HIE_tdstSuperObject_* hAlwaysSuperObject;
+    HIE_tdxHandleToSuperObject *p_hLastGenerator;
+    HIE_tdxHandleToSuperObject hAlwaysSuperObject;
 
     hAlwaysSuperObject = g_stAlways.d_stAlwaysSuperObject;
     param0 = g_stAlways.d_hAlwaysGenerator;
@@ -435,7 +435,7 @@ void fn_vClearUnusedAlwaysInDemoMode(void)
         param0++; hAlwaysSuperObject++; }
 }
 
-struct HIE_tdstSuperObject_* fn_hGetCharacterInAlwaysActiveCharacterNode(struct tdstAlwaysActiveCharacter_* hCharNode)
+HIE_tdxHandleToSuperObject fn_hGetCharacterInAlwaysActiveCharacterNode(tdxHandleToAlwaysActiveCharacterNode hCharNode)
 {
     return *(struct HIE_tdstSuperObject_* *)((char *)hCharNode + 0xc);
 }

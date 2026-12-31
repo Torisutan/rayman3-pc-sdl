@@ -1,6 +1,7 @@
 #ifndef __AI_AIBASE_GSPARAM_H__
 #define __AI_AIBASE_GSPARAM_H__
 
+#include "HDL.h"
 #include "AI/AIBase/VarType.h"
 #include "MTH/MTH3d.h"
 
@@ -54,23 +55,23 @@ union tduGetSetParam_ {
     char *szString;
     struct tdstEngineObject_* p_stEngObjValue;
     struct tdstState_* tdxstHandleToState;
-    struct HIE_tdstSuperObject_* hSuperObject;
+    HIE_tdxHandleToSuperObject hSuperObject;
     struct tdstSuperObjectLinks_* hSOLinks;
-    struct WP_tdstWayPoint_* m_hWayPoint;
+    WP_tdhWayPoint m_hWayPoint;
     unsigned short xMask;
     struct tdstLipsSynchroTable_* hLipsSynchro;
-    struct tdstObjectsTablesList_* hObjectTable;
-    struct tdstFamilyList_* hFamily;
+    tdxHandleToObjectsTablesList hObjectTable;
+    tdxHandleToFamilyList hFamily;
     struct _SND_tdstBlockEvent* pSoundEvent;
     struct tdstComport_* pComport;
     int hText;
-    struct tdstParticleGenerator_* hParticleGenerator;
-    struct GMT_tdstGameMaterial_* hGameMaterial;
-    struct GLI_tdstMaterial_* hVisualMaterial;
+    tdxHandleToParticleGenerator hParticleGenerator;
+    GMT_tdxHandleToGameMaterial hGameMaterial;
+    ACP_tdxHandleOfMaterial hVisualMaterial;
     struct AI_tdstAIModel_* p_stModel;
     struct MTH3D_tdstVector_ stVectorValue;
     struct GLI_tdstLight_* p_stLight;
-    struct WP_tdstGraph_* hGraph;
+    WP_tdHandleOfGraph hGraph;
     struct tdstMacro_* p_stMacro;
     struct CINE_tdstCine_* p_stCine;
 };
@@ -98,23 +99,23 @@ union tduGetSetParamForNode_ {
     char *szString;
     struct tdstEngineObject_* p_stEngObjValue;
     struct tdstState_* tdxstHandleToState;
-    struct HIE_tdstSuperObject_* hSuperObject;
+    HIE_tdxHandleToSuperObject hSuperObject;
     struct tdstSuperObjectLinks_* hSOLinks;
-    struct WP_tdstWayPoint_* m_hWayPoint;
+    WP_tdhWayPoint m_hWayPoint;
     unsigned short xMask;
     struct tdstLipsSynchroTable_* hLipsSynchro;
-    struct tdstObjectsTablesList_* hObjectTable;
-    struct tdstFamilyList_* hFamily;
+    tdxHandleToObjectsTablesList hObjectTable;
+    tdxHandleToFamilyList hFamily;
     struct _SND_tdstBlockEvent* pSoundEvent;
     struct tdstComport_* pComport;
     int hText;
-    struct tdstParticleGenerator_* hParticleGenerator;
-    struct GMT_tdstGameMaterial_* hGameMaterial;
-    struct GLI_tdstMaterial_* hVisualMaterial;
+    tdxHandleToParticleGenerator hParticleGenerator;
+    GMT_tdxHandleToGameMaterial hGameMaterial;
+    ACP_tdxHandleOfMaterial hVisualMaterial;
     struct AI_tdstAIModel_* p_stModel;
     struct MTH3D_tdstVector_* p_stVectorValue;
     struct GLI_tdstLight_* p_stLight;
-    struct WP_tdstGraph_* hGraph;
+    WP_tdHandleOfGraph hGraph;
     struct tdstMacro_* p_stMacro;
     struct CINE_tdstCine_* p_stCine;
 };

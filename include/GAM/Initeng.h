@@ -1,6 +1,7 @@
 #ifndef __GAM_INITENG_H__
 #define __GAM_INITENG_H__
 
+#include "HDL.h"
 #include "acp_base.h"
 #include "MAT/matsprot.h"
 #include "GAM/GameMenu2D/SoundMenu2D.h"
@@ -24,11 +25,11 @@ enum tdeInputMode_
 };
 
 extern ACP_tdxBool g_bFrozenWhenStart;
-extern struct HIE_tdstSuperObject_* g_a_hSOCurrentMainSector[4];
+extern HIE_tdxHandleToSuperObject g_a_hSOCurrentMainSector[4];
 extern union _SND_tduRefEvt g_stBeginMapSoundEvent;
 extern int gp_lBeginMapSoundEventID;
 extern ACP_tdxBool g_bBeginMapSoundEventFlag;
-extern struct HIE_tdstSuperObject_* g_hLoadedSuperObjectRoot;
+extern HIE_tdxHandleToSuperObject g_hLoadedSuperObjectRoot;
 
 int GLD_bClearViewportWithChoice(short hDev, short hVP, short sChoice);
 void GLI_fn_vInitInstantFadeIn(unsigned int ulNumberOfFrame);
@@ -41,7 +42,7 @@ void fn_vDesInitDeadLoop(void);
 void fn_vInitDeadLoop(void);
 void fn_vInitGameLoop(void);
 void fn_vReinitTheMap(void);
-void fn_vReinitTheStaticHierarchie(struct HIE_tdstSuperObject_* hSuperObject);
+void fn_vReinitTheStaticHierarchie(HIE_tdxHandleToSuperObject hSuperObject);
 void fn_vLastDesinitEngine(void);
 
 void fn_vSaveInitialPosOfDynSpos(void);
@@ -53,7 +54,7 @@ void fn_vVerifySomeProgramVariables(void);
 extern unsigned char g_ucCreatesBuffersOfFamilies;
 
 struct stDynSpoInitialPosition {
-    struct HIE_tdstSuperObject_* hDynSpo;
+    HIE_tdxHandleToSuperObject hDynSpo;
     struct MAT_tdstTransformation_ stMatrix;
 };
 

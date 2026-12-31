@@ -43,9 +43,9 @@ ACP_tdxBool MEC_fn_bCeilObstacle(struct DNM_stDynamics* p_stDynamic, struct DNM_
 ACP_tdxBool MEC_fn_bDetectStep(struct DNM_stDynamics *p_stDynamic, long lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stMecObstacle *p_stGroundObstacle, struct MTH3D_tdstVector_* p_stMoveDirection);
 int MEC_fn_bDynamicsNeedCollide(struct DNM_stDynamics* p_stDynamic);
 ACP_tdxBool MEC_fn_bGroundNormal(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stNormal);
-ACP_tdxBool MEC_fn_bMainActor(struct HIE_tdstSuperObject_* hSupObj);
+ACP_tdxBool MEC_fn_bMainActor(HIE_tdxHandleToSuperObject hSupObj);
 ACP_tdxBool MEC_fn_bNoMove(struct DNM_stDynamics* p_stDynamic);
-struct HIE_tdstSuperObject_* MEC_fn_hGetFatherActor(struct HIE_tdstSuperObject_* hSupObj);
+HIE_tdxHandleToSuperObject MEC_fn_hGetFatherActor(HIE_tdxHandleToSuperObject hSupObj);
 struct DNM_stMecObstacle * MEC_fn_pSelectGround(struct DNM_stDynamics *p_stDynamic, long lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct MTH3D_tdstVector_ *p_stMove, ACP_tdxBool *bFirstGround);
 void MEC_fn_vAdjustScaleVector(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stVector);
 void MEC_fn_vAdjustSpeed(struct DNM_stDynamics* p_stDynamic, MTH_tdxReal xDT);
@@ -53,7 +53,7 @@ void MEC_fn_vComputeCollisionTranslation(long lObstacle, struct DNM_stMecObstacl
 void MEC_fn_vComputeInertiaTranslation(struct DNM_stDynamics *p_stDynamic, MTH_tdxReal xDT);
 void MEC_fn_vComputeSpeed(struct DNM_stDynamics *p_stDynamic, MTH_tdxReal xDT);
 void MEC_fn_vComputeStream(struct MTH3D_tdstVector_ *p_stStream, struct DNM_stDynamics *p_stDynamic, MTH_tdxReal xDT, ACP_tdxBool bSlide);
-void MEC_fn_vCorrectMatrix(struct DNM_stDynamics* p_stDynamic, struct MAT_tdstTransformation_* hMatrix);
+void MEC_fn_vCorrectMatrix(struct DNM_stDynamics* p_stDynamic, POS_tdxHandleToPosition hMatrix);
 void MEC_fn_vDeleteBaseBackFace(long lObstacle, struct DNM_stMecObstacle* p_stObstacle, struct DNM_stDynamics* p_stDynamic);
 void MEC_fn_vDeleteClimbBackFace(long lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stDynamics *p_stDynamic, struct MTH3D_tdstVector_ *p_stVector);
 void MEC_fn_vDeleteGiBackFace(long lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stDynamics *p_stDynamic, struct MTH3D_tdstVector_ *p_stVector);
@@ -137,9 +137,9 @@ static __inline ACP_tdxBool MEC_fn_bIsScale (struct DNM_stDynamics *p_stDynamic)
 		|| !MTH_M_bEqualWithEpsilon (DNM_M_p_stDynamicsGetScaleZ(p_stDynamic), MTH_C_ONE, C_xDNM_MTH_EPSILON));
 }
 
-static __inline ACP_tdxBool MEC_fn_bTypeOfGameMaterial(struct GMT_tdstGameMaterial_* hGameMat, GMT_tdxMask xTestMask)
+static __inline ACP_tdxBool MEC_fn_bTypeOfGameMaterial(GMT_tdxHandleToGameMaterial hGameMat, GMT_tdxMask xTestMask)
 {
-    struct GMT_tdstCollideMaterial_* hCollMat;
+    GMT_tdxHandleToCollideMaterial hCollMat;
     return (ACP_tdxBool)( ((hCollMat=hGameMat->hCollideMaterial)!=(struct GMT_tdstCollideMaterial_*)GMT_C_InvalidCollideMaterial) && (hCollMat->xIdentifier&xTestMask)==xTestMask );
 }
 
@@ -150,9 +150,9 @@ static __inline ACP_tdxBool MEC_fn_bIsWater (struct DNM_stMecObstacle *o)
         && MEC_fn_bTypeOfGameMaterial(DNM_M_hObstacleGetMyMaterial(o), C_xDNM_WATER_TYPE_GAME_MATERIAL));
 }
 
-static __inline ACP_tdxBool MEC_fn_bTestMaskGameMaterial(struct GMT_tdstGameMaterial_* hGameMat, GMT_tdxMask xTestMask)
+static __inline ACP_tdxBool MEC_fn_bTestMaskGameMaterial(GMT_tdxHandleToGameMaterial hGameMat, GMT_tdxMask xTestMask)
 {
-    struct GMT_tdstCollideMaterial_* hCollMat;
+    GMT_tdxHandleToCollideMaterial hCollMat;
     return (ACP_tdxBool)( ((hCollMat=hGameMat->hCollideMaterial)!=(struct GMT_tdstCollideMaterial_*)GMT_C_InvalidCollideMaterial) && (hCollMat->xIdentifier&xTestMask)!=MTH_C_ZERO );
 }
 
@@ -166,7 +166,7 @@ void MEC_fn_vComputeSlopeLimit (struct DNM_stDynamics *p_stDynamic)
 	DNM_M_vDynamicsSetCosSlope ( p_stDynamic, xSlopeLimit );
 }
 
-static __inline void MEC_fn_vGetCollisionTranslation (struct DNM_stDynamics *p_stDynamic, struct MAT_tdstTransformation_* hMatrix)
+static __inline void MEC_fn_vGetCollisionTranslation (struct DNM_stDynamics *p_stDynamic, POS_tdxHandleToPosition hMatrix)
 {
 	if (hMatrix->eType == MAT_eTransform_Identity)
 		hMatrix->eType = MAT_eTransform_Translation;
@@ -177,8 +177,8 @@ static __inline void MEC_fn_vInvalidateObstacle (struct DNM_stMecObstacle *o)
 { DNM_M_xObstacleSetCollidedEntity(o, COL_C_xNoEntity); }
 
 static __inline void MEC_fn_vInvertMatrix (struct DNM_stDynamics *p_stDynamic,
-                                           struct MAT_tdstTransformation_* hInvMatrix,
-                                           struct MAT_tdstTransformation_* hMatrix)
+                                           POS_tdxHandleToPosition hInvMatrix,
+                                           POS_tdxHandleToPosition hMatrix)
 {
     if (DNM_M_bDynamicsIsComputeInvertMatrix(p_stDynamic))
     {
@@ -188,7 +188,7 @@ static __inline void MEC_fn_vInvertMatrix (struct DNM_stDynamics *p_stDynamic,
 }
 
 static __inline
-void MEC_fn_vRegisterCollisionTranslation (struct DNM_stDynamics *p_stDynamic, struct MAT_tdstTransformation_* hMatrix)
+void MEC_fn_vRegisterCollisionTranslation (struct DNM_stDynamics *p_stDynamic, POS_tdxHandleToPosition hMatrix)
 {
 	DNM_M_vDynamicsSetCollisionTranslation ( p_stDynamic, POS_fn_p_stGetTranslationVector ( hMatrix ) );
 }

@@ -1,6 +1,8 @@
 #ifndef __GAM_ACTIONS_SECTINFO_H__
 #define __GAM_ACTIONS_SECTINFO_H__
 
+#include "HDL.h"
+
 #include "GAM/InitEnum.h"
 #include "MTH/MTH3d.h"
 #include "acp_base.h"
@@ -11,29 +13,28 @@ struct SECT_tdstListOfSOCharacters_;
 struct tdstEngineObject_;
 
 struct tdstSectInfo_ {
-    struct HIE_tdstSuperObject_* hCurrentSector;
-    struct SECT_tdstListOfSOCharacters_* hNodeInSector;
+    HIE_tdxHandleToSuperObject hCurrentSector;
+    SECT_tdxHandleOfElementLstCharacter hNodeInSector;
     struct MTH3D_tdstVector_ stPreviousPosition;
-    struct HIE_tdstSuperObject_* hSectorSynchroCharacter;
+    HIE_tdxHandleToSuperObject hSectorSynchroCharacter;
 };
 
-struct HIE_tdstSuperObject_* GAM_fn_hGetCurrentSector(struct HIE_tdstSuperObject_* _hCharacter);
-void GAM_fn_vSectInfoTestChangeSectorForCharacter(struct HIE_tdstSuperObject_* _hCharacter);
-void GAM_fn_vSetObjectSectorSynchro(struct HIE_tdstSuperObject_* hCharacter, struct HIE_tdstSuperObject_* hSynchroCharacter);
+HIE_tdxHandleToSuperObject GAM_fn_hGetCurrentSector(HIE_tdxHandleToSuperObject _hCharacter);
+void GAM_fn_vSectInfoTestChangeSectorForCharacter(HIE_tdxHandleToSuperObject _hCharacter);
+void GAM_fn_vSetObjectSectorSynchro(HIE_tdxHandleToSuperObject hCharacter, HIE_tdxHandleToSuperObject hSynchroCharacter);
 ACP_tdxBool fn_bIsInFix(struct tdstEngineObject_* p_stObject);
-struct HIE_tdstSuperObject_* fn_h_SectInfoGetCurrentSector(struct tdstSectInfo_* h_SectInfo);
-void fn_vInsertLightInSectorList(struct HIE_tdstSuperObject_* hSector, struct HIE_tdstSuperObject_* hCharacter);
-void fn_vInsertObjectInSectorList(struct HIE_tdstSuperObject_* hSector, struct HIE_tdstSuperObject_* hCharacter);
-void fn_vRemoveObjectInSectorList(struct HIE_tdstSuperObject_* hCharacter);
+HIE_tdxHandleToSuperObject fn_h_SectInfoGetCurrentSector(MS_tdxHandleToSectInfo h_SectInfo);
+void fn_vInsertLightInSectorList(HIE_tdxHandleToSuperObject hSector, HIE_tdxHandleToSuperObject hCharacter);
+void fn_vInsertObjectInSectorList(HIE_tdxHandleToSuperObject hSector, HIE_tdxHandleToSuperObject hCharacter);
+void fn_vRemoveObjectInSectorList(HIE_tdxHandleToSuperObject hCharacter);
 void fn_vSectInfoAlloc(struct tdstEngineObject_* p_stObject);
 void fn_vSectInfoCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdstEngineObject_* _p_stObjectSrc);
 void fn_vSectInfoDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);
 void fn_vSectInfoFree(struct tdstEngineObject_* p_stObject);
 void fn_vSectInfoInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);
-void fn_vSectInfoInitForSingleCharacter(struct HIE_tdstSuperObject_* hCharacter, struct MTH3D_tdstVector_* hPosition);
-void fn_vSectInfoSetCurrentSector(struct tdstSectInfo_* h_SectInfo, struct HIE_tdstSuperObject_* hCurrentSector);
+void fn_vSectInfoInitForSingleCharacter(HIE_tdxHandleToSuperObject hCharacter, struct MTH3D_tdstVector_* hPosition);
+void fn_vSectInfoSetCurrentSector(MS_tdxHandleToSectInfo h_SectInfo, HIE_tdxHandleToSuperObject hCurrentSector);
 unsigned int fn_ulSectInfoSizeOf(void);
 
-typedef struct tdstSectInfo_ *MS_tdxHandleToSectInfo;
 
 #endif

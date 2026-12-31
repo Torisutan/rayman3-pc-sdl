@@ -13,13 +13,13 @@ ACP_tdxBool IPT_fn_bIsValidJoystick(unsigned char ucPadNumber)
     return bReturn;
 }
 
-void IPT_fn_vSetJoystickAxesForPadNumber(unsigned char ucPadNumber, struct IPT_tdstEntryElement_* hJoyAxeX, struct IPT_tdstEntryElement_* hJoyAxeY)
+void IPT_fn_vSetJoystickAxesForPadNumber(unsigned char ucPadNumber, IPT_tdxHandleToEntryElement hJoyAxeX, IPT_tdxHandleToEntryElement hJoyAxeY)
 {
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickAxeX = hJoyAxeX;
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickAxeY = hJoyAxeY;
 }
 
-void IPT_fn_vSetKeyboardAxesForPadNumber(unsigned char ucPadNumber, struct IPT_tdstEntryElement_* hLeft, struct IPT_tdstEntryElement_* hRight, struct IPT_tdstEntryElement_* hUp, struct IPT_tdstEntryElement_* hDown, struct IPT_tdstEntryElement_* hSpeedUp)
+void IPT_fn_vSetKeyboardAxesForPadNumber(unsigned char ucPadNumber, IPT_tdxHandleToEntryElement hLeft, IPT_tdxHandleToEntryElement hRight, IPT_tdxHandleToEntryElement hUp, IPT_tdxHandleToEntryElement hDown, IPT_tdxHandleToEntryElement hSpeedUp)
 {
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hKeyUp = hUp;
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hKeyDown = hDown;
@@ -33,13 +33,13 @@ void IPT_fn_vSetKeyboardCancelInertiaForPadNumber(unsigned char ucPadNumber, ACP
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].bCancelKeyboardInertia = bCancelInertia;
 }
 
-void IPT_fn_vGetJoystickAxesForPadNumber(unsigned char ucPadNumber, struct IPT_tdstEntryElement_** p_hJoyAxeX, struct IPT_tdstEntryElement_** p_hJoyAxeY)
+void IPT_fn_vGetJoystickAxesForPadNumber(unsigned char ucPadNumber, IPT_tdxHandleToEntryElement *p_hJoyAxeX, IPT_tdxHandleToEntryElement *p_hJoyAxeY)
 {
     *p_hJoyAxeX = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickAxeX;
     *p_hJoyAxeY = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickAxeY;
 }
 
-void IPT_fn_vGetKeyboardAxesForPadNumber(unsigned char ucPadNumber, struct IPT_tdstEntryElement_** p_hLeft, struct IPT_tdstEntryElement_** p_hRight, struct IPT_tdstEntryElement_** p_hUp, struct IPT_tdstEntryElement_** p_hDown, struct IPT_tdstEntryElement_** p_hSpeedUp)
+void IPT_fn_vGetKeyboardAxesForPadNumber(unsigned char ucPadNumber, IPT_tdxHandleToEntryElement *p_hLeft, IPT_tdxHandleToEntryElement *p_hRight, IPT_tdxHandleToEntryElement *p_hUp, IPT_tdxHandleToEntryElement *p_hDown, IPT_tdxHandleToEntryElement *p_hSpeedUp)
 {
     *p_hUp = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hKeyUp;
     *p_hDown = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hKeyDown;
@@ -181,7 +181,7 @@ int IPT_fn_xGetSectorForPadNumber(unsigned char ucPadNumber)
     return IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.lSector;
 }
 
-void IPT_fn_vSetKeyAndPadButtonForPadNumber(unsigned char ucPadNumber, unsigned char ucButtonNumber, struct IPT_tdstEntryElement_* hPadButton, struct IPT_tdstEntryElement_* hKeyButton)
+void IPT_fn_vSetKeyAndPadButtonForPadNumber(unsigned char ucPadNumber, unsigned char ucButtonNumber, IPT_tdxHandleToEntryElement hPadButton, IPT_tdxHandleToEntryElement hKeyButton)
 {
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickButtons[ucButtonNumber] = (int)hPadButton;
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hKeyButtons[ucButtonNumber] = (int)hKeyButton;
@@ -189,7 +189,7 @@ void IPT_fn_vSetKeyAndPadButtonForPadNumber(unsigned char ucPadNumber, unsigned 
 
 ACP_tdxBool IPT_fn_bIsJustValidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber)
 {
-    struct IPT_tdstEntryElement_* hPadButton;
+    IPT_tdxHandleToEntryElement hPadButton;
     struct IPT_tdstEntryElement_* param0;
 
     hPadButton = (struct IPT_tdstEntryElement_*)IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickButtons[ucButtonNumber];
@@ -212,7 +212,7 @@ ACP_tdxBool IPT_fn_bIsJustValidatedPadButton(unsigned char ucPadNumber, unsigned
 
 ACP_tdxBool IPT_fn_bIsValidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber)
 {
-    struct IPT_tdstEntryElement_* hPadButton;
+    IPT_tdxHandleToEntryElement hPadButton;
     struct IPT_tdstEntryElement_* param0;
 
     hPadButton = (struct IPT_tdstEntryElement_*)IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickButtons[ucButtonNumber];
@@ -223,7 +223,7 @@ ACP_tdxBool IPT_fn_bIsValidatedPadButton(unsigned char ucPadNumber, unsigned cha
 
 ACP_tdxBool IPT_fn_bIsJustInvalidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber)
 {
-    struct IPT_tdstEntryElement_* hPadButton;
+    IPT_tdxHandleToEntryElement hPadButton;
     struct IPT_tdstEntryElement_* param0;
 
     hPadButton = (struct IPT_tdstEntryElement_*)IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickButtons[ucButtonNumber];
@@ -246,7 +246,7 @@ ACP_tdxBool IPT_fn_bIsJustInvalidatedPadButton(unsigned char ucPadNumber, unsign
 
 ACP_tdxBool IPT_fn_bIsInvalidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber)
 {
-    struct IPT_tdstEntryElement_* hPadButton;
+    IPT_tdxHandleToEntryElement hPadButton;
     struct IPT_tdstEntryElement_* param0;
 
     hPadButton = (struct IPT_tdstEntryElement_*)IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickButtons[ucButtonNumber];
@@ -255,7 +255,7 @@ ACP_tdxBool IPT_fn_bIsInvalidatedPadButton(unsigned char ucPadNumber, unsigned c
     return (((hPadButton != NULL) && (hPadButton->lState < 0)) && ((param0 != NULL) && (param0->lState < 0))) ? (unsigned char)1 : (unsigned char)0;
 }
 
-void IPT_fn_vSetJoystickAxesForPadNumber2(unsigned char ucPadNumber, struct IPT_tdstEntryElement_* hJoyAxeX, struct IPT_tdstEntryElement_* hJoyAxeY, struct IPT_tdstEntryElement_* hJoyAxeX1, struct IPT_tdstEntryElement_* hJoyAxeY1)
+void IPT_fn_vSetJoystickAxesForPadNumber2(unsigned char ucPadNumber, IPT_tdxHandleToEntryElement hJoyAxeX, IPT_tdxHandleToEntryElement hJoyAxeY, IPT_tdxHandleToEntryElement hJoyAxeX1, IPT_tdxHandleToEntryElement hJoyAxeY1)
 {
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickAxeX = hJoyAxeX;
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickAxeY = hJoyAxeY;
@@ -263,7 +263,7 @@ void IPT_fn_vSetJoystickAxesForPadNumber2(unsigned char ucPadNumber, struct IPT_
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickAxeR = hJoyAxeY1;
 }
 
-void IPT_fn_vGetJoystickAxesForPadNumber2(unsigned char ucPadNumber, struct IPT_tdstEntryElement_** p_hJoyAxeX, struct IPT_tdstEntryElement_** p_hJoyAxeY)
+void IPT_fn_vGetJoystickAxesForPadNumber2(unsigned char ucPadNumber, IPT_tdxHandleToEntryElement *p_hJoyAxeX, IPT_tdxHandleToEntryElement *p_hJoyAxeY)
 {
     *p_hJoyAxeX = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickAxeZ;
     *p_hJoyAxeY = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickAxeR;

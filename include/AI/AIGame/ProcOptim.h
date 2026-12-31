@@ -1,5 +1,6 @@
 #ifndef __AI_AIGAME_PROCOPTIM_H__
 #define __AI_AIGAME_PROCOPTIM_H__
+#include "HDL.h"
 #include "acp_base.h"
 
 struct GLI_tdstMaterial_;
@@ -10,10 +11,10 @@ struct tdstNodeInterpret_;
 
 void ActivateCheapCharacter(unsigned int ulInd, unsigned int ulIndChar, ACP_tdxBool bActivate);
 void AddCheapCharacter(unsigned int ulInd, struct MTH3D_tdstVector_* pPos);
-void AddCheapCharacterListAura(unsigned int ulInd, struct GLI_tdstMaterial_* hVisualMaterial, struct MTH3D_tdstVector_* pSizeParam, float fTransparencyParam, float fTransparencyBlinkParam);
+void AddCheapCharacterListAura(unsigned int ulInd, ACP_tdxHandleOfMaterial hVisualMaterial, struct MTH3D_tdstVector_* pSizeParam, float fTransparencyParam, float fTransparencyBlinkParam);
 void InitCheapCharacterList(unsigned int ulInd, unsigned int ulMax, struct HIE_tdstSuperObject_* pRefObj);
 void InitListOfCheapCharacterList(void);
-unsigned int TestPositionOfCheapCharacter(unsigned int ulIndList, struct HIE_tdstSuperObject_* hCharacter);
+unsigned int TestPositionOfCheapCharacter(unsigned int ulIndList, HIE_tdxHandleToSuperObject hCharacter);
 struct tdstNodeInterpret_* fn_p_stActivateCheapCharacter(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* fn_p_stAddCheapCharacter(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* fn_p_stCreateCheapCharacterList(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);

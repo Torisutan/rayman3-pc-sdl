@@ -1,11 +1,12 @@
 #ifndef __GAM_GAMEMENU2D_PS2MENU2D_H__
 #define __GAM_GAMEMENU2D_PS2MENU2D_H__
+#include "HDL.h"
 
 struct GLI_tdstMaterial_;
 struct GLI_tdstTexture_;
 
-extern struct GLI_tdstMaterial_* g_hFixMaterialForArcadeAndFilms;
-extern struct GLI_tdstMaterial_* g_hFixMaterialForSelectedFilms;
+extern ACP_tdxHandleOfMaterial g_hFixMaterialForArcadeAndFilms;
+extern ACP_tdxHandleOfMaterial g_hFixMaterialForSelectedFilms;
 extern char g_BackgroundPalette[1024];
 extern unsigned int gs_ulTextureCacheFrameNumber;
 

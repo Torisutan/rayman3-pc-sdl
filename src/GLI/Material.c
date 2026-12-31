@@ -461,7 +461,7 @@ long __cdecl GLI_Material_fn_lSetTexture(ACP_tdxHandleOfMaterial _hVisualMat, lo
 	return 0;
 }
 
-struct GLI_tdstTexture_ *__cdecl GLI_Material_fn_hGetTexture(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex)
+ACP_tdxHandleOfTexture __cdecl GLI_Material_fn_hGetTexture(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex)
 {
 	return _hVisualMat->a_stMultiMaterial[_lIndex].pst_Texture;
 }
@@ -607,7 +607,7 @@ void fn_RemoveTextureFromMaterial(struct GLI_tdstMaterial_ *p_stMaterial)
 #include "GLI/VisuSet.h"
 void fn_vSetUnusedTextures(struct tdstEngineObject_ *hPerso)
 {
-    struct PO_tdstPhysicalObject_ *hPhysicalObject;
+    PO_tdxHandleToPhysicalObject hPhysicalObject;
     ACP_tdxHandleOfObject hObject;
     MTH_tdxReal xThreshold;
     unsigned long j;

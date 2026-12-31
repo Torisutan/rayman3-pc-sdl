@@ -57,9 +57,9 @@ unsigned char g_ucNbMapNames;
 void GAM_fn_vCreateListOfLevel(void)
 {
     char szPath[260];
-    struct FIL_tdstFileNameList_* hFileNameList;
-    struct FIL_tdstFileNameListElement_* hFileNameListElement;
-    struct FIL_tdstFileNameListElement_* hNextFileNameListElement;
+    FIL_tdxHandleToFileNameList hFileNameList;
+    FIL_tdxHandleToFileNameListElement hFileNameListElement;
+    FIL_tdxHandleToFileNameListElement hNextFileNameListElement;
     long i;
 
     sprintf(szPath, "%s/*", fn_szGetLevelsDataPath());
@@ -198,13 +198,13 @@ void GAM_fn_vAskToChangeLevel(char* szNewLevelName, ACP_tdxBool bSaveGame)
     long lSubMapNumber;
     char szLevelName[80];
     char* p_cDelimiter;
-    struct HIE_tdstSuperObject_* hMaincharacter;
-    struct MAT_tdstTransformation_* hNewPosition;
-    struct MAT_tdstTransformation_* hGlobalMatrix;
+    HIE_tdxHandleToSuperObject hMaincharacter;
+    POS_tdxHandleToPosition hNewPosition;
+    POS_tdxHandleToPosition hGlobalMatrix;
     long lEntryNumber;
-    struct HIE_tdstSuperObject_* hSectorBeforeTeleport;
-    struct HIE_tdstSuperObject_* hSectorAfterTeleport;
-    struct HIE_tdstSuperObject_* hCamera;
+    HIE_tdxHandleToSuperObject hSectorBeforeTeleport;
+    HIE_tdxHandleToSuperObject hSectorAfterTeleport;
+    HIE_tdxHandleToSuperObject hCamera;
     struct MTH3D_tdstVector_ stVertex;
     struct MTH3D_tdstVector_ stTemp;
     unsigned char uc_ViewPortIndex;
@@ -251,13 +251,13 @@ void GAM_fn_vAskToChangeLevel(char* szNewLevelName, ACP_tdxBool bSaveGame)
                     {
                         if (M_GetMSHandle(hMaincharacter, StandardGame)->ucPlatFormType)
                         {
-                            struct HIE_tdstSuperObject_* hWorld = gp_stDynamicWorld;
+                            HIE_tdxHandleToSuperObject hWorld = gp_stDynamicWorld;
                             HIE_M_vIsolate(hMaincharacter);
                             HIE_M_vAddHead(hWorld, hMaincharacter);
                         }
                         else
                         {
-                            struct HIE_tdstSuperObject_* hWorld = gp_stDynamicWorld;
+                            HIE_tdxHandleToSuperObject hWorld = gp_stDynamicWorld;
                             HIE_M_vIsolate(hMaincharacter);
                             HIE_M_vAddTail(hWorld, hMaincharacter);
                         }

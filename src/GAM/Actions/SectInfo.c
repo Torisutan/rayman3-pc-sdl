@@ -18,10 +18,10 @@
 #include "POS.h"
 #include "GAM/specif/PC/DspFix.h"
 
-struct tdstSectInfo_* __cdecl fn_h_SectInfoRealAlloc(void);
+MS_tdxHandleToSectInfo __cdecl fn_h_SectInfoRealAlloc(void);
 
 struct tdstSubMapPosition_* gs_hFirstSubMapPosition;
-struct HIE_tdstSuperObject_ *g_hCharacterLauchingSoundEvents;
+HIE_tdxHandleToSuperObject g_hCharacterLauchingSoundEvents;
 
 unsigned int fn_ulMicroSizeOf(void)
 {
@@ -43,9 +43,9 @@ void __cdecl fn_vSectInfoAlloc(struct tdstEngineObject_ *p_stObject)
 	p_stObject->h_SectInfo = fn_h_SectInfoRealAlloc();
 }
 
-struct tdstSectInfo_* __cdecl fn_h_SectInfoRealAlloc(void)
+MS_tdxHandleToSectInfo __cdecl fn_h_SectInfoRealAlloc(void)
 {
-	struct tdstSectInfo_* h_SectInfo;
+	MS_tdxHandleToSectInfo h_SectInfo;
 
 	h_SectInfo = (struct tdstSectInfo_*)M_p_GameMallocInHLM(fn_ulSectInfoSizeOf());
 	h_SectInfo->hNodeInSector = SECT_fn_hCreateElementLstCharacter();
@@ -59,8 +59,8 @@ void fn_vSectInfoFree(struct tdstEngineObject_* p_stObject)
 
 void fn_vSectInfoInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
-    struct tdstMSLight_* hLight;
-    struct HIE_tdstSuperObject_* h_SO;
+    MS_tdxHandleToMSLight hLight;
+    HIE_tdxHandleToSuperObject h_SO;
     struct MTH3D_tdstVector_* p_stPosition;
 
     fn_vPushAllocModeAccordingToEngineObject(p_stObject);
@@ -128,11 +128,11 @@ void fn_vSectInfoDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTre
     }
 }
 
-void fn_vSectInfoInitForSingleCharacter(struct HIE_tdstSuperObject_* hCharacter,struct MTH3D_tdstVector_ * hPosition)
+void fn_vSectInfoInitForSingleCharacter(HIE_tdxHandleToSuperObject hCharacter,struct MTH3D_tdstVector_ * hPosition)
 {
 	struct HIE_tdstSuperObject_* testSO;
-	struct tdstSectInfo_* hSectInfo;
-	struct tdstMSLight_* hLight;
+	MS_tdxHandleToSectInfo hSectInfo;
+	MS_tdxHandleToMSLight hLight;
 
 	hSectInfo = M_GetMSHandle(hCharacter,SectInfo);
 
@@ -155,7 +155,7 @@ void fn_vSectInfoInitForSingleCharacter(struct HIE_tdstSuperObject_* hCharacter,
 	fn_vInsertObjectInSectorList(hSectInfo->hCurrentSector,hCharacter);
 }
 
-void fn_vInsertObjectInSectorList(struct HIE_tdstSuperObject_* hSector, struct HIE_tdstSuperObject_* hCharacter)
+void fn_vInsertObjectInSectorList(HIE_tdxHandleToSuperObject hSector, HIE_tdxHandleToSuperObject hCharacter)
 {
     struct tdstSectInfo_* p_stSectInfo;
 
@@ -171,9 +171,9 @@ void fn_vInsertObjectInSectorList(struct HIE_tdstSuperObject_* hSector, struct H
         fn_vInsertLightInSectorList(hSector, hCharacter);
 }
 
-void fn_vInsertLightInSectorList(struct HIE_tdstSuperObject_* hSector, struct HIE_tdstSuperObject_* hCharacter)
+void fn_vInsertLightInSectorList(HIE_tdxHandleToSuperObject hSector, HIE_tdxHandleToSuperObject hCharacter)
 {
-    struct tdstMSLight_* hMSLight;
+    MS_tdxHandleToMSLight hMSLight;
 
     hMSLight = hCharacter->hLinkedObject.p_stCharacter->h_MSLight;
 
@@ -187,7 +187,7 @@ void fn_vInsertLightInSectorList(struct HIE_tdstSuperObject_* hSector, struct HI
     SECT_fn_vAddTailDNMLightsListNode(hSector, fn_hMSLightGetLightNodeInSector(hMSLight));
 }
 
-void fn_vRemoveObjectInSectorList(struct HIE_tdstSuperObject_* hCharacter)
+void fn_vRemoveObjectInSectorList(HIE_tdxHandleToSuperObject hCharacter)
 {
     SECT_fn_vIsolateCharListNode(((struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hCharacter))->h_SectInfo->hNodeInSector);
     if (((struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hCharacter))->h_MSLight)
@@ -196,17 +196,17 @@ void fn_vRemoveObjectInSectorList(struct HIE_tdstSuperObject_* hCharacter)
     }
 }
 
-struct HIE_tdstSuperObject_* fn_h_SectInfoGetCurrentSector(struct tdstSectInfo_* h_SectInfo)
+HIE_tdxHandleToSuperObject fn_h_SectInfoGetCurrentSector(MS_tdxHandleToSectInfo h_SectInfo)
 {
     return h_SectInfo->hCurrentSector;
 }
 
-void fn_vSectInfoSetCurrentSector(struct tdstSectInfo_* h_SectInfo, struct HIE_tdstSuperObject_* hCurrentSector)
+void fn_vSectInfoSetCurrentSector(MS_tdxHandleToSectInfo h_SectInfo, HIE_tdxHandleToSuperObject hCurrentSector)
 {
     h_SectInfo->hCurrentSector = hCurrentSector;
 }
 
-struct HIE_tdstSuperObject_* GAM_fn_hGetCurrentSector(struct HIE_tdstSuperObject_* _hCharacter)
+HIE_tdxHandleToSuperObject GAM_fn_hGetCurrentSector(HIE_tdxHandleToSuperObject _hCharacter)
 {
     if (_hCharacter->ulTypeOfLinkedObject != HIE_C_ulActor)
         return 0;
@@ -214,10 +214,10 @@ struct HIE_tdstSuperObject_* GAM_fn_hGetCurrentSector(struct HIE_tdstSuperObject
         return _hCharacter->hLinkedObject.p_stCharacter->h_SectInfo ? fn_h_SectInfoGetCurrentSector(_hCharacter->hLinkedObject.p_stCharacter->h_SectInfo) : 0;
 }
 
-void fn_vSectInfoLaunchEventsFromS1ToS2(struct HIE_tdstSuperObject_* _hSector1,struct HIE_tdstSuperObject_* _hSector2)
+void fn_vSectInfoLaunchEventsFromS1ToS2(HIE_tdxHandleToSuperObject _hSector1,HIE_tdxHandleToSuperObject _hSector2)
 {
 	unsigned long  ulI;
-	struct SCT_tdstListOfSoundEvent_* hSoundEventList;
+	SCT_tdxHandleOfLstSoundEvent hSoundEventList;
 	union _SND_tduRefEvt stEvent;
 
 	SCT_M_ForEachSoundEventNodeInSoundEventList(_hSector2,hSoundEventList,ulI)
@@ -233,12 +233,12 @@ void fn_vSectInfoLaunchEventsFromS1ToS2(struct HIE_tdstSuperObject_* _hSector1,s
 	}
 }
 
-void GAM_fn_vSectInfoTestChangeSectorForCharacter(struct HIE_tdstSuperObject_ * _hCharacter)
+void GAM_fn_vSectInfoTestChangeSectorForCharacter(HIE_tdxHandleToSuperObject _hCharacter)
 {
     struct tdstSectInfo_ * p_stSectInfo;
     struct MTH3D_tdstVector_ stCurrentPosition;
-    struct HIE_tdstSuperObject_ * hSector;
-    struct HIE_tdstSuperObject_ * hPreviousSector;
+    HIE_tdxHandleToSuperObject hSector;
+    HIE_tdxHandleToSuperObject hPreviousSector;
     struct MTH3D_tdstVector_ stCurrentRaisedPosition;
     struct MTH3D_tdstVector_ stPreviousRaisedPosition;
     struct MTH3D_tdstVector_ stAdding;
@@ -296,7 +296,7 @@ void GAM_fn_vSectInfoTestChangeSectorForCharacter(struct HIE_tdstSuperObject_ * 
     MTH3D_M_vCopyVector(&p_stSectInfo->stPreviousPosition, &stCurrentPosition);
 }
 
-void GAM_fn_vSetObjectSectorSynchro(struct HIE_tdstSuperObject_* hCharacter, struct HIE_tdstSuperObject_* hSynchroCharacter)
+void GAM_fn_vSetObjectSectorSynchro(HIE_tdxHandleToSuperObject hCharacter, HIE_tdxHandleToSuperObject hSynchroCharacter)
 {
     struct MTH3D_tdstVector_* p_stPosition;
 
@@ -310,7 +310,7 @@ void GAM_fn_vSetObjectSectorSynchro(struct HIE_tdstSuperObject_* hCharacter, str
     }
 }
 
-struct MAT_tdstTransformation_ *__cdecl GAM_fn_hGetSubMapPosition(long lSubMap, long lEntry)
+POS_tdxHandleToPosition __cdecl GAM_fn_hGetSubMapPosition(long lSubMap, long lEntry)
 {
     long lSubMapNumber;
     struct tdstSubMapPosition_ *p_stLink;

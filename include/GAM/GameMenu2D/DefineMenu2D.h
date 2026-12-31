@@ -1,5 +1,6 @@
 #ifndef __GAM_GAMEMENU2D_DEFINEMENU2D_H__
 #define __GAM_GAMEMENU2D_DEFINEMENU2D_H__
+#include "HDL.h"
 
 struct GLI_tdstMaterial_;
 
@@ -226,7 +227,7 @@ enum {
 };
 
 struct tdstMenu2DPages_ {
-    struct GLI_tdstMaterial_* hMaterial;
+    ACP_tdxHandleOfMaterial hMaterial;
     int eTypePage;
     char Title[50];
     char aText[10][50];

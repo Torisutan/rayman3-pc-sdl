@@ -6,32 +6,32 @@
 #include "MAT/matspscl.h"
 #include "Mat/MatPriv.h"
 
-void MC_fn_vSetCharacterInMainCharacterNode(struct tdstNodeMainCharacter_* hMainCharNode, struct HIE_tdstSuperObject_* hCharacter)
+void MC_fn_vSetCharacterInMainCharacterNode(MC_tdxHandleToMainCharacterNode hMainCharNode, HIE_tdxHandleToSuperObject hCharacter)
 {
     hMainCharNode->hCharacter = hCharacter;
 }
 
-struct HIE_tdstSuperObject_* MC_fn_hGetCharacterInMainCharacterNode(struct tdstNodeMainCharacter_* hMainCharNode)
+HIE_tdxHandleToSuperObject MC_fn_hGetCharacterInMainCharacterNode(MC_tdxHandleToMainCharacterNode hMainCharNode)
 {
     return hMainCharNode->hCharacter;
 }
 
-struct tdstNodeMainCharacter_* MC_fn_hGetFirstMainCharNode(void)
+MC_tdxHandleToMainCharacterNode MC_fn_hGetFirstMainCharNode(void)
 {
     return g_stEngineStructure.hMainCharacterList.hFirstElementDyn;
 }
 
-struct tdstNodeMainCharacter_* MC_fn_hGetNextMainCharNode(struct tdstNodeMainCharacter_* hMainCharNode)
+MC_tdxHandleToMainCharacterNode MC_fn_hGetNextMainCharNode(MC_tdxHandleToMainCharacterNode hMainCharNode)
 {
     return hMainCharNode->hNextBrotherDyn;
 }
 
-void MC_fn_vSetNewMainCharacter(struct tdstNodeMainCharacter_* hMainCharNode, struct HIE_tdstSuperObject_* hCharacter)
+void MC_fn_vSetNewMainCharacter(MC_tdxHandleToMainCharacterNode hMainCharNode, HIE_tdxHandleToSuperObject hCharacter)
 {
     hMainCharNode->hNewCharacterForTheNextFrame = hCharacter;
 }
 
-struct HIE_tdstSuperObject_* MC_fn_hGetNewMainCharacter(struct tdstNodeMainCharacter_* hMainCharNode)
+HIE_tdxHandleToSuperObject MC_fn_hGetNewMainCharacter(MC_tdxHandleToMainCharacterNode hMainCharNode)
 {
     return hMainCharNode->hNewCharacterForTheNextFrame;
 }

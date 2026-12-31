@@ -61,12 +61,12 @@ __inline void MEC_vColNormalizeVector(struct MTH3D_tdstVector_* _p_stDst, struct
     }
 }
 
-void __cdecl MEC_fn_vReportCollideActor (struct HIE_tdstSuperObject_ *hCollideSupObj, struct DNM_stMecObstacle *p_stCollideObstacle)
+void __cdecl MEC_fn_vReportCollideActor (HIE_tdxHandleToSuperObject hCollideSupObj, struct DNM_stMecObstacle *p_stCollideObstacle)
 {
 	struct DNM_stDynamics* p_stDynamic;
 	struct DNM_stObstacle* p_stObstacle;
 	struct MTH3D_tdstVector_ stVector;
-	struct HIE_tdstSuperObject_ *hSupObj;
+	HIE_tdxHandleToSuperObject hSupObj;
 
 	hSupObj = (struct HIE_tdstSuperObject_ *)DNM_M_p_stObstacleGetObject (p_stCollideObstacle);
 
@@ -90,7 +90,7 @@ void __cdecl MEC_fn_vReportCollideActor (struct HIE_tdstSuperObject_ *hCollideSu
 	DNM_M_vObstacleSetMyMaterial (p_stObstacle,DNM_M_hObstacleGetCollidedMaterial(p_stCollideObstacle));
 }
 
-void __cdecl MEC_fn_vReportCollision (struct DNM_stDynamics *p_stDynamic, struct HIE_tdstSuperObject_ *hSupObj,
+void __cdecl MEC_fn_vReportCollision (struct DNM_stDynamics *p_stDynamic, HIE_tdxHandleToSuperObject hSupObj,
                                       long lNbObstacle, struct DNM_stMecObstacle *a_stObstacle, long lObstacle)
 {
 	MTH_tdxReal xDotProduct;
@@ -316,7 +316,7 @@ ACP_tdxBool MEC_fn_vComputeAdjustVector (struct MTH3D_tdstVector_ *p_stAdjustVec
 	MTH_tdxReal xDotProd;
 	struct MTH3D_tdstVector_ stNormalAdjustVector, stTangentAdjustVector, stVector;
 	struct MTH3D_tdstVector_ stAdjustAxis;
-	struct HIE_tdstSuperObject_ *hTmp;
+	HIE_tdxHandleToSuperObject hTmp;
 
 	p_stWaterObstacle = NULL;
 	MTH3D_M_vNullVector (p_stAdjustVector);

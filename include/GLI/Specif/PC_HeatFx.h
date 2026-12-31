@@ -1,6 +1,7 @@
 #ifndef __GLI_SPECIF_PC_HEATFX_H__
 #define __GLI_SPECIF_PC_HEATFX_H__
 
+#include "HDL.h"
 #include "GLI/Specif/d3d8.h"
 
 struct GEO_tdstElementIndexedTriangles_;
@@ -14,7 +15,7 @@ BOOL GLI_bIsHeatFxSupported(D3DCAPS8 *p_stCaps);
 long GLI_lIsHeatFxElement(struct GEO_tdstElementIndexedTriangles_* p_stElement);
 
 void GLI_vSetHeatFxSize(unsigned long ulSize);
-BOOL GLI_bCreateHeatFx(struct GLI_tdstMaterial_ *hMaterial);
+BOOL GLI_bCreateHeatFx(ACP_tdxHandleOfMaterial hMaterial);
 
 void GLI_vAnimateHeatTexture(void);
 void GLI_vSetHeatTexture(void);

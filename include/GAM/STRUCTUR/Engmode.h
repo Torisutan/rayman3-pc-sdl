@@ -1,6 +1,7 @@
 #ifndef __GAM_STRUCTUR_ENGMODE_H__
 #define __GAM_STRUCTUR_ENGMODE_H__
 
+#include "HDL.h"
 #include "GAM/AlwAct.h"
 #include "GAM/Family.h"
 #include "GAM/MainChar.h"
@@ -19,8 +20,8 @@ struct tdstSuperObjectLinks_;
 struct tdstViewportManagement_;
 
 struct LST2_tdstAnchorTotdxHandleToNodeCameraDyn {
-    struct tdstNodeCamera_* hFirstElementDyn;
-    struct tdstNodeCamera_* hLastElementDyn;
+    tdxHandleToNodeCamera hFirstElementDyn;
+    tdxHandleToNodeCamera hLastElementDyn;
     int lNumberOfElementsDyn;
 };
 
@@ -60,16 +61,16 @@ struct tdstEngineStructure_ {
     struct GLI_tdstSpecificAttributesFor3D_ a_stFixAttributes3D[5];
     struct GLI_tdstCamera_* a_p_stFixCamera[5];
     struct GLI_tdstSpecificAttributesFor3D_ a_stGameAttributes3D[5];
-    struct tdstViewportManagement_* a_hViewportArray;
+    tdxHandleToViewportManagement a_hViewportArray;
     struct LST2_tdstAnchorTotdxHandleToNodeCameraDyn hCameraList;
     void* hDrawSem;
     struct LST2_tdstAnchorTotdxHandleToFamilyListDyn hFamilyList;
     struct LST2_tdstAnchorTotdxHandleToAlwaysActiveCharacterNodeDyn hAlwaysActiveCharactersList;
     struct LST2_tdstAnchorToMC_tdxHandleToMainCharacterNodeDyn hMainCharacterList;
-    struct HIE_tdstSuperObject_* h_StdCamCaracter;
-    struct HIE_tdstSuperObject_* h_DbgCamCharacter;
+    HIE_tdxHandleToSuperObject h_StdCamCaracter;
+    HIE_tdxHandleToSuperObject h_DbgCamCharacter;
     struct tdstLanguageStructure_* p_stLanguageTable;
-    struct FIL_tdstFileNameList_* hLevelNameList;
+    FIL_tdxHandleToFileNameList hLevelNameList;
     struct MAT_tdstTransformation_ stMainCharacterPosition;
     struct MAT_tdstTransformation_ stMainCameraPosition;
     int lSubMapNumber;

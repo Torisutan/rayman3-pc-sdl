@@ -1,6 +1,7 @@
 #ifndef __AI_AIGAME_PROCEDUR_H__
 #define __AI_AIGAME_PROCEDUR_H__
 
+#include "HDL.h"
 #include "MTH/MTH3d.h"
 #include "acp_base.h"
 
@@ -41,7 +42,7 @@ struct _tdstCheapCharacterList {
     float fSquaredMinDistance;
     float fSquaredMaxDistance;
     unsigned int ulOptionFlags;
-    struct GLI_tdstMaterial_* hAuraVisualMaterial;
+    ACP_tdxHandleOfMaterial hAuraVisualMaterial;
     float p_fAuraSizes[2];
     float fAuraSizeBlinkRange;
     float fAuraTransparencyMidLevel;
@@ -80,7 +81,7 @@ ACP_tdxBool SAV2_fn_bActualizeExistingSave(void);
 ACP_tdxBool SAV2_fn_bRemoveSaveFromDisk(char* p_szSaveName);
 char* SAV2_fn_p_szGetSaveNameOfSaveNumber(unsigned char ucSaveNumber);
 void TXT_PauseGameIWantToDrawThisStringNumber(int _iStringNumber);
-void fn_RemoveTextureFromMaterial(struct GLI_tdstMaterial_* hMaterial);
+void fn_RemoveTextureFromMaterial(ACP_tdxHandleOfMaterial hMaterial);
 struct tdstNodeInterpret_* fn_p_st2DMenuProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* fn_p_stAGOProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* fn_p_stAddMemoryCardString(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
@@ -183,16 +184,16 @@ struct tdstNodeInterpret_* fn_p_st_SinusEffect_SetFreq(struct HIE_tdstSuperObjec
 struct tdstNodeInterpret_* fn_p_st_SinusEffect_SetPreMultiplier(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* fn_p_st_SinusEffect_SetRLIParams(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* fn_p_st_SinusEffect_SetState(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
-void fn_vFillListWithAllPersoOfAFamilly(struct tdstList_* _p_stList, struct HIE_tdstSuperObject_* _hFather, struct tdstFamilyList_* _hFamily);
-void fn_vFillListWithAllPersoOfAModel(struct tdstList_* _p_stList, struct HIE_tdstSuperObject_* _hFather, struct AI_tdstAIModel_* _p_stModel);
+void fn_vFillListWithAllPersoOfAFamilly(struct tdstList_* _p_stList, HIE_tdxHandleToSuperObject _hFather, tdxHandleToFamilyList _hFamily);
+void fn_vFillListWithAllPersoOfAModel(struct tdstList_* _p_stList, HIE_tdxHandleToSuperObject _hFather, struct AI_tdstAIModel_* _p_stModel);
 void fn_vInternalChangeComportProcedure(struct tdstIntelligence_* p_stAimedPersoIntelligenceOrReflex, struct tdstComport_* p_stComport, ACP_tdxBool _bContinueExecution);
 void fn_vSetMenuPausePad(void);
 void fn_vSetUnusedTextures(struct tdstEngineObject_ *hPerso);
 void fn_vTXTAffichePause(int _lVMSOrPad, int DeconenctedPadId);
-void fn_vUpdateCharacterSkinList(struct tdst3dData_* h_3dData, struct GLI_tdstMaterial_* hMaterial, ACP_tdxIndex _xSkinIndex);
+void fn_vUpdateCharacterSkinList(struct tdst3dData_* h_3dData, ACP_tdxHandleOfMaterial hMaterial, ACP_tdxIndex _xSkinIndex);
 
 struct MAT_tdstTransformation_;
-void __cdecl fn_vUpdateSuperObjectAfter3DChanges( struct HIE_tdstSuperObject_ *_p_SuperObj, struct MAT_tdstTransformation_ *_hGLobalMovedMatrix, struct MTH3D_tdstVector_ *_p_stNewPosition, ACP_tdxBool _bIsAnActor);
+void __cdecl fn_vUpdateSuperObjectAfter3DChanges( struct HIE_tdstSuperObject_ *_p_SuperObj, POS_tdxHandleToPosition _hGLobalMovedMatrix, struct MTH3D_tdstVector_ *_p_stNewPosition, ACP_tdxBool _bIsAnActor);
 
 void __cdecl fn_vFillTableForExecuteVariable(unsigned long *_p_ulTable);
 

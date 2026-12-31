@@ -37,12 +37,12 @@ void GEO_vSetUVOfIndexedTriangles(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOf
     ((struct GEO_tdstElementIndexedTriangles_*)hObject->d_stListOfElements[hElement])->d_stListOfElementUV[xIndexOfUV] = *p_stUV;
 }
 
-void GEO_vSetVisualMaterialOfIndexedTriangles(struct GEO_tdstGeometricObject_* hObject, short hElement, struct GLI_tdstMaterial_* hVisualMaterial)
+void GEO_vSetVisualMaterialOfIndexedTriangles(ACP_tdxHandleOfObject hObject, short hElement, ACP_tdxHandleOfMaterial hVisualMaterial)
 {
     ((struct GEO_tdstElementIndexedTriangles_*)hObject->d_stListOfElements[hElement])->hVisualMaterial = hVisualMaterial;
 }
 
-void GEO_vSetElementVisibleInPortalFlag(struct GEO_tdstGeometricObject_* hObject, short hElement, ACP_tdxBool bVisible)
+void GEO_vSetElementVisibleInPortalFlag(ACP_tdxHandleOfObject hObject, short hElement, ACP_tdxBool bVisible)
 {
     ((struct GEO_tdstElementIndexedTriangles_*)hObject->d_stListOfElements[hElement])->bVisibleInPortal = bVisible;
 }

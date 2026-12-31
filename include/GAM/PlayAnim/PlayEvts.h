@@ -1,5 +1,6 @@
 #ifndef __GAM_PLAYANIM_PLAYEVTS_H__
 #define __GAM_PLAYANIM_PLAYEVTS_H__
+#include "HDL.h"
 
 struct HIE_tdstSuperObject_;
 struct tdstAnim3d_;
@@ -10,18 +11,18 @@ struct tdstSubAnimInUse_;
 extern unsigned short g_DEMO_AutoPlay;
 
 void fn_vInitAllEvents(struct HIE_tdstSuperObject_* p_stSuperObject, unsigned short uwFirstFrame);
-struct tdstEvent_* fn_p_GetEventsAddress(struct tdstAnim3d_* _p_stAnim3d, int _lFrame, struct tdstObjectsTablesList_* _hObjectsTable);
+struct tdstEvent_* fn_p_GetEventsAddress(struct tdstAnim3d_* _p_stAnim3d, int _lFrame, tdxHandleToObjectsTablesList _hObjectsTable);
 unsigned char GAM_fn_ucGetFirstCallOfEvent(struct tdstEvent_* _p_stEvent);
 unsigned char GAM_fn_ucGetTypeOfEvent(struct tdstEvent_* _p_stEvent);
 unsigned short fn_uwGetNbEngineFrameSinceLastMechEvent(struct HIE_tdstSuperObject_* p_stSuperObject);
-void fn_vDesInitAllEvents(struct HIE_tdstSuperObject_* p_stSuperObject, struct tdstState_* hNextState, int bStopEvents);
-void fn_vDesInitAllSubEvents(struct HIE_tdstSuperObject_* _hCharacter, struct tdstSubAnimInUse_* hNewSubAnimInUse);
-void fn_vInitAllSubEvents(struct HIE_tdstSuperObject_* _hCharacter, struct tdstSubAnimInUse_* hNewSubAnimInUse);
+void fn_vDesInitAllEvents(struct HIE_tdstSuperObject_* p_stSuperObject, tdxHandleToState hNextState, int bStopEvents);
+void fn_vDesInitAllSubEvents(HIE_tdxHandleToSuperObject _hCharacter, tdxHandleToSubAnimInUse hNewSubAnimInUse);
+void fn_vInitAllSubEvents(HIE_tdxHandleToSuperObject _hCharacter, tdxHandleToSubAnimInUse hNewSubAnimInUse);
 void fn_vPlayEvent(struct tdstEvent_* p_stEvent, unsigned char iMode, struct HIE_tdstSuperObject_* p_stSuperObject);
 void fn_vPlayEventsSinceLastOneNoLoop(struct HIE_tdstSuperObject_* p_stSuperObject);
 void fn_vPlayLastEventsBeforeRestart(struct HIE_tdstSuperObject_* p_stSuperObject);
-void fn_vPlayLastSubEventsBeforeRestart(struct HIE_tdstSuperObject_* _hCharacter, struct tdstSubAnimInUse_* hNewSubAnimInUse);
-void fn_vPlaySubEventsSinceLastOneNoLoop(struct HIE_tdstSuperObject_* _hCharacter, struct tdstSubAnimInUse_* hNewSubAnimInUse);
+void fn_vPlayLastSubEventsBeforeRestart(HIE_tdxHandleToSuperObject _hCharacter, tdxHandleToSubAnimInUse hNewSubAnimInUse);
+void fn_vPlaySubEventsSinceLastOneNoLoop(HIE_tdxHandleToSuperObject _hCharacter, tdxHandleToSubAnimInUse hNewSubAnimInUse);
 
 #define C_ucNormal  0
 #define C_ucReverse 1

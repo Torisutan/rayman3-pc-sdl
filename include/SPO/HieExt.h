@@ -1,23 +1,24 @@
 #ifndef __SPO_HIEEXT_H__
 #define __SPO_HIEEXT_H__
 
+#include "HDL.h"
 #include "acp_base.h"
 
 struct HIE_tdstSuperObject_;
 
-struct HIE_tdstSuperObject_* HIE_fn_hForceGetSuperObjectNextBrother(struct HIE_tdstSuperObject_* _hSprObj);
-struct HIE_tdstSuperObject_* HIE_fn_hForceGetSuperObjectPrevBrother(struct HIE_tdstSuperObject_* _hSprObj);
-struct HIE_tdstSuperObject_* HIE_fn_hGetChildNumber(struct HIE_tdstSuperObject_* _hParent, int _lNumber);
+HIE_tdxHandleToSuperObject HIE_fn_hForceGetSuperObjectNextBrother(HIE_tdxHandleToSuperObject _hSprObj);
+HIE_tdxHandleToSuperObject HIE_fn_hForceGetSuperObjectPrevBrother(HIE_tdxHandleToSuperObject _hSprObj);
+HIE_tdxHandleToSuperObject HIE_fn_hGetChildNumber(HIE_tdxHandleToSuperObject _hParent, int _lNumber);
 struct HIE_tdstSuperObject_* HIE_fn_p_stCreateSuperObjectTab(int lSize);
-void HIE_fn_vChangeFather(struct HIE_tdstSuperObject_ *_hSprObj, struct HIE_tdstSuperObject_ *_hNewFather, ACP_tdxBool _bAtHead);
-void HIE_fn_vComputeNewRelativeMatrix(struct HIE_tdstSuperObject_* _hSprObj);
+void HIE_fn_vChangeFather(HIE_tdxHandleToSuperObject _hSprObj, HIE_tdxHandleToSuperObject _hNewFather, ACP_tdxBool _bAtHead);
+void HIE_fn_vComputeNewRelativeMatrix(HIE_tdxHandleToSuperObject _hSprObj);
 void HIE_fn_vInitGlobalMatrixFrameCounter(int lValue);
 void HIE_fn_vInvalidateAllGlobalMatrices(void);
-void HIE_fn_vInvalidateHierarchy(struct HIE_tdstSuperObject_* _hSprObj);
-void HIE_fn_vInvalidateOneGlobalMatrix(struct HIE_tdstSuperObject_* _hSprObj);
-void HIE_fn_vIsolate(struct HIE_tdstSuperObject_* _hSprObj);
-void HIE_fn_vPushMatrix(struct HIE_tdstSuperObject_* _hSprObj);
-void HIE_fn_vRefreshHierarchy(struct HIE_tdstSuperObject_* _hSprObj);
+void HIE_fn_vInvalidateHierarchy(HIE_tdxHandleToSuperObject _hSprObj);
+void HIE_fn_vInvalidateOneGlobalMatrix(HIE_tdxHandleToSuperObject _hSprObj);
+void HIE_fn_vIsolate(HIE_tdxHandleToSuperObject _hSprObj);
+void HIE_fn_vPushMatrix(HIE_tdxHandleToSuperObject _hSprObj);
+void HIE_fn_vRefreshHierarchy(HIE_tdxHandleToSuperObject _hSprObj);
 
 #define HIE_M_ForEachMovingChildOf(_hSprObj,_hChild,_hNextChild,_i) \
 for														\

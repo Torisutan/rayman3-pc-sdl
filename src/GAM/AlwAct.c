@@ -21,19 +21,19 @@
 #include "ago.h"
 
 
-static __inline ACP_tdxBool fn_bStandardGameIsAlwaysActive(struct tdstStandardGame_* h_StdGame)
+static __inline ACP_tdxBool fn_bStandardGameIsAlwaysActive(MS_tdxHandleToStandardGame h_StdGame)
 {
     return (unsigned char)(h_StdGame->ucMiscFlags & GAM_C_AlwaysActive ? 1 : 0);
 }
 
-ACP_tdxBool fn_bGetIfCharacterIsInAlwaysActiveCharacterList(struct HIE_tdstSuperObject_* hCharacter)
+ACP_tdxBool fn_bGetIfCharacterIsInAlwaysActiveCharacterList(HIE_tdxHandleToSuperObject hCharacter)
 {
     return fn_bStandardGameIsAlwaysActive(hCharacter->hLinkedObject.p_stCharacter->h_StandardGame);
 }
 
-ACP_tdxBool fn_bGetIfCharacterIsInAlwaysActiveCharacterListAndDynamicallyActived(struct HIE_tdstSuperObject_* hCharacter)
+ACP_tdxBool fn_bGetIfCharacterIsInAlwaysActiveCharacterListAndDynamicallyActived(HIE_tdxHandleToSuperObject hCharacter)
 {
-    struct tdstAlwaysActiveCharacter_ *hCharNode;
+    tdxHandleToAlwaysActiveCharacterNode hCharNode;
     ACP_tdxBool bReturn;
 
     bReturn = FALSE;
@@ -48,14 +48,14 @@ ACP_tdxBool fn_bGetIfCharacterIsInAlwaysActiveCharacterListAndDynamicallyActived
     return bReturn;
 }
 
-struct tdstAlwaysActiveCharacter_* fn_hGetFirstAlwaysActiveCharNode(void)
+tdxHandleToAlwaysActiveCharacterNode fn_hGetFirstAlwaysActiveCharNode(void)
 {
     return g_stEngineStructure.hAlwaysActiveCharactersList.hFirstElementDyn;
 }
 
-struct tdstAlwaysActiveCharacter_* fn_hGetNextAlwaysActiveCharNode(struct tdstAlwaysActiveCharacter_* hCharNode, ACP_tdxBool bTestDynamicAlwaysActive)
+tdxHandleToAlwaysActiveCharacterNode fn_hGetNextAlwaysActiveCharNode(tdxHandleToAlwaysActiveCharacterNode hCharNode, ACP_tdxBool bTestDynamicAlwaysActive)
 {
-    struct tdstAlwaysActiveCharacter_* hNextCharNode;
+    tdxHandleToAlwaysActiveCharacterNode hNextCharNode;
 
     hNextCharNode = hCharNode->hNextBrotherDyn;
     if (bTestDynamicAlwaysActive)
@@ -64,9 +64,9 @@ struct tdstAlwaysActiveCharacter_* fn_hGetNextAlwaysActiveCharNode(struct tdstAl
     return hNextCharNode;
 }
 
-void fn_vChangeDynamicAlwaysActiveState(struct HIE_tdstSuperObject_* hCharacter, ACP_tdxBool bNewState)
+void fn_vChangeDynamicAlwaysActiveState(HIE_tdxHandleToSuperObject hCharacter, ACP_tdxBool bNewState)
 {
-    struct tdstAlwaysActiveCharacter_ *hCharNode;
+    tdxHandleToAlwaysActiveCharacterNode hCharNode;
     ACP_tdxBool bFound;
 
     bFound = 0;
@@ -84,7 +84,7 @@ void fn_vChangeDynamicAlwaysActiveState(struct HIE_tdstSuperObject_* hCharacter,
 
 void fn_vReInitAllDynamicAlwaysActiveState(void)
 {
-    struct tdstAlwaysActiveCharacter_* hCharNode;
+    tdxHandleToAlwaysActiveCharacterNode hCharNode;
 
     for (hCharNode = fn_hGetFirstAlwaysActiveCharNode(); hCharNode; hCharNode = fn_hGetNextAlwaysActiveCharNode(hCharNode, 0))
         hCharNode->bDynamicAlwaysActive = 1;
@@ -92,7 +92,7 @@ void fn_vReInitAllDynamicAlwaysActiveState(void)
 
 void fn_vReInitAllMiscFlagForAlwaysActiveState(void)
 {
-    struct tdstAlwaysActiveCharacter_* hCharNode;
+    tdxHandleToAlwaysActiveCharacterNode hCharNode;
     for (hCharNode = fn_hGetFirstAlwaysActiveCharNode(); hCharNode; hCharNode = fn_hGetNextAlwaysActiveCharNode(hCharNode, 0))
         hCharNode->hAlwActSuperObject->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags |= GAM_C_AlwaysActive;
 }

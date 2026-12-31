@@ -1,6 +1,7 @@
 #ifndef __AI_AIBASE_STRINTEL_H__
 #define __AI_AIBASE_STRINTEL_H__
 
+#include "HDL.h"
 #include "AI/AIBase/GSParam.h"
 #include "AI/AIGame/EnumAct.h"
 #include "AI/AIGame/EnumCond.h"
@@ -46,7 +47,7 @@ union tduIdInterpret_ {
     enum tdeProcedureId_ eProcedureId;
     enum tdeFieldId_ eFieldId;
     enum tdeMetaActionId_ eMetaActionId;
-    struct IPT_tdstEntryElement_* hInputAction;
+    IPT_tdxHandleToEntryElement hInputAction;
 };
 
 struct tdstNodeInterpret_ {

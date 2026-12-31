@@ -42,7 +42,7 @@ __inline void MTH4D_vSetVector(struct MTH4D_tdstVector_ *_p_stDest, MTH_tdxReal 
 #define DEMO_M_bTestFlag(_uwFlag, _eFlag) (((_uwFlag) & (_eFlag)) == (_eFlag) ? OutputDebugStringA(#_eFlag "\n"), 1 : 0)
 
 
-struct tdstDemoSOList_ *DEMO_p_stFindSO(struct HIE_tdstSuperObject_ *_hSuperObject);
+struct tdstDemoSOList_ *DEMO_p_stFindSO(HIE_tdxHandleToSuperObject _hSuperObject);
 void DEMO_fn_vStop(void);
 
 int gl_DEMO_ConstantSpeed = 0;
@@ -422,10 +422,10 @@ void DEMO_fn_vSetIntermState(int lValue, int lIndex)
     g_as32DemoAGOTable[lIndex] = lValue;
 }
 
-struct tdstState_ *DEMO_fn_hGetStateFromNumber(struct HIE_tdstSuperObject_ *hSO, int lIndex)
+tdxHandleToState DEMO_fn_hGetStateFromNumber(HIE_tdxHandleToSuperObject hSO, int lIndex)
 {
-    struct tdstState_ *h_State;
-    struct tdstFamilyList_ *h_Family = hSO->hLinkedObject.p_stCharacter->h_3dData->h_Family;
+    tdxHandleToState h_State;
+    tdxHandleToFamilyList h_Family = hSO->hLinkedObject.p_stCharacter->h_3dData->h_Family;
 
     if (lIndex < LST2_M_StaticGetNumberOfElements(&h_Family->hForStateArray))
     {
@@ -439,7 +439,7 @@ struct tdstState_ *DEMO_fn_hGetStateFromNumber(struct HIE_tdstSuperObject_ *hSO,
 
 void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
 {
-    static struct GLI_tdstMaterial_ *hSkinVisualMaterial;
+    static ACP_tdxHandleOfMaterial hSkinVisualMaterial;
 
     if (g_DEMO_KeybTest != 2)
         return;
@@ -468,7 +468,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         unsigned short wSO_Number;
         unsigned char ucChannelNumber;
         unsigned char ucTransparencyValue;
-        struct HIE_tdstSuperObject_ *hModuleSuperObject;
+        HIE_tdxHandleToSuperObject hModuleSuperObject;
         struct tdstDemoSOList_ *p_stListElement;
         long i;
 
@@ -495,7 +495,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     {
         unsigned short wSO_Number;
         unsigned char ucChannelNumber;
-        struct HIE_tdstSuperObject_ *hModuleSuperObject;
+        HIE_tdxHandleToSuperObject hModuleSuperObject;
         long lValue;
         struct tdstDemoSOList_ *p_stListElement;
         long i;
@@ -928,7 +928,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     {
         short wSO_Number;
         struct GEO_tdstColor_ stColor;
-        struct tdstMSLight_ *h_MSLight;
+        MS_tdxHandleToMSLight h_MSLight;
         struct tdstDemoSOList_ *p_stListElement;
         long i;
 
@@ -945,7 +945,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     {
         short wSO_Number;
         short bOnOff;
-        struct tdstMSLight_ *h_MSLight;
+        MS_tdxHandleToMSLight h_MSLight;
         struct tdstDemoSOList_ *p_stListElement;
         long i;
 
@@ -963,9 +963,9 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         short wSO_Number;
         short bLocal;
         short bOnlyLocal;
-        struct tdstMSLight_ *h_MSLight;
+        MS_tdxHandleToMSLight h_MSLight;
         struct HIE_tdstSuperObject_ *p_SuperObjPersoTreated;
-        struct HIE_tdstSuperObject_ *hSector;
+        HIE_tdxHandleToSuperObject hSector;
         struct tdstDemoSOList_ *p_stListElement;
         long i;
 
@@ -1029,8 +1029,8 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         short s16CompressedFloat;
         MTH_tdxReal xParameter;
         struct MAT_tdstTransformation_ stRotationMatrix;
-        struct MAT_tdstTransformation_ *hMatrix;
-        struct HIE_tdstSuperObject_ *hSpo;
+        POS_tdxHandleToPosition hMatrix;
+        HIE_tdxHandleToSuperObject hSpo;
         struct tdstDemoSOList_ *p_stListElement;
         long i;
 
@@ -1162,7 +1162,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         ACP_tdxBool bSetOrClear;
         unsigned long ulMask;
         unsigned long ulCurrentBits;
-        struct tdstStandardGame_ *hStdGame;
+        MS_tdxHandleToStandardGame hStdGame;
         struct tdstDemoSOList_ *p_stListElement;
         long i;
 
@@ -1202,10 +1202,10 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         unsigned short u16NbFrames;
         short s16CompressedNLParameter;
         MTH_tdxReal xNLParameter;
-        struct HIE_tdstSuperObject_ *hSO;
-        struct tdstState_ *h_PreviousState;
-        struct tdstState_ *h_WantedState;
-        struct tdstState_ *h_ResultState;
+        HIE_tdxHandleToSuperObject hSO;
+        tdxHandleToState h_PreviousState;
+        tdxHandleToState h_WantedState;
+        tdxHandleToState h_ResultState;
         unsigned long ulNbFramesForIntermAnim;
         struct tdstDemoSOList_ *p_stListElement;
         long i;
@@ -1241,7 +1241,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     case eDemoEvent_LaunchCinematic:
     {
         short s16CineNumber;
-        struct CINE_tdstCine_ *hCine;
+        CINE_tdxHandleToCine hCine;
 
         memcpy(&s16CineNumber, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -1255,13 +1255,13 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     }
 }
 
-void DEMO_fn_vReadAndChangeActivationDesactivation(struct HIE_tdstSuperObject_* hSO)
+void DEMO_fn_vReadAndChangeActivationDesactivation(HIE_tdxHandleToSuperObject hSO)
 {
     unsigned short wSO_Number;
     unsigned short Demo_Flag;
     struct tdstEngineObject_* p_stObj;
     unsigned char ucChannelNumber;
-    struct HIE_tdstSuperObject_* hChannelSO;
+    HIE_tdxHandleToSuperObject hChannelSO;
 
     wSO_Number = 0;
     Demo_Flag = 0;
@@ -1301,7 +1301,7 @@ void DEMO_fn_vReadAndChangeActivationDesactivation(struct HIE_tdstSuperObject_* 
     }
 }
 
-void DEMO_fn_vReadAlwaysActivationDesactivation(struct HIE_tdstSuperObject_* hSO)
+void DEMO_fn_vReadAlwaysActivationDesactivation(HIE_tdxHandleToSuperObject hSO)
 {
     unsigned short wSO_Number;
     struct MAT_tdstTransformation_ p_stPosMatrix;
@@ -1369,7 +1369,7 @@ void MTH4D_vOrthonormalizeMatrix(struct MTH4D_tdstMatrix_ *p_stMatrix)
     MTH4D_vCrossProductVector(&p_stMatrix->stCol_1, &p_stMatrix->stCol_2, &p_stMatrix->stCol_0);
 }
 
-void DEMO_fn_vGetACompleteCharacterPosition(struct HIE_tdstSuperObject_ *hSO)
+void DEMO_fn_vGetACompleteCharacterPosition(HIE_tdxHandleToSuperObject hSO)
 {
     unsigned short wSO_Number;
     unsigned short Demo_Flag;
@@ -1382,7 +1382,7 @@ void DEMO_fn_vGetACompleteCharacterPosition(struct HIE_tdstSuperObject_ *hSO)
     struct tdstDemoCompressedTransform_ stCompressedTransform;
     struct tdstDemoSOList_ *p_stListElement;
     struct tdst3dData_ *h3dData;
-    struct MAT_tdstTransformation_ *hMatrix;
+    POS_tdxHandleToPosition hMatrix;
     struct tdstState_ *p_stTmpState;
     ACP_tdxBool bNoDisplay;
     ACP_tdxBool bIsCamera;
@@ -1535,7 +1535,7 @@ void DEMO_fn_vGetACompleteCharacterPosition(struct HIE_tdstSuperObject_ *hSO)
     }
 }
 
-struct tdstDemoSOList_ *DEMO_p_stFindSO(struct HIE_tdstSuperObject_ *_hSuperObject)
+struct tdstDemoSOList_ *DEMO_p_stFindSO(HIE_tdxHandleToSuperObject _hSuperObject)
 {
     struct tdstDemoSOList_ *p_stListElement;
 
@@ -1563,8 +1563,8 @@ ACP_tdxBool DEMO_fn_bUpdateDynamicHierarchy(void)
     struct tdstEngineObject_ *p_stObj;
     struct tdstDemoCompressedTransform_ stCompressedTransform;
     struct MTH3D_tdstVector_ stTranslationVector;
-    struct HIE_tdstSuperObject_ *hChild;
-    struct MAT_tdstTransformation_ *hMatrix;
+    HIE_tdxHandleToSuperObject hChild;
+    POS_tdxHandleToPosition hMatrix;
 
     if (g_iNbFramesToWaitBeforePlaying)
     {

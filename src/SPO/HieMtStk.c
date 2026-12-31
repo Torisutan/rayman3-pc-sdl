@@ -19,8 +19,8 @@
 struct MAT_tdstTransformation_* g_p_stCurrentInCamCoordsMatrix;
 unsigned int HIE_g_lNbMatrixInCameraStack;
 struct MAT_tdstTransformation_ HIE_g_a_stCameraMatrixStack[51];
-struct MAT_tdstTransformation_* HIE_g_hCurrentMatrix;
-struct MAT_tdstTransformation_* HIE_g_a_hMatrixStack[50];
+POS_tdxHandleToPosition HIE_g_hCurrentMatrix;
+POS_tdxHandleToPosition HIE_g_a_hMatrixStack[50];
 
 void HIE_fn_vCreateMatrixStack(void)
 {

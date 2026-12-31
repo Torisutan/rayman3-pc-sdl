@@ -34,7 +34,7 @@ int g_bFreeTextAfficheBlocs[30];
 struct HIE_tdstSuperObject_ *gp_SuperObjPersoGenerated[30];
 struct stInfoTextAffiche_ g_stInfoTextAffiche[30];
 
-__inline void TFMT_vInitStatus(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, MTH_tdxReal _xScreenWidth)
+__inline void TFMT_vInitStatus(struct stTfmtStatus_* _p_stStatus, HIE_tdxHandleToSuperObject _hSuperObjPerso, MTH_tdxReal _xScreenWidth)
 {
     OffsetObjectTable = 0;
     if (gs_hRandomHandleForTFMT == (unsigned int)-1)
@@ -86,7 +86,7 @@ void __cdecl TFMT_vSetDefaultValuesCharacter(
 }
 
 void __cdecl TFMT_vInitFormatterStatus(struct stTfmtStatus_ *_p_stStatus,
-                                       struct HIE_tdstSuperObject_ *_hSuperObjPerso,
+                                       HIE_tdxHandleToSuperObject _hSuperObjPerso,
                                        MTH_tdxReal _xScreenWidth)
 {
     OffsetObjectTable = 0;
@@ -107,7 +107,7 @@ void __cdecl TFMT_vInitFormatterStatus(struct stTfmtStatus_ *_p_stStatus,
     _p_stStatus->xRandomPosRadius = TFMT_C_xZero;
 }
 
-char* TFMT_pszReadNextChar(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, char* _pszCurrentChar, unsigned char* _p_ucReturnedChar, ACP_tdxBool * _p_bLineBreak)
+char* TFMT_pszReadNextChar(struct stTfmtStatus_* _p_stStatus, HIE_tdxHandleToSuperObject _hSuperObjPerso, char* _pszCurrentChar, unsigned char* _p_ucReturnedChar, ACP_tdxBool * _p_bLineBreak)
 {
     unsigned char ucChar;
     int lValue;
@@ -233,7 +233,7 @@ char* TFMT_pszReadNextChar(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSup
     return _pszCurrentChar;
 }
 
-unsigned short TFMT_uwGetNbCharsFillingALine(struct stTfmtStatus_* p_stStatus, struct HIE_tdstSuperObject_* hSuperObjPerso, char* pszText, MTH_tdxReal * p_xActualWidth)
+unsigned short TFMT_uwGetNbCharsFillingALine(struct stTfmtStatus_* p_stStatus, HIE_tdxHandleToSuperObject hSuperObjPerso, char* pszText, MTH_tdxReal * p_xActualWidth)
 {
     struct stTfmtStatus_ stTfmtStatusSave;
     unsigned char ucCurrentChar;
@@ -278,12 +278,12 @@ unsigned short TFMT_uwGetNbCharsFillingALine(struct stTfmtStatus_* p_stStatus, s
 }
 
 short TFMT_wPositionModulesAccordingToText(
-    struct stTfmtStatus_ *_p_stStatus, struct HIE_tdstSuperObject_ *_hSuperObjPerso,
+    struct stTfmtStatus_ *_p_stStatus, HIE_tdxHandleToSuperObject _hSuperObjPerso,
     char *_pszText, int _lStart, int _lEnd, MTH_tdxReal _xScreenWidth,
     struct stTfmtLineResults_ *_d_stLineResults, short _wNbLines)
 {
     short wNbCharsInCurrentLine, wCurrentChar = 0, wCurrentLine = 0;
-    struct tdstObjectsTablesList_ *hTargetObjectTable = fn_h3dDataGetCurrentObjectsTable(M_GetMSHandle(_hSuperObjPerso,3dData));
+    tdxHandleToObjectsTablesList hTargetObjectTable = fn_h3dDataGetCurrentObjectsTable(M_GetMSHandle(_hSuperObjPerso,3dData));
     short wNbObjectsInTargetTable = fn_uwGetObjectTableNumberOfelements(hTargetObjectTable);
 
     char *pszInitText = _pszText, *pszEndText = _pszText + (_lEnd >= 0 ? _lEnd : strlen(_pszText));
@@ -337,8 +337,8 @@ short TFMT_wPositionModulesAccordingToText(
                 wNbObjectsInSourceTable = fn_uwGetObjectTableNumberOfelements(_p_stStatus->hSourceObjectTable);
                 if ( wSourceObject >= 0 && wSourceObject < wNbObjectsInSourceTable )
                 {
-                    struct MAT_tdstTransformation_ *hChannelLocalMatrix;
-                    struct HIE_tdstSuperObject_ *hChannelSuperObject;
+                    POS_tdxHandleToPosition hChannelLocalMatrix;
+                    HIE_tdxHandleToSuperObject hChannelSuperObject;
 
                     fn_vCopyObjectFromObjectTabletoAnother(hTargetObjectTable, _p_stStatus->hSourceObjectTable, wCurrentChar, wSourceObject);
 
@@ -496,7 +496,7 @@ void TEXT_vComputeLengthOgString(char* p_szString, struct stTfmtStatus_* p_stSta
     p_stStatus->xScreenWidth = MTH_M_xMax(p_stStatus->xScreenWidth, xMaxScreenWidth);
 }
 
-char* TFMT_pszReadNextChar2(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, char * _pszCurrentChar, unsigned char* _p_ucReturnedChar, ACP_tdxBool * _p_bLineBreak, int bDisplayFullString, short * wCurrentChar, unsigned int* ulEvent, unsigned long ** ulDelay, short * wCurrentChar4Channels, unsigned short* p_uwIndexOfChar)
+char* TFMT_pszReadNextChar2(struct stTfmtStatus_* _p_stStatus, HIE_tdxHandleToSuperObject _hSuperObjPerso, char * _pszCurrentChar, unsigned char* _p_ucReturnedChar, ACP_tdxBool * _p_bLineBreak, int bDisplayFullString, short * wCurrentChar, unsigned int* ulEvent, unsigned long ** ulDelay, short * wCurrentChar4Channels, unsigned short* p_uwIndexOfChar)
 {
     unsigned char ucChar;
     unsigned short uwLenString;
@@ -674,9 +674,9 @@ char* TFMT_pszReadNextChar2(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSu
     return _pszCurrentChar;
 }
 
-void fn_vImplementFirstTimeChannelCreation(struct tdst3dData_* h_Current3dData, unsigned short uwNbChannels)
+void fn_vImplementFirstTimeChannelCreation(MS_tdxHandleTo3dData h_Current3dData, unsigned short uwNbChannels)
 {
-    struct tdstAChannel_* hChannelArray;
+    CHN_tdxHandleToChannel hChannelArray;
 
     h_Current3dData->ulNumberOfChannels = uwNbChannels;
     fn_vInitCSOList(&hChannelArray, uwNbChannels);
@@ -684,13 +684,13 @@ void fn_vImplementFirstTimeChannelCreation(struct tdst3dData_* h_Current3dData, 
     fn_v3dDataSetFirstActiveChannel(h_Current3dData, hChannelArray);
 }
 
-void fn_vImplementChannelUpdate(struct HIE_tdstSuperObject_* _hSuperObjPerso, short _wCurrentChar4Channels, short _wSourceObject, MTH_tdxReal _xBaseCharX, MTH_tdxReal _xBaseCharZ, MTH_tdxReal _xCurCharWidth, MTH_tdxReal _xRandomPosRadius, MTH_tdxReal _xCurCharZoom)
+void fn_vImplementChannelUpdate(HIE_tdxHandleToSuperObject _hSuperObjPerso, short _wCurrentChar4Channels, short _wSourceObject, MTH_tdxReal _xBaseCharX, MTH_tdxReal _xBaseCharZ, MTH_tdxReal _xCurCharWidth, MTH_tdxReal _xRandomPosRadius, MTH_tdxReal _xCurCharZoom)
 {
-    struct tdst3dData_* h_Current3dData;
-    struct tdstAChannel_* hChannelArray;
+    MS_tdxHandleTo3dData h_Current3dData;
+    CHN_tdxHandleToChannel hChannelArray;
     struct tdstAChannel_* p_stChannel;
     struct HIE_tdstSuperObject_* p_stSO_Child;
-    struct MAT_tdstTransformation_* hChannelLocalMatrix;
+    POS_tdxHandleToPosition hChannelLocalMatrix;
     struct MTH3D_tdstVector_ stTransformation;
     struct tdstObjectsTableElement_* d_stCurrentObjectsTable;
 
@@ -735,9 +735,9 @@ void fn_vImplementChannelUpdate(struct HIE_tdstSuperObject_* _hSuperObjPerso, sh
     }
 }
 
-unsigned int TFMT_wPositionModulesAccordingToText2(struct stTfmtStatus_* _p_stStatus, struct HIE_tdstSuperObject_* _hSuperObjPerso, char* _pszText, int _lStart, int _lEnd, ACP_tdxBool * bFirstTimeZ, short* pwCurrentChar, unsigned long * ulDelay)
+unsigned int TFMT_wPositionModulesAccordingToText2(struct stTfmtStatus_* _p_stStatus, HIE_tdxHandleToSuperObject _hSuperObjPerso, char* _pszText, int _lStart, int _lEnd, ACP_tdxBool * bFirstTimeZ, short* pwCurrentChar, unsigned long * ulDelay)
 {
-    struct tdst3dData_* h_Current3dData;
+    MS_tdxHandleTo3dData h_Current3dData;
     short wCurrentChar = 0, wCurrentChar4Channels = 0;
     unsigned short uwLenOfString = 0, uwIndexOfChar;
     unsigned int ulEvent = 0;
@@ -816,10 +816,10 @@ unsigned int TFMT_wPositionModulesAccordingToText2(struct stTfmtStatus_* _p_stSt
     return ulEvent;
 }
 
-void TFMT_vChangeLetter(struct HIE_tdstSuperObject_* hSuperObjPerso, unsigned char ucPosLetter, unsigned char ucLetter)
+void TFMT_vChangeLetter(HIE_tdxHandleToSuperObject hSuperObjPerso, unsigned char ucPosLetter, unsigned char ucLetter)
 {
-    struct tdst3dData_* h_Current3dData;
-    struct tdstAChannel_* hChannelArray;
+    MS_tdxHandleTo3dData h_Current3dData;
+    CHN_tdxHandleToChannel hChannelArray;
     struct tdstAChannel_* p_stChannel;
     struct tdstObjectsTableElement_* d_stCurrentObjectsTable;
     short wSourceObject;
@@ -950,7 +950,7 @@ void TFMT_vUpdateScaleTable(char* szText)
     TFMT_ga_ulNbScale = i;
 }
 
-struct tdstAnim3d_* fn_p_stGetAnimInState(struct tdstState_* h_State)
+struct tdstAnim3d_* fn_p_stGetAnimInState(tdxHandleToState h_State)
 {
     return h_State->p_stAnim;
 }

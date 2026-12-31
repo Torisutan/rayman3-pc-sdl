@@ -19,17 +19,17 @@
 signed char gcGlobAleat = 0;
 
 INLINE
-tdObjectType fn_otStandardGameGetFamilyType (struct tdstStandardGame_* h_StdGame)
+tdObjectType fn_otStandardGameGetFamilyType (MS_tdxHandleToStandardGame h_StdGame)
     { return(h_StdGame->otObjectFamilyType); }
 
 void fn_vGetScrollSpeedMatCollided(struct HIE_tdstSuperObject_ *p_stSuperObj, struct MTH3D_tdstVector_ *p_stVector,
                                            unsigned int ulObstacleType, int ulMTIndex)
 {
     struct DNM_stReport      *p_stDynamReport;
-    struct tdstDynam_ * h_Dynam;
+    MS_tdxHandleToDynam h_Dynam;
     struct DNM_stDynamics    *p_stDynamics;
     struct DNM_stObstacle    *p_stObstacle;
-    struct GMT_tdstGameMaterial_ *hGmt;
+    GMT_tdxHandleToGameMaterial hGmt;
 
     MTH3D_M_vNullVector(p_stVector);
 
@@ -127,7 +127,7 @@ void InitArrayOfDynamicFunction(struct DNM_stDynamics* (**p_fnDynamicFunction)(s
 
 void *fn_h_GetCurrentDNMIdCard(struct HIE_tdstSuperObject_* p_SuperObjPerso)
 {
-    struct tdstState_* h_State;
+    tdxHandleToState h_State;
 
     h_State = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_3dData->h_CurrentState;
 
@@ -138,7 +138,7 @@ void *fn_h_GetCurrentDNMIdCard(struct HIE_tdstSuperObject_* p_SuperObjPerso)
 
 void fn_vTransferSpeedInformationPLA_DNM(struct HIE_tdstSuperObject_* p_SuperObjPerso, MTH_tdxReal xLastFrame)
 {
-    struct tdstDynam_* h_Dynam;
+    MS_tdxHandleToDynam h_Dynam;
     struct DNM_stDynamics* p_stDynamics;
     struct MTH3D_tdstVector_* p_MthVector;
     struct MTH3D_tdstMatrix_* p_MthRotationMatrix;
@@ -163,7 +163,7 @@ void fn_vTransferSpeedInformationPLA_DNM(struct HIE_tdstSuperObject_* p_SuperObj
 
 void fn_vMakeCharacterThink(struct HIE_tdstSuperObject_* p_stSuperObj)
 {
-    struct tdstBrain_* h_Brain;
+    MS_tdxHandleToBrain h_Brain;
     struct AI_tdstMind_* p_stMind;
 
     fn_v3dDataUpdateBrainCounter(p_stSuperObj);
@@ -195,7 +195,7 @@ void fn_vMakeCharacterThink(struct HIE_tdstSuperObject_* p_stSuperObj)
 
 void __cdecl fn_vMakeCharacterMechanicallyReact(struct HIE_tdstSuperObject_ *p_stSuperObj)
 {
-    struct tdstDynam_* h_Dynam;
+    MS_tdxHandleToDynam h_Dynam;
     struct DNM_stDynamics *p_stDynamics;
     void *h_IdentityCard;
 
@@ -228,7 +228,7 @@ void __cdecl fn_vMakeCharacterMechanicallyReact(struct HIE_tdstSuperObject_ *p_s
 void fn_vMakeCharacterReact(struct HIE_tdstSuperObject_* p_stSuperObj)
 {
     unsigned long ulCurrentBits;
-    struct tdstStandardGame_* hStdGame = M_GetMSHandle(p_stSuperObj, StandardGame);
+    MS_tdxHandleToStandardGame hStdGame = M_GetMSHandle(p_stSuperObj, StandardGame);
 
     if (!g_InGameMenu2DActivated && fn_otStandardGameGetFamilyType(hStdGame) != C_InvalidObjectType)
     {

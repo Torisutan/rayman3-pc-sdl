@@ -191,8 +191,8 @@ void GLI_xAdjustCameraToViewport2 ( struct GLD_tdstDeviceAttributes_ *p_stDev,
 
 ACP_tdxBool GLI_vAdjustCameraToMirror(
                         ACP_tdxHandleOfObject hHandleOfGometricMirror,
-                        struct MAT_tdstTransformation_ * hGlobalMatrixOfMirror,
-                        struct MAT_tdstTransformation_ * hGlobalMatrixOfCamera,
+                        POS_tdxHandleToPosition hGlobalMatrixOfMirror,
+                        POS_tdxHandleToPosition hGlobalMatrixOfCamera,
                         struct GLI_tdstCamera_ *pstCamera,
                         struct GLD_tdstViewportAttributes_ *p_stVpt,
                         long lDrawModeMask)

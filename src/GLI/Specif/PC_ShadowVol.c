@@ -711,7 +711,7 @@ void GLI_vComputeDynamicShadowOfObject(struct GEO_tdstGeometricObject_ *p_stObj)
     GLI_vComputeShadowVolumeOfObject();
 }
 
-void GLI_vDrawVisualSetDynamicShadow(struct GEO_tdstVisualSet_ *hVisualSet)
+void GLI_vDrawVisualSetDynamicShadow(GEO_tdxHandleToVisualSet hVisualSet)
 {
     GLI_BIG_GLOBALS->gs_st_CurrentMatrix = HIE_g_hCurrentMatrix;
     if (hVisualSet->xType == 0)

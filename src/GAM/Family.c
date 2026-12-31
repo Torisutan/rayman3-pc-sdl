@@ -21,22 +21,22 @@ void fn_vDesinitFamilyStructureForPriority(unsigned char ucPriority)
     }
 }
 
-struct COL_tdstBoundingSphere_* fn_vGetBoundingVolumeOfFamily(struct tdstFamilyList_* h_Family)
+struct COL_tdstBoundingSphere_* fn_vGetBoundingVolumeOfFamily(tdxHandleToFamilyList h_Family)
 {
     return h_Family->hBoundingSphere;
 }
 
-struct tdstObjectsTablesList_* fn_hGetObjectsTableOfFamilyByIndex(struct tdstFamilyList_* _hFamily, ACP_tdxIndex _xIndex)
+tdxHandleToObjectsTablesList fn_hGetObjectsTableOfFamilyByIndex(tdxHandleToFamilyList _hFamily, ACP_tdxIndex _xIndex)
 {
     short xForMacro = 0;
-    struct tdstObjectsTablesList_* hTable;
+    tdxHandleToObjectsTablesList hTable;
 
     for (xForMacro = 0, hTable = _hFamily->hForObjectsTablesList.hFirstElementSLk; xForMacro < _xIndex; xForMacro++, hTable = hTable->hNextBrotherSLk);
 
     return hTable;
 }
 
-ACP_tdxBool fn_bGetFamilyProperty(struct tdstFamilyList_* h_Family, unsigned char ucPropertyMask)
+ACP_tdxBool fn_bGetFamilyProperty(tdxHandleToFamilyList h_Family, unsigned char ucPropertyMask)
 {
     return (unsigned char)(h_Family->ucProperties & ucPropertyMask);
 }

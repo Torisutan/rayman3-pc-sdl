@@ -27,7 +27,7 @@
 static int bNotCreateDefaultMaterial = 1;
 
 #define SECT_M_vSendDynamicLightsOfASector(_p_stVpt, _hSectorObject) \
-    { struct SECT_tdstListOfDNMLights_* hPrevDNMLightsElement = NULL; struct SECT_tdstListOfDNMLights_* hDNMLightsElement; for (hDNMLightsElement = (_hSectorObject)->stListOfDNMLights.hFirstElementDyn; hDNMLightsElement; hDNMLightsElement = hDNMLightsElement->hNextBrotherDyn) { if (hDNMLightsElement == hPrevDNMLightsElement) break; GLI_vAddLightToViewport(_p_stVpt, hDNMLightsElement->hDNMLights); hPrevDNMLightsElement = hDNMLightsElement; } }
+    { SECT_tdxHandleOfElementLstDNMLights hPrevDNMLightsElement = NULL; SECT_tdxHandleOfElementLstDNMLights hDNMLightsElement; for (hDNMLightsElement = (_hSectorObject)->stListOfDNMLights.hFirstElementDyn; hDNMLightsElement; hDNMLightsElement = hDNMLightsElement->hNextBrotherDyn) { if (hDNMLightsElement == hPrevDNMLightsElement) break; GLI_vAddLightToViewport(_p_stVpt, hDNMLightsElement->hDNMLights); hPrevDNMLightsElement = hDNMLightsElement; } }
 
 #define SCT_M_lInOutMin(d) (((d) < 0.0f) ? 1 : -1)
 
@@ -40,9 +40,9 @@ __inline MTH_tdxReal SCT_M_xAbs(MTH_tdxReal x)
     return r;
 }
 
-void SECT_fn_vAddSectorInList(struct HIE_tdstSuperObject_* _hSectorSO)
+void SECT_fn_vAddSectorInList(HIE_tdxHandleToSuperObject _hSectorSO)
 {
-    struct SECT_tdstSector_* hSector = _hSectorSO->hLinkedObject.p_stSector;
+    SECT_tdxHandleOfSectorObject hSector = _hSectorSO->hLinkedObject.p_stSector;
 
     if (!hSector->ucInList)
     {
@@ -72,10 +72,10 @@ void SCT_fn_vInitMaterialForGoThrough(void)
     bNotCreateDefaultMaterial = 1;
 }
 
-void SECT_fn_vSendDynamicLightsOfASector(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct SECT_tdstSector_* _hSectorObject, long _lCullingResult)
+void SECT_fn_vSendDynamicLightsOfASector(struct GLD_tdstViewportAttributes_ *_p_stVpt, SECT_tdxHandleOfSectorObject _hSectorObject, long _lCullingResult)
 {
-    struct SECT_tdstListOfDNMLights_* hElement;
-    struct SECT_tdstListOfDNMLights_* hPrev = NULL;
+    SECT_tdxHandleOfElementLstDNMLights hElement;
+    SECT_tdxHandleOfElementLstDNMLights hPrev = NULL;
     unsigned char ucLighted;
 
     for (hElement = _hSectorObject->stListOfDNMLights.hFirstElementDyn; hElement && hElement != hPrev; hPrev = hElement, hElement = hElement->hNextBrotherDyn)
@@ -86,10 +86,10 @@ void SECT_fn_vSendDynamicLightsOfASector(struct GLD_tdstViewportAttributes_ *_p_
     }
 }
 
-void SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct HIE_tdstSuperObject_ *_hSprObjSector)
+void SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(struct GLD_tdstViewportAttributes_ *_p_stVpt, HIE_tdxHandleToSuperObject _hSprObjSector)
 {
-	struct SECT_tdstSector_*									hSectorObject;
-	struct SECT_tdstListOfSOSectorsInGraphicInteraction_*	hGraphicInteractionChild;
+	SECT_tdxHandleOfSectorObject hSectorObject;
+	SECT_tdxHandleOfElementLstGraphicInteraction hGraphicInteractionChild;
 	ACP_tdxIndex												xI;
 
 	hSectorObject = (struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
@@ -105,12 +105,12 @@ void SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(struct GLD_tdstViewportAtt
 	GLI_vAddAGOLightsToViewport(_p_stVpt);
 }
 
-short SECT_fn_xSendStaticLightsToViewportForChar(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct HIE_tdstSuperObject_ *_hSprObjSector, long _lCullingResult)
+short SECT_fn_xSendStaticLightsToViewportForChar(struct GLD_tdstViewportAttributes_ *_p_stVpt, HIE_tdxHandleToSuperObject _hSprObjSector, long _lCullingResult)
 {
     short xNotAdd = 0;
-    struct SECT_tdstSector_* hSectorObject = (struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
-    struct SECT_tdstListOfStaticLights_* hStaticLightsElement;
-    struct GLI_tdstLight_ *hStaticLight;
+    SECT_tdxHandleOfSectorObject hSectorObject = (struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
+    SECT_tdxHandleOfElementLstStaticLights hStaticLightsElement;
+    GLI_tdxHandleToLight hStaticLight;
     unsigned char ucLighted;
     ACP_tdxIndex xI;
 
@@ -127,13 +127,13 @@ short SECT_fn_xSendStaticLightsToViewportForChar(struct GLD_tdstViewportAttribut
     return xNotAdd;
 }
 
-void SECT_fn_vSendFogToViewport(struct GLD_tdstViewportAttributes_ *_p_stVpt, struct HIE_tdstSuperObject_ *_hSprObjSector)
+void SECT_fn_vSendFogToViewport(struct GLD_tdstViewportAttributes_ *_p_stVpt, HIE_tdxHandleToSuperObject _hSprObjSector)
 {
-    struct SECT_tdstSector_* hSectorObject;
-    struct SECT_tdstListOfStaticLights_* hStaticLightsElement;
+    SECT_tdxHandleOfSectorObject hSectorObject;
+    SECT_tdxHandleOfElementLstStaticLights hStaticLightsElement;
     struct GEO_tdstColor_ stColor;
     ACP_tdxIndex xI;
-    struct GLI_tdstLight_ *hStaticLight;
+    GLI_tdxHandleToLight hStaticLight;
 
     if (GLI_cGlobalFogIsOn)
     {
@@ -156,9 +156,9 @@ void SECT_fn_vSendFogToViewport(struct GLD_tdstViewportAttributes_ *_p_stVpt, st
 }
 
 long SCT_fn_lSendSectorToViewportStatic(struct MTH3D_tdstVector_ *_p_stAbsolutePositionOfCamera, struct GLD_tdstViewportAttributes_ *_p_stVpt,
-                                        struct HIE_tdstSuperObject_ *_hSprObjSector, long _lDrawMask)
+                                        HIE_tdxHandleToSuperObject _hSprObjSector, long _lDrawMask)
 {
-	struct SECT_tdstSector_*			hSectorObject;
+	SECT_tdxHandleOfSectorObject hSectorObject;
 	struct MTH3D_tdstVector_						*p_stBdvMinPoint;
 	struct MTH3D_tdstVector_						*p_stBdvMaxPoint;
 	struct MTH3D_tdstVector_						*p_stBorderMinPoint;
@@ -229,12 +229,12 @@ long SCT_fn_lSendSectorToViewportStatic(struct MTH3D_tdstVector_ *_p_stAbsoluteP
 	return lCullingResult;
 }
 
-void SCT_fn_vSendSectorToViewportDynamic(struct MTH3D_tdstVector_ *_p_stAbsolutePositionOfCamera, struct GLD_tdstViewportAttributes_ *_p_stVpt, struct HIE_tdstSuperObject_ *_hSprObjSector, long _lDrawMask, long _lCullingResult)
+void SCT_fn_vSendSectorToViewportDynamic(struct MTH3D_tdstVector_ *_p_stAbsolutePositionOfCamera, struct GLD_tdstViewportAttributes_ *_p_stVpt, HIE_tdxHandleToSuperObject _hSprObjSector, long _lDrawMask, long _lCullingResult)
 {
 	ACP_tdxIndex xI, xNbLights;
-	struct SECT_tdstSector_* hSectorObject = (struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
-	struct SECT_tdstListOfSOCharacters_* hCharacter;
-	struct HIE_tdstSuperObject_* hCharacterSO;
+	SECT_tdxHandleOfSectorObject hSectorObject = (struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
+	SECT_tdxHandleOfElementLstCharacter hCharacter;
+	HIE_tdxHandleToSuperObject hCharacterSO;
 	long lDrawmaskOfCharacter;
 	unsigned long ulCustomBits;
 
@@ -276,11 +276,11 @@ void SCT_fn_vSendSectorToViewportDynamic(struct MTH3D_tdstVector_ *_p_stAbsolute
 	}
 }
 
-void SCT_fn_vSendSectorWhereIAmToViewport(struct MTH3D_tdstVector_ *_p_stAbsolutePositionOfCamera, struct GLD_tdstViewportAttributes_ *_p_stVpt, struct HIE_tdstSuperObject_ *_hSprObjSector, long _lDrawMask)
+void SCT_fn_vSendSectorWhereIAmToViewport(struct MTH3D_tdstVector_ *_p_stAbsolutePositionOfCamera, struct GLD_tdstViewportAttributes_ *_p_stVpt, HIE_tdxHandleToSuperObject _hSprObjSector, long _lDrawMask)
 {
 	ACP_tdxIndex												xI;
-	struct SECT_tdstSector_*									hSectorObject;
-	struct SECT_tdstListOfSOSectorsInGraphicInteraction_*	hGraphicInteractionChild;
+	SECT_tdxHandleOfSectorObject hSectorObject;
+	SECT_tdxHandleOfElementLstGraphicInteraction hGraphicInteractionChild;
 	long														*a_lCullingResultArray;
 
 	hSectorObject = (struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSprObjSector);

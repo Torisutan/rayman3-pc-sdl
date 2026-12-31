@@ -14,7 +14,7 @@
 
 MTH_tdxReal __cdecl CAM_fn_xGetARealParameter
 (
-    struct tdstCineinfo_       *_hCineInfo,
+    MS_tdxHandleToCineinfo _hCineInfo,
     MTH_tdxReal                *_p_xInitialValue,
     MTH_tdxReal                *_p_xCurrentValue,
     MTH_tdxReal                *_p_xWorkValue,
@@ -48,7 +48,7 @@ MTH_tdxReal __cdecl CAM_fn_xGetARealParameter
 
 struct MTH3D_tdstVector_ *__cdecl CAM_fn_p_stGetAVectorParameter
 (
-    struct tdstCineinfo_       *_hCineInfo,
+    MS_tdxHandleToCineinfo _hCineInfo,
     struct MTH3D_tdstVector_           *_p_stInitialValue,
     struct MTH3D_tdstVector_           *_p_stCurrentValue,
     struct MTH3D_tdstVector_           *_p_stWorkValue,
@@ -83,8 +83,8 @@ struct MTH3D_tdstVector_ *__cdecl CAM_fn_p_stGetAVectorParameter
 struct tdstNodeInterpret_ *__cdecl CAM_fn_p_stGetVectorParameter(
     struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {
-    struct HIE_tdstSuperObject_        *hCamera;
-    struct tdstCineinfo_*      hCineInfo;
+    HIE_tdxHandleToSuperObject hCamera;
+    MS_tdxHandleToCineinfo hCineInfo;
     long                        lCurrentValue;
     struct MTH3D_tdstVector_           *p_stInitialValue = NULL;
     struct MTH3D_tdstVector_           *p_stCurrentValue = NULL;
@@ -137,8 +137,8 @@ struct tdstNodeInterpret_ *__cdecl CAM_fn_p_stGetVectorParameter(
 struct tdstNodeInterpret_ *__cdecl CAM_fn_p_stGetRealParameter(
     struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {
-    struct HIE_tdstSuperObject_ *hCamera;
-    struct tdstCineinfo_* hCineInfo;
+    HIE_tdxHandleToSuperObject hCamera;
+    MS_tdxHandleToCineinfo hCineInfo;
     long                 lCurrentValue;
     MTH_tdxReal         *p_xInitialValue = NULL;
     MTH_tdxReal         *p_xCurrentValue = NULL;
@@ -299,8 +299,8 @@ struct tdstNodeInterpret_* CAM_fn_p_stGetTargetedSuperObject(struct HIE_tdstSupe
 {
     int lCurrentValue;
     struct HIE_tdstSuperObject_* param0;
-    struct tdstCineinfo_* hCineInfo;
-    struct HIE_tdstSuperObject_* hCamera;
+    MS_tdxHandleToCineinfo hCineInfo;
+    HIE_tdxHandleToSuperObject hCamera;
     enum tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
 
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hCamera);
@@ -334,8 +334,8 @@ struct tdstNodeInterpret_* CAM_fn_p_stGetTypeOfViewport(struct HIE_tdstSuperObje
 {
     int lCurrentValue;
     int lTypeOfViewport;
-    struct tdstCineinfo_* hCineInfo;
-    struct HIE_tdstSuperObject_* hCamera;
+    MS_tdxHandleToCineinfo hCineInfo;
+    HIE_tdxHandleToSuperObject hCamera;
     enum tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
 
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hCamera);
@@ -366,8 +366,8 @@ struct tdstNodeInterpret_* CAM_fn_p_stGetTypeOfViewport(struct HIE_tdstSuperObje
 
 struct tdstNodeInterpret_* CAM_fn_p_stGetSectorCameraType(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    struct tdstSectInfo_* hSectInfo;
-    struct HIE_tdstSuperObject_* hCamera;
+    MS_tdxHandleToSectInfo hSectInfo;
+    HIE_tdxHandleToSuperObject hCamera;
     enum tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
 
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hCamera);
@@ -405,8 +405,8 @@ struct tdstNodeInterpret_ *CAM_fn_p_stComputeTargetWithTgtPerso
 )
 {
 
-	struct HIE_tdstSuperObject_*	hCamera;
-	struct tdstCineinfo_*		hCineInfo;
+	HIE_tdxHandleToSuperObject hCamera;
+	MS_tdxHandleToCineinfo hCineInfo;
 	struct CAM_tdstUpdateCamera_		stStruct;
 	enum tdeFuncId_				eFuncId = M_eFuncIdInterpret(p_stTree-1);
 	unsigned short				uwMemoFlags;
@@ -445,8 +445,8 @@ struct tdstNodeInterpret_ *CAM_fn_p_stComputeTargetWithTgtPerso
 struct tdstNodeInterpret_* CAM_fn_p_stComputeCurrentTarget(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     struct DNM_stParsingDatas* p_stParsingDatas;
-    struct tdstDynam_* h_Dynam;
-    struct HIE_tdstSuperObject_* hCamera;
+    MS_tdxHandleToDynam h_Dynam;
+    HIE_tdxHandleToSuperObject hCamera;
     enum tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
 
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hCamera);
@@ -467,8 +467,8 @@ struct tdstNodeInterpret_* CAM_fn_p_stGetBestPos(struct HIE_tdstSuperObject_* p_
 {
     struct MTH3D_tdstVector_ stVec;
     struct CAM_tdstUpdateCamera_ stStruct;
-    struct tdstCineinfo_* hCineinfo;
-    struct HIE_tdstSuperObject_* hCamera;
+    MS_tdxHandleToCineinfo hCineinfo;
+    HIE_tdxHandleToSuperObject hCamera;
     enum tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
 
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hCamera);
@@ -508,8 +508,8 @@ struct tdstNodeInterpret_* CAM_fn_p_stGetBestPos(struct HIE_tdstSuperObject_* p_
 
 struct tdstNodeInterpret_* CAM_fn_p_stGetSetTransparencyFlag(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    struct tdstCineinfo_* hCineinfo;
-    struct HIE_tdstSuperObject_* hCamera;
+    MS_tdxHandleToCineinfo hCineinfo;
+    HIE_tdxHandleToSuperObject hCamera;
     enum tdeFuncId_ eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
 
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hCamera);
@@ -523,8 +523,8 @@ struct tdstNodeInterpret_* CAM_fn_p_stGetSetMirrorFlag(struct HIE_tdstSuperObjec
 {
     enum tdeFuncId_ eFuncId;
     ACP_tdxBool bValue;
-    struct tdstCineinfo_* hCineinfo;
-    struct HIE_tdstSuperObject_* hCamera;
+    MS_tdxHandleToCineinfo hCineinfo;
+    HIE_tdxHandleToSuperObject hCamera;
 
     eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
 
@@ -586,8 +586,8 @@ struct tdstNodeInterpret_* CAM_fn_p_GetViewportCoordinates(struct HIE_tdstSuperO
     struct GLD_tdstViewportAttributes_* _p_stViewport;
     struct MTH3D_tdstVector_ vWorldPoint;
     struct MTH3D_tdstVector_ st2DVertex;
-    struct tdstCineinfo_* hCineInfo;
-    struct HIE_tdstSuperObject_* hCamera;
+    MS_tdxHandleToCineinfo hCineInfo;
+    HIE_tdxHandleToSuperObject hCamera;
     struct tdstGetSetParam_ stValue;
     enum tdeFuncId_ eFuncId;
 

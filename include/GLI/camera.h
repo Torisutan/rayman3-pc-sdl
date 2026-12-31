@@ -1,6 +1,7 @@
 #ifndef __GLI_CAMERA_H__
 #define __GLI_CAMERA_H__
 
+#include "HDL.h"
 #include "acp_base.h"
 #include "GLI/vertex.h"
 #include "MAT/matsprot.h"
@@ -54,7 +55,7 @@ void GLI_xGetCameraAspectAndRatio(struct GLI_tdstCamera_* p_stCam, MTH_tdxReal *
 #define GLI_C_lPersCamWithoutDistorsion 103
 
 struct GLD_tdstDeviceAttributes_;
-ACP_tdxBool GLI_vAdjustCameraToMirror( ACP_tdxHandleOfObject hHandleOfGometricMirror, struct MAT_tdstTransformation_ * hGlobalMatrixOfMirror, struct MAT_tdstTransformation_ * hGlobalMatrixOfCamera, struct GLI_tdstCamera_ *pstCamera, struct GLD_tdstViewportAttributes_ *p_stVpt, long lDrawModeMask);
+ACP_tdxBool GLI_vAdjustCameraToMirror( ACP_tdxHandleOfObject hHandleOfGometricMirror, POS_tdxHandleToPosition hGlobalMatrixOfMirror, POS_tdxHandleToPosition hGlobalMatrixOfCamera, struct GLI_tdstCamera_ *pstCamera, struct GLD_tdstViewportAttributes_ *p_stVpt, long lDrawModeMask);
 void GLI_vCopyCamera( struct GLI_tdstCamera_ *p_stCamDest ,struct GLI_tdstCamera_ *p_stCamSource );
 void GLI_xAdjustCameraToViewport2( struct GLD_tdstDeviceAttributes_ *p_stDev, struct GLD_tdstViewportAttributes_ *p_stVpt, struct GLI_tdstCamera_ *p_stCam );
 

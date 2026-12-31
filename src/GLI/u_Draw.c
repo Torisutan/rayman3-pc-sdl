@@ -23,7 +23,7 @@ signed char g_GLI_bForceAAAColor = 0;
 ACP_tdxBool fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_stVpt)
 {
     struct GLD_tdstViewportAttributes_ *p_stVptAttr;
-    struct SECT_tdstSector_ *hSectorObject;
+    SECT_tdxHandleOfSectorObject hSectorObject;
     struct MTH3D_tdstVector_ a3_stVector[3];
     MTH_tdxReal a4_a4_xCorner[4][4];
     MTH_tdxReal a4_a2_xUV[4][2];
@@ -99,7 +99,7 @@ void GLI_vDisplayFrame(struct MTH3D_tdstVector_ *pPosition,
     GLI_vSetGlobalAlphaRatio(xSavedAlpha);
 }
 
-int GLI_vDrawWorldSpriteWithUVsOpt(struct MTH3D_tdstVector_ *p_stCenter, struct GLI_tdstMaterial_ *hMaterial, MTH_tdxReal xSizeX, MTH_tdxReal xSizeY, MTH_tdxReal xU0, MTH_tdxReal xV0, MTH_tdxReal xU1, MTH_tdxReal xV1, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned int AnimTime)
+int GLI_vDrawWorldSpriteWithUVsOpt(struct MTH3D_tdstVector_ *p_stCenter, ACP_tdxHandleOfMaterial hMaterial, MTH_tdxReal xSizeX, MTH_tdxReal xSizeY, MTH_tdxReal xU0, MTH_tdxReal xV0, MTH_tdxReal xU1, MTH_tdxReal xV1, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned int AnimTime)
 {
     struct MTH3D_tdstVector_ stX;
     struct MTH3D_tdstVector_ stY;
@@ -151,7 +151,7 @@ int GLI_vDrawWorldSpriteWithUVsOpt(struct MTH3D_tdstVector_ *p_stCenter, struct 
     return g_bHasTextureAnimationFinished;
 }
 
-int GLI_vDrawWorldSpriteWithUVAnimation(struct GLI_tdstMaterial_ *hMaterial, struct MTH3D_tdstVector_ *p_stCenter, MTH_tdxReal xSizeX, MTH_tdxReal xSizeY, float AnimTime)
+int GLI_vDrawWorldSpriteWithUVAnimation(ACP_tdxHandleOfMaterial hMaterial, struct MTH3D_tdstVector_ *p_stCenter, MTH_tdxReal xSizeX, MTH_tdxReal xSizeY, float AnimTime)
 {
     struct MTH3D_tdstVector_ stX;
     struct MTH3D_tdstVector_ stY;
@@ -219,7 +219,7 @@ int GLI_vDrawWorldSpriteWithUVAnimation(struct GLI_tdstMaterial_ *hMaterial, str
     return g_bHasTextureAnimationFinished;
 }
 
-int GLI_vDrawWorldSpriteWithUVsOrientedOpt(struct MTH3D_tdstVector_ *p_stCenter, struct GLI_tdstMaterial_ *hMaterial, MTH_tdxReal xSizeX, MTH_tdxReal xSizeY, MTH_tdxReal xU0, MTH_tdxReal xV0, MTH_tdxReal xU1, MTH_tdxReal xV1, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned int AnimTime, MTH_tdxReal xAngle)
+int GLI_vDrawWorldSpriteWithUVsOrientedOpt(struct MTH3D_tdstVector_ *p_stCenter, ACP_tdxHandleOfMaterial hMaterial, MTH_tdxReal xSizeX, MTH_tdxReal xSizeY, MTH_tdxReal xU0, MTH_tdxReal xV0, MTH_tdxReal xU1, MTH_tdxReal xV1, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned int AnimTime, MTH_tdxReal xAngle)
 {
     struct MTH3D_tdstVector_ stX;
     struct MTH3D_tdstVector_ stY;
