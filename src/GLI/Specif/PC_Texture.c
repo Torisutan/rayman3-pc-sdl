@@ -1,5 +1,4 @@
 /* the textures as the driver knows them */
-#include <windows.h>
 #include <string.h>
 #include "GLI.h"
 #include "TMP.h"
@@ -112,7 +111,7 @@ void GLI_vDeleteMaterialAndTexture(ACP_tdxHandleOfMaterial hMaterial)
     GLI_xDeleteMaterial(hMaterial);
 }
 
-BOOL GLI_bLoadSnapShotTexture(char *p_szFileName, ACP_tdxHandleOfMaterial *p_hMaterial)
+ACP_tdxBool GLI_bLoadSnapShotTexture(char *p_szFileName, ACP_tdxHandleOfMaterial *p_hMaterial)
 {
     struct GLI_tdstDriverTexture_ *p_stDriverTexture;
     struct GLI_tdstTexture_ *p_stTexture;

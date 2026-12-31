@@ -8,8 +8,8 @@ void GLI_vAddGrassFx(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
 long GLI_lIsGrassFxElement(struct GEO_tdstElementIndexedTriangles_* p_stElement);
 void GLI_vSelectGrass(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
 void GLI_vBeginGrass(struct GLI_tdstMatrix_ *p_stMatrix);
-int GLI_bNextGrassPass(void);
+ACP_tdxBool GLI_bNextGrassPass(void);
 void GLI_vEndGrass(void);
-int GLI_bIsGrassDrawn(void);
+ACP_tdxBool GLI_bIsGrassDrawn(void);
 
 #endif

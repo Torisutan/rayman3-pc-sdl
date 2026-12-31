@@ -29,14 +29,14 @@ public:
     ~CGrassFx();
     void SetElement(GEO_tdstElementIndexedTriangles_ *hKey);
     void BeginGrassLayers(struct GLI_tdstMatrix_ *p_stMatrix);
-    BOOL NextGrassLayer(void);
+    ACP_tdxBool NextGrassLayer(void);
     void EndGrassLayers(void);
 
     GEO_tdstElementIndexedTriangles_ *m_hKey;
     long                              m_lLayer;
     struct GLI_tdstMatrix_                         m_stMatrix;
     struct GLI_tdstMatrix_                         m_stLayerMatrix;
-    BOOL                              m_bLast;
+    ACP_tdxBool                              m_bLast;
     unsigned long                     m_ulZWrite;
 };
 
@@ -94,9 +94,9 @@ void CGrassFx::BeginGrassLayers(struct GLI_tdstMatrix_ *p_stMatrix)
     }
 }
 
-BOOL CGrassFx::NextGrassLayer(void)
+ACP_tdxBool CGrassFx::NextGrassLayer(void)
 {
-    BOOL bMore;
+    ACP_tdxBool bMore;
 
     if (m_bLast)
     {
@@ -191,9 +191,9 @@ CGrassFx *CGrassFxList::Find(GEO_tdstElementIndexedTriangles_ *hKey)
 CGrassFxList GLI_g_oGrassFxList;
 CGrassFxList GLI_g_oGrassFxListNotUsed;
 CGrassFx    *GLI_g_p_oCurrentGrass;
-BOOL              GLI_g_bGrassIsDrawn;
-BOOL              GLI_g_bGrassLayersAreDone;
-BOOL              GLI_g_bGrassFxIsActive = TRUE;
+ACP_tdxBool              GLI_g_bGrassIsDrawn;
+ACP_tdxBool              GLI_g_bGrassLayersAreDone;
+ACP_tdxBool              GLI_g_bGrassFxIsActive = TRUE;
 
 extern "C" void GLI_vAddGrassFx(GEO_tdstElementIndexedTriangles_ *p_stElement)
 {
@@ -229,7 +229,7 @@ extern "C" void GLI_vBeginGrass(struct GLI_tdstMatrix_ *p_stMatrix)
     }
 }
 
-extern "C" BOOL GLI_bNextGrassPass(void)
+extern "C" ACP_tdxBool GLI_bNextGrassPass(void)
 {
     if (GLI_g_p_oCurrentGrass != NULL)
     {
@@ -251,7 +251,7 @@ extern "C" void GLI_vEndGrass(void)
     }
 }
 
-extern "C" BOOL GLI_bIsGrassDrawn(void)
+extern "C" ACP_tdxBool GLI_bIsGrassDrawn(void)
 {
     return GLI_g_bGrassIsDrawn;
 }

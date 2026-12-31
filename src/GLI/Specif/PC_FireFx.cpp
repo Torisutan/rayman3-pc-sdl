@@ -1,4 +1,3 @@
-#include <windows.h>
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
@@ -47,7 +46,7 @@ public:
     float                             m_fNotUsed;
     tdstFireParticle                 *m_d_stParticles;
     unsigned long                     m_ulNbParticles;
-    BOOL                              m_bFirst;
+    ACP_tdxBool                              m_bFirst;
     float                             m_fLastTime;
 };
 

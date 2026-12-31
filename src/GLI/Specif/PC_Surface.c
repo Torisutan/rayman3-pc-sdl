@@ -17,7 +17,7 @@ struct GLI_tdstTexture_          *GLI_g_p_stRenderTexture;
 
 struct GLI_tdstTexture_          *GLI_g_p_stBlitTexture;
 static enum GLI_tdeTextureFormat_ GLI_gs_eFormatOfBlitTexture;
-static BOOL              GLI_gs_bRendersInTexture;
+static ACP_tdxBool              GLI_gs_bRendersInTexture;
 
 ACP_tdxHandleOfMaterial   GLI_g_hBlitMaterial;
 
@@ -224,12 +224,12 @@ void __cdecl GLI_vCopy24To32BitsPerPixel(unsigned char *p_ucDst, unsigned char *
     }
 }
 
-BOOL GLD_bGetFrontBuffer(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer)
+ACP_tdxBool GLD_bGetFrontBuffer(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer)
 {
     return GLI_bGetFrontBuffer(ulWidth, ulHeight, p_ucBuffer);
 }
 
-BOOL GLD_bGetReducedBackBuffer(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer)
+ACP_tdxBool GLD_bGetReducedBackBuffer(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer)
 {
     return GLI_bGetReducedBackBuffer(ulWidth, ulHeight, p_ucBuffer);
 }

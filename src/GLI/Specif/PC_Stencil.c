@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "GLI.h"
 #include "GLI/Specif/GLI_Drivers.h"
 #include "GLI/Specif/PC_Device.h"

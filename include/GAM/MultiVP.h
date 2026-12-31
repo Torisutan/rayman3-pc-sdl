@@ -18,8 +18,8 @@ void GAM_MultiVP_fn_vInvertViewPorts(unsigned char _ucVPIndex1, unsigned char _u
 void GAM_MultiVP_fn_vSetAspectRatio(unsigned char _ucRatio);
 void GAM_MultiVP_fn_vSetNumberOfPlayers(unsigned char _ucNumberOfPlayers, unsigned char _ucNumberOfColumns);
 void GAM_MultiVP_fn_vSetPlayerForViewPort(unsigned char _ucViewPortIndex, HIE_tdxHandleToSuperObject hCameraTargetSO);
-int GLD_bDeleteViewport(short hDev, short hVP);
-int GLD_bGetViewportAttributes(short hDev, short hVP, struct GLD_tdstViewportAttributes_* p_stAttrib);
+ACP_tdxBool GLD_bDeleteViewport(short hDev, short hVP);
+ACP_tdxBool GLD_bGetViewportAttributes(short hDev, short hVP, struct GLD_tdstViewportAttributes_* p_stAttrib);
 long fn_s32RetObjectCoordinateNull(long s32_ObjectId);
 void fn_vCreateGameViewPort(unsigned char _ucIndex);
 void fn_vCreateViewPort(unsigned char _ucIndex);

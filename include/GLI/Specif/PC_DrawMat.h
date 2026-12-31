@@ -26,6 +26,6 @@ void GLI_vSelectMultiTextureFunctionWithoutRLI(struct GEO_tdstElementIndexedTria
 void GLI_vSetMaterialStates(void);
 
 extern MTH_tdxReal GLI_g_xAddedBrightness;
-extern int GLI_g_bTextureTransformIsOff;
+extern ACP_tdxBool GLI_g_bTextureTransformIsOff;
 
 #endif

@@ -1,7 +1,6 @@
 #ifndef __GLI_SPECIF_PC_SURFACE_H__
 #define __GLI_SPECIF_PC_SURFACE_H__
 
-#include <windows.h>
 #include "GLD/GLD_Pub.h"
 #include "GLI/Specif/GLI_Drivers.h"
 
@@ -24,8 +23,8 @@ void GLI_vUnlockVideoTexture(struct GLI_tdstDriverTexture_ *p_stTexture, void **
 void GLI_vDrawVideoTexture(struct GLI_tdstDriverTexture_ *p_stTexture, unsigned long ulWidth, unsigned long ulHeight, unsigned long ulLeft, unsigned long ulTop, unsigned long ulRight, unsigned long ulBottom, unsigned long ulFlags);
 void GLI_vReleaseRenderSurface(void);
 void GLI_vCopy24To32BitsPerPixel(unsigned char *p_ucDst, unsigned char *p_ucSrc, long lWidth, long lHeight);
-BOOL GLD_bGetFrontBuffer(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer);
-BOOL GLD_bGetReducedBackBuffer(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer);
+ACP_tdxBool GLD_bGetFrontBuffer(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer);
+ACP_tdxBool GLD_bGetReducedBackBuffer(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer);
 long GLI_lComputeSizeOfTexture(signed char cPixelSize, signed char cNumberOfLod, long lHeight, long lWidth);
 
 

@@ -1,4 +1,3 @@
-#include <windows.h>
 #include <math.h>
 #include <stdlib.h>
 #include "GLI.h"
@@ -55,7 +54,7 @@ MTH_tdxReal GLI_xAbsoluteValue(MTH_tdxReal xValue)
     return xValue;
 }
 
-BOOL GLI_bAreHatchPointsEqual(MTH_tdxReal *p_xPoint1, MTH_tdxReal *p_xPoint2)
+ACP_tdxBool GLI_bAreHatchPointsEqual(MTH_tdxReal *p_xPoint1, MTH_tdxReal *p_xPoint2)
 {
     if (GLI_xAbsoluteValue(p_xPoint1[0] - p_xPoint2[0]) < 0.0000001f
         && GLI_xAbsoluteValue(p_xPoint1[1] - p_xPoint2[1]) < 0.0000001f

@@ -324,7 +324,7 @@ void GLI_vDrawAlignedHatchSprites(ACP_tdxHandleOfMaterial hMaterial, struct tdst
     MTH_tdxReal xSumX, xSumY, xSumZ, xDiffX, xDiffY, xDiffZ;
     MTH_tdxReal xX, xY, xZ;
     unsigned long ulColor, i, j, ulStep;
-    BOOL bNewAxis;
+    ACP_tdxBool bNewAxis;
 
     if (ulNbParticles == 0)
         return;
@@ -405,7 +405,7 @@ void GLI_vDrawAnimatedAlignedHatchSprites(ACP_tdxHandleOfMaterial hMaterial, str
     MTH_tdxReal xSumX, xSumY, xSumZ, xDiffX, xDiffY, xDiffZ;
     MTH_tdxReal xX, xY, xZ;
     unsigned long j;
-    BOOL bNewAxis;
+    ACP_tdxBool bNewAxis;
 
     GLI_vGetFramesOfHatchSprites(hMaterial, &ulNbColumns, &ulNbRows, &ulNbFrames);
     xStepU = 1.0f / (float)ulNbColumns;
@@ -513,8 +513,8 @@ void GLI_vDrawHatchedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
     struct tdstHatchTriangle_ stTriangle;
     long *p_lNbLines = NULL;
     struct MTH3D_tdstVector_ *d_stPoints = GLI_BIG_GLOBALS->p_stObj->d_stListOfPoints;
-    BOOL bStatic = FALSE;
-    BOOL bAnimated, bAligned;
+    ACP_tdxBool bStatic = FALSE;
+    ACP_tdxBool bAnimated, bAligned;
     unsigned long ulNbDrawnLines, ulTexture;
     long *p_lBuffer = (long *)p_stElement->p_xSpecialValue;
     unsigned long ulNbLines = 0;

@@ -210,7 +210,7 @@ void GLI_vCloseDevice(void)
     GLI_g_p_stDriver->vReleaseDevice();
 }
 
-void GLI_vClearDevice(BOOL bClearZBuffer, BOOL bClearTarget, unsigned long ulColor)
+void GLI_vClearDevice(ACP_tdxBool bClearZBuffer, ACP_tdxBool bClearTarget, unsigned long ulColor)
 {
     if (GLI_xIsGliInit())
     {
@@ -457,7 +457,7 @@ static void GLI_vCopy32To24BitsPerPixel(unsigned char *p_ucDest, const unsigned 
     }
 }
 
-BOOL GLI_bGetFrontBuffer(unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer)
+ACP_tdxBool GLI_bGetFrontBuffer(unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer)
 {
     struct GLI_tdstPicture_ *p_stPicture;
     unsigned long       ulLine;
@@ -473,11 +473,11 @@ BOOL GLI_bGetFrontBuffer(unsigned long ulWidth, unsigned long ulHeight, unsigned
     return TRUE;
 }
 
-BOOL GLI_bGetReducedBackBuffer(unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer)
+ACP_tdxBool GLI_bGetReducedBackBuffer(unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer)
 {
     struct GLI_tdstPicture_ *p_stPicture;
     unsigned long       ulBorder;
-    BOOL                bDone;
+    ACP_tdxBool                bDone;
 
     if (p_ucBuffer == NULL)
         return FALSE;
@@ -503,7 +503,7 @@ void GLI_vAskToTakePicture(void)
     GLD_bGetReducedBackBuffer(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[4], GLI_g_stSnapShot.ulWidth, GLI_g_stSnapShot.ulHeight, GLI_g_stSnapShot.p_ucBitMap);
 }
 
-BOOL GLI_bDoesSnapShotExist(char *p_szName)
+ACP_tdxBool GLI_bDoesSnapShotExist(char *p_szName)
 {
     char szPath[260];
 

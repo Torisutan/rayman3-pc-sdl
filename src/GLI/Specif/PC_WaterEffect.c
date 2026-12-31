@@ -14,17 +14,17 @@
 #include "GLI/Specif/PC_DeviceState.h"
 #include "GLI/Specif/PC_WaterEffect.h"
 
-BOOL                     GLI_g_bWaterEffectMustBeComputed;
+ACP_tdxBool                     GLI_g_bWaterEffectMustBeComputed;
 void GLI_vComputeWaterEffect(void);
 
 #define GLI_C_ulWaterColor 0x5F33727F
 #define GLI_M_fRandom() (rand() * (1.0f / RAND_MAX))
 
-BOOL                      GLI_g_bWaterEffectIsCreated;
+ACP_tdxBool                      GLI_g_bWaterEffectIsCreated;
 
-BOOL                      GLI_g_bWaterEffectSupportIsKnown;
-BOOL                      GLI_g_bWaterEffectIsSupported;
-BOOL                      GLI_g_bWaterEffectIsInitialized;
+ACP_tdxBool                      GLI_g_bWaterEffectSupportIsKnown;
+ACP_tdxBool                      GLI_g_bWaterEffectIsSupported;
+ACP_tdxBool                      GLI_g_bWaterEffectIsInitialized;
 struct GLI_tdstDriverTexture_ *GLI_g_a2_p_stWaterTextures[2];
 struct GLI_tdstDriverBuffer_ *GLI_g_p_stWaterVertexBuffer;
 struct GLI_tdstDriverBuffer_ *GLI_g_p_stWaterIndexBuffer;
@@ -53,7 +53,7 @@ void GLI_vSetWaterEffectSize(unsigned long ulSize)
     GLI_g_ulFirstLineOfSecondWaterHalf = ulSize / 2 - 1;
 }
 
-BOOL GLI_bIsWaterEffectSupported(const struct GLI_tdstDriverCaps_ *p_stCaps)
+ACP_tdxBool GLI_bIsWaterEffectSupported(const struct GLI_tdstDriverCaps_ *p_stCaps)
 {
     if (!GLI_g_bWaterEffectSupportIsKnown && p_stCaps != NULL)
     {
@@ -63,7 +63,7 @@ BOOL GLI_bIsWaterEffectSupported(const struct GLI_tdstDriverCaps_ *p_stCaps)
     return GLI_g_bWaterEffectIsSupported;
 }
 
-BOOL GLI_bInitWaterEffect(void)
+ACP_tdxBool GLI_bInitWaterEffect(void)
 {
     struct GLI_tdstPaletteColor_ a_stLight[GLI_C_ulNbColorsOfPalette], a_stDark[GLI_C_ulNbColorsOfPalette];
     long           i;
@@ -387,7 +387,7 @@ void GLI_vDrawWaterCircles(void)
 long GLI_lIsWaterEffectElement(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
 {
     ACP_tdxHandleOfMaterial hMaterial = p_stElement->hVisualMaterial;
-    BOOL bFound = FALSE;
+    ACP_tdxBool bFound = FALSE;
     unsigned long i;
     char *p_szName;
 

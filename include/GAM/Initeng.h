@@ -30,7 +30,7 @@ extern union _SND_tduRefEvt g_stBeginMapSoundEvent;
 extern ACP_tdxBool g_bBeginMapSoundEventFlag;
 extern HIE_tdxHandleToSuperObject g_hLoadedSuperObjectRoot;
 
-int GLD_bClearViewportWithChoice(short hDev, short hVP, short sChoice);
+ACP_tdxBool GLD_bClearViewportWithChoice(short hDev, short hVP, short sChoice);
 void GLI_fn_vInitInstantFadeIn(unsigned int ulNumberOfFrame);
 void fn_vDesInitLevelLoop(void);
 void fn_vFirstInitEngine(void);

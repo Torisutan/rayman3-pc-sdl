@@ -57,7 +57,7 @@ GLI_tdstScreenVertex    *GLI_g_d_stScreenVertices;
 unsigned long            GLI_g_ulNextLifeBarVertex;
 unsigned long            GLI_g_ulNextScreenVertex;
 
-BOOL                     GLI_g_bCinemascopeMaterialIsInit;
+ACP_tdxBool                     GLI_g_bCinemascopeMaterialIsInit;
 struct GLI_tdstMaterial_ GLI_g_stCinemascopeMaterial;
 
 #define GLI_M_vTestSpriteVertices(_lNb) \
@@ -2328,7 +2328,7 @@ void GLI_vDrawWorldOrthoPlanarOrientedSprite(struct MTH3D_tdstVector_ *p_stCente
     g_bOneShotAnim = 0;
 }
 
-void GLI_vBeginFade(BOOL bInvert, struct GEO_tdstColor_ *p_stColor, MTH_tdxReal xDepth)
+void GLI_vBeginFade(ACP_tdxBool bInvert, struct GEO_tdstColor_ *p_stColor, MTH_tdxReal xDepth)
 {
     if (bInvert)
     {
@@ -2352,7 +2352,7 @@ __inline ACP_tdxBool GLI_fn_bIsScaledMatrix(struct MAT_tdstTransformation_ *p)
 
 void GLI_vDrawFade(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
-    BOOL bEndOfFade;
+    ACP_tdxBool bEndOfFade;
     struct GLI_tdstScreenVertex_ *p_stVertex;
 
     if (g_InGameMenu2DActivated != 0)
@@ -2495,7 +2495,7 @@ unsigned long GLI_ulComputeNbVerticesOfElement(struct GEO_tdstElementIndexedTria
     return ulNbVertices;
 }
 
-BOOL GLI_bHaveObjectsVertexTransparency(ACP_tdxHandleOfObject *d_hObjects, long lNbObjects)
+ACP_tdxBool GLI_bHaveObjectsVertexTransparency(ACP_tdxHandleOfObject *d_hObjects, long lNbObjects)
 {
     long i;
 

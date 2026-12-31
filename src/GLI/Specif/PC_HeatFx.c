@@ -1,4 +1,3 @@
-#include <windows.h>
 #include <stdlib.h>
 #include <string.h>
 #include "GLI.h"
@@ -12,9 +11,9 @@
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_HeatFx.h"
 
-BOOL                      GLI_g_bHeatFxSupportIsKnown;
-BOOL                      GLI_g_bHeatFxIsSupported;
-BOOL                      GLI_g_bHeatFxIsCreated;
+ACP_tdxBool                      GLI_g_bHeatFxSupportIsKnown;
+ACP_tdxBool                      GLI_g_bHeatFxIsSupported;
+ACP_tdxBool                      GLI_g_bHeatFxIsCreated;
 struct GLI_tdstDriverTexture_ *GLI_g_p_stHeatTexture;
 unsigned long             GLI_g_ulHeatTime;
 unsigned long             GLI_g_ulHeatPeriod;
@@ -33,7 +32,7 @@ void GLI_vSetHeatFxSize(unsigned long ulSize)
     GLI_g_ulHeatTextureSize = ulSize / 4;
 }
 
-BOOL GLI_bIsHeatFxSupported(const struct GLI_tdstDriverCaps_ *p_stCaps)
+ACP_tdxBool GLI_bIsHeatFxSupported(const struct GLI_tdstDriverCaps_ *p_stCaps)
 {
     if (!GLI_g_bHeatFxSupportIsKnown && p_stCaps != NULL)
     {
@@ -43,7 +42,7 @@ BOOL GLI_bIsHeatFxSupported(const struct GLI_tdstDriverCaps_ *p_stCaps)
     return GLI_g_bHeatFxIsSupported;
 }
 
-BOOL GLI_bCreateHeatFx(ACP_tdxHandleOfMaterial hMaterial)
+ACP_tdxBool GLI_bCreateHeatFx(ACP_tdxHandleOfMaterial hMaterial)
 {
     struct GLI_tdstPaletteColor_ a_stPalette[GLI_C_ulNbColorsOfPalette], *p_stColor = a_stPalette;
     long i;
@@ -102,7 +101,7 @@ void GLI_vReleaseHeatFx(void)
     GLI_g_ulHeatTime = 0;
 }
 
-BOOL GLI_bLockHeatTexture(void)
+ACP_tdxBool GLI_bLockHeatTexture(void)
 {
     long lPitch;
 

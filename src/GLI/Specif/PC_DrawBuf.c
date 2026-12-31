@@ -752,7 +752,7 @@ long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short 
     return 1;
 }
 
-BOOL GLI_bCreateCopyVertexBuffer(ACP_tdxHandleOfObject hObject, struct GLI_tdstDriverBuffer_ **p_p_stVertexBuffer, void** p_p_vVertex)
+ACP_tdxBool GLI_bCreateCopyVertexBuffer(ACP_tdxHandleOfObject hObject, struct GLI_tdstDriverBuffer_ **p_p_stVertexBuffer, void** p_p_vVertex)
 {
     short                    xElement;
     long                     bFirst = TRUE;
@@ -807,7 +807,7 @@ BOOL GLI_bCreateCopyVertexBuffer(ACP_tdxHandleOfObject hObject, struct GLI_tdstD
     return TRUE;
 }
 
-BOOL GLI_bCopyElementBuffers(ACP_tdxHandleOfObject hDestObject, ACP_tdxHandleOfObject hObject, short xElement, struct GLI_tdstDriverBuffer_ *p_stVertexBuffer, void* p_vVertex, long* p_lOffset)
+ACP_tdxBool GLI_bCopyElementBuffers(ACP_tdxHandleOfObject hDestObject, ACP_tdxHandleOfObject hObject, short xElement, struct GLI_tdstDriverBuffer_ *p_stVertexBuffer, void* p_vVertex, long* p_lOffset)
 {
     struct GEO_tdstElementIndexedTriangles_ *p_stDestElement = (struct GEO_tdstElementIndexedTriangles_ *)hDestObject->d_stListOfElements[xElement];
     struct GEO_tdstElementIndexedTriangles_ *p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[xElement];
@@ -1014,7 +1014,7 @@ long GLI_lCreateObjectBuffers(ACP_tdxHandleOfObject hObject, void *hRLI)
 long GLI_lCopyObjectBuffers(ACP_tdxHandleOfObject hDestObject, ACP_tdxHandleOfObject hObject)
 {
     short xElement;
-    BOOL bLocked;
+    ACP_tdxBool bLocked;
     long lOffset = 0;
     void *p_vVertex;
     struct GLI_tdstDriverBuffer_ *p_stVertexBuffer;

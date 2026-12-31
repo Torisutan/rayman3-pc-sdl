@@ -22,7 +22,7 @@ class CEffectClock
 public:
     CEffectClock(void);
     void SetPeriod(float fPeriod);
-    BOOL IsPeriodElapsed(float fTime);
+    ACP_tdxBool IsPeriodElapsed(float fTime);
 
     float m_fPeriod;
     float m_fLast;
@@ -42,7 +42,7 @@ public:
     ~CWaterFx();
     unsigned long ComputeColorOfPoint(MTH3D_tdstVector_ *p_stPosition, MTH3D_tdstVector_ *d_stPoints, ISI_tdstColor_ *d_stRLI, unsigned long ulNbPoints);
     void GenerateWave(MTH3D_tdstVector_ *p_stPosition, float fForce);
-    BOOL SetRain(MTH3D_tdstVector_ *p_stPosition, BOOL bRain, float fForce);
+    ACP_tdxBool SetRain(MTH3D_tdstVector_ *p_stPosition, ACP_tdxBool bRain, float fForce);
     void MoveWater(MTH3D_tdstVector_ *p_stPosition, MTH3D_tdstVector_ *p_stMove);
     void CreateWater(void);
     void GenerateTrail(MTH3D_tdstVector_ *p_stPosition, float fForce);
@@ -67,15 +67,15 @@ public:
     GEO_tdstElementIndexedTriangles_ *m_hKey;
     GEO_tdstGeometricObject_         *m_p_stObject;
     void                             *m_hRLI;
-    BOOL                              m_bRain;
+    ACP_tdxBool                              m_bRain;
     float                             m_fRainForce;
     struct GLI_tdstMatrix_                         m_stMatrix;
-    BOOL                              m_bPlaced;
-    BOOL                              m_bWaiting;
+    ACP_tdxBool                              m_bPlaced;
+    ACP_tdxBool                              m_bWaiting;
     MTH3D_tdstVector_                 m_stMove;
     MTH3D_tdstVector_                 m_stWaitingPosition;
     float                             m_fWaitingForce;
-    BOOL                              m_bWaitingRain;
+    ACP_tdxBool                              m_bWaitingRain;
     unsigned long                     m_ulNbVertices;
     unsigned long                     m_ulNbPrimitives;
     unsigned long                     m_ulNbIndices;
@@ -106,7 +106,7 @@ public:
 };
 
 unsigned long GLI_g_ulWaterFxVertexShader;
-BOOL  GLI_g_bWaterFxIsWaiting;
+ACP_tdxBool  GLI_g_bWaterFxIsWaiting;
 
 CEffectClock::CEffectClock(void)
 {
@@ -115,9 +115,9 @@ CEffectClock::CEffectClock(void)
     m_fNotUsed = 0.0f;
 }
 
-BOOL CEffectClock::IsPeriodElapsed(float fTime)
+ACP_tdxBool CEffectClock::IsPeriodElapsed(float fTime)
 {
-    BOOL bResult = fTime >= m_fLast;
+    ACP_tdxBool bResult = fTime >= m_fLast;
 
     if (bResult)
     {
@@ -185,7 +185,7 @@ CWaterFx::~CWaterFx()
 
 #define M_bSameSide(fNormal, fSide) (((fNormal) > 0.0f && (fSide) >= 0.0f) || ((fNormal) < 0.0f && (fSide) <= 0.0f))
 
-BOOL GLI_bIsNearlyEqual(float fA, float fB)
+ACP_tdxBool GLI_bIsNearlyEqual(float fA, float fB)
 {
     return fabs(fA - fB) < 1e-6f;
 }
@@ -194,7 +194,7 @@ void GLI_vComputeWeightsInTriangle(MTH3D_tdstVector_ *p_stA, MTH3D_tdstVector_ *
 {
     float a3_fAC[3], a3_fAB[3], a3_fPA[3];
     const float *a3_fA = &p_stA->xX, *a3_fB = &p_stB->xX, *a3_fC = &p_stC->xX, *a3_fPoint = &p_stPoint->xX;
-    BOOL  bAB = FALSE, bAC = FALSE, bBC = FALSE;
+    ACP_tdxBool  bAB = FALSE, bAC = FALSE, bBC = FALSE;
     long  i, j, k, lNb;
     float fDet, fT, fLength, fTotal;
 
@@ -420,9 +420,9 @@ void CWaterFx::GenerateWave(MTH3D_tdstVector_ *p_stPosition, float fForce)
     }
 }
 
-BOOL CWaterFx::SetRain(MTH3D_tdstVector_ *p_stPosition, BOOL bRain, float fForce)
+ACP_tdxBool CWaterFx::SetRain(MTH3D_tdstVector_ *p_stPosition, ACP_tdxBool bRain, float fForce)
 {
-    BOOL  bResult = FALSE;
+    ACP_tdxBool  bResult = FALSE;
     MTH_tdxReal xX, xY;
 
     if (m_bPlaced)
@@ -470,7 +470,7 @@ void CWaterFx::MoveWater(MTH3D_tdstVector_ *p_stPosition, MTH3D_tdstVector_ *p_s
 
 void CWaterFx::CreateWater(void)
 {
-    BOOL               bIndicesDone = FALSE;
+    ACP_tdxBool               bIndicesDone = FALSE;
     MTH3D_tdstVector_ *p_stPoint;
     MTH3D_tdstVector_ *d_stPoints;
     ISI_tdstColor_    *d_stRLI;
@@ -843,7 +843,7 @@ extern "C" void GLI_vSetWaterFxRain(MTH3D_tdstVector_ *p_stPosition, int bRain, 
     CWaterFxList::Node *pNode;
 
     for (pNode = GLI_g_oWaterFxList.m_pFirst; pNode != NULL; pNode = pNode->m_pNext)
-        if (pNode->m_pItem->SetRain(p_stPosition, bRain, fForce))
+        if (pNode->m_pItem->SetRain(p_stPosition, bRain != 0, fForce))
             break;
 }
 

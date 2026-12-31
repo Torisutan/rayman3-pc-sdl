@@ -1,7 +1,6 @@
 #ifndef __GLI_SPECIF_PC_DRAWOBJ_H__
 #define __GLI_SPECIF_PC_DRAWOBJ_H__
 
-#include <windows.h>
 #include "GLI/Specif/PC_DrawList.h"
 #include "GLI/Specif/GLI_Drivers.h"
 #include "HDL.h"
@@ -103,7 +102,7 @@ void GLI_vDrawScreenQuadWithUVs(float (*d_a4_xCorner)[4], float (*d_a2_xUV)[2]);
 void GLI_vAddLifeBars(float PosRightX, float PosBottomY, float CirclePerCent, float CurrentLife, float MaxLife, float CenterIcon, struct GLI_tdstMaterial_ *pMat, float fAlpha);
 void GLI_vAddBigBossLifeBars(float PosRightX, float PosBottomY, float CurrentLife, float MaxLife, float CenterIcon, struct GLI_tdstMaterial_ *pMat, float fAlpha);
 void GLI_vDrawCinemascopeBands(struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulTopInPercent, unsigned long ulHeightInPercent);
-void GLI_vBeginFade(BOOL bInvert, struct GEO_tdstColor_ *p_stColor, MTH_tdxReal xDepth);
+void GLI_vBeginFade(ACP_tdxBool bInvert, struct GEO_tdstColor_ *p_stColor, MTH_tdxReal xDepth);
 void GLI_vDrawFade(struct GLD_tdstViewportAttributes_ *p_stVpt);
 void GLI_vReleaseColorBuffers(void);
 unsigned long GLI_ulComputeNbVerticesOfElement(struct GEO_tdstElementIndexedTriangles_ *p_stElement);

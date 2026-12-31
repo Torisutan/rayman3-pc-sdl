@@ -32,9 +32,9 @@ struct GLD_tdstDeviceAttributes_;
 #define GLD_C_sClearPicture 1
 #define GLD_C_sClearZBuffer 2
 
-int GLD_bFlipDeviceWithSynchro(short hDev, enum GLD_tdeSynchro_ eSynchro);
-int GLD_bIsDeviceHandleValid(short hDev);
-int GLD_bClearDevice(short hDev);
-int GLD_bCreateDevice(struct GLD_tdstDeviceAttributes_ *pstDevAttrib, short *p_hDev);
+ACP_tdxBool GLD_bFlipDeviceWithSynchro(short hDev, enum GLD_tdeSynchro_ eSynchro);
+ACP_tdxBool GLD_bIsDeviceHandleValid(short hDev);
+ACP_tdxBool GLD_bClearDevice(short hDev);
+ACP_tdxBool GLD_bCreateDevice(struct GLD_tdstDeviceAttributes_ *pstDevAttrib, short *p_hDev);
 
 #endif

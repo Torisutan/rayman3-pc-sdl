@@ -519,7 +519,7 @@ void GLI_xSendListToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
     struct GLI_tdstDrawList_ *p_stList;
     struct GLI_tdstDrawElement_ *p_stElement;
     struct GLI_tdstMatrix_ *p_stMatrix;
-    BOOL bHeat = FALSE;
+    ACP_tdxBool bHeat = FALSE;
     unsigned long i;
 
     p_stList = p_stGlobals->p_stReflectionMaskDrawList;

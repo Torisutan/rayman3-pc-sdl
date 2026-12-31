@@ -1,5 +1,4 @@
 #include "GLI.h"
-#include <windows.h>
 #include <stddef.h>
 #include "ENG.h"
 #include "HMU.h"

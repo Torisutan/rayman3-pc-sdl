@@ -1,7 +1,6 @@
 #ifndef __GLI_SPECIF_PC_DEVICECAPS_H__
 #define __GLI_SPECIF_PC_DEVICECAPS_H__
 
-#include <windows.h>
 #include "ENG.h"
 #include "GLI/Specif/GLI_Drivers.h"
 
@@ -10,7 +9,7 @@
 
 extern struct tdstGliCaps_ GLI_g_stCaps;
 
-BOOL GLI_bIsLightReflectionSupported(const struct GLI_tdstDriverCaps_ *p_stCaps);
+ACP_tdxBool GLI_bIsLightReflectionSupported(const struct GLI_tdstDriverCaps_ *p_stCaps);
 
 void GLI_vReadDeviceCaps(void);
 

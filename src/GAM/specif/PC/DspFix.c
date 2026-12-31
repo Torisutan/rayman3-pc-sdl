@@ -29,7 +29,7 @@ struct tdstDisplayVignetteDuringPlaying_ g_stDisplayVignetteDuringPlaying;
 
 void fn_vDisplayFix(unsigned char _ucVPIndex)
 {
-    int bWriteEnabled;
+    ACP_tdxBool bWriteEnabled;
 
     if (GAM_fn_bIsApplicationRunning())
     {

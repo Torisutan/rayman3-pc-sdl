@@ -39,11 +39,11 @@ struct GLD_stDevice* g_pstGLDDevices[ C_NB_MAX_DEVICES ];
 
 
 
-BOOL GLD_bClearDeviceWithChoice(GLD_tdhDevice hDev, short sChoice);
+ACP_tdxBool GLD_bClearDeviceWithChoice(GLD_tdhDevice hDev, short sChoice);
 long __cdecl GLD_PC_lFindFreeDeviceHandle(short *p_hDev);
-static BOOL fn_bGetVPHandle( GLD_tdhDevice hDev, GLD_tdhViewport *phVP );
+static ACP_tdxBool fn_bGetVPHandle( GLD_tdhDevice hDev, GLD_tdhViewport *phVP );
 void __cdecl GLD_PC_fn_vRestartFrameTimer(void);
-BOOL GLD_bDeleteDeviceAndViewport(GLD_tdhDevice hDev, GLD_tdhViewport hVP);
+ACP_tdxBool GLD_bDeleteDeviceAndViewport(GLD_tdhDevice hDev, GLD_tdhViewport hVP);
 
 void __cdecl GLD_vCloseErr(void)
 {
@@ -83,7 +83,7 @@ long __cdecl GLD_fn_bInitGLD(void)
     return 1;
 }
 
-BOOL GLD_bIsDeviceHandleValid(GLD_tdhDevice hDev)
+ACP_tdxBool GLD_bIsDeviceHandleValid(GLD_tdhDevice hDev)
 {
     if (hDev >= 0 && hDev < C_NB_MAX_DEVICES) {
         return g_pstGLDDevices[hDev] != 0;
@@ -102,12 +102,12 @@ struct GLD_stDevice * __cdecl GLD_pGetDevice(GLD_tdhDevice hDev)
     return g_pstGLDDevices[hDev];
 }
 
-BOOL GLD_bClearDevice(short hDev)
+ACP_tdxBool GLD_bClearDevice(short hDev)
 {
     return GLD_bClearDeviceWithChoice(hDev, 3);
 }
 
-BOOL GLD_bClearDeviceWithChoice(GLD_tdhDevice hDev, short sChoice)
+ACP_tdxBool GLD_bClearDeviceWithChoice(GLD_tdhDevice hDev, short sChoice)
 {
     g_bGLDBlockSwaping = 1;
     while (g_bGLDSwapInProgress);
@@ -116,17 +116,17 @@ BOOL GLD_bClearDeviceWithChoice(GLD_tdhDevice hDev, short sChoice)
     return TRUE;
 }
 
-BOOL GLD_bClearViewportWithChoice(GLD_tdhDevice hDev_unused, GLD_tdhViewport hViewport_unused, short choice)
+ACP_tdxBool GLD_bClearViewportWithChoice(GLD_tdhDevice hDev_unused, GLD_tdhViewport hViewport_unused, short choice)
 {
     GLI_vClearDevice(choice & 2, choice & 1, GLI_gs_lBackGroundColor);
     return 1;
 }
 
-BOOL GLD_bCreateDevice(struct GLD_tdstDeviceAttributes_ *pstDevAttrib, short *p_hDev)
+ACP_tdxBool GLD_bCreateDevice(struct GLD_tdstDeviceAttributes_ *pstDevAttrib, short *p_hDev)
 {
     short          sScan;
     struct GLD_stDevice *pDevice;
-    static  BOOL   bFirstTime = TRUE;
+    static  ACP_tdxBool   bFirstTime = TRUE;
 
 
     if ( bFirstTime )
@@ -274,7 +274,7 @@ void fn_vUpdateViewportSizesInPixels( struct GLD_stDevice *p_stDev, struct GLD_s
     p_stVP->stViewAttrib.dwBottomInPix = p_stVP->stViewAttrib.dwHeight;
 }
 
-BOOL GLD_bGetDeviceAttributes(GLD_tdhDevice hDev, struct GLD_tdstDeviceAttributes_* pstDevAttrib)
+ACP_tdxBool GLD_bGetDeviceAttributes(GLD_tdhDevice hDev, struct GLD_tdstDeviceAttributes_* pstDevAttrib)
 {
     struct GLD_stDevice* p_stDev;
 
@@ -289,7 +289,7 @@ BOOL GLD_bGetDeviceAttributes(GLD_tdhDevice hDev, struct GLD_tdstDeviceAttribute
     return 1;
 }
 
-BOOL GLD_bCreateViewport(GLD_tdhDevice  hDev,
+ACP_tdxBool GLD_bCreateViewport(GLD_tdhDevice  hDev,
                                   struct GLD_tdstViewportAttributes_ *pstViewAttrib,
                                   GLD_tdhViewport *p_hVP)
 {
@@ -334,7 +334,7 @@ BOOL GLD_bCreateViewport(GLD_tdhDevice  hDev,
     return 1;
 }
 
-static BOOL fn_bGetVPHandle( GLD_tdhDevice hDev, GLD_tdhViewport *phVP )
+static ACP_tdxBool fn_bGetVPHandle( GLD_tdhDevice hDev, GLD_tdhViewport *phVP )
 {
     GLD_tdhViewport   hVP;
     struct GLD_stDevice *pstDevice;
@@ -354,7 +354,7 @@ static BOOL fn_bGetVPHandle( GLD_tdhDevice hDev, GLD_tdhViewport *phVP )
     return 0;
 }
 
-BOOL GLD_bGetViewportAttributes(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP, struct GLD_tdstViewportAttributes_ *pstViewAttrib)
+ACP_tdxBool GLD_bGetViewportAttributes(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP, struct GLD_tdstViewportAttributes_ *pstViewAttrib)
 {
     GLD_tdhDevice hDev;
     GLD_tdhViewport hOldVP;
@@ -372,20 +372,20 @@ BOOL GLD_bGetViewportAttributes(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP, str
     return 1;
 }
 
-BOOL GLD_bBeginWriteToDevice(short hDevice)
+ACP_tdxBool GLD_bBeginWriteToDevice(short hDevice)
 {
     return GLI_DRV_bBeginScene();
 }
 
-BOOL GLD_bEndWriteToDevice(short hDevice, struct GLD_tdstViewportAttributes_* p_stAttr)
+ACP_tdxBool GLD_bEndWriteToDevice(short hDevice, struct GLD_tdstViewportAttributes_* p_stAttr)
 {
     return GLI_DRV_bEndScene();
 }
 
-BOOL GLD_bRequestWriteToViewport(GLD_tdhDevice hNotUsed,
+ACP_tdxBool GLD_bRequestWriteToViewport(GLD_tdhDevice hNotUsed,
                                           GLD_tdhViewport hVP,
                                           struct GLD_tdstViewportAttributes_ *pstViewAttrib,
-                                          BOOL *pbCanWrite)
+                                          ACP_tdxBool *pbCanWrite)
 {
     GLD_tdhDevice       hDev;
     GLD_tdhViewport     hOldVP;
@@ -411,7 +411,7 @@ BOOL GLD_bRequestWriteToViewport(GLD_tdhDevice hNotUsed,
     return TRUE;
 }
 
-BOOL GLD_bWriteToViewportFinished(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP)
+ACP_tdxBool GLD_bWriteToViewportFinished(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP)
 {
     GLD_tdhDevice   hDev;
     struct GLD_stDevice* p_stDev;
@@ -439,7 +439,7 @@ void __cdecl GLD_PC_fn_vRestartFrameTimer(void)
     TMR_fn_wStartTimer((short)GLD_gs_wTimerForSmoothSyncro);
 }
 
-BOOL GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev, enum GLD_tdeSynchro_ eSynchro)
+ACP_tdxBool GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev, enum GLD_tdeSynchro_ eSynchro)
 {
     g_bGLDBlockSwaping = 1;
     if (g_bGLDSwapInProgress != 0)
@@ -451,7 +451,7 @@ BOOL GLD_bFlipDeviceWithSynchro(GLD_tdhDevice hDev, enum GLD_tdeSynchro_ eSynchr
     return 1;
 }
 
-BOOL GLD_bSetViewportPosition(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP, struct GLD_tdstViewportAttributes_ *pstViewAttrib)
+ACP_tdxBool GLD_bSetViewportPosition(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP, struct GLD_tdstViewportAttributes_ *pstViewAttrib)
 {
     GLD_tdhDevice     hDev;
     GLD_tdhViewport   hOldVP;
@@ -474,7 +474,7 @@ BOOL GLD_bSetViewportPosition(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP, struc
     return 1;
 }
 
-BOOL GLD_bDeleteViewport(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP)
+ACP_tdxBool GLD_bDeleteViewport(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP)
 {
     GLD_tdhDevice       hDev;
     GLD_tdhViewport     hOldVP;
@@ -500,7 +500,7 @@ BOOL GLD_bDeleteViewport(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP)
     return TRUE;
 }
 
-BOOL GLD_bDeleteDevice(GLD_tdhDevice hDev)
+ACP_tdxBool GLD_bDeleteDevice(GLD_tdhDevice hDev)
 {
     struct GLD_stDevice *p_stDev;
     GLD_tdhViewport hVP;
@@ -528,7 +528,7 @@ BOOL GLD_bDeleteDevice(GLD_tdhDevice hDev)
     return TRUE;
 }
 
-BOOL GLD_bGiveSpecificAttributesToViewport(GLD_tdhDevice hNotUsed,
+ACP_tdxBool GLD_bGiveSpecificAttributesToViewport(GLD_tdhDevice hNotUsed,
                                                     GLD_tdhViewport hVP,
                                                     struct GLI_tdstSpecificAttributesFor3D_ *p_vSpecAttrib)
 {
@@ -552,7 +552,7 @@ int GLD_bSetBackgroundColorForDevice(short hDevice, unsigned int crRGB)
     return 1;
 }
 
-BOOL GLD_bDeleteDeviceAndViewport(GLD_tdhDevice hDev, GLD_tdhViewport hVP)
+ACP_tdxBool GLD_bDeleteDeviceAndViewport(GLD_tdhDevice hDev, GLD_tdhViewport hVP)
 {
     GLD_bDeleteViewport(hDev, hVP);
     g_bGLDBlockSwaping = 1;

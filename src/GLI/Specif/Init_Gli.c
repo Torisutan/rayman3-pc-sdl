@@ -31,7 +31,7 @@ long GLI_xIsGliInit(void)
     return g_lGliInit == 1;
 }
 
-void GLI_vActivateEffects(unsigned long ulMask, BOOL bSet)
+void GLI_vActivateEffects(unsigned long ulMask, ACP_tdxBool bSet)
 {
     if (bSet)
         GLI_BIG_GLOBALS->lActiveEffects |= ulMask;
@@ -39,7 +39,7 @@ void GLI_vActivateEffects(unsigned long ulMask, BOOL bSet)
         GLI_BIG_GLOBALS->lActiveEffects &= ~ulMask;
 }
 
-void GLI_vAllowEffects(unsigned long ulMask, BOOL bSet)
+void GLI_vAllowEffects(unsigned long ulMask, ACP_tdxBool bSet)
 {
     if (bSet)
         GLI_BIG_GLOBALS->lAllowedEffects |= ulMask;

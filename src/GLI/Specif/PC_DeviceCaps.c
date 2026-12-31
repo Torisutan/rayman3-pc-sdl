@@ -7,11 +7,11 @@
 #include "GLI/Specif/PC_WaterEffect.h"
 #include "GLI/Specif/PC_Device.h"
 
-BOOL                     GLI_gs_bLightReflectionSupported;
-BOOL                     GLI_gs_bLightReflectionTested;
+ACP_tdxBool                     GLI_gs_bLightReflectionSupported;
+ACP_tdxBool                     GLI_gs_bLightReflectionTested;
 struct tdstGliCaps_      GLI_g_stCaps;
 
-BOOL GLI_bIsLightReflectionSupported(const struct GLI_tdstDriverCaps_ *p_stCaps)
+ACP_tdxBool GLI_bIsLightReflectionSupported(const struct GLI_tdstDriverCaps_ *p_stCaps)
 {
     if (!GLI_gs_bLightReflectionTested)
     {

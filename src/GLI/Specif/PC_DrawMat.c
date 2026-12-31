@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "GLI.h"
 #include "GEO.h"
 #include "GLI/Specif/textu_st.h"
@@ -29,8 +30,8 @@ struct GLI_tdstMatrix_ GLI_g_stTextureMatrix =
 
 #define GLI_C_xOpaqueAlpha 0.98f
 
-BOOL GLI_g_bTextureTransformIsOff = FALSE;
-static BOOL gs_bZFuncIsEqual = FALSE;
+ACP_tdxBool GLI_g_bTextureTransformIsOff = FALSE;
+static ACP_tdxBool gs_bZFuncIsEqual = FALSE;
 
 void GLI_vSetFog(struct tdstFogParams_ *p_stFog)
 {
@@ -170,7 +171,7 @@ static void GLI_vSetTextureStage(unsigned long ulStage, unsigned long eColorOp, 
     GLI_M_vSetTextureBlendState(ulStage, GLI_E_StageAlphaArg2, ulArg2);
 }
 
-static void GLI_vSetBlending(BOOL bAlphaTest, BOOL bAlphaBlend, unsigned long eColorOp, unsigned long eAlphaOp, unsigned long eSrcBlend, unsigned long eDestBlend)
+static void GLI_vSetBlending(ACP_tdxBool bAlphaTest, ACP_tdxBool bAlphaBlend, unsigned long eColorOp, unsigned long eAlphaOp, unsigned long eSrcBlend, unsigned long eDestBlend)
 {
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, GLI_E_StateAlphaTestEnable, (unsigned long)bAlphaTest);
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaBlendEnable, GLI_E_StateAlphaBlendEnable, (unsigned long)bAlphaBlend);
@@ -180,7 +181,7 @@ static void GLI_vSetBlending(BOOL bAlphaTest, BOOL bAlphaBlend, unsigned long eC
 }
 
 /* bLit: the color of the vertices counts */
-static void GLI_vSetOperator(unsigned char ucOperator, BOOL bLit)
+static void GLI_vSetOperator(unsigned char ucOperator, ACP_tdxBool bLit)
 {
     switch (ucOperator)
     {
@@ -228,7 +229,7 @@ static void GLI_vSetCullModeOfMaterial(void)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
     unsigned long eCullMode = GLI_E_CullNone;
-    BOOL bClockwise;
+    ACP_tdxBool bClockwise;
 
     if (p_stGlobals->lCurrentDrawMask & GLI_C_lIsTestingBackface)
     {
@@ -240,13 +241,13 @@ static void GLI_vSetCullModeOfMaterial(void)
     GLI_M_vSetCullMode(eCullMode);
 }
 
-static BOOL GLI_bIsTextured(struct GLI_tdstMaterial_ *p_stMaterial)
+static ACP_tdxBool GLI_bIsTextured(struct GLI_tdstMaterial_ *p_stMaterial)
 {
     return p_stMaterial->a_stMultiMaterial[0].pst_Texture && p_stMaterial->a_stMultiMaterial[0].pst_Texture->ucIsLoaded;
 }
 
 /* what is behind the material shows through */
-static BOOL GLI_bIsMaterialTransparent(void)
+static ACP_tdxBool GLI_bIsMaterialTransparent(void)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
 
@@ -265,7 +266,7 @@ static BOOL GLI_bIsMaterialTransparent(void)
 }
 
 /* the points of the object have an alpha of their own for the current layer */
-static BOOL GLI_bHasVertexTransparency(void)
+static ACP_tdxBool GLI_bHasVertexTransparency(void)
 {
     struct GEO_tdstGeometricObject_ *p_stObj = GLI_BIG_GLOBALS->p_stObj;
 
@@ -282,7 +283,7 @@ static void GLI_vSortMaterial(void)
 }
 
 /* FALSE: the element is drawn later, with the sorted ones */
-static BOOL GLI_bSetCommonStates(void)
+static ACP_tdxBool GLI_bSetCommonStates(void)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
 
@@ -472,7 +473,7 @@ void GLI_vSetZWriteOfMaterial(void)
 void GLI_vSetMaterialStatesOfSortedElement(void)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
-    BOOL bLit;
+    ACP_tdxBool bLit;
 
     GLI_g_p_stCurrentMultiMaterial = p_stGlobals->hCurrentMaterial->a_stMultiMaterial;
     GLI_vSetTextureStage(1, GLI_E_OpDisable, GLI_E_OpDisable, GLI_E_ArgTexture, GLI_E_ArgDiffuse);
@@ -556,7 +557,7 @@ void GLI_vSetMaterialStatesOfWorldSprites(void)
     }
 }
 
-static BOOL GLI_bIsLightMapPossible(struct GLI_tdstMaterial_ *p_stMaterial)
+static ACP_tdxBool GLI_bIsLightMapPossible(struct GLI_tdstMaterial_ *p_stMaterial)
 {
     return p_stMaterial->a_stMultiMaterial[0].c_Operator != GLI_C_ucOperatorTransparent && p_stMaterial->a_stMultiMaterial[0].c_Operator != GLI_C_ucOperatorChromaKey
         && p_stMaterial->a_stMultiMaterial[0].pst_Texture && !(p_stMaterial->a_stMultiMaterial[0].pst_Texture->ulTextureCaps & GLI_C_ulTextureIsChromaKeyed);
@@ -711,7 +712,7 @@ void GLI_vPrepareMultiTextureMaterial(unsigned long ulFunction)
 }
 
 /* the depth is that of a first layer with holes: the others are drawn where it is, not in the holes */
-static void GLI_vSetZFuncOfLayer(BOOL bEqual)
+static void GLI_vSetZFuncOfLayer(ACP_tdxBool bEqual)
 {
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZFunc, GLI_E_StateZFunc, (unsigned long)(bEqual ? GLI_E_CompareEqual : GLI_E_CompareLessEqual));
     gs_bZFuncIsEqual = bEqual;
@@ -720,7 +721,7 @@ static void GLI_vSetZFuncOfLayer(BOOL bEqual)
 long GLI_lSetNextTextureStage(long *p_lStage, struct GLI_tdstElementBuffers_ *p_stBuffers, unsigned long ulFunction)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
-    BOOL bLit;
+    ACP_tdxBool bLit;
 
     while (GLI_g_p_stCurrentMultiMaterial->c_Flags & GLI_C_ucLayerIsFollowed)
     {

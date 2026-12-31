@@ -94,7 +94,7 @@ void fn_vDisplayAll(unsigned char _ucViewPortIndex)
 signed char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex)
 {
     struct MTH3D_tdstVector_ stAbsolutePositionOfCamera;
-    int bWriteEnabled;
+    ACP_tdxBool bWriteEnabled;
     struct MTH3D_tdstVector_ *p_stTranslation;
     signed char cReturn;
     HIE_tdxHandleToSuperObject hSprObjCamera;

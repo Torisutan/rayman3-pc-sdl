@@ -1,3 +1,4 @@
+#include <ctype.h>
 #include <stdio.h>
 #include <stddef.h>
 #include "GAM.h"
@@ -33,7 +34,7 @@ void __cdecl VIG_fn_vLoadBMPVignette(char *p_szName);
 static FIL_tdxHandleToConcatFile VIG_g_hConcatVignetteFile;
 
 struct GLI_PC_stProgressUi VIG_g_stActualVignette;
-static char VIG_gs_szVignettesPath[MAX_PATH];
+static char VIG_gs_szVignettesPath[260];
 
 void          *GLI_PC_g_hOverlaySemaphore = NULL;
 unsigned short VIG_g_hGLDDevice = 0;
@@ -51,9 +52,9 @@ void __cdecl VIG_fn_vInitVignette(void)
 {
     struct GLD_tdstViewportAttributes_ stViewAttrib;
 
-    GAM_fn_vWaitDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
+    GAM_fn_vWaitDrawSemaphore(GLI_PC_g_hOverlaySemaphore);
     GLD_bGetViewportAttributes(VIG_g_hGLDDevice, VIG_g_hGLDViewport, &stViewAttrib);
-    GAM_fn_vReleaseDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
+    GAM_fn_vReleaseDrawSemaphore(GLI_PC_g_hOverlaySemaphore);
 }
 
 void VIG_fn_vOpenBigFileVignette(char *p_szArchivePath)
@@ -91,18 +92,18 @@ void __cdecl VIG_fn_vDisplayVignette(ACP_tdxBool bFade)
     fn_vCheckIfApplicationIsActive();
     if (GAM_fn_bIsApplicationRunning())
     {
-        GAM_fn_vWaitDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
+        GAM_fn_vWaitDrawSemaphore(GLI_PC_g_hOverlaySemaphore);
         GLD_bGetViewportAttributes(VIG_g_hGLDDevice, VIG_g_hGLDViewport, &stViewAttrib);
         if (VIG_g_stActualVignette.p_stPicture != NULL)
             GLI_g_p_stDriver->vDrawPicture(VIG_g_stActualVignette.p_stPicture, stViewAttrib.dwClipLeftInPix, stViewAttrib.dwClipTopInPix, stViewAttrib.dwClipRightInPix, stViewAttrib.dwClipBottomInPix);
-        GAM_fn_vReleaseDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
+        GAM_fn_vReleaseDrawSemaphore(GLI_PC_g_hOverlaySemaphore);
         if (bFade)
             GLI_fn_vDoCompleteFadeIn(4);
         else
         {
-            GAM_fn_vWaitDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
+            GAM_fn_vWaitDrawSemaphore(GLI_PC_g_hOverlaySemaphore);
             GLD_bFlipDeviceWithSynchro(VIG_g_hGLDDevice, C_NoSynchro);
-            GAM_fn_vReleaseDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
+            GAM_fn_vReleaseDrawSemaphore(GLI_PC_g_hOverlaySemaphore);
         }
     }
 }
