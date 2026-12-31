@@ -77,7 +77,7 @@ void CAM_fn_vUpdateGeneralCamera(struct CAM_tdstUpdateCamera_* _p_stStruct);
 #define CAM_MTH_SQRT_TO(_result, _value) \
     _result = (float)sqrt((double)(_value));
 
-__inline MTH_tdxReal CAM_xNorm3(MTH_tdxReal _x, MTH_tdxReal _y, MTH_tdxReal _z)
+static __inline MTH_tdxReal CAM_xNorm3(MTH_tdxReal _x, MTH_tdxReal _y, MTH_tdxReal _z)
 {
     float _s, _r;
     CAM_MTH_SQR3_TO(_s, _x, _y, _z);

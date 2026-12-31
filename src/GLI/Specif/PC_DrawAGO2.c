@@ -20,7 +20,7 @@
 #define C_Quads 2000
 
 
-__inline MTH_tdxReal GLI_xRandom(MTH_tdxReal xMin, MTH_tdxReal xMax)
+static __inline MTH_tdxReal GLI_xRandom(MTH_tdxReal xMin, MTH_tdxReal xMax)
 {
     return xMin + (xMax - xMin) * (float)rand() * (1.0f / RAND_MAX);
 }

@@ -22,30 +22,30 @@ int g_NbTrameSinceLastCanFall = 0;
 
 #define MEC_M_vColNormalizeVector(_d, _s) MEC_vColNormalizeVector(_d, _s);
 
-__inline ACP_tdxBool MEC_fn_bIsEdgeEntity(short xEntity)
+static __inline ACP_tdxBool MEC_fn_bIsEdgeEntity(short xEntity)
 {
     return xEntity == 7 || xEntity == 8;
 }
 
-__inline MTH_tdxReal MEC_xColDot3(MTH_tdxReal _x1, MTH_tdxReal _x2, MTH_tdxReal _y1, MTH_tdxReal _y2, MTH_tdxReal _z1, MTH_tdxReal _z2) { float _r; _r = _x1 * _x2 + _y1 * _y2 + _z1 * _z2; return _r; }
+static __inline MTH_tdxReal MEC_xColDot3(MTH_tdxReal _x1, MTH_tdxReal _x2, MTH_tdxReal _y1, MTH_tdxReal _y2, MTH_tdxReal _z1, MTH_tdxReal _z2) { float _r; _r = _x1 * _x2 + _y1 * _y2 + _z1 * _z2; return _r; }
 
-__inline MTH_tdxReal MEC_xColSqr3(MTH_tdxReal _x, MTH_tdxReal _y, MTH_tdxReal _z) { float _r; _r = _x * _x + _y * _y + _z * _z; return _r; }
+static __inline MTH_tdxReal MEC_xColSqr3(MTH_tdxReal _x, MTH_tdxReal _y, MTH_tdxReal _z) { float _r; _r = _x * _x + _y * _y + _z * _z; return _r; }
 
-__inline MTH_tdxReal MEC_xColSqrt(MTH_tdxReal _x) { float _r; _r = (float)sqrt((double)(_x)); return _r; }
+static __inline MTH_tdxReal MEC_xColSqrt(MTH_tdxReal _x) { float _r; _r = (float)sqrt((double)(_x)); return _r; }
 
-__inline MTH_tdxReal MEC_xColAbs(MTH_tdxReal _x) { float _r; _r = (float)fabs((double)(_x)); return _r; }
+static __inline MTH_tdxReal MEC_xColAbs(MTH_tdxReal _x) { float _r; _r = (float)fabs((double)(_x)); return _r; }
 
-__inline ACP_tdxBool MEC_fn_bColIsNullVectorWithEps(struct MTH3D_tdstVector_* p_stVector, MTH_tdxReal xEps)
+static __inline ACP_tdxBool MEC_fn_bColIsNullVectorWithEps(struct MTH3D_tdstVector_* p_stVector, MTH_tdxReal xEps)
 {
     return (MEC_xColAbs(p_stVector->xX) < xEps) && (MEC_xColAbs(p_stVector->xY) < xEps) && (MEC_xColAbs(p_stVector->xZ) < xEps);
 }
 
-__inline ACP_tdxBool MEC_fn_bColIsNegative(MTH_tdxReal xValue)
+static __inline ACP_tdxBool MEC_fn_bColIsNegative(MTH_tdxReal xValue)
 {
     return xValue < 0.0f;
 }
 
-__inline void MEC_vColNormalizeVector(struct MTH3D_tdstVector_* _p_stDst, struct MTH3D_tdstVector_* _p_stSrc)
+static __inline void MEC_vColNormalizeVector(struct MTH3D_tdstVector_* _p_stDst, struct MTH3D_tdstVector_* _p_stSrc)
 {
     MTH_tdxReal _xN = MEC_xColSqrt(MEC_xColSqr3(_p_stSrc->xX, _p_stSrc->xY, _p_stSrc->xZ));
     if (_xN != 0.0f)

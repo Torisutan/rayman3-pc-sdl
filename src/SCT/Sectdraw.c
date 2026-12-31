@@ -33,7 +33,7 @@ static int bNotCreateDefaultMaterial = 1;
 
 #define SCT_M_lInOutMax(d) (((d) < 0.0f) ? -1 : 1)
 
-__inline MTH_tdxReal SCT_M_xAbs(MTH_tdxReal x)
+static __inline MTH_tdxReal SCT_M_xAbs(MTH_tdxReal x)
 {
     float r = x;
     r = (float)fabs((double)(r));

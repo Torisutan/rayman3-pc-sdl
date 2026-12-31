@@ -156,7 +156,7 @@ void GLI_vStartDrawingHatchSprites(MTH_tdxReal xSizeX, MTH_tdxReal xSizeY, struc
         GLI_g_p_stQuadVertices = NULL;
 }
 
-__inline void GLI_fn_vAddQuad(struct MTH3D_tdstVector_ *p_stCenter, struct GEO_tdstColor_ *p_stColor)
+static __inline void GLI_fn_vAddQuad(struct MTH3D_tdstVector_ *p_stCenter, struct GEO_tdstColor_ *p_stColor)
 {
     struct MTH3D_tdstVector_ stInCamera;
     MTH_tdxReal xAlpha, xDistance;

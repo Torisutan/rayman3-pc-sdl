@@ -23,7 +23,7 @@
 #include "GLI/Specif/PC_DrawBuf.h"
 #include "GLI.h"
 
-__inline unsigned int MOR_fn_bIsMorphOver(struct MOR_stMorphStruct_* mp, MTH_tdxReal * axRate);
+static __inline unsigned int MOR_fn_bIsMorphOver(struct MOR_stMorphStruct_* mp, MTH_tdxReal * axRate);
 
 #define HIE_fn_vSetSuperObjectObjectAndType(_hSprObj, _hObj, _lType) \
 {\
@@ -43,7 +43,7 @@ struct MOR_stMorphStruct_ g_MorphTasksList[50];
 unsigned char __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy( HIE_tdxHandleToSuperObject hSuperObject, struct PO_tdstPhysicalObject_ *p_stPhysicalObjectToRemove, struct PO_tdstPhysicalObject_ *p_stPhysicalObjectToPut);
 ACP_tdxHandleOfObject MOR_fn_xCopyGeometricObjectForMorph(struct GEO_tdstGeometricObject_ *_pGeometricObjectToCopy);
 
-__inline unsigned int MOR_fn_bIsMorphOver(struct MOR_stMorphStruct_* mp, MTH_tdxReal * axRate)
+static __inline unsigned int MOR_fn_bIsMorphOver(struct MOR_stMorphStruct_* mp, MTH_tdxReal * axRate)
 {
     return mp->axCurrent[0] * axRate[0] > mp->axEnd[0] * axRate[0];
 }

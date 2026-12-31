@@ -11,7 +11,7 @@
 #include "TMP.h"
 #include "SPO.h"
 
-__inline short CHN_fn_hMorphListIndexInline(struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn* hMorphList, unsigned short uwChannel)
+static __inline short CHN_fn_hMorphListIndexInline(struct LST2_tdstAnchorToCHN_tdxHandleToMorphElementDyn* hMorphList, unsigned short uwChannel)
 {
     struct tdstMorphChannelList_* p_stMorph;
 
@@ -30,7 +30,7 @@ __inline short CHN_fn_hMorphListIndexInline(struct LST2_tdstAnchorToCHN_tdxHandl
     return -1;
 }
 
-__inline void CHN_fn_vUpdateSPOFlagsInline(HIE_tdxHandleToSuperObject _hSOChannel, ACP_tdxBool _bActivate)
+static __inline void CHN_fn_vUpdateSPOFlagsInline(HIE_tdxHandleToSuperObject _hSOChannel, ACP_tdxBool _bActivate)
 {
     unsigned int ulSpoFlags;
 
@@ -44,7 +44,7 @@ __inline void CHN_fn_vUpdateSPOFlagsInline(HIE_tdxHandleToSuperObject _hSOChanne
     }
 }
 
-__inline unsigned char* inline_fn(unsigned char* arg0, unsigned int arg1)
+static __inline unsigned char* inline_fn(unsigned char* arg0, unsigned int arg1)
 {
     return ((unsigned char*)arg0) + arg1;
 }

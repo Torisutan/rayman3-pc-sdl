@@ -59,14 +59,14 @@ signed char CAM_fnc_IsDirectionCorrect(struct CAM_tdstUpdateCamera_* _p_stStruct
 int CAM_fni_ComparePositions(const void * _pv_Elem1, const void * _pv_Elem2);
 float CAM_fnx_ComputePosPound(struct CAM_tdstUpdateCamera_* _pst_Struct, struct MTH3D_tdstVector_* _pst_Dir);
 
-__inline MTH_tdxReal MTH_xSqrt(MTH_tdxReal _xValue)
+static __inline MTH_tdxReal MTH_xSqrt(MTH_tdxReal _xValue)
 {
     MTH_tdxReal xResult;
     xResult = (float)sqrt((double)(_xValue));
     return xResult;
 }
 
-__inline MTH_tdxReal MTH3D_xSqrVector(struct MTH3D_tdstVector_* _p_stV)
+static __inline MTH_tdxReal MTH3D_xSqrVector(struct MTH3D_tdstVector_* _p_stV)
 {
     MTH_tdxReal xZ, xY, xX, xResult;
     xZ = _p_stV->xZ; xY = _p_stV->xY; xX = _p_stV->xX;

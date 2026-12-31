@@ -2,7 +2,7 @@
 #define __MTH_MTH_REAL_H__
 #include <math.h>
 
-__inline int MTH_M_xRealToLong(float _xValue);
+static __inline int MTH_M_xRealToLong(float _xValue);
 
 typedef float MTH_tdxReal;
 
@@ -40,7 +40,7 @@ typedef long long MTH_tdllInteger;
 
 #define MTH_M_xInterpretLongAsFloat(a) (*((float*)&(a)))
 
-__inline float MTH_M_xNegOpt(float xA)
+static __inline float MTH_M_xNegOpt(float xA)
 {
     return -xA;
 }
@@ -79,18 +79,18 @@ static __inline unsigned char MTH_M_bGreaterEqualZero( float A)
 
 
 
-__inline MTH_tdxReal MTH_M_xSign( MTH_tdxReal x)
+static __inline MTH_tdxReal MTH_M_xSign( MTH_tdxReal x)
 {
     if (x == MTH_C_ZERO) return MTH_C_ZERO;
     return (x < MTH_C_ZERO) ? MTH_C_MinusONE : MTH_C_ONE;
 }
 
-__inline MTH_tdxReal MTH_M_xAbs( MTH_tdxReal x)
+static __inline MTH_tdxReal MTH_M_xAbs( MTH_tdxReal x)
 {
     return (MTH_tdxReal)fabs(x);
 }
 
-__inline MTH_tdxReal MTH_M_xNegAbs( MTH_tdxReal x)
+static __inline MTH_tdxReal MTH_M_xNegAbs( MTH_tdxReal x)
 {
     return -(MTH_tdxReal)fabs(x);
 }
@@ -101,7 +101,7 @@ __inline MTH_tdxReal MTH_M_xNegAbs( MTH_tdxReal x)
 
 /* acos as the original's C library computes it: the steps before the arc tangent are rounded to float, because the FPU stands
  * at 24 bits, and the arc is not (docs/PLAN.md, "Arithmetic") */
-__inline double MTH_fn_dACos( float x )
+static __inline double MTH_fn_dACos( float x )
 {
     float xSin = (float)sqrt((1.0f - x) * (1.0f + x));
 
@@ -110,7 +110,7 @@ __inline double MTH_fn_dACos( float x )
 
 /* pow as the original's C library computes it at 24 bits: the exponent of two is split into whole and rest, and the rest and
  * its power are rounded to float */
-__inline double MTH_fn_dPow( double x, double y )
+static __inline double MTH_fn_dPow( double x, double y )
 {
     double dExponent, dWhole;
     float xRest, xPower;
@@ -124,7 +124,7 @@ __inline double MTH_fn_dPow( double x, double y )
     return ldexp(xPower, (int)dWhole);
 }
 
-__inline MTH_tdxReal MTH_M_xSqrOpt( MTH_tdxReal xA )
+static __inline MTH_tdxReal MTH_M_xSqrOpt( MTH_tdxReal xA )
 {
     return (xA*xA);
 }

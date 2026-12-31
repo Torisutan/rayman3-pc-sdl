@@ -13,12 +13,17 @@ extern "C"
 extern "C"
 {
 
+bool SND_fn_bIsWholePath(const char *czName)
+{
+    return czName[0] == '\\' || czName[0] == '/' || (czName[0] && czName[1] == ':');
+}
+
 /* a name with its whole path is looked for there */
 bool SND_fn_bIsFileInDirectory(const char *czDir, const char *czName)
 {
     char        cz_Path[520];
 
-    if (czName[0] == '\\' || czName[0] == '/' || (czName[0] && czName[1] == ':'))
+    if (SND_fn_bIsWholePath(czName))
         return FIL_fn_bDoesPathExist(czName) != 0;
     sprintf(cz_Path, "%s\\%s", czDir, czName);
     return FIL_fn_bDoesPathExist(cz_Path) != 0;

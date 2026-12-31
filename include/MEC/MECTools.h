@@ -80,12 +80,12 @@ ACP_tdxBool MEC_fn_bWallNormal(struct DNM_stDynamics* p_stDynamic, struct MTH3D_
 
 #define C_ulDNM_RAYMAN_CUSTOM_BIT	(0x80000000)
 
-__inline MTH_tdxReal MEC_fn_xGroundLimit(struct DNM_stDynamics* p_stDynamic)
+static __inline MTH_tdxReal MEC_fn_xGroundLimit(struct DNM_stDynamics* p_stDynamic)
 {
     return p_stDynamic->m_tdstDynamicsBaseBlock.m_xCosSlope;
 }
 
-__inline MTH_tdxReal MEC_fn_xWallLimit(struct DNM_stDynamics* p_stDynamic)
+static __inline MTH_tdxReal MEC_fn_xWallLimit(struct DNM_stDynamics* p_stDynamic)
 {
     return MTH_M_xNeg(MEC_fn_xGroundLimit(p_stDynamic));
 }
@@ -199,13 +199,13 @@ static __inline MTH_tdxReal MEC_fn_xMaxSlope (struct DNM_stDynamics *p_stDynamic
 static __inline MTH_tdxReal MEC_fn_xMinSlope (struct DNM_stDynamics *p_stDynamic)
 { return MTH_M_xNeg(DNM_M_xDynamicsGetSlopeLimit(p_stDynamic)); }
 
-__inline MTH_tdxReal MTH_xAbs(MTH_tdxReal xValue)
+static __inline MTH_tdxReal MTH_xAbs(MTH_tdxReal xValue)
 {
     MTH_tdxReal xResult;
     xResult = (float)fabs((double)(xValue));
     return xResult;
 }
 
-__inline MTH_tdxReal MTH_xSqr3(MTH_tdxReal _x, MTH_tdxReal _y, MTH_tdxReal _z) { float _r; _r = _x * _x + _y * _y + _z * _z; return _r; }
+static __inline MTH_tdxReal MTH_xSqr3(MTH_tdxReal _x, MTH_tdxReal _y, MTH_tdxReal _z) { float _r; _r = _x * _x + _y * _y + _z * _z; return _r; }
 
 #endif

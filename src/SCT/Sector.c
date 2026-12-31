@@ -19,7 +19,7 @@
 
 
 unsigned char g_ucSCTModuleId = C_ucModuleNotInitialized;
-__inline int SECT_M_bIsInBorderBox(struct MTH3D_tdstVector_* _p_stPosition, SECT_tdxHandleOfSectorObject _hSector)
+static __inline int SECT_M_bIsInBorderBox(struct MTH3D_tdstVector_* _p_stPosition, SECT_tdxHandleOfSectorObject _hSector)
 {
     struct MTH3D_tdstVector_ stMin;
     struct MTH3D_tdstVector_ stMax;

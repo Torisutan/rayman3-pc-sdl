@@ -166,7 +166,10 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
       `LNX_NAME.c` stands in for `PC_NAME.c`
   - [x] files (2026-12-31): the game goes on writing paths as on Windows, `FIL/Specif/sdl_Path.c` finds them, whatever their letters; `tools/filetest.py` on both systems
   - [x] scripts no longer read the memory of the program (2026-12-31): two instructions of the copy protection, used by no script in the 123 level files of the GOG version
-  - [ ] linking (CMake, FFmpeg, shaders), first start
+  - [x] linking and first start (2026-12-31): `cmake` with `tools/linux-i686.cmake`, 32 bits; SDL of the distribution, FFmpeg configured as in `ports/ffmpeg`.
+        Logo video, loading screen and title screen on Mesa's software renderer
+  - [ ] FFmpeg and the build in one command, as `tools/build.py` does on Windows
+  - [ ] levels: pictures equal to those of the Windows build; arithmetic (`tools/mathtest.py`); sound, gamepad, a real screen
 - [ ] then aarch64 on a small ARM machine
 - [ ] level loader that widens the 32-bit data; Windows x64, Linux x86_64
 

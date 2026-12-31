@@ -180,10 +180,7 @@ void fn_ChangeCameraRealParameter(MS_tdxHandleToCineinfo hCineInfo, enum tdeProc
 void fn_ChangeCameraVectorParameter(MS_tdxHandleToCineinfo hCineInfo, enum tdeProcedureId_ eProcedureId, int lTypeOfChange, int lChangingMode, struct MTH3D_tdstVector_* p_stValue);
 void fn_CreateRaycastDirection(struct CAM_Shooter_* pcs, struct MTH3D_tdstVector_* vRayCastDirection, struct MTH3D_tdstVector_* vCentralSegment, struct MTH3D_tdstVector_* p_vShift);
 void fn_GetTheoreticalPosition_UsingRealPosition(struct MTH3D_tdstVector_* vTPosition, struct CAM_Shooter_* pcs, unsigned int iMode);
-void fn_InitBackMode(struct CAM_Shooter_* pcs);
 void fn_InitCSH_Common(void);
-void fn_InitMarioMode(struct CAM_Shooter_* pcs);
-void fn_InitStrafeLockMode(struct CAM_Shooter_* pcs);
 unsigned char fn_MarioMode(struct CAM_Shooter_* pcs);
 void fn_PutCameraAgainstWall(struct CAM_Shooter_* pcs, struct MTH3D_tdstVector_* p_vOrigin, MTH_tdxReal xDistanceToTarget);
 unsigned char fn_StrafeLockMode(struct CAM_Shooter_* pcs);

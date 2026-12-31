@@ -5,12 +5,12 @@
 #include "MEC.h"
 #include "MatPriv.h"
 
-__inline void MAT_vCopyVec4(struct MTH4D_tdstVector_* _p_stDest, struct MTH4D_tdstVector_* _p_stSrc)
+static __inline void MAT_vCopyVec4(struct MTH4D_tdstVector_* _p_stDest, struct MTH4D_tdstVector_* _p_stSrc)
 {
     *(MAT_tdstVec4U_*)_p_stDest = *(MAT_tdstVec4U_*)_p_stSrc;
 }
 
-__inline MTH_tdxReal MTH4D_xSqr3(MTH_tdxReal xX, MTH_tdxReal yY, MTH_tdxReal zZ)
+static __inline MTH_tdxReal MTH4D_xSqr3(MTH_tdxReal xX, MTH_tdxReal yY, MTH_tdxReal zZ)
 {
     MTH_tdxReal xResult;
 

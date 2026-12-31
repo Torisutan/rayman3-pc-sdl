@@ -35,7 +35,7 @@ ACP_tdxHandleOfMaterial LNK_g_a3_hVisualMaterial[3];
 struct MTH3D_tdstVector_ vNullVector;
 
 /* the end of the link that hangs at an actor */
-__inline void LNK_vSetEnd(struct LinkActorType_* p_link, int iCutPoint, HIE_tdxHandleToSuperObject hSPO, MTH_tdxReal xHeight)
+static __inline void LNK_vSetEnd(struct LinkActorType_* p_link, int iCutPoint, HIE_tdxHandleToSuperObject hSPO, MTH_tdxReal xHeight)
 {
     MTH3D_M_vCopyVector(&p_link->a_Cutpoint[iCutPoint].Position, &hSPO->hGlobalMatrix->stTransformMatrix.stCol_3);
     p_link->a_Cutpoint[iCutPoint].Position.xZ += xHeight;

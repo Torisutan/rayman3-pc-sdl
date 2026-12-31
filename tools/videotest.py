@@ -18,7 +18,7 @@ if __name__ == "__main__":
     os.makedirs(out, exist_ok=True)
     shutil.copy2(os.path.join(game, "binkw32.dll"), out)
     lib = os.path.join(build.ROOT, "build", "vcpkg", "x86-windows-static", "lib")
-    code = mixtest.run("videotest", ["tests/videotest.c", "src/VID/Specif/sdl_video.c"], link='/LIBPATH:"%s" %s build/ref/lib/binkw32.lib' % (lib, FFMPEG))
+    code = mixtest.run("videotest", ["tests/videotest.c", "src/VID/Specif/sdl_video.c", "src/FIL/Specif/sdl_Path.c"], options="/Isrc", link='/LIBPATH:"%s" %s build/ref/lib/binkw32.lib' % (lib, FFMPEG))
     exe = os.path.join(out, "videotest.exe")
     files = sorted((p.replace("\\", "/") for p in glob.glob(os.path.join(game, "videos", "*.bik")) if not sys.argv[1:] or any(x.lower() in os.path.basename(p).lower() for x in sys.argv[1:])),
                    key=os.path.getsize, reverse=True)

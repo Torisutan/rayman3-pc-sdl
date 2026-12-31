@@ -25,6 +25,10 @@
 #include "ago.h"
 #include "SPO/HieSpObj.h"
 
+static __inline void fn_InitBackMode(struct CAM_Shooter_* pcs);
+static __inline void fn_InitMarioMode(struct CAM_Shooter_* pcs);
+static __inline void fn_InitStrafeLockMode(struct CAM_Shooter_* pcs);
+
 #define CSH_M_hCineInfo(hPerso)	((hPerso)->hLinkedObject.p_stCharacter->h_Cineinfo)
 
 #define CSH_M_vChangeIAFlag(_lTypeOfChange, _lChangingMode, _uwFlag) \
@@ -74,7 +78,7 @@ int bMovedY;
 int bMovedX;
 GMT_tdxHandleToCollideMaterial g_hColMatHit;
 
-__inline void CSH_fn_vCheckRestart(struct CAM_Shooter_* pcs)
+static __inline void CSH_fn_vCheckRestart(struct CAM_Shooter_* pcs)
 {
     struct MTH3D_tdstVector_ vDist;
 
@@ -105,7 +109,7 @@ __inline void CSH_fn_vCheckRestart(struct CAM_Shooter_* pcs)
     }
 }
 
-__inline void CSH_fn_vReadInputs(struct CAM_Shooter_* pcs)
+static __inline void CSH_fn_vReadInputs(struct CAM_Shooter_* pcs)
 {
     lInputAxisX = *pcs->aiExternDsgVarInt[CSH_C_IntAxisX];
     lInputAxisY = *pcs->aiExternDsgVarInt[CSH_C_IntAxisY];
@@ -125,7 +129,7 @@ __inline void CSH_fn_vReadInputs(struct CAM_Shooter_* pcs)
     }
 }
 
-__inline void CSH_fn_vComputeTargetAngle(struct CAM_Shooter_* pcs)
+static __inline void CSH_fn_vComputeTargetAngle(struct CAM_Shooter_* pcs)
 {
     struct MTH3D_tdstVector_ vSighting;
 
@@ -133,7 +137,7 @@ __inline void CSH_fn_vComputeTargetAngle(struct CAM_Shooter_* pcs)
     pcs->xTargetAngle = fn_xAngleVectorXOY(&pcs->vCameraSighting, &vSighting);
 }
 
-__inline int CSH_fn_bIsHangingOrClimbing(struct CAM_Shooter_* pcs, struct HIE_tdstSuperObject_* pTargetActor)
+static __inline int CSH_fn_bIsHangingOrClimbing(struct CAM_Shooter_* pcs, struct HIE_tdstSuperObject_* pTargetActor)
 {
     return CSH_fn_bIsInComport(pTargetActor, pcs->pMAComport_Hang) || CSH_fn_bIsInComport(pTargetActor, pcs->pMAComport_Climb);
 }
@@ -831,7 +835,7 @@ void CSH_fn_vComputePosition(struct MTH3D_tdstVector_* p_vPos, struct CAM_Shoote
     MTH3D_M_vAddVector(p_vPos, p_vPos, &vDir);
 }
 
-__inline void fn_InitBackMode(struct CAM_Shooter_* pcs)
+static __inline void fn_InitBackMode(struct CAM_Shooter_* pcs)
 {
     struct MTH3D_tdstVector_ vShiftPos;
 
@@ -1263,7 +1267,7 @@ void CSH_fn_vRaiseNearCamera(struct CAM_Shooter_* pcs)
     }
 }
 
-__inline void fn_InitMarioMode(struct CAM_Shooter_* pcs)
+static __inline void fn_InitMarioMode(struct CAM_Shooter_* pcs)
 {
     struct MTH3D_tdstVector_ vShiftPos;
 
@@ -1523,12 +1527,12 @@ unsigned char fn_MarioMode(struct CAM_Shooter_* pcs)
     return CSH_C_ucSameMode;
 }
 
-__inline MTH_tdxReal CSH_fn_xGetAngleTheta(MS_tdxHandleToCineinfo hCineInfo)
+static __inline MTH_tdxReal CSH_fn_xGetAngleTheta(MS_tdxHandleToCineinfo hCineInfo)
 {
     return hCineInfo->hCurrent->xAngleTheta;
 }
 
-__inline void CSH_fn_vUpdateViewFinder(struct CAM_Shooter_* pcs)
+static __inline void CSH_fn_vUpdateViewFinder(struct CAM_Shooter_* pcs)
 {
     struct MTH3D_tdstVector_ vDir;
     struct MTH3D_tdstVector_ vPos;
@@ -2093,7 +2097,7 @@ void CSH_fn_vAimInMarioMode(struct CAM_Shooter_* pcs)
     }
 }
 
-__inline void fn_InitStrafeLockMode(struct CAM_Shooter_* pcs)
+static __inline void fn_InitStrafeLockMode(struct CAM_Shooter_* pcs)
 {
     struct MTH3D_tdstVector_ vShiftPos;
     struct MTH3D_tdstVector_ vTemp1;

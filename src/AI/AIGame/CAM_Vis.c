@@ -43,7 +43,7 @@ tdst_PosPound gast_VectorArrayCpt[256];
 
 #define CAM_M_lRound(_x) (MTH_M_xRealToLong(2.0f * (_x)) - MTH_M_xRealToLong(_x))
 
-__inline MTH_tdxReal MTH3D_xVectorGap(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
+static __inline MTH_tdxReal MTH3D_xVectorGap(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
     MTH_tdxReal xX, xY, xZ, xResult;
     xX = _p_stA->xX - _p_stB->xX; xY = _p_stA->xY - _p_stB->xY; xZ = _p_stA->xZ - _p_stB->xZ;

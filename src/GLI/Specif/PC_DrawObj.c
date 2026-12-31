@@ -2345,7 +2345,7 @@ void GLI_vBeginFade(ACP_tdxBool bInvert, struct GEO_tdstColor_ *p_stColor, MTH_t
     GLI_g_ulFadeColor = GLI_M_ulDriverColor((unsigned char)(long)(GLI_g_xFadeAlpha * 255.0f), (unsigned char)(long)(p_stColor->xR * 255.0f), (unsigned char)(long)(p_stColor->xG * 255.0f), (unsigned char)(long)(p_stColor->xB * 255.0f));
 }
 
-__inline ACP_tdxBool GLI_fn_bIsScaledMatrix(struct MAT_tdstTransformation_ *p)
+static __inline ACP_tdxBool GLI_fn_bIsScaledMatrix(struct MAT_tdstTransformation_ *p)
 {
     return (unsigned char)((p->eType == MAT_eTransform_Scale || p->eType == MAT_eTransform_Zoom || p->eType == MAT_eTransform_RotationScale || p->eType == MAT_eTransform_RotationZoom || p->eType == MAT_eTransform_ComplexRotationScale) ? 1 : 0);
 }

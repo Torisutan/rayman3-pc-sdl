@@ -29,7 +29,7 @@ struct MTH3D_tdstMatrix_ {
 #define MTH3D_M_vNullVector( VectDest)    { (VectDest)->xZ=(VectDest)->xY=(VectDest)->xX=MTH_C_ZERO; }
 
 /* VectDest = VectA + VectB */
-__inline void MTH3D_M_vAddVector(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
+static __inline void MTH3D_M_vAddVector(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
 {
     VectDest->xX = VectA->xX + VectB->xX;
     VectDest->xY = VectA->xY + VectB->xY;
@@ -37,7 +37,7 @@ __inline void MTH3D_M_vAddVector(struct MTH3D_tdstVector_ *VectDest, struct MTH3
 }
 
 /* VectDest = VectA - VectB */
-__inline void MTH3D_M_vSubVector(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
+static __inline void MTH3D_M_vSubVector(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
 {
     VectDest->xX = VectA->xX - VectB->xX;
     VectDest->xY = VectA->xY - VectB->xY;
@@ -46,7 +46,7 @@ __inline void MTH3D_M_vSubVector(struct MTH3D_tdstVector_ *VectDest, struct MTH3
 
 
 /* VectDest = VectA ^ VectB (VectDest may be one of them) */
-__inline void MTH3D_M_vCrossProductVector(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
+static __inline void MTH3D_M_vCrossProductVector(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
 {
     MTH_tdxReal xX = VectA->xY * VectB->xZ - VectA->xZ * VectB->xY;
     MTH_tdxReal xY = VectA->xZ * VectB->xX - VectA->xX * VectB->xZ;
@@ -60,7 +60,7 @@ __inline void MTH3D_M_vCrossProductVector(struct MTH3D_tdstVector_ *VectDest, st
 #define MTH3D_M_vCrossProductVectorWithoutBuffer( VectDest, VectA, VectB)    MTH3D_M_vCrossProductVector( VectDest, VectA, VectB)
 
 /* VectDest = VectA + t * (VectB - VectA) */
-__inline void MTH3D_M_vLinearInterpolVector(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB, MTH_tdxReal t)
+static __inline void MTH3D_M_vLinearInterpolVector(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB, MTH_tdxReal t)
 {
     VectDest->xX = (VectB->xX - VectA->xX) * t + VectA->xX;
     VectDest->xY = (VectB->xY - VectA->xY) * t + VectA->xY;
@@ -90,7 +90,7 @@ __inline void MTH3D_M_vLinearInterpolVector(struct MTH3D_tdstVector_ *VectDest, 
 #define MTH3D_M_vSetZofVector( VectDest, Vz)    { (VectDest)->xZ = (Vz); }
 
 /* VectDest = VectA * VectB, component by component */
-__inline void MTH3D_M_vScaleVector(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
+static __inline void MTH3D_M_vScaleVector(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
 {
     VectDest->xX = VectA->xX * VectB->xX;
     VectDest->xY = VectA->xY * VectB->xY;
@@ -98,7 +98,7 @@ __inline void MTH3D_M_vScaleVector(struct MTH3D_tdstVector_ *VectDest, struct MT
 }
 
 /* VectDest = MatA * VectA (VectDest may be VectA) */
-__inline void MTH3D_M_vMulMatrixVector(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstMatrix_ *MatA, struct MTH3D_tdstVector_ *VectA)
+static __inline void MTH3D_M_vMulMatrixVector(struct MTH3D_tdstVector_ *VectDest, struct MTH3D_tdstMatrix_ *MatA, struct MTH3D_tdstVector_ *VectA)
 {
     MTH_tdxReal xX = VectA->xX * MatA->stCol_0.xX + VectA->xY * MatA->stCol_1.xX + VectA->xZ * MatA->stCol_2.xX;
     MTH_tdxReal xY = VectA->xX * MatA->stCol_0.xY + VectA->xY * MatA->stCol_1.xY + VectA->xZ * MatA->stCol_2.xY;
@@ -125,7 +125,7 @@ __inline void MTH3D_M_vMulMatrixVector(struct MTH3D_tdstVector_ *VectDest, struc
      }
 
 /* MatDest = MatA * MatB (MatDest may be MatB, not MatA) */
-__inline void MTH3D_M_vMulMatrixMatrixWithoutBuffer(struct MTH3D_tdstMatrix_ *MatDest, struct MTH3D_tdstMatrix_ *MatA, struct MTH3D_tdstMatrix_ *MatB)
+static __inline void MTH3D_M_vMulMatrixMatrixWithoutBuffer(struct MTH3D_tdstMatrix_ *MatDest, struct MTH3D_tdstMatrix_ *MatA, struct MTH3D_tdstMatrix_ *MatB)
 {
     MTH3D_M_vMulMatrixVector(&MatDest->stCol_0, MatA, &MatB->stCol_0);
     MTH3D_M_vMulMatrixVector(&MatDest->stCol_1, MatA, &MatB->stCol_1);
@@ -219,7 +219,7 @@ __inline void MTH3D_M_vMulMatrixMatrixWithoutBuffer(struct MTH3D_tdstMatrix_ *Ma
              MTH_M_xSub( (VectA)->xX, (VectB)->xX) ) )
 
 /* VectDest = x * VectA + VectB */
-__inline void MTH3D_M_vMulAddVector(struct MTH3D_tdstVector_ *VectDest, MTH_tdxReal x, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
+static __inline void MTH3D_M_vMulAddVector(struct MTH3D_tdstVector_ *VectDest, MTH_tdxReal x, struct MTH3D_tdstVector_ *VectA, struct MTH3D_tdstVector_ *VectB)
 {
     VectDest->xX = VectA->xX * x + VectB->xX;
     VectDest->xY = VectA->xY * x + VectB->xY;

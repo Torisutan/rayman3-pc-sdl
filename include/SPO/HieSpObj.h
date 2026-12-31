@@ -116,8 +116,7 @@ static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectMatrix(HIE_tdxHandle
 	return HIE_M_xGetSuperObjectMember(_hSprObj,hLocalMatrix);
 }
 
-static
-__inline long HIE_fn_lGetNumberOfChildren(HIE_tdxHandleToSuperObject _hSprObj)
+static __inline long HIE_fn_lGetNumberOfChildren(HIE_tdxHandleToSuperObject _hSprObj)
 {
 	return HIE_M_lGetNumberOfChildren(_hSprObj);
 }
@@ -157,7 +156,7 @@ static __inline void HIE_fn_vValidateGlobalMatrix(HIE_tdxHandleToSuperObject _hS
 	HIE_M_vSetSuperObjectMember(_hSprObj, lLastComputeFrame, HIE_gs_lCurrentFrame);
 }
 
-__inline MTH_tdxReal MAT_M_xGetMaxScale(POS_tdxHandleToPosition _hTransform)
+static __inline MTH_tdxReal MAT_M_xGetMaxScale(POS_tdxHandleToPosition _hTransform)
 {
     if ((unsigned int)(_hTransform->eType - MAT_eTransform_Identity) <= 1 || _hTransform->eType == MAT_eTransform_Rotation)
         return 1.0f;

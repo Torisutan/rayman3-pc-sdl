@@ -35,7 +35,7 @@ void CAM_fn_vActivateCamera(MS_tdxHandleToCineinfo _hCineInfo, int _lTypeOfChang
 void CAM_fn_vChangeARealParameter(MS_tdxHandleToCineinfo _hCineInfo, MTH_tdxReal * _p_xInitialValue, MTH_tdxReal * _p_xCurrentValue, MTH_tdxReal * _p_xVisibilityValue, MTH_tdxReal * _p_xWorkValue, int _lTypeOfChange, int _lChangingMode, MTH_tdxReal _xValue);
 void CAM_fn_vChangeAVectorParameter(MS_tdxHandleToCineinfo _hCineInfo, struct MTH3D_tdstVector_* _p_stInitialValue, struct MTH3D_tdstVector_* _p_stCurrentValue, struct MTH3D_tdstVector_* _p_stVisibilityValue, struct MTH3D_tdstVector_* _p_stWorkValue, long _lTypeOfChange, long _lChangingMode, struct MTH3D_tdstVector_* _p_stValue);
 
-__inline MTH_tdxReal CAM_xCrossComponent(MTH_tdxReal _xA, MTH_tdxReal _xB, MTH_tdxReal _xC, MTH_tdxReal _xD)
+static __inline MTH_tdxReal CAM_xCrossComponent(MTH_tdxReal _xA, MTH_tdxReal _xB, MTH_tdxReal _xC, MTH_tdxReal _xD)
 {
     MTH_tdxReal _xResult;
     _xResult = _xA * _xB - _xC * _xD;

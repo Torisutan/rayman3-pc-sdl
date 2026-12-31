@@ -34,14 +34,14 @@ ACP_tdxBool COL_fn_bCollideStaticElementSpheresWithStaticBoundingVolumes( struct
 void COL_fn_vCollideStaticElementSpheresWithStaticElementAlignedBoxes( struct COL_tdstGVForCollision_ *p_stGV );
 void COL_fn_vCollideStaticSphereWithStaticAlignedBox(struct COL_tdstGVForCollision_ * p_stGV);
 
-__inline MTH_tdxReal MTH_M_xSqrNorm(MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ)
+static __inline MTH_tdxReal MTH_M_xSqrNorm(MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ)
 {
     MTH_tdxReal _xResult;
     _xResult = _xX * _xX + _xY * _xY + _xZ * _xZ;
     return _xResult;
 }
 
-__inline void COL_fn_vUseRealSphere(struct COL_tdstGVForCollision_* p_stGV)
+static __inline void COL_fn_vUseRealSphere(struct COL_tdstGVForCollision_* p_stGV)
 {
     if (p_stGV->bUseEnlargeSphere)
     {

@@ -268,7 +268,7 @@ void fn_v_RotateOneWayPointLinkedToOneSPO(WP_tdhWayPoint _hWP, struct MAT_tdstTr
     fn_v_SetOneWaypointImmediateTeleportation(_hWP, (struct MTH3D_tdstVector_ *)&stTemp.stTransformMatrix.stCol_3);
 }
 
-__inline void SOL_vTranslateMatrix(POS_tdxHandleToPosition _hMatrix, struct MTH3D_tdstVector_* _p_stVector)
+static __inline void SOL_vTranslateMatrix(POS_tdxHandleToPosition _hMatrix, struct MTH3D_tdstVector_* _p_stVector)
 {
     struct MTH3D_tdstVector_ stTranslation;
 
@@ -277,7 +277,7 @@ __inline void SOL_vTranslateMatrix(POS_tdxHandleToPosition _hMatrix, struct MTH3
     MAT_M_vSetTranslation(_hMatrix, &stTranslation);
 }
 
-__inline void SOL_vRotateMatrix(POS_tdxHandleToPosition _hMatrix, struct MAT_tdstTransformation_* _p_Transformation)
+static __inline void SOL_vRotateMatrix(POS_tdxHandleToPosition _hMatrix, struct MAT_tdstTransformation_* _p_Transformation)
 {
     MAT_fn_vCompose(_hMatrix, _p_Transformation, _hMatrix);
     MAT_fn_vNormalize(_hMatrix);

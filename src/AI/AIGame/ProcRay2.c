@@ -30,21 +30,21 @@ tdstExtendDatas4Ray stExtendDatas4Ray;
 		M_EvalNextParameter(&stParam2);
 
 
-__inline MTH_tdxReal SPO_xCross(MTH_tdxReal _xA, MTH_tdxReal _xB, MTH_tdxReal _xC, MTH_tdxReal _xD)
+static __inline MTH_tdxReal SPO_xCross(MTH_tdxReal _xA, MTH_tdxReal _xB, MTH_tdxReal _xC, MTH_tdxReal _xD)
 {
     MTH_tdxReal _xResult;
     _xResult = _xA * _xB - _xC * _xD;
     return _xResult;
 }
 
-__inline MTH_tdxReal AI_xSqr2(MTH_tdxReal _xA, MTH_tdxReal _xB)
+static __inline MTH_tdxReal AI_xSqr2(MTH_tdxReal _xA, MTH_tdxReal _xB)
 {
     MTH_tdxReal _xResult;
     _xResult = _xA * _xA + _xB * _xB;
     return _xResult;
 }
 
-__inline MTH_tdxReal AI_xNorm3(MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ)
+static __inline MTH_tdxReal AI_xNorm3(MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ)
 {
     MTH_tdxReal _xResult;
     MTH_SQR3_TO(_xResult, _xX, _xY, _xZ);
@@ -52,7 +52,7 @@ __inline MTH_tdxReal AI_xNorm3(MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ
     return _xResult;
 }
 
-__inline MTH_tdxReal AI_xDot3(MTH_tdxReal _xAX, MTH_tdxReal _xBX, MTH_tdxReal _xAY, MTH_tdxReal _xBY, MTH_tdxReal _xAZ, MTH_tdxReal _xBZ)
+static __inline MTH_tdxReal AI_xDot3(MTH_tdxReal _xAX, MTH_tdxReal _xBX, MTH_tdxReal _xAY, MTH_tdxReal _xBY, MTH_tdxReal _xAZ, MTH_tdxReal _xBZ)
 {
     MTH_tdxReal _xResult;
     _xResult = _xAX * _xBX + _xAY * _xBY + _xAZ * _xBZ;

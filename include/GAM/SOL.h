@@ -71,7 +71,7 @@ void fn_v_TranslateOneSpoImmediateTeleportation(HIE_tdxHandleToSuperObject _hLin
 void fn_v_TranslateOneWaypointImmediateTeleportation(WP_tdhWayPoint _hWP, struct MTH3D_tdstVector_* _p_stTranslation);
 void fn_v_TranslateSOL(struct tdstSuperObjectLinks_* _hSOL, struct MTH3D_tdstVector_* _p_stTranslation);
 
-__inline void MAT_M_vGetTranslation(POS_tdxHandleToPosition _hMatrix, struct MTH3D_tdstVector_* _p_stTrans)
+static __inline void MAT_M_vGetTranslation(POS_tdxHandleToPosition _hMatrix, struct MTH3D_tdstVector_* _p_stTrans)
 {
     MTH3D_M_vCopyVector(_p_stTrans, &_hMatrix->stTransformMatrix.stCol_3);
 }

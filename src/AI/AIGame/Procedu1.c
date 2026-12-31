@@ -40,14 +40,14 @@ unsigned short AI_gs_uwNbrBatchOrder;
 struct AI_tdstBatchOrder_ AI_gs_a_stBatchSetPersoTab[20];
 
 
-__inline MTH_tdxReal AI_xSquareNorm(MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ)
+static __inline MTH_tdxReal AI_xSquareNorm(MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ)
 {
     MTH_tdxReal _xResult;
     _xResult = _xX * _xX + _xY * _xY + _xZ * _xZ;
     return _xResult;
 }
 
-__inline ACP_tdxBool AI_M_bDynamicsIsBase(struct DNM_stDynamics* _p_stDynamic)
+static __inline ACP_tdxBool AI_M_bDynamicsIsBase(struct DNM_stDynamics* _p_stDynamic)
 {
     int _bResult = _p_stDynamic->m_tdstDynamicsBaseBlock.m_pCurrentIdCard != 0;
     if (_bResult) _bResult = DNM_fn_eIdentityCardGetType((void*)_p_stDynamic->m_tdstDynamicsBaseBlock.m_pCurrentIdCard) == 1;

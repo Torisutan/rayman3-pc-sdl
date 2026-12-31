@@ -11,7 +11,7 @@
 #include "SPO.h"
 
 
-__inline int MTH_bIsNull(MTH_tdxReal xValue)
+static __inline int MTH_bIsNull(MTH_tdxReal xValue)
 {
     int bResult = 1;
     if (!(MTH_M_xAbs(xValue) < 0.00001f))
@@ -19,7 +19,7 @@ __inline int MTH_bIsNull(MTH_tdxReal xValue)
     return bResult;
 }
 
-__inline int TestStateCustomBits(tdxHandleToState hState, unsigned int ulMask)
+static __inline int TestStateCustomBits(tdxHandleToState hState, unsigned int ulMask)
 {
     int bResult;
     if (hState) {
@@ -33,7 +33,7 @@ __inline int TestStateCustomBits(tdxHandleToState hState, unsigned int ulMask)
     return bResult;
 }
 
-__inline unsigned char TestCollidedMaterial(GMT_tdxHandleToGameMaterial hMaterial, unsigned short xTestMask)
+static __inline unsigned char TestCollidedMaterial(GMT_tdxHandleToGameMaterial hMaterial, unsigned short xTestMask)
 {
     GMT_tdxHandleToCollideMaterial hCollideMaterial;
     unsigned short xIdentifier;

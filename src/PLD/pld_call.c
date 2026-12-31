@@ -128,7 +128,7 @@ int g_pcLvlTimeStamp;
 unsigned int g_ulFixChecksum;
 unsigned long g_ulNbSoundEventsOfFix;
 
-__inline struct tdstEngineObject_* PLD_fn_pstGetPerso(struct HIE_tdstSuperObject_* h)
+static __inline struct tdstEngineObject_* PLD_fn_pstGetPerso(struct HIE_tdstSuperObject_* h)
 { struct tdstEngineObject_* p; if (h->ulTypeOfLinkedObject != HIE_C_ulActor) p = NULL; else p = h->hLinkedObject.p_stCharacter; return p; }
 
 ACP_tdxBool PLD_fn_bIsInFix(void* Ptr)

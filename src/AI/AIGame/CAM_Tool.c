@@ -14,14 +14,14 @@
 
 MTH_tdxReal CAM_fn_xSetAngleInInterval02Pi(MTH_tdxReal _xAngle);
 
-__inline MTH_tdxReal MTH_xDotProduct3(MTH_tdxReal _x1, MTH_tdxReal _x2, MTH_tdxReal _y1, MTH_tdxReal _y2, MTH_tdxReal _z1, MTH_tdxReal _z2)
+static __inline MTH_tdxReal MTH_xDotProduct3(MTH_tdxReal _x1, MTH_tdxReal _x2, MTH_tdxReal _y1, MTH_tdxReal _y2, MTH_tdxReal _z1, MTH_tdxReal _z2)
 {
     MTH_tdxReal xRet;
     xRet = _x1 * _x2 + _y1 * _y2 + _z1 * _z2;
     return xRet;
 }
 
-__inline MTH_tdxReal CAM_M_xVectorGapProj(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
+static __inline MTH_tdxReal CAM_M_xVectorGapProj(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
     MTH_tdxReal xResult, xSqr, xZ, xY, xX;
     xX = _p_stA->xX - _p_stB->xX; xY = _p_stA->xY - _p_stB->xY; xZ = _p_stA->xZ - _p_stB->xZ;
@@ -30,7 +30,7 @@ __inline MTH_tdxReal CAM_M_xVectorGapProj(struct MTH3D_tdstVector_* _p_stA, stru
     return xResult;
 }
 
-__inline MTH_tdxReal CAM_M_xVectorGapProjZ(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
+static __inline MTH_tdxReal CAM_M_xVectorGapProjZ(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
     MTH_tdxReal xResult, xSqr, xZ, xY, xX;
     xZ = _p_stA->xZ - _p_stB->xZ; xY = _p_stA->xY - _p_stB->xY; xX = _p_stA->xX - _p_stB->xX;
@@ -39,37 +39,37 @@ __inline MTH_tdxReal CAM_M_xVectorGapProjZ(struct MTH3D_tdstVector_* _p_stA, str
     return xResult;
 }
 
-__inline void CAM_M_vCopyVectorRail(struct MTH3D_tdstVector_* _p_stDest, struct MTH3D_tdstVector_* _p_stSrc)
+static __inline void CAM_M_vCopyVectorRail(struct MTH3D_tdstVector_* _p_stDest, struct MTH3D_tdstVector_* _p_stSrc)
 {
     MTH3D_M_vCopyVector(_p_stDest, _p_stSrc);
 }
 
-__inline MTH_tdxReal CAM_M_xSqrDot(struct MTH3D_tdstVector_* _p_stA)
+static __inline MTH_tdxReal CAM_M_xSqrDot(struct MTH3D_tdstVector_* _p_stA)
 {
     return MTH_xDotProduct3(_p_stA->xX, _p_stA->xX, _p_stA->xY, _p_stA->xY, _p_stA->xZ, _p_stA->xZ);
 }
 
-__inline void CAM_M_vSubVectorPlain(struct MTH3D_tdstVector_* _p_stDest, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
+static __inline void CAM_M_vSubVectorPlain(struct MTH3D_tdstVector_* _p_stDest, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
     _p_stDest->xX = _p_stA->xX - _p_stB->xX; _p_stDest->xY = _p_stA->xY - _p_stB->xY; _p_stDest->xZ = _p_stA->xZ - _p_stB->xZ;
 }
 
-__inline void CAM_M_vMulScalarPlain(struct MTH3D_tdstVector_* _p_stDest, MTH_tdxReal _xK, struct MTH3D_tdstVector_* _p_stA)
+static __inline void CAM_M_vMulScalarPlain(struct MTH3D_tdstVector_* _p_stDest, MTH_tdxReal _xK, struct MTH3D_tdstVector_* _p_stA)
 {
     _p_stDest->xX = _xK * _p_stA->xX; _p_stDest->xY = _xK * _p_stA->xY; _p_stDest->xZ = _xK * _p_stA->xZ;
 }
 
-__inline void CAM_M_vAddVectorPlain(struct MTH3D_tdstVector_* _p_stDest, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
+static __inline void CAM_M_vAddVectorPlain(struct MTH3D_tdstVector_* _p_stDest, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
     _p_stDest->xX = _p_stA->xX + _p_stB->xX; _p_stDest->xY = _p_stA->xY + _p_stB->xY; _p_stDest->xZ = _p_stA->xZ + _p_stB->xZ;
 }
 
-__inline MTH_tdxReal CAM_M_xDotPlain(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
+static __inline MTH_tdxReal CAM_M_xDotPlain(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
     return MTH_xDotProduct3(_p_stA->xX, _p_stB->xX, _p_stA->xY, _p_stB->xY, _p_stA->xZ, _p_stB->xZ);
 }
 
-__inline MTH_tdxReal CAM_M_xVectorGapSqrRail(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
+static __inline MTH_tdxReal CAM_M_xVectorGapSqrRail(struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
     MTH_tdxReal xResult;
     MTH_tdxReal xZ, xY, xX;
@@ -78,23 +78,23 @@ __inline MTH_tdxReal CAM_M_xVectorGapSqrRail(struct MTH3D_tdstVector_* _p_stA, s
     return xResult;
 }
 
-__inline void CAM_M_vSubVectorRail(struct MTH3D_tdstVector_* _p_stDest, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
+static __inline void CAM_M_vSubVectorRail(struct MTH3D_tdstVector_* _p_stDest, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
     *(float*)&_p_stDest->xX = _p_stA->xX - _p_stB->xX; *(float*)&_p_stDest->xY = _p_stA->xY - _p_stB->xY; *(float*)&_p_stDest->xZ = _p_stA->xZ - _p_stB->xZ;
 }
 
-__inline void CAM_M_vNormalizeVectorRail(struct MTH3D_tdstVector_* _p_stV)
+static __inline void CAM_M_vNormalizeVectorRail(struct MTH3D_tdstVector_* _p_stV)
 {
     MTH_tdxReal xNorm;
     xNorm = MTH_xSqrt(MTH3D_M_xSqrVector(_p_stV)); if (xNorm != 0.0f) { xNorm = 1.0f / xNorm; _p_stV->xX = xNorm * _p_stV->xX; _p_stV->xY = xNorm * _p_stV->xY; _p_stV->xZ = xNorm * _p_stV->xZ; }
 }
 
-__inline void CAM_M_vMulAddVectorRail(struct MTH3D_tdstVector_* _p_stDest, MTH_tdxReal _xK, struct MTH3D_tdstVector_* _p_stV, struct MTH3D_tdstVector_* _p_stA)
+static __inline void CAM_M_vMulAddVectorRail(struct MTH3D_tdstVector_* _p_stDest, MTH_tdxReal _xK, struct MTH3D_tdstVector_* _p_stV, struct MTH3D_tdstVector_* _p_stA)
 {
     _p_stDest->xX = _p_stA->xX + _xK * _p_stV->xX; _p_stDest->xY = _p_stA->xY + _xK * _p_stV->xY; _p_stDest->xZ = _p_stA->xZ + _xK * _p_stV->xZ;
 }
 
-__inline ACP_tdxBool CAM_fn_bPersoIsMovingInline(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stMove)
+static __inline ACP_tdxBool CAM_fn_bPersoIsMovingInline(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stMove)
 {
     struct MTH3D_tdstVector_ stMove;
     MTH_tdxReal xNorm;

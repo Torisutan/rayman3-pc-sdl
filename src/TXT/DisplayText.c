@@ -78,18 +78,18 @@ static __inline unsigned int TXT_strlen(const char* s)
     return n;
 }
 
-__inline char* TXT_strchr(char* s, char c)
+static __inline char* TXT_strchr(char* s, char c)
 {
     while (*s && *s != c) s++;
     return *s ? s : NULL;
 }
 
-__inline void TXT_memcpy(char* d, char* s, unsigned int n)
+static __inline void TXT_memcpy(char* d, char* s, unsigned int n)
 {
     while (n--) *d++ = *s++;
 }
 
-__inline int TXT_atoi(char* s)
+static __inline int TXT_atoi(char* s)
 {
     int n = 0;
     while (*s) n = n * 10 + (*s++ - '0');

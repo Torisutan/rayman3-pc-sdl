@@ -7,7 +7,7 @@ extern unsigned long MTH_g_a2048_fSquareRootTable[1024*2];
  ( MTH_fn_fSquareRootOpt( A ) )
 #define MTH_M_xQuickSqrt MTH_M_xSqrtLow
 
-__inline float MTH_fn_fSquareRootOpt(float f)
+static __inline float MTH_fn_fSquareRootOpt(float f)
 {
     unsigned int ulBits = *(unsigned int *)&f;
 
@@ -20,7 +20,7 @@ extern unsigned long MTH_g_a1024_fInverse[1024];
 #define MTH_M_xInvLow( A )              \
  ( MTH_fn_fInverseOpt( A ) )
 
-__inline float MTH_fn_fInverseOpt(float f)
+static __inline float MTH_fn_fInverseOpt(float f)
 {
     unsigned int ulBits = *(unsigned int *)&f;
 
@@ -34,7 +34,7 @@ extern unsigned long MTH_g_a2048_fInvSquareRootTable[1024*2];
  ( MTH_fn_fInvSquareRootOpt( A ) )
 #define MTH_M_xQuickInvSqrt MTH_M_xInvSqrtLow
 
-__inline float MTH_fn_fInvSquareRootOpt(float f)
+static __inline float MTH_fn_fInvSquareRootOpt(float f)
 {
     unsigned int ulBits = *(unsigned int *)&f;
 

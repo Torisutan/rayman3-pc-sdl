@@ -77,7 +77,7 @@ unsigned int PLA_g_ulMaxOccupationOfSupObjHeap;
 unsigned int g_Randomhandle;
 struct stMorphData* gp_stMorphData;
 
-__inline MTH_tdxReal MTH3D_M_xDotRow(MTH_tdxReal _xA0, MTH_tdxReal _xB0, MTH_tdxReal _xA1, MTH_tdxReal _xB1, MTH_tdxReal _xA2, MTH_tdxReal _xB2)
+static __inline MTH_tdxReal MTH3D_M_xDotRow(MTH_tdxReal _xA0, MTH_tdxReal _xB0, MTH_tdxReal _xA1, MTH_tdxReal _xB1, MTH_tdxReal _xA2, MTH_tdxReal _xB2)
 {
     MTH_tdxReal _xResult;
     _xResult = _xA0 * _xB0 + _xA1 * _xB1 + _xA2 * _xB2;
@@ -101,12 +101,12 @@ static __inline HIE_tdxHandleToSuperObject HIE_fn_hGetElementFromSuperObjectTab(
 	return _hTab+_lIndex;
 }
 
-__inline struct tdstFrame3d_* PLA_fn_p_stGetFrame3d(struct tdst3dData_* h_3dData)
+static __inline struct tdstFrame3d_* PLA_fn_p_stGetFrame3d(struct tdst3dData_* h_3dData)
 {
     return &h_3dData->stFrame3d;
 }
 
-__inline struct tdstAChannel_* PLA_fn_p_stGetChannel(struct tdst3dData_* h_3dData, unsigned char ucChannel)
+static __inline struct tdstAChannel_* PLA_fn_p_stGetChannel(struct tdst3dData_* h_3dData, unsigned char ucChannel)
 {
     return &h_3dData->hArrayOfChannels[ucChannel];
 }
@@ -1431,7 +1431,7 @@ void PLA_fn_vRefreshGlobalMatrixUnderCharacter(HIE_tdxHandleToSuperObject _hSprO
     }
 }
 
-__inline unsigned int PLA_fn_ulFrameTime(unsigned int ulStartTime, MTH_tdxReal xFrame, tdxHandleToState h_State)
+static __inline unsigned int PLA_fn_ulFrameTime(unsigned int ulStartTime, MTH_tdxReal xFrame, tdxHandleToState h_State)
 {
     return (unsigned int)(MTH_tdllInteger)((float)ulStartTime + 1000.0f * xFrame / (float)fn_scGetSpeedInState(h_State));
 }

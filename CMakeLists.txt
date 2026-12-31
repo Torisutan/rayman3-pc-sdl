@@ -1,6 +1,7 @@
 # Rayman 3, built with a current compiler: 32 bits, SSE2, still on Direct3D 8 like the original.
 #
 #   cmake -G Ninja -S . -B build/msvc -DCMAKE_BUILD_TYPE=Release      in an x86 prompt; tools/build.py does both
+#   cmake -G Ninja -S . -B build/linux -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=tools/linux-i686.cmake -DCMAKE_PREFIX_PATH=<FFmpeg>
 #
 # R3_DX8, R3_D3DX81   folders with the import libraries of the DirectX 8 SDK and with d3dx8.lib of 8.1
 # R3_THIRDPARTY       sources of jpeg-6b, libpng-1.0.9, zlib-1.1.3 and maplay, as tools/ref/libs.py prepares them
@@ -14,10 +15,11 @@ set(R3_THIRDPARTY "${CMAKE_SOURCE_DIR}/build/ref/lib" CACHE PATH "prepared third
 if(NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
     message(FATAL_ERROR "The level data holds 32-bit pointers: build for x86.")
 endif()
-if(NOT MSVC)
-    message(FATAL_ERROR "Only MSVC and clang-cl so far.")
+if(NOT MSVC AND NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    message(FATAL_ERROR "Windows with MSVC or clang-cl, Linux with gcc or clang.")
 endif()
 
+if(MSVC)
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded")
 set(R3_OPTIMIZE "/O2" CACHE STRING "tools/ref/order.py reads a build with -O1 -Ob1 -Oi")
 set(CMAKE_C_FLAGS_RELEASE "${R3_OPTIMIZE}")
@@ -42,9 +44,28 @@ if(R3_SANITIZE)
     add_link_options(/DEBUG)
 endif()
 add_compile_definitions(WIN32 _CRT_SECURE_NO_WARNINGS _CRT_NONSTDC_NO_WARNINGS)
+else()
+    set(CMAKE_C_STANDARD 11)
+    set(CMAKE_CXX_STANDARD 14)
+    set(CMAKE_C_FLAGS_RELEASE "-O2")
+    set(CMAKE_CXX_FLAGS_RELEASE "-O2")
+    # SSE2 without contraction: tools/linux-i686.cmake
+    add_compile_options(-fms-extensions -fno-strict-aliasing -w)
+    add_compile_definitions(_GNU_SOURCE _FILE_OFFSET_BITS=64 __cdecl= __stdcall= __fastcall=)
+    add_link_options(-no-pie)
+endif()
 
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.c src/*.cpp GliShared/src/*.c GliGL3vf.dll/src/*.c)
 list(FILTER SOURCES EXCLUDE REGEX "/LNX_[^/]*$")        # Linux: in place of the PC_ file of the same name
+if(NOT WIN32)
+    file(GLOB_RECURSE OWN CONFIGURE_DEPENDS src/LNX_*)
+    foreach(FILE ${OWN})
+        string(REPLACE "/LNX_" "/PC_" OTHER "${FILE}")
+        list(REMOVE_ITEM SOURCES "${OTHER}")
+        list(APPEND SOURCES "${FILE}")
+    endforeach()
+    list(FILTER SOURCES EXCLUDE REGEX "/PC_DriverD3D8.c$")
+endif()
 # the OpenGL driver carries its shaders
 set(GL_SHADERS "${CMAKE_SOURCE_DIR}/GliShared/shaders")
 set(GL_SHADERS_H "${CMAKE_BINARY_DIR}/shaders/GliGL3vf/GLI_Shaders.h")
@@ -71,7 +92,7 @@ if(VULKAN_INCLUDE AND GLSLC)
 else()
     message(STATUS "no Vulkan SDK: the program is built without the Vulkan renderer")
 endif()
-add_executable(Rayman3 WIN32 ${SOURCES} "${GL_SHADERS_H}" ${VK_SHADERS_H} src/rm3/Specif/PC_Rayman3.manifest)
+add_executable(Rayman3 WIN32 ${SOURCES} "${GL_SHADERS_H}" ${VK_SHADERS_H} $<$<BOOL:${MSVC}>:${CMAKE_SOURCE_DIR}/src/rm3/Specif/PC_Rayman3.manifest>)
 if(R3_RTC)
     target_sources(Rayman3 PRIVATE tools/ref/rtc.cpp)
 endif()
@@ -97,21 +118,27 @@ endif()
 find_library(AVFORMAT avformat REQUIRED)     # ports/ffmpeg: only what reads Bink files
 find_library(AVCODEC avcodec REQUIRED)
 find_library(AVUTIL avutil REQUIRED)
+find_path(AV_INCLUDE libavformat/avformat.h REQUIRED)
+set_source_files_properties("${CMAKE_SOURCE_DIR}/src/VID/Specif/sdl_video.c" PROPERTIES INCLUDE_DIRECTORIES "${AV_INCLUDE}")
 find_package(SDL3 CONFIG REQUIRED)       # tools/build.py: from vcpkg.json, into build/vcpkg
 target_link_libraries(Rayman3 PRIVATE SDL3::SDL3)
 # a call without a declaration, or against it, is an error (tools/syntax.py)
-if(CMAKE_C_COMPILER_ID STREQUAL "Clang")
+if(NOT MSVC)
+    target_compile_options(Rayman3 PRIVATE $<$<COMPILE_LANGUAGE:C>:-Werror=implicit-function-declaration -Werror=incompatible-pointer-types -Werror=int-conversion>)
+elseif(CMAKE_C_COMPILER_ID STREQUAL "Clang")
     target_compile_options(Rayman3 PRIVATE /W0)
 else()
     target_compile_options(Rayman3 PRIVATE /W0 $<$<COMPILE_LANGUAGE:C>:/we4013 /we4020 /we4024 /we4028 /we4029 /we4047 /we4133>)
 endif()
-target_link_options(Rayman3 PRIVATE /SAFESEH:NO /BASE:0x400000 /FIXED /DYNAMICBASE:NO /MAP /INCREMENTAL:NO)
+if(MSVC)
+    target_link_options(Rayman3 PRIVATE /SAFESEH:NO /BASE:0x400000 /FIXED /DYNAMICBASE:NO /MAP /INCREMENTAL:NO)
+endif()
 
 function(thirdparty name folder)
     list(TRANSFORM ARGN PREPEND "${R3_THIRDPARTY}/${folder}/")
     add_library(${name} STATIC ${ARGN})
     target_include_directories(${name} PUBLIC "${R3_THIRDPARTY}/${folder}")
-    target_compile_options(${name} PRIVATE /W0 $<$<BOOL:${R3_SANITIZE}>:/fsanitize=address>)
+    target_compile_options(${name} PRIVATE $<IF:$<BOOL:${MSVC}>,/W0,-w> $<$<BOOL:${R3_SANITIZE}>:/fsanitize=address>)
     target_link_libraries(Rayman3 PRIVATE $<LINK_ONLY:${name}>)
 endfunction()
 thirdparty(zlib zlib-1.1.3
@@ -131,11 +158,19 @@ thirdparty(maplay maplay
 target_compile_definitions(png PRIVATE PNG_USER_MEM_SUPPORTED PNG_NO_STDIO)
 target_link_libraries(png PRIVATE zlib)
 target_compile_definitions(jpeg PRIVATE FUN_0055e220=FIL_fn_ulReadPictureFile FUN_0055e270=FIL_fn_ulWritePictureFile)
-target_compile_definitions(maplay PRIVATE DAMN_INTEL_BYTE_ORDER INTEL386)     # GPL: to be replaced before anything is published
-target_compile_options(maplay PRIVATE /Zc:forScope-)
+target_compile_definitions(maplay PRIVATE DAMN_INTEL_BYTE_ORDER $<$<BOOL:${MSVC}>:INTEL386>)     # GPL: to be replaced before anything is published
+if(MSVC)
+    target_compile_options(maplay PRIVATE /Zc:forScope-)
+else()
+    target_compile_options(maplay PRIVATE -fpermissive)
+endif()
 file(WRITE "${CMAKE_BINARY_DIR}/old/iostream.h" "#include <iostream>\nusing namespace std;\n")     # maplay is older than the standard
 target_include_directories(maplay PRIVATE "${CMAKE_BINARY_DIR}/old")
+if(MSVC)
 target_link_options(Rayman3 PRIVATE /NODEFAULTLIB:libci)       # d3dx8.lib names the old compiler's stream library, but uses nothing of it
 target_link_directories(Rayman3 PRIVATE "${R3_D3DX81}" "${R3_DX8}")     # in this order: the SDK has an older d3dx8.lib too
 target_link_libraries(Rayman3 PRIVATE d3d8 dxguid d3dx8 ${AVFORMAT} ${AVCODEC} ${AVUTIL} bcrypt
     legacy_stdio_definitions winmm shlwapi ole32 uuid)
+else()
+    target_link_libraries(Rayman3 PRIVATE ${AVFORMAT} ${AVCODEC} ${AVUTIL} m)
+endif()

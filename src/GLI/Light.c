@@ -9,7 +9,7 @@
 #include "COL/CsSphElt.h"
 #include "SAI/SAI_Pub.h"
 
-__inline long GLI_fn_bLightTouchesObject(struct GLI_tdstLight_ *p_stLight);
+static __inline long GLI_fn_bLightTouchesObject(struct GLI_tdstLight_ *p_stLight);
 
 
 void GLI_vSetObjectLighted(struct GLI_tdstLight_ *p_stLight, unsigned char ucObjectLighted);
@@ -270,7 +270,7 @@ MTH_tdxReal GLI_fn_xFogGetBlendFar(struct GLI_tdstLight_ *p_stLight)
     return p_stLight->xIntensity_Min;
 }
 
-__inline long GLI_fn_bLightTouchesObject(struct GLI_tdstLight_ *p_stLight)
+static __inline long GLI_fn_bLightTouchesObject(struct GLI_tdstLight_ *p_stLight)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
     struct MTH3D_tdstVector_ stVector;

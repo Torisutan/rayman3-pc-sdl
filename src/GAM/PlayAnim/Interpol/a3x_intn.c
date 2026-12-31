@@ -14,20 +14,20 @@
 #include "GLI/Specif/VisuS_st.h"
 #include "SCT.h"
 
-__inline unsigned int fn_ulFrameFromFloat(MTH_tdxReal xFrame);
-__inline void MAT_fn_vSetTranslationSub(POS_tdxHandleToPosition _hMatrix, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB);
+static __inline unsigned int fn_ulFrameFromFloat(MTH_tdxReal xFrame);
+static __inline void MAT_fn_vSetTranslationSub(POS_tdxHandleToPosition _hMatrix, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB);
 
 typedef signed short	tdxSShortQuater4[4];
 
 MTH_tdxReal a4_xQuater1[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
 struct MTH3D_tdstVector_ g_stTempoVector;
 
-__inline unsigned int fn_ulFrameFromFloat(MTH_tdxReal xFrame)
+static __inline unsigned int fn_ulFrameFromFloat(MTH_tdxReal xFrame)
 {
     return (unsigned int)(MTH_tdllInteger)xFrame;
 }
 
-__inline void MAT_fn_vSetTranslationSub(POS_tdxHandleToPosition _hMatrix, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
+static __inline void MAT_fn_vSetTranslationSub(POS_tdxHandleToPosition _hMatrix, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB)
 {
     struct MTH3D_tdstVector_ stTranslation;
     MTH3D_M_vSubVector(&stTranslation, _p_stA, _p_stB);

@@ -11,7 +11,9 @@ bool CDataDirectory::f_bHasFile(const CDataDirectory &ro_Name, CDataDirectory &r
 {
     if (!SND_fn_bIsFileInDirectory(c_str(), ro_Name.c_str()))
         return false;
-    if (strstr(c_str(), ro_Name.c_str()))
+    if (SND_fn_bIsWholePath(ro_Name.c_str()))
+        ro_Path = ro_Name;
+    else if (strstr(c_str(), ro_Name.c_str()))
         ro_Path = *this;
     else if (strstr(ro_Name.c_str(), c_str()))
         ro_Path = ro_Name;

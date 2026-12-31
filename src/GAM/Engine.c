@@ -43,7 +43,7 @@ unsigned char g_ucCurrentViewport = 0;
 ACP_tdxBool g_bSectorDisplayPriorityFixed = 0;
 struct tdstDataPath_ g_stDataPath;
 
-__inline ACP_tdxBool ENG_bIsModeDeadLoop(void)
+static __inline ACP_tdxBool ENG_bIsModeDeadLoop(void)
 {
     unsigned char b = 0;
     if (g_stEngineStructure.eEngineMode == EM_ModeStoppingProgram)

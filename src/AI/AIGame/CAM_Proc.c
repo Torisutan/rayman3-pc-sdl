@@ -25,7 +25,7 @@ struct CAM_tdstCameraConstants_ CAM_g_stCameraConstants;
 #define CAM_PROC_FP_HELPERS
 
 #define min(a,b)            (((a) < (b)) ? (a) : (b))
-__inline MTH_tdxReal CAM_xAbs(MTH_tdxReal _xValue)
+static __inline MTH_tdxReal CAM_xAbs(MTH_tdxReal _xValue)
 {
     MTH_tdxReal _xResult;
     _xResult = (float)fabs((double)(_xValue));

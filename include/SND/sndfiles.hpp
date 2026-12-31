@@ -5,6 +5,7 @@
 
 extern "C"
 {
+bool SND_fn_bIsWholePath(const char *czName);
 bool SND_fn_bIsFileInDirectory(const char *czDir, const char *czName);
 bool SND_fn_bGetCurrentDirectory(char *czDir, int iMaxChar);
 

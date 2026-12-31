@@ -37,12 +37,12 @@ struct tdstZoneSetEncapsulation_* fn_p_stCreateZoneSetEncapsulation(void);
 int g_hCollisionGeoObj;
 int g_hStaticCollisionGeoObj;
 
-__inline ZDX_tdxHandleToZoneSetList ZDX_hGetZoneSet(HIE_tdxHandleToSuperObject _hCharacter, unsigned char _ucType)
+static __inline ZDX_tdxHandleToZoneSetList ZDX_hGetZoneSet(HIE_tdxHandleToSuperObject _hCharacter, unsigned char _ucType)
 {
     return _hCharacter->hLinkedObject.p_stCharacter->h_CollSet ? fn_hGetCurrentZoneSetOfType(_ucType, _hCharacter->hLinkedObject.p_stCharacter->h_CollSet) : NULL;
 }
 
-__inline ACP_tdxBool fn_bIsCharacterInGeoObj(HIE_tdxHandleToSuperObject _hCharacter, struct COL_tdstCollideObject_* _hGeoObj, struct MAT_tdstTransformation_* _p_stMatrix)
+static __inline ACP_tdxBool fn_bIsCharacterInGeoObj(HIE_tdxHandleToSuperObject _hCharacter, struct COL_tdstCollideObject_* _hGeoObj, struct MAT_tdstTransformation_* _p_stMatrix)
 {
     struct MTH3D_tdstVector_ stPoint;
     struct MAT_tdstTransformation_ stMatrix;

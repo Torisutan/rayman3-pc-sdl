@@ -18,32 +18,32 @@ unsigned char g_ucMATModuleId = C_ucModuleNotInitialized;
             (MatDest)->stCol_2.xY = MTH_C_ZERO;                                 \
             (MatDest)->stCol_2.xZ = MTH_C_ONE; }
 
-__inline ACP_tdxBool MAT_bIsScaled(POS_tdxHandleToPosition _hTransform)
+static __inline ACP_tdxBool MAT_bIsScaled(POS_tdxHandleToPosition _hTransform)
 {
     return (unsigned char)(_hTransform->eType == MAT_eTransform_Scale || _hTransform->eType == MAT_eTransform_Zoom || _hTransform->eType == MAT_eTransform_RotationScale || _hTransform->eType == MAT_eTransform_RotationZoom || _hTransform->eType == MAT_eTransform_ComplexRotationScale);
 }
 
-__inline void MTH4D_vCrossProductVector(struct MTH4D_tdstVector_ *_p_stDest, struct MTH4D_tdstVector_ *_p_stA, struct MTH4D_tdstVector_ *_p_stB)
+static __inline void MTH4D_vCrossProductVector(struct MTH4D_tdstVector_ *_p_stDest, struct MTH4D_tdstVector_ *_p_stA, struct MTH4D_tdstVector_ *_p_stB)
 {
     _p_stDest->xX = MTH_M_xMulSubMul(_p_stA->xY, _p_stB->xZ, _p_stA->xZ, _p_stB->xY);
     _p_stDest->xY = MTH_M_xMulSubMul(_p_stA->xZ, _p_stB->xX, _p_stA->xX, _p_stB->xZ);
     _p_stDest->xZ = MTH_M_xMulSubMul(_p_stA->xX, _p_stB->xY, _p_stA->xY, _p_stB->xX);
     _p_stDest->xW = 1.0f;
 }
-__inline MTH_tdxReal MTH4D_fn_xNorm(struct MTH4D_tdstVector_ *_p_stVector)
+static __inline MTH_tdxReal MTH4D_fn_xNorm(struct MTH4D_tdstVector_ *_p_stVector)
 {
     return MTH_M_xSqrt(MTH4D_fn_xSqrVector(_p_stVector));
 }
-__inline void MTH4D_vMulScalarVector3(struct MTH4D_tdstVector_ *_p_stDest, MTH_tdxReal _xScalar, struct MTH4D_tdstVector_ *_p_stVector)
+static __inline void MTH4D_vMulScalarVector3(struct MTH4D_tdstVector_ *_p_stDest, MTH_tdxReal _xScalar, struct MTH4D_tdstVector_ *_p_stVector)
 {
     MTH3D_M_vMulScalarVector(_p_stDest, _xScalar, _p_stVector);
     _p_stDest->xW = 1.0f;
 }
-__inline void MTH4D_vNormalizeVector(struct MTH4D_tdstVector_ *_p_stVector)
+static __inline void MTH4D_vNormalizeVector(struct MTH4D_tdstVector_ *_p_stVector)
 {
     MTH4D_vMulScalarVector3(_p_stVector, 1.0f / MTH4D_fn_xNorm(_p_stVector), _p_stVector);
 }
-__inline void MAT_vSetUnitScale(POS_tdxHandleToPosition _hTransform)
+static __inline void MAT_vSetUnitScale(POS_tdxHandleToPosition _hTransform)
 {
     _hTransform->stScaleVector.xX = 1.0f;
     _hTransform->stScaleVector.xY = 1.0f;

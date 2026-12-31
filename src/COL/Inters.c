@@ -14,19 +14,19 @@
 #define M_GetCoord(p_stVect,Num) \
 	*( ((MTH_tdxReal*)p_stVect) + Num)
 
-__inline MTH_tdxReal MTH_xSqrtNoHazard(MTH_tdxReal _x)
+static __inline MTH_tdxReal MTH_xSqrtNoHazard(MTH_tdxReal _x)
 {
     return (float)sqrt((double)(_x));
 }
 
-__inline MTH_tdxReal MTH_xDot3R(MTH_tdxReal _x1, MTH_tdxReal _x2, MTH_tdxReal _y1, MTH_tdxReal _y2, MTH_tdxReal _z1, MTH_tdxReal _z2)
+static __inline MTH_tdxReal MTH_xDot3R(MTH_tdxReal _x1, MTH_tdxReal _x2, MTH_tdxReal _y1, MTH_tdxReal _y2, MTH_tdxReal _z1, MTH_tdxReal _z2)
 {
     float _r;
     _r = _x1 * _x2 + _y1 * _y2 + _z1 * _z2;
     return _r;
 }
 
-__inline MTH_tdxReal MTH_xDot3MinusMul(MTH_tdxReal _x1, MTH_tdxReal _x2, MTH_tdxReal _y1, MTH_tdxReal _y2, MTH_tdxReal _z1, MTH_tdxReal _z2, float _a, float _b)
+static __inline MTH_tdxReal MTH_xDot3MinusMul(MTH_tdxReal _x1, MTH_tdxReal _x2, MTH_tdxReal _y1, MTH_tdxReal _y2, MTH_tdxReal _z1, MTH_tdxReal _z2, float _a, float _b)
 {
     float _r;
     _r = _x1 * _x2 + _y1 * _y2 + _z1 * _z2 - _a * _b;

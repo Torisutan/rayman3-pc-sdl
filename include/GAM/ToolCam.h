@@ -30,7 +30,6 @@ void CAM_fn_vCameraManagement(void);
 void CAM_fn_vInitCameras(void);
 void CAM_fn_vReInitCameras(void);
 HIE_tdxHandleToSuperObject fn_hGetDebugCamera(int index);
-unsigned char fn_ucToTableElement(int _n);
 HIE_tdxHandleToSuperObject CAM_fn_hGetActiveCamera(long _lViewportNumber);
 
 #define CAM_Nb_Viewport	2

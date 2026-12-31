@@ -31,14 +31,14 @@
 unsigned int g_ulCollideTimeCounter = 0;
 unsigned int g_ulTypeMode = 0;
 int g_CreditsVariables[5];
-__inline void MTH3D_M_vAbsSubVector(struct MTH3D_tdstVector_* R, struct MTH3D_tdstVector_* A, struct MTH3D_tdstVector_* B)
+static __inline void MTH3D_M_vAbsSubVector(struct MTH3D_tdstVector_* R, struct MTH3D_tdstVector_* A, struct MTH3D_tdstVector_* B)
 {
     R->xX = MTH_M_xAbs(A->xX - B->xX);
     R->xY = MTH_M_xAbs(A->xY - B->xY);
     R->xZ = MTH_M_xAbs(A->xZ - B->xZ);
 }
 
-__inline int DNM_M_bDynamicsIsFlag8(struct DNM_stDynamics* p_stDynamic)
+static __inline int DNM_M_bDynamicsIsFlag8(struct DNM_stDynamics* p_stDynamic)
 {
     return (p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & DNM_C_Tilt) ? 1 : 0;
 }

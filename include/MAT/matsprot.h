@@ -37,10 +37,6 @@ struct MAT_tdstTransformation_ {
     struct MTH4D_tdstVector_ stScaleVector;
 };
 
-void MTH4D_fn_vMulMatrixVectorWithoutBuffer(struct MTH4D_tdstVector_* _p_stResult, struct MTH4D_tdstMatrix_* _p_stMatrix, struct MTH4D_tdstVector_* _p_stVector);
-void MTH4D_fn_vSpecializedMulMatrixMatrixWithoutBuffer(struct MTH4D_tdstMatrix_* _p_stResult,
-                                                       struct MTH4D_tdstMatrix_* _p_stA,
-                                                       struct MTH4D_tdstMatrix_* _p_stB);
 void* ISI_hComputeBlendRLI(void* hRLI1, void* hRLI2, short xNumISILOD, MTH_tdxReal xPercent);
 ACP_tdxBool MAT_fn_bAreRotationEquivalent(struct MAT_tdstTransformation_* param0, POS_tdxHandleToPosition _hTransform2);
 void MAT_fn_vGetRotationMatrix(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstMatrix_* _p_stRotationMatrix);
@@ -69,7 +65,7 @@ void MAT_fn_vSetZRotation(POS_tdxHandleToPosition _hTransform, MTH_tdxReal _xXAn
     }
 
 /* VectDest = MatA * VectA + translation of MatA */
-__inline void MTH4D_M_vMulMatrixVertexWithoutBuffer(struct MTH3D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH3D_tdstVector_ *VectA)
+static __inline void MTH4D_M_vMulMatrixVertexWithoutBuffer(struct MTH3D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH3D_tdstVector_ *VectA)
 {
     MTH_tdxReal xX = MatA->stCol_3.xX + VectA->xX * MatA->stCol_0.xX + VectA->xY * MatA->stCol_1.xX + VectA->xZ * MatA->stCol_2.xX;
     MTH_tdxReal xY = MatA->stCol_3.xY + VectA->xX * MatA->stCol_0.xY + VectA->xY * MatA->stCol_1.xY + VectA->xZ * MatA->stCol_2.xY;
@@ -80,7 +76,7 @@ __inline void MTH4D_M_vMulMatrixVertexWithoutBuffer(struct MTH3D_tdstVector_ *Ve
     VectDest->xZ = xZ;
 }
 
-__inline void MTH4D_M_vMulMatrixVertex(struct MTH3D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH3D_tdstVector_ *VectA)
+static __inline void MTH4D_M_vMulMatrixVertex(struct MTH3D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH3D_tdstVector_ *VectA)
 {
     if (VectA == VectDest)
     {
@@ -93,14 +89,14 @@ __inline void MTH4D_M_vMulMatrixVertex(struct MTH3D_tdstVector_ *VectDest, struc
         MTH4D_M_vMulMatrixVertexWithoutBuffer(VectDest, MatA, VectA);
 }
 
-__inline void MTH4D_M_vMulMatrixVectorWithoutBuffer(struct MTH3D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH3D_tdstVector_ *VectA)
+static __inline void MTH4D_M_vMulMatrixVectorWithoutBuffer(struct MTH3D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH3D_tdstVector_ *VectA)
 {
     VectDest->xX = MTH_M_xAdd3(MTH_M_xMul(MatA->stCol_0.xX, VectA->xX), MTH_M_xMul(MatA->stCol_1.xX, VectA->xY), MTH_M_xMul(MatA->stCol_2.xX, VectA->xZ));
     VectDest->xY = MTH_M_xAdd3(MTH_M_xMul(MatA->stCol_0.xY, VectA->xX), MTH_M_xMul(MatA->stCol_1.xY, VectA->xY), MTH_M_xMul(MatA->stCol_2.xY, VectA->xZ));
     VectDest->xZ = MTH_M_xAdd3(MTH_M_xMul(MatA->stCol_0.xZ, VectA->xX), MTH_M_xMul(MatA->stCol_1.xZ, VectA->xY), MTH_M_xMul(MatA->stCol_2.xZ, VectA->xZ));
 }
 
-__inline void MTH4D_M_vMulMatrixVector(struct MTH3D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH3D_tdstVector_ *VectA)
+static __inline void MTH4D_M_vMulMatrixVector(struct MTH3D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH3D_tdstVector_ *VectA)
 {
     if (VectA == VectDest)
     {

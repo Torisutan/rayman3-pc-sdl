@@ -20,7 +20,6 @@ CINE_tdxHandleToCine CINE_fn_hGetCineAtIndex(int iPos);
 struct CINE_tdstCine_* CINE_fn_pFindCine(char* szName);
 void CINE_fn_pResetCineList(void);
 void SND_fn_vSetPan(int b_pan);
-float fn_fUncompressNumber(short n);
 void fn_vDecompressTransform(POS_tdxHandleToPosition hTransform, struct tdstDemoCompressedTransform_* _p_stCompressedTransform);
 void fn_vLaunchEngineCinematics(CINE_tdxHandleToCine hCine);
 void fn_vStopEngineCinematics(CINE_tdxHandleToCine hCine);

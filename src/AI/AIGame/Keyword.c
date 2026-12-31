@@ -42,7 +42,7 @@ int iNumWhile = 0;
 unsigned char g_ucNRule;
 struct tdstIntelligence_* g_p_stIntelligence;
 
-__inline struct tdstNodeInterpret_* fn_p_stSkipNode(struct tdstNodeInterpret_* p_stNode, struct tdstNodeInterpret_* p_stStart)
+static __inline struct tdstNodeInterpret_* fn_p_stSkipNode(struct tdstNodeInterpret_* p_stNode, struct tdstNodeInterpret_* p_stStart)
 {
     struct tdstNodeInterpret_* p_stNext;
     if (p_stNode->uwNodeToSkip)
@@ -52,7 +52,7 @@ __inline struct tdstNodeInterpret_* fn_p_stSkipNode(struct tdstNodeInterpret_* p
     return p_stNext;
 }
 
-__inline struct tdstNodeInterpret_* fn_p_stSkipElseNode(struct tdstNodeInterpret_* p_stNode)
+static __inline struct tdstNodeInterpret_* fn_p_stSkipElseNode(struct tdstNodeInterpret_* p_stNode)
 {
     struct tdstNodeInterpret_* p_stNext;
     if (p_stNode->uwNodeToSkip)

@@ -19,8 +19,10 @@
 #include "GLI/Specif/PC_TextureFormat.h"
 #include "FIL/Specif/path.h"
 
+static __inline float fn_fUncompressNumber(short sValue);
 
-__inline void MTH4D_vSetVector(struct MTH4D_tdstVector_ *_p_stDest, MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ, MTH_tdxReal _xW);
+
+static __inline void MTH4D_vSetVector(struct MTH4D_tdstVector_ *_p_stDest, MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ, MTH_tdxReal _xW);
 
 #define DEMO_FLAG_NEW_ENGINE_FRAME      0x0001
 #define DEMO_FLAG_STATE_CHANGE          0x0002
@@ -68,7 +70,7 @@ unsigned char *g_aRemindedMoveModule[20];
 unsigned long g_ulDEMO_StartDEMO_EngineTimerCount;
 struct HIE_tdstSuperObject_* gp_stDynamicWorld;
 
-__inline short fn_sCompressNumber(MTH_tdxReal xValue)
+static __inline short fn_sCompressNumber(MTH_tdxReal xValue)
 {
     unsigned int ulValue;
     unsigned int sign_bit;
@@ -124,7 +126,7 @@ void fn_vDecompressTransform(struct MAT_tdstTransformation_ *_p_stMatrix, struct
     MTH4D_vSetVector(p_stVector, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
 }
 
-__inline float fn_fUncompressNumber(short sValue)
+static __inline float fn_fUncompressNumber(short sValue)
 {
     unsigned int ulValue;
     unsigned int sign_bit;
@@ -146,7 +148,7 @@ __inline float fn_fUncompressNumber(short sValue)
     return *(float *)&ulValue;
 }
 
-__inline void MTH4D_vMulScalarVector(struct MTH4D_tdstVector_ *_p_stDest, MTH_tdxReal _xScalar, struct MTH4D_tdstVector_ *_p_stVector)
+static __inline void MTH4D_vMulScalarVector(struct MTH4D_tdstVector_ *_p_stDest, MTH_tdxReal _xScalar, struct MTH4D_tdstVector_ *_p_stVector)
 {
     MTH3D_M_vMulScalarVector(_p_stDest, _xScalar, _p_stVector);
     _p_stDest->xW = 1.0f;
@@ -1322,7 +1324,7 @@ void DEMO_fn_vReadAlwaysActivationDesactivation(HIE_tdxHandleToSuperObject hSO)
     }
 }
 
-__inline MTH_tdxReal MTH4D_fn_xSqrVector(struct MTH4D_tdstVector_ *_p_stVector)
+static __inline MTH_tdxReal MTH4D_fn_xSqrVector(struct MTH4D_tdstVector_ *_p_stVector)
 {
     MTH_tdxReal xX, xY, xZ;
     MTH_tdxReal xResult;
@@ -1334,7 +1336,7 @@ __inline MTH_tdxReal MTH4D_fn_xSqrVector(struct MTH4D_tdstVector_ *_p_stVector)
     return xResult;
 }
 
-__inline void MTH4D_vCrossProductVector(struct MTH4D_tdstVector_ *_p_stDest, struct MTH4D_tdstVector_ *_p_stA, struct MTH4D_tdstVector_ *_p_stB)
+static __inline void MTH4D_vCrossProductVector(struct MTH4D_tdstVector_ *_p_stDest, struct MTH4D_tdstVector_ *_p_stA, struct MTH4D_tdstVector_ *_p_stB)
 {
     _p_stDest->xX = MTH_M_xMulSubMul(_p_stA->xY, _p_stB->xZ, _p_stA->xZ, _p_stB->xY);
     _p_stDest->xY = MTH_M_xMulSubMul(_p_stA->xZ, _p_stB->xX, _p_stA->xX, _p_stB->xZ);
@@ -1674,7 +1676,7 @@ void DEMO_fn_vDesInitGame(void)
     DEMO_fn_vForgetSOList();
 }
 
-__inline void MTH4D_vSetVector(struct MTH4D_tdstVector_ *_p_stDest, MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ, MTH_tdxReal _xW)
+static __inline void MTH4D_vSetVector(struct MTH4D_tdstVector_ *_p_stDest, MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ, MTH_tdxReal _xW)
 {
     _p_stDest->xX = _xX;
     _p_stDest->xY = _xY;

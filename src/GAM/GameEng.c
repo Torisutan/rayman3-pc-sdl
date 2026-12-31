@@ -37,12 +37,12 @@ void GAM_fn_vAddAlwaysActiveActors(ACP_tdxBool _bIsAnInit);
 
 HIE_tdxHandleToSuperObject g_a_hSOCurrentMainSector[4];
 
-__inline int GAM_bCounterDiffers(HIE_tdxHandleToSuperObject hSector, signed char cCounter)
+static __inline int GAM_bCounterDiffers(HIE_tdxHandleToSuperObject hSector, signed char cCounter)
 {
     return cCounter != hSector->hLinkedObject.p_stSector->cCounter;
 }
 
-__inline void GAM_vSetSectorActivity(HIE_tdxHandleToSuperObject hSector, signed char cActivity)
+static __inline void GAM_vSetSectorActivity(HIE_tdxHandleToSuperObject hSector, signed char cActivity)
 {
     int i;
     SECT_tdxHandleOfElementLstActivityInteraction hActivityList;
@@ -52,7 +52,7 @@ __inline void GAM_vSetSectorActivity(HIE_tdxHandleToSuperObject hSector, signed 
         SECT_fn_cSetWantedActivity(hActivityList->hPointerOfSectorSO, cActivity);
 }
 
-__inline int GAM_fn_lGetNbPersoActiveInSector(SECT_tdxHandleOfSectorObject hSector)
+static __inline int GAM_fn_lGetNbPersoActiveInSector(SECT_tdxHandleOfSectorObject hSector)
 {
     SECT_tdxHandleOfElementLstCharacter hCharList;
     int lCount;
@@ -66,7 +66,7 @@ __inline int GAM_fn_lGetNbPersoActiveInSector(SECT_tdxHandleOfSectorObject hSect
     return lCount;
 }
 
-__inline void fn_vDestructFatherSonLinksOfWorld(HIE_tdxHandleToSuperObject hWorld)
+static __inline void fn_vDestructFatherSonLinksOfWorld(HIE_tdxHandleToSuperObject hWorld)
 {
     HIE_tdxHandleToSuperObject hChild;
     HIE_tdxHandleToSuperObject hNextChild;
@@ -88,12 +88,12 @@ __inline void fn_vDestructFatherSonLinksOfWorld(HIE_tdxHandleToSuperObject hWorl
     }
 }
 
-__inline unsigned char GAM_ucTestMiscFlag(struct tdstStandardGame_* p_stGame, unsigned char ucMask)
+static __inline unsigned char GAM_ucTestMiscFlag(struct tdstStandardGame_* p_stGame, unsigned char ucMask)
 {
     return (p_stGame->ucMiscFlags & ucMask) ? 1 : 0;
 }
 
-__inline MTH_tdxReal GAM_xAbs(MTH_tdxReal x)
+static __inline MTH_tdxReal GAM_xAbs(MTH_tdxReal x)
 {
     float r;
     r = (float)fabs((double)(x));

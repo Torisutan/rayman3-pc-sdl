@@ -42,7 +42,7 @@ struct COL_tdstCollideObject_* fn_hIsThisZoneActive(HIE_tdxHandleToSuperObject _
 #define ZDX_M_ForEachZdxIndexListOfTypeInZoneSet(_ZoneType,_hZoneSet,_hZdxIndexList,_i) \
 	LST2_M_StaticForEachElementOf(&_hZoneSet->hZdxIndexList, _hZdxIndexList, _i)
 
-__inline HIE_tdxHandleToSuperObject fn_hGetChannelModule(CHN_tdxHandleToChannel _hChannel)
+static __inline HIE_tdxHandleToSuperObject fn_hGetChannelModule(CHN_tdxHandleToChannel _hChannel)
 {
     return _hChannel->hZoomSupObject ? _hChannel->hZoomSupObject : _hChannel->hSupObject;
 }

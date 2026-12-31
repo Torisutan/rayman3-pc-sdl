@@ -38,7 +38,6 @@ void MAT_fn_vInitTransformationWithNonDiagonalScale(POS_tdxHandleToPosition _hTr
 void MAT_fn_vInvert(POS_tdxHandleToPosition _hDest, POS_tdxHandleToPosition _hSource);
 void MAT_fn_vRotateVector(struct MTH3D_tdstVector_* _p_stDest, POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stSource);
 void MAT_fn_vTranslate(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stTranslation);
-void MTH4D_fn_vInvertRotationMatrix2(struct MTH4D_tdstMatrix_* _p_stDest, struct MTH4D_tdstMatrix_* _p_stSource);
 void MTH4D_fn_vMulMatrixVertexWithoutBuffer(struct MTH4D_tdstVector_* _p_stResult,
                                             struct MTH4D_tdstMatrix_* _p_stMatrix,
                                             struct MTH4D_tdstVector_* _p_stVector);
@@ -48,7 +47,7 @@ void MTH4D_fn_vMulMatrixVertexWithoutBuffer(struct MTH4D_tdstVector_* _p_stResul
 	 (_hTransform)->eType == MAT_eTransform_RotationScale || (_hTransform)->eType == MAT_eTransform_RotationZoom || \
 	 (_hTransform)->eType == MAT_eTransform_ComplexRotationScale)
 
-__inline MTH_tdxReal MTH_xMulSubMul(float _a, float _b, float _c, float _d)
+static __inline MTH_tdxReal MTH_xMulSubMul(float _a, float _b, float _c, float _d)
 {
     float _r;
     _r = _a * _b - _c * _d;

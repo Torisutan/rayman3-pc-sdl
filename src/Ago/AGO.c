@@ -23,8 +23,8 @@
 #include "GLI/Specif/PC_WaterFx.h"
 #include "SND/sound3D.h"
 
-__inline void AGO_vCrossProductVector4D(struct MTH4D_tdstVector_* p_stDst, struct MTH4D_tdstVector_* p_stA, struct MTH4D_tdstVector_* p_stB);
-__inline float AGO_xDotProductVector4D(struct MTH4D_tdstVector_* p_stA, struct MTH4D_tdstVector_* p_stB);
+static __inline void AGO_vCrossProductVector4D(struct MTH4D_tdstVector_* p_stDst, struct MTH4D_tdstVector_* p_stA, struct MTH4D_tdstVector_* p_stB);
+static __inline float AGO_xDotProductVector4D(struct MTH4D_tdstVector_* p_stA, struct MTH4D_tdstVector_* p_stB);
 
 #define EXPLOSION_SPEED MTH_M_xLongToReal(3)
 
@@ -246,7 +246,7 @@ struct MTH3D_tdstVector_ AGO_g_stMainCharacterCurrentPosition;
 unsigned int AGO_g_CurrentFrame;
 float AGO_gExtraFloatParameter;
 
-__inline void AGO_vGetMainCharacterPosition(struct MTH3D_tdstVector_* p_stPos)
+static __inline void AGO_vGetMainCharacterPosition(struct MTH3D_tdstVector_* p_stPos)
 {
     struct MTH4D_tdstVector_* p_stTrans = &MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->hGlobalMatrix->stTransformMatrix.stCol_3;
     p_stPos->xX = p_stTrans->xX;
@@ -254,7 +254,7 @@ __inline void AGO_vGetMainCharacterPosition(struct MTH3D_tdstVector_* p_stPos)
     p_stPos->xZ = p_stTrans->xZ;
 }
 
-__inline void AGO_vCrossProductVector4D(struct MTH4D_tdstVector_* p_stDst, struct MTH4D_tdstVector_* p_stA, struct MTH4D_tdstVector_* p_stB)
+static __inline void AGO_vCrossProductVector4D(struct MTH4D_tdstVector_* p_stDst, struct MTH4D_tdstVector_* p_stA, struct MTH4D_tdstVector_* p_stB)
 {
     if (p_stDst == p_stA || p_stDst == p_stB)
     {
@@ -274,7 +274,7 @@ __inline void AGO_vCrossProductVector4D(struct MTH4D_tdstVector_* p_stDst, struc
     }
 }
 
-__inline float AGO_xDotProductVector4D(struct MTH4D_tdstVector_* p_stA, struct MTH4D_tdstVector_* p_stB)
+static __inline float AGO_xDotProductVector4D(struct MTH4D_tdstVector_* p_stA, struct MTH4D_tdstVector_* p_stB)
 {
     return MTH3D_M_xDotProductVector(p_stA, p_stB);
 }

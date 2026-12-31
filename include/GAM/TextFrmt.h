@@ -66,7 +66,7 @@ void fn_vImplementChannelUpdate(HIE_tdxHandleToSuperObject _hSuperObjPerso, shor
 void fn_vImplementFirstTimeChannelCreation(MS_tdxHandleTo3dData h_Current3dData, unsigned short uwNbChannels);
 #define TFMT_MAX_WIDTHTABLEELMENT 256
 
-__inline HIE_tdxHandleToSuperObject fn_hGetChannelSuperObject(struct tdst3dData_* h_3dData, unsigned short uwChannel)
+static __inline HIE_tdxHandleToSuperObject fn_hGetChannelSuperObject(struct tdst3dData_* h_3dData, unsigned short uwChannel)
 {
     CHN_tdxHandleToChannel a_hArrayOfChannels = h_3dData->hArrayOfChannels;
     return a_hArrayOfChannels ? a_hArrayOfChannels[uwChannel].hSupObject : NULL;

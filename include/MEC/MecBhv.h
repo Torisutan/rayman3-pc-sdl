@@ -65,7 +65,7 @@ void MEC_fn_vGroundObstacleManagement(struct DNM_stDynamics* p_stDynamic, HIE_td
 void MEC_fn_vOrient(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stNormal);
 void MEC_fn_vWallObstacleManagement(struct MTH3D_tdstVector_* pstResultMove, struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* pstMove, struct MTH3D_tdstVector_* pstGroundNormal, struct MTH3D_tdstVector_* pstWallNormal, MTH_tdxReal xDT, ACP_tdxBool bAngleLimit);
 
-__inline MTH_tdxReal MEC_M_xCrossComponent(MTH_tdxReal _xA, MTH_tdxReal _xB, MTH_tdxReal _xC, MTH_tdxReal _xD)
+static __inline MTH_tdxReal MEC_M_xCrossComponent(MTH_tdxReal _xA, MTH_tdxReal _xB, MTH_tdxReal _xC, MTH_tdxReal _xD)
 {
     MTH_tdxReal _xResult;
     _xResult = _xA * _xB - _xC * _xD;

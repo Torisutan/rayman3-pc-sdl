@@ -32,7 +32,7 @@ int g_bFreeTextAfficheBlocs[30];
 struct HIE_tdstSuperObject_ *gp_SuperObjPersoGenerated[30];
 struct stInfoTextAffiche_ g_stInfoTextAffiche[30];
 
-__inline void TFMT_vInitStatus(struct stTfmtStatus_* _p_stStatus, HIE_tdxHandleToSuperObject _hSuperObjPerso, MTH_tdxReal _xScreenWidth)
+static __inline void TFMT_vInitStatus(struct stTfmtStatus_* _p_stStatus, HIE_tdxHandleToSuperObject _hSuperObjPerso, MTH_tdxReal _xScreenWidth)
 {
     OffsetObjectTable = 0;
     if (gs_hRandomHandleForTFMT == (unsigned int)-1)
@@ -51,7 +51,7 @@ __inline void TFMT_vInitStatus(struct stTfmtStatus_* _p_stStatus, HIE_tdxHandleT
     _p_stStatus->xRandomPosRadius = 0.0f;
 }
 
-__inline unsigned char fn_ucToTableElement(int _n)
+static __inline unsigned char fn_ucToTableElement(int _n)
 {
     if (_n < ' ')
         _n = 0;

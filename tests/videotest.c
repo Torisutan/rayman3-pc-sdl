@@ -6,6 +6,12 @@
 #include "bink.h"
 #include "VID/Specif/video.h"
 
+/* the path layer asks for it when it lists files, which this test does not */
+void *HMU_fn_p_vMalloc(unsigned int ulSize, unsigned char bTempMalloc)
+{
+    return malloc(ulSize);
+}
+
 int main(int argc, char *argv[])
 {
     int i, iWrong = 0;

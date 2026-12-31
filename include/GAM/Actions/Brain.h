@@ -25,7 +25,7 @@ static __inline ACP_tdxBool fn_bBrainGetWarnMechanicsFlag(MS_tdxHandleToBrain h_
 	return(h_Brain->bWarnMechanicsFlag);
 }
 
-__inline struct AI_tdstMind_ *fn_p_stBrainGetMind(MS_tdxHandleToBrain h_Brain)
+static __inline struct AI_tdstMind_ *fn_p_stBrainGetMind(MS_tdxHandleToBrain h_Brain)
 	{ return(h_Brain->p_stMind); }
 
 static __inline

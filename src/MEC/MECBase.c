@@ -34,7 +34,7 @@ int g_iNewMecaTribe = 0;
 int g_lCallCounter = 0;
 ACP_tdxBool g_bHighSpeed = FALSE;
 struct DNM_stMecReport g_stReport;
-__inline void MEC_vSetTranslation(POS_tdxHandleToPosition _hMatrix, struct MTH3D_tdstVector_* _p_stVector)
+static __inline void MEC_vSetTranslation(POS_tdxHandleToPosition _hMatrix, struct MTH3D_tdstVector_* _p_stVector)
 {
     if (_hMatrix->eType == MAT_eTransform_Identity)
         _hMatrix->eType = MAT_eTransform_Translation;

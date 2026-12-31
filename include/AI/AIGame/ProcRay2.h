@@ -84,7 +84,7 @@ int fni_CompareIntegerGreater(const void * _pv_Elem1, const void * _pv_Elem2);
 int fni_CompareIntegerLess(const void * _pv_Elem1, const void * _pv_Elem2);
 void fn_v_RotateOneWayPointLinkedToOneSPO(WP_tdhWayPoint _hWP, struct MAT_tdstTransformation_* p_Transformation);
 
-__inline MTH_tdxReal AI_xCrossComponent(MTH_tdxReal _xA, MTH_tdxReal _xB, MTH_tdxReal _xC, MTH_tdxReal _xD)
+static __inline MTH_tdxReal AI_xCrossComponent(MTH_tdxReal _xA, MTH_tdxReal _xB, MTH_tdxReal _xC, MTH_tdxReal _xD)
 {
     MTH_tdxReal _xResult;
     _xResult = _xA * _xB - _xC * _xD;

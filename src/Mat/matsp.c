@@ -30,7 +30,7 @@ static __inline void MTH4D_vScaleVector(struct MTH4D_tdstVector_* _p_stDest, str
     (_p_stDest)->xZ = _xZ; \
     (_p_stDest)->xY = _xY; \
     (_p_stDest)->xW = _xW; }
-__inline int MTH4D_bEqualVectorWithEpsilon(struct MTH4D_tdstVector_* _p_stA, struct MTH4D_tdstVector_* _p_stB, MTH_tdxReal _xEps)
+static __inline int MTH4D_bEqualVectorWithEpsilon(struct MTH4D_tdstVector_* _p_stA, struct MTH4D_tdstVector_* _p_stB, MTH_tdxReal _xEps)
 {
     return MTH_M_bEqualWithEpsilon(_p_stA->xX, _p_stB->xX, _xEps) &&
         MTH_M_bEqualWithEpsilon(_p_stA->xY, _p_stB->xY, _xEps) &&
@@ -102,7 +102,7 @@ void MTH4D_fn_vTransposeRotation(struct MTH4D_tdstMatrix_ *Mat);
     { \
         (Mat)->stCol_0.xW = (Mat)->stCol_1.xW = (Mat)->stCol_2.xW = 0.0f; \
     }
-__inline void MTH4D_M_vInvertRotationMatrix(struct MTH4D_tdstMatrix_ *MatDest, struct MTH4D_tdstMatrix_ *MatA)
+static __inline void MTH4D_M_vInvertRotationMatrix(struct MTH4D_tdstMatrix_ *MatDest, struct MTH4D_tdstMatrix_ *MatA)
 {
     if (MatDest == MatA)
         MTH4D_fn_vTransposeRotation(MatA);
@@ -110,7 +110,7 @@ __inline void MTH4D_M_vInvertRotationMatrix(struct MTH4D_tdstMatrix_ *MatDest, s
         MTH4D_fn_vInvertRotationMatrix2(MatDest, MatA);
 }
 
-__inline void MTH4D_M_vMulMatrixVector4WithoutBuffer(struct MTH4D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH4D_tdstVector_ *VectA)
+static __inline void MTH4D_M_vMulMatrixVector4WithoutBuffer(struct MTH4D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH4D_tdstVector_ *VectA)
 {
     VectDest->xX = MTH_M_xAdd3(MTH_M_xMul(MatA->stCol_0.xX, VectA->xX), MTH_M_xMul(MatA->stCol_1.xX, VectA->xY), MTH_M_xMul(MatA->stCol_2.xX, VectA->xZ));
     VectDest->xY = MTH_M_xAdd3(MTH_M_xMul(MatA->stCol_0.xY, VectA->xX), MTH_M_xMul(MatA->stCol_1.xY, VectA->xY), MTH_M_xMul(MatA->stCol_2.xY, VectA->xZ));
@@ -118,7 +118,7 @@ __inline void MTH4D_M_vMulMatrixVector4WithoutBuffer(struct MTH4D_tdstVector_ *V
     VectDest->xW = 1.0f;
 }
 
-__inline void MTH4D_M_vMulMatrixVector4(struct MTH4D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH4D_tdstVector_ *VectA)
+static __inline void MTH4D_M_vMulMatrixVector4(struct MTH4D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH4D_tdstVector_ *VectA)
 {
     struct MTH4D_tdstVector_ Vtmp;
 
@@ -126,7 +126,7 @@ __inline void MTH4D_M_vMulMatrixVector4(struct MTH4D_tdstVector_ *VectDest, stru
     MTH4D_M_vMulMatrixVector4WithoutBuffer(VectDest, MatA, &Vtmp);
 }
 
-__inline void MTH4D_M_vMulMatrixVector4NoInline(struct MTH4D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH4D_tdstVector_ *VectA)
+static __inline void MTH4D_M_vMulMatrixVector4NoInline(struct MTH4D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH4D_tdstVector_ *VectA)
 {
     struct MTH4D_tdstVector_ Vtmp;
 
@@ -134,7 +134,7 @@ __inline void MTH4D_M_vMulMatrixVector4NoInline(struct MTH4D_tdstVector_ *VectDe
     MTH4D_fn_vMulMatrixVectorWithoutBuffer(VectDest, MatA, &Vtmp);
 }
 
-__inline void MTH4D_M_vMulVectorVector(struct MTH4D_tdstVector_ *VectDest, struct MTH4D_tdstVector_ *VectA, struct MTH4D_tdstVector_ *VectB)
+static __inline void MTH4D_M_vMulVectorVector(struct MTH4D_tdstVector_ *VectDest, struct MTH4D_tdstVector_ *VectA, struct MTH4D_tdstVector_ *VectB)
 {
     VectDest->xX = MTH_M_xMul(VectA->xX, VectB->xX);
     VectDest->xY = MTH_M_xMul(VectA->xY, VectB->xY);
@@ -142,7 +142,7 @@ __inline void MTH4D_M_vMulVectorVector(struct MTH4D_tdstVector_ *VectDest, struc
     VectDest->xW = 1.0f;
 }
 
-__inline void MTH4D_M_vNegVector(struct MTH4D_tdstVector_ *VectDest, struct MTH4D_tdstVector_ *VectA)
+static __inline void MTH4D_M_vNegVector(struct MTH4D_tdstVector_ *VectDest, struct MTH4D_tdstVector_ *VectA)
 {
     VectDest->xX = MTH_M_xNeg(VectA->xX);
     VectDest->xY = MTH_M_xNeg(VectA->xY);
@@ -150,7 +150,7 @@ __inline void MTH4D_M_vNegVector(struct MTH4D_tdstVector_ *VectDest, struct MTH4
     VectDest->xW = 1.0f;
 }
 
-__inline void MTH4D_M_vScaleMatrix(struct MTH4D_tdstMatrix_ *MatDest, struct MTH3D_tdstVector_ *Scale, struct MTH4D_tdstMatrix_ *MatA)
+static __inline void MTH4D_M_vScaleMatrix(struct MTH4D_tdstMatrix_ *MatDest, struct MTH3D_tdstVector_ *Scale, struct MTH4D_tdstMatrix_ *MatA)
 {
     MTH4D_fn_vMulScalarVector(&MatDest->stCol_0, Scale->xX, &MatA->stCol_0);
     MTH4D_fn_vMulScalarVector(&MatDest->stCol_1, Scale->xY, &MatA->stCol_1);
@@ -159,7 +159,7 @@ __inline void MTH4D_M_vScaleMatrix(struct MTH4D_tdstMatrix_ *MatDest, struct MTH
     MTH4D_M_vResetW(MatDest);
 }
 
-__inline void MTH4D_M_vScaleVector(struct MTH4D_tdstVector_ *VectDest, float Coef, struct MTH4D_tdstVector_ *VectA)
+static __inline void MTH4D_M_vScaleVector(struct MTH4D_tdstVector_ *VectDest, float Coef, struct MTH4D_tdstVector_ *VectA)
 {
     VectDest->xX = MTH_M_xMul(Coef, VectA->xX);
     VectDest->xY = MTH_M_xMul(Coef, VectA->xY);
@@ -167,7 +167,7 @@ __inline void MTH4D_M_vScaleVector(struct MTH4D_tdstVector_ *VectDest, float Coe
     VectDest->xW = 1.0f;
 }
 
-__inline void MTH4D_M_vSetVectorElements(struct MTH4D_tdstVector_ *VectDest, MTH_tdxReal xX, MTH_tdxReal xY, MTH_tdxReal xZ, MTH_tdxReal xW)
+static __inline void MTH4D_M_vSetVectorElements(struct MTH4D_tdstVector_ *VectDest, MTH_tdxReal xX, MTH_tdxReal xY, MTH_tdxReal xZ, MTH_tdxReal xW)
 {
     VectDest->xX = xX;
     VectDest->xY = xY;
@@ -176,7 +176,7 @@ __inline void MTH4D_M_vSetVectorElements(struct MTH4D_tdstVector_ *VectDest, MTH
 }
 
 
-__inline void MAT_vSetS(struct MTH4D_tdstVector_* d, MTH_tdxReal x, MTH_tdxReal y, MTH_tdxReal z) { d->xX=x; d->xY=y; d->xZ=z; d->xW=1.0f; }
+static __inline void MAT_vSetS(struct MTH4D_tdstVector_* d, MTH_tdxReal x, MTH_tdxReal y, MTH_tdxReal z) { d->xX=x; d->xY=y; d->xZ=z; d->xW=1.0f; }
 
 void MAT_fn_vApplyOnVertex(struct MTH3D_tdstVector_ *VectDest, POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_ *VectA)
 {
@@ -450,7 +450,7 @@ void MAT_fn_vTranslate(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVec
     }
 }
 
-__inline void MTH4D_M_vMulMatrixVector4Buffered(struct MTH4D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH4D_tdstVector_ *VectA)
+static __inline void MTH4D_M_vMulMatrixVector4Buffered(struct MTH4D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH4D_tdstVector_ *VectA)
 {
     if (VectA == VectDest)
     {
@@ -467,38 +467,38 @@ __inline void MTH4D_M_vMulMatrixVector4Buffered(struct MTH4D_tdstVector_ *VectDe
         MTH4D_M_vCopyMatrixWithoutTranslation(&(_hDest)->stTransformMatrix, &(_hSource)->stTransformMatrix); \
         (_hDest)->stScaleVector = (_hSource)->stScaleVector; \
     }
-__inline ACP_tdxBool MTH4D_M_bIsUniform(struct MTH4D_tdstVector_ *VectA, float Eps)
+static __inline ACP_tdxBool MTH4D_M_bIsUniform(struct MTH4D_tdstVector_ *VectA, float Eps)
 {
     if (MTH_M_bEqualWithEpsilon(VectA->xX, VectA->xY, Eps) && MTH_M_bEqualWithEpsilon(VectA->xX, VectA->xZ, Eps))
         return 1;
     else
         return 0;
 }
-__inline void MTH4D_M_vAddVector(struct MTH4D_tdstVector_ *VectDest, struct MTH4D_tdstVector_ *VectA, struct MTH4D_tdstVector_ *VectB)
+static __inline void MTH4D_M_vAddVector(struct MTH4D_tdstVector_ *VectDest, struct MTH4D_tdstVector_ *VectA, struct MTH4D_tdstVector_ *VectB)
 {
     VectDest->xX = MTH_M_xAdd(VectA->xX, VectB->xX);
     VectDest->xY = MTH_M_xAdd(VectA->xY, VectB->xY);
     VectDest->xZ = MTH_M_xAdd(VectA->xZ, VectB->xZ);
     VectDest->xW = 1.0f;
 }
-__inline void MTH4D_M_vCopyMatrixWithoutTranslation(struct MTH4D_tdstMatrix_ *MatDest, struct MTH4D_tdstMatrix_ *MatA)
+static __inline void MTH4D_M_vCopyMatrixWithoutTranslation(struct MTH4D_tdstMatrix_ *MatDest, struct MTH4D_tdstMatrix_ *MatA)
 {
     MatDest->stCol_0 = MatA->stCol_0;
     MatDest->stCol_1 = MatA->stCol_1;
     MatDest->stCol_2 = MatA->stCol_2;
 }
-__inline void MTH4D_M_vCopyVector(struct MTH4D_tdstVector_ *VectDest, struct MTH4D_tdstVector_ *VectA)
+static __inline void MTH4D_M_vCopyVector(struct MTH4D_tdstVector_ *VectDest, struct MTH4D_tdstVector_ *VectA)
 {
     *VectDest = *VectA;
 }
-__inline void MTH4D_M_vCopyMatrix(struct MTH4D_tdstMatrix_ *MatDest, struct MTH4D_tdstMatrix_ *MatA)
+static __inline void MTH4D_M_vCopyMatrix(struct MTH4D_tdstMatrix_ *MatDest, struct MTH4D_tdstMatrix_ *MatA)
 {
     MatDest->stCol_0 = MatA->stCol_0;
     MatDest->stCol_1 = MatA->stCol_1;
     MatDest->stCol_2 = MatA->stCol_2;
     MatDest->stCol_3 = MatA->stCol_3;
 }
-__inline void MTH4D_M_vMulMatrixMatrix(struct MTH4D_tdstMatrix_ *MatDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH4D_tdstMatrix_ *MatB)
+static __inline void MTH4D_M_vMulMatrixMatrix(struct MTH4D_tdstMatrix_ *MatDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH4D_tdstMatrix_ *MatB)
 {
     if (MatDest == MatA || MatDest == MatB)
     {
@@ -510,7 +510,7 @@ __inline void MTH4D_M_vMulMatrixMatrix(struct MTH4D_tdstMatrix_ *MatDest, struct
     else
         MTH4D_fn_vSpecializedMulMatrixMatrixWithoutBuffer(MatDest, MatA, MatB);
 }
-__inline void MTH4D_M_vMulMatrixVertex4(struct MTH4D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH4D_tdstVector_ *VectA)
+static __inline void MTH4D_M_vMulMatrixVertex4(struct MTH4D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH4D_tdstVector_ *VectA)
 {
     if (VectA == VectDest)
     {
@@ -883,7 +883,7 @@ void MTH4D_fn_vMulMatrixVertexWithoutBuffer(struct MTH4D_tdstVector_ *_p_stResul
 }
 
 
-__inline void MTH4D_vSetScaleAndGet(struct MTH4D_tdstVector_* _p_stDest, MTH_tdxReal * _p_xX, MTH_tdxReal * _p_xY, MTH_tdxReal * _p_xZ, MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ)
+static __inline void MTH4D_vSetScaleAndGet(struct MTH4D_tdstVector_* _p_stDest, MTH_tdxReal * _p_xX, MTH_tdxReal * _p_xY, MTH_tdxReal * _p_xZ, MTH_tdxReal _xX, MTH_tdxReal _xY, MTH_tdxReal _xZ)
 {
     *_p_xX = _xX;
     _p_stDest->xX = *_p_xX;
@@ -894,13 +894,13 @@ __inline void MTH4D_vSetScaleAndGet(struct MTH4D_tdstVector_* _p_stDest, MTH_tdx
     _p_stDest->xW = 1.0f;
 }
 
-__inline void MTH4D_vSetZoom(struct MTH4D_tdstVector_* _p_stDest, MTH_tdxReal _xZoom)
+static __inline void MTH4D_vSetZoom(struct MTH4D_tdstVector_* _p_stDest, MTH_tdxReal _xZoom)
 {
     _p_stDest->xZ = _p_stDest->xY = _p_stDest->xX = _xZoom;
     _p_stDest->xW = 1.0f;
 }
 
-__inline void MTH4D_M_vScaleMatrixB(struct MTH4D_tdstMatrix_ *MatDest, struct MTH4D_tdstVector_ *Scale, struct MTH4D_tdstMatrix_ *MatA)
+static __inline void MTH4D_M_vScaleMatrixB(struct MTH4D_tdstMatrix_ *MatDest, struct MTH4D_tdstVector_ *Scale, struct MTH4D_tdstMatrix_ *MatA)
 {
     MTH4D_fn_vMulScalarVector(&MatDest->stCol_0, Scale->xX, &MatA->stCol_0);
     MTH4D_fn_vMulScalarVector(&MatDest->stCol_1, Scale->xY, &MatA->stCol_1);

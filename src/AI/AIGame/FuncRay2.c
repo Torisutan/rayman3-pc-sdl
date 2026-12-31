@@ -27,11 +27,11 @@
 #define AI_FR2_xNormEpsilon (1.0e-9f)
 #define C_ucTypeNone 255        /* no kind of zone */
 
-__inline MTH_tdxReal MTH_M_xSqrNorm3(MTH_tdxReal _x, MTH_tdxReal _y, MTH_tdxReal _z) { return _x * _x + _y * _y + _z * _z; }
+static __inline MTH_tdxReal MTH_M_xSqrNorm3(MTH_tdxReal _x, MTH_tdxReal _y, MTH_tdxReal _z) { return _x * _x + _y * _y + _z * _z; }
 
-__inline MTH_tdxReal MTH_xCross(float _a, float _b, float _c, float _d) { float _r; _r = _a * _b - _c * _d; return _r; }
+static __inline MTH_tdxReal MTH_xCross(float _a, float _b, float _c, float _d) { float _r; _r = _a * _b - _c * _d; return _r; }
 
-__inline unsigned char fn_ucIsMaskedMiscFlag(MS_tdxHandleToStandardGame _hStdGame) { return (unsigned char)((_hStdGame->ucMiscFlags & GAM_C_DesactivateAtAll) ? 1 : 0); }
+static __inline unsigned char fn_ucIsMaskedMiscFlag(MS_tdxHandleToStandardGame _hStdGame) { return (unsigned char)((_hStdGame->ucMiscFlags & GAM_C_DesactivateAtAll) ? 1 : 0); }
 
 void fn_vInitDistanceAct(void)
 {

@@ -32,7 +32,7 @@ int g_lSoundVolumeLineAmbiance = -1;
 int g_lSoundVolumeLineMenu = -1;
 int ga_pstBlockEventSlotMemory[10];
 
-__inline HIE_tdxHandleToSuperObject fn_hGetActorInline(int s32_ObjectId)
+static __inline HIE_tdxHandleToSuperObject fn_hGetActorInline(int s32_ObjectId)
 {
     HIE_tdxHandleToSuperObject h_Object;
     HIE_tdxHandleToSuperObject h_Answer;

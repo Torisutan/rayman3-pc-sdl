@@ -58,7 +58,7 @@ void __cdecl fn_vBuildVectorForAffectOperator(unsigned char ucXYZflag, struct td
 
 HIE_tdxHandleToSuperObject g_hCurrentSuperObjPerso = NULL;
 
-__inline MTH_tdxReal MTH_xAbsInPlace(MTH_tdxReal xValue)
+static __inline MTH_tdxReal MTH_xAbsInPlace(MTH_tdxReal xValue)
 {
     xValue = (float)fabs((double)(xValue));
     return xValue;

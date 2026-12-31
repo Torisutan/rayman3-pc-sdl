@@ -74,7 +74,7 @@ ACP_tdxBool bViewingInMirror;
 MTH_tdxReal g_xPercent;
 struct HIE_tdstSuperObject_* gd_hFixSPO[32];
 
-__inline void HIE_fn_vFastPS2PopMatrix(void)
+static __inline void HIE_fn_vFastPS2PopMatrix(void)
 {
     if (PS2_MatStackIndex)
     {
@@ -85,7 +85,7 @@ __inline void HIE_fn_vFastPS2PopMatrix(void)
     }
 }
 
-__inline void HIE_fn_vSendCharacterModuleToViewPortPS2(GLD_tdxHandleToViewportAttributes _hVpt, HIE_tdxHandleToSuperObject _hSprObj, int _DrawMask)
+static __inline void HIE_fn_vSendCharacterModuleToViewPortPS2(GLD_tdxHandleToViewportAttributes _hVpt, HIE_tdxHandleToSuperObject _hSprObj, int _DrawMask)
 {
     MTH_tdxReal xAlpha;
     MTH_tdxReal xLevel;

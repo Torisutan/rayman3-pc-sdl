@@ -13,7 +13,8 @@ Direct3D calls as the original.
 
 - Done: complete program, current compilers, SDL3, FFmpeg for the videos, a table of entry points for renderers
 - In work: own renderers, OpenGL 3.3 and Vulkan 1.3 (`Renderer=OpenGL3` or `Renderer=Vulkan` in `Ubi.ini`, or Alt+F11 in the game); Direct3D 8 is still the default
-- Next: Linux, 64-bit
+- In work: Linux (32 bits); it starts and shows the title screen, levels are not tested yet
+- Next: 64-bit
 
 Plan, findings and state: [docs/PLAN.md](docs/PLAN.md). Current work and counts: [docs/LOOP.md](docs/LOOP.md). Renderer: [docs/RENDERER.md](docs/RENDERER.md). Bugs of the original engine: [docs/BUGS.md](docs/BUGS.md). Errors of the
 decompilation: [docs/DECOMP_ERRORS.md](docs/DECOMP_ERRORS.md).

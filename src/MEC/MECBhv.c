@@ -39,12 +39,12 @@ MTH_tdxReal g_xZWater = MTH_C_ZERO;
 int lZWaterValidity = 0;
 struct MTH3D_tdstVector_ g_stFirstMove;
 
-__inline ACP_tdxBool MEC_fn_bIsNullVectorWithEps(struct MTH3D_tdstVector_* p_stVector, MTH_tdxReal xEps)
+static __inline ACP_tdxBool MEC_fn_bIsNullVectorWithEps(struct MTH3D_tdstVector_* p_stVector, MTH_tdxReal xEps)
 {
     return (MTH_xAbs(p_stVector->xX) < xEps) && (MTH_xAbs(p_stVector->xY) < xEps) && (MTH_xAbs(p_stVector->xZ) < xEps);
 }
 
-__inline void MEC_fn_vCrossProductVector(struct MTH3D_tdstVector_* p_stDest, struct MTH3D_tdstVector_* p_stA, struct MTH3D_tdstVector_* p_stB)
+static __inline void MEC_fn_vCrossProductVector(struct MTH3D_tdstVector_* p_stDest, struct MTH3D_tdstVector_* p_stA, struct MTH3D_tdstVector_* p_stB)
 {
     MTH3D_M_vCrossProductVectorWithoutBuffer(p_stDest, p_stA, p_stB);
 }
