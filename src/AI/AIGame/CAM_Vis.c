@@ -19,7 +19,7 @@
 #include "AI/AIBase/Specif/ActTable.h"
 #include "PLD.h"
 
-#define CONSTANT_NOBETTERPOS	(CAM_g_stCameraConstants.wFlags & 0x0020)
+#define CONSTANT_NOBETTERPOS	(CAM_g_stCameraConstants.wFlags & CAM_C_wConstants_NoBetterPos)
 
 unsigned short guw_NbVectorArrayCpt = 0;
 
@@ -34,9 +34,9 @@ struct tdstInternalStructurCineinfo_ gst_Ideal;
 tdst_PosPound gast_VectorArrayCpt[256];
 
 #define C_mode_MUSTGO					2
-#define CONSTANT_NODISTVIS		(CAM_g_stCameraConstants.wFlags & 0x0040)
+#define CONSTANT_NODISTVIS		(CAM_g_stCameraConstants.wFlags & CAM_C_wConstants_NoDistVis)
 
-#define CONSTANT_FORCEBESTPOS	(CAM_g_stCameraConstants.wFlags & 0x0004)
+#define CONSTANT_FORCEBESTPOS	(CAM_g_stCameraConstants.wFlags & CAM_C_wConstants_ForceBestPos)
 #define C_mode_FAILURE					4
 #define C_mode_MORE_CORRECT				8
 #define C_mode_MUSTSEE					1

@@ -23,9 +23,15 @@ struct _tdstCheapCharacter {
     signed char cActivity;
 };
 
+#define C_ulMaxCheapCharacters 40
+
+/* cTestMode: which characters are switched off */
+#define C_cTestClosest  0x01
+#define C_cTestFurthest 0x02
+
 struct _tdstCheapCharacterList {
     struct HIE_tdstSuperObject_* pReferenceObject;
-    struct _tdstCheapCharacter List[40];
+    struct _tdstCheapCharacter List[C_ulMaxCheapCharacters];
     unsigned int NumberOfCheapCharacter;
     unsigned int MaxNumberOfCheapCharacter;
     unsigned int lIndOfFurthestDesactivateCharacter;

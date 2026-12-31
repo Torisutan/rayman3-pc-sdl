@@ -32,7 +32,7 @@ struct tdstNodeInterpret_* fn_p_stEvalSubRoutine(struct HIE_tdstSuperObject_* p_
     ucActionReturn = p_stValue->uDummy.uParam.ucValue;
     g_ucIsInMacro--;
 
-    if ((ucActionReturn & 0x10) == 0x10)
+    if ((ucActionReturn & C_TREE_FINISHED) == C_TREE_FINISHED)
     {
         p_stMacro->p_stCurrentTree->p_stNodeInterpret = p_stMacro->p_stInitTree->p_stNodeInterpret;
         p_stValue->uDummy.uParam.lValue = 0;

@@ -1073,13 +1073,13 @@ struct tdstNodeInterpret_* fn_p_stSortArray(struct HIE_tdstSuperObject_* p_Super
     if (lNbElements > p_stArray->ucMaxSize)
         lNbElements = p_stArray->ucMaxSize;
     switch (p_stArray->eType) {
-    case 5:
+    case eDsgVarType_Integer:
         if (lType)
             p_fnCompare = fni_CompareIntegerGreater;
         else
             p_fnCompare = fni_CompareIntegerLess;
         break;
-    case 7:
+    case eDsgVarType_Float:
         if (lType)
             p_fnCompare = fni_CompareFloatGreater;
         else
@@ -1137,7 +1137,7 @@ struct tdstNodeInterpret_* fn_p_stSetZDxSize(struct HIE_tdstSuperObject_* p_Supe
     if (hGeoObj) {
         switch (eProcedureId) {
         case eProc_SetZDMSizeSphere:
-            if (*hGeoObj->d_xListOfElementsTypes == 7) {
+            if (*hGeoObj->d_xListOfElementsTypes == GEO_C_xElementSpheres) {
                 p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
                 xRadius = M_GetSetParam_xValue(&stParam);
                 COL_vSetRadiusOfIndexedSphere(hGeoObj, 0, 0, xRadius);

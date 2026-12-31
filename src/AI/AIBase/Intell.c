@@ -289,7 +289,7 @@ struct tdstNodeInterpret_* fn_p_stEvalFamilyRef(struct HIE_tdstSuperObject_* p_S
 
 struct tdstNodeInterpret_* fn_p_stEvalEndOfTree(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    p_stValue->uDummy.uParam.lValue = 16;
+    p_stValue->uDummy.uParam.lValue = C_TREE_FINISHED;
     p_stValue->eType = E_vt_MetaActionReturn;
     return p_stTree;
 }

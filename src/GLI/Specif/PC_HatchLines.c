@@ -10,7 +10,8 @@
 #include "GLI/Specif/PC_DrawBuf.h"
 #include "GLI/Specif/PC_ShadowVol.h"
 
-#define C_HatchNoiseSize 2052
+#define C_HatchNoiseMask 0x7ff
+#define C_HatchNoiseSize (C_HatchNoiseMask + 1 + 4)
 
 float        *GLI_g_d_xHatchNoise;
 float         GLI_g_xHatchNoiseXY;
@@ -35,7 +36,7 @@ void GLI_vCreateHatchNoise(void)
 
 long GLI_lGetHatchNoiseIndex(float xU, float xV)
 {
-    return (long)((xU * 1.5f + xV * 3.0f) * 1024.0f) & 0x7ff;
+    return (long)((xU * 1.5f + xV * 3.0f) * 1024.0f) & C_HatchNoiseMask;
 }
 
 unsigned char GLI_ucIsHatchCrossingEdge(float xU, struct MTH2D_tdstVector_ *p_stUV1, struct MTH2D_tdstVector_ *p_stUV2)

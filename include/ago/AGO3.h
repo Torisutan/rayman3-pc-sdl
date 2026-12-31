@@ -16,6 +16,10 @@
 #define AGO3_C_dwComboIsShown  2
 #define AGO3_C_dwComboLeaves   3
 
+#define AGO3_C_ulFistSmokeSprites 50
+#define AGO3_C_ulFistWaveSprites 64
+#define AGO3_C_ulSwirlingBubbles 512
+
 struct AGO3_Part {
     ~AGO3_Part(void) {}
     float m_fCreationTime;
@@ -139,7 +143,7 @@ struct AGO3_WaveEnvelopedFist : AGO3_Part {
     unsigned int m_a_ulFirstFree[2];
     unsigned int m_a_ulFirstSet[2];
     unsigned int m_a_ulColor[2];
-    AGO3_WEF_SpriteData m_stSprite[2][64];
+    AGO3_WEF_SpriteData m_stSprite[2][AGO3_C_ulFistWaveSprites];
     static int m_hHandle;
     void Display(GLD_tdstViewportAttributes_* hVp);
     void Process(void);
@@ -307,7 +311,7 @@ struct AGO3_SwirlingBubbles : AGO3_Part {
     unsigned int m_ulFirstSet;
     int m_bAlive;
     int m_bGenerationInProgress;
-    AGO3_SB_SpriteData m_stSprite[512];
+    AGO3_SB_SpriteData m_stSprite[AGO3_C_ulSwirlingBubbles];
     void Display(GLD_tdstViewportAttributes_* hVp);
     void Process(void);
     static int m_hHandle;
@@ -427,7 +431,7 @@ struct AGO3_WaveEnvelopedFist2 : AGO3_Part {
     unsigned int m_a_ulFirstFree[2];
     unsigned int m_a_ulFirstSet[2];
     unsigned int m_a_ulColor[2];
-    AGO3_WEF_SpriteData m_stSprite[2][64];
+    AGO3_WEF_SpriteData m_stSprite[2][AGO3_C_ulFistWaveSprites];
     static int m_hHandle;
     void Display(GLD_tdstViewportAttributes_* hVp);
     void Process(void);
@@ -531,7 +535,6 @@ struct AGO3_GrowingUVAnimatedFireBallMoving : AGO3_Part {
     void Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fParameter);
 };
 
-#define AGO3_C_ulFistSmokeSprites 50
 
 struct AGO3_FistSmoke : AGO3_Part {
     float m_fMainSize;

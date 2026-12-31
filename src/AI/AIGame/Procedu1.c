@@ -658,7 +658,7 @@ struct tdstNodeInterpret_* fn_p_stBatchSetPersoAtModulePosition(struct HIE_tdstS
         return fn_p_stSwapNextParameter(p_stTree);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     p_stBatchOrder->u.SetPersoAtModPos.stShift = M_GetSetParam_stVectorValue(&stParam);
-    p_stBatchOrder->ucBatchOrderType = 0;
+    p_stBatchOrder->ucBatchOrderType = AI_C_ucBatchPersoAtModule;
     AI_gs_uwNbrBatchOrder++;
     return p_stTree;
 }
@@ -682,7 +682,7 @@ struct tdstNodeInterpret_* fn_p_stBatchSetPersoOrientation(struct HIE_tdstSuperO
     p_stBatchOrder->u.SetPersoOrientation.stProposedAxis = M_GetSetParam_stVectorValue(&stParam);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     p_stBatchOrder->u.SetPersoOrientation.uwMode = M_GetSetParam_uwValue(&stParam);
-    p_stBatchOrder->ucBatchOrderType = 1;
+    p_stBatchOrder->ucBatchOrderType = AI_C_ucBatchPersoOrientation;
     AI_gs_uwNbrBatchOrder++;
     return p_stTree;
 }
@@ -701,7 +701,7 @@ struct tdstNodeInterpret_* fn_p_stBatchSynchroPersoWithPerso(struct HIE_tdstSupe
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     p_stBatchOrder->u.SetPersoAtModPos.hRefPerso = fn_h_StandardGameGetSuperObject(M_GetSetParam_p_stEngineObjValue(&stParam)->h_StandardGame);
     p_stBatchOrder->u.SetPersoAtModPos.ucRefChannel = 0xff;
-    p_stBatchOrder->ucBatchOrderType = 2;
+    p_stBatchOrder->ucBatchOrderType = AI_C_ucBatchPersoWithPerso;
     AI_gs_uwNbrBatchOrder++;
     return p_stTree;
 }
@@ -713,13 +713,13 @@ void AI_vBatchProccessOrder(void)
     for (uwCpt = 0; uwCpt < AI_gs_uwNbrBatchOrder; uwCpt++) {
         p_stBatchOrder = &AI_gs_a_stBatchSetPersoTab[uwCpt];
         switch (p_stBatchOrder->ucBatchOrderType) {
-        case 0:
+        case AI_C_ucBatchPersoAtModule:
             AI_vProcessSetPersoAtModulePosition(p_stBatchOrder);
             break;
-        case 1:
+        case AI_C_ucBatchPersoOrientation:
             AI_vProcessSetPersoOrientation(p_stBatchOrder);
             break;
-        case 2:
+        case AI_C_ucBatchPersoWithPerso:
             AI_vProcessSetPersoWithPerso(p_stBatchOrder);
             break;
         }
@@ -2928,22 +2928,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stReadAnalogJoystickMario(
             }
             if (!bCancelKeyboardInertia)
             {
-                switch (iDeltaFrame)
-                {
-                case 1:
-                    xTmp = xKeyboardInertia;
-                    break;
-                case 2:
-                    xTmp = MTH_M_xMul(xKeyboardInertia, xKeyboardInertia);
-                    break;
-                case 3:
-                    xTmp = MTH_M_xMul(MTH_M_xMul(xKeyboardInertia, xKeyboardInertia), xKeyboardInertia);
-                    break;
-                default:
-                    xTmp = MTH_M_xMul(xKeyboardInertia, xKeyboardInertia);
-                    xTmp = MTH_M_xMul(xTmp, xTmp);
-                    break;
-                }
+                xTmp = fn_xPowerOfFrames(xKeyboardInertia, iDeltaFrame >= 1 && iDeltaFrame <= 3 ? iDeltaFrame : 4);
                 xKeyXValue = MTH_M_xAdd(MTH_M_xMul(MTH_M_xSub(s_xPrevKeyXValue[ucPadNumber], xKeyXValue), xTmp), xKeyXValue);
                 xKeyYValue = MTH_M_xAdd(MTH_M_xMul(MTH_M_xSub(s_xPrevKeyYValue[ucPadNumber], xKeyYValue), xTmp), xKeyYValue);
             }
@@ -3022,22 +3007,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stReadAnalogJoystickMario(
         }
         if ( MTH_M_bGreaterZero(xJoystickInertia) )
         {
-            switch (iDeltaFrame)
-            {
-            case 1:
-                xTmp = xJoystickInertia;
-                break;
-            case 2:
-                xTmp = MTH_M_xMul(xJoystickInertia, xJoystickInertia);
-                break;
-            case 3:
-                xTmp = MTH_M_xMul(MTH_M_xMul(xJoystickInertia, xJoystickInertia), xJoystickInertia);
-                break;
-            default:
-                xTmp = MTH_M_xMul(xJoystickInertia, xJoystickInertia);
-                xTmp = MTH_M_xMul(xTmp, xTmp);
-                break;
-            }
+            xTmp = fn_xPowerOfFrames(xJoystickInertia, iDeltaFrame >= 1 && iDeltaFrame <= 3 ? iDeltaFrame : 4);
             xAnalogForce = MTH_M_xAdd(MTH_M_xMul(MTH_M_xSub(xOldAnalogForce, xTrueAnalogForce), xTmp), xTrueAnalogForce);
             if ( MTH_M_bGreater(MTH_M_xSub(xAnalogForce, xTrueAnalogForce), xCenterValue) )
             {
@@ -3646,7 +3616,6 @@ struct tdstNodeInterpret_* fn_p_stTemporalChangeSighting(struct HIE_tdstSuperObj
 	struct MTH3D_tdstVector_ stTmpV1;
 	MTH_tdxReal xValue;
 	MTH_tdxReal xScalar;
-	MTH_tdxReal xTmp;
 	MS_tdxHandleToDynam hDynam;
 	unsigned long ulCurrentBits;
 	struct MAT_tdstTransformation_* hMatrix;
@@ -3669,30 +3638,7 @@ struct tdstNodeInterpret_* fn_p_stTemporalChangeSighting(struct HIE_tdstSuperObj
 		xScalar = xValue;
 	else
 	{
-		switch (MTH_M_xRealToLong((float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime / (g_stEngineStructure.stEngineTimer.xFrameLength * 1000.0f) + 0.5f))
-		{
-		case 1:
-			xScalar = xValue;
-			break;
-		case 2:
-			xScalar = xValue * xValue;
-			break;
-		case 3:
-			xScalar = xValue * xValue * xValue;
-			break;
-		case 4:
-			xTmp = xValue * xValue;
-			xScalar = xTmp * xTmp;
-			break;
-		case 5:
-			xTmp = xValue * xValue;
-			xScalar = xTmp * xTmp * xValue;
-			break;
-		default:
-			xTmp = xValue * xValue * xValue;
-			xScalar = xTmp * xTmp;
-			break;
-		}
+		xScalar = fn_xPowerOfFrames(xValue, MTH_M_xRealToLong((float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime / (g_stEngineStructure.stEngineTimer.xFrameLength * 1000.0f) + 0.5f));
 	}
 	MTH3D_M_vSubVector(&stT, &stTmpV0, &stVect);
 	MTH3D_M_vMulScalarVector(&stT, xScalar, &stT);

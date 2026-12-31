@@ -108,7 +108,7 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 | distinct errors of the current MSVC | 801 | 0 |
 | maths functions that differ from the original | 0 | 0 |
 | functions called without a declaration | 194 | 0 |
-| raw values | 1464 | 219 |
+| raw values | 1464 | 116 |
 <!-- end -->
 
 ## Next files
@@ -116,16 +116,16 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 <!-- files -->
 | File | Left | Most of it |
 |---|---|---|
-| `src/AI/AIGame/Procedu1.c` | 15 | 15 raw values, 0 generic |
-| `src/Ago/AGO3.cpp` | 14 | 14 raw values, 0 generic |
-| `src/GLI/Specif/PC_DrawBuf.c` | 14 | 14 raw values, 0 generic |
-| `src/AI/AIGame/Function.c` | 13 | 13 raw values, 0 generic |
-| `src/GLI/WatrPlan.c` | 12 | 12 raw values, 0 generic |
-| `src/AI/AIGame/Procedur.c` | 10 | 10 raw values, 0 generic |
-| `src/AI/AIGame/CAM_Proc.c` | 9 | 9 raw values, 0 generic |
 | `src/MOR/specif/morph.c` | 9 | 9 raw values, 0 generic |
 | `src/MNC/Specif/PC_CD.c` | 8 | 8 raw values, 0 generic |
+| `src/AI/AIGame/Function.c` | 6 | 6 raw values, 0 generic |
 | `src/AI/AIGame/Keyword.c` | 6 | 6 raw values, 0 generic |
 | `src/GAM/Actions/CollSet.c` | 5 | 5 raw values, 0 generic |
 | `src/GAM/specif/PC/Demos.c` | 5 | 5 raw values, 0 generic |
+| `src/MTH/MTH_fopt.c` | 5 | 5 raw values, 0 generic |
+| `src/PLD/pld_call.c` | 5 | 5 raw values, 0 generic |
+| `src/SND/sndactor.cpp` | 5 | 5 raw values, 0 generic |
+| `src/rm3/Specif/PC_gameitf.c` | 5 | 5 raw values, 0 generic |
+| `src/Ago/AGO3.cpp` | 4 | 4 raw values, 0 generic |
+| `src/GLI/Specif/PC_FireFx.cpp` | 4 | 4 types defined in .c files, 0 generic |
 <!-- end -->

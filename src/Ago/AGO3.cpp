@@ -51,16 +51,17 @@ static const int AGO3_C_HUShape[25] =
 extern "C" float* p_fCosTable = AGO2_g_pfCosTable;
 
 /* the table has 512 values for 2 pi */
+#define AGO3_C_iCosTableMask 0x1ff
 #define AGO3_C_xAngleToIndex 81.48733f
 
 inline float AGO3_xFastSin(float xAngle)
 {
-    return p_fCosTable[(int)(xAngle * AGO3_C_xAngleToIndex) & 0x1ff];
+    return p_fCosTable[(int)(xAngle * AGO3_C_xAngleToIndex) & AGO3_C_iCosTableMask];
 }
 
 inline float AGO3_xFastCos(float xAngle)
 {
-    return p_fCosTable[((int)(xAngle * AGO3_C_xAngleToIndex) + 0x80) & 0x1ff];
+    return p_fCosTable[((int)(xAngle * AGO3_C_xAngleToIndex) + (AGO3_C_iCosTableMask + 1) / 4) & AGO3_C_iCosTableMask];
 }
 
 
@@ -725,7 +726,7 @@ void AGO3_WaveEnvelopedFist::Display(GLD_tdstViewportAttributes_* hVp)
                 if (pSpriteData->fTransparency <= 0.0f)
                 {
                     m_a_ulNbAGOs[ulFist]--;
-                    m_a_ulFirstSet[ulFist] = (m_a_ulFirstSet[ulFist] + 1) & 0x3f;
+                    m_a_ulFirstSet[ulFist] = (m_a_ulFirstSet[ulFist] + 1) & (AGO3_C_ulFistWaveSprites - 1);
                     pSpriteData->fTransparency = 0.0f;
                 }
                 else
@@ -922,7 +923,7 @@ void AGO3_WaveEnvelopedFist2::Display(GLD_tdstViewportAttributes_* hVp)
                 if (pSpriteData->fTransparency <= 0.0f)
                 {
                     m_a_ulNbAGOs[ulFist]--;
-                    m_a_ulFirstSet[ulFist] = (m_a_ulFirstSet[ulFist] + 1) & 0x3f;
+                    m_a_ulFirstSet[ulFist] = (m_a_ulFirstSet[ulFist] + 1) & (AGO3_C_ulFistWaveSprites - 1);
                 }
                 else
                 {
@@ -2259,9 +2260,9 @@ void AGO3_SwirlingBubbles::Process(void)
             MTH3D_M_vCopyVector(&stPosition, (MTH3D_tdstVector_*)&m_Position);
         }
         ulNbNewBubbles = ulNbRaws * 4;
-        if (m_ulNbBubbles + ulNbNewBubbles >= 0x200)
+        if (m_ulNbBubbles + ulNbNewBubbles >= AGO3_C_ulSwirlingBubbles)
         {
-            m_ulFirstSet = (m_ulFirstSet + ulNbNewBubbles) & 0x1ff;
+            m_ulFirstSet = (m_ulFirstSet + ulNbNewBubbles) & (AGO3_C_ulSwirlingBubbles - 1);
             m_ulNbBubbles -= ulNbNewBubbles;
         }
         while (ulNbRaws--)
@@ -2298,7 +2299,7 @@ void AGO3_SwirlingBubbles::Process(void)
                 pSpriteData->fSize = 0.04f * FLOAT_RANGED_RANDOM(0.5f, 2.0f);
                 pSpriteData->fDelay = 1.0f;
                 pSpriteData->fTimeBeforeDeath = 10.0f;
-                m_ulFirstFree = (m_ulFirstFree + 1) & 0x1ff;
+                m_ulFirstFree = (m_ulFirstFree + 1) & (AGO3_C_ulSwirlingBubbles - 1);
                 m_ulNbBubbles++;
             }
             for (ulBubble = 0; ulBubble < 1; ulBubble++)
@@ -2313,7 +2314,7 @@ void AGO3_SwirlingBubbles::Process(void)
                 pSpriteData->fSize = 0.04f * FLOAT_RANGED_RANDOM(0.5f, 2.0f);
                 pSpriteData->fDelay = 1.0f;
                 pSpriteData->fTimeBeforeDeath = 10.0f;
-                m_ulFirstFree = (m_ulFirstFree + 1) & 0x1ff;
+                m_ulFirstFree = (m_ulFirstFree + 1) & (AGO3_C_ulSwirlingBubbles - 1);
                 m_ulNbBubbles++;
             }
             if (m_bGenerationInProgress & ulNbRaws)
@@ -2339,9 +2340,9 @@ void AGO3_SwirlingBubbles::Process(void)
             pSpriteData->fTimeBeforeDeath -= g_fTimeDifference;
             if (pSpriteData->fTimeBeforeDeath <= 0.0)
             {
-                m_ulFirstSet = (m_ulFirstSet + 1) & 0x200;
+                m_ulFirstSet = (m_ulFirstSet + 1) & AGO3_C_ulSwirlingBubbles;   /* BUGS.md#106 */
                 m_ulNbBubbles--;
-                ulBubble = (ulBubble + 1) & 0x1ff;
+                ulBubble = (ulBubble + 1) & (AGO3_C_ulSwirlingBubbles - 1);
                 pSpriteData = &m_stSprite[ulBubble];
             }
             else
@@ -2354,7 +2355,7 @@ void AGO3_SwirlingBubbles::Process(void)
                 pSpriteData->stPosition.xX += FLOAT_RANGED_RANDOM(-0.02f, 0.02f) + pSpriteData->stDirection.xX * fBackwardMultiplier;
                 pSpriteData->stPosition.xY += FLOAT_RANGED_RANDOM(-0.02f, 0.02f) + pSpriteData->stDirection.xY * fBackwardMultiplier;
                 pSpriteData->stPosition.xZ += (1.0f - fDelay) * g_fTimeDifference + pSpriteData->stDirection.xZ * fBackwardMultiplier + 0.1f * pSpriteData->fSize;
-                ulBubble = (ulBubble + 1) & 0x1ff;
+                ulBubble = (ulBubble + 1) & (AGO3_C_ulSwirlingBubbles - 1);
                 pSpriteData = &m_stSprite[ulBubble];
             }
         }
@@ -2374,7 +2375,7 @@ void AGO3_SwirlingBubbles::Display(GLD_tdstViewportAttributes_* hVp)
     while (ulBubble < m_ulNbBubbles)
     {
         GLI_vDrawWorldSpriteOpt((MTH3D_tdstVector_*)&pSpriteData->stPosition, m_pMat1, pSpriteData->fSize, pSpriteData->fSize, hVp, 1);
-        ulBubble2 = (ulBubble2 + 1) & 511;
+        ulBubble2 = (ulBubble2 + 1) & (AGO3_C_ulSwirlingBubbles - 1);
         ulBubble++;
         pSpriteData = &m_stSprite[ulBubble2];
     }

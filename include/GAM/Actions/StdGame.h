@@ -53,6 +53,7 @@ typedef struct tdstStandardGame_ *MS_tdxHandleToStandardGame;
 #define GAM_C_CustBitOutOfVisibility			0x00000800
 #define GAM_C_CustBitProjectile					0x00000008
 #define GAM_C_CustBitRayman						0x80000000
+#define GAM_C_CustBitRayHit						0x00000010
 #define GAM_C_CustBitShadowOnMe					0x00000200
 #define GAM_C_CustBitSoundWhenInvisible			0x00800000
 #define GAM_C_CustBitUnfreezable				0x00100000

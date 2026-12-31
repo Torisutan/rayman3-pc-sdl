@@ -299,17 +299,17 @@ extern "C" long __stdcall SND_fn_s32GetSoundHandleState(long s32_ObjectId, long 
         return -1;
     po_TypeActor = CLinkTypeActorCont::mfn_roGetInstance().mfn_poGetActorTypeFromId(s32_TypeId);
     if (po_TypeActor == NULL)
-        return 3;
+        return SND_C_lHandleNotFound;
     po_LinkActor = po_TypeActor->mfn_poGetActorFromIdInTypeActorInstance(s32_ObjectId);
     if (po_LinkActor == NULL)
-        return 3;
-    s32_Answer = 2;
-    for (po_EventActor = po_LinkActor->m_oExtraActors.m_poNext; po_EventActor != NULL && s32_Answer == 2; po_EventActor = po_EventActor->m_poNext)
+        return SND_C_lHandleNotFound;
+    s32_Answer = SND_C_lHandleFinished;
+    for (po_EventActor = po_LinkActor->m_oExtraActors.m_poNext; po_EventActor != NULL && s32_Answer == SND_C_lHandleFinished; po_EventActor = po_EventActor->m_poNext)
     {
         if (po_EventActor->meExtraCoeff == 0)
         {
             if (po_EventActor->fn_bIsSoundPlaying(s32_HandleId))
-                s32_Answer = 0;
+                s32_Answer = SND_C_lHandlePlaying;
         }
     }
     return s32_Answer;

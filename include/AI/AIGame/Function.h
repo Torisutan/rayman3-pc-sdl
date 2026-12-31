@@ -7,6 +7,7 @@ struct tdstGetSetParam_;
 struct tdstNodeInterpret_;
 
 void GLI_vSinusEffetOn3DVertex(struct MTH3D_tdstVector_* p_stIn, struct MTH3D_tdstVector_* p_stOut);
+float fn_xPowerOfFrames(float _xValue, int _iNbFrames);
 int fn_iGetActiveMainActors(struct HIE_tdstSuperObject_** pp_SuperObjArray);
 int fn_lAddColor(int color1, int color2);
 struct tdstNodeInterpret_* fn_p_stColorFunction(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);

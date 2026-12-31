@@ -20,14 +20,14 @@ void InitCheapCharacterList(unsigned int ulInd, unsigned int ulMax, struct HIE_t
 
     pCheapList = &g_aListOfCheapCharacterList[ulInd];
     pCheapList->NumberOfCheapCharacter = 0;
-    if (ulMax > 40)
-        ulMax = 40;
+    if (ulMax > C_ulMaxCheapCharacters)
+        ulMax = C_ulMaxCheapCharacters;
     pCheapList->MaxNumberOfCheapCharacter = ulMax;
     pCheapList->pReferenceObject = pRefObj;
     pCheapList->fSquaredMinDistance = 1.0f;
     pCheapList->fSquaredMaxDistance = 10.0f;
     pCheapList->lTimer = 0;
-    pCheapList->cTestMode = 1;
+    pCheapList->cTestMode = C_cTestClosest;
     pCheapList->ulOptionFlags = 0;
     pCheapList->SDL = 0;
     pCheapList->pMatrixList = NULL;
@@ -116,8 +116,8 @@ unsigned int TestPositionOfCheapCharacter(unsigned int ulIndList, struct HIE_tds
     fMinSqDistance = 1e9f;
     fMaxSqDistance = 0.0f;
     pCheapList = &g_aListOfCheapCharacterList[ulIndList];
-    pCheapList->lIndOfFurthestDesactivateCharacter = 40;
-    pCheapList->lIndOfClosestDesactivateCharacter = 40;
+    pCheapList->lIndOfFurthestDesactivateCharacter = C_ulMaxCheapCharacters;
+    pCheapList->lIndOfClosestDesactivateCharacter = C_ulMaxCheapCharacters;
     pPos = (struct MTH3D_tdstVector_*)&hCharacter->hGlobalMatrix->stTransformMatrix.stCol_3;
     for (i = 0; i < pCheapList->NumberOfCheapCharacter; i++)
     {
@@ -140,17 +140,17 @@ unsigned int TestPositionOfCheapCharacter(unsigned int ulIndList, struct HIE_tds
         }
     }
 
-    /* 40: no active one found, FIX(BUGS.md#12) */
-    if ((pCheapList->cTestMode & 1) && (pCheapList->lIndOfClosestDesactivateCharacter < 40) && (fMinSqDistance <= pCheapList->fSquaredMinDistance))
+    /* C_ulMaxCheapCharacters: no active one found, FIX(BUGS.md#12) */
+    if ((pCheapList->cTestMode & C_cTestClosest) && (pCheapList->lIndOfClosestDesactivateCharacter < C_ulMaxCheapCharacters) && (fMinSqDistance <= pCheapList->fSquaredMinDistance))
     {
         pCheapList->List[pCheapList->lIndOfClosestDesactivateCharacter].cActivity = 0;
         pCheapList->List[pCheapList->lIndOfClosestDesactivateCharacter].lTakenTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
         return 2;
     }
-    if ((pCheapList->cTestMode & 2) && (pCheapList->lIndOfFurthestDesactivateCharacter < 40) && (fMaxSqDistance >= pCheapList->fSquaredMaxDistance))
+    if ((pCheapList->cTestMode & C_cTestFurthest) && (pCheapList->lIndOfFurthestDesactivateCharacter < C_ulMaxCheapCharacters) && (fMaxSqDistance >= pCheapList->fSquaredMaxDistance))
     {
         pCheapList->List[pCheapList->lIndOfFurthestDesactivateCharacter].cActivity = 0;
-        if (pCheapList->cTestMode == 3)
+        if (pCheapList->cTestMode == (C_cTestClosest | C_cTestFurthest))
             pCheapList->List[pCheapList->lIndOfFurthestDesactivateCharacter].lTakenTime = 0;
         else
             pCheapList->List[pCheapList->lIndOfFurthestDesactivateCharacter].lTakenTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;

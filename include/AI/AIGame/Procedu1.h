@@ -8,6 +8,11 @@ struct HIE_tdstSuperObject_;
 struct MAT_tdstTransformation_;
 struct tdstNodeInterpret_;
 
+/* ucBatchOrderType */
+#define AI_C_ucBatchPersoAtModule    0
+#define AI_C_ucBatchPersoOrientation 1
+#define AI_C_ucBatchPersoWithPerso   2
+
 struct AI_tdstBatchOrder_ {
     union {
         struct {

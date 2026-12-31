@@ -488,24 +488,7 @@ static __inline void GLI_vSetTextureMapping(unsigned long ulStage, struct GLI_td
             GLI_g_a_stTextureStages[ulStage].xTexCoordIndex = (float)D3DTSS_TCI_CAMERASPACENORMAL;
         }
     }
-    switch (ulStage)
-    {
-    case 0:
-        eTransform = D3DTS_TEXTURE0;
-        break;
-    case 1:
-        eTransform = D3DTS_TEXTURE1;
-        break;
-    case 2:
-        eTransform = D3DTS_TEXTURE2;
-        break;
-    case 3:
-        eTransform = D3DTS_TEXTURE3;
-        break;
-    default:
-        eTransform = D3DTS_TEXTURE0;
-        break;
-    }
+    eTransform = ulStage <= 3 ? D3DTS_TEXTURE0 + ulStage : D3DTS_TEXTURE0;
     if (p_stMaterial->c_UVSource == GLI_C_ucUVSourceEnvironment)
     {
         GLI_g_stTextureMatrix.m[0][0] = 0.5f;

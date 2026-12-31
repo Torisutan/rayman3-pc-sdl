@@ -20,15 +20,15 @@
 #include "PLD.h"
 #include "POS.h"
 
-#define CONSTANT_NORMALIFJOIN	(CAM_g_stCameraConstants.wFlags & 0x0010)
+#define CONSTANT_NORMALIFJOIN	(CAM_g_stCameraConstants.wFlags & CAM_C_wConstants_NormalIfJoin)
 
 #define CAM_C_xEpsilonRefAxis  ((MTH_tdxReal)1.0e-4f)
-#define CONSTANT_NOVISPROJ		(CAM_g_stCameraConstants.wFlags & 0x0008)
+#define CONSTANT_NOVISPROJ		(CAM_g_stCameraConstants.wFlags & CAM_C_wConstants_NoVisProj)
 #define C_mode_MUSTGO					2
 #define C_mode_MUSTSEE					1
 
 #define min(a,b)            (((a) < (b)) ? (a) : (b))
-#define CONSTANT_CUT_COL		(CAM_g_stCameraConstants.wFlags & 0x0001)
+#define CONSTANT_CUT_COL		(CAM_g_stCameraConstants.wFlags & CAM_C_wConstants_CutCol)
 
 #define CAM_MTH_NORM3_TO(_result, _vector) \
     do { \

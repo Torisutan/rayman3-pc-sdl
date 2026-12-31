@@ -1950,7 +1950,7 @@ struct tdstNodeInterpret_* fn_p_stTransparenceProcedure(struct HIE_tdstSuperObje
         {
             lValue |= 8;
             if (bModule)
-                hModule->ulFlags &= ~0x10000;
+                hModule->ulFlags &= ~HIE_C_Flag_ModuleTransparency;
         }
         if (!bModule)
         {
@@ -2173,6 +2173,25 @@ struct tdstNodeInterpret_* fn_p_st_SinusEffect_SetRLIParams(struct HIE_tdstSuper
     return p_stTree;
 }
 
+/* what a script does with a bit of a mask */
+#define AI_C_lBitClear  0
+#define AI_C_lBitSet    1
+#define AI_C_lBitToggle 2
+
+static unsigned long fn_ulChangeBit(unsigned long _ulMask, int _lBit, int _lType)
+{
+    switch (_lType)
+    {
+    case AI_C_lBitClear:
+        return _ulMask & ~(1UL << _lBit);
+    case AI_C_lBitSet:
+        return _ulMask | (1UL << _lBit);
+    case AI_C_lBitToggle:
+        return _ulMask ^ (1UL << _lBit);
+    }
+    return _ulMask;
+}
+
 struct tdstNodeInterpret_* fn_p_st_SinusEffect_SetState(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
 
@@ -2203,7 +2222,6 @@ struct tdstNodeInterpret_* fn_p_st_SinusEffect_SetState(struct HIE_tdstSuperObje
 
 struct tdstNodeInterpret_* fn_p_st_SPO_SetDrawFlag(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    int lMask;
     int lType;
     int lDrawMask;
     int lBit;
@@ -2219,20 +2237,7 @@ struct tdstNodeInterpret_* fn_p_st_SPO_SetDrawFlag(struct HIE_tdstSuperObject_* 
 
     if ((hSpo != NULL) && (lBit >= 0) && (lBit <= 31))
     {
-        lMask = 1U << lBit;
-        lDrawMask = hSpo->lDrawModeMask;
-        if (lType == 2)
-            lType = (lDrawMask & lMask) ? 0 : 1;
-
-        switch (lType)
-        {
-        case 0:
-            lDrawMask &= ~lMask;
-            break;
-        case 1:
-            lDrawMask |= lMask;
-            break;
-        }
+        lDrawMask = fn_ulChangeBit(hSpo->lDrawModeMask, lBit, lType);
         hSpo->lDrawModeMask = lDrawMask;
     }
 
@@ -2241,7 +2246,6 @@ struct tdstNodeInterpret_* fn_p_st_SPO_SetDrawFlag(struct HIE_tdstSuperObject_* 
 
 struct tdstNodeInterpret_* fn_p_st_SPO_SetEngineDisplayModeFlag(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    int lMask;
     int lType;
     int lBit;
     struct tdstGetSetParam_ stParam;
@@ -2253,19 +2257,7 @@ struct tdstNodeInterpret_* fn_p_st_SPO_SetEngineDisplayModeFlag(struct HIE_tdstS
 
     if ((lBit >= 0) && (lBit <= 31))
     {
-        lMask = 1U << lBit;
-        if (lType == 2)
-            lType = (g_stEngineStructure.ulDisplayMode & lMask) ? 0 : 1;
-
-        switch (lType)
-        {
-        case 0:
-            g_stEngineStructure.ulDisplayMode &= ~lMask;
-            break;
-        case 1:
-            g_stEngineStructure.ulDisplayMode |= lMask;
-            break;
-        }
+        g_stEngineStructure.ulDisplayMode = fn_ulChangeBit(g_stEngineStructure.ulDisplayMode, lBit, lType);
     }
 
     return p_stTree;
@@ -2274,7 +2266,6 @@ struct tdstNodeInterpret_* fn_p_st_SPO_SetEngineDisplayModeFlag(struct HIE_tdstS
 struct tdstNodeInterpret_* fn_p_st_ACT_SetDrawFlag(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdst3dData_* h3dData;
-    int lMask;
     int lType;
     int lDrawMask;
     int lBit;
@@ -2291,20 +2282,7 @@ struct tdstNodeInterpret_* fn_p_st_ACT_SetDrawFlag(struct HIE_tdstSuperObject_* 
     if ((hCharact != NULL) && (lBit >= 0) && (lBit <= 31))
     {
         h3dData = hCharact->hLinkedObject.p_stCharacter->h_3dData;
-        lMask = 1U << lBit;
-        lDrawMask = h3dData->lDrawMask;
-        if (lType == 2)
-            lType = (lDrawMask & lMask) ? 0 : 1;
-
-        switch (lType)
-        {
-        case 0:
-            lDrawMask &= ~lMask;
-            break;
-        case 1:
-            lDrawMask |= lMask;
-            break;
-        }
+        lDrawMask = fn_ulChangeBit(h3dData->lDrawMask, lBit, lType);
         hCharact->lDrawModeMask = lDrawMask;
         h3dData->lDrawMask = lDrawMask;
     }
@@ -3252,11 +3230,11 @@ struct tdstNodeInterpret_* fn_p_stLoadingLevel(struct HIE_tdstSuperObject_* p_Su
         else cLevel = (char)stParam.uDummy.uParam.lValue;
         switch (cLevel)
         {
-        case 1:
+        case GAM_C_uwLevelSinglePlayer:
             GAM_fn_vSetLoadingLevel("S");
             break;
 
-        case 2:
+        case GAM_C_uwLevelMultiPlayer:
             GAM_fn_vSetLoadingLevel("M");
             break;
 

@@ -491,7 +491,7 @@ struct tdstNodeInterpret_* CAM_fn_p_stGetBestPos(struct HIE_tdstSuperObject_* p_
     if (stStruct.hCineinfoCurrent->hSuperObjectTargeted == 0)
         return p_stTree;
     CAM_fn_vForceFailureVisibility(&stStruct);
-    if (stStruct.hCineinfo->eState == 2)
+    if (stStruct.hCineinfo->eState == CAM_e_State_FailureVisibility)
     {
         MTH3D_M_vCopyVector(&stVec, &stStruct.hCineinfo->stLastFailedWanted);
         hCineinfo->bCanDoBestPos = 0;

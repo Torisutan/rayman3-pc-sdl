@@ -65,6 +65,7 @@ typedef enum _D3DFORMAT
 #define D3DFVF_DIFFUSE          0x040
 #define D3DFVF_SPECULAR         0x080
 #define D3DFVF_TEXCOUNT_MASK    0xf00
+#define D3DFVF_TEXCOUNT_SHIFT   8
 #define D3DFVF_TEX0             0x000
 #define D3DFVF_TEX1             0x100
 #define D3DFVF_TEX2             0x200

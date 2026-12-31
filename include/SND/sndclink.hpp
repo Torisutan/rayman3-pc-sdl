@@ -20,6 +20,10 @@ using namespace usnd;
 
 extern "C" void SND_fn_vSynchroSound(void);
 extern "C" void __stdcall SND_fn_vClearLastTheme(void);
+/* SND_fn_s32GetSoundHandleState; scripts get them too */
+#define SND_C_lHandlePlaying  0
+#define SND_C_lHandleFinished 2
+#define SND_C_lHandleNotFound  3
 extern "C" long __stdcall SND_fn_s32GetSoundHandleState(long s32_ObjectId, long s32_TypeId, long s32_HandleId);
 extern "C" void SND_fn_vSetVolumeLineSound(long s32_LineId, long s32_VolValue);
 extern "C" long SND_fn_s32GetVolumeLineSound(long s32_LineId);

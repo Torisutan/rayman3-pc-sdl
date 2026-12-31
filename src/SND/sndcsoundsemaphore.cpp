@@ -47,8 +47,7 @@ void CSoundSemaphore::f_vSynchro(void)
 
         switch (SND_fn_s32GetSoundHandleState(ro_Info->ms32ObjectId, ro_Info->ms32TypeId, ro_Info->ms32HandleId))
         {
-        case 0:
-        case 1:
+        case SND_C_lHandlePlaying:
             break;
         default:
             sauiHandlesToDelete[uiNbHandlesToDelete++] = ro_Info->ms32HandleId;

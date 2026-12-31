@@ -110,7 +110,7 @@ void fn_vComputeCollideResult(struct HIE_tdstSuperObject_ *hSender)
         hCurrentPerso = hCharacterList->hPointerOfCharacter;
         if (hCurrentPerso != hSender)
         {
-            if ((fn_ulStandardGameGetCustomBitsSO(hCurrentPerso) & 0x10) && fn_bf1StandardGameGetIsActive(hCurrentPerso->hLinkedObject.p_stCharacter->h_StandardGame))
+            if ((fn_ulStandardGameGetCustomBitsSO(hCurrentPerso) & GAM_C_CustBitRayHit) && fn_bf1StandardGameGetIsActive(hCurrentPerso->hLinkedObject.p_stCharacter->h_StandardGame))
             {
                 if (HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, hCurrentPerso, &g_stCollideResultPoint, &g_stCollideResultVector, &hSuperObjectHit, &hColMatHit))
                 {
@@ -138,7 +138,7 @@ void fn_vComputeCollideResult(struct HIE_tdstSuperObject_ *hSender)
                 hCurrentPerso = hCharacterList->hPointerOfCharacter;
                 if (hCurrentPerso != hSender)
                 {
-                    if ((fn_ulStandardGameGetCustomBitsSO(hCurrentPerso) & 0x10) && fn_bf1StandardGameGetIsActive(hCurrentPerso->hLinkedObject.p_stCharacter->h_StandardGame))
+                    if ((fn_ulStandardGameGetCustomBitsSO(hCurrentPerso) & GAM_C_CustBitRayHit) && fn_bf1StandardGameGetIsActive(hCurrentPerso->hLinkedObject.p_stCharacter->h_StandardGame))
                     {
                         if (HIE_bIntersectSegmentWithFirstSuperObject(&g_stCollideParameterPoint, &g_stCollideParameterVector, hCurrentPerso, &g_stCollideResultPoint, &g_stCollideResultVector, &hSuperObjectHit, &hColMatHit))
                         {
@@ -1113,30 +1113,7 @@ struct tdstNodeInterpret_* fn_p_stVectorFunction(struct HIE_tdstSuperObject_ *p_
                         MTH_C_Inv2
                     )
                 );
-                switch ( iNbFrames )
-                {
-                case 1:
-                    xScalar = xTmp;
-                    break;
-                case 2:
-                    xScalar = MTH_M_xMul(xTmp, xTmp);
-                    break;
-                case 3:
-                    xScalar = MTH_M_xMul(MTH_M_xMul(xTmp, xTmp), xTmp);
-                    break;
-                case 4:
-                    xTmp = MTH_M_xMul(xTmp, xTmp);
-                    xScalar = MTH_M_xMul(xTmp, xTmp);
-                    break;
-                case 5:
-                    xScalar = MTH_M_xMul(xTmp, xTmp);
-                    xScalar = MTH_M_xMul(MTH_M_xMul(xScalar, xScalar), xTmp);
-                    break;
-                default:
-                    xScalar = MTH_M_xMul(MTH_M_xMul(xTmp, xTmp), xTmp);
-                    xScalar = MTH_M_xMul(xScalar, xScalar);
-                    break;
-                }
+                xScalar = fn_xPowerOfFrames(xTmp, iNbFrames);
             }
             M_EvalNextParameter(p_stValue);
             MTH3D_M_vSubVector(&stVCurrent, &stVCurrent, p_stVector);
@@ -1189,11 +1166,34 @@ struct tdstNodeInterpret_* fn_p_stVectorFunction(struct HIE_tdstSuperObject_ *p_
     return(p_stTree);
 }
 
+/* what is left of a value that is multiplied with _xValue once a frame; more than 5 frames count as 6 */
+MTH_tdxReal fn_xPowerOfFrames(MTH_tdxReal _xValue, int _iNbFrames)
+{
+    MTH_tdxReal xSquare = MTH_M_xMul(_xValue, _xValue);
+    MTH_tdxReal xCube = MTH_M_xMul(xSquare, _xValue);
+
+    switch (_iNbFrames)
+    {
+    case 1:
+        return _xValue;
+    case 2:
+        return xSquare;
+    case 3:
+        return xCube;
+    case 4:
+        return MTH_M_xMul(xSquare, xSquare);
+    case 5:
+        return MTH_M_xMul(MTH_M_xMul(xSquare, xSquare), _xValue);
+    default:
+        return MTH_M_xMul(xCube, xCube);
+    }
+}
+
 struct tdstNodeInterpret_ *__cdecl fn_p_stRealFunction(
     struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {
 
-	MTH_tdxReal xValue1, xValue2, xCoeff, xResult, xTmp;
+	MTH_tdxReal xValue1, xValue2, xCoeff, xResult;
 	int iNbFrames;
 
 	M_EvalNextParameter(p_stValue);
@@ -1215,34 +1215,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stRealFunction(
 		)
 	);
 
-	switch ( iNbFrames )
-	{
-	case 1:
-		xResult = xCoeff;
-		break;
-
-	case 2:
-		xResult = MTH_M_xMul(xCoeff, xCoeff);
-		break;
-
-	case 3:
-		xResult = MTH_M_xMul(MTH_M_xMul(xCoeff, xCoeff), xCoeff);
-		break;
-
-	case 4:
-		xTmp = MTH_M_xMul(xCoeff, xCoeff);
-		xResult = MTH_M_xMul(xTmp, xTmp);
-		break;
-
-	case 5:
-		xTmp = MTH_M_xMul(xCoeff, xCoeff);
-		xResult = MTH_M_xMul(MTH_M_xMul(xTmp, xTmp), xCoeff);
-		break;
-
-	default:
-		xTmp = MTH_M_xMul(MTH_M_xMul(xCoeff, xCoeff), xCoeff);
-		xResult = MTH_M_xMul(xTmp, xTmp);
-	}
+	xResult = fn_xPowerOfFrames(xCoeff, iNbFrames);
 
 	xValue1 = MTH_M_xSub ( xValue1, xValue2 );
 	xResult = MTH_M_xMul ( xValue1,xResult );

@@ -55,8 +55,7 @@ void Jingle::fs_vSynchronise(void)
 
         switch (SND_fn_s32GetSoundHandleState(pElt->m_ObjectId, pElt->m_TypeId, pElt->m_HandleId))
         {
-        case 0:
-        case 1:
+        case SND_C_lHandlePlaying:
             break;
         default:
             if (pElt->m_pNext)

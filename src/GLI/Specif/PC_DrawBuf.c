@@ -574,27 +574,7 @@ long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short 
         stDesc.FVF |= D3DFVF_TEX2;
     else
     {
-        switch (p_stElement->xNbUVStages)
-        {
-        case 0:
-            stDesc.FVF |= D3DFVF_TEX0;
-            break;
-        case 1:
-            stDesc.FVF |= D3DFVF_TEX1;
-            break;
-        case 2:
-            stDesc.FVF |= D3DFVF_TEX2;
-            break;
-        case 3:
-            stDesc.FVF |= D3DFVF_TEX3;
-            break;
-        case 4:
-            stDesc.FVF |= D3DFVF_TEX4;
-            break;
-        case 5:
-            stDesc.FVF |= D3DFVF_TEX5;
-            break;
-        }
+        stDesc.FVF |= p_stElement->xNbUVStages << D3DFVF_TEXCOUNT_SHIFT;
         for (i = 0; i < p_stElement->xNbUVStages; i++)
             ulVertexSize += 2;
     }
@@ -1002,27 +982,7 @@ long GLI_lCreateEmptyElementBuffers(ACP_tdxHandleOfObject hObject, short xElemen
         stDesc.Usage |= D3DUSAGE_SOFTWAREPROCESSING;
     ulFVF = D3DFVF_XYZ | D3DFVF_NORMAL;
     ulVertexSize = 6;
-    switch (p_stElement->xNbUVStages)
-    {
-    case 0:
-        ulFVF |= D3DFVF_TEX0;
-        break;
-    case 1:
-        ulFVF |= D3DFVF_TEX1;
-        break;
-    case 2:
-        ulFVF |= D3DFVF_TEX2;
-        break;
-    case 3:
-        ulFVF |= D3DFVF_TEX3;
-        break;
-    case 4:
-        ulFVF |= D3DFVF_TEX4;
-        break;
-    case 5:
-        ulFVF |= D3DFVF_TEX5;
-        break;
-    }
+    ulFVF |= p_stElement->xNbUVStages << D3DFVF_TEXCOUNT_SHIFT;
     for (i = 0; i < p_stElement->xNbUVStages; i++)
         ulVertexSize += 2;
     p_stElement->xNumberOfIndexsUsed = hObject->xNbPoints;

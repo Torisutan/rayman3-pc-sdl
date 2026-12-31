@@ -18,6 +18,7 @@ struct tdstCineinfo_;
 /* _lChangingMode of a value */
 #define CAM_C_lModeInit (-1)    /* back to the initial value */
 #define CAM_C_lModeAdd  0
+#define CAM_C_lModeNone 0       /* of a target or a channel: nothing instead */
 #define CAM_C_lModeSet  1
 
 /* _lChangingMode of a flag */

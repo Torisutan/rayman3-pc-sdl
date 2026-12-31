@@ -435,7 +435,7 @@ struct tdstNodeInterpret_* CAM_fn_p_stChangeTgtPerso(struct HIE_tdstSuperObject_
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
     hNewSuperObjectTargeted = fn_h_StandardGameGetSuperObject(stValue.uDummy.uParam.p_stEngObjValue->h_StandardGame);
 
-    if (lTypeOfChange == 1)
+    if (lTypeOfChange == CAM_C_lChangeWork)
     {
         CAM_fn_vSetCineinfoWorkFromCurrent(hCineInfo);
         hCineInfoCurrent = hCineInfo->hWork;
@@ -447,20 +447,20 @@ struct tdstNodeInterpret_* CAM_fn_p_stChangeTgtPerso(struct HIE_tdstSuperObject_
 
     switch (lChangingMode)
     {
-    case -1:
+    case CAM_C_lModeInit:
         hNewSuperObjectTargeted = hCineInfo->hInit->hSuperObjectTargeted;
         break;
 
-    case 0:
+    case CAM_C_lModeNone:
         hNewSuperObjectTargeted = NULL;
         break;
 
-    case 1:
+    case CAM_C_lModeSet:
         break;
     }
 
     hCineInfoCurrent->hSuperObjectTargeted = hNewSuperObjectTargeted;
-    if (lTypeOfChange != 1)
+    if (lTypeOfChange != CAM_C_lChangeWork)
     {
         hCineInfo->hVisibility->hSuperObjectTargeted = hNewSuperObjectTargeted;
         hCineInfo->hWork->hSuperObjectTargeted = hNewSuperObjectTargeted;
@@ -499,7 +499,7 @@ struct tdstNodeInterpret_* CAM_fn_p_stChangeSecondTgtPerso(struct HIE_tdstSuperO
         if (hCineInfo->ucVolIAFlags & C_VolIAFlags_CurrentAlreadyCopiedInWork)
             CAM_fn_vSetCineinfoWorkFromVisibility(hCineInfo);
     }
-    if (lTypeOfChange == 1)
+    if (lTypeOfChange == CAM_C_lChangeWork)
     {
         CAM_fn_vSetCineinfoWorkFromCurrent(hCineInfo);
         hCineInfoCurrent = hCineInfo->hWork;
@@ -510,17 +510,17 @@ struct tdstNodeInterpret_* CAM_fn_p_stChangeSecondTgtPerso(struct HIE_tdstSuperO
     }
     switch (lChangingMode)
     {
-    case -1:
+    case CAM_C_lModeInit:
         hNewSuperObjectTargeted = hCineInfo->hInit->hSuperObjectTargeted;
         break;
-    case 0:
+    case CAM_C_lModeNone:
         hNewSuperObjectTargeted = NULL;
         break;
-    case 1:
+    case CAM_C_lModeSet:
         break;
     }
     hCineInfoCurrent->hSecondSuperObjectTargeted = hNewSuperObjectTargeted;
-    if (lTypeOfChange != 1)
+    if (lTypeOfChange != CAM_C_lChangeWork)
     {
         hCineInfo->hVisibility->hSecondSuperObjectTargeted = hNewSuperObjectTargeted;
         hCineInfo->hWork->hSecondSuperObjectTargeted = hNewSuperObjectTargeted;
@@ -548,7 +548,7 @@ struct tdstNodeInterpret_* CAM_fn_p_stChangeChannel(struct HIE_tdstSuperObject_*
     lChangingMode = stValue.uDummy.uParam.lValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
     cChannelNumber = stValue.uDummy.uParam.cValue;
-    if (lTypeOfChange == 1)
+    if (lTypeOfChange == CAM_C_lChangeWork)
     {
         CAM_fn_vSetCineinfoWorkFromCurrent(hCineInfo);
         hCineInfoCurrent = hCineInfo->hWork;
@@ -559,17 +559,17 @@ struct tdstNodeInterpret_* CAM_fn_p_stChangeChannel(struct HIE_tdstSuperObject_*
     }
     switch (lChangingMode)
     {
-    case -1:
+    case CAM_C_lModeInit:
         cChannelNumber = hCineInfo->hInit->cChannel;
         break;
-    case 0:
+    case CAM_C_lModeNone:
         cChannelNumber = -1;
         break;
-    case 1:
+    case CAM_C_lModeSet:
         break;
     }
     hCineInfoCurrent->cChannel = cChannelNumber;
-    if (lTypeOfChange != 1)
+    if (lTypeOfChange != CAM_C_lChangeWork)
     {
         hCineInfo->hVisibility->cChannel = cChannelNumber;
         hCineInfo->hWork->cChannel = cChannelNumber;
@@ -898,8 +898,8 @@ struct tdstNodeInterpret_* CAM_fn_p_stShowInfo(struct HIE_tdstSuperObject_* p_Su
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
     switch (stValue.uDummy.uParam.lValue)
     {
-    case 0: hCineInfo->ucPerIAFlags &= ~C_PerIAFlags_ShowInfo; break;
-    case 1: hCineInfo->ucPerIAFlags |= C_PerIAFlags_ShowInfo; break;
+    case CAM_C_lFlagReset: hCineInfo->ucPerIAFlags &= ~C_PerIAFlags_ShowInfo; break;
+    case CAM_C_lFlagSet: hCineInfo->ucPerIAFlags |= C_PerIAFlags_ShowInfo; break;
     }
     return p_stTree;
 }
@@ -928,7 +928,7 @@ struct tdstNodeInterpret_ *__cdecl CAM_fn_p_stChangeConstants(struct HIE_tdstSup
 	{
 		hCineInfo = M_GetMSHandle(hCamera, Cineinfo);
 		iValue = MTH_M_xRealToLong(xVal);
-		if(iValue & 0x0002)
+		if(iValue & CAM_C_wConstants_Clear)
 		{
 			hCineInfo->ucVolIAFlags &= ~(C_VolIAFlags_CurrentAlreadyCopiedInWork);
 			CAM_g_stCameraConstants.wFlags &= ~iValue;

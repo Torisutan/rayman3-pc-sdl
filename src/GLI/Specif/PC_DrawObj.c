@@ -2565,9 +2565,7 @@ long GLI_lHasObjectOnlyTriangles(struct GEO_tdstGeometricObject_ *p_stObj)
 #define D3DVSDE_POSITION    0
 #define D3DVSDE_NORMAL      3
 #define D3DVSDE_TEXCOORD0   7
-#define D3DVSDE_TEXCOORD1   8
-#define D3DVSDE_TEXCOORD2   9
-#define D3DVSDE_TEXCOORD3   10
+#define C_lMaxObjectUVLayers 4
 unsigned long GLI_ulComputeNbVerticesOfElement(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
 
 long GLI_lCreateObjectVertexBuffers(struct GEO_tdstGeometricObject_ **d_hObjects, void **d_hRadiosities, void **d_pvTransitions, long lNbObjects, void *pvTransition, long lDeformed)
@@ -2675,33 +2673,11 @@ long GLI_lCreateObjectVertexBuffers(struct GEO_tdstGeometricObject_ **d_hObjects
         MessageBox(NULL, "The objects in transition have more uv layers than the objects of the map", "ERROR", MB_ICONHAND);
     else
         MessageBox(NULL, "The deformable objects have more uv layers than the objects of the map", "ERROR", MB_ICONHAND);
-    switch (lNbUV)
+    if (lNbUV <= C_lMaxObjectUVLayers)
     {
-    case 0:
-        stDesc.FVF |= D3DFVF_TEX0;
-        break;
-    case 1:
-        stDesc.FVF |= D3DFVF_TEX1;
-        a7_ulDeclaration[lNbDeclarations++] = D3DVSD_REG(D3DVSDE_TEXCOORD0, D3DVSDT_FLOAT2);
-        break;
-    case 2:
-        stDesc.FVF |= D3DFVF_TEX2;
-        a7_ulDeclaration[lNbDeclarations++] = D3DVSD_REG(D3DVSDE_TEXCOORD0, D3DVSDT_FLOAT2);
-        a7_ulDeclaration[lNbDeclarations++] = D3DVSD_REG(D3DVSDE_TEXCOORD1, D3DVSDT_FLOAT2);
-        break;
-    case 3:
-        stDesc.FVF |= D3DFVF_TEX3;
-        a7_ulDeclaration[lNbDeclarations++] = D3DVSD_REG(D3DVSDE_TEXCOORD0, D3DVSDT_FLOAT2);
-        a7_ulDeclaration[lNbDeclarations++] = D3DVSD_REG(D3DVSDE_TEXCOORD1, D3DVSDT_FLOAT2);
-        a7_ulDeclaration[lNbDeclarations++] = D3DVSD_REG(D3DVSDE_TEXCOORD2, D3DVSDT_FLOAT2);
-        break;
-    case 4:
-        stDesc.FVF |= D3DFVF_TEX4;
-        a7_ulDeclaration[lNbDeclarations++] = D3DVSD_REG(D3DVSDE_TEXCOORD0, D3DVSDT_FLOAT2);
-        a7_ulDeclaration[lNbDeclarations++] = D3DVSD_REG(D3DVSDE_TEXCOORD1, D3DVSDT_FLOAT2);
-        a7_ulDeclaration[lNbDeclarations++] = D3DVSD_REG(D3DVSDE_TEXCOORD2, D3DVSDT_FLOAT2);
-        a7_ulDeclaration[lNbDeclarations++] = D3DVSD_REG(D3DVSDE_TEXCOORD3, D3DVSDT_FLOAT2);
-        break;
+        stDesc.FVF |= lNbUV << D3DFVF_TEXCOUNT_SHIFT;
+        for (i = 0; i < lNbUV; i++)
+            a7_ulDeclaration[lNbDeclarations++] = D3DVSD_REG(D3DVSDE_TEXCOORD0 + i, D3DVSDT_FLOAT2);
     }
     lSize = 0;
     for (xStage = 0; xStage < lNbUV; xStage++)

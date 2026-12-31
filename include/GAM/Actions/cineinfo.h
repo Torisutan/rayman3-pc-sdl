@@ -13,6 +13,15 @@ struct MTH3D_tdstVector_;
 struct MTH_stMove;
 struct tdstEngineObject_;
 
+/* wFlags of the camera constants, set by scripts */
+#define CAM_C_wConstants_CutCol       0x0001
+#define CAM_C_wConstants_Clear        0x0002  /* in the value of a script: clear these flags, not set them */
+#define CAM_C_wConstants_ForceBestPos 0x0004
+#define CAM_C_wConstants_NoVisProj    0x0008
+#define CAM_C_wConstants_NormalIfJoin 0x0010
+#define CAM_C_wConstants_NoBetterPos  0x0020
+#define CAM_C_wConstants_NoDistVis    0x0040
+
 struct CAM_tdstCameraConstants_ {
     float xRayCameraSphereToGo1;
     float xRayCameraSphereToGo2;
