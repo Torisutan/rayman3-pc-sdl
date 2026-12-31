@@ -3,6 +3,7 @@
 
 #include "GLI/Specif/PC_DrawList.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/GLI_Drivers.h"
 #include "HDL.h"
 #include "MTH/MTH3d.h"
 
@@ -46,7 +47,7 @@ struct MTH3D_tdstVector_;
     { \
         if (GLI_g_a_stTextureStages[0].xTextureTransformFlags != 0.0f) \
         { \
-            GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE); \
+            GLI_g_p_stDriver->vSetStageState(0, GLI_E_StageTextureTransformFlags, GLI_E_TextureTransformDisable); \
             GLI_g_a_stTextureStages[0].xTextureTransformFlags = 0.0f; \
         } \
         GLI_g_bTextureTransformIsOff = FALSE; \

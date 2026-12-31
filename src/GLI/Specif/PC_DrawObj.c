@@ -8,6 +8,7 @@
 #include "GLI/Specif/textu_st.h"
 #include "GLI/Specif/mater_st.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/GLI_Drivers.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DeviceState.h"
 #include "GLI/Specif/PC_DrawMat.h"
@@ -157,10 +158,10 @@ unsigned long GLI_g_a2_ulVertexCopySizes[2];
 void GLI_vDisableDepthTest(void)
 {
     GLI_vEndWorldSprites();
-    GLI_g_p_stD3DDevice->lpVtbl->GetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZENABLE, &GLI_g_ulSavedZEnable);
+    GLI_g_ulSavedZEnable = GLI_g_stRenderStates.ulZEnable;
     if (GLI_g_stRenderStates.ulZEnable != 0)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZENABLE, 0);
+        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateZEnable, 0);
         GLI_g_stRenderStates.ulZEnable = 0;
     }
 }
@@ -170,7 +171,7 @@ void GLI_vEnableDepthTest(void)
     GLI_vEndWorldSprites();
     if (GLI_g_stRenderStates.ulZEnable != GLI_g_ulSavedZEnable)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZENABLE, GLI_g_ulSavedZEnable);
+        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateZEnable, GLI_g_ulSavedZEnable);
         GLI_g_stRenderStates.ulZEnable = GLI_g_ulSavedZEnable;
     }
 }
@@ -1533,16 +1534,16 @@ void GLI_vDraw2DRectangleWithColor(MTH_tdxReal xLeft, MTH_tdxReal xRight, MTH_td
             GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, NULL);
             GLI_g_a_stTextureStages[0].p_stTexture = NULL;
         }
-        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
-        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaBlendEnable, D3DRS_ALPHABLENDENABLE, TRUE);
-        GLI_M_vSetTextureBlendState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG2);
-        GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
-        GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
-        GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG2);
-        GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
-        GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
-        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulSrcBlend, D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
-        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulDestBlend, D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
+        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, GLI_E_StateAlphaTestEnable, FALSE);
+        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaBlendEnable, GLI_E_StateAlphaBlendEnable, TRUE);
+        GLI_M_vSetTextureBlendState(0, GLI_E_StageColorOp, GLI_E_OpSelectArg2);
+        GLI_M_vSetTextureBlendState(0, GLI_E_StageColorArg1, GLI_E_ArgTexture);
+        GLI_M_vSetTextureBlendState(0, GLI_E_StageColorArg2, GLI_E_ArgDiffuse);
+        GLI_M_vSetTextureBlendState(0, GLI_E_StageAlphaOp, GLI_E_OpSelectArg2);
+        GLI_M_vSetTextureBlendState(0, GLI_E_StageAlphaArg1, GLI_E_ArgTexture);
+        GLI_M_vSetTextureBlendState(0, GLI_E_StageAlphaArg2, GLI_E_ArgDiffuse);
+        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulSrcBlend, GLI_E_StateSrcBlend, GLI_E_BlendSrcAlpha);
+        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulDestBlend, GLI_E_StateDestBlend, GLI_E_BlendInvSrcAlpha);
     }
     else
     {
@@ -1550,16 +1551,16 @@ void GLI_vDraw2DRectangleWithColor(MTH_tdxReal xLeft, MTH_tdxReal xRight, MTH_td
         GLI_vPrepareMaterial();
         GLI_vSetMaterialStatesOfSortedElement();
     }
-    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, D3DRS_ZWRITEENABLE, FALSE);
-    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZFunc, D3DRS_ZFUNC, D3DCMP_ALWAYS);
-    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZEnable, D3DRS_ZENABLE, FALSE);
+    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, GLI_E_StateZWriteEnable, FALSE);
+    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZFunc, GLI_E_StateZFunc, GLI_E_CompareAlways);
+    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZEnable, GLI_E_StateZEnable, FALSE);
     lFogIsOn = GLI_BIG_GLOBALS->xFogIsOn;
     GLI_vFogOff();
-    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulFogEnable, D3DRS_FOGENABLE, FALSE);
+    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulFogEnable, GLI_E_StateFogEnable, FALSE);
     GLI_M_vDrawScreenQuad();
-    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, D3DRS_ZWRITEENABLE, TRUE);
-    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZFunc, D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
-    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZEnable, D3DRS_ZENABLE, TRUE);
+    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, GLI_E_StateZWriteEnable, TRUE);
+    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZFunc, GLI_E_StateZFunc, GLI_E_CompareLessEqual);
+    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZEnable, GLI_E_StateZEnable, TRUE);
     if (lFogIsOn == 1)
         GLI_vFogOn();
 }
@@ -1587,9 +1588,9 @@ void GLI_vDrawScreenQuadWithUVs(float (*d_a4_xCorner)[4], float (*d_a2_xUV)[2])
     GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xU = d_a2_xUV[3][0];
     GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xV = d_a2_xUV[3][1];
     GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
-    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, D3DRS_ZWRITEENABLE, FALSE);
+    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, GLI_E_StateZWriteEnable, FALSE);
     GLI_M_vDrawScreenQuad();
-    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, D3DRS_ZWRITEENABLE, TRUE);
+    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, GLI_E_StateZWriteEnable, TRUE);
     GLI_M_vLockScreenVertices(0);
     GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xZ = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xZ = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xZ = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xZ = 0.0f;
     GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
@@ -1658,7 +1659,7 @@ void GLI_vDisplayLifeBars(void)
     GLI_BIG_GLOBALS->p_stObj = NULL;
     GLI_BIG_GLOBALS->hCurrentMaterial = GLI_g_TheLifeBar.pMat;
     GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = ~GLI_C_lIsTestingBackface;
-    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
+    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, GLI_E_StateAlphaTestEnable, FALSE);
     GLI_vPrepareMaterial();
     GLI_vSetZWriteOfMaterial();
     GLI_vSetMaterialStatesOfSortedElement();
@@ -2014,7 +2015,7 @@ void GLI_vDisplayBigBossLifeBars(void)
     GLI_BIG_GLOBALS->p_stObj = NULL;
     GLI_BIG_GLOBALS->hCurrentMaterial = GLI_g_BigBossLifeBar.pMat;
     GLI_BIG_GLOBALS->lCurrentDrawMask = GLI_BIG_GLOBALS->lDrawModeMask = GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = ~GLI_C_lIsTestingBackface;
-    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
+    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, GLI_E_StateAlphaTestEnable, FALSE);
     GLI_vPrepareMaterial();
     GLI_vSetZWriteOfMaterial();
     GLI_vSetMaterialStatesOfSortedElement();
@@ -2425,21 +2426,21 @@ void GLI_vDrawFade(struct GLD_tdstViewportAttributes_ *p_stVpt)
                 GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, NULL);
                 GLI_g_a_stTextureStages[0].p_stTexture = NULL;
             }
-            if (GLI_g_stRenderStates.xCullMode != (float)D3DCULL_NONE)
+            if (GLI_g_stRenderStates.xCullMode != (float)GLI_E_CullNone)
             {
-                GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_CULLMODE, D3DCULL_NONE);
-                GLI_g_stRenderStates.xCullMode = (float)D3DCULL_NONE;
+                GLI_g_p_stDriver->vSetRenderState(GLI_E_StateCullMode, GLI_E_CullNone);
+                GLI_g_stRenderStates.xCullMode = (float)GLI_E_CullNone;
             }
-            GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, D3DRS_ALPHATESTENABLE, FALSE);
-            GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaBlendEnable, D3DRS_ALPHABLENDENABLE, TRUE);
-            GLI_M_vSetTextureBlendState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG2);
-            GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
-            GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
-            GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG2);
-            GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
-            GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
-            GLI_M_vSetRenderState(GLI_g_stRenderStates.ulSrcBlend, D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
-            GLI_M_vSetRenderState(GLI_g_stRenderStates.ulDestBlend, D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA);
+            GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, GLI_E_StateAlphaTestEnable, FALSE);
+            GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaBlendEnable, GLI_E_StateAlphaBlendEnable, TRUE);
+            GLI_M_vSetTextureBlendState(0, GLI_E_StageColorOp, GLI_E_OpSelectArg2);
+            GLI_M_vSetTextureBlendState(0, GLI_E_StageColorArg1, GLI_E_ArgTexture);
+            GLI_M_vSetTextureBlendState(0, GLI_E_StageColorArg2, GLI_E_ArgDiffuse);
+            GLI_M_vSetTextureBlendState(0, GLI_E_StageAlphaOp, GLI_E_OpSelectArg2);
+            GLI_M_vSetTextureBlendState(0, GLI_E_StageAlphaArg1, GLI_E_ArgTexture);
+            GLI_M_vSetTextureBlendState(0, GLI_E_StageAlphaArg2, GLI_E_ArgDiffuse);
+            GLI_M_vSetRenderState(GLI_g_stRenderStates.ulSrcBlend, GLI_E_StateSrcBlend, GLI_E_BlendSrcAlpha);
+            GLI_M_vSetRenderState(GLI_g_stRenderStates.ulDestBlend, GLI_E_StateDestBlend, GLI_E_BlendInvSrcAlpha);
             GLI_M_vResetTextureTransform();
             GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, 4, 0, 2);
             GLI_g_ulNextScreenVertex += 4;

@@ -6,6 +6,7 @@
 #include "GLI/GLI_BigGlobals.h"
 #include "GLI/light.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/GLI_Drivers.h"
 
 #define GLI_C_lNbDrawElementsPerBlock	1024
 #define GLI_C_lNbDrawMatricesPerBlock	256
@@ -135,14 +136,14 @@ enum {
 #define GLI_M_vSetRenderState( _ulCurrent, _eState, _ulValue ) \
     if ((_ulCurrent) != (_ulValue)) \
     { \
-        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, (_eState), (_ulValue)); \
+        GLI_g_p_stDriver->vSetRenderState((_eState), (_ulValue)); \
         (_ulCurrent) = (_ulValue); \
     }
 
 #define GLI_M_vSetTextureStageState( _ulCurrent, _ulStage, _eState, _ulValue ) \
     if ((_ulCurrent) != (_ulValue)) \
     { \
-        GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, (_ulStage), (_eState), (_ulValue)); \
+        GLI_g_p_stDriver->vSetStageState((_ulStage), (_eState), (_ulValue)); \
         (_ulCurrent) = (_ulValue); \
     }
 

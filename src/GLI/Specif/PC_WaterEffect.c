@@ -6,6 +6,7 @@
 #include "GAM.h"
 #include "ago.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/GLI_Drivers.h"
 #include "GLI/Specif/textu_st.h"
 #include "GLI/Specif/mater_st.h"
 #include "GLI/Specif/PC_DrawList.h"
@@ -397,48 +398,48 @@ void GLI_vDrawWaterCircles(void)
             GLI_vComputeWaterEffect();
             GLI_g_bWaterEffectMustBeComputed = FALSE;
         }
-        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaBlendEnable, D3DRS_ALPHABLENDENABLE, TRUE);
-        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulFogEnable, D3DRS_FOGENABLE, FALSE);
-        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulLighting, D3DRS_LIGHTING, FALSE);
-        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZEnable, D3DRS_ZENABLE, TRUE);
-        GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressU, 0, D3DTSS_ADDRESSU, D3DTADDRESS_WRAP);
-        GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressV, 0, D3DTSS_ADDRESSV, D3DTADDRESS_WRAP);
+        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaBlendEnable, GLI_E_StateAlphaBlendEnable, TRUE);
+        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulFogEnable, GLI_E_StateFogEnable, FALSE);
+        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulLighting, GLI_E_StateLighting, FALSE);
+        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZEnable, GLI_E_StateZEnable, TRUE);
+        GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressU, 0, GLI_E_StageAddressU, GLI_E_AddressWrap);
+        GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[0].ulAddressV, 0, GLI_E_StageAddressV, GLI_E_AddressWrap);
         GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, GLI_g_p_stCurrentWaterTexture);
         GLI_g_p_stD3DDevice->lpVtbl->SetCurrentTexturePalette(GLI_g_p_stD3DDevice, GLI_C_ulWaterLightPalette);
-        GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
-        GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
-        GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
-        GLI_M_vSetTextureBlendState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
-        GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
-        GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
-        GLI_M_vSetTextureBlendState(1, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
-        GLI_M_vSetTextureBlendState(1, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
-        GLI_M_vSetTextureBlendState(1, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
-        GLI_M_vSetTextureBlendState(1, D3DTSS_COLOROP, D3DTOP_DISABLE);
-        GLI_M_vSetTextureBlendState(1, D3DTSS_COLORARG1, D3DTA_TEXTURE);
-        GLI_M_vSetTextureBlendState(1, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
-        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulSrcBlend, D3DRS_SRCBLEND, D3DBLEND_ONE);
-        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulDestBlend, D3DRS_DESTBLEND, D3DBLEND_ONE);
+        GLI_M_vSetTextureBlendState(0, GLI_E_StageAlphaOp, GLI_E_OpModulate);
+        GLI_M_vSetTextureBlendState(0, GLI_E_StageAlphaArg1, GLI_E_ArgTexture);
+        GLI_M_vSetTextureBlendState(0, GLI_E_StageAlphaArg2, GLI_E_ArgDiffuse);
+        GLI_M_vSetTextureBlendState(0, GLI_E_StageColorOp, GLI_E_OpSelectArg1);
+        GLI_M_vSetTextureBlendState(0, GLI_E_StageColorArg1, GLI_E_ArgTexture);
+        GLI_M_vSetTextureBlendState(0, GLI_E_StageColorArg2, GLI_E_ArgDiffuse);
+        GLI_M_vSetTextureBlendState(1, GLI_E_StageAlphaOp, GLI_E_OpDisable);
+        GLI_M_vSetTextureBlendState(1, GLI_E_StageAlphaArg1, GLI_E_ArgTexture);
+        GLI_M_vSetTextureBlendState(1, GLI_E_StageAlphaArg2, GLI_E_ArgDiffuse);
+        GLI_M_vSetTextureBlendState(1, GLI_E_StageColorOp, GLI_E_OpDisable);
+        GLI_M_vSetTextureBlendState(1, GLI_E_StageColorArg1, GLI_E_ArgTexture);
+        GLI_M_vSetTextureBlendState(1, GLI_E_StageColorArg2, GLI_E_ArgDiffuse);
+        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulSrcBlend, GLI_E_StateSrcBlend, GLI_E_BlendOne);
+        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulDestBlend, GLI_E_StateDestBlend, GLI_E_BlendOne);
         GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stWaterVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
         GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, GLI_g_ulWaterFVF);
         GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stWaterIndexBuffer, 0);
         GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, GLI_g_ulWaterPrimitiveType, 0, GLI_g_ulNbWaterVertices, 0, GLI_g_ulNbWaterPrimitives);
 
-        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_BLENDOP, D3DBLENDOP_REVSUBTRACT);
+        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateBlendOp, GLI_E_BlendOpRevSubtract);
         GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, GLI_g_p_stCurrentWaterTexture);
         GLI_g_p_stD3DDevice->lpVtbl->SetCurrentTexturePalette(GLI_g_p_stD3DDevice, GLI_C_ulWaterDarkPalette);
-        GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
-        GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
-        GLI_M_vSetTextureBlendState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
-        GLI_M_vSetTextureBlendState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
-        GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
-        GLI_M_vSetTextureBlendState(0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
-        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulSrcBlend, D3DRS_SRCBLEND, D3DBLEND_ONE);
-        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulDestBlend, D3DRS_DESTBLEND, D3DBLEND_ONE);
+        GLI_M_vSetTextureBlendState(0, GLI_E_StageAlphaOp, GLI_E_OpModulate);
+        GLI_M_vSetTextureBlendState(0, GLI_E_StageAlphaArg1, GLI_E_ArgTexture);
+        GLI_M_vSetTextureBlendState(0, GLI_E_StageAlphaArg2, GLI_E_ArgDiffuse);
+        GLI_M_vSetTextureBlendState(0, GLI_E_StageColorOp, GLI_E_OpSelectArg1);
+        GLI_M_vSetTextureBlendState(0, GLI_E_StageColorArg1, GLI_E_ArgTexture);
+        GLI_M_vSetTextureBlendState(0, GLI_E_StageColorArg2, GLI_E_ArgDiffuse);
+        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulSrcBlend, GLI_E_StateSrcBlend, GLI_E_BlendOne);
+        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulDestBlend, GLI_E_StateDestBlend, GLI_E_BlendOne);
         GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stWaterVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
         GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, GLI_g_ulWaterFVF);
         GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, GLI_g_ulWaterPrimitiveType, 0, GLI_g_ulNbWaterVertices, 0, GLI_g_ulNbWaterPrimitives);
-        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_BLENDOP, D3DBLENDOP_ADD);
+        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateBlendOp, GLI_E_BlendOpAdd);
     }
 }
 

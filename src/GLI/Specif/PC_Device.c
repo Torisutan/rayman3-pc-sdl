@@ -8,6 +8,7 @@
 #include "FIL/Specif/PC_Pict.h"
 #include "GLI/Specif/DispMode.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/GLI_Drivers.h"
 #include "GLI/Specif/PC_DrawList.h"
 #include "GAM.h"
 #include "GEO.h"
@@ -232,28 +233,28 @@ long GLI_lCreateD3DDevice(HWND hWnd, long bFullScreen, unsigned long ulWidth, un
             return 1;
     }
 
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_NORMALIZENORMALS, FALSE);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateNormalizeNormals, FALSE);
     GLI_g_stRenderStates.ulNormalizeNormals = FALSE;
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZENABLE, TRUE);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateZEnable, TRUE);
     GLI_g_stRenderStates.ulZEnable = TRUE;
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
-    GLI_g_stRenderStates.ulZFunc = D3DCMP_LESSEQUAL;
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_DITHERENABLE, TRUE);
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_SPECULARENABLE, FALSE);
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_CULLMODE, D3DCULL_NONE);
-    GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
-    GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_COLORARG2, D3DTA_DIFFUSE);
-    GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_COLOROP, D3DTOP_MODULATE);
-    GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_MINFILTER, D3DTEXF_LINEAR);
-    GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_MAGFILTER, D3DTEXF_LINEAR);
-    GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 1, D3DTSS_MINFILTER, D3DTEXF_LINEAR);
-    GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 1, D3DTSS_MAGFILTER, D3DTEXF_LINEAR);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateZFunc, GLI_E_CompareLessEqual);
+    GLI_g_stRenderStates.ulZFunc = GLI_E_CompareLessEqual;
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateDitherEnable, TRUE);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateSpecularEnable, FALSE);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateCullMode, GLI_E_CullNone);
+    GLI_g_p_stDriver->vSetStageState(0, GLI_E_StageColorArg1, GLI_E_ArgTexture);
+    GLI_g_p_stDriver->vSetStageState(0, GLI_E_StageColorArg2, GLI_E_ArgDiffuse);
+    GLI_g_p_stDriver->vSetStageState(0, GLI_E_StageColorOp, GLI_E_OpModulate);
+    GLI_g_p_stDriver->vSetStageState(0, GLI_E_StageMinFilter, GLI_E_FilterLinear);
+    GLI_g_p_stDriver->vSetStageState(0, GLI_E_StageMagFilter, GLI_E_FilterLinear);
+    GLI_g_p_stDriver->vSetStageState(1, GLI_E_StageMinFilter, GLI_E_FilterLinear);
+    GLI_g_p_stDriver->vSetStageState(1, GLI_E_StageMagFilter, GLI_E_FilterLinear);
     GLI_vEnd2DSpritesWithUVs();
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ALPHATESTENABLE, FALSE);
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ALPHAFUNC, D3DCMP_GREATEREQUAL);
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ALPHAREF, 192);
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_CLIPPING, TRUE);
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_LIGHTING, FALSE);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateAlphaTestEnable, FALSE);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateAlphaFunc, GLI_E_CompareGreaterEqual);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateAlphaRef, 192);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateClipping, TRUE);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateLighting, FALSE);
 
     GLI_g_stD3DMaterial.Diffuse.r = GLI_g_stD3DMaterial.Diffuse.g = GLI_g_stD3DMaterial.Diffuse.b = GLI_g_stD3DMaterial.Diffuse.a = 1.0f;
     GLI_g_stD3DMaterial.Ambient.r = GLI_g_stD3DMaterial.Ambient.g = GLI_g_stD3DMaterial.Ambient.b = GLI_g_stD3DMaterial.Ambient.a = 1.0f;
@@ -261,7 +262,7 @@ long GLI_lCreateD3DDevice(HWND hWnd, long bFullScreen, unsigned long ulWidth, un
     GLI_g_stD3DMaterial.Emissive.a = 1.0f;
     GLI_g_stD3DMaterial.Power = 0.0f;
     GLI_g_p_stD3DDevice->lpVtbl->SetMaterial(GLI_g_p_stD3DDevice, &GLI_g_stD3DMaterial);
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_FOGVERTEXMODE, D3DFOG_LINEAR);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateFogVertexMode, GLI_E_FogLinear);
 
     if (GLI_g_p_stBackBuffer != NULL || GLI_g_p_stD3DDevice->lpVtbl->GetBackBuffer(GLI_g_p_stD3DDevice, 0, D3DBACKBUFFER_TYPE_MONO, &GLI_g_p_stBackBuffer) == D3D_OK)
     {
@@ -313,10 +314,10 @@ void GLI_vClearDevice(BOOL bClearZBuffer, BOOL bClearTarget, unsigned long ulCol
     if (GLI_xIsGliInit())
     {
         GLI_g_p_stD3DDevice->lpVtbl->Clear(GLI_g_p_stD3DDevice, 0, NULL, (GLI_g_bDeviceHasStencil ? D3DCLEAR_STENCIL : 0) | (bClearZBuffer ? D3DCLEAR_ZBUFFER : 0) | (bClearTarget ? D3DCLEAR_TARGET : 0), (((ulColor & 0xFF) << 16) | (ulColor & 0xFF00) | ((ulColor >> 16) & 0xFF)), 1.0f, 127);
-        if (GLI_g_stRenderStates.ulColorWriteEnable != (D3DCOLORWRITEENABLE_RED | D3DCOLORWRITEENABLE_GREEN | D3DCOLORWRITEENABLE_BLUE))
+        if (GLI_g_stRenderStates.ulColorWriteEnable != (GLI_E_ColorWriteRed | GLI_E_ColorWriteGreen | GLI_E_ColorWriteBlue))
         {
-            GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_COLORWRITEENABLE, D3DCOLORWRITEENABLE_RED | D3DCOLORWRITEENABLE_GREEN | D3DCOLORWRITEENABLE_BLUE);
-            GLI_g_stRenderStates.ulColorWriteEnable = D3DCOLORWRITEENABLE_RED | D3DCOLORWRITEENABLE_GREEN | D3DCOLORWRITEENABLE_BLUE;
+            GLI_g_p_stDriver->vSetRenderState(GLI_E_StateColorWriteEnable, GLI_E_ColorWriteRed | GLI_E_ColorWriteGreen | GLI_E_ColorWriteBlue);
+            GLI_g_stRenderStates.ulColorWriteEnable = GLI_E_ColorWriteRed | GLI_E_ColorWriteGreen | GLI_E_ColorWriteBlue;
         }
     }
 }
@@ -700,15 +701,15 @@ void GLI_vFreeSnapShot(void)
 
 void GLI_vDisableMipMapping(void)
 {
-    GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_MIPFILTER, 0);
+    GLI_g_p_stDriver->vSetStageState(0, GLI_E_StageMipFilter, GLI_E_FilterNone);
 }
 
 void __cdecl GLI_vEnd2DSpritesWithUVs(void)
 {
     if (!GLI_g_bTrilinear)
-        GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_MIPFILTER, D3DTEXF_POINT);
+        GLI_g_p_stDriver->vSetStageState(0, GLI_E_StageMipFilter, GLI_E_FilterPoint);
     else
-        GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_MIPFILTER, D3DTEXF_LINEAR);
+        GLI_g_p_stDriver->vSetStageState(0, GLI_E_StageMipFilter, GLI_E_FilterLinear);
 }
 
 void GLI_vReportD3DError(HRESULT hr)

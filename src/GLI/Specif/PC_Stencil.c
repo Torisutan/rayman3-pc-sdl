@@ -1,5 +1,6 @@
 #include "GLI.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/GLI_Drivers.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DeviceState.h"
 #include "GLI/Specif/PC_Stencil.h"
@@ -15,38 +16,38 @@ void GLI_vBeginStencilOfObject(void)
 {
     if (GLI_g_stRenderStates.ulAlphaBlendEnable != FALSE)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ALPHABLENDENABLE, FALSE);
+        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateAlphaBlendEnable, FALSE);
         GLI_g_stRenderStates.ulAlphaBlendEnable = FALSE;
     }
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILENABLE, TRUE);
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILREF, 0xA0);
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILFUNC, D3DCMP_ALWAYS);
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILPASS, D3DSTENCILOP_REPLACE);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateStencilEnable, TRUE);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateStencilRef, 0xA0);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateStencilFunc, GLI_E_CompareAlways);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateStencilPass, GLI_E_StencilOpReplace);
 }
 
 void GLI_vEndStencilOfObject(void)
 {
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILENABLE, FALSE);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateStencilEnable, FALSE);
 }
 
 void GLI_vEndShadowVolumes(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILENABLE, FALSE);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateStencilEnable, FALSE);
     if (GLI_g_stRenderStates.ulZWriteEnable != TRUE)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZWRITEENABLE, TRUE);
+        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateZWriteEnable, TRUE);
         GLI_g_stRenderStates.ulZWriteEnable = TRUE;
     }
     if (GLI_g_stRenderStates.ulAlphaBlendEnable != FALSE)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ALPHABLENDENABLE, FALSE);
+        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateAlphaBlendEnable, FALSE);
         GLI_g_stRenderStates.ulAlphaBlendEnable = FALSE;
     }
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_SHADEMODE, D3DSHADE_GOURAUD);
-    if (GLI_g_stRenderStates.xCullMode != (float)D3DCULL_CCW)
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateShadeMode, GLI_E_ShadeGouraud);
+    if (GLI_g_stRenderStates.xCullMode != (float)GLI_E_CullCounterClockwise)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_CULLMODE, D3DCULL_CCW);
-        GLI_g_stRenderStates.xCullMode = (float)D3DCULL_CCW;
+        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateCullMode, GLI_E_CullCounterClockwise);
+        GLI_g_stRenderStates.xCullMode = (float)GLI_E_CullCounterClockwise;
     }
 }
 
@@ -54,52 +55,52 @@ void GLI_vBeginFrontOfShadowVolumes(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     if (GLI_g_stRenderStates.ulZWriteEnable != FALSE)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZWRITEENABLE, FALSE);
+        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateZWriteEnable, FALSE);
         GLI_g_stRenderStates.ulZWriteEnable = FALSE;
     }
     if (GLI_g_stRenderStates.ulAlphaBlendEnable != TRUE)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ALPHABLENDENABLE, TRUE);
+        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateAlphaBlendEnable, TRUE);
         GLI_g_stRenderStates.ulAlphaBlendEnable = TRUE;
     }
-    if (GLI_g_stRenderStates.ulSrcBlend != D3DBLEND_ZERO)
+    if (GLI_g_stRenderStates.ulSrcBlend != GLI_E_BlendZero)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_SRCBLEND, D3DBLEND_ZERO);
-        GLI_g_stRenderStates.ulSrcBlend = D3DBLEND_ZERO;
+        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateSrcBlend, GLI_E_BlendZero);
+        GLI_g_stRenderStates.ulSrcBlend = GLI_E_BlendZero;
     }
-    if (GLI_g_stRenderStates.ulDestBlend != D3DBLEND_ONE)
+    if (GLI_g_stRenderStates.ulDestBlend != GLI_E_BlendOne)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_DESTBLEND, D3DBLEND_ONE);
-        GLI_g_stRenderStates.ulDestBlend = D3DBLEND_ONE;
+        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateDestBlend, GLI_E_BlendOne);
+        GLI_g_stRenderStates.ulDestBlend = GLI_E_BlendOne;
     }
     if (GLI_g_a_stTextureStages[0].p_stTexture != NULL)
     {
         GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, NULL);
         GLI_g_a_stTextureStages[0].p_stTexture = NULL;
     }
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILENABLE, TRUE);
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_SHADEMODE, D3DSHADE_FLAT);
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILFUNC, D3DCMP_ALWAYS);
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILREF, 1);
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILZFAIL, D3DSTENCILOP_KEEP);
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILFAIL, D3DSTENCILOP_KEEP);
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILMASK, 0xFFFFFFFF);
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILWRITEMASK, 0xFFFFFFFF);
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILPASS, D3DSTENCILOP_INCR);
-    if (GLI_g_stRenderStates.xCullMode != (float)D3DCULL_CCW)
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateStencilEnable, TRUE);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateShadeMode, GLI_E_ShadeFlat);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateStencilFunc, GLI_E_CompareAlways);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateStencilRef, 1);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateStencilZFail, GLI_E_StencilOpKeep);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateStencilFail, GLI_E_StencilOpKeep);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateStencilMask, 0xFFFFFFFF);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateStencilWriteMask, 0xFFFFFFFF);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateStencilPass, GLI_E_StencilOpIncrease);
+    if (GLI_g_stRenderStates.xCullMode != (float)GLI_E_CullCounterClockwise)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_CULLMODE, D3DCULL_CCW);
-        GLI_g_stRenderStates.xCullMode = (float)D3DCULL_CCW;
+        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateCullMode, GLI_E_CullCounterClockwise);
+        GLI_g_stRenderStates.xCullMode = (float)GLI_E_CullCounterClockwise;
     }
 }
 
 void GLI_vBeginBackOfShadowVolumes(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILPASS, D3DSTENCILOP_DECR);
-    if (GLI_g_stRenderStates.xCullMode != (float)D3DCULL_CW)
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateStencilPass, GLI_E_StencilOpDecrease);
+    if (GLI_g_stRenderStates.xCullMode != (float)GLI_E_CullClockwise)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_CULLMODE, D3DCULL_CW);
-        GLI_g_stRenderStates.xCullMode = (float)D3DCULL_CW;
+        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateCullMode, GLI_E_CullClockwise);
+        GLI_g_stRenderStates.xCullMode = (float)GLI_E_CullClockwise;
     }
 }
 
@@ -107,25 +108,25 @@ void GLI_vSelectShadowedPixels(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     if (GLI_g_stRenderStates.ulZWriteEnable != FALSE)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ZWRITEENABLE, FALSE);
+        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateZWriteEnable, FALSE);
         GLI_g_stRenderStates.ulZWriteEnable = FALSE;
     }
     if (GLI_g_stRenderStates.ulAlphaBlendEnable != TRUE)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_ALPHABLENDENABLE, TRUE);
+        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateAlphaBlendEnable, TRUE);
         GLI_g_stRenderStates.ulAlphaBlendEnable = TRUE;
     }
-    if (GLI_g_stRenderStates.ulSrcBlend != D3DBLEND_ZERO)
+    if (GLI_g_stRenderStates.ulSrcBlend != GLI_E_BlendZero)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_SRCBLEND, D3DBLEND_ZERO);
-        GLI_g_stRenderStates.ulSrcBlend = D3DBLEND_ZERO;
+        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateSrcBlend, GLI_E_BlendZero);
+        GLI_g_stRenderStates.ulSrcBlend = GLI_E_BlendZero;
     }
-    if (GLI_g_stRenderStates.ulDestBlend != D3DBLEND_ONE)
+    if (GLI_g_stRenderStates.ulDestBlend != GLI_E_BlendOne)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_DESTBLEND, D3DBLEND_ONE);
-        GLI_g_stRenderStates.ulDestBlend = D3DBLEND_ONE;
+        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateDestBlend, GLI_E_BlendOne);
+        GLI_g_stRenderStates.ulDestBlend = GLI_E_BlendOne;
     }
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILREF, 0x7E);
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILFUNC, D3DCMP_GREATEREQUAL);
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, D3DRS_STENCILPASS, D3DSTENCILOP_KEEP);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateStencilRef, 0x7E);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateStencilFunc, GLI_E_CompareGreaterEqual);
+    GLI_g_p_stDriver->vSetRenderState(GLI_E_StateStencilPass, GLI_E_StencilOpKeep);
 }
