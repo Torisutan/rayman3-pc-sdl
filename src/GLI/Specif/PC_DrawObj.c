@@ -7,7 +7,6 @@
 #include <string.h>
 #include "GLI/Specif/textu_st.h"
 #include "GLI/Specif/mater_st.h"
-#include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/GLI_Drivers.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DeviceState.h"
@@ -2343,7 +2342,7 @@ void GLI_vBeginFade(BOOL bInvert, struct GEO_tdstColor_ *p_stColor, MTH_tdxReal 
     }
     GLI_g_xFadeFirstAlpha = GLI_g_xFadeAlpha;
     GLI_g_xFadeStartTime = g_ffFrameTime;
-    GLI_g_ulFadeColor = D3DCOLOR_ARGB((unsigned char)(long)(GLI_g_xFadeAlpha * 255.0f), (unsigned char)(long)(p_stColor->xR * 255.0f), (unsigned char)(long)(p_stColor->xG * 255.0f), (unsigned char)(long)(p_stColor->xB * 255.0f));
+    GLI_g_ulFadeColor = GLI_M_ulDriverColor((unsigned char)(long)(GLI_g_xFadeAlpha * 255.0f), (unsigned char)(long)(p_stColor->xR * 255.0f), (unsigned char)(long)(p_stColor->xG * 255.0f), (unsigned char)(long)(p_stColor->xB * 255.0f));
 }
 
 __inline ACP_tdxBool GLI_fn_bIsScaledMatrix(struct MAT_tdstTransformation_ *p)

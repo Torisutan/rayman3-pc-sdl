@@ -1,7 +1,6 @@
 #ifndef __GLI_SPECIF_PC_DEVICESTATE_H__
 #define __GLI_SPECIF_PC_DEVICESTATE_H__
 
-#include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/GLI_Drivers.h"
 #include "GLI/Specif/PC_DrawList.h"
 

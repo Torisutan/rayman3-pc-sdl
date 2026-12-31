@@ -6,7 +6,6 @@
 #include <string.h>
 #include "GLI/Specif/textu_st.h"
 #include "GLI/Specif/mater_st.h"
-#include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/GLI_Drivers.h"
 #include "GLI/Specif/PC_DeviceState.h"
 #include "GLI/Specif/PC_DrawBuf.h"
@@ -1040,9 +1039,6 @@ void GLI_vSetAmbientColorOfDrawState(unsigned long ulColor)
 #include <math.h>
 #include <float.h>
 #include "GLI/Specif/light_st.h"
-#define D3DCOLOR_RGBA(r,g,b,a) D3DCOLOR_ARGB(a,r,g,b)
-#define D3DCOLOR_COLORVALUE(r,g,b,a) \
-    D3DCOLOR_RGBA((DWORD)(MTH_tdllInteger)((r)*255.f),(DWORD)(MTH_tdllInteger)((g)*255.f),(DWORD)(MTH_tdllInteger)((b)*255.f),(DWORD)(MTH_tdllInteger)((a)*255.f))
 struct GEO_tdstColor_    GLI_g_stHalvedLightColor;
 
 void GLI_vApplyDrawState(void)
@@ -1127,7 +1123,7 @@ void GLI_vApplyDrawState(void)
         GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAmbientMaterialSource, GLI_E_StateAmbientMaterialSource, GLI_E_ColorSourceVertex);
         GLI_M_vSetRenderState(GLI_g_stRenderStates.ulDiffuseMaterialSource, GLI_E_StateDiffuseMaterialSource, GLI_E_ColorSourceVertex);
         GLI_M_vSetRenderState(GLI_g_stRenderStates.ulEmissiveMaterialSource, GLI_E_StateEmissiveMaterialSource, GLI_E_ColorSourceMaterial);
-        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAmbient, GLI_E_StateAmbient, D3DCOLOR_COLORVALUE(GLI_g_stDriverMaterial.stAmbient.xR, GLI_g_stDriverMaterial.stAmbient.xG, GLI_g_stDriverMaterial.stAmbient.xB, GLI_g_stDriverMaterial.stAmbient.xA));
+        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAmbient, GLI_E_StateAmbient, GLI_M_ulDriverColor((unsigned long)(MTH_tdllInteger)(GLI_g_stDriverMaterial.stAmbient.xA * 255.0f), (unsigned long)(MTH_tdllInteger)(GLI_g_stDriverMaterial.stAmbient.xR * 255.0f), (unsigned long)(MTH_tdllInteger)(GLI_g_stDriverMaterial.stAmbient.xG * 255.0f), (unsigned long)(MTH_tdllInteger)(GLI_g_stDriverMaterial.stAmbient.xB * 255.0f)));
     }
     else
     {

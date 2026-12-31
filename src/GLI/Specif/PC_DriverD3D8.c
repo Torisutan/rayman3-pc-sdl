@@ -7,35 +7,156 @@
 #include "GLI/Specif/PC_Surface.h"
 #include "GLI/Specif/GLI_Drivers.h"
 
+static HWND gs_hWindow;
+static unsigned long gs_ulAdapter;
+static IDirect3D8 *gs_p_stD3D;
+static IDirect3DDevice8 *gs_p_stDevice;
+static IDirect3DSurface8 *gs_p_stBackBuffer;
+
+static long fn_lGetBitsPerPixel(D3DFORMAT eFormat)
+{
+    if (eFormat == D3DFMT_X1R5G5B5 || eFormat == D3DFMT_R5G6B5)
+        return 16;
+    if (eFormat == D3DFMT_X8R8G8B8 || eFormat == D3DFMT_A8R8G8B8)
+        return 32;
+    return 0;
+}
+
+static ACP_tdxBool fn_bIsDepthFormatSupported(D3DFORMAT eAdapterFormat, D3DFORMAT eFormat)
+{
+    return gs_p_stD3D->lpVtbl->CheckDeviceFormat(gs_p_stD3D, gs_ulAdapter, D3DDEVTYPE_HAL, eAdapterFormat, D3DUSAGE_DEPTHSTENCIL, D3DRTYPE_SURFACE, eFormat) == D3D_OK;
+}
+
+static ACP_tdxBool fn_bCreateDevice(struct GLI_tdstDriverDevice_ *p_stDevice)
+{
+    D3DPRESENT_PARAMETERS stParameters;
+    D3DDISPLAYMODE stMode;
+    D3DFORMAT eAdapterFormat;
+    HRESULT hr = E_FAIL;
+
+    gs_hWindow = (HWND)p_stDevice->hWindow;
+    gs_ulAdapter = p_stDevice->ulAdapter;
+    gs_p_stD3D = Direct3DCreate8(D3D_SDK_VERSION);
+    if (gs_p_stD3D == NULL)
+        return FALSE;
+    if (FAILED(gs_p_stD3D->lpVtbl->GetAdapterDisplayMode(gs_p_stD3D, D3DADAPTER_DEFAULT, &stMode)))
+        return FALSE;
+
+    memset(&stParameters, 0, sizeof(stParameters));
+    if (p_stDevice->bFullScreen)
+    {
+        stParameters.SwapEffect = D3DSWAPEFFECT_FLIP;
+        stParameters.FullScreen_PresentationInterval = D3DPRESENT_INTERVAL_ONE;
+        eAdapterFormat = p_stDevice->lBitsPerPixel == 16 ? D3DFMT_R5G6B5 : D3DFMT_X8R8G8B8;
+        stParameters.BackBufferFormat = p_stDevice->lBitsPerPixel == 16 ? D3DFMT_R5G6B5 : D3DFMT_A8R8G8B8;
+    }
+    else
+    {
+        stParameters.Windowed = TRUE;
+        stParameters.SwapEffect = D3DSWAPEFFECT_COPY_VSYNC;
+        stParameters.FullScreen_PresentationInterval = D3DPRESENT_INTERVAL_DEFAULT;
+        stParameters.BackBufferFormat = eAdapterFormat = stMode.Format;
+        p_stDevice->lBitsPerPixel = fn_lGetBitsPerPixel(stMode.Format);
+    }
+    stParameters.BackBufferWidth = p_stDevice->ulWidth;
+    stParameters.BackBufferHeight = p_stDevice->ulHeight;
+    stParameters.BackBufferCount = 1;
+    stParameters.Flags = D3DPRESENTFLAG_LOCKABLE_BACKBUFFER;
+    stParameters.EnableAutoDepthStencil = TRUE;
+    stParameters.AutoDepthStencilFormat = D3DFMT_D16;
+    if (p_stDevice->lBitsPerPixel > 16)
+    {
+        if (fn_bIsDepthFormatSupported(eAdapterFormat, D3DFMT_D24S8))
+            stParameters.AutoDepthStencilFormat = D3DFMT_D24S8;
+        else if (fn_bIsDepthFormatSupported(eAdapterFormat, D3DFMT_D32))
+            stParameters.AutoDepthStencilFormat = D3DFMT_D32;
+    }
+    p_stDevice->bHasStencil = stParameters.AutoDepthStencilFormat == D3DFMT_D24S8;
+
+    if (p_stDevice->bTnL)
+        hr = gs_p_stD3D->lpVtbl->CreateDevice(gs_p_stD3D, gs_ulAdapter, D3DDEVTYPE_HAL, gs_hWindow, D3DCREATE_HARDWARE_VERTEXPROCESSING | D3DCREATE_MULTITHREADED, &stParameters, &gs_p_stDevice);
+    if (FAILED(hr))
+        hr = gs_p_stD3D->lpVtbl->CreateDevice(gs_p_stD3D, gs_ulAdapter, D3DDEVTYPE_HAL, gs_hWindow, D3DCREATE_SOFTWARE_VERTEXPROCESSING | D3DCREATE_MULTITHREADED, &stParameters, &gs_p_stDevice);
+    if (FAILED(hr))
+        return FALSE;
+    SetFocus(gs_hWindow);
+    gs_p_stDevice->lpVtbl->GetBackBuffer(gs_p_stDevice, 0, D3DBACKBUFFER_TYPE_MONO, &gs_p_stBackBuffer);
+    gs_p_stDevice->lpVtbl->BeginScene(gs_p_stDevice);
+    return TRUE;
+}
+
+/* until nothing holds them any more: full screen can only begin again when the old device is really gone */
+static void fn_vReleaseDevice(void)
+{
+    gs_p_stDevice->lpVtbl->EndScene(gs_p_stDevice);
+    gs_p_stBackBuffer->lpVtbl->Release(gs_p_stBackBuffer);
+    gs_p_stBackBuffer = NULL;
+    while (gs_p_stDevice->lpVtbl->Release(gs_p_stDevice) != 0)
+        ;
+    gs_p_stDevice = NULL;
+    while (gs_p_stD3D->lpVtbl->Release(gs_p_stD3D) != 0)
+        ;
+    gs_p_stD3D = NULL;
+}
+
+static void fn_vGetCaps(struct GLI_tdstDriverCaps_ *p_stCaps)
+{
+    const unsigned long ulAddSignedAndSubtract = D3DTEXOPCAPS_ADDSIGNED | D3DTEXOPCAPS_SUBTRACT;
+    D3DDISPLAYMODE stMode;
+    D3DCAPS8 stCaps;
+
+    memset(&stMode, 0, sizeof(stMode));
+    memset(&stCaps, 0, sizeof(stCaps));
+    gs_p_stDevice->lpVtbl->GetDisplayMode(gs_p_stDevice, &stMode);
+    gs_p_stD3D->lpVtbl->GetDeviceCaps(gs_p_stD3D, gs_ulAdapter, D3DDEVTYPE_HAL, &stCaps);
+    p_stCaps->ulRefreshRate = stMode.RefreshRate;
+    p_stCaps->ulMaxStreams = stCaps.MaxStreams;
+    p_stCaps->bMipMapping = (stCaps.TextureCaps & D3DPTEXTURECAPS_PERSPECTIVE) != 0;       /* so does retail */
+    p_stCaps->bCanEndStages = (stCaps.TextureOpCaps & D3DTEXOPCAPS_DISABLE) != 0;
+    p_stCaps->bCanAddSignedAndSubtract = (stCaps.TextureOpCaps & ulAddSignedAndSubtract) == ulAddSignedAndSubtract;
+}
+
+static void fn_vClear(unsigned long ulClear, unsigned long ulColor, MTH_tdxReal xZ, unsigned long ulStencil)
+{
+    gs_p_stDevice->lpVtbl->Clear(gs_p_stDevice, 0, NULL, ulClear, ulColor, xZ, ulStencil);
+}
+
+static void fn_vShowPicture(void)
+{
+    gs_p_stDevice->lpVtbl->EndScene(gs_p_stDevice);
+    gs_p_stDevice->lpVtbl->Present(gs_p_stDevice, NULL, NULL, NULL, NULL);
+    gs_p_stDevice->lpVtbl->BeginScene(gs_p_stDevice);
+}
+
 static void fn_vSetRenderState(enum GLI_tdeRenderState_ eState, unsigned long ulValue)
 {
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, eState, ulValue);
+    gs_p_stDevice->lpVtbl->SetRenderState(gs_p_stDevice, eState, ulValue);
 }
 
 static void fn_vSetStageState(unsigned long ulStage, enum GLI_tdeStageState_ eState, unsigned long ulValue)
 {
-    GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, ulStage, eState, ulValue);
+    gs_p_stDevice->lpVtbl->SetTextureStageState(gs_p_stDevice, ulStage, eState, ulValue);
 }
 
 /* the structures of the table are Direct3D's with other names */
 static void fn_vSetTransform(unsigned long eTransform, const struct GLI_tdstMatrix_ *p_stMatrix)
 {
-    GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, eTransform, (const D3DMATRIX *)p_stMatrix);
+    gs_p_stDevice->lpVtbl->SetTransform(gs_p_stDevice, eTransform, (const D3DMATRIX *)p_stMatrix);
 }
 
 static void fn_vSetMaterial(const struct GLI_tdstDriverMaterial_ *p_stMaterial)
 {
-    GLI_g_p_stD3DDevice->lpVtbl->SetMaterial(GLI_g_p_stD3DDevice, (const D3DMATERIAL8 *)p_stMaterial);
+    gs_p_stDevice->lpVtbl->SetMaterial(gs_p_stDevice, (const D3DMATERIAL8 *)p_stMaterial);
 }
 
 static void fn_vSetLight(unsigned long ulLight, const struct GLI_tdstDriverLight_ *p_stLight)
 {
-    GLI_g_p_stD3DDevice->lpVtbl->SetLight(GLI_g_p_stD3DDevice, ulLight, (const D3DLIGHT8 *)p_stLight);
+    gs_p_stDevice->lpVtbl->SetLight(gs_p_stDevice, ulLight, (const D3DLIGHT8 *)p_stLight);
 }
 
 static void fn_vEnableLight(unsigned long ulLight, ACP_tdxBool bOn)
 {
-    GLI_g_p_stD3DDevice->lpVtbl->LightEnable(GLI_g_p_stD3DDevice, ulLight, bOn);
+    gs_p_stDevice->lpVtbl->LightEnable(gs_p_stDevice, ulLight, bOn);
 }
 
 static void fn_vSetViewport(unsigned long ulLeft, unsigned long ulTop, unsigned long ulWidth, unsigned long ulHeight)
@@ -48,7 +169,7 @@ static void fn_vSetViewport(unsigned long ulLeft, unsigned long ulTop, unsigned 
     stViewport.Height = ulHeight;
     stViewport.MinZ = 0.0f;
     stViewport.MaxZ = 1.0f;
-    GLI_g_p_stD3DDevice->lpVtbl->SetViewport(GLI_g_p_stD3DDevice, &stViewport);
+    gs_p_stDevice->lpVtbl->SetViewport(gs_p_stDevice, &stViewport);
 }
 
 /* the texture of the table is Direct3D's own */
@@ -62,25 +183,22 @@ static enum GLI_tdeTextureFormat_ fn_eGetScreenFormat(void)
 {
     D3DSURFACE_DESC stDesc;
 
-    GLI_g_p_stBackBuffer->lpVtbl->GetDesc(GLI_g_p_stBackBuffer, &stDesc);
+    gs_p_stBackBuffer->lpVtbl->GetDesc(gs_p_stBackBuffer, &stDesc);
     return (enum GLI_tdeTextureFormat_)stDesc.Format;
 }
 
 static ACP_tdxBool fn_bIsTextureFormatSupported(enum GLI_tdeTextureFormat_ eFormat)
 {
-    return GLI_g_p_stD3D->lpVtbl->CheckDeviceFormat(GLI_g_p_stD3D, GLI_g_ulAdapter, D3DDEVTYPE_HAL, GLI_g_eAdapterFormat, 0, D3DRTYPE_TEXTURE, (D3DFORMAT)eFormat) == 0;
+    return gs_p_stD3D->lpVtbl->CheckDeviceFormat(gs_p_stD3D, gs_ulAdapter, D3DDEVTYPE_HAL, D3DFMT_X8R8G8B8, 0, D3DRTYPE_TEXTURE, (D3DFORMAT)eFormat) == 0;
 }
 
 static struct GLI_tdstDriverTexture_ *fn_p_stCreateTexture(unsigned long ulWidth, unsigned long ulHeight, unsigned long ulNbLevels, enum GLI_tdeTextureFormat_ eFormat)
 {
     IDirect3DTexture8 *p_stTexture = NULL;
-    HRESULT hr = GLI_g_p_stD3DDevice->lpVtbl->CreateTexture(GLI_g_p_stD3DDevice, ulWidth, ulHeight, ulNbLevels, 0, (D3DFORMAT)eFormat, D3DPOOL_MANAGED, &p_stTexture);
+    HRESULT hr = gs_p_stDevice->lpVtbl->CreateTexture(gs_p_stDevice, ulWidth, ulHeight, ulNbLevels, 0, (D3DFORMAT)eFormat, D3DPOOL_MANAGED, &p_stTexture);
 
     if (FAILED(hr))
-    {
-        GLI_vReportD3DError(hr);
         return NULL;
-    }
     return (struct GLI_tdstDriverTexture_ *)p_stTexture;
 }
 
@@ -100,11 +218,11 @@ static void fn_vReleaseTexture(struct GLI_tdstDriverTexture_ *p_stTexture)
 
 static struct GLI_tdstDriverTexture_ *fn_p_stCreateRenderTexture(unsigned long ulWidth, unsigned long ulHeight)
 {
-    HRESULT hr = GLI_g_p_stD3DDevice->lpVtbl->CreateTexture(GLI_g_p_stD3DDevice, ulWidth, ulHeight, 1, D3DUSAGE_RENDERTARGET, (D3DFORMAT)fn_eGetScreenFormat(), D3DPOOL_DEFAULT, &gs_p_stRenderTexture);
+    HRESULT hr = gs_p_stDevice->lpVtbl->CreateTexture(gs_p_stDevice, ulWidth, ulHeight, 1, D3DUSAGE_RENDERTARGET, (D3DFORMAT)fn_eGetScreenFormat(), D3DPOOL_DEFAULT, &gs_p_stRenderTexture);
 
     if (SUCCEEDED(hr))
     {
-        hr = GLI_g_p_stD3DDevice->lpVtbl->CreateDepthStencilSurface(GLI_g_p_stD3DDevice, ulWidth, ulHeight, D3DFMT_D16, 0, &gs_p_stRenderDepth);
+        hr = gs_p_stDevice->lpVtbl->CreateDepthStencilSurface(gs_p_stDevice, ulWidth, ulHeight, D3DFMT_D16, 0, &gs_p_stRenderDepth);
         if (SUCCEEDED(hr))
         {
             gs_p_stRenderTexture->lpVtbl->GetSurfaceLevel(gs_p_stRenderTexture, 0, &gs_p_stRenderSurface);
@@ -112,7 +230,6 @@ static struct GLI_tdstDriverTexture_ *fn_p_stCreateRenderTexture(unsigned long u
         }
         fn_vReleaseTexture((struct GLI_tdstDriverTexture_ *)gs_p_stRenderTexture);
     }
-    GLI_vReportD3DError(hr);
     return NULL;
 }
 
@@ -121,7 +238,7 @@ static struct GLI_tdstDriverTexture_ *fn_p_stLoadTextureFromFile(const char *p_s
     IDirect3DTexture8 *p_stTexture = NULL;
     D3DSURFACE_DESC stDesc;
 
-    if (FAILED(D3DXCreateTextureFromFileA(GLI_g_p_stD3DDevice, p_szFileName, &p_stTexture)))
+    if (FAILED(D3DXCreateTextureFromFileA(gs_p_stDevice, p_szFileName, &p_stTexture)))
         return NULL;
     p_stTexture->lpVtbl->GetLevelDesc(p_stTexture, 0, &stDesc);
     *p_ulWidth = stDesc.Width;
@@ -162,42 +279,42 @@ static void fn_vUnlockTexture(struct GLI_tdstDriverTexture_ *p_stTexture)
 
 static void fn_vSetTexture(unsigned long ulStage, struct GLI_tdstDriverTexture_ *p_stTexture)
 {
-    GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, ulStage, fn_p_stD3D(p_stTexture));
+    gs_p_stDevice->lpVtbl->SetTexture(gs_p_stDevice, ulStage, fn_p_stD3D(p_stTexture));
 }
 
 /* Direct3D has the alpha in peFlags */
 static void fn_vSetPalette(unsigned long ulPalette, const struct GLI_tdstPaletteColor_ *a_stColors)
 {
-    GLI_g_p_stD3DDevice->lpVtbl->SetPaletteEntries(GLI_g_p_stD3DDevice, ulPalette, (const PALETTEENTRY *)a_stColors);
+    gs_p_stDevice->lpVtbl->SetPaletteEntries(gs_p_stDevice, ulPalette, (const PALETTEENTRY *)a_stColors);
 }
 
 static void fn_vSelectPalette(unsigned long ulPalette)
 {
-    GLI_g_p_stD3DDevice->lpVtbl->SetCurrentTexturePalette(GLI_g_p_stD3DDevice, ulPalette);
+    gs_p_stDevice->lpVtbl->SetCurrentTexturePalette(gs_p_stDevice, ulPalette);
 }
 
 static ACP_tdxBool fn_bBeginRenderInTexture(struct GLI_tdstDriverTexture_ *p_stTexture)
 {
     if (fn_p_stD3D(p_stTexture) != gs_p_stRenderTexture)
         return FALSE;
-    GLI_g_p_stD3DDevice->lpVtbl->GetDepthStencilSurface(GLI_g_p_stD3DDevice, &gs_p_stScreenDepth);
-    GLI_g_p_stD3DDevice->lpVtbl->EndScene(GLI_g_p_stD3DDevice);
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderTarget(GLI_g_p_stD3DDevice, gs_p_stRenderSurface, gs_p_stRenderDepth);
-    GLI_g_p_stD3DDevice->lpVtbl->BeginScene(GLI_g_p_stD3DDevice);
+    gs_p_stDevice->lpVtbl->GetDepthStencilSurface(gs_p_stDevice, &gs_p_stScreenDepth);
+    gs_p_stDevice->lpVtbl->EndScene(gs_p_stDevice);
+    gs_p_stDevice->lpVtbl->SetRenderTarget(gs_p_stDevice, gs_p_stRenderSurface, gs_p_stRenderDepth);
+    gs_p_stDevice->lpVtbl->BeginScene(gs_p_stDevice);
     return TRUE;
 }
 
 static void fn_vEndRenderInTexture(void)
 {
-    GLI_g_p_stD3DDevice->lpVtbl->EndScene(GLI_g_p_stD3DDevice);
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderTarget(GLI_g_p_stD3DDevice, GLI_g_p_stBackBuffer, gs_p_stScreenDepth);
+    gs_p_stDevice->lpVtbl->EndScene(gs_p_stDevice);
+    gs_p_stDevice->lpVtbl->SetRenderTarget(gs_p_stDevice, gs_p_stBackBuffer, gs_p_stScreenDepth);
     /* FIX(BUGS.md#68): GetDepthStencilSurface counted one user more */
     if (gs_p_stScreenDepth != NULL)
     {
         gs_p_stScreenDepth->lpVtbl->Release(gs_p_stScreenDepth);
         gs_p_stScreenDepth = NULL;
     }
-    GLI_g_p_stD3DDevice->lpVtbl->BeginScene(GLI_g_p_stD3DDevice);
+    gs_p_stDevice->lpVtbl->BeginScene(gs_p_stDevice);
 }
 
 static void fn_vDrawPicture(const struct GLI_tdstPicture_ *p_stPicture, long lLeft, long lTop, long lRight, long lBottom)
@@ -206,7 +323,7 @@ static void fn_vDrawPicture(const struct GLI_tdstPicture_ *p_stPicture, long lLe
 
     SetRect(&stSource, 0, 0, p_stPicture->ulWidth, p_stPicture->ulHeight);
     SetRect(&stDest, lLeft, lTop, lRight, lBottom);
-    D3DXLoadSurfaceFromMemory(GLI_g_p_stBackBuffer, NULL, &stDest, p_stPicture->p_ucPixels, (D3DFORMAT)p_stPicture->eFormat,
+    D3DXLoadSurfaceFromMemory(gs_p_stBackBuffer, NULL, &stDest, p_stPicture->p_ucPixels, (D3DFORMAT)p_stPicture->eFormat,
                               p_stPicture->ulWidth * p_stPicture->ucBitsPerPixel / 8, NULL, &stSource, D3DX_FILTER_LINEAR, 0);
 }
 
@@ -232,12 +349,12 @@ static ACP_tdxBool fn_bReadDrawnPicture(struct GLI_tdstPicture_ *p_stPicture, lo
     RECT stDest;
     ACP_tdxBool bSameSize, bDone;
 
-    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->CreateImageSurface(GLI_g_p_stD3DDevice, p_stPicture->ulWidth, p_stPicture->ulHeight, (D3DFORMAT)p_stPicture->eFormat, &p_stSurface)))
+    if (FAILED(gs_p_stDevice->lpVtbl->CreateImageSurface(gs_p_stDevice, p_stPicture->ulWidth, p_stPicture->ulHeight, (D3DFORMAT)p_stPicture->eFormat, &p_stSurface)))
         return FALSE;
-    GLI_g_p_stBackBuffer->lpVtbl->GetDesc(GLI_g_p_stBackBuffer, &stDesc);
+    gs_p_stBackBuffer->lpVtbl->GetDesc(gs_p_stBackBuffer, &stDesc);
     SetRect(&stDest, lLeft, lTop, lRight, lBottom);
     bSameSize = lRight - lLeft == (long)stDesc.Width && lBottom - lTop == (long)stDesc.Height;
-    D3DXLoadSurfaceFromSurface(p_stSurface, NULL, &stDest, GLI_g_p_stBackBuffer, NULL, NULL, bSameSize ? D3DX_FILTER_LINEAR : D3DX_DEFAULT, 0);
+    D3DXLoadSurfaceFromSurface(p_stSurface, NULL, &stDest, gs_p_stBackBuffer, NULL, NULL, bSameSize ? D3DX_FILTER_LINEAR : D3DX_DEFAULT, 0);
     bDone = fn_bCopySurfaceToPicture(p_stSurface, NULL, p_stPicture);
     p_stSurface->lpVtbl->Release(p_stSurface);
     return bDone;
@@ -254,20 +371,20 @@ static struct GLI_tdstPicture_ *fn_p_stGetShownPicture(void)
 
     if (GLI_g_stDisplayMode.bFullScreen)
     {
-        GLI_g_p_stBackBuffer->lpVtbl->GetDesc(GLI_g_p_stBackBuffer, &stDesc);
+        gs_p_stBackBuffer->lpVtbl->GetDesc(gs_p_stBackBuffer, &stDesc);
         stMode.Width = stDesc.Width;
         stMode.Height = stDesc.Height;
         SetRect(&stRect, 0, 0, stMode.Width, stMode.Height);
     }
     else
     {
-        if (FAILED(GLI_g_p_stD3D->lpVtbl->GetAdapterDisplayMode(GLI_g_p_stD3D, 0, &stMode)))
+        if (FAILED(gs_p_stD3D->lpVtbl->GetAdapterDisplayMode(gs_p_stD3D, 0, &stMode)))
             return NULL;
-        GetWindowRect(GLI_g_hWindow, &stRect);
+        GetWindowRect(gs_hWindow, &stRect);
     }
-    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->CreateImageSurface(GLI_g_p_stD3DDevice, stMode.Width, stMode.Height, D3DFMT_A8R8G8B8, &p_stSurface)))
+    if (FAILED(gs_p_stDevice->lpVtbl->CreateImageSurface(gs_p_stDevice, stMode.Width, stMode.Height, D3DFMT_A8R8G8B8, &p_stSurface)))
         return NULL;
-    if (SUCCEEDED(GLI_g_p_stD3DDevice->lpVtbl->GetFrontBuffer(GLI_g_p_stD3DDevice, p_stSurface)))
+    if (SUCCEEDED(gs_p_stDevice->lpVtbl->GetFrontBuffer(gs_p_stDevice, p_stSurface)))
     {
         p_stPicture = GLI_fn_p_stCreatePicture(stRect.right - stRect.left, stRect.bottom - stRect.top, 32);
         if (p_stPicture != NULL && !fn_bCopySurfaceToPicture(p_stSurface, &stRect, p_stPicture))
@@ -290,12 +407,9 @@ static struct GLI_tdstDriverBuffer_ *fn_p_stCreateVertexBuffer(unsigned long ulS
         ulUsage |= D3DUSAGE_SOFTWAREPROCESSING;
     if (!bCanBeRead)
         ulUsage |= D3DUSAGE_WRITEONLY;
-    hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, ulSize, ulUsage, ulFormat, D3DPOOL_DEFAULT, &p_stBuffer);
+    hr = gs_p_stDevice->lpVtbl->CreateVertexBuffer(gs_p_stDevice, ulSize, ulUsage, ulFormat, D3DPOOL_DEFAULT, &p_stBuffer);
     if (FAILED(hr))
-    {
-        GLI_vReportD3DError(hr);
         return NULL;
-    }
     return (struct GLI_tdstDriverBuffer_ *)p_stBuffer;
 }
 
@@ -311,12 +425,9 @@ static struct GLI_tdstDriverBuffer_ *fn_p_stCreateIndexBuffer(unsigned long ulSi
         if (!GLI_bIsTnL())
             ulUsage |= D3DUSAGE_SOFTWAREPROCESSING;
     }
-    hr = GLI_g_p_stD3DDevice->lpVtbl->CreateIndexBuffer(GLI_g_p_stD3DDevice, ulSize, ulUsage, D3DFMT_INDEX16, bCanBeRead ? D3DPOOL_SYSTEMMEM : D3DPOOL_DEFAULT, &p_stBuffer);
+    hr = gs_p_stDevice->lpVtbl->CreateIndexBuffer(gs_p_stDevice, ulSize, ulUsage, D3DFMT_INDEX16, bCanBeRead ? D3DPOOL_SYSTEMMEM : D3DPOOL_DEFAULT, &p_stBuffer);
     if (FAILED(hr))
-    {
-        GLI_vReportD3DError(hr);
         return NULL;
-    }
     return (struct GLI_tdstDriverBuffer_ *)p_stBuffer;
 }
 
@@ -377,47 +488,51 @@ static unsigned long fn_ulCreateVertexFormat(unsigned long ulFormat)
         *p_ulNext++ = D3DVSD_REG(C_ulRegisterColor, C_ulRegisterColorBytes);
     }
     *p_ulNext = D3DVSD_END();
-    hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexShader(GLI_g_p_stD3DDevice, a16_ulDeclaration, NULL, &ulFormatOfDevice, 0);
+    hr = gs_p_stDevice->lpVtbl->CreateVertexShader(gs_p_stDevice, a16_ulDeclaration, NULL, &ulFormatOfDevice, 0);
     if (FAILED(hr))
     {
-        GLI_vReportD3DError(hr);
-        return 0;
+            return 0;
     }
     return ulFormatOfDevice;
 }
 
 static void fn_vDeleteVertexFormat(unsigned long ulFormat)
 {
-    GLI_g_p_stD3DDevice->lpVtbl->DeleteVertexShader(GLI_g_p_stD3DDevice, ulFormat);
+    gs_p_stDevice->lpVtbl->DeleteVertexShader(gs_p_stDevice, ulFormat);
 }
 
 static void fn_vSetVertexFormat(unsigned long ulFormat)
 {
-    GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, ulFormat);
+    gs_p_stDevice->lpVtbl->SetVertexShader(gs_p_stDevice, ulFormat);
 }
 
 static void fn_vSetVertexStream(unsigned long ulStream, struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned long ulVertexSize)
 {
-    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, ulStream, fn_p_stBuffer(p_stBuffer), ulVertexSize);
+    gs_p_stDevice->lpVtbl->SetStreamSource(gs_p_stDevice, ulStream, fn_p_stBuffer(p_stBuffer), ulVertexSize);
 }
 
 static void fn_vSetIndices(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned long ulFirstVertex)
 {
-    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, (IDirect3DIndexBuffer8 *)p_stBuffer, ulFirstVertex);
+    gs_p_stDevice->lpVtbl->SetIndices(gs_p_stDevice, (IDirect3DIndexBuffer8 *)p_stBuffer, ulFirstVertex);
 }
 
 static void fn_vDrawPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned long ulFirstVertex, unsigned long ulNbPrimitives)
 {
-    GLI_g_p_stD3DDevice->lpVtbl->DrawPrimitive(GLI_g_p_stD3DDevice, (D3DPRIMITIVETYPE)ePrimitive, ulFirstVertex, ulNbPrimitives);
+    gs_p_stDevice->lpVtbl->DrawPrimitive(gs_p_stDevice, (D3DPRIMITIVETYPE)ePrimitive, ulFirstVertex, ulNbPrimitives);
 }
 
 static void fn_vDrawIndexedPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned long ulNbVertices, unsigned long ulFirstIndex, unsigned long ulNbPrimitives)
 {
-    GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, (D3DPRIMITIVETYPE)ePrimitive, 0, ulNbVertices, ulFirstIndex, ulNbPrimitives);
+    gs_p_stDevice->lpVtbl->DrawIndexedPrimitive(gs_p_stDevice, (D3DPRIMITIVETYPE)ePrimitive, 0, ulNbVertices, ulFirstIndex, ulNbPrimitives);
 }
 
 const GLI_tdstDriver GLI_g_stDriverD3D8 =
 {
+    fn_bCreateDevice,
+    fn_vReleaseDevice,
+    fn_vGetCaps,
+    fn_vClear,
+    fn_vShowPicture,
     fn_vSetRenderState,
     fn_vSetStageState,
     fn_vSetTransform,

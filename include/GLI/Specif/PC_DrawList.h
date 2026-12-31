@@ -5,7 +5,6 @@
 #include "acp_base.h"
 #include "GLI/GLI_BigGlobals.h"
 #include "GLI/light.h"
-#include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/GLI_Drivers.h"
 
 #define GLI_C_lNbDrawElementsPerBlock	1024

@@ -1,6 +1,7 @@
 #ifndef __GLI_SPECIF_PC_PARTICLE_H__
 #define __GLI_SPECIF_PC_PARTICLE_H__
 
+#include <windows.h>
 #include "MTH/MTH_Real.h"
 #include "HDL.h"
 

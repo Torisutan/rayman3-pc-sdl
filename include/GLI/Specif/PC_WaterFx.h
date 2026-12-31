@@ -1,7 +1,6 @@
 #ifndef __GLI_SPECIF_PC_WATERFX_H__
 #define __GLI_SPECIF_PC_WATERFX_H__
 
-#include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/GLI_Drivers.h"
 struct GEO_tdstElementIndexedTriangles_;
 struct MTH3D_tdstVector_;

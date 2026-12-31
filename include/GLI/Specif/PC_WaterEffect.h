@@ -1,9 +1,9 @@
 #ifndef __GLI_SPECIF_PC_WATEREFFECT_H__
 #define __GLI_SPECIF_PC_WATEREFFECT_H__
 
+#include <windows.h>
 #include "GLI/Specif/GLI_Drivers.h"
 #include "MTH/MTH_Real.h"
-#include "GLI/Specif/d3d8.h"
 
 struct GEO_tdstElementIndexedTriangles_;
 struct MTH3D_tdstVector_;
@@ -16,7 +16,7 @@ extern BOOL GLI_g_bWaterEffectMustBeComputed;
 
 void GLI_vReleaseWaterEffect(void);
 void GLI_vSetRandomWaterImpulses(unsigned long ulActive, unsigned long ulNbImpulses);
-BOOL GLI_bIsWaterEffectSupported(D3DCAPS8 *p_stCaps);
+BOOL GLI_bIsWaterEffectSupported(const struct GLI_tdstDriverCaps_ *p_stCaps);
 void GLI_vGenerateWaterImpulse(struct MTH3D_tdstVector_ *p_stPosition);
 void GLI_vGenerateWaterSplash(struct MTH3D_tdstVector_ *p_stPosition, float fRadius, unsigned long ulNbImpulses);
 void GLI_vDrawWaterCircles(void);

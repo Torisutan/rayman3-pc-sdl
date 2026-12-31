@@ -4,7 +4,6 @@
 #include "GLI/Specif/GLI_Drivers.h"
 #include "HDL.h"
 #include "GLI/Specif/PC_DrawList.h"
-#include "GLI/Specif/d3d8.h"
 #include "MTH/MTH3d.h"
 
 struct GEO_tdstElementIndexedTriangles_;

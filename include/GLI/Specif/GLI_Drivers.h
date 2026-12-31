@@ -296,12 +296,48 @@ enum GLI_tdeLock_
     GLI_E_LockDiscard = 0x2000                  /* all of it is written anew */
 };
 
+/* what vClear makes empty */
+enum GLI_tdeClear_
+{
+    GLI_E_ClearTarget = 1,
+    GLI_E_ClearZBuffer = 2,
+    GLI_E_ClearStencil = 4
+};
+
+/* what the game asks for and what it gets */
+struct GLI_tdstDriverDevice_
+{
+    void *hWindow;
+    unsigned long ulAdapter;                    /* number of the graphics card */
+    unsigned long ulWidth;
+    unsigned long ulHeight;
+    long lBitsPerPixel;                         /* in a window the driver replaces it by that of the desktop */
+    ACP_tdxBool bFullScreen;
+    ACP_tdxBool bTnL;                           /* the card transforms and lights the vertices */
+    ACP_tdxBool bHasStencil;                    /* set by the driver */
+};
+
+struct GLI_tdstDriverCaps_
+{
+    unsigned long ulRefreshRate;                /* of the monitor, 0: not known */
+    unsigned long ulMaxStreams;
+    ACP_tdxBool bMipMapping;
+    ACP_tdxBool bCanEndStages;                  /* GLI_E_OpDisable; the reflections of light and the heat ask for it */
+    ACP_tdxBool bCanAddSignedAndSubtract;       /* for the water circles */
+};
+
 /* only the driver knows what is in them */
 struct GLI_tdstDriverTexture_;
 struct GLI_tdstDriverBuffer_;                   /* vertices or indices of 16 bits */
 
 typedef struct GLI_tdstDriver_
 {
+    ACP_tdxBool (*bCreateDevice)(struct GLI_tdstDriverDevice_ *p_stDevice);
+    void (*vReleaseDevice)(void);
+    void (*vGetCaps)(struct GLI_tdstDriverCaps_ *p_stCaps);
+    void (*vClear)(unsigned long ulClear, unsigned long ulColor, MTH_tdxReal xZ, unsigned long ulStencil);     /* ulClear: GLI_tdeClear_, ulColor: 0xAARRGGBB */
+    void (*vShowPicture)(void);                 /* the picture is finished, the next one begins */
+
     void (*vSetRenderState)(enum GLI_tdeRenderState_ eState, unsigned long ulValue);
     void (*vSetStageState)(unsigned long ulStage, enum GLI_tdeStageState_ eState, unsigned long ulValue);
     void (*vSetTransform)(unsigned long eTransform, const struct GLI_tdstMatrix_ *p_stMatrix);
@@ -353,6 +389,10 @@ typedef struct GLI_tdstDriver_
     /* a new picture of what the player sees; NULL when it does not work */
     struct GLI_tdstPicture_ *(*p_stGetShownPicture)(void);
 } GLI_tdstDriver;
+
+/* the colours of vertices and states: 0xAARRGGBB */
+#define GLI_M_ulDriverColor(ulAlpha, ulRed, ulGreen, ulBlue) \
+    ((unsigned long)((((ulAlpha) & 0xFF) << 24) | (((ulRed) & 0xFF) << 16) | (((ulGreen) & 0xFF) << 8) | ((ulBlue) & 0xFF)))
 
 extern const GLI_tdstDriver GLI_g_stDriverD3D8;
 extern const GLI_tdstDriver *GLI_g_p_stDriver;      /* the one in use */

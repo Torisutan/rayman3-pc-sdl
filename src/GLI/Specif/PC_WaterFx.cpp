@@ -12,12 +12,10 @@ extern "C" {
 #include "ago.h"
 #include "GLI/Specif/textu_st.h"
 #include "GLI/Specif/mater_st.h"
-#include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/GLI_Drivers.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_WaterFx.h"
 }
-#include "GLI/Specif/d3dx8math.h"
 
 class CEffectClock
 {
@@ -42,7 +40,7 @@ class CWaterFx
 public:
     CWaterFx(void);
     ~CWaterFx();
-    unsigned long ComputeColorOfPoint(D3DXVECTOR3 *p_stPosition, D3DXVECTOR3 *d_stPoints, ISI_tdstColor_ *d_stRLI, unsigned long ulNbPoints);
+    unsigned long ComputeColorOfPoint(MTH3D_tdstVector_ *p_stPosition, MTH3D_tdstVector_ *d_stPoints, ISI_tdstColor_ *d_stRLI, unsigned long ulNbPoints);
     void GenerateWave(MTH3D_tdstVector_ *p_stPosition, float fForce);
     BOOL SetRain(MTH3D_tdstVector_ *p_stPosition, BOOL bRain, float fForce);
     void MoveWater(MTH3D_tdstVector_ *p_stPosition, MTH3D_tdstVector_ *p_stMove);
@@ -54,10 +52,10 @@ public:
 
     short                            *m_a2_p_xBlock[2];
     short                            *m_a2_p_xHeight[2];
-    D3DXVECTOR4                       m_stMin;
-    D3DXVECTOR4                       m_stMax;
-    D3DXVECTOR4                       m_stLocalMin;
-    D3DXVECTOR4                       m_stLocalMax;
+    MTH3D_tdstVector_                 m_stMin;
+    MTH3D_tdstVector_                 m_stMax;
+    MTH3D_tdstVector_                 m_stLocalMin;
+    MTH3D_tdstVector_                 m_stLocalMax;
     float                             m_fStepX;
     float                             m_fStepY;
     unsigned long                     m_ulNbColumns;
@@ -107,7 +105,7 @@ public:
     Node *m_pFirst;
 };
 
-DWORD GLI_g_ulWaterFxVertexShader;
+unsigned long GLI_g_ulWaterFxVertexShader;
 BOOL  GLI_g_bWaterFxIsWaiting;
 
 CEffectClock::CEffectClock(void)
@@ -192,74 +190,75 @@ BOOL GLI_bIsNearlyEqual(float fA, float fB)
     return fabs(fA - fB) < 1e-6f;
 }
 
-void GLI_vComputeWeightsInTriangle(D3DXVECTOR3 *p_stA, D3DXVECTOR3 *p_stB, D3DXVECTOR3 *p_stC, D3DXVECTOR3 *p_stPoint, D3DXVECTOR3 *p_stWeights)
+void GLI_vComputeWeightsInTriangle(MTH3D_tdstVector_ *p_stA, MTH3D_tdstVector_ *p_stB, MTH3D_tdstVector_ *p_stC, MTH3D_tdstVector_ *p_stPoint, MTH3D_tdstVector_ *p_stWeights)
 {
-    D3DXVECTOR3 stAC, stAB, stPA;
+    float a3_fAC[3], a3_fAB[3], a3_fPA[3];
+    const float *a3_fA = &p_stA->xX, *a3_fB = &p_stB->xX, *a3_fC = &p_stC->xX, *a3_fPoint = &p_stPoint->xX;
     BOOL  bAB = FALSE, bAC = FALSE, bBC = FALSE;
     long  i, j, k, lNb;
     float fDet, fT, fLength, fTotal;
 
     for (k = 0; k < 3; k++)
     {
-        if (!GLI_bIsNearlyEqual((*p_stA)[k], (*p_stB)[k]))
+        if (!GLI_bIsNearlyEqual(a3_fA[k], a3_fB[k]))
             bAB = TRUE;
-        if (!GLI_bIsNearlyEqual((*p_stA)[k], (*p_stC)[k]))
+        if (!GLI_bIsNearlyEqual(a3_fA[k], a3_fC[k]))
             bAC = TRUE;
-        if (!GLI_bIsNearlyEqual((*p_stC)[k], (*p_stB)[k]))
+        if (!GLI_bIsNearlyEqual(a3_fC[k], a3_fB[k]))
             bBC = TRUE;
-        stAC[k] = (*p_stC)[k] - (*p_stA)[k];
-        stPA[k] = (*p_stA)[k] - (*p_stPoint)[k];
-        stAB[k] = (*p_stA)[k] - (*p_stB)[k];
+        a3_fAC[k] = a3_fC[k] - a3_fA[k];
+        a3_fPA[k] = a3_fA[k] - a3_fPoint[k];
+        a3_fAB[k] = a3_fA[k] - a3_fB[k];
     }
     lNb = bBC + bAC + bAB;
     if (lNb != 3)
     {
         if (lNb == 0)
         {
-            p_stWeights->x = p_stWeights->y = p_stWeights->z = 1.0f / 3.0f;
+            p_stWeights->xX = p_stWeights->xY = p_stWeights->xZ = 1.0f / 3.0f;
             return;
         }
         if (lNb == 2)
         {
             if (bAB)
             {
-                fLength = (float)sqrt(stPA[0] * stPA[0] + stPA[1] * stPA[1] + stPA[2] + stPA[2]);
-                fTotal = (float)sqrt(stAB[0] * stAB[0] + stAB[1] * stAB[1] + stAB[2] + stAB[2]);
+                fLength = (float)sqrt(a3_fPA[0] * a3_fPA[0] + a3_fPA[1] * a3_fPA[1] + a3_fPA[2] + a3_fPA[2]);
+                fTotal = (float)sqrt(a3_fAB[0] * a3_fAB[0] + a3_fAB[1] * a3_fAB[1] + a3_fAB[2] + a3_fAB[2]);
                 fT = fLength / fTotal;
-                p_stWeights->x = fT;
-                p_stWeights->y = 1.0f - fT;
-                p_stWeights->z = 0.0f;
+                p_stWeights->xX = fT;
+                p_stWeights->xY = 1.0f - fT;
+                p_stWeights->xZ = 0.0f;
                 return;
             }
             if (bAC)
             {
-                fLength = (float)sqrt(stPA[0] * stPA[0] + stPA[1] * stPA[1] + stPA[2] + stPA[2]);
-                fTotal = (float)sqrt(stAC[0] * stAC[0] + stAC[1] * stAC[1] + stAC[2] + stAC[2]);
+                fLength = (float)sqrt(a3_fPA[0] * a3_fPA[0] + a3_fPA[1] * a3_fPA[1] + a3_fPA[2] + a3_fPA[2]);
+                fTotal = (float)sqrt(a3_fAC[0] * a3_fAC[0] + a3_fAC[1] * a3_fAC[1] + a3_fAC[2] + a3_fAC[2]);
                 fT = fLength / fTotal;
-                p_stWeights->x = fT;
-                p_stWeights->z = 1.0f - fT;
-                p_stWeights->y = 0.0f;
+                p_stWeights->xX = fT;
+                p_stWeights->xZ = 1.0f - fT;
+                p_stWeights->xY = 0.0f;
             }
         }
         return;
     }
 #define M_vSolve() \
-    fT = (stPA[i] * stAB[j] - stPA[j] * stAB[i]) / fDet; \
-    p_stWeights->z = fT; \
-    p_stWeights->y = (fT * stAC[i] + stPA[i]) / stAB[i]; \
-    p_stWeights->x = 1.0f - p_stWeights->y - p_stWeights->z; \
+    fT = (a3_fPA[i] * a3_fAB[j] - a3_fPA[j] * a3_fAB[i]) / fDet; \
+    p_stWeights->xZ = fT; \
+    p_stWeights->xY = (fT * a3_fAC[i] + a3_fPA[i]) / a3_fAB[i]; \
+    p_stWeights->xX = 1.0f - p_stWeights->xY - p_stWeights->xZ; \
     return;
     i = 0;
     j = 0;
-    while (i < 3 && GLI_bIsNearlyEqual(stAB[i], 0.0f))
+    while (i < 3 && GLI_bIsNearlyEqual(a3_fAB[i], 0.0f))
         i++;
     if (i != 3)
     {
-        while (j < 3 && (GLI_bIsNearlyEqual(stAC[j], 0.0f) || j == i))
+        while (j < 3 && (GLI_bIsNearlyEqual(a3_fAC[j], 0.0f) || j == i))
             j++;
         if (j != 3)
         {
-            fDet = stAC[j] * stAB[i] - stAC[i] * stAB[j];
+            fDet = a3_fAC[j] * a3_fAB[i] - a3_fAC[i] * a3_fAB[j];
             if (!GLI_bIsNearlyEqual(fDet, 0.0f))
             {
                 M_vSolve()
@@ -267,7 +266,7 @@ void GLI_vComputeWeightsInTriangle(D3DXVECTOR3 *p_stA, D3DXVECTOR3 *p_stB, D3DXV
             j++;
             if (j != 3)
             {
-                fDet = stAC[j] * stAB[i] - stAC[i] * stAB[j];
+                fDet = a3_fAC[j] * a3_fAB[i] - a3_fAC[i] * a3_fAB[j];
                 if (!GLI_bIsNearlyEqual(fDet, 0.0f))
                 {
                     M_vSolve()
@@ -277,15 +276,15 @@ void GLI_vComputeWeightsInTriangle(D3DXVECTOR3 *p_stA, D3DXVECTOR3 *p_stB, D3DXV
     }
     i = 0;
     j = 0;
-    while (j < 3 && GLI_bIsNearlyEqual(stAC[j], 0.0f))
+    while (j < 3 && GLI_bIsNearlyEqual(a3_fAC[j], 0.0f))
         j++;
     if (j != 3)
     {
-        while (i < 3 && (GLI_bIsNearlyEqual(stAB[i], 0.0f) || j == i))
+        while (i < 3 && (GLI_bIsNearlyEqual(a3_fAB[i], 0.0f) || j == i))
             i++;
         if (i != 3)
         {
-            fDet = stAC[j] * stAB[i] - stAC[i] * stAB[j];
+            fDet = a3_fAC[j] * a3_fAB[i] - a3_fAC[i] * a3_fAB[j];
             if (!GLI_bIsNearlyEqual(fDet, 0.0f))
             {
                 M_vSolve()
@@ -293,7 +292,7 @@ void GLI_vComputeWeightsInTriangle(D3DXVECTOR3 *p_stA, D3DXVECTOR3 *p_stB, D3DXV
             i++;
             if (i != 3)
             {
-                fDet = stAC[j] * stAB[i] - stAC[i] * stAB[j];
+                fDet = a3_fAC[j] * a3_fAB[i] - a3_fAC[i] * a3_fAB[j];
                 if (!GLI_bIsNearlyEqual(fDet, 0.0f))
                 {
                     M_vSolve()
@@ -301,20 +300,20 @@ void GLI_vComputeWeightsInTriangle(D3DXVECTOR3 *p_stA, D3DXVECTOR3 *p_stB, D3DXV
             }
         }
     }
-    p_stWeights->x = 1.0f;
-    p_stWeights->y = 0.0f;
-    p_stWeights->z = 0.0f;
+    p_stWeights->xX = 1.0f;
+    p_stWeights->xY = 0.0f;
+    p_stWeights->xZ = 0.0f;
 }
 
-unsigned long CWaterFx::ComputeColorOfPoint(D3DXVECTOR3 *p_stPosition, D3DXVECTOR3 *d_stPoints, ISI_tdstColor_ *d_stRLI, unsigned long ulNbPoints)
+unsigned long CWaterFx::ComputeColorOfPoint(MTH3D_tdstVector_ *p_stPosition, MTH3D_tdstVector_ *d_stPoints, ISI_tdstColor_ *d_stRLI, unsigned long ulNbPoints)
 {
     float                  a3_a4_fColor[3][4];
     float                  a4_fResult[4];
-    D3DXVECTOR3            stWeights;
+    MTH3D_tdstVector_ stWeights;
     float                 *d_fTransparency;
     float                  fNormal, fSide;
-    D3DXVECTOR3            stEdge1, stEdge2;
-    D3DXVECTOR3           *p_stA, *p_stB, *p_stC;
+    MTH3D_tdstVector_ stEdge1, stEdge2;
+    MTH3D_tdstVector_ *p_stA, *p_stB, *p_stC;
     GEO_tdstElementIndexedTriangles_ *p_stElement = m_hKey;
     unsigned long          ulNbFaces = p_stElement->xNbFaces;
     unsigned long          i, j, k;
@@ -336,21 +335,21 @@ unsigned long CWaterFx::ComputeColorOfPoint(D3DXVECTOR3 *p_stPosition, D3DXVECTO
         p_stB = &d_stPoints[lB];
         p_stA = &d_stPoints[lA];
         p_stC = &d_stPoints[lC];
-        D3DXVec3Subtract(&stEdge1, p_stB, p_stA);
-        D3DXVec3Subtract(&stEdge2, p_stC, p_stB);
-        fNormal = stEdge1.x * stEdge2.y - stEdge1.y * stEdge2.x;
-        D3DXVec3Subtract(&stEdge2, p_stPosition, p_stB);
-        fSide = stEdge1.x * stEdge2.y - stEdge1.y * stEdge2.x;
+        MTH3D_M_vSubVector(&stEdge1, p_stB, p_stA);
+        MTH3D_M_vSubVector(&stEdge2, p_stC, p_stB);
+        fNormal = stEdge1.xX * stEdge2.xY - stEdge1.xY * stEdge2.xX;
+        MTH3D_M_vSubVector(&stEdge2, p_stPosition, p_stB);
+        fSide = stEdge1.xX * stEdge2.xY - stEdge1.xY * stEdge2.xX;
         if (!M_bSameSide(fNormal, fSide))
             continue;
-        D3DXVec3Subtract(&stEdge1, p_stB, p_stPosition);
-        D3DXVec3Subtract(&stEdge2, p_stC, p_stB);
-        fSide = stEdge1.x * stEdge2.y - stEdge1.y * stEdge2.x;
+        MTH3D_M_vSubVector(&stEdge1, p_stB, p_stPosition);
+        MTH3D_M_vSubVector(&stEdge2, p_stC, p_stB);
+        fSide = stEdge1.xX * stEdge2.xY - stEdge1.xY * stEdge2.xX;
         if (!M_bSameSide(fNormal, fSide))
             continue;
-        D3DXVec3Subtract(&stEdge1, p_stC, p_stPosition);
-        D3DXVec3Subtract(&stEdge2, p_stA, p_stC);
-        fSide = stEdge1.x * stEdge2.y - stEdge1.y * stEdge2.x;
+        MTH3D_M_vSubVector(&stEdge1, p_stC, p_stPosition);
+        MTH3D_M_vSubVector(&stEdge2, p_stA, p_stC);
+        fSide = stEdge1.xX * stEdge2.xY - stEdge1.xY * stEdge2.xX;
         if (!M_bSameSide(fNormal, fSide))
             continue;
         GLI_vComputeWeightsInTriangle(&d_stPoints[lA], &d_stPoints[lB], &d_stPoints[lC], p_stPosition, &stWeights);
@@ -388,10 +387,10 @@ unsigned long CWaterFx::ComputeColorOfPoint(D3DXVECTOR3 *p_stPosition, D3DXVECTO
                     a3_a4_fColor[j][k] = 255.0f;
             }
         }
-        a4_fResult[0] = stWeights.x * a3_a4_fColor[0][0] + stWeights.y * a3_a4_fColor[1][0] + stWeights.z * a3_a4_fColor[2][0];
-        a4_fResult[1] = stWeights.x * a3_a4_fColor[0][1] + stWeights.y * a3_a4_fColor[1][1] + stWeights.z * a3_a4_fColor[2][1];
-        a4_fResult[2] = stWeights.x * a3_a4_fColor[0][2] + stWeights.y * a3_a4_fColor[1][2] + stWeights.z * a3_a4_fColor[2][2];
-        a4_fResult[3] = stWeights.x * a3_a4_fColor[0][3] + stWeights.y * a3_a4_fColor[1][3] + stWeights.z * a3_a4_fColor[2][3];
+        a4_fResult[0] = stWeights.xX * a3_a4_fColor[0][0] + stWeights.xY * a3_a4_fColor[1][0] + stWeights.xZ * a3_a4_fColor[2][0];
+        a4_fResult[1] = stWeights.xX * a3_a4_fColor[0][1] + stWeights.xY * a3_a4_fColor[1][1] + stWeights.xZ * a3_a4_fColor[2][1];
+        a4_fResult[2] = stWeights.xX * a3_a4_fColor[0][2] + stWeights.xY * a3_a4_fColor[1][2] + stWeights.xZ * a3_a4_fColor[2][2];
+        a4_fResult[3] = stWeights.xX * a3_a4_fColor[0][3] + stWeights.xY * a3_a4_fColor[1][3] + stWeights.xZ * a3_a4_fColor[2][3];
         return (((((((unsigned long)(MTH_tdllInteger)a4_fResult[3] << 8) | ((unsigned long)(MTH_tdllInteger)a4_fResult[0] & 0xff)) << 8) | ((unsigned long)(MTH_tdllInteger)a4_fResult[1] & 0xff)) << 8) | ((unsigned long)(MTH_tdllInteger)a4_fResult[2] & 0xff));
     }
     return 0;
@@ -407,11 +406,11 @@ void CWaterFx::GenerateWave(MTH3D_tdstVector_ *p_stPosition, float fForce)
         return;
     xX = p_stPosition->xX;
     xY = p_stPosition->xY;
-    if (xX < m_stMax.x && xX > m_stMin.x && xY < m_stMax.y && xY > m_stMin.y)
+    if (xX < m_stMax.xX && xX > m_stMin.xX && xY < m_stMax.xY && xY > m_stMin.xY)
     {
         ulNbColumns = m_ulNbColumns;
         ulNbPlaces = m_ulNbLines * ulNbColumns;
-        ulPlace = (unsigned long)(MTH_tdllInteger)((xX - m_stMin.x) / m_fStepX + (float)((unsigned long)(MTH_tdllInteger)((xY - m_stMin.y) / m_fStepY) * ulNbColumns));
+        ulPlace = (unsigned long)(MTH_tdllInteger)((xX - m_stMin.xX) / m_fStepX + (float)((unsigned long)(MTH_tdllInteger)((xY - m_stMin.xY) / m_fStepY) * ulNbColumns));
         if (ulPlace + ulNbColumns > ulNbPlaces)
             ulPlace = ulNbPlaces - ulNbColumns - 1;
         fMin = -fForce;
@@ -430,7 +429,7 @@ BOOL CWaterFx::SetRain(MTH3D_tdstVector_ *p_stPosition, BOOL bRain, float fForce
     {
         xX = p_stPosition->xX;
         xY = p_stPosition->xY;
-        if (xX < m_stMax.x && xX > m_stMin.x && xY < m_stMax.y && xY > m_stMin.y)
+        if (xX < m_stMax.xX && xX > m_stMin.xX && xY < m_stMax.xY && xY > m_stMin.xY)
         {
             m_bRain = bRain;
             m_fRainForce = fForce;
@@ -455,14 +454,14 @@ BOOL CWaterFx::SetRain(MTH3D_tdstVector_ *p_stPosition, BOOL bRain, float fForce
 
 void CWaterFx::MoveWater(MTH3D_tdstVector_ *p_stPosition, MTH3D_tdstVector_ *p_stMove)
 {
-    if (p_stPosition->xX < m_stLocalMax.x && p_stPosition->xX > m_stLocalMin.x && p_stPosition->xY < m_stLocalMax.y && p_stPosition->xY > m_stLocalMin.y)
+    if (p_stPosition->xX < m_stLocalMax.xX && p_stPosition->xX > m_stLocalMin.xX && p_stPosition->xY < m_stLocalMax.xY && p_stPosition->xY > m_stLocalMin.xY)
     {
-        m_stMin.x = m_stLocalMin.x + p_stMove->xX;
-        m_stMin.y = m_stLocalMin.y + p_stMove->xY;
-        m_stMin.z = m_stLocalMin.z + p_stMove->xZ;
-        m_stMax.x = m_stLocalMax.x + p_stMove->xX;
-        m_stMax.y = m_stLocalMax.y + p_stMove->xY;
-        m_stMax.z = m_stLocalMax.z + p_stMove->xZ;
+        m_stMin.xX = m_stLocalMin.xX + p_stMove->xX;
+        m_stMin.xY = m_stLocalMin.xY + p_stMove->xY;
+        m_stMin.xZ = m_stLocalMin.xZ + p_stMove->xZ;
+        m_stMax.xX = m_stLocalMax.xX + p_stMove->xX;
+        m_stMax.xY = m_stLocalMax.xY + p_stMove->xY;
+        m_stMax.xZ = m_stLocalMax.xZ + p_stMove->xZ;
         m_stMove.xX = p_stMove->xX;
         m_stMove.xY = p_stMove->xY;
         m_stMove.xZ = p_stMove->xZ;
@@ -472,8 +471,8 @@ void CWaterFx::MoveWater(MTH3D_tdstVector_ *p_stPosition, MTH3D_tdstVector_ *p_s
 void CWaterFx::CreateWater(void)
 {
     BOOL               bIndicesDone = FALSE;
-    D3DXVECTOR3       *p_stPoint;
-    D3DXVECTOR3       *d_stPoints;
+    MTH3D_tdstVector_ *p_stPoint;
+    MTH3D_tdstVector_ *d_stPoints;
     ISI_tdstColor_    *d_stRLI;
     tdstWaterVertex   *p_stVertex;
     unsigned short    *p_uwIndex;
@@ -482,37 +481,36 @@ void CWaterFx::CreateWater(void)
 
     m_hMaterial = m_hKey->hVisualMaterial;
     ulNbPoints = m_p_stObject->xNbPoints;
-    d_stPoints = (D3DXVECTOR3 *)m_p_stObject->d_stListOfPoints;
+    d_stPoints = (MTH3D_tdstVector_ *)m_p_stObject->d_stListOfPoints;
     p_stPoint = d_stPoints;
-    m_stMax.x = m_stMin.x = p_stPoint->x;
-    m_stMax.y = m_stMin.y = p_stPoint->y;
-    m_stMax.z = m_stMin.z = p_stPoint->z;
-    m_stMax.w = m_stMin.w = 1.0f;
+    m_stMax.xX = m_stMin.xX = p_stPoint->xX;
+    m_stMax.xY = m_stMin.xY = p_stPoint->xY;
+    m_stMax.xZ = m_stMin.xZ = p_stPoint->xZ;
     for (i = 0; i < ulNbPoints; i++)
     {
-        if (p_stPoint->x < m_stMin.x)
-            m_stMin.x = p_stPoint->x;
-        if (p_stPoint->x > m_stMax.x)
-            m_stMax.x = p_stPoint->x;
-        if (p_stPoint->y < m_stMin.y)
-            m_stMin.y = p_stPoint->y;
-        if (p_stPoint->y > m_stMax.y)
-            m_stMax.y = p_stPoint->y;
+        if (p_stPoint->xX < m_stMin.xX)
+            m_stMin.xX = p_stPoint->xX;
+        if (p_stPoint->xX > m_stMax.xX)
+            m_stMax.xX = p_stPoint->xX;
+        if (p_stPoint->xY < m_stMin.xY)
+            m_stMin.xY = p_stPoint->xY;
+        if (p_stPoint->xY > m_stMax.xY)
+            m_stMax.xY = p_stPoint->xY;
         p_stPoint++;
     }
-    m_stLocalMin.x = m_stMin.x;
-    m_stLocalMin.y = m_stMin.y;
-    m_stLocalMin.z = m_stMin.z;
-    m_stLocalMax.x = m_stMax.x;
-    m_stLocalMax.y = m_stMax.y;
-    m_stLocalMax.z = m_stMax.z;
-    m_ulNbCellsX = (unsigned long)(MTH_tdllInteger)((m_stMax.x - m_stMin.x) * (1.0f / 0.65f));
-    m_ulNbCellsY = (unsigned long)(MTH_tdllInteger)((m_stMax.y - m_stMin.y) * (1.0f / 0.65f));
+    m_stLocalMin.xX = m_stMin.xX;
+    m_stLocalMin.xY = m_stMin.xY;
+    m_stLocalMin.xZ = m_stMin.xZ;
+    m_stLocalMax.xX = m_stMax.xX;
+    m_stLocalMax.xY = m_stMax.xY;
+    m_stLocalMax.xZ = m_stMax.xZ;
+    m_ulNbCellsX = (unsigned long)(MTH_tdllInteger)((m_stMax.xX - m_stMin.xX) * (1.0f / 0.65f));
+    m_ulNbCellsY = (unsigned long)(MTH_tdllInteger)((m_stMax.xY - m_stMin.xY) * (1.0f / 0.65f));
     m_ulNbCellsX = (m_ulNbCellsX + 15) & ~15;
     m_ulNbColumns = m_ulNbCellsX + 1;
     m_ulNbLines = m_ulNbCellsY + 1;
-    m_fStepX = (m_stMax.x - m_stMin.x) / m_ulNbCellsX;
-    m_fStepY = (m_stMax.y - m_stMin.y) / m_ulNbCellsY;
+    m_fStepX = (m_stMax.xX - m_stMin.xX) / m_ulNbCellsX;
+    m_fStepY = (m_stMax.xY - m_stMin.xY) / m_ulNbCellsY;
     m_a2_p_xBlock[0] = (short *)HMU_fn_p_vMalloc(m_ulNbColumns * m_ulNbLines * sizeof(short) + 4, 1);
     m_a2_p_xBlock[1] = (short *)HMU_fn_p_vMalloc(m_ulNbLines * m_ulNbColumns * sizeof(short) + 4, 1);
     m_a2_p_xHeight[0] = (short *)(((unsigned long)m_a2_p_xBlock[0] + 4) & ~7);
@@ -575,25 +573,25 @@ void CWaterFx::CreateWater(void)
     }
     if ((m_p_stLockedVertices = (tdstWaterVertex *)GLI_g_p_stDriver->p_vLockBuffer(m_p_stVertices, 0, m_ulNbVertices * sizeof(tdstWaterVertex), GLI_E_LockKeep)) != NULL)
     {
-        D3DXVECTOR3 stPosition;
+        MTH3D_tdstVector_ stPosition;
 
         p_stVertex = m_p_stLockedVertices;
-        stPosition.x = m_stMin.x;
-        stPosition.y = m_stMin.y;
-        stPosition.z = m_stMin.z;
+        stPosition.xX = m_stMin.xX;
+        stPosition.xY = m_stMin.xY;
+        stPosition.xZ = m_stMin.xZ;
         d_stRLI = m_hRLI != NULL ? ISI_fn_dGetVertexRLI(m_hRLI) : NULL;
         for (j = 0; j < m_ulNbLines; j++)
         {
-            stPosition.x = m_stMin.x;
+            stPosition.xX = m_stMin.xX;
             for (i = 0; i < m_ulNbColumns; i++)
             {
                 unsigned long ulColor = ComputeColorOfPoint(&stPosition, d_stPoints, d_stRLI, ulNbPoints);
-                MTH3D_M_vSetVectorElements(&p_stVertex->stPosition, stPosition.x, stPosition.y, stPosition.z);
+                MTH3D_M_vSetVectorElements(&p_stVertex->stPosition, stPosition.xX, stPosition.xY, stPosition.xZ);
                 p_stVertex->ulColor = ulColor;
                 p_stVertex++;
-                stPosition.x += m_fStepX;
+                stPosition.xX += m_fStepX;
             }
-            stPosition.y += m_fStepY;
+            stPosition.xY += m_fStepY;
         }
         GLI_g_p_stDriver->bUnlockBuffer(m_p_stVertices);
         for (i = 0; i < m_ulNbLines * m_ulNbColumns; i++)
@@ -613,9 +611,9 @@ void CWaterFx::GenerateTrail(MTH3D_tdstVector_ *p_stPosition, float fForce)
     unsigned long ulPlace;
     float         fMin;
 
-    if (xX < m_stMax.x && xX > m_stMin.x && xY < m_stMax.y && xY > m_stMin.y && p_stPosition->xZ <= m_stMax.z)
+    if (xX < m_stMax.xX && xX > m_stMin.xX && xY < m_stMax.xY && xY > m_stMin.xY && p_stPosition->xZ <= m_stMax.xZ)
     {
-        ulPlace = (unsigned long)(MTH_tdllInteger)((xX - m_stMin.x) / m_fStepX + (float)((unsigned long)(MTH_tdllInteger)((xY - m_stMin.y) / m_fStepY) * ulNbColumns));
+        ulPlace = (unsigned long)(MTH_tdllInteger)((xX - m_stMin.xX) / m_fStepX + (float)((unsigned long)(MTH_tdllInteger)((xY - m_stMin.xY) / m_fStepY) * ulNbColumns));
         if (ulPlace + ulNbColumns > ulNbPlaces)
             ulPlace = ulNbPlaces - ulNbColumns - 1;
         if (m_p_stLockedVertices[ulPlace].ulColor & 0xff000000)
@@ -659,12 +657,12 @@ void CWaterFx::ComputeWaves(struct GLI_tdstMatrix_ *p_stMatrix)
         m_stMatrix.a4_a4_x[3][0] = p_stMatrix->a4_a4_x[3][0];
         m_stMatrix.a4_a4_x[3][1] = p_stMatrix->a4_a4_x[3][1];
         m_stMatrix.a4_a4_x[3][2] = p_stMatrix->a4_a4_x[3][2];
-        m_stMax.x += p_stMatrix->a4_a4_x[3][0];
-        m_stMax.y += p_stMatrix->a4_a4_x[3][1];
-        m_stMax.z += p_stMatrix->a4_a4_x[3][2];
-        m_stMin.x += p_stMatrix->a4_a4_x[3][0];
-        m_stMin.y += p_stMatrix->a4_a4_x[3][1];
-        m_stMin.z += p_stMatrix->a4_a4_x[3][2];
+        m_stMax.xX += p_stMatrix->a4_a4_x[3][0];
+        m_stMax.xY += p_stMatrix->a4_a4_x[3][1];
+        m_stMax.xZ += p_stMatrix->a4_a4_x[3][2];
+        m_stMin.xX += p_stMatrix->a4_a4_x[3][0];
+        m_stMin.xY += p_stMatrix->a4_a4_x[3][1];
+        m_stMin.xZ += p_stMatrix->a4_a4_x[3][2];
         m_bPlaced = TRUE;
         if (GLI_g_bWaterFxIsWaiting)
             TreatWaitingRain();

@@ -1,16 +1,15 @@
 #ifndef __GLI_SPECIF_PC_SURFACE_H__
 #define __GLI_SPECIF_PC_SURFACE_H__
 
+#include <windows.h>
 #include "GLD/GLD_Pub.h"
-#include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/GLI_Drivers.h"
 
 struct GLD_stPixelFormat;
 struct GLI_tdstDriverTexture_;
 struct GLI_tdstPicture_;
 
 #define GLI_C_lSizeOfBlitTexture 512
-
-extern IDirect3DSurface8 *GLI_g_p_stBackBuffer;
 
 /* 16 bits per pixel or 32; black */
 struct GLI_tdstPicture_ *GLI_fn_p_stCreatePicture(unsigned long ulWidth, unsigned long ulHeight, unsigned char ucBitsPerPixelWanted);
@@ -31,7 +30,6 @@ long GLI_lComputeSizeOfTexture(signed char cPixelSize, signed char cNumberOfLod,
 
 
 struct GLI_tdstTexture_;
-long __cdecl GLI_lGetBitsPerPixelOfFormat(D3DFORMAT eFormat);
 void __cdecl GLI_vBeginRenderInTexture(void);
 void __cdecl GLI_vEndRenderInTexture(void);
 struct GLI_tdstTexture_ *__cdecl GLI_p_stGetRenderTexture(void);

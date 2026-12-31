@@ -5,7 +5,6 @@
 #include "GEO.h"
 #include "GAM.h"
 #include "HMU.h"
-#include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/GLI_Drivers.h"
 #include "GLI/Specif/textu_st.h"
 
@@ -34,11 +33,11 @@ void GLI_vSetHeatFxSize(unsigned long ulSize)
     GLI_g_ulHeatTextureSize = ulSize / 4;
 }
 
-BOOL GLI_bIsHeatFxSupported(D3DCAPS8 *p_stCaps)
+BOOL GLI_bIsHeatFxSupported(const struct GLI_tdstDriverCaps_ *p_stCaps)
 {
     if (!GLI_g_bHeatFxSupportIsKnown && p_stCaps != NULL)
     {
-        GLI_g_bHeatFxIsSupported = p_stCaps->TextureOpCaps & D3DTEXOPCAPS_DISABLE;
+        GLI_g_bHeatFxIsSupported = p_stCaps->bCanEndStages;
         GLI_g_bHeatFxSupportIsKnown = TRUE;
     }
     return GLI_g_bHeatFxIsSupported;

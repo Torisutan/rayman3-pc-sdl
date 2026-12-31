@@ -5,7 +5,6 @@
 #include "HMU.h"
 #include "GAM.h"
 #include "ago.h"
-#include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/GLI_Drivers.h"
 #include "GLI/Specif/textu_st.h"
 #include "GLI/Specif/mater_st.h"
@@ -54,11 +53,11 @@ void GLI_vSetWaterEffectSize(unsigned long ulSize)
     GLI_g_ulFirstLineOfSecondWaterHalf = ulSize / 2 - 1;
 }
 
-BOOL GLI_bIsWaterEffectSupported(D3DCAPS8 *p_stCaps)
+BOOL GLI_bIsWaterEffectSupported(const struct GLI_tdstDriverCaps_ *p_stCaps)
 {
     if (!GLI_g_bWaterEffectSupportIsKnown && p_stCaps != NULL)
     {
-        GLI_g_bWaterEffectIsSupported = (p_stCaps->TextureOpCaps & (D3DTEXOPCAPS_ADDSIGNED | D3DTEXOPCAPS_SUBTRACT)) == (D3DTEXOPCAPS_ADDSIGNED | D3DTEXOPCAPS_SUBTRACT);
+        GLI_g_bWaterEffectIsSupported = p_stCaps->bCanAddSignedAndSubtract;
         GLI_g_bWaterEffectSupportIsKnown = TRUE;
     }
     return GLI_g_bWaterEffectIsSupported;

@@ -28,7 +28,7 @@ void GLI_vResetTextures(void);
 void __cdecl GLI_TEX_vSignalCurrentMemoryChannel(unsigned char ucChannel);
 struct GLI_tdstTexture_ *__cdecl GLI_p_stCreateTextureWithSize(unsigned short uwHeight, unsigned short uwWidth);
 long GLI_DRV_lGetTextureSize(struct GLI_tdstTexture_ *p_stTexture, long lFormat);
-void GLI_vReleaseAllD3DTextures(void);
+void GLI_vReleaseAllTextures(void);
 void GLI_vDownLoadAllTextures(void);
 void GLI_xCreateTexture(struct GLI_tdstTexture_ **h_stTexture);
 

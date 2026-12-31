@@ -3,7 +3,6 @@
 #include "HMU/Scr/HMU_Mem.h"
 #include "TEX.H"
 #include "GAM.h"
-#include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/GLI_Drivers.h"
 #include "GLI/PixFmt.h"
 #include "GLI/Specif/textu_st.h"
@@ -16,21 +15,11 @@
 
 struct GLI_tdstTexture_          *GLI_g_p_stRenderTexture;
 
-IDirect3DSurface8        *GLI_g_p_stBackBuffer;
 struct GLI_tdstTexture_          *GLI_g_p_stBlitTexture;
 static enum GLI_tdeTextureFormat_ GLI_gs_eFormatOfBlitTexture;
 static BOOL              GLI_gs_bRendersInTexture;
 
 ACP_tdxHandleOfMaterial   GLI_g_hBlitMaterial;
-
-long __cdecl GLI_lGetBitsPerPixelOfFormat(D3DFORMAT eFormat)
-{
-    if (eFormat == D3DFMT_X1R5G5B5 || eFormat == D3DFMT_R5G6B5)
-        return 16;
-    if (eFormat == D3DFMT_X8R8G8B8 || eFormat == D3DFMT_A8R8G8B8)
-        return 32;
-    return 0;
-}
 
 /* with malloc: a loading screen stays when the memory of its level goes */
 struct GLI_tdstPicture_ *GLI_fn_p_stCreatePicture(unsigned long ulWidth, unsigned long ulHeight, unsigned char ucBitsPerPixelWanted)

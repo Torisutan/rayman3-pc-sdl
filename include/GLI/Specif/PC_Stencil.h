@@ -3,6 +3,8 @@
 
 struct GLD_tdstViewportAttributes_;
 
+#define GLI_C_ulStencilStart 0x7F        /* in the middle: the volumes count up and down */
+
 void GLI_vClearStencil(void);
 void GLI_vBeginStencilOfObject(void);
 void GLI_vEndStencilOfObject(void);

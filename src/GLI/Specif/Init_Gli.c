@@ -7,7 +7,6 @@
 #include "TMR.h"
 #include "ENG.h"
 #include "GLI/Specif/DispMode.h"
-#include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/Init_Gli.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DeviceCaps.h"

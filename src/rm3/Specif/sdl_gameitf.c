@@ -152,7 +152,7 @@ int GAM_fn_iRestoreApplication(int _iReason)
             MOR_fn_vRemoveAllMorphedObjects();
             fn_vLastDeinitMorphTaskList();
             VIG_fn_vFreeVignette();
-            GLI_vReleaseAllD3DTextures();
+            GLI_vReleaseAllTextures();
             GLI_vCloseGli();
             GAM_fn_vSetEngineInFixMode();
             GLI_xInitGli();
@@ -309,7 +309,7 @@ int GAM_fn_iRunGame(const char *szCmdLine, int bFullScreen)
     MOR_fn_vRemoveAllMorphedObjects();
     fn_vLastDeinitMorphTaskList();
     VIG_fn_vFreeVignette();
-    GLI_vReleaseAllD3DTextures();
+    GLI_vReleaseAllTextures();
     GLI_vCloseGli();
     SDL_DestroyWindow(gs_p_stWindow);
     gs_p_stWindow = NULL;

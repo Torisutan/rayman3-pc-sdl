@@ -1,3 +1,4 @@
+#include <windows.h>
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
@@ -12,7 +13,6 @@ extern "C" {
 #include "ago.h"
 #include "GLI/Specif/textu_st.h"
 #include "GLI/Specif/mater_st.h"
-#include "GLI/Specif/d3d8.h"
 }
 #include "ago/C_Vector.h"
 

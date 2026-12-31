@@ -2,7 +2,6 @@
 #define __GLI_SPECIF_PC_DRAWBUF_H__
 
 #include "MTH/MTH_Real.h"
-#include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/GLI_Drivers.h"
 #include "HDL.h"
 

@@ -2,7 +2,6 @@
 #include "GEO.h"
 #include "GLI/Specif/textu_st.h"
 #include "GLI/Specif/mater_st.h"
-#include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/GLI_Drivers.h"
 #include "GLI/Specif/PC_DeviceState.h"
 #include "GLI/Specif/PC_DrawBuf.h"
@@ -81,12 +80,12 @@ void GLI_vSetFog(struct tdstFogParams_ *p_stFog)
         ulFogColor = GLI_M_ulColor(0, p_stFog->stColor.xR * 255.0f, p_stFog->stColor.xG * 255.0f, p_stFog->stColor.xB * 255.0f);
     if (GLI_g_stRenderStates.xFogStart != xStart)
     {
-        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateFogStart, *(DWORD *)&xStart);
+        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateFogStart, *(unsigned long *)&xStart);
         GLI_g_stRenderStates.xFogStart = xStart;
     }
     if (GLI_g_stRenderStates.xFogEnd != xEnd)
     {
-        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateFogEnd, *(DWORD *)&xEnd);
+        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateFogEnd, *(unsigned long *)&xEnd);
         GLI_g_stRenderStates.xFogEnd = xEnd;
     }
     if (GLI_g_stRenderStates.ulFogColor != ulFogColor)

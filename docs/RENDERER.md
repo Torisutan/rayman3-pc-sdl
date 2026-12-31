@@ -35,8 +35,10 @@ coordinates from the vertex or from the normal in camera space, with a matrix. F
 The order within step 1: states and stages, matrices and lights, textures and surfaces, buffers and draws, last the device and the window. After each,
 the sessions must show the same calls.
 
-Done: states and stages, matrices and lights, textures (with palettes and rendering into a texture), pictures (loading, fades, shots), buffers and draws.
-Open: device and window. A vertex format is Direct3D's number; one that takes colours or texture coordinates from the second stream is made by the driver (`ulCreateVertexFormat`).
+Done, all of step 1: outside `PC_DriverD3D8.c` nothing knows Direct3D any more. A vertex format is Direct3D's number; one that takes colours or
+texture coordinates from the second stream is made by the driver (`ulCreateVertexFormat`). `bCreateDevice` gets the wish and answers with what there is
+(bits per pixel of a window, stencil), `vGetCaps` tells the rest. Open: when no device can be made, the game goes on and crashes, as retail does; the
+own drivers need a message there. The window itself is SDL's (`rm3/Specif/sdl_gameitf.c`); `hWindow` is still the one of Windows.
 
 ## To watch
 - Textures with a palette: only the water circles and the heat haze have them, and no level of the game holds the textures that start these
@@ -44,6 +46,6 @@ Open: device and window. A vertex format is Direct3D's number; one that takes co
 - Pixel centres: Direct3D 8 has them at whole numbers, OpenGL at halves; `XYZRHW` coordinates have to move by half a pixel.
 - Depth goes from 0 to 1, in OpenGL from -1 to 1; textures drawn into are upside down there.
 - `D3DLOCK_DISCARD` and `NOOVERWRITE`: the engine writes on in buffers the card still reads.
-- `GLI_g_p_stBackBuffer` is read back for shots and pictures of the album. Full screen switches the mode of the monitor; the port will use the
+- The picture being drawn is read back for shots and pictures of the album. Full screen switches the mode of the monitor; the port will use the
   desktop's.
 - Some effects run only in full screen with 32 bits (`PC_DrawList.c`, reflections of light): the driver has to say what it can, not the mode.

@@ -3,7 +3,6 @@
 #include "GLD.h"
 #include "GAM.h"
 #include "GLI/PixFmt.h"
-#include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/DispMode.h"
 #include "GLI/Specif/GLI_Drivers.h"
 #include "GLI/Specif/PC_Device.h"

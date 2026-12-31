@@ -1,15 +1,12 @@
 #include "GLI.h"
-#include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/GLI_Drivers.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DeviceState.h"
 #include "GLI/Specif/PC_Stencil.h"
 
-#define C_StencilStart 0x7F
-
 void GLI_vClearStencil(void)
 {
-    GLI_g_p_stD3DDevice->lpVtbl->Clear(GLI_g_p_stD3DDevice, 0, NULL, D3DCLEAR_STENCIL, 0, 0.0f, C_StencilStart);
+    GLI_g_p_stDriver->vClear(GLI_E_ClearStencil, 0, 0.0f, GLI_C_ulStencilStart);
 }
 
 void GLI_vBeginStencilOfObject(void)

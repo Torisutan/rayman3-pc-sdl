@@ -1,7 +1,6 @@
 #ifndef __GLI_SPECIF_PC_FIREFX_H__
 #define __GLI_SPECIF_PC_FIREFX_H__
 
-#include "GLI/Specif/d3d8.h"
 struct GEO_tdstElementIndexedTriangles_;
 struct GLD_tdstViewportAttributes_;
 struct GLI_tdstMaterial_;

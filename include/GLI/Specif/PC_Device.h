@@ -1,7 +1,7 @@
 #ifndef __GLI_SPECIF_PC_DEVICE_H__
 #define __GLI_SPECIF_PC_DEVICE_H__
 
-#include "GLI/Specif/d3d8.h"
+#include <windows.h>
 #include "GLI/Specif/GLI_Drivers.h"
 #include "HDL.h"
 
@@ -13,17 +13,14 @@ enum {
     GLI_C_lTextureEffectHeat = 3
 };
 
-extern HWND GLI_g_hWindow;
-extern IDirect3D8 *GLI_g_p_stD3D;
 extern unsigned long GLI_g_ulAdapter;
 extern unsigned long GLI_g_ulVertexShader;
 extern ACP_tdxBool GLI_g_bDeviceHasStencil;
 extern ACP_tdxBool GLI_g_bTexturesCompressed;
 
-extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
 extern char GLI_g_szSnapShotFormat[];
 
-void GLI_vCreateDevice(HWND hWnd, long bFullScreen, unsigned long ulWidth, unsigned long ulHeight, unsigned long ulBPP);
+void GLI_vCreateDevice(void *hWindow, long bFullScreen, unsigned long ulWidth, unsigned long ulHeight, unsigned long ulBPP);
 void GLI_vCloseDevice(void);
 void GLI_vClearDevice(BOOL bClearZBuffer, BOOL bClearTarget, unsigned long ulColor);
 void GLI_vClearZBuffer(long lParam1, long lParam2, long lParam3, long lParam4);
@@ -41,7 +38,6 @@ BOOL GLI_bDoesSnapShotExist(char *p_szName);
 void GLI_vFreeSnapShot(void);
 void GLI_vDisableMipMapping(void);
 void GLI_vEnd2DSpritesWithUVs(void);
-void GLI_vReportD3DError(HRESULT hr);
 
 struct GLD_tdstViewportAttributes_;
 struct GLI_tdst2DUVValues_;
@@ -56,6 +52,5 @@ BOOL GLI_bGetReducedBackBuffer(unsigned long ulWidth, unsigned long ulHeight, un
 extern long GLI_g_lDeviceIsFullScreen;
 extern long GLI_g_lDeviceBPP;
 extern struct GLI_tdstDriverMaterial_ GLI_g_stDriverMaterial;
-extern D3DFORMAT GLI_g_eAdapterFormat;
 
 #endif

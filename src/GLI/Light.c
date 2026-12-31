@@ -3,7 +3,6 @@
 #include "SCT.h"
 #include "HMU.h"
 
-#include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/PC_DrawList.h"
 #include "MTH.h"
 #include "GLI/Specif/PC_HatchLines.h"

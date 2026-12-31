@@ -6,7 +6,6 @@
 #include "MTH.h"
 #include "GLI/Specif/GLI_Drivers.h"
 #include "GLI/Specif/textu_st.h"
-#include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/mater_st.h"
 #include "GEO.h"
 #include "HMU.h"
@@ -241,18 +240,14 @@ void GLI_DRV_vDownLoadTexturesOfChannel(unsigned char ucChannel, void *p_vBuffer
     }
 }
 
-void GLI_vReleaseAllD3DTextures(void)
+void GLI_vReleaseAllTextures(void)
 {
     struct GLI_tdstTexture_ *p_stTexture;
     long i;
 
-    if (GLI_g_p_stD3DDevice != NULL)
-    {
-        GLI_g_p_stD3DDevice->lpVtbl->EndScene(GLI_g_p_stD3DDevice);
-        GLI_g_p_stDriver->vSetTexture(0, NULL);
-        GLI_g_p_stDriver->vSetTexture(1, NULL);
-        GLI_g_p_stDriver->vSetTexture(2, NULL);
-    }
+    GLI_g_p_stDriver->vSetTexture(0, NULL);
+    GLI_g_p_stDriver->vSetTexture(1, NULL);
+    GLI_g_p_stDriver->vSetTexture(2, NULL);
     for (i = 0; i < GLI_C_lNbMaxTextures; i++)
     {
         if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] == GLI_C_ulNoMemoryChannel)
@@ -268,8 +263,6 @@ void GLI_vReleaseAllD3DTextures(void)
             }
         }
     }
-    GLI_g_p_stD3DDevice->lpVtbl->GetBackBuffer(GLI_g_p_stD3DDevice, 0, D3DBACKBUFFER_TYPE_MONO, &GLI_g_p_stBackBuffer);
-    GLI_g_p_stD3DDevice->lpVtbl->BeginScene(GLI_g_p_stD3DDevice);
 }
 
 void GLI_vUnloadTexture(unsigned char ucChannel)
@@ -277,7 +270,7 @@ void GLI_vUnloadTexture(unsigned char ucChannel)
     int i;
     struct GLI_tdstTexture_ *p_stTexture;
 
-    if (GLI_g_p_stD3DDevice != NULL)
+    if (GLI_xIsGliInit())
         GLI_g_p_stDriver->vSetTexture(0, NULL);
 
     for (i = 0; i < GLI_C_lNbMaxTextures; i++)

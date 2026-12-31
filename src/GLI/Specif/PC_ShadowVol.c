@@ -8,7 +8,6 @@
 #include "GLI/Specif/textu_st.h"
 #include "GLI/Specif/mater_st.h"
 #include "GEO.h"
-#include "GLI/Specif/d3d8.h"
 #include "GAM.h"
 #include "MTH.h"
 #include "GLI/Specif/VisuS_st.h"
