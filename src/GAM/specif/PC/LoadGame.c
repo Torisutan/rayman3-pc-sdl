@@ -37,11 +37,11 @@ char *GAM_g_a_szLevelsOnCD3[] =
 void GAM_fn_vTreatExeParameters(void)
 {
     g_cIsLevelOk = 0;
-    if (strstr(GAM_PC_fn_szGetCmdLine(), "-level:"))
+    if (strstr(GAM_fn_szGetCmdLine(), "-level:"))
     {
         char szLevelName[40] = " ";
 
-        sscanf(strstr(GAM_PC_fn_szGetCmdLine(), "-level:") + strlen("-level:"), "%s", szLevelName);
+        sscanf(strstr(GAM_fn_szGetCmdLine(), "-level:") + strlen("-level:"), "%s", szLevelName);
         fn_vSetFirstLevelName(szLevelName);
         g_cIsLevelOk = 1;
     }

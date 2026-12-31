@@ -15,7 +15,7 @@ int GAM_fn_iRestoreApplication(int _iReason);
 void *fn_hGetDrawSemaphore(void);
 
 void GAM_fn_vActivateClipCursor(void);
-char *GAM_PC_fn_szGetCmdLine(void);
+char *GAM_fn_szGetCmdLine(void);
 
 void GAM_fn_vGoToProgramDirectory(void);
 

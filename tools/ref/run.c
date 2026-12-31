@@ -558,6 +558,40 @@ static HRESULT WINAPI h_DirectInput8Create(HINSTANCE a, DWORD b, const void *c, 
     return hr;
 }
 
+/* What a hidden window of SDL takes for the one in front. R3_AWAY: at this picture another one is, for a second and a half of real time;
+ * R3_CLOSE: at this picture the window is closed */
+static HWND gs_hGame;
+static BOOL gs_bInFront;
+static long gs_lAway, gs_lClose;
+static HWND WINAPI h_GetForegroundWindow(void) { return gs_bVisible || !gs_hGame ? GetForegroundWindow() : gs_bInFront ? gs_hGame : NULL; }
+static void fn_vSetInFront(BOOL bInFront)
+{
+    gs_bInFront = bInFront;
+    fn_vLog("window %s", bInFront ? "in front" : "behind");
+    PostMessageA(gs_hGame, WM_ACTIVATE, bInFront ? WA_ACTIVE : WA_INACTIVE, 0);
+    PostMessageA(gs_hGame, WM_ACTIVATEAPP, bInFront, 0);        /* for retail */
+}
+static DWORD WINAPI fn_dwComeBack(void *pv)
+{
+    Sleep(1500);
+    fn_vSetInFront(TRUE);
+    return 0;
+}
+static void fn_vStageEvents(void)
+{
+    char szClass[32];
+
+    if (gs_lFrame == 1 && !gs_bVisible && GetClassNameA(gs_hGame, szClass, sizeof(szClass)) && !strcmp(szClass, "SDL_app"))
+        fn_vSetInFront(TRUE);
+    if (gs_lAway && gs_lFrame == gs_lAway)
+    {
+        fn_vSetInFront(FALSE);
+        CloseHandle(CreateThread(NULL, 0, fn_dwComeBack, NULL, 0, NULL));
+    }
+    if (gs_lClose && gs_lFrame == gs_lClose)
+        PostMessageA(gs_hGame, WM_CLOSE, 0, 0);
+}
+
 /* R3_SOUND: the sound is recorded; no more than 60 pictures a second then, as long as the clock above says they take */
 static BOOL gs_bSound;
 static void fn_vKeepPace(void)
@@ -587,6 +621,7 @@ static HRESULT WINAPI h_Present(void *pDevice, const RECT *a, const RECT *b, HWN
         fn_vKeepPace();
     gs_lFrame++;
     gs_i64Clock += 166667;
+    fn_vStageEvents();
     if (gs_dwWatch && gs_lTraceFirst > 0 && gs_lFrame + 1 >= gs_lTraceFirst && !gs_bWatching)
         RaiseException(WATCH_NOW, 0, 0, NULL);
     if (gs_pFrames)
@@ -615,6 +650,7 @@ static HRESULT WINAPI h_CreateDevice(void *pD3D, UINT uiAdapter, DWORD dwType, H
 
     if (!gs_bVisible)
         p[5] = 3;                       /* D3DSWAPEFFECT_COPY: nobody sees it, no waiting for the monitor */
+    gs_hGame = hWnd;
     hr = gs_pfnCreateDevice(pD3D, uiAdapter, dwType, hWnd, dwFlags, p, ppDevice);
 
     fn_vLog("CreateDevice %lux%lu format %lu windowed %lu flags %lx -> %08lx", p[0], p[1], p[2], p[7], dwFlags, hr);
@@ -694,6 +730,16 @@ static HWND WINAPI h_CreateWindowExA(DWORD dwEx, const char *a, const char *b, D
     if (hWnd && !gs_bVisible)
         SendMessageA(hWnd, WM_ACTIVATEAPP, TRUE, 0);        /* else the game rests like a minimized one */
     return hWnd;
+}
+/* the window of SDL; the others SDL makes are never seen */
+static HWND WINAPI h_CreateWindowExW(DWORD dwEx, const WCHAR *a, const WCHAR *b, DWORD dwStyle, int x, int y, int w, int h, HWND c, HMENU d, HINSTANCE e, void *f)
+{
+    if (!gs_bVisible)
+    {
+        dwStyle &= ~(WS_VISIBLE | WS_MAXIMIZE);
+        dwEx |= WS_EX_TOOLWINDOW | 0x08000000;      /* WS_EX_NOACTIVATE */
+    }
+    return CreateWindowExW(dwEx, a, b, dwStyle, x, y, w, h, c, d, e, f);
 }
 /* The user's keys are not for a hidden game. R3_SKIP: the space bar, which ends a video, is always down */
 static BOOL gs_bSkip;
@@ -827,7 +873,7 @@ static void WINAPI h_OutputDebugStringA(const char *sz) { fn_vLog("debug %s", sz
 static struct { const char *szName; void *pvNew; void **p_pvOld; } gs_a_stHook[] =
 {
     { "GetWindowsDirectoryA", h_GetWindowsDirectoryA }, { "SetCurrentDirectoryA", h_SetCurrentDirectoryA }, { "MessageBoxA", h_MessageBoxA }, { "ClipCursor", h_ClipCursor },
-    { "CreateWindowExA", h_CreateWindowExA }, { "ShowWindow", h_ShowWindow }, { "SetWindowPos", h_SetWindowPos },
+    { "CreateWindowExA", h_CreateWindowExA }, { "CreateWindowExW", h_CreateWindowExW }, { "GetForegroundWindow", h_GetForegroundWindow }, { "ShowWindow", h_ShowWindow }, { "SetWindowPos", h_SetWindowPos },
     { "QueryPerformanceFrequency", h_QueryPerformanceFrequency }, { "QueryPerformanceCounter", h_QueryPerformanceCounter },
     { "GetTickCount", h_GetTickCount }, { "timeGetTime", h_GetTickCount }, { "GetLocalTime", h_GetLocalTime }, { "GetSystemTime", h_GetSystemTime }, { "GetProcAddress", h_GetProcAddress }, { "DialogBoxIndirectParamW", h_DialogBoxIndirectParamW },
     { "GetSystemTimeAsFileTime", h_GetSystemTimeAsFileTime }, { "_BinkWait@4", h_BinkWaitReal, (void **)&o_BinkWait },
@@ -918,6 +964,10 @@ BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, void *pvUnused)
         }
         gs_bVisible = GetEnvironmentVariableA("R3_VISIBLE", szValue, sizeof(szValue)) != 0;
         gs_bSound = GetEnvironmentVariableA("R3_SOUND", szValue, sizeof(szValue)) != 0;
+        if (GetEnvironmentVariableA("R3_AWAY", szValue, sizeof(szValue)))
+            gs_lAway = atol(szValue);
+        if (GetEnvironmentVariableA("R3_CLOSE", szValue, sizeof(szValue)))
+            gs_lClose = atol(szValue);
         gs_bSkip = GetEnvironmentVariableA("R3_SKIP", szValue, sizeof(szValue)) != 0;
         if (GetEnvironmentVariableA("R3_FRAMES", szValue, sizeof(szValue)))
             gs_lEnd = atol(szValue);

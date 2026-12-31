@@ -27,8 +27,6 @@ struct GLD_tdstDeviceAttributes_ {
     unsigned int dwFullScreenModeX;
     unsigned int dwFullScreenModeY;
     unsigned int dwFullScreenModeBpp;
-    int hFullScreenModeWnd;
-    int hNormalModeWnd;
     int bFullScreen;
     struct stPOINT pClientOnPrimary;
     struct stRECT rtClientRect;

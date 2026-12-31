@@ -125,7 +125,9 @@ not leave it.
 ### Phase 2: SDL3
 - [ ] order: SDL in the build, clocks and locks (as in rayman2-pc-sdl: `sdl_timer.c`, `sdl_mmg.c`), message boxes, folders and settings, threads and output of
       the sound, input, window, videos. The harness replaces the clocks among the program's imports: SDL's have to go through it, too
-- [ ] window, input, gamepads, files, per-user settings, sound output, videos (Bink through FFmpeg)
+- [x] threads, locks, clocks, message boxes, settings; sound output; window, cursor, pause (2026-12-31)
+- [ ] input, gamepads, files, per-user settings, videos (Bink through FFmpeg)
+- [ ] icon of the program: retail's resources 101 (icon) and 129 (picture while the device is made again) were never in this repository; the latter goes with Phase 3
 - [ ] proof: scenarios unchanged, sound level per second as before. `tools/mixtest.py` holds the mixer to retail's volume and left/right tables, to
       length, loops and half signals.
       `wine.py` with `R3_SOUND=1` records port and retail (a silent device, `tools/ref/paced.c`), `tools/soundcmp.py` compares: on 2026-12-31 `moves`, `swamp_60`

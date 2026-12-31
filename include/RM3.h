@@ -8,8 +8,6 @@
 
 extern short g_h_AllCm_MainDisplayViewPort;
 extern struct GLI_tdstSpecificAttributesFor3D_ g_st_AllCm_Attributes3D;
-extern unsigned int g_ulHeigh;
-extern unsigned int g_ulWidth;
 extern unsigned char g_ucGLDModuleId;
 
 #endif

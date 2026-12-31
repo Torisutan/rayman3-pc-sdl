@@ -127,8 +127,6 @@ BOOL GLD_bCreateDevice(struct GLD_tdstDeviceAttributes_ *pstDevAttrib, short *p_
     struct GLD_stDevice *pDevice;
     static  BOOL   bFirstTime = TRUE;
 
-    if (pstDevAttrib->hNormalModeWnd == 0) { pstDevAttrib->hNormalModeWnd = pstDevAttrib->hFullScreenModeWnd; }
-    if (pstDevAttrib->hFullScreenModeWnd == 0) { pstDevAttrib->hFullScreenModeWnd = pstDevAttrib->hNormalModeWnd; }
 
     if ( bFirstTime )
     {

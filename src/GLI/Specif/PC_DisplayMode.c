@@ -1,3 +1,4 @@
+#include "GAM/specif/PC/DrawSem.h"
 #include "GLI.h"
 #include "GLD.h"
 #include "GAM.h"
@@ -61,7 +62,7 @@ void GLI_fn_vDoCompleteFadeOut(unsigned long ulNumberOfFrame)
     stDest.right = stViewAttrib.dwWidth;
     stDest.bottom = stViewAttrib.dwHeight;
     GLD_bGetPixelFormatOfDevice(&stPixelFormat, 0, 0);
-    WaitForSingleObject(g_stEngineStructure.hDrawSem, INFINITE);
+    GAM_fn_vWaitDrawSemaphore(g_stEngineStructure.hDrawSem);
     if (!GLI_g_stDisplayMode.bFullScreen)
     {
         GLI_g_p_stD3D->lpVtbl->GetAdapterDisplayMode(GLI_g_p_stD3D, 0, &stMode);
@@ -89,7 +90,7 @@ void GLI_fn_vDoCompleteFadeOut(unsigned long ulNumberOfFrame)
         GLD_bFlipDeviceWithSynchro(fn_hGetGLDDevice(0), C_DefaultSynchro);
     }
     GLI_fn_vFreeSurfaceForBlit(&p_stSurface);
-    ReleaseSemaphore(g_stEngineStructure.hDrawSem, 1, NULL);
+    GAM_fn_vReleaseDrawSemaphore(g_stEngineStructure.hDrawSem);
 }
 
 void GLI_vStartFadeOut(unsigned long ulNumberOfFrame)
@@ -131,7 +132,7 @@ void GLI_fn_vDoCompleteFadeIn(unsigned long ulNumberOfFrame)
         return;
     GLI_fn_vInitInstantFadeIn(ulNumberOfFrame);
     GLI_BIG_GLOBALS->p_stCurrentCamera = NULL;
-    WaitForSingleObject(g_stEngineStructure.hDrawSem, INFINITE);
+    GAM_fn_vWaitDrawSemaphore(g_stEngineStructure.hDrawSem);
     GLD_bGetViewportAttributes(0, 0, &stViewAttrib);
     stRect.left = 0;
     stRect.top = 0;
@@ -156,7 +157,7 @@ void GLI_fn_vDoCompleteFadeIn(unsigned long ulNumberOfFrame)
         GLD_bFlipDeviceWithSynchro(fn_hGetGLDDevice(0), C_DefaultSynchro);
     }
     GLI_fn_vFreeSurfaceForBlit(&p_stSurface);
-    ReleaseSemaphore(g_stEngineStructure.hDrawSem, 1, NULL);
+    GAM_fn_vReleaseDrawSemaphore(g_stEngineStructure.hDrawSem);
 }
 
 void GLI_fn_vInitInstantFadeIn(unsigned int ulNumberOfFrame)
