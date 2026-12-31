@@ -14,7 +14,7 @@ Just started: **there is no game to run yet.** The decompiled source has never b
   the original's x87 code in the functions tested so far
 - Next: make the program complete, then current compilers, SDL3, own OpenGL and Vulkan renderers, Linux, 64-bit
 
-Plan, findings and state: [docs/PLAN.md](docs/PLAN.md). Current work and counts: [docs/LOOP.md](docs/LOOP.md). Bugs of the original engine: [docs/BUGS.md](docs/BUGS.md). Errors of the
+Plan, findings and state: [docs/PLAN.md](docs/PLAN.md). Current work and counts: [docs/LOOP.md](docs/LOOP.md). Renderer: [docs/RENDERER.md](docs/RENDERER.md). Bugs of the original engine: [docs/BUGS.md](docs/BUGS.md). Errors of the
 decompilation: [docs/DECOMP_ERRORS.md](docs/DECOMP_ERRORS.md).
 
 ## Tools
