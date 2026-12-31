@@ -10,18 +10,6 @@ class CActorResObj;
 namespace usnd
 {
 
-class CUnknownNotifTarget
-{
-public:
-    virtual void fv_vUnknown0(CActorResObj *po_Actor, CResObj *po_Obj) = 0;
-    virtual void fv_vUnknown1(CActorResObj *po_Actor, CResObj *po_Obj) = 0;
-    virtual void fv_vUnknown2(CActorResObj *po_Actor, CVar *po_Var) = 0;
-    virtual void fv_vUnknown3(void) = 0;
-    virtual void fv_vUnknown4(CActorResObj *po_Actor) = 0;
-    virtual void fv_vUnknown5(CActorResObj *po_Actor) = 0;
-    virtual void fv_vUnknown6(CActorResObj *po_Actor) = 0;
-};
-
 class CActorProgramContext : public CProgramContext, public CVarAccess
 {
 public:
@@ -54,7 +42,6 @@ public:
     CResObjState *f_poAddState(CResObj &ro_Obj, void *pv_UserData, int i_UserDataSize, CResObj *po_Owner);
     CResObjState *f_poAddState(CResObj &ro_Obj, CResObjState &ro_Parent);
     CResObjState *f_poFindState(CResObj &ro_Obj);
-    static CUnknownNotifTarget *ms_poNotifTarget;
     CResObjState  m_oObjStates;
     CActorResObj *m_pActor;
     CVarPtrMap    m_oVariables;

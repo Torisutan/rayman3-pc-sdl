@@ -2,27 +2,11 @@
 #include <stdlib.h>
 #include <string.h>
 #include "SND/sndclink.hpp"
-#include "SND/sndcprogramresobj.hpp"
+#include "SND/sndcmarkernotiftarget.hpp"
 #include "SND/sndcswitchresdata.hpp"
+#include "SND/sndmarker.h"
 #include "SND/sndpostponedplay.hpp"
-
-class CMusicMarkerNotifTarget : public CVarNotifTarget
-{
-public:
-    virtual void fv_vVarChanged(CVar &roVar);
-    virtual void fv_vVarDestroyed(CVar &roVar);
-    virtual void fv_vVarAccessed(CVar &roVar);
-};
-
-class CMarkerNotifTarget : public CNotifTarget
-{
-public:
-    virtual void fv_vNotify(void *pvParams, void *pvValue);
-};
-
-extern "C" void __stdcall SND_fn_vGetDefaultRollOff(RollOffParam *rolloff);
-extern "C" char g_szMarker[2];
-extern "C" unsigned char g_bUseMarkersForNextRequest;
+#include "SND/Inc/sndspace.h"
 
 int CExtraEventActor::ss32RefreshChannelCount[8];
 int CExtraEventActor::ss32CurrentRefreshChannel;
@@ -275,7 +259,7 @@ void CExtraEventActor::f_vDesInit(void)
     ss32RefreshChannelCount[ms32RefreshChannel]--;
 }
 
-CRolloffParam FUN_0040cd80(const RollOffParam &ro_RollOff)
+static CRolloffParam fn_oConvertRollOff(const RollOffParam &ro_RollOff)
 {
     float f_Saturation = ro_RollOff.rDistSatur / 65536.0f;
     float f_Stabilisation = ro_RollOff.rDistBackGround / 65536.0f;
@@ -293,9 +277,9 @@ unsigned char CExtraEventActor::mfn_bApplyRollOff(void)
     {
         if (stRollOff.rDistBackGround != mstRollOff.rDistBackGround || stRollOff.rDistSatur != mstRollOff.rDistSatur)
         {
-            CRolloffParam oRollOff = FUN_0040cd80(stRollOff);
+            CRolloffParam oRollOff = fn_oConvertRollOff(stRollOff);
 
-            mpoActorObj->fv_vExecCmd(0x44C, &oRollOff);
+            mpoActorObj->fv_vExecCmd(E_CmdSetRolloff, &oRollOff);
             mstRollOff.rDistBackGround = stRollOff.rDistBackGround;
             mstRollOff.rDistSatur = stRollOff.rDistSatur;
             mstRollOff.ucBackgroundVol = stRollOff.ucBackgroundVol;
@@ -441,7 +425,7 @@ unsigned char CExtraEventActor::fn_bIsResourcesAllowed(const CResData &ro_ResDat
     return 1;
 }
 
-unsigned int CExtraEventActor::FUN_0040d270(int s32_Handle, CResObj **ppo_Objs, unsigned int ui_Max)
+unsigned int CExtraEventActor::mfn_uiGetResObjsOfHandle(int s32_Handle, CResObj **ppo_Objs, unsigned int ui_Max)
 {
     CResObjParams *pParams = m_oResObjParams.m_poNext;
 
@@ -532,7 +516,7 @@ unsigned char CExtraEventActor::mfn_bPlay(const CEventResData &ro_EventResData, 
     if (&po_ResData->fv_roGetResType() == &CSwitchResType::fs_roGetInst())
     {
         CSwitchResData *pSwitchResData = (CSwitchResData *)po_ResData;
-        unsigned int uiInfoType = pSwitchResData->m_uiUnknown1C;
+        unsigned int uiInfoType = pSwitchResData->m_uiInfoType;
 
         if (g_uiNextSwitchValue == (unsigned int)-1)
             g_uiLastSwitchValue = mpoActorType->mstIActor.Switch(ms32ACPObjectId, uiInfoType);
@@ -551,7 +535,7 @@ unsigned char CExtraEventActor::mfn_bPlay(const CEventResData &ro_EventResData, 
     {
         switch (g_bUseMarkersForNextRequest)
         {
-        case 1:
+        case SND_E_LipsMarkers:
             {
                 CNotifTarget *a1_Params[1];
 

@@ -4,13 +4,13 @@ using namespace usnd;
 
 unsigned int usnd::CIdObjInfo::ms_uiLoadedVersion;
 
-usnd::CUnknownRef0::CUnknownRef0(const CUnknownRef0 &ro_Refs)
+usnd::CIdObjRefs::CIdObjRefs(const CIdObjRefs &ro_Refs)
     : m_uiNbCommonIds(ro_Refs.m_uiNbCommonIds), m_uiNbGroups(ro_Refs.m_uiNbGroups), m_d_stGroups(NULL), m_d_oIds(NULL)
 {
     if (m_uiNbGroups)
     {
-        m_d_stGroups = (sUnknownRef1 *)usnd_malloc(m_uiNbGroups * sizeof(sUnknownRef1));
-        usnd_memcpy(m_d_stGroups, ro_Refs.m_d_stGroups, m_uiNbGroups * sizeof(sUnknownRef1));
+        m_d_stGroups = (stLanguageRefs *)usnd_malloc(m_uiNbGroups * sizeof(stLanguageRefs));
+        usnd_memcpy(m_d_stGroups, ro_Refs.m_d_stGroups, m_uiNbGroups * sizeof(stLanguageRefs));
     }
 
     unsigned int uiNbIds = m_uiNbCommonIds;
@@ -24,17 +24,17 @@ usnd::CUnknownRef0::CUnknownRef0(const CUnknownRef0 &ro_Refs)
     }
 }
 
-usnd::CUnknownRef0::CUnknownRef0(void)
+usnd::CIdObjRefs::CIdObjRefs(void)
     : m_uiNbCommonIds(0), m_uiNbGroups(0), m_d_stGroups(NULL), m_d_oIds(NULL)
 {
 }
 
-usnd::CUnknownRef0::~CUnknownRef0()
+usnd::CIdObjRefs::~CIdObjRefs()
 {
-    FUN_00419000();
+    f_vFree();
 }
 
-void usnd::CUnknownRef0::f_vReadFromFlow(CSrcFlow &ro_Flow)
+void usnd::CIdObjRefs::f_vReadFromFlow(CSrcFlow &ro_Flow)
 {
     static CUUID s_a500_oIds[500];
     if (CIdObjInfo::ms_uiLoadedVersion < 3)
@@ -47,12 +47,12 @@ void usnd::CUnknownRef0::f_vReadFromFlow(CSrcFlow &ro_Flow)
         ReadFromFlow(ro_Flow, m_uiNbGroups);
         if (m_uiNbGroups > 0)
         {
-            m_d_stGroups = (sUnknownRef1 *)usnd_malloc(m_uiNbGroups * sizeof(sUnknownRef1));
+            m_d_stGroups = (stLanguageRefs *)usnd_malloc(m_uiNbGroups * sizeof(stLanguageRefs));
             for (unsigned int ui = 0; ui < m_uiNbGroups; ui++)
             {
-                sUnknownRef1 &rst_Group = m_d_stGroups[ui];
+                stLanguageRefs &rst_Group = m_d_stGroups[ui];
 
-                ReadFromFlow(ro_Flow, rst_Group.m_uiUnknown0);
+                ReadFromFlow(ro_Flow, rst_Group.m_uiLanguage);
                 ReadFromFlow(ro_Flow, rst_Group.m_uiNbIds);
                 rst_Group.m_uiFirstId = uiNbIds;
                 for (unsigned int uiId = 0; uiId < rst_Group.m_uiNbIds; uiId++)
@@ -79,15 +79,15 @@ void usnd::CUnknownRef0::f_vReadFromFlow(CSrcFlow &ro_Flow)
             if (m_uiNbCommonIds != uiNbIds)
             {
                 ReadFromFlow(ro_Flow, m_uiNbGroups);
-                m_d_stGroups = (sUnknownRef1 *)usnd_malloc(m_uiNbGroups * sizeof(sUnknownRef1));
+                m_d_stGroups = (stLanguageRefs *)usnd_malloc(m_uiNbGroups * sizeof(stLanguageRefs));
 
                 unsigned int uiFirst = m_uiNbCommonIds;
 
                 for (unsigned int ui = 0; ui < m_uiNbGroups; ui++)
                 {
-                    sUnknownRef1 &rst_Group = m_d_stGroups[ui];
+                    stLanguageRefs &rst_Group = m_d_stGroups[ui];
 
-                    ReadFromFlow(ro_Flow, rst_Group.m_uiUnknown0);
+                    ReadFromFlow(ro_Flow, rst_Group.m_uiLanguage);
                     ReadFromFlow(ro_Flow, rst_Group.m_uiNbIds);
                     rst_Group.m_uiFirstId = uiFirst;
                     uiFirst += rst_Group.m_uiNbIds;
@@ -97,7 +97,7 @@ void usnd::CUnknownRef0::f_vReadFromFlow(CSrcFlow &ro_Flow)
     }
 }
 
-void usnd::CUnknownRef0::FUN_00419000(void)
+void usnd::CIdObjRefs::f_vFree(void)
 {
     if (m_d_stGroups)
     {
@@ -114,13 +114,13 @@ void usnd::CUnknownRef0::FUN_00419000(void)
 }
 
 usnd::CIdObjInfo::CIdObjInfo(const CIdObjInfo &ro_Info)
-    : m_oId(ro_Info.m_oId), m_uiOffset(ro_Info.m_uiOffset), m_bPreload(ro_Info.m_bPreload), m_bUnknownD(ro_Info.m_bUnknownD),
+    : m_oId(ro_Info.m_oId), m_uiOffset(ro_Info.m_uiOffset), m_bPreload(ro_Info.m_bPreload),
       m_uiSize(ro_Info.m_uiSize), m_oRefs(ro_Info.m_oRefs), m_strClassName(ro_Info.m_strClassName), m_strFileName(ro_Info.m_strFileName)
 {
 }
 
 usnd::CIdObjInfo::CIdObjInfo(void)
-    : m_oId(CUUID::ms_NULL), m_uiOffset(0), m_bPreload(false), m_bUnknownD(false), m_uiSize(0)
+    : m_oId(CUUID::ms_NULL), m_uiOffset(0), m_bPreload(false), m_uiSize(0)
 {
 }
 

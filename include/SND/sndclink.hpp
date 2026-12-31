@@ -152,7 +152,7 @@ struct CExtraEventActor
     unsigned char mfn_bApplyAllParams(bool bforce);
     unsigned char mfn_bApplyRollOff(void);
     unsigned char mfn_bApplySectorActivation(void);
-    unsigned int FUN_0040d270(int s32_Handle, CResObj **ppo_Objs, unsigned int ui_Max);
+    unsigned int mfn_uiGetResObjsOfHandle(int s32_Handle, CResObj **ppo_Objs, unsigned int ui_Max);
     void f_vDesInit(void);
     void f_vInit(const CLinkTypeActor &ro_ActorType, int s32_ACPObjectId, int s32_ACPChannelId, const CEventResData *poResData);
     void f_vInitActorObj(int s32_ACPObjectId);
@@ -246,7 +246,7 @@ public:
     unsigned char mfn_bExecuteActorType(int s32_Cmd, int s32_TypeId);
     void mfn_vSetDefaultRolloff(const RollOffParam *pst_RollOff);
     void mfn_vSynchroActorInstance(void);
-    unsigned char FUN_0040a8e0(int s32_Cmd, usnd::slist<int> &ro_Types);
+    unsigned char mfn_bExecuteActorTypes(int s32_Cmd, usnd::slist<int> &ro_Types);
     static RollOffParam moACPRolloff;
     static CRolloffParam moRolloff;
     CActorResData *m_poStandardActorResData;
@@ -410,8 +410,11 @@ unsigned char fn_bGetVolumeLineModifierString(int s32_LineId, char *sz_Buffer, i
 unsigned char fn_bSetVolumeModifier(const char *sz_Name, int s32_Value);
 unsigned char fn_bCreateVolumeModifier(const char *sz_Name, float f32x_Volume);
 int fn_s32GetVolumeModifier(const char *sz_Name);
-unsigned char FUN_00411f50(const char *sz_Name);
-unsigned char FUN_0046D310(int s32_Value, usnd::sstring &ro_Name);
+unsigned char fn_bRemoveVolumeModifier(const char *sz_Name);
 float int2dB(int s32_volume);
+
+void fn_vShowSoundError(const char *czMessage, const char *czFile, int iLine);
+extern "C" void SND_fn_vKillAllObjectTypeSound(long s32_TypeId);
+extern "C" long __stdcall SND_fn_s32AddVolumeLineSound(void);
 
 #endif

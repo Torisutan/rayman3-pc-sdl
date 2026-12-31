@@ -8,23 +8,24 @@
 namespace usnd
 {
 
-class CUnknownRef0
+/* what an object refers to: first the ids for all languages, then those of each language */
+class CIdObjRefs
 {
 public:
-    CUnknownRef0(void);
-    CUnknownRef0(const CUnknownRef0 &ro_Refs);
-    ~CUnknownRef0();
-    void FUN_00419000(void);
+    CIdObjRefs(void);
+    CIdObjRefs(const CIdObjRefs &ro_Refs);
+    ~CIdObjRefs();
+    void f_vFree(void);
     void f_vReadFromFlow(CSrcFlow &ro_Flow);
-    struct sUnknownRef1
+    struct stLanguageRefs
     {
-        unsigned int m_uiUnknown0;
+        unsigned int m_uiLanguage;       /* 'en  ' and so on, as in CLanguageMng */
         unsigned int m_uiNbIds;
         unsigned int m_uiFirstId;
     };
     unsigned int  m_uiNbCommonIds;
     unsigned int  m_uiNbGroups;
-    sUnknownRef1 *m_d_stGroups;
+    stLanguageRefs *m_d_stGroups;
     CUUID        *m_d_oIds;
 };
 
@@ -41,9 +42,8 @@ public:
     CUUID        m_oId;
     unsigned int m_uiOffset;
     bool         m_bPreload;
-    bool         m_bUnknownD;
     unsigned int m_uiSize;
-    CUnknownRef0 m_oRefs;
+    CIdObjRefs m_oRefs;
     sstring      m_strClassName;
     sstring      m_strFileName;
 };
@@ -122,7 +122,7 @@ public:
     virtual CIdObj *f_poLoadIdObj(const CUUID &ro_Id);
     virtual bool f_bLoadBank(const char *cz_FileName);
     void f_vPreloadObjects(CUUID *d_oIds, unsigned int ui_Count);
-    CIdObjInfo *f_poUnknownGetInfo(const CUUID &ro_Id);
+    CIdObjInfo *f_poGetIdObjInfo(const CUUID &ro_Id);
     void f_vClearIndex(void);
     void fv_FlushCache(void);
     CIdObjIndex m_oIndex;
@@ -130,7 +130,7 @@ public:
     CIdObjCache m_oIdObjsCache;
 };
 
-extern CIdObjLoader DAT_005d0818;
+extern CIdObjLoader g_oIdObjLoader;
 }
 
 #endif

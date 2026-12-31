@@ -14,6 +14,15 @@ unsigned int usnd_uiRand(unsigned int uiMax);
 
 struct tdstTimer;
 typedef void (*tdpfn_vTimer)(tdstTimer *p_stTimer, void *pv_Param);
+struct tdstTimer
+{
+    tdstTimer   *m_p_stNext;
+    tdstTimer   *m_p_stPrev;
+    void        *m_pvParam;
+    tdpfn_vTimer m_pfnTimer;
+    unsigned int m_uiNextTime;
+    unsigned int m_uiDelay;
+};
 tdstTimer *usnd_uiSetTimer(unsigned int uiDelay, unsigned int uiResolution, tdpfn_vTimer pfn_vTimer, void *pv_Param);
 void usnd_vKillTimer(tdstTimer *p_stTimer);
 int usnd_uiInitTimers(void);

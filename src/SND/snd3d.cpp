@@ -3,6 +3,7 @@
 #include "SND/sndcJingle.hpp"
 #include "SND/sndclink.hpp"
 #include "SND/sndcswitchresdata.hpp"
+#include "SND/sndmarker.h"
 #include "SND/sndpostponedplay.hpp"
 #include "SND/sndthread.hpp"
 
@@ -10,17 +11,14 @@ extern "C" long g_lSoundObjectTypeMusic;
 #include "SND/sndsystem.hpp"
 extern "C" long __stdcall SND_fn_s32SendRequestSound(long s32_ObjectId, long s32_ChannelId, long s32_TypeId, SND_tduRefEvt u_RefEvt, long s32_Prio, SND_td_pfn_vSoundCallback pfn_Proc);
 extern "C" long __stdcall SND_fn_s32GetSoundHandleState(long s32_ObjectId, long s32_TypeId, long s32_HandleId);
-extern "C" void SND_fn_vKillAllObjectTypeSound(long s32_TypeId);
 
 static SND_tduRefEvt g_oLastTheme;
 static SND_tduRefEvt g_oLastSavedTheme;
 static unsigned int gs_uiCritSect;
-extern "C" char g_szMarker[2] = "*";
+char g_szMarker[2] = "*";
 static int  g_bInStereo = 1;
 static int  gs_bNearestMicro = 1;
 static char gs_czTargetLabel[] = "SNDHARMONX";
-
-void fn_vShowSoundError(const char *czMessage, const char *czFile, int iLine);
 
 extern "C" void __stdcall SND_fn_vStoreCurrentTheme(SND_tduRefEvt u_RefEvt)
 {
@@ -119,18 +117,11 @@ extern "C" void __stdcall SND_fn_vClearLastTheme(void)
     g_oLastSavedTheme.Id = 0;
 }
 
-long FUN_0040b940(long bSet, long lHandle)
-{
-    static long s32_SoundHandle = -2;
-
-    if (bSet)
-        s32_SoundHandle = lHandle;
-    return s32_SoundHandle;
-}
+static long gs_s32CurrentSoundHandle = -2;
 
 extern "C" long SND_fn_hGetCurrentSoundHandle(void)
 {
-    return FUN_0040b940(0, 0);
+    return gs_s32CurrentSoundHandle;
 }
 
 extern "C" long __stdcall SND_fn_s32AddSemaphoreSound(long s32_SemaphoreId, long s32_SemaphoreSize)
@@ -269,7 +260,7 @@ extern "C" long __stdcall SND_fn_s32SendRequestSound(long s32_ObjectId, long s32
                 break;
             }
         }
-        FUN_0040b940(1, s32_Answer);
+        gs_s32CurrentSoundHandle = s32_Answer;
         fn_vUnlockSound();
     }
     return s32_Answer;
@@ -354,7 +345,7 @@ extern "C" long __stdcall SND_fn_bIsSoundPlaying(SND_tduRefEvt u_RefEvt)
     return 0;
 }
 
-unsigned int FUN_0040be30(long s32_HandleId, CResObj **dpo_Objs, unsigned int uiMax)
+static unsigned int fn_uiGetResObjsOfHandle(long s32_HandleId, CResObj **dpo_Objs, unsigned int uiMax)
 {
     CLinkTypeActorCont &ro_TypeActorCont = CLinkTypeActorCont::mfn_roGetInstance();
     CLinkTypeActorCont::iterator it_Type;
@@ -365,7 +356,7 @@ unsigned int FUN_0040be30(long s32_HandleId, CResObj **dpo_Objs, unsigned int ui
         {
             for (CExtraEventActor *poEEActor = poActor->m_oExtraActors.m_poNext; poEEActor; poEEActor = poEEActor->m_poNext)
             {
-                unsigned int uiNb = poEEActor->FUN_0040d270(s32_HandleId, dpo_Objs, uiMax);
+                unsigned int uiNb = poEEActor->mfn_uiGetResObjsOfHandle(s32_HandleId, dpo_Objs, uiMax);
 
                 if (uiNb > 0)
                     return uiNb;
@@ -378,7 +369,7 @@ unsigned int FUN_0040be30(long s32_HandleId, CResObj **dpo_Objs, unsigned int ui
 extern "C" void SND_fn_vStopSoundFromHandle(long s32_HandleId)
 {
     static CResObj *spo_Objs[100];
-    unsigned int uiNb = FUN_0040be30(s32_HandleId, spo_Objs, 100);
+    unsigned int uiNb = fn_uiGetResObjsOfHandle(s32_HandleId, spo_Objs, 100);
     unsigned int ui;
 
     for (ui = 0; ui < uiNb; ui++)
@@ -388,7 +379,7 @@ extern "C" void SND_fn_vStopSoundFromHandle(long s32_HandleId)
 extern "C" void SND_fn_vPauseSoundFromHandle(long s32_HandleId)
 {
     static CResObj *spo_Objs[100];
-    unsigned int uiNb = FUN_0040be30(s32_HandleId, spo_Objs, 100);
+    unsigned int uiNb = fn_uiGetResObjsOfHandle(s32_HandleId, spo_Objs, 100);
     unsigned int ui;
 
     for (ui = 0; ui < uiNb; ui++)
@@ -398,7 +389,7 @@ extern "C" void SND_fn_vPauseSoundFromHandle(long s32_HandleId)
 extern "C" void SND_fn_vResumeSoundFromHandle(long s32_HandleId)
 {
     static CResObj *spo_Objs[100];
-    unsigned int uiNb = FUN_0040be30(s32_HandleId, spo_Objs, 100);
+    unsigned int uiNb = fn_uiGetResObjsOfHandle(s32_HandleId, spo_Objs, 100);
     unsigned int ui;
 
     for (ui = 0; ui < uiNb; ui++)

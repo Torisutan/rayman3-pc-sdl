@@ -9,43 +9,33 @@ using namespace usnd;
 RollOffParam CLinkTypeActorCont::moACPRolloff;
 CRolloffParam CLinkTypeActorCont::moRolloff(10.0f, 100.0f, -100.0f);
 
-static int DAT_005cfd04;
+static int gs_s32NextActorTypeId;
 
-SndReal fn_s32GhostObjectCoordinate(long l_Object);
-unsigned char fn_u8GhostObjectReverb(long l_Object);
-void fn_vGhostObjectExtraCoef(long l_Object, SND_tduRefEvt u_Event, SndReal *pr_Pitch, SndReal *pr_Pan, SndReal *pr_Vol);
-long fn_s32GhostObjectSwitch(long l_Object, long l_TypeSwitch);
-SndBool fn_bGhostObjectLink(long l_Object, long l_Micro);
-int fn_bObjectPosition(int s32_Unused0, int s32_Unused1, struct _stVector *pst_Vector);
-int fn_bGhostObjectLinkBis(int s32_Unused0, int s32_Unused1, int s32_Unused2);
-int fn_bGhostObjectRollOff(int s32_Unused0, int s32_Unused1, struct _RollOffParam *pst_RollOff);
-int fn_bGhostObjectInfo(int s32_Unused0, int s32_Unused1, char *pch_String, int s32_Size);
-
-SndReal fn_s32GhostObjectCoordinate(long l_Object)
+static SndReal fn_s32GhostObjectCoordinate(long l_Object)
 {
     return 0;
 }
 
-unsigned char fn_u8GhostObjectReverb(long l_Object)
+static unsigned char fn_u8GhostObjectReverb(long l_Object)
 {
     return 0;
 }
 
-void fn_vGhostObjectExtraCoef(long l_Object, SND_tduRefEvt u_Event, SndReal *pr_Pitch, SndReal *pr_Pan, SndReal *pr_Vol)
+static void fn_vGhostObjectExtraCoef(long l_Object, SND_tduRefEvt u_Event, SndReal *pr_Pitch, SndReal *pr_Pan, SndReal *pr_Vol)
 {
 }
 
-long fn_s32GhostObjectSwitch(long l_Object, long l_TypeSwitch)
+static long fn_s32GhostObjectSwitch(long l_Object, long l_TypeSwitch)
 {
     return 0;
 }
 
-SndBool fn_bGhostObjectLink(long l_Object, long l_Micro)
+static SndBool fn_bGhostObjectLink(long l_Object, long l_Micro)
 {
     return 1;
 }
 
-int fn_bObjectPosition(int s32_Unused0, int s32_Unused1, struct _stVector *pst_Vector)
+static int fn_bObjectPosition(int s32_Unused0, int s32_Unused1, struct _stVector *pst_Vector)
 {
     int b_Answer = 0;
 
@@ -59,12 +49,12 @@ int fn_bObjectPosition(int s32_Unused0, int s32_Unused1, struct _stVector *pst_V
     return b_Answer;
 }
 
-int fn_bGhostObjectLinkBis(int s32_Unused0, int s32_Unused1, int s32_Unused2)
+static int fn_bGhostObjectLinkBis(int s32_Unused0, int s32_Unused1, int s32_Unused2)
 {
     return 1;
 }
 
-int fn_bGhostObjectRollOff(int s32_Unused0, int s32_Unused1, struct _RollOffParam *pst_RollOff)
+static int fn_bGhostObjectRollOff(int s32_Unused0, int s32_Unused1, struct _RollOffParam *pst_RollOff)
 {
     int b_Answer = 0;
 
@@ -78,7 +68,7 @@ int fn_bGhostObjectRollOff(int s32_Unused0, int s32_Unused1, struct _RollOffPara
     return b_Answer;
 }
 
-int fn_bGhostObjectInfo(int s32_Unused0, int s32_Unused1, char *pch_String, int s32_Size)
+static int fn_bGhostObjectInfo(int s32_Unused0, int s32_Unused1, char *pch_String, int s32_Size)
 {
     return strncpy(pch_String, "Nul string", s32_Size) != NULL;
 }
@@ -97,8 +87,6 @@ static const tdstAllRetObjectSound gst_IGhostActor =
     fn_bGhostObjectRollOff,
     fn_bGhostObjectInfo
 };
-
-extern "C" long __stdcall SND_fn_s32AddVolumeLineSound(void);
 
 CLinkTypeActorCont::CLinkTypeActorCont()
 {
@@ -119,29 +107,29 @@ unsigned char CLinkTypeActorCont::mfn_bInitActorResData(void)
             if (!SND_fn_bResolveFileName("drivers\\themeprog.hxb", szDataPath))
                 SND_fn_bResolveFileName("drivers\\themeprog.hxc", szDataPath);
 
-    if (!DAT_005d0818.f_bLoadBank(szDataPath))
+    if (!g_oIdObjLoader.f_bLoadBank(szDataPath))
         return 0;
 
     usnd::CUUID oId2Load[2];
 
     oId2Load[0] = usnd::CUUID("2ACB4039-11EC-579D");
     oId2Load[1] = usnd::CUUID("2ACA41B9-C913-8EA1");
-    DAT_005d0818.f_vPreloadObjects(&oId2Load[0], 2);
+    g_oIdObjLoader.f_vPreloadObjects(&oId2Load[0], 2);
 
-    m_poMusicActorResData = (CActorResData *)DAT_005d0818.f_poLoadIdObj(oId2Load[0]);
-    m_poMusicProgramResData = (CResData *)DAT_005d0818.f_poLoadIdObj(oId2Load[1]);
+    m_poMusicActorResData = (CActorResData *)g_oIdObjLoader.f_poLoadIdObj(oId2Load[0]);
+    m_poMusicProgramResData = (CResData *)g_oIdObjLoader.f_poLoadIdObj(oId2Load[1]);
     if (m_poMusicActorResData == NULL || m_poMusicProgramResData == NULL)
         return 0;
 
     m_poStandardActorResData = (CActorResData *)CClassFactory::fs_roGetInst().f_poCreateObj("CActorResData");
     mfn_s32AddActorType(SND_fn_s32AddVolumeLineSound(), NULL);
 
-    DAT_005d0818.f_vClearIndex();
-    DAT_005d0818.fv_FlushCache();
+    g_oIdObjLoader.f_vClearIndex();
+    g_oIdObjLoader.fv_FlushCache();
     return 1;
 }
 
-static inline int fn_bUnknownInlinedIsComplete(const tdstAllRetObjectSound *pst_IActor)
+static inline int fn_bIsInterfaceComplete(const tdstAllRetObjectSound *pst_IActor)
 {
     return pst_IActor
         && pst_IActor->X && pst_IActor->Y && pst_IActor->Z
@@ -158,21 +146,21 @@ int CLinkTypeActorCont::mfn_s32AddActorType(int s32_VolId, const tdstAllRetObjec
     CVar *po_Volume;
     const tdstAllRetObjectSound *pst_Interface = &gst_IGhostActor;
 
-    if (fn_bUnknownInlinedIsComplete(pst_IActor))
+    if (fn_bIsInterfaceComplete(pst_IActor))
         pst_Interface = pst_IActor;
 
     fn_bGetVolumeLineModifierString(s32_VolId, szVolume, sizeof(szVolume));
     po_Volume = CGlobalVarAccess::fs_roGetInst().fv_poGetVar(szVolume);
     if (po_Volume)
     {
-        CLinkTypeActor *po_Type = new CLinkTypeActor(*(TTypedVar<float> *)po_Volume, DAT_005cfd04, s32_VolId, pst_Interface);
+        CLinkTypeActor *po_Type = new CLinkTypeActor(*(TTypedVar<float> *)po_Volume, gs_s32NextActorTypeId, s32_VolId, pst_Interface);
 
         if (po_Type)
         {
-            insert(spair<const int, CLinkTypeActor *>(DAT_005cfd04, po_Type));
-            s32_Answer = DAT_005cfd04;
+            insert(spair<const int, CLinkTypeActor *>(gs_s32NextActorTypeId, po_Type));
+            s32_Answer = gs_s32NextActorTypeId;
         }
-        DAT_005cfd04++;
+        gs_s32NextActorTypeId++;
     }
     return s32_Answer;
 }
@@ -204,12 +192,12 @@ unsigned char CLinkTypeActorCont::mfn_bExecuteActorType(int s32_Cmd, int s32_Typ
 
         for (iterator it = begin(); it != end(); it++)
             o_Types.push_back((*it).first);
-        b_Answer = FUN_0040a8e0(s32_Cmd, o_Types);
+        b_Answer = mfn_bExecuteActorTypes(s32_Cmd, o_Types);
     }
     return b_Answer;
 }
 
-unsigned char CLinkTypeActorCont::FUN_0040a8e0(int s32_Cmd, usnd::slist<int> &ro_Types)
+unsigned char CLinkTypeActorCont::mfn_bExecuteActorTypes(int s32_Cmd, usnd::slist<int> &ro_Types)
 {
     unsigned char b_Answer = 0;
 

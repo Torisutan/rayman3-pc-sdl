@@ -1,6 +1,5 @@
 #include "SND/sndpostponedplay.hpp"
-
-extern "C" unsigned char g_bUseMarkersForNextRequest;
+#include "SND/sndmarker.h"
 
 PostponedPlay *PostponedPlay::ms_pFirst;
 PostponedPlay *PostponedPlay::ms_pFree;

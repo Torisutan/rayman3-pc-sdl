@@ -340,7 +340,7 @@ public:
     virtual CVar *fv_poGetVar(const char *sz_Name);
     virtual CVar *fv_poCreateVar(const char *sz_Name, const CSndVarType &ro_Type, const CVarData *po_Data);
     static CGlobalVarAccess &fs_roGetInst(void);
-    unsigned char FUN_00411b20(const char *sz_Name);
+    unsigned char f_bRemoveVar(const char *sz_Name);
     CGlobalVarMap m_oVars;
 };
 

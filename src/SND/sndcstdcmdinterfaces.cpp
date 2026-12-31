@@ -8,49 +8,49 @@ usnd::CStdCmdInterfaces::CStdCmdInterfaces(void)
     {
         CCmdInterface o_Interface = "Playable";
 
-        o_Interface.f_vAddCommand(E_CmdPlay, "void Play()", false);
-        o_Interface.f_vAddCommand(E_CmdStop, "void Stop()", false);
-        o_Interface.f_vAddCommand(E_CmdPause, "void Pause()", false);
-        o_Interface.f_vAddCommand(E_CmdResume, "void Resume()", false);
-        o_Interface.f_vAddCommand(E_CmdIsPlaying, "void vIsPlaying(out bool rbIsPlaying)", false);
+        o_Interface.f_vAddCommand(E_CmdPlay, "void Play()");
+        o_Interface.f_vAddCommand(E_CmdStop, "void Stop()");
+        o_Interface.f_vAddCommand(E_CmdPause, "void Pause()");
+        o_Interface.f_vAddCommand(E_CmdResume, "void Resume()");
+        o_Interface.f_vAddCommand(E_CmdIsPlaying, "void vIsPlaying(out bool rbIsPlaying)");
         FUN_00421920(o_Interface);
     }
     {
         CCmdInterface o_Interface = "EventTarget";
 
-        o_Interface.f_vAddCommand(E_CmdSendEvent, "void SendEvent(string)", false);
+        o_Interface.f_vAddCommand(E_CmdSendEvent, "void SendEvent(string)");
         FUN_00421920(o_Interface);
     }
     {
         CCmdInterface o_Interface = "Res2D";
 
-        o_Interface.f_vAddCommand(E_CmdSetVolume, "void SetVolume(float)", false);
-        o_Interface.f_vAddCommand(E_CmdGetVolume, "float GetVolume()", false);
-        o_Interface.f_vAddCommand(E_CmdGetVolumeModifier, "int GetVolumeModifier()", false);
-        o_Interface.f_vAddCommand(E_CmdReleaseVolumeModifier, "void ReleaseVolumeModifier(int)", false);
-        o_Interface.f_vAddCommand(E_CmdSetVolumeEx, "void SetVolumeEx(int,float)", false);
-        o_Interface.f_vAddCommand(E_CmdGetVolumeEx, "float GetVolumeEx(int)", false);
-        o_Interface.f_vAddCommand(E_CmdSetPitch, "void SetPitch(float)", false);
-        o_Interface.f_vAddCommand(E_CmdGetPitch, "float GetPitch()", false);
-        o_Interface.f_vAddCommand(E_CmdGetPitchModifier, "int GetPitchModifier()", false);
-        o_Interface.f_vAddCommand(E_CmdReleasePitchModifier, "void ReleasePitchModifier(int)", false);
-        o_Interface.f_vAddCommand(E_CmdSetPitchEx, "void SetPitchEx(int,float)", false);
-        o_Interface.f_vAddCommand(E_CmdGetPitchEx, "float GetPitchEx(int)", false);
-        o_Interface.f_vAddCommand(E_CmdSetPan, "void SetPan(float)", false);
-        o_Interface.f_vAddCommand(E_CmdGetPan, "float fGetPan()", false);
-        o_Interface.f_vAddCommand(E_CmdSet2DParams, "void vSet2DParams(float,float,float,float)", false);
-        o_Interface.f_vAddCommand(E_CmdCommitDeferredSettings, "void vCommitDeferredSettings()", false);
+        o_Interface.f_vAddCommand(E_CmdSetVolume, "void SetVolume(float)");
+        o_Interface.f_vAddCommand(E_CmdGetVolume, "float GetVolume()");
+        o_Interface.f_vAddCommand(E_CmdGetVolumeModifier, "int GetVolumeModifier()");
+        o_Interface.f_vAddCommand(E_CmdReleaseVolumeModifier, "void ReleaseVolumeModifier(int)");
+        o_Interface.f_vAddCommand(E_CmdSetVolumeEx, "void SetVolumeEx(int,float)");
+        o_Interface.f_vAddCommand(E_CmdGetVolumeEx, "float GetVolumeEx(int)");
+        o_Interface.f_vAddCommand(E_CmdSetPitch, "void SetPitch(float)");
+        o_Interface.f_vAddCommand(E_CmdGetPitch, "float GetPitch()");
+        o_Interface.f_vAddCommand(E_CmdGetPitchModifier, "int GetPitchModifier()");
+        o_Interface.f_vAddCommand(E_CmdReleasePitchModifier, "void ReleasePitchModifier(int)");
+        o_Interface.f_vAddCommand(E_CmdSetPitchEx, "void SetPitchEx(int,float)");
+        o_Interface.f_vAddCommand(E_CmdGetPitchEx, "float GetPitchEx(int)");
+        o_Interface.f_vAddCommand(E_CmdSetPan, "void SetPan(float)");
+        o_Interface.f_vAddCommand(E_CmdGetPan, "float fGetPan()");
+        o_Interface.f_vAddCommand(E_CmdSet2DParams, "void vSet2DParams(float,float,float,float)");
+        o_Interface.f_vAddCommand(E_CmdCommitDeferredSettings, "void vCommitDeferredSettings()");
         FUN_00421920(o_Interface);
     }
     {
         CCmdInterface o_Interface = "Res3D";
 
-        o_Interface.f_vAddCommand(E_CmdSetPosition, "void SetPosition(float,float,float)", false);
-        o_Interface.f_vAddCommand(E_CmdGetPosition, "void GetPosition(out float, out float, out float)", false);
-        o_Interface.f_vAddCommand(E_CmdSetSpeed, "void SetSpeed(float,float,float)", false);
-        o_Interface.f_vAddCommand(E_CmdGetSpeed, "void GetSpeed(out float, out float, out float)", false);
-        o_Interface.f_vAddCommand(E_CmdSetOrientation, "void SetOrientation(float,float,float,float,float,float)", false);
-        o_Interface.f_vAddCommand(E_CmdGetOrientation, "void GetOrientation(out float,out float,out float,out float,out float,out float)", false);
+        o_Interface.f_vAddCommand(E_CmdSetPosition, "void SetPosition(float,float,float)");
+        o_Interface.f_vAddCommand(E_CmdGetPosition, "void GetPosition(out float, out float, out float)");
+        o_Interface.f_vAddCommand(E_CmdSetSpeed, "void SetSpeed(float,float,float)");
+        o_Interface.f_vAddCommand(E_CmdGetSpeed, "void GetSpeed(out float, out float, out float)");
+        o_Interface.f_vAddCommand(E_CmdSetOrientation, "void SetOrientation(float,float,float,float,float,float)");
+        o_Interface.f_vAddCommand(E_CmdGetOrientation, "void GetOrientation(out float,out float,out float,out float,out float,out float)");
         FUN_00421920(o_Interface);
     }
 }

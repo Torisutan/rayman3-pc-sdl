@@ -35,7 +35,7 @@ CGlobalVarAccess &usnd::CGlobalVarAccess::fs_roGetInst(void)
     return o_Inst;
 }
 
-unsigned char usnd::CGlobalVarAccess::FUN_00411b20(const char *sz_Name)
+unsigned char usnd::CGlobalVarAccess::f_bRemoveVar(const char *sz_Name)
 {
     CVar *po_Var = fv_poGetVar(sz_Name);
 

@@ -14,7 +14,7 @@ public:
         if (m_uiCritSect)
             usnd_vDeleteCritSect(m_uiCritSect);
     }
-    unsigned int FUN_00412000(void);
+    unsigned int f_uiGetCritSect(void);
     unsigned int m_uiCritSect;
 };
 

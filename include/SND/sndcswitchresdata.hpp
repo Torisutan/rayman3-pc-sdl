@@ -30,7 +30,7 @@ public:
     static CClassInfo ms_oClassInfo;
     static CRTTIClass *fs_poCreateObj(void);
     unsigned int    m_uiNbElements;
-    unsigned int    m_uiUnknown1C;
+    unsigned int    m_uiInfoType;
     unsigned int    m_uiDefault;
     float           m_fVolume;
     CSwitchElement *m_poElements;

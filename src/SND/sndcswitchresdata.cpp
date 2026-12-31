@@ -115,7 +115,7 @@ void usnd::CSwitchResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
 {
     CResData::fv_vReadFromFlow(ro_Flow);
     ReadFromFlow(ro_Flow, m_fVolume);
-    ReadFromFlow(ro_Flow, m_uiUnknown1C);
+    ReadFromFlow(ro_Flow, m_uiInfoType);
     ReadFromFlow(ro_Flow, m_uiDefault);
     ReadFromFlow(ro_Flow, m_uiNbElements);
     m_poElements = (CSwitchElement *)usnd_malloc(m_uiNbElements * sizeof(CSwitchElement));
@@ -138,7 +138,7 @@ void usnd::CSwitchResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
 {
     CResData::fv_vWriteToFlow(ro_Flow);
     WriteToFlow(ro_Flow, m_fVolume);
-    WriteToFlow(ro_Flow, m_uiUnknown1C);
+    WriteToFlow(ro_Flow, m_uiInfoType);
     WriteToFlow(ro_Flow, m_uiDefault);
     WriteToFlow(ro_Flow, m_uiNbElements);
 

@@ -17,7 +17,7 @@ static const teCharType gs_d_eCharTypes[256] =
     E_None, E_LowerCase, E_LowerCase, E_LowerCase, E_LowerCase, E_LowerCase, E_LowerCase
 };
 
-static unsigned int FUN_00410210(const char *cz_Hexa)
+static unsigned int fn_uiReadHexa(const char *cz_Hexa)
 {
     unsigned int ui_Value = 0;
 
@@ -44,8 +44,8 @@ bool usnd::CUUID::f_bSetIdFromString(const char *cz_Id)
 {
     if (cz_Id[8] == '-' && cz_Id[13] == '-' && cz_Id[18] == 0)
     {
-        m_uiHighWord = FUN_00410210(cz_Id);
-        m_uiLowWord = (FUN_00410210(cz_Id + 9) << 16) + FUN_00410210(cz_Id + 14);
+        m_uiHighWord = fn_uiReadHexa(cz_Id);
+        m_uiLowWord = (fn_uiReadHexa(cz_Id + 9) << 16) + fn_uiReadHexa(cz_Id + 14);
         return true;
     }
     return false;

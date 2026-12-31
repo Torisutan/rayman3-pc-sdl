@@ -22,12 +22,12 @@ static float gs_afStepToDb[128] =
     -0.5f, -0.43f, -0.35f, -0.28f, -0.21f, -0.14f, -0.07f, 0.0f
 };
 
-float FUN_0040dc20(int i_Step)
+static float fn_fStepToDb(int i_Step)
 {
     return gs_afStepToDb[i_Step];
 }
 
-int FUN_0040dc30(float f_Volume)
+static int fn_iDbToStep(float f_Volume)
 {
     int i_Step = 127;
 
@@ -47,9 +47,9 @@ float usnd::CRolloffParam::f_fGetVolumeFromDistance(float f_Distance)
     if (m_fSaturationDistance >= f_Distance)
         return 0.0f;
     if (m_fStabilisationDistance <= f_Distance)
-        return f_fUnknownGetStabilisationVolume();
+        return f_fGetStabilisationVolume();
 
-    int i_Step = FUN_0040dc30(f_fUnknownGetStabilisationVolume());
+    int i_Step = fn_iDbToStep(f_fGetStabilisationVolume());
 
-    return FUN_0040dc20((int)((m_fStabilisationDistance - f_Distance) / (m_fStabilisationDistance - m_fSaturationDistance) * (127 - i_Step)) + i_Step);
+    return fn_fStepToDb((int)((m_fStabilisationDistance - f_Distance) / (m_fStabilisationDistance - m_fSaturationDistance) * (127 - i_Step)) + i_Step);
 }

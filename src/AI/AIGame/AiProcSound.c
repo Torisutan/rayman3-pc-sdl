@@ -21,7 +21,7 @@
 #include "SND.h"
 #include "SND/Inc/sndspace.h"
 
-unsigned char g_bUseMarkersForNextRequest = 0;
+unsigned char g_bUseMarkersForNextRequest = SND_E_NoMarkers;
 
 #define SND_fn_p_stPS2ChangeReverb(_lChannels, _lMode, _lVol, _lDelay, _lFeedBack)
 
@@ -44,7 +44,7 @@ struct tdstNodeInterpret_* fn_p_stSoundProcedureSendRequest(struct HIE_tdstSuper
     s32_SemaphoreId = -3;
     s32_ObjectId = -1;
     s32_ChannelId = -1;
-    g_bUseMarkersForNextRequest = 0;
+    g_bUseMarkersForNextRequest = SND_E_NoMarkers;
     u_RefEvt.pstPtr = st_Param.uDummy.uParam.pSoundEvent;
 
     switch (e_ProcedureId)
@@ -72,7 +72,7 @@ struct tdstNodeInterpret_* fn_p_stSoundProcedureSendRequest(struct HIE_tdstSuper
         s32_TypeId = g_lSoundObjectTypeVoice;
         break;
     case eProc_SND_SendMusicRequestWithMarkers:
-        g_bUseMarkersForNextRequest = 2;
+        g_bUseMarkersForNextRequest = SND_E_MusicMarkers;
     /* falls through */
     case eProc_SND_SendMusicRequestSemaphore:
     case eProc_SND_SendMusicRequest:
@@ -90,7 +90,7 @@ struct tdstNodeInterpret_* fn_p_stSoundProcedureSendRequest(struct HIE_tdstSuper
     case eProc_SND_SendVoiceRequestWithLipsChannelSemaphore:
     case eProc_SND_SendVoiceRequestWithLipsChannel:
         s32_TypeId = g_lSoundObjectTypeVoice;
-        g_bUseMarkersForNextRequest = 1;
+        g_bUseMarkersForNextRequest = SND_E_LipsMarkers;
         s32_ObjectId = (int)h_UltraAbleObject;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam1);
         s32_ChannelId = stParam1.uDummy.uParam.lValue;
@@ -104,7 +104,7 @@ struct tdstNodeInterpret_* fn_p_stSoundProcedureSendRequest(struct HIE_tdstSuper
         s32_ObjectId = (int)h_UltraAbleObject;
         s32_TypeId = g_lSoundObjectTypeVoice;
         h_Family = M_GetMSHandle(h_UltraAbleObject, 3dData)->h_Family;
-        g_bUseMarkersForNextRequest = 1;
+        g_bUseMarkersForNextRequest = SND_E_LipsMarkers;
         if (h_Family->ulLipsChannel != -1)
         {
             fn_vTakeControlOfLipChannel(h_UltraAbleObject->hLinkedObject.p_stCharacter, h_Family->ulLipsChannel);
@@ -123,7 +123,7 @@ struct tdstNodeInterpret_* fn_p_stSoundProcedureSendRequest(struct HIE_tdstSuper
         SND_fn_s32SendRequestJingle(s32_ObjectId, s32_ChannelId, s32_TypeId, u_RefEvt, 0, 0, g_lSoundVolumeLineMusic);
     else
         SND_fn_s32SendRequestSemaphoreSound(s32_SemaphoreId, s32_ObjectId, s32_ChannelId, s32_TypeId, u_RefEvt, 0, 0);
-    g_bUseMarkersForNextRequest = 0;
+    g_bUseMarkersForNextRequest = SND_E_NoMarkers;
     return p_stTree;
 }
 

@@ -1,53 +1,14 @@
-#include <windows.h>
-#include <mmsystem.h>
 #include <stdlib.h>
 #include "SND/smap.hpp"
 #include "SND/sndthread.hpp"
 
-extern "C" unsigned char fn_bIsLoadInProgress(void);
-extern "C" unsigned char fn_bIsTransitionInProgress(void);
-
-struct tdstLock
+extern "C"
 {
-    int           m_iNb;
-    unsigned long m_ulThread;
-    HANDLE        m_hMutex;
-};
-
-struct tdstTimer
-{
-    tdstTimer   *m_p_stNext;
-    tdstTimer   *m_p_stPrev;
-    void        *m_pvParam;
-    tdpfn_vTimer m_pfnTimer;
-    unsigned int m_uiNextTime;
-    unsigned int m_uiDelay;
-};
-
-tdstTimer *DAT_005d09fc;
-
-extern "C" unsigned int usnd_uiCreateCritSect(void)
-{
-    tdstLock *p_stLock = (tdstLock *)usnd_malloc(sizeof(tdstLock));
-
-    if (!p_stLock)
-        return (unsigned int)p_stLock;
-    p_stLock->m_hMutex = CreateMutexA(0, 0, 0);
-    p_stLock->m_iNb = 0;
-    p_stLock->m_ulThread = 0;
-    return (unsigned int)p_stLock;
+#include "GAM/transition.h"
 }
 
-extern "C" void usnd_vDeleteCritSect(unsigned int uiCritSect)
-{
-    tdstLock *p_stLock = (tdstLock *)uiCritSect;
-
-    if (p_stLock)
-    {
-        CloseHandle(p_stLock->m_hMutex);
-        usnd_free(p_stLock);
-    }
-}
+static tdstTimer *gs_p_stFirstTimer;
+static tdstTimer *gs_p_stNextTimer;     /* the one usnd_vUpdateTimers goes on with */
 
 static usnd::_Lockit *gs_poLockit;
 
@@ -76,45 +37,6 @@ unsigned int usnd_uiRand(unsigned int uiMax)
     return (unsigned int)i64Result;
 }
 
-extern "C" void usnd_vEnterCritSect(unsigned int uiCritSect)
-{
-    tdstLock *p_stLock = (tdstLock *)uiCritSect;
-
-    while (true)
-    {
-        if (WaitForSingleObject(p_stLock->m_hMutex, 100) != WAIT_TIMEOUT)
-            break;
-        OutputDebugStringA("Timeout while entering CWin32Mutex, possible deadlock !!!!!!!!!!!\n");
-    }
-    p_stLock->m_ulThread = GetCurrentThreadId();
-    p_stLock->m_iNb++;
-}
-
-extern "C" unsigned int usnd_uiTryToEnterCritSect(unsigned int uiCritSect)
-{
-    tdstLock *p_stLock = (tdstLock *)uiCritSect;
-
-    if (WaitForSingleObject(p_stLock->m_hMutex, 0) == WAIT_TIMEOUT)
-        return 0;
-    p_stLock->m_ulThread = GetCurrentThreadId();
-    p_stLock->m_iNb++;
-    return 1;
-}
-
-extern "C" void usnd_vLeaveCritSect(unsigned int uiCritSect)
-{
-    tdstLock *p_stLock = (tdstLock *)uiCritSect;
-
-    ReleaseMutex(p_stLock->m_hMutex);
-    p_stLock->m_ulThread = 0;
-    p_stLock->m_iNb--;
-}
-
-unsigned int usnd_uiGetTime(void)
-{
-    return timeGetTime();
-}
-
 int usnd_uiInitTimers(void)
 {
     return 1;
@@ -122,29 +44,30 @@ int usnd_uiInitTimers(void)
 
 int usnd_uiDesinitTimers(void)
 {
-    while (DAT_005d09fc)
-        usnd_vKillTimer(DAT_005d09fc);
+    while (gs_p_stFirstTimer)
+        usnd_vKillTimer(gs_p_stFirstTimer);
     return 1;
 }
 
 void usnd_vUpdateTimers(void)
 {
-    tdstTimer *p_stTimer = DAT_005d09fc;
+    tdstTimer *p_stTimer = gs_p_stFirstTimer;
 
     if (p_stTimer)
     {
-        unsigned int uiTime = timeGetTime();
+        unsigned int uiTime = usnd_uiGetTime();
 
         while (p_stTimer)
         {
             tdstTimer *p_stCurrent = p_stTimer;
 
-            p_stTimer = p_stTimer->m_p_stNext;
+            gs_p_stNextTimer = p_stTimer->m_p_stNext;
             if (uiTime >= p_stCurrent->m_uiNextTime)
             {
                 p_stCurrent->m_uiNextTime += p_stCurrent->m_uiDelay;
                 p_stCurrent->m_pfnTimer(p_stCurrent, p_stCurrent->m_pvParam);
             }
+            p_stTimer = gs_p_stNextTimer;       /* FIX(BUGS.md#103) */
         }
     }
 }
@@ -156,34 +79,36 @@ tdstTimer *usnd_uiSetTimer(unsigned int uiDelay, unsigned int uiResolution, tdpf
     p_stTimer->m_pvParam = pv_Param;
     p_stTimer->m_pfnTimer = pfn_vTimer;
     p_stTimer->m_uiDelay = uiDelay;
-    unsigned int uiTime = timeGetTime();
+    unsigned int uiTime = usnd_uiGetTime();
 
     p_stTimer->m_uiNextTime = p_stTimer->m_uiDelay + uiTime;
-    if (!DAT_005d09fc)
+    if (!gs_p_stFirstTimer)
     {
-        DAT_005d09fc = p_stTimer;
+        gs_p_stFirstTimer = p_stTimer;
         p_stTimer->m_p_stNext = 0;
         p_stTimer->m_p_stPrev = 0;
     }
     else
     {
-        p_stTimer->m_p_stNext = DAT_005d09fc->m_p_stNext;
-        p_stTimer->m_p_stPrev = DAT_005d09fc;
-        if (DAT_005d09fc->m_p_stNext)
-            DAT_005d09fc->m_p_stNext->m_p_stPrev = p_stTimer;
-        DAT_005d09fc->m_p_stNext = p_stTimer;
+        p_stTimer->m_p_stNext = gs_p_stFirstTimer->m_p_stNext;
+        p_stTimer->m_p_stPrev = gs_p_stFirstTimer;
+        if (gs_p_stFirstTimer->m_p_stNext)
+            gs_p_stFirstTimer->m_p_stNext->m_p_stPrev = p_stTimer;
+        gs_p_stFirstTimer->m_p_stNext = p_stTimer;
     }
     return p_stTimer;
 }
 
 void usnd_vKillTimer(tdstTimer *p_stTimer)
 {
-    for (tdstTimer *p_stCurrent = DAT_005d09fc; p_stCurrent; p_stCurrent = p_stCurrent->m_p_stNext)
+    for (tdstTimer *p_stCurrent = gs_p_stFirstTimer; p_stCurrent; p_stCurrent = p_stCurrent->m_p_stNext)
     {
         if (p_stTimer == p_stCurrent)
         {
-            if (p_stCurrent == DAT_005d09fc)
-                DAT_005d09fc = p_stCurrent->m_p_stNext;
+            if (p_stCurrent == gs_p_stNextTimer)
+                gs_p_stNextTimer = p_stCurrent->m_p_stNext;
+            if (p_stCurrent == gs_p_stFirstTimer)
+                gs_p_stFirstTimer = p_stCurrent->m_p_stNext;
             if (p_stCurrent->m_p_stNext)
                 p_stCurrent->m_p_stNext->m_p_stPrev = p_stCurrent->m_p_stPrev;
             if (p_stCurrent->m_p_stPrev)

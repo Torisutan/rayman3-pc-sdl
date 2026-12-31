@@ -14,18 +14,15 @@ namespace usnd
 class CCmdDescr
 {
 public:
-    CCmdDescr(unsigned int uiId, const char *sz_Declaration, bool bUnknown);
+    CCmdDescr(unsigned int uiId, const char *sz_Declaration);
     CCmdDescr(const CCmdDescr &ro_Command);
     unsigned int f_uiGetId(void) const { return m_uiId; }
-    bool f_bGetUnknown8(void) const { return m_bUnknown8; }
     unsigned int m_uiId;
     const char  *m_szDeclaration;
-    bool         m_bUnknown8;
 };
 
 class CCmdInterface;
 
-typedef slist<const CCmdDescr *> CCmdDescrList;
 typedef smap<unsigned int, CCmdDescr, less<unsigned int> > CCmdDescrMap;
 typedef smap<const char *, const CCmdInterface *, CStringIsLess> CCmdInterfacePtrMap;
 
@@ -33,11 +30,9 @@ class CCmdInterface
 {
 public:
     CCmdInterface(const char *sz_Name);
-    void f_vAddCommand(unsigned int uiId, const char *sz_Declaration, bool bUnknown);
-    void FUN_00420b90(const CCmdDescr &ro_Command);
+    void f_vAddCommand(unsigned int uiId, const char *sz_Declaration);
+    void f_vInsertCommand(const CCmdDescr &ro_Command);
     void f_vInsertInterface(const CCmdInterface &ro_Interface);
-    void FUN_00420c40(CCmdDescrList &ro_List) const;
-    void FUN_00420cc0(CCmdDescrList &ro_List) const;
     mutable CCmdDescrMap        m_oCommands;
     mutable CCmdInterfacePtrMap m_oInterfaces;
     mutable CCmdInterfacePtrMap m_oSubInterfaces;

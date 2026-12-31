@@ -2,6 +2,7 @@
 #define __AI_AIGAME_AIPROCSOUND_H__
 
 #include "GAM/GameMenu2D/SoundMenu2D.h"
+#include "SND/sndmarker.h"
 #include "SND/sound3D.h"
 
 struct HIE_tdstSuperObject_;
@@ -11,7 +12,6 @@ struct tdstNodeInterpret_;
 extern int g_lSoundObjectTypeVoice;
 extern int g_lSoundObjectTypeAmbiance;
 extern int g_lSoundObjectTypeMenu;
-extern unsigned char g_bUseMarkersForNextRequest;
 
 struct stMusicMarkerSlot* SND_fn_p_stGetMusicMarkerSlots(void);
 int __stdcall SND_fn_bGetLastTheme(union _SND_tduRefEvt* p_RefEvt);

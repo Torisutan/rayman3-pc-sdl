@@ -67,12 +67,12 @@ bool usnd::CIdObjLoader::f_bLoadBank(const char *cz_FileName)
     }
 
     unsigned int uiIndexSize;
-    unsigned int uiUnknown;
+    unsigned int uiMagic;     /* INDX */
     unsigned int uiNbObjs;
 
     ReadFromFlow(*po_Flow, uiIndexSize);
     po_Flow->fv_uiSetPos(uiIndexSize - 4, CFlow::E_Current);
-    ReadFromFlow(*po_Flow, uiUnknown);
+    ReadFromFlow(*po_Flow, uiMagic);
     ReadFromFlow(*po_Flow, CIdObjInfo::ms_uiLoadedVersion);
     ReadFromFlow(*po_Flow, uiNbObjs);
     if (uiNbObjs)
@@ -115,7 +115,7 @@ void usnd::CIdObjLoader::fv_FlushCache(void)
     m_oIdObjsCache.clear();
 }
 
-CIdObjInfo *usnd::CIdObjLoader::f_poUnknownGetInfo(const CUUID &ro_Id)
+CIdObjInfo *usnd::CIdObjLoader::f_poGetIdObjInfo(const CUUID &ro_Id)
 {
     CIdObjIndex::iterator it = m_oIndex.find(ro_Id);
 
@@ -150,9 +150,9 @@ void usnd::CIdObjLoader::f_vPreloadObjects(CUUID *d_oIds, unsigned int ui_Count)
                 CIdObjInfo &ro_Info = (*it).second;
 
                 o_Files.insert(CFileMap::V(ro_Info.f_czGetFilename(), CIdObjInfo(ro_Info)));
-                po_Id++;
             }
         }
+        po_Id++;        /* FIX(BUGS.md#101) */
     }
 
     const char     *cz_FileName = NULL;

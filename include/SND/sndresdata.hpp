@@ -37,6 +37,18 @@ struct CUUID
     unsigned int m_uiLowWord;
 };
 
+/* another order: the low word first */
+class CLesser
+{
+public:
+    bool operator()(const CUUID &ro_Left, const CUUID &ro_Right) const
+    {
+        if (ro_Left.m_uiLowWord == ro_Right.m_uiLowWord)
+            return ro_Left.m_uiHighWord < ro_Right.m_uiHighWord;
+        return ro_Left.m_uiLowWord < ro_Right.m_uiLowWord;
+    }
+};
+
 class CRTTIClass
 {
 public:
@@ -213,10 +225,10 @@ public:
         SND_M_UsndNewDelete
         CLookupTable(unsigned int uiNbElements);
         ~CLookupTable();
-        CLookupElement *FUN_00416770(void);
-        bool FUN_004167b0(void);
-        bool FUN_004167c0(void);
-        void FUN_004167e0(CLookupElement &ro_Element);
+        CLookupElement *f_poTakeElement(void);
+        bool f_bIsEmpty(void);
+        bool f_bIsFull(void);
+        void f_vGiveBackElement(CLookupElement &ro_Element);
         CLookupElement *m_po_Elements;
         unsigned int    m_uiNbElements;
         unsigned int    m_uiNbUsed;

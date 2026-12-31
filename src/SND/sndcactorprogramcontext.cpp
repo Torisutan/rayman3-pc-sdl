@@ -2,14 +2,11 @@
 #include "SND/sndcwavresdata.hpp"
 
 static CResObjState *gs_d_poFinished[100];
-CUnknownNotifTarget *usnd::CActorProgramContext::ms_poNotifTarget = NULL;
 static const char *gs_czProgramResData = "CProgramResData";
 
 usnd::CActorProgramContext::CActorProgramContext(CActorResObj *po_Actor) : m_pActor(po_Actor)
 {
     f_vSetVarAccess(&CGlobalVarAccess::fs_roGetInst(), this);
-    if (ms_poNotifTarget)
-        ms_poNotifTarget->fv_vUnknown4(m_pActor);
 }
 
 usnd::CActorProgramContext::~CActorProgramContext()
@@ -41,8 +38,6 @@ usnd::CActorProgramContext::~CActorProgramContext()
             if (po_State->m_uiLockCount == 0)
             {
                 po_State->f_vIsolate();
-                if (ms_poNotifTarget)
-                    ms_poNotifTarget->fv_vUnknown1(m_pActor, po_State->m_poResObj);
                 po_State->f_vInvalidate();
                 CResObjStatePool::fs_roGetInst().f_vSalvageState(po_State);
             }
@@ -61,8 +56,6 @@ usnd::CActorProgramContext::~CActorProgramContext()
     }
     for (CVarPtrMap::iterator it = m_oVariables.begin(); it != m_oVariables.end(); it++)
         delete (*it).second;
-    if (ms_poNotifTarget)
-        ms_poNotifTarget->fv_vUnknown5(m_pActor);
 }
 
 void usnd::CActorProgramContext::fv_vAddRunningObj(CResObj &ro_Obj, void *pv_UserData, int s32_Data, bool b_Flag, CResObj *po_Parent)
@@ -75,8 +68,6 @@ void usnd::CActorProgramContext::fv_vAddRunningObj(CResObj &ro_Obj, void *pv_Use
 
     if (b_Flag)
         po_State->m_uiLockCount++;
-    if (ms_poNotifTarget)
-        ms_poNotifTarget->fv_vUnknown0(m_pActor, &ro_Obj);
     if (bIsProgram)
     {
         ro_Obj.fv_vExecCmd(E_CmdSetProgramContext, this);
@@ -112,8 +103,6 @@ bool usnd::CActorProgramContext::fv_bAddRunningObj(CResObj &ro_Obj, CResObj &ro_
 
     if (b_Flag)
         po_State->m_uiLockCount++;
-    if (ms_poNotifTarget)
-        ms_poNotifTarget->fv_vUnknown0(m_pActor, &ro_Obj);
     if (bIsProgram)
     {
         ro_Obj.fv_vExecCmd(E_CmdSetProgramContext, this);
@@ -198,8 +187,6 @@ void usnd::CActorProgramContext::f_vUpdateRunningObjs(void)
             if (po_Child->m_poOwner == po_State->m_poResObj)
                 po_Child->m_poOwner = 0;
         }
-        if (ms_poNotifTarget)
-            ms_poNotifTarget->fv_vUnknown1(m_pActor, po_State->m_poResObj);
     }
     m_oMutex.f_vLeave();
     for (ui = 0; ui < uiNb; ui++)
@@ -217,8 +204,6 @@ void usnd::CActorProgramContext::fv_vRemoveRunningObj(CResObj &ro_Obj)
     po_State->f_vIsolate();
     po_State->f_vInvalidate();
     CResObjStatePool::fs_roGetInst().f_vSalvageState(po_State);
-    if (ms_poNotifTarget)
-        ms_poNotifTarget->fv_vUnknown1(m_pActor, po_State->m_poResObj);
 }
 
 CVar *usnd::CActorProgramContext::fv_poGetVar(const char *sz_Name)
@@ -384,7 +369,5 @@ CVar *usnd::CActorProgramContext::fv_poCreateVar(const char *sz_Name, const CSnd
     CVar *po_Var = ro_Type.fv_poCreateVar(sz_Name, po_Data);
 
     m_oVariables.insert(CVarPtrMap::V(po_Var->m_oName.c_str(), po_Var));
-    if (ms_poNotifTarget)
-        ms_poNotifTarget->fv_vUnknown2(m_pActor, po_Var);
     return po_Var;
 }

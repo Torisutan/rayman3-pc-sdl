@@ -9,24 +9,12 @@
 
 using namespace usnd;
 
-
-class CLesser
-{
-public:
-    bool operator()(const CUUID &ro_Left, const CUUID &ro_Right) const
-    {
-        if (ro_Left.m_uiLowWord == ro_Right.m_uiLowWord)
-            return ro_Left.m_uiHighWord < ro_Right.m_uiHighWord;
-        return ro_Left.m_uiLowWord < ro_Right.m_uiLowWord;
-    }
-};
-
 typedef sset<CUUID, CLesser> tdoIdSet;
 typedef sset<sstring>        tdoNameSet;
 
-static tdoNameSet DAT_00755e50;
+static tdoNameSet gs_oBankNames;
 static tdoIdSet   gs_oListToLoad;
-static bool       DAT_00755e60 = false;
+static bool       gs_bLoadWholeBanks = false;     /* the .hxc files instead of the ids of the .bnh files */
 
 SndBool SND_CALL SND_fn_bInitDataLoadSnd(char *szName)
 {
@@ -41,22 +29,22 @@ SndBool SND_CALL SND_fn_bInitDataLoadSnd(char *szName)
     {
         CTextFileSrc o_File(ch_Path);
 
-        DAT_00755e60 = false;
+        gs_bLoadWholeBanks = false;
         sstring o_Sentence("");
 
         while (b_Answer)
             b_Answer = o_File.mfn_bRead(o_Sentence) && SND_fn_bResolveFileName(o_Sentence.c_str(), ch_Name)
-                && DAT_005d0818.f_bLoadBank(ch_Name);
+                && g_oIdObjLoader.f_bLoadBank(ch_Name);
     }
     else
-        DAT_00755e60 = true;
+        gs_bLoadWholeBanks = true;
     return b_Answer;
 }
 
 SndBool SND_CALL SND_fn_bDesInitDataLoadSnd(void)
 {
-    DAT_005d0818.fv_FlushCache();
-    DAT_005d0818.f_vClearIndex();
+    g_oIdObjLoader.fv_FlushCache();
+    g_oIdObjLoader.f_vClearIndex();
     return TRUE;
 }
 
@@ -75,18 +63,10 @@ static inline unsigned char fn_s8Digit(unsigned char s8_Digit)
     return s8_Answer;
 }
 
-unsigned int FUN_00552fd0(const char *pch)
+static unsigned int fn_uiReadHexa8(const char *pch)
 {
     return (((((((((((((fn_s8Digit(pch[0]) << 4) | fn_s8Digit(pch[1])) << 4) | fn_s8Digit(pch[2])) << 4) | fn_s8Digit(pch[3])) << 4)
         | fn_s8Digit(pch[4])) << 4) | fn_s8Digit(pch[5])) << 4) | fn_s8Digit(pch[6])) << 4) | fn_s8Digit(pch[7]);
-}
-
-void FUN_005533f0(const char *sz_Format, const char *sz_Name)
-{
-    char ch_Text[1024];
-
-    if (strlen(sz_Format) + strlen(sz_Name) < sizeof(ch_Text) - 1)
-        sprintf(ch_Text, sz_Format, sz_Name);
 }
 
 SndBool SND_CALL SND_fn_bLoadBank(char *pch_NameWithoutExt)
@@ -95,16 +75,13 @@ SndBool SND_CALL SND_fn_bLoadBank(char *pch_NameWithoutExt)
     char    ch_Name[1024];
     char    ch_Path[1024];
 
-    if (DAT_00755e60)
+    if (gs_bLoadWholeBanks)
     {
         sprintf(ch_Name, "%s.hxc", pch_NameWithoutExt);
         if (SND_fn_bResolveFileName(ch_Name, ch_Path))
-            DAT_00755e50.insert(sstring(ch_Path));
+            gs_oBankNames.insert(sstring(ch_Path));
         else
-        {
-            FUN_005533f0("Can't find the '%d' bank !", ch_Name);
             b_Answer = FALSE;
-        }
     }
     else
     {
@@ -120,7 +97,7 @@ SndBool SND_CALL SND_fn_bLoadBank(char *pch_NameWithoutExt)
                     break;
                 const char *pch = o_Sentence.c_str();
 
-                gs_oListToLoad.insert(CUUID(FUN_00552fd0(pch + 9), FUN_00552fd0(pch + 21)));
+                gs_oListToLoad.insert(CUUID(fn_uiReadHexa8(pch + 9), fn_uiReadHexa8(pch + 21)));
             }
         }
         else
@@ -136,8 +113,8 @@ SndBool SND_CALL SND_fn_bUnloadBank(char *pIdStr)
     if (CBankDescCont::mfn_roGetInstance().mfn_bRemoveBankDesc(pIdStr))
         b_Answer = TRUE;
 
-    DAT_005d0818.fv_FlushCache();
-    DAT_005d0818.f_vClearIndex();
+    g_oIdObjLoader.fv_FlushCache();
+    g_oIdObjLoader.f_vClearIndex();
     SND_fn_vClearLastTheme();
     return b_Answer;
 }
@@ -148,26 +125,24 @@ void SND_CALL SND_fn_vFinishLoad(char *pIdStr)
 
     if (po_BankDesc)
     {
-        if (DAT_00755e60)
+        if (gs_bLoadWholeBanks)
         {
             tdoNameSet::iterator it;
 
-            for (it = DAT_00755e50.begin(); it != DAT_00755e50.end(); it++)
+            for (it = gs_oBankNames.begin(); it != gs_oBankNames.end(); it++)
             {
-                if (DAT_005d0818.f_bLoadBank((*it).c_str()) == true)
+                if (g_oIdObjLoader.f_bLoadBank((*it).c_str()) == true)
                 {
                     CIdObjIndex::iterator o_It;
 
-                    for (o_It = DAT_005d0818.m_oIndex.begin(); o_It != DAT_005d0818.m_oIndex.end(); o_It++)
+                    for (o_It = g_oIdObjLoader.m_oIndex.begin(); o_It != g_oIdObjLoader.m_oIndex.end(); o_It++)
                         if (!strcmp((*o_It).second.f_czGetClassName(), "CEventResData"))
                             po_BankDesc->mfn_poAddCResData((*o_It).first);
-                    DAT_005d0818.fv_FlushCache();
-                    DAT_005d0818.f_vClearIndex();
+                    g_oIdObjLoader.fv_FlushCache();
+                    g_oIdObjLoader.f_vClearIndex();
                 }
-                else
-                    FUN_005533f0("Cannot load the '%s' file !", (*it).c_str());
             }
-            DAT_00755e50.clear();
+            gs_oBankNames.clear();
         }
         else
         {
