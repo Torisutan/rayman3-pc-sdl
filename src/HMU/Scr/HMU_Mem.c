@@ -204,6 +204,7 @@ void* HMU_fn_pvSndRealloc(void* p_vPointer, unsigned int u32Size)
             if (HMU_g_p_vSndDirectSoundAlloc[i] == p_vPointer)
             {
                 HMU_g_p_vSndDirectSoundAlloc[i] = realloc(p_vPointer, u32Size);
+                HMU_fn_vLeaveCriticalSection();         /* FIX(BUGS.md#113) */
                 return HMU_g_p_vSndDirectSoundAlloc[i];
             }
         }

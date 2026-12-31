@@ -841,8 +841,11 @@ void __cdecl fn_vStaFree (void *p_vMemBlock, unsigned char ucChannel){
 				while ((p_uaAfterFreeSpace != (unitAlloc *) 0 ) && (p_uaAfterFreeSpace < (unitAlloc *) p_vMemBlock) ){
 						p_uaBeforeFreeSpace = p_uaAfterFreeSpace;
 
-						if (p_uaAfterFreeSpace == (unitAlloc *) *(p_uaAfterFreeSpace+1)) return;
-						if (p_uaAfterFreeSpace == ((unitAlloc *) p_vMemBlock) - C_ucMallocHeaderSize) return;
+						if (p_uaAfterFreeSpace == (unitAlloc *) *(p_uaAfterFreeSpace+1)
+							|| p_uaAfterFreeSpace == ((unitAlloc *) p_vMemBlock) - C_ucMallocHeaderSize){
+							Mmg_MLeaveCriticalSection();		/* FIX(BUGS.md#113) */
+							return;
+						}
 						p_uaAfterFreeSpace = (unitAlloc *) *(p_uaAfterFreeSpace+1);
 				}
 
