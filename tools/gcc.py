@@ -20,6 +20,8 @@ WINE = os.environ.get("WINE_INCLUDE", "/usr/include/wine")
 WORDS = ["-D__%s=__attribute__((%s))" % (w, w) for w in ("cdecl", "stdcall", "fastcall")]
 OPTIONS = ["-m32", "-std=gnu11", "-fms-extensions", "-fshort-wchar", "-fno-strict-aliasing", "-funsigned-char", "-DWIN32", "-D_WIN32", *WORDS, "-Iinclude", "-Isrc",
            "-I%s/msvcrt" % WINE, "-I%s/windows" % WINE, "-c", "-o", "/dev/null"]
+if os.environ.get("SDL_INCLUDE"):       # where the system has no SDL3 of its own
+    OPTIONS.append("-I" + os.environ["SDL_INCLUDE"])
 CLANG = "clang" in sys.argv[1:]
 ALL = "--all" in sys.argv[1:]
 KEPT = os.path.join(ROOT, "build", "gcc-kept")

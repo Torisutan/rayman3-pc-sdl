@@ -288,6 +288,13 @@ static void WINAPI h_GetSystemTimeAsFileTime(FILETIME *p)
     else
         GetSystemTimeAsFileTime(p);
 }
+/* the C library and SDL ask for the newer clock by its name; without it they take the one above */
+static FARPROC WINAPI h_GetProcAddress(HMODULE hModule, const char *szName)
+{
+    if (gs_bVirtual && (DWORD)szName >= 0x10000 && !strcmp(szName, "GetSystemTimePreciseAsFileTime"))
+        return NULL;
+    return GetProcAddress(hModule, szName);
+}
 static void WINAPI h_GetSystemTime(SYSTEMTIME *p)
 {
     FILETIME f;
@@ -783,7 +790,7 @@ static struct { const char *szName; void *pvNew; void **p_pvOld; } gs_a_stHook[]
     { "GetWindowsDirectoryA", h_GetWindowsDirectoryA }, { "SetCurrentDirectoryA", h_SetCurrentDirectoryA }, { "MessageBoxA", h_MessageBoxA }, { "ClipCursor", h_ClipCursor },
     { "CreateWindowExA", h_CreateWindowExA }, { "ShowWindow", h_ShowWindow }, { "SetWindowPos", h_SetWindowPos },
     { "QueryPerformanceFrequency", h_QueryPerformanceFrequency }, { "QueryPerformanceCounter", h_QueryPerformanceCounter },
-    { "GetTickCount", h_GetTickCount }, { "timeGetTime", h_GetTickCount }, { "GetLocalTime", h_GetLocalTime }, { "GetSystemTime", h_GetSystemTime },
+    { "GetTickCount", h_GetTickCount }, { "timeGetTime", h_GetTickCount }, { "GetLocalTime", h_GetLocalTime }, { "GetSystemTime", h_GetSystemTime }, { "GetProcAddress", h_GetProcAddress },
     { "GetSystemTimeAsFileTime", h_GetSystemTimeAsFileTime }, { "_BinkWait@4", h_BinkWaitReal, (void **)&o_BinkWait },
     { "DirectInput8Create", h_DirectInput8Create, (void **)&o_DirectInput8Create }, { "GetAsyncKeyState", h_GetAsyncKeyState }, { "GetKeyState", h_GetKeyState }, { "SetFocus", h_SetFocus }, { "GetFocus", h_GetFocus }, { "SetCursorPos", h_SetCursorPos }, { "SetForegroundWindow", h_SetForegroundWindow },
     { "SystemParametersInfoA", h_SystemParametersInfoA }, { "ShellExecuteA", h_ShellExecuteA }, { "WinExec", h_WinExec },

@@ -25,6 +25,18 @@ def environment():
     return dict(line.split("=", 1) for line in out.splitlines() if "=" in line)
 
 
+def libraries(env):
+    """what vcpkg.json asks for -> build/vcpkg/x86-windows-static; again when that file changes"""
+    done, wanted = os.path.join(ROOT, "build", "vcpkg", "done.json"), open(os.path.join(ROOT, "vcpkg.json")).read()
+    if not os.path.exists(done) or open(done).read() != wanted:
+        p = subprocess.run([os.path.join(env["VSINSTALLDIR"], "VC", "vcpkg", "vcpkg.exe"), "install", "--triplet", "x86-windows-static", "--x-install-root=build/vcpkg"],
+                           cwd=ROOT, env=env, capture_output=True, text=True, errors="replace")
+        if p.returncode:
+            sys.exit(p.stdout[-3000:] + p.stderr)
+        open(done, "w").write(wanted)
+    return os.path.join(ROOT, "build", "vcpkg", "x86-windows-static").replace("\\", "/")
+
+
 def build(name="msvc", options=()):
     """(exit code, output)"""
     env, folder = environment(), os.path.join(ROOT, "build", name)
@@ -33,7 +45,7 @@ def build(name="msvc", options=()):
         clang = os.path.join(env["VSINSTALLDIR"], "VC", "Tools", "Llvm", "x64", "bin", "clang-cl.exe").replace("\\", "/")
         options = ["-DCMAKE_%s_COMPILER%s" % (x, y) for x in ("C", "CXX") for y in ("=" + clang, "_TARGET=i686-pc-windows-msvc")] + list(options)
     text = ""
-    for command in (["cmake", "-G", "Ninja", "-S", ROOT, "-B", folder, "-DCMAKE_BUILD_TYPE=Release", "-DR3_DX8=" + LOCAL["dx8"], "-DR3_D3DX81=" + LOCAL["d3dx81"], *options],
+    for command in (["cmake", "-G", "Ninja", "-S", ROOT, "-B", folder, "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_PREFIX_PATH=" + libraries(env), "-DR3_DX8=" + LOCAL["dx8"], "-DR3_D3DX81=" + LOCAL["d3dx81"], *options],
                     ["cmake", "--build", folder, "-j", os.environ.get("R3_JOBS", "6"), "--", "-k", "0"]):
         p = subprocess.run(command, env=env, capture_output=True, text=True, errors="replace")
         text += p.stdout + p.stderr

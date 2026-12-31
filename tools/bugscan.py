@@ -31,7 +31,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         def one(i):
             p = subprocess.run(["cl", "/nologo", "/c", "/O2", "/W4", "/analyze", "/analyze:autolog-", "/Fo%s\\%d.obj" % (tmp, i), "/DWIN32",
-                                "/D_CRT_SECURE_NO_WARNINGS", "/D_CRT_NONSTDC_NO_WARNINGS", "/Iinclude", "/Isrc", files[i]],
+                                "/D_CRT_SECURE_NO_WARNINGS", "/D_CRT_NONSTDC_NO_WARNINGS", "/Iinclude", "/Isrc", "/Ibuild/vcpkg/x86-windows-static/include", files[i]],
                                env=env, capture_output=True, text=True, errors="replace")
             return p.returncode, p.stdout
         with cf.ThreadPoolExecutor(4) as ex:

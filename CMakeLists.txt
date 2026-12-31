@@ -63,6 +63,8 @@ if(R3_SANITIZE)
     target_compile_definitions(Rayman3 PRIVATE R3_SANITIZE)
 endif()
 target_include_directories(Rayman3 PRIVATE include src)
+find_package(SDL3 CONFIG REQUIRED)       # tools/build.py: from vcpkg.json, into build/vcpkg
+target_link_libraries(Rayman3 PRIVATE SDL3::SDL3)
 # a call without a declaration, or against it, is an error (tools/syntax.py)
 if(CMAKE_C_COMPILER_ID STREQUAL "Clang")
     target_compile_options(Rayman3 PRIVATE /W0)

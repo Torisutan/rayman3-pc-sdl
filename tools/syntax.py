@@ -36,14 +36,14 @@ def used(l):
     u=os.path.normpath(m[1]).lower(); u=u[len(HERE_):] if u.startswith(HERE_) else u
     return u if u.startswith(('include\\','src\\')) else ''
 def check_clang(f):
-    p=subprocess.run([ROOT_,'--target=i686-pc-windows-msvc','/nologo','/Zs','/showIncludes:user','/W0','/arch:SSE2','-ferror-limit=0','-fno-caret-diagnostics','/DWIN32','/D_CRT_SECURE_NO_WARNINGS','/D_CRT_NONSTDC_NO_WARNINGS','/Iinclude','/Isrc',f],env=env,capture_output=True,text=True,errors='replace')
+    p=subprocess.run([ROOT_,'--target=i686-pc-windows-msvc','/nologo','/Zs','/showIncludes:user','/W0','/arch:SSE2','-ferror-limit=0','-fno-caret-diagnostics','/DWIN32','/D_CRT_SECURE_NO_WARNINGS','/D_CRT_NONSTDC_NO_WARNINGS','/Iinclude','/Isrc','/external:I','build/vcpkg/x86-windows-static/include','/external:W0',f],env=env,capture_output=True,text=True,errors='replace')
     x=(p.stdout+p.stderr).splitlines(); uses=sorted({u for l in x for u in [used(l)] if u})
     return [(f,uses,int(any(re.search(r'error:',l) for l in x)),'\n'.join(l for l in x if used(l) is None)+'\n')]
 # warnings that count as errors: calls against the declaration, and every kind of /W4 of which none is left
 ERRORS=[4013,4020,4024,4028,4029,4047,4133, 4005,4018,4057,4101,4115,4146,4152,4189,4210,4245,4267,4305,4310,4389,4456,4459,4474,4477,4565,4706,5287]
 def check(group):
     """one compiler for several files: it prints each file's name before its messages"""
-    p=subprocess.run(['cl','/nologo','/Zs','/showIncludes','/W0','/DWIN32','/D_CRT_SECURE_NO_WARNINGS','/D_CRT_NONSTDC_NO_WARNINGS','/permissive-',*('/we%d'%w for w in ERRORS),'/Iinclude','/Isrc',*group],env=env,capture_output=True,text=True,errors='replace')
+    p=subprocess.run(['cl','/nologo','/Zs','/showIncludes','/W0','/DWIN32','/D_CRT_SECURE_NO_WARNINGS','/D_CRT_NONSTDC_NO_WARNINGS','/permissive-',*('/we%d'%w for w in ERRORS),'/Iinclude','/Isrc','/external:I','build/vcpkg/x86-windows-static/include','/external:W0',*group],env=env,capture_output=True,text=True,errors='replace')
     parts=[]
     for l in p.stdout.splitlines():
         if len(parts)<len(group) and l.strip()==os.path.basename(group[len(parts)]): parts.append([])

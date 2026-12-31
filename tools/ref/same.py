@@ -73,7 +73,7 @@ def tree(root):
 
 
 def compile_tree(root):
-    src = sorted(p for p in n.files(root) if "\\src\\" in p and p.lower().endswith((".c", ".cpp")))
+    src = sorted(p for p in n.files(root) if "\\src\\" in p and p.lower().endswith((".c", ".cpp")) and not os.path.basename(p).startswith("sdl_"))     # VC6 cannot read SDL's headers
     with cf.ThreadPoolExecutor(max(4, os.cpu_count() - 2)) as ex:
         return {os.path.relpath(p, root): f for p, f in zip(src, ex.map(lambda p: compile_(root, p), src))}
 
