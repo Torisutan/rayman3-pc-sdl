@@ -170,7 +170,8 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
         Logo video, loading screen and title screen on Mesa's software renderer
   - [x] FFmpeg and the build in one command, `python3 -I tools/build.py` (2026-12-31); still needs `build/ref/lib`, which `tools/ref/libs.py` makes on Windows
   - [x] random numbers of Microsoft's library (`src/ACP/Specif/LNX_CLib.c`): glibc's go up to 0x7FFFFFFF, parts of the sound engine count on 0x7FFF
-  - [ ] levels (`tools/ref/lnxrun.py`: clock, keys and pictures as under Wine; `flash_20` from the logo video to picture 1000 and the session `moves`, 1910 pictures, equal in every 20th picture to the Windows build with OpenGL): pictures equal to those of the Windows build; arithmetic (`tools/mathtest.py`); sound, gamepad, a real screen
+  - [x] arithmetic (2026-12-31): `tools/lnxmath.py`, 0 of 89 results differ from the retail program's
+  - [ ] levels (`tools/ref/lnxrun.py`: clock, keys and pictures as under Wine; `flash_20` from the logo video to picture 1000 and the session `moves`, 1910 pictures, equal in every 20th picture to the Windows build with OpenGL): pictures equal to those of the Windows build; sound, gamepad, a real screen
 - [ ] then aarch64 on a small ARM machine
 - [ ] level loader that widens the 32-bit data; Windows x64, Linux x86_64
 

@@ -14,13 +14,18 @@
  *
  * Not compared: a division by zero in the two functions that round to a multiple, whose
  * infinite quotient the FPU makes 0 and SSE the smallest whole number. */
+#ifdef _WIN32
 #include <excpt.h>
+#else
+#define __try
+#define __except(iFilter) if (0)
+#endif
 #include <float.h>
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#if _MSC_VER < 1300
+#if defined(_MSC_VER) && _MSC_VER < 1300
 #define M_dACos acos
 #define M_dPow pow
 #else
@@ -420,8 +425,10 @@ int main(int argc, char **argv)
 #ifdef RETAIL
     fn_vLoadRetail();
 #endif
+#ifdef _WIN32
     if (getenv("MATHTEST_FPU"))     /* precision of the FPU in bits */
         _controlfp(atoi(getenv("MATHTEST_FPU")) == 24 ? _PC_24 : _PC_53, _MCW_PC);
+#endif
     MTH_fn_vInit();
     fn_v_InitSinTab();
     AGO2_vInitCosTable();

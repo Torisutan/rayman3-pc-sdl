@@ -222,6 +222,7 @@ def main():
             for x in (retail, exe) if differ else ():
                 print("\n".join([os.path.basename(x)] + run(x, 24, *function, str(differ[0]))))
         sys.exit(have != want)
+    open(os.path.join(OUT, "expected.txt"), "w", newline="\n").write("\n".join(want) + "\n")        # for lnxmath.py
     crash = [a.split()[0] for a, b, c in zip(want, source, have) if "crash" in a + b + c]
     print("not tested, crash: %d %s" % (len(crash), " ".join(crash)))
     for name, lines in (("the decompilation (x87)", source), ("sse", have)):
