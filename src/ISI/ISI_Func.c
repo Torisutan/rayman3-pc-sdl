@@ -159,9 +159,9 @@ void ISI_fn_vConvertColors(unsigned long *p_ulDst, short *p_sSrc, long lCount, f
             xR = lR * (1.0f / 255.0f);
             xG = lG * (1.0f / 255.0f);
             xB = lB * (1.0f / 255.0f);
-            if (*(long *)&xR & 0x80000000) xR = 0.0f;
-            if (*(long *)&xG & 0x80000000) xG = 0.0f;
-            if (*(long *)&xB & 0x80000000) xB = 0.0f;
+            if (*(long *)&xR & MTH_C_ulSignOfFloat) xR = 0.0f;
+            if (*(long *)&xG & MTH_C_ulSignOfFloat) xG = 0.0f;
+            if (*(long *)&xB & MTH_C_ulSignOfFloat) xB = 0.0f;
             xLum = (MTH_M_xMax(xR, MTH_M_xMax(xG, xB)) + MTH_M_xMin(xR, MTH_M_xMin(xG, xB))) * 0.25f;
             if (xLum <= 0.5f)
             {

@@ -17,6 +17,13 @@ struct MOR_stMorphVector_ {
     struct MTH3D_tdstVector_ stDeformationVector;
 };
 
+/* ucMorphType, given by the scripts */
+#define MOR_C_ucMorphAndRemove   1   /* the channel is free again at the end */
+#define MOR_C_ucMorphAndStay     2
+#define MOR_C_ucMorphAndBack     3   /* at the end the same way back, then it stays */
+#define MOR_C_ucMorphByScript    4   /* time does not move it */
+#define MOR_C_ucMorphTwoObjects  5   /* MOR_fn_xMorphing2 */
+
 struct MOR_stMorphStruct_ {
     unsigned char bInUse;
     struct HIE_tdstSuperObject_* hActorSuperObject;

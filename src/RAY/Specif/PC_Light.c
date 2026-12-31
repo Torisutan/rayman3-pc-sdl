@@ -22,11 +22,11 @@ void RAY_vComputeLightMap(struct GEO_tdstColor_ *p_stColor, float *p_fLightMap, 
 
     for (i = 0; i < xNbVertex; i++)
     {
-        if (*(unsigned long *)&p_stColor[i].xR & 0x80000000)
+        if (*(unsigned long *)&p_stColor[i].xR & MTH_C_ulSignOfFloat)
             p_stColor[i].xR = 0.0f;
-        if (*(unsigned long *)&p_stColor[i].xG & 0x80000000)
+        if (*(unsigned long *)&p_stColor[i].xG & MTH_C_ulSignOfFloat)
             p_stColor[i].xG = 0.0f;
-        if (*(unsigned long *)&p_stColor[i].xB & 0x80000000)
+        if (*(unsigned long *)&p_stColor[i].xB & MTH_C_ulSignOfFloat)
             p_stColor[i].xB = 0.0f;
         xLum = (MTH_M_xMax(p_stColor[i].xR, MTH_M_xMax(p_stColor[i].xG, p_stColor[i].xB)) + MTH_M_xMin(p_stColor[i].xR, MTH_M_xMin(p_stColor[i].xG, p_stColor[i].xB))) * 0.5f;
         if (xLum > 1.0f)

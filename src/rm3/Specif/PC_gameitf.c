@@ -220,9 +220,9 @@ int GAM_fn_iRestoreApplication(int _iReason)
             GLI_vDownLoadAllTextures();
             switch (fn_eGetEngineMode())
             {
-            case 1:
-            case 3:
-            case 5:
+            case EM_ModeStartingProgram:
+            case EM_ModeEnterGame:
+            case EM_ModeEnterLevel:
                 VIG_fn_vRefreshActualVignette();
                 break;
             }
@@ -530,7 +530,6 @@ BOOL fn_bCreateMainDisplayScreen(void)
     stDevAttrib.dwFullScreenModeBpp = 16;
     stDevAttrib.hFullScreenModeWnd = (int)g_hWnd;
     stDevAttrib.hNormalModeWnd = (int)g_hWnd;
-    stDevAttrib.uiTypeDriver = 10;
 
     if (GLD_bCreateDevice(&stDevAttrib, &g_h_AllCm_MainDisplayDevice))
     {

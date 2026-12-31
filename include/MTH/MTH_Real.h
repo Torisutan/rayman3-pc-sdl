@@ -10,6 +10,9 @@ typedef float MTH_tdxReal;
    Converted directly it is 0 on ARM. */
 typedef __int64 MTH_tdllInteger;
 
+/* the parts of a float */
+#define MTH_C_ulSignOfFloat     0x80000000
+#define MTH_C_ulMantissaOfFloat 0x7FFFFF
 #define MTH_C_Pi                (float)  3.141592653589793
 #define MTH_C_2Pi               (float)  6.283185307179586
 #define MTH_C_PiBy2             (float)  1.570796326794896

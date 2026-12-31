@@ -29,7 +29,6 @@ struct GLD_tdstDeviceAttributes_ {
     int hFullScreenModeWnd;
     int hNormalModeWnd;
     int bFullScreen;
-    unsigned int uiTypeDriver;
     struct stPOINT pClientOnPrimary;
     struct stRECT rtClientRect;
     struct stRECT rtWindowRect;

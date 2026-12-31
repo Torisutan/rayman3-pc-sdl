@@ -34,11 +34,11 @@
     xR = (float)p_stRLI->xRed * (1.0f / 255.0f); \
     xG = (float)p_stRLI->xGreen * (1.0f / 255.0f); \
     xB = (float)p_stRLI->xBlue * (1.0f / 255.0f); \
-    if (*(long *)&xR & 0x80000000) \
+    if (*(long *)&xR & MTH_C_ulSignOfFloat) \
         xR = 0.0f; \
-    if (*(long *)&xG & 0x80000000) \
+    if (*(long *)&xG & MTH_C_ulSignOfFloat) \
         xG = 0.0f; \
-    if (*(long *)&xB & 0x80000000) \
+    if (*(long *)&xB & MTH_C_ulSignOfFloat) \
         xB = 0.0f; \
     xL = (MTH_M_xMax(xR, MTH_M_xMax(xG, xB)) + MTH_M_xMin(xR, MTH_M_xMin(xG, xB))) * 0.25f; \
     if (xL <= 0.5f) \

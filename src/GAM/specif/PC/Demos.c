@@ -75,8 +75,8 @@ __inline short fn_sCompressNumber(float xValue)
     unsigned int mantissa;
 
     ulValue = *(unsigned int *)&xValue;
-    sign_bit = ulValue & 0x80000000;
-    mantissa = ulValue & 0x7FFFFF;
+    sign_bit = ulValue & MTH_C_ulSignOfFloat;
+    mantissa = ulValue & MTH_C_ulMantissaOfFloat;
     expf = (ulValue >> 23) & 0xFF;
     if (expf != 0)
     {

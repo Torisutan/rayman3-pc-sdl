@@ -583,7 +583,7 @@ void GEO_fn_vMorphAddInMainLoop(void)
             continue;
         if (mp->iNbMillisecond == 0)
             continue;
-        if (mp->ucMorphType == 4)
+        if (mp->ucMorphType == MOR_C_ucMorphByScript)
             continue;
         p_xRate = axRate;
         for (j = 0; j < mp->ucNbTarget; j++)
@@ -594,7 +594,7 @@ void GEO_fn_vMorphAddInMainLoop(void)
         }
         switch (mp->ucMorphType)
         {
-        case 1:
+        case MOR_C_ucMorphAndRemove:
             if (MOR_fn_bIsMorphOver(mp, axRate))
             {
                 fn_vPushAllocModeAccordingToObject(mp->hActorSuperObject);
@@ -609,7 +609,7 @@ void GEO_fn_vMorphAddInMainLoop(void)
                 MOR_fn_vApplyChangesToLODs(mp);
             }
             break;
-        case 2:
+        case MOR_C_ucMorphAndStay:
             if (MOR_fn_bIsMorphOver(mp, axRate))
             {
                 memcpy(mp->axCurrent, mp->axEnd, mp->ucNbTarget * sizeof(float));
@@ -618,14 +618,14 @@ void GEO_fn_vMorphAddInMainLoop(void)
             MOR_fn_vMorphTo(mp);
             MOR_fn_vApplyChangesToLODs(mp);
             break;
-        case 3:
+        case MOR_C_ucMorphAndBack:
             if (MOR_fn_bIsMorphOver(mp, axRate))
             {
                 memcpy(axTmp, mp->axStart, mp->ucNbTarget * sizeof(float));
                 memcpy(mp->axStart, mp->axEnd, mp->ucNbTarget * sizeof(float));
                 memcpy(mp->axCurrent, mp->axEnd, mp->ucNbTarget * sizeof(float));
                 memcpy(mp->axEnd, axTmp, mp->ucNbTarget * sizeof(float));
-                mp->ucMorphType = 2;
+                mp->ucMorphType = MOR_C_ucMorphAndStay;
             }
             MOR_fn_vMorphTo(mp);
             MOR_fn_vApplyChangesToLODs(mp);
@@ -666,7 +666,7 @@ ACP_tdxBool MOR_fn_bIsChannelMorphed(struct HIE_tdstSuperObject_* _hActorSuperOb
                 bEveryTargetIsFinishedMorphing = 0;
             }
         }
-        if (mp->ucMorphType == 3 || !bEveryTargetIsFinishedMorphing) {
+        if (mp->ucMorphType == MOR_C_ucMorphAndBack || !bEveryTargetIsFinishedMorphing) {
             return 1;
         }
         return 0;
@@ -756,7 +756,7 @@ void MOR_fn_vDoMorph(ACP_tdxIndex _xIndex)
     struct MOR_stMorphStruct_* mp;
 
     mp = &g_MorphTasksList[_xIndex];
-    if (mp->ucMorphType != 5)
+    if (mp->ucMorphType != MOR_C_ucMorphTwoObjects)
         MOR_fn_vMorphTo(mp);
     else
         MOR_fn_vMorphTo2(mp);
@@ -771,7 +771,7 @@ void MOR_fn_vRemoveMorph2(struct HIE_tdstSuperObject_* hSuperObject)
     {
         mp = &g_MorphTasksList[i];
 
-        if (mp->bInUse && mp->hActorSuperObject == hSuperObject && mp->ucMorphType == 5)
+        if (mp->bInUse && mp->hActorSuperObject == hSuperObject && mp->ucMorphType == MOR_C_ucMorphTwoObjects)
         {
             mp->bInUse = 0;
             fn_vRemoveChannelFromMorphList(((struct tdstEngineObject_*)mp->hActorSuperObject->hLinkedObject.p_stCharacter)->h_3dData->hMorphChannelList, mp->xChannelIndex);

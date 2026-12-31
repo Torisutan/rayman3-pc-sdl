@@ -44,8 +44,9 @@ def environment():
     sound = os.path.join(HERE, "asound.conf")
     open(sound, "w").write("pcm.!default { type null }\nctl.!default { type null }\n")
     env = {k: v for k, v in os.environ.items() if k not in ("DISPLAY", "WAYLAND_DISPLAY", "DBUS_SESSION_BUS_ADDRESS")}
-    env.update(WINEPREFIX=prefix, WINEDEBUG="-all", WINEDLLOVERRIDES="mscoree,mshtml=;winemenubuilder.exe=d", ALSA_CONFIG_PATH=sound, LIBGL_ALWAYS_SOFTWARE="1", LP_NUM_THREADS="1",
-               GALLIUM_NOOP="1")        # Mesa draws nothing: the calls of the games are compared, not the pixels
+    env.update(WINEPREFIX=prefix, WINEDEBUG="-all", WINEDLLOVERRIDES="mscoree,mshtml=;winemenubuilder.exe=d", ALSA_CONFIG_PATH=sound, LIBGL_ALWAYS_SOFTWARE="1", LP_NUM_THREADS="1")
+    if "microsoft" in os.uname().release:       # WSL
+        env["GALLIUM_NOOP"] = "1"       # Mesa draws nothing: the calls of the games are compared, not the pixels. Mesa 26 crashes with it
     if not os.path.isdir(prefix):
         subprocess.run(["wineboot", "-i"], env=dict(env, XDG_RUNTIME_DIR=HERE), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         subprocess.run(["wineserver", "-w"], env=env)
@@ -134,13 +135,17 @@ def main():
         return "%-10s %4d %4d pictures, %d differ%s, after %ds %s" % (level, len(x), len(y), len(off), " from " + off[0] if off else "", time.time() - start,
                                                                     " ".join("%s: %s" % (n, "; ".join(t)) for n, t in ((first, a), ("Rayman3", b)) if t))
 
-    start = time.time()
+    start, incomplete = time.time(), []
     with cf.ThreadPoolExecutor(jobs) as pool:       # every game a job of its own: the two of a level do not wait for each other
         pairs = {level: [pool.submit(one, level, i, p) for i, p in enumerate((first, "Rayman3"))] for level in levels}
         for job in cf.as_completed([x for two in pairs.values() for x in two]):
             for level in [k for k, two in pairs.items() if job in two and all(x.done() for x in two)]:
                 x, y = pairs.pop(level)
                 print(line(level, *x.result(), *y.result()), flush=True)
+                if min(len(x.result()[0]), len(y.result()[0])) < (1910 if level == "moves" else 1000):
+                    incomplete.append(level)
+    if incomplete:
+        sys.exit("NOT COMPARED, pictures are missing: " + " ".join(incomplete))
 
 
 if __name__ == "__main__":
