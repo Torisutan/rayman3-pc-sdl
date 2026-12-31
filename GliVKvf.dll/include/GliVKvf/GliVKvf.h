@@ -126,6 +126,7 @@ void GLI_VK_fn_vDrawIndexedPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigne
 
 /* vk_buf.c */
 void GLI_VK_fn_vReleaseBuffers(void);
+void GLI_VK_fn_vSendBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer);
 VkBuffer GLI_VK_fn_hUseBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer);        /* for drawing now */
 struct GLI_tdstDriverBuffer_ *GLI_VK_fn_p_stCreateVertexBuffer(unsigned long ulSize, unsigned long ulFormat, ACP_tdxBool bCanBeRead);
 struct GLI_tdstDriverBuffer_ *GLI_VK_fn_p_stCreateIndexBuffer(unsigned long ulSize, ACP_tdxBool bCanBeRead);

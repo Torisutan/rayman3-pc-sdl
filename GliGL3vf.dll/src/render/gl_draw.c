@@ -265,7 +265,7 @@ static void fn_vSetVertices(void)
     GLI_SHR_fn_vGetVertexParts(GLI_SHR_g_stStates.ulVertexFormat, a_stParts);
     for (i = 0; i < GLI_SHR_E_NbAttributes; i++)
     {
-        uiBuffer = a_stParts[i].bUsed ? GLI_GL3_fn_uiGetBuffer(GLI_SHR_g_stStates.a_stStreams[a_stParts[i].ulStream].p_stBuffer) : 0;
+        uiBuffer = a_stParts[i].bUsed ? GLI_GL3_fn_uiUseBuffer(GLI_SHR_g_stStates.a_stStreams[a_stParts[i].ulStream].p_stBuffer) : 0;
         if (uiBuffer == 0)
         {
             M_GL(DisableVertexAttribArray)(i);
@@ -276,7 +276,7 @@ static void fn_vSetVertices(void)
         M_GL(VertexAttribPointer)(i, a_stParts[i].ucNbFloats == 0 ? GL_BGRA : a_stParts[i].ucNbFloats, a_stParts[i].ucNbFloats == 0 ? GL_UNSIGNED_BYTE : GL_FLOAT, a_stParts[i].ucNbFloats == 0,
                                   GLI_SHR_g_stStates.a_stStreams[a_stParts[i].ulStream].ulVertexSize, (const void *)(uintptr_t)a_stParts[i].ulOffset);
     }
-    M_GL(BindBuffer)(GL_ELEMENT_ARRAY_BUFFER, GLI_GL3_fn_uiGetBuffer(GLI_SHR_g_stStates.p_stIndices));
+    M_GL(BindBuffer)(GL_ELEMENT_ARRAY_BUFFER, GLI_GL3_fn_uiUseBuffer(GLI_SHR_g_stStates.p_stIndices));
 }
 
 static void fn_vPrepareDraw(void)

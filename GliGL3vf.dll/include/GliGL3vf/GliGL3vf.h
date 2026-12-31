@@ -127,7 +127,7 @@ void GLI_GL3_fn_vDrawPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned long
 void GLI_GL3_fn_vDrawIndexedPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned long ulNbVertices, unsigned long ulFirstIndex, unsigned long ulNbPrimitives);
 
 /* gl_buf.c */
-GLuint GLI_GL3_fn_uiGetBuffer(const struct GLI_tdstDriverBuffer_ *p_stBuffer);
+GLuint GLI_GL3_fn_uiUseBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer);
 struct GLI_tdstDriverBuffer_ *GLI_GL3_fn_p_stCreateVertexBuffer(unsigned long ulSize, unsigned long ulFormat, ACP_tdxBool bCanBeRead);
 struct GLI_tdstDriverBuffer_ *GLI_GL3_fn_p_stCreateIndexBuffer(unsigned long ulSize, ACP_tdxBool bCanBeRead);
 void GLI_GL3_fn_vReleaseBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer);

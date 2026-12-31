@@ -432,6 +432,12 @@ static ACP_tdxBool fn_bPrepareDraw(enum GLI_tdePrimitive_ ePrimitive)
         for (i = 0; i < GLI_SHR_C_ulNbStages; i++)
             if (GLI_SHR_g_stStates.a_p_stTextures[i] != NULL)
                 GLI_VK_fn_vUseTexture(GLI_SHR_g_stStates.a_p_stTextures[i]);
+    if (GLI_SHR_g_stStates.ulChanged & GLI_SHR_E_ChangedVertices)
+    {
+        GLI_VK_fn_vSendBuffer(GLI_SHR_g_stStates.p_stIndices);
+        for (i = 0; i < C_ulNoStream; i++)
+            GLI_VK_fn_vSendBuffer(GLI_SHR_g_stStates.a_stStreams[i].p_stBuffer);
+    }
     fn_vBeginRendering();
     ulChanged = GLI_SHR_g_stStates.ulChanged;
     if (ulChanged & (GLI_SHR_E_ChangedStates | GLI_SHR_E_ChangedVertices))

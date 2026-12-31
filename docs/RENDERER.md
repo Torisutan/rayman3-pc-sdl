@@ -76,6 +76,9 @@ Step 3, state of 2026-12-31: the Vulkan 1.3 driver draws everything the sessions
   with each kind of blending.
 - Two submissions are under way at most. Copies into buffers and textures go before all that is drawn, unless something already drawn needs the old
   contents. A buffer that is written anew gets another part of memory while the card reads the old one.
+- Buffers the game reads again (the level's own objects) are sent before the next draw from them, not when they are unlocked: loading a level,
+  `GLI_lAddElementToObjectVertexBuffers` locks the whole buffer, up to megabytes, for every object it adds. Sent each time that was gigabytes in one
+  submission, and `commando`, `flash_10` and `intro_10` ended for want of memory. OpenGL does the same, to load faster.
 - Compared as OpenGL was: `moves` (900 pictures), `swamp_60`, `knaar_10`, `tower_20` (1000 each) and full screen with another window in front at
   picture 400: as Direct3D, but for the logo named above. The software renderer is Mesa's (lavapipe, 32 bits).
 - The validation layer of Khronos, with the checks of synchronization, says nothing over 800 pictures of `moves` (it does when a barrier is taken out).

@@ -6,12 +6,28 @@ struct GLI_tdstDriverBuffer_
     GLuint uiBuffer;
     unsigned long ulSize;
     unsigned char *p_ucCopy;                    /* only when the game reads it again; the others are written directly */
-    unsigned long ulLockedOffset, ulLockedSize; /* of p_ucCopy, size 0: nothing to send */
+    unsigned long ulChangedBegin, ulChangedEnd; /* of p_ucCopy, not sent yet; end 0: nothing */
 };
 
-GLuint GLI_GL3_fn_uiGetBuffer(const struct GLI_tdstDriverBuffer_ *p_stBuffer)
+/* what has been written is sent only now: loading a level, the game locks the whole buffer for every object it adds */
+GLuint GLI_GL3_fn_uiUseBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer)
 {
-    return p_stBuffer != NULL ? p_stBuffer->uiBuffer : 0;
+    unsigned long ulBegin, ulSize;
+
+    if (p_stBuffer == NULL)
+        return 0;
+    if (p_stBuffer->ulChangedEnd != 0)
+    {
+        ulBegin = p_stBuffer->ulChangedBegin;
+        ulSize = p_stBuffer->ulChangedEnd - ulBegin;
+        M_GL(BindBuffer)(GL_COPY_WRITE_BUFFER, p_stBuffer->uiBuffer);
+        if (ulSize == p_stBuffer->ulSize)
+            M_GL(BufferData)(GL_COPY_WRITE_BUFFER, ulSize, p_stBuffer->p_ucCopy, GL_STATIC_DRAW);   /* new memory: the card may still draw from the old */
+        else
+            M_GL(BufferSubData)(GL_COPY_WRITE_BUFFER, ulBegin, ulSize, p_stBuffer->p_ucCopy + ulBegin);
+        p_stBuffer->ulChangedEnd = 0;
+    }
+    return p_stBuffer->uiBuffer;
 }
 
 /* always bound as something to copy: what is bound for drawing belongs to gl_draw.c */
@@ -66,8 +82,11 @@ void *GLI_GL3_fn_p_vLockBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigne
         ulSize = p_stBuffer->ulSize - ulOffset;
     if (p_stBuffer->p_ucCopy != NULL)
     {
-        p_stBuffer->ulLockedOffset = ulOffset;
-        p_stBuffer->ulLockedSize = eLock == GLI_E_LockReadOnly ? 0 : ulSize;
+        if (eLock != GLI_E_LockReadOnly)
+        {
+            p_stBuffer->ulChangedBegin = p_stBuffer->ulChangedEnd == 0 ? ulOffset : SDL_min(p_stBuffer->ulChangedBegin, ulOffset);
+            p_stBuffer->ulChangedEnd = SDL_max(p_stBuffer->ulChangedEnd, ulOffset + ulSize);
+        }
         return p_stBuffer->p_ucCopy + ulOffset;
     }
     if (eLock == GLI_E_LockNoOverwrite)
@@ -80,13 +99,12 @@ void *GLI_GL3_fn_p_vLockBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigne
 
 ACP_tdxBool GLI_GL3_fn_bUnlockBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer)
 {
+    if (p_stBuffer->p_ucCopy != NULL)
+    {
+        if (p_stBuffer->ulChangedEnd != 0)
+            GLI_SHR_g_stStates.ulChanged |= GLI_SHR_E_ChangedVertices;
+        return TRUE;
+    }
     M_GL(BindBuffer)(GL_COPY_WRITE_BUFFER, p_stBuffer->uiBuffer);
-    if (p_stBuffer->p_ucCopy == NULL)
-        return M_GL(UnmapBuffer)(GL_COPY_WRITE_BUFFER) != GL_FALSE;
-    if (p_stBuffer->ulLockedSize == p_stBuffer->ulSize)
-        M_GL(BufferData)(GL_COPY_WRITE_BUFFER, p_stBuffer->ulSize, p_stBuffer->p_ucCopy, GL_STATIC_DRAW);    /* new memory: the card may still draw from the old */
-    else if (p_stBuffer->ulLockedSize != 0)
-        M_GL(BufferSubData)(GL_COPY_WRITE_BUFFER, p_stBuffer->ulLockedOffset, p_stBuffer->ulLockedSize, p_stBuffer->p_ucCopy + p_stBuffer->ulLockedOffset);
-    p_stBuffer->ulLockedSize = 0;
-    return TRUE;
+    return M_GL(UnmapBuffer)(GL_COPY_WRITE_BUFFER) != GL_FALSE;
 }

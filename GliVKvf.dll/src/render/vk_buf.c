@@ -1,5 +1,6 @@
 /* vk_buf.c : buffers of vertices and indices.
-   Those the game reads again have a copy of its own here and are in the memory of the card, sent when they are unlocked. The others
+   Those the game reads again have a copy of its own here and are in the memory of the card, sent before the next draw from them: loading
+   a level, the game locks the whole buffer for every object it adds. The others
    are written directly; whoever writes one anew while the card may still draw from it gets another part of memory. */
 #include <string.h>
 #include "GliVKvf/GliVKvf.h"
@@ -18,7 +19,7 @@ struct GLI_tdstDriverBuffer_
     struct GLI_VK_tdstPart_ *d_stParts;         /* one when there is p_ucCopy */
     unsigned long ulNbParts, ulPart;
     unsigned char *p_ucCopy;
-    unsigned long ulLockedOffset, ulLockedSize; /* of p_ucCopy, size 0: nothing to send */
+    unsigned long ulChangedBegin, ulChangedEnd; /* of p_ucCopy, not sent yet; end 0: nothing */
 };
 
 static struct GLI_tdstDriverBuffer_ *gs_p_stBuffers;
@@ -155,8 +156,11 @@ void *GLI_VK_fn_p_vLockBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned
         ulSize = p_stBuffer->ulSize - ulOffset;
     if (p_stBuffer->p_ucCopy != NULL)
     {
-        p_stBuffer->ulLockedOffset = ulOffset;
-        p_stBuffer->ulLockedSize = eLock == GLI_E_LockReadOnly ? 0 : ulSize;
+        if (eLock != GLI_E_LockReadOnly)
+        {
+            p_stBuffer->ulChangedBegin = p_stBuffer->ulChangedEnd == 0 ? ulOffset : SDL_min(p_stBuffer->ulChangedBegin, ulOffset);
+            p_stBuffer->ulChangedEnd = SDL_max(p_stBuffer->ulChangedEnd, ulOffset + ulSize);
+        }
         return p_stBuffer->p_ucCopy + ulOffset;
     }
     ulPart = p_stBuffer->ulPart;
@@ -176,6 +180,14 @@ void *GLI_VK_fn_p_vLockBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned
 
 ACP_tdxBool GLI_VK_fn_bUnlockBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer)
 {
+    if (p_stBuffer->ulChangedEnd != 0)
+        GLI_SHR_g_stStates.ulChanged |= GLI_SHR_E_ChangedVertices;
+    return TRUE;
+}
+
+/* before drawing from it: what has been written since the last time */
+void GLI_VK_fn_vSendBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer)
+{
     VkMemoryBarrier2 stBarrier = { VK_STRUCTURE_TYPE_MEMORY_BARRIER_2 };
     VkDependencyInfo stInfo = { VK_STRUCTURE_TYPE_DEPENDENCY_INFO };
     VkCommandBuffer hCommands = GLI_VK_fn_hGetUploadCommands();
@@ -183,15 +195,15 @@ ACP_tdxBool GLI_VK_fn_bUnlockBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer)
     VkBuffer hUpload;
     void *p_vUpload;
 
-    if (p_stBuffer->p_ucCopy == NULL || p_stBuffer->ulLockedSize == 0)
-        return TRUE;
-    p_vUpload = GLI_VK_fn_p_vGetUpload(p_stBuffer->ulLockedSize, &hUpload, &stCopy.srcOffset);
+    if (p_stBuffer == NULL || p_stBuffer->ulChangedEnd == 0 || p_stBuffer->ulNbParts == 0)
+        return;
+    stCopy.dstOffset = p_stBuffer->ulChangedBegin;
+    stCopy.size = p_stBuffer->ulChangedEnd - p_stBuffer->ulChangedBegin;
+    p_vUpload = GLI_VK_fn_p_vGetUpload(stCopy.size, &hUpload, &stCopy.srcOffset);
     if (p_vUpload == NULL)
-        return FALSE;
-    memcpy(p_vUpload, p_stBuffer->p_ucCopy + p_stBuffer->ulLockedOffset, p_stBuffer->ulLockedSize);
-    stCopy.dstOffset = p_stBuffer->ulLockedOffset;
-    stCopy.size = p_stBuffer->ulLockedSize;
-    p_stBuffer->ulLockedSize = 0;
+        return;                                 /* the next draw tries again */
+    memcpy(p_vUpload, p_stBuffer->p_ucCopy + p_stBuffer->ulChangedBegin, (size_t)stCopy.size);
+    p_stBuffer->ulChangedEnd = 0;
     /* the draws already asked for want what is there now */
     if (p_stBuffer->d_stParts[0].ulDrawn == GLI_VK_g_ulSubmission)
     {
@@ -207,5 +219,4 @@ ACP_tdxBool GLI_VK_fn_bUnlockBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer)
     M_VK(CmdCopyBuffer)(hCommands, hUpload, p_stBuffer->d_stParts[0].stBuffer.hBuffer, 1, &stCopy);
     if (hCommands == GLI_VK_g_hCommands)
         M_VK(CmdPipelineBarrier2)(hCommands, &stInfo);
-    return TRUE;
 }
