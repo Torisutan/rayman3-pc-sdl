@@ -189,6 +189,18 @@ char *PLD_fn_szGetActorBankName(unsigned char ucId)
     return gs_szActorBankName;
 }
 
+/* The menu as on the Xbox: stick or directional pad, A enters, B goes back. The data is made for a PlayStation 2 pad: it goes back
+   with triangle, the directional pad is its buttons 12 to 15, and the stick does nothing. Y takes over the short cut of B. */
+static void fn_vSetMenuPadActions(void)
+{
+    IPT_fn_vSetPadActionInEntry(g_st_3DOS_EntryActions.hEngineMenu_Up, IPT_E_PadUp);
+    IPT_fn_vSetPadActionInEntry(g_st_3DOS_EntryActions.hEngineMenu_Down, IPT_E_PadDown);
+    IPT_fn_vSetPadActionInEntry(g_st_3DOS_EntryActions.hEngineMenu_Left, IPT_E_PadLeft);
+    IPT_fn_vSetPadActionInEntry(g_st_3DOS_EntryActions.hEngineMenu_Right, IPT_E_PadRight);
+    IPT_fn_vSetPadActionInEntry(g_st_3DOS_EntryActions.hEngineMenu_CloseSubMenu, IPT_E_PadButton1);
+    IPT_fn_vSetPadActionInEntry(g_st_3DOS_EntryActions.hEngineMenu_Shortcut1, IPT_E_PadButton0);
+}
+
 void PLD_fn_vLoadFix(void)
 {
     char *p_cAddress;
@@ -244,6 +256,7 @@ void PLD_fn_vLoadFix(void)
     PLD_fn_vReadStruct(eStructInputStructure, 1, &p_cAddress, &IPT_g_hInputStructure);
     PLD_M_vRead(struct IPT_tdstKeyAndPadDefine_ *, IPT_gd_hKeyAndPadDefine);
     PLD_fn_vReadStruct(eStructEntryActions, 1, &p_cAddress, &g_st_3DOS_EntryActions);
+    fn_vSetMenuPadActions();
     PLD_M_vRead(unsigned long, g_stFixInfo.ulNbObject);
     if (g_stFixInfo.ulNbObject)
     {

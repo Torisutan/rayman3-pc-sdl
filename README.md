@@ -25,6 +25,7 @@ Work in progress: there is no release yet. The game runs on Windows (32 bits) an
 - Renderers of its own: Vulkan 1.3 (the default) and OpenGL 3.3, compared with Direct3D 8 in all 61 levels; where one cannot begin the next takes its
   place. `Renderer=Vulkan`, `OpenGL3` or, on Windows, `Direct3D8` in `Ubi.ini` chooses, Alt+F11 changes it in the game
 - Window, keyboard, mouse, gamepads with vibration, files and sound through SDL3
+- Gamepads have the layout of the original Xbox release: A jump, X fist, B life bar and grimace, Y look, LT roll, RT lock on, right stick camera; in the menu A enters, B goes back
 - Videos through FFmpeg, without `binkw32.dll`
 - Settings and saved games in the user's folder; no setup program needed
 - Crashes and other bugs of the original fixed on the way: [docs/BUGS.md](docs/BUGS.md)

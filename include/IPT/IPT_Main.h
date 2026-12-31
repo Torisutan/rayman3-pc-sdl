@@ -105,6 +105,7 @@ ACP_tdxBool IPT_fn_bIsJoystickControlAvailable(void);
 IPT_tdxHandleToEntryElement __cdecl IPT_fn_hGetEntryActionHandleForOptions(char *szName);
 short IPT_fn_wGetKeyOrPadAction(IPT_tdxHandleToEntryElement _hElement);
 void IPT_fn_vSetKeyOrPadAction(IPT_tdxHandleToEntryElement _hElement, short _swValue);
+void IPT_fn_vSetPadActionInEntry(IPT_tdxHandleToEntryElement _hElement, short _swPadAction);
 
 char IPT_fn_cGetValidAsciiKey(char *p_szValideKey);
 void __cdecl IPT_fn_vDesactivateAllEntryElements(void);

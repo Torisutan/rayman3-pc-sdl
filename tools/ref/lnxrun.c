@@ -22,6 +22,11 @@ struct tdstPicture { unsigned int uiWidth, uiHeight, uiFormat; unsigned char ucB
 static unsigned long gs_a_ulSymbol[E_NbSymbols];
 static struct { long lFrame, lKey, lFrames; } gs_a_stKey[256];
 static int gs_iNbKeys;
+static struct { long lFrame, lButton, lFrames; } gs_a_stPad[256];     /* R3_PAD: SDL's number of the button, 100 + 2 * axis (+ 1: the other way) */
+static int gs_iNbPad;
+static SDL_Joystick *gs_p_stPad;
+static int *gs_a_p_iWatch[16];              /* R3_WATCH: addresses whose values stand behind every picture */
+static int gs_iNbWatch;
 static long gs_lFrame, gs_lLooks, gs_lLooksFrame, gs_lEnd, gs_lShotEvery;
 static long long gs_llClock;                /* 10 MHz */
 static pthread_t gs_stMain;
@@ -75,6 +80,40 @@ const bool *SDL_GetKeyboardState(int *p_iNb)
         *p_iNb = SDL_SCANCODE_COUNT;
     return gs_a_bKeyboard;
 }
+static void fn_vMovePad(void)
+{
+    int i;
+
+    for (i = 0; i < SDL_GAMEPAD_AXIS_COUNT; i++)
+        SDL_SetJoystickVirtualAxis(gs_p_stPad, i, i < SDL_GAMEPAD_AXIS_LEFT_TRIGGER ? 0 : -32768);
+    for (i = 0; i < SDL_GAMEPAD_BUTTON_COUNT; i++)
+        SDL_SetJoystickVirtualButton(gs_p_stPad, i, false);
+    for (i = 0; i < gs_iNbPad; i++)
+        if (gs_lFrame >= gs_a_stPad[i].lFrame && gs_lFrame < gs_a_stPad[i].lFrame + gs_a_stPad[i].lFrames)
+        {
+            if (gs_a_stPad[i].lButton < 100)
+                SDL_SetJoystickVirtualButton(gs_p_stPad, gs_a_stPad[i].lButton, true);
+            else
+                SDL_SetJoystickVirtualAxis(gs_p_stPad, (gs_a_stPad[i].lButton - 100) / 2, gs_a_stPad[i].lButton & 1 ? -32768 : 32767);
+        }
+}
+bool SDL_InitSubSystem(SDL_InitFlags ulFlags)
+{
+    SDL_VirtualJoystickDesc stPad;
+    bool bDone = M_Next(SDL_InitSubSystem)(ulFlags);
+
+    if (bDone && (ulFlags & SDL_INIT_GAMEPAD) && gs_iNbPad && !gs_p_stPad)
+    {
+        SDL_INIT_INTERFACE(&stPad);
+        stPad.type = SDL_JOYSTICK_TYPE_GAMEPAD;
+        stPad.naxes = SDL_GAMEPAD_AXIS_COUNT;
+        stPad.nbuttons = SDL_GAMEPAD_BUTTON_COUNT;
+        stPad.name = "lnxrun";
+        gs_p_stPad = SDL_OpenJoystick(SDL_AttachVirtualJoystick(&stPad));
+        fn_vMovePad();
+    }
+    return bDone;
+}
 SDL_MouseButtonFlags SDL_GetRelativeMouseState(float *p_x, float *p_y) { *p_x = *p_y = 0; return 0; }
 SDL_Window *SDL_GetKeyboardFocus(void)      /* the only window has it, without a window manager too */
 {
@@ -105,7 +144,12 @@ static void fn_vShown(int eGetPicture)
     FILE *p_stFile;
     struct tdstPicture *p;
 
-    fprintf(gs_p_stFrames, "%ld clock %lld at %lld\n", gs_lFrame, gs_llClock / 10000, fn_llRealTime() / 1000000);
+    int i;
+
+    fprintf(gs_p_stFrames, "%ld clock %lld at %lld", gs_lFrame, gs_llClock / 10000, fn_llRealTime() / 1000000);
+    for (i = 0; i < gs_iNbWatch; i++)
+        fprintf(gs_p_stFrames, " %d", *gs_a_p_iWatch[i]);
+    fputc('\n', gs_p_stFrames);
     fflush(gs_p_stFrames);
     if (gs_lShotEvery && gs_lFrame % gs_lShotEvery == 0 && (p = ((struct tdstPicture *(*)(void))gs_a_ulSymbol[eGetPicture])()) != NULL)
     {
@@ -155,6 +199,8 @@ static void fn_vCount(void)
         fn_vKeepPace();
     gs_lFrame++;
     gs_llClock += 166667;
+    if (gs_p_stPad)
+        fn_vMovePad();
 }
 
 bool SDL_GL_SwapWindow(SDL_Window *p_stWindow)
@@ -236,6 +282,11 @@ __attribute__((constructor)) static void fn_vStart(void)
     for (p = getenv("R3_KEYS"); p && gs_iNbKeys < 256; p = strchr(p, ','))
         if (sscanf(p += *p == ',', "%ld:%ld:%ld", &gs_a_stKey[gs_iNbKeys].lFrame, &gs_a_stKey[gs_iNbKeys].lKey, &gs_a_stKey[gs_iNbKeys].lFrames) == 3)
             gs_iNbKeys++;
+    for (p = getenv("R3_PAD"); p && gs_iNbPad < 256; p = strchr(p, ','))
+        if (sscanf(p += *p == ',', "%ld:%ld:%ld", &gs_a_stPad[gs_iNbPad].lFrame, &gs_a_stPad[gs_iNbPad].lButton, &gs_a_stPad[gs_iNbPad].lFrames) == 3)
+            gs_iNbPad++;
+    for (p = getenv("R3_WATCH"); p && *p && gs_iNbWatch < 16; p += *p == ',')
+        gs_a_p_iWatch[gs_iNbWatch++] = (int *)strtoul(p, &p, 16);
     if (getenv("R3_LEVEL"))
     {
         strncpy(gs_szLevel, getenv("R3_LEVEL"), sizeof(gs_szLevel) - 1);

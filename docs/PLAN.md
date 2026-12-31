@@ -126,7 +126,7 @@ not leave it.
 - [x] order: SDL in the build, clocks and locks (as in rayman2-pc-sdl: `sdl_timer.c`, `sdl_mmg.c`), message boxes, folders and settings, threads and output of
       the sound, input, window, videos. The harness replaces the clocks among the program's imports: SDL's have to go through it, too
 - [x] threads, locks, clocks, message boxes, settings; sound output; window, cursor, pause (2026-12-31)
-- [x] keyboard, mouse, pads with vibration (2026-12-31): `INO/INO.c` the devices, `INO/effect.c` the vibration, `INO/Specif/sdl_ino.c` SDL. Buttons in the order of a PlayStation 2 pad, for which the data is made. `tools/inotest.py` tests pads with a virtual one; the sessions press their keys through the messages of the window
+- [x] keyboard, mouse, pads with vibration (2026-12-31): `INO/INO.c` the devices, `INO/effect.c` the vibration, `INO/Specif/sdl_ino.c` SDL. Buttons in the order of a PlayStation 2 pad, for which the data is made; that gives the layout of the Xbox release: A jump, X fist, B life bar, Y look, LT roll, RT lock on, Start pause. In the menu `fn_vSetMenuPadActions` (`PLD/pld_call.c`) changes the data's actions: stick and directional pad move, A enters, B goes back, Y is the short cut to the bonus page. `tools/inotest.py` tests pads with a virtual one; the sessions press their keys through the messages of the window
 - [x] pads SDL has no layout for (2026-12-31): used when there is no other pad; buttons 1 to 12 as in retail, the hat, the second stick for the camera (not of wheels and
       flight sticks: pedals do not rest in the middle). `INO_PC_*` names lost the `PC`
 - [x] single Windows calls outside the graphics: demo messages, map names, free space, processor choice, name of the owner (2026-12-31)
@@ -177,6 +177,9 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
         before the menu has random parts, in retail too. Not recorded: PulseAudio, PipeWire, the videos
   - [x] gamepad and vibration (2026-12-31): `tools/inotest.py` on Linux, with a virtual pad of SDL, 0 wrong. No real pad was tried
   - [ ] levels (`tools/ref/lnxrun.py`: clock, keys and pictures as under Wine; `flash_20` from the logo video to picture 1000 and the session `moves`, 1910 pictures, equal in every 20th picture to the Windows build with OpenGL): pictures equal to those of the Windows build; mouse, a real screen
+  - [x] all 61 levels with OpenGL compared with the Windows build (2027-01-01, `lnxrun.py`, 16 pictures each): no crash; 51 levels at most 0.02 % of the pixels off.
+        `sk8_*`, `staff`, `knaar_70`, `flash_30`, `intro_15`, `menu_00` and `wood_50` vary by themselves. `menu_10` was 2.2 times too bright in one run and equal in the nine
+        after it, cause unknown (filling fresh memory with patterns does not bring it back). Vulkan on Linux: not yet compared for all levels
 - [ ] then aarch64 on a small ARM machine
 - [ ] level loader that widens the 32-bit data; Windows x64, Linux x86_64
 

@@ -679,6 +679,21 @@ void IPT_fn_vSetKeyOrPadAction(IPT_tdxHandleToEntryElement _hElement, short _swV
         _hElement->d_stKeyWordElementArray[2].u_ElementUnion.swPadAction = _swValue;
 }
 
+/* the pad's part of an entry that stands for a key as well */
+void IPT_fn_vSetPadActionInEntry(IPT_tdxHandleToEntryElement _hElement, short _swPadAction)
+{
+    unsigned int i;
+
+    for (i = 0; i + 2 < _hElement->ulNumberOfKeyWordElement; i++)
+    {
+        if (_hElement->d_stKeyWordElementArray[i].u_ElementUnion.swKeyWord == IPT_E_KeyWord_JoystickOrPadPressed)
+        {
+            _hElement->d_stKeyWordElementArray[i + 2].u_ElementUnion.swPadAction = _swPadAction;
+            return;
+        }
+    }
+}
+
 ACP_tdxBool IPT_fn_bChangeIPTValue(IPT_tdxHandleToEntryElement _hElement, unsigned char ucWhichTest)
 {
     short                 swPadNumber;
