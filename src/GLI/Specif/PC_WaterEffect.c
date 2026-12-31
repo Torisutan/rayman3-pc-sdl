@@ -27,8 +27,8 @@ BOOL                      GLI_g_bWaterEffectSupportIsKnown;
 BOOL                      GLI_g_bWaterEffectIsSupported;
 BOOL                      GLI_g_bWaterEffectIsInitialized;
 struct GLI_tdstDriverTexture_ *GLI_g_a2_p_stWaterTextures[2];
-IDirect3DVertexBuffer8   *GLI_g_p_stWaterVertexBuffer;
-IDirect3DIndexBuffer8    *GLI_g_p_stWaterIndexBuffer;
+struct GLI_tdstDriverBuffer_ *GLI_g_p_stWaterVertexBuffer;
+struct GLI_tdstDriverBuffer_ *GLI_g_p_stWaterIndexBuffer;
 unsigned long             GLI_g_ulRandomWaterImpulses;
 unsigned long             GLI_g_ulNbRandomWaterImpulses;
 unsigned long             GLI_g_ulWaterEffectStage;
@@ -36,7 +36,7 @@ struct GLI_tdstDriverTexture_ *GLI_g_p_stCurrentWaterTexture;
 struct GLI_tdstDriverTexture_ *GLI_g_p_stNextWaterTexture;
 unsigned long             GLI_g_ulNbWaterVertices;
 unsigned long             GLI_g_ulNbWaterPrimitives;
-unsigned long             GLI_g_ulWaterPrimitiveType;
+enum GLI_tdePrimitive_    GLI_g_eWaterPrimitive;
 long                      GLI_g_lCurrentWaterTexture;
 void                     *GLI_g_p_vNextWaterHeights;
 void                     *GLI_g_p_vCurrentWaterHeights;
@@ -44,8 +44,6 @@ signed char              *GLI_g_d_cFirstWaterHeights;
 signed char              *GLI_g_d_cSecondWaterHeights;
 unsigned long             GLI_g_ulWaterTextureSize = 256;
 unsigned long             GLI_g_ulFirstLineOfSecondWaterHalf = 127;
-unsigned long             GLI_g_ulWaterFVF = D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1;
-static const unsigned long GLI_gs_a4_ulTextureCountFVF[4] = { D3DFVF_TEX1, D3DFVF_TEX2, D3DFVF_TEX3, D3DFVF_TEX4 };
 
 struct MTH3D_tdstVector_ GLI_g_stWaterMin;
 struct MTH3D_tdstVector_ GLI_g_stWaterMax;
@@ -134,7 +132,7 @@ void GLI_vReleaseWaterEffect(void)
     }
     if (GLI_g_p_stWaterVertexBuffer != NULL)
     {
-        GLI_g_p_stWaterVertexBuffer->lpVtbl->Release(GLI_g_p_stWaterVertexBuffer);
+        GLI_g_p_stDriver->vReleaseBuffer(GLI_g_p_stWaterVertexBuffer);
         GLI_g_p_stWaterVertexBuffer = NULL;
     }
     GLI_vSetRandomWaterImpulses(0, 0);
@@ -142,22 +140,23 @@ void GLI_vReleaseWaterEffect(void)
     GLI_g_bWaterEffectIsCreated = FALSE;
 }
 
-void GLI_vCreateWaterEffect(unsigned long ulFVF, MTH_tdxReal *p_xSource, unsigned long ulPrimitiveType, unsigned long ulNbVertices, unsigned long ulNbPrimitives, IDirect3DIndexBuffer8 *p_stIndexBuffer)
+void GLI_vCreateWaterEffect(unsigned long ulFVF, MTH_tdxReal *p_xSource, enum GLI_tdePrimitive_ ePrimitive, unsigned long ulNbVertices, unsigned long ulNbPrimitives, struct GLI_tdstDriverBuffer_ *p_stIndexBuffer)
 {
     struct GLI_tdstSpriteVertex_ *p_stVertex;
     unsigned long i, j;
 
     if (GLI_g_p_stWaterVertexBuffer == NULL)
     {
-        GLI_g_ulWaterPrimitiveType = ulPrimitiveType;
+        GLI_g_eWaterPrimitive = ePrimitive;
         GLI_g_ulNbWaterVertices = ulNbVertices;
         GLI_g_ulNbWaterPrimitives = ulNbPrimitives;
         GLI_g_p_stWaterIndexBuffer = p_stIndexBuffer;
-        if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, ulNbVertices * sizeof(struct GLI_tdstSpriteVertex_), D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY | (GLI_bIsTnL() ? 0 : D3DUSAGE_SOFTWAREPROCESSING), GLI_g_ulWaterFVF, D3DPOOL_DEFAULT, &GLI_g_p_stWaterVertexBuffer)))
+        GLI_g_p_stWaterVertexBuffer = GLI_g_p_stDriver->p_stCreateVertexBuffer(ulNbVertices * sizeof(struct GLI_tdstSpriteVertex_), GLI_C_ulSpriteVertexFormat, FALSE);
+        if (GLI_g_p_stWaterVertexBuffer == NULL)
             return;
-        if (FAILED(GLI_g_p_stWaterVertexBuffer->lpVtbl->Lock(GLI_g_p_stWaterVertexBuffer, 0, ulNbVertices * sizeof(struct GLI_tdstSpriteVertex_), (BYTE **)&p_stVertex, D3DLOCK_DISCARD)))
+        if ((p_stVertex = GLI_g_p_stDriver->p_vLockBuffer(GLI_g_p_stWaterVertexBuffer, 0, ulNbVertices * sizeof(struct GLI_tdstSpriteVertex_), GLI_E_LockDiscard)) == NULL)
         {
-            GLI_g_p_stWaterVertexBuffer->lpVtbl->Release(GLI_g_p_stWaterVertexBuffer);
+            GLI_g_p_stDriver->vReleaseBuffer(GLI_g_p_stWaterVertexBuffer);
             GLI_g_p_stWaterVertexBuffer = NULL;
             return;
         }
@@ -165,35 +164,16 @@ void GLI_vCreateWaterEffect(unsigned long ulFVF, MTH_tdxReal *p_xSource, unsigne
         GLI_g_stWaterMax.xX = GLI_g_stWaterMax.xY = -FLT_MAX;
         for (i = 0; i < ulNbVertices; i++)
         {
-            if (ulFVF & D3DFVF_POSITION_MASK)
-            {
-                p_stVertex->stPosition.xX = *p_xSource++;
-                p_stVertex->stPosition.xY = *p_xSource++;
-                p_stVertex->stPosition.xZ = *p_xSource++;
-                if ((ulFVF & D3DFVF_XYZRHW) == D3DFVF_XYZRHW)
-                    p_xSource++;
-                if ((ulFVF & D3DFVF_XYZB1) == D3DFVF_XYZB1)
-                    p_xSource++;
-                if ((ulFVF & D3DFVF_XYZB2) == D3DFVF_XYZB2)
-                    p_xSource += 2;
-                if ((ulFVF & D3DFVF_XYZB3) == D3DFVF_XYZB3)
-                    p_xSource += 3;
-                if ((ulFVF & D3DFVF_XYZB4) == D3DFVF_XYZB4)
-                    p_xSource += 4;
-                if ((ulFVF & D3DFVF_XYZB5) == D3DFVF_XYZB5)
-                    p_xSource += 5;
-            }
-            if ((ulFVF & D3DFVF_PSIZE) == D3DFVF_PSIZE)
-                p_xSource++;
-            if ((ulFVF & D3DFVF_NORMAL) == D3DFVF_NORMAL)
+            p_stVertex->stPosition.xX = *p_xSource++;
+            p_stVertex->stPosition.xY = *p_xSource++;
+            p_stVertex->stPosition.xZ = *p_xSource++;
+            if (ulFVF & GLI_E_VertexNormal)
                 p_xSource += 3;
-            if ((ulFVF & D3DFVF_DIFFUSE) == D3DFVF_DIFFUSE)
-                p_xSource++;
-            if ((ulFVF & D3DFVF_SPECULAR) == D3DFVF_SPECULAR)
+            if (ulFVF & GLI_E_VertexColor)
                 p_xSource++;
             for (j = 0; j < 4; j++)
             {
-                if ((ulFVF & D3DFVF_TEXCOUNT_MASK) == GLI_gs_a4_ulTextureCountFVF[j])
+                if ((ulFVF & GLI_C_ulVertexTexCountMask) >> GLI_C_ulVertexTexCountShift == j + 1)
                 {
                     p_xSource += GLI_g_ulWaterEffectStage * 2;
                     p_stVertex->xU = *p_xSource++;
@@ -212,7 +192,7 @@ void GLI_vCreateWaterEffect(unsigned long ulFVF, MTH_tdxReal *p_xSource, unsigne
                 GLI_g_stWaterMax.xY = p_stVertex->stPosition.xY;
             p_stVertex++;
         }
-        GLI_g_p_stWaterVertexBuffer->lpVtbl->Unlock(GLI_g_p_stWaterVertexBuffer);
+        GLI_g_p_stDriver->bUnlockBuffer(GLI_g_p_stWaterVertexBuffer);
         GLI_g_bWaterEffectIsCreated = TRUE;
     }
 }
@@ -382,10 +362,10 @@ void GLI_vDrawWaterCircles(void)
         GLI_M_vSetTextureBlendState(1, GLI_E_StageColorArg2, GLI_E_ArgDiffuse);
         GLI_M_vSetRenderState(GLI_g_stRenderStates.ulSrcBlend, GLI_E_StateSrcBlend, GLI_E_BlendOne);
         GLI_M_vSetRenderState(GLI_g_stRenderStates.ulDestBlend, GLI_E_StateDestBlend, GLI_E_BlendOne);
-        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stWaterVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
-        GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, GLI_g_ulWaterFVF);
-        GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stWaterIndexBuffer, 0);
-        GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, GLI_g_ulWaterPrimitiveType, 0, GLI_g_ulNbWaterVertices, 0, GLI_g_ulNbWaterPrimitives);
+        GLI_g_p_stDriver->vSetVertexStream(0, GLI_g_p_stWaterVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
+        GLI_g_p_stDriver->vSetVertexFormat(GLI_C_ulSpriteVertexFormat);
+        GLI_g_p_stDriver->vSetIndices(GLI_g_p_stWaterIndexBuffer, 0);
+        GLI_g_p_stDriver->vDrawIndexedPrimitives(GLI_g_eWaterPrimitive, GLI_g_ulNbWaterVertices, 0, GLI_g_ulNbWaterPrimitives);
 
         GLI_g_p_stDriver->vSetRenderState(GLI_E_StateBlendOp, GLI_E_BlendOpRevSubtract);
         GLI_g_p_stDriver->vSetTexture(0, GLI_g_p_stCurrentWaterTexture);
@@ -398,9 +378,9 @@ void GLI_vDrawWaterCircles(void)
         GLI_M_vSetTextureBlendState(0, GLI_E_StageColorArg2, GLI_E_ArgDiffuse);
         GLI_M_vSetRenderState(GLI_g_stRenderStates.ulSrcBlend, GLI_E_StateSrcBlend, GLI_E_BlendOne);
         GLI_M_vSetRenderState(GLI_g_stRenderStates.ulDestBlend, GLI_E_StateDestBlend, GLI_E_BlendOne);
-        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stWaterVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
-        GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, GLI_g_ulWaterFVF);
-        GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, GLI_g_ulWaterPrimitiveType, 0, GLI_g_ulNbWaterVertices, 0, GLI_g_ulNbWaterPrimitives);
+        GLI_g_p_stDriver->vSetVertexStream(0, GLI_g_p_stWaterVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
+        GLI_g_p_stDriver->vSetVertexFormat(GLI_C_ulSpriteVertexFormat);
+        GLI_g_p_stDriver->vDrawIndexedPrimitives(GLI_g_eWaterPrimitive, GLI_g_ulNbWaterVertices, 0, GLI_g_ulNbWaterPrimitives);
         GLI_g_p_stDriver->vSetRenderState(GLI_E_StateBlendOp, GLI_E_BlendOpAdd);
     }
 }

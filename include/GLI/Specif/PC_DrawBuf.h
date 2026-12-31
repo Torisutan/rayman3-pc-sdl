@@ -3,18 +3,19 @@
 
 #include "MTH/MTH_Real.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/GLI_Drivers.h"
 #include "HDL.h"
 
 typedef struct GLI_tdstElementBuffers_ {
     unsigned long ulLastCoefChangeCounter;
     unsigned long ulLightMapUVStage;
-    IDirect3DVertexBuffer8* p_stVertexBuffer;
+    struct GLI_tdstDriverBuffer_ *p_stVertexBuffer;
     void* p_vVertexCopy;
-    IDirect3DVertexBuffer8* a5_p_stColorBuffer[5];
+    struct GLI_tdstDriverBuffer_ *a5_p_stColorBuffer[5];
     unsigned long ulNbPoints;
     unsigned long ulVertexSize;
     unsigned long ulFVF;
-    IDirect3DIndexBuffer8* p_stIndexBuffer;
+    struct GLI_tdstDriverBuffer_ *p_stIndexBuffer;
     unsigned long ulFirstVertex;
     unsigned long ulFirstPoint;
     long lNotUsed;
@@ -32,8 +33,8 @@ extern long GLI_g_lNbObjectsWithBuffers;
 extern void **GLI_g_d_hRLIsOfObjectsWithBuffers;
 extern unsigned char *GLI_g_d_ucObjectIsInTransition;
 extern void *GLI_g_a2_p_vVertexCopies[2];
-extern IDirect3DVertexBuffer8 *GLI_g_a2_p_stObjectVertexBuffers[2];
-extern IDirect3DVertexBuffer8 *GLI_g_a5_a2_p_stColorBuffers[][2];
+extern struct GLI_tdstDriverBuffer_ *GLI_g_a2_p_stObjectVertexBuffers[2];
+extern struct GLI_tdstDriverBuffer_ *GLI_g_a5_a2_p_stColorBuffers[][2];
 extern signed char GLI_g_cCurrentVertexBuffers;
 extern long GLI_g_lNbObjectUVLayers;
 extern MTH_tdxReal GLI_g_a_xLightMap[512];
@@ -45,16 +46,16 @@ long GLI_lCreateObjectBuffers(ACP_tdxHandleOfObject hObject, void *hRLI);
 void GLI_DRV_vFreeVertexBuffersForElementsInObject(ACP_tdxHandleOfObject hObject, long lDrawMask);
 void GLI_vApplyChangesToObjectVertices(ACP_tdxHandleOfObject hObject, ACP_tdxBool bWithNormals);
 void GLI_vApplySinusEffect(struct GEO_tdstGeometricObject_ *p_stObj);
-void GLI_vReleaseBuffer(IDirect3DVertexBuffer8 *p_stVertexBuffer);
+void GLI_vReleaseBuffer(struct GLI_tdstDriverBuffer_ *p_stVertexBuffer);
 
 struct IPO_tdstInstanciatedPhysicalObject_;
 void GLI_vResetVertexColorsForIPO(struct IPO_tdstInstanciatedPhysicalObject_ *p_stIPO);
 
 struct MTH3D_tdstVector_;
-IDirect3DVertexBuffer8 *GLI_p_stCreatePointBuffer(long lNbVertices);
-void GLI_vFillPointBuffer(IDirect3DVertexBuffer8 *p_stVertexBuffer, struct MTH3D_tdstVector_ *d_stVertices, unsigned long ulNbVertices);
-IDirect3DIndexBuffer8 *GLI_p_stCreateFaceBuffer(long lNbFaces);
-void GLI_vFillFaceBuffer(IDirect3DIndexBuffer8 *p_stIndexBuffer, ACP_tdxIndex *d_xIndex, long lNbFaces);
+struct GLI_tdstDriverBuffer_ *GLI_p_stCreatePointBuffer(long lNbVertices);
+void GLI_vFillPointBuffer(struct GLI_tdstDriverBuffer_ *p_stVertexBuffer, struct MTH3D_tdstVector_ *d_stVertices, unsigned long ulNbVertices);
+struct GLI_tdstDriverBuffer_ *GLI_p_stCreateFaceBuffer(long lNbFaces);
+void GLI_vFillFaceBuffer(struct GLI_tdstDriverBuffer_ *p_stIndexBuffer, ACP_tdxIndex *d_xIndex, long lNbFaces);
 long GLI_lCopyObjectBuffers(ACP_tdxHandleOfObject hDestObject, ACP_tdxHandleOfObject hObject);
 long GLI_lReleaseShadowObjectBuffers(ACP_tdxHandleOfObject hObject);
 void GLI_vFillObjectBuffers(ACP_tdxHandleOfObject hObject);

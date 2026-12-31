@@ -261,7 +261,44 @@ struct GLI_tdstPicture_
     unsigned char *p_ucPixels;
 };
 
-struct GLI_tdstDriverTexture_;                  /* only the driver knows what is in it */
+/* what a vertex holds, one after the other in this order; the pairs of texture coordinates are counted from bit 8 on */
+enum GLI_tdeVertexFormat_
+{
+    GLI_E_VertexPosition = 0x002,
+    GLI_E_VertexScreenPosition = 0x004,         /* on the screen already: x, y, z and 1/w */
+    GLI_E_VertexNormal = 0x010,
+    GLI_E_VertexColor = 0x040,
+    GLI_E_VertexTex1 = 0x100,
+    GLI_E_VertexTex2 = 0x200,
+    GLI_E_VertexTex3 = 0x300,
+    GLI_E_VertexTex4 = 0x400,
+    GLI_E_VertexTex5 = 0x500,
+    /* only for ulCreateVertexFormat */
+    GLI_E_VertexColorInStream1 = 0x10000,
+    GLI_E_VertexTexInStream1 = 0x20000
+};
+#define GLI_C_ulVertexTexCountMask 0xf00
+#define GLI_C_ulVertexTexCountShift 8
+
+enum GLI_tdePrimitive_
+{
+    GLI_E_TriangleList = 4,
+    GLI_E_TriangleStrip = 5,
+    GLI_E_TriangleFan = 6
+};
+
+/* what becomes of the contents of a buffer that is locked */
+enum GLI_tdeLock_
+{
+    GLI_E_LockKeep = 0,
+    GLI_E_LockReadOnly = 0x10,
+    GLI_E_LockNoOverwrite = 0x1000,             /* nothing is changed that has been drawn */
+    GLI_E_LockDiscard = 0x2000                  /* all of it is written anew */
+};
+
+/* only the driver knows what is in them */
+struct GLI_tdstDriverTexture_;
+struct GLI_tdstDriverBuffer_;                   /* vertices or indices of 16 bits */
 
 typedef struct GLI_tdstDriver_
 {
@@ -290,6 +327,24 @@ typedef struct GLI_tdstDriver_
     void (*vSelectPalette)(unsigned long ulPalette);
     ACP_tdxBool (*bBeginRenderInTexture)(struct GLI_tdstDriverTexture_ *p_stTexture);
     void (*vEndRenderInTexture)(void);
+
+    /* bCanBeRead: the game reads it again. Both give NULL when it does not work. */
+    struct GLI_tdstDriverBuffer_ *(*p_stCreateVertexBuffer)(unsigned long ulSize, unsigned long ulFormat, ACP_tdxBool bCanBeRead);
+    struct GLI_tdstDriverBuffer_ *(*p_stCreateIndexBuffer)(unsigned long ulSize, ACP_tdxBool bCanBeRead);
+    void (*vReleaseBuffer)(struct GLI_tdstDriverBuffer_ *p_stBuffer);
+    unsigned long (*ulGetBufferSize)(struct GLI_tdstDriverBuffer_ *p_stBuffer);
+    /* ulSize 0: up to the end; NULL when it does not work */
+    void *(*p_vLockBuffer)(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned long ulOffset, unsigned long ulSize, enum GLI_tdeLock_ eLock);
+    ACP_tdxBool (*bUnlockBuffer)(struct GLI_tdstDriverBuffer_ *p_stBuffer);
+
+    /* a format that takes something from the second stream; 0 when it does not work */
+    unsigned long (*ulCreateVertexFormat)(unsigned long ulFormat);
+    void (*vDeleteVertexFormat)(unsigned long ulFormat);
+    void (*vSetVertexFormat)(unsigned long ulFormat);       /* GLI_tdeVertexFormat_ or one from ulCreateVertexFormat */
+    void (*vSetVertexStream)(unsigned long ulStream, struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned long ulVertexSize);
+    void (*vSetIndices)(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned long ulFirstVertex);     /* the vertex that index 0 means */
+    void (*vDrawPrimitives)(enum GLI_tdePrimitive_ ePrimitive, unsigned long ulFirstVertex, unsigned long ulNbPrimitives);
+    void (*vDrawIndexedPrimitives)(enum GLI_tdePrimitive_ ePrimitive, unsigned long ulNbVertices, unsigned long ulFirstIndex, unsigned long ulNbPrimitives);
 
     /* stretched into a rectangle of the picture being drawn */
     void (*vDrawPicture)(const struct GLI_tdstPicture_ *p_stPicture, long lLeft, long lTop, long lRight, long lBottom);

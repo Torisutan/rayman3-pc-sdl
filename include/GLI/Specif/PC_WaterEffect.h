@@ -1,6 +1,7 @@
 #ifndef __GLI_SPECIF_PC_WATEREFFECT_H__
 #define __GLI_SPECIF_PC_WATEREFFECT_H__
 
+#include "GLI/Specif/GLI_Drivers.h"
 #include "MTH/MTH_Real.h"
 #include "GLI/Specif/d3d8.h"
 
@@ -22,7 +23,7 @@ void GLI_vDrawWaterCircles(void);
 long GLI_lIsWaterEffectElement(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
 
 void GLI_vSetWaterEffectSize(unsigned long ulSize);
-void GLI_vCreateWaterEffect(unsigned long ulFVF, MTH_tdxReal *p_xSource, unsigned long ulPrimitiveType, unsigned long ulNbVertices, unsigned long ulNbPrimitives, IDirect3DIndexBuffer8 *p_stIndexBuffer);
+void GLI_vCreateWaterEffect(unsigned long ulFVF, MTH_tdxReal *p_xSource, enum GLI_tdePrimitive_ ePrimitive, unsigned long ulNbVertices, unsigned long ulNbPrimitives, struct GLI_tdstDriverBuffer_ *p_stIndexBuffer);
 
 extern unsigned long GLI_g_ulWaterEffectStage;
 

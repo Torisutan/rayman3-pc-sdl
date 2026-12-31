@@ -486,8 +486,8 @@ void GLI_vFreeVertexBuffersOfAllObjects(void)
         if (*p_hObject != NULL)
             GLI_DRV_vFreeVertexBuffersForElementsInObject(*p_hObject, 1);
     }
-    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, NULL, 0);
-    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 1, NULL, 0);
+    GLI_g_p_stDriver->vSetVertexStream(0, NULL, 0);
+    GLI_g_p_stDriver->vSetVertexStream(1, NULL, 0);
     GLI_vClearWaterFx();
     GLI_vClearGrassFx();
     GLI_vClearFireFx();

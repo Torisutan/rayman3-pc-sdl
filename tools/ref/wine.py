@@ -145,7 +145,7 @@ def main():
     def line(level, x, a, y, b):
         off = [i for i in x if x[i] != y.get(i)]
         s, t = [open(os.path.join(HERE, "runs", "%s_%d" % (level, i), p + ".textures")).read().splitlines() for i, p in enumerate((first, "Rayman3"))]
-        other = [p for p, q in zip(s, t) if p != q]     # what was in each texture at its first use
+        other = [p for p, q in zip(s, t) if p.split(":", 1)[-1] != q.split(":", 1)[-1]]     # what was in each texture at its first use; the number depends on what came before
         return "%-10s %4d %4d pictures, %d differ%s; %d %d textures, %d differ%s, after %ds %s" % (level, len(x), len(y), len(off), " from " + off[0] if off else "", len(s), len(t), len(other), " from " + other[0] if other else "", time.time() - start,
                                                                     " ".join("%s: %s" % (n, "; ".join(t)) for n, t in ((first, a), ("Rayman3", b)) if t))
 

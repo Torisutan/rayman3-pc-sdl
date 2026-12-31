@@ -34,35 +34,35 @@
 
 #define GLI_M_vDrawElement(_p_stBuffers, _lStage, _eType, _lFirstIndex, _lNbPrimitives) \
     if ((_p_stBuffers)->a5_p_stColorBuffer[_lStage]) \
-        GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, GLI_g_ulVertexShader); \
+        GLI_g_p_stDriver->vSetVertexFormat(GLI_g_ulVertexShader); \
     else \
-        GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, (_p_stBuffers)->ulFVF); \
-    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, (_p_stBuffers)->p_stVertexBuffer, (_p_stBuffers)->ulVertexSize); \
+        GLI_g_p_stDriver->vSetVertexFormat((_p_stBuffers)->ulFVF); \
+    GLI_g_p_stDriver->vSetVertexStream(0, (_p_stBuffers)->p_stVertexBuffer, (_p_stBuffers)->ulVertexSize); \
     if ((_p_stBuffers)->a5_p_stColorBuffer[_lStage]) \
-        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 1, (_p_stBuffers)->a5_p_stColorBuffer[_lStage], 4); \
-    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, (_p_stBuffers)->p_stIndexBuffer, (_p_stBuffers)->ulFirstVertex); \
-    GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, (_eType), 0, (_p_stBuffers)->ulNbPoints, (_lFirstIndex), (_lNbPrimitives))
+        GLI_g_p_stDriver->vSetVertexStream(1, (_p_stBuffers)->a5_p_stColorBuffer[_lStage], 4); \
+    GLI_g_p_stDriver->vSetIndices((_p_stBuffers)->p_stIndexBuffer, (_p_stBuffers)->ulFirstVertex); \
+    GLI_g_p_stDriver->vDrawIndexedPrimitives((_eType), (_p_stBuffers)->ulNbPoints, (_lFirstIndex), (_lNbPrimitives))
 #define GLI_M_vLockElement(_p_stBuffers, _p_ulVertex, _ucSize) \
 { \
     unsigned long ulFVF = (_p_stBuffers)->ulFVF; \
-    if (FAILED((_p_stBuffers)->p_stVertexBuffer->lpVtbl->Lock((_p_stBuffers)->p_stVertexBuffer, 0, 0, (BYTE **)&(_p_ulVertex), 0))) \
+    if ((_p_ulVertex = GLI_g_p_stDriver->p_vLockBuffer((_p_stBuffers)->p_stVertexBuffer, 0, 0, GLI_E_LockKeep)) == NULL) \
         return; \
-    if ((ulFVF & D3DFVF_TEXCOUNT_MASK) == 0x100) \
+    if ((ulFVF & GLI_C_ulVertexTexCountMask) == GLI_E_VertexTex1) \
         (_ucSize) = 9; \
-    else if ((ulFVF & D3DFVF_TEXCOUNT_MASK) == 0x200) \
+    else if ((ulFVF & GLI_C_ulVertexTexCountMask) == GLI_E_VertexTex2) \
         (_ucSize) = 11; \
-    else if ((ulFVF & D3DFVF_TEXCOUNT_MASK) == 0x300) \
+    else if ((ulFVF & GLI_C_ulVertexTexCountMask) == GLI_E_VertexTex3) \
         (_ucSize) = 13; \
-    else if ((ulFVF & D3DFVF_TEXCOUNT_MASK) == 0x400) \
+    else if ((ulFVF & GLI_C_ulVertexTexCountMask) == GLI_E_VertexTex4) \
         (_ucSize) = 15; \
-    if (!(ulFVF & D3DFVF_NORMAL)) \
+    if (!(ulFVF & GLI_E_VertexNormal)) \
         (_ucSize) -= 3; \
 }
 
 
 unsigned char            GLI_g_ucActorIsDrawn;
-IDirect3DVertexBuffer8  *GLI_g_p_stShadowVolumePoints;
-IDirect3DIndexBuffer8   *GLI_g_p_stShadowVolumeFaces;
+struct GLI_tdstDriverBuffer_ *GLI_g_p_stShadowVolumePoints;
+struct GLI_tdstDriverBuffer_ *GLI_g_p_stShadowVolumeFaces;
 
 
 void GLI_vSetProjectionMatrix(struct GLI_tdstCamera_ *p_stCam);
@@ -761,7 +761,7 @@ void GLI_vDrawIndexedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
         {
             if (!GLI_g_stCaps.ulMaxStreams && GLI_BIG_GLOBALS->p_stObj && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && !GLI_BIG_GLOBALS->p_stObj->ucTransparencyIsDeformed)
             {
-                if (p_stBuffers->ulFVF & D3DFVF_DIFFUSE)
+                if (p_stBuffers->ulFVF & GLI_E_VertexColor)
                 {
                     float **d_dfTransparency = GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency;
 
@@ -780,7 +780,7 @@ void GLI_vDrawIndexedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
                             p_ulVertex[6] |= 0xFF000000;
                             p_ulVertex += ucSize;
                         } while (--i);
-                        p_stBuffers->p_stVertexBuffer->lpVtbl->Unlock(p_stBuffers->p_stVertexBuffer);
+                        GLI_g_p_stDriver->bUnlockBuffer(p_stBuffers->p_stVertexBuffer);
                     }
                     if (GLI_BIG_GLOBALS->lLightMapIsDrawn == FALSE && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[lStage].ulSetMaterialFunction] != NULL)
                     {
@@ -799,7 +799,7 @@ void GLI_vDrawIndexedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
                             p_xIndex += p_stElement->xNbUVStages + 1;
                             p_ulVertex += ucSize;
                         } while (--i);
-                        p_stBuffers->p_stVertexBuffer->lpVtbl->Unlock(p_stBuffers->p_stVertexBuffer);
+                        GLI_g_p_stDriver->bUnlockBuffer(p_stBuffers->p_stVertexBuffer);
                     }
                 }
             }
@@ -820,17 +820,17 @@ void GLI_vDrawIndexedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
                 {
                     if (p_stElement->xNbOptimizedVertices == 0)
                     {
-                        GLI_M_vDrawElement(p_stBuffers, lStage, D3DPT_TRIANGLELIST, 0, p_stElement->xNbFaces);
+                        GLI_M_vDrawElement(p_stBuffers, lStage, GLI_E_TriangleList, 0, p_stElement->xNbFaces);
                     }
                     else
                     {
                         if (p_stElement->xNbStripIndices != 0)
                         {
-                            GLI_M_vDrawElement(p_stBuffers, lStage, D3DPT_TRIANGLESTRIP, 0, p_stElement->xNbStripIndices - 2);
+                            GLI_M_vDrawElement(p_stBuffers, lStage, GLI_E_TriangleStrip, 0, p_stElement->xNbStripIndices - 2);
                         }
                         if (p_stElement->xNbListTriangles != 0)
                         {
-                            GLI_M_vDrawElement(p_stBuffers, lStage, D3DPT_TRIANGLELIST, p_stElement->xNbStripIndices, p_stElement->xNbListTriangles);
+                            GLI_M_vDrawElement(p_stBuffers, lStage, GLI_E_TriangleList, p_stElement->xNbStripIndices, p_stElement->xNbListTriangles);
                         }
                     }
                 } while (GLI_bNextGrassPass());
@@ -1285,10 +1285,10 @@ void GLI_vDrawShadowVolume(struct MTH4D_tdstMatrix_ *p_stMatrix, struct MTH3D_td
         Erm_M_vBreak();
     }
     GLI_g_p_stDriver->vSetTransform(GLI_E_TransformWorld, (struct GLI_tdstMatrix_ *)p_stMatrix);
-    GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ);
-    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stShadowVolumePoints, sizeof(struct MTH3D_tdstVector_));
-    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stShadowVolumeFaces, 0);
-    GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, ulNbPoints, 0, ulNbFaces);
+    GLI_g_p_stDriver->vSetVertexFormat(GLI_E_VertexPosition);
+    GLI_g_p_stDriver->vSetVertexStream(0, GLI_g_p_stShadowVolumePoints, sizeof(struct MTH3D_tdstVector_));
+    GLI_g_p_stDriver->vSetIndices(GLI_g_p_stShadowVolumeFaces, 0);
+    GLI_g_p_stDriver->vDrawIndexedPrimitives(GLI_E_TriangleList, ulNbPoints, 0, ulNbFaces);
 }
 
 void GLI_vReleaseShadowVolumeBuffers(void)
@@ -1300,7 +1300,7 @@ void GLI_vReleaseShadowVolumeBuffers(void)
     }
     if (GLI_g_p_stShadowVolumeFaces)
     {
-        GLI_vReleaseBuffer((IDirect3DVertexBuffer8 *)GLI_g_p_stShadowVolumeFaces);
+        GLI_vReleaseBuffer(GLI_g_p_stShadowVolumeFaces);
         GLI_g_p_stShadowVolumeFaces = NULL;
     }
 }

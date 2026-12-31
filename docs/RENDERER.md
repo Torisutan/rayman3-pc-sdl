@@ -35,8 +35,8 @@ coordinates from the vertex or from the normal in camera space, with a matrix. F
 The order within step 1: states and stages, matrices and lights, textures and surfaces, buffers and draws, last the device and the window. After each,
 the sessions must show the same calls.
 
-Done: states and stages, matrices and lights, textures (with palettes and rendering into a texture), pictures (loading, fades, shots). Open: the plain surfaces of `PC_Surface.c`
-and `PC_DisplayMode.c`, the shots of `PC_Device.c`, then buffers and draws, device and window.
+Done: states and stages, matrices and lights, textures (with palettes and rendering into a texture), pictures (loading, fades, shots), buffers and draws.
+Open: device and window. A vertex format is Direct3D's number; one that takes colours or texture coordinates from the second stream is made by the driver (`ulCreateVertexFormat`).
 
 ## To watch
 - Textures with a palette: only the water circles and the heat haze have them, and no level of the game holds the textures that start these

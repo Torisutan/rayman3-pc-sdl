@@ -153,6 +153,7 @@ typedef struct GLI_tdstSpriteVertex_ {
     MTH_tdxReal xU;
     MTH_tdxReal xV;
 } GLI_tdstSpriteVertex;
+#define GLI_C_ulSpriteVertexFormat (GLI_E_VertexPosition | GLI_E_VertexColor | GLI_E_VertexTex1)
 
 struct GEO_tdstElementIndexedTriangles_;
 struct GEO_tdstGeometricObject_;

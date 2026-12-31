@@ -47,9 +47,9 @@ unsigned long GLI_g_ulNbObjectVertices;
 long GLI_g_lNbObjectColors;
 long GLI_g_lNbObjectFloats;
 long GLI_g_lNbFloatsPerVertex;
-IDirect3DVertexBuffer8 *GLI_g_a5_a2_p_stColorBuffers[5][2];
+struct GLI_tdstDriverBuffer_ *GLI_g_a5_a2_p_stColorBuffers[5][2];
 void *GLI_g_a2_p_vVertexCopies[2];
-IDirect3DVertexBuffer8 *GLI_g_a2_p_stObjectVertexBuffers[2];
+struct GLI_tdstDriverBuffer_ *GLI_g_a2_p_stObjectVertexBuffers[2];
 
 long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short xElement, void *pvTransition, long bKeepVertexCopy)
 {
@@ -58,7 +58,7 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
     unsigned long *d_ulLightMapColor = NULL;
     MTH_tdxReal *d_xLightMapU = NULL;
     struct GLI_tdstElementBuffers_ *p_stBuffers;
-    IDirect3DIndexBuffer8 *p_stIndexBuffer;
+    struct GLI_tdstDriverBuffer_ *p_stIndexBuffer;
     unsigned long *a5_p_ulColor[5];
     MTH_tdxReal *p_xVertex;
     ACP_tdxIndex *p_xIndex;
@@ -66,7 +66,6 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
     short *p_xPoint;
     short *p_xUV;
     short *p_xColor;
-    unsigned long ulUsage;
     ACP_tdxIndex xNbMax, xNbVertices;
     short i, j, k, l, xFace;
     long lNbVertices;
@@ -82,7 +81,7 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
     if (p_stElement->p_xSpecialValue)
     {
         if (GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers])
-            GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]->lpVtbl->Release(GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]);
+            GLI_g_p_stDriver->vReleaseBuffer(GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]);
         GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers] = NULL;
         HMU_fn_vFree(&GLI_g_a2_p_vVertexCopies[GLI_g_cCurrentVertexBuffers], 1);
         return 0;
@@ -90,28 +89,14 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
     if (p_stElement->hVisualMaterial->ulMultiTextureType == GLI_C_ulMultiTextureTypeNotDrawn)
         return 0;
     xNbMax = p_stElement->xNbOptimizedVertices == 0 ? (short)GLI_ulComputeNbVerticesOfElement(p_stElement) : p_stElement->xNbOptimizedVertices;
-    ulUsage = D3DUSAGE_DYNAMIC;
-    if (!GLI_bIsTnL())
-        ulUsage = D3DUSAGE_DYNAMIC | D3DUSAGE_SOFTWAREPROCESSING;
     if (p_stElement->xNbOptimizedVertices == 0)
-    {
-        HRESULT hr = GLI_g_p_stD3DDevice->lpVtbl->CreateIndexBuffer(GLI_g_p_stD3DDevice, p_stElement->xNbFaces * 3 * sizeof(short), ulUsage, D3DFMT_INDEX16, D3DPOOL_SYSTEMMEM, &p_stIndexBuffer);
-        if (FAILED(hr))
-        {
-            GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
-            GLI_vReportD3DError(hr);
-            return 0;
-        }
-    }
+        p_stIndexBuffer = GLI_g_p_stDriver->p_stCreateIndexBuffer(p_stElement->xNbFaces * 3 * sizeof(short), TRUE);
     else
+        p_stIndexBuffer = GLI_g_p_stDriver->p_stCreateIndexBuffer((p_stElement->xNbListTriangles * 3 + p_stElement->xNbStripIndices) * sizeof(short), TRUE);
+    if (p_stIndexBuffer == NULL)
     {
-        HRESULT hr = GLI_g_p_stD3DDevice->lpVtbl->CreateIndexBuffer(GLI_g_p_stD3DDevice, (p_stElement->xNbListTriangles * 3 + p_stElement->xNbStripIndices) * sizeof(short), ulUsage, D3DFMT_INDEX16, D3DPOOL_SYSTEMMEM, &p_stIndexBuffer);
-        if (FAILED(hr))
-        {
-            GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
-            GLI_vReportD3DError(hr);
-            return 0;
-        }
+        GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
+        return 0;
     }
     if (GLI_g_ulNbObjectVertices >= GLI_g_a2_ulMaxObjectVertices[GLI_g_cCurrentVertexBuffers])
     {
@@ -120,11 +105,11 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
         GLI_g_lNbObjectColors = 0;
         GLI_g_ulNbObjectVertices = 0;
     }
-    if (FAILED(GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]->lpVtbl->Lock(GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers], 0, 0, (BYTE **)&p_xVertex, D3DLOCK_DISCARD)))
+    if ((p_xVertex = GLI_g_p_stDriver->p_vLockBuffer(GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers], 0, 0, GLI_E_LockDiscard)) == NULL)
     {
         GLI_vReleaseColorBuffers();
-        GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]->lpVtbl->Release(GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]);
-        p_stIndexBuffer->lpVtbl->Release(p_stIndexBuffer);
+        GLI_g_p_stDriver->vReleaseBuffer(GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]);
+        GLI_g_p_stDriver->vReleaseBuffer(p_stIndexBuffer);
         GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
         return 0;
     }
@@ -133,11 +118,11 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
     {
         for (i = 0; i < GLI_g_lNbColorBuffers; i++)
         {
-            if (FAILED(GLI_g_a5_a2_p_stColorBuffers[i][GLI_g_cCurrentVertexBuffers]->lpVtbl->Lock(GLI_g_a5_a2_p_stColorBuffers[i][GLI_g_cCurrentVertexBuffers], 0, 0, (BYTE **)&a5_p_ulColor[i], D3DLOCK_DISCARD)))
+            if ((a5_p_ulColor[i] = GLI_g_p_stDriver->p_vLockBuffer(GLI_g_a5_a2_p_stColorBuffers[i][GLI_g_cCurrentVertexBuffers], 0, 0, GLI_E_LockDiscard)) == NULL)
             {
                 GLI_vReleaseColorBuffers();
-                GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]->lpVtbl->Release(GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]);
-                p_stIndexBuffer->lpVtbl->Release(p_stIndexBuffer);
+                GLI_g_p_stDriver->vReleaseBuffer(GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]);
+                GLI_g_p_stDriver->vReleaseBuffer(p_stIndexBuffer);
                 GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
                 return 0;
             }
@@ -153,8 +138,8 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
     if (p_stBuffers == NULL)
     {
         GLI_vReleaseColorBuffers();
-        GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]->lpVtbl->Release(GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]);
-        p_stIndexBuffer->lpVtbl->Release(p_stIndexBuffer);
+        GLI_g_p_stDriver->vReleaseBuffer(GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]);
+        GLI_g_p_stDriver->vReleaseBuffer(p_stIndexBuffer);
         GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
         return 0;
     }
@@ -174,9 +159,9 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
     }
     for (i = (short)GLI_g_lNbColorBuffers; i < 5; i++)
         p_stBuffers->a5_p_stColorBuffer[i] = NULL;
-    if (FAILED(p_stIndexBuffer->lpVtbl->Lock(p_stIndexBuffer, 0, 0, (BYTE **)&p_xIndex, D3DLOCK_DISCARD)))
+    if ((p_xIndex = GLI_g_p_stDriver->p_vLockBuffer(p_stIndexBuffer, 0, 0, GLI_E_LockDiscard)) == NULL)
     {
-        p_stIndexBuffer->lpVtbl->Release(p_stIndexBuffer);
+        GLI_g_p_stDriver->vReleaseBuffer(p_stIndexBuffer);
         GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
         return 0;
     }
@@ -465,9 +450,9 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
         p_stBuffers->p_vVertexCopy = GLI_g_a2_p_vVertexCopies[GLI_g_cCurrentVertexBuffers];
     else
         p_stBuffers->p_vVertexCopy = NULL;
-    if (FAILED(GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]->lpVtbl->Unlock(GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers])))
+    if (!GLI_g_p_stDriver->bUnlockBuffer(GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]))
     {
-        GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]->lpVtbl->Release(GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]);
+        GLI_g_p_stDriver->vReleaseBuffer(GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]);
         HMU_fn_vFree((void **)&p_stBuffers, 1);
         GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
         return 0;
@@ -476,20 +461,20 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
     {
         for (i = 0; i < GLI_g_lNbColorBuffers; i++)
         {
-            if (FAILED(GLI_g_a5_a2_p_stColorBuffers[i][GLI_g_cCurrentVertexBuffers]->lpVtbl->Unlock(GLI_g_a5_a2_p_stColorBuffers[i][GLI_g_cCurrentVertexBuffers])))
+            if (!GLI_g_p_stDriver->bUnlockBuffer(GLI_g_a5_a2_p_stColorBuffers[i][GLI_g_cCurrentVertexBuffers]))
             {
-                GLI_g_a5_a2_p_stColorBuffers[i][GLI_g_cCurrentVertexBuffers]->lpVtbl->Release(GLI_g_a5_a2_p_stColorBuffers[i][GLI_g_cCurrentVertexBuffers]);
+                GLI_g_p_stDriver->vReleaseBuffer(GLI_g_a5_a2_p_stColorBuffers[i][GLI_g_cCurrentVertexBuffers]);
                 HMU_fn_vFree((void **)&p_stBuffers, 1);
                 GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
                 return 0;
             }
         }
     }
-    if (FAILED(p_stIndexBuffer->lpVtbl->Unlock(p_stIndexBuffer)))
+    if (!GLI_g_p_stDriver->bUnlockBuffer(p_stIndexBuffer))
     {
         GLI_vReleaseColorBuffers();
-        GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]->lpVtbl->Release(GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]);
-        p_stIndexBuffer->lpVtbl->Release(p_stIndexBuffer);
+        GLI_g_p_stDriver->vReleaseBuffer(GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers]);
+        GLI_g_p_stDriver->vReleaseBuffer(p_stIndexBuffer);
         HMU_fn_vFree((void **)&p_stBuffers, 1);
         GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
         return 0;
@@ -524,8 +509,8 @@ long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short 
     unsigned long *d_ulColor;
     MTH_tdxReal *d_xLightMapU;
     struct GLI_tdstElementBuffers_ *p_stBuffers;
-    IDirect3DVertexBuffer8 *p_stVertexBuffer;
-    IDirect3DIndexBuffer8 *p_stIndexBuffer;
+    struct GLI_tdstDriverBuffer_ *p_stVertexBuffer;
+    struct GLI_tdstDriverBuffer_ *p_stIndexBuffer;
     MTH_tdxReal *p_xVertex;
     MTH_tdxReal *d_xVertex;
     ACP_tdxIndex *p_xIndex;
@@ -533,8 +518,7 @@ long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short 
     short *p_xPoint;
     short *p_xUV;
     short *p_xColor;
-    unsigned long ulVertexSize, ulSize;
-    D3DVERTEXBUFFER_DESC stDesc;
+    unsigned long ulFVF, ulVertexSize, ulSize;
     ACP_tdxIndex xNbMax, xNbVertices;
     short i, j, l, xFace;
     long lNbVertices;
@@ -550,17 +534,14 @@ long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short 
         p_stElement->xNbOptimizedVertices = 0;
         p_stElement->ulMultiTextureFunction = GLI_C_ulMultiTextureNone;
     }
-    stDesc.Usage = D3DUSAGE_DYNAMIC;
-    if (!GLI_bIsTnL())
-        stDesc.Usage |= D3DUSAGE_SOFTWAREPROCESSING;
     if (hRLI != NULL)
     {
-        stDesc.FVF = D3DFVF_XYZ | D3DFVF_NORMAL | D3DFVF_DIFFUSE;
+        ulFVF = GLI_E_VertexPosition | GLI_E_VertexNormal | GLI_E_VertexColor;
         ulVertexSize = 7;
     }
     else
     {
-        stDesc.FVF = D3DFVF_XYZ | D3DFVF_NORMAL;
+        ulFVF = GLI_E_VertexPosition | GLI_E_VertexNormal;
         ulVertexSize = 6;
     }
     lStage = -1;
@@ -571,10 +552,10 @@ long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short 
     if (hRLI == NULL || bWithLightMap)
         p_stElement->xNbUVStages++;
     if (p_stElement->hVisualMaterial->ulMultiTextureType == GLI_C_ulMultiTextureTypeNotDrawn)
-        stDesc.FVF |= D3DFVF_TEX2;
+        ulFVF |= GLI_E_VertexTex2;
     else
     {
-        stDesc.FVF |= p_stElement->xNbUVStages << D3DFVF_TEXCOUNT_SHIFT;
+        ulFVF |= p_stElement->xNbUVStages << GLI_C_ulVertexTexCountShift;
         for (i = 0; i < p_stElement->xNbUVStages; i++)
             ulVertexSize += 2;
     }
@@ -588,29 +569,23 @@ long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short 
     while (GLI_g_ucVertexBufferLockFlags & GLI_C_ucBuffersWait)
         ;
     GLI_g_ucVertexBufferLockFlags |= GLI_C_ucBuffersInUse;
+    p_stVertexBuffer = GLI_g_p_stDriver->p_stCreateVertexBuffer(ulSize, ulFVF, TRUE);
+    if (p_stVertexBuffer == NULL)
     {
-        HRESULT hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, ulSize, stDesc.Usage, stDesc.FVF, D3DPOOL_DEFAULT, &p_stVertexBuffer);
-        if (FAILED(hr))
-        {
-            GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
-            GLI_vReportD3DError(hr);
-            return 0;
-        }
+        GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
+        return 0;
     }
+    p_stIndexBuffer = GLI_g_p_stDriver->p_stCreateIndexBuffer(p_stElement->xNbFaces * 3 * 2, TRUE);
+    if (p_stIndexBuffer == NULL)
     {
-        HRESULT hr = GLI_g_p_stD3DDevice->lpVtbl->CreateIndexBuffer(GLI_g_p_stD3DDevice, p_stElement->xNbFaces * 3 * 2, stDesc.Usage, D3DFMT_INDEX16, D3DPOOL_SYSTEMMEM, &p_stIndexBuffer);
-        if (FAILED(hr))
-        {
-            GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
-            GLI_vReportD3DError(hr);
-            return 0;
-        }
+        GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
+        return 0;
     }
     d_ulColor = NULL;
     d_xLightMapU = NULL;
-    if (FAILED(p_stVertexBuffer->lpVtbl->Lock(p_stVertexBuffer, 0, 0, (BYTE **)&p_xVertex, D3DLOCK_DISCARD)))
+    if ((p_xVertex = GLI_g_p_stDriver->p_vLockBuffer(p_stVertexBuffer, 0, 0, GLI_E_LockDiscard)) == NULL)
     {
-        p_stVertexBuffer->lpVtbl->Release(p_stVertexBuffer);
+        GLI_g_p_stDriver->vReleaseBuffer(p_stVertexBuffer);
         GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
         return 0;
     }
@@ -627,8 +602,8 @@ long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short 
         GAM_fn_vSetEngineInLevelMode();
     if (p_stBuffers == NULL)
     {
-        p_stVertexBuffer->lpVtbl->Release(p_stVertexBuffer);
-        p_stIndexBuffer->lpVtbl->Release(p_stIndexBuffer);
+        GLI_g_p_stDriver->vReleaseBuffer(p_stVertexBuffer);
+        GLI_g_p_stDriver->vReleaseBuffer(p_stIndexBuffer);
         GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
         return 0;
     }
@@ -636,16 +611,16 @@ long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short 
     p_stBuffers->p_stVertexBuffer = p_stVertexBuffer;
     p_stBuffers->p_stIndexBuffer = p_stIndexBuffer;
     p_stBuffers->ulVertexSize = ulVertexSize * 4;
-    p_stBuffers->ulFVF = stDesc.FVF;
+    p_stBuffers->ulFVF = ulFVF;
     p_stBuffers->lNotUsed = 0;
     p_stBuffers->ulFirstVertex = 0;
     p_stBuffers->ulFirstPoint = 0;
     p_stBuffers->p_vVertexCopy = NULL;
     for (i = 0; i < 5; i++)
         p_stBuffers->a5_p_stColorBuffer[i] = NULL;
-    if (FAILED(p_stIndexBuffer->lpVtbl->Lock(p_stIndexBuffer, 0, 0, (BYTE **)&p_xIndex, D3DLOCK_DISCARD)))
+    if ((p_xIndex = GLI_g_p_stDriver->p_vLockBuffer(p_stIndexBuffer, 0, 0, GLI_E_LockDiscard)) == NULL)
     {
-        p_stIndexBuffer->lpVtbl->Release(p_stIndexBuffer);
+        GLI_g_p_stDriver->vReleaseBuffer(p_stIndexBuffer);
         GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
         return 0;
     }
@@ -740,7 +715,7 @@ long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short 
     if (GLI_M_bIsEffectActive(GLI_C_lEffectWaterCircles) && GLI_lIsWaterEffectElement(p_stElement))
     {
         GLI_vSetWaterEffectSize(p_stElement->hVisualMaterial->a_stMultiMaterial[GLI_g_ulWaterEffectStage].pst_Texture->uwRealWidth);
-        GLI_vCreateWaterEffect(stDesc.FVF, d_xVertex, 4, lNbVertices, p_stElement->xNbFaces, p_stIndexBuffer);
+        GLI_vCreateWaterEffect(ulFVF, d_xVertex, GLI_E_TriangleList, lNbVertices, p_stElement->xNbFaces, p_stIndexBuffer);
         if (GLI_g_ulWaterEffectStage == 0)
             p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulTextureProperties |= GLI_C_ulTextureWaterEffect;
         else
@@ -757,17 +732,17 @@ long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short 
         p_stBuffers->ulLightMapUVStage = (unsigned long)-1;
     if (d_ulColor != NULL)
         HMU_fn_vFree((void **)&d_ulColor, 1);
-    if (FAILED(p_stVertexBuffer->lpVtbl->Unlock(p_stVertexBuffer)))
+    if (!GLI_g_p_stDriver->bUnlockBuffer(p_stVertexBuffer))
     {
-        p_stVertexBuffer->lpVtbl->Release(p_stVertexBuffer);
+        GLI_g_p_stDriver->vReleaseBuffer(p_stVertexBuffer);
         HMU_fn_vFree((void **)&p_stBuffers, 1);
         GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
         return 0;
     }
-    if (FAILED(p_stIndexBuffer->lpVtbl->Unlock(p_stIndexBuffer)))
+    if (!GLI_g_p_stDriver->bUnlockBuffer(p_stIndexBuffer))
     {
-        p_stVertexBuffer->lpVtbl->Release(p_stVertexBuffer);
-        p_stIndexBuffer->lpVtbl->Release(p_stIndexBuffer);
+        GLI_g_p_stDriver->vReleaseBuffer(p_stVertexBuffer);
+        GLI_g_p_stDriver->vReleaseBuffer(p_stIndexBuffer);
         HMU_fn_vFree((void **)&p_stBuffers, 1);
         GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
         return 0;
@@ -777,20 +752,15 @@ long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short 
     return 1;
 }
 
-BOOL GLI_bCreateCopyVertexBuffer(ACP_tdxHandleOfObject hObject, IDirect3DVertexBuffer8** p_p_stVertexBuffer, void** p_p_vVertex)
+BOOL GLI_bCreateCopyVertexBuffer(ACP_tdxHandleOfObject hObject, struct GLI_tdstDriverBuffer_ **p_p_stVertexBuffer, void** p_p_vVertex)
 {
     short                    xElement;
     long                     bFirst = TRUE;
     unsigned long            ulVertexSize = 0;
-    struct _D3DVERTEXBUFFER_DESC     stDesc;
+    unsigned long            ulSize = 0, ulFVF = 0;
     struct GLI_tdstElementBuffers_  *p_stBuffers;
 
     *p_p_stVertexBuffer = NULL;
-    stDesc.Usage = D3DUSAGE_DYNAMIC;
-    if (!GLI_bIsTnL())
-        stDesc.Usage |= D3DUSAGE_SOFTWAREPROCESSING;
-    stDesc.Size = 0;
-    stDesc.FVF = 0;
     for (xElement = 0; xElement < hObject->xNbElements; xElement++)
     {
         if (hObject->d_xListOfElementsTypes[xElement] == GEO_C_xElementIndexedTriangles)
@@ -814,21 +784,22 @@ BOOL GLI_bCreateCopyVertexBuffer(ACP_tdxHandleOfObject hObject, IDirect3DVertexB
             p_stBuffers = (struct GLI_tdstElementBuffers_ *)((struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[xElement])->p_xSpecialValue;
             if (p_stBuffers == NULL)
                 return FALSE;
-            stDesc.Size += p_stBuffers->ulVertexSize * p_stBuffers->ulNbPoints;
-            stDesc.FVF = p_stBuffers->ulFVF;
+            ulSize += p_stBuffers->ulVertexSize * p_stBuffers->ulNbPoints;
+            ulFVF = p_stBuffers->ulFVF;
         }
     }
     while (GLI_g_ucVertexBufferLockFlags & GLI_C_ucBuffersWait)
         ;
     GLI_g_ucVertexBufferLockFlags |= GLI_C_ucBuffersInUse;
-    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, stDesc.Size, stDesc.Usage, stDesc.FVF, D3DPOOL_DEFAULT, p_p_stVertexBuffer)))
+    *p_p_stVertexBuffer = GLI_g_p_stDriver->p_stCreateVertexBuffer(ulSize, ulFVF, TRUE);
+    if (*p_p_stVertexBuffer == NULL)
     {
         GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
         return FALSE;
     }
-    if (FAILED((*p_p_stVertexBuffer)->lpVtbl->Lock(*p_p_stVertexBuffer, 0, 0, (BYTE **)p_p_vVertex, D3DLOCK_DISCARD)))
+    if ((*p_p_vVertex = GLI_g_p_stDriver->p_vLockBuffer(*p_p_stVertexBuffer, 0, 0, GLI_E_LockDiscard)) == NULL)
     {
-        (*p_p_stVertexBuffer)->lpVtbl->Release(*p_p_stVertexBuffer);
+        GLI_g_p_stDriver->vReleaseBuffer(*p_p_stVertexBuffer);
         GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
         return FALSE;
     }
@@ -836,29 +807,26 @@ BOOL GLI_bCreateCopyVertexBuffer(ACP_tdxHandleOfObject hObject, IDirect3DVertexB
     return TRUE;
 }
 
-BOOL GLI_bCopyElementBuffers(ACP_tdxHandleOfObject hDestObject, ACP_tdxHandleOfObject hObject, short xElement, IDirect3DVertexBuffer8* p_stVertexBuffer, void* p_vVertex, long* p_lOffset)
+BOOL GLI_bCopyElementBuffers(ACP_tdxHandleOfObject hDestObject, ACP_tdxHandleOfObject hObject, short xElement, struct GLI_tdstDriverBuffer_ *p_stVertexBuffer, void* p_vVertex, long* p_lOffset)
 {
     struct GEO_tdstElementIndexedTriangles_ *p_stDestElement = (struct GEO_tdstElementIndexedTriangles_ *)hDestObject->d_stListOfElements[xElement];
     struct GEO_tdstElementIndexedTriangles_ *p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[xElement];
     struct GLI_tdstElementBuffers_ *p_stBuffers = (struct GLI_tdstElementBuffers_ *)p_stElement->p_xSpecialValue;
     struct GLI_tdstElementBuffers_ *p_stNewBuffers;
-    IDirect3DIndexBuffer8  *p_stNewIndexBuffer;
-    unsigned long           ulUsage;
+    struct GLI_tdstDriverBuffer_ *p_stNewIndexBuffer;
     float                  *p_fSource, *p_fDest;
     ACP_tdxIndex                  *p_xNewIndex, *p_xIndex;
     long                    i;
 
-    ulUsage = D3DUSAGE_DYNAMIC;
-    if (!GLI_bIsTnL())
-        ulUsage |= D3DUSAGE_SOFTWAREPROCESSING;
-    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->CreateIndexBuffer(GLI_g_p_stD3DDevice, p_stElement->xNbFaces * 3 * 2, ulUsage, D3DFMT_INDEX16, D3DPOOL_SYSTEMMEM, &p_stNewIndexBuffer)))
+    p_stNewIndexBuffer = GLI_g_p_stDriver->p_stCreateIndexBuffer(p_stElement->xNbFaces * 3 * 2, TRUE);
+    if (p_stNewIndexBuffer == NULL)
         return FALSE;
     GAM_fn_vPushAllocMode(0);
     p_stNewBuffers = (struct GLI_tdstElementBuffers_ *)HMU_fn_p_vMalloc(sizeof(struct GLI_tdstElementBuffers_) + (p_stElement->xNbUVStages + 1) * p_stBuffers->ulNbPoints * sizeof(short), 1);
     GAM_fn_vPopAllocMode();
     if (p_stNewBuffers == NULL)
     {
-        p_stNewIndexBuffer->lpVtbl->Release(p_stNewIndexBuffer);
+        GLI_g_p_stDriver->vReleaseBuffer(p_stNewIndexBuffer);
         return FALSE;
     }
     p_stNewBuffers->ulLastCoefChangeCounter = p_stBuffers->ulLastCoefChangeCounter;
@@ -875,44 +843,44 @@ BOOL GLI_bCopyElementBuffers(ACP_tdxHandleOfObject hDestObject, ACP_tdxHandleOfO
     for (i = 0; i < 5; i++)
         p_stNewBuffers->a5_p_stColorBuffer[i] = NULL;
     memcpy(p_stNewBuffers->a_xIndex, p_stBuffers->a_xIndex, (p_stElement->xNbUVStages + 1) * p_stBuffers->ulNbPoints * sizeof(short));
-    if (FAILED(p_stNewIndexBuffer->lpVtbl->Lock(p_stNewIndexBuffer, 0, 0, (BYTE **)&p_xNewIndex, D3DLOCK_DISCARD)))
+    if ((p_xNewIndex = GLI_g_p_stDriver->p_vLockBuffer(p_stNewIndexBuffer, 0, 0, GLI_E_LockDiscard)) == NULL)
     {
-        p_stNewIndexBuffer->lpVtbl->Release(p_stNewIndexBuffer);
+        GLI_g_p_stDriver->vReleaseBuffer(p_stNewIndexBuffer);
         HMU_fn_vFree((void **)&p_stNewBuffers, 1);
         return FALSE;
     }
-    if (FAILED(p_stBuffers->p_stVertexBuffer->lpVtbl->Lock(p_stBuffers->p_stVertexBuffer, 0, 0, (BYTE **)&p_fSource, D3DLOCK_READONLY)))
+    if ((p_fSource = GLI_g_p_stDriver->p_vLockBuffer(p_stBuffers->p_stVertexBuffer, 0, 0, GLI_E_LockReadOnly)) == NULL)
     {
-        p_stNewIndexBuffer->lpVtbl->Release(p_stNewIndexBuffer);
+        GLI_g_p_stDriver->vReleaseBuffer(p_stNewIndexBuffer);
         HMU_fn_vFree((void **)&p_stNewBuffers, 1);
         return FALSE;
     }
     p_fSource += (p_stBuffers->ulVertexSize >> 2) * p_stBuffers->ulFirstVertex;
     p_fDest = (float *)p_vVertex + (p_stBuffers->ulVertexSize >> 2) * *p_lOffset;
     *p_lOffset += p_stBuffers->ulNbPoints;
-    if (FAILED(p_stBuffers->p_stIndexBuffer->lpVtbl->Lock(p_stBuffers->p_stIndexBuffer, 0, 0, (BYTE **)&p_xIndex, D3DLOCK_READONLY)))
+    if ((p_xIndex = GLI_g_p_stDriver->p_vLockBuffer(p_stBuffers->p_stIndexBuffer, 0, 0, GLI_E_LockReadOnly)) == NULL)
     {
-        p_stNewIndexBuffer->lpVtbl->Release(p_stNewIndexBuffer);
+        GLI_g_p_stDriver->vReleaseBuffer(p_stNewIndexBuffer);
         HMU_fn_vFree((void **)&p_stNewBuffers, 1);
         return FALSE;
     }
     memcpy(p_fDest, p_fSource, p_stBuffers->ulVertexSize * p_stBuffers->ulNbPoints);
     memcpy(p_xNewIndex, p_xIndex, p_stElement->xNbFaces * 3 * sizeof(short));
-    if (FAILED(p_stNewIndexBuffer->lpVtbl->Unlock(p_stNewIndexBuffer)))
+    if (!GLI_g_p_stDriver->bUnlockBuffer(p_stNewIndexBuffer))
     {
-        p_stNewIndexBuffer->lpVtbl->Release(p_stNewIndexBuffer);
+        GLI_g_p_stDriver->vReleaseBuffer(p_stNewIndexBuffer);
         HMU_fn_vFree((void **)&p_stNewBuffers, 1);
         return FALSE;
     }
-    if (FAILED(p_stBuffers->p_stVertexBuffer->lpVtbl->Unlock(p_stBuffers->p_stVertexBuffer)))
+    if (!GLI_g_p_stDriver->bUnlockBuffer(p_stBuffers->p_stVertexBuffer))
     {
-        p_stNewIndexBuffer->lpVtbl->Release(p_stNewIndexBuffer);
+        GLI_g_p_stDriver->vReleaseBuffer(p_stNewIndexBuffer);
         HMU_fn_vFree((void **)&p_stNewBuffers, 1);
         return FALSE;
     }
-    if (FAILED(p_stBuffers->p_stIndexBuffer->lpVtbl->Unlock(p_stBuffers->p_stIndexBuffer)))
+    if (!GLI_g_p_stDriver->bUnlockBuffer(p_stBuffers->p_stIndexBuffer))
     {
-        p_stNewIndexBuffer->lpVtbl->Release(p_stNewIndexBuffer);
+        GLI_g_p_stDriver->vReleaseBuffer(p_stNewIndexBuffer);
         HMU_fn_vFree((void **)&p_stNewBuffers, 1);
         return FALSE;
     }
@@ -941,10 +909,8 @@ long GLI_lReleaseElementBuffers(ACP_tdxHandleOfObject hObject, short xElement)
     struct GEO_tdstElementIndexedTriangles_ *p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[xElement];
     GLI_tdstElementBuffers *p_stBuffers = (GLI_tdstElementBuffers *)p_stElement->p_xSpecialValue;
 
-    while (p_stBuffers->p_stVertexBuffer->lpVtbl->Release(p_stBuffers->p_stVertexBuffer) != 0)
-        ;
-    while (p_stBuffers->p_stIndexBuffer->lpVtbl->Release(p_stBuffers->p_stIndexBuffer) != 0)
-        ;
+    GLI_g_p_stDriver->vReleaseBuffer(p_stBuffers->p_stVertexBuffer);
+    GLI_g_p_stDriver->vReleaseBuffer(p_stBuffers->p_stIndexBuffer);
     HMU_fn_vFree((void **)&p_stBuffers, 1);
     p_stElement->p_xSpecialValue = 0;
     return 1;
@@ -970,39 +936,28 @@ long GLI_lCreateEmptyElementBuffers(ACP_tdxHandleOfObject hObject, short xElemen
 {
     struct GEO_tdstElementIndexedTriangles_ *p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[xElement];
     struct GLI_tdstElementBuffers_ *p_stBuffers;
-    IDirect3DVertexBuffer8 *p_stVertexBuffer;
-    IDirect3DIndexBuffer8  *p_stIndexBuffer;
+    struct GLI_tdstDriverBuffer_ *p_stVertexBuffer;
+    struct GLI_tdstDriverBuffer_ *p_stIndexBuffer;
     unsigned long           ulFVF, ulVertexSize, ulSize;
-    HRESULT                 hr;
     short                   i;
-    struct _D3DVERTEXBUFFER_DESC    stDesc;
 
-    stDesc.Usage = D3DUSAGE_DYNAMIC;
-    if (!GLI_bIsTnL())
-        stDesc.Usage |= D3DUSAGE_SOFTWAREPROCESSING;
-    ulFVF = D3DFVF_XYZ | D3DFVF_NORMAL;
+    ulFVF = GLI_E_VertexPosition | GLI_E_VertexNormal;
     ulVertexSize = 6;
-    ulFVF |= p_stElement->xNbUVStages << D3DFVF_TEXCOUNT_SHIFT;
+    ulFVF |= p_stElement->xNbUVStages << GLI_C_ulVertexTexCountShift;
     for (i = 0; i < p_stElement->xNbUVStages; i++)
         ulVertexSize += 2;
     p_stElement->xNumberOfIndexsUsed = hObject->xNbPoints;
     ulSize = hObject->xNbPoints * ulVertexSize * 4;
-    hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, ulSize, stDesc.Usage, ulFVF, D3DPOOL_DEFAULT, &p_stVertexBuffer);
-    if (FAILED(hr))
-    {
-        GLI_vReportD3DError(hr);
+    p_stVertexBuffer = GLI_g_p_stDriver->p_stCreateVertexBuffer(ulSize, ulFVF, TRUE);
+    if (p_stVertexBuffer == NULL)
         return 0;
-    }
-    hr = GLI_g_p_stD3DDevice->lpVtbl->CreateIndexBuffer(GLI_g_p_stD3DDevice, p_stElement->xNbFaces * 3 * 2, stDesc.Usage, D3DFMT_INDEX16, D3DPOOL_SYSTEMMEM, &p_stIndexBuffer);
-    if (FAILED(hr))
-    {
-        GLI_vReportD3DError(hr);
+    p_stIndexBuffer = GLI_g_p_stDriver->p_stCreateIndexBuffer(p_stElement->xNbFaces * 3 * 2, TRUE);
+    if (p_stIndexBuffer == NULL)
         return 0;
-    }
     p_stBuffers = (struct GLI_tdstElementBuffers_ *)HMU_fn_p_vMalloc(sizeof(struct GLI_tdstElementBuffers_) + (p_stElement->xNbUVStages + 1) * hObject->xNbPoints * sizeof(short), 1);
     if (p_stBuffers == NULL)
     {
-        p_stVertexBuffer->lpVtbl->Release(p_stVertexBuffer);
+        GLI_g_p_stDriver->vReleaseBuffer(p_stVertexBuffer);
         return 0;
     }
     p_stBuffers->ulNbPoints = hObject->xNbPoints;
@@ -1062,7 +1017,7 @@ long GLI_lCopyObjectBuffers(ACP_tdxHandleOfObject hDestObject, ACP_tdxHandleOfOb
     BOOL bLocked;
     long lOffset = 0;
     void *p_vVertex;
-    IDirect3DVertexBuffer8 *p_stVertexBuffer;
+    struct GLI_tdstDriverBuffer_ *p_stVertexBuffer;
 
     bLocked = GLI_bCreateCopyVertexBuffer(hObject, &p_stVertexBuffer, &p_vVertex);
     for (xElement = 0; xElement < hObject->xNbElements; xElement++)
@@ -1074,8 +1029,8 @@ long GLI_lCopyObjectBuffers(ACP_tdxHandleOfObject hDestObject, ACP_tdxHandleOfOb
             {
                 if (!GLI_bCopyElementBuffers(hDestObject, hObject, xElement, p_stVertexBuffer, p_vVertex, &lOffset))
                 {
-                    p_stVertexBuffer->lpVtbl->Unlock(p_stVertexBuffer);
-                    p_stVertexBuffer->lpVtbl->Release(p_stVertexBuffer);
+                    GLI_g_p_stDriver->bUnlockBuffer(p_stVertexBuffer);
+                    GLI_g_p_stDriver->vReleaseBuffer(p_stVertexBuffer);
                     GLI_lCreateElementBuffers(hDestObject, 0, xElement, hDestObject->xNbPoints, 1);
                     return 0;
                 }
@@ -1086,7 +1041,7 @@ long GLI_lCopyObjectBuffers(ACP_tdxHandleOfObject hDestObject, ACP_tdxHandleOfOb
         }
     }
     if (bLocked)
-        p_stVertexBuffer->lpVtbl->Unlock(p_stVertexBuffer);
+        GLI_g_p_stDriver->bUnlockBuffer(p_stVertexBuffer);
     return 1;
 }
 
@@ -1104,19 +1059,16 @@ void GLI_vFreeElementBuffers(ACP_tdxHandleOfObject hObject, short xElement, long
     {
         if (p_stBuffers->ulFirstVertex == 0)
         {
-            while (p_stBuffers->p_stVertexBuffer->lpVtbl->Release(p_stBuffers->p_stVertexBuffer) != 0)
-                ;
+            GLI_g_p_stDriver->vReleaseBuffer(p_stBuffers->p_stVertexBuffer);
             for (i = 0; i < 5; i++)
             {
                 if (p_stBuffers->a5_p_stColorBuffer[i] != NULL)
                 {
-                    while (p_stBuffers->a5_p_stColorBuffer[i]->lpVtbl->Release(p_stBuffers->a5_p_stColorBuffer[i]) != 0)
-                        ;
+                    GLI_g_p_stDriver->vReleaseBuffer(p_stBuffers->a5_p_stColorBuffer[i]);
                 }
             }
         }
-        while (p_stBuffers->p_stIndexBuffer->lpVtbl->Release(p_stBuffers->p_stIndexBuffer) != 0)
-            ;
+        GLI_g_p_stDriver->vReleaseBuffer(p_stBuffers->p_stIndexBuffer);
         p_vShared = p_stBuffers->p_vVertexCopy;
         if (p_vShared != NULL && lDrawMask)
         {
@@ -1174,9 +1126,9 @@ void GLI_vFillElementBuffers(short xElement, ACP_tdxHandleOfObject hObject)
 {
     struct GEO_tdstElementIndexedTriangles_ *p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[xElement];
     struct GLI_tdstElementBuffers_ *p_stBuffers = (struct GLI_tdstElementBuffers_ *)p_stElement->p_xSpecialValue;
-    IDirect3DVertexBuffer8 *p_stVertexBuffer = p_stBuffers->p_stVertexBuffer;
-    IDirect3DIndexBuffer8  *p_stIndexBuffer = p_stBuffers->p_stIndexBuffer;
-    struct _D3DVERTEXBUFFER_DESC    stDesc;
+    struct GLI_tdstDriverBuffer_ *p_stVertexBuffer = p_stBuffers->p_stVertexBuffer;
+    struct GLI_tdstDriverBuffer_ *p_stIndexBuffer = p_stBuffers->p_stIndexBuffer;
+    unsigned long           ulFVF = p_stBuffers->ulFVF;
     unsigned char           ucVertexSize = 6;
     float                  *p_fVertex;
     ACP_tdxIndex                  *p_xIndex;
@@ -1184,24 +1136,22 @@ void GLI_vFillElementBuffers(short xElement, ACP_tdxHandleOfObject hObject)
     struct ACP_tdst2DUVValues_ *p_stUV;
     short                   i, j;
 
-    if (FAILED(p_stVertexBuffer->lpVtbl->GetDesc(p_stVertexBuffer, &stDesc)))
-        return;
-    if ((stDesc.FVF & D3DFVF_TEXCOUNT_MASK) == D3DFVF_TEX1)
+    if ((ulFVF & GLI_C_ulVertexTexCountMask) == GLI_E_VertexTex1)
         ucVertexSize += 2;
-    if ((stDesc.FVF & D3DFVF_TEXCOUNT_MASK) == D3DFVF_TEX2)
+    if ((ulFVF & GLI_C_ulVertexTexCountMask) == GLI_E_VertexTex2)
         ucVertexSize += 4;
-    if ((stDesc.FVF & D3DFVF_TEXCOUNT_MASK) == D3DFVF_TEX3)
+    if ((ulFVF & GLI_C_ulVertexTexCountMask) == GLI_E_VertexTex3)
         ucVertexSize += 6;
-    if ((stDesc.FVF & D3DFVF_TEXCOUNT_MASK) == D3DFVF_TEX4)
+    if ((ulFVF & GLI_C_ulVertexTexCountMask) == GLI_E_VertexTex4)
         ucVertexSize += 8;
-    if ((stDesc.FVF & D3DFVF_TEXCOUNT_MASK) == D3DFVF_TEX5)
+    if ((ulFVF & GLI_C_ulVertexTexCountMask) == GLI_E_VertexTex5)
         ucVertexSize += 10;
     p_stPoint = hObject->d_stListOfPoints;
     p_stNormal = hObject->d_stListOfPointsNormals;
     p_stUV = p_stElement->d_stListOfElementUV;
-    if (FAILED(p_stVertexBuffer->lpVtbl->Lock(p_stVertexBuffer, 0, 0, (BYTE **)&p_fVertex, 0)))
+    if ((p_fVertex = GLI_g_p_stDriver->p_vLockBuffer(p_stVertexBuffer, 0, 0, GLI_E_LockKeep)) == NULL)
         return;
-    if (FAILED(p_stIndexBuffer->lpVtbl->Lock(p_stIndexBuffer, 0, 0, (BYTE **)&p_xIndex, 0)))
+    if ((p_xIndex = GLI_g_p_stDriver->p_vLockBuffer(p_stIndexBuffer, 0, 0, GLI_E_LockKeep)) == NULL)
         return;
     p_fVertex += p_stBuffers->ulFirstVertex * ucVertexSize;
     for (i = 0; i < hObject->xNbPoints; i++)
@@ -1217,34 +1167,34 @@ void GLI_vFillElementBuffers(short xElement, ACP_tdxHandleOfObject hObject)
         p_fVertex += ucVertexSize;
     }
     memcpy(p_xIndex, p_stElement->d_stListOfFacesTripled, p_stElement->xNbFaces * 3 * sizeof(short));
-    p_stVertexBuffer->lpVtbl->Unlock(p_stVertexBuffer);
-    p_stIndexBuffer->lpVtbl->Unlock(p_stIndexBuffer);
+    GLI_g_p_stDriver->bUnlockBuffer(p_stVertexBuffer);
+    GLI_g_p_stDriver->bUnlockBuffer(p_stIndexBuffer);
 }
 
 void GLI_vUpdateElementVertices(short xElement, ACP_tdxHandleOfObject hObject, ACP_tdxBool bWithNormals)
 {
     struct GEO_tdstElementIndexedTriangles_ *p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)hObject->d_stListOfElements[xElement];
     struct GLI_tdstElementBuffers_ *p_stBuffers = (struct GLI_tdstElementBuffers_ *)p_stElement->p_xSpecialValue;
-    IDirect3DVertexBuffer8 *p_stVertexBuffer = p_stBuffers->p_stVertexBuffer;
+    struct GLI_tdstDriverBuffer_ *p_stVertexBuffer = p_stBuffers->p_stVertexBuffer;
     ACP_tdxIndex *p_xIndex = p_stBuffers->a_xIndex;
     MTH_tdxReal *p_xVertex;
     unsigned char ucSize;
     unsigned short uwNbPoints;
 
     ucSize = 6;
-    if (p_stBuffers->ulFVF & D3DFVF_DIFFUSE)
+    if (p_stBuffers->ulFVF & GLI_E_VertexColor)
         ucSize = 7;
-    if ((p_stBuffers->ulFVF & D3DFVF_TEXCOUNT_MASK) == D3DFVF_TEX1)
+    if ((p_stBuffers->ulFVF & GLI_C_ulVertexTexCountMask) == GLI_E_VertexTex1)
         ucSize += 2;
-    else if ((p_stBuffers->ulFVF & D3DFVF_TEXCOUNT_MASK) == D3DFVF_TEX2)
+    else if ((p_stBuffers->ulFVF & GLI_C_ulVertexTexCountMask) == GLI_E_VertexTex2)
         ucSize += 4;
-    else if ((p_stBuffers->ulFVF & D3DFVF_TEXCOUNT_MASK) == D3DFVF_TEX3)
+    else if ((p_stBuffers->ulFVF & GLI_C_ulVertexTexCountMask) == GLI_E_VertexTex3)
         ucSize += 6;
-    else if ((p_stBuffers->ulFVF & D3DFVF_TEXCOUNT_MASK) == D3DFVF_TEX4)
+    else if ((p_stBuffers->ulFVF & GLI_C_ulVertexTexCountMask) == GLI_E_VertexTex4)
         ucSize += 8;
-    if (!(p_stBuffers->ulFVF & D3DFVF_NORMAL))
+    if (!(p_stBuffers->ulFVF & GLI_E_VertexNormal))
         ucSize -= 3;
-    if (FAILED(p_stVertexBuffer->lpVtbl->Lock(p_stVertexBuffer, p_stBuffers->ulFirstVertex * ucSize * sizeof(float), p_stBuffers->ulNbPoints * ucSize * sizeof(float), (BYTE **)&p_xVertex, 0)))
+    if ((p_xVertex = GLI_g_p_stDriver->p_vLockBuffer(p_stVertexBuffer, p_stBuffers->ulFirstVertex * ucSize * sizeof(float), p_stBuffers->ulNbPoints * ucSize * sizeof(float), GLI_E_LockKeep)) == NULL)
         return;
     uwNbPoints = (unsigned short)p_stBuffers->ulNbPoints;
     do
@@ -1255,16 +1205,15 @@ void GLI_vUpdateElementVertices(short xElement, ACP_tdxHandleOfObject hObject, A
         p_xVertex += ucSize;
         p_xIndex += p_stElement->xNbUVStages + 1;
     } while (--uwNbPoints);
-    p_stVertexBuffer->lpVtbl->Unlock(p_stVertexBuffer);
+    GLI_g_p_stDriver->bUnlockBuffer(p_stVertexBuffer);
 }
 
 void GLI_vUpdateObjectVertices(ACP_tdxHandleOfObject hObject, ACP_tdxBool bWithNormals)
 {
-    IDirect3DVertexBuffer8 *p_stVertexBuffer = NULL;
+    struct GLI_tdstDriverBuffer_ *p_stVertexBuffer = NULL;
     struct GEO_tdstElementIndexedTriangles_ *p_stElement;
     struct GLI_tdstElementBuffers_ *p_stBuffers;
-    D3DVERTEXBUFFER_DESC stDesc;
-    BYTE *p_ucLocked;
+    void *p_vLocked;
     MTH_tdxReal *p_xVertex;
     ACP_tdxIndex *p_xIndex;
     unsigned char ucSize;
@@ -1308,17 +1257,17 @@ void GLI_vUpdateObjectVertices(ACP_tdxHandleOfObject hObject, ACP_tdxBool bWithN
             continue;
         p_stBuffers = (struct GLI_tdstElementBuffers_ *)p_stElement->p_xSpecialValue;
         ucSize = 6;
-        if (p_stBuffers->ulFVF & D3DFVF_DIFFUSE)
+        if (p_stBuffers->ulFVF & GLI_E_VertexColor)
             ucSize = 7;
-        if ((p_stBuffers->ulFVF & D3DFVF_TEXCOUNT_MASK) == D3DFVF_TEX1)
+        if ((p_stBuffers->ulFVF & GLI_C_ulVertexTexCountMask) == GLI_E_VertexTex1)
             ucSize += 2;
-        else if ((p_stBuffers->ulFVF & D3DFVF_TEXCOUNT_MASK) == D3DFVF_TEX2)
+        else if ((p_stBuffers->ulFVF & GLI_C_ulVertexTexCountMask) == GLI_E_VertexTex2)
             ucSize += 4;
-        else if ((p_stBuffers->ulFVF & D3DFVF_TEXCOUNT_MASK) == D3DFVF_TEX3)
+        else if ((p_stBuffers->ulFVF & GLI_C_ulVertexTexCountMask) == GLI_E_VertexTex3)
             ucSize += 6;
-        else if ((p_stBuffers->ulFVF & D3DFVF_TEXCOUNT_MASK) == D3DFVF_TEX4)
+        else if ((p_stBuffers->ulFVF & GLI_C_ulVertexTexCountMask) == GLI_E_VertexTex4)
             ucSize += 8;
-        if (!(p_stBuffers->ulFVF & D3DFVF_NORMAL))
+        if (!(p_stBuffers->ulFVF & GLI_E_VertexNormal))
             ucSize -= 3;
         p_xIndex = p_stBuffers->a_xIndex;
         p_xVertex = (float *)p_stBuffers->p_vVertexCopy + p_stBuffers->ulFirstPoint * ucSize;
@@ -1331,11 +1280,10 @@ void GLI_vUpdateObjectVertices(ACP_tdxHandleOfObject hObject, ACP_tdxBool bWithN
             p_xVertex += ucSize;
             p_xIndex += p_stElement->xNbUVStages + 1;
         } while (--uwNbPoints);
-        p_stVertexBuffer->lpVtbl->GetDesc(p_stVertexBuffer, &stDesc);
-        if (FAILED(p_stVertexBuffer->lpVtbl->Lock(p_stVertexBuffer, 0, 0, &p_ucLocked, D3DLOCK_DISCARD)))
+        if ((p_vLocked = GLI_g_p_stDriver->p_vLockBuffer(p_stVertexBuffer, 0, 0, GLI_E_LockDiscard)) == NULL)
             return;
-        memcpy(p_ucLocked, p_stBuffers->p_vVertexCopy, stDesc.Size);
-        p_stVertexBuffer->lpVtbl->Unlock(p_stVertexBuffer);
+        memcpy(p_vLocked, p_stBuffers->p_vVertexCopy, GLI_g_p_stDriver->ulGetBufferSize(p_stVertexBuffer));
+        GLI_g_p_stDriver->bUnlockBuffer(p_stVertexBuffer);
     }
 }
 
@@ -1369,7 +1317,7 @@ void GLI_vApplySinusEffect(struct GEO_tdstGeometricObject_ *p_stObj)
     MTH_tdxReal **d_d_xTransparency = p_stObj->d_dfVertexTransparency;
     struct GEO_tdstElementIndexedTriangles_ *p_stElement = (struct GEO_tdstElementIndexedTriangles_ *)p_stObj->d_stListOfElements[0];
     struct GLI_tdstElementBuffers_ *p_stBuffers = (struct GLI_tdstElementBuffers_ *)p_stElement->p_xSpecialValue;
-    IDirect3DVertexBuffer8 *p_stVertexBuffer = p_stBuffers->p_stVertexBuffer;
+    struct GLI_tdstDriverBuffer_ *p_stVertexBuffer = p_stBuffers->p_stVertexBuffer;
     unsigned char ucVertexSize = 6;
     MTH_tdxReal *p_xVertices, *p_xVertex, *p_xFirstVertex;
     MTH_tdxReal *d_xTransparency;
@@ -1379,19 +1327,19 @@ void GLI_vApplySinusEffect(struct GEO_tdstGeometricObject_ *p_stObj)
 
     if (GLI_M_bIsEffectActive(GLI_C_lEffectSinus))
     {
-        if (p_stBuffers->ulFVF & D3DFVF_DIFFUSE)
+        if (p_stBuffers->ulFVF & GLI_E_VertexColor)
             ucVertexSize++;
-        if ((p_stBuffers->ulFVF & D3DFVF_TEXCOUNT_MASK) == D3DFVF_TEX1)
+        if ((p_stBuffers->ulFVF & GLI_C_ulVertexTexCountMask) == GLI_E_VertexTex1)
             ucVertexSize += 2;
-        else if ((p_stBuffers->ulFVF & D3DFVF_TEXCOUNT_MASK) == D3DFVF_TEX2)
+        else if ((p_stBuffers->ulFVF & GLI_C_ulVertexTexCountMask) == GLI_E_VertexTex2)
             ucVertexSize += 4;
-        else if ((p_stBuffers->ulFVF & D3DFVF_TEXCOUNT_MASK) == D3DFVF_TEX3)
+        else if ((p_stBuffers->ulFVF & GLI_C_ulVertexTexCountMask) == GLI_E_VertexTex3)
             ucVertexSize += 6;
-        else if ((p_stBuffers->ulFVF & D3DFVF_TEXCOUNT_MASK) == D3DFVF_TEX4)
+        else if ((p_stBuffers->ulFVF & GLI_C_ulVertexTexCountMask) == GLI_E_VertexTex4)
             ucVertexSize += 8;
-        if (!(p_stBuffers->ulFVF & D3DFVF_NORMAL))
+        if (!(p_stBuffers->ulFVF & GLI_E_VertexNormal))
             ucVertexSize -= 3;
-        if (FAILED(p_stVertexBuffer->lpVtbl->Lock(p_stVertexBuffer, 0, 0, (BYTE **)&p_xVertices, 0)))
+        if ((p_xVertices = GLI_g_p_stDriver->p_vLockBuffer(p_stVertexBuffer, 0, 0, GLI_E_LockKeep)) == NULL)
             return;
         for (xElement = 0; xElement < p_stObj->xNbElements; xElement++)
         {
@@ -1449,87 +1397,47 @@ void GLI_vApplySinusEffect(struct GEO_tdstGeometricObject_ *p_stObj)
                 }
             }
         }
-        p_stVertexBuffer->lpVtbl->Unlock(p_stVertexBuffer);
+        GLI_g_p_stDriver->bUnlockBuffer(p_stVertexBuffer);
     }
 }
 
-IDirect3DVertexBuffer8 *GLI_p_stCreatePointBuffer(long lNbVertices)
+struct GLI_tdstDriverBuffer_ *GLI_p_stCreatePointBuffer(long lNbVertices)
 {
-    IDirect3DVertexBuffer8 *p_stVertexBuffer;
-    struct _D3DVERTEXBUFFER_DESC stDesc;
-    HRESULT hr;
-
-    stDesc.Usage = D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY;
-    if (!GLI_bIsTnL())
-        stDesc.Usage = D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY | D3DUSAGE_SOFTWAREPROCESSING;
-    stDesc.Size = lNbVertices * sizeof(struct MTH3D_tdstVector_);
-    stDesc.FVF = D3DFVF_XYZ;
-    stDesc.Pool = D3DPOOL_DEFAULT;
-    hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, stDesc.Size, stDesc.Usage, stDesc.FVF, stDesc.Pool, &p_stVertexBuffer);
-    if (FAILED(hr))
-    {
-        GLI_vReportD3DError(hr);
-        return NULL;
-    }
-    return p_stVertexBuffer;
+    return GLI_g_p_stDriver->p_stCreateVertexBuffer(lNbVertices * sizeof(struct MTH3D_tdstVector_), GLI_E_VertexPosition, FALSE);
 }
 
-void GLI_vReleaseBuffer(IDirect3DVertexBuffer8 *p_stVertexBuffer)
+void GLI_vReleaseBuffer(struct GLI_tdstDriverBuffer_ *p_stVertexBuffer)
 {
-    while (p_stVertexBuffer->lpVtbl->Release(p_stVertexBuffer) != 0)
-        ;
+    GLI_g_p_stDriver->vReleaseBuffer(p_stVertexBuffer);
 }
 
-void GLI_vFillPointBuffer(IDirect3DVertexBuffer8 *p_stVertexBuffer, struct MTH3D_tdstVector_ *d_stVertices, unsigned long ulNbVertices)
+void GLI_vFillPointBuffer(struct GLI_tdstDriverBuffer_ *p_stVertexBuffer, struct MTH3D_tdstVector_ *d_stVertices, unsigned long ulNbVertices)
 {
     MTH_tdxReal         *p_xVertex;
     unsigned long  i;
-    HRESULT        hr;
 
-    hr = p_stVertexBuffer->lpVtbl->Lock(p_stVertexBuffer, 0, 0, (BYTE **)&p_xVertex, D3DLOCK_DISCARD);
-    if (FAILED(hr))
-    {
-        GLI_vReportD3DError(hr);
+    if ((p_xVertex = GLI_g_p_stDriver->p_vLockBuffer(p_stVertexBuffer, 0, 0, GLI_E_LockDiscard)) == NULL)
         return;
-    }
     for (i = 0; i < ulNbVertices; i++)
     {
         *p_xVertex++ = d_stVertices[i].xX;
         *p_xVertex++ = d_stVertices[i].xY;
         *p_xVertex++ = d_stVertices[i].xZ;
     }
-    p_stVertexBuffer->lpVtbl->Unlock(p_stVertexBuffer);
+    GLI_g_p_stDriver->bUnlockBuffer(p_stVertexBuffer);
 }
 
-IDirect3DIndexBuffer8 *GLI_p_stCreateFaceBuffer(long lNbFaces)
+struct GLI_tdstDriverBuffer_ *GLI_p_stCreateFaceBuffer(long lNbFaces)
 {
-    IDirect3DIndexBuffer8 *p_stIndexBuffer;
-    unsigned long          ulUsage = D3DUSAGE_DYNAMIC;
-    HRESULT                hr;
-
-    if (!GLI_bIsTnL())
-        ulUsage = D3DUSAGE_DYNAMIC | D3DUSAGE_SOFTWAREPROCESSING;
-    hr = GLI_g_p_stD3DDevice->lpVtbl->CreateIndexBuffer(GLI_g_p_stD3DDevice, lNbFaces * 3 * sizeof(short), ulUsage, D3DFMT_INDEX16, D3DPOOL_SYSTEMMEM, &p_stIndexBuffer);
-    if (FAILED(hr))
-    {
-        GLI_vReportD3DError(hr);
-        return NULL;
-    }
-    return p_stIndexBuffer;
+    return GLI_g_p_stDriver->p_stCreateIndexBuffer(lNbFaces * 3 * sizeof(short), TRUE);
 }
 
-void GLI_vFillFaceBuffer(IDirect3DIndexBuffer8 *p_stIndexBuffer, ACP_tdxIndex *d_xIndex, long lNbFaces)
+void GLI_vFillFaceBuffer(struct GLI_tdstDriverBuffer_ *p_stIndexBuffer, ACP_tdxIndex *d_xIndex, long lNbFaces)
 {
     ACP_tdxIndex   *p_xIndex;
-    HRESULT  hr;
 
-    hr = p_stIndexBuffer->lpVtbl->Lock(p_stIndexBuffer, 0, 0, (BYTE **)&p_xIndex, D3DLOCK_DISCARD);
-    if (SUCCEEDED(hr))
-    {
-        memcpy(p_xIndex, d_xIndex, lNbFaces * 3 * sizeof(short));
-        hr = p_stIndexBuffer->lpVtbl->Unlock(p_stIndexBuffer);
-        if (SUCCEEDED(hr))
-            return;
-    }
-    GLI_vReportD3DError(hr);
+    if ((p_xIndex = GLI_g_p_stDriver->p_vLockBuffer(p_stIndexBuffer, 0, 0, GLI_E_LockDiscard)) == NULL)
+        return;
+    memcpy(p_xIndex, d_xIndex, lNbFaces * 3 * sizeof(short));
+    GLI_g_p_stDriver->bUnlockBuffer(p_stIndexBuffer);
 }

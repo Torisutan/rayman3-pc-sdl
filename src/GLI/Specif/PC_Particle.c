@@ -156,11 +156,11 @@ static void TOBY_vDrawSegment(struct _Toby_Part_ *p_stSegment)
     for (i = 0; i < sizeof(gs_a_stSprites) / sizeof(gs_a_stSprites[0]); i++)
         TOBY_vAddSprites(&p_stVertex, &GLI_g_d_stSpriteVertices[GLI_C_ulNbSpriteVertices], p_stSegment, &gs_a_stSprites[i], xLength);
     ulNbVertices = p_stVertex - p_stFirst;
-    GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
+    GLI_g_p_stDriver->bUnlockBuffer(GLI_g_p_stDynamicVertexBuffer);
     GLI_M_vResetTextureTransform();
-    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stDynamicVertexBuffer, sizeof(GLI_tdstSpriteVertex));
-    GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
-    GLI_g_p_stD3DDevice->lpVtbl->DrawPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, GLI_g_ulNextSpriteVertex, ulNbVertices / 3);
+    GLI_g_p_stDriver->vSetVertexStream(0, GLI_g_p_stDynamicVertexBuffer, sizeof(GLI_tdstSpriteVertex));
+    GLI_g_p_stDriver->vSetVertexFormat(GLI_C_ulSpriteVertexFormat);
+    GLI_g_p_stDriver->vDrawPrimitives(GLI_E_TriangleList, GLI_g_ulNextSpriteVertex, ulNbVertices / 3);
     GLI_g_ulNextSpriteVertex += ulNbVertices;
     GLI_g_ulFirstSpriteVertex += ulNbVertices;
 }

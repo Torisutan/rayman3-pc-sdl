@@ -30,7 +30,7 @@
 
 ACP_tdxBool            GLI_g_a2_bVertexBufferLocked[2];
 long                     GLI_g_lCurrentVertexBuffer;
-IDirect3DVertexBuffer8  *GLI_g_p_stDynamicVertexBuffer;
+struct GLI_tdstDriverBuffer_ *GLI_g_p_stDynamicVertexBuffer;
 unsigned long            GLI_g_ulSavedZEnable = 1;
 
 unsigned long            GLI_g_ulNbDelayedSprites;
@@ -52,7 +52,7 @@ ACP_tdxHandleOfTexture GLI_g_hWorldSpriteTexture;
 unsigned long            GLI_g_ulFirstSpriteVertex;
 GLI_tdstSpriteVertex    *GLI_g_d_stSpriteVertices;
 unsigned long            GLI_g_ulNextSpriteVertex;
-IDirect3DVertexBuffer8  *GLI_g_a2_p_stScreenVertexBuffers[2];
+struct GLI_tdstDriverBuffer_ *GLI_g_a2_p_stScreenVertexBuffers[2];
 void                    *GLI_g_d_vLifeBarVertices;
 GLI_tdstScreenVertex    *GLI_g_d_stScreenVertices;
 unsigned long            GLI_g_ulNextLifeBarVertex;
@@ -69,17 +69,17 @@ struct GLI_tdstMaterial_ GLI_g_stCinemascopeMaterial;
     }
 
 #define GLI_M_vDrawSpriteQuad() \
-    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextSpriteVertex); \
-    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stDynamicVertexBuffer, sizeof(GLI_tdstSpriteVertex)); \
-    GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1); \
-    GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, 4, 0, 2); \
+    GLI_g_p_stDriver->vSetIndices(GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextSpriteVertex); \
+    GLI_g_p_stDriver->vSetVertexStream(0, GLI_g_p_stDynamicVertexBuffer, sizeof(GLI_tdstSpriteVertex)); \
+    GLI_g_p_stDriver->vSetVertexFormat(GLI_C_ulSpriteVertexFormat); \
+    GLI_g_p_stDriver->vDrawIndexedPrimitives(GLI_E_TriangleList, 4, 0, 2); \
     GLI_g_ulNextSpriteVertex += 4; \
     GLI_g_ulFirstSpriteVertex += 4
 
 #define GLI_M_vLockScreenVertices(_lNb) \
     if (GLI_g_ulNextScreenVertex + (_lNb) <= C_ScreenVertices) \
     { \
-        if (FAILED(GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Lock(GLI_g_a2_p_stScreenVertexBuffers[0], 0, 0, (BYTE **)&GLI_g_d_stScreenVertices, D3DLOCK_NOOVERWRITE))) \
+        if ((GLI_g_d_stScreenVertices = GLI_g_p_stDriver->p_vLockBuffer(GLI_g_a2_p_stScreenVertexBuffers[0], 0, 0, GLI_E_LockNoOverwrite)) == NULL) \
         { \
             GLI_g_d_stScreenVertices = NULL; \
             return; \
@@ -88,7 +88,7 @@ struct GLI_tdstMaterial_ GLI_g_stCinemascopeMaterial;
     else \
     { \
         long lVertex; \
-        if (FAILED(GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Lock(GLI_g_a2_p_stScreenVertexBuffers[0], 0, 0, (BYTE **)&GLI_g_d_stScreenVertices, D3DLOCK_DISCARD))) \
+        if ((GLI_g_d_stScreenVertices = GLI_g_p_stDriver->p_vLockBuffer(GLI_g_a2_p_stScreenVertexBuffers[0], 0, 0, GLI_E_LockDiscard)) == NULL) \
         { \
             GLI_g_d_stScreenVertices = NULL; \
             return; \
@@ -102,10 +102,10 @@ struct GLI_tdstMaterial_ GLI_g_stCinemascopeMaterial;
     }
 
 #define GLI_M_vDrawScreenQuad() \
-    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextScreenVertex); \
-    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_a2_p_stScreenVertexBuffers[0], sizeof(GLI_tdstScreenVertex)); \
-    GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1); \
-    GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, 4, 0, 2); \
+    GLI_g_p_stDriver->vSetIndices(GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextScreenVertex); \
+    GLI_g_p_stDriver->vSetVertexStream(0, GLI_g_a2_p_stScreenVertexBuffers[0], sizeof(GLI_tdstScreenVertex)); \
+    GLI_g_p_stDriver->vSetVertexFormat(GLI_C_ulScreenVertexFormat); \
+    GLI_g_p_stDriver->vDrawIndexedPrimitives(GLI_E_TriangleList, 4, 0, 2); \
     GLI_g_ulNextScreenVertex += 4
 
 BigBossLifeBarStruct GLI_g_BigBossLifeBar;
@@ -185,7 +185,7 @@ void GLI_vLockSpriteVertices(unsigned long ulNbVertices)
         GLI_vEndWorldSprites();
         GLI_g_hWorldSpriteMaterial = GLI_BIG_GLOBALS->hCurrentMaterial;
         GLI_g_hWorldSpriteTexture = GLI_BIG_GLOBALS->hCurrentMaterial->a_stMultiMaterial[0].pst_Texture;
-        if (FAILED(GLI_g_p_stDynamicVertexBuffer->lpVtbl->Lock(GLI_g_p_stDynamicVertexBuffer, 0, 0, (BYTE **)&GLI_g_d_stSpriteVertices, D3DLOCK_NOOVERWRITE)))
+        if ((GLI_g_d_stSpriteVertices = GLI_g_p_stDriver->p_vLockBuffer(GLI_g_p_stDynamicVertexBuffer, 0, 0, GLI_E_LockNoOverwrite)) == NULL)
         {
             GLI_g_d_stSpriteVertices = NULL;
             return;
@@ -195,7 +195,7 @@ void GLI_vLockSpriteVertices(unsigned long ulNbVertices)
     else
     {
         GLI_vEndWorldSprites();
-        if (FAILED(GLI_g_p_stDynamicVertexBuffer->lpVtbl->Lock(GLI_g_p_stDynamicVertexBuffer, 0, 0, (BYTE **)&GLI_g_d_stSpriteVertices, D3DLOCK_DISCARD)))
+        if ((GLI_g_d_stSpriteVertices = GLI_g_p_stDriver->p_vLockBuffer(GLI_g_p_stDynamicVertexBuffer, 0, 0, GLI_E_LockDiscard)) == NULL)
         {
             GLI_g_d_stSpriteVertices = NULL;
             return;
@@ -209,7 +209,7 @@ void GLI_vLockSpriteVertices(unsigned long ulNbVertices)
 void GLI_vUnlockSpriteVertices(void)
 {
     if (GLI_g_a2_bVertexBufferLocked[GLI_g_lCurrentVertexBuffer])
-        GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
+        GLI_g_p_stDriver->bUnlockBuffer(GLI_g_p_stDynamicVertexBuffer);
     GLI_g_a2_bVertexBufferLocked[GLI_g_lCurrentVertexBuffer] = 0;
 }
 
@@ -220,50 +220,37 @@ void GLI_vResetDelayedSprites(void)
 
 void GLI_vCreateDynamicBuffers(void)
 {
-    DWORD   ulUsage = D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY;
-    HRESULT hr;
     unsigned long i;
 
-    if (!GLI_bIsTnL())
-    ulUsage = D3DUSAGE_DYNAMIC | D3DUSAGE_SOFTWAREPROCESSING | D3DUSAGE_WRITEONLY;
-    hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, GLI_C_ulNbSpriteVertices * sizeof(struct GLI_tdstSpriteVertex_), ulUsage, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1, D3DPOOL_DEFAULT, &GLI_g_p_stDynamicVertexBuffer);
-    if (FAILED(hr))
-    {
-        GLI_vReportD3DError(hr);
+    GLI_g_p_stDynamicVertexBuffer = GLI_g_p_stDriver->p_stCreateVertexBuffer(GLI_C_ulNbSpriteVertices * sizeof(struct GLI_tdstSpriteVertex_), GLI_C_ulSpriteVertexFormat, FALSE);
+    if (GLI_g_p_stDynamicVertexBuffer == NULL)
         return;
-    }
-    hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, 4 * C_ScreenVertices * sizeof(struct GLI_tdstScreenVertex_), ulUsage, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1, D3DPOOL_DEFAULT, &GLI_g_a2_p_stScreenVertexBuffers[0]);
-    if (FAILED(hr))
-    {
-        GLI_vReportD3DError(hr);
+    GLI_g_a2_p_stScreenVertexBuffers[0] = GLI_g_p_stDriver->p_stCreateVertexBuffer(4 * C_ScreenVertices * sizeof(struct GLI_tdstScreenVertex_), GLI_C_ulScreenVertexFormat, FALSE);
+    if (GLI_g_a2_p_stScreenVertexBuffers[0] == NULL)
         return;
-    }
-    hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, 64 * sizeof(struct GLI_tdstScreenVertex_), ulUsage, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1, D3DPOOL_DEFAULT, &GLI_g_a2_p_stScreenVertexBuffers[1]);
-    if (FAILED(hr))
-    {
-        GLI_vReportD3DError(hr);
+    GLI_g_a2_p_stScreenVertexBuffers[1] = GLI_g_p_stDriver->p_stCreateVertexBuffer(64 * sizeof(struct GLI_tdstScreenVertex_), GLI_C_ulScreenVertexFormat, FALSE);
+    if (GLI_g_a2_p_stScreenVertexBuffers[1] == NULL)
         return;
-    }
     GLI_g_ulNextSpriteVertex = 0;
     GLI_g_ulNextScreenVertex = 0;
     GLI_g_ulNextLifeBarVertex = 0;
     GLI_g_ulFirstSpriteVertex = 0;
-    if (GLI_g_a2_p_stScreenVertexBuffers[0] != NULL && SUCCEEDED(GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Lock(GLI_g_a2_p_stScreenVertexBuffers[0], 0, 0, (BYTE **)&GLI_g_d_stScreenVertices, D3DLOCK_NOOVERWRITE)))
+    if (GLI_g_a2_p_stScreenVertexBuffers[0] != NULL && ((GLI_g_d_stScreenVertices = GLI_g_p_stDriver->p_vLockBuffer(GLI_g_a2_p_stScreenVertexBuffers[0], 0, 0, GLI_E_LockNoOverwrite)) != NULL))
     {
         for (i = 0; i < C_ScreenVertices; i++)
         {
             GLI_g_d_stScreenVertices[i].xZ = 0.0f;
             GLI_g_d_stScreenVertices[i].xRHW = 0.99999f;
         }
-        GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
+        GLI_g_p_stDriver->bUnlockBuffer(GLI_g_a2_p_stScreenVertexBuffers[0]);
         if (GLI_g_a2_p_stScreenVertexBuffers[1] != NULL)
         {
-            if (FAILED(GLI_g_a2_p_stScreenVertexBuffers[1]->lpVtbl->Lock(GLI_g_a2_p_stScreenVertexBuffers[1], 0, 0, (BYTE **)&GLI_g_d_vLifeBarVertices, D3DLOCK_DISCARD)))
+            if ((GLI_g_d_vLifeBarVertices = GLI_g_p_stDriver->p_vLockBuffer(GLI_g_a2_p_stScreenVertexBuffers[1], 0, 0, GLI_E_LockDiscard)) == NULL)
             {
                 GLI_g_d_vLifeBarVertices = NULL;
                 return;
             }
-            GLI_g_a2_p_stScreenVertexBuffers[1]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[1]);
+            GLI_g_p_stDriver->bUnlockBuffer(GLI_g_a2_p_stScreenVertexBuffers[1]);
         }
         else
         {
@@ -280,21 +267,20 @@ void GLI_vCreateDynamicBuffers(void)
 
 void GLI_vReleaseDynamicBuffers(void)
 {
-    GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Release(GLI_g_a2_p_stScreenVertexBuffers[0]);
+    GLI_g_p_stDriver->vReleaseBuffer(GLI_g_a2_p_stScreenVertexBuffers[0]);
     GLI_g_d_stScreenVertices = NULL;
-    GLI_g_a2_p_stScreenVertexBuffers[1]->lpVtbl->Release(GLI_g_a2_p_stScreenVertexBuffers[1]);
+    GLI_g_p_stDriver->vReleaseBuffer(GLI_g_a2_p_stScreenVertexBuffers[1]);
     GLI_g_d_vLifeBarVertices = NULL;
-    GLI_g_p_stDynamicVertexBuffer->lpVtbl->Release(GLI_g_p_stDynamicVertexBuffer);
+    GLI_g_p_stDriver->vReleaseBuffer(GLI_g_p_stDynamicVertexBuffer);
     GLI_g_d_stSpriteVertices = NULL;
     if (GLI_g_p_stQuadVertexBuffer != NULL)
     {
-        GLI_g_p_stQuadVertexBuffer->lpVtbl->Release(GLI_g_p_stQuadVertexBuffer);
+        GLI_g_p_stDriver->vReleaseBuffer(GLI_g_p_stQuadVertexBuffer);
         GLI_g_p_stQuadVertexBuffer = NULL;
     }
     if (GLI_g_p_stQuadIndexBuffer != NULL)
     {
-        while (GLI_g_p_stQuadIndexBuffer->lpVtbl->Release(GLI_g_p_stQuadIndexBuffer) != 0)
-            ;
+        GLI_g_p_stDriver->vReleaseBuffer(GLI_g_p_stQuadIndexBuffer);
         GLI_g_p_stQuadIndexBuffer = NULL;
     }
     GLI_g_ulNextSpriteVertex = 0;
@@ -368,7 +354,7 @@ void GLI_vDrawSpriteOfObject(struct GLD_tdstViewportAttributes_ *p_stVpt, struct
             GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].ulColor = 0xFFFFFFFF;
         else
             GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].ulColor = GLI_BIG_GLOBALS->ulColorInitForSprite;
-        GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
+        GLI_g_p_stDriver->bUnlockBuffer(GLI_g_p_stDynamicVertexBuffer);
         GLI_M_vResetTextureTransform();
         GLI_M_vDrawSpriteQuad();
     }
@@ -401,10 +387,10 @@ void GLI_vDrawWorldTriangleWithUVs(struct GLD_tdstViewportAttributes_ *p_stVpt, 
         GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + i].xU = a3_stUV[i].xU;
         GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + i].xV = a3_stUV[i].xV;
     }
-    GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
-    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stDynamicVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
-    GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
-    GLI_g_p_stD3DDevice->lpVtbl->DrawPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, GLI_g_ulNextSpriteVertex, 1);
+    GLI_g_p_stDriver->bUnlockBuffer(GLI_g_p_stDynamicVertexBuffer);
+    GLI_g_p_stDriver->vSetVertexStream(0, GLI_g_p_stDynamicVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
+    GLI_g_p_stDriver->vSetVertexFormat(GLI_C_ulSpriteVertexFormat);
+    GLI_g_p_stDriver->vDrawPrimitives(GLI_E_TriangleList, GLI_g_ulNextSpriteVertex, 1);
     GLI_M_vResetTextureTransform();
     GLI_BIG_GLOBALS->lDrawModeMask = lDrawModeMask;
     GLI_g_ulNextSpriteVertex += 3;
@@ -531,11 +517,11 @@ void GLI_vEndWorldSprites(void)
         GLI_BIG_GLOBALS->hCurrentMaterial = hSavedMaterial;
         GLI_g_p_stDriver->vSetTransform(GLI_E_TransformWorld, &GLI_g_stIdentityMatrix);
         GLI_vUnlockSpriteVertices();
-        GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, GLI_g_ulFirstSpriteVertex);
-        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stDynamicVertexBuffer, 24);
-        GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+        GLI_g_p_stDriver->vSetIndices(GLI_g_p_stQuadIndexBuffer, GLI_g_ulFirstSpriteVertex);
+        GLI_g_p_stDriver->vSetVertexStream(0, GLI_g_p_stDynamicVertexBuffer, 24);
+        GLI_g_p_stDriver->vSetVertexFormat(GLI_C_ulSpriteVertexFormat);
         ulNbVertices = GLI_g_ulNextSpriteVertex - GLI_g_ulFirstSpriteVertex;
-        GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, ulNbVertices, 0, ulNbVertices / 2);
+        GLI_g_p_stDriver->vDrawIndexedPrimitives(GLI_E_TriangleList, ulNbVertices, 0, ulNbVertices / 2);
         GLI_g_bLightingIsOff = FALSE;
         GLI_g_ulFirstSpriteVertex = GLI_g_ulNextSpriteVertex;
         if (((GLI_g_ulNextSpriteVertex + 4) & ~3) >= GLI_C_ulNbSpriteVertices)
@@ -698,7 +684,7 @@ void GLI_vDrawPlanarSprite(struct MTH3D_tdstVector_ *p_stCenter, MTH_tdxReal xSi
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xV = 0.0f;
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xV = 1.0f;
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xV = 1.0f;
-    GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
+    GLI_g_p_stDriver->bUnlockBuffer(GLI_g_p_stDynamicVertexBuffer);
     GLI_M_vResetTextureTransform();
     GLI_M_vDrawSpriteQuad();
 }
@@ -841,7 +827,7 @@ void GLI_vDrawOrientedSprite(struct MTH3D_tdstVector_ *p_stCenter, MTH_tdxReal x
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xV = 0.0f;
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xV = 1.0f;
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xV = 1.0f;
-    GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
+    GLI_g_p_stDriver->bUnlockBuffer(GLI_g_p_stDynamicVertexBuffer);
     GLI_M_vResetTextureTransform();
     GLI_M_vDrawSpriteQuad();
     GLI_g_bLightingIsOff = FALSE;
@@ -868,7 +854,7 @@ void GLI_vDrawQuad(struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xV = 0.0f;
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xV = 1.0f;
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xV = 1.0f;
-    GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
+    GLI_g_p_stDriver->bUnlockBuffer(GLI_g_p_stDynamicVertexBuffer);
     GLI_M_vResetTextureTransform();
     GLI_M_vDrawSpriteQuad();
 }
@@ -1039,11 +1025,11 @@ void GLI_vDrawWorldTwoTrianglesWithUVs(struct GLD_tdstViewportAttributes_ *p_stV
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xV = xV2;
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 4].xV = xV2;
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].xV = xV3;
-    GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
+    GLI_g_p_stDriver->bUnlockBuffer(GLI_g_p_stDynamicVertexBuffer);
     GLI_M_vResetTextureTransform();
-    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stDynamicVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
-    GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
-    GLI_g_p_stD3DDevice->lpVtbl->DrawPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, GLI_g_ulNextSpriteVertex, 2);
+    GLI_g_p_stDriver->vSetVertexStream(0, GLI_g_p_stDynamicVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
+    GLI_g_p_stDriver->vSetVertexFormat(GLI_C_ulSpriteVertexFormat);
+    GLI_g_p_stDriver->vDrawPrimitives(GLI_E_TriangleList, GLI_g_ulNextSpriteVertex, 2);
     GLI_g_ulNextSpriteVertex += 6;
     GLI_g_ulFirstSpriteVertex += 6;
 }
@@ -1077,7 +1063,7 @@ void GLI_vDraw2DSpriteWithUVWithOptimization(struct GLD_tdstViewportAttributes_ 
     GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xU = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xU = xU0;
     GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xV = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xV = xV1;
     GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xV = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xV = xV0;
-    GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
+    GLI_g_p_stDriver->bUnlockBuffer(GLI_g_a2_p_stScreenVertexBuffers[0]);
     GLI_M_vResetTextureTransform();
     lFogIsOn = GLI_BIG_GLOBALS->xFogIsOn;
     GLI_vFogOff();
@@ -1205,10 +1191,10 @@ void GLI_vDrawWorldSemiLookatSprite(struct MTH3D_tdstVector_ *p_stA, struct MTH3
         GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 11].xU = 0.0f;
         GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 11].xV = 1.0f;
         GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 11].ulColor = 0x00FFFFFF;
-        GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
-        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stDynamicVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
-        GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
-        GLI_g_p_stD3DDevice->lpVtbl->DrawPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, GLI_g_ulNextSpriteVertex, 4);
+        GLI_g_p_stDriver->bUnlockBuffer(GLI_g_p_stDynamicVertexBuffer);
+        GLI_g_p_stDriver->vSetVertexStream(0, GLI_g_p_stDynamicVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
+        GLI_g_p_stDriver->vSetVertexFormat(GLI_C_ulSpriteVertexFormat);
+        GLI_g_p_stDriver->vDrawPrimitives(GLI_E_TriangleList, GLI_g_ulNextSpriteVertex, 4);
         GLI_g_ulNextSpriteVertex += 12;
         GLI_g_ulFirstSpriteVertex += 12;
     }
@@ -1253,10 +1239,10 @@ void GLI_vDrawWorldSemiLookatSprite(struct MTH3D_tdstVector_ *p_stA, struct MTH3
         GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].xU = 0.0f;
         GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].xV = 1.0f;
         GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].ulColor = GLI_M_ulColorOfBytes((unsigned char)(long)(xAlphaB * 255.0f), 255, 255, 255);
-        GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
-        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stDynamicVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
-        GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
-        GLI_g_p_stD3DDevice->lpVtbl->DrawPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, GLI_g_ulNextSpriteVertex, 2);
+        GLI_g_p_stDriver->bUnlockBuffer(GLI_g_p_stDynamicVertexBuffer);
+        GLI_g_p_stDriver->vSetVertexStream(0, GLI_g_p_stDynamicVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
+        GLI_g_p_stDriver->vSetVertexFormat(GLI_C_ulSpriteVertexFormat);
+        GLI_g_p_stDriver->vDrawPrimitives(GLI_E_TriangleList, GLI_g_ulNextSpriteVertex, 2);
         GLI_g_ulNextSpriteVertex += 6;
         GLI_g_ulFirstSpriteVertex += 6;
     }
@@ -1346,10 +1332,10 @@ void GLI_vDrawWorldSemiLookatSpriteWithUVs(struct MTH3D_tdstVector_ *p_stA, stru
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].xU = xU0;
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].xV = xV1;
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 5].ulColor = 0xFFFFFFFF;
-    GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
-    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stDynamicVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
-    GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
-    GLI_g_p_stD3DDevice->lpVtbl->DrawPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, GLI_g_ulNextSpriteVertex, 2);
+    GLI_g_p_stDriver->bUnlockBuffer(GLI_g_p_stDynamicVertexBuffer);
+    GLI_g_p_stDriver->vSetVertexStream(0, GLI_g_p_stDynamicVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
+    GLI_g_p_stDriver->vSetVertexFormat(GLI_C_ulSpriteVertexFormat);
+    GLI_g_p_stDriver->vDrawPrimitives(GLI_E_TriangleList, GLI_g_ulNextSpriteVertex, 2);
     GLI_g_ulNextSpriteVertex += 6;
     GLI_g_ulFirstSpriteVertex += 6;
     GLI_BIG_GLOBALS->lDrawModeMask = lSavedMask;
@@ -1413,13 +1399,13 @@ void GLI_vDraw2DSpriteWithPercent(struct GLD_tdstViewportAttributes_ *p_stVpt, M
     GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xV = 1.0f;
     GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xV = 0.0f;
     GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xV = 0.0f;
-    GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
+    GLI_g_p_stDriver->bUnlockBuffer(GLI_g_a2_p_stScreenVertexBuffers[0]);
     xFogIsOn = GLI_BIG_GLOBALS->xFogIsOn;
     GLI_vFogOff();
-    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextScreenVertex);
-    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_a2_p_stScreenVertexBuffers[0], sizeof(struct GLI_tdstScreenVertex_));
-    GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
-    GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, 4, 0, 2);
+    GLI_g_p_stDriver->vSetIndices(GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextScreenVertex);
+    GLI_g_p_stDriver->vSetVertexStream(0, GLI_g_a2_p_stScreenVertexBuffers[0], sizeof(struct GLI_tdstScreenVertex_));
+    GLI_g_p_stDriver->vSetVertexFormat(GLI_C_ulScreenVertexFormat);
+    GLI_g_p_stDriver->vDrawIndexedPrimitives(GLI_E_TriangleList, 4, 0, 2);
     GLI_g_ulNextScreenVertex += 4;
     if (xFogIsOn == GLI_C_lFogOn)
         GLI_vFogOn();
@@ -1446,13 +1432,13 @@ void GLI_vDraw2DSpriteWithPercentAndUVs(struct GLD_tdstViewportAttributes_ *p_st
     GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xV = 1.0f - xVTop;
     GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xV = 1.0f - xVBottom;
     GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xV = 1.0f - xVBottom;
-    GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
+    GLI_g_p_stDriver->bUnlockBuffer(GLI_g_a2_p_stScreenVertexBuffers[0]);
     xFogIsOn = GLI_BIG_GLOBALS->xFogIsOn;
     GLI_vFogOff();
-    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextScreenVertex);
-    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_a2_p_stScreenVertexBuffers[0], sizeof(struct GLI_tdstScreenVertex_));
-    GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
-    GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, 4, 0, 2);
+    GLI_g_p_stDriver->vSetIndices(GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextScreenVertex);
+    GLI_g_p_stDriver->vSetVertexStream(0, GLI_g_a2_p_stScreenVertexBuffers[0], sizeof(struct GLI_tdstScreenVertex_));
+    GLI_g_p_stDriver->vSetVertexFormat(GLI_C_ulScreenVertexFormat);
+    GLI_g_p_stDriver->vDrawIndexedPrimitives(GLI_E_TriangleList, 4, 0, 2);
     GLI_g_ulNextScreenVertex += 4;
     if (xFogIsOn == GLI_C_lFogOn)
         GLI_vFogOn();
@@ -1490,7 +1476,7 @@ void GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(struct GLD_tdstViewportAttribut
     GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xV = 1.0f - xVTop;
     GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xV = 1.0f - xVBottom;
     GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xV = 1.0f - xVBottom;
-    GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
+    GLI_g_p_stDriver->bUnlockBuffer(GLI_g_a2_p_stScreenVertexBuffers[0]);
     xFogIsOn = GLI_BIG_GLOBALS->xFogIsOn;
     GLI_vFogOff();
     GLI_M_vDrawScreenQuad();
@@ -1516,7 +1502,7 @@ void GLI_vDraw2DRectangleWithColor(MTH_tdxReal xLeft, MTH_tdxReal xRight, MTH_td
     GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xV = 0.0f;
     GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xV = 1.0f;
     GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xV = 1.0f;
-    GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
+    GLI_g_p_stDriver->bUnlockBuffer(GLI_g_a2_p_stScreenVertexBuffers[0]);
     GLI_BIG_GLOBALS->hCurrentMaterial = hMaterial;
     GLI_vBeginDrawState();
     GLI_BIG_GLOBALS->p_stObj = NULL;
@@ -1581,13 +1567,13 @@ void GLI_vDrawScreenQuadWithUVs(float (*d_a4_xCorner)[4], float (*d_a2_xUV)[2])
     GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xV = d_a2_xUV[2][1];
     GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xU = d_a2_xUV[3][0];
     GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xV = d_a2_xUV[3][1];
-    GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
+    GLI_g_p_stDriver->bUnlockBuffer(GLI_g_a2_p_stScreenVertexBuffers[0]);
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, GLI_E_StateZWriteEnable, FALSE);
     GLI_M_vDrawScreenQuad();
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, GLI_E_StateZWriteEnable, TRUE);
     GLI_M_vLockScreenVertices(0);
     GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex].xZ = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 1].xZ = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 2].xZ = GLI_g_d_stScreenVertices[GLI_g_ulNextScreenVertex + 3].xZ = 0.0f;
-    GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
+    GLI_g_p_stDriver->bUnlockBuffer(GLI_g_a2_p_stScreenVertexBuffers[0]);
 }
 
 void GLI_vAddLifeBars(float PosRightX, float PosBottomY, float CirclePerCent, float CurrentLife, float MaxLife, float CenterIcon, struct GLI_tdstMaterial_ *pMat, float fAlpha)
@@ -1708,7 +1694,7 @@ void GLI_vDisplayLifeBars(void)
         fCos1 = (float)cos(fCurrAngle);
         fSin1 = (float)sin(fCurrAngle);
         p_stVertex = (struct GLI_tdstScreenVertex_ *)GLI_g_d_vLifeBarVertices;
-        if (FAILED(GLI_g_a2_p_stScreenVertexBuffers[1]->lpVtbl->Lock(GLI_g_a2_p_stScreenVertexBuffers[1], 0, 0, (BYTE **)&GLI_g_d_vLifeBarVertices, D3DLOCK_DISCARD)))
+        if ((GLI_g_d_vLifeBarVertices = GLI_g_p_stDriver->p_vLockBuffer(GLI_g_a2_p_stScreenVertexBuffers[1], 0, 0, GLI_E_LockDiscard)) == NULL)
         {
             GLI_g_d_vLifeBarVertices = NULL;
             return;
@@ -1754,10 +1740,10 @@ void GLI_vDisplayLifeBars(void)
             p_stVertex++;
             ulNbTriangles++;
         }
-        GLI_g_a2_p_stScreenVertexBuffers[1]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[1]);
-        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_a2_p_stScreenVertexBuffers[1], sizeof(struct GLI_tdstScreenVertex_));
-        GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
-        GLI_g_p_stD3DDevice->lpVtbl->DrawPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLEFAN, 0, ulNbTriangles);
+        GLI_g_p_stDriver->bUnlockBuffer(GLI_g_a2_p_stScreenVertexBuffers[1]);
+        GLI_g_p_stDriver->vSetVertexStream(0, GLI_g_a2_p_stScreenVertexBuffers[1], sizeof(struct GLI_tdstScreenVertex_));
+        GLI_g_p_stDriver->vSetVertexFormat(GLI_C_ulScreenVertexFormat);
+        GLI_g_p_stDriver->vDrawPrimitives(GLI_E_TriangleFan, 0, ulNbTriangles);
     }
 
     GLI_M_vLockScreenVertices(ulNbVertices);
@@ -1861,11 +1847,11 @@ void GLI_vDisplayLifeBars(void)
         p_stVertex->xV = LB_Icon[1];
         p_stVertex++;
     }
-    GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
-    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextScreenVertex);
-    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_a2_p_stScreenVertexBuffers[0], sizeof(struct GLI_tdstScreenVertex_));
-    GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
-    GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, ulNbVertices, 0, ulNbVertices / 2);
+    GLI_g_p_stDriver->bUnlockBuffer(GLI_g_a2_p_stScreenVertexBuffers[0]);
+    GLI_g_p_stDriver->vSetIndices(GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextScreenVertex);
+    GLI_g_p_stDriver->vSetVertexStream(0, GLI_g_a2_p_stScreenVertexBuffers[0], sizeof(struct GLI_tdstScreenVertex_));
+    GLI_g_p_stDriver->vSetVertexFormat(GLI_C_ulScreenVertexFormat);
+    GLI_g_p_stDriver->vDrawIndexedPrimitives(GLI_E_TriangleList, ulNbVertices, 0, ulNbVertices / 2);
     GLI_g_ulNextScreenVertex += 16;
 
     ulNbLifeVertices = 0;
@@ -1971,13 +1957,13 @@ void GLI_vDisplayLifeBars(void)
         p_stVertex->xV = LB_BarLeft[1];
         p_stVertex++;
     }
-    GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
+    GLI_g_p_stDriver->bUnlockBuffer(GLI_g_a2_p_stScreenVertexBuffers[0]);
     if (ulNbLifeVertices)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextScreenVertex);
-        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_a2_p_stScreenVertexBuffers[0], sizeof(struct GLI_tdstScreenVertex_));
-        GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
-        GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, ulNbLifeVertices, 0, ulNbLifeVertices / 2);
+        GLI_g_p_stDriver->vSetIndices(GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextScreenVertex);
+        GLI_g_p_stDriver->vSetVertexStream(0, GLI_g_a2_p_stScreenVertexBuffers[0], sizeof(struct GLI_tdstScreenVertex_));
+        GLI_g_p_stDriver->vSetVertexFormat(GLI_C_ulScreenVertexFormat);
+        GLI_g_p_stDriver->vDrawIndexedPrimitives(GLI_E_TriangleList, ulNbLifeVertices, 0, ulNbLifeVertices / 2);
     }
     GLI_g_ulNextScreenVertex += ulNbLifeVertices;
     if (bFogIsOn == TRUE)
@@ -2133,11 +2119,11 @@ void GLI_vDisplayBigBossLifeBars(void)
         p_stVertex->xV = BBLB_Icones[iCurrentIcon][1];
         p_stVertex++;
     }
-    GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
-    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextScreenVertex);
-    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_a2_p_stScreenVertexBuffers[0], sizeof(struct GLI_tdstScreenVertex_));
-    GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
-    GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, ulNbVertices, 0, ulNbVertices / 2);
+    GLI_g_p_stDriver->bUnlockBuffer(GLI_g_a2_p_stScreenVertexBuffers[0]);
+    GLI_g_p_stDriver->vSetIndices(GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextScreenVertex);
+    GLI_g_p_stDriver->vSetVertexStream(0, GLI_g_a2_p_stScreenVertexBuffers[0], sizeof(struct GLI_tdstScreenVertex_));
+    GLI_g_p_stDriver->vSetVertexFormat(GLI_C_ulScreenVertexFormat);
+    GLI_g_p_stDriver->vDrawIndexedPrimitives(GLI_E_TriangleList, ulNbVertices, 0, ulNbVertices / 2);
     GLI_g_ulNextScreenVertex += ulNbVertices;
 
     ulNbLifeVertices = 0;
@@ -2243,13 +2229,13 @@ void GLI_vDisplayBigBossLifeBars(void)
         p_stVertex->xV = BBLB_BarLeft[1];
         p_stVertex++;
     }
-    GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
+    GLI_g_p_stDriver->bUnlockBuffer(GLI_g_a2_p_stScreenVertexBuffers[0]);
     if (ulNbLifeVertices)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextScreenVertex);
-        GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_a2_p_stScreenVertexBuffers[0], sizeof(struct GLI_tdstScreenVertex_));
-        GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
-        GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, ulNbLifeVertices, 0, ulNbLifeVertices / 2);
+        GLI_g_p_stDriver->vSetIndices(GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextScreenVertex);
+        GLI_g_p_stDriver->vSetVertexStream(0, GLI_g_a2_p_stScreenVertexBuffers[0], sizeof(struct GLI_tdstScreenVertex_));
+        GLI_g_p_stDriver->vSetVertexFormat(GLI_C_ulScreenVertexFormat);
+        GLI_g_p_stDriver->vDrawIndexedPrimitives(GLI_E_TriangleList, ulNbLifeVertices, 0, ulNbLifeVertices / 2);
     }
     GLI_g_ulNextScreenVertex += ulNbLifeVertices;
     if (bFogIsOn == TRUE)
@@ -2335,7 +2321,7 @@ void GLI_vDrawWorldOrthoPlanarOrientedSprite(struct MTH3D_tdstVector_ *p_stCente
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].xV = 0.0f;
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].xV = 1.0f;
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].xV = 1.0f;
-    GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
+    GLI_g_p_stDriver->bUnlockBuffer(GLI_g_p_stDynamicVertexBuffer);
     GLI_M_vResetTextureTransform();
     GLI_M_vDrawSpriteQuad();
     GLI_BIG_GLOBALS->lDrawModeMask = lDrawModeMask;
@@ -2409,10 +2395,10 @@ void GLI_vDrawFade(struct GLD_tdstViewportAttributes_ *p_stVpt)
             p_stVertex->xY = (float)p_stVpt->dwHeight;
             p_stVertex->xZ = 0.0f;
             p_stVertex->ulColor = GLI_g_ulFadeColor;
-            GLI_g_a2_p_stScreenVertexBuffers[0]->lpVtbl->Unlock(GLI_g_a2_p_stScreenVertexBuffers[0]);
-            GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextScreenVertex);
-            GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_a2_p_stScreenVertexBuffers[0], sizeof(struct GLI_tdstScreenVertex_));
-            GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1);
+            GLI_g_p_stDriver->bUnlockBuffer(GLI_g_a2_p_stScreenVertexBuffers[0]);
+            GLI_g_p_stDriver->vSetIndices(GLI_g_p_stQuadIndexBuffer, GLI_g_ulNextScreenVertex);
+            GLI_g_p_stDriver->vSetVertexStream(0, GLI_g_a2_p_stScreenVertexBuffers[0], sizeof(struct GLI_tdstScreenVertex_));
+            GLI_g_p_stDriver->vSetVertexFormat(GLI_C_ulScreenVertexFormat);
             GLI_vFogOff();
             if (GLI_g_a_stTextureStages[0].p_stTexture != NULL)
             {
@@ -2435,7 +2421,7 @@ void GLI_vDrawFade(struct GLD_tdstViewportAttributes_ *p_stVpt)
             GLI_M_vSetRenderState(GLI_g_stRenderStates.ulSrcBlend, GLI_E_StateSrcBlend, GLI_E_BlendSrcAlpha);
             GLI_M_vSetRenderState(GLI_g_stRenderStates.ulDestBlend, GLI_E_StateDestBlend, GLI_E_BlendInvSrcAlpha);
             GLI_M_vResetTextureTransform();
-            GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, 4, 0, 2);
+            GLI_g_p_stDriver->vDrawIndexedPrimitives(GLI_E_TriangleList, 4, 0, 2);
             GLI_g_ulNextScreenVertex += 4;
         }
         else if (GLI_g_xFadeAlpha != 0.0f)
@@ -2454,28 +2440,7 @@ void GLI_vReleaseColorBuffers(void)
         return;
     for (i = 0; i < GLI_g_lNbColorBuffers; i++)        /* FIX(BUGS.md#44) */
     {
-        while (GLI_g_a5_a2_p_stColorBuffers[i][GLI_g_cCurrentVertexBuffers]->lpVtbl->Release(GLI_g_a5_a2_p_stColorBuffers[i][GLI_g_cCurrentVertexBuffers]) != 0)
-            ;
-    }
-}
-
-void GLI_vCreateVertexShader(DWORD *d_ulDeclaration, long lNb)
-{
-    DWORD a10_ulDeclaration[10];
-    HRESULT hResult;
-    long i;
-
-    if (GLI_g_ulVertexShader == 0)
-    {
-        a10_ulDeclaration[0] = D3DVSD_STREAM(0);
-        for (i = 1; i < lNb + 1; i++)
-            a10_ulDeclaration[i] = d_ulDeclaration[i - 1];
-        a10_ulDeclaration[lNb + 1] = D3DVSD_STREAM(1);
-        a10_ulDeclaration[lNb + 2] = D3DVSD_REG(D3DVSDE_DIFFUSE, D3DVSDT_D3DCOLOR);
-        a10_ulDeclaration[lNb + 3] = D3DVSD_END();
-        hResult = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexShader(GLI_g_p_stD3DDevice, a10_ulDeclaration, NULL, &GLI_g_ulVertexShader, 0);
-        if (hResult < 0)
-            GLI_vReportD3DError(hResult);
+        GLI_g_p_stDriver->vReleaseBuffer(GLI_g_a5_a2_p_stColorBuffers[i][GLI_g_cCurrentVertexBuffers]);
     }
 }
 
@@ -2483,7 +2448,7 @@ void GLI_vDeleteVertexShader(void)
 {
     if (GLI_g_ulVertexShader)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->DeleteVertexShader(GLI_g_p_stD3DDevice, GLI_g_ulVertexShader);
+        GLI_g_p_stDriver->vDeleteVertexFormat(GLI_g_ulVertexShader);
         GLI_g_ulVertexShader = 0;
     }
 }
@@ -2555,11 +2520,6 @@ long GLI_lHasObjectOnlyTriangles(struct GEO_tdstGeometricObject_ *p_stObj)
     return 1;
 }
 
-#define D3DVSDT_FLOAT2      0x01
-#define D3DVSDT_FLOAT3      0x02
-#define D3DVSDE_POSITION    0
-#define D3DVSDE_NORMAL      3
-#define D3DVSDE_TEXCOORD0   7
 #define C_lMaxObjectUVLayers 4
 unsigned long GLI_ulComputeNbVerticesOfElement(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
 
@@ -2572,41 +2532,23 @@ long GLI_lCreateObjectVertexBuffers(ACP_tdxHandleOfObject *d_hObjects, void **d_
     unsigned long a2_ulNbVertices[2] = { 0, 0 };
     long bRadiosity = FALSE;
     long lUVSize = 0;
-    long lNbDeclarations = 0;
     long lSize, lNb;
     unsigned long ulNbPoints;
     long i, j;
     short xStage;
-    HRESULT hr;
-    D3DVERTEXBUFFER_DESC stDesc, stColorDesc;
-    DWORD a7_ulDeclaration[7];
+    unsigned long ulFVF, ulSize;
     struct GEO_tdstGeometricObject_ *p_stObj;
     struct GEO_tdstElementIndexedTriangles_ *p_stElement;
 
     if (!GLI_g_stCaps.ulMaxStreams)
         return 0;
     GLI_g_lNbFloatsPerVertex = 0;
-    stDesc.Usage = D3DUSAGE_DYNAMIC;
-    if (!GLI_bIsTnL())
-        stDesc.Usage |= D3DUSAGE_SOFTWAREPROCESSING;
-    stColorDesc.Usage = D3DUSAGE_DYNAMIC;
-    if (!GLI_bIsTnL())
-        stColorDesc.Usage |= D3DUSAGE_SOFTWAREPROCESSING;
-    stColorDesc.Size = 0;
-    stDesc.FVF = D3DFVF_XYZ | D3DFVF_NORMAL;
+    ulFVF = GLI_E_VertexPosition | GLI_E_VertexNormal;
     GLI_g_lNbFloatsPerVertex += 6;
     if (g_ucCreatesBuffersOfFamilies)
         GLI_g_lColorsHaveOwnStream = FALSE;
     else
-    {
         GLI_g_lColorsHaveOwnStream = GLI_bHaveObjectsVertexTransparency(d_hObjects, lNbObjects);
-        if (GLI_g_lColorsHaveOwnStream)
-        {
-            a7_ulDeclaration[0] = D3DVSD_REG(D3DVSDE_POSITION, D3DVSDT_FLOAT3);
-            a7_ulDeclaration[1] = D3DVSD_REG(D3DVSDE_NORMAL, D3DVSDT_FLOAT3);
-            lNbDeclarations = 2;
-        }
-    }
     for (i = 0; i < lNbObjects; i++)
     {
         void *hRadiosity = d_hRadiosities[i];
@@ -2669,11 +2611,7 @@ long GLI_lCreateObjectVertexBuffers(ACP_tdxHandleOfObject *d_hObjects, void **d_
     else
         Erm_fn_vShowError("ERROR", "The deformable objects have more uv layers than the objects of the map");
     if (lNbUV <= C_lMaxObjectUVLayers)
-    {
-        stDesc.FVF |= lNbUV << D3DFVF_TEXCOUNT_SHIFT;
-        for (i = 0; i < lNbUV; i++)
-            a7_ulDeclaration[lNbDeclarations++] = D3DVSD_REG(D3DVSDE_TEXCOORD0 + i, D3DVSDT_FLOAT2);
-    }
+        ulFVF |= lNbUV << GLI_C_ulVertexTexCountShift;
     lSize = 0;
     for (xStage = 0; xStage < lNbUV; xStage++)
         lSize += 2;
@@ -2684,7 +2622,7 @@ long GLI_lCreateObjectVertexBuffers(ACP_tdxHandleOfObject *d_hObjects, void **d_
     else
     {
         if (bRadiosity)
-            stDesc.FVF |= D3DFVF_DIFFUSE;
+            ulFVF |= GLI_E_VertexColor;
         GLI_g_lNbFloatsPerVertex += lUVSize + bRadiosity;
     }
     for (i = 0; i < lNbObjects; i++)
@@ -2730,20 +2668,17 @@ long GLI_lCreateObjectVertexBuffers(ACP_tdxHandleOfObject *d_hObjects, void **d_
     }
     for (i = 0; i < lNbBuffers; i++)
     {
-        stDesc.Size = a2_ulNbVertices[i] * GLI_g_lNbFloatsPerVertex * 4;
-        if (stDesc.Size == 0)
+        ulSize = a2_ulNbVertices[i] * GLI_g_lNbFloatsPerVertex * 4;
+        if (ulSize == 0)
             break;
         GLI_g_a2_ulMaxObjectVertices[i] = a2_ulNbVertices[i];
-        if (GLI_g_lColorsHaveOwnStream)
-            stColorDesc.Size = a2_ulNbVertices[i] * 4;
         while (GLI_g_ucVertexBufferLockFlags & GLI_C_ucBuffersWait)
             ;
         GLI_g_ucVertexBufferLockFlags |= GLI_C_ucBuffersInUse;
-        hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, stDesc.Size, stDesc.Usage, stDesc.FVF, D3DPOOL_DEFAULT, &GLI_g_a2_p_stObjectVertexBuffers[i]);
-        if (FAILED(hr))
+        GLI_g_a2_p_stObjectVertexBuffers[i] = GLI_g_p_stDriver->p_stCreateVertexBuffer(ulSize, ulFVF, TRUE);
+        if (GLI_g_a2_p_stObjectVertexBuffers[i] == NULL)
         {
             GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
-            GLI_vReportD3DError(hr);
             return 0;
         }
         if (g_ucCreatesBuffersOfFamilies)
@@ -2757,13 +2692,13 @@ long GLI_lCreateObjectVertexBuffers(ACP_tdxHandleOfObject *d_hObjects, void **d_
                     GAM_fn_vSetEngineInFixMode();
                     bWasInLevelMode = TRUE;
                 }
-                GLI_g_a2_p_vVertexCopies[i] = HMU_fn_p_vMalloc(stDesc.Size, 1);
+                GLI_g_a2_p_vVertexCopies[i] = HMU_fn_p_vMalloc(ulSize, 1);
                 if (bWasInLevelMode)
                     GAM_fn_vSetEngineInLevelMode();
             }
             else
-                GLI_g_a2_p_vVertexCopies[i] = HMU_fn_p_vMalloc(stDesc.Size, 1);
-            GLI_g_a2_ulVertexCopySizes[i] = stDesc.Size;
+                GLI_g_a2_p_vVertexCopies[i] = HMU_fn_p_vMalloc(ulSize, 1);
+            GLI_g_a2_ulVertexCopySizes[i] = ulSize;
         }
         else
             GLI_g_a2_p_vVertexCopies[i] = NULL;
@@ -2771,11 +2706,10 @@ long GLI_lCreateObjectVertexBuffers(ACP_tdxHandleOfObject *d_hObjects, void **d_
         {
             for (j = 0; j < GLI_g_lNbColorBuffers; j++)
             {
-                hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, stColorDesc.Size, stColorDesc.Usage, 0, D3DPOOL_DEFAULT, &GLI_g_a5_a2_p_stColorBuffers[j][i]);
-                if (FAILED(hr))
+                GLI_g_a5_a2_p_stColorBuffers[j][i] = GLI_g_p_stDriver->p_stCreateVertexBuffer(a2_ulNbVertices[i] * 4, 0, TRUE);
+                if (GLI_g_a5_a2_p_stColorBuffers[j][i] == NULL)
                 {
                     GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
-                    GLI_vReportD3DError(hr);
                     return 0;
                 }
             }
@@ -2783,7 +2717,7 @@ long GLI_lCreateObjectVertexBuffers(ACP_tdxHandleOfObject *d_hObjects, void **d_
                 GLI_g_a5_a2_p_stColorBuffers[j][i] = NULL;
         }
     }
-    GLI_g_ulObjectFVF = stDesc.FVF;
+    GLI_g_ulObjectFVF = ulFVF;
     GLI_g_lNbObjectFloats = 0;
     GLI_g_ulNbObjectVertices = 0;
     GLI_g_cCurrentVertexBuffers = 0;
@@ -2791,7 +2725,7 @@ long GLI_lCreateObjectVertexBuffers(ACP_tdxHandleOfObject *d_hObjects, void **d_
     if (GLI_g_lColorsHaveOwnStream)
     {
         GLI_vDeleteVertexShader();
-        GLI_vCreateVertexShader(a7_ulDeclaration, lNbDeclarations);
+        GLI_g_ulVertexShader = GLI_g_p_stDriver->ulCreateVertexFormat(ulFVF | GLI_E_VertexColorInStream1);
     }
     return 1;
 }
@@ -2799,8 +2733,7 @@ long GLI_lCreateObjectVertexBuffers(ACP_tdxHandleOfObject *d_hObjects, void **d_
 void GLI_vCopyObjectVertexBuffers(void)
 {
     long  i;
-    BYTE *p_ucVertex;
-    HRESULT hr;
+    void *p_vVertex;
 
     if (GLI_g_a2_p_stObjectVertexBuffers[GLI_g_cCurrentVertexBuffers])
     {
@@ -2808,13 +2741,11 @@ void GLI_vCopyObjectVertexBuffers(void)
         {
             if (GLI_g_a2_p_vVertexCopies[i])
             {
-                hr = GLI_g_a2_p_stObjectVertexBuffers[i]->lpVtbl->Lock(GLI_g_a2_p_stObjectVertexBuffers[i], 0, 0, &p_ucVertex, D3DLOCK_DISCARD);
-                if (FAILED(hr))
-                    GLI_vReportD3DError(hr);
-                memcpy(GLI_g_a2_p_vVertexCopies[i], p_ucVertex, GLI_g_a2_ulVertexCopySizes[i]);
-                hr = GLI_g_a2_p_stObjectVertexBuffers[i]->lpVtbl->Unlock(GLI_g_a2_p_stObjectVertexBuffers[i]);
-                if (FAILED(hr))
-                    GLI_vReportD3DError(hr);
+                p_vVertex = GLI_g_p_stDriver->p_vLockBuffer(GLI_g_a2_p_stObjectVertexBuffers[i], 0, 0, GLI_E_LockDiscard);
+                if (p_vVertex == NULL)
+                    continue;
+                memcpy(GLI_g_a2_p_vVertexCopies[i], p_vVertex, GLI_g_a2_ulVertexCopySizes[i]);
+                GLI_g_p_stDriver->bUnlockBuffer(GLI_g_a2_p_stObjectVertexBuffers[i]);
             }
         }
     }

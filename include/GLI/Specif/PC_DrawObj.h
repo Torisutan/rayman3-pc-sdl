@@ -24,7 +24,7 @@ struct MTH3D_tdstVector_;
 #define GLI_M_vLockSpriteVertices(_lNb) \
     if (((GLI_g_ulNextSpriteVertex + (_lNb)) & ~3) <= GLI_C_ulNbSpriteVertices) \
     { \
-        if (FAILED(GLI_g_p_stDynamicVertexBuffer->lpVtbl->Lock(GLI_g_p_stDynamicVertexBuffer, 0, 0, (BYTE **)&GLI_g_d_stSpriteVertices, D3DLOCK_NOOVERWRITE))) \
+        if ((GLI_g_d_stSpriteVertices = GLI_g_p_stDriver->p_vLockBuffer(GLI_g_p_stDynamicVertexBuffer, 0, 0, GLI_E_LockNoOverwrite)) == NULL) \
         { \
             GLI_g_d_stSpriteVertices = NULL; \
             return; \
@@ -33,7 +33,7 @@ struct MTH3D_tdstVector_;
     else \
     { \
         GLI_g_lCurrentVertexBuffer = 1 - GLI_g_lCurrentVertexBuffer; \
-        if (FAILED(GLI_g_p_stDynamicVertexBuffer->lpVtbl->Lock(GLI_g_p_stDynamicVertexBuffer, 0, 0, (BYTE **)&GLI_g_d_stSpriteVertices, D3DLOCK_DISCARD))) \
+        if ((GLI_g_d_stSpriteVertices = GLI_g_p_stDriver->p_vLockBuffer(GLI_g_p_stDynamicVertexBuffer, 0, 0, GLI_E_LockDiscard)) == NULL) \
         { \
             GLI_g_d_stSpriteVertices = NULL; \
             return; \
@@ -82,8 +82,8 @@ struct GLI_tdstDrawMatrix_
 
 extern GLI_tdstSpriteVertex *GLI_g_d_stSpriteVertices;
 extern unsigned long GLI_g_ulNbQuadVertices;
-extern IDirect3DVertexBuffer8 *GLI_g_p_stQuadVertexBuffer;
-extern IDirect3DIndexBuffer8 *GLI_g_p_stQuadIndexBuffer;
+extern struct GLI_tdstDriverBuffer_ *GLI_g_p_stQuadVertexBuffer;
+extern struct GLI_tdstDriverBuffer_ *GLI_g_p_stQuadIndexBuffer;
 
 void GLI_vLockSpriteVertices(unsigned long ulNbVertices);
 void GLI_vResetDelayedSprites(void);
@@ -125,7 +125,7 @@ void GLI_vDrawSpriteList(struct GLI_tdstDrawSpriteList_ *p_stList);
 long GLI_lCreateObjectVertexBuffers(ACP_tdxHandleOfObject *d_hObjects, void **d_hRadiosities, void **d_pvTransitions, long lNbObjects, void *pvTransition, long lDeformed);
 extern ACP_tdxBool GLI_g_bLightingIsOff;
 extern long GLI_g_lCurrentVertexBuffer;
-extern IDirect3DVertexBuffer8 * GLI_g_p_stDynamicVertexBuffer;
+extern struct GLI_tdstDriverBuffer_ *GLI_g_p_stDynamicVertexBuffer;
 extern unsigned long GLI_g_ulNextSpriteVertex;
 extern unsigned long GLI_g_ulFirstSpriteVertex;
 
@@ -138,6 +138,7 @@ typedef struct GLI_tdstScreenVertex_ {
     MTH_tdxReal xU;
     MTH_tdxReal xV;
 } GLI_tdstScreenVertex;
+#define GLI_C_ulScreenVertexFormat (GLI_E_VertexScreenPosition | GLI_E_VertexColor | GLI_E_VertexTex1)
 
 typedef struct LifeBarStruct_ {
     float PosRightX;

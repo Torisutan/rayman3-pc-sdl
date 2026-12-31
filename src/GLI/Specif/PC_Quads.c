@@ -72,8 +72,8 @@
 #define C_HatchBufferHeader         4         /* in longs */
 
 unsigned long            GLI_g_ulNbQuadVertices;
-IDirect3DVertexBuffer8  *GLI_g_p_stQuadVertexBuffer;
-IDirect3DIndexBuffer8   *GLI_g_p_stQuadIndexBuffer;
+struct GLI_tdstDriverBuffer_ *GLI_g_p_stQuadVertexBuffer;
+struct GLI_tdstDriverBuffer_ *GLI_g_p_stQuadIndexBuffer;
 ACP_tdxHandleOfMaterial GLI_g_hQuadMaterial;
 GLI_tdstSpriteVertex    *GLI_g_p_stQuadVertex;
 GLI_tdstSpriteVertex    *GLI_g_p_stQuadVertices;
@@ -85,12 +85,12 @@ struct GLD_tdstViewportAttributes_ *GLI_g_p_stCurrentViewport;
 /* draws the quads of a full buffer and opens it again */
 static __inline void GLI_vFlushQuads(void)
 {
-    GLI_g_p_stQuadVertexBuffer->lpVtbl->Unlock(GLI_g_p_stQuadVertexBuffer);
-    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, GLI_g_p_stQuadVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
-    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, GLI_g_p_stQuadIndexBuffer, 0);
-    GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1);
-    GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLELIST, 0, GLI_g_ulNbQuadVertices, 0, GLI_g_ulNbQuadVertices >> 1);
-    if (FAILED(GLI_g_p_stQuadVertexBuffer->lpVtbl->Lock(GLI_g_p_stQuadVertexBuffer, 0, 0, (BYTE **)&GLI_g_p_stQuadVertices, D3DLOCK_DISCARD)))
+    GLI_g_p_stDriver->bUnlockBuffer(GLI_g_p_stQuadVertexBuffer);
+    GLI_g_p_stDriver->vSetVertexStream(0, GLI_g_p_stQuadVertexBuffer, sizeof(struct GLI_tdstSpriteVertex_));
+    GLI_g_p_stDriver->vSetIndices(GLI_g_p_stQuadIndexBuffer, 0);
+    GLI_g_p_stDriver->vSetVertexFormat(GLI_C_ulSpriteVertexFormat);
+    GLI_g_p_stDriver->vDrawIndexedPrimitives(GLI_E_TriangleList, GLI_g_ulNbQuadVertices, 0, GLI_g_ulNbQuadVertices >> 1);
+    if ((GLI_g_p_stQuadVertices = GLI_g_p_stDriver->p_vLockBuffer(GLI_g_p_stQuadVertexBuffer, 0, 0, GLI_E_LockDiscard)) == NULL)
         GLI_g_p_stQuadVertices = NULL;
     GLI_g_p_stQuadVertex = GLI_g_p_stQuadVertices;
     GLI_g_ulNbQuadVertices = 0;
@@ -150,7 +150,7 @@ void GLI_vStartDrawingHatchSprites(MTH_tdxReal xSizeX, MTH_tdxReal xSizeY, struc
     GLI_g_stYVect.xX = stInverse.stTransformMatrix.stCol_1.xX * xSizeY;
     GLI_g_stYVect.xY = stInverse.stTransformMatrix.stCol_1.xY * xSizeY;
     GLI_g_stYVect.xZ = stInverse.stTransformMatrix.stCol_1.xZ * xSizeY;
-    if (GLI_g_p_stQuadVertexBuffer != NULL && SUCCEEDED(GLI_g_p_stQuadVertexBuffer->lpVtbl->Lock(GLI_g_p_stQuadVertexBuffer, 0, 0, (BYTE **)&GLI_g_p_stQuadVertices, D3DLOCK_DISCARD)))
+    if (GLI_g_p_stQuadVertexBuffer != NULL && ((GLI_g_p_stQuadVertices = GLI_g_p_stDriver->p_vLockBuffer(GLI_g_p_stQuadVertexBuffer, 0, 0, GLI_E_LockDiscard)) != NULL))
         GLI_g_p_stQuadVertex = GLI_g_p_stQuadVertices;
     else
         GLI_g_p_stQuadVertices = NULL;
@@ -659,56 +659,27 @@ void GLI_vDrawHatchedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
     GLI_g_bLightingIsOff = FALSE;
 }
 
-IDirect3DVertexBuffer8 *GLI_p_stCreateQuadVertexBuffer(long lNbVertices)
+struct GLI_tdstDriverBuffer_ *GLI_p_stCreateQuadVertexBuffer(long lNbVertices)
 {
-    IDirect3DVertexBuffer8 *p_stVertexBuffer;
-    struct _D3DVERTEXBUFFER_DESC stDesc;
-    HRESULT hr;
-
-    stDesc.Usage = D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY;
-    if (!GLI_bIsTnL())
-        stDesc.Usage = D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY | D3DUSAGE_SOFTWAREPROCESSING;
-    stDesc.Size = lNbVertices * sizeof(struct GLI_tdstSpriteVertex_);
-    stDesc.FVF = D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1;
-    stDesc.Pool = D3DPOOL_DEFAULT;
-    hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, stDesc.Size, stDesc.Usage, stDesc.FVF, stDesc.Pool, &p_stVertexBuffer);
-    if (FAILED(hr))
-    {
-        GLI_vReportD3DError(hr);
-        return NULL;
-    }
-    return p_stVertexBuffer;
+    return GLI_g_p_stDriver->p_stCreateVertexBuffer(lNbVertices * sizeof(struct GLI_tdstSpriteVertex_), GLI_C_ulSpriteVertexFormat, FALSE);
 }
 
-IDirect3DIndexBuffer8 *GLI_p_stCreateQuadIndexBuffer(long lNbQuads)
+struct GLI_tdstDriverBuffer_ *GLI_p_stCreateQuadIndexBuffer(long lNbQuads)
 {
-    IDirect3DIndexBuffer8 *p_stIndexBuffer;
-    unsigned short *p_uwIndex = NULL;
-    struct _D3DINDEXBUFFER_DESC stDesc;
+    struct GLI_tdstDriverBuffer_ *p_stIndexBuffer;
+    unsigned short *p_uwIndex;
     unsigned long ulNbVertices;
     unsigned long i;
-    HRESULT hr;
 
     ulNbVertices = lNbQuads * 4;
-    stDesc.Usage = D3DUSAGE_DYNAMIC;
-    if (!GLI_bIsTnL())
-        stDesc.Usage = D3DUSAGE_DYNAMIC | D3DUSAGE_SOFTWAREPROCESSING;
-    stDesc.Format = D3DFMT_INDEX16;
-    stDesc.Pool = D3DPOOL_SYSTEMMEM;
-    stDesc.Size = ulNbVertices * 6 / 4 * sizeof(short);
-    hr = GLI_g_p_stD3DDevice->lpVtbl->CreateIndexBuffer(GLI_g_p_stD3DDevice, stDesc.Size, stDesc.Usage, stDesc.Format, stDesc.Pool, &p_stIndexBuffer);
-    if (FAILED(hr))
+    p_stIndexBuffer = GLI_g_p_stDriver->p_stCreateIndexBuffer(ulNbVertices * 6 / 4 * sizeof(short), TRUE);
+    if (p_stIndexBuffer == NULL)
+        return NULL;
+    if ((p_uwIndex = GLI_g_p_stDriver->p_vLockBuffer(p_stIndexBuffer, 0, 0, GLI_E_LockDiscard)) == NULL)
     {
-        GLI_vReportD3DError(hr);
+        GLI_g_p_stDriver->vReleaseBuffer(p_stIndexBuffer);
         return NULL;
     }
-    if (FAILED(p_stIndexBuffer->lpVtbl->Lock(p_stIndexBuffer, 0, 0, (BYTE **)&p_uwIndex, D3DLOCK_DISCARD)))
-    {
-        p_stIndexBuffer->lpVtbl->Release(p_stIndexBuffer);
-        return NULL;
-    }
-    if (p_uwIndex == NULL)
-        return NULL;
     for (i = 0; i < ulNbVertices * 6 / 24; i++)
     {
         p_uwIndex[i * 6] = (unsigned short)(i * 4);
@@ -718,9 +689,9 @@ IDirect3DIndexBuffer8 *GLI_p_stCreateQuadIndexBuffer(long lNbQuads)
         p_uwIndex[i * 6 + 4] = (unsigned short)(i * 4 + 2);
         p_uwIndex[i * 6 + 5] = (unsigned short)(i * 4 + 3);
     }
-    if (FAILED(p_stIndexBuffer->lpVtbl->Unlock(p_stIndexBuffer)))
+    if (!GLI_g_p_stDriver->bUnlockBuffer(p_stIndexBuffer))
     {
-        p_stIndexBuffer->lpVtbl->Release(p_stIndexBuffer);
+        GLI_g_p_stDriver->vReleaseBuffer(p_stIndexBuffer);
         return NULL;
     }
     return p_stIndexBuffer;

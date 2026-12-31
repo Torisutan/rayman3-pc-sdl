@@ -277,6 +277,145 @@ static struct GLI_tdstPicture_ *fn_p_stGetShownPicture(void)
     return p_stPicture;
 }
 
+/* the buffer of the table is Direct3D's own. The interfaces of both kinds have the same entries in the same order. */
+#define fn_p_stBuffer(p_stBuffer) ((IDirect3DVertexBuffer8 *)(p_stBuffer))
+
+static struct GLI_tdstDriverBuffer_ *fn_p_stCreateVertexBuffer(unsigned long ulSize, unsigned long ulFormat, ACP_tdxBool bCanBeRead)
+{
+    IDirect3DVertexBuffer8 *p_stBuffer;
+    unsigned long ulUsage = D3DUSAGE_DYNAMIC;
+    HRESULT hr;
+
+    if (!GLI_bIsTnL())
+        ulUsage |= D3DUSAGE_SOFTWAREPROCESSING;
+    if (!bCanBeRead)
+        ulUsage |= D3DUSAGE_WRITEONLY;
+    hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, ulSize, ulUsage, ulFormat, D3DPOOL_DEFAULT, &p_stBuffer);
+    if (FAILED(hr))
+    {
+        GLI_vReportD3DError(hr);
+        return NULL;
+    }
+    return (struct GLI_tdstDriverBuffer_ *)p_stBuffer;
+}
+
+static struct GLI_tdstDriverBuffer_ *fn_p_stCreateIndexBuffer(unsigned long ulSize, ACP_tdxBool bCanBeRead)
+{
+    IDirect3DIndexBuffer8 *p_stBuffer;
+    unsigned long ulUsage = D3DUSAGE_WRITEONLY;
+    HRESULT hr;
+
+    if (bCanBeRead)
+    {
+        ulUsage = D3DUSAGE_DYNAMIC;
+        if (!GLI_bIsTnL())
+            ulUsage |= D3DUSAGE_SOFTWAREPROCESSING;
+    }
+    hr = GLI_g_p_stD3DDevice->lpVtbl->CreateIndexBuffer(GLI_g_p_stD3DDevice, ulSize, ulUsage, D3DFMT_INDEX16, bCanBeRead ? D3DPOOL_SYSTEMMEM : D3DPOOL_DEFAULT, &p_stBuffer);
+    if (FAILED(hr))
+    {
+        GLI_vReportD3DError(hr);
+        return NULL;
+    }
+    return (struct GLI_tdstDriverBuffer_ *)p_stBuffer;
+}
+
+static void fn_vReleaseBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer)
+{
+    fn_p_stBuffer(p_stBuffer)->lpVtbl->Release(fn_p_stBuffer(p_stBuffer));
+}
+
+static unsigned long fn_ulGetBufferSize(struct GLI_tdstDriverBuffer_ *p_stBuffer)
+{
+    D3DVERTEXBUFFER_DESC stDesc;        /* that of indices is the same without its end */
+
+    return SUCCEEDED(fn_p_stBuffer(p_stBuffer)->lpVtbl->GetDesc(fn_p_stBuffer(p_stBuffer), &stDesc)) ? stDesc.Size : 0;
+}
+
+static void *fn_p_vLockBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned long ulOffset, unsigned long ulSize, enum GLI_tdeLock_ eLock)
+{
+    BYTE *p_ucData;
+
+    if (FAILED(fn_p_stBuffer(p_stBuffer)->lpVtbl->Lock(fn_p_stBuffer(p_stBuffer), ulOffset, ulSize, &p_ucData, eLock)))
+        return NULL;
+    return p_ucData;
+}
+
+static ACP_tdxBool fn_bUnlockBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer)
+{
+    return SUCCEEDED(fn_p_stBuffer(p_stBuffer)->lpVtbl->Unlock(fn_p_stBuffer(p_stBuffer)));
+}
+
+/* registers of a vertex and what is in them */
+#define C_ulRegisterPosition 0
+#define C_ulRegisterNormal 3
+#define C_ulRegisterColor 5
+#define C_ulRegisterTexCoord0 7
+#define C_ulRegisterFloat2 1
+#define C_ulRegisterFloat3 2
+#define C_ulRegisterColorBytes 4
+
+static unsigned long fn_ulCreateVertexFormat(unsigned long ulFormat)
+{
+    DWORD a16_ulDeclaration[16], *p_ulNext = a16_ulDeclaration, ulFormatOfDevice;
+    unsigned long i, ulNbTexCoords = (ulFormat & GLI_C_ulVertexTexCountMask) >> GLI_C_ulVertexTexCountShift;
+    HRESULT hr;
+
+    *p_ulNext++ = D3DVSD_STREAM(0);
+    *p_ulNext++ = D3DVSD_REG(C_ulRegisterPosition, C_ulRegisterFloat3);
+    if (ulFormat & GLI_E_VertexNormal)
+        *p_ulNext++ = D3DVSD_REG(C_ulRegisterNormal, C_ulRegisterFloat3);
+    if (ulFormat & GLI_E_VertexColor)
+        *p_ulNext++ = D3DVSD_REG(C_ulRegisterColor, C_ulRegisterColorBytes);
+    if (ulFormat & GLI_E_VertexTexInStream1)
+        *p_ulNext++ = D3DVSD_STREAM(1);
+    for (i = 0; i < ulNbTexCoords; i++)
+        *p_ulNext++ = D3DVSD_REG(C_ulRegisterTexCoord0 + i, C_ulRegisterFloat2);
+    if (ulFormat & GLI_E_VertexColorInStream1)
+    {
+        *p_ulNext++ = D3DVSD_STREAM(1);
+        *p_ulNext++ = D3DVSD_REG(C_ulRegisterColor, C_ulRegisterColorBytes);
+    }
+    *p_ulNext = D3DVSD_END();
+    hr = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexShader(GLI_g_p_stD3DDevice, a16_ulDeclaration, NULL, &ulFormatOfDevice, 0);
+    if (FAILED(hr))
+    {
+        GLI_vReportD3DError(hr);
+        return 0;
+    }
+    return ulFormatOfDevice;
+}
+
+static void fn_vDeleteVertexFormat(unsigned long ulFormat)
+{
+    GLI_g_p_stD3DDevice->lpVtbl->DeleteVertexShader(GLI_g_p_stD3DDevice, ulFormat);
+}
+
+static void fn_vSetVertexFormat(unsigned long ulFormat)
+{
+    GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, ulFormat);
+}
+
+static void fn_vSetVertexStream(unsigned long ulStream, struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned long ulVertexSize)
+{
+    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, ulStream, fn_p_stBuffer(p_stBuffer), ulVertexSize);
+}
+
+static void fn_vSetIndices(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned long ulFirstVertex)
+{
+    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, (IDirect3DIndexBuffer8 *)p_stBuffer, ulFirstVertex);
+}
+
+static void fn_vDrawPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned long ulFirstVertex, unsigned long ulNbPrimitives)
+{
+    GLI_g_p_stD3DDevice->lpVtbl->DrawPrimitive(GLI_g_p_stD3DDevice, (D3DPRIMITIVETYPE)ePrimitive, ulFirstVertex, ulNbPrimitives);
+}
+
+static void fn_vDrawIndexedPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned long ulNbVertices, unsigned long ulFirstIndex, unsigned long ulNbPrimitives)
+{
+    GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, (D3DPRIMITIVETYPE)ePrimitive, 0, ulNbVertices, ulFirstIndex, ulNbPrimitives);
+}
+
 const GLI_tdstDriver GLI_g_stDriverD3D8 =
 {
     fn_vSetRenderState,
@@ -300,6 +439,19 @@ const GLI_tdstDriver GLI_g_stDriverD3D8 =
     fn_vSelectPalette,
     fn_bBeginRenderInTexture,
     fn_vEndRenderInTexture,
+    fn_p_stCreateVertexBuffer,
+    fn_p_stCreateIndexBuffer,
+    fn_vReleaseBuffer,
+    fn_ulGetBufferSize,
+    fn_p_vLockBuffer,
+    fn_bUnlockBuffer,
+    fn_ulCreateVertexFormat,
+    fn_vDeleteVertexFormat,
+    fn_vSetVertexFormat,
+    fn_vSetVertexStream,
+    fn_vSetIndices,
+    fn_vDrawPrimitives,
+    fn_vDrawIndexedPrimitives,
     fn_vDrawPicture,
     fn_bReadDrawnPicture,
     fn_p_stGetShownPicture

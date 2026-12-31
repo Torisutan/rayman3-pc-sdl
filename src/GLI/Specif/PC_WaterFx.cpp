@@ -81,9 +81,9 @@ public:
     unsigned long                     m_ulNbVertices;
     unsigned long                     m_ulNbPrimitives;
     unsigned long                     m_ulNbIndices;
-    IDirect3DVertexBuffer8           *m_p_stVertices;
-    IDirect3DVertexBuffer8           *m_p_stWaves;
-    IDirect3DIndexBuffer8            *m_p_stIndices;
+    struct GLI_tdstDriverBuffer_ *m_p_stVertices;
+    struct GLI_tdstDriverBuffer_ *m_p_stWaves;
+    struct GLI_tdstDriverBuffer_ *m_p_stIndices;
     tdstWaterVertex                  *m_p_stLockedVertices;
     MTH2D_tdstVector_                *m_p_stLockedWaves;
     CEffectClock                     m_stClock;
@@ -165,22 +165,22 @@ CWaterFx::~CWaterFx()
         HMU_fn_vFree((void **)&m_a2_p_xBlock[1], 1);
     if (m_p_stVertices != NULL)
     {
-        m_p_stVertices->lpVtbl->Release(m_p_stVertices);
+        GLI_g_p_stDriver->vReleaseBuffer(m_p_stVertices);
         m_p_stVertices = NULL;
     }
     if (m_p_stWaves != NULL)
     {
-        m_p_stWaves->lpVtbl->Release(m_p_stWaves);
+        GLI_g_p_stDriver->vReleaseBuffer(m_p_stWaves);
         m_p_stWaves = NULL;
     }
     if (GLI_g_ulWaterFxVertexShader != 0)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->DeleteVertexShader(GLI_g_p_stD3DDevice, GLI_g_ulWaterFxVertexShader);
+        GLI_g_p_stDriver->vDeleteVertexFormat(GLI_g_ulWaterFxVertexShader);
         GLI_g_ulWaterFxVertexShader = 0;
     }
     if (m_p_stIndices != NULL)
     {
-        m_p_stIndices->lpVtbl->Release(m_p_stIndices);
+        GLI_g_p_stDriver->vReleaseBuffer(m_p_stIndices);
         m_p_stIndices = NULL;
     }
 }
@@ -521,31 +521,34 @@ void CWaterFx::CreateWater(void)
     m_ulNbPrimitives = 2 * ((m_ulNbLines - 3) * (m_ulNbColumns + 2) + 2 * m_ulNbColumns);
     if (m_p_stVertices == NULL)
     {
-        if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, m_ulNbVertices * sizeof(tdstWaterVertex), (GLI_bIsTnL() ? 0 : D3DUSAGE_SOFTWAREPROCESSING) | D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY, D3DFVF_XYZ | D3DFVF_DIFFUSE, D3DPOOL_DEFAULT, &m_p_stVertices)))
+        m_p_stVertices = GLI_g_p_stDriver->p_stCreateVertexBuffer(m_ulNbVertices * sizeof(tdstWaterVertex), GLI_E_VertexPosition | GLI_E_VertexColor, FALSE);
+        if (m_p_stVertices == NULL)
             return;
     }
     else
         bIndicesDone = TRUE;
     if (m_p_stWaves == NULL)
     {
-        if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, m_ulNbVertices * sizeof(MTH2D_tdstVector_), (GLI_bIsTnL() ? 0 : D3DUSAGE_SOFTWAREPROCESSING) | D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY, D3DFVF_TEX1, D3DPOOL_DEFAULT, &m_p_stWaves)))
+        m_p_stWaves = GLI_g_p_stDriver->p_stCreateVertexBuffer(m_ulNbVertices * sizeof(MTH2D_tdstVector_), GLI_E_VertexTex1, FALSE);
+        if (m_p_stWaves == NULL)
             return;
     }
     ulNbIndices = 2 * (m_ulNbLines + 2 * (m_ulNbLines - 1) * m_ulNbColumns - 2);
     if (m_p_stIndices == NULL)
     {
-        if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->CreateIndexBuffer(GLI_g_p_stD3DDevice, ulNbIndices * sizeof(unsigned short), D3DUSAGE_WRITEONLY, D3DFMT_INDEX16, D3DPOOL_DEFAULT, &m_p_stIndices)))
+        m_p_stIndices = GLI_g_p_stDriver->p_stCreateIndexBuffer(ulNbIndices * sizeof(unsigned short), FALSE);
+        if (m_p_stIndices == NULL)
         {
-            m_p_stVertices->lpVtbl->Release(m_p_stVertices);
+            GLI_g_p_stDriver->vReleaseBuffer(m_p_stVertices);
             m_p_stVertices = NULL;
-            m_p_stWaves->lpVtbl->Release(m_p_stWaves);
+            GLI_g_p_stDriver->vReleaseBuffer(m_p_stWaves);
             m_p_stWaves = NULL;
             return;
         }
     }
     if (!bIndicesDone)
     {
-        if (FAILED(m_p_stIndices->lpVtbl->Lock(m_p_stIndices, 0, ulNbIndices * sizeof(unsigned short), (BYTE **)&p_uwIndex, 0)))
+        if ((p_uwIndex = (unsigned short *)GLI_g_p_stDriver->p_vLockBuffer(m_p_stIndices, 0, ulNbIndices * sizeof(unsigned short), GLI_E_LockKeep)) == NULL)
             return;
         uwLast = (unsigned short)(m_ulNbLines - 2);
         uwLow = 0;
@@ -568,9 +571,9 @@ void CWaterFx::CreateWater(void)
                 m_ulNbIndices += 4;
             }
         }
-        m_p_stIndices->lpVtbl->Unlock(m_p_stIndices);
+        GLI_g_p_stDriver->bUnlockBuffer(m_p_stIndices);
     }
-    if (SUCCEEDED(m_p_stVertices->lpVtbl->Lock(m_p_stVertices, 0, m_ulNbVertices * sizeof(tdstWaterVertex), (BYTE **)&m_p_stLockedVertices, 0)))
+    if ((m_p_stLockedVertices = (tdstWaterVertex *)GLI_g_p_stDriver->p_vLockBuffer(m_p_stVertices, 0, m_ulNbVertices * sizeof(tdstWaterVertex), GLI_E_LockKeep)) != NULL)
     {
         D3DXVECTOR3 stPosition;
 
@@ -592,7 +595,7 @@ void CWaterFx::CreateWater(void)
             }
             stPosition.y += m_fStepY;
         }
-        m_p_stVertices->lpVtbl->Unlock(m_p_stVertices);
+        GLI_g_p_stDriver->bUnlockBuffer(m_p_stVertices);
         for (i = 0; i < m_ulNbLines * m_ulNbColumns; i++)
         {
             m_a2_p_xHeight[0][i] = 0;
@@ -648,7 +651,7 @@ void CWaterFx::ComputeWaves(struct GLI_tdstMatrix_ *p_stMatrix)
     p_xOld = m_a2_p_xHeight[m_ulCurrent ^ 1];
     if (m_p_stVertices == NULL)
         return;
-    if (FAILED(m_p_stWaves->lpVtbl->Lock(m_p_stWaves, 0, m_ulNbVertices * sizeof(MTH2D_tdstVector_), (BYTE **)&m_p_stLockedWaves, D3DLOCK_DISCARD)))
+    if ((m_p_stLockedWaves = (MTH2D_tdstVector_ *)GLI_g_p_stDriver->p_vLockBuffer(m_p_stWaves, 0, m_ulNbVertices * sizeof(MTH2D_tdstVector_), GLI_E_LockDiscard)) == NULL)
         return;
 
     if (!m_bPlaced)
@@ -715,7 +718,7 @@ void CWaterFx::ComputeWaves(struct GLI_tdstMatrix_ *p_stMatrix)
         m_p_stLockedWaves->xX = 0.0f;
         m_p_stLockedWaves->xY = 0.0f;
     }
-    m_p_stWaves->lpVtbl->Unlock(m_p_stWaves);
+    GLI_g_p_stDriver->bUnlockBuffer(m_p_stWaves);
 
     p_xNew = m_a2_p_xHeight[m_ulCurrent];
     for (i = 0; i < m_ulNbLines; i++, p_xNew += ulNbColumns)
@@ -732,23 +735,12 @@ void CWaterFx::DrawWaves(struct GLI_tdstMatrix_ *p_stMatrix)
     m_stMatrix.a4_a4_x[3][2] = m_stMove.xZ + p_stMatrix->a4_a4_x[3][2];
     GLI_g_p_stDriver->vSetTransform(GLI_E_TransformWorld, &m_stMatrix);
     if (GLI_g_ulWaterFxVertexShader == 0)
-    {
-        DWORD a_ulDeclaration[] =
-        {
-            D3DVSD_STREAM(0),
-            D3DVSD_REG(0, 2),
-            D3DVSD_REG(D3DVSDE_DIFFUSE, D3DVSDT_D3DCOLOR),
-            D3DVSD_STREAM(1),
-            D3DVSD_REG(7, 1),
-            D3DVSD_END()
-        };
-        GLI_g_p_stD3DDevice->lpVtbl->CreateVertexShader(GLI_g_p_stD3DDevice, a_ulDeclaration, NULL, &GLI_g_ulWaterFxVertexShader, 0);
-    }
-    GLI_g_p_stD3DDevice->lpVtbl->SetVertexShader(GLI_g_p_stD3DDevice, GLI_g_ulWaterFxVertexShader);
-    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, m_p_stVertices, sizeof(tdstWaterVertex));
-    GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 1, m_p_stWaves, sizeof(MTH2D_tdstVector_));
-    GLI_g_p_stD3DDevice->lpVtbl->SetIndices(GLI_g_p_stD3DDevice, m_p_stIndices, 0);
-    GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, D3DPT_TRIANGLESTRIP, 0, m_ulNbVertices, 0, m_ulNbPrimitives);
+        GLI_g_ulWaterFxVertexShader = GLI_g_p_stDriver->ulCreateVertexFormat(GLI_E_VertexPosition | GLI_E_VertexColor | GLI_E_VertexTex1 | GLI_E_VertexTexInStream1);
+    GLI_g_p_stDriver->vSetVertexFormat(GLI_g_ulWaterFxVertexShader);
+    GLI_g_p_stDriver->vSetVertexStream(0, m_p_stVertices, sizeof(tdstWaterVertex));
+    GLI_g_p_stDriver->vSetVertexStream(1, m_p_stWaves, sizeof(MTH2D_tdstVector_));
+    GLI_g_p_stDriver->vSetIndices(m_p_stIndices, 0);
+    GLI_g_p_stDriver->vDrawIndexedPrimitives(GLI_E_TriangleStrip, m_ulNbVertices, 0, m_ulNbPrimitives);
     m_ulCurrent ^= 1;
 }
 

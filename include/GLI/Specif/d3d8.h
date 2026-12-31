@@ -84,8 +84,6 @@ typedef enum _D3DFORMAT
 #define D3DVSD_REG(_VertexRegister, _Type) \
     (D3DVSD_MAKETOKENTYPE(D3DVSD_TOKEN_STREAMDATA) | ((_Type) << D3DVSD_DATATYPESHIFT) | (_VertexRegister))
 #define D3DVSD_END()                0xFFFFFFFF
-#define D3DVSDT_D3DCOLOR            0x04
-#define D3DVSDE_DIFFUSE             5
 #define D3DLOCK_NOSYSLOCK       0x00000800L
 #define D3DLOCK_NO_DIRTY_UPDATE 0x00008000L
 #define D3DX_DEFAULT            ULONG_MAX
