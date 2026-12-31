@@ -123,7 +123,7 @@ not leave it.
 - [ ] proof: scenarios and a sweep of all levels equal the reference in every frame, with both compilers
 
 ### Phase 2: SDL3
-- [ ] order: SDL in the build, clocks and locks (as in rayman2-pc-sdl: `sdl_timer.c`, `sdl_mmg.c`), message boxes, folders and settings, threads and output of
+- [x] order: SDL in the build, clocks and locks (as in rayman2-pc-sdl: `sdl_timer.c`, `sdl_mmg.c`), message boxes, folders and settings, threads and output of
       the sound, input, window, videos. The harness replaces the clocks among the program's imports: SDL's have to go through it, too
 - [x] threads, locks, clocks, message boxes, settings; sound output; window, cursor, pause (2026-12-31)
 - [x] keyboard, mouse, pads with vibration (2026-12-31): `INO/INO.c` the devices, `INO/effect.c` the vibration, `INO/Specif/sdl_ino.c` SDL. Buttons in the order of a PlayStation 2 pad, for which the data is made. `tools/inotest.py` tests pads with a virtual one; the sessions press their keys through the messages of the window
@@ -141,10 +141,12 @@ not leave it.
       the 20 videos are bit-identical to Bink's (`tools/videotest.py`), its colour rounding and its volume `(v / 256 - 1) / 127` are measured. Recorded
       beside Bink the sound has the same track and volume and no drift, and comes 0.1 s earlier. The settings `Video_*` are gone, they changed nothing visible
 - [ ] icon of the program: retail's resources 101 (icon) and 129 (picture while the device is made again) were never in this repository; the latter goes with Phase 3
-- [ ] proof: scenarios unchanged, sound level per second as before. `tools/mixtest.py` holds the mixer to retail's volume and left/right tables, to
+- [x] proof: scenarios unchanged, sound level per second as before. `tools/mixtest.py` holds the mixer to retail's volume and left/right tables, to
       length, loops and half signals.
       `wine.py` with `R3_SOUND=1` records port and retail (a silent device, `tools/ref/paced.c`), `tools/soundcmp.py` compares: on 2026-12-31 `moves`, `swamp_60`
-      and `tower_20` differ from retail no more than retail from itself (half seconds: 0.2 to 0.3 dB in the middle)
+      and `tower_20` differ from retail no more than retail from itself (half seconds: 0.2 to 0.3 dB in the middle).
+      Again after the videos step: the levels vary no more than retail does. During Ubi.bik (pictures 121 to 240) the port differs every time by 1.5 to 3 dB: the harness
+      shows the video at more than twice its speed, Bink then leaves out sound and the port does not. The first 2.4 s are the same to the millisecond
 
 ### Phase 3: renderer, as in rayman2-pc-sdl (decided by the user, 2026-12-29)
 Own drivers, no SDL_GPU. Retail calls Direct3D 8 directly from about 15 files of `GLI/Specif` (fixed function, two texture stages, 29 render
