@@ -1,4 +1,5 @@
 #include <SDL3/SDL_stdinc.h>
+#include <SDL3/SDL_log.h>
 #include <SDL3/SDL_messagebox.h>
 #include "ERM.h"
 
@@ -45,6 +46,7 @@ int Erm_fn_iShowBox(char *_szText, char *_szTitle, unsigned int _uiStyle)
         stBox.buttons = a_stRetryCancel;
         stBox.numbuttons = C_iMaxButtons;
     }
+    SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "%s: %s", stBox.title, stBox.message);      /* SDL 3.4.2 crashes in its box where X has no screen */
     if (!SDL_ShowMessageBox(&stBox, &iAnswer) || iAnswer < 0)
         iAnswer = Erm_C_iMessageCancel;
     SDL_free(szText);
