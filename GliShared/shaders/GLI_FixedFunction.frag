@@ -1,22 +1,15 @@
 // What Direct3D 8 does with a pixel without a program: texture stages, fog, alpha test
 
-in vec4 v_Color;
-in vec2 v_TexCoord[4];
-in float v_FogZ;
+M_PLACE(0) in vec4 v_Color;
+M_PLACE(1) in float v_FogZ;
+M_PLACE(2) in vec2 v_TexCoord[4];
 
-uniform sampler2D u_Texture0;
-uniform sampler2D u_Texture1;
-uniform sampler2D u_Texture2;
-uniform sampler2D u_Texture3;
-uniform ivec4 u_StageColor[4];      // operation, two arguments, 1: there is a texture
-uniform ivec4 u_StageAlpha[4];      // operation, two arguments
-uniform int u_Fog;
-uniform vec4 u_FogColor;
-uniform vec4 u_FogRange;            // start, end
-uniform ivec4 u_AlphaTest;          // on, comparison
-uniform float u_AlphaRef;
+M_TEXTURE(0) uniform sampler2D u_Texture0;
+M_TEXTURE(1) uniform sampler2D u_Texture1;
+M_TEXTURE(2) uniform sampler2D u_Texture2;
+M_TEXTURE(3) uniform sampler2D u_Texture3;
 
-out vec4 o_Color;
+M_PLACE(0) out vec4 o_Color;
 
 const int C_OpDisable = 1, C_OpSelectArg1 = 2, C_OpSelectArg2 = 3, C_OpModulate = 4, C_OpModulate2X = 5, C_OpAdd = 7, C_OpBlendCurrentAlpha = 16;
 const int C_ArgDiffuse = 0, C_ArgCurrent = 1;
@@ -69,16 +62,16 @@ void main()
 
     if (fn_bStage(0, st0, st) && fn_bStage(1, st1, st) && fn_bStage(2, st2, st))
         fn_bStage(3, st3, st);
-    if (u_AlphaTest.x != 0)
+    if (u_Tests.y != 0)
     {
         float fAlpha = st.a * 255.0;
 
-        if (u_AlphaTest.y == C_CompareGreaterEqual ? fAlpha < u_AlphaRef - 0.01 :
-            u_AlphaTest.y == C_CompareLessEqual ? fAlpha > u_AlphaRef + 0.01 :
-            u_AlphaTest.y == C_CompareEqual ? abs(fAlpha - u_AlphaRef) > 0.5 : false)
+        if (u_Tests.z == C_CompareGreaterEqual ? fAlpha < u_FogRange.z - 0.01 :
+            u_Tests.z == C_CompareLessEqual ? fAlpha > u_FogRange.z + 0.01 :
+            u_Tests.z == C_CompareEqual ? abs(fAlpha - u_FogRange.z) > 0.5 : false)
             discard;
     }
-    if (u_Fog != 0 && v_FogZ >= 0.0)
+    if (u_Tests.x != 0 && v_FogZ >= 0.0)
         st.rgb = mix(u_FogColor.rgb, st.rgb, clamp((u_FogRange.y - v_FogZ) / (u_FogRange.y - u_FogRange.x), 0.0, 1.0));
     o_Color = st;
 }

@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WINE = os.environ.get("WINE_INCLUDE", "/usr/include/wine")
 # the wine headers do not know these words for gcc in C
 WORDS = ["-D__%s=__attribute__((%s))" % (w, w) for w in ("cdecl", "stdcall", "fastcall")]
-OPTIONS = ["-m32", "-std=gnu11", "-fms-extensions", "-fshort-wchar", "-fno-strict-aliasing", "-funsigned-char", "-DWIN32", "-D_WIN32", *WORDS, "-Iinclude", "-Isrc", "-IGliGL3vf.dll/include", "-Ibuild/shaders",
+OPTIONS = ["-m32", "-std=gnu11", "-fms-extensions", "-fshort-wchar", "-fno-strict-aliasing", "-funsigned-char", "-DWIN32", "-D_WIN32", *WORDS, "-Iinclude", "-Isrc", "-IGliShared/include", "-IGliGL3vf.dll/include", "-Ibuild/shaders",
            "-I%s/msvcrt" % WINE, "-I%s/windows" % WINE, "-c", "-o", "/dev/null"]
 if os.environ.get("SDL_INCLUDE"):       # where the system has no SDL3 of its own
     OPTIONS.append("-I" + os.environ["SDL_INCLUDE"])
@@ -73,12 +73,14 @@ def main():
     if CLANG:
         options = CLANG_OPTIONS
     options = options + [a for a in sys.argv[1:] if a not in ("clang", "--all")]
-    files = sorted(os.path.relpath(os.path.join(r, f), ROOT) for top in ("src", "GliGL3vf.dll/src") for r, _, names in os.walk(os.path.join(ROOT, top)) for f in names if f.endswith((".c", ".cpp")))
+    files = sorted(os.path.relpath(os.path.join(r, f), ROOT) for top in ("src", "GliShared/src", "GliGL3vf.dll/src") for r, _, names in os.walk(os.path.join(ROOT, top)) for f in names if f.endswith((".c", ".cpp")))
     os.makedirs(KEPT, exist_ok=True)
     stub = os.path.join(ROOT, "build", "shaders", "GliGL3vf", "GLI_Shaders.h")       # CMake makes the real one
-    if not os.path.exists(stub):
+    text = 'static const char gs_szSharedShader[] = "";\nstatic const char gs_szVertexShader[] = "";\nstatic const char gs_szPixelShader[] = "";\n'
+    if not os.path.exists(stub) or open(stub).read() != text:
         os.makedirs(os.path.dirname(stub), exist_ok=True)
-        open(stub, "w").write('static const char gs_szVertexShader[] = "";\nstatic const char gs_szPixelShader[] = "";\n')
+        with open(stub, "w") as file:
+            file.write(text)
     version = subprocess.run(["clang" if CLANG else "gcc", "--version"], capture_output=True, text=True, check=True).stdout
     with concurrent.futures.ThreadPoolExecutor(int(os.environ.get("R3_JOBS") or os.cpu_count())) as pool:
         results = list(pool.map(lambda f: compile_one(f, options, version), files))

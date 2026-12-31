@@ -88,7 +88,7 @@ struct GLI_tdstDriverTexture_ *GLI_GL3_fn_p_stCreateTexture(unsigned long ulWidt
     M_GL(TexParameteri)(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, ulNbLevels - 1);
     for (i = 0; i < ulNbLevels; i++)
         M_GL(TexImage2D)(GL_TEXTURE_2D, i, iKept, SDL_max(ulWidth >> i, 1), SDL_max(ulHeight >> i, 1), 0, eReadFormat, eType, NULL);
-    GLI_GL3_fn_vForgetTexture(NULL);
+    GLI_SHR_g_stStates.ulChanged |= GLI_SHR_E_ChangedTextures;
     return p_stTexture;
 }
 
@@ -122,7 +122,7 @@ struct GLI_tdstDriverTexture_ *GLI_GL3_fn_p_stLoadTextureFromFile(const char *p_
         M_GL(BindTexture)(GL_TEXTURE_2D, p_stTexture->uiTexture);
         M_GL(TexParameteri)(GL_TEXTURE_2D, GL_TEXTURE_MAX_LEVEL, C_iAllLevels);
         M_GL(GenerateMipmap)(GL_TEXTURE_2D);
-        GLI_GL3_fn_vForgetTexture(NULL);
+        GLI_SHR_g_stStates.ulChanged |= GLI_SHR_E_ChangedTextures;
         *p_ulWidth = p_stSurface->w;
         *p_ulHeight = p_stSurface->h;
     }
@@ -133,7 +133,7 @@ struct GLI_tdstDriverTexture_ *GLI_GL3_fn_p_stLoadTextureFromFile(const char *p_
 
 void GLI_GL3_fn_vReleaseTexture(struct GLI_tdstDriverTexture_ *p_stTexture)
 {
-    GLI_GL3_fn_vForgetTexture(p_stTexture);
+    GLI_SHR_fn_vForgetTexture(p_stTexture);
     M_GL(DeleteFramebuffers)(1, &p_stTexture->uiFrame);         /* 0 is left out */
     M_GL(DeleteRenderbuffers)(1, &p_stTexture->uiDepth);
     M_GL(DeleteTextures)(1, &p_stTexture->uiTexture);
@@ -154,7 +154,7 @@ static void fn_vSendPixels(struct GLI_tdstDriverTexture_ *p_stTexture, unsigned 
     M_GL(PixelStorei)(GL_UNPACK_ALIGNMENT, 1);
     M_GL(PixelStorei)(GL_UNPACK_ROW_LENGTH, ulPitch / ulSize);
     M_GL(TexSubImage2D)(GL_TEXTURE_2D, ulLevel, 0, 0, SDL_max(p_stTexture->ulWidth >> ulLevel, 1), SDL_max(p_stTexture->ulHeight >> ulLevel, 1), eReadFormat, eType, p_vPixels);
-    GLI_GL3_fn_vForgetTexture(NULL);
+    GLI_SHR_g_stStates.ulChanged |= GLI_SHR_E_ChangedTextures;
 }
 
 void GLI_GL3_fn_vCopyInTexture(struct GLI_tdstDriverTexture_ *p_stTexture, unsigned long ulLevel, const void *p_vPixels, unsigned long ulPitch, enum GLI_tdeTextureFormat_ eFormat)
@@ -229,14 +229,14 @@ ACP_tdxBool GLI_GL3_fn_bBeginRenderInTexture(struct GLI_tdstDriverTexture_ *p_st
     if (p_stTexture == NULL || p_stTexture->uiFrame == 0)
         return FALSE;
     GLI_GL3_fn_vSetTarget(p_stTexture);
-    GLI_GL3_fn_vSetViewport(0, 0, p_stTexture->ulWidth, p_stTexture->ulHeight);         /* so does Direct3D */
+    GLI_SHR_fn_vSetViewport(0, 0, p_stTexture->ulWidth, p_stTexture->ulHeight);         /* so does Direct3D */
     return TRUE;
 }
 
 void GLI_GL3_fn_vEndRenderInTexture(void)
 {
     GLI_GL3_fn_vSetTarget(NULL);
-    GLI_GL3_fn_vSetViewport(0, 0, GLI_GL3_g_stScreen.ulWidth, GLI_GL3_g_stScreen.ulHeight);
+    GLI_SHR_fn_vSetViewport(0, 0, GLI_GL3_g_stScreen.ulWidth, GLI_GL3_g_stScreen.ulHeight);
 }
 
 static struct GLI_tdstDriverTexture_ *fn_p_stCreatePicture(unsigned long ulWidth, unsigned long ulHeight, enum GLI_tdeTextureFormat_ eFormat)

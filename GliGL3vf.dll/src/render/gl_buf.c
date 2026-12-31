@@ -45,7 +45,7 @@ struct GLI_tdstDriverBuffer_ *GLI_GL3_fn_p_stCreateIndexBuffer(unsigned long ulS
 
 void GLI_GL3_fn_vReleaseBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer)
 {
-    GLI_GL3_fn_vForgetBuffer(p_stBuffer);
+    GLI_SHR_fn_vForgetBuffer(p_stBuffer);
     M_GL(DeleteBuffers)(1, &p_stBuffer->uiBuffer);
     SDL_free(p_stBuffer->p_ucCopy);
     SDL_free(p_stBuffer);

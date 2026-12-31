@@ -1,42 +1,26 @@
 // What Direct3D 8 does with a vertex without a program: transformation, lights, fog, texture coordinates
 
-in vec4 a_Position;
-in vec3 a_Normal;
-in vec4 a_Color;
-in vec2 a_TexCoord0;
-in vec2 a_TexCoord1;
-in vec2 a_TexCoord2;
-in vec2 a_TexCoord3;
-in vec2 a_TexCoord4;
+layout(location = 0) in vec4 a_Position;
+layout(location = 1) in vec3 a_Normal;
+layout(location = 2) in vec4 a_Color;
+layout(location = 3) in vec2 a_TexCoord0;
+layout(location = 4) in vec2 a_TexCoord1;
+layout(location = 5) in vec2 a_TexCoord2;
+layout(location = 6) in vec2 a_TexCoord3;
+layout(location = 7) in vec2 a_TexCoord4;
 
-uniform int u_OnScreen;             // the position is x, y, z and 1/w on the screen
-uniform int u_HasColor;
-uniform vec4 u_Viewport;            // left, top, width, height
-uniform mat4 u_WorldView;
-uniform mat4 u_Projection;
-uniform mat3 u_Normals;             // inverse and transposed u_WorldView
-uniform int u_Normalize;
+M_BLOCK(1, GLI_LightBlock)
+M_IN_BLOCK ivec4 u_NbLights;
+M_IN_BLOCK vec4 u_LightDiffuse[8];     // a: kind
+M_IN_BLOCK vec4 u_LightAmbient[8];     // a: range
+M_IN_BLOCK vec4 u_LightPosition[8];    // before the camera; w: falloff
+M_IN_BLOCK vec4 u_LightDirection[8];   // before the camera; w: cos(theta / 2)
+M_IN_BLOCK vec4 u_LightShape[8];       // constant, with the distance, with its square, cos(phi / 2)
+M_END_BLOCK
 
-uniform int u_Lighting;
-uniform ivec4 u_ColorSource;        // ambient, diffuse, emissive: 1 colour of the vertex, 0 of the material
-uniform vec4 u_MaterialAmbient;
-uniform vec4 u_MaterialDiffuse;
-uniform vec4 u_MaterialEmissive;
-uniform vec4 u_Ambient;
-uniform int u_NbLights;
-uniform vec4 u_LightDiffuse[8];     // a: kind
-uniform vec4 u_LightAmbient[8];     // a: range
-uniform vec4 u_LightPosition[8];    // before the camera; w: falloff
-uniform vec4 u_LightDirection[8];   // before the camera
-uniform vec4 u_LightShape[8];       // constant, with the distance, with its square, cos(phi / 2)
-uniform float u_LightTheta[8];      // cos(theta / 2)
-
-uniform ivec4 u_StageCoord[4];      // number of coordinates, 1: from the normal, 1: with the matrix
-uniform mat4 u_TextureMatrix[4];
-
-out vec4 v_Color;
-out vec2 v_TexCoord[4];
-out float v_FogZ;
+M_PLACE(0) out vec4 v_Color;
+M_PLACE(1) out float v_FogZ;
+M_PLACE(2) out vec2 v_TexCoord[4];
 
 const int C_Point = 1;
 const int C_Spot = 2;
@@ -57,19 +41,19 @@ vec2 fn_GetCoord(int i, vec3 stNormal)
 
 void main()
 {
-    vec4 stColor = u_HasColor != 0 ? a_Color : vec4(1.0);
-    vec3 stNormal = u_Normals * a_Normal;
+    vec4 stColor = u_Vertex.y != 0 ? a_Color : vec4(1.0);
+    vec3 stNormal = mat3(u_Normals) * a_Normal;
     int i;
 
-    if (u_Normalize != 0 && dot(stNormal, stNormal) > 0.0)
+    if (u_Vertex.z != 0 && dot(stNormal, stNormal) > 0.0)
         stNormal = normalize(stNormal);
-    if (u_OnScreen != 0)
+    if (u_Vertex.x != 0)
     {
         // pixels have their middle at whole numbers there, here at halves
         vec2 st = (a_Position.xy + 0.5 - u_Viewport.xy) / u_Viewport.zw * 2.0 - 1.0;
         float w = a_Position.w != 0.0 ? 1.0 / a_Position.w : 1.0;
 
-        gl_Position = vec4(st * w, (a_Position.z * 2.0 - 1.0) * w, w);
+        gl_Position = vec4(st * w, a_Position.z * w, w);
         v_FogZ = -1.0;              // no fog
     }
     else
@@ -77,17 +61,17 @@ void main()
         vec4 stEye = u_WorldView * vec4(a_Position.xyz, 1.0);
         vec4 stClip = u_Projection * stEye;
 
-        // the first line is the top one; depth goes from 0 to w there, from -w to w here
-        gl_Position = vec4(stClip.x + stClip.w / u_Viewport.z, -stClip.y + stClip.w / u_Viewport.w, stClip.z * 2.0 - stClip.w, stClip.w);
+        // the first line is the top one
+        gl_Position = vec4(stClip.x + stClip.w / u_Viewport.z, -stClip.y + stClip.w / u_Viewport.w, stClip.z, stClip.w);
         v_FogZ = abs(stEye.z);
-        if (u_Lighting != 0)
+        if (u_Vertex.w != 0)
         {
             vec4 stMaterialAmbient = u_ColorSource.x != 0 ? stColor : u_MaterialAmbient;
             vec4 stMaterialDiffuse = u_ColorSource.y != 0 ? stColor : u_MaterialDiffuse;
             vec4 stMaterialEmissive = u_ColorSource.z != 0 ? stColor : u_MaterialEmissive;
             vec3 stAmbient = u_Ambient.rgb, stDiffuse = vec3(0.0);
 
-            for (i = 0; i < u_NbLights; i++)
+            for (i = 0; i < u_NbLights.x; i++)
             {
                 int iKind = int(u_LightDiffuse[i].a);
                 vec3 stToLight = -u_LightDirection[i].xyz;
@@ -108,8 +92,8 @@ void main()
 
                         if (fCos <= u_LightShape[i].w)
                             fPart = 0.0;
-                        else if (fCos <= u_LightTheta[i])
-                            fPart *= pow((fCos - u_LightShape[i].w) / (u_LightTheta[i] - u_LightShape[i].w), u_LightPosition[i].w);
+                        else if (fCos <= u_LightDirection[i].w)
+                            fPart *= pow((fCos - u_LightShape[i].w) / (u_LightDirection[i].w - u_LightShape[i].w), u_LightPosition[i].w);
                     }
                 }
                 stAmbient += u_LightAmbient[i].rgb * fPart;
@@ -118,6 +102,9 @@ void main()
             stColor = vec4(stMaterialAmbient.rgb * stAmbient + stMaterialDiffuse.rgb * stDiffuse + stMaterialEmissive.rgb, stMaterialDiffuse.a);
         }
     }
+#ifndef VULKAN
+    gl_Position.z = gl_Position.z * 2.0 - gl_Position.w;        // depth goes from 0 to w there, from -w to w here
+#endif
     v_Color = clamp(stColor, 0.0, 1.0);
     for (i = 0; i < 4; i++)
         v_TexCoord[i] = fn_GetCoord(i, stNormal);

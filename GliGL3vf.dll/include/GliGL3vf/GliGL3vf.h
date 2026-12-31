@@ -7,13 +7,12 @@
 
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_opengl.h>
-#include "GLI/Specif/GLI_Drivers.h"
+#include "GliShared/GLI_FixedFunction.h"
 
 /* the functions of OpenGL the driver calls, looked up when the context is there */
 #define GLI_GL3_M_FUNCTIONS \
     M(void, ActiveTexture, (GLenum eUnit)) \
     M(void, AttachShader, (GLuint uiProgram, GLuint uiShader)) \
-    M(void, BindAttribLocation, (GLuint uiProgram, GLuint uiIndex, const GLchar *szName)) \
     M(void, BindBuffer, (GLenum eTarget, GLuint uiBuffer)) \
     M(void, BindFramebuffer, (GLenum eTarget, GLuint uiFrame)) \
     M(void, BindRenderbuffer, (GLenum eTarget, GLuint uiBuffer)) \
@@ -79,13 +78,10 @@
     M(void, TexImage2D, (GLenum eTarget, GLint iLevel, GLint iFormat, GLsizei lWidth, GLsizei lHeight, GLint iBorder, GLenum eFormat, GLenum eType, const void *p_vPixels)) \
     M(void, TexParameteri, (GLenum eTarget, GLenum eWhat, GLint iValue)) \
     M(void, TexSubImage2D, (GLenum eTarget, GLint iLevel, GLint x, GLint y, GLsizei lWidth, GLsizei lHeight, GLenum eFormat, GLenum eType, const void *p_vPixels)) \
-    M(void, Uniform1f, (GLint iWhere, GLfloat fValue)) \
     M(void, Uniform1i, (GLint iWhere, GLint iValue)) \
-    M(void, Uniform3fv, (GLint iWhere, GLsizei lNb, const GLfloat *d_fValues)) \
-    M(void, Uniform4fv, (GLint iWhere, GLsizei lNb, const GLfloat *d_fValues)) \
-    M(void, Uniform4iv, (GLint iWhere, GLsizei lNb, const GLint *d_iValues)) \
-    M(void, UniformMatrix3fv, (GLint iWhere, GLsizei lNb, GLboolean bTranspose, const GLfloat *d_fValues)) \
-    M(void, UniformMatrix4fv, (GLint iWhere, GLsizei lNb, GLboolean bTranspose, const GLfloat *d_fValues)) \
+    M(void, Uniform4fv, (GLint iPlace, GLsizei iNb, const GLfloat *a_fValues)) \
+    M(void, Uniform4iv, (GLint iPlace, GLsizei iNb, const GLint *a_iValues)) \
+    M(void, UniformMatrix4fv, (GLint iPlace, GLsizei iNb, GLboolean bTranspose, const GLfloat *a_fValues)) \
     M(GLboolean, UnmapBuffer, (GLenum eTarget)) \
     M(void, UseProgram, (GLuint uiProgram)) \
     M(void, VertexAttribPointer, (GLuint uiIndex, GLint iSize, GLenum eType, GLboolean bNormalized, GLsizei lStride, const void *p_vOffset)) \
@@ -124,22 +120,10 @@ void GLI_GL3_fn_vShowPicture(void);
 void GLI_GL3_fn_vSetTarget(const struct GLI_tdstDriverTexture_ *p_stTexture);
 ACP_tdxBool GLI_GL3_fn_bCreateFrame(struct GLI_tdstDriverTexture_ *p_stTexture, ACP_tdxBool bWithDepth);
 
-/* gl_draw.c */
+/* gl_draw.c; the states are in GliShared */
 ACP_tdxBool GLI_GL3_fn_bInitDraw(void);
 void GLI_GL3_fn_vClear(unsigned long ulClear, unsigned long ulColor, MTH_tdxReal xZ, unsigned long ulStencil);
 void GLI_GL3_fn_vMakeBlack(void);
-void GLI_GL3_fn_vSetRenderState(enum GLI_tdeRenderState_ eState, unsigned long ulValue);
-void GLI_GL3_fn_vSetStageState(unsigned long ulStage, enum GLI_tdeStageState_ eState, unsigned long ulValue);
-void GLI_GL3_fn_vSetTransform(unsigned long eTransform, const struct GLI_tdstMatrix_ *p_stMatrix);
-void GLI_GL3_fn_vSetMaterial(const struct GLI_tdstDriverMaterial_ *p_stMaterial);
-void GLI_GL3_fn_vSetLight(unsigned long ulLight, const struct GLI_tdstDriverLight_ *p_stLight);
-void GLI_GL3_fn_vEnableLight(unsigned long ulLight, ACP_tdxBool bOn);
-void GLI_GL3_fn_vSetViewport(unsigned long ulLeft, unsigned long ulTop, unsigned long ulWidth, unsigned long ulHeight);
-void GLI_GL3_fn_vSetTexture(unsigned long ulStage, struct GLI_tdstDriverTexture_ *p_stTexture);
-void GLI_GL3_fn_vForgetTexture(const struct GLI_tdstDriverTexture_ *p_stTexture);
-void GLI_GL3_fn_vSetVertexFormat(unsigned long ulFormat);
-void GLI_GL3_fn_vSetVertexStream(unsigned long ulStream, struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned long ulVertexSize);
-void GLI_GL3_fn_vSetIndices(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned long ulFirstVertex);
 void GLI_GL3_fn_vDrawPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned long ulFirstVertex, unsigned long ulNbPrimitives);
 void GLI_GL3_fn_vDrawIndexedPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned long ulNbVertices, unsigned long ulFirstIndex, unsigned long ulNbPrimitives);
 
@@ -148,7 +132,6 @@ GLuint GLI_GL3_fn_uiGetBuffer(const struct GLI_tdstDriverBuffer_ *p_stBuffer);
 struct GLI_tdstDriverBuffer_ *GLI_GL3_fn_p_stCreateVertexBuffer(unsigned long ulSize, unsigned long ulFormat, ACP_tdxBool bCanBeRead);
 struct GLI_tdstDriverBuffer_ *GLI_GL3_fn_p_stCreateIndexBuffer(unsigned long ulSize, ACP_tdxBool bCanBeRead);
 void GLI_GL3_fn_vReleaseBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer);
-void GLI_GL3_fn_vForgetBuffer(const struct GLI_tdstDriverBuffer_ *p_stBuffer);         /* gl_draw.c */
 unsigned long GLI_GL3_fn_ulGetBufferSize(struct GLI_tdstDriverBuffer_ *p_stBuffer);
 void *GLI_GL3_fn_p_vLockBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned long ulOffset, unsigned long ulSize, enum GLI_tdeLock_ eLock);
 ACP_tdxBool GLI_GL3_fn_bUnlockBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer);

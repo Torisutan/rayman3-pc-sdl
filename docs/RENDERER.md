@@ -41,8 +41,11 @@ texture coordinates from the second stream is made by the driver (`ulCreateVerte
 
 Step 2, state of 2026-12-31: the driver is there and draws everything the sessions show. `Renderer=OpenGL3` under `[Rayman3]` in `Ubi.ini` chooses it,
 `Direct3D8` is still what a game gets without the line (`GLI_fn_vSelectDriver`, before the window is made).
-- `gl_dev.c` context, own picture, showing it; `gl_draw.c` states, lights, drawing; `gl_buf.c`, `gl_tex.c`; the shaders are files in `shaders/`,
-  compiled into the program.
+- `gl_dev.c` context, own picture, showing it; `gl_draw.c` brings the states to OpenGL and draws; `gl_buf.c`, `gl_tex.c`.
+- `GliShared/` holds what the Vulkan driver uses as well: the states as the engine set them, matrices, lights and the data for the shaders
+  (`src/shr_states.c`, `GLI_FixedFunction.h`), and the shaders themselves (`shaders/`), compiled into the program.
+- The data of the shaders are blocks for Vulkan and single uniforms for OpenGL, of which only the changed ones are sent. As a block for each draw a
+  picture of the level took 8.6 to 12 ms on this PC's card in four ways of sending it, with single uniforms 5.2 to 6.
 - Everything is drawn into a picture of its own whose first line is the top one, as in Direct3D, so what is drawn into a texture is the right way up. It is
   turned over and fitted into the window when it is shown.
 - Threads: none but those of the sound exist, loading screens are drawn by the game's own. The context stays with it.

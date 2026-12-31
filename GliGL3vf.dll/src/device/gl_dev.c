@@ -85,7 +85,7 @@ ACP_tdxBool GLI_GL3_fn_bCreateDevice(struct GLI_tdstDriverDevice_ *p_stDevice)
     if (!GLI_GL3_fn_bCreateFrame(&GLI_GL3_g_stScreen, TRUE) || !GLI_GL3_fn_bInitDraw())
         return FALSE;
     GLI_GL3_fn_vSetTarget(NULL);
-    GLI_GL3_fn_vSetViewport(0, 0, p_stDevice->ulWidth, p_stDevice->ulHeight);
+    GLI_SHR_fn_vSetViewport(0, 0, p_stDevice->ulWidth, p_stDevice->ulHeight);
     GLI_GL3_fn_vClear(GLI_E_ClearTarget | GLI_E_ClearZBuffer | GLI_E_ClearStencil, 0, 1.0f, 0);
     p_stDevice->lBitsPerPixel = 32;
     p_stDevice->bHasStencil = TRUE;
