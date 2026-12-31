@@ -93,7 +93,7 @@ def play(game, env, config, label, program, level):
     moves = level == "moves"
     env = dict(env, DISPLAY=":" + display, XDG_RUNTIME_DIR=os.path.join(folder, "xdg"), R3_SKIP="1", R3_FRAMES="1910" if moves else "1000", R3_SHOTS="0", R3_WHERE=str(SECONDS - 1),
                R3_LEVEL=config["level"][program] + ":" + ("Intro_20" if moves else level), R3_KEYS=config["keys"]["moves"] if moves else config["keys"]["intro"] + "," + WALK,
-               R3_HOME=windows(folder + "/home"), COE_LOG_FILE=windows(folder + "/report.txt"), ASAN_OPTIONS="continue_on_error=1")
+               R3_HOME=windows(folder + "/home"), RAYMAN3_GAME_DIR=windows(folder + "/home"), RAYMAN3_USER_DIR=windows(folder + "/user"), COE_LOG_FILE=windows(folder + "/report.txt"), ASAN_OPTIONS="continue_on_error=1")
     if SOUND:       # what the game plays goes into files, see paced.c
         conf = os.path.join(folder, "asound.conf")
         open(conf, "w").write("""pcm_type.paced { lib "%s/paced.so" }

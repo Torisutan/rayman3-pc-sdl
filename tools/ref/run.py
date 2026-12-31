@@ -162,6 +162,9 @@ def home(name):
         for f in os.listdir(saves):
             os.remove(os.path.join(saves, f))
         os.rmdir(saves)
+    user = os.path.join(path, "user")
+    if os.path.isdir(user) and not os.environ.get("R3_SAVES"):
+        shutil.rmtree(user)
     return path
 
 
@@ -188,7 +191,7 @@ def main():
         os.environ["R3_SANITIZER"] = "1"
     os.environ.setdefault("ASAN_OPTIONS", "continue_on_error=1")        # go on and collect
     os.environ.setdefault("COE_LOG_FILE", os.path.join(RUN, base + ".asan.txt"))
-    p = subprocess.run([launcher, numbers[0], dll, exe], env=dict({"R3_SKIP": "1"}, **os.environ, R3_HOME=home(base), R3_SHOTS=numbers[1], R3_WHERE=str(max(1, int(numbers[0]) - 1))), capture_output=True, text=True)
+    p = subprocess.run([launcher, numbers[0], dll, exe], env=dict({"R3_SKIP": "1"}, **os.environ, R3_HOME=home(base), RAYMAN3_GAME_DIR=home(base), RAYMAN3_USER_DIR=os.path.join(home(base), "user"), R3_SHOTS=numbers[1], R3_WHERE=str(max(1, int(numbers[0]) - 1))), capture_output=True, text=True)
     log = os.path.join(RUN, base + ".log")
     text = open(log, errors="replace").read() if os.path.exists(log) else ""
     table = addresses(retail, which)

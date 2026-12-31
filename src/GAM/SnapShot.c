@@ -1,6 +1,7 @@
 #include <io.h>
 #include <stdio.h>
 #include <string.h>
+#include "DPT.h"
 #include "GAM.h"
 #include "TMP.h"
 #include "HMU.h"
@@ -11,12 +12,10 @@
 #include "GLI/Specif/PC_Surface.h"
 #include "GAM/specif/PC/LoadGame.h"
 
-#define C_SnapShotPath "SnapShot\\"
 #define C_MaxSnapShot 100
 
 long g_lCurrentSnapShot = -1;
 long g_lLastSnapShot = -1;
-char g_szSnapShotFilter[] = C_SnapShotPath "*.Bmp";
 unsigned long g_ulNextSnapShot;
 
 
@@ -39,16 +38,16 @@ void fn_vSaveSnapShot(void)
     while (!bFree && g_ulNextSnapShot < 10000)
     {
         bFree = 1;
-        sprintf(szFileName, "SnapShot\\Snap%04lu.bmp", g_ulNextSnapShot);
+        sprintf(szFileName, "%s\\Snap%04lu.bmp", DPT_fn_szGetSnapShotFolder(), g_ulNextSnapShot);
         if (FIL_fn_bIsFileExist(szFileName))
             bFree = 0;
-        sprintf(szFileName, "SnapShot\\Snap%04lu.jpg", g_ulNextSnapShot);
+        sprintf(szFileName, "%s\\Snap%04lu.jpg", DPT_fn_szGetSnapShotFolder(), g_ulNextSnapShot);
         if (FIL_fn_bIsFileExist(szFileName))
             bFree = 0;
-        sprintf(szFileName, "SnapShot\\Snap%04lu.png", g_ulNextSnapShot);
+        sprintf(szFileName, "%s\\Snap%04lu.png", DPT_fn_szGetSnapShotFolder(), g_ulNextSnapShot);
         if (FIL_fn_bIsFileExist(szFileName))
             bFree = 0;
-        sprintf(szFileName, "SnapShot\\Snap%04lu.gf", g_ulNextSnapShot);
+        sprintf(szFileName, "%s\\Snap%04lu.gf", DPT_fn_szGetSnapShotFolder(), g_ulNextSnapShot);
         if (FIL_fn_bIsFileExist(szFileName))
             bFree = 0;
         g_ulNextSnapShot++;
@@ -57,7 +56,7 @@ void fn_vSaveSnapShot(void)
 
     strcpy(szFormat, "Bmp");
     GAM_fn_vReadUbiIniString("Rayman3", "SnapShotFormat", sizeof(szFormat), szFormat);
-    sprintf(szFileName, "SnapShot\\Snap%04lu.%s", g_ulNextSnapShot, szFormat);
+    sprintf(szFileName, "%s\\Snap%04lu.%s", DPT_fn_szGetSnapShotFolder(), g_ulNextSnapShot, szFormat);
     if (!_stricmp(szFormat, "Bmp"))
         FIL_fn_vSaveBMP(szFileName, &stGF);
     else if (!_stricmp(szFormat, "Jpg"))
@@ -71,28 +70,24 @@ void fn_vSaveSnapShot(void)
 
 int fn_bGetFreeSnapShotName(char *p_szLevelName, char *p_szSnapShotName)
 {
-    char szFileName[24];
-    char *p_szNumber;
+    char szFileName[260];
     unsigned long i;
 
-    i = 0;
-    sprintf(szFileName, "%s%s%02lu.bmp", C_SnapShotPath, p_szLevelName, i);
-    p_szNumber = szFileName + strlen(p_szLevelName) + strlen(C_SnapShotPath);
-    while (FIL_fn_bIsFileExist(szFileName) && i < C_MaxSnapShot)
+    for (i = 0; i < C_MaxSnapShot; i++)
     {
-        i++;
-        sprintf(p_szNumber, "%02lu.bmp", i);
-    }
-    if (i < C_MaxSnapShot)
-    {
-        strncpy(p_szSnapShotName, szFileName + strlen(C_SnapShotPath), strlen(p_szLevelName) + 2);
-        return 1;
+        sprintf(szFileName, "%s\\%s%02lu.bmp", DPT_fn_szGetSnapShotFolder(), p_szLevelName, i);
+        if (!FIL_fn_bIsFileExist(szFileName))
+        {
+            sprintf(p_szSnapShotName, "%s%02lu", p_szLevelName, i);
+            return 1;
+        }
     }
     return 0;
 }
 
 long fn_lListSnapShots(void)
 {
+    char szFilter[260];
     struct _finddata_t stFindData;
     struct tdstFileEntry_ *p_stEntry;
     long hFind;
@@ -101,8 +96,8 @@ long fn_lListSnapShots(void)
     i = -1;
     g_bAlbumMustBeReloaded = 1;
     g_lLastSnapShot = -1;
-    strcpy(g_szSnapShotFilter + strlen(C_SnapShotPath "*."), GLI_g_szSnapShotFormat);        /* FIX(BUGS.md#23) */
-    hFind = _findfirst(g_szSnapShotFilter, &stFindData);
+    sprintf(szFilter, "%s\\*.%s", DPT_fn_szGetSnapShotFolder(), GLI_g_szSnapShotFormat);        /* FIX(BUGS.md#23) */
+    hFind = _findfirst(szFilter, &stFindData);
     if (hFind != -1)
     {
         i = 0;
@@ -139,8 +134,7 @@ long fn_lGetPreviousSnapShot(char *p_szFileName, int bSame)
             if (g_lCurrentSnapShot == -1)
                 g_lCurrentSnapShot = g_lLastSnapShot;
         }
-        strcpy(p_szFileName, C_SnapShotPath);
-        strcat(p_szFileName, g_aFileEntryArray[g_lCurrentSnapShot].DateTime);
+        sprintf(p_szFileName, "%s\\%s", DPT_fn_szGetSnapShotFolder(), g_aFileEntryArray[g_lCurrentSnapShot].DateTime);
         return g_lCurrentSnapShot;
     }
     return -1;
@@ -159,8 +153,7 @@ long fn_lGetNextSnapShot(char *p_szFileName, int bSame)
                 g_lCurrentSnapShot = 0;
         }
         lCurrent = g_lCurrentSnapShot;
-        strcpy(p_szFileName, C_SnapShotPath);
-        strcat(p_szFileName, g_aFileEntryArray[g_lCurrentSnapShot].DateTime);
+        sprintf(p_szFileName, "%s\\%s", DPT_fn_szGetSnapShotFolder(), g_aFileEntryArray[g_lCurrentSnapShot].DateTime);
         return lCurrent;
     }
     return -1;

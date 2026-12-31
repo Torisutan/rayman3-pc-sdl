@@ -186,11 +186,6 @@ void fn_vFreeMorphListElement(void *p_stMorphList)
     TMP_M_Free(p_stMorphList);
 }
 
-unsigned char DPT_fn_bValidatePath(char *_p_szStartPath, char *_p_szFileName)
-{
-    return FIL_fn_bValidatePath(_p_szStartPath, _p_szFileName);
-}
-
 struct COL_tdstCollideObject_* fn_hGetCollideZdxOfTypeAtIndex(unsigned char ucZoneType, unsigned short uwIndex, struct HIE_tdstSuperObject_* hSuperObj)
 {
     return fn_hGetGeometricZdxOfTypeAtIndex(ucZoneType, uwIndex, hSuperObj);

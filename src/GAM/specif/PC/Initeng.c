@@ -78,9 +78,6 @@ void fn_vInitDataPaths(void)
     strcat(szPath, "\\World\\Levels");
     fn_vSetLevelsDataPath(szPath);
     fn_vInitSoundDataDirectories();
-    strcpy(szPath, fn_szGetGameDataPath());
-    strcat(szPath, "\\SaveGame");
-    fn_vSetSaveGameDataPath(szPath);
     VIG_fn_vCloseBigFileVignette();
     sprintf(szPath, "%sBIN\\%s", g_stDataPath.szGameData, GAM_fn_szGetVignettesFile());
     VIG_fn_vOpenBigFileVignette(szPath);

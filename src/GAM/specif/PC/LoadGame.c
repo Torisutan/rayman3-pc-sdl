@@ -143,8 +143,6 @@ void GAM_fn_vReadUbiIniFileForGame(void)
     FIL_fn_ulGetProfileString(szSection, "GLI_Mode", "1 - 640 x 480 x 16", szValue, 255, DPT_fn_szGetUbiIniFile());
     GLI_vParseDisplayMode(szValue);
     GLI_vSetAdapter(FIL_fn_lGetProfileInt(szSection, "Adapter", 0, DPT_fn_szGetUbiIniFile()));
-    FIL_fn_ulGetProfileString(szSection, "Identifier", "", szValue, 255, DPT_fn_szGetUbiIniFile());
-    GLI_vParseDeviceIdentifier(szValue);
     GLI_vSetTexturesCompressed(FIL_fn_lGetProfileInt(szSection, "TexturesCompressed", 0, DPT_fn_szGetUbiIniFile()));
     GLI_vSetTnL(FIL_fn_lGetProfileInt(szSection, "TnL", 0, DPT_fn_szGetUbiIniFile()));
     GLI_vSetTrilinear(FIL_fn_lGetProfileInt(szSection, "TriLinear", 0, DPT_fn_szGetUbiIniFile()));

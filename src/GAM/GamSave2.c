@@ -628,7 +628,7 @@ ACP_tdxBool SAV2_fn_bSaveAllOnDisk(char* p_szSaveName)
     SAV2_fn_vInitBufferForSave();
     if (strlen(p_szSaveName) < 10)
     {
-        DPT_fn_bValidatePath(".", szPath);
+        DPT_fn_bCreateFolder(fn_szGetSaveGamePathOfUbiIni());
         hFile = fopen(szPath, "wb");
         if (hFile != NULL)
         {

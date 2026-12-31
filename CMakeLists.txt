@@ -44,7 +44,7 @@ endif()
 add_compile_definitions(WIN32 _CRT_SECURE_NO_WARNINGS _CRT_NONSTDC_NO_WARNINGS)
 
 file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS src/*.c src/*.cpp)
-add_executable(Rayman3 WIN32 ${SOURCES})
+add_executable(Rayman3 WIN32 ${SOURCES} src/rm3/Specif/PC_Rayman3.manifest)
 if(R3_RTC)
     target_sources(Rayman3 PRIVATE tools/ref/rtc.cpp)
 endif()

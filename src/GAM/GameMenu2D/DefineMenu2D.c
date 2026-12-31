@@ -111,7 +111,6 @@ int g_VideoOptionPage;
 int g_AudioOptionPage;
 int g_ControlOptionPage;
 struct tdstFileEntry_ g_aFileEntryArray[C_NbFileEntries];
-char g_szCurrentDirectory[_MAX_PATH];
 int g_ControlMenuPage;
 int g_KeyConfigPage;
 int g_HallOfFamePage;
@@ -1547,8 +1546,7 @@ void fn_vManageMenu2D(void)
                                 if (strlen(g_CurrentNameForSavePage) != 0)
                                 {
                                     fn_vPlaySoundInGameMenu2D(eSoundMenu2DValidate);
-                                    _getcwd(g_szCurrentDirectory, sizeof(g_szCurrentDirectory));
-                                    if (!SAV2_fn_bIsEnoughSpaceOnDisk(g_szCurrentDirectory, C_ulSizeOfSnapShot))
+                                    if (!SAV2_fn_bIsEnoughSpaceOnDisk(DPT_fn_szGetSnapShotFolder(), C_ulSizeOfSnapShot))
                                     {
                                         g_CurrentActionMenu2D = eActionHelp;
                                         g_szHelp = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_DiskFull].hText);
@@ -1608,8 +1606,7 @@ void fn_vManageMenu2D(void)
                         switch (g_CurrentSelection)
                         {
                             case eStartMenuEntry_New:
-                                _getcwd(g_szCurrentDirectory, sizeof(g_szCurrentDirectory));
-                                if (!SAV2_fn_bIsEnoughSpaceOnDisk(g_szCurrentDirectory, C_ulSizeOfSave))
+                                if (!SAV2_fn_bIsEnoughSpaceOnDisk(DPT_fn_szGetSaveGameFolder(), C_ulSizeOfSave))
                                 {
                                     g_CurrentActionMenu2D = eActionHelp;
                                     g_szHelp = FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_DiskFull].hText);

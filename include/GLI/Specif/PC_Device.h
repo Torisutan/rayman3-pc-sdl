@@ -31,7 +31,6 @@ unsigned long GLI_ulIsObjectInTransition(ACP_tdxHandleOfObject hObject);
 void GLI_vCreateVertexBuffersOfAllObjects(void);
 void GLI_vFreeVertexBuffersOfAllObjects(void);
 void GLI_vParseDisplayMode(char *p_szMode);
-void GLI_vParseDeviceIdentifier(char *p_szIdentifier);
 void GLI_vSetTnL(unsigned char ucValue);
 void GLI_vSetTrilinear(unsigned char ucValue);
 void GLI_vSetAdapter(unsigned long ulAdapter);

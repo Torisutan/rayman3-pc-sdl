@@ -1,0 +1,36 @@
+#include <SDL3/SDL.h>
+#include <SDL3/SDL_main.h>
+#include "AI.h"
+#include "DPT.h"
+#include "DPT/userdir.h"
+#include "ERM.h"
+#include "FIL.h"
+#include "RM3.h"
+#include "RM3/Specif/sdl_gameitf.h"
+
+/* start of the program */
+int main(int argc, char *argv[])
+{
+    char szCmdLine[256] = "";
+    char szLanguage[256];
+    char szGliMode[256];
+    int i;
+
+    if (!DPT_fn_bGoToGameFolder())
+    {
+        Erm_fn_vShowError("Rayman 3 Error", "The data of Rayman 3 was not found. Please put this program into the folder of the installed game, the one with Gamedatabin.");
+        return -1;
+    }
+    DPT_fn_vInitUserFolder();
+    FIL_fn_ulGetProfileString("Rayman3", "Language", "English", szLanguage, sizeof(szLanguage), DPT_fn_szGetUbiIniFile());
+    GAM_fn_vInitTexts(szLanguage);
+    if (GAM_fn_bIsSecondGame())
+        return -1;
+    FIL_fn_ulGetProfileString("Rayman3", "Gli_Mode", "", szGliMode, sizeof(szGliMode), DPT_fn_szGetUbiIniFile());
+    for (i = 1; i < argc; i++)
+    {
+        SDL_strlcat(szCmdLine, argv[i], sizeof(szCmdLine));
+        SDL_strlcat(szCmdLine, " ", sizeof(szCmdLine));
+    }
+    return GAM_fn_iRunGame(szCmdLine, szGliMode[0] != '0');
+}

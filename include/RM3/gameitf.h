@@ -17,6 +17,6 @@ void *fn_hGetDrawSemaphore(void);
 void GAM_fn_vActivateClipCursor(void);
 char *GAM_fn_szGetCmdLine(void);
 
-void GAM_fn_vGoToProgramDirectory(void);
+int GAM_fn_bIsSecondGame(void);
 
 #endif

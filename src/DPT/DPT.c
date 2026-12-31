@@ -22,11 +22,6 @@ char* fn_szGetGameDataPath(void)
     return g_stDataPath.szGameData;
 }
 
-void fn_vSetSaveGameDataPath(char* _p_szPath)
-{
-    strcpy(g_stDataPath.szSaveGame, _p_szPath);
-}
-
 void fn_vSetVideosDataPath(char* _p_szPath)
 {
     strcpy(g_stDataPath.szVideo, _p_szPath);

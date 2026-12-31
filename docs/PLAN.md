@@ -129,7 +129,13 @@ not leave it.
 - [x] keyboard, mouse, pads with vibration (2026-12-31): `INO/INO.c` the devices, `INO/effect.c` the vibration, `INO/Specif/sdl_ino.c` SDL. Buttons in the order of a PlayStation 2 pad, for which the data is made. `tools/inotest.py` tests pads with a virtual one; the sessions press their keys through the messages of the window
 - [ ] pads SDL has no layout for (old joysticks, wheels) do nothing; retail took any. Names of `INO_PC_*` without the `PC`
 - [x] single Windows calls outside the graphics: demo messages, map names, free space, processor choice, name of the owner (2026-12-31)
-- [ ] files, per-user settings, videos (Bink through FFmpeg; `VID_Specif.c` still asks Windows for its keys)
+- [x] start and settings (2026-12-31): `DPT/userdir.h`. Settings, saved games and pictures of the album are in `Documents\UbiSoft\Rayman 3`; the first
+      start copies what the original left in the Windows folder, in the folder of the game and where Windows redirected them. `portable.txt` keeps
+      all in the folder of the game; `RAYMAN3_USER_DIR` and `RAYMAN3_GAME_DIR` name the folders. No setup program and no DirectX test: missing
+      settings are written with defaults (800 x 600 in a window: Phase 3 decides anew). `tools/userdirtest.py` tests it, with letters of
+      several languages (names of files are UTF-8, `PC_Rayman3.manifest`)
+- [ ] choosing the folder of the game in a dialog when it is not found, as in rayman2-pc-sdl
+- [ ] videos (Bink through FFmpeg; `VID_Specif.c` still asks Windows for its keys)
 - [ ] icon of the program: retail's resources 101 (icon) and 129 (picture while the device is made again) were never in this repository; the latter goes with Phase 3
 - [ ] proof: scenarios unchanged, sound level per second as before. `tools/mixtest.py` holds the mixer to retail's volume and left/right tables, to
       length, loops and half signals.

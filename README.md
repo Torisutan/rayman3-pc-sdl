@@ -41,6 +41,7 @@ Processor Pack, the retail `Rayman3.exe` (GOG) and a clone of the decompilation.
 | `python -I tools/ref/same.py` | functions whose machine code a change touches |
 | `python -I tools/bugscan.py` | candidates for bugs of the original engine |
 | `python -I tools/ref/both.py 1910 0 "$(cat docs/keys-moves.txt)" LEVEL=Intro_20` | our build and retail, played by a key script, picture by picture; `msvc` at the end: the port |
+| `python -I tools/inotest.py`, `mixtest.py`, `userdirtest.py` | tests of the pads, of the mixer, of the folders for settings and saved games |
 | `python -I tools/ref/angles.py` | which sines and arcs retail rounds at once, and what our source does |
 | `python -I tools/ref/levels.py` | the same for the start of every level, also with `msvc` |
 | `python3 -I tools/ref/wine.py` | the same on Linux with Wine, several levels at a time; `wine.py pack` on Windows collects what it needs |

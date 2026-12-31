@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "DPT.h"
 #include "GLI.h"
 #include "GLI/GLI_BigGlobals.h"
 #include "GLI/Init_Gli.h"
@@ -58,7 +59,6 @@ static long                  gs_lFrameRateIndex;
 static __inline long GLI_lGetTextureEffect(char* p_szName);
 
 GLI_tdstDisplayMode  GLI_g_stWantedDisplayMode;
-GUID                 GLI_g_stDeviceIdentifier;
 IDirect3DDevice8    *GLI_g_p_stD3DDevice;
 char                 GLI_g_szSnapShotFormat[] = "Bmp";
 struct FIL_tdstGF_   GLI_g_stSnapShot;
@@ -516,24 +516,6 @@ void __cdecl GLI_vParseDisplayMode(char *p_szMode)
     }
 }
 
-void __cdecl GLI_vParseDeviceIdentifier(char *p_szIdentifier)
-{
-    unsigned long a_ulValue[11];
-
-    sscanf(p_szIdentifier, "%08X-%04X-%04X-%02X%02X-%02X%02X%02X%02X%02X%02X", &a_ulValue[0], &a_ulValue[1], &a_ulValue[2], &a_ulValue[3], &a_ulValue[4], &a_ulValue[5], &a_ulValue[6], &a_ulValue[7], &a_ulValue[8], &a_ulValue[9], &a_ulValue[10]);
-    GLI_g_stDeviceIdentifier.Data1 = a_ulValue[0];
-    GLI_g_stDeviceIdentifier.Data2 = (unsigned short)a_ulValue[1];
-    GLI_g_stDeviceIdentifier.Data3 = (unsigned short)a_ulValue[2];
-    GLI_g_stDeviceIdentifier.Data4[0] = (unsigned char)a_ulValue[3];
-    GLI_g_stDeviceIdentifier.Data4[1] = (unsigned char)a_ulValue[4];
-    GLI_g_stDeviceIdentifier.Data4[2] = (unsigned char)a_ulValue[5];
-    GLI_g_stDeviceIdentifier.Data4[3] = (unsigned char)a_ulValue[6];
-    GLI_g_stDeviceIdentifier.Data4[4] = (unsigned char)a_ulValue[7];
-    GLI_g_stDeviceIdentifier.Data4[5] = (unsigned char)a_ulValue[8];
-    GLI_g_stDeviceIdentifier.Data4[6] = (unsigned char)a_ulValue[9];
-    GLI_g_stDeviceIdentifier.Data4[7] = (unsigned char)a_ulValue[10];
-}
-
 void __cdecl GLI_vSetTnL(unsigned char ucValue)
 {
     GLI_g_bTnL = ucValue;
@@ -690,17 +672,17 @@ void GLI_vAskToTakePicture(void)
 
 BOOL GLI_bDoesSnapShotExist(char *p_szName)
 {
-    char szPath[24];
+    char szPath[260];
 
-    sprintf(szPath, "%s%s.%s", "SnapShot\\", p_szName, GLI_g_szSnapShotFormat);
+    sprintf(szPath, "%s\\%s.%s", DPT_fn_szGetSnapShotFolder(), p_szName, GLI_g_szSnapShotFormat);
     return FIL_fn_bIsFileExist(szPath) != FALSE;
 }
 
 void GLI_vSaveSnapShot(char *p_szName)
 {
-    char szPath[24];
+    char szPath[260];
 
-    sprintf(szPath, "%s%s.%s", "SnapShot\\", p_szName, GLI_g_szSnapShotFormat);
+    sprintf(szPath, "%s\\%s.%s", DPT_fn_szGetSnapShotFolder(), p_szName, GLI_g_szSnapShotFormat);
     if (!_stricmp(GLI_g_szSnapShotFormat, "Bmp"))
         FIL_fn_vSaveBMP(szPath, &GLI_g_stSnapShot);
     else if (!_stricmp(GLI_g_szSnapShotFormat, "Jpg"))

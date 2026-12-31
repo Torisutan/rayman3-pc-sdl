@@ -23,7 +23,6 @@ void fn_v_EngMain_ModuleInit(void)
     if (g_ucMmgModuleId == C_ucModuleNotInitialized)
         g_ucMmgModuleId = Erm_fn_ucInitErrMsg();
     Mmg_fn_vFirstInitMmgModule(10);
-    GAM_fn_vGoToProgramDirectory();
     GMT_fn_vInitFor3DOS();
     fn_vInitEngineWhenInitApplication();
 }
