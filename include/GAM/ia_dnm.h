@@ -11,7 +11,6 @@ struct MTH3D_tdstVector_;
 extern struct DNM_stDynamics* (*g_a_pfnDynamicFunction[2])(struct DNM_stDynamics*, struct HIE_tdstSuperObject_*, struct DNM_stParsingDatas*, void*, float);
 
 void fn_vGetScrollSpeedMatCollided(struct HIE_tdstSuperObject_* p_stSuperObj, struct MTH3D_tdstVector_* p_stVector, unsigned int ulObstacleType, int ulMTIndex);
-void GAM_vClearCop0Register24Sync(void);
 void InitArrayOfDynamicFunction(struct DNM_stDynamics* (**p_fnDynamicFunction)(struct DNM_stDynamics*, struct HIE_tdstSuperObject_*, struct DNM_stParsingDatas*, void*, float));
 void *fn_h_GetCurrentDNMIdCard(struct HIE_tdstSuperObject_* p_SuperObjPerso);
 void fn_vMakeCharacterReact(struct HIE_tdstSuperObject_* p_stSuperObj);

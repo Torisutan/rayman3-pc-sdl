@@ -6,7 +6,6 @@
 #include "IPT.h"
 #include "LST.h"
 #include "SCT.h"
-#include "LDR/Specif/u_memory.h"
 #include "SND.h"
 
 unsigned long fn_ulStateSizeOf();

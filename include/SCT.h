@@ -11,16 +11,8 @@ struct GLD_tdstViewportAttributes_;
 struct SECT_tdstSector_;
 
 extern ACP_tdxBool g_bMirrorOnly;
-extern int SCT_a10_hSectorChangeHistory[10];
-extern ACP_tdxIndex SCT_xNbChange;
 extern unsigned char g_ucSCTModuleId;
 
-void GLIPS2_vPrepareCullingForThisFrame(struct GLD_tdstViewportAttributes_* p_stVpt);
-void GLI_vDMASendObject(unsigned int hSdl);
-void GLI_vDMASendTransparentObject(unsigned int DisplayList);
 void GLI_vSetModifierIntensity(long lParam1, long lParam2);
-void GLI_vSetOptimizedSDC(int flag);
-void GLI_vUpdateFogFromSector(SECT_tdxHandleOfSectorObject hSectorObject);
-void SCT_vClearCop0Register24Open(void);
 
 #endif

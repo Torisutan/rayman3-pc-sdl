@@ -93,7 +93,7 @@ struct GLI_tdstMaterial_ {
     struct GLI_tdstAnimatedTextureNode_* p_stActualAnimatedTExtureNode;
     unsigned short uwNumberOfDisplayNode;
     MTH_tdxReal xActualDisplayTimeSinceStartOfLastTexture;
-    unsigned short uwUnknown_58;
+    unsigned short uwNotUsed;
     unsigned short uwFlags;
     unsigned long ulCoefChangeCounter;
     unsigned long ulMultiTextureType;

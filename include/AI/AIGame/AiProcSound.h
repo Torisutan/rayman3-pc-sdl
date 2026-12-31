@@ -17,7 +17,6 @@ extern int g_lSoundObjectTypeMenu;
 struct stMusicMarkerSlot* SND_fn_p_stGetMusicMarkerSlots(void);
 int __stdcall SND_fn_bGetLastTheme(union _SND_tduRefEvt* p_RefEvt);
 int __stdcall SND_fn_bRemoveSemaphoreSound(int s32_SemaphoreId);
-void SND_fn_p_stPS2SetReverbOn(int s32_Channels, int s32_On);
 int __stdcall SND_fn_s32AddSemaphoreSound(int s32_SemaphoreId, int s32_SemaphoreSize);
 int __stdcall SND_fn_s32SendRequestJingle(int s32_ObjectId, int s32_ChannelId, int s32_TypeId, union _SND_tduRefEvt u_RefEvt, int s32_Prio, void (*pfn_Proc)(int), int s32_VolumeLine);
 int __stdcall SND_fn_s32SendRequestSemaphoreSound(int s32_SemaphoreId, int s32_ObjectId, int s32_ChannelId, int s32_TypeId, union _SND_tduRefEvt u_RefEvt, int s32_Prio, void (*pfn_Proc)(int));

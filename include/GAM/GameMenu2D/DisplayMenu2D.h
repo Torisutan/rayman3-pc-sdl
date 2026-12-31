@@ -84,17 +84,12 @@ extern char g_aNumLesson[11][4];
 extern char g_szHallOfFameKeyString[20];
 
 extern void GLI_vDraw2DSpriteWithPercentAndUVs(struct GLD_tdstViewportAttributes_ *p_stVpt, MTH_tdxReal xLeft, MTH_tdxReal xTop, MTH_tdxReal xRight, MTH_tdxReal xBottom, MTH_tdxReal xULeft, MTH_tdxReal xURight, MTH_tdxReal xVTop, MTH_tdxReal xVBottom, ACP_tdxHandleOfMaterial hMaterial);
-void DisableAlphaTest(struct GLI_tdstMaterial_* p_stMaterial);
 void DrawCurrentPage(void);
 void DrawTitle(void);
-void EnableAlphaTest(struct GLI_tdstMaterial_* p_stMaterial);
 void GLI_vDraw2DRectangleWithColor(MTH_tdxReal xXMin, MTH_tdxReal xXMax, MTH_tdxReal xYMin, MTH_tdxReal xYMax, ACP_tdxHandleOfMaterial hMaterial, unsigned int ulColor);
 void GLI_vDraw2DSpriteAndRotateWithPercentAndUVs(struct GLD_tdstViewportAttributes_* p_stVpt, float XMin, float YMin, float XMax, float YMax, float u1, float u2, float v1, float v2, MTH_tdxReal xAngle, ACP_tdxHandleOfMaterial hMaterial);
 void SetAreYouSureValue(int Val);
 int fn_GetAreYouSureValue(void);
-int fn_dwFindNextSnappedPicture(int lSnapID, char* _szFileName);
-int fn_dwFindPreviousSnappedPicture(int lSnapID, char* _szFileName);
-unsigned int fn_uiOpenStream(char* szFilename);
 void fn_vAnimeBeginPage(void);
 void fn_vAnimeEndPage(void);
 void fn_vChangeAreYouSureValue(void);

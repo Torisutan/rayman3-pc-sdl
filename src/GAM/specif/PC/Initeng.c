@@ -1,7 +1,6 @@
 #include "GAM.h"
 
 #include "DPT.h"
-#include "SVG.h"
 #include "SND.h"
 #include "GLI.h"
 #include "GLI/Specif/DispMode.h"

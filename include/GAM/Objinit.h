@@ -28,7 +28,6 @@ void fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, struct HIE_tdstS
 void fn_vInitAllObjectsWhenMapJustLoaded(void);
 void fn_vInitAllObjectsWhenNewGameStart(void);
 void fn_vInitAllObjectsWhenPlayerDead(void);
-void fn_vInitAllObjectsWhenSavedGameJustLoaded(void);
 void fn_vInitObjectsWhenPlayerChangeSector(HIE_tdxHandleToSuperObject hCharacter, HIE_tdxHandleToSuperObject hCurrentSector, HIE_tdxHandleToSuperObject hPreviousSector);
 void fn_vInitOneObject(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjIniType);
 void fn_vKillEngineObjectOrAlwaysByPointer(struct tdstEngineObject_* p_stObject);

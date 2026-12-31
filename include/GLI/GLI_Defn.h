@@ -8,8 +8,6 @@ struct ISI_tdstColor_ {
     short xAlpha;
 };
 
-void GLI_xClearViewingList(void);
-
 #define C_lMaxLightInViewport   50
 #define GLI_C_lAllIsEnable 0xFFFFFFFF
 #define GLI_C_lDrawNothing							0x200000

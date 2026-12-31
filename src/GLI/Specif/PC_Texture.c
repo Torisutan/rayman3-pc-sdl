@@ -22,7 +22,6 @@
 #include "GLI/Specif/PC_TextureFormat.h"
 #include "GLI/Specif/PC_DrawBuf.h"
 #include "GAM/transition.h"
-#include "SVG/mc_menu.h"
 #include "GAM/Basic.h"
 
 void __cdecl GLI_fn_vOpenBigFileTextures(char *p_szArchivePath)

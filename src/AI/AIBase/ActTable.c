@@ -4,7 +4,6 @@
 #include "ActParam.h"
 #include "IPT.h"
 #include "AI/AIBase/Specif/ActTable.h"
-#include "LDR/Specif/u_memory.h"
 
 #define M_ActionTableNewActionReturn(p_stInt, N) (M_ActionTableEntryN(p_stInt, N).ucNewActionReturn)
 #define M_ActionTableNumNode(p_stInt, N)      (M_ActionTableEntryN(p_stInt, N).p_stNode)

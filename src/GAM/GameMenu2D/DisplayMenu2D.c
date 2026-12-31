@@ -6,13 +6,10 @@
 #include "GLD.h"
 #include "GLI.h"
 #include "IPT.h"
-#include "SVG.h"
 #include "TMP.h"
 #include "TXT.h"
 #include "ago.h"
 #include "GLI/Specif/mater_st.h"
-#include "LDR/Specif/u_script.h"
-#include "LDR/Specif/u_string.h"
 #include "GAM/SnapShot.h"
 
 

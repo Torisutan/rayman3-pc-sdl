@@ -46,7 +46,6 @@ extern HIE_tdxHandleToSuperObject GAM_a_hSolTableOfMovedOnesInTrame[GAM_C_ucMaxM
 extern struct MTH3D_tdstVector_ GAM_a_stSolTableOfMoves[GAM_C_ucMaxMovedOnes];
 extern unsigned char GAM_g_ucNbMovedOnes;
 
-void GLIPS2_vSetNoInterpolationForSPO(struct HIE_tdstSuperObject_*);
 unsigned int GAM_AlreadyReferencedInSOLinks(struct tdstSuperObjectLinks_* _hSOL, void* _pLinkedObj);
 ACP_tdxBool GAM_fn_bIsMovedOne(HIE_tdxHandleToSuperObject _hSpo, struct MTH3D_tdstVector_* _p_stMove);
 void GAM_fn_vAddMovedOneToTable(HIE_tdxHandleToSuperObject _hSpo, struct MTH3D_tdstVector_* _p_stMove);

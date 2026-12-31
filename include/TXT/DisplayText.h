@@ -109,7 +109,6 @@ extern unsigned char g_ucPreviousChar;
 void GLI_vEnd2DSpritesWithUVs(void);
 void ComputePixelWidthAndHeightOfString(unsigned char* szText, float* W, float* H);
 void GLI_vDraw2DSpriteWithUVWithOptimization(struct GLD_tdstViewportAttributes_* p_stVpt, MTH_tdxReal xXMin, MTH_tdxReal xXMax, MTH_tdxReal xYMin, MTH_tdxReal xYMax, MTH_tdxReal xUMin, MTH_tdxReal xUMax, MTH_tdxReal xVMin, MTH_tdxReal xVMax, ACP_tdxHandleOfMaterial hMaterial);
-void GLI_xSetMaterialTextureForTXT(int hMaterial, int p_stTexture);
 void MJ_JFFTXT_vAddText(int ViewportNumber, int StringNumber, struct MTH3D_tdstVector_* p_stPosition, unsigned char* pszString, unsigned char ucParameter);
 void MJ_JFFTXT_vAddText3D(int ViewportNumber, int StringNumber, struct MTH3D_tdstVector_* p_stPosition, MTH_tdxReal xSize, unsigned char* pszString, unsigned char ucParameter, struct MTH3D_tdstVector_* p_stOffset);
 long __cdecl TEX_fn_lGetTextureCaps(struct GLI_tdstTexture_ *p_stTexture);
@@ -127,19 +126,15 @@ void TXT_vAffiche(struct GLD_tdstViewportAttributes_* p_stVpt, float fFrameLengh
 void TXT_vAfficheSimple(struct GLD_tdstViewportAttributes_* stVpt, char* String, MTH_tdxReal x, MTH_tdxReal y, MTH_tdxReal z);
 void TXT_vAfficheSimpleWithColor(struct GLD_tdstViewportAttributes_* stVpt, char* String, MTH_tdxReal x, MTH_tdxReal y, MTH_tdxReal z, unsigned int ulTextColor);
 void TXT_vAfficheSimpleWithShadow(struct GLD_tdstViewportAttributes_* stVpt, char* String, MTH_tdxReal x, MTH_tdxReal y, MTH_tdxReal z, unsigned int ulTextColor);
-void TXT_vAfficheSpecial(char* String, float* a3_Pos);
-void TXT_vAfficheSpecialWithTransparency(char* String, float* a3_Pos, float f0_255Transparency);
 void TXT_vDoFadeIn(int StringNumber);
 void TXT_vDoFadeOut(int StringNumber);
 void TXT_vDrawAStringOnLine(float fX, float fY, unsigned char* szText, struct _JFFTXT_* p);
 void TXT_vDrawString(struct GLD_tdstViewportAttributes_* p_stVpt, struct _JFFTXT_* p);
 void TXT_vInit(void);
-void TXT_vRedrawStringByNumber(int Num);
 void TXT_vReinitStates(void);
 void TXT_vSetColor(int StringNumber, unsigned int ulRed, unsigned int ulGreen, unsigned int ulBlue);
 void TXT_vSetFrameMode(int StringNumber, ACP_tdxBool bOnOff);
 void TXT_vSetTransparence(int StringNumber, unsigned int ulTransparence);
-float atoff(const char* _szString);
 float fn_fDrawAChar(float fX, float fY, unsigned char cChar);
 void fn_vInitFont(void);
 

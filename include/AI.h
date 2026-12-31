@@ -79,10 +79,6 @@ extern int g_CreditsVariables[5];
 extern int g_MaxLinePerChapter;
 extern int g_bReInitAllDynamicActors;
 extern char** g_ppCreditsCurrentChapter;
-extern int g_szDummy;
-extern char g_szDummyDate[12];
-extern char g_szDummyScore[6];
-extern MTH_tdxReal xLinkPosThr;
 
 void fn_vGetFieldTypeComport(struct tdstGetSetParam_* p_stGetSetParam);
 void fn_vGetFieldTypeVector(struct tdstGetSetParam_* p_stGetSetParam);

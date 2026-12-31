@@ -44,7 +44,6 @@ void AI_vProcessSetPersoAtModulePosition(struct AI_tdstBatchOrder_* p_stBatchOrd
 void AI_vProcessSetPersoOrientation(struct AI_tdstBatchOrder_* p_stBatchOrder);
 void AI_vProcessSetPersoWithPerso(struct AI_tdstBatchOrder_* p_stBatchOrder);
 void GAM_fn_vWriteStringInUbiIniFile(char* szSection, char* szKey, char* szValue);
-void GLIPS2_vSetNoInterpolationForThisCharacter(struct HIE_tdstSuperObject_*);
 struct tdstNodeInterpret_* fn_SPO_p_stChangeFlag(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* fn_p_HierFatherLink(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* fn_p_LinkControl(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);

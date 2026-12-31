@@ -29,7 +29,6 @@ GMT_tdxHandleToGameMaterial fn_hIsTypeExistsInGeoObj(struct COL_tdstCollideObjec
 struct COL_tdstCollideObject_* fn_hMakeOneObjectFromManyOthers(unsigned char _ucZoneType, HIE_tdxHandleToSuperObject _hCharacter, struct COL_tdstCollideObject_* _hTargetObject);
 struct COL_tdstCollideObject_* fn_hMakeOneObjectFromManyZdx(unsigned char _ucZoneType, HIE_tdxHandleToSuperObject _hCharacter);
 struct COL_tdstCollideObject_* fn_hStaticMakeOneObjectFromManyZdx(unsigned char _ucZoneType, HIE_tdxHandleToSuperObject _hCharacter);
-int fn_iCmpZoneSetIndex(void* p_stZSE1, void* p_stZSE2);
 int fn_lGetZdxListNumberOfElements(unsigned char ucZoneType, HIE_tdxHandleToSuperObject hSuperObj);
 void fn_vDetectAllObjectsInThisModule(HIE_tdxHandleToSuperObject _hCharacter, struct COL_tdstCollideObject_ *_hModule, struct MAT_tdstTransformation_ * _p_stMatrix, HIE_tdxHandleToSuperObject *_p_hSuperObjTable, long _lMaxNumberOfObjects, long * _lCurrentNumberOfObjects);
 void fn_vFirstTimeInitCollisionGeometricObject(void);

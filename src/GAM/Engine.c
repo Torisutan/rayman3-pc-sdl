@@ -21,7 +21,6 @@
 #include "PLD.h"
 #include "RM3.h"
 #include "SHW.h"
-#include "SVG.h"
 #include "ago.h"
 #include "GAM/TTrouble/Specif/DspFix.h"
 #include "GAM/specif/PC/Initeng.h"

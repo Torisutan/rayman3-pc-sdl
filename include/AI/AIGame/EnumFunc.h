@@ -84,11 +84,7 @@ enum tdeFuncId_ {
     eFunc_CountGeneratedObjects = 79,
     eFunc_GetGlobalCounter = 80,
     eFunc_GetSubMapId = 81,
-    eFunc_Unknown_82 = 82,
-    eFunc_Unknown_83 = 83,
-    eFunc_Unknown_84 = 84,
-    eFunc_Unknown_85 = 85,
-    eFunc_Unknown_86 = 86,
+    /* 82 to 86 are cut: they always give 1, 0, 97512, 0 and 1 (ConvFunc.c) */
     eFunc_AddColor = 87,
     eFunc_AddRed = 88,
     eFunc_AddGreen = 89,

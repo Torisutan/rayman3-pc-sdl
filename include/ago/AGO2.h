@@ -119,20 +119,15 @@ struct AGO2_BeeParticle_ {
     struct AGO_V4D_ Parameters;
 };
 
-extern unsigned int AGO2_g_NbWalls;
-extern unsigned int AGO2_g_Walls[10];
 extern struct AGO_V4D_ AGO_g_BeeTargetPosition;
 extern struct AGO_V4D_ AGO_g_CameraCoordinatesForRain;
 extern struct AGO_V4D_ AGO_g_CameraDirectionForRain;
 extern int g_AGO2_p_stViewport;
-extern int g_PadCircle;
 extern struct AGO2_Part_ g_pAGO2Parts[300];
 extern unsigned char g_pAGO2TypesDisplayed[50];
 extern unsigned int g_ulNumberOfAgos2;
 
 extern void GLI_vDrawWorldQuadOpt(struct GLD_tdstViewportAttributes_* p_stVpt, struct MTH3D_tdstVector_* p_stA, struct MTH3D_tdstVector_* p_stB, struct MTH3D_tdstVector_* p_stC, struct MTH3D_tdstVector_* p_stD, struct GLI_tdstMaterial_* hMaterial);
-extern float PS2_dl_cosf(float val);
-extern float PS2_dl_sinf(float val);
 unsigned char AGO2_CreateBalloon(unsigned int ulParticleType, struct AGO2_Part_* p, struct AGO_V4D_* Position, struct AGO_V4D_* Direction, struct AGO_V4D_* Vector1, struct AGO_V4D_* Vector2, struct AGO_V4D_* Vector3, struct AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber);
 unsigned char AGO2_CreateBees(unsigned int ulParticleType, struct AGO2_Part_* p, struct AGO_V4D_* Position, struct AGO_V4D_* Direction, struct AGO_V4D_* Vector1, struct AGO_V4D_* Vector2, struct AGO_V4D_* Vector3, struct AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber);
 unsigned char AGO2_CreateCylinder(unsigned int ulParticleType, struct AGO2_Part_* p, struct AGO_V4D_* Position, struct AGO_V4D_* Direction, struct AGO_V4D_* Vector1, struct AGO_V4D_* Vector2, struct AGO_V4D_* Vector3, struct AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber);
@@ -189,15 +184,11 @@ void AGO2_vClearParticlesOfThatTypeWithChannel(unsigned int PartType, unsigned i
 struct AGO2_Part_* AGO2_vCreatePart(unsigned int ulParticleType, struct AGO_V4D_* Position, struct AGO_V4D_* Direction, struct AGO_V4D_* Vector1, struct AGO_V4D_* Vector2, struct AGO_V4D_* Vector3, struct AGO_V4D_* Vector4, void* pMaterial1, void* pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_* pLaunchingCharacter, unsigned int ParticleNumber);
 void AGO2_vDestroyAllParts(void);
 void AGO2_vDisplayAllParts(struct GLD_tdstViewportAttributes_* _p_stViewport);
-extern void AGO2_vDisplayWall(struct GLD_tdstViewportAttributes_* p_stViewport, struct AGO2_WallExplosion_* p);
 void AGO2_vFirstInitAndRegisterAGO2Types(void);
 void AGO2_vProcessAllParts(void);
-void AGO2_vTestExploseWall(void);
-void AGO2_vTestWall(void);
 void DisplayIcePic(struct AGO2_Part_* p, float radius, float smallRadius, struct MTH3D_tdstVector_* Temp1, struct MTH3D_tdstVector_* Temp2, struct MTH3D_tdstVector_* Temp3);
 extern void GLI_vDisplaySerialBees(struct GLD_tdstViewportAttributes_* pViewport, struct AGO2_BeeParticle_* _pParticleArray_, int NumberOfParticles, void* pMaterial, void* pMaterial2, float sx, float sy);
 extern void GLI_vDisplaySerialFlow(struct GLD_tdstViewportAttributes_ *pViewport, struct AGO2_RainParticle_ *pParticleArray, int NumberOfParticles, void *pMaterial, float sx, float sy);
-extern void GLI_vDisplaySerialFlowBlured(struct GLD_tdstViewportAttributes_* param0, struct AGO2_FlowParticle_* pParticleArray, int NumberOfParticles, void* pMaterial, float sx, float sy);
 extern void GLI_vDisplaySerialLeaves(struct GLD_tdstViewportAttributes_* pViewport, struct AGO2_LeavesParticle_* pParticleArray, int NumberOfParticles, void* pMaterial, float sx, float sy);
 extern void GLI_vDisplaySerialParticleRain(struct GLD_tdstViewportAttributes_* param0, struct AGO2_RainParticle_* pParticleArray, int NumberOfParticles, void* pMaterial, float sx, float sy);
 extern void GLI_vDrawWorldQuadWithUVsOpt(struct GLD_tdstViewportAttributes_ *p_stVpt, struct MTH3D_tdstVector_ *p_stA, struct MTH3D_tdstVector_ *p_stB, struct MTH3D_tdstVector_ *p_stC, struct MTH3D_tdstVector_ *p_stD, float xU0, float xV0, float xU1, float xV1, struct GLI_tdstMaterial_ *hMaterial);

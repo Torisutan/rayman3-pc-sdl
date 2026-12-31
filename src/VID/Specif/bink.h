@@ -16,7 +16,7 @@ typedef struct BINKREALTIME_
 	unsigned long FrameRateDiv;
 	unsigned long Frames;
 	unsigned long FramesTime;
-	unsigned long a_ulUnknown[9];
+	unsigned long a9_ulNotUsed[9];
 } BINKREALTIME;
 
 typedef void *(__stdcall *BINKSNDSYSOPEN)(unsigned long);

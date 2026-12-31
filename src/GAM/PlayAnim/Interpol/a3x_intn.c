@@ -13,7 +13,6 @@
 #include "PO.h"
 #include "GLI/Specif/VisuS_st.h"
 #include "SCT.h"
-#include "LDR/Specif/u_memory.h"
 
 __inline unsigned int fn_ulFrameFromFloat(MTH_tdxReal xFrame);
 __inline void MAT_fn_vSetTranslationSub(POS_tdxHandleToPosition _hMatrix, struct MTH3D_tdstVector_* _p_stA, struct MTH3D_tdstVector_* _p_stB);

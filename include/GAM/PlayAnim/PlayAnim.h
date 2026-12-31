@@ -72,7 +72,6 @@ struct tdstPLA_Deformation_ {
 
 extern struct tdst3dData_* gh_st3dData;
 extern struct stMorphData* gp_stMorphData;
-extern unsigned int GLI_g_ForceDestructAllSDLs;
 extern unsigned int PLA_g_ulMaxOccupationOfChannels;
 extern unsigned int PLA_g_ulMaxOccupationOfSupObjHeap;
 extern unsigned int g_Randomhandle;
@@ -80,11 +79,7 @@ extern int g_bAnimConstantSpeed;
 #define PLA_C_ulSizeOfVectorStack 11000
 extern struct MTH3D_tdstVector_ stVectorStack[PLA_C_ulSizeOfVectorStack];
 
-void fn_vComputeDeformationPS2(struct GEO_tdstGeometricObject_* p_stGeoObj, unsigned int ulNbVertices, unsigned int ulChannelNumber, struct tdstPLA_Deformation_* p_stDeformation, struct GEO_tdstElementDeformationSetInfo_* p_stDeformationSetInfo);
-void FastPS2Copy(void* pDest_, void* pSrc_, unsigned int NbChars);
-void GLI_PS2GL_CleanSpecifForPO(struct PO_tdstPhysicalObject_* PO);
 void GLI_vApplyChangesToObjectVertices(struct GEO_tdstGeometricObject_* p_stObject, ACP_tdxBool bWithNormals);
-void GLI_vCleanDispTemporaryDataSPO(HIE_tdxHandleToSuperObject h_SuperObject);
 ACP_tdxBool PLA_bCheckDistForDEnv(struct HIE_tdstSuperObject_* p_stActorSO);
 ACP_tdxBool PLA_bCheckDistForMorph(struct HIE_tdstSuperObject_* p_stActorSO);
 ACP_tdxBool PLA_fn_bDoAnimPlayerForCharacter(struct HIE_tdstSuperObject_* p_stSuperObject, ACP_tdxBool bNoDisplay, ACP_tdxBool _bHandleSkippedEventsIfRelevant);
@@ -111,7 +106,6 @@ int PLA_fn_vInitNewState(struct HIE_tdstSuperObject_* p_stSuperObject, tdxHandle
 void PLA_fn_vRefreshFrameNumber(struct HIE_tdstSuperObject_* p_stSuperObject);
 void PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy(HIE_tdxHandleToSuperObject _hSprObj);
 void PLA_fn_vRefreshGlobalMatrixUnderCharacter(HIE_tdxHandleToSuperObject _hSprObj);
-void PLA_fn_vReleaseAllObjectsInHeap(void);
 void PLA_fn_vSetCurrFrame(struct HIE_tdstSuperObject_* p_stSuperObject, short _wFrame);
 void PLA_fn_vStopCurrentMorphAnim(struct HIE_tdstSuperObject_* p_stSuperObject);
 void PLA_fn_vUpdateTransparencyForModules(struct HIE_tdstSuperObject_* p_stSuperObject);

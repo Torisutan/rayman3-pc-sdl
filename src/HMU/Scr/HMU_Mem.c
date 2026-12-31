@@ -5,8 +5,6 @@
 #include "ERM.h"
 #include "HMU.h"
 #include "MMG.h"
-#include "SVG.h"
-#include "LDR/Specif/u_memory.h"
 
 
 unsigned char g_ucHMUModuleId = C_ucModuleNotInitialized;

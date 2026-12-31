@@ -6,7 +6,6 @@
 #include "HMU.h"
 #include "GAM/transition.h"
 #include "PLD.h"
-#include "LDR/Specif/u_string.h"
 
 void FIL_fn_vFirstInit(void)
 {

@@ -25,7 +25,6 @@ struct tdstObjectType_ {
 
 extern struct tdstObjectType_ g_stObjectTypes;
 
-char* fn_szFindModelTypeNameOfModelType(int otType);
 char* fn_szFindPersonalTypeNameOfPersonalType(int otType);
 unsigned char fn_ucFindFamilyIdOfFamilyType(int otType);
 unsigned char fn_ucFindPersonalIdOfPersonalType(int otType);

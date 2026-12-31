@@ -29,7 +29,6 @@ void CAM_fn_vAssignCameraToAViewport(long _lViewportNumber, void *_hCamera);
 void CAM_fn_vCameraManagement(void);
 void CAM_fn_vInitCameras(void);
 void CAM_fn_vReInitCameras(void);
-void CAM_vDisplayInfo(void);
 HIE_tdxHandleToSuperObject fn_hGetDebugCamera(int index);
 unsigned char fn_ucToTableElement(int _n);
 HIE_tdxHandleToSuperObject CAM_fn_hGetActiveCamera(long _lViewportNumber);

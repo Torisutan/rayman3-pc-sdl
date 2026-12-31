@@ -56,14 +56,10 @@ struct _tdstCheapCharacterList {
 
 extern int iNumLoop;
 extern unsigned int g_ulOverRideRayTraceSpoMask;
-extern signed char INO_aJoyUsedByAI[16];
-extern int GLI_g_PerformAutosaveAfterVideo;
 extern int GlobalLoopCpt[50];
 extern int GlobalLoopInit[50];
 extern int GlobalLoopTree[50];
 extern unsigned char g_DoAutoSaveWhenChangeMap;
-extern int g_GameHasNotStartedTheFirstBootCheck;
-extern int g_PauseStringNumber;
 extern struct _tdstCheapCharacterList g_aListOfCheapCharacterList[10];
 extern struct HIE_tdstSuperObject_ *AGO_g_SuperObjectForAGOs;
 
@@ -74,9 +70,6 @@ void AGO3_vKill(int iHandle);
 void GLI_fn_SinusEffect_vSetFreqMesh(int _lXFreq, int _lYFreq, int _lZFreq);
 void GLI_fn_SinusEffect_vSetFreqRLI(int _lXFreq, int _lYFreq, int _lZFreq);
 void GLI_fn_vSetSinusPreMultiplier(float X, float Y, float Z);
-void GLI_fn_vSwitchTo50Hz(void);
-void PS2MC_fn_vStopPrompts(void);
-void PS2_fn_vSetControllerMessage(void);
 ACP_tdxBool SAV2_fn_bActualizeExistingSave(void);
 ACP_tdxBool SAV2_fn_bRemoveSaveFromDisk(char* p_szSaveName);
 char* SAV2_fn_p_szGetSaveNameOfSaveNumber(unsigned char ucSaveNumber);
@@ -187,9 +180,7 @@ struct tdstNodeInterpret_* fn_p_st_SinusEffect_SetState(struct HIE_tdstSuperObje
 void fn_vFillListWithAllPersoOfAFamilly(struct tdstList_* _p_stList, HIE_tdxHandleToSuperObject _hFather, tdxHandleToFamilyList _hFamily);
 void fn_vFillListWithAllPersoOfAModel(struct tdstList_* _p_stList, HIE_tdxHandleToSuperObject _hFather, struct AI_tdstAIModel_* _p_stModel);
 void fn_vInternalChangeComportProcedure(struct tdstIntelligence_* p_stAimedPersoIntelligenceOrReflex, struct tdstComport_* p_stComport, ACP_tdxBool _bContinueExecution);
-void fn_vSetMenuPausePad(void);
 void fn_vSetUnusedTextures(struct tdstEngineObject_ *hPerso);
-void fn_vTXTAffichePause(int _lVMSOrPad, int DeconenctedPadId);
 void fn_vUpdateCharacterSkinList(struct tdst3dData_* h_3dData, ACP_tdxHandleOfMaterial hMaterial, ACP_tdxIndex _xSkinIndex);
 
 struct MAT_tdstTransformation_;

@@ -3,6 +3,5 @@
 
 #include "PO/POProto.h"
 #include "PO/POStruc.h"
-#include "PO/Specif/PhObjs.h"
 
 #endif

@@ -12,8 +12,6 @@
 #include "SCT.h"
 #include "LST.h"
 #include "RND.h"
-#include "LDR/Specif/u_memory.h"
-#include "LDR/Specif/u_script.h"
 #include "SPO.h"
 
 #define TFMT_C_xZero                  (0.0f)

@@ -9,7 +9,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GENERIC = re.compile(r"\b(?:FUN|DAT|PTR|LAB)_[0-9a-fA-F]{8}\b|\b(?!C_ucUnknownChannel\b)(?:\w*[Uu]nk(?:nown)?[0-9A-F]\w*|\w*Unknown\w*)\b")      # C_ucUnknownChannel is Ubisoft's
+GENERIC = re.compile(r"\b(?:FUN|DAT|PTR|LAB)_[0-9a-fA-F]{8}\b|\b(?!(?:C_ucUnknownChannel|IUnknown|Unknown|E_ti_Unknown|eSOL_UnknownPersistence|E_uw(?:AIFatal|Game|IPT_)\w*Unknown[A-Z]\w*)\b)(?:\w*[Uu]nk(?:nown)?[0-9A-F]\w*|\w*Unknown\w*)\b")      # those in front are Ubisoft's own (they stand in Rayman 2 or M, too) and Microsoft's
 WORD = re.compile(r"\b[A-Za-z_]\w*\b")
 
 

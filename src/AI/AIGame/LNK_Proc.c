@@ -20,7 +20,6 @@
 #include "MEC.h"
 #include "PLD.h"
 #include "ago.h"
-#include "LDR/Specif/u_string.h"
 
 struct LNK_NetEvent_ a_NetBuffer[LNK_C_uwNetBufferSize];
 

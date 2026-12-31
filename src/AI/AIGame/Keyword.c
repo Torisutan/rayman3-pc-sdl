@@ -16,7 +16,6 @@
 #include "SPO.h"
 #include "AI/AIBase/Specif/ActTable.h"
 #include "MEC.h"
-#include "SVG.h"
 #include "ago.h"
 
 #define M_AIWarningErrorAndNeverStopForDebug(ErrorNum, ucOpenInfoWindow, szMytxt)\

@@ -29,7 +29,6 @@ extern struct _SND_tdstBlockEvent* g_aSoundEvent[eSoundMenu2DNumber];
 
 int __stdcall SND_fn_s32SendRequestSound(int s32_ObjectId, int s32_ChannelId, int s32_TypeId,
                                union _SND_tduRefEvt u_RefEvt, void* pData, void* pData2);
-int M2D_fn_iNbTexturesNeededForMenu(void);
 void fn_vDeinitSoundInGameMenu2D(unsigned int uiResume);
 void fn_vPlaySoundInGameMenu2D(unsigned int uiGameMenuSoundID);
 void fn_vSetStereoGameMenu2D(unsigned int uiSet);

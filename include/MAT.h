@@ -10,7 +10,6 @@
 
 #define R3_MAT_H
 
-extern int MAT_g_hTransformationIdentity;
 extern unsigned char g_ucMATModuleId;
 
 #endif

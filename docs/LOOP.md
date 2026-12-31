@@ -96,13 +96,13 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 <!-- counts -->
 | What | Start | Now |
 |---|---|---|
-| generic names | 1303 | 35 |
+| generic names | 1303 | 0 |
 | prototypes of other files' functions in .c files | 384 | 0 |
 | variables of other files declared in .c files | 102 | 0 |
 | types defined in .c files | 157 | 11 |
 | declarations inside functions | 36 | 0 |
 | calls of the folded empty function | 39 | 0 |
-| inline assembly | 21 | 5 |
+| inline assembly | 21 | 0 |
 | volatile, register | 43 | 3 |
 | files outside Specif that use Windows | 29 | 0 |
 | files the current MSVC refuses | 260 | 0 |

@@ -5,7 +5,6 @@
 #include "HMU.h"
 #include "INO.h"
 #include "MMG.h"
-#include "LDR/Specif/u_memory.h"
 
 ACP_tdxBool HMU_g_bInitialized = 0;
 struct HMU_tdstMemoryStructure_ HMU_g_stMemoryStructure;

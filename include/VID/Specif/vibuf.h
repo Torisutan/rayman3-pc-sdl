@@ -10,7 +10,6 @@ struct SemaParam {
     unsigned int option;
 };
 
-extern int CreateSema(struct SemaParam* param);
 char* index(const char* s, int c);
 
 #endif

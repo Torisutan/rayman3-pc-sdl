@@ -76,6 +76,5 @@ struct tdst_EntryActions_ {
 
 extern signed char g_cChooseLevel;
 extern struct tdst_EntryActions_ g_st_3DOS_EntryActions;
-extern unsigned char g_ucSCTDisplaySectors;
 
 #endif

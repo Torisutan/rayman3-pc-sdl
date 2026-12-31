@@ -26,7 +26,7 @@ LOCAL = json.load(open(os.path.join(ROOT, "local.json")))
 VC6 = LOCAL["vc6"]
 BIN = os.path.join(VC6, "VC98", "Bin")
 SHIM = os.path.join(ROOT, "tools", "ref", "shim")
-FLAGS = ["/nologo", "/c", "/O2", "/Gy", "/W1", "/Dinline=__inline", "/DWIN32"]
+FLAGS = ["/nologo", "/c", "/O2", "/Gy", "/W1", "/Dinline=__inline", "/DWIN32", "/FIintrin.h"]
 SYSLIBS = "libcmt oldnames kernel32 user32 gdi32 shell32 winmm advapi32 ole32 uuid shlwapi".split()
 OWN = "jpeg-6b libpng-1.0.9 zlib-1.1.3 maplay-1.90 binkw32".split()     # libs.py makes them
 

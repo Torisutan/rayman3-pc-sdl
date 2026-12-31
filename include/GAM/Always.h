@@ -33,7 +33,6 @@ struct tdstAlways_ {
 extern int g_bMinimalLoading;
 extern struct tdstAlways_ g_stAlways;
 
-extern void GLI_fnv_CleanAlwaysSO(HIE_tdxHandleToSuperObject h_SuperObject);
 struct HIE_tdstSuperObject_* fn_p_stAllocateAlways(int otObjectModelType, struct HIE_tdstSuperObject_* p_stFatherSuperObject, HIE_tdxHandleToSuperObject _hGenerator, unsigned short uwAction, struct MAT_tdstTransformation_* p_stMatrix);
 struct HIE_tdstSuperObject_* fn_p_stDemoAllocateAlways(int otObjectModelType, struct HIE_tdstSuperObject_* p_stFatherSuperObject, HIE_tdxHandleToSuperObject _hGenerator, unsigned short uwAction, struct MAT_tdstTransformation_* p_stMatrix, short wAlwaysNumber);
 unsigned char fn_ucIsAlwaysGeneratedByMe(HIE_tdxHandleToSuperObject _hAlways, HIE_tdxHandleToSuperObject _hGenerator);
@@ -45,7 +44,6 @@ void fn_vInitAlwaysModel(enum tdeObjectTreeInit_ eObjIniType);
 void fn_vKillAllAlways(void);
 void fn_vKillAllAlwaysInNonActiveSectors(void);
 void fn_vKillAllAlwaysModel(void);
-void fn_vKillAllAlwaysSDLs(void);
 void fn_vKillAlwaysByPersonalType(int otPersonalType);
 void fn_vLastDesinitAlwaysStructure(void);
 

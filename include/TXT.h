@@ -6,6 +6,4 @@
 
 #include "GEO/color.h"
 
-extern struct GEO_tdstColor_ g_stCurrentColor;
-
 #endif

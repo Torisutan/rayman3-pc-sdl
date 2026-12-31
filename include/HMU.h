@@ -8,6 +8,4 @@
 
 #include "Mmg/CpaMmg.h"
 
-extern struct tdstBlockInfo_ g_a_stHMUBlocksInfo[9];
-
 #endif

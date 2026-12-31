@@ -6,7 +6,6 @@
 #include "ERM.h"
 #include "MNC.h"
 #include "MNC/Specif/PC_CD.h"
-#include "LDR/Specif/u_string.h"
 #include "GAM/specif/PC/LoadGame.h"
 
 /* rand() goes into it twice for no other reason than to hide what it is */

@@ -29,7 +29,7 @@ public:
     static CClassInfo ms_oClassInfo;
     static CRTTIClass *fs_poCreateObj(void);
     unsigned int    m_uiNbElements;
-    float           m_fUnknown1C;
+    float           m_fNotUsed;
     float           m_fVolume;
     CRandomElement *m_poElements;
     CResData       *m_poLast;

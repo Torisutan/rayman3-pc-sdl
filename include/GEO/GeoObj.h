@@ -38,12 +38,12 @@ struct GEO_tdstGeometricObject_ {
     struct GEO_tdstDoubledIndex_* d_stListOfEdgesDI;
     ACP_tdxIndex xNbEdgesDI;
     unsigned char ucOutlined;
-    unsigned char ucUnknown43;
-    unsigned long ulUnknown44;
+    unsigned char ucNotUsed;
+    unsigned long ulNotUsed1;
     int bUsedForShadowDrawing;
     int bUsedForShadowCreating;
     unsigned int bIsStatic;
-    unsigned long ulUnknown54;
+    unsigned long ulNotUsed2;
     unsigned long ulSpecialDrawFlags;
 };
 

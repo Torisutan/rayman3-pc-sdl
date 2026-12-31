@@ -6,7 +6,6 @@
 #include "GAM.h"
 #include "HMU.h"
 #include "LST.h"
-#include "LDR/Specif/u_string.h"
 
 int WPG_fn_lGetArcCapabilities(WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode, unsigned long * p_ulCapability);
 int WPG_fn_lChangeArcWeight(WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode, int lWeight);

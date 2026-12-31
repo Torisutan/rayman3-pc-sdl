@@ -1,7 +1,7 @@
+#include <stdio.h>
 #include "GAM.h"
 #include "GAM/specif/PC/LoadGame.h"
 
-#include "SVG.h"
 #include "DPT.h"
 
 #include "INO.h"

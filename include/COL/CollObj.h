@@ -37,8 +37,6 @@ struct COL_tdstCollideObject_* COL_fn_hTransformTableOfObjectInOneObjectForGAM(s
 struct MTH3D_tdstVector_* COL_fn_pGetMaxPointOfParallelBox(struct COL_tdstParallelBox_* _p_stParallelBox);
 struct MTH3D_tdstVector_* COL_fn_pGetMinPointOfParallelBox(struct COL_tdstParallelBox_* _p_stParallelBox);
 void COL_fn_vAddObjectToSphere(struct COL_tdstCollideObject_ *_hGeometricObject, struct MTH3D_tdstVector_ *_p_stSphereCenter, MTH_tdxReal *_p_xSphereRadius);
-void COL_fn_vComputeBoundingSphereOfOneSphereAndOnePoint(struct MTH3D_tdstVector_* _p_stReturnedSphereCenter, MTH_tdxReal * _p_xReturnedSphereRadius, struct MTH3D_tdstVector_* _p_stFirstSphereCenter, MTH_tdxReal _xFirstSphereRadius, struct MTH3D_tdstVector_* _p_stSecondSphereCenter);
-void COL_fn_vComputeBoundingSphereOfTwoSpheres(struct MTH3D_tdstVector_* _p_stReturnedSphereCenter, MTH_tdxReal * _p_xReturnedSphereRadius, struct MTH3D_tdstVector_* _p_stFirstSphereCenter, MTH_tdxReal _xFirstSphereRadius, struct MTH3D_tdstVector_* _p_stSecondSphereCenter, MTH_tdxReal _xSecondSphereRadius);
 void COL_fn_vGetInfoFromGeometricSphere(struct MTH3D_tdstVector_* _p_stSphereCenter, MTH_tdxReal * _p_xSphereRadius, struct COL_tdstCollideObject_* _hBoundingVolume);
 void COL_fn_vUpdateMinMaxBoxWithPoint(struct MTH3D_tdstVector_* p_stMinPoint, struct MTH3D_tdstVector_* p_stMaxPoint, struct MTH3D_tdstVector_* p_stPoint);
 void COL_vComputeObjectParallelBox(struct COL_tdstCollideObject_* hObject, short xParallelBox);

@@ -36,14 +36,12 @@ void MAT_fn_vFastInvert(POS_tdxHandleToPosition _hDest, POS_tdxHandleToPosition 
 void MAT_fn_vInitTransformationAndType(POS_tdxHandleToPosition _hTransform, enum MAT_tdeTranformationType_ _eType, struct MTH3D_tdstVector_* _p_stI, struct MTH3D_tdstVector_* _p_stJ, struct MTH3D_tdstVector_* _p_stK, struct MTH3D_tdstVector_* _p_stTranslation);
 void MAT_fn_vInitTransformationWithNonDiagonalScale(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stScale, struct MTH4D_tdstVector_* _p_stQuat);
 void MAT_fn_vInvert(POS_tdxHandleToPosition _hDest, POS_tdxHandleToPosition _hSource);
-void MAT_fn_vMulScaleTranspose(struct MTH4D_tdstMatrix_* _p_stDest, struct MTH4D_tdstMatrix_* _p_stSrc, struct MTH4D_tdstVector_* _p_stScale);
 void MAT_fn_vRotateVector(struct MTH3D_tdstVector_* _p_stDest, POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stSource);
 void MAT_fn_vTranslate(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* _p_stTranslation);
 void MTH4D_fn_vInvertRotationMatrix2(struct MTH4D_tdstMatrix_* _p_stDest, struct MTH4D_tdstMatrix_* _p_stSource);
 void MTH4D_fn_vMulMatrixVertexWithoutBuffer(struct MTH4D_tdstVector_* _p_stResult,
                                             struct MTH4D_tdstMatrix_* _p_stMatrix,
                                             struct MTH4D_tdstVector_* _p_stVector);
-void MTH4D_fn_vSetIdentityMatrix(struct MTH4D_tdstMatrix_* _p_stMatrix);
 
 #define MAT_M_bTransformHasScale(_hTransform) \
 	((_hTransform)->eType == MAT_eTransform_Scale || (_hTransform)->eType == MAT_eTransform_Zoom || \

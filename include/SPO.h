@@ -23,6 +23,5 @@ extern struct GEO_tdstGeometricObject_* GeoHandle;
 extern HIE_tdxHandleToSuperObject g_hFakeInstance;
 extern int gs_CurrentNumberOfLightInViewport;
 extern struct GLI_tdstLight_* gs_aDEF_p_CurrentListOfLight[300];
-extern struct MAT_tdstTransformation_ Global_tempCamStackMatrix;
 
 #endif

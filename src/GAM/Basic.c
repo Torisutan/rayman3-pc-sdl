@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include <stddef.h>
 #include <string.h>
 #include <stdlib.h>
@@ -22,12 +23,9 @@
 #include "RND.h"
 #include "TXT.h"
 #include "Erm/PrivErm.h"
-#include "LDR/Specif/u_script.h"
-#include "LDR/Specif/u_string.h"
 #include "GLI.h"
 #include "SND.h"
 
-#include "SVG.h"
 #include "FIL/Specif/PC_File.h"
 #include "DPT/DPT.h"
 

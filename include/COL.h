@@ -18,13 +18,4 @@ struct COL_tdstGVForCollision_;
 
 #define R3_COL_H
 
-extern int gs_hVisualMaterial;
-extern int COL_g_d_xSelectedFaceIndexList;
-extern ACP_tdxIndex COL_g_xNumberOfFacesLimit;
-extern short COL_g_xOctreeMaxDepth;
-extern ACP_tdxIndex COL_g_xTotalNumberOfFacesLimit;
-
-ACP_tdxBool COL_fn_bIsCollisionPossibleStaticSphereWithStaticIndexedTriangle(struct COL_tdstGVForCollision_* p_stGV);
-MTH_tdxReal MTH_xDot3N(MTH_tdxReal _x1, MTH_tdxReal _x2, MTH_tdxReal _y1, MTH_tdxReal _y2, MTH_tdxReal _z1, MTH_tdxReal _z2);
-
 #endif

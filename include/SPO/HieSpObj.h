@@ -31,13 +31,9 @@ extern struct HIE_tdstSuperObject_* gd_hFixSPO[32];
 void HIE_fn_SO_SetSuperImposedClipping(HIE_tdxHandleToSuperObject _hSO, int _lTop, int _lLeft, int _lBottom, int _lRight);
 void HIE_fn_SO_UnsetSuperImposedClipping(HIE_tdxHandleToSuperObject _hSO);
 void HIE_fn_SO_vSetOutLineMode(HIE_tdxHandleToSuperObject _hSO, ACP_tdxBool bMode, unsigned int ulColor);
-struct MAT_tdstTransformation_* HIE_fn_pGetCurrentInCamCoordsMatrixFastPS2(void);
 void HIE_fn_vApplyFunctionOnHierarchy(HIE_tdxHandleToSuperObject _hSprObj, void (*_fn_vApplyFunction)(struct HIE_tdstSuperObject_*));
-void HIE_fn_vInitPS2MatStack(void);
 void HIE_fn_vRecUpdateGlobalMatrix(HIE_tdxHandleToSuperObject hSO);
-void HIE_fn_vStartPS2MatStack(void);
 void HIE_fn_vUpdateGlobalMatrix(HIE_tdxHandleToSuperObject hSO);
-void MAT_M_vApplyOnVertex(struct MTH3D_tdstVector_* VectDest, POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* VectA);
 short fn_xIntersectSegmentWithRepositioningSuperObject(struct MTH3D_tdstVector_* p_stVertexA, struct MTH3D_tdstVector_* p_stVectAB, HIE_tdxHandleToSuperObject _hSprObj, struct HIE_tdstPickInfo_* p_stPickInfo, ACP_tdxIndex * p_xNbPickInfo);
 
 #define HIE_fn_vInvalidateSuperObject(hSuperObject) {(*hSuperObject)=HIE_C_InvalidSuperObject;}

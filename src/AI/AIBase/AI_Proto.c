@@ -19,7 +19,6 @@
 #include "AI/AIBase/Specif/ActTable.h"
 #include "MEC.h"
 #include "SAI.h"
-#include "LDR/Specif/u_memory.h"
 
 
 #define AI_M_GetDsgVarModel(p_stMind)           ((p_stMind)->p_stAIModel->p_stDsgVar)

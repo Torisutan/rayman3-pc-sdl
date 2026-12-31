@@ -52,7 +52,6 @@
 #include "GAM/HitPts.h"
 #include "GAM/Initeng.h"
 #include "GAM/Input.h"
-#include "GAM/LSmem.h"
 #include "GAM/LipsSync.h"
 #include "GAM/MainChar.h"
 #include "GAM/MultiVP.h"
@@ -74,7 +73,6 @@
 #include "GAM/ToolMatr.h"
 #include "GAM/ZdxStuff.h"
 #include "GAM/ZeMem.h"
-#include "GAM/effect.h"
 #include "GAM/engine.h"
 #include "GAM/ia_dnm.h"
 #include "GAM/locale/FonPub.h"
@@ -161,59 +159,20 @@ struct tdstSaveGameSlot_ {
     char szOldSlotName[2];
 };
 
-extern int g_BlackScreenUntilNextMap;
-extern ACP_tdxBool g_bDumpMemory;
-extern int g_iComplete;
-extern int g_iSoundOnHD;
-extern char g_szCdRomExePath[256];
-extern char g_szTrueExePath[256];
-extern int g_a_szFONInformationModule[3];
-extern int g_szFONModuleName;
-extern unsigned int g_SAV2_ActiveMemoryCard;
-extern struct tdstBlockInfo_ g_a_stSAV2BlocksInfo[1];
-extern int no_optim;
-extern int bDisplayCenterInitIsDone;
-extern signed char gc_EraseBackground;
-extern unsigned char ucIsInitDone4Gendoors;
-extern unsigned int g_SCR_a9MemTable[9];
-extern unsigned int g_NbSaveFile;
-extern int g_PAL60Page1;
-extern unsigned int g_SelectedTime;
-extern int g_bAlbumLoadSucess;
-extern int g_bCurrentMaterialBuffer;
-extern int g_NbCageMax[10];
-extern float g_SpeedScaleStamp;
-extern unsigned int __text_end;
-extern unsigned int __text_start;
 extern int GAM_g_bFirst;
 extern int g_AlphabetCharacterPointer;
-extern unsigned int g_FixMemHasBeenSet;
-extern int g_JustForSPR;
 extern ACP_tdxBool g_bLoadNewLevel;
-extern int g_iArraySizes;
-extern int g_iCurrentSpo;
-extern unsigned char g_xA3bOff;
 extern struct {
     int pos;
     int size;
 } last_video_fd;
 extern unsigned char g_ucDisplayActivatedGendoors;
-extern ACP_tdxBool s_bSnapEachFrame;
 extern struct tdstEvent_* gp_stEvents;
 extern int g_i_CurrentStorageBank;
-extern unsigned int ulFirstTmpA3dGeneral;
-extern unsigned char gbUseDeformation;
-extern unsigned char g_ucZDCVisible;
-extern struct MAT_tdstTransformation_ g_stNewMCMatrix;
 extern struct {
     unsigned int u32Limit;
     int pcBase;
     int pcTop;
 } g_stTransitionAllocator[2];
-extern unsigned char g_ucEngineState;
-
-void VU0_fn_vLoadPrgPlayAnim(void);
-void VU0_fn_vWaitEndLoadVU0(void);
-void MAT_vApplyOnVertexOnVU0(struct MTH3D_tdstVector_* VectDest, POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVector_* VectA);
 
 #endif

@@ -20,8 +20,6 @@ struct tdstAlwaysActiveCharacter_ {
     ACP_tdxBool bDynamicAlwaysActive;
 };
 
-extern int GROS_ANTIBUG_DE_LA_MORT_QUI_TUE;
-
 ACP_tdxBool fn_bGetIfCharacterIsInAlwaysActiveCharacterList(HIE_tdxHandleToSuperObject hCharacter);
 ACP_tdxBool fn_bGetIfCharacterIsInAlwaysActiveCharacterListAndDynamicallyActived(HIE_tdxHandleToSuperObject hCharacter);
 tdxHandleToAlwaysActiveCharacterNode fn_hGetFirstAlwaysActiveCharNode(void);

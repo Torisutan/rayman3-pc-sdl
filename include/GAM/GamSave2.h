@@ -94,9 +94,6 @@ struct SAV2_tdstList_ {
 
 extern unsigned char SAV2_g_ulSizeByType[7];
 extern unsigned char g_ucSAV2ModuleId;
-extern float GLI_g_ScreenPos_DX;
-extern float GLI_g_ScreenPos_DY;
-extern int PS2_g_SaveBloc;
 extern unsigned char SAV2_ExitCode;
 extern char SAV2_g_LevelNameAfterReinitToSave[20];
 extern FIL_tdxHandleToFileNameList SAV2_g_hExistSaveOnDisk;
@@ -107,19 +104,12 @@ extern unsigned int g_aForKeyAlgo[4];
 
 int strcasecmp(const char*, const char*);
 char* Strchr(char* p_cString, int cChar);
-void GAM_vAllocateSaveBloc(void);
-void* PS2MC_fn_pGetLoadGameBuffer(void);
-extern void PS2MC_fn_vLoadGame(char* _pFileName);
-void PS2MC_fn_vSaveGame(char* _pData, char* _pFileName, unsigned int SaveGameSizeInBytes);
-int SAV2_CheckMCStatus(int _id);
 int SAV2_LastError(void);
 ACP_tdxBool SAV2_fn_bIsExist(char* p_szElementName);
 ACP_tdxBool SAV2_fn_bReadAllFromDisk(char* p_szSaveName);
 ACP_tdxBool SAV2_fn_bSaveAllOnDisk(char* p_szSaveName);
-ACP_tdxBool SAV2_fn_bUpdateAllDataFromLoadedFile(void);
 enum SAV2_tdeDataType_ SAV2_fn_eGiveElementTypeFromAIType(enum tdeVariableType_ _eIAType);
 struct SAV2_tdstElement_* SAV2_fn_p_stFindElementByName(char* p_szElementName);
-struct SAV2_tdstElement_* SAV2_fn_p_stFindElementByNameExpanded(char* p_szElementName);
 unsigned char SAV2_fn_ucGetNumberOfExistingSave(void);
 void SAV2_fn_vActualizeMenuOptionsAfterLoad(void);
 void SAV2_fn_vDeclareAField(char* p_szElementName, int ucType, unsigned int ulNumberOfElement, ACP_tdxBool bStatic, ACP_tdxBool bSave);

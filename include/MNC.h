@@ -3,6 +3,4 @@
 
 #include "MNC/load/loadarea.h"
 
-extern MNC_tfnAllocator_ g_MNC_fn_pvDefaultAllocator;
-
 #endif

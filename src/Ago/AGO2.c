@@ -7,8 +7,6 @@
 #include "GAM.h"
 #include "IPT.h"
 #include "ago.h"
-#include "LDR/Specif/u_memory.h"
-#include "LDR/Specif/u_string.h"
 #include "GLI.h"
 #include "GLI/Specif/PC_DrawObj.h"
 

@@ -55,7 +55,7 @@ typedef struct GLI_tdstDrawSpriteList_
 {
     struct GEO_tdstIndexedSprite_ *d_stSprite;
     ACP_tdxIndex xNbSprites;
-    unsigned long ulUnknown08;
+    unsigned long ulNotUsed;
     struct GEO_tdstGeometricObject_ *p_stObj;
 } GLI_tdstDrawSpriteList;
 

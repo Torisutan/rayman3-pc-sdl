@@ -28,7 +28,6 @@ struct tdstA3dGENERAL_ForTransitions_ {
 };
 
 extern ACP_tdxBool g_bNoSpeedForIntermAnim;
-extern float ax_AcosTab[8192];
 extern short ax_SinTab[8192];
 extern struct MTH3D_tdstVector_ g_stTempoVector;
 extern int* gp_FramesKFIndex;

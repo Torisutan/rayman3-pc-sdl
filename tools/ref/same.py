@@ -28,7 +28,7 @@ def object_(tree, src):
     more = os.environ.get("R3_FLAGS", "").split()
     flags = [x for x in r.FLAGS if x != "/c"] + more
     pre = subprocess.run([cl, *flags, "/EP", src], env=env, capture_output=True).stdout
-    obj = os.path.join(CACHE, hashlib.sha1((src.rsplit("\\src\\", 1)[-1] + "".join(more)).encode() + pre).hexdigest() + ".obj")
+    obj = os.path.join(CACHE, hashlib.sha1((src.rsplit("\\src\\", 1)[-1] + "".join(more)).encode() + re.sub(rb"\s*\n\s*", b"\n", pre)).hexdigest() + ".obj")
     if not os.path.exists(obj):
         p = subprocess.run([cl, *flags, "/c", "/Fo" + obj, src], env=env, capture_output=True, text=True, errors="replace")
         if p.returncode:

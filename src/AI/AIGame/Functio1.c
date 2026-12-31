@@ -16,7 +16,6 @@
 #include "ago.h"
 #include "AI/AIBase/AIMacros.h"
 #include "AI/AIGame/Specif/AITools.h"
-#include "LDR/Specif/u_script.h"
 #include "PCS.h"
 #include "DPT/DPT.h"
 #include "GLI/Specif/DispMode.h"

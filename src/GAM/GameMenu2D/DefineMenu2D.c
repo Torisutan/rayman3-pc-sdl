@@ -24,7 +24,6 @@
 #include "TXT.h"
 #include "VID.h"
 #include "ago.h"
-#include "LDR/Specif/u_string.h"
 #include "FIL/Specif/PC_File.h"
 #include "GLI/Specif/PC_Device.h"
 #include "DPT/DPT.h"

@@ -9,7 +9,6 @@
 #include "GLI.h"
 #include "MAT.h"
 #include "HMU.h"
-#include "LDR/Specif/u_memory.h"
 
 ACP_tdxHandleOfObject GEO_hAllocTMPGeometricObject(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements)
 {

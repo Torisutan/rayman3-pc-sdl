@@ -26,11 +26,4 @@ struct sceGsStoreImage {
     unsigned char data[0x60];
 };
 
-int sceGsSyncPath(int mode, unsigned short timeout);
-void GLI_vGsStoreFrameBufferInto128x128x16__FPUssiis(unsigned short* _DestinationBuffer, short vram, int WIDTH, int HEIGHT, short CurrentPSM);
-void InvalidDCache(void* start, void* end);
-struct sceDmaChan* sceDmaGetChan(int id);
-int sceGsExecStoreImage(struct sceGsStoreImage* sp, void* dstaddr);
-int sceGsSetDefStoreImage(struct sceGsStoreImage* sp, short sbp, short sbw, short spsm, short x, short y, short w, short h);
-
 #endif

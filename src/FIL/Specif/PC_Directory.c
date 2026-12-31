@@ -5,7 +5,6 @@
 #include "HMU.h"
 #include "LST.h"
 #include <io.h>
-#include "SVG.h"
 #include "FIL/Specif/PC_Pict.h"
 #include "FIL/Specif/PC_Directory.h"
 

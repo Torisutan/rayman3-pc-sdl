@@ -22,7 +22,6 @@
 #include "RND.h"
 #include "ago.h"
 #include "AI/AIGame/Specif/AITools.h"
-#include "LDR/Specif/u_script.h"
 #include "PCS.h"
 #include "SND.h"
 #include "POS.h"

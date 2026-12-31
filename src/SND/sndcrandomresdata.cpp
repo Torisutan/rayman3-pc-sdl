@@ -116,7 +116,7 @@ void usnd::CRandomResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
 {
     CResData::fv_vReadFromFlow(ro_Flow);
     ReadFromFlow(ro_Flow, m_fVolume);
-    ReadFromFlow(ro_Flow, m_fUnknown1C);
+    ReadFromFlow(ro_Flow, m_fNotUsed);
     ReadFromFlow(ro_Flow, m_uiNbElements);
     m_poElements = (CRandomElement *)usnd_malloc(m_uiNbElements * sizeof(CRandomElement));
 
@@ -138,7 +138,7 @@ void usnd::CRandomResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
 {
     CResData::fv_vWriteToFlow(ro_Flow);
     WriteToFlow(ro_Flow, m_fVolume);
-    WriteToFlow(ro_Flow, m_fUnknown1C);
+    WriteToFlow(ro_Flow, m_fNotUsed);
     WriteToFlow(ro_Flow, m_uiNbElements);
 
     CRandomElement *po_Element = m_poElements;

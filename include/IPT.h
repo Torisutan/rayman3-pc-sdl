@@ -14,10 +14,4 @@
 
 #define R3_IPT_H
 
-extern int D_7D35C0;
-extern struct stDevice INO_g_a_stDIDevice[];
-extern int IPT_g_c_szValidExtraKeyForChat;
-extern struct IPT_tdstScriptValue_ IPT_g_hScriptKeyWordValue[27];
-extern ACP_tdxBool IPT_g_bSkippedEntry;
-
 #endif

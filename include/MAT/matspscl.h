@@ -18,7 +18,6 @@ void MAT_fn_vSetScale(POS_tdxHandleToPosition _hTransform, struct MTH3D_tdstVect
 void MAT_fn_vSetZoom(POS_tdxHandleToPosition _hTransform, MTH_tdxReal _xZoomFactor);
 MTH_tdxReal MAT_fn_xGetMaxScaleNonOpt(POS_tdxHandleToPosition _hTransform);
 MTH_tdxReal MAT_fn_xGetXScale(POS_tdxHandleToPosition _hTransform);
-MTH_tdxReal MAT_fn_xGetYScale(POS_tdxHandleToPosition _hTransform);
 
 MTH_tdxReal MAT_fn_xGetMaxScale(POS_tdxHandleToPosition _hTransform);
 

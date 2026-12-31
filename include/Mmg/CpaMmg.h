@@ -32,7 +32,6 @@ extern struct tdstBlockInfoPriv_* g_a_p_stMmgModuleBlocksInfo[255];
 extern ACP_tdxBool Mmg_g_bAllocationError;
 extern CRITICAL_SECTION g_MmgCriticalSection;
 extern unsigned char g_a_ucBlocksNbInModule[255];
-extern int g_d_p_stMmgModuleDynInfo;
 extern struct tdstCurrentModeInfo_* g_d_stCurrentModeInfo;
 
 void Mmg_fn_cCheckAlignmentValidity(void);

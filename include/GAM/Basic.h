@@ -23,9 +23,7 @@ extern int g_iAllocModePos;
 extern int g_lCurrentFrameSave;
 
 void GAM_fn_vAskToChangeLevel(char* szNewLevelName, ACP_tdxBool bSaveGame);
-void AskForLevelStart(void);
 ACP_tdxBool GAM_fn_bIsEngineInFixMode(void);
-ACP_tdxBool GAM_fn_bIsEngineInLevelMode(void);
 ACP_tdxBool GAM_fn_bIsEngineInTransitionMode(void);
 ACP_tdxBool GAM_fn_bLoadBitmapForAGO(int NumeroBitmap, char* p_ucFilenameOrMemoryAddress, unsigned char ucType, int NumeroVp, struct MTH3D_tdstVector_* p_stV1, struct MTH3D_tdstVector_* p_stV2);
 unsigned short GAM_fn_uwGetEngineLoading(void);
@@ -38,7 +36,6 @@ void GAM_fn_vSetEngineInLevelMode(void);
 void GAM_fn_vSetEngineInTransitionMode(void);
 void GAM_fn_vSetLoadingLevel(char* _szLevelTag);
 void GAM_fn_vTreatExeParameters(void);
-int GLI_fnl_InitDll(void);
 ACP_tdxBool fn_bIsEngineInPause(void);
 ACP_tdxBool fn_bIsNextLevelNameValid(void);
 int fn_lGetSubMapNumber(void);

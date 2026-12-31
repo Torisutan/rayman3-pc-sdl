@@ -16,8 +16,6 @@ struct ISI_tdstISILOD_ {
     int d_fLightMapU;
 };
 
-extern struct ISI_tdstColor_* g_p_stRawRLIsForThisObject;
-
 unsigned char IPT_fn_ucGetFirstValidJoystick(void);
 struct ISI_tdstColor_* ISI_fn_dGetVertexRLI(void* _hISI);
 struct ISI_tdstColor_* ISI_fn_dGetVertexRLILOD(void* _hISI, short _xNumISILOD);

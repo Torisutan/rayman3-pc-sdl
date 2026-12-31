@@ -37,7 +37,6 @@ extern float g_DistanceActMax;
 extern float g_DistanceActMin;
 extern HIE_tdxHandleToSuperObject g_hCharacterMaskedForResearch;
 
-int fn_bAutoSaveFinished(void);
 HIE_tdxHandleToSuperObject fn_hGetClosestPersoInSector(HIE_tdxHandleToSuperObject _hCloserSO, MTH_tdxReal * _p_xBestDist, MTH_tdxReal * _p_xPrevWeight, HIE_tdxHandleToSuperObject _hMe, struct MTH3D_tdstVector_* _p_stMyVector, struct MTH3D_tdstVector_* _p_stActorSighting, struct MAT_tdstTransformation_* _p_stGlobToPerso, HIE_tdxHandleToSuperObject _hSector, unsigned int _ulFilterCustomBits, MTH_tdxReal _xXWeight, float _x2DWeight, float _x3DWeight, unsigned short _xMask, MTH_tdxReal _xCosXoY, MTH_tdxReal _xCosYoZ, tdxHandleToFamilyList _hFamily, enum tdeFuncId_ _eFuncId);
 HIE_tdxHandleToSuperObject fn_hGetNearestActorInSectorWithAnyCustombit(HIE_tdxHandleToSuperObject _hMe, HIE_tdxHandleToSuperObject _hSector, unsigned int _ulFilterCustomBits, enum tdeFuncId_ _eFuncId);
 struct tdstNodeInterpret_* fn_p_stCINEGetGenerateEvent(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);

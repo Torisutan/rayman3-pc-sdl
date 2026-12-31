@@ -17,7 +17,6 @@
 #include "SCT.h"
 #include "SPO.h"
 #include "PLD.h"
-#include "SVG.h"
 #include "ago.h"
 
 

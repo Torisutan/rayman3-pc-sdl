@@ -36,7 +36,7 @@ struct GLI_tdstLight_ {
     struct MAT_tdstTransformation_ stMatrix;
     struct GLI_tdstZBufferForLight_ stZBuffer;
     struct GEO_tdstColor_ stColor;
-    long lUnknown_AC;
+    long lNotUsed;
     ACP_tdxBool bValid;
     unsigned char ucObjectLighted;
     ACP_tdxBool bIsPainting;

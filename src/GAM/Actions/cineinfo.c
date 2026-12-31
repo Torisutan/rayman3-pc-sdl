@@ -10,7 +10,6 @@
 #include "IPT.h"
 #include "LST.h"
 #include "MEC.h"
-#include "LDR/Specif/u_memory.h"
 
 #define MAXF(a, b) ((a) > (b) ? (a) : (b))
 

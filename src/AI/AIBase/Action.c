@@ -1,3 +1,4 @@
+#include <ctype.h>
 #include "AI.h"
 
 #include "FMN.h"

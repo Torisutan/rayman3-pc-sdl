@@ -10,7 +10,6 @@
 #include "MEC.h"
 #include "RND.h"
 #include "SAI.h"
-#include "LDR/Specif/u_memory.h"
 #include "SPO.h"
 
 #define M_GameFreeInTempHLM(p_vPointer) HMU_fn_vFree((void **)&p_vPointer, 1)

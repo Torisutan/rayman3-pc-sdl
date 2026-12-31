@@ -23,14 +23,4 @@ enum {
     FOR_ALIGNEMENT = 321148536,
 } ;
 
-extern char MapInterName[9];
-extern unsigned int PLD_g_NextVideoParamSaved;
-extern int g_a_u32SoundEventTable;
-extern int g_bALoadComplete;
-extern struct LST2_tdstAnchorToMC_tdxHandleToMainCharacterNodeDyn g_hMainCharacterList;
-extern unsigned int g_u32FixBankId;
-extern unsigned int g_ulSoundEventTableIndex;
-extern unsigned int g_ulSoundEventTableIndexInFix;
-extern char szAsynchronousLoadLevelName[80];
-
 #endif

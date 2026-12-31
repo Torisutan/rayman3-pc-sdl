@@ -17,7 +17,6 @@
 #include "MEC.h"
 #include "PLD.h"
 #include "AI/AIBase/AIMacros.h"
-#include "LDR/Specif/u_string.h"
 #include "SND.h"
 #include "SND/Inc/sndspace.h"
 

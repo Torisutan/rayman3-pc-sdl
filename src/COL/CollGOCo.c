@@ -6,7 +6,6 @@
 #include "COL.h"
 #include "GEO.h"
 #include "GMT.h"
-#include "LDR/Specif/u_string.h"
 
 
 #define M_bIsVectorsEqualWithEpsilon( VectA, VectB, Eps ) \

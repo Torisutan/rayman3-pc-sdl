@@ -15,7 +15,6 @@
 #include "PO.h"
 #include "SCT.h"
 #include "SPO.h"
-#include "LDR/Specif/u_memory.h"
 #include "MEC.h"
 #include "TMP.h"
 

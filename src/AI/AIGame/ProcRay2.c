@@ -16,13 +16,10 @@
 #include "SCT.h"
 #include "GLI.h"
 #include "SPO.h"
-#include "SVG.h"
 #include "ago.h"
 #include "AI/AIBase/AIMacros.h"
 #include "DataRay2.h"
 #include "AI/AIGame/Specif/AITools.h"
-#include "LDR/Specif/u_script.h"
-#include "LDR/Specif/u_string.h"
 #include "POS.h"
 #include "RAY/Specif/PC_Light.h"
 

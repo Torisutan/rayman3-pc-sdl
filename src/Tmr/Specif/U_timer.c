@@ -1,5 +1,10 @@
 #include <windows.h>
 #include <mmsystem.h>
+#ifdef _MSC_VER
+#include <intrin.h>
+#else
+#define __rdtsc() __builtin_ia32_rdtsc()
+#endif
 #include "TMR.h"
 #include "TMR/Specif/TimerPrv.h"
 #include "acp_base.h"
@@ -43,6 +48,12 @@ void fn_vTimerWait(unsigned int ulTicksToWait)
 
     while (timeGetTime() - ulStart < ulTicksToWait)
         ;
+}
+
+/* cycles of the processor */
+unsigned long TMR_fn_ulFastGetInternalCounter(void)
+{
+    return (unsigned long)__rdtsc();
 }
 
 /* days, every month with 31 of them */

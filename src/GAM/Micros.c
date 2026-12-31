@@ -12,9 +12,6 @@
 #include "IPT.h"
 #include "MEC.h"
 #include "SCT.h"
-#include "SVG.h"
-#include "LDR/Specif/u_memory.h"
-#include "LDR/Specif/u_string.h"
 #include "SND.h"
 #include "SND/Inc/sndspace.h"
 

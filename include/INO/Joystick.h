@@ -6,9 +6,6 @@ struct HWND__;
 
 struct stDevice;
 
-short INO_fn_wIsJoystickConnected(struct stDevice* _hDev);
-extern short INOPS2_fn_wInit(void);
-unsigned int INO_fn_ulJoyPreviousButtons(struct stDevice* _hDev);
 short INO_fn_wInit(struct HINSTANCE__ *hInstance, struct HWND__ *hWindow);
 
 #define C_ulJoyDown             1 << 3

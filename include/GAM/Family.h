@@ -67,7 +67,6 @@ struct tdstLipsSynchValue_ {
 ACP_tdxBool fn_bGetFamilyProperty(tdxHandleToFamilyList h_Family, unsigned char ucPropertyMask);
 tdxHandleToObjectsTablesList fn_hGetObjectsTableOfFamilyByIndex(tdxHandleToFamilyList _hFamily, ACP_tdxIndex _xIndex);
 void fn_vDesinitFamilyStructureForPriority(unsigned char ucPriority);
-void fn_vEmptyFunction2(void);
 struct COL_tdstBoundingSphere_* fn_vGetBoundingVolumeOfFamily(tdxHandleToFamilyList h_Family);
 void fn_vLastDesinitFamilyStructure(void);
 

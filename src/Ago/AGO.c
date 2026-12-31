@@ -13,7 +13,6 @@
 #include "TXT.h"
 #include "ago.h"
 #include "GLI/Specif/u_draw.h"
-#include "LDR/Specif/u_string.h"
 #include "GLI.h"
 #include "GLI/Specif/PC_DrawObj.h"
 #include "GLI/AgoLight.h"

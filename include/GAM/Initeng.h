@@ -27,7 +27,6 @@ enum tdeInputMode_
 extern ACP_tdxBool g_bFrozenWhenStart;
 extern HIE_tdxHandleToSuperObject g_a_hSOCurrentMainSector[4];
 extern union _SND_tduRefEvt g_stBeginMapSoundEvent;
-extern int gp_lBeginMapSoundEventID;
 extern ACP_tdxBool g_bBeginMapSoundEventFlag;
 extern HIE_tdxHandleToSuperObject g_hLoadedSuperObjectRoot;
 

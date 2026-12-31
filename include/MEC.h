@@ -22,9 +22,6 @@
 
 #include "MTH/MTH3d.h"
 
-extern int MEC_g_lCountObstacleForWallManagementForCorners;
-extern struct MTH3D_tdstVector_ MEC_g_stTmpMov;
-extern MTH_tdxReal MEC_g_xRateForWallManagementForCorners;
 extern int NoTest;
 extern struct MTH3D_tdstVector_ g_stFirstMove;
 

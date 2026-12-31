@@ -43,14 +43,11 @@ struct MOR_stMorphStruct_ {
     struct PO_tdstPhysicalObject_* pMorphedPhysicalObject;
 };
 
-void GLI_vSetObjectDeformed(struct GEO_tdstGeometricObject_* pObj);
 void GEO_fn_vMorphAddInMainLoop(void);
-int GLI_fn_vInitGeometricObjectFromArray(struct GEO_tdstGeometricObject_* pObj, int a, int b);
 ACP_tdxBool MOR_fn_bIsCharacterMorphed(HIE_tdxHandleToSuperObject _hActorSuperObject);
 void MOR_fn_vMorphTo(struct MOR_stMorphStruct_* mp);
 void MOR_fn_vMorphTo2(struct MOR_stMorphStruct_* mp);
 void MOR_fn_vRemoveMorph2(HIE_tdxHandleToSuperObject hSuperObject);
-void MOR_fn_vTerminateMorphsForThisFrame(void);
 ACP_tdxIndex MOR_fn_xGetMorphTaskIndex(HIE_tdxHandleToSuperObject _hActorSuperObject, ACP_tdxIndex _xChannelIndex);
 short MOR_fn_xMorphing2(HIE_tdxHandleToSuperObject _hActorSuperObject, ACP_tdxIndex _xStartIndexInObjectTable, ACP_tdxIndex * _xEndIndexInObjectTable, unsigned char _ucNbTargets, MTH_tdxReal * _xRatio, ACP_tdxIndex _xChannelIndex, unsigned char _ucMorphType);
 void fn_vLastDeinitMorphTaskList(void);

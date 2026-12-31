@@ -8,7 +8,6 @@ extern short wTimerCount;
 
 unsigned int fn_ulTimerTickPerSecond(short wTimerType);
 unsigned int fn_ulTimerEventTickPerSecond(short wTimerType);
-unsigned int fn_ulTimerWaitTicksPerSecond(void);
 void fn_vTimerGetCounter(short wTimerType, void* p_vValue);
 void fn_vTimerWait(unsigned int ulTicksToWait);
 

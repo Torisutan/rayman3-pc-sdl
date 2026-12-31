@@ -53,7 +53,7 @@ struct GEO_tdstElementIndexedTriangles_ {
     ACP_tdxIndex xIndexOfParallelBox;
     int p_xSpecialValue;
     ACP_tdxBool bVisibleInPortal;
-    unsigned char ucUnknown31;
+    unsigned char ucNotUsed;
     ACP_tdxIndex xNbOptimizedVertices;
     short* a2_d_xOptimizedVertices[2];
     ACP_tdxIndex xNbStripIndices;
