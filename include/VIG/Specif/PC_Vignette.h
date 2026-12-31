@@ -7,7 +7,7 @@ struct GLI_PC_stProgressUi
 {
     char                szName[0x208];
     unsigned char       ucBitsPerPixel;
-    struct IDirect3DSurface8 *p_stSurface;
+    struct GLI_tdstPicture_ *p_stPicture;
     unsigned char      *p_ucBuffer;
     long                lBufferDimC;
     long                lBufferDim8;

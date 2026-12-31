@@ -252,6 +252,15 @@ struct GLI_tdstPaletteColor_
     unsigned char ucRed, ucGreen, ucBlue, ucAlpha;
 };
 
+/* a picture of the engine's own, line by line from the top without gaps: loading screens, the picture a fade begins with, shots */
+struct GLI_tdstPicture_
+{
+    unsigned long ulWidth, ulHeight;
+    enum GLI_tdeTextureFormat_ eFormat;         /* GLI_E_Format565 or GLI_E_Format8888 */
+    unsigned char ucBitsPerPixel;
+    unsigned char *p_ucPixels;
+};
+
 struct GLI_tdstDriverTexture_;                  /* only the driver knows what is in it */
 
 typedef struct GLI_tdstDriver_
@@ -281,6 +290,13 @@ typedef struct GLI_tdstDriver_
     void (*vSelectPalette)(unsigned long ulPalette);
     ACP_tdxBool (*bBeginRenderInTexture)(struct GLI_tdstDriverTexture_ *p_stTexture);
     void (*vEndRenderInTexture)(void);
+
+    /* stretched into a rectangle of the picture being drawn */
+    void (*vDrawPicture)(const struct GLI_tdstPicture_ *p_stPicture, long lLeft, long lTop, long lRight, long lBottom);
+    /* the picture being drawn, stretched into a rectangle of p_stPicture */
+    ACP_tdxBool (*bReadDrawnPicture)(struct GLI_tdstPicture_ *p_stPicture, long lLeft, long lTop, long lRight, long lBottom);
+    /* a new picture of what the player sees; NULL when it does not work */
+    struct GLI_tdstPicture_ *(*p_stGetShownPicture)(void);
 } GLI_tdstDriver;
 
 extern const GLI_tdstDriver GLI_g_stDriverD3D8;

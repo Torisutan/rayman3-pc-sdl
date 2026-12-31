@@ -540,117 +540,50 @@ void GLI_vDisplayWorldTriangle(struct GLD_tdstViewportAttributes_ *p_stVpt, stru
     GLI_vDrawWorldTriangleWithUVs(p_stVpt, a3_stPoint, a3_stUV, hMaterial);
 }
 
+static void GLI_vCopy32To24BitsPerPixel(unsigned char *p_ucDest, const unsigned char *p_ucSource, unsigned long ulNbPixels)
+{
+    for (; ulNbPixels > 0; ulNbPixels--)
+    {
+        *p_ucDest++ = *p_ucSource++;
+        *p_ucDest++ = *p_ucSource++;
+        *p_ucDest++ = *p_ucSource++;
+        p_ucSource++;
+    }
+}
+
 BOOL GLI_bGetFrontBuffer(unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer)
 {
-    struct _D3DLOCKED_RECT      stLockedRect;
-    struct _D3DDISPLAYMODE      stMode;
-    RECT                stRect;
-    IDirect3DSurface8  *p_stSurface;
-    HRESULT             hr;
-    unsigned char      *p_ucDest;
-    unsigned char      *p_ucSource;
-    unsigned char      *p_ucLine;
-    unsigned long       i, j;
+    struct GLI_tdstPicture_ *p_stPicture;
+    unsigned long       ulLine;
 
     if (p_ucBuffer == NULL)
         return FALSE;
-    if (GLI_g_stDisplayMode.bFullScreen)
-        hr = GLI_g_p_stD3DDevice->lpVtbl->CreateImageSurface(GLI_g_p_stD3DDevice, ulWidth, ulHeight, D3DFMT_A8R8G8B8, &p_stSurface);
-    else
-    {
-        if (FAILED(GLI_g_p_stD3D->lpVtbl->GetAdapterDisplayMode(GLI_g_p_stD3D, 0, &stMode)))
-            return FALSE;
-        hr = GLI_g_p_stD3DDevice->lpVtbl->CreateImageSurface(GLI_g_p_stD3DDevice, stMode.Width, stMode.Height, D3DFMT_A8R8G8B8, &p_stSurface);
-    }
-    if (FAILED(hr))
-        GLI_vReportD3DError(hr);
-    if (hr != D3D_OK)
+    p_stPicture = GLI_g_p_stDriver->p_stGetShownPicture();
+    if (p_stPicture == NULL)
         return FALSE;
-    if (GLI_g_p_stD3DDevice->lpVtbl->GetFrontBuffer(GLI_g_p_stD3DDevice, p_stSurface) != D3D_OK)
-        return FALSE;
-    if (GLI_g_stDisplayMode.bFullScreen)
-    {
-        if (p_stSurface->lpVtbl->LockRect(p_stSurface, &stLockedRect, NULL, D3DLOCK_READONLY) == D3D_OK)
-        {
-            p_ucDest = p_ucBuffer;
-            p_ucSource = (unsigned char *)stLockedRect.pBits;
-            for (i = 0; i < ulWidth * ulHeight; i++)
-            {
-                *p_ucDest++ = *p_ucSource++;
-                *p_ucDest++ = *p_ucSource++;
-                *p_ucDest++ = *p_ucSource++;
-                p_ucSource++;
-            }
-            p_stSurface->lpVtbl->UnlockRect(p_stSurface);
-        }
-    }
-    else
-    {
-        GetWindowRect(GLI_g_hWindow, &stRect);
-        if (p_stSurface->lpVtbl->LockRect(p_stSurface, &stLockedRect, &stRect, D3DLOCK_READONLY) == D3D_OK)
-        {
-            p_ucLine = (unsigned char *)stLockedRect.pBits;
-            p_ucDest = p_ucBuffer;
-            for (j = 0; j < ulHeight; j++)
-            {
-                p_ucSource = p_ucLine;
-                for (i = 0; i < ulWidth; i++)
-                {
-                    *p_ucDest++ = *p_ucSource++;
-                    *p_ucDest++ = *p_ucSource++;
-                    *p_ucDest++ = *p_ucSource++;
-                    p_ucSource++;
-                }
-                p_ucLine += stLockedRect.Pitch;
-            }
-            p_stSurface->lpVtbl->UnlockRect(p_stSurface);
-        }
-    }
-    p_stSurface->lpVtbl->Release(p_stSurface);
+    for (ulLine = 0; ulLine < ulHeight && ulLine < p_stPicture->ulHeight; ulLine++)
+        GLI_vCopy32To24BitsPerPixel(p_ucBuffer + ulLine * ulWidth * 3, p_stPicture->p_ucPixels + ulLine * p_stPicture->ulWidth * 4, min(ulWidth, p_stPicture->ulWidth));
+    GLI_fn_vFreePicture(&p_stPicture);
     return TRUE;
 }
 
 BOOL GLI_bGetReducedBackBuffer(unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer)
 {
-    struct _D3DLOCKED_RECT      stLockedRect;
-    RECT                stRect;
-    IDirect3DSurface8  *p_stSurface;
-    IDirect3DSurface8  *p_stBackBuffer;
-    unsigned char      *p_ucDest;
-    unsigned char      *p_ucSource;
+    struct GLI_tdstPicture_ *p_stPicture;
     unsigned long       ulBorder;
-    unsigned long       i;
+    BOOL                bDone;
 
     if (p_ucBuffer == NULL)
         return FALSE;
-    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->CreateImageSurface(GLI_g_p_stD3DDevice, ulWidth, ulHeight, D3DFMT_A8R8G8B8, &p_stSurface)))
-        return FALSE;
-    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->GetBackBuffer(GLI_g_p_stD3DDevice, 0, D3DBACKBUFFER_TYPE_MONO, &p_stBackBuffer)))
-    {
-        p_stSurface->lpVtbl->Release(p_stSurface);
-        return FALSE;
-    }
     ulBorder = (unsigned long)(MTH_tdllInteger)((float)ulHeight - (float)gs_lDeviceHeight / (float)gs_lDeviceWidth * (float)ulHeight);
-    stRect.left = 0;
-    stRect.right = ulWidth - 1;
-    stRect.top = ulBorder / 2;
-    stRect.bottom = ulHeight - ulBorder + ulBorder / 2;
-    D3DXLoadSurfaceFromSurface(p_stSurface, NULL, &stRect, p_stBackBuffer, NULL, NULL, D3DX_DEFAULT, 0);
-    if (p_stSurface->lpVtbl->LockRect(p_stSurface, &stLockedRect, NULL, D3DLOCK_READONLY) == D3D_OK)
-    {
-        p_ucDest = p_ucBuffer;
-        p_ucSource = (unsigned char *)stLockedRect.pBits;
-        for (i = 0; i < ulWidth * ulHeight; i++)
-        {
-            *p_ucDest++ = *p_ucSource++;
-            *p_ucDest++ = *p_ucSource++;
-            *p_ucDest++ = *p_ucSource++;
-            p_ucSource++;
-        }
-        p_stSurface->lpVtbl->UnlockRect(p_stSurface);
-    }
-    p_stSurface->lpVtbl->Release(p_stSurface);
-    return TRUE;
+    p_stPicture = GLI_fn_p_stCreatePicture(ulWidth, ulHeight, 32);
+    if (p_stPicture == NULL)
+        return FALSE;
+    bDone = GLI_g_p_stDriver->bReadDrawnPicture(p_stPicture, 0, ulBorder / 2, ulWidth - 1, ulHeight - ulBorder + ulBorder / 2);
+    if (bDone)
+        GLI_vCopy32To24BitsPerPixel(p_ucBuffer, p_stPicture->p_ucPixels, ulWidth * ulHeight);
+    GLI_fn_vFreePicture(&p_stPicture);
+    return bDone;
 }
 
 void GLI_vAskToTakePicture(void)

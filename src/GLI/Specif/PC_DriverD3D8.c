@@ -1,6 +1,9 @@
 /* PC_DriverD3D8.c : the driver that passes everything on to Direct3D 8, as retail did */
+#include <string.h>
 #include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/DispMode.h"
+#include "GLI/Specif/PC_DisplayMode.h"
 #include "GLI/Specif/PC_Surface.h"
 #include "GLI/Specif/GLI_Drivers.h"
 
@@ -197,6 +200,83 @@ static void fn_vEndRenderInTexture(void)
     GLI_g_p_stD3DDevice->lpVtbl->BeginScene(GLI_g_p_stD3DDevice);
 }
 
+static void fn_vDrawPicture(const struct GLI_tdstPicture_ *p_stPicture, long lLeft, long lTop, long lRight, long lBottom)
+{
+    RECT stSource, stDest;
+
+    SetRect(&stSource, 0, 0, p_stPicture->ulWidth, p_stPicture->ulHeight);
+    SetRect(&stDest, lLeft, lTop, lRight, lBottom);
+    D3DXLoadSurfaceFromMemory(GLI_g_p_stBackBuffer, NULL, &stDest, p_stPicture->p_ucPixels, (D3DFORMAT)p_stPicture->eFormat,
+                              p_stPicture->ulWidth * p_stPicture->ucBitsPerPixel / 8, NULL, &stSource, D3DX_FILTER_LINEAR, 0);
+}
+
+/* p_stRect: the part of the surface that is as big as the picture, NULL for all of it */
+static ACP_tdxBool fn_bCopySurfaceToPicture(IDirect3DSurface8 *p_stSurface, const RECT *p_stRect, struct GLI_tdstPicture_ *p_stPicture)
+{
+    D3DLOCKED_RECT stLockedRect;
+    unsigned long ulPitch = p_stPicture->ulWidth * p_stPicture->ucBitsPerPixel / 8;
+    unsigned long i;
+
+    if (FAILED(p_stSurface->lpVtbl->LockRect(p_stSurface, &stLockedRect, p_stRect, D3DLOCK_READONLY)))
+        return FALSE;
+    for (i = 0; i < p_stPicture->ulHeight; i++)
+        memcpy(p_stPicture->p_ucPixels + i * ulPitch, (unsigned char *)stLockedRect.pBits + i * stLockedRect.Pitch, ulPitch);
+    p_stSurface->lpVtbl->UnlockRect(p_stSurface);
+    return TRUE;
+}
+
+static ACP_tdxBool fn_bReadDrawnPicture(struct GLI_tdstPicture_ *p_stPicture, long lLeft, long lTop, long lRight, long lBottom)
+{
+    IDirect3DSurface8 *p_stSurface;
+    D3DSURFACE_DESC stDesc;
+    RECT stDest;
+    ACP_tdxBool bSameSize, bDone;
+
+    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->CreateImageSurface(GLI_g_p_stD3DDevice, p_stPicture->ulWidth, p_stPicture->ulHeight, (D3DFORMAT)p_stPicture->eFormat, &p_stSurface)))
+        return FALSE;
+    GLI_g_p_stBackBuffer->lpVtbl->GetDesc(GLI_g_p_stBackBuffer, &stDesc);
+    SetRect(&stDest, lLeft, lTop, lRight, lBottom);
+    bSameSize = lRight - lLeft == (long)stDesc.Width && lBottom - lTop == (long)stDesc.Height;
+    D3DXLoadSurfaceFromSurface(p_stSurface, NULL, &stDest, GLI_g_p_stBackBuffer, NULL, NULL, bSameSize ? D3DX_FILTER_LINEAR : D3DX_DEFAULT, 0);
+    bDone = fn_bCopySurfaceToPicture(p_stSurface, NULL, p_stPicture);
+    p_stSurface->lpVtbl->Release(p_stSurface);
+    return bDone;
+}
+
+/* in a window Direct3D gives the whole desktop */
+static struct GLI_tdstPicture_ *fn_p_stGetShownPicture(void)
+{
+    IDirect3DSurface8 *p_stSurface;
+    struct GLI_tdstPicture_ *p_stPicture = NULL;
+    D3DDISPLAYMODE stMode;
+    D3DSURFACE_DESC stDesc;
+    RECT stRect;
+
+    if (GLI_g_stDisplayMode.bFullScreen)
+    {
+        GLI_g_p_stBackBuffer->lpVtbl->GetDesc(GLI_g_p_stBackBuffer, &stDesc);
+        stMode.Width = stDesc.Width;
+        stMode.Height = stDesc.Height;
+        SetRect(&stRect, 0, 0, stMode.Width, stMode.Height);
+    }
+    else
+    {
+        if (FAILED(GLI_g_p_stD3D->lpVtbl->GetAdapterDisplayMode(GLI_g_p_stD3D, 0, &stMode)))
+            return NULL;
+        GetWindowRect(GLI_g_hWindow, &stRect);
+    }
+    if (FAILED(GLI_g_p_stD3DDevice->lpVtbl->CreateImageSurface(GLI_g_p_stD3DDevice, stMode.Width, stMode.Height, D3DFMT_A8R8G8B8, &p_stSurface)))
+        return NULL;
+    if (SUCCEEDED(GLI_g_p_stD3DDevice->lpVtbl->GetFrontBuffer(GLI_g_p_stD3DDevice, p_stSurface)))
+    {
+        p_stPicture = GLI_fn_p_stCreatePicture(stRect.right - stRect.left, stRect.bottom - stRect.top, 32);
+        if (p_stPicture != NULL && !fn_bCopySurfaceToPicture(p_stSurface, &stRect, p_stPicture))
+            GLI_fn_vFreePicture(&p_stPicture);
+    }
+    p_stSurface->lpVtbl->Release(p_stSurface);
+    return p_stPicture;
+}
+
 const GLI_tdstDriver GLI_g_stDriverD3D8 =
 {
     fn_vSetRenderState,
@@ -219,5 +299,8 @@ const GLI_tdstDriver GLI_g_stDriverD3D8 =
     fn_vSetPalette,
     fn_vSelectPalette,
     fn_bBeginRenderInTexture,
-    fn_vEndRenderInTexture
+    fn_vEndRenderInTexture,
+    fn_vDrawPicture,
+    fn_bReadDrawnPicture,
+    fn_p_stGetShownPicture
 };

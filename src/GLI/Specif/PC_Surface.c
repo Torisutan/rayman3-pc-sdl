@@ -1,3 +1,4 @@
+#include <stdlib.h>
 #include "GLI.h"
 #include "HMU/Scr/HMU_Mem.h"
 #include "TEX.H"
@@ -31,66 +32,36 @@ long __cdecl GLI_lGetBitsPerPixelOfFormat(D3DFORMAT eFormat)
     return 0;
 }
 
-void __cdecl GLI_fn_vCopySurface(IDirect3DSurface8 *p_stDst, RECT *p_stDstRect, IDirect3DSurface8 *p_stSrc, RECT *p_stSrcRect, unsigned long ulFlags, long lParam1, long lParam2)
+/* with malloc: a loading screen stays when the memory of its level goes */
+struct GLI_tdstPicture_ *GLI_fn_p_stCreatePicture(unsigned long ulWidth, unsigned long ulHeight, unsigned char ucBitsPerPixelWanted)
 {
-    D3DXLoadSurfaceFromSurface(p_stDst, NULL, p_stDstRect, p_stSrc, NULL, p_stSrcRect, D3DX_FILTER_LINEAR, 0);
-}
+    struct GLI_tdstPicture_ *p_stPicture = (struct GLI_tdstPicture_ *)malloc(sizeof(struct GLI_tdstPicture_));
 
-unsigned char __cdecl GLI_fn_ucCreateSurfaceForBlit(IDirect3DSurface8 **pp_stSurface, long lWidth, long lHeight, unsigned char ucBitsPerPixelWanted)
-{
-    IDirect3DSurface8 *p_stSurface;
-    struct _D3DSURFACE_DESC    stDesc;
-    unsigned char      ucBitsPerPixel = 0;
-    HRESULT            hr;
-    D3DFORMAT          eFormat;
-
-    GLI_g_p_stBackBuffer->lpVtbl->GetDesc(GLI_g_p_stBackBuffer, &stDesc);
-    if (ucBitsPerPixelWanted == 16)
-        eFormat = D3DFMT_R5G6B5;
-    else
-        eFormat = D3DFMT_A8R8G8B8;
-    hr = GLI_g_p_stD3DDevice->lpVtbl->CreateImageSurface(GLI_g_p_stD3DDevice, lWidth, lHeight, eFormat, &p_stSurface);
-    if (hr < 0)
-        GLI_vReportD3DError(hr);
-    hr = p_stSurface->lpVtbl->GetDesc(p_stSurface, &stDesc);
-    if (stDesc.Format == D3DFMT_X8R8G8B8 || stDesc.Format == D3DFMT_A8R8G8B8)
-        ucBitsPerPixel = 32;
-    else if (stDesc.Format == D3DFMT_R5G6B5)
-        ucBitsPerPixel = 16;
-    if (hr == 0 && p_stSurface != NULL)
-        *pp_stSurface = p_stSurface;
-    else
-        *pp_stSurface = NULL;
-    return ucBitsPerPixel;
-}
-
-void GLI_fn_vFreeSurfaceForBlit(IDirect3DSurface8 **pp_stSurface)
-{
-    (*pp_stSurface)->lpVtbl->Release(*pp_stSurface);
-    *pp_stSurface = NULL;
-}
-
-unsigned char *__cdecl GLI_fn_p_ucLockSurfaceForBlit(IDirect3DSurface8 *p_stSurface)
-{
-    struct _D3DLOCKED_RECT stLockedRect;
-
-    if (p_stSurface->lpVtbl->LockRect(p_stSurface, &stLockedRect, NULL, D3DLOCK_NOSYSLOCK | D3DLOCK_NO_DIRTY_UPDATE) < 0)
+    if (p_stPicture == NULL)
         return NULL;
-    return (unsigned char *)stLockedRect.pBits;
+    p_stPicture->ulWidth = ulWidth;
+    p_stPicture->ulHeight = ulHeight;
+    p_stPicture->eFormat = ucBitsPerPixelWanted == 16 ? GLI_E_Format565 : GLI_E_Format8888;
+    p_stPicture->ucBitsPerPixel = (unsigned char)(ucBitsPerPixelWanted == 16 ? 16 : 32);
+    p_stPicture->p_ucPixels = (unsigned char *)calloc(ulWidth * ulHeight, p_stPicture->ucBitsPerPixel / 8);
+    if (p_stPicture->p_ucPixels == NULL)
+    {
+        free(p_stPicture);
+        return NULL;
+    }
+    return p_stPicture;
 }
 
-void __cdecl GLI_fn_vUnlockSurfaceForBlit(IDirect3DSurface8 *p_stSurface, unsigned char **pp_ucBuffer)
+void GLI_fn_vFreePicture(struct GLI_tdstPicture_ **pp_stPicture)
 {
-    p_stSurface->lpVtbl->UnlockRect(p_stSurface);
-    *pp_ucBuffer = NULL;
+    free((*pp_stPicture)->p_ucPixels);
+    free(*pp_stPicture);
+    *pp_stPicture = NULL;
 }
 
-void __cdecl GLI_fn_vGetPixelFormatOfSurfaceForBlit(IDirect3DSurface8 *p_stSurface, struct GLD_stPixelFormat *p_stPixelFormat)
+void GLI_fn_vGetPixelFormatOfPicture(const struct GLI_tdstPicture_ *p_stPicture, struct GLD_stPixelFormat *p_stPixelFormat)
 {
-    struct _D3DSURFACE_DESC stDesc;
-
-    p_stSurface->lpVtbl->GetDesc(p_stSurface, &stDesc);
-    if (stDesc.Format == D3DFMT_X8R8G8B8)
+    if (p_stPicture->eFormat == GLI_E_Format8888)
     {
         p_stPixelFormat->bAlpha = TRUE;
         p_stPixelFormat->lPixelNbBits = 32;
@@ -109,7 +80,7 @@ void __cdecl GLI_fn_vGetPixelFormatOfSurfaceForBlit(IDirect3DSurface8 *p_stSurfa
         p_stPixelFormat->lAlphaShift = 24;
         p_stPixelFormat->ulAlphaMask = 0xFF000000;
     }
-    else if (stDesc.Format == D3DFMT_R5G6B5)
+    else if (p_stPicture->eFormat == GLI_E_Format565)
     {
         p_stPixelFormat->bAlpha = FALSE;
         p_stPixelFormat->lPixelNbBits = 16;
@@ -128,22 +99,6 @@ void __cdecl GLI_fn_vGetPixelFormatOfSurfaceForBlit(IDirect3DSurface8 *p_stSurfa
         p_stPixelFormat->lAlphaShift = 0;
         p_stPixelFormat->ulAlphaMask = 0;
     }
-}
-
-void __cdecl GLI_fn_vBlitSurfaceForBlitInBackBuffer(IDirect3DSurface8 *p_stSurface, long lWidth, long lHeight, long lLeft, long lTop, long lRight, long lBottom, long lParam)
-{
-    RECT stSrcRect;
-    RECT stDstRect;
-
-    stSrcRect.left = 0;
-    stSrcRect.top = 0;
-    stSrcRect.right = lWidth;
-    stSrcRect.bottom = lHeight;
-    stDstRect.left = lLeft;
-    stDstRect.top = lTop;
-    stDstRect.right = lRight;
-    stDstRect.bottom = lBottom;
-    GLI_fn_vCopySurface(GLI_g_p_stBackBuffer, &stDstRect, p_stSurface, &stSrcRect, GLI_C_ulBlitDoNotWait, 0, lParam);
 }
 
 void __cdecl GLI_vCreateBlitTexture(void)

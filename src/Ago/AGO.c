@@ -18,6 +18,8 @@
 #include "GLI/AgoLight.h"
 #include "GLI/Specif/DispMode.h"
 #include "GLI/Specif/PC_Device.h"
+#include "GLI/Specif/GLI_Drivers.h"
+#include "GLI/Specif/PC_Surface.h"
 #include "GLI/Specif/PC_WaterFx.h"
 #include "SND/sound3D.h"
 
@@ -554,9 +556,9 @@ void InitBitmaps(void)
 
     for (k = 0; k < MAX_BITMAPS; k++)
     {
-        if (!bFirstTime && g_stTheBitmaps[k].p_stBitmapSurface)
-            GLI_fn_vFreeSurfaceForBlit(&g_stTheBitmaps[k].p_stBitmapSurface);
-        g_stTheBitmaps[k].p_stBitmapSurface = NULL;
+        if (!bFirstTime && g_stTheBitmaps[k].p_stPicture)
+            GLI_fn_vFreePicture(&g_stTheBitmaps[k].p_stPicture);
+        g_stTheBitmaps[k].p_stPicture = NULL;
     }
     bFirstTime = 0;
 }
@@ -656,18 +658,16 @@ void AddIconeWithUVs(MTH_tdxReal *V1, MTH_tdxReal *V2, MTH_tdxReal Num, void *Ma
     g_TheIcones[i].UVs[1][1] = UV2[1];
 }
 
-void AGO_fn_vSetBitmap(int NumeroVp, int Num, MTH_tdxReal *V1, MTH_tdxReal *V2, struct IDirect3DSurface8 *p_stSurface, unsigned long ulWidth, unsigned long ulHeight)
+void AGO_fn_vSetBitmap(int NumeroVp, int Num, MTH_tdxReal *V1, MTH_tdxReal *V2, struct GLI_tdstPicture_ *p_stPicture)
 {
-    if (g_stTheBitmaps[Num].p_stBitmapSurface)
-        GLI_fn_vFreeSurfaceForBlit(&g_stTheBitmaps[Num].p_stBitmapSurface);
+    if (g_stTheBitmaps[Num].p_stPicture)
+        GLI_fn_vFreePicture(&g_stTheBitmaps[Num].p_stPicture);
 
     g_stTheBitmaps[Num].a_fCoords[0] = V1[0];
     g_stTheBitmaps[Num].a_fCoords[1] = V1[1];
     g_stTheBitmaps[Num].a_fCoords[2] = V2[0];
     g_stTheBitmaps[Num].a_fCoords[3] = V2[1];
-    g_stTheBitmaps[Num].ulWidth = ulWidth;
-    g_stTheBitmaps[Num].ulHeight = ulHeight;
-    g_stTheBitmaps[Num].p_stBitmapSurface = p_stSurface;
+    g_stTheBitmaps[Num].p_stPicture = p_stPicture;
     if (NumeroVp == 0)
         g_stTheBitmaps[Num].ucDestinationViewport = AGO_C_ucWholeScreen;
     else
@@ -770,15 +770,13 @@ void AGO_fn_vDisplayBitmaps(struct GLD_tdstViewportAttributes_ *p_stVpt)
 
     for (i = MAX_BITMAPS - 1; i >= 0; i--)
     {
-        if (g_stTheBitmaps[i].p_stBitmapSurface && (g_stTheBitmaps[i].ucDestinationViewport == g_ucCurrentViewport))
+        if (g_stTheBitmaps[i].p_stPicture && (g_stTheBitmaps[i].ucDestinationViewport == g_ucCurrentViewport))
         {
-            GLI_fn_vBlitSurfaceForBlitInBackBuffer(g_stTheBitmaps[i].p_stBitmapSurface,
-                                                   g_stTheBitmaps[i].ulWidth, g_stTheBitmaps[i].ulHeight,
-                                                   (long)(p_stVpt->iOffsetPosX + p_stVpt->dwWidth * (g_stTheBitmaps[i].a_fCoords[0] * (1.0f / 100.0f))),
-                                                   (long)(p_stVpt->iOffsetPosY + p_stVpt->dwHeight * (g_stTheBitmaps[i].a_fCoords[1] * (1.0f / 100.0f))),
-                                                   (long)(p_stVpt->iOffsetPosX + p_stVpt->dwWidth * (g_stTheBitmaps[i].a_fCoords[2] * (1.0f / 100.0f))),
-                                                   (long)(p_stVpt->iOffsetPosY + p_stVpt->dwHeight * (g_stTheBitmaps[i].a_fCoords[3] * (1.0f / 100.0f))),
-                                                   0);
+            GLI_g_p_stDriver->vDrawPicture(g_stTheBitmaps[i].p_stPicture,
+                                           (long)(p_stVpt->iOffsetPosX + p_stVpt->dwWidth * (g_stTheBitmaps[i].a_fCoords[0] * (1.0f / 100.0f))),
+                                           (long)(p_stVpt->iOffsetPosY + p_stVpt->dwHeight * (g_stTheBitmaps[i].a_fCoords[1] * (1.0f / 100.0f))),
+                                           (long)(p_stVpt->iOffsetPosX + p_stVpt->dwWidth * (g_stTheBitmaps[i].a_fCoords[2] * (1.0f / 100.0f))),
+                                           (long)(p_stVpt->iOffsetPosY + p_stVpt->dwHeight * (g_stTheBitmaps[i].a_fCoords[3] * (1.0f / 100.0f))));
         }
     }
 }

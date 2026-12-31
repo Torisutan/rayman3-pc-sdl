@@ -6,7 +6,7 @@
 
 struct GLD_tdstViewportAttributes_;
 struct GLI_tdstMaterial_;
-struct IDirect3DSurface8;
+struct GLI_tdstPicture_;
 struct MTH3D_tdstVector_;
 
 /* AGO_vAddParticle: makes no particle, keeps the parameters for the next one */
@@ -77,9 +77,7 @@ struct AGO_Icone_ {
 
 struct AGO_Bitmap_ {
     float a_fCoords[4];
-    unsigned long ulWidth;
-    unsigned long ulHeight;
-    struct IDirect3DSurface8 *p_stBitmapSurface;
+    struct GLI_tdstPicture_ *p_stPicture;
     unsigned char ucDestinationViewport;
 };
 
@@ -187,8 +185,6 @@ void CreateType6AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVec
 void CreateType72AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
 void CreateType83AGO(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstVector_ *p_stDirection, void *hVisualMaterial, MTH_tdxReal parameter);
 void CreateType8AGO(struct MTH3D_tdstVector_* p_stPosition, struct MTH3D_tdstVector_* p_stDirection, void* hVisualMaterial, float parameter);
-extern void GLI_fn_vBlitSurfaceForBlitInBackBuffer(struct IDirect3DSurface8 *p_stSurface, long lWidth, long lHeight, long lX0, long lY0, long lX1, long lY1, long lFlags);
-extern void GLI_fn_vFreeSurfaceForBlit(struct IDirect3DSurface8 **pp_stSurface);
 extern void GLI_vDesinitBigBossLifeBars(void);
 extern void GLI_vDesinitLifeBars(void);
 extern void GLI_vDisplayBigBossLifeBars(void);
@@ -205,7 +201,7 @@ unsigned int LUM_TestPosition(float* pPosition);
 extern void ProcessOldMovieEffect(void);
 void GLI_vEndWorldSprites(void);
 
-void AGO_fn_vSetBitmap(int NumeroVp, int Num, MTH_tdxReal *V1, MTH_tdxReal *V2, struct IDirect3DSurface8 *p_stSurface, unsigned long ulWidth, unsigned long ulHeight);
+void AGO_fn_vSetBitmap(int NumeroVp, int Num, MTH_tdxReal *V1, MTH_tdxReal *V2, struct GLI_tdstPicture_ *p_stPicture);
 
 unsigned int AGO3_dwGetLastHandle(void);
 

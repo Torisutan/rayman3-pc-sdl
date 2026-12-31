@@ -5,6 +5,7 @@
 #include "GLI/PixFmt.h"
 #include "GLI/Specif/d3d8.h"
 #include "GLI/Specif/DispMode.h"
+#include "GLI/Specif/GLI_Drivers.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DisplayMode.h"
 #include "GLI/Specif/PC_ShadowVol.h"
@@ -46,36 +47,15 @@ long GLI_fn_lDisplayModeBPP(void)
 
 void GLI_fn_vDoCompleteFadeOut(unsigned long ulNumberOfFrame)
 {
-    struct GLD_stPixelFormat stPixelFormat;
     struct GLD_tdstViewportAttributes_ stViewAttrib;
-    struct _D3DDISPLAYMODE stMode;
-    RECT stSource;
-    RECT stDest;
-    IDirect3DSurface8 *p_stSurface;
+    struct GLI_tdstPicture_ *p_stPicture;
 
     if (fn_bIsEngineInPause())
         return;
     GLI_vStartFadeOut(ulNumberOfFrame);
     GLD_bGetViewportAttributes(0, 0, &stViewAttrib);
-    stDest.left = 0;
-    stDest.top = 0;
-    stDest.right = stViewAttrib.dwWidth;
-    stDest.bottom = stViewAttrib.dwHeight;
-    GLD_bGetPixelFormatOfDevice(&stPixelFormat, 0, 0);
     GAM_fn_vWaitDrawSemaphore(g_stEngineStructure.hDrawSem);
-    if (!GLI_g_stDisplayMode.bFullScreen)
-    {
-        GLI_g_p_stD3D->lpVtbl->GetAdapterDisplayMode(GLI_g_p_stD3D, 0, &stMode);
-        GLI_fn_ucCreateSurfaceForBlit(&p_stSurface, stMode.Width, stMode.Height, 32);
-        GLI_g_p_stD3DDevice->lpVtbl->GetFrontBuffer(GLI_g_p_stD3DDevice, p_stSurface);
-        GetWindowRect(GLI_g_hWindow, &stSource);
-    }
-    else
-    {
-        stSource = stDest;
-        GLI_fn_ucCreateSurfaceForBlit(&p_stSurface, stDest.right - stDest.left, stDest.bottom - stDest.top, 32);
-        GLI_g_p_stD3DDevice->lpVtbl->GetFrontBuffer(GLI_g_p_stD3DDevice, p_stSurface);
-    }
+    p_stPicture = GLI_g_p_stDriver->p_stGetShownPicture();
     while (GLI_g_ulFadeCurrentFrameOut < GLI_g_ulFadeNumberOfFrameOut)
     {
         GAM_fn_vTreatMessages();
@@ -85,11 +65,13 @@ void GLI_fn_vDoCompleteFadeOut(unsigned long ulNumberOfFrame)
             GLI_g_ulFadeCurrentFrameOut = GLI_g_ulFadeNumberOfFrameOut;
             break;
         }
-        GLI_fn_vCopySurface(GLI_g_p_stBackBuffer, &stDest, p_stSurface, &stSource, 0, 0, 0);
+        if (p_stPicture != NULL)
+            GLI_g_p_stDriver->vDrawPicture(p_stPicture, 0, 0, stViewAttrib.dwWidth, stViewAttrib.dwHeight);
         GLI_vDrawFadeOut();
         GLD_bFlipDeviceWithSynchro(fn_hGetGLDDevice(0), C_DefaultSynchro);
     }
-    GLI_fn_vFreeSurfaceForBlit(&p_stSurface);
+    if (p_stPicture != NULL)
+        GLI_fn_vFreePicture(&p_stPicture);
     GAM_fn_vReleaseDrawSemaphore(g_stEngineStructure.hDrawSem);
 }
 
@@ -124,9 +106,7 @@ void GLI_fn_vDoCompleteFadeIn(unsigned long ulNumberOfFrame)
 {
     struct GLD_tdstViewportAttributes_ stViewAttrib;
     struct GLD_stPixelFormat stPixelFormat;
-    IDirect3DSurface8 *p_stBackBuffer;
-    RECT stRect;
-    IDirect3DSurface8 *p_stSurface;
+    struct GLI_tdstPicture_ *p_stPicture;
 
     if (fn_bIsEngineInPause())
         return;
@@ -134,15 +114,9 @@ void GLI_fn_vDoCompleteFadeIn(unsigned long ulNumberOfFrame)
     GLI_BIG_GLOBALS->p_stCurrentCamera = NULL;
     GAM_fn_vWaitDrawSemaphore(g_stEngineStructure.hDrawSem);
     GLD_bGetViewportAttributes(0, 0, &stViewAttrib);
-    stRect.left = 0;
-    stRect.top = 0;
-    stRect.right = stViewAttrib.dwWidth;
-    stRect.bottom = stViewAttrib.dwHeight;
     GLD_bGetPixelFormatOfDevice(&stPixelFormat, 0, 0);
-    GLI_fn_ucCreateSurfaceForBlit(&p_stSurface, stRect.right - stRect.left, stRect.bottom - stRect.top, (unsigned char)stPixelFormat.lPixelNbBits);
-    GLI_g_p_stD3DDevice->lpVtbl->GetBackBuffer(GLI_g_p_stD3DDevice, 0, D3DBACKBUFFER_TYPE_MONO, &p_stBackBuffer);
-    D3DXLoadSurfaceFromSurface(p_stSurface, NULL, &stRect, p_stBackBuffer, NULL, &stRect, D3DX_FILTER_LINEAR, 0);
-    p_stBackBuffer->lpVtbl->Release(p_stBackBuffer);
+    p_stPicture = GLI_fn_p_stCreatePicture(stViewAttrib.dwWidth, stViewAttrib.dwHeight, (unsigned char)stPixelFormat.lPixelNbBits);
+    GLI_g_p_stDriver->bReadDrawnPicture(p_stPicture, 0, 0, stViewAttrib.dwWidth, stViewAttrib.dwHeight);
     while (GLI_g_ulFadeCurrentFrameIn < GLI_g_ulFadeNumberOfFrameIn)
     {
         GAM_fn_vTreatMessages();
@@ -152,11 +126,11 @@ void GLI_fn_vDoCompleteFadeIn(unsigned long ulNumberOfFrame)
             GLI_g_ulFadeCurrentFrameIn = GLI_g_ulFadeNumberOfFrameIn;
             break;
         }
-        GLI_fn_vBlitSurfaceForBlitInBackBuffer(p_stSurface, stRect.right - stRect.left, stRect.bottom - stRect.top, stRect.left, stRect.top, stRect.right, stRect.bottom, 0);
+        GLI_g_p_stDriver->vDrawPicture(p_stPicture, 0, 0, stViewAttrib.dwWidth, stViewAttrib.dwHeight);
         GLI_fn_vDoInstantFadeIn();
         GLD_bFlipDeviceWithSynchro(fn_hGetGLDDevice(0), C_DefaultSynchro);
     }
-    GLI_fn_vFreeSurfaceForBlit(&p_stSurface);
+    GLI_fn_vFreePicture(&p_stPicture);
     GAM_fn_vReleaseDrawSemaphore(g_stEngineStructure.hDrawSem);
 }
 
