@@ -4,7 +4,7 @@ A portable engine for **Rayman 3: Hoodlum Havoc** (PC, 2003), built from the dec
 [rayman3-pc-decomp](https://github.com/Torisutan/rayman3-pc-decomp). It builds with current compilers and replaces DirectX, Bink and the rest of the
 old Windows parts with SDL3, FFmpeg and own renderers. The original engine structure (modules, names, data structures, coding style) is kept.
 
-You need your own copy of the game. This repository contains no game data and no executables.
+You need your own copy of the game. This repository and its downloads contain no game data.
 
 <!-- screenshots: tools/screenshots.py -->
 | | | |
@@ -15,7 +15,17 @@ You need your own copy of the game. This repository contains no game data and no
 
 ## Status
 
-Work in progress: there is no release yet. The game runs on Windows (32 bits) and, in tests, on Linux (32 bits).
+The first release is [v0.1.0](https://github.com/Torisutan/rayman3-pc-sdl/releases/latest), 32 bits, for Windows and Linux. Most of it was tested by
+programs, little by hand, and nobody has played it through yet: reports are welcome.
+
+## Download
+
+From the [releases](https://github.com/Torisutan/rayman3-pc-sdl/releases/latest); the game asks once for the folder of your installed game (GOG release), which is only read.
+
+- **Windows 10 or later:** `rayman3-pc-sdl-v...-win32.zip`, unpack it into a folder of its own and start `Rayman3.exe`.
+- **Linux:** `rayman3-pc-sdl-...-i686.AppImage` (make it executable), or the folder `...-linux-i686.tar.xz` (start `AppRun`), or the `.deb` (`i386`, Ubuntu 26.04
+  or later). They are 32-bit programs and need the 32-bit glibc (2.35 or newer), graphics driver and window and audio libraries of the system.
+- **RecompLauncher:** add this repository there.
 
 **Done:**
 
@@ -32,10 +42,9 @@ Work in progress: there is no release yet. The game runs on Windows (32 bits) an
 
 **In work:**
 
-- Linux: every level is being compared with the Windows build
-- The first release: a zip for Windows, then packages for Linux
+- 64 bits: the Linux x86_64 program shows the same pictures as the 32-bit one in all 61 levels and can be built from the source; Windows x64 follows
 
-**Next:** 64-bit, ARM, widescreen, high frame rates.
+**Next:** ARM, widescreen, high frame rates.
 
 Little of it has been played by hand so far; most is tested by programs. Plan, findings and state: [docs/PLAN.md](docs/PLAN.md), renderer:
 [docs/RENDERER.md](docs/RENDERER.md), current work and counts: [docs/LOOP.md](docs/LOOP.md), errors of the decompilation:

@@ -1,6 +1,6 @@
 # Changelog
 
-## v0.1.0 (not released yet)
+## v0.1.0 (2027-01-01)
 
 The first release: Rayman 3: Hoodlum Havoc (PC, 2003) with a current engine, 32 bits, for Windows and Linux. It plays the data of your own copy of
 the game (GOG release) and should look, sound and play like the original.
@@ -17,4 +17,5 @@ Known limits:
 
 - Most of it was tested by programs: recorded sessions and the beginning of every level. Nobody has played it through yet.
 - On Linux it was only tested on virtual screens, without a real graphics card and without listening to the sound.
+- The downloads are 32-bit programs. A 64-bit one for Linux x86_64 can be built from the source; in tests it shows the same pictures.
 - No widescreen and no higher frame rates yet; the menu shows the names of keys, not of gamepad buttons.
