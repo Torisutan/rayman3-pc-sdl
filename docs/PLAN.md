@@ -191,10 +191,10 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
 - [x] level loader that widens the 32-bit data, tried in the 32-bit program: [WIDE.md](WIDE.md)
 - [x] Linux x86_64: all 61 levels equal to the 32-bit program ([WIDE.md](WIDE.md), step 4)
 - [x] Windows x64: all 61 levels equal to the 32-bit program (2027-01-01)
-- [ ] 64-bit downloads
+- [x] 64-bit packages (2027-01-01): zip for Windows x64, AppImage, folder and `.deb` for Linux x86_64, all started with the game except the `.deb`; not published yet
 
 ### Phase 5: player features
-- [x] zip for Windows (2027-01-01): `tools/win/package.py`; not published yet
+- [x] zip for Windows (2027-01-01): `tools/win/package.py`
 - [x] `recomplauncher.json` (2027-01-01) and the exit codes it explains (`RM3/exitcode.h`): 10, 14, 15 and 18 seen on Linux, 11 on Windows. Not yet tried with the
       launcher itself
 - [x] packages for Linux (2027-01-01): `tools/linux/package.sh`, built by `.github/workflows/linux.yml`; icon by `tools/make_icon.py`. The AppImage of the first run reaches the title screen in WSL (software OpenGL)

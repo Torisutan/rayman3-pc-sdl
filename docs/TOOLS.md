@@ -23,7 +23,7 @@ Processor Pack, the retail `Rayman3.exe` (GOG) and a clone of the decompilation.
 | `python -I tools/bugscan.py` | candidates for bugs of the original engine |
 | `python -I tools/ref/both.py 1910 0 "$(cat docs/keys-moves.txt)" LEVEL=Intro_20` | our build and retail, played by a key script, picture by picture; `msvc` at the end: the port |
 | `python -I tools/inotest.py`, `mixtest.py`, `filetest.py`, `userdirtest.py`, `videotest.py` | tests of the pads, of the mixer, of the paths of files, of the folders for settings and saved games, of the videos (against `binkw32.dll`) |
-| `python -I tools/win/package.py VERSION` | the zip of a Windows release -> `dist/`: program without Direct3D 8, README, licences |
+| `python -I tools/win/package.py VERSION [x64release]` | the zip of a Windows release, 32 or 64 bits -> `dist/`: program without Direct3D 8, README, licences |
 | `tools/linux/package.sh VERSION PROGRAM OUT_DIR deb appimage tarball` | the Linux packages; `.github/workflows/linux.yml` builds them on GitHub |
 | `python -I tools/make_icon.py OUT.ico` | the icon |
 | `python -I tools/wide.py [LEVEL]` | 64 bits: follows the structures of a level along the types of the sources (from `tools/wide_types.py`), counts which pointers of the file it meets |

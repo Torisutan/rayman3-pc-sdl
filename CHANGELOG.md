@@ -3,7 +3,7 @@
 ## Not released yet
 
 - The game no longer ends at the start when the folder `videos` or the video of the start is missing; the original does ([BUGS.md](docs/BUGS.md), 122).
-- 64-bit programs for Windows and Linux can be built from the source.
+- 64-bit programs for Windows x64 and Linux x86_64, beside the 32-bit ones.
 
 ## v0.1.0 (2027-01-01)
 
