@@ -89,7 +89,7 @@ struct tdstNodeInterpret_* fn_p_stMainActorKeyWord(struct HIE_tdstSuperObject_* 
 
 struct tdstNodeInterpret_* fn_p_stNoInputKeyWord(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    p_stValue->uDummy.uParam.ulValue = 0;
+    p_stValue->uDummy.uParam.hEntryElement = NULL;
     p_stValue->eType = E_vt_Button;
     return p_stTree;
 }
@@ -273,20 +273,20 @@ struct tdstNodeInterpret_* fn_p_stIfKeyWord(struct HIE_tdstSuperObject_* p_Super
             ComIf:
             if(cMax)
             {
-                M_GetSetParam_lValue(p_stValue) = 0;
+                M_GetSetParam_xWideValue(p_stValue) = 0;
                 p_stTree = fn_p_stSkipThenElseParameter(p_stTreeInit, p_stTree);
             }
             else
             {
                 M_EvalNextParameter(p_stValue);
                 if (cInvert)
-                    M_GetSetParam_lValue(p_stValue) = M_GetSetParam_lValue(p_stValue) != 0 ? 0 : 1;
+                    M_GetSetParam_xWideValue(p_stValue) = M_GetSetParam_xWideValue(p_stValue) != 0 ? 0 : 1;
             }
             break;
 
         case eKeyWord_IfNot:
             M_EvalNextParameter(p_stValue);
-            M_GetSetParam_lValue(p_stValue) = M_GetSetParam_lValue(p_stValue) != 0 ? 0 : 1;
+            M_GetSetParam_xWideValue(p_stValue) = M_GetSetParam_xWideValue(p_stValue) != 0 ? 0 : 1;
             break;
 
         default:
@@ -298,7 +298,7 @@ struct tdstNodeInterpret_* fn_p_stIfKeyWord(struct HIE_tdstSuperObject_* p_Super
 
 
 
-    if (M_GetSetParam_lValue(p_stValue) != 0)
+    if (M_GetSetParam_xWideValue(p_stValue) != 0)
         {
         p_stTree++;
     }
@@ -361,7 +361,7 @@ struct tdstNodeInterpret_* fn_p_stWhileKeyWord(struct HIE_tdstSuperObject_* p_Su
     p_stWhileInfo->TreeInit = p_stTreeInit;
     p_stWhileInfo->TreeCondition = p_stTree;
     M_EvalNextParameter(&stValue);
-    if (!M_GetSetParam_lValue(&stValue)) return fn_p_stSkipWhile(p_stTreeInit);
+    if (!M_GetSetParam_xWideValue(&stValue)) return fn_p_stSkipWhile(p_stTreeInit);
     p_stWhileInfo->Tree = p_stTree;
     iNumWhile++;
     M_GetSetParam_lValue(p_stValue) = 0;
@@ -377,7 +377,7 @@ struct tdstNodeInterpret_* fn_p_stEndWhileKeyWord(struct HIE_tdstSuperObject_* p
     if (iNumWhile == 0) return p_stTree;
     p_stWhileInfo = &a_stWhileInfo[iNumWhile - 1];
     fn_p_stEvalTree(p_SuperObjPerso, p_stWhileInfo->TreeCondition, &stValue);
-    if (stValue.uDummy.uParam.lValue) return p_stWhileInfo->Tree;
+    if (M_GetSetParam_xWideValue(&stValue)) return p_stWhileInfo->Tree;
     iNumWhile--;
     return p_stTree;
 }

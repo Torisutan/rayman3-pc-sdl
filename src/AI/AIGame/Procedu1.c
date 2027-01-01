@@ -350,7 +350,7 @@ struct tdstNodeInterpret_* fn_p_stCollideCommunicationProc(struct HIE_tdstSuperO
         fn_vCollSetSetColliderType(hCollSet, stParam.uDummy.uParam.ucValue);
         break;
     case eProc_SetColliderActor:
-        fn_vCollSetSetColliderActor(hCollSet, wIndex, stParam.uDummy.uParam.lValue ? fn_h_StandardGameGetSuperObject((stParam.uDummy.uParam.p_stEngObjValue)->h_StandardGame) : 0);
+        fn_vCollSetSetColliderActor(hCollSet, wIndex, stParam.uDummy.uParam.p_stEngObjValue ? fn_h_StandardGameGetSuperObject((stParam.uDummy.uParam.p_stEngObjValue)->h_StandardGame) : 0);
         break;
     case eProc_SetColliderVector:
         fn_vCollSetSetColliderVector(hCollSet, wIndex, &stParam.uDummy.uParam.stVectorValue);

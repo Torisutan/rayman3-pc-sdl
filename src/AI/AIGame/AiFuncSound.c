@@ -102,7 +102,7 @@ struct tdstNodeInterpret_* fn_p_stIsSoundPlaying(struct HIE_tdstSuperObject_* p_
     struct tdstGetSetParam_ st_Param;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);
-    u_RefEvt.Id = st_Param.uDummy.uParam.ulValue;
+    u_RefEvt.pstPtr = st_Param.uDummy.uParam.pSoundEvent;
 
     bIsPlaying = SND_fn_bIsSoundPlaying(u_RefEvt);
 

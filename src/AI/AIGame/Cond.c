@@ -98,27 +98,27 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stComparisonCondition(
             switch (eCondId)
             {
             case eCond_Equal :
-                *p_lValue = (M_GetSetParam_lValue(&stParam1) == M_GetSetParam_lValue(&stParam2));
+                *p_lValue = (M_GetSetParam_xWideValue(&stParam1) == M_GetSetParam_xWideValue(&stParam2));
                 break;
 
             case eCond_Different :
-                *p_lValue = (M_GetSetParam_lValue(&stParam1) != M_GetSetParam_lValue(&stParam2));
+                *p_lValue = (M_GetSetParam_xWideValue(&stParam1) != M_GetSetParam_xWideValue(&stParam2));
                 break;
 
             case eCond_Lesser :
-                *p_lValue = (M_GetSetParam_lValue(&stParam1) < M_GetSetParam_lValue(&stParam2));
+                *p_lValue = (M_GetSetParam_xWideValue(&stParam1) < M_GetSetParam_xWideValue(&stParam2));
                 break;
 
             case eCond_Greater :
-                *p_lValue = (M_GetSetParam_lValue(&stParam1) > M_GetSetParam_lValue(&stParam2));
+                *p_lValue = (M_GetSetParam_xWideValue(&stParam1) > M_GetSetParam_xWideValue(&stParam2));
                 break;
 
             case eCond_LesserOrEqual :
-                *p_lValue = (M_GetSetParam_lValue(&stParam1) <= M_GetSetParam_lValue(&stParam2));
+                *p_lValue = (M_GetSetParam_xWideValue(&stParam1) <= M_GetSetParam_xWideValue(&stParam2));
                 break;
 
             case eCond_GreaterOrEqual:
-                *p_lValue = (M_GetSetParam_lValue(&stParam1) >= M_GetSetParam_lValue(&stParam2));
+                *p_lValue = (M_GetSetParam_xWideValue(&stParam1) >= M_GetSetParam_xWideValue(&stParam2));
                 break;
 
             default:
@@ -134,11 +134,11 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stComparisonCondition(
         if (lIsFloat == E_vt_Float)
         {
             xParam1 = M_ReturnParam_xValue(&stParam1);
-            xParam2 = MTH_M_xLongToReal(M_GetSetParam_lValue(&stParam2));
+            xParam2 = MTH_M_xLongToReal(M_GetSetParam_xWideValue(&stParam2));
         }
         else
         {
-            xParam1 = MTH_M_xLongToReal(M_GetSetParam_lValue(&stParam1));
+            xParam1 = MTH_M_xLongToReal(M_GetSetParam_xWideValue(&stParam1));
             xParam2 = M_ReturnParam_xValue(&stParam2);
         }
     }
@@ -185,7 +185,7 @@ struct tdstNodeInterpret_* fn_p_stBooleanCondition(struct HIE_tdstSuperObject_* 
 
     eCondId = p_stTree[-1].uDummy.uId.eCondId;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-    *p_lValue = stValue.uDummy.uParam.lValue;
+    *p_lValue = M_GetSetParam_lCondition(&stValue);
     switch (eCondId) {
     case eCond_Et:
         if (*p_lValue == 0) {
@@ -199,7 +199,7 @@ struct tdstNodeInterpret_* fn_p_stBooleanCondition(struct HIE_tdstSuperObject_* 
             }
         } else {
             p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-            *p_lValue = stValue.uDummy.uParam.lValue;
+            *p_lValue = M_GetSetParam_lCondition(&stValue);
         }
         return p_stTree;
     case eCond_Ou:
@@ -214,7 +214,7 @@ struct tdstNodeInterpret_* fn_p_stBooleanCondition(struct HIE_tdstSuperObject_* 
             }
         } else {
             p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-            *p_lValue = stValue.uDummy.uParam.lValue;
+            *p_lValue = M_GetSetParam_lCondition(&stValue);
         }
         return p_stTree;
     case eCond_Not:
@@ -223,7 +223,7 @@ struct tdstNodeInterpret_* fn_p_stBooleanCondition(struct HIE_tdstSuperObject_* 
     case eCond_XOr:
         l1 = *p_lValue;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-        *p_lValue = (l1 ^ *p_lValue) ? 1 : 0;
+        *p_lValue = (l1 ^ M_GetSetParam_lCondition(&stValue)) ? 1 : 0; /* FIX(BUGS.md#121) */
         return p_stTree;
     default:
         *p_lValue = 0;

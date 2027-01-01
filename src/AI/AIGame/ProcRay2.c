@@ -1085,7 +1085,7 @@ struct tdstNodeInterpret_* fn_p_stSortArray(struct HIE_tdstSuperObject_* p_Super
     default:
         return p_stTree;
     }
-    qsort(p_stArray->d_ArrayElement, lNbElements, sizeof(union tduGetSetParamForNode_), p_fnCompare);
+    qsort(p_stArray->d_ArrayElement, lNbElements, fn_iGetArrayElementSize(p_stArray->eType), p_fnCompare);
     return p_stTree;
 }
 

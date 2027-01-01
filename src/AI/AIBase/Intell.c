@@ -233,7 +233,7 @@ struct tdstNodeInterpret_* fn_p_stEvalWayPointRef(struct HIE_tdstSuperObject_* p
 
 struct tdstNodeInterpret_* fn_p_stEvalModuleRef(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    p_stValue->uDummy.uParam.p_stModel = p_stTree->uDummy.uParam.p_stModel;
+    p_stValue->uDummy.uParam.lValue = p_stTree->uDummy.uParam.lValue;
     p_stTree++;
     p_stValue->eType = E_vt_Module;
     return p_stTree;
@@ -556,9 +556,27 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stEvalMetaAction(
     }
 }
 
+static ACP_tdxBool fn_bIsNumberType(enum tdeVariableType_ eType)
+{
+    switch (eType)
+    {
+    case E_vt_String: case E_vt_WayPoint: case E_vt_Perso: case E_vt_List: case E_vt_Vector: case E_vt_Action: case E_vt_Button:
+    case E_vt_LipsSynchro: case E_vt_ObjectTable: case E_vt_SuperObject: case E_vt_Family: case E_vt_SoundEvent: case E_vt_Comport:
+    case E_vt_ParticleGenerator: case E_vt_GameMaterial: case E_vt_VisualMaterial: case E_vt_Model: case E_vt_Light: case E_vt_Graph:
+    case E_vt_SOLinks: case E_vt_Cine:
+        return FALSE;
+    default:
+        return TRUE;
+    }
+}
+
 struct tdstNodeInterpret_* fn_p_stEvalTree(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    return a_stTypeTable[p_stTree->eType].p_fn_p_stEvalTypePtr(p_SuperObjPerso, p_stTree, p_stValue);
+    p_stTree = a_stTypeTable[p_stTree->eType].p_fn_p_stEvalTypePtr(p_SuperObjPerso, p_stTree, p_stValue);
+    /* scripts give numbers for handles, 0 above all, and compare the two: a number fills the place of a pointer */
+    if (sizeof(ptrdiff_t) > sizeof(int) && fn_bIsNumberType(p_stValue->eType))
+        p_stValue->uDummy.uParam.xWideValue = p_stValue->uDummy.uParam.lValue;
+    return p_stTree;
 }
 
 unsigned char fn_ucIsThereAnotherCommand(struct tdstNodeInterpret_ *p_stTree, unsigned char ucDepth)

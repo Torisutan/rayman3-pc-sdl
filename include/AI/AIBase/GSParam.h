@@ -1,6 +1,7 @@
 #ifndef __AI_AIBASE_GSPARAM_H__
 #define __AI_AIBASE_GSPARAM_H__
 
+#include <stddef.h>
 #include "HDL.h"
 #include "AI/AIBase/VarType.h"
 #include "MTH/MTH3d.h"
@@ -38,6 +39,7 @@ union tduGetSetParam_ {
     MTH_tdxReal xValue;
     int lValue;
     unsigned int ulValue;
+    ptrdiff_t xWideValue; /* as wide as a pointer: a number or a pointer, whichever it is */
     short wValue;
     unsigned short uwValue;
     signed char cValue;
@@ -93,6 +95,7 @@ union tduGetSetParamForNode_ {
     MTH_tdxReal xValue;
     int lValue;
     unsigned int ulValue;
+    ptrdiff_t xWideValue; /* as wide as a pointer: a number or a pointer, whichever it is */
     short wValue;
     unsigned short uwValue;
     signed char cValue;
@@ -177,6 +180,9 @@ union tduGetSetParamForNode_ {
 #define M_GetSetParam_hText(n)	            M_tduGetSetParam_hText(M_GetSetParam_Param(n))
 #define M_GetSetParam_lModuleValue(n)       M_GetSetParam_lValue(n)
 #define M_GetSetParam_lValue(n)             M_tduGetSetParam_lValue(M_GetSetParam_Param(n))
+#define M_GetSetParam_xWideValue(n)         ((n)->uDummy.uParam.xWideValue)
+/* a value as a condition: the number, or TRUE for a pointer that does not fit into one */
+#define M_GetSetParam_lCondition(n)         (M_GetSetParam_xWideValue(n) == (int)M_GetSetParam_xWideValue(n) ? (int)M_GetSetParam_xWideValue(n) : TRUE)
 #define M_GetSetParam_lZDMIdValue(n)			     M_GetSetParam_lValue(n)
 #define M_GetSetParam_pComport(n)           M_tduGetSetParam_pComport(M_GetSetParam_Param(n))
 #define M_GetSetParam_p_stEngineObjValue(n)	M_tduGetSetParam_p_stEngObjValue(M_GetSetParam_Param(n))

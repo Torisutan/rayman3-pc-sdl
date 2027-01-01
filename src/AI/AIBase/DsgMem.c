@@ -241,7 +241,7 @@ unsigned char fn_ucGetDsgVarArray(void* pMyVarAddr, unsigned char ucIndex, struc
     unsigned char ret;
     p_stArray = (struct tdstArray_*)pMyVarAddr;
     p_fn_ucGetDsgVar = fn_p_fn_pGetDsgVarGetFunctionPtr(p_stArray->eType);
-    ret = p_fn_ucGetDsgVar(&p_stArray->d_ArrayElement[p_stArray->eType == eDsgVarType_Vector ? ucIndex * 3 : ucIndex], 0, p_stGetSetParam);
+    ret = p_fn_ucGetDsgVar(M_ARRAY_ELEMENT(p_stArray, ucIndex), 0, p_stGetSetParam);
     return ret;
 }
 
@@ -470,7 +470,7 @@ unsigned char fn_ucSetDsgVarArray(void* pMyVarAddr, unsigned char ucIndex, struc
     unsigned char ret;
     p_stArray = (struct tdstArray_*)pMyVarAddr;
     p_fn_ucSetDsgVar = fn_p_fn_pGetDsgVarSetFunctionPtr(p_stArray->eType);
-    ret = p_fn_ucSetDsgVar(&p_stArray->d_ArrayElement[p_stArray->eType == eDsgVarType_Vector ? ucIndex * 3 : ucIndex], 0, p_stGetSetParam);
+    ret = p_fn_ucSetDsgVar(M_ARRAY_ELEMENT(p_stArray, ucIndex), 0, p_stGetSetParam);
     return ret;
 }
 
