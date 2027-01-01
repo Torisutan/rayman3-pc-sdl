@@ -62,5 +62,7 @@ knows their layout for both sizes. So, if step 1 holds: one loader for all, with
    - [ ] aarch64 (since 2027-01-01, a small ARM machine with Debian 13 and an SDL 3.4 of its own): builds, the arithmetic is retail's in all 89 functions, and 300 pictures of
      `wood_50` are equal to those of Linux x86_64 in every pixel. Nothing had to change in the sources, only `-fsigned-char`. All levels: running
    The arithmetic (`tools/mathtest.py`, `tools/lnxmath.py`, 2027-01-01): 0 of 89 functions differ from retail, in the 32-bit and in the 64-bit programs for Windows and Linux
+   Saved games (2027-01-01, Windows): a new game saved by the 32-bit and by the 64-bit program gives the same 510 bytes, but for the 16 random ones. Each program continues the
+   save of the other, 28 pictures equal. Only a save from the beginning of the game was tried.
 
 If step 1 explains too little, the loaders are written by hand as in Rayman 2.
