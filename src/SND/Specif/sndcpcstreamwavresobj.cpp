@@ -164,7 +164,7 @@ void usnd::CPCStreamWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
     case E_CmdCallHandler:
         break;
     case E_CmdDoTransition:
-        (*(CPCStreamWavResObj **)pv_Param)->f_vTransitionFrom(this);
+        (*(SND_M_ProgRef(CPCStreamWavResObj) *)pv_Param)->f_vTransitionFrom(this);
         m_poSample = NULL;
         m_uiChannel = 0;
         m_poMarkerSource = NULL;
@@ -173,14 +173,14 @@ void usnd::CPCStreamWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
     case E_CmdSetEndNotif:
         if (m_poEndTarget)
             m_poEndTarget->fv_vRelease();
-        m_poEndTarget = *(CNotifTarget **)pv_Param;
+        m_poEndTarget = *(SND_M_ProgRef(CNotifTarget) *)pv_Param;
         break;
     case E_CmdGotoMarker:
         if (m_poMarkers)
         {
             o_It = m_poMarkers->begin();
 
-            sstring *po_Name = *(sstring **)pv_Param;
+            sstring *po_Name = *(SND_M_ProgRef(sstring) *)pv_Param;
 
             while (o_It != m_poMarkers->end() && !(*o_It).second.f_bIsEqual(*po_Name))
                 o_It++;
@@ -228,7 +228,7 @@ void usnd::CPCStreamWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
     {
         ucFlags |= sMarkerNotif::E_Once;
 
-        CNotifTarget *po_Target = *(CNotifTarget **)pv_Param;
+        CNotifTarget *po_Target = *(SND_M_ProgRef(CNotifTarget) *)pv_Param;
 
         if (po_Target)
         {
@@ -289,7 +289,7 @@ void usnd::CPCStreamWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
         ucFlags |= sMarkerNotif::E_Sync;
     case E_CmdSetAllTransMarkers:
     {
-        CNotifTarget *po_Target = *(CNotifTarget **)pv_Param;
+        CNotifTarget *po_Target = *(SND_M_ProgRef(CNotifTarget) *)pv_Param;
 
         if (po_Target)
         {

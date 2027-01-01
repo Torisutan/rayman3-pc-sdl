@@ -129,7 +129,7 @@ void usnd::CProgramResObj::f_vAreObjectsPlaying(CBoolRefParam &ro_Playing)
     ro_Playing.f_vSetValue(false);
     for (unsigned int ui = 0; ui < ro_Data.m_oHdr.m_uiObjectVarNb; ui++)
     {
-        CResObj *po_Obj = *(CResObj **)&f_roGetGlobals().m_p_ucGlobals[ro_Data.m_p_uwObjectVars[ui]];
+        CResObj *po_Obj = *(SND_M_ProgRef(CResObj) *)&f_roGetGlobals().m_p_ucGlobals[ro_Data.m_p_uwObjectVars[ui]];
 
         if (po_Obj)
         {
@@ -320,7 +320,7 @@ bool usnd::CProgramResObj::f_bInterpretConstr(CProgramContext *po_Context, CProg
     oContext.f_vSetProgramContext(*po_Context);
     if (!oContext.f_bSetForConstr(ro_Hdr))
         return false;
-    *(CProgramResObj **)oContext.m_p_ucGlobals = this;
+    *(SND_M_ProgRef(CProgramResObj) *)oContext.m_p_ucGlobals = this;
     m_bInitialised = f_bInterpret(oContext);
     return m_bInitialised;
 }
@@ -334,7 +334,7 @@ bool usnd::CProgramResObj::f_bInterpretDestr(CProgramContext *po_Context, CProgr
     if (!oContext.f_bInit(ro_Data.m_oHdr, ro_Data.f_pcGetDataPtr(), m_oGlobals, 0))
         return false;
     oContext.f_vSetProgramContext(*po_Context);
-    *(CProgramResObj **)oContext.m_p_ucGlobals = 0;
+    *(SND_M_ProgRef(CProgramResObj) *)oContext.m_p_ucGlobals = 0;
     if (!oContext.f_bSetForDestr(ro_Hdr))
         return false;
     bOk = f_bInterpret(oContext);

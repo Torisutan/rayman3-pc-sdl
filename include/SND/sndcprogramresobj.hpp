@@ -1,6 +1,7 @@
 #ifndef SND_SNDCPROGRAMRESOBJ_HPP
 #define SND_SNDCPROGRAMRESOBJ_HPP
 
+#include "SND/sndprogref.hpp"
 #include "SND/sndcboolrefparam.hpp"
 #include "SND/sndcprogramhdr.hpp"
 #include "SND/sndcprogramcontext.hpp"
@@ -141,9 +142,9 @@ public:
 struct tdstStartTimer
 {
     unsigned int  m_uiIdType;
-    unsigned int *m_p_uiId;
+    SND_M_ProgRef(unsigned int) m_p_uiId;
     unsigned int  m_uiDelay;
-    CNotifTarget *m_poTarget;
+    SND_M_ProgRef(CNotifTarget) m_poTarget;
 };
 
 class CProgramResObj : public CResObj

@@ -1,6 +1,7 @@
 /* lnxrun.c : what run.c is on Windows, for the Linux program: LD_PRELOAD=lnxrun.so (tools/ref/lnxrun.py)
  *
- * The clock goes by 1/60 s with every picture, the keyboard is a script, videos are skipped, pictures go to FOLDER_FRAME.bmp.
+ * The clock goes by 1/60 s with every picture, and so does the sound (unless R3_SOUND records it): the same run gives the same pictures, however busy
+ * the computer is. The keyboard is a script, videos are skipped, pictures go to FOLDER_FRAME.bmp.
  * R3_SYMBOLS: addresses in the program, in the order of gs_a_p_vSymbol. Pictures are counted where the driver shows them. */
 #define _GNU_SOURCE
 #include <dlfcn.h>
@@ -130,8 +131,14 @@ static void fn_vJump(unsigned long ulFrom, void *p_vTo)
     unsigned char *p = (unsigned char *)ulFrom;
 
     mprotect((void *)(ulFrom & ~4095ul), 8192, PROT_READ | PROT_WRITE | PROT_EXEC);
+#ifdef __LP64__             /* this library is further away than a relative jump reaches */
+    memcpy(p, "\x48\xB8", 2);                      /* mov rax, p_vTo */
+    memcpy(p + 2, &p_vTo, 8);
+    memcpy(p + 10, "\xFF\xE0", 2);                 /* jmp rax */
+#else
     p[0] = 0xE9;
     *(int *)(p + 1) = (int)((unsigned char *)p_vTo - (p + 5));
+#endif
 }
 
 /* ---- pictures ---- */
@@ -193,12 +200,110 @@ static void fn_vKeepPace(void)
         usleep((s_llNext - llNow) / 1000 + 1);
     s_llNext = (s_llNext > llNow - 1000000000 / 60 ? s_llNext : llNow - 1000000000 / 60) + 1000000000 / 60;
 }
+
+/* ---- sound in step with the pictures ---- */
+
+static SDL_AudioStream *gs_p_stStream;
+static SDL_AudioStreamCallback gs_pfnGetSound;
+static void *gs_p_vSoundParam;
+static int gs_iBytesAPicture;
+static pthread_mutex_t gs_stStep = PTHREAD_MUTEX_INITIALIZER;
+static pthread_cond_t gs_stStepped = PTHREAD_COND_INITIALIZER, gs_stAsleep = PTHREAD_COND_INITIALIZER;
+enum { E_ThreadSound, E_ThreadReadAhead, E_NbThreads };   /* they work in this order */
+static long long gs_a_llWake[E_NbThreads];  /* the threads of the game sleep until then, 0: running */
+static bool gs_a_bStarted[E_NbThreads];
+static bool gs_bEnd;                        /* the game waits for its threads to end */
+
+static void fn_vWaitAtMost(pthread_cond_t *p_stCond, int iSeconds, int *p_iError)
+{
+    struct timespec st;
+
+    clock_gettime(CLOCK_REALTIME, &st);
+    st.tv_sec += iSeconds;
+    *p_iError = pthread_cond_timedwait(p_stCond, &gs_stStep, &st);
+}
+static bool fn_bAsleep(int iThread) { return !gs_a_bStarted[iThread] || gs_a_llWake[iThread] > gs_llClock; }
+/* the threads of the game work while the main thread changes the picture, one after the other with it, never beside it */
+void SDL_Delay(Uint32 uiMilliSeconds)
+{
+    int iError = 0, iThread;
+    char a_cName[16];
+
+    if (gs_bSound || gs_bEnd || pthread_equal(pthread_self(), gs_stMain))
+    {
+        M_Next(SDL_Delay)(uiMilliSeconds);
+        return;
+    }
+    pthread_getname_np(pthread_self(), a_cName, sizeof(a_cName));
+    iThread = strcmp(a_cName, "sound") ? E_ThreadReadAhead : E_ThreadSound;
+    pthread_mutex_lock(&gs_stStep);
+    gs_a_llWake[iThread] = gs_llClock + (uiMilliSeconds ? uiMilliSeconds : 1) * 10000LL;
+    pthread_cond_signal(&gs_stAsleep);
+    pthread_cond_broadcast(&gs_stStepped);
+    while ((gs_llClock < gs_a_llWake[iThread] || (iThread > 0 && !fn_bAsleep(iThread - 1))) && !gs_bEnd)
+        fn_vWaitAtMost(&gs_stStepped, 1, &iError);
+    gs_a_llWake[iThread] = 0;
+    pthread_mutex_unlock(&gs_stStep);
+}
+SDL_Thread *SDL_CreateThreadRuntime(SDL_ThreadFunction pfn, const char *czName, void *p_vData, SDL_FunctionPointer pfnBegin, SDL_FunctionPointer pfnEnd)
+{
+    if (!strcmp(czName, "sound"))
+        gs_a_bStarted[E_ThreadSound] = true;
+    else if (!strcmp(czName, "read ahead"))
+        gs_a_bStarted[E_ThreadReadAhead] = true;
+    return M_Next(SDL_CreateThreadRuntime)(pfn, czName, p_vData, pfnBegin, pfnEnd);
+}
+void SDL_WaitThread(SDL_Thread *p_stThread, int *p_iStatus)
+{
+    gs_bEnd = true;
+    M_Next(SDL_WaitThread)(p_stThread, p_iStatus);
+}
+SDL_AudioStream *SDL_OpenAudioDeviceStream(SDL_AudioDeviceID uiDevice, const SDL_AudioSpec *p_stSpec, SDL_AudioStreamCallback pfn, void *p_vParam)
+{
+    if (gs_bSound || !pfn)
+        return M_Next(SDL_OpenAudioDeviceStream)(uiDevice, p_stSpec, pfn, p_vParam);
+    gs_pfnGetSound = pfn;
+    gs_p_vSoundParam = p_vParam;
+    gs_iBytesAPicture = p_stSpec->freq / 60 * SDL_AUDIO_FRAMESIZE(*p_stSpec);
+    return gs_p_stStream = SDL_CreateAudioStream(p_stSpec, p_stSpec);
+}
+bool SDL_ResumeAudioStreamDevice(SDL_AudioStream *p_stStream) { return p_stStream == gs_p_stStream || M_Next(SDL_ResumeAudioStreamDevice)(p_stStream); }
+void SDL_DestroyAudioStream(SDL_AudioStream *p_stStream)
+{
+    if (p_stStream == gs_p_stStream)
+        gs_p_stStream = NULL;
+    M_Next(SDL_DestroyAudioStream)(p_stStream);
+}
+static void fn_vStepSound(void)
+{
+    int iError = 0;
+
+    pthread_mutex_lock(&gs_stStep);
+    gs_llClock += 166667;
+    pthread_cond_broadcast(&gs_stStepped);
+    while (!(fn_bAsleep(E_ThreadSound) && fn_bAsleep(E_ThreadReadAhead)) && !gs_bEnd && !iError)
+        fn_vWaitAtMost(&gs_stAsleep, 60, &iError);
+    if (iError)
+    {
+        fprintf(stderr, "lnxrun: a thread of the game does not come to rest\n");
+        gs_bEnd = true;
+    }
+    pthread_mutex_unlock(&gs_stStep);
+    if (gs_p_stStream)
+    {
+        gs_pfnGetSound(gs_p_vSoundParam, gs_p_stStream, gs_iBytesAPicture, gs_iBytesAPicture);
+        SDL_ClearAudioStream(gs_p_stStream);
+    }
+}
 static void fn_vCount(void)
 {
     if (gs_bSound)
         fn_vKeepPace();
     gs_lFrame++;
-    gs_llClock += 166667;
+    if (gs_bSound)
+        gs_llClock += 166667;
+    else
+        fn_vStepSound();
     if (gs_p_stPad)
         fn_vMovePad();
 }

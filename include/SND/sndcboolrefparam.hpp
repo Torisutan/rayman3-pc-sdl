@@ -1,6 +1,7 @@
 #ifndef SND_SNDCBOOLREFPARAM_HPP
 #define SND_SNDCBOOLREFPARAM_HPP
 
+#include "SND/sndprogref.hpp"
 #include "SND/sndvar.hpp"
 
 using namespace usnd;
@@ -14,8 +15,8 @@ public:
     int uiRefType;
     union
     {
-        int             *p_iValue;
-        TTypedVar<bool> *poVar;
+        SND_M_ProgRef(int) p_iValue;
+        SND_M_ProgRef(TTypedVar<bool>) poVar;
     } m_uValue;
     int m_uiValue;
 };

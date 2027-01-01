@@ -39,22 +39,14 @@ HIE_tdxHandleToSuperObject MC_fn_hGetNewMainCharacter(MC_tdxHandleToMainCharacte
 int fn_bGetVectorFromPhonem(struct MTH3D_tdstVector_* p_stVector, char cPhonem, struct tdstFamilyList_* p_stFamily)
 {
     unsigned int i;
-    char* pc;
-    int iIndex;
 
     for (i = 0; i < p_stFamily->ulNumberLipSynchValues; i++)
     {
         if (p_stFamily->ax_stLipsSynchValues[i].cCode == cPhonem)
         {
-            pc = (char*)p_stFamily->ax_stLipsSynchValues;
-            pc = pc + 4;
-            p_stVector->xX = ((float*)pc)[iIndex = i * 4];
-            pc = (char*)p_stFamily->ax_stLipsSynchValues;
-            pc = pc + 8;
-            p_stVector->xY = ((float*)pc)[iIndex = i * 4];
-            pc = (char*)p_stFamily->ax_stLipsSynchValues;
-            pc = pc + 12;
-            p_stVector->xZ = ((float*)pc)[iIndex = i * 4];
+            p_stVector->xX = p_stFamily->ax_stLipsSynchValues[i].xX;
+            p_stVector->xY = p_stFamily->ax_stLipsSynchValues[i].xY;
+            p_stVector->xZ = p_stFamily->ax_stLipsSynchValues[i].xZ;
             return 1;
         }
     }

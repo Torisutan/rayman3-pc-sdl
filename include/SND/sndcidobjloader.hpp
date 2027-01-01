@@ -111,7 +111,8 @@ public:
     unsigned int m_uiNbAllocs;
 };
 
-typedef smap<CUUID, CIdObjInfo, less<CUUID>, CIndexAllocator<CIdObjInfo, 68> > CIdObjIndex;
+/* the nodes have the same size whoever allocates them */
+typedef smap<CUUID, CIdObjInfo, less<CUUID>, CIndexAllocator<CIdObjInfo, sizeof(smap<CUUID, CIdObjInfo>::_Imp::sTreeNode)> > CIdObjIndex;
 typedef smap<CUUID, CIdObj *, less<CUUID>, sallocator<CIdObj *> > CIdObjCache;
 
 class CIdObjLoader

@@ -233,17 +233,17 @@ void usnd::CProgInstrs::fs_vAssignHdlrPtr(CProgExecContext &ro_Context)
 
         const char *czName = ro_Context.m_czStrings + iOffset;
 
-        *(CHandler **)&p_ucBase[uiOffset] = ro_Context.m_poHdlrMgr->fv_poGetHdlr(czName);
+        *(SND_M_ProgRef(CHandler) *)&p_ucBase[uiOffset] = ro_Context.m_poHdlrMgr->fv_poGetHdlr(czName);
         break;
     }
     case eOperandLocal:
     case eOperandLocalConst:
-        *(CHandler **)&p_ucBase[uiOffset] = *(CHandler **)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - ro_Context.f_iGetOperand()];
+        *(SND_M_ProgRef(CHandler) *)&p_ucBase[uiOffset] = *(SND_M_ProgRef(CHandler) *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - ro_Context.f_iGetOperand()];
         ro_Context.m_uiCodePos += 6;
         break;
     case eOperandProgGlobal:
     case eOperandProgGlobalConst:
-        *(CHandler **)&p_ucBase[uiOffset] = *(CHandler **)&ro_Context.m_p_ucGlobals[ro_Context.f_iGetOperand()];
+        *(SND_M_ProgRef(CHandler) *)&p_ucBase[uiOffset] = *(SND_M_ProgRef(CHandler) *)&ro_Context.m_p_ucGlobals[ro_Context.f_iGetOperand()];
         ro_Context.m_uiCodePos += 6;
         break;
     default:
@@ -416,7 +416,7 @@ void usnd::CProgInstrs::fs_vConstrString(CProgExecContext &ro_Context)
     {
         void *pv_String = salloc::allocate(sizeof(sstring));
 
-        *(sstring **)&p_ucBase[uiOffset] = new (pv_String) sstring;
+        *(SND_M_ProgRef(sstring) *)&p_ucBase[uiOffset] = new (pv_String) sstring;
     }
     else
         fs_vWarning(ro_Context, "String constr: Write to NULL Ptr!");
@@ -470,13 +470,13 @@ void usnd::CProgInstrs::fs_vDestrString(CProgExecContext &ro_Context)
     fs_vWriteString(ro_Context, p_ucBase, uiOffset);
     if (p_ucBase)
     {
-        sstring *poString = *(sstring **)&p_ucBase[uiOffset];
+        sstring *poString = *(SND_M_ProgRef(sstring) *)&p_ucBase[uiOffset];
 
         if (poString)
         {
             poString->~sstring();
             salloc::deallocate(poString, sizeof(sstring));
-            *(sstring **)&p_ucBase[uiOffset] = 0;
+            *(SND_M_ProgRef(sstring) *)&p_ucBase[uiOffset] = 0;
         }
     }
 }

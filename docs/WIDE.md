@@ -48,7 +48,15 @@ knows their layout for both sizes. So, if step 1 holds: one loader for all, with
    `moves`, `swamp_60`, `knaar_10` and `tower_20` give the pictures of retail (4910, none differs; 2027-01-01).
    What this found: the script memory of an object created in the game is written behind its mind, where the file leaves room
    (`fn_vSimulateMindAllocationFromAnotherMind`); the loader leaves room there as well.
-4. [ ] 64-bit builds: Linux x86_64, Windows x64, then aarch64. Every file compiles without an error or a pointer warning on the first two. To do before the
-   first run: the sizes of the memory pools, and recorded demos, which read four bytes into values as wide as a pointer (`Demos.c`). The arithmetic is checked with `tools/mathtest.py` and `tools/lnxmath.py`
+4. 64-bit builds
+   - [x] **Linux x86_64** (2027-01-01): runs all 61 levels without a crash, and in 1000 pictures each, every 100th compared, no pixel differs from the 32-bit
+     program. Only the secret code in `staff` does: a new game draws a random number that contains the address of a variable. No real screen was tried yet.
+     What had to change: the memory pools are twice as large; the programs of the sound banks leave four bytes for an address and get a number from a table
+     (`SND/sndprogref.hpp`); the handle of no material is extended with its sign; and written-out sizes and offsets became types and members. The last
+     kind crashed the collision of spheres and boxes (`COL/CollElts.c`), and morphed figures stood in a wrong pose, because `MOR/specif/morph.c` copied the data
+     of the bones with the size of a cone, which is the same 12 bytes in 32 bits only.
+   - [ ] Windows x64: every file compiles without an error or a pointer warning
+   - [ ] aarch64
+   The arithmetic is checked with `tools/mathtest.py` and `tools/lnxmath.py`
 
 If step 1 explains too little, the loaders are written by hand as in Rayman 2.

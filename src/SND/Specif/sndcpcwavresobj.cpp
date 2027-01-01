@@ -32,7 +32,7 @@ void usnd::CPCStaticWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
     switch (uiCmd)
     {
     case E_CmdSetEndNotif:
-        m_poEndNotifTarget = *(CNotifTarget **)pv_Param;
+        m_poEndNotifTarget = *(SND_M_ProgRef(CNotifTarget) *)pv_Param;
         m_poSample->fv_bSetEopCB(m_uiChannel, CConvertNotifToCB::fs_pfnGetCallback(), CConvertNotifToCB::fs_pvGetParam(this));
         break;
     default:

@@ -94,7 +94,7 @@ void usnd::CProgExecLib::fs_vfRandom(CProgExecContext &ro_Context, unsigned char
 
 void usnd::CProgExecLib::fs_vOutputDebugString(CProgExecContext &ro_Context, unsigned char *p_ucParams)
 {
-    sstring *poString = *(sstring **)p_ucParams;
+    sstring *poString = *(SND_M_ProgRef(sstring) *)p_ucParams;
 
     if (poString)
         CPrgDbgCtrl::fs_roGetInst().f_roGetInterf().fv_vOutput(ro_Context, poString->c_str());
@@ -348,7 +348,7 @@ void usnd::CProgExecLib::fs_viGetTime(CProgExecContext &ro_Context, unsigned cha
 
 void usnd::CProgExecLib::fs_vatoi(CProgExecContext &ro_Context, unsigned char *p_ucParams)
 {
-    sstring *poString = *(sstring **)p_ucParams;
+    sstring *poString = *(SND_M_ProgRef(sstring) *)p_ucParams;
     CIntPtr  o_Dest(ro_Context);
 
     o_Dest.f_bWriteAccess();
@@ -357,7 +357,7 @@ void usnd::CProgExecLib::fs_vatoi(CProgExecContext &ro_Context, unsigned char *p
 
 void usnd::CProgExecLib::fs_vsLeft(CProgExecContext &ro_Context, unsigned char *p_ucParams)
 {
-    sstring     &ro_String = **(sstring **)p_ucParams;
+    sstring     &ro_String = **(SND_M_ProgRef(sstring) *)p_ucParams;
     unsigned int uiNb = ((unsigned int *)p_ucParams)[1];
     unsigned int uiSize = ro_String.length();
 
@@ -373,7 +373,7 @@ void usnd::CProgExecLib::fs_vsLeft(CProgExecContext &ro_Context, unsigned char *
 
 void usnd::CProgExecLib::fs_vsRight(CProgExecContext &ro_Context, unsigned char *p_ucParams)
 {
-    sstring     &ro_String = **(sstring **)p_ucParams;
+    sstring     &ro_String = **(SND_M_ProgRef(sstring) *)p_ucParams;
     unsigned int uiNb = ((unsigned int *)p_ucParams)[1];
     unsigned int uiSize = ro_String.length();
 
@@ -389,7 +389,7 @@ void usnd::CProgExecLib::fs_vsRight(CProgExecContext &ro_Context, unsigned char 
 
 void usnd::CProgExecLib::fs_vsMid(CProgExecContext &ro_Context, unsigned char *p_ucParams)
 {
-    sstring     &ro_String = **(sstring **)p_ucParams;
+    sstring     &ro_String = **(SND_M_ProgRef(sstring) *)p_ucParams;
     unsigned int uiFirst = ((unsigned int *)p_ucParams)[1];
     unsigned int uiNb = ((unsigned int *)p_ucParams)[2];
     unsigned int uiSize = ro_String.length();

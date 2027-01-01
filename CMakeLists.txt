@@ -1,4 +1,4 @@
-# Rayman 3, built with a current compiler: 32 bits, SSE2.
+# Rayman 3, built with a current compiler: 32 bits, SSE2; or 64 bits on Linux x86_64 (docs/WIDE.md).
 #
 #   cmake -G Ninja -S . -B build/msvc -DCMAKE_BUILD_TYPE=Release      in an x86 prompt; tools/build.py does both
 #   cmake -G Ninja -S . -B build/linux -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=tools/linux-i686.cmake -DCMAKE_PREFIX_PATH=<FFmpeg>
@@ -13,8 +13,8 @@ endif()
 set(R3_DX8 "" CACHE PATH "DirectX 8 import libraries")
 set(R3_D3DX81 "" CACHE PATH "folder of d3dx8.lib")
 
-if(NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
-    message(FATAL_ERROR "The level data holds 32-bit pointers: build for x86.")
+if(WIN32 AND NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
+    message(FATAL_ERROR "Windows x64 was never tried: build for x86.")
 endif()
 if(NOT MSVC AND NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
     message(FATAL_ERROR "Windows with MSVC or clang-cl, Linux with gcc or clang.")
@@ -50,8 +50,8 @@ else()
     set(CMAKE_CXX_STANDARD 14)
     set(CMAKE_C_FLAGS_RELEASE "-O2")
     set(CMAKE_CXX_FLAGS_RELEASE "-O2")
-    # SSE2 without contraction: tools/linux-i686.cmake
-    add_compile_options(-fms-extensions -fno-strict-aliasing -w)
+    # each operation rounds to its type: no fused ones; 32 bits need more, tools/linux-i686.cmake
+    add_compile_options(-ffp-contract=off -fms-extensions -fno-strict-aliasing -w)
     add_compile_definitions(_GNU_SOURCE _FILE_OFFSET_BITS=64 __cdecl= __stdcall= __fastcall=)
     add_link_options(-no-pie)
 endif()

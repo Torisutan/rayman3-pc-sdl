@@ -95,12 +95,7 @@ void GEO_vCreateElementSpheres(
 
 void GEO_vSetCenterPointOfIndexedSphere(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xNumberOfSphere, ACP_tdxIndex xIndexOfPoint)
 {
-    char* pc;
-    int iIndex;
-
-    pc = (char*)(*(struct GEO_tdstElementSpheres_***)&hObject->d_stListOfElements)[hElement]->d_stListOfSpheres;
-    pc = pc + 8;
-    ((short*)pc)[iIndex = (int)xNumberOfSphere * 6] = xIndexOfPoint;
+    (*(struct GEO_tdstElementSpheres_***)&hObject->d_stListOfElements)[hElement]->d_stListOfSpheres[xNumberOfSphere].xCenterPoint = xIndexOfPoint;
 }
 
 void GEO_vSetRadiusOfIndexedSphere(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xNumberOfSphere, MTH_tdxReal xRadius)
@@ -110,12 +105,7 @@ void GEO_vSetRadiusOfIndexedSphere(ACP_tdxHandleOfObject hObject, ACP_tdxHandleO
 
 void GEO_vSetVisualMaterialOfIndexedSphere(ACP_tdxHandleOfObject hObject, short hElement, ACP_tdxIndex xNumberOfSphere, ACP_tdxHandleOfMaterial hVisualMaterial)
 {
-    char* pc;
-    int iIndex;
-
-    pc = (char*)(*(struct GEO_tdstElementSpheres_***)&hObject->d_stListOfElements)[hElement]->d_stListOfSpheres;
-    pc = pc + 4;
-    ((struct GLI_tdstMaterial_**)pc)[iIndex = (int)xNumberOfSphere * 3] = hVisualMaterial;
+    (*(struct GEO_tdstElementSpheres_***)&hObject->d_stListOfElements)[hElement]->d_stListOfSpheres[xNumberOfSphere].hVisualMaterial = hVisualMaterial;
 }
 
 void GEO_vCreateElementCones(
@@ -156,28 +146,18 @@ struct GEO_tdstElementSpheres_ *GEO_p_stAllocElementSpheres(ACP_tdxIndex xNbSphe
 
 void GEO_vSetPointsOfIndexedCone(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xNumberOfCone, ACP_tdxIndex xTopPoint, ACP_tdxIndex xBasePoint)
 {
-    ((short *)((char *)(*(struct GEO_tdstElementCones_***)&hObject->d_stListOfElements)[hElement]->d_stListOfCones))[xNumberOfCone * 6] = xTopPoint;
-    ((short *)((char *)(*(struct GEO_tdstElementCones_***)&hObject->d_stListOfElements)[hElement]->d_stListOfCones + 2))[xNumberOfCone * 6] = xBasePoint;
+    (*(struct GEO_tdstElementCones_***)&hObject->d_stListOfElements)[hElement]->d_stListOfCones[xNumberOfCone].xTopPoint = xTopPoint;
+    (*(struct GEO_tdstElementCones_***)&hObject->d_stListOfElements)[hElement]->d_stListOfCones[xNumberOfCone].xBasePoint = xBasePoint;
 }
 
 void GEO_vSetRadiusOfIndexedCone(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement, ACP_tdxIndex xNumberOfCone, MTH_tdxReal xRadius)
 {
-    char* pc;
-    int iIndex;
-
-    pc = (char*)(*(struct GEO_tdstElementCones_***)&hObject->d_stListOfElements)[hElement]->d_stListOfCones;
-    pc = pc + 4;
-    ((float*)pc)[iIndex = (int)xNumberOfCone * 3] = xRadius;
+    (*(struct GEO_tdstElementCones_***)&hObject->d_stListOfElements)[hElement]->d_stListOfCones[xNumberOfCone].xBaseRadius = xRadius;
 }
 
 void GEO_vSetVisualMaterialOfIndexedCone(ACP_tdxHandleOfObject hObject, short hElement, ACP_tdxIndex xNumberOfCone, ACP_tdxHandleOfMaterial hVisualMaterial)
 {
-    char* pc;
-    int iIndex;
-
-    pc = (char*)(*(struct GEO_tdstElementCones_***)&hObject->d_stListOfElements)[hElement]->d_stListOfCones;
-    pc = pc + 8;
-    ((struct GLI_tdstMaterial_**)pc)[iIndex = (int)xNumberOfCone * 3] = hVisualMaterial;
+    (*(struct GEO_tdstElementCones_***)&hObject->d_stListOfElements)[hElement]->d_stListOfCones[xNumberOfCone].hVisualMaterial = hVisualMaterial;
 }
 
 struct GEO_tdstElementAlignedBoxes_ *GEO_p_stAllocElementAlignedBoxes(ACP_tdxIndex xNbAlignedBoxes)

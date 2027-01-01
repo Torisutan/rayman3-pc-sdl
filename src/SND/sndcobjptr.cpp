@@ -13,12 +13,12 @@ bool usnd::CObjPtr::f_bWriteAccess(void)
     switch (*(unsigned short *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos])
     {
         case eOperandLocal:
-            m_ppoValue = (CResObj **)(m_roContext.m_p_ucStack - *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2] + m_roContext.m_uiStackPos);
+            m_ppoValue = (SND_M_ProgRef(CResObj) *)(m_roContext.m_p_ucStack - *(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2] + m_roContext.m_uiStackPos);
             m_bIsObjVar = false;
             m_roContext.m_uiCodePos += 6;
             return true;
         case eOperandProgGlobal:
-            m_ppoValue = (CResObj **)&m_roContext.m_p_ucGlobals[*(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2]];
+            m_ppoValue = (SND_M_ProgRef(CResObj) *)&m_roContext.m_p_ucGlobals[*(int *)&m_roContext.m_p_ucCode[m_roContext.m_uiCodePos + 2]];
             m_bIsObjVar = false;
             m_roContext.m_uiCodePos += 6;
             return true;
@@ -28,7 +28,7 @@ bool usnd::CObjPtr::f_bWriteAccess(void)
             switch (((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_eType)
             {
                 case eOutParamPointer:
-                    m_ppoValue = (CResObj **)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
+                    m_ppoValue = (SND_M_ProgRef(CResObj) *)((tdstOutParam *)&m_roContext.m_p_ucParams[iOffset])->m_pvValue;
                     m_bIsObjVar = false;
                     bReturn = m_ppoValue != 0;
                     if (!bReturn)

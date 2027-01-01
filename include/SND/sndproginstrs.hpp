@@ -1,6 +1,7 @@
 #ifndef SND_SNDPROGINSTRS_HPP
 #define SND_SNDPROGINSTRS_HPP
 
+#include "SND/sndprogref.hpp"
 #include "SND/slist.hpp"
 #include "SND/sndvar.hpp"
 #include "SND/sndcobjectvartypes.hpp"
@@ -66,7 +67,7 @@ extern unsigned int gs_uiMaxSize;
 struct tdstOutParam
 {
     unsigned char m_eType;
-    void         *m_pvValue;
+    SND_M_ProgRef(void) m_pvValue;
 };
 
 template <class T> inline T fn_oReadValue(const unsigned char *p_ucBase, unsigned int uiOffset)
@@ -77,6 +78,11 @@ template <class T> inline T fn_oReadValue(const unsigned char *p_ucBase, unsigne
 template <class T> inline void fn_vWriteValue(unsigned char *p_ucBase, unsigned int uiOffset, T oValue)
 {
     *(T *)&p_ucBase[uiOffset] = oValue;
+}
+
+template <class T> inline void fn_vWriteAddress(unsigned char *p_ucBase, unsigned int uiOffset, T *p_oValue)
+{
+    *(SND_M_ProgRef(T) *)&p_ucBase[uiOffset] = p_oValue;
 }
 
 class CProgExecContext
@@ -195,7 +201,7 @@ public:
     bool f_bWriteAccess(void);
     void f_vWrite(CResObj *poValue);
     CVar     *m_poVar;
-    CResObj **m_ppoValue;
+    SND_M_ProgRef(CResObj) *m_ppoValue;
     bool      m_bIsObjVar;
 };
 
@@ -208,7 +214,7 @@ public:
     void f_vWrite(const char *cz_Value);
     void f_vWriteVar(const char *cz_Value) { m_poVar->f_vSetValue(cz_Value); }
     TTypedVar<sstring> *m_poVar;
-    sstring           **m_ppoValue;
+    SND_M_ProgRef(sstring) *m_ppoValue;
 };
 
 class CResIdPtr : public CLeftValuePtr

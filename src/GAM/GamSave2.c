@@ -35,7 +35,7 @@ void SAV2_fn_vFirstInit(void)
     if (g_ucSAV2ModuleId == 0xff)
         g_ucSAV2ModuleId = Erm_fn_ucInitErrMsg();
     Mmg_fn_v_InitMmg(g_ucSAV2ModuleId, 1, 100000);
-    Mmg_fn_vInitSpecificBlock(0, g_ucSAV2ModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucSAV2ModuleId], 0x20000, 100000, 4, 12);
+    Mmg_fn_vInitSpecificBlock(0, g_ucSAV2ModuleId, g_a_p_stMmgModuleBlocksInfo[g_ucSAV2ModuleId], Mmg_M_ulBlockSize(0x20000), 100000, sizeof(void *), 12);
     LST2_M_DynamicInitAnchor(&SAV2_g_stList.SAV2_ListAnchor);
     SAV2_g_ulSizeByType[1] = 1;
     SAV2_g_ulSizeByType[2] = 2;

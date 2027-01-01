@@ -1,6 +1,6 @@
 """lnxrun.py PROGRAM GAME FOLDER LEVEL [Renderer [PICTURES [EVERY]]] : on Linux, a level of the Linux program on an invisible screen with lnxrun.c -> FOLDER/lnx_FRAME.bmp, lnx.frames, out.txt
 Clock, keys and pictures are those of wine.py. R3_CLOCK=start of the clock, 10 MHz; R3_GDB=1: a fault is shown with its calls; R3_SECONDS;
-R3_PAD=FRAME:BUTTON:FRAMES,...: a pad, SDL's numbers of the buttons, 100 + 2 * axis for a stick (+ 1: left, up); R3_WATCH=VARIABLE,...: their values in lnx.frames;
+R3_PAD=FRAME:BUTTON:FRAMES,...: a pad, SDL's numbers of the buttons, 100 + 2 * axis for a stick (+ 1: left, up); R3_WATCH=VARIABLE[+BYTES],...: their values in lnx.frames;
 R3_SOUND=1: 60 pictures a second, what the game plays goes into files (paced.c), for tools/soundcmp.py;
 R3_SOUND=FILE.frames: every picture at the time it had in that recording"""
 import os
@@ -20,7 +20,9 @@ def play(program, game, folder, level, renderer="OpenGL3", pictures="1000", ever
     for d in ("home", "user", "xdg"):
         os.makedirs(os.path.join(folder, d), mode=0o700)
     library = os.path.join(folder, "lnxrun.so")
-    subprocess.run(["gcc", "-m32", "-shared", "-fPIC", "-O1", "-Wall", os.path.join(HERE, "lnxrun.c"), "-o", library], check=True)
+    with open(program, "rb") as f:
+        bits = "-m64" if f.read(5)[4] == 2 else "-m32"
+    subprocess.run(["gcc", bits, "-shared", "-fPIC", "-O1", "-Wall", os.path.join(HERE, "lnxrun.c"), "-o", library], check=True)
     where = {x.split()[2]: x.split()[0] for x in subprocess.run(["nm", program], capture_output=True, text=True).stdout.splitlines() if len(x.split()) == 3}
     with open(os.path.join(folder, "user", "Ubi.ini"), "w", newline="\r\n") as f:
         f.write("[Rayman3]\nGli_Mode=0 - 800 x 600 x 32\nLanguage=English\nTexturesFile=Tex32_1.cnt\nVignettesFile=Vignette.cnt\nTnL=1\nTriLinear=1\nTexturesCompressed=0\nTexturesMem=Agp\nSoundOnHD=1\nComplete=1\nRenderer=%s\n" % renderer)
@@ -39,16 +41,16 @@ def play(program, game, folder, level, renderer="OpenGL3", pictures="1000", ever
                R3_SYMBOLS=",".join(where[s] for s in SYMBOLS), R3_LEVEL="Intro_20" if level == "moves" else level, R3_KEYS=keys if level == "moves" else keys + "," + WALK, R3_FRAMES=pictures, R3_SHOTS=every)
     env.setdefault("LP_NUM_THREADS", "2")
     if "R3_WATCH" in env:
-        env["R3_WATCH"] = ",".join(where[s] for s in env["R3_WATCH"].split(","))
+        env["R3_WATCH"] = ",".join("%x" % (int(where[s.split("+")[0]], 16) + int((s + "+0").split("+")[1])) for s in env["R3_WATCH"].split(","))
     if "R3_SOUND" in os.environ:
         paced, conf = os.path.join(folder, "paced.so"), os.path.join(folder, "asound.conf")
-        subprocess.run(["gcc", "-m32", "-shared", "-fPIC", "-O2", "-DPIC", os.path.join(HERE, "paced.c"), "-lasound", "-o", paced], check=True)
+        subprocess.run(["gcc", bits, "-shared", "-fPIC", "-O2", "-DPIC", os.path.join(HERE, "paced.c"), "-lasound", "-o", paced], check=True)
         with open(conf, "w") as f:
             f.write('pcm_type.paced { lib "%s" }\npcm.!default { type plug slave.pcm { type paced folder "%s" } }\nctl.!default { type null }\n' % (paced, folder))
         env.update(ALSA_CONFIG_PATH=conf, SDL_AUDIO_DRIVER="alsa")
     command = ["env", "LD_PRELOAD=" + library, program]
     if os.environ.get("R3_GDB"):
-        command = ["gdb", "-batch", "-ex", "set print thread-events off", "-ex", "set env LD_PRELOAD " + library, "-ex", "set startup-with-shell off", "-ex", "run", "-ex", "bt 16", "-ex", "info registers", "-ex", "x/6i $eip", program]
+        command = ["gdb", "-batch", "-ex", "set print thread-events off", "-ex", "set env LD_PRELOAD " + library, "-ex", "set startup-with-shell off", "-ex", "run", "-ex", "bt 16", "-ex", "info registers", "-ex", "x/6i $pc", program]
     try:
         with open(os.path.join(folder, "out.txt"), "w") as out:
             code = subprocess.run(["nice"] + command, cwd=folder, env=env, stdout=out, stderr=subprocess.STDOUT, timeout=int(os.environ.get("R3_SECONDS", "300"))).returncode

@@ -51,7 +51,7 @@ unsigned short fn_uwGetObjectTableNumberOfelements(tdxHandleToObjectsTablesList 
 
 void fn_vReInitObjectTable(struct tdstObjectsTablesList_* param0)
 {
-    memcpy(param0->d_stObjectsTable, param0->d_stInitObjectsTable, param0->wNumberOfElement * 20);
+    memcpy(param0->d_stObjectsTable, param0->d_stInitObjectsTable, param0->wNumberOfElement * sizeof(struct tdstObjectsTableElement_));
 }
 
 struct tdstObjectsTableElement_* fn_d_hGetInitObjectsTable(tdxHandleToObjectsTablesList h_ObjectsTablesListElement)

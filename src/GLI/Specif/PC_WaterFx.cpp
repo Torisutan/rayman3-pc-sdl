@@ -693,7 +693,7 @@ void CWaterFx::ComputeWaves(struct GLI_tdstMatrix_ *p_stMatrix)
     ulNbInside = (m_ulNbLines - 2) * m_ulNbColumns;
     for (i = 0; i < (ulNbInside & ~3); i++)
     {
-        lHeight = fn_wSaturate((int)p_xOld[i - ulNbColumns] + p_xOld[(int)i - 1]);
+        lHeight = fn_wSaturate((int)p_xOld[(int)i - (int)ulNbColumns] + p_xOld[(int)i - 1]);
         lHeight = fn_wSaturate(lHeight + p_xOld[i + 1]);
         lHeight = fn_wSaturate(lHeight + p_xOld[i + ulNbColumns]);
         lHeight = fn_wSaturate(((short)(lHeight * 3) >> 3) + (p_xOld[i] >> 1));

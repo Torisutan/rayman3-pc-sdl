@@ -1,6 +1,7 @@
 #ifndef SND_SNDCWAVRESDATA_HPP
 #define SND_SNDCWAVRESDATA_HPP
 
+#include "SND/sndprogref.hpp"
 #include "SND/sndids.h"
 #include <string.h>
 #include "SND/sndcediwavefile.hpp"
@@ -666,8 +667,8 @@ public:
 
 struct tdstWaitMarkerName
 {
-    sstring      *m_poName;
-    CNotifTarget *m_poTarget;
+    SND_M_ProgRef(sstring) m_poName;
+    SND_M_ProgRef(CNotifTarget) m_poTarget;
 };
 
 struct sMarkerNotif
@@ -681,14 +682,14 @@ struct sMarkerNotif
     void *operator new(size_t ui_Size) { return fs_pvAlloc(ui_Size); }
     void operator delete(void *pv_Ptr) { fs_vFree(pv_Ptr); }
     sMarkerNotif(int iPos, CNotifTarget *po_Target, sstring *po_Name, unsigned char ucFlags)
-        : m_poPrev(NULL), m_poNext(NULL), m_ucFlags(ucFlags), m_iPos(iPos), m_poName(po_Name), m_poTarget(po_Target) {}
+        : m_poPrev(NULL), m_poNext(NULL), m_ucFlags(ucFlags), m_iPos(iPos), m_poTarget(po_Target) { m_poName = po_Name; }
     static void *fs_pvAlloc(size_t ui_Size);
     static void fs_vFree(void *pv_Ptr);
     sMarkerNotif *m_poPrev;
     sMarkerNotif *m_poNext;
     unsigned char  m_ucFlags;
     int            m_iPos;
-    sstring       *m_poName;
+    SND_M_ProgRef(sstring) m_poName;     /* a parameter of the handler it is told to */
     CNotifTarget  *m_poTarget;
     static CMutex  ms_oMutex;
     static sMarkerNotif *ms_poFree;

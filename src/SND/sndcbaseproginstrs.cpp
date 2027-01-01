@@ -284,7 +284,7 @@ void usnd::CBaseProgInstrs::fs_vReadString(CProgExecContext &ro_Context, const c
     case eOperandLocal:
     case eOperandLocalConst:
     {
-        sstring *poString = *(sstring **)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+        sstring *poString = *(SND_M_ProgRef(sstring) *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
 
         if (!poString)
             rcz_Value = "";
@@ -296,7 +296,7 @@ void usnd::CBaseProgInstrs::fs_vReadString(CProgExecContext &ro_Context, const c
     case eOperandProgGlobal:
     case eOperandProgGlobalConst:
     {
-        sstring *poString = *(sstring **)&ro_Context.m_p_ucGlobals[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+        sstring *poString = *(SND_M_ProgRef(sstring) *)&ro_Context.m_p_ucGlobals[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
 
         if (!poString)
             rcz_Value = "";
@@ -306,7 +306,7 @@ void usnd::CBaseProgInstrs::fs_vReadString(CProgExecContext &ro_Context, const c
         return;
     }
     case eOperandParam:
-        rcz_Value = (*(sstring **)&ro_Context.m_p_ucParams[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]])->c_str();
+        rcz_Value = (*(SND_M_ProgRef(sstring) *)&ro_Context.m_p_ucParams[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]])->c_str();
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandOutParam:
@@ -318,7 +318,7 @@ void usnd::CBaseProgInstrs::fs_vReadString(CProgExecContext &ro_Context, const c
         switch (((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_eType)
         {
         case eOutParamPointer:
-            rcz_Value = (*(sstring **)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue)->c_str();
+            rcz_Value = (*(SND_M_ProgRef(sstring) *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue)->c_str();
             bOk = true;
             break;
         case eOutParamVar:
@@ -432,16 +432,16 @@ void usnd::CBaseProgInstrs::fs_vReadObj(CProgExecContext &ro_Context, CResObj *&
     {
     case eOperandLocal:
     case eOperandLocalConst:
-        rpo_Value = *(CResObj **)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+        rpo_Value = *(SND_M_ProgRef(CResObj) *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandProgGlobal:
     case eOperandProgGlobalConst:
-        rpo_Value = *(CResObj **)&ro_Context.m_p_ucGlobals[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+        rpo_Value = *(SND_M_ProgRef(CResObj) *)&ro_Context.m_p_ucGlobals[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandParam:
-        rpo_Value = *(CResObj **)&ro_Context.m_p_ucParams[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+        rpo_Value = *(SND_M_ProgRef(CResObj) *)&ro_Context.m_p_ucParams[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandOutParam:
@@ -453,7 +453,7 @@ void usnd::CBaseProgInstrs::fs_vReadObj(CProgExecContext &ro_Context, CResObj *&
         switch (((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_eType)
         {
         case eOutParamPointer:
-            rpo_Value = *(CResObj **)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
+            rpo_Value = *(SND_M_ProgRef(CResObj) *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
             bNull = rpo_Value == 0;
             break;
         case eOutParamVar:
@@ -821,16 +821,16 @@ void usnd::CBaseProgInstrs::fs_vReadStringRef(CProgExecContext &ro_Context, sstr
     {
     case eOperandLocal:
     case eOperandLocalConst:
-        rpo_Value = *(sstring **)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+        rpo_Value = *(SND_M_ProgRef(sstring) *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
         ro_Context.m_uiCodePos += 6;
         break;
     case eOperandProgGlobal:
     case eOperandProgGlobalConst:
-        rpo_Value = *(sstring **)&ro_Context.m_p_ucGlobals[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+        rpo_Value = *(SND_M_ProgRef(sstring) *)&ro_Context.m_p_ucGlobals[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
         ro_Context.m_uiCodePos += 6;
         break;
     case eOperandParam:
-        rpo_Value = *(sstring **)&ro_Context.m_p_ucParams[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+        rpo_Value = *(SND_M_ProgRef(sstring) *)&ro_Context.m_p_ucParams[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
         ro_Context.m_uiCodePos += 6;
         break;
     default:
@@ -888,8 +888,8 @@ void usnd::CBaseProgInstrs::fs_vReadResId(CProgExecContext &ro_Context, CUUID &r
         {
         case eOutParamPointer:
 
-            ro_Value.m_uiHighWord = **(unsigned int **)&ro_Context.m_p_ucParams[iOffset + 4];
-            ro_Value.m_uiLowWord = **(unsigned int **)&ro_Context.m_p_ucParams[iOffset + 8];
+            ro_Value.m_uiHighWord = **(SND_M_ProgRef(unsigned int) *)&ro_Context.m_p_ucParams[iOffset + 4];
+            ro_Value.m_uiLowWord = **(SND_M_ProgRef(unsigned int) *)&ro_Context.m_p_ucParams[iOffset + 8];
             bOk = true;
             break;
         case eOutParamVar:

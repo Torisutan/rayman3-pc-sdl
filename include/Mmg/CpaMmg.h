@@ -37,6 +37,9 @@ void Mmg_fn_vDeleteBlock(unsigned char ucBlockId, unsigned char ucMode, struct t
 void Mmg_fn_vDisableAllocationError(void);
 void Mmg_fn_vEnableAllocationError(void);
 void Mmg_fn_vFirstInitMmgModule(unsigned char ucMaxNbChannel);
+/* the sizes of the blocks were measured with pointers of 32 bits */
+#define Mmg_M_ulBlockSize(ulSize) ((unsigned int)((ulSize) * (sizeof(void *) / 4)))
+
 void Mmg_fn_vInitSpecificBlock(unsigned char _ucBlockId, unsigned char _ucModuleId, struct tdstBlockInfoPriv_ *_p_stMyBlocksInfo, unsigned int _ulSize, unsigned int _ulMaxNbStaticMalloc, unsigned char _ucAlignment, unsigned char _ucMode);
 void Mmg_fn_vWhereIs(void* p_vPtr, unsigned short* p_uwModuleBlockId, void** pp_vBeginAdr);
 void Mmg_fn_v_InitMmg(unsigned char ucModuleId, unsigned char ucMaxBlocksNb, unsigned int ulMaxNbDynamicMalloc);

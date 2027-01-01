@@ -1,6 +1,7 @@
 #ifndef SND_SNDCLINK_HPP
 #define SND_SNDCLINK_HPP
 
+#include "SND/sndprogref.hpp"
 #include "SND/sndids.h"
 #include <math.h>
 #include "SND/sndtype.h"
@@ -34,7 +35,7 @@ void fn_vUnlockSound(void);
 struct stMiniStackDesc
 {
     int  iType;
-    int *piValue;
+    SND_M_ProgRef(int) piValue;
 };
 
 class CLinkTypeActor;

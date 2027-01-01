@@ -842,7 +842,7 @@ ACP_tdxHandleOfObject MOR_fn_xCopyGeometricObjectForMorph(struct GEO_tdstGeometr
             MOR_M_CopyElement(struct GEO_tdstElementTMeshes_);
             break;
         case GEO_C_xElementDeformationSetInfo:
-            MOR_M_CopyElement(struct GEO_tdstIndexedCone_);
+            MOR_M_CopyElement(struct GEO_tdstElementDeformationSetInfo_);
             break;
         default:
             pNew->d_stListOfElements[i] = NULL;

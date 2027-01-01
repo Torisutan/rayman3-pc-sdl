@@ -486,7 +486,7 @@ unsigned char CExtraEventActor::fn_bIsSoundPlaying(int s32_Handle)
 void CMarkerNotifTarget::fv_vNotify(void *pvParams, void *pvValue)
 {
     if (g_szMarker[0] != '2')
-        g_szMarker[0] = ***(char ***)pvValue;
+        g_szMarker[0] = (*(SND_M_ProgRef(sstring) *)pvValue)->c_str()[0];
 }
 
 extern "C" void SND_fn_vSetSwitchMaterial(int iNB)
@@ -538,7 +538,7 @@ unsigned char CExtraEventActor::mfn_bPlay(const CEventResData &ro_EventResData, 
         {
         case SND_E_LipsMarkers:
             {
-                CNotifTarget *a1_Params[1];
+                SND_M_ProgRef(CNotifTarget) a1_Params[1];
 
                 a1_Params[0] = &g_oMarkerNotifTarget;
                 po_ResObj->fv_vExecCmd(E_CmdSetAllSyncMarkers, a1_Params);
