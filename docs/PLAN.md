@@ -215,6 +215,7 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
   (`tools/ref/both.py`). A new game starts in each of the 60 levels, walks and jumps like retail (`tools/ref/levels.py`, 1000
   pictures): 52 have the same calls in every picture. `fact_40`, `fact_55`, `tower_20`, `wood_19` differ in a few, as our source
   built with other rounding does; `sk8_*` and `moor_00` in a few that also differ between two runs of one program.
+- [ ] `fact_34`: 96 pictures from 882 on differ from retail in fast runs (Wine, 2027-01-01), none in slow ones; retail against itself never (5 runs). The program of `4477b66` does the same. Cause unknown, depends on the speed.
 - 15 bugs of the engine fixed, 3 open; 19 errors of the decompilation, 16 corrected. The fixes have been compared with retail up to the
   start of the first level.
 - `tools/bugscan.py`: run it again when more files compile.
