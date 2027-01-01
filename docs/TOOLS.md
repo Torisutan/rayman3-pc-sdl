@@ -24,6 +24,8 @@ Processor Pack, the retail `Rayman3.exe` (GOG) and a clone of the decompilation.
 | `python -I tools/ref/both.py 1910 0 "$(cat docs/keys-moves.txt)" LEVEL=Intro_20` | our build and retail, played by a key script, picture by picture; `msvc` at the end: the port |
 | `python -I tools/inotest.py`, `mixtest.py`, `filetest.py`, `userdirtest.py`, `videotest.py` | tests of the pads, of the mixer, of the paths of files, of the folders for settings and saved games, of the videos (against `binkw32.dll`) |
 | `python -I tools/win/package.py VERSION` | the zip of a Windows release -> `dist/`: program without Direct3D 8, README, licences |
+| `tools/linux/package.sh VERSION PROGRAM OUT_DIR deb appimage tarball` | the Linux packages; `.github/workflows/linux.yml` builds them on GitHub |
+| `python -I tools/make_icon.py OUT.ico` | the icon |
 | `tools/picttest.py` | photos as PNG and JPEG, written and read again |
 | `python -I tools/ref/angles.py` | which sines and arcs retail rounds at once, and what our source does |
 | `python -I tools/ref/levels.py` | the same for the start of every level, also with `msvc` |

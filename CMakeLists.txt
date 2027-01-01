@@ -6,6 +6,9 @@
 # R3_DX8, R3_D3DX81   folders with the import libraries of the DirectX 8 SDK and with d3dx8.lib of 8.1: with both the program has the Direct3D 8 renderer, too
 cmake_minimum_required(VERSION 3.25)
 project(Rayman3 C CXX)
+if(WIN32)
+    enable_language(RC)
+endif()
 
 set(R3_DX8 "" CACHE PATH "DirectX 8 import libraries")
 set(R3_D3DX81 "" CACHE PATH "folder of d3dx8.lib")
@@ -95,7 +98,17 @@ if(VULKAN_INCLUDE AND GLSLC)
 else()
     message(STATUS "no Vulkan SDK: the program is built without the Vulkan renderer")
 endif()
-add_executable(Rayman3 WIN32 ${SOURCES} "${GL_SHADERS_H}" ${VK_SHADERS_H} $<$<BOOL:${MSVC}>:${CMAKE_SOURCE_DIR}/src/rm3/Specif/PC_Rayman3.manifest>)
+# the icon is drawn by a script: the repository has no picture of it
+set(ICON)
+if(WIN32)
+    find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    add_custom_command(OUTPUT "${CMAKE_BINARY_DIR}/Rayman3.ico" COMMAND Python3::Interpreter -I "${CMAKE_SOURCE_DIR}/tools/make_icon.py" "${CMAKE_BINARY_DIR}/Rayman3.ico"
+        DEPENDS tools/make_icon.py VERBATIM)
+    file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/Rayman3.rc" CONTENT "1 ICON \"Rayman3.ico\"\n")
+    set_source_files_properties("${CMAKE_BINARY_DIR}/Rayman3.rc" PROPERTIES OBJECT_DEPENDS "${CMAKE_BINARY_DIR}/Rayman3.ico" INCLUDE_DIRECTORIES "${CMAKE_BINARY_DIR}")
+    set(ICON "${CMAKE_BINARY_DIR}/Rayman3.rc" "${CMAKE_BINARY_DIR}/Rayman3.ico")
+endif()
+add_executable(Rayman3 WIN32 ${ICON} ${SOURCES} "${GL_SHADERS_H}" ${VK_SHADERS_H} $<$<BOOL:${MSVC}>:${CMAKE_SOURCE_DIR}/src/rm3/Specif/PC_Rayman3.manifest>)
 if(R3_RTC)
     target_sources(Rayman3 PRIVATE tools/ref/rtc.cpp)
 endif()

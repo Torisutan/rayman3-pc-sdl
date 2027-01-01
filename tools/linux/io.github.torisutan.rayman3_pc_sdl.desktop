@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Rayman 3: Hoodlum Havoc
+GenericName=Platform game
+Comment=Engine for Rayman 3: Hoodlum Havoc; plays the data of your own copy of the game
+Exec=rayman3-pc-sdl
+Icon=io.github.torisutan.rayman3_pc_sdl
+Terminal=false
+Categories=Game;ActionGame;
+Keywords=rayman;platformer;

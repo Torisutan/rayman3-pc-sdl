@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AppStream metadata of the Linux packages (tools/linux/package.sh) -->
+<component type="desktop-application">
+  <id>io.github.torisutan.rayman3_pc_sdl</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <!-- no licence is granted (tools/linux/copyright) -->
+  <project_license>LicenseRef-proprietary</project_license>
+  <name>Rayman 3: Hoodlum Havoc</name>
+  <summary>Engine for Rayman 3: Hoodlum Havoc</summary>
+  <description>
+    <p>
+      A portable build of the Rayman 3 engine, made from a decompilation of the PC version, with SDL3, a Vulkan 1.3 and an OpenGL 3.3 renderer.
+    </p>
+    <p>
+      This package holds the engine only, no game data. It plays the data of your own copy of the game and asks for its folder at the first start.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.torisutan.rayman3_pc_sdl.desktop</launchable>
+  <url type="homepage">https://github.com/Torisutan/rayman3-pc-sdl</url>
+  <url type="bugtracker">https://github.com/Torisutan/rayman3-pc-sdl/issues</url>
+  <developer id="io.github.torisutan">
+    <name>rayman3-pc-sdl contributors</name>
+  </developer>
+  <categories>
+    <category>Game</category>
+    <category>ActionGame</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+  <provides>
+    <binary>rayman3-pc-sdl</binary>
+  </provides>
+</component>

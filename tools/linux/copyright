@@ -1,0 +1,14 @@
+rayman3-pc-sdl
+https://github.com/Torisutan/rayman3-pc-sdl
+
+This package holds an engine built from a decompilation of the PC version of Rayman 3: Hoodlum Havoc (its source:
+https://github.com/Torisutan/rayman3-pc-decomp). It holds no game data, assets or original Ubisoft binaries; it plays the data of
+your own copy of the game.
+
+License: none. No license is granted for this source or these binaries; the repository and its upstream carry no license file.
+
+The videos are read with FFmpeg (https://ffmpeg.org), LGPL 2.1 or later: its source and how it is built are in ports/ffmpeg and
+tools/build.py of the repository. Photos in JPEG format go through libjpeg-turbo: this software is based in part on the work of the
+Independent JPEG Group. The AppImage and the folder also carry SDL 3 (https://libsdl.org, zlib license).
+
+Rayman is a trademark of Ubisoft. This project is not affiliated with or endorsed by Ubisoft.

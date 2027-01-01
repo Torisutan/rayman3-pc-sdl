@@ -19,6 +19,7 @@ int main(int argc, char *argv[])
     char szRenderer[64];
     int i;
 
+    SDL_SetAppMetadata("Rayman 3", NULL, "io.github.torisutan.rayman3_pc_sdl");      /* the name of tools/linux/*.desktop: the desktop finds the icon by it */
     if (!DPT_fn_bFindGameFolder())
     {
         Erm_fn_vShowError("Rayman 3 Error", "The data of Rayman 3 was not found. Please choose the folder of the installed game, the one with Gamedatabin, or put this program into it.");
