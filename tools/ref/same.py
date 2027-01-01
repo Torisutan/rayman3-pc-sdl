@@ -47,6 +47,14 @@ def compile_(tree, src):
     return functions(obj) if obj else error
 
 
+def same_type(name):
+    """a C++ name with `int` for `long`, one and the same on 32 bits (tools/nolong.py); what comes before @@ is the name itself"""
+    if not name.startswith("?") or "@@" not in name:
+        return name
+    own, types = name.split("@@", 1)
+    return own + "@@" + types.replace("J", "H").replace("K", "I")
+
+
 def functions(obj):
     sections, symbols = y.coff(obj)
     out, starts = {}, collections.defaultdict(list)
@@ -60,9 +68,9 @@ def functions(obj):
             own = []
             for o, i, t in rels:
                 if a <= o < b:
-                    to = re.sub(r"\$[A-Z]*\d+", "$", symbols[i][0])
+                    to = re.sub(r"\$[A-Z]*\d+", "$", same_type(symbols[i][0]))
                     own.append((o - a, t, to))
-            out[name] = (body[a:b].rstrip(b"\x90"), own)
+            out[same_type(name)] = (body[a:b].rstrip(b"\x90"), own)
     return out
 
 

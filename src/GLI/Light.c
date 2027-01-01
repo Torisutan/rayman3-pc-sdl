@@ -9,7 +9,7 @@
 #include "COL/CsSphElt.h"
 #include "SAI/SAI_Pub.h"
 
-static __inline long GLI_fn_bLightTouchesObject(struct GLI_tdstLight_ *p_stLight);
+static __inline int GLI_fn_bLightTouchesObject(struct GLI_tdstLight_ *p_stLight);
 
 
 void GLI_vSetObjectLighted(struct GLI_tdstLight_ *p_stLight, unsigned char ucObjectLighted);
@@ -74,7 +74,7 @@ void GLI_vAddLightToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt, struct
 	gs_aDEF_p_CurrentListOfLight[gs_CurrentNumberOfLightInViewport++] = p_stLight;
 }
 
-void GLI_vPopLightsInViewport(struct GLD_tdstViewportAttributes_ *p_stVpt , unsigned long lNbLightsToPop)
+void GLI_vPopLightsInViewport(struct GLD_tdstViewportAttributes_ *p_stVpt , unsigned int lNbLightsToPop)
 {
     gs_CurrentNumberOfLightInViewport -= lNbLightsToPop;
     if (gs_CurrentNumberOfLightInViewport < 0)
@@ -96,7 +96,7 @@ void GLI_xSetViewportLightsOnOff(ACP_tdxBool bOnOff)
         gs_aDEF_p_CurrentListOfLight[i]->bValid = bOnOff;
 }
 
-void GLI_xCreateLight(struct GLI_tdstLight_ **h_stLight, long lTypeOfThis)
+void GLI_xCreateLight(struct GLI_tdstLight_ **h_stLight, int lTypeOfThis)
 {
     *h_stLight = (struct GLI_tdstLight_ *)HMU_fn_p_vMalloc(sizeof(struct GLI_tdstLight_), 0);
     if (*h_stLight != NULL)
@@ -166,12 +166,12 @@ void GLI_vRemoveLightForInit(struct GLI_tdstLight_ *p_stLight, unsigned int eUse
     SAI_fn_bRemoveValueFromTable(&p_stLight->xIntensity_Max, eUserFlags);
 }
 
-void GLI_xSetLightState(struct GLI_tdstLight_* p_stLight, long lOnOff)
+void GLI_xSetLightState(struct GLI_tdstLight_* p_stLight, int lOnOff)
 {
     p_stLight->b_lOnOff = (lOnOff != 0);
 }
 
-void GLI_xGetLightState(struct GLI_tdstLight_ *p_stLight, long *pb_lOnOff)
+void GLI_xGetLightState(struct GLI_tdstLight_ *p_stLight, int *pb_lOnOff)
 {
     *pb_lOnOff = (p_stLight->b_lOnOff != 0);
 }
@@ -270,7 +270,7 @@ MTH_tdxReal GLI_fn_xFogGetBlendFar(struct GLI_tdstLight_ *p_stLight)
     return p_stLight->xIntensity_Min;
 }
 
-static __inline long GLI_fn_bLightTouchesObject(struct GLI_tdstLight_ *p_stLight)
+static __inline int GLI_fn_bLightTouchesObject(struct GLI_tdstLight_ *p_stLight)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
     struct MTH3D_tdstVector_ stVector;
@@ -283,7 +283,7 @@ static __inline long GLI_fn_bLightTouchesObject(struct GLI_tdstLight_ *p_stLight
     return 1;
 }
 
-long GLI_fn_bHotSpotTouchesObject(struct GLI_tdstLight_ *p_stLight)
+int GLI_fn_bHotSpotTouchesObject(struct GLI_tdstLight_ *p_stLight)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
     struct MTH3D_tdstVector_ stVector;
@@ -353,16 +353,16 @@ MTH_tdxReal GLI_fn_xComputeSphericalLightIntensity(struct GLI_tdstLight_ *p_stLi
     return xResult;
 }
 
-void GLI_vSelectLightsOfObject(struct GLI_tdstLight_ **d_p_stLights, struct GEO_tdstGeometricObject_ *p_stObj, long lNbLights)
+void GLI_vSelectLightsOfObject(struct GLI_tdstLight_ **d_p_stLights, struct GEO_tdstGeometricObject_ *p_stObj, int lNbLights)
 {
-    long i;
-    long bAmbient = 0;
-    unsigned long ulNbNotAmbient = 0;
+    int i;
+    int bAmbient = 0;
+    unsigned int ulNbNotAmbient = 0;
     struct GLI_tdstLight_ **p_p_stLight;
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
     struct GEO_tdstColor_ *p_stColor = &p_stGlobals->GLI_aDEF_stColorsRLIA;
-    long a50_bNotAmbient[50];
-    long bAllLights = (p_stObj->ulSpecialDrawFlags & GEO_C_ulDrawAllLights) == GEO_C_ulDrawAllLights;
+    int a50_bNotAmbient[50];
+    int bAllLights = (p_stObj->ulSpecialDrawFlags & GEO_C_ulDrawAllLights) == GEO_C_ulDrawAllLights;
 
     MAT_fn_vApplyOnVertex(&p_stGlobals->stCenterOfCurrentBoundingSphere, p_stGlobals->gs_st_CurrentMatrix, &p_stGlobals->p_stObj->xBoudingSphereCenter);
     p_stGlobals->stRadiusOfCurrentBoundingSphere = MAT_fn_xGetMaxScale(p_stGlobals->gs_st_CurrentMatrix) * p_stGlobals->p_stObj->xBoudingSphereRadius;

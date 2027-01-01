@@ -56,7 +56,7 @@ struct tdstStructureHandleFunction_ g_a_stStructureHandleFunction[12] =
 HIE_tdxHandleToSuperObject g_hLoadedSuperObjectRoot = NULL;
 ACP_tdxBool g_bBeginMapSoundEventFlag = FALSE;
 ACP_tdxBool g_bFrozenWhenStart = 0;
-unsigned long g_ulNbDynSpoInitialPos = 0;
+unsigned int g_ulNbDynSpoInitialPos = 0;
 int g_bMinimalLoading = 0;
 union _SND_tduRefEvt g_stBeginMapSoundEvent;
 unsigned char g_ucCreatesBuffersOfFamilies;
@@ -67,7 +67,7 @@ ACP_tdxHandleOfObject g_a512_hBufferedObjects[512];
 void fn_vSaveInitialPosOfDynSpo(HIE_tdxHandleToSuperObject _hSuperObject)
 {
     HIE_tdxHandleToSuperObject hChild;
-    long i;
+    int i;
 
     if (!(_hSuperObject->ulFlags & HIE_C_Flag_ulNoTransformationMatrix))
     {
@@ -120,7 +120,7 @@ void fn_vInitGameLoop(void)
     GAM_MultiVP_fn_vInitMultiPlayerMode();
 }
 
-void fn_vCreateVertexBuffersOfFamilies(long _lPass)
+void fn_vCreateVertexBuffersOfFamilies(int _lPass)
 {
     tdxHandleToFamilyList hFamily;
     tdxHandleToFamilyList hNextFamily;
@@ -129,9 +129,9 @@ void fn_vCreateVertexBuffersOfFamilies(long _lPass)
     GEO_tdxHandleToVisualSet hVisualSet;
     ACP_tdxHandleOfObject hObject;
     MTH_tdxReal xThreshold;
-    long lNbObjects;
-    long i, lFamily;
-    unsigned long ulObject;
+    int lNbObjects;
+    int i, lFamily;
+    unsigned int ulObject;
 
     lNbObjects = 0;
     g_ucCreatesBuffersOfFamilies = 1;
@@ -153,9 +153,9 @@ void fn_vCreateVertexBuffersOfFamilies(long _lPass)
                         hVisualSet = PO_fn_hGetVisualSet(hPhysicalObject);
                         GLI_vGetVisualSetLOD(hVisualSet, 0, &xThreshold, &hObject);
                         for (ulObject = 0;       /* FIX(BUGS.md#27) */
-                             ulObject < (unsigned long)GLI_g_lNbObjectsWithBuffers && hObject != GLI_g_d_hObjectsWithBuffers[ulObject]; ulObject++)
+                             ulObject < (unsigned int)GLI_g_lNbObjectsWithBuffers && hObject != GLI_g_d_hObjectsWithBuffers[ulObject]; ulObject++)
                             ;
-                        if (ulObject != (unsigned long)GLI_g_lNbObjectsWithBuffers)
+                        if (ulObject != (unsigned int)GLI_g_lNbObjectsWithBuffers)
                             GLI_g_d_hRLIsOfObjectsWithBuffers[ulObject] = GLI_hGetRLI(hVisualSet, 0);
                     }
                 }
@@ -171,11 +171,11 @@ void fn_vCreateVertexBuffersOfFamilies(long _lPass)
     }
 }
 
-void fn_vCreateVertexBuffersOfSectors(long _lPass)
+void fn_vCreateVertexBuffersOfSectors(int _lPass)
 {
     HIE_tdxHandleToSuperObject hChild;
-    long lNbObjects;
-    long i;
+    int lNbObjects;
+    int i;
 
     lNbObjects = 0;
     if (SECT_g_hFatherSector == NULL)

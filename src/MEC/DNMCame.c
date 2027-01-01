@@ -418,14 +418,14 @@ struct DNM_stDynamics * __cdecl DNM_p_stDynamicsCameraParsing (
 	return _p_stDynamics;
 }
 
-long CAM_lHaveITakeSThgIntoTheMug(
+int CAM_lHaveITakeSThgIntoTheMug(
 	struct DNM_stMecObstacle			*_p_stResultObstacle,
 	struct HIE_tdstSuperObject_ *_p_stSupObj,
 	struct MAT_tdstTransformation_	*_p_stStartPosition,
 	struct MAT_tdstTransformation_	*_p_stEndPosition)
 {
-	long lCounter;
-	long lCollision;
+	int lCounter;
+	int lCollision;
 	struct DNM_stMecObstacle *p_stObstacle;
 	struct DNM_stMecObstacle *p_stReturnObstacle = NULL;
 	GMT_tdxHandleToGameMaterial hGameMat;
@@ -537,7 +537,7 @@ struct DNM_stMecObstacle * __cdecl DNM_p_stObstacleCameraObstacle (
 	struct DNM_stReport *p_stReport;
 	struct stMACDPID *p_stMACDPID;
 	struct MTH_stRotation stRotation;
-	long lNbCollisions;
+	int lNbCollisions;
 	MTH_tdxReal xAngle, xNorm, xNormTempVector;
 	struct MTH3D_tdstVector_ a_stNormals[CAM_C_MaxDNMNormals];
 	struct MTH3D_tdstVector_ a_stCross[CAM_C_MaxDNMNormals];

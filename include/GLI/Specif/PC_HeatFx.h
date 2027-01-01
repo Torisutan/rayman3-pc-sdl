@@ -12,14 +12,14 @@ struct GLI_tdstMaterial_;
 
 void GLI_vReleaseHeatFx(void);
 ACP_tdxBool GLI_bIsHeatFxSupported(const struct GLI_tdstDriverCaps_ *p_stCaps);
-long GLI_lIsHeatFxElement(struct GEO_tdstElementIndexedTriangles_* p_stElement);
+int GLI_lIsHeatFxElement(struct GEO_tdstElementIndexedTriangles_* p_stElement);
 
-void GLI_vSetHeatFxSize(unsigned long ulSize);
+void GLI_vSetHeatFxSize(unsigned int ulSize);
 ACP_tdxBool GLI_bCreateHeatFx(ACP_tdxHandleOfMaterial hMaterial);
 
 void GLI_vAnimateHeatTexture(void);
 void GLI_vSetHeatTexture(void);
 
-extern unsigned long GLI_g_ulHeatFxStage;
+extern unsigned int GLI_g_ulHeatFxStage;
 
 #endif

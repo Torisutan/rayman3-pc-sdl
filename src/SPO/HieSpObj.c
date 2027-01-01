@@ -38,7 +38,7 @@ ACP_tdxBool HIE_fn_bIsSuperObjectValid(HIE_tdxHandleToSuperObject hSuperObject)
 
 void HIE_fn_vSetSuperObjectObjectAndType(HIE_tdxHandleToSuperObject _hSprObj,
                                          void *_hObj,
-                                         unsigned long _ulType)
+                                         unsigned int _ulType)
 {
 
     if (_hObj == NULL)

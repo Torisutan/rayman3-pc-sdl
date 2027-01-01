@@ -33,29 +33,29 @@ struct GLI_tdstDriverTexture_;
 struct VID_tdstVideo_ *gs_p_stVideo;
 struct IPT_tdstEntryElement_ *gs_hStopVideo;
 struct GLI_tdstDriverTexture_ *gs_p_stTexture;
-long gs_lVideoVolume;
+int gs_lVideoVolume;
 struct VID_tdstRect_ gs_stVideoRect;
 unsigned char gs_bStopVideo;
 unsigned char gs_ucVideoBPP;
 void *gs_hDrawSemaphore = NULL;
-unsigned long gs_ulKeySequence = 0;
+unsigned int gs_ulKeySequence = 0;
 
 void VIDSPE_fn_vPlayFrames(void);
 void VIDSPE_fn_vDoFrame(int iNbDue);
 void VIDSPE_fn_vDisplayFrame(void);
 
-void VIDSPE_fn_vSetVideoSoundVolume(unsigned long ulVideoSoundVolume)
+void VIDSPE_fn_vSetVideoSoundVolume(unsigned int ulVideoSoundVolume)
 {
     gs_lVideoVolume = ulVideoSoundVolume * C_lVolumeUnit;
 }
 
-void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound, long lVolume)
+void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound, int lVolume)
 {
     char szFileName[260];
     struct GLD_tdstViewportAttributes_ stViewAttrib;
     unsigned char ucVideoNumber = VID_g_stGeneralVideos.stNextVideoToPlay.ucVideoNumber;
     float fRatio;
-    unsigned long ulWidth, ulHeight;
+    unsigned int ulWidth, ulHeight;
 
     gs_hDrawSemaphore = fn_hGetDrawSemaphore();
     gs_hStopVideo = IPT_fn_hGetEntryActionHandle("StopVideo");
@@ -88,8 +88,8 @@ void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound,
     GLD_bGetViewportAttributes(0, 0, &stViewAttrib);
     /* the videos have half the width */
     fRatio = (float)((double)stViewAttrib.dwWidth / (double)(gs_p_stVideo->ulWidth * 2));
-    ulWidth = (unsigned long)(MTH_tdllInteger)(gs_p_stVideo->ulWidth * fRatio * 2.0f);
-    ulHeight = (unsigned long)(MTH_tdllInteger)(gs_p_stVideo->ulHeight * fRatio);
+    ulWidth = (unsigned int)(MTH_tdllInteger)(gs_p_stVideo->ulWidth * fRatio * 2.0f);
+    ulHeight = (unsigned int)(MTH_tdllInteger)(gs_p_stVideo->ulHeight * fRatio);
     gs_stVideoRect.ulTop = (stViewAttrib.dwHeight - ulHeight) / 2;
     gs_stVideoRect.ulLeft = (stViewAttrib.dwWidth - ulWidth) / 2;
     gs_stVideoRect.ulBottom = gs_stVideoRect.ulTop + ulHeight;
@@ -162,7 +162,7 @@ void VIDSPE_fn_vPlayFrames(void)
 /* late ones are decoded, but not shown */
 void VIDSPE_fn_vDoFrame(int iNbDue)
 {
-    long lPitch;
+    int lPitch;
     void *p_vBuffer;
 
     do

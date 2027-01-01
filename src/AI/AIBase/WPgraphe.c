@@ -7,9 +7,9 @@
 #include "HMU.h"
 #include "LST.h"
 
-int WPG_fn_lGetArcCapabilities(WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode, unsigned long * p_ulCapability);
+int WPG_fn_lGetArcCapabilities(WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode, unsigned int * p_ulCapability);
 int WPG_fn_lChangeArcWeight(WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode, int lWeight);
-int WPG_fn_lGetArcWeight(WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode, long * p_lWeight);
+int WPG_fn_lGetArcWeight(WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode, int * p_lWeight);
 WP_tdhGraphNode WPG_fn_hCreateNode(WP_tdhWayPoint hWayPoint, int lTypeOfWP);
 void WPG_fn_vDestroyNode(WP_tdhGraphNode hNode);
 void WPG_fn_vAddArc(WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode, unsigned int ulCapability, int lWeight);
@@ -55,7 +55,7 @@ void WPG_fn_vDestroy(WP_tdHandleOfGraph hGraph)
     WPG_fn_vClearAllocMode();
 }
 
-long __cdecl WPG_fn_lAddWayPoint(WP_tdHandleOfGraph _hGraph, WP_tdhWayPoint _hWayPoint, long _lTypeOfWP)
+int __cdecl WPG_fn_lAddWayPoint(WP_tdHandleOfGraph _hGraph, WP_tdhWayPoint _hWayPoint, int _lTypeOfWP)
 {
     WP_tdhGraphNode hNewNode;
 
@@ -126,7 +126,7 @@ int WPG_fn_lChangeLinkCapabilities(WP_tdHandleOfGraph hGraph, WP_tdhWayPoint hSr
     return -1;
 }
 
-int WPG_fn_lGetLinkCapabilities(WP_tdHandleOfGraph hGraph, WP_tdhWayPoint hSrcWayPoint, WP_tdhWayPoint hDstWayPoint, unsigned long * p_ulCapability)
+int WPG_fn_lGetLinkCapabilities(WP_tdHandleOfGraph hGraph, WP_tdhWayPoint hSrcWayPoint, WP_tdhWayPoint hDstWayPoint, unsigned int * p_ulCapability)
 {
     WP_tdhGraphNode hDstNode;
     WP_tdhGraphNode hSrcNode;
@@ -184,7 +184,7 @@ int WPG_fn_lChangeLinkWeight(WP_tdHandleOfGraph hGraph, WP_tdhWayPoint hSrcWayPo
     return -1;
 }
 
-int WPG_fn_lGetLinkWeight(WP_tdHandleOfGraph hGraph, WP_tdhWayPoint hSrcWayPoint, WP_tdhWayPoint hDstWayPoint, long * p_lWeight)
+int WPG_fn_lGetLinkWeight(WP_tdHandleOfGraph hGraph, WP_tdhWayPoint hSrcWayPoint, WP_tdhWayPoint hDstWayPoint, int * p_lWeight)
 {
     WP_tdhGraphNode hDstNode;
     WP_tdhGraphNode hSrcNode;
@@ -248,7 +248,7 @@ MTH_tdxReal WPG_xGetCloserWPDistInGraph(WP_tdHandleOfGraph _hGraph, struct MTH3D
 {
     struct MTH3D_tdstVector_ stWpPos;
     MTH_tdxReal xDist, xDistMin;
-    long lNbWp, lIndex, lType;
+    int lNbWp, lIndex, lType;
     WP_tdhWayPoint hWP;
 
     lNbWp = WPG_fn_lNumberOfWaypointOfGraph(_hGraph);
@@ -299,7 +299,7 @@ WP_tdHandleOfGraph WPG_fn_hGetNearestGraph(struct MTH3D_tdstVector_* _p_stPos)
 struct WP_tdstGraph_* WPG_fn_lShortestPath(WP_tdHandleOfGraph hGraph,
                                                 WP_tdhWayPoint hSrcWayPoint,
                                                 WP_tdhWayPoint hDstWayPoint,
-                                                unsigned long ulCapability)
+                                                unsigned int ulCapability)
 {
     WP_tdhGraphNode hCurrentNode;
     WP_tdhGraphNode hNeighbor;
@@ -313,7 +313,7 @@ struct WP_tdstGraph_* WPG_fn_lShortestPath(WP_tdHandleOfGraph hGraph,
     int iNbElementInTheGraph;
     int iDone, iIndex, iValuation, i;
     struct WP_tdstGraph_ *tdhShortestPath;
-    long lWeight;
+    int lWeight;
 
     iNbElementInTheGraph = LST2_M_DynamicGetNumberOfElements(&hGraph->m_hListOfNode);
     d_hExplored = (struct WP_tdstGraphNode_* *)TMP_M_p_Malloc(sizeof(struct WP_tdstGraphNode_*) * iNbElementInTheGraph);
@@ -451,8 +451,8 @@ int WPG_fn_hRecursiveBuildBestOrderedPathFromAtoB(WP_tdhGraphNode _hStartingNode
     int lSizeOfResultForNextNode;
     int lSizeOfResult;
     int lTmpPonderation;
-    unsigned long ulCapability;
-    long lWeight;
+    unsigned int ulCapability;
+    int lWeight;
     WP_tdhGraphNode *ap_hListOfTmpResultNodes;
     int i;
 
@@ -548,8 +548,8 @@ WP_tdHandleOfGraph WPG_fn_hBuildOrderedPathFromAtoB(WP_tdHandleOfGraph _hGraph, 
 
     if (lSizeOfResult)
     {
-        unsigned long ulCapability;
-        long lWeight;
+        unsigned int ulCapability;
+        int lWeight;
 
         lIndex = 0;
         WPG_fn_lAddWayPoint(_hGraph, p_hListOfResultNodes[lIndex]->m_hWayPoint, p_hListOfResultNodes[lIndex]->m_lTypeOfWP);
@@ -575,7 +575,7 @@ WP_tdHandleOfGraph WPG_fn_hBuildLoopPath(WP_tdHandleOfGraph _hGraph, WP_tdhGraph
     return WPG_fn_hBuildOrderedPathFromAtoB(_hGraph, _hNode, _hNode, bIsRandom);
 }
 
-int WPG_fn_lGetArcCapabilities(WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode, unsigned long * p_ulCapability)
+int WPG_fn_lGetArcCapabilities(WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode, unsigned int * p_ulCapability)
 {
     if (hSrcNode && hDstNode)
         return WPARCLST_fn_lGetCapabilities(hSrcNode->m_hListOfArc, hDstNode, p_ulCapability);
@@ -589,7 +589,7 @@ int WPG_fn_lChangeArcWeight(WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode, 
     return -1;
 }
 
-int WPG_fn_lGetArcWeight(WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode, long * p_lWeight)
+int WPG_fn_lGetArcWeight(WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode, int * p_lWeight)
 {
     if (hSrcNode && hDstNode)
         return WPARCLST_fn_lGetWeight(hSrcNode->m_hListOfArc, hDstNode, p_lWeight);
@@ -605,17 +605,17 @@ struct WP_tdstGraph_* __cdecl WPG_fn_lBuildOrderedPath(WP_tdHandleOfGraph hGraph
     WP_tdhGraphNode hFirstNode;
     int iNbElementInTheGraph;
     int iCount, iStartingIndex, iCurrentIndex;
-    unsigned long ulCapability;
-    long lWeight;
-    long lBestWeight;
-    long lPonderation, lBestPonderation;
-    unsigned long ulCapsOfBestNode = 0;
+    unsigned int ulCapability;
+    int lWeight;
+    int lBestWeight;
+    int lPonderation, lBestPonderation;
+    unsigned int ulCapsOfBestNode = 0;
     int iIndexOfBestNode;
 
     WP_tdhWayPoint *d_hListOfDestWP;
-    long *d_hListOfTypeOfWP;
-    unsigned long *d_hListOfDestCaps;
-    long *d_hListOfDestWeight;
+    int *d_hListOfTypeOfWP;
+    unsigned int *d_hListOfDestCaps;
+    int *d_hListOfDestWeight;
     int iIndex;
 
     iNbElementInTheGraph = LST2_M_DynamicGetNumberOfElements(&hGraph->m_hListOfNode);
@@ -625,9 +625,9 @@ struct WP_tdstGraph_* __cdecl WPG_fn_lBuildOrderedPath(WP_tdHandleOfGraph hGraph
 
     d_hListOfWPNode = (struct WP_tdstGraphNode_* *)HMU_fn_p_vMalloc(sizeof(struct WP_tdstGraphNode_*) * iNbElementInTheGraph, 1);
     d_hListOfDestWP = (struct WP_tdstWayPoint_* *)HMU_fn_p_vMalloc(sizeof(struct WP_tdstWayPoint_*) * iNbElementInTheGraph, 1);
-    d_hListOfTypeOfWP = (long *)HMU_fn_p_vMalloc(sizeof(long) * iNbElementInTheGraph, 1);
-    d_hListOfDestCaps = (unsigned long *)HMU_fn_p_vMalloc(sizeof(unsigned long) * iNbElementInTheGraph, 1);
-    d_hListOfDestWeight = (long *)HMU_fn_p_vMalloc(sizeof(long) * iNbElementInTheGraph, 1);
+    d_hListOfTypeOfWP = (int *)HMU_fn_p_vMalloc(sizeof(int) * iNbElementInTheGraph, 1);
+    d_hListOfDestCaps = (unsigned int *)HMU_fn_p_vMalloc(sizeof(unsigned int) * iNbElementInTheGraph, 1);
+    d_hListOfDestWeight = (int *)HMU_fn_p_vMalloc(sizeof(int) * iNbElementInTheGraph, 1);
 
     iStartingIndex = -1;
 
@@ -699,8 +699,8 @@ struct WP_tdstGraph_* __cdecl WPG_fn_lBuildOrderedPath(WP_tdHandleOfGraph hGraph
             }
         } while (iIndexOfBestNode != -1);
 
-        d_hListOfDestCaps[0] = (unsigned long)0;
-        d_hListOfDestWeight[0] = (long)0;
+        d_hListOfDestCaps[0] = (unsigned int)0;
+        d_hListOfDestWeight[0] = (int)0;
 
         if ((WPG_fn_lGetArcCapabilities(d_hListOfWPNode[iCurrentIndex], hFirstNode, &ulCapability) != -1)
             && (WPG_fn_lGetArcWeight(d_hListOfWPNode[iCurrentIndex], hFirstNode, &lWeight) != -1)) {
@@ -756,7 +756,7 @@ int WPG_fn_lNumberOfWaypointOfGraph(WP_tdHandleOfGraph hGraph)
     return hGraph->m_hListOfNode.lNumberOfElementsDyn;
 }
 
-WP_tdhWayPoint WPG_fn_hGetWaypointOfGraph(WP_tdHandleOfGraph hGraph, int iIndex, long * _plTypeOfWP)
+WP_tdhWayPoint WPG_fn_hGetWaypointOfGraph(WP_tdHandleOfGraph hGraph, int iIndex, int * _plTypeOfWP)
 {
     WP_tdhGraphNode hElement;
     int i;

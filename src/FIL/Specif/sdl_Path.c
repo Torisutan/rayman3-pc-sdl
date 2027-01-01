@@ -101,7 +101,7 @@ ACP_tdxBool FIL_fn_bSetCurrentFolder(const char *szFolder)
     return chdir(FIL_fn_szGetSystemPath(szFolder, szSystem)) == 0;
 }
 
-ACP_tdxBool FIL_fn_bGetCurrentFolder(char *szFolder, long lSize)
+ACP_tdxBool FIL_fn_bGetCurrentFolder(char *szFolder, int lSize)
 {
     return getcwd(szFolder, lSize) != NULL;
 }
@@ -142,7 +142,7 @@ static int SDLCALL fn_iCompareNames(const void *p_vFirst, const void *p_vSecond)
     return SDL_toupper(*szFirst) - SDL_toupper(*szSecond);
 }
 
-void FIL_fn_vSearchInFile(FIL_tdxHandleToFileNameList hFileNameList, const char *szPattern, unsigned long ulAttrib)
+void FIL_fn_vSearchInFile(FIL_tdxHandleToFileNameList hFileNameList, const char *szPattern, unsigned int ulAttrib)
 {
     struct FIL_tdstSearch_ stSearch = { NULL };
     struct FIL_tdstFileNameListElement_ *p_stElement;
@@ -152,7 +152,7 @@ void FIL_fn_vSearchInFile(FIL_tdxHandleToFileNameList hFileNameList, const char 
 
     if (szNames == NULL)
         return;
-    SDL_strlcpy(szFolder, szPattern, SDL_min(szNames - szPattern + 1, (long)sizeof(szFolder)));
+    SDL_strlcpy(szFolder, szPattern, SDL_min(szNames - szPattern + 1, (int)sizeof(szFolder)));
     stSearch.szEnd = szNames + 1;
     if (szNames > szPattern + 1 && szNames[-1] == '.' && szNames[-2] == '*')        /* "*.*": all, those without a "." too */
         szFolder[szNames - szPattern - 2] = 0;

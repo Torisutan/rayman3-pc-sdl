@@ -20,7 +20,7 @@ struct GLD_stDevice
     struct GLD_tdstDeviceAttributes_ stDevAttrib;
     struct GLD_stViewport           *pstViewports[ C_NB_MAX_VPT_IN_DEV ];
     int                              lWriteInProgress;
-    unsigned long                    a7_dwPCReserved[7];
+    unsigned int                    a7_dwPCReserved[7];
 };
 
 void __cdecl GLD_PC_fn_vRestartFrameTimer(void);

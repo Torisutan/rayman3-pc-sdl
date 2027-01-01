@@ -45,8 +45,8 @@ void fn_vReinitTheStaticHierarchie(HIE_tdxHandleToSuperObject hSuperObject);
 void fn_vLastDesinitEngine(void);
 
 void fn_vSaveInitialPosOfDynSpos(void);
-void fn_vCreateVertexBuffersOfFamilies(long _lPass);
-void fn_vCreateVertexBuffersOfSectors(long _lPass);
+void fn_vCreateVertexBuffersOfFamilies(int _lPass);
+void fn_vCreateVertexBuffersOfSectors(int _lPass);
 
 void fn_vVerifySomeProgramVariables(void);
 

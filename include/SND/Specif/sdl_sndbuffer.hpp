@@ -21,8 +21,8 @@ struct usnd::sSoundBuffer
     bool           m_bNewStart;             /* the volume starts where it should be, later it glides */
     Uint64         m_ui64Pos;               /* in frames, 32 bits behind the point */
     unsigned int   m_uiFrequency;
-    long           m_lVolume;
-    long           m_lPan;
+    int           m_lVolume;
+    int           m_lPan;
     float          m_a2_fGain[C_uiNbChannels];
 };
 

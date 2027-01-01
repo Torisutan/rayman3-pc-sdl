@@ -8,32 +8,32 @@
 
 typedef struct GLI_tdstRenderStates_
 {
-    unsigned long ulSrcBlend;
-    unsigned long ulDestBlend;
+    unsigned int ulSrcBlend;
+    unsigned int ulDestBlend;
     MTH_tdxReal xCullMode;
-    unsigned long ulAmbient;
+    unsigned int ulAmbient;
     MTH_tdxReal xFogStart;
     MTH_tdxReal xFogEnd;
-    unsigned long ulFogColor;
-    unsigned long ulZFunc;
-    unsigned long ulAmbientMaterialSource;
-    unsigned long ulDiffuseMaterialSource;
-    unsigned long ulEmissiveMaterialSource;
-    unsigned long ulFogEnable;
-    unsigned long ulAlphaTestEnable;
-    unsigned long ulAlphaBlendEnable;
-    unsigned long ulLighting;
-    unsigned long ulZWriteEnable;
-    unsigned long ulZEnable;
-    unsigned long ulNormalizeNormals;
-    unsigned long ulColorWriteEnable;
+    unsigned int ulFogColor;
+    unsigned int ulZFunc;
+    unsigned int ulAmbientMaterialSource;
+    unsigned int ulDiffuseMaterialSource;
+    unsigned int ulEmissiveMaterialSource;
+    unsigned int ulFogEnable;
+    unsigned int ulAlphaTestEnable;
+    unsigned int ulAlphaBlendEnable;
+    unsigned int ulLighting;
+    unsigned int ulZWriteEnable;
+    unsigned int ulZEnable;
+    unsigned int ulNormalizeNormals;
+    unsigned int ulColorWriteEnable;
 } GLI_tdstRenderStates;
 
 typedef struct GLI_tdstTextureStage_
 {
-    unsigned long a6_ulState[6];
-    unsigned long ulAddressU;
-    unsigned long ulAddressV;
+    unsigned int a6_ulState[6];
+    unsigned int ulAddressU;
+    unsigned int ulAddressV;
     MTH_tdxReal xTextureTransformFlags;
     MTH_tdxReal xTexCoordIndex;
     struct GLI_tdstDriverTexture_ *p_stTexture;
@@ -47,8 +47,8 @@ extern GLI_tdstTextureStage GLI_g_a_stTextureStages[GLI_C_lNbTextureStages];
 
 #define GLI_M_vSetAddress(_lStage, _ulTextureProperties) \
     { \
-        GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[_lStage].ulAddressU, (_lStage), GLI_E_StageAddressU, (unsigned long)(((_ulTextureProperties) & GLI_C_ulTextureTileU) ? GLI_E_AddressWrap : GLI_E_AddressClamp)); \
-        GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[_lStage].ulAddressV, (_lStage), GLI_E_StageAddressV, (unsigned long)(((_ulTextureProperties) & GLI_C_ulTextureTileV) ? GLI_E_AddressWrap : GLI_E_AddressClamp)); \
+        GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[_lStage].ulAddressU, (_lStage), GLI_E_StageAddressU, (unsigned int)(((_ulTextureProperties) & GLI_C_ulTextureTileU) ? GLI_E_AddressWrap : GLI_E_AddressClamp)); \
+        GLI_M_vSetTextureStageState(GLI_g_a_stTextureStages[_lStage].ulAddressV, (_lStage), GLI_E_StageAddressV, (unsigned int)(((_ulTextureProperties) & GLI_C_ulTextureTileV) ? GLI_E_AddressWrap : GLI_E_AddressClamp)); \
     }
 
 #define GLI_M_vSetCullMode( _eMode ) \

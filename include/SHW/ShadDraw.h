@@ -13,7 +13,7 @@ extern struct HIE_tdstSuperObject_* p_hHandleOfShadowedSuperObject[10];
 ACP_tdxBool SHW_bDidCharacterHaveAShadowLastFrame(HIE_tdxHandleToSuperObject _hHandleOfCharacter);
 void SHW_fn_vGlobalInitShadowCounter(void);
 void SHW_fn_vSentToViewPort(struct GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdxHandleToSuperObject _hHandleOfCharacter, void* _p_vUnused, int _lSectorDrawmask, ACP_tdxHandleOfObject _hHandleOfGeometricShadowObject);
-void shw_fn_vInternalDrawShadow(struct GLD_tdstViewportAttributes_ *_p_stVpt, HIE_tdxHandleToSuperObject _hHandleOfCharacter, HIE_tdxHandleToSuperObject _hSprObjSector, long _lSectorDrawmask);
+void shw_fn_vInternalDrawShadow(struct GLD_tdstViewportAttributes_ *_p_stVpt, HIE_tdxHandleToSuperObject _hHandleOfCharacter, HIE_tdxHandleToSuperObject _hSprObjSector, int _lSectorDrawmask);
 
 void SHW_fn_vCloseShadow(short hDevice);
 

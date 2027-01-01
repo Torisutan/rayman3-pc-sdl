@@ -4,7 +4,7 @@
 #include "GLI/proj.h"
 #include "GLI/Specif/PC_LinearOp.h"
 
-void GLI_xSerialLinearOp(long lNbOfVertex, struct MTH3D_tdstVector_ *p_stSource, struct GLI_tdstAligned3DVector_ *p_stDest, struct MAT_tdstTransformation_ *p_stMatrix)
+void GLI_xSerialLinearOp(int lNbOfVertex, struct MTH3D_tdstVector_ *p_stSource, struct GLI_tdstAligned3DVector_ *p_stDest, struct MAT_tdstTransformation_ *p_stMatrix)
 {
     struct GLI_tdstAligned3DVector_ *p_stLast;
 

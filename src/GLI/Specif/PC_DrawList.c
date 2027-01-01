@@ -43,7 +43,7 @@
     GLI_g_p_stDriver->vDrawIndexedPrimitives((_eType), (_p_stBuffers)->ulNbPoints, (_lFirstIndex), (_lNbPrimitives))
 #define GLI_M_vLockElement(_p_stBuffers, _p_ulVertex, _ucSize) \
 { \
-    unsigned long ulFVF = (_p_stBuffers)->ulFVF; \
+    unsigned int ulFVF = (_p_stBuffers)->ulFVF; \
     if ((_p_ulVertex = GLI_g_p_stDriver->p_vLockBuffer((_p_stBuffers)->p_stVertexBuffer, 0, 0, GLI_E_LockKeep)) == NULL) \
         return; \
     if ((ulFVF & GLI_C_ulVertexTexCountMask) == GLI_E_VertexTex1) \
@@ -66,8 +66,8 @@ struct GLI_tdstDriverBuffer_ *GLI_g_p_stShadowVolumeFaces;
 
 void GLI_vSetProjectionMatrix(struct GLI_tdstCamera_ *p_stCam);
 void GLI_vSendIndexedTriangles(ACP_tdxIndex xElement);
-void GLI_vAddElementToDrawList(void *p_vElement, long lType, struct GLI_tdstDrawList_ *p_stList, long lActorIsDrawn);
-void GLI_vAddElementToSortedDrawList(void *p_vElement, long lType, long lActorIsDrawn);
+void GLI_vAddElementToDrawList(void *p_vElement, int lType, struct GLI_tdstDrawList_ *p_stList, int lActorIsDrawn);
+void GLI_vAddElementToSortedDrawList(void *p_vElement, int lType, int lActorIsDrawn);
 void GLI_vAddMatrixToDrawList(struct GLI_tdstMatrix_ *p_stMatrix);
 void GLI_vKeepDrawState(void);
 void GLI_vResetDrawStates(void);
@@ -80,8 +80,8 @@ struct GLI_tdstMatrix_ GLI_g_stIdentityMatrix =
     0.0f, 0.0f, 0.0f, 1.0f
 };
 struct MTH3D_tdstVector_ GLI_g_a50_stSavedLightDirections[50];
-long GLI_g_a50_lSavedLightIsPainting[50];
-long GLI_g_a50_lSavedLightTypes[50];
+int GLI_g_a50_lSavedLightIsPainting[50];
+int GLI_g_a50_lSavedLightTypes[50];
 struct GEO_tdstColor_ GLI_g_a50_stSavedLightColors[50];
 struct MAT_tdstTransformation_ GLI_g_stInvertedCameraMatrix;
 struct GLI_tdstMultiMaterial_ *GLI_g_p_stCurrentMultiMaterial;
@@ -92,7 +92,7 @@ void GLI_vDrawAurasOfCheapCharacters(struct GLD_tdstViewportAttributes_ *p_stVpt
 {
     struct _tdstCheapCharacterList *p_stList;
     struct _tdstCheapCharacter     *p_stCharacter;
-    unsigned long                   i, j;
+    unsigned int                   i, j;
     float                           fSizeX, fSizeY, fMin;
 
     if (SCT_g_DrawingMirrored)
@@ -278,7 +278,7 @@ static __inline void GLI_vDrawSprites(ACP_tdxIndex xElement)
     struct MAT_tdstTransformation_ *p_stCamMatrix;
     ACP_tdxBool bFirst = 1;
     ACP_tdxBool bFirstInList = 1;
-    long lSavedMask;
+    int lSavedMask;
     MTH_tdxReal xScale;
 
     p_stList = (struct GLI_tdstDrawSpriteList_ *)p_stGlobals->p_stObj->d_stListOfElements[xElement];
@@ -360,9 +360,9 @@ void GLI_vSendElementsToViewport(void *p_vNotUsed, struct GLD_tdstViewportAttrib
     }
 }
 
-void GLI_vSaveLights(struct GLI_tdstLight_ **d_p_stLights, long lNbLights)
+void GLI_vSaveLights(struct GLI_tdstLight_ **d_p_stLights, int lNbLights)
 {
-    long i;
+    int i;
 
     for (i = 0; i < lNbLights; i++, d_p_stLights++)
     {
@@ -378,9 +378,9 @@ void GLI_vSaveLights(struct GLI_tdstLight_ **d_p_stLights, long lNbLights)
     }
 }
 
-void GLI_vRestoreLights(struct GLI_tdstLight_ **d_p_stLights, long lNbLights)
+void GLI_vRestoreLights(struct GLI_tdstLight_ **d_p_stLights, int lNbLights)
 {
-    long i;
+    int i;
 
     for (i = 0; i < lNbLights; i++, d_p_stLights++)
     {
@@ -437,7 +437,7 @@ void GLI_xSendObjectToViewportWithLights(struct GLD_tdstViewportAttributes_ *p_s
     GLI_vRestoreLights(gs_aDEF_p_CurrentListOfLight, gs_CurrentNumberOfLightInViewport);
 }
 
-void GLI_xSendObjectToViewportWithLightsFlag(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, long lDrawModeMask, unsigned int ulSuperObjectFlag)
+void GLI_xSendObjectToViewportWithLightsFlag(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, int lDrawModeMask, unsigned int ulSuperObjectFlag)
 {
     GLI_xSendObjectToViewportWithLights(p_stVpt, p_stObj, lDrawModeMask);
 }
@@ -460,9 +460,9 @@ void GLI_xSendObjectToViewportWithLightsFlag(struct GLD_tdstViewportAttributes_ 
         GLI_g_p_stDriver->vSetStageState((_lStage), GLI_E_StageTextureTransformFlags, GLI_E_TextureTransformCount2); \
         GLI_g_a_stTextureStages[_lStage].xTextureTransformFlags = (float)GLI_E_TextureTransformCount2; \
     }
-static __inline void GLI_vSetTextureMapping(unsigned long ulStage, struct GLI_tdstMultiMaterial_ *p_stMaterial)
+static __inline void GLI_vSetTextureMapping(unsigned int ulStage, struct GLI_tdstMultiMaterial_ *p_stMaterial)
 {
-    unsigned long eTransform;
+    unsigned int eTransform;
 
     if (p_stMaterial->c_UVSource < GLI_C_ucUVSourceEnvironment)
     {
@@ -514,7 +514,7 @@ void GLI_xSendListToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
     struct GLI_tdstDrawElement_ *p_stElement;
     struct GLI_tdstMatrix_ *p_stMatrix;
     ACP_tdxBool bHeat = FALSE;
-    unsigned long i;
+    unsigned int i;
 
     p_stList = p_stGlobals->p_stReflectionMaskDrawList;
     p_stElement = p_stList->p_stFirstSorted;
@@ -551,7 +551,7 @@ void GLI_xSendListToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
                 GLI_g_p_stCurrentMultiMaterial = hMaterial->a_stMultiMaterial;
                 if (GLI_g_p_stCurrentMultiMaterial[i].c_Operator == GLI_C_ucOperatorNotDrawn)
                 {
-                    long lStage = 0;
+                    int lStage = 0;
 
                     GLI_vSetTextureMapping(i, GLI_g_p_stCurrentMultiMaterial);
                     GLI_M_vSetTexture();
@@ -726,8 +726,8 @@ void GLI_xSendListToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
 void GLI_vDrawIndexedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
 {
     struct GLI_tdstElementBuffers_ *p_stBuffers = (struct GLI_tdstElementBuffers_ *)p_stElement->p_xSpecialValue;
-    long lStage;
-    long bOpaque;
+    int lStage;
+    int bOpaque;
 
     if ((p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulTextureProperties & GLI_C_ulTextureGrassFx) == GLI_C_ulTextureGrassFx)
         GLI_vSelectGrass(p_stElement);
@@ -757,9 +757,9 @@ void GLI_vDrawIndexedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
 
                     if (bOpaque == TRUE && (d_dfTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[lStage].ulSetMaterialFunction] == NULL || GLI_BIG_GLOBALS->lLightMapIsDrawn != FALSE))
                     {
-                        unsigned long *p_ulVertex;
+                        unsigned int *p_ulVertex;
                         unsigned char ucSize;
-                        unsigned long i;
+                        unsigned int i;
 
                         bOpaque = FALSE;
                         ucSize = 7;
@@ -774,9 +774,9 @@ void GLI_vDrawIndexedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
                     }
                     if (GLI_BIG_GLOBALS->lLightMapIsDrawn == FALSE && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[lStage].ulSetMaterialFunction] != NULL)
                     {
-                        unsigned long *p_ulVertex;
+                        unsigned int *p_ulVertex;
                         unsigned char ucSize = 7;
-                        unsigned long i;
+                        unsigned int i;
                         ACP_tdxIndex *p_xIndex;
 
                         bOpaque = TRUE;
@@ -785,7 +785,7 @@ void GLI_vDrawIndexedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
                         i = p_stBuffers->ulNbPoints;
                         do
                         {
-                            p_ulVertex[6] = (p_ulVertex[6] & 0xFFFFFF) | ((long)(GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[lStage].ulSetMaterialFunction][*p_xIndex] * 255.0f) << 24);
+                            p_ulVertex[6] = (p_ulVertex[6] & 0xFFFFFF) | ((int)(GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[lStage].ulSetMaterialFunction][*p_xIndex] * 255.0f) << 24);
                             p_xIndex += p_stElement->xNbUVStages + 1;
                             p_ulVertex += ucSize;
                         } while (--i);
@@ -847,7 +847,7 @@ void GLI_vDrawIndexedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
 void GLI_vResetDrawLists(void)
 {
     struct GLI_tdstDrawList_ *p_stList = NULL;
-    unsigned long ulList;
+    unsigned int ulList;
 
     for (ulList = 0; ulList < GLI_C_lNbDrawLists; ulList++)
     {
@@ -879,7 +879,7 @@ void GLI_vResetDrawLists(void)
     GLI_vResetDelayedSprites();
 }
 
-void GLI_vAddElementToDrawList(void *p_vElement, long lType, struct GLI_tdstDrawList_ *p_stList, long lActorIsDrawn)
+void GLI_vAddElementToDrawList(void *p_vElement, int lType, struct GLI_tdstDrawList_ *p_stList, int lActorIsDrawn)
 {
     struct GLI_tdstDrawElement_ *p_stElement, *p_stPrevious, *p_stNext;
 
@@ -947,7 +947,7 @@ void GLI_vAddElementToDrawList(void *p_vElement, long lType, struct GLI_tdstDraw
     }
 }
 
-void GLI_vAddElementToSortedDrawList(void *p_vElement, long lType, long lActorIsDrawn)
+void GLI_vAddElementToSortedDrawList(void *p_vElement, int lType, int lActorIsDrawn)
 {
     GLI_vAddElementToDrawList(p_vElement, lType, GLI_DRAW_LIST, lActorIsDrawn);
 }
@@ -1020,7 +1020,7 @@ void GLI_vAddLightToDrawState(struct GLI_tdstLight_ *p_stLight)
     }
 }
 
-void GLI_vSetAmbientColorOfDrawState(unsigned long ulColor)
+void GLI_vSetAmbientColorOfDrawState(unsigned int ulColor)
 {
     GLI_DRAW_LIST->stStates.p_stCurrent->ulAmbientColor = ulColor;
 }
@@ -1040,7 +1040,7 @@ void GLI_vApplyDrawState(void)
     struct GLI_tdstDriverLight_ stLight;
     struct GLI_tdstLight_ **d_p_stLight;
     unsigned char i, ucLight;
-    long bLights = GLI_ucGetActorIsDrawn();
+    int bLights = GLI_ucGetActorIsDrawn();
 
     GLI_BIG_GLOBALS->lDrawModeMask = p_stState->lDrawModeMask;
     GLI_BIG_GLOBALS->lCurrentDrawMask = p_stGlobals->hCurrentMaterial->ulMaterialType & p_stState->lDrawModeMask;
@@ -1112,7 +1112,7 @@ void GLI_vApplyDrawState(void)
         GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAmbientMaterialSource, GLI_E_StateAmbientMaterialSource, GLI_E_ColorSourceVertex);
         GLI_M_vSetRenderState(GLI_g_stRenderStates.ulDiffuseMaterialSource, GLI_E_StateDiffuseMaterialSource, GLI_E_ColorSourceVertex);
         GLI_M_vSetRenderState(GLI_g_stRenderStates.ulEmissiveMaterialSource, GLI_E_StateEmissiveMaterialSource, GLI_E_ColorSourceMaterial);
-        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAmbient, GLI_E_StateAmbient, GLI_M_ulDriverColor((unsigned long)(MTH_tdllInteger)(GLI_g_stDriverMaterial.stAmbient.xA * 255.0f), (unsigned long)(MTH_tdllInteger)(GLI_g_stDriverMaterial.stAmbient.xR * 255.0f), (unsigned long)(MTH_tdllInteger)(GLI_g_stDriverMaterial.stAmbient.xG * 255.0f), (unsigned long)(MTH_tdllInteger)(GLI_g_stDriverMaterial.stAmbient.xB * 255.0f)));
+        GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAmbient, GLI_E_StateAmbient, GLI_M_ulDriverColor((unsigned int)(MTH_tdllInteger)(GLI_g_stDriverMaterial.stAmbient.xA * 255.0f), (unsigned int)(MTH_tdllInteger)(GLI_g_stDriverMaterial.stAmbient.xR * 255.0f), (unsigned int)(MTH_tdllInteger)(GLI_g_stDriverMaterial.stAmbient.xG * 255.0f), (unsigned int)(MTH_tdllInteger)(GLI_g_stDriverMaterial.stAmbient.xB * 255.0f)));
     }
     else
     {
@@ -1121,7 +1121,7 @@ void GLI_vApplyDrawState(void)
         GLI_M_vSetRenderState(GLI_g_stRenderStates.ulEmissiveMaterialSource, GLI_E_StateEmissiveMaterialSource, GLI_E_ColorSourceMaterial);
         GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAmbient, GLI_E_StateAmbient, p_stState->ulAmbientColor);
     }
-    for (ucLight = p_stState->ucNbLights; ucLight < (unsigned long)(*p_p_stList)->stStates.lNbLightsEnabled; ucLight++)
+    for (ucLight = p_stState->ucNbLights; ucLight < (unsigned int)(*p_p_stList)->stStates.lNbLightsEnabled; ucLight++)
         GLI_g_p_stDriver->vEnableLight(ucLight, FALSE);
     memset(&stLight, 0, sizeof(stLight));   /* FIX(BUGS.md#18) */
     for (i = 0, ucLight = 0, d_p_stLight = p_stState->a8_p_stLight; i < p_stState->ucNbLights; i++, d_p_stLight++)
@@ -1251,7 +1251,7 @@ void GLI_vResetCurrentElement(void)
     GLI_BIG_GLOBALS->xCurrentElement = 0;
 }
 
-void GLI_vDrawShadowVolume(struct MTH4D_tdstMatrix_ *p_stMatrix, struct MTH3D_tdstVector_ *d_stPoints, unsigned long ulNbPoints, struct GEO_tdstTripledIndex_ *d_stFaces, unsigned long ulNbFaces)
+void GLI_vDrawShadowVolume(struct MTH4D_tdstMatrix_ *p_stMatrix, struct MTH3D_tdstVector_ *d_stPoints, unsigned int ulNbPoints, struct GEO_tdstTripledIndex_ *d_stFaces, unsigned int ulNbFaces)
 {
     if (GLI_g_p_stShadowVolumePoints == NULL)
         GLI_g_p_stShadowVolumePoints = GLI_p_stCreatePointBuffer(5000);

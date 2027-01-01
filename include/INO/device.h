@@ -8,7 +8,7 @@
 
 struct INO_tdstKeyboardCaps_ {
     unsigned char m_ucNbButtons;
-    unsigned long m_ulCapsFlags;
+    unsigned int m_ulCapsFlags;
     unsigned char m_ucForceFeedBack;
     unsigned short wIsAzerty;
 };
@@ -27,18 +27,18 @@ struct INO_tdstKeyboardState_ {
 struct INO_tdstJoyState_ {
     unsigned char m_ucStatus;
     unsigned char aucPad1[3];
-    unsigned long ulButtons;
+    unsigned int ulButtons;
     unsigned short uwDirection;
     unsigned char aucPadA[2];
-    long a_lAxis[INO_C_wNbMaxAxis];
+    int a_lAxis[INO_C_wNbMaxAxis];
 };
 
 struct INO_tdstMouseState_ {
     unsigned char m_ucStatus;
-    unsigned long ulButtons;
-    long lRawX;
-    long lRawY;
-    long lRawZ;
+    unsigned int ulButtons;
+    int lRawX;
+    int lRawY;
+    int lRawZ;
     float fPosX;    /* 0 to 1, over the window */
     float fPosY;
 };
@@ -66,7 +66,7 @@ enum INO_tdeAxis_
 
 struct INO_tdstAxisDeviceCaps_ {
     unsigned char m_ucNbButtons;
-    unsigned long m_ulCapsFlags;
+    unsigned int m_ulCapsFlags;
     unsigned char m_ucForceFeedBack;
     unsigned char ucNbAxes;
     unsigned char ucNbPOVs;
@@ -74,15 +74,15 @@ struct INO_tdstAxisDeviceCaps_ {
 };
 
 struct INO_tdstJoyRecord_ {
-    unsigned long ulButtons;
+    unsigned int ulButtons;
     unsigned short uwDirection;
     unsigned char aucPad6[2];
-    unsigned long ulTimeCount;
+    unsigned int ulTimeCount;
 };
 
 struct INO_tdstMouseRecord_ {
-    unsigned long ulButtons;
-    unsigned long ulTimeCount;
+    unsigned int ulButtons;
+    unsigned int ulTimeCount;
 };
 
 #define INO_M_pKeyboardCaps(hDev)   ((struct INO_tdstKeyboardCaps_ *)(hDev)->m_p_stCaps)
@@ -107,8 +107,8 @@ struct INO_tdstMouseRecord_ {
     ((INO_M_pJoyState(hDevice)->ulButtons & (ulFlag)) != (ulFlag) \
      && (INO_fn_ulGetHistoricRecordFirstDword((hDevice), 1) & (ulFlag)) == (ulFlag))
 
-extern long IPT_g_lCameraHorizontalAxis;
-extern long IPT_g_lCameraVerticalAxis;
+extern int IPT_g_lCameraHorizontalAxis;
+extern int IPT_g_lCameraVerticalAxis;
 
 #define INO_C_ulDeadZone 1000   /* of 10000: a tenth of the way of an axis */
 #define INO_C_lMaxMouseMove 0xff
@@ -116,7 +116,7 @@ extern long IPT_g_lCameraVerticalAxis;
 short INO_fn_wInit(void);
 short INO_fn_wReleaseDevice(struct stDevice* hDevice);
 short INO_fn_wGetDeviceNumber(struct stDevice *hDev);
-MTH_tdxReal INO_fn_xGetJoyAxisValue(struct stDevice* _pDevice, long _lAxis);
+MTH_tdxReal INO_fn_xGetJoyAxisValue(struct stDevice* _pDevice, int _lAxis);
 
 /* Specif/: the devices themselves */
 ACP_tdxBool INO_fn_bInitDevices(void);
@@ -130,6 +130,6 @@ short INO_fn_wReadJoystick(struct stDevice *pDevice);
 unsigned short INO_fn_uwGetAsciiOfKey(unsigned short uwKey);        /* on the user's keyboard, 0: none */
 ACP_tdxBool INO_fn_bIsKeyDown(unsigned char ucKey);                 /* right now, whatever was read */
 void INO_fn_vRumble(struct stDevice *pDevice, MTH_tdxReal xStrength);  /* 0 to 1, for a moment: to be repeated */
-unsigned long INO_fn_ulGetTime(void);                                /* milliseconds */
+unsigned int INO_fn_ulGetTime(void);                                /* milliseconds */
 
 #endif

@@ -158,7 +158,7 @@ struct tdstNodeInterpret_* LNK_fn_p_SetGaugeSpeed(struct HIE_tdstSuperObject_* p
 struct tdstNodeInterpret_* LNK_fn_p_SetLag(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 int fn_CheckDeletedCutPoint(struct LinkActorType_* p_link, int k);
 void fn_CheckNewCutPoint(struct LinkActorType_* p_link, unsigned short k);
-void fn_CollisionRayCastLnKProc(struct LinkActorType_* p_link, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode);
+void fn_CollisionRayCastLnKProc(struct LinkActorType_* p_link, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned int ulMode);
 int fn_CrunchLink(struct LinkActorType_* p_link);
 void fn_DeleteCutPoint(struct LinkActorType_* p_link, unsigned char uiStart, unsigned char uiEnd);
 int fn_DeleteLoops(struct LinkActorType_* p_link);

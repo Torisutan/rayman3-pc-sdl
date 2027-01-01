@@ -33,7 +33,7 @@ struct tdstNodeInterpret_* CAM_fn_p_stUpdatePosition(HIE_tdxHandleToSuperObject 
 struct tdstNodeInterpret_* CAM_fn_p_stUpdatePosition2(HIE_tdxHandleToSuperObject _hSuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 void CAM_fn_vActivateCamera(MS_tdxHandleToCineinfo _hCineInfo, int _lTypeOfChange, ACP_tdxBool _bActive);
 void CAM_fn_vChangeARealParameter(MS_tdxHandleToCineinfo _hCineInfo, MTH_tdxReal * _p_xInitialValue, MTH_tdxReal * _p_xCurrentValue, MTH_tdxReal * _p_xVisibilityValue, MTH_tdxReal * _p_xWorkValue, int _lTypeOfChange, int _lChangingMode, MTH_tdxReal _xValue);
-void CAM_fn_vChangeAVectorParameter(MS_tdxHandleToCineinfo _hCineInfo, struct MTH3D_tdstVector_* _p_stInitialValue, struct MTH3D_tdstVector_* _p_stCurrentValue, struct MTH3D_tdstVector_* _p_stVisibilityValue, struct MTH3D_tdstVector_* _p_stWorkValue, long _lTypeOfChange, long _lChangingMode, struct MTH3D_tdstVector_* _p_stValue);
+void CAM_fn_vChangeAVectorParameter(MS_tdxHandleToCineinfo _hCineInfo, struct MTH3D_tdstVector_* _p_stInitialValue, struct MTH3D_tdstVector_* _p_stCurrentValue, struct MTH3D_tdstVector_* _p_stVisibilityValue, struct MTH3D_tdstVector_* _p_stWorkValue, int _lTypeOfChange, int _lChangingMode, struct MTH3D_tdstVector_* _p_stValue);
 
 static __inline MTH_tdxReal CAM_xCrossComponent(MTH_tdxReal _xA, MTH_tdxReal _xB, MTH_tdxReal _xC, MTH_tdxReal _xD)
 {

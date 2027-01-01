@@ -26,7 +26,7 @@ struct GLI_tdstMatrix_ GLI_g_stTextureMatrix =
 };
 
 #define GLI_M_ulColor(_A, _R, _G, _B) \
-    ((((((((unsigned long)(_A) << 8) | ((unsigned long)(long)(_R) & 0xFF)) << 8) | ((unsigned long)(long)(_G) & 0xFF)) << 8) | ((unsigned long)(long)(_B) & 0xFF)))
+    ((((((((unsigned int)(_A) << 8) | ((unsigned int)(int)(_R) & 0xFF)) << 8) | ((unsigned int)(int)(_G) & 0xFF)) << 8) | ((unsigned int)(int)(_B) & 0xFF)))
 
 #define GLI_C_xOpaqueAlpha 0.98f
 
@@ -37,7 +37,7 @@ void GLI_vSetFog(struct tdstFogParams_ *p_stFog)
 {
     MTH_tdxReal xDepthStart, xStart, xEnd, xBlendStart, xBlendEnd;
     struct GEO_tdstColor_ stColor;
-    unsigned long ulFogColor;
+    unsigned int ulFogColor;
 
     xBlendStart = p_stFog->xBlendStart * (1.0f / 255.0f);
     xBlendEnd = p_stFog->xBlendEnd * (1.0f / 255.0f);
@@ -81,12 +81,12 @@ void GLI_vSetFog(struct tdstFogParams_ *p_stFog)
         ulFogColor = GLI_M_ulColor(0, p_stFog->stColor.xR * 255.0f, p_stFog->stColor.xG * 255.0f, p_stFog->stColor.xB * 255.0f);
     if (GLI_g_stRenderStates.xFogStart != xStart)
     {
-        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateFogStart, *(unsigned long *)&xStart);
+        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateFogStart, *(unsigned int *)&xStart);
         GLI_g_stRenderStates.xFogStart = xStart;
     }
     if (GLI_g_stRenderStates.xFogEnd != xEnd)
     {
-        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateFogEnd, *(unsigned long *)&xEnd);
+        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateFogEnd, *(unsigned int *)&xEnd);
         GLI_g_stRenderStates.xFogEnd = xEnd;
     }
     if (GLI_g_stRenderStates.ulFogColor != ulFogColor)
@@ -96,7 +96,7 @@ void GLI_vSetFog(struct tdstFogParams_ *p_stFog)
     }
 }
 
-static void GLI_vSetTextureTransform(long _lStage, struct GLI_tdstMultiMaterial_ *p_stMulti)
+static void GLI_vSetTextureTransform(int _lStage, struct GLI_tdstMultiMaterial_ *p_stMulti)
 {
     if (p_stMulti->c_UVSource < GLI_C_ucUVSourceEnvironment)
     {
@@ -142,7 +142,7 @@ static void GLI_vSetTextureTransform(long _lStage, struct GLI_tdstMultiMaterial_
     GLI_g_p_stDriver->vSetTransform(GLI_E_TransformTexture0 + _lStage, &GLI_g_stTextureMatrix);
 }
 
-static void GLI_vSetTexture(unsigned long ulStage, struct GLI_tdstTexture_ *p_stTexture)
+static void GLI_vSetTexture(unsigned int ulStage, struct GLI_tdstTexture_ *p_stTexture)
 {
     struct GLI_tdstDriverTexture_ *p_stDriverTexture = p_stTexture ? p_stTexture->p_stSpecParam : NULL;
 
@@ -154,14 +154,14 @@ static void GLI_vSetTexture(unsigned long ulStage, struct GLI_tdstTexture_ *p_st
 }
 
 /* the current layer of the material */
-static void GLI_vSetTextureOfLayer(unsigned long ulStage)
+static void GLI_vSetTextureOfLayer(unsigned int ulStage)
 {
     GLI_vSetTexture(ulStage, GLI_g_p_stCurrentMultiMaterial->pst_Texture);
     GLI_vSetTextureTransform(ulStage, GLI_g_p_stCurrentMultiMaterial);
 }
 
 /* color and alpha of a stage are made of the same two */
-static void GLI_vSetTextureStage(unsigned long ulStage, unsigned long eColorOp, unsigned long eAlphaOp, unsigned long ulArg1, unsigned long ulArg2)
+static void GLI_vSetTextureStage(unsigned int ulStage, unsigned int eColorOp, unsigned int eAlphaOp, unsigned int ulArg1, unsigned int ulArg2)
 {
     GLI_M_vSetTextureBlendState(ulStage, GLI_E_StageColorOp, eColorOp);
     GLI_M_vSetTextureBlendState(ulStage, GLI_E_StageColorArg1, ulArg1);
@@ -171,10 +171,10 @@ static void GLI_vSetTextureStage(unsigned long ulStage, unsigned long eColorOp, 
     GLI_M_vSetTextureBlendState(ulStage, GLI_E_StageAlphaArg2, ulArg2);
 }
 
-static void GLI_vSetBlending(ACP_tdxBool bAlphaTest, ACP_tdxBool bAlphaBlend, unsigned long eColorOp, unsigned long eAlphaOp, unsigned long eSrcBlend, unsigned long eDestBlend)
+static void GLI_vSetBlending(ACP_tdxBool bAlphaTest, ACP_tdxBool bAlphaBlend, unsigned int eColorOp, unsigned int eAlphaOp, unsigned int eSrcBlend, unsigned int eDestBlend)
 {
-    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, GLI_E_StateAlphaTestEnable, (unsigned long)bAlphaTest);
-    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaBlendEnable, GLI_E_StateAlphaBlendEnable, (unsigned long)bAlphaBlend);
+    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaTestEnable, GLI_E_StateAlphaTestEnable, (unsigned int)bAlphaTest);
+    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulAlphaBlendEnable, GLI_E_StateAlphaBlendEnable, (unsigned int)bAlphaBlend);
     GLI_vSetTextureStage(0, eColorOp, eAlphaOp, GLI_E_ArgTexture, GLI_E_ArgDiffuse);
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulSrcBlend, GLI_E_StateSrcBlend, eSrcBlend);
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulDestBlend, GLI_E_StateDestBlend, eDestBlend);
@@ -228,7 +228,7 @@ static void GLI_vSetFogStates(void)
 static void GLI_vSetCullModeOfMaterial(void)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
-    unsigned long eCullMode = GLI_E_CullNone;
+    unsigned int eCullMode = GLI_E_CullNone;
     ACP_tdxBool bClockwise;
 
     if (p_stGlobals->lCurrentDrawMask & GLI_C_lIsTestingBackface)
@@ -310,7 +310,7 @@ static void GLI_vSelectMaterial(void)
     GLI_xRefreshAnimatedTexture(p_stGlobals->hCurrentMaterial);
 }
 
-static void GLI_vSetMaterialColors(unsigned long ulColor, MTH_tdxReal xAlpha)
+static void GLI_vSetMaterialColors(unsigned int ulColor, MTH_tdxReal xAlpha)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
     ACP_tdxHandleOfMaterial hMaterial = p_stGlobals->hCurrentMaterial;
@@ -364,7 +364,7 @@ void GLI_vPrepareHatchedMaterial(void)
 void GLI_vPrepareMaterial(void)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
-    unsigned long ulColor;
+    unsigned int ulColor;
     MTH_tdxReal xAlpha;
 
     GLI_vSelectMaterial();
@@ -381,7 +381,7 @@ void GLI_vPrepareMaterial(void)
     }
     else
     {
-        ulColor = GLI_M_ulColor((long)(p_stGlobals->xGlobalAlpha * 255.0f), p_stGlobals->hCurrentMaterial->stAmbient.xR * 255.0f, p_stGlobals->hCurrentMaterial->stAmbient.xG * 255.0f, p_stGlobals->hCurrentMaterial->stAmbient.xB * 255.0f);
+        ulColor = GLI_M_ulColor((int)(p_stGlobals->xGlobalAlpha * 255.0f), p_stGlobals->hCurrentMaterial->stAmbient.xR * 255.0f, p_stGlobals->hCurrentMaterial->stAmbient.xG * 255.0f, p_stGlobals->hCurrentMaterial->stAmbient.xB * 255.0f);
         xAlpha = p_stGlobals->xGlobalAlpha * 0.5f;
     }
     GLI_vSetMaterialColors(ulColor, xAlpha);
@@ -398,7 +398,7 @@ void GLI_vRefreshFog(void)
     }
 }
 
-long GLI_DRV_bBeginScene(void)
+int GLI_DRV_bBeginScene(void)
 {
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, GLI_E_StateZWriteEnable, TRUE);
     return TRUE;
@@ -465,7 +465,7 @@ void GLI_vSetMaterialStates(void)
 
 void GLI_vSetZWriteOfMaterial(void)
 {
-    unsigned long bZWrite = (GLI_BIG_GLOBALS->lCurrentDrawMask & GLI_C_lIsWriteZBuffer) ? FALSE : TRUE;
+    unsigned int bZWrite = (GLI_BIG_GLOBALS->lCurrentDrawMask & GLI_C_lIsWriteZBuffer) ? FALSE : TRUE;
 
     GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZWriteEnable, GLI_E_StateZWriteEnable, bZWrite);
 }
@@ -588,7 +588,7 @@ static void GLI_vSetOpaqueStates(void)
     GLI_M_vSetAddress(0, GLI_g_p_stCurrentMultiMaterial->ulTextureProperties);
 }
 
-static void GLI_vSetTwoLayers(unsigned long eColorOp1, unsigned long eAlphaOp1, unsigned long eColorOp2, unsigned long eAlphaOp2, unsigned long ulArg1, unsigned long ulArg2)
+static void GLI_vSetTwoLayers(unsigned int eColorOp1, unsigned int eAlphaOp1, unsigned int eColorOp2, unsigned int eAlphaOp2, unsigned int ulArg1, unsigned int ulArg2)
 {
     GLI_vSetOpaqueStates();
     GLI_vSetTextureStage(0, eColorOp1, eAlphaOp1, GLI_E_ArgTexture, GLI_E_ArgDiffuse);
@@ -599,7 +599,7 @@ static void GLI_vSetTwoLayers(unsigned long eColorOp1, unsigned long eAlphaOp1, 
     GLI_vSetTextureOfLayer(1);
 }
 
-static void GLI_vSetLightMapTexture(unsigned long ulStage, struct GLI_tdstElementBuffers_ *p_stBuffers)
+static void GLI_vSetLightMapTexture(unsigned int ulStage, struct GLI_tdstElementBuffers_ *p_stBuffers)
 {
     GLI_vSetTexture(ulStage, GLI_BIG_GLOBALS->p_stLightMapTexture);
     if (GLI_g_a_stTextureStages[ulStage].xTexCoordIndex != (float)p_stBuffers->ulLightMapUVStage)
@@ -609,7 +609,7 @@ static void GLI_vSetLightMapTexture(unsigned long ulStage, struct GLI_tdstElemen
     }
 }
 
-static void GLI_vSetLightMapMapping(unsigned long ulStage)
+static void GLI_vSetLightMapMapping(unsigned int ulStage)
 {
     GLI_g_stTextureMatrix.a4_a4_x[0][0] = 1.0f;
     GLI_g_stTextureMatrix.a4_a4_x[1][1] = 1.0f;
@@ -651,7 +651,7 @@ static void GLI_vSetLightMapLayers(void)
     GLI_vSetLightMapMapping(1);
 }
 
-static void GLI_vSetMultiTextureStates(unsigned long ulFunction)
+static void GLI_vSetMultiTextureStates(unsigned int ulFunction)
 {
     GLI_g_p_stCurrentMultiMaterial = GLI_BIG_GLOBALS->hCurrentMaterial->a_stMultiMaterial;
     GLI_BIG_GLOBALS->lLightMapIsDrawn = FALSE;
@@ -682,10 +682,10 @@ static void GLI_vSetMultiTextureStates(unsigned long ulFunction)
     }
 }
 
-void GLI_vPrepareMultiTextureMaterial(unsigned long ulFunction)
+void GLI_vPrepareMultiTextureMaterial(unsigned int ulFunction)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
-    unsigned long ulColor;
+    unsigned int ulColor;
     MTH_tdxReal xAlpha;
     MTH_tdxReal xTmp;
 
@@ -705,7 +705,7 @@ void GLI_vPrepareMultiTextureMaterial(unsigned long ulFunction)
     {
         /* the last byte of the float is then the alpha * 256 */
         xTmp = p_stGlobals->xGlobalAlpha + 49152.0f;
-        ulColor = GLI_M_ulColor(*(long *)&xTmp, p_stGlobals->hCurrentMaterial->stAmbient.xR * 255.0f, p_stGlobals->hCurrentMaterial->stAmbient.xG * 255.0f, p_stGlobals->hCurrentMaterial->stAmbient.xB * 255.0f);
+        ulColor = GLI_M_ulColor(*(int *)&xTmp, p_stGlobals->hCurrentMaterial->stAmbient.xR * 255.0f, p_stGlobals->hCurrentMaterial->stAmbient.xG * 255.0f, p_stGlobals->hCurrentMaterial->stAmbient.xB * 255.0f);
         xAlpha = p_stGlobals->xGlobalAlpha * 0.5f;
     }
     GLI_vSetMaterialColors(ulColor, xAlpha);
@@ -714,11 +714,11 @@ void GLI_vPrepareMultiTextureMaterial(unsigned long ulFunction)
 /* the depth is that of a first layer with holes: the others are drawn where it is, not in the holes */
 static void GLI_vSetZFuncOfLayer(ACP_tdxBool bEqual)
 {
-    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZFunc, GLI_E_StateZFunc, (unsigned long)(bEqual ? GLI_E_CompareEqual : GLI_E_CompareLessEqual));
+    GLI_M_vSetRenderState(GLI_g_stRenderStates.ulZFunc, GLI_E_StateZFunc, (unsigned int)(bEqual ? GLI_E_CompareEqual : GLI_E_CompareLessEqual));
     gs_bZFuncIsEqual = bEqual;
 }
 
-long GLI_lSetNextTextureStage(long *p_lStage, struct GLI_tdstElementBuffers_ *p_stBuffers, unsigned long ulFunction)
+int GLI_lSetNextTextureStage(int *p_lStage, struct GLI_tdstElementBuffers_ *p_stBuffers, unsigned int ulFunction)
 {
     struct GLI_tdstInternalGlobalValuesFor3dEngine_ *p_stGlobals = GLI_BIG_GLOBALS;
     ACP_tdxBool bLit;

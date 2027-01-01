@@ -102,7 +102,7 @@ static void fn_vInitFolder(const char *szName, char *szTo)
 static const char *fn_szGetInstalledLanguage(void)
 {
     static const char *a_szLanguage[] = { "French", "English", "Spanish", "Italian", "German" };
-    long lLanguage = FIL_fn_lGetProfileInt("Language", "ID", 1, ".\\language.ini");
+    int lLanguage = FIL_fn_lGetProfileInt("Language", "ID", 1, ".\\language.ini");
 
     return a_szLanguage[lLanguage >= 0 && lLanguage < SDL_arraysize(a_szLanguage) ? lLanguage : 1];
 }
@@ -120,7 +120,7 @@ static void fn_vInitSettings(void)
 {
     char szOld[260];
     char szVirtual[1024];
-    unsigned long i;
+    unsigned int i;
 
     if (!FIL_fn_bDoesPathExist(gs_szIniFile) && DPT_fn_bGetOldIniFile(szOld, sizeof(szOld)))
     {

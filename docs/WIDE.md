@@ -23,7 +23,11 @@ knows their layout for both sizes. So, if step 1 holds: one loader for all, with
    - Learned: an object table holds events too (`wTypeOfTarget` 5); events of type 2 and up hold a number in `p_xEvent`; the numbers of sounds which the game
      replaces by pointers after loading are all listed by the level; an actor in a script variable is given by itself or by its super object.
    - Structures overlap nowhere (looked at in `wood_50`; the dynamics blocks only seem to, by their variable size). What holds no pointers has the same layout in both
-     sizes, so the loader copies everything between the structures as it is and needs no lengths for it. `long` has to go from these types first (64 bits on Linux).
+     sizes, so the loader copies everything between the structures as it is and needs no lengths for it. Checked in all 61 levels: two structures share bytes only
+     where one is a member of the other (the anchor of a list, a pointer in `AI_tdstAIModel_`) or a dynamics block is shorter than its type; pointers to such members need the new offset inside the outer structure.
+   - `long` is 64 bits wide on Linux x86_64 and is gone from the sources: `int` everywhere, by `tools/nolong.py`; the machine code of the 32-bit program is the same.
+   - What `fix` holds is found from its own first structures, all 18,523 pointers. So it can be widened once, before any level is there; a level only sets links in it
+     (`hFatherDyn`, `hNextBrotherDyn`, ... of the super objects).
    - No member of the level data that the files fill with a pointer is declared as a number any more (`tools/wide.py LEVEL` lists them).
 2. [x] the 302 places, each with a type that is as wide as a pointer; numbers in place of sizes of structures. Left of them: the seven in the loader (`MNC/load/loadarea.c`), which step 3
    replaces. Objects and channels of the sound system are `SND_tdxObjectId` and `SND_tdxSampleChannel` (`SND/sndids.h`), as wide as a pointer.

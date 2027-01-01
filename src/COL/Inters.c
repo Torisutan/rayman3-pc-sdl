@@ -228,9 +228,9 @@ ACP_tdxBool INT_fn_bIntersectSegmentWithBox ( struct MTH3D_tdstVector_ *p_stVert
                                               struct MTH3D_tdstVector_ *p_stHit,
                                               struct MTH3D_tdstVector_ *p_stNormal )
 {
-  unsigned long ulVertex1Test;
-  unsigned long ulVertex2Test;
-  unsigned long ulExploredPlan;
+  unsigned int ulVertex1Test;
+  unsigned int ulVertex2Test;
+  unsigned int ulExploredPlan;
 
   ulVertex1Test = INT_fn_ulGetPositionPointWithBox ( p_stVertex1, p_stMinPoint, p_stMaxPoint );
   if ( ulVertex1Test == COL_C_ulNullMask )
@@ -335,9 +335,9 @@ INT_fn_bDetectIntersectSegmentWithBox(struct MTH3D_tdstVector_ *p_stVertex1,
                                       struct MTH3D_tdstVector_ *p_stMaxPoint,
                                       MTH_tdxReal      *_p_xT)
 {
-    unsigned long      ulVertex1Test;
-    unsigned long      ulVertex2Test;
-    unsigned long      ulExploredPlan;
+    unsigned int      ulVertex1Test;
+    unsigned int      ulVertex2Test;
+    unsigned int      ulExploredPlan;
     MTH_tdxReal        xT;
     MTH_tdxReal       *p_xT;
     struct MTH3D_tdstVector_   stVertex2;
@@ -444,7 +444,7 @@ INT_fn_bDetectIntersectSegmentWithBox(struct MTH3D_tdstVector_ *p_stVertex1,
 
 unsigned char ucPlaneCrossingdetect(struct MTH3D_tdstVector_* p_stVertex1, struct MTH3D_tdstVector_* p_stVect12, struct MTH3D_tdstVector_* p_stMinPoint, struct MTH3D_tdstVector_* p_stMaxPoint, MTH_tdxReal xT, signed char cFace)
 {
-	unsigned long idx1 = 0, idx2 = 0;
+	unsigned int idx1 = 0, idx2 = 0;
 	MTH_tdxReal xTmp;
 
 	switch (cFace)

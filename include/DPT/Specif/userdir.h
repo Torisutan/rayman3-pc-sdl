@@ -9,9 +9,9 @@
 /* the folders of the user for the settings and for the saved games */
 ACP_tdxBool DPT_fn_bGetSystemFolders(char *szSettings, char *szSaves);
 /* where the original game has its settings */
-ACP_tdxBool DPT_fn_bGetOldIniFile(char *szPath, long lSize);
+ACP_tdxBool DPT_fn_bGetOldIniFile(char *szPath, int lSize);
 /* where the system put what the original game wrote to szPath without being allowed to */
-ACP_tdxBool DPT_fn_bGetVirtualPath(const char *szPath, char *szVirtual, long lSize);
+ACP_tdxBool DPT_fn_bGetVirtualPath(const char *szPath, char *szVirtual, int lSize);
 
 /* FALSE: szFolder does not hold the data of the game */
 ACP_tdxBool DPT_fn_bSetGameFolder(const char *szFolder);

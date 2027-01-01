@@ -53,9 +53,9 @@ void DEMO_fn_vStop(void);
 int gl_DEMO_ConstantSpeed = 0;
 unsigned char *gp_DEMO_AllocatedMemory = NULL;
 unsigned char *gp_DEMO_CurrentPosInMemory = NULL;
-unsigned long gl_DEMO_NumberOfFrames = 0;
-unsigned long gl_DEMO_CurrentFrame = 0;
-unsigned long g_ulDEMO_ElapsedDemoTimerCount = 0;
+unsigned int gl_DEMO_NumberOfFrames = 0;
+unsigned int gl_DEMO_CurrentFrame = 0;
+unsigned int g_ulDEMO_ElapsedDemoTimerCount = 0;
 struct LST2_tdstAnchorToDEMO_tdxHandleToDemoSOElementOpt* g_hDemoSOList = NULL;
 int g_iNbMoveModule = 0;
 unsigned short g_DEMO_KeybTest = 0;
@@ -68,7 +68,7 @@ tdxHandleToState g_a32_hDemoIntermState[32];
 char g_szDemoToLoad[20];
 char g_szMapNameToLoadWhenDemoFinished[20];
 unsigned char *g_aRemindedMoveModule[20];
-unsigned long g_ulDEMO_StartDEMO_EngineTimerCount;
+unsigned int g_ulDEMO_StartDEMO_EngineTimerCount;
 struct HIE_tdstSuperObject_* gp_stDynamicWorld;
 
 static __inline short fn_sCompressNumber(MTH_tdxReal xValue)
@@ -354,7 +354,7 @@ char *DEMO_fn_pcBuildDemoPath(char *szFilename)
 void DEMO_fn_vLoadFromFile(char *szDemoName)
 {
     char szFileName[260];
-    unsigned long ulSize;
+    unsigned int ulSize;
     FILE *p_stFile;
 
     DEMO_fn_pcBuildDemoPath(szFileName);
@@ -454,7 +454,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         unsigned char ucTransparencyValue;
         HIE_tdxHandleToSuperObject hModuleSuperObject;
         struct tdstDemoSOList_ *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -480,9 +480,9 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         unsigned short wSO_Number;
         unsigned char ucChannelNumber;
         HIE_tdxHandleToSuperObject hModuleSuperObject;
-        long lValue;
+        int lValue;
         struct tdstDemoSOList_ *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -537,7 +537,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     {
         unsigned short uwMaterialIndex;
         unsigned short uwShort;
-        unsigned long PartType;
+        unsigned int PartType;
         struct MTH3D_tdstVector_ stPosition;
         struct MTH3D_tdstVector_ stDirection;
         short a3_fCompressedVector[3];
@@ -584,11 +584,11 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     case eDemoEvent_RequestSound:
     {
         short wSO_Number;
-        unsigned long ulSwitchMaterial;
+        unsigned int ulSwitchMaterial;
         union _SND_tduRefEvt uRefEvt;
-        long lSoundObjetType;
+        int lSoundObjetType;
         struct tdstDemoSOList_ *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -613,9 +613,9 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     {
         unsigned char ucSubCommand;
         char cChar;
-        long l1;
-        long l2;
-        long l3;
+        int l1;
+        int l2;
+        int l3;
         struct MTH3D_tdstVector_ stV;
         MTH_tdxReal x1;
         MTH_tdxReal x2;
@@ -674,12 +674,12 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     case eDemoEvent_SetSOFlag:
     {
         short wSO_Number;
-        unsigned long ulFlagId;
+        unsigned int ulFlagId;
         unsigned char ucSet;
-        unsigned long ulFlag;
-        unsigned long ulFlags;
+        unsigned int ulFlag;
+        unsigned int ulFlags;
         struct tdstDemoSOList_ *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -700,9 +700,9 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     case eDemoEvent_SetDrawMask:
     {
         short wSO_Number;
-        long lDrawMask;
+        int lDrawMask;
         struct tdstDemoSOList_ *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -718,9 +718,9 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     {
         short wSO_Number;
         unsigned short uwModuleBlockId;
-        unsigned long ulOffset;
+        unsigned int ulOffset;
         struct tdstDemoSOList_ *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -736,7 +736,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     {
         short wSO_Number;
         unsigned short uwBlockId;
-        unsigned long ulOffset;
+        unsigned int ulOffset;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -753,7 +753,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         unsigned char ucObj1;
         unsigned char ucObj2;
         struct tdstDemoSOList_ *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -770,7 +770,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         short wSO_Number;
         unsigned short uwMaterialIndex;
         struct tdstDemoSOList_ *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -786,7 +786,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         short wSO_Number;
         unsigned char ucIndex;
         struct tdstDemoSOList_ *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -800,11 +800,11 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     case eDemoEvent_AddTextFromString:
     case eDemoEvent_ReplaceAndAddText:
     {
-        long NumeroVp;
-        long iStringNumber;
-        unsigned long ulStringLen;
+        int NumeroVp;
+        int iStringNumber;
+        unsigned int ulStringLen;
         MTH_tdxReal xParameter;
-        long hText;
+        int hText;
         struct MTH3D_tdstVector_ stPosition;
         char *p_szString;
         char *szTableString;
@@ -850,10 +850,10 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     }
     case eDemoEvent_SetTextColor:
     {
-        long iStringNumber;
-        unsigned long ulRed;
-        unsigned long ulGreen;
-        unsigned long ulBlue;
+        int iStringNumber;
+        unsigned int ulRed;
+        unsigned int ulGreen;
+        unsigned int ulBlue;
 
         memcpy(&iStringNumber, gp_DEMO_CurrentPosInMemory, 4);
         gp_DEMO_CurrentPosInMemory += 4;
@@ -868,8 +868,8 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     }
     case eDemoEvent_SetTextTransparence:
     {
-        long iStringNumber;
-        unsigned long ulTransparence;
+        int iStringNumber;
+        unsigned int ulTransparence;
 
         memcpy(&iStringNumber, gp_DEMO_CurrentPosInMemory, 4);
         gp_DEMO_CurrentPosInMemory += 4;
@@ -880,7 +880,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     }
     case eDemoEvent_FadeInText:
     {
-        long iStringNumber;
+        int iStringNumber;
 
         memcpy(&iStringNumber, gp_DEMO_CurrentPosInMemory, 4);
         gp_DEMO_CurrentPosInMemory += 4;
@@ -889,7 +889,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     }
     case eDemoEvent_FadeOutText:
     {
-        long iStringNumber;
+        int iStringNumber;
 
         memcpy(&iStringNumber, gp_DEMO_CurrentPosInMemory, 4);
         gp_DEMO_CurrentPosInMemory += 4;
@@ -898,8 +898,8 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
     }
     case eDemoEvent_SetTextFrameMode:
     {
-        long iStringNumber;
-        long bFrameMode;
+        int iStringNumber;
+        int bFrameMode;
 
         memcpy(&iStringNumber, gp_DEMO_CurrentPosInMemory, 4);
         gp_DEMO_CurrentPosInMemory += 4;
@@ -914,7 +914,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         struct GEO_tdstColor_ stColor;
         MS_tdxHandleToMSLight h_MSLight;
         struct tdstDemoSOList_ *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -931,7 +931,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         short bOnOff;
         MS_tdxHandleToMSLight h_MSLight;
         struct tdstDemoSOList_ *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -951,7 +951,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         struct HIE_tdstSuperObject_ *p_SuperObjPersoTreated;
         HIE_tdxHandleToSuperObject hSector;
         struct tdstDemoSOList_ *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -994,7 +994,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         short wSO_Number;
         struct MTH3D_tdstVector_ stTranslationVector;
         struct tdstDemoSOList_ *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -1016,7 +1016,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         POS_tdxHandleToPosition hMatrix;
         HIE_tdxHandleToSuperObject hSpo;
         struct tdstDemoSOList_ *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -1041,7 +1041,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         short wSO_Number;
         struct MTH3D_tdstVector_ stTranslationVector;
         struct tdstDemoSOList_ *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -1058,9 +1058,9 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         unsigned short u16LoopAndFlags;
         short s16Frame;
         ACP_tdxBool bMerge;
-        unsigned long ulLoop;
+        unsigned int ulLoop;
         struct tdstDemoSOList_ *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -1082,7 +1082,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         short wSO_Number;
         unsigned short u16SubAnim;
         struct tdstDemoSOList_ *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -1100,7 +1100,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         short wSO_Number;
         unsigned char u8Max;
         struct tdstDemoSOList_ *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -1144,11 +1144,11 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         short wSO_Number;
         unsigned char ucBitIndex;
         ACP_tdxBool bSetOrClear;
-        unsigned long ulMask;
-        unsigned long ulCurrentBits;
+        unsigned int ulMask;
+        unsigned int ulCurrentBits;
         MS_tdxHandleToStandardGame hStdGame;
         struct tdstDemoSOList_ *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -1190,9 +1190,9 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         tdxHandleToState h_PreviousState;
         tdxHandleToState h_WantedState;
         tdxHandleToState h_ResultState;
-        unsigned long ulNbFramesForIntermAnim;
+        unsigned int ulNbFramesForIntermAnim;
         struct tdstDemoSOList_ *p_stListElement;
-        long i;
+        int i;
 
         memcpy(&wSO_Number, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
@@ -1371,7 +1371,7 @@ void DEMO_fn_vGetACompleteCharacterPosition(HIE_tdxHandleToSuperObject hSO)
     ACP_tdxBool bNoDisplay;
     ACP_tdxBool bIsCamera;
     int lOldConstantSpeed;
-    long i;
+    int i;
 
     h3dData = hSO->hLinkedObject.p_stCharacter->h_3dData;
     if (g_DEMO_KeybTest == 2 && g_iNbFramesToWaitBeforePlaying == 0)
@@ -1523,7 +1523,7 @@ struct tdstDemoSOList_ *DEMO_p_stFindSO(HIE_tdxHandleToSuperObject _hSuperObject
 
 ACP_tdxBool DEMO_fn_bUpdateDynamicHierarchy(void)
 {
-    unsigned long ulDEMO_ElapsedEngineTimerCount;
+    unsigned int ulDEMO_ElapsedEngineTimerCount;
     int iEndOfUpdate;
     int iNewFrameInRecord;
     int iLate;

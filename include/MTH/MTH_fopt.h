@@ -1,7 +1,7 @@
 #ifndef __MTH_MTH_FOPT_H__
 #define __MTH_MTH_FOPT_H__
 
-extern unsigned long MTH_g_a2048_fSquareRootTable[1024*2];
+extern unsigned int MTH_g_a2048_fSquareRootTable[1024*2];
 
 #define MTH_M_xSqrtLow( A )             \
  ( MTH_fn_fSquareRootOpt( A ) )
@@ -15,7 +15,7 @@ static __inline float MTH_fn_fSquareRootOpt(float f)
     return *(float *)&ulBits;
 }
 
-extern unsigned long MTH_g_a1024_fInverse[1024];
+extern unsigned int MTH_g_a1024_fInverse[1024];
 
 #define MTH_M_xInvLow( A )              \
  ( MTH_fn_fInverseOpt( A ) )
@@ -28,7 +28,7 @@ static __inline float MTH_fn_fInverseOpt(float f)
     return *(float *)&ulBits;
 }
 
-extern unsigned long MTH_g_a2048_fInvSquareRootTable[1024*2];
+extern unsigned int MTH_g_a2048_fInvSquareRootTable[1024*2];
 
 #define MTH_M_xInvSqrtLow( A )          \
  ( MTH_fn_fInvSquareRootOpt( A ) )

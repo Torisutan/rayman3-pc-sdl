@@ -3,14 +3,14 @@
 #include "acp_base.h"
 
 struct stAxisCaps {
-    long m_lCenter;
-    long m_lRange;
-    long m_lThreshold;
+    int m_lCenter;
+    int m_lRange;
+    int m_lThreshold;
 };
 
 struct stDevCaps {
     unsigned char m_ucNbButtons;
-    unsigned long m_ulCapsFlags;
+    unsigned int m_ulCapsFlags;
     unsigned char m_ucForceFeedBack;
 };
 
@@ -22,7 +22,7 @@ struct stDevice {
     unsigned short m_uwType;
     struct stDevCaps *m_p_stCaps;
     struct stDevState *m_p_stState;
-    unsigned long m_ulLastTimeCount;
+    unsigned int m_ulLastTimeCount;
     short m_wHistoricSize;
     short m_wHistoricHead;
     short m_wRecordNumber;

@@ -274,7 +274,7 @@ void COL_fn_vAddObjectToSphere(
     struct MTH3D_tdstVector_      *_p_stSphereCenter,
     MTH_tdxReal           *_p_xSphereRadius)
 {
-    long              i, lElementCounter;
+    int              i, lElementCounter;
     struct MTH3D_tdstVector_ *p_stVertex;
     struct MTH3D_tdstVector_  stSphereCenterLocal;
     MTH_tdxReal       xSphereRadiusLocal;

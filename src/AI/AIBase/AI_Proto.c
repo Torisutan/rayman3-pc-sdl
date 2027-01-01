@@ -149,14 +149,14 @@ void __cdecl ReinitDesignerVariables(struct AI_tdstMind_ *p_stMind)
 
             for (ucVarId = 0; ucVarId < AI_M_GetDsgVarModel(p_stMind)->ucNbDsgVar; ucVarId++)
             {
-                unsigned long eDsgVarType = M_GetDsgVarType(p_stMind, ucVarId);
+                unsigned int eDsgVarType = M_GetDsgVarType(p_stMind, ucVarId);
                 enum tdeObjectTreeInit_ eFlags  = M_GetDsgVarInitType(p_stMind, ucVarId);
 
                 if (eFlags != OTI_WhenGameStart)
                 {
 
-                    unsigned long ulMyVarOffset = M_GetDsgVarOffset(p_stMind, ucVarId);
-                    unsigned long ulMyVarSize;
+                    unsigned int ulMyVarOffset = M_GetDsgVarOffset(p_stMind, ucVarId);
+                    unsigned int ulMyVarSize;
 
                     if (fn_GetDsgVarType(eDsgVarType) == E_vt_Array)
                     {
@@ -217,13 +217,13 @@ void __cdecl AI_fn_vInsertDsgVarInSAI(struct AI_tdstMind_ *p_stMind)
 		{
 
           char *p_MyVarAddr=(char*) M_GetDsgVarAddr(p_stMind,ucVarId);
-		  unsigned long eDsgVarType=M_GetDsgVarType(p_stMind,ucVarId);
+		  unsigned int eDsgVarType=M_GetDsgVarType(p_stMind,ucVarId);
 
 		  if (fn_GetDsgVarType(eDsgVarType)==E_vt_Array)
 		  {
 			unsigned char ucIndex=0;
 			struct tdstArray_ *p_stArray=(struct tdstArray_*) p_MyVarAddr;
-			unsigned long eDsgVarTypeId=M_ARRAY_TYPE(p_stArray);
+			unsigned int eDsgVarTypeId=M_ARRAY_TYPE(p_stArray);
 
 			for (ucIndex=0;ucIndex<M_ARRAY_SIZE(p_stArray);ucIndex++)
 			{
@@ -288,7 +288,7 @@ void __cdecl fn_vReinitAIWithFlags(struct AI_tdstMind_ *p_stMind, enum tdeObject
 }
 
 char *__cdecl fn_p_cSimulateAllocDsgMemBuffer(char **p_ptr,
-                                                 unsigned long ulSize)
+                                                 unsigned int ulSize)
 {
     char *p_cDsgMemBuffer = NULL;
     p_cDsgMemBuffer = (char *)(*p_ptr);
@@ -299,7 +299,7 @@ char *__cdecl fn_p_cSimulateAllocDsgMemBuffer(char **p_ptr,
 }
 
 struct tdstDsgMem_ *__cdecl fn_p_stSimulateAllocDsgMem(
-    char **p_ptr, struct tdstDsgVar_ **p_p_stDsgVar, unsigned long ulSize)
+    char **p_ptr, struct tdstDsgVar_ **p_p_stDsgVar, unsigned int ulSize)
 {
     struct tdstDsgMem_ *p_stDsgMem = NULL;
     p_stDsgMem = (struct tdstDsgMem_ *)(*p_ptr);

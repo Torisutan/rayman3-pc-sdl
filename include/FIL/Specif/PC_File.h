@@ -12,16 +12,16 @@ struct FIL_tdstGF_;
 #define FIL_C_ulAttribArchive   0x20
 
 void FIL_fn_vDestroyOnElementInFileNameList(FIL_tdxHandleToFileNameListElement hFileNameListElement);
-FIL_tdxHandleToFileNameList FIL_fn_hSearchFile(char *_szFileName, unsigned long ulAttrib);
+FIL_tdxHandleToFileNameList FIL_fn_hSearchFile(char *_szFileName, unsigned int ulAttrib);
 ACP_tdxBool FIL_fn_bIsFileExist(char *_szFileName);
-unsigned long FIL_fn_ulGetNumberOfPixels(struct FIL_tdstGF_ *p_stGF);
+unsigned int FIL_fn_ulGetNumberOfPixels(struct FIL_tdstGF_ *p_stGF);
 void FIL_fn_vFreePicture(struct FIL_tdstGF_ *p_stGF);
 void FIL_fn_vInvertPicture(struct FIL_tdstGF_ *p_stGF);
 void FIL_fn_vSwapRedAndBlue(struct FIL_tdstGF_ *p_stGF);
-void FIL_fn_vHalvePicture(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, unsigned long ulFormat);
+void FIL_fn_vHalvePicture(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, unsigned int ulFormat);
 
 unsigned char __cdecl FIL_fn_bValidatePath(char *_p_szStartPath, char *_p_szFileName);
-unsigned long __cdecl FIL_fn_ulGetFileSize(char *szFileName);
+unsigned int __cdecl FIL_fn_ulGetFileSize(char *szFileName);
 void FIL_fn_vDestroySearchedFile(FIL_tdxHandleToFileNameList _hFileNameList);
 
 #endif

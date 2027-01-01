@@ -25,8 +25,8 @@ ACP_tdxBool GAM_fn_bLoadBitmapForAGO(int lNum, char *p_szPicture, unsigned char 
     unsigned char *p_ucBuffer;
     unsigned char ucBitsPerPixel;
     unsigned char ucPictureBitsPerPixel;
-    unsigned long ulWidth;
-    unsigned long i;
+    unsigned int ulWidth;
+    unsigned int i;
 
     if (ucType == 2)
     {

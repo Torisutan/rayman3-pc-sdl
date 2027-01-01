@@ -47,11 +47,11 @@ int DNM_fn_eIdentityCardGetType(DNM_tdxHandleToMecIdentityCard _hCurrent)
     return ((struct DNM_stDynamicsBaseBlock*)_hCurrent)->m_lObjectType;
 }
 
-long MEC_fn_lComputeCall(struct DNM_stDynamics *p_stDynamic,
+int MEC_fn_lComputeCall(struct DNM_stDynamics *p_stDynamic,
 HIE_tdxHandleToSuperObject hSupObj,
 MTH_tdxReal xDT, MTH_tdxReal xCoef)
 {
-    long lNbFrame, lCall;
+    int lNbFrame, lCall;
     POS_tdxHandleToPosition hPreviousMatrix, hCurrentMatrix;
     struct MTH3D_tdstVector_ *p_stPreviousPosition, *p_stCurrentPosition;
     struct MTH3D_tdstVector_ stVector;
@@ -86,7 +86,7 @@ MTH_tdxReal xDT, MTH_tdxReal xCoef)
 
 void MEC_fn_vBaseManager(struct DNM_stDynamics *p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, MTH_tdxReal xDT)
 {
-	long lCall, lCounter;
+	int lCall, lCounter;
 
 	lCall = MEC_fn_lComputeCall ( p_stDynamic, hSupObj, xDT, MEC_g_xBaseCoeff );
 
@@ -102,7 +102,7 @@ void MEC_fn_vBaseManager(struct DNM_stDynamics *p_stDynamic, HIE_tdxHandleToSupe
 
 void MEC_fn_vWalkManager(struct DNM_stDynamics *p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, MTH_tdxReal xDT)
 {
-	long lCall, lCounter;
+	int lCall, lCounter;
 
 	lCall = MEC_fn_lComputeCall ( p_stDynamic, hSupObj, xDT, MEC_g_xWalkCoeff );
 
@@ -152,7 +152,7 @@ struct DNM_stDynamics *MEC_p_stDynamicsBaseMechanics(
 	ACP_tdxBool bPlatformChange=FALSE;
 	ACP_tdxBool bImposeRotation;
 	struct MTH3D_tdstVector_ stI, stJ;
-	long lNbFrame, lFrame;
+	int lNbFrame, lFrame;
 	MTH_tdxReal xDelta;
 	struct MTH_stMove stMove;
 	struct MTH3D_tdstVector_ stVector;

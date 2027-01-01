@@ -147,12 +147,12 @@ ACP_tdxBool GLI_GL3_fn_bInitDraw(void)
     return TRUE;
 }
 
-static GLenum fn_eGetCompare(unsigned long eCompare)
+static GLenum fn_eGetCompare(unsigned int eCompare)
 {
     return GL_NEVER + eCompare - 1;             /* the same order */
 }
 
-static GLenum fn_eGetBlend(unsigned long eBlend)
+static GLenum fn_eGetBlend(unsigned int eBlend)
 {
     switch (eBlend)
     {
@@ -168,7 +168,7 @@ static GLenum fn_eGetBlend(unsigned long eBlend)
     return GL_ONE;
 }
 
-static GLenum fn_eGetStencilOp(unsigned long eOp)
+static GLenum fn_eGetStencilOp(unsigned int eOp)
 {
     switch (eOp)
     {
@@ -181,7 +181,7 @@ static GLenum fn_eGetStencilOp(unsigned long eOp)
     return GL_KEEP;
 }
 
-static void fn_vSwitch(GLenum eWhat, unsigned long bOn)
+static void fn_vSwitch(GLenum eWhat, unsigned int bOn)
 {
     if (bOn)
         M_GL(Enable)(eWhat);
@@ -191,7 +191,7 @@ static void fn_vSwitch(GLenum eWhat, unsigned long bOn)
 
 static void fn_vSendStates(void)
 {
-    const unsigned long *a_ul = GLI_SHR_g_stStates.a_ulStates;
+    const unsigned int *a_ul = GLI_SHR_g_stStates.a_ulStates;
 
     fn_vSwitch(GL_DEPTH_TEST, a_ul[GLI_E_StateZEnable]);
     M_GL(DepthMask)(a_ul[GLI_E_StateZWriteEnable] != 0);
@@ -215,7 +215,7 @@ static void fn_vSendStates(void)
     }
 }
 
-static GLint fn_iGetMinFilter(unsigned long eMin, unsigned long eMip)
+static GLint fn_iGetMinFilter(unsigned int eMin, unsigned int eMip)
 {
     ACP_tdxBool bLinear = eMin == GLI_E_FilterLinear;
 
@@ -232,7 +232,7 @@ static void fn_vSetSamplers(void)
 
     for (i = 0; i < GLI_SHR_C_ulNbStages; i++)
     {
-        const unsigned long *a_ul = GLI_SHR_g_stStates.a_a_ulStageStates[i];
+        const unsigned int *a_ul = GLI_SHR_g_stStates.a_a_ulStageStates[i];
 
         if (GLI_SHR_g_stStates.a_p_stTextures[i] == NULL)
             continue;
@@ -281,8 +281,8 @@ static void fn_vSetVertices(void)
 
 static void fn_vPrepareDraw(void)
 {
-    unsigned long ulChanged = GLI_SHR_g_stStates.ulChanged;
-    const unsigned long *a4_ulViewport = GLI_SHR_g_stStates.a4_ulViewport;
+    unsigned int ulChanged = GLI_SHR_g_stStates.ulChanged;
+    const unsigned int *a4_ulViewport = GLI_SHR_g_stStates.a4_ulViewport;
     ACP_tdxBool bDrawBlock, bLightBlock;
 
     if (ulChanged == 0)
@@ -310,7 +310,7 @@ static GLenum fn_eGetPrimitive(enum GLI_tdePrimitive_ ePrimitive)
     return ePrimitive == GLI_E_TriangleList ? GL_TRIANGLES : ePrimitive == GLI_E_TriangleStrip ? GL_TRIANGLE_STRIP : GL_TRIANGLE_FAN;
 }
 
-void GLI_GL3_fn_vDrawPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned long ulFirstVertex, unsigned long ulNbPrimitives)
+void GLI_GL3_fn_vDrawPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned int ulFirstVertex, unsigned int ulNbPrimitives)
 {
     if (GLI_SHR_g_stStates.a_stStreams[0].p_stBuffer == NULL || ulNbPrimitives == 0)
         return;
@@ -318,7 +318,7 @@ void GLI_GL3_fn_vDrawPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned long
     M_GL(DrawArrays)(fn_eGetPrimitive(ePrimitive), ulFirstVertex, GLI_SHR_fn_ulGetNbVertices(ePrimitive, ulNbPrimitives));
 }
 
-void GLI_GL3_fn_vDrawIndexedPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned long ulNbVertices, unsigned long ulFirstIndex, unsigned long ulNbPrimitives)
+void GLI_GL3_fn_vDrawIndexedPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned int ulNbVertices, unsigned int ulFirstIndex, unsigned int ulNbPrimitives)
 {
     if (GLI_SHR_g_stStates.a_stStreams[0].p_stBuffer == NULL || GLI_SHR_g_stStates.p_stIndices == NULL || ulNbPrimitives == 0)
         return;
@@ -337,7 +337,7 @@ void GLI_GL3_fn_vMakeBlack(void)
 }
 
 /* only the part in the viewport, whatever may be written */
-void GLI_GL3_fn_vClear(unsigned long ulClear, unsigned long ulColor, MTH_tdxReal xZ, unsigned long ulStencil)
+void GLI_GL3_fn_vClear(unsigned int ulClear, unsigned int ulColor, MTH_tdxReal xZ, unsigned int ulStencil)
 {
     GLbitfield ulMask = 0;
 

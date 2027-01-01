@@ -101,7 +101,7 @@ void fn_vDrawForeground(void)
     GLI_vDraw2DSpriteWithPercentAndUVs(g_p_stVpt, 0.0f, 0.0f, 100.0f, 100.0f, 0.0f, 1.0f, 0.0f, 1.0f, g_hBGMaterialForMenu2D);
 }
 
-void fn_vDrawRectangleWithPercent(float fLeft, float fRight, float fTop, float fBottom, unsigned long ulColor)
+void fn_vDrawRectangleWithPercent(float fLeft, float fRight, float fTop, float fBottom, unsigned int ulColor)
 {
     GLI_vSetGlobalAlpha((float)(ulColor >> 24));
     GLI_vDraw2DRectangleWithColor(fLeft * (float)g_p_stVpt->dwWidth * (1.0f / 100.0f), fRight * (float)g_p_stVpt->dwWidth * (1.0f / 100.0f),
@@ -109,12 +109,12 @@ void fn_vDrawRectangleWithPercent(float fLeft, float fRight, float fTop, float f
     GLI_vSetGlobalAlpha(255.0f);
 }
 
-void fn_vDrawTextWithShadow(float X, float Y, char* szText, unsigned long ulColor)
+void fn_vDrawTextWithShadow(float X, float Y, char* szText, unsigned int ulColor)
 {
     TXT_vAfficheSimpleWithShadow(g_p_stVpt, szText, X, Y, 0.0f, ulColor);
 }
 
-void fn_vDisplayScrollTextMenu2D(float X, float Y, float fWidthMax, char* szText, unsigned long ulColor)
+void fn_vDisplayScrollTextMenu2D(float X, float Y, float fWidthMax, char* szText, unsigned int ulColor)
 {
     char szFirst[32];
     float fWidth, fHeight;

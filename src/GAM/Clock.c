@@ -21,8 +21,8 @@
 #define PRF_C_lMaxNbCheatCodeVariable 4
 
 
-unsigned long GAM_g_ulMatc = 0;
-unsigned long GAM_g_ulMai = 0;
+unsigned int GAM_g_ulMatc = 0;
+unsigned int GAM_g_ulMai = 0;
 unsigned int g_uiAnotherRandom;
 struct _stTimerCount g_stRealTimerCountPaused;
 struct _stTimerCount g_stRealTimerCount;
@@ -35,7 +35,7 @@ void fn_vReinitEngineClock(void)
 void fn_vFirstInitEngineClock(void)
 {
 
-    unsigned long ulTimerFreq;
+    unsigned int ulTimerFreq;
 
     TMR_fn_wInitLibrary();
     g_stEngineStructure.stEngineTimer.sTimerHandle = TMR_fn_wCreateTimer(1);
@@ -55,7 +55,7 @@ unsigned int fn_ulDetermineUsefulDT(void)
 {
     MTH_tdxReal xAverage;
     MTH_tdxReal xResult;
-    unsigned long i;
+    unsigned int i;
     MTH_tdxReal xFrameLengthInMs;
     int lResult;
 
@@ -96,7 +96,7 @@ unsigned int fn_ulDetermineUsefulDT(void)
 void fn_vStartEngineClock(void)
 {
     struct _stTimerCount stCurrent;
-    unsigned long i;
+    unsigned int i;
 
     TMR_fn_wResetTimer(g_stEngineStructure.stEngineTimer.sTimerHandle);
     TMR_fn_wStartTimer(g_stEngineStructure.stEngineTimer.sTimerHandle);
@@ -120,10 +120,10 @@ void fn_vStopEngineClock(void)
 
 void fn_vActualizeEngineClock(void)
 {
-    static unsigned long s_ulTimeRemainder;
-    unsigned long i;
+    static unsigned int s_ulTimeRemainder;
+    unsigned int i;
     struct _stTimerCount stCurrentTimerCount;
-    unsigned long ulDeltaTime;
+    unsigned int ulDeltaTime;
 
     g_stEngineStructure.stEngineTimer.ulTrameNumber++;
 

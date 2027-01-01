@@ -40,7 +40,7 @@ static void fn_vClearPicture(struct FIL_tdstGF_ *p_stGF)
 static void *fn_p_vReadAll(FILE *pFile, size_t *p_ulSize)
 {
     void *p_vData;
-    long lSize;
+    int lSize;
 
     fseek(pFile, 0, SEEK_END);
     lSize = ftell(pFile);
@@ -94,7 +94,7 @@ void FIL_fn_vLoadPNG(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_s
     SDL_PixelFormat eFormat;
     void *p_vData;
     size_t ulSize;
-    unsigned long i, ulBytesPerLine;
+    unsigned int i, ulBytesPerLine;
 
     fn_vOpenToRead(&stFile, p_szPath, p_szFileName);
     fn_vClearPicture(p_stGF);
@@ -128,7 +128,7 @@ void FIL_fn_vSaveJPG(char *p_szFileName, struct FIL_tdstGF_ *p_stGF)
     struct FIL_tdstPictureFile_ stFile;
     struct FIL_tdstJPG_ stJPG;
     JSAMPROW p_ucLine;
-    unsigned long ulBytesPerLine;
+    unsigned int ulBytesPerLine;
 
     FIL_fn_bValidatePath("", p_szFileName);
     FIL_fn_vOpenPictureFile(&stFile, p_szFileName, "wb", 0);
@@ -167,7 +167,7 @@ void FIL_fn_vLoadJPG(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_s
     struct FIL_tdstPictureFile_ stFile;
     struct FIL_tdstJPG_ stJPG;
     JSAMPARRAY d_p_ucLine;
-    unsigned long ulBytesPerLine;
+    unsigned int ulBytesPerLine;
 
     fn_vOpenToRead(&stFile, p_szPath, p_szFileName);
     stJPG.p_ucBitMap = NULL;

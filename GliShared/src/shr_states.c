@@ -14,12 +14,12 @@ static struct GLI_tdstMatrix_ gs_stWorld, gs_stView;
 static struct GLI_tdstDriverLight_ gs_a_stLights[C_ulNbLights];
 static ACP_tdxBool gs_a_bLightIsOn[C_ulNbLights];
 
-void GLI_SHR_fn_vSay(const char *szWhat, unsigned long ulValue)
+void GLI_SHR_fn_vSay(const char *szWhat, unsigned int ulValue)
 {
     static int s_iNb = 0;
 
     if (s_iNb++ < 50)
-        SDL_LogError(SDL_LOG_CATEGORY_RENDER, "%s driver: %s %lu", GLI_g_p_stDriver->szName, szWhat, ulValue);
+        SDL_LogError(SDL_LOG_CATEGORY_RENDER, "%s driver: %s %u", GLI_g_p_stDriver->szName, szWhat, ulValue);
 }
 
 static void fn_vSetIdentity(struct GLI_tdstMatrix_ *p_stMatrix)
@@ -34,7 +34,7 @@ static void fn_vSetIdentity(struct GLI_tdstMatrix_ *p_stMatrix)
 /* as far as the engine relies on it */
 void GLI_SHR_fn_vResetStates(void)
 {
-    static const unsigned long a_a2_ulStates[][2] =
+    static const unsigned int a_a2_ulStates[][2] =
     {
         { GLI_E_StateZEnable, TRUE }, { GLI_E_StateShadeMode, GLI_E_ShadeGouraud }, { GLI_E_StateZWriteEnable, TRUE },
         { GLI_E_StateSrcBlend, GLI_E_BlendOne }, { GLI_E_StateDestBlend, GLI_E_BlendZero }, { GLI_E_StateCullMode, GLI_E_CullCounterClockwise },
@@ -43,7 +43,7 @@ void GLI_SHR_fn_vResetStates(void)
         { GLI_E_StateStencilMask, 0xFFFFFFFF }, { GLI_E_StateStencilWriteMask, 0xFFFFFFFF }, { GLI_E_StateLighting, TRUE },
         { GLI_E_StateDiffuseMaterialSource, GLI_E_ColorSourceVertex }, { GLI_E_StateColorWriteEnable, 0xF }, { GLI_E_StateBlendOp, GLI_E_BlendOpAdd }
     };
-    unsigned long i;
+    unsigned int i;
 
     memset(&GLI_SHR_g_stStates, 0, sizeof(GLI_SHR_g_stStates));
     memset(&GLI_SHR_g_stDrawBlock, 0, sizeof(GLI_SHR_g_stDrawBlock));
@@ -52,7 +52,7 @@ void GLI_SHR_fn_vResetStates(void)
         GLI_SHR_g_stStates.a_ulStates[a_a2_ulStates[i][0]] = a_a2_ulStates[i][1];
     for (i = 0; i < GLI_SHR_C_ulNbStages; i++)
     {
-        unsigned long *a_ul = GLI_SHR_g_stStates.a_a_ulStageStates[i];
+        unsigned int *a_ul = GLI_SHR_g_stStates.a_a_ulStageStates[i];
 
         a_ul[GLI_E_StageColorOp] = i == 0 ? GLI_E_OpModulate : GLI_E_OpDisable;
         a_ul[GLI_E_StageAlphaOp] = i == 0 ? GLI_E_OpSelectArg1 : GLI_E_OpDisable;
@@ -70,13 +70,13 @@ void GLI_SHR_fn_vResetStates(void)
     GLI_SHR_g_stStates.ulChanged = GLI_SHR_E_ChangedAll;
 }
 
-void GLI_SHR_fn_vSetRenderState(enum GLI_tdeRenderState_ eState, unsigned long ulValue)
+void GLI_SHR_fn_vSetRenderState(enum GLI_tdeRenderState_ eState, unsigned int ulValue)
 {
     GLI_SHR_g_stStates.a_ulStates[eState] = ulValue;
     GLI_SHR_g_stStates.ulChanged |= GLI_SHR_E_ChangedStates;
 }
 
-void GLI_SHR_fn_vSetStageState(unsigned long ulStage, enum GLI_tdeStageState_ eState, unsigned long ulValue)
+void GLI_SHR_fn_vSetStageState(unsigned int ulStage, enum GLI_tdeStageState_ eState, unsigned int ulValue)
 {
     if (ulStage < GLI_SHR_C_ulNbStages)
     {
@@ -88,7 +88,7 @@ void GLI_SHR_fn_vSetStageState(unsigned long ulStage, enum GLI_tdeStageState_ eS
 }
 
 /* Direct3D's rows are the columns of the shaders and the point stands on the other side: the numbers are sent as they are */
-void GLI_SHR_fn_vSetTransform(unsigned long eTransform, const struct GLI_tdstMatrix_ *p_stMatrix)
+void GLI_SHR_fn_vSetTransform(unsigned int eTransform, const struct GLI_tdstMatrix_ *p_stMatrix)
 {
     GLI_SHR_g_stStates.ulChanged |= GLI_SHR_E_ChangedMatrices;
     if (eTransform == GLI_E_TransformWorld)
@@ -112,7 +112,7 @@ void GLI_SHR_fn_vSetMaterial(const struct GLI_tdstDriverMaterial_ *p_stMaterial)
     GLI_SHR_g_stStates.ulChanged |= GLI_SHR_E_ChangedStates;
 }
 
-void GLI_SHR_fn_vSetLight(unsigned long ulLight, const struct GLI_tdstDriverLight_ *p_stLight)
+void GLI_SHR_fn_vSetLight(unsigned int ulLight, const struct GLI_tdstDriverLight_ *p_stLight)
 {
     if (ulLight >= C_ulNbLights)
     {
@@ -123,7 +123,7 @@ void GLI_SHR_fn_vSetLight(unsigned long ulLight, const struct GLI_tdstDriverLigh
     GLI_SHR_g_stStates.ulChanged |= GLI_SHR_E_ChangedLights;
 }
 
-void GLI_SHR_fn_vEnableLight(unsigned long ulLight, ACP_tdxBool bOn)
+void GLI_SHR_fn_vEnableLight(unsigned int ulLight, ACP_tdxBool bOn)
 {
     if (ulLight >= C_ulNbLights)
         return;
@@ -131,7 +131,7 @@ void GLI_SHR_fn_vEnableLight(unsigned long ulLight, ACP_tdxBool bOn)
     GLI_SHR_g_stStates.ulChanged |= GLI_SHR_E_ChangedLights;
 }
 
-void GLI_SHR_fn_vSetViewport(unsigned long ulLeft, unsigned long ulTop, unsigned long ulWidth, unsigned long ulHeight)
+void GLI_SHR_fn_vSetViewport(unsigned int ulLeft, unsigned int ulTop, unsigned int ulWidth, unsigned int ulHeight)
 {
     GLI_SHR_g_stStates.a4_ulViewport[0] = ulLeft;
     GLI_SHR_g_stStates.a4_ulViewport[1] = ulTop;
@@ -140,7 +140,7 @@ void GLI_SHR_fn_vSetViewport(unsigned long ulLeft, unsigned long ulTop, unsigned
     GLI_SHR_g_stStates.ulChanged |= GLI_SHR_E_ChangedViewport;
 }
 
-void GLI_SHR_fn_vSetTexture(unsigned long ulStage, struct GLI_tdstDriverTexture_ *p_stTexture)
+void GLI_SHR_fn_vSetTexture(unsigned int ulStage, struct GLI_tdstDriverTexture_ *p_stTexture)
 {
     if (ulStage >= GLI_SHR_C_ulNbStages)
         return;
@@ -159,22 +159,22 @@ void GLI_SHR_fn_vForgetTexture(const struct GLI_tdstDriverTexture_ *p_stTexture)
 }
 
 /* the drivers read the flags themselves */
-unsigned long GLI_SHR_fn_ulCreateVertexFormat(unsigned long ulFormat)
+unsigned int GLI_SHR_fn_ulCreateVertexFormat(unsigned int ulFormat)
 {
     return ulFormat;
 }
 
-void GLI_SHR_fn_vDeleteVertexFormat(unsigned long ulFormat)
+void GLI_SHR_fn_vDeleteVertexFormat(unsigned int ulFormat)
 {
 }
 
-void GLI_SHR_fn_vSetVertexFormat(unsigned long ulFormat)
+void GLI_SHR_fn_vSetVertexFormat(unsigned int ulFormat)
 {
     GLI_SHR_g_stStates.ulVertexFormat = ulFormat;
     GLI_SHR_g_stStates.ulChanged |= GLI_SHR_E_ChangedVertices;
 }
 
-void GLI_SHR_fn_vSetVertexStream(unsigned long ulStream, struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned long ulVertexSize)
+void GLI_SHR_fn_vSetVertexStream(unsigned int ulStream, struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned int ulVertexSize)
 {
     if (ulStream >= GLI_SHR_C_ulNbStreams)
         return;
@@ -183,7 +183,7 @@ void GLI_SHR_fn_vSetVertexStream(unsigned long ulStream, struct GLI_tdstDriverBu
     GLI_SHR_g_stStates.ulChanged |= GLI_SHR_E_ChangedVertices;
 }
 
-void GLI_SHR_fn_vSetIndices(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned long ulFirstVertex)
+void GLI_SHR_fn_vSetIndices(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned int ulFirstVertex)
 {
     if (GLI_SHR_g_stStates.p_stIndices != p_stBuffer)
         GLI_SHR_g_stStates.ulChanged |= GLI_SHR_E_ChangedVertices;
@@ -203,7 +203,7 @@ void GLI_SHR_fn_vForgetBuffer(const struct GLI_tdstDriverBuffer_ *p_stBuffer)
     GLI_SHR_g_stStates.ulChanged |= GLI_SHR_E_ChangedVertices;
 }
 
-static void fn_vAddPart(struct GLI_SHR_tdstAttribute_ *p_stPart, unsigned long ulStream, unsigned char ucNbFloats, unsigned long *a_ulOffsets)
+static void fn_vAddPart(struct GLI_SHR_tdstAttribute_ *p_stPart, unsigned int ulStream, unsigned char ucNbFloats, unsigned int *a_ulOffsets)
 {
     p_stPart->bUsed = TRUE;
     p_stPart->ucNbFloats = ucNbFloats;
@@ -213,10 +213,10 @@ static void fn_vAddPart(struct GLI_SHR_tdstAttribute_ *p_stPart, unsigned long u
 }
 
 /* where the parts of a vertex stand, in the order GLI_tdeVertexFormat_ tells */
-void GLI_SHR_fn_vGetVertexParts(unsigned long ulFormat, struct GLI_SHR_tdstAttribute_ a_stParts[GLI_SHR_E_NbAttributes])
+void GLI_SHR_fn_vGetVertexParts(unsigned int ulFormat, struct GLI_SHR_tdstAttribute_ a_stParts[GLI_SHR_E_NbAttributes])
 {
-    unsigned long a_ulOffsets[GLI_SHR_C_ulNbStreams] = { 0 }, i;
-    unsigned long ulNbTexCoords = (ulFormat & GLI_C_ulVertexTexCountMask) >> GLI_C_ulVertexTexCountShift;
+    unsigned int a_ulOffsets[GLI_SHR_C_ulNbStreams] = { 0 }, i;
+    unsigned int ulNbTexCoords = (ulFormat & GLI_C_ulVertexTexCountMask) >> GLI_C_ulVertexTexCountShift;
 
     memset(a_stParts, 0, GLI_SHR_E_NbAttributes * sizeof(a_stParts[0]));
     fn_vAddPart(&a_stParts[GLI_SHR_E_Position], 0, (ulFormat & GLI_E_VertexScreenPosition) ? 4 : 3, a_ulOffsets);
@@ -230,12 +230,12 @@ void GLI_SHR_fn_vGetVertexParts(unsigned long ulFormat, struct GLI_SHR_tdstAttri
         fn_vAddPart(&a_stParts[GLI_SHR_E_Color], 1, 0, a_ulOffsets);
 }
 
-unsigned long GLI_SHR_fn_ulGetNbVertices(enum GLI_tdePrimitive_ ePrimitive, unsigned long ulNbPrimitives)
+unsigned int GLI_SHR_fn_ulGetNbVertices(enum GLI_tdePrimitive_ ePrimitive, unsigned int ulNbPrimitives)
 {
     return ePrimitive == GLI_E_TriangleList ? ulNbPrimitives * 3 : ulNbPrimitives + 2;
 }
 
-static void fn_vSetColor(struct GEO_tdstColor_ *p_stColor, unsigned long ulColor)
+static void fn_vSetColor(struct GEO_tdstColor_ *p_stColor, unsigned int ulColor)
 {
     p_stColor->xR = ((ulColor >> 16) & 0xFF) / 255.0f;
     p_stColor->xG = ((ulColor >> 8) & 0xFF) / 255.0f;
@@ -245,7 +245,7 @@ static void fn_vSetColor(struct GEO_tdstColor_ *p_stColor, unsigned long ulColor
 
 static void fn_vUpdateStates(void)
 {
-    const unsigned long *a_ul = GLI_SHR_g_stStates.a_ulStates, ulFormat = GLI_SHR_g_stStates.ulVertexFormat;
+    const unsigned int *a_ul = GLI_SHR_g_stStates.a_ulStates, ulFormat = GLI_SHR_g_stStates.ulVertexFormat;
     struct GLI_SHR_tdstDrawBlock_ *p_st = &GLI_SHR_g_stDrawBlock;
 
     p_st->lOnScreen = (ulFormat & GLI_E_VertexScreenPosition) != 0;
@@ -272,10 +272,10 @@ static void fn_vUpdateStages(void)
 
     for (i = 0; i < GLI_SHR_C_ulNbStages; i++)
     {
-        const unsigned long *a_ul = GLI_SHR_g_stStates.a_a_ulStageStates[i];
-        long *a4_lCoord = GLI_SHR_g_stDrawBlock.a_a4_lStageCoord[i];
-        long *a4_lColor = GLI_SHR_g_stDrawBlock.a_a4_lStageColor[i];
-        long *a4_lAlpha = GLI_SHR_g_stDrawBlock.a_a4_lStageAlpha[i];
+        const unsigned int *a_ul = GLI_SHR_g_stStates.a_a_ulStageStates[i];
+        int *a4_lCoord = GLI_SHR_g_stDrawBlock.a_a4_lStageCoord[i];
+        int *a4_lColor = GLI_SHR_g_stDrawBlock.a_a4_lStageColor[i];
+        int *a4_lAlpha = GLI_SHR_g_stDrawBlock.a_a4_lStageAlpha[i];
 
         a4_lCoord[0] = a_ul[GLI_E_StageTexCoordIndex] & 0xFFFF;
         a4_lCoord[1] = (a_ul[GLI_E_StageTexCoordIndex] & GLI_C_ulCameraSpaceNormal) != 0;
@@ -356,7 +356,7 @@ static void fn_vUpdateLights(void)
 
 void GLI_SHR_fn_vUpdateBlocks(ACP_tdxBool *p_bDrawBlock, ACP_tdxBool *p_bLightBlock)
 {
-    unsigned long ulChanged = GLI_SHR_g_stStates.ulChanged;
+    unsigned int ulChanged = GLI_SHR_g_stStates.ulChanged;
     int i;
 
     if (ulChanged & (GLI_SHR_E_ChangedStates | GLI_SHR_E_ChangedVertices))

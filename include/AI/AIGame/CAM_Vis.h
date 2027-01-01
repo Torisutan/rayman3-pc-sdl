@@ -42,7 +42,7 @@ signed char CAM_fn_cCameraCantSee(struct CAM_tdstUpdateCamera_* _p_stStruct, str
 signed char CAM_fn_cCanResetConstraintMoveVisFailure(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stWanted);
 signed char CAM_fn_cFindNewGoodIdealPos(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stComputeVector, signed char _cMode);
 signed char CAM_fn_cIsWantedPosIncorrect(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stWantedPos, signed char _cMode);
-signed char CAM_fn_cSendMultiSegment(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stSourcePos, struct MTH3D_tdstVector_* _p_stTargetPos, MTH_tdxReal _xRadiusCamera, MTH_tdxReal _xRadiusTarget, long _lNbRay, MS_tdxHandleToCineinfo _hCineinfo);
+signed char CAM_fn_cSendMultiSegment(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stSourcePos, struct MTH3D_tdstVector_* _p_stTargetPos, MTH_tdxReal _xRadiusCamera, MTH_tdxReal _xRadiusTarget, int _lNbRay, MS_tdxHandleToCineinfo _hCineinfo);
 signed char CAM_fn_cSendSegment(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stSource, struct MTH3D_tdstVector_* _p_stDest, MS_tdxHandleToCineinfo _hCineinfo);
 signed char CAM_fn_cSendSegmentInDynamicWorld(struct MTH3D_tdstVector_* _p_stSource, struct MTH3D_tdstVector_* _p_stDest, HIE_tdxHandleToSuperObject _hSector, HIE_tdxHandleToSuperObject _hCamera, MS_tdxHandleToCineinfo _hCineinfo);
 void CAM_fn_vCheckForABetterPos(struct CAM_tdstUpdateCamera_* _p_stStruct);

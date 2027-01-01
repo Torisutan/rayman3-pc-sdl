@@ -21,7 +21,7 @@
 
 #define CHEAT_CODE_INVERT_PAD	2
 #define CHEAT_CODE_RANDOM_PAD	3
-long AI_PAD_lCurXValue, AI_PAD_lCurYValue;
+int AI_PAD_lCurXValue, AI_PAD_lCurYValue;
 #define PRF_C_lMaxNbCheatCodeVariable 4
 
 
@@ -60,7 +60,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stCustomBitsProc(
     struct tdstGetSetParam_ stParam;
     enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     HIE_tdxHandleToSuperObject hNewSuperObjPerso;
-    unsigned long ulCurrentBits;
+    unsigned int ulCurrentBits;
     MS_tdxHandleToStandardGame hStdGame;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId),p_SuperObjPerso,&hNewSuperObjPerso);
@@ -74,7 +74,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stCustomBitsProc(
         {
             short wBit = (short)(M_GetSetParam_lValue(&stParam) - 1);
             ACP_tdxBool bSet;
-            unsigned long ulMask;
+            unsigned int ulMask;
 
             M_EvalNextParameter(&stParam);
             bSet = (M_GetSetParam_lValue(&stParam) != 0);
@@ -105,7 +105,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stCustomBitsProc(
     case eProc_ChangeManyCustomBits:
     case eProc_ChangeManyCustomBitsExtended:
         {
-            unsigned long ulBitMask, ulNewBits;
+            unsigned int ulBitMask, ulNewBits;
 
             ulBitMask = M_GetSetParam_lValue(&stParam);
 
@@ -283,7 +283,7 @@ struct tdstNodeInterpret_* fn_p_stIntToText(struct HIE_tdstSuperObject_* p_Super
 {
     char* pszString;
     struct tdstGetSetParam_ stParam;
-    long lValue;
+    int lValue;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     pszString = fn_szGetStringFromTextOrStringParam(&stParam);
@@ -291,14 +291,14 @@ struct tdstNodeInterpret_* fn_p_stIntToText(struct HIE_tdstSuperObject_* p_Super
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     lValue = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue;
 
-    sprintf(pszString, "%ld", lValue);
+    sprintf(pszString, "%d", lValue);
 
     return p_stTree;
 }
 
 struct tdstNodeInterpret_* fn_p_stRealToText(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    long lPrecision;
+    int lPrecision;
     MTH_tdxReal xValue;
     struct tdstGetSetParam_ stParam;
     char* pszString;
@@ -309,7 +309,7 @@ struct tdstNodeInterpret_* fn_p_stRealToText(struct HIE_tdstSuperObject_* p_Supe
     xValue = (stParam.eType == E_vt_Float) ? stParam.uDummy.uParam.xValue : (float)stParam.uDummy.uParam.lValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     lPrecision = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue;
-    sprintf(cFormater, "%%.%luf", (unsigned long)lPrecision);
+    sprintf(cFormater, "%%.%uf", (unsigned int)lPrecision);
     sprintf(pszString, cFormater, xValue);
     return p_stTree;
 }
@@ -576,7 +576,7 @@ struct tdstNodeInterpret_* fn_p_stChangePersoHorizSighting(struct HIE_tdstSuperO
     POS_tdxHandleToPosition hGlobalMatrix;
     POS_tdxHandleToPosition hLocalMatrix;
     MS_tdxHandleToDynam hDynam;
-    unsigned long             ulCustomBits;
+    unsigned int             ulCustomBits;
     HIE_tdxHandleToSuperObject hNewSuperObjPerso;
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
@@ -1458,7 +1458,7 @@ struct tdstNodeInterpret_ *fn_p_stFixePositionZDx(
     struct MTH3D_tdstVector_      stVectorMin, stVectorMax, stTmpVector;
     short                 xMaxPoint, xMinPoint;
     struct COL_tdstCollideObject_ *hGeoObj;
-    long                  lZoneNumber;
+    int                  lZoneNumber;
     enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
     M_EvalNextParameter(&stParam);
@@ -2310,8 +2310,8 @@ struct tdstNodeInterpret_ *fn_p_stChangeActorSpoFlag(struct HIE_tdstSuperObject_
 {
 	struct tdstGetSetParam_ stValue;
 	HIE_tdxHandleToSuperObject hNewSuperObjPerso;
-	long lFlag, lSet;
-	unsigned long ulFlags, ulMask;
+	int lFlag, lSet;
+	unsigned int ulFlags, ulMask;
 	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
 	fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
@@ -2452,7 +2452,7 @@ struct tdstNodeInterpret_* fn_p_SetMechanicListParameter(struct HIE_tdstSuperObj
 	struct MTH3D_tdstVector_* p_stVector;
 	struct DNM_stDynamics* pstDynamic;
 	MS_tdxHandleToDynam h_Dynam;
-	unsigned long ulMaxList, ulCounter;
+	unsigned int ulMaxList, ulCounter;
 	enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
 
 	M_EvalNextParameter(&stValue);
@@ -2584,9 +2584,9 @@ struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTre
 {
     struct tdstGetSetParam_ stValue;
     HIE_tdxHandleToSuperObject hNewSuperObjPerso;
-    long  lValue;
+    int  lValue;
     MTH_tdxReal xHeight;
-    unsigned long lCustomBits;
+    unsigned int lCustomBits;
     MS_tdxHandleToStandardGame hStdGame;
     enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
 
@@ -2641,7 +2641,7 @@ struct tdstNodeInterpret_* fn_p_stSetPrivilegeActivationZDx(struct HIE_tdstSuper
     struct tdstGetSetParam_    stParam;
     HIE_tdxHandleToSuperObject hPerso;
     MS_tdxHandleToCollSet hCollSet;
-    long                  lZoneNumber;
+    int                  lZoneNumber;
     enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hPerso);
@@ -3254,7 +3254,7 @@ struct tdstNodeInterpret_* fn_p_stSetAnalogJoystickAxes(struct HIE_tdstSuperObje
 			struct AI_tdstMind_ *p_stMind;
 			unsigned char ucVarId;
 			unsigned short uwCenter;
-			unsigned long ulBounds;
+			unsigned int ulBounds;
 
 			M_EvalNextParameter(&stParam);
 			ucPadNumber = (unsigned char)(MTH_tdllInteger)(M_GetSetParam_Type(&stParam) == E_vt_Float ? M_GetSetParam_xValue(&stParam) : (float)M_GetSetParam_lValue(&stParam));
@@ -3275,7 +3275,7 @@ struct tdstNodeInterpret_* fn_p_stSetAnalogJoystickAxes(struct HIE_tdstSuperObje
 		break;
 	case eProc_SetPadCalibration:
 		{
-			unsigned long ulBounds;
+			unsigned int ulBounds;
 			unsigned short uwCenter;
 
 			M_EvalNextParameter(&stParam);
@@ -3423,7 +3423,7 @@ struct tdstNodeInterpret_ *fn_p_stSetMaximalValues(struct HIE_tdstSuperObject_ *
 	unsigned char ucPadNumber;
 	IPT_tdxHandleToEntryElement hJoystickAxeX, hJoystickAxeY;
 	signed char cJoystickXmin, cJoystickXmax, cJoystickYmin, cJoystickYmax;
-	long lX, lY;
+	int lX, lY;
 
 	M_EvalNextParameter(&stParam);
 	ucPadNumber = (unsigned char)(MTH_tdllInteger)(M_GetSetParam_Type(&stParam) == E_vt_Float ? M_GetSetParam_xValue(&stParam) : (float)M_GetSetParam_lValue(&stParam));
@@ -3432,8 +3432,8 @@ struct tdstNodeInterpret_ *fn_p_stSetMaximalValues(struct HIE_tdstSuperObject_ *
 	IPT_fn_vGetJoystickAxesForPadNumber(ucPadNumber, &hJoystickAxeX, &hJoystickAxeY);
 	IPT_fn_vGetMinMaxAxeXForPadNumber(ucPadNumber, &cJoystickXmin, &cJoystickXmax);
 	IPT_fn_vGetMinMaxAxeYForPadNumber(ucPadNumber, &cJoystickYmin, &cJoystickYmax);
-	lX = hJoystickAxeX != NULL ? (long)IPT_fn_xGetAnalogicValue(hJoystickAxeX) : 0;
-	lY = hJoystickAxeY != NULL ? (long)IPT_fn_xGetAnalogicValue(hJoystickAxeY) : 0;
+	lX = hJoystickAxeX != NULL ? (int)IPT_fn_xGetAnalogicValue(hJoystickAxeX) : 0;
+	lY = hJoystickAxeY != NULL ? (int)IPT_fn_xGetAnalogicValue(hJoystickAxeY) : 0;
 	if ((short)lY > cJoystickYmax)
 		cJoystickYmax = (signed char)lY;
 	else if ((short)lY < cJoystickYmin)
@@ -3520,7 +3520,7 @@ struct tdstNodeInterpret_* fn_p_stSetBooleanInArray(struct HIE_tdstSuperObject_*
 	struct tdstGetSetParam_			stParam;
 	enum tdeProcedureId_		eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 	unsigned char				ucArrayId;
-	unsigned long				ulIndex;
+	unsigned int				ulIndex;
 	ACP_tdxBool					bState;
 	struct AI_tdstMind_ *				p_stMind;
 
@@ -3537,8 +3537,8 @@ struct tdstNodeInterpret_* fn_p_stSetBooleanInArray(struct HIE_tdstSuperObject_*
 	{
 	case eProc_SetBooleanInArray:
 		{
-			unsigned long	ulPos		= (ulIndex >> 5);
-			unsigned long	ulBit		= (ulIndex & 31);
+			unsigned int	ulPos		= (ulIndex >> 5);
+			unsigned int	ulBit		= (ulIndex & 31);
 
 			if( fn_ucGetDsgVar(ucArrayId , (unsigned char)ulPos , p_stMind , &stParam) == C_VALID_GET )
 			{
@@ -3614,7 +3614,7 @@ struct tdstNodeInterpret_* fn_p_stTemporalChangeSighting(struct HIE_tdstSuperObj
 	MTH_tdxReal xValue;
 	MTH_tdxReal xScalar;
 	MS_tdxHandleToDynam hDynam;
-	unsigned long ulCurrentBits;
+	unsigned int ulCurrentBits;
 	POS_tdxHandleToPosition hMatrix;
 	struct MTH3D_tdstVector_ stTmpV0;
 	struct MTH3D_tdstVector_ stT;

@@ -4,11 +4,11 @@
 #include "GLI/GLI_BigGlobals.h"
 #include "GLI/proj.h"
 
-void GLI_xSerialProjection(struct GLI_tdstCamera_ *p_stCam, long lNbOfVertex, struct GLI_tdstAligned3DVector_ *p_stSource, struct GLI_tdstAligned2DVector_ *p_stDest)
+void GLI_xSerialProjection(struct GLI_tdstCamera_ *p_stCam, int lNbOfVertex, struct GLI_tdstAligned3DVector_ *p_stSource, struct GLI_tdstAligned2DVector_ *p_stDest)
 {
     struct GLI_tdstAligned2DVector_ *p_stLast;
     MTH_tdxReal xInter;
-    long lIndex;
+    int lIndex;
 
     p_stLast = p_stDest + lNbOfVertex;
     switch (p_stCam->lCameraMode)

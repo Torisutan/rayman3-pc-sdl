@@ -199,7 +199,7 @@ struct _stMenuPause {
     MTH_tdxReal xVmsParameter;
     char* pszVmsString;
     char szVmsStringToDraw[256];
-    long lVmsPad;
+    int lVmsPad;
     int iPadStringNumber;
     struct MTH3D_tdstVector_ stPadPosition;
     MTH_tdxReal xPadParameterInit;

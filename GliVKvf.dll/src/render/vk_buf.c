@@ -14,12 +14,12 @@ struct GLI_VK_tdstPart_
 struct GLI_tdstDriverBuffer_
 {
     struct GLI_tdstDriverBuffer_ *p_stNext, *p_stPrevious;
-    unsigned long ulSize;
+    unsigned int ulSize;
     VkBufferUsageFlags ulUsage;
     struct GLI_VK_tdstPart_ *d_stParts;         /* one when there is p_ucCopy */
-    unsigned long ulNbParts, ulPart;
+    unsigned int ulNbParts, ulPart;
     unsigned char *p_ucCopy;
-    unsigned long ulChangedBegin, ulChangedEnd; /* of p_ucCopy, not sent yet; end 0: nothing */
+    unsigned int ulChangedBegin, ulChangedEnd; /* of p_ucCopy, not sent yet; end 0: nothing */
 };
 
 static struct GLI_tdstDriverBuffer_ *gs_p_stBuffers;
@@ -40,7 +40,7 @@ static ACP_tdxBool fn_bAddPart(struct GLI_tdstDriverBuffer_ *p_stBuffer)
     return TRUE;
 }
 
-static struct GLI_tdstDriverBuffer_ *fn_p_stCreateBuffer(unsigned long ulSize, VkBufferUsageFlags ulUsage, ACP_tdxBool bCanBeRead)
+static struct GLI_tdstDriverBuffer_ *fn_p_stCreateBuffer(unsigned int ulSize, VkBufferUsageFlags ulUsage, ACP_tdxBool bCanBeRead)
 {
     struct GLI_tdstDriverBuffer_ *p_stBuffer = (struct GLI_tdstDriverBuffer_ *)SDL_calloc(1, sizeof(struct GLI_tdstDriverBuffer_));
 
@@ -62,19 +62,19 @@ static struct GLI_tdstDriverBuffer_ *fn_p_stCreateBuffer(unsigned long ulSize, V
     return p_stBuffer;
 }
 
-struct GLI_tdstDriverBuffer_ *GLI_VK_fn_p_stCreateVertexBuffer(unsigned long ulSize, unsigned long ulFormat, ACP_tdxBool bCanBeRead)
+struct GLI_tdstDriverBuffer_ *GLI_VK_fn_p_stCreateVertexBuffer(unsigned int ulSize, unsigned int ulFormat, ACP_tdxBool bCanBeRead)
 {
     return fn_p_stCreateBuffer(ulSize, VK_BUFFER_USAGE_VERTEX_BUFFER_BIT, bCanBeRead);
 }
 
-struct GLI_tdstDriverBuffer_ *GLI_VK_fn_p_stCreateIndexBuffer(unsigned long ulSize, ACP_tdxBool bCanBeRead)
+struct GLI_tdstDriverBuffer_ *GLI_VK_fn_p_stCreateIndexBuffer(unsigned int ulSize, ACP_tdxBool bCanBeRead)
 {
     return fn_p_stCreateBuffer(ulSize, VK_BUFFER_USAGE_INDEX_BUFFER_BIT, bCanBeRead);
 }
 
 static void fn_vReleaseParts(struct GLI_tdstDriverBuffer_ *p_stBuffer)
 {
-    unsigned long i;
+    unsigned int i;
 
     for (i = 0; i < p_stBuffer->ulNbParts; i++)
         GLI_VK_fn_vReleaseBuffer(&p_stBuffer->d_stParts[i].stBuffer);
@@ -116,7 +116,7 @@ VkBuffer GLI_VK_fn_hUseBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer)
     return p_stPart->stBuffer.hBuffer;
 }
 
-unsigned long GLI_VK_fn_ulGetBufferSize(struct GLI_tdstDriverBuffer_ *p_stBuffer)
+unsigned int GLI_VK_fn_ulGetBufferSize(struct GLI_tdstDriverBuffer_ *p_stBuffer)
 {
     return p_stBuffer->ulSize;
 }
@@ -125,7 +125,7 @@ unsigned long GLI_VK_fn_ulGetBufferSize(struct GLI_tdstDriverBuffer_ *p_stBuffer
 static ACP_tdxBool fn_bTakeFreePart(struct GLI_tdstDriverBuffer_ *p_stBuffer)
 {
     static uint64_t s_ulFinished;
-    unsigned long i, ulPart;
+    unsigned int i, ulPart;
     int iTry;
 
     /* asking the card only when what is known does not do */
@@ -146,9 +146,9 @@ static ACP_tdxBool fn_bTakeFreePart(struct GLI_tdstDriverBuffer_ *p_stBuffer)
     return fn_bAddPart(p_stBuffer);
 }
 
-void *GLI_VK_fn_p_vLockBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned long ulOffset, unsigned long ulSize, enum GLI_tdeLock_ eLock)
+void *GLI_VK_fn_p_vLockBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned int ulOffset, unsigned int ulSize, enum GLI_tdeLock_ eLock)
 {
-    unsigned long ulPart;
+    unsigned int ulPart;
 
     if (ulOffset >= p_stBuffer->ulSize || p_stBuffer->ulNbParts == 0)
         return NULL;

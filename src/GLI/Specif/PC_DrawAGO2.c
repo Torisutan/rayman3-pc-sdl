@@ -60,7 +60,7 @@ void GLI_v_StopDrawingRain(struct GLD_tdstViewportAttributes_ *pViewport)
         GLI_g_p_stDriver->bUnlockBuffer(GLI_g_p_stQuadVertexBuffer);
 }
 
-long GLI_xRefreshAnimatedTextureIfNeeded(ACP_tdxHandleOfMaterial hMaterial)
+int GLI_xRefreshAnimatedTextureIfNeeded(ACP_tdxHandleOfMaterial hMaterial)
 {
     if (hMaterial != NULL && hMaterial->uwNumberOfDisplayNode > 1)
     {
@@ -96,8 +96,8 @@ void GLI_vDisplaySerialParticleRain(struct GLD_tdstViewportAttributes_ *pViewpor
     MTH_tdxReal xAxisXX, xAxisXY, xAxisXZ;
     MTH_tdxReal xAxisZX, xAxisZY, xAxisZZ;
     MTH_tdxReal xX, xY, xZ;
-    unsigned long ulColor;
-    long i;
+    unsigned int ulColor;
+    int i;
 
     GLI_BIG_GLOBALS->hCurrentMaterial = pMaterial;
     GLI_vSetMaterialStatesOfWorldSprites();
@@ -121,7 +121,7 @@ void GLI_vDisplaySerialParticleRain(struct GLD_tdstViewportAttributes_ *pViewpor
     {
         if (!pParticleArray->Flags)
         {
-            ulColor = ((unsigned long)(unsigned char)(MTH_tdllInteger)pParticleArray->xTransparency << 24) | 0xffffff;
+            ulColor = ((unsigned int)(unsigned char)(MTH_tdllInteger)pParticleArray->xTransparency << 24) | 0xffffff;
             xX = pParticleArray->Position.xX;
             xY = pParticleArray->Position.xY;
             xZ = pParticleArray->Position.xZ;
@@ -174,8 +174,8 @@ void GLI_vDisplaySerialFlow(struct GLD_tdstViewportAttributes_ *pViewport, struc
     MTH_tdxReal xAxisXX, xAxisXY, xAxisXZ;
     MTH_tdxReal xAxisZX, xAxisZY, xAxisZZ;
     MTH_tdxReal xX, xY, xZ;
-    unsigned long ulColor;
-    long i;
+    unsigned int ulColor;
+    int i;
 
     GLI_BIG_GLOBALS->hCurrentMaterial = pMaterial;
     GLI_vSetMaterialStatesOfWorldSprites();
@@ -192,7 +192,7 @@ void GLI_vDisplaySerialFlow(struct GLD_tdstViewportAttributes_ *pViewport, struc
         {
             if (!pParticleArray->Flags)
             {
-                ulColor = ((unsigned long)(unsigned char)(MTH_tdllInteger)pParticleArray->xTransparency << 24) | 0xffffff;
+                ulColor = ((unsigned int)(unsigned char)(MTH_tdllInteger)pParticleArray->xTransparency << 24) | 0xffffff;
                 xX = pParticleArray->Position.xX;
                 xY = pParticleArray->Position.xY;
                 xZ = pParticleArray->Position.xZ;
@@ -256,9 +256,9 @@ void GLI_v_DisplayLightning(struct GLD_tdstViewportAttributes_ *pViewport, struc
     struct GLI_tdstMatrix_ stMatrix;
     struct MAT_tdstTransformation_ InvertedCam;
     struct MTH3D_tdstVector_ Pos2, Direction, Direction2, Pos1, DirectionStep, PosCurrent, Pos3;
-    unsigned long ulColor, ulBranchColor;
+    unsigned int ulColor, ulBranchColor;
     MTH_tdxReal xAlpha, xLength, Length;
-    long i;
+    int i;
 
     stMatrix.a4_a4_x[0][1] = stMatrix.a4_a4_x[0][2] = stMatrix.a4_a4_x[0][3] = stMatrix.a4_a4_x[1][0] = stMatrix.a4_a4_x[1][2] = stMatrix.a4_a4_x[1][3] = 0.0f;
     stMatrix.a4_a4_x[2][0] = stMatrix.a4_a4_x[2][1] = stMatrix.a4_a4_x[2][3] = stMatrix.a4_a4_x[3][0] = stMatrix.a4_a4_x[3][1] = stMatrix.a4_a4_x[3][2] = 0.0f;
@@ -292,8 +292,8 @@ void GLI_v_DisplayLightning(struct GLD_tdstViewportAttributes_ *pViewport, struc
     MTH3D_M_vCopyVector(&PosCurrent, pSource);
     xAlpha = FLOAT_RANGED_RANDOM(0.0f, 255.0f);
     GLI_BIG_GLOBALS->xGlobalAlpha = xAlpha * (1.0f / 255.0f);
-    ulColor = ((unsigned long)(unsigned char)(MTH_tdllInteger)xAlpha << 24) | 0xffffff;
-    ulBranchColor = ((unsigned long)(unsigned char)(MTH_tdllInteger)(xAlpha * 0.1f) << 24) | 0xffffff;
+    ulColor = ((unsigned int)(unsigned char)(MTH_tdllInteger)xAlpha << 24) | 0xffffff;
+    ulBranchColor = ((unsigned int)(unsigned char)(MTH_tdllInteger)(xAlpha * 0.1f) << 24) | 0xffffff;
     for (i = 0; i < 7; i++)
     {
         MTH3D_M_vAddVector(&Pos2, &PosCurrent, &DirectionStep);
@@ -399,8 +399,8 @@ void GLI_vDisplaySerialLeaves(struct GLD_tdstViewportAttributes_ *pViewport, str
     MTH_tdxReal xV1X, xV1Y, xV1Z;
     MTH_tdxReal xV2X, xV2Y, xV2Z;
     MTH_tdxReal xX, xY, xZ;
-    unsigned long ulColor;
-    long i;
+    unsigned int ulColor;
+    int i;
 
     GLI_BIG_GLOBALS->hCurrentMaterial = pMaterial;
     GLI_vSetMaterialStatesOfWorldSprites();
@@ -408,7 +408,7 @@ void GLI_vDisplaySerialLeaves(struct GLD_tdstViewportAttributes_ *pViewport, str
     {
         if (!pParticleArray->Flags)
         {
-            ulColor = ((unsigned long)(unsigned char)(MTH_tdllInteger)pParticleArray->xTransparency << 24) | 0xffffff;
+            ulColor = ((unsigned int)(unsigned char)(MTH_tdllInteger)pParticleArray->xTransparency << 24) | 0xffffff;
             xX = pParticleArray->Position.xX;
             xY = pParticleArray->Position.xY;
             xZ = pParticleArray->Position.xZ;

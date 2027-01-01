@@ -55,7 +55,7 @@ int SND_fn_iCloseFile(FILE *p_File)
     return fclose(p_File);
 }
 
-int SND_fn_iSeekFile(FILE *p_File, long lOffset, int iFrom)
+int SND_fn_iSeekFile(FILE *p_File, int lOffset, int iFrom)
 {
     fseek(p_File, lOffset, iFrom);
     return ftell(p_File);

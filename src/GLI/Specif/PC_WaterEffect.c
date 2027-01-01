@@ -28,26 +28,26 @@ ACP_tdxBool                      GLI_g_bWaterEffectIsInitialized;
 struct GLI_tdstDriverTexture_ *GLI_g_a2_p_stWaterTextures[2];
 struct GLI_tdstDriverBuffer_ *GLI_g_p_stWaterVertexBuffer;
 struct GLI_tdstDriverBuffer_ *GLI_g_p_stWaterIndexBuffer;
-unsigned long             GLI_g_ulRandomWaterImpulses;
-unsigned long             GLI_g_ulNbRandomWaterImpulses;
-unsigned long             GLI_g_ulWaterEffectStage;
+unsigned int             GLI_g_ulRandomWaterImpulses;
+unsigned int             GLI_g_ulNbRandomWaterImpulses;
+unsigned int             GLI_g_ulWaterEffectStage;
 struct GLI_tdstDriverTexture_ *GLI_g_p_stCurrentWaterTexture;
 struct GLI_tdstDriverTexture_ *GLI_g_p_stNextWaterTexture;
-unsigned long             GLI_g_ulNbWaterVertices;
-unsigned long             GLI_g_ulNbWaterPrimitives;
+unsigned int             GLI_g_ulNbWaterVertices;
+unsigned int             GLI_g_ulNbWaterPrimitives;
 enum GLI_tdePrimitive_    GLI_g_eWaterPrimitive;
-long                      GLI_g_lCurrentWaterTexture;
+int                      GLI_g_lCurrentWaterTexture;
 void                     *GLI_g_p_vNextWaterHeights;
 void                     *GLI_g_p_vCurrentWaterHeights;
 signed char              *GLI_g_d_cFirstWaterHeights;
 signed char              *GLI_g_d_cSecondWaterHeights;
-unsigned long             GLI_g_ulWaterTextureSize = 256;
-unsigned long             GLI_g_ulFirstLineOfSecondWaterHalf = 127;
+unsigned int             GLI_g_ulWaterTextureSize = 256;
+unsigned int             GLI_g_ulFirstLineOfSecondWaterHalf = 127;
 
 struct MTH3D_tdstVector_ GLI_g_stWaterMin;
 struct MTH3D_tdstVector_ GLI_g_stWaterMax;
 
-void GLI_vSetWaterEffectSize(unsigned long ulSize)
+void GLI_vSetWaterEffectSize(unsigned int ulSize)
 {
     GLI_g_ulWaterTextureSize = ulSize;
     GLI_g_ulFirstLineOfSecondWaterHalf = ulSize / 2 - 1;
@@ -66,10 +66,10 @@ ACP_tdxBool GLI_bIsWaterEffectSupported(const struct GLI_tdstDriverCaps_ *p_stCa
 ACP_tdxBool GLI_bInitWaterEffect(void)
 {
     struct GLI_tdstPaletteColor_ a_stLight[GLI_C_ulNbColorsOfPalette], a_stDark[GLI_C_ulNbColorsOfPalette];
-    long           i;
-    long           lPitch;
+    int           i;
+    int           lPitch;
     unsigned char  ucColor;
-    unsigned long  ulPixel;
+    unsigned int  ulPixel;
 
     if (GLI_g_bWaterEffectIsInitialized)
         return TRUE;
@@ -139,10 +139,10 @@ void GLI_vReleaseWaterEffect(void)
     GLI_g_bWaterEffectIsCreated = FALSE;
 }
 
-void GLI_vCreateWaterEffect(unsigned long ulFVF, MTH_tdxReal *p_xSource, enum GLI_tdePrimitive_ ePrimitive, unsigned long ulNbVertices, unsigned long ulNbPrimitives, struct GLI_tdstDriverBuffer_ *p_stIndexBuffer)
+void GLI_vCreateWaterEffect(unsigned int ulFVF, MTH_tdxReal *p_xSource, enum GLI_tdePrimitive_ ePrimitive, unsigned int ulNbVertices, unsigned int ulNbPrimitives, struct GLI_tdstDriverBuffer_ *p_stIndexBuffer)
 {
     struct GLI_tdstSpriteVertex_ *p_stVertex;
-    unsigned long i, j;
+    unsigned int i, j;
 
     if (GLI_g_p_stWaterVertexBuffer == NULL)
     {
@@ -198,7 +198,7 @@ void GLI_vCreateWaterEffect(unsigned long ulFVF, MTH_tdxReal *p_xSource, enum GL
 
 void GLI_vLockWaterTextures(void)
 {
-    long lPitch;
+    int lPitch;
 
     if (GLI_g_p_vCurrentWaterHeights == NULL)
     {
@@ -219,15 +219,15 @@ void GLI_vUnlockWaterTextures(void)
 
 void GLI_vGenerateWaterImpulse(struct MTH3D_tdstVector_ *p_stPosition)
 {
-    unsigned long ulX, ulY;
+    unsigned int ulX, ulY;
     float fSize;
 
     if (GLI_g_bWaterEffectIsCreated && GLI_bInitWaterEffect())
     {
         GLI_vLockWaterTextures();
         fSize = (float)GLI_g_ulWaterTextureSize;
-        ulX = (unsigned long)(MTH_tdllInteger)((p_stPosition->xX - GLI_g_stWaterMin.xX) / (GLI_g_stWaterMax.xX - GLI_g_stWaterMin.xX) * fSize);
-        ulY = (unsigned long)(MTH_tdllInteger)((p_stPosition->xY - GLI_g_stWaterMin.xY) / (GLI_g_stWaterMax.xY - GLI_g_stWaterMin.xY) * fSize);
+        ulX = (unsigned int)(MTH_tdllInteger)((p_stPosition->xX - GLI_g_stWaterMin.xX) / (GLI_g_stWaterMax.xX - GLI_g_stWaterMin.xX) * fSize);
+        ulY = (unsigned int)(MTH_tdllInteger)((p_stPosition->xY - GLI_g_stWaterMin.xY) / (GLI_g_stWaterMax.xY - GLI_g_stWaterMin.xY) * fSize);
         if (ulX >= 5 && ulX < GLI_g_ulWaterTextureSize - 5 && ulY >= 5 && ulY < GLI_g_ulWaterTextureSize - 5)
             ((signed char *)GLI_g_p_vNextWaterHeights)[ulY * GLI_g_ulWaterTextureSize + ulX] = (signed char)(GLI_M_fRandom() * 112.0f + 48.0f);
     }
@@ -235,28 +235,28 @@ void GLI_vGenerateWaterImpulse(struct MTH3D_tdstVector_ *p_stPosition)
 
 void GLI_vGenerateRandomWaterImpulse(void)
 {
-    unsigned long ulX, ulY;
+    unsigned int ulX, ulY;
 
     if (GLI_g_bWaterEffectIsCreated && GLI_bInitWaterEffect())
     {
         GLI_vLockWaterTextures();
-        ulX = (unsigned long)(MTH_tdllInteger)(GLI_M_fRandom() * (GLI_g_ulWaterTextureSize - 1));
-        ulY = (unsigned long)(MTH_tdllInteger)(GLI_M_fRandom() * (GLI_g_ulWaterTextureSize - 1));
+        ulX = (unsigned int)(MTH_tdllInteger)(GLI_M_fRandom() * (GLI_g_ulWaterTextureSize - 1));
+        ulY = (unsigned int)(MTH_tdllInteger)(GLI_M_fRandom() * (GLI_g_ulWaterTextureSize - 1));
         ((signed char *)GLI_g_p_vNextWaterHeights)[ulY * GLI_g_ulWaterTextureSize + ulX] = (signed char)(GLI_M_fRandom() * 112.0f + 48.0f);
     }
 }
 
-void GLI_vSetRandomWaterImpulses(unsigned long ulActive, unsigned long ulNbImpulses)
+void GLI_vSetRandomWaterImpulses(unsigned int ulActive, unsigned int ulNbImpulses)
 {
     GLI_g_ulRandomWaterImpulses = ulActive;
     GLI_g_ulNbRandomWaterImpulses = ulNbImpulses;
 }
 
-void GLI_vGenerateWaterSplash(struct MTH3D_tdstVector_ *p_stPosition, float fRadius, unsigned long ulNbImpulses)
+void GLI_vGenerateWaterSplash(struct MTH3D_tdstVector_ *p_stPosition, float fRadius, unsigned int ulNbImpulses)
 {
     struct MTH3D_tdstVector_ stImpulse;
     float fSqrDist;
-    unsigned long i;
+    unsigned int i;
 
     if (GLI_g_bWaterEffectIsCreated && fRadius != 0.0f)
     {
@@ -280,9 +280,9 @@ void GLI_vGenerateWaterSplash(struct MTH3D_tdstVector_ *p_stPosition, float fRad
     }
 }
 
-unsigned long GLI_g_ulWaterHalf = 0;
+unsigned int GLI_g_ulWaterHalf = 0;
 
-static signed char GLI_cClampWaterHeight(long lValue)
+static signed char GLI_cClampWaterHeight(int lValue)
 {
     return (signed char)(lValue < -128 ? -128 : lValue > 127 ? 127 : lValue);
 }
@@ -290,8 +290,8 @@ static signed char GLI_cClampWaterHeight(long lValue)
 void GLI_vComputeWaterEffect(void)
 {
     signed char *p_cHeight, *p_cNext;
-    unsigned long ulMask, ulTexel, i, ulNb;
-    long lUp, lDown, lLeft, lRight, lValue;
+    unsigned int ulMask, ulTexel, i, ulNb;
+    int lUp, lDown, lLeft, lRight, lValue;
 
     if (!GLI_g_bWaterEffectIsCreated || !GLI_bInitWaterEffect())
         return;
@@ -312,11 +312,11 @@ void GLI_vComputeWaterEffect(void)
     for (ulTexel = 0; ulTexel < ulNb; ulTexel++)
     {
 
-        i = ulTexel & ~7UL;
+        i = ulTexel & ~7U;
         lUp = p_cHeight[((i - GLI_g_ulWaterTextureSize) & ulMask) + (ulTexel & 7)] >> 1;
         lDown = p_cHeight[((i + GLI_g_ulWaterTextureSize) & ulMask) + (ulTexel & 7)] >> 1;
-        lLeft = p_cHeight[(long)ulTexel - 1] >> 1;
-        lRight = p_cHeight[(long)ulTexel + 1] >> 1;
+        lLeft = p_cHeight[(int)ulTexel - 1] >> 1;
+        lRight = p_cHeight[(int)ulTexel + 1] >> 1;
         lValue = GLI_cClampWaterHeight(lUp + lDown);
         lValue = GLI_cClampWaterHeight(lValue + lLeft);
         lValue = GLI_cClampWaterHeight(lValue + lRight);
@@ -384,11 +384,11 @@ void GLI_vDrawWaterCircles(void)
     }
 }
 
-long GLI_lIsWaterEffectElement(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
+int GLI_lIsWaterEffectElement(struct GEO_tdstElementIndexedTriangles_ *p_stElement)
 {
     ACP_tdxHandleOfMaterial hMaterial = p_stElement->hVisualMaterial;
     ACP_tdxBool bFound = FALSE;
-    unsigned long i;
+    unsigned int i;
     char *p_szName;
 
     for (i = 0; i < 4; i++)

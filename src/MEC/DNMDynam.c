@@ -26,7 +26,7 @@
 void __cdecl DNM_fn_vDynamicsInitDefault(struct DNM_stDynamics *_p_stDynamic)
 {
     struct DNM_stReport *p_stReport = NULL;
-    unsigned long   ulEndFlags = 0;
+    unsigned int   ulEndFlags = 0;
 
     memset(&g_stReport, 0, sizeof(struct DNM_stMecReport));
 

@@ -17,7 +17,7 @@ struct tdstNodeInterpret_* fn_p_stDistanceFunction(struct HIE_tdstSuperObject_* 
 struct tdstNodeInterpret_* fn_p_stDistanceToPerso(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 struct tdstNodeInterpret_* fn_p_stDistanceToPersoCenter(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 struct tdstNodeInterpret_* fn_p_stDummyFunction(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
-struct tdstNodeInterpret_* fn_p_stEvalRedOrGreenOrBlueOrAlpha(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * lValue);
+struct tdstNodeInterpret_* fn_p_stEvalRedOrGreenOrBlueOrAlpha(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int * lValue);
 struct tdstNodeInterpret_* fn_p_stFFBFunctions(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 struct tdstNodeInterpret_* fn_p_stGameMaterialFunction(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);
 struct tdstNodeInterpret_* fn_p_stGetFrameLength(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue);

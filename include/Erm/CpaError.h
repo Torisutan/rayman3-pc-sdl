@@ -50,7 +50,7 @@ extern void (*p_fn_ExitAppliCallBack)(void);
 { \
     stMyLastErrorInfo.uwLastErr = (uwErrNum); \
     stMyLastErrorInfo.ucLastFailedModuleId = (ucModuleId); \
-    Erm_M_DebugAffect(stMyLastErrorInfo.lDebugData, (long)lMyDebugData); \
+    Erm_M_DebugAffect(stMyLastErrorInfo.lDebugData, (int)lMyDebugData); \
     Erm_M_AffectUlChannelId(stMyLastErrorInfo.ulChannelId, ulMyChannelId); \
 }
 #define Erm_M_AffectUlChannelId(A, B) ((A) = (B))
@@ -78,7 +78,7 @@ extern void (*p_fn_ExitAppliCallBack)(void);
 #define Erm_M_szGetLastErrorString(A) ""
 #define Erm_M_uwCheckError(ModuleName, ulChannelId) Erm_fn_uwCheckError(g_uc## ModuleName ##ModuleId, ulChannelId)
 
-unsigned short Erm_fn_uwCheckError(unsigned char ucModuleId, unsigned long ulChannelId);
+unsigned short Erm_fn_uwCheckError(unsigned char ucModuleId, unsigned int ulChannelId);
 
 extern char Erm_g_szQuitText[64];
 extern char Erm_g_szQuitButton[64];

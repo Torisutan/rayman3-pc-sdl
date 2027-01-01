@@ -115,7 +115,7 @@ void GEO_xComputeIndexUsedByElements(struct GEO_tdstGeometricObject_ *p_stObj)
 {
     struct GEO_tdstElementIndexedTriangles_ *p_stLocalElement;
     ACP_tdxIndex  xIndex, xTriangleIndex;
-    unsigned long xObjIndex, xIndexCounter;
+    unsigned int xObjIndex, xIndexCounter;
     unsigned char aDEF_ulCountBuffer[(C_lMaxVertexPerObject + 7) >> 3];
 
     if (p_stObj->xNbPoints > C_lMaxVertexPerObject)
@@ -142,7 +142,7 @@ void GEO_xComputeIndexUsedByElements(struct GEO_tdstGeometricObject_ *p_stObj)
             }
 
             p_stLocalElement->xNumberOfIndexsUsed = 0;
-            for (xObjIndex = 0; xObjIndex < (((unsigned long)p_stObj->xNbPoints) + 7) >> 3; xObjIndex++) {
+            for (xObjIndex = 0; xObjIndex < (((unsigned int)p_stObj->xNbPoints) + 7) >> 3; xObjIndex++) {
                 if (aDEF_ulCountBuffer[xObjIndex] & 0x01) p_stLocalElement->xNumberOfIndexsUsed++;
                 if (aDEF_ulCountBuffer[xObjIndex] & 0x02) p_stLocalElement->xNumberOfIndexsUsed++;
                 if (aDEF_ulCountBuffer[xObjIndex] & 0x04) p_stLocalElement->xNumberOfIndexsUsed++;
@@ -156,7 +156,7 @@ void GEO_xComputeIndexUsedByElements(struct GEO_tdstGeometricObject_ *p_stObj)
             p_stLocalElement->d_stListOfIndexUsedByThisElement = (ACP_tdxIndex *)HMU_fn_p_vMalloc(sizeof(ACP_tdxIndex) * p_stLocalElement->xNumberOfIndexsUsed, 0);
 
             xIndexCounter = 0;
-            for (xObjIndex = 0; xObjIndex < (((unsigned long)p_stObj->xNbPoints) + 7) >> 3; xObjIndex++) {
+            for (xObjIndex = 0; xObjIndex < (((unsigned int)p_stObj->xNbPoints) + 7) >> 3; xObjIndex++) {
                 if (aDEF_ulCountBuffer[xObjIndex] & 0x01) p_stLocalElement->d_stListOfIndexUsedByThisElement[xIndexCounter++] = (ACP_tdxIndex)(xObjIndex*8 + 0);
                 if (aDEF_ulCountBuffer[xObjIndex] & 0x02) p_stLocalElement->d_stListOfIndexUsedByThisElement[xIndexCounter++] = (ACP_tdxIndex)(xObjIndex*8 + 1);
                 if (aDEF_ulCountBuffer[xObjIndex] & 0x04) p_stLocalElement->d_stListOfIndexUsedByThisElement[xIndexCounter++] = (ACP_tdxIndex)(xObjIndex*8 + 2);
@@ -291,7 +291,7 @@ unsigned char GEO_vGetFaceSurfaceSpeed(ACP_tdxHandleOfObject hObject, ACP_tdxInd
     struct GEO_tdstElementIndexedTriangles_ *p_stElement;
     struct MTH3D_tdstVector_ *p_vA, *p_vB, *p_vC;
     struct ACP_tdst2DUVValues_ *p_uvA, *p_uvB, *p_uvC;
-    long bScrollMode;
+    int bScrollMode;
     MTH_tdxReal xUSpeed, xVSpeed;
     struct MTH2D_tdstVector_ vNewUV;
     struct GEO_tdstTripledIndex_ *p_stTripled;

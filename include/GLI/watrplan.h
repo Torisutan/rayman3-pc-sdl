@@ -15,7 +15,7 @@ void GLI_fn_SinusEffect_vSetFlag(signed char _cFlag);
 void GLI_fn_SinusEffect_vSetState(signed char _cState);
 void GLI_vSetSinusEffectOnRLIAmp(MTH_tdxReal xRed, MTH_tdxReal xGreen, MTH_tdxReal xBlue);
 void GLI_vSetSinusEffectOnRLIBase(MTH_tdxReal xRed, MTH_tdxReal xGreen, MTH_tdxReal xBlue);
-void GLI_vUpdateEffectData(unsigned long _ulDeltaT);
+void GLI_vUpdateEffectData(unsigned int _ulDeltaT);
 void GLI_vInitWaterplaneModule(void);
 signed char GLI_fn_SinusEffect_cIsSecondViewportAffected(void);
 signed char GLI_fn_SinusEffect_vGetState(void);
@@ -32,7 +32,7 @@ enum tdeSinusEffectSwitch_ {
 #define C_SinusEffect_cUseZFactor			2
 
 struct GLD_tdstViewportAttributes_;
-void __cdecl GLI_fn_SinusEffect_vSetFreq(long _lXFreq, long _lYFreq, long _lZFreq);
+void __cdecl GLI_fn_SinusEffect_vSetFreq(int _lXFreq, int _lYFreq, int _lZFreq);
 void GLI_vApplySinusToVertexAndNormal(struct MTH3D_tdstVector_ *p_stOut, struct MTH3D_tdstVector_ *p_stIn, struct MTH3D_tdstVector_ *p_stNormal);
 void GLI_vApplySinusToVertexWithFactor(struct MTH3D_tdstVector_ *p_stOut, struct MTH3D_tdstVector_ *p_stIn, MTH_tdxReal xFactor);
 void GLI_vComputeSinusNormal(struct MTH3D_tdstVector_ *p_stIn, struct MTH3D_tdstVector_ *p_stNormal);

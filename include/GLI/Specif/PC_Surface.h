@@ -11,21 +11,21 @@ struct GLI_tdstPicture_;
 #define GLI_C_lSizeOfBlitTexture 512
 
 /* 16 bits per pixel or 32; black */
-struct GLI_tdstPicture_ *GLI_fn_p_stCreatePicture(unsigned long ulWidth, unsigned long ulHeight, unsigned char ucBitsPerPixelWanted);
+struct GLI_tdstPicture_ *GLI_fn_p_stCreatePicture(unsigned int ulWidth, unsigned int ulHeight, unsigned char ucBitsPerPixelWanted);
 void GLI_fn_vFreePicture(struct GLI_tdstPicture_ **pp_stPicture);
 void GLI_fn_vGetPixelFormatOfPicture(const struct GLI_tdstPicture_ *p_stPicture, struct GLD_stPixelFormat *p_stPixelFormat);
 void GLI_vCreateBlitTexture(void);
 void GLI_vReleaseBlitTexture(void);
-unsigned char GLI_ucCreateVideoTexture(struct GLI_tdstDriverTexture_ **pp_stTexture, unsigned long ulWidth, unsigned long ulHeight, unsigned char ucBPP);
+unsigned char GLI_ucCreateVideoTexture(struct GLI_tdstDriverTexture_ **pp_stTexture, unsigned int ulWidth, unsigned int ulHeight, unsigned char ucBPP);
 void GLI_vReleaseVideoTexture(struct GLI_tdstDriverTexture_ **pp_stTexture);
-void *GLI_p_vLockVideoTexture(struct GLI_tdstDriverTexture_ *p_stTexture, long *p_lPitch);
+void *GLI_p_vLockVideoTexture(struct GLI_tdstDriverTexture_ *p_stTexture, int *p_lPitch);
 void GLI_vUnlockVideoTexture(struct GLI_tdstDriverTexture_ *p_stTexture, void **pp_vBuffer);
-void GLI_vDrawVideoTexture(struct GLI_tdstDriverTexture_ *p_stTexture, unsigned long ulWidth, unsigned long ulHeight, unsigned long ulLeft, unsigned long ulTop, unsigned long ulRight, unsigned long ulBottom, unsigned long ulFlags);
+void GLI_vDrawVideoTexture(struct GLI_tdstDriverTexture_ *p_stTexture, unsigned int ulWidth, unsigned int ulHeight, unsigned int ulLeft, unsigned int ulTop, unsigned int ulRight, unsigned int ulBottom, unsigned int ulFlags);
 void GLI_vReleaseRenderSurface(void);
-void GLI_vCopy24To32BitsPerPixel(unsigned char *p_ucDst, unsigned char *p_ucSrc, long lWidth, long lHeight);
-ACP_tdxBool GLD_bGetFrontBuffer(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer);
-ACP_tdxBool GLD_bGetReducedBackBuffer(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer);
-long GLI_lComputeSizeOfTexture(signed char cPixelSize, signed char cNumberOfLod, long lHeight, long lWidth);
+void GLI_vCopy24To32BitsPerPixel(unsigned char *p_ucDst, unsigned char *p_ucSrc, int lWidth, int lHeight);
+ACP_tdxBool GLD_bGetFrontBuffer(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned int ulWidth, unsigned int ulHeight, unsigned char *p_ucBuffer);
+ACP_tdxBool GLD_bGetReducedBackBuffer(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned int ulWidth, unsigned int ulHeight, unsigned char *p_ucBuffer);
+int GLI_lComputeSizeOfTexture(signed char cPixelSize, signed char cNumberOfLod, int lHeight, int lWidth);
 
 
 struct GLI_tdstTexture_;

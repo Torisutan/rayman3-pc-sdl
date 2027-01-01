@@ -231,11 +231,11 @@ static unsigned int uiSeed;
     X(fn_vTurnMatrixY, "ra", fn_vTurnMatrixY(v, v[21])) \
     X(fn_vTurnMatrixZ, "ra", fn_vTurnMatrixZ(v, v[21])) \
     /* the current matrix of a dynamics is at word 51, its flags are words 2 (8: may tilt) and 3 */ \
-    X(MEC_vTurnAroundZAxis, "...................................................ra", (((long *)v)[2] = lRecord & 8, MEC_vTurnAroundZAxis(v, v[72]))) \
+    X(MEC_vTurnAroundZAxis, "...................................................ra", (((int *)v)[2] = lRecord & 8, MEC_vTurnAroundZAxis(v, v[72]))) \
     X(GLI_vSetLightAlphas, ".........tt", GLI_vSetLightAlphas(v, v[9], v[10])) \
     /* a device, at word 4 a viewport, at 32 a camera of mode 103 */ \
     X(GLI_xAdjustCameraToViewport2, "..tt..ii..........iiii....ii..........................tt", \
-        (((long *)v)[32] = 103, v[2] = v[2] ? v[2] : 1, v[3] = v[3] ? v[3] : 1, GLI_xAdjustCameraToViewport2(v, v + 4, v + 32))) \
+        (((int *)v)[32] = 103, v[2] = v[2] ? v[2] : 1, v[3] = v[3] ? v[3] : 1, GLI_xAdjustCameraToViewport2(v, v + 4, v + 32))) \
     /* a material, its four texture stages of 18 words from word 26 */ \
     X(GLI_vInitMaterialAnimation, "...............................cctt..tt.........cctt..tt.........cctt..tt.........cctt..tt", (GLI_g_stCaps[14] = 60.0f, GLI_vInitMaterialAnimation(v))) \
     X(acos, "u", f = (F)(M_dACos(v[0]) * 57.29578f)) \
@@ -253,9 +253,9 @@ static unsigned int fn_uiRandom(void)
 }
 
 /* a float with an exponent of lMin to lMax - 1, now and then 0 or 1 */
-static unsigned int fn_uiFloat(long lMin, long lMax, int bSign)
+static unsigned int fn_uiFloat(int lMin, int lMax, int bSign)
 {
-    unsigned int uiBits = (unsigned int)(127 + lMin + (long)((fn_uiRandom() >> 4) % (unsigned int)(lMax - lMin))) << 23;
+    unsigned int uiBits = (unsigned int)(127 + lMin + (int)((fn_uiRandom() >> 4) % (unsigned int)(lMax - lMin))) << 23;
     unsigned int uiKind = (fn_uiRandom() >> 5) & 63;
 
     uiBits |= fn_uiRandom() & 0x7FFFFF;
@@ -279,7 +279,7 @@ static void fn_vRotation(unsigned int *p_ui)
 
     for (i = 0; i < 9; i++)
     {
-        long l = p_c[i];
+        int l = p_c[i];
         p_ui[i / 3 * 4 + i % 3] = l < 0 ? a_uiThird[-l] | 0x80000000 : a_uiThird[l];
     }
 }
@@ -354,17 +354,17 @@ static unsigned int fn_uiSum(unsigned int uiSum, unsigned int uiWord)
  * a transformation is its type, four columns of 4 words, the last one the position, and the scale. */
 static void fn_vAvoidBug99(void)
 {
-    if (((long *)v)[21] == 8)       /* the scale along other axes: read from the destination, whose position stays */
+    if (((int *)v)[21] == 8)       /* the scale along other axes: read from the destination, whose position stays */
         memcpy(v + 13, v + 34, 8 * sizeof(F));
 }
 
 /* three of four records compare a transformation with itself, a third of these with another z */
-static void fn_vAvoidBug98(long lRecord)
+static void fn_vAvoidBug98(int lRecord)
 {
-    if (((long *)v)[0] == 8)        /* 99 again, by way of the stack */
-        ((long *)v)[0] = 7;
-    if (((long *)v)[21] == 8)
-        ((long *)v)[21] = 7;
+    if (((int *)v)[0] == 8)        /* 99 again, by way of the stack */
+        ((int *)v)[0] = 7;
+    if (((int *)v)[21] == 8)
+        ((int *)v)[21] = 7;
     v[15] = v[13];                  /* z is compared with x */
     v[36] = v[34];
     if (lRecord & 3)
@@ -374,12 +374,12 @@ static void fn_vAvoidBug98(long lRecord)
 }
 
 /* runs one record; a double result goes into the last words but one, a whole number or a float into the last */
-static unsigned int fn_uiRun(int iForm, long lRecord, int bPrint)
+static unsigned int fn_uiRun(int iForm, int lRecord, int bPrint)
 {
     unsigned int *p_ui = (unsigned int *)v, uiSum = 2166136261U, a2_ui[2];
     double d = 0.0;
     F f = 0.0f;
-    long l = 0;
+    int l = 0;
     int i, k = 0;
 
     uiSeed = ((unsigned int)(iForm + 1) * 7919U + (unsigned int)lRecord * 104729U) & 0xFFFFFFFFU;
@@ -400,7 +400,7 @@ static unsigned int fn_uiRun(int iForm, long lRecord, int bPrint)
     uiSum = fn_uiSum(uiSum, (unsigned int)(unsigned int)i);
     if (bPrint)
     {
-        printf("after, returns %08x%08x %ld %08x\n", a2_ui[1], a2_ui[0], l, i);
+        printf("after, returns %08x%08x %d %08x\n", a2_ui[1], a2_ui[0], l, i);
         for (i = 0; i < NB_WORDS; i++)
             printf("%08x%s", p_ui[i], i % 8 == 7 ? "\n" : " ");
     }
@@ -420,7 +420,7 @@ static void fn_vTable(const char *szName, const F *p_x, int iNb)
 int main(int argc, char **argv)
 {
     int i;
-    long l;
+    int l;
 
 #ifdef RETAIL
     fn_vLoadRetail();

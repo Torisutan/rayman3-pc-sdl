@@ -289,7 +289,7 @@ WP_tdhWayPoint MSWay_fn_hGetWayPointOfPath(MS_tdxHandleToMSWay hWay, int iIndex)
 unsigned int MSWay_fn_ulGetCapsForNextWayPointOfPath(MS_tdxHandleToMSWay hWay, int iIndex)
 {
     int lNbOfElts;
-    unsigned long ulNewCaps;
+    unsigned int ulNewCaps;
     WP_tdhWayPoint hWayPoint2;
     WP_tdhWayPoint hWayPoint1;
 
@@ -346,7 +346,7 @@ int MSWay_fn_lChangeCapsForNextWayPointOfPath(MS_tdxHandleToMSWay hWay, int iInd
 int MSWay_fn_lGetWeightForNextWayPointOfPath(MS_tdxHandleToMSWay hWay, int iIndex)
 {
     int lNbOfElts;
-    long lValue;
+    int lValue;
     WP_tdhWayPoint hWayPoint2;
     WP_tdhWayPoint hWayPoint1;
 

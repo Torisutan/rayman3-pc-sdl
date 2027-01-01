@@ -193,7 +193,7 @@ void fn_RotateVectorByAngle(struct MTH3D_tdstVector_* vector1, MTH_tdxReal xAngl
     }
 }
 
-void fn_CollisionRayCast(HIE_tdxHandleToSuperObject hSender, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode)
+void fn_CollisionRayCast(HIE_tdxHandleToSuperObject hSender, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned int ulMode)
 {
     MTH3D_M_vCopyVector(&g_stCollideParameterPoint, p_vPoint);
     MTH3D_M_vCopyVector(&g_stCollideParameterVector, p_vDirection);

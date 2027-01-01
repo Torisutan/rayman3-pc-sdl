@@ -32,7 +32,7 @@ public:
 struct tdstWaterVertex
 {
     MTH3D_tdstVector_ stPosition;
-    unsigned long     ulColor;
+    unsigned int     ulColor;
 };
 
 class CWaterFx
@@ -40,7 +40,7 @@ class CWaterFx
 public:
     CWaterFx(void);
     ~CWaterFx();
-    unsigned long ComputeColorOfPoint(MTH3D_tdstVector_ *p_stPosition, MTH3D_tdstVector_ *d_stPoints, ISI_tdstColor_ *d_stRLI, unsigned long ulNbPoints);
+    unsigned int ComputeColorOfPoint(MTH3D_tdstVector_ *p_stPosition, MTH3D_tdstVector_ *d_stPoints, ISI_tdstColor_ *d_stRLI, unsigned int ulNbPoints);
     void GenerateWave(MTH3D_tdstVector_ *p_stPosition, float fForce);
     ACP_tdxBool SetRain(MTH3D_tdstVector_ *p_stPosition, ACP_tdxBool bRain, float fForce);
     void MoveWater(MTH3D_tdstVector_ *p_stPosition, MTH3D_tdstVector_ *p_stMove);
@@ -58,11 +58,11 @@ public:
     MTH3D_tdstVector_                 m_stLocalMax;
     float                             m_fStepX;
     float                             m_fStepY;
-    unsigned long                     m_ulNbColumns;
-    unsigned long                     m_ulNbLines;
-    unsigned long                     m_ulNbCellsX;
-    unsigned long                     m_ulNbCellsY;
-    unsigned long                     m_ulCurrent;
+    unsigned int                     m_ulNbColumns;
+    unsigned int                     m_ulNbLines;
+    unsigned int                     m_ulNbCellsX;
+    unsigned int                     m_ulNbCellsY;
+    unsigned int                     m_ulCurrent;
     GLI_tdstMaterial_                *m_hMaterial;
     GEO_tdstElementIndexedTriangles_ *m_hKey;
     GEO_tdstGeometricObject_         *m_p_stObject;
@@ -76,9 +76,9 @@ public:
     MTH3D_tdstVector_                 m_stWaitingPosition;
     float                             m_fWaitingForce;
     ACP_tdxBool                              m_bWaitingRain;
-    unsigned long                     m_ulNbVertices;
-    unsigned long                     m_ulNbPrimitives;
-    unsigned long                     m_ulNbIndices;
+    unsigned int                     m_ulNbVertices;
+    unsigned int                     m_ulNbPrimitives;
+    unsigned int                     m_ulNbIndices;
     struct GLI_tdstDriverBuffer_ *m_p_stVertices;
     struct GLI_tdstDriverBuffer_ *m_p_stWaves;
     struct GLI_tdstDriverBuffer_ *m_p_stIndices;
@@ -105,7 +105,7 @@ public:
     Node *m_pFirst;
 };
 
-unsigned long GLI_g_ulWaterFxVertexShader;
+unsigned int GLI_g_ulWaterFxVertexShader;
 ACP_tdxBool  GLI_g_bWaterFxIsWaiting;
 
 CEffectClock::CEffectClock(void)
@@ -195,7 +195,7 @@ void GLI_vComputeWeightsInTriangle(MTH3D_tdstVector_ *p_stA, MTH3D_tdstVector_ *
     float a3_fAC[3], a3_fAB[3], a3_fPA[3];
     const float *a3_fA = &p_stA->xX, *a3_fB = &p_stB->xX, *a3_fC = &p_stC->xX, *a3_fPoint = &p_stPoint->xX;
     ACP_tdxBool  bAB = FALSE, bAC = FALSE, bBC = FALSE;
-    long  i, j, k, lNb;
+    int  i, j, k, lNb;
     float fDet, fT, fLength, fTotal;
 
     for (k = 0; k < 3; k++)
@@ -305,7 +305,7 @@ void GLI_vComputeWeightsInTriangle(MTH3D_tdstVector_ *p_stA, MTH3D_tdstVector_ *
     p_stWeights->xZ = 0.0f;
 }
 
-unsigned long CWaterFx::ComputeColorOfPoint(MTH3D_tdstVector_ *p_stPosition, MTH3D_tdstVector_ *d_stPoints, ISI_tdstColor_ *d_stRLI, unsigned long ulNbPoints)
+unsigned int CWaterFx::ComputeColorOfPoint(MTH3D_tdstVector_ *p_stPosition, MTH3D_tdstVector_ *d_stPoints, ISI_tdstColor_ *d_stRLI, unsigned int ulNbPoints)
 {
     float                  a3_a4_fColor[3][4];
     float                  a4_fResult[4];
@@ -315,9 +315,9 @@ unsigned long CWaterFx::ComputeColorOfPoint(MTH3D_tdstVector_ *p_stPosition, MTH
     MTH3D_tdstVector_ stEdge1, stEdge2;
     MTH3D_tdstVector_ *p_stA, *p_stB, *p_stC;
     GEO_tdstElementIndexedTriangles_ *p_stElement = m_hKey;
-    unsigned long          ulNbFaces = p_stElement->xNbFaces;
-    unsigned long          i, j, k;
-    long                   lA, lB, lC;
+    unsigned int          ulNbFaces = p_stElement->xNbFaces;
+    unsigned int          i, j, k;
+    int                   lA, lB, lC;
 
     if (d_stRLI == NULL)
         a3_a4_fColor[0][0] = a3_a4_fColor[0][1] = a3_a4_fColor[0][2] = a3_a4_fColor[0][3] =
@@ -391,7 +391,7 @@ unsigned long CWaterFx::ComputeColorOfPoint(MTH3D_tdstVector_ *p_stPosition, MTH
         a4_fResult[1] = stWeights.xX * a3_a4_fColor[0][1] + stWeights.xY * a3_a4_fColor[1][1] + stWeights.xZ * a3_a4_fColor[2][1];
         a4_fResult[2] = stWeights.xX * a3_a4_fColor[0][2] + stWeights.xY * a3_a4_fColor[1][2] + stWeights.xZ * a3_a4_fColor[2][2];
         a4_fResult[3] = stWeights.xX * a3_a4_fColor[0][3] + stWeights.xY * a3_a4_fColor[1][3] + stWeights.xZ * a3_a4_fColor[2][3];
-        return (((((((unsigned long)(MTH_tdllInteger)a4_fResult[3] << 8) | ((unsigned long)(MTH_tdllInteger)a4_fResult[0] & 0xff)) << 8) | ((unsigned long)(MTH_tdllInteger)a4_fResult[1] & 0xff)) << 8) | ((unsigned long)(MTH_tdllInteger)a4_fResult[2] & 0xff));
+        return (((((((unsigned int)(MTH_tdllInteger)a4_fResult[3] << 8) | ((unsigned int)(MTH_tdllInteger)a4_fResult[0] & 0xff)) << 8) | ((unsigned int)(MTH_tdllInteger)a4_fResult[1] & 0xff)) << 8) | ((unsigned int)(MTH_tdllInteger)a4_fResult[2] & 0xff));
     }
     return 0;
 }
@@ -399,7 +399,7 @@ unsigned long CWaterFx::ComputeColorOfPoint(MTH3D_tdstVector_ *p_stPosition, MTH
 void CWaterFx::GenerateWave(MTH3D_tdstVector_ *p_stPosition, float fForce)
 {
     MTH_tdxReal         xX, xY;
-    unsigned long ulPlace, ulNbColumns, ulNbPlaces;
+    unsigned int ulPlace, ulNbColumns, ulNbPlaces;
     float         fMin;
 
     if (!m_bPlaced)
@@ -410,7 +410,7 @@ void CWaterFx::GenerateWave(MTH3D_tdstVector_ *p_stPosition, float fForce)
     {
         ulNbColumns = m_ulNbColumns;
         ulNbPlaces = m_ulNbLines * ulNbColumns;
-        ulPlace = (unsigned long)(MTH_tdllInteger)((xX - m_stMin.xX) / m_fStepX + (float)((unsigned long)(MTH_tdllInteger)((xY - m_stMin.xY) / m_fStepY) * ulNbColumns));
+        ulPlace = (unsigned int)(MTH_tdllInteger)((xX - m_stMin.xX) / m_fStepX + (float)((unsigned int)(MTH_tdllInteger)((xY - m_stMin.xY) / m_fStepY) * ulNbColumns));
         if (ulPlace + ulNbColumns > ulNbPlaces)
             ulPlace = ulNbPlaces - ulNbColumns - 1;
         fMin = -fForce;
@@ -477,7 +477,7 @@ void CWaterFx::CreateWater(void)
     tdstWaterVertex   *p_stVertex;
     unsigned short    *p_uwIndex;
     unsigned short     uwLow, uwHigh, uwLast;
-    unsigned long      ulNbPoints, ulNbIndices, i, j;
+    unsigned int      ulNbPoints, ulNbIndices, i, j;
 
     m_hMaterial = m_hKey->hVisualMaterial;
     ulNbPoints = m_p_stObject->xNbPoints;
@@ -504,8 +504,8 @@ void CWaterFx::CreateWater(void)
     m_stLocalMax.xX = m_stMax.xX;
     m_stLocalMax.xY = m_stMax.xY;
     m_stLocalMax.xZ = m_stMax.xZ;
-    m_ulNbCellsX = (unsigned long)(MTH_tdllInteger)((m_stMax.xX - m_stMin.xX) * (1.0f / 0.65f));
-    m_ulNbCellsY = (unsigned long)(MTH_tdllInteger)((m_stMax.xY - m_stMin.xY) * (1.0f / 0.65f));
+    m_ulNbCellsX = (unsigned int)(MTH_tdllInteger)((m_stMax.xX - m_stMin.xX) * (1.0f / 0.65f));
+    m_ulNbCellsY = (unsigned int)(MTH_tdllInteger)((m_stMax.xY - m_stMin.xY) * (1.0f / 0.65f));
     m_ulNbCellsX = (m_ulNbCellsX + 15) & ~15;
     m_ulNbColumns = m_ulNbCellsX + 1;
     m_ulNbLines = m_ulNbCellsY + 1;
@@ -585,7 +585,7 @@ void CWaterFx::CreateWater(void)
             stPosition.xX = m_stMin.xX;
             for (i = 0; i < m_ulNbColumns; i++)
             {
-                unsigned long ulColor = ComputeColorOfPoint(&stPosition, d_stPoints, d_stRLI, ulNbPoints);
+                unsigned int ulColor = ComputeColorOfPoint(&stPosition, d_stPoints, d_stRLI, ulNbPoints);
                 MTH3D_M_vSetVectorElements(&p_stVertex->stPosition, stPosition.xX, stPosition.xY, stPosition.xZ);
                 p_stVertex->ulColor = ulColor;
                 p_stVertex++;
@@ -604,16 +604,16 @@ void CWaterFx::CreateWater(void)
 
 void CWaterFx::GenerateTrail(MTH3D_tdstVector_ *p_stPosition, float fForce)
 {
-    unsigned long ulNbColumns = m_ulNbColumns;
-    unsigned long ulNbPlaces = m_ulNbLines * ulNbColumns;
+    unsigned int ulNbColumns = m_ulNbColumns;
+    unsigned int ulNbPlaces = m_ulNbLines * ulNbColumns;
     MTH_tdxReal         xX = p_stPosition->xX;
     MTH_tdxReal         xY = p_stPosition->xY;
-    unsigned long ulPlace;
+    unsigned int ulPlace;
     float         fMin;
 
     if (xX < m_stMax.xX && xX > m_stMin.xX && xY < m_stMax.xY && xY > m_stMin.xY && p_stPosition->xZ <= m_stMax.xZ)
     {
-        ulPlace = (unsigned long)(MTH_tdllInteger)((xX - m_stMin.xX) / m_fStepX + (float)((unsigned long)(MTH_tdllInteger)((xY - m_stMin.xY) / m_fStepY) * ulNbColumns));
+        ulPlace = (unsigned int)(MTH_tdllInteger)((xX - m_stMin.xX) / m_fStepX + (float)((unsigned int)(MTH_tdllInteger)((xY - m_stMin.xY) / m_fStepY) * ulNbColumns));
         if (ulPlace + ulNbColumns > ulNbPlaces)
             ulPlace = ulNbPlaces - ulNbColumns - 1;
         if (m_p_stLockedVertices[ulPlace].ulColor & 0xff000000)
@@ -628,17 +628,17 @@ void CWaterFx::GenerateTrail(MTH3D_tdstVector_ *p_stPosition, float fForce)
 
 #define WATER_C_xScale (1.0f / 1024.0f)
 
-static short fn_wSaturate(long lValue)
+static short fn_wSaturate(int lValue)
 {
     return (short)(lValue < -32768 ? -32768 : lValue > 32767 ? 32767 : lValue);
 }
 
 void CWaterFx::ComputeWaves(struct GLI_tdstMatrix_ *p_stMatrix)
 {
-    unsigned long     ulNbColumns, ulNbInside, ulX, ulPlace, i;
+    unsigned int     ulNbColumns, ulNbInside, ulX, ulPlace, i;
     short            *p_xNew, *p_xOld;
     MTH3D_tdstVector_ stPosition;
-    long              lHeight;
+    int              lHeight;
 
     if (EngineIsFrozen() || fn_bIsEngineInPause())
         return;
@@ -680,10 +680,10 @@ void CWaterFx::ComputeWaves(struct GLI_tdstMatrix_ *p_stMatrix)
     p_xOld += ulNbColumns;
     if (m_bRain)
     {
-        for (i = (unsigned long)(MTH_tdllInteger)(ulNbColumns * 0.2f); i; i--)
+        for (i = (unsigned int)(MTH_tdllInteger)(ulNbColumns * 0.2f); i; i--)
         {
-            ulX = (unsigned long)(MTH_tdllInteger)FLOAT_RANGED_RANDOM(1.0f, (float)(ulNbColumns - 2) + 1.0f);
-            ulPlace = (unsigned long)(MTH_tdllInteger)FLOAT_RANGED_RANDOM(1.0f, (float)(m_ulNbLines - 2) + 1.0f) * ulNbColumns + ulX;
+            ulX = (unsigned int)(MTH_tdllInteger)FLOAT_RANGED_RANDOM(1.0f, (float)(ulNbColumns - 2) + 1.0f);
+            ulPlace = (unsigned int)(MTH_tdllInteger)FLOAT_RANGED_RANDOM(1.0f, (float)(m_ulNbLines - 2) + 1.0f) * ulNbColumns + ulX;
             m_a2_p_xHeight[0][ulPlace] = (short)(m_a2_p_xHeight[0][ulPlace] + FLOAT_RANGED_RANDOM(-m_fRainForce, m_fRainForce));
             m_a2_p_xHeight[0][ulPlace + 1] = (short)(m_a2_p_xHeight[0][ulPlace + 1] + FLOAT_RANGED_RANDOM(-m_fRainForce, m_fRainForce));
             m_a2_p_xHeight[0][ulPlace + ulNbColumns] = (short)(m_a2_p_xHeight[0][ulPlace + ulNbColumns] + FLOAT_RANGED_RANDOM(-m_fRainForce, m_fRainForce));
@@ -693,7 +693,7 @@ void CWaterFx::ComputeWaves(struct GLI_tdstMatrix_ *p_stMatrix)
     ulNbInside = (m_ulNbLines - 2) * m_ulNbColumns;
     for (i = 0; i < (ulNbInside & ~3); i++)
     {
-        lHeight = fn_wSaturate((long)p_xOld[i - ulNbColumns] + p_xOld[(long)i - 1]);
+        lHeight = fn_wSaturate((int)p_xOld[i - ulNbColumns] + p_xOld[(int)i - 1]);
         lHeight = fn_wSaturate(lHeight + p_xOld[i + 1]);
         lHeight = fn_wSaturate(lHeight + p_xOld[i + ulNbColumns]);
         lHeight = fn_wSaturate(((short)(lHeight * 3) >> 3) + (p_xOld[i] >> 1));
@@ -708,8 +708,8 @@ void CWaterFx::ComputeWaves(struct GLI_tdstMatrix_ *p_stMatrix)
     }
     for (i = 0; i < ulNbInside; i++, m_p_stLockedWaves++)
     {
-        m_p_stLockedWaves->xX = (p_xNew[i] + p_xNew[(long)i - 1]) * WATER_C_xScale;
-        m_p_stLockedWaves->xY = (p_xNew[i] + p_xNew[(long)i - (long)ulNbColumns]) * WATER_C_xScale;
+        m_p_stLockedWaves->xX = (p_xNew[i] + p_xNew[(int)i - 1]) * WATER_C_xScale;
+        m_p_stLockedWaves->xY = (p_xNew[i] + p_xNew[(int)i - (int)ulNbColumns]) * WATER_C_xScale;
     }
     for (i = 0; i < ulNbColumns; i++, m_p_stLockedWaves++)
     {
@@ -872,11 +872,11 @@ extern "C" void GLI_vUpdateWaitingWaterFx(void)
         GLI_g_bWaterFxIsWaiting |= pNode->m_pItem->m_bWaiting;
 }
 
-extern "C" long GLI_lIsWaterFxElement(GEO_tdstElementIndexedTriangles_ *p_stElement)
+extern "C" int GLI_lIsWaterFxElement(GEO_tdstElementIndexedTriangles_ *p_stElement)
 {
     GLI_tdstMaterial_ *p_stMaterial = p_stElement->hVisualMaterial;
-    long               bFound = FALSE;
-    unsigned long      i;
+    int               bFound = FALSE;
+    unsigned int      i;
     char              *p_szName;
 
     for (i = 0; i < 4; i++)

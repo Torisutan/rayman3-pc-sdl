@@ -39,9 +39,9 @@ static ACP_tdxHandleOfMaterial gs_a_hSnapShots[GLI_C_lNbSnapShots];
 static char gs_a_szSnapShots[GLI_C_lNbSnapShots][260];
 
 /* hMaterial NULL: a free one */
-static long GLI_lFindSnapShot(ACP_tdxHandleOfMaterial hMaterial)
+static int GLI_lFindSnapShot(ACP_tdxHandleOfMaterial hMaterial)
 {
-    long i;
+    int i;
 
     for (i = 0; i < GLI_C_lNbSnapShots && gs_a_hSnapShots[i] != hMaterial; i++)
         ;
@@ -50,7 +50,7 @@ static long GLI_lFindSnapShot(ACP_tdxHandleOfMaterial hMaterial)
 
 static void GLI_vRememberSnapShot(ACP_tdxHandleOfMaterial hMaterial, char *p_szFileName)
 {
-    long lSnapShot = GLI_lFindSnapShot(hMaterial);
+    int lSnapShot = GLI_lFindSnapShot(hMaterial);
 
     if (lSnapShot == GLI_C_lNbSnapShots)
         lSnapShot = GLI_lFindSnapShot(NULL);
@@ -64,7 +64,7 @@ static void GLI_vRememberSnapShot(ACP_tdxHandleOfMaterial hMaterial, char *p_szF
 void GLI_vReleaseSnapShotTextures(void)
 {
     struct GLI_tdstTexture_ *p_stTexture;
-    long i;
+    int i;
 
     for (i = 0; i < GLI_C_lNbSnapShots; i++)
     {
@@ -80,8 +80,8 @@ void GLI_vReleaseSnapShotTextures(void)
 void GLI_vRestoreSnapShotTextures(void)
 {
     struct GLI_tdstTexture_ *p_stTexture;
-    unsigned long ulWidth, ulHeight;
-    long i;
+    unsigned int ulWidth, ulHeight;
+    int i;
 
     for (i = 0; i < GLI_C_lNbSnapShots; i++)
     {
@@ -94,7 +94,7 @@ void GLI_vRestoreSnapShotTextures(void)
 void GLI_vDeleteMaterialAndTexture(ACP_tdxHandleOfMaterial hMaterial)
 {
     struct GLI_tdstTexture_ *p_stTexture;
-    long lSnapShot = GLI_lFindSnapShot(hMaterial);
+    int lSnapShot = GLI_lFindSnapShot(hMaterial);
 
     if (lSnapShot != GLI_C_lNbSnapShots)
         gs_a_hSnapShots[lSnapShot] = NULL;
@@ -116,7 +116,7 @@ ACP_tdxBool GLI_bLoadSnapShotTexture(char *p_szFileName, ACP_tdxHandleOfMaterial
 {
     struct GLI_tdstDriverTexture_ *p_stDriverTexture;
     struct GLI_tdstTexture_ *p_stTexture;
-    unsigned long ulWidth, ulHeight;
+    unsigned int ulWidth, ulHeight;
 
     p_stDriverTexture = GLI_g_p_stDriver->p_stLoadTextureFromFile(p_szFileName, &ulWidth, &ulHeight);
     if (p_stDriverTexture != NULL)
@@ -149,7 +149,7 @@ ACP_tdxBool GLI_bLoadSnapShotTexture(char *p_szFileName, ACP_tdxHandleOfMaterial
     return FALSE;
 }
 
-static long GLI_lGetPixelSize(long lFormat)
+static int GLI_lGetPixelSize(int lFormat)
 {
     switch (lFormat)
     {
@@ -166,7 +166,7 @@ static long GLI_lGetPixelSize(long lFormat)
     return 0;
 }
 
-static enum GLI_tdeTextureFormat_ GLI_eGetFormatOfBitmap(long lFormat)
+static enum GLI_tdeTextureFormat_ GLI_eGetFormatOfBitmap(int lFormat)
 {
     switch (lFormat)
     {
@@ -185,7 +185,7 @@ static enum GLI_tdeTextureFormat_ GLI_eGetFormatOfBitmap(long lFormat)
     return GLI_E_FormatNone;
 }
 
-static __inline void GLI_fn_vGetPixelFormat(long lFormat, enum GLI_tdeTextureFormat_ *p_eFormat)
+static __inline void GLI_fn_vGetPixelFormat(int lFormat, enum GLI_tdeTextureFormat_ *p_eFormat)
 {
     if (GLI_g_bTexturesCompressed && GLI_g_p_stDriver->bIsTextureFormatSupported(GLI_E_FormatDXT3) && GLI_g_p_stDriver->bIsTextureFormatSupported(GLI_E_FormatDXT1))
     {
@@ -232,11 +232,11 @@ static void GLI_vReadBitMapOfTexture(struct GLI_tdstTexture_ *p_stTexture, void 
 static void GLI_vCreateDriverTexture(struct GLI_tdstTexture_ *p_stTexture, enum GLI_tdeTextureFormat_ eFormat)
 {
     unsigned char *p_ucBitMap = p_stTexture->p_vBitMap;
-    unsigned long ulWidth = p_stTexture->uwRealWidth;
-    unsigned long ulHeight = p_stTexture->uwRealHeight;
-    unsigned long ulPitch;
+    unsigned int ulWidth = p_stTexture->uwRealWidth;
+    unsigned int ulHeight = p_stTexture->uwRealHeight;
+    unsigned int ulPitch;
     enum GLI_tdeTextureFormat_ eFormatOfBitmap = GLI_eGetFormatOfBitmap(p_stTexture->bIsAvailable);
-    long lLod;
+    int lLod;
 
     p_stTexture->p_stSpecParam = GLI_g_p_stDriver->p_stCreateTexture(p_stTexture->uwWidth, p_stTexture->uwHeight, p_stTexture->lNumberOfLod, eFormat);
     if (p_stTexture->p_stSpecParam == NULL)                             /* FIX(BUGS.md#75) */
@@ -264,8 +264,8 @@ static void GLI_vCreateDriverTexture(struct GLI_tdstTexture_ *p_stTexture, enum 
 
 void GLI_DRV_vDownLoadAllTextures(void *p_vBuffer)
 {
-    long i;
-    unsigned long ulMaterial;
+    int i;
+    unsigned int ulMaterial;
     enum GLI_tdeTextureFormat_ eFormat = GLI_E_FormatNone;
     struct GLI_tdstMaterial_ *p_stMaterial;
 
@@ -290,7 +290,7 @@ void GLI_DRV_vDownLoadAllTextures(void *p_vBuffer)
 
 void GLI_DRV_vDownLoadTexturesOfChannel(unsigned char ucChannel, void *p_vBuffer)
 {
-    long i;
+    int i;
     enum GLI_tdeTextureFormat_ eFormat = GLI_E_FormatNone;
 
     for (i = 0; i < GLI_C_lNbMaxTextures; i++)
@@ -307,7 +307,7 @@ void GLI_DRV_vDownLoadTexturesOfChannel(unsigned char ucChannel, void *p_vBuffer
 void GLI_vReleaseAllTextures(void)
 {
     struct GLI_tdstTexture_ *p_stTexture;
-    long i;
+    int i;
 
     GLI_g_p_stDriver->vSetTexture(0, NULL);
     GLI_g_p_stDriver->vSetTexture(1, NULL);

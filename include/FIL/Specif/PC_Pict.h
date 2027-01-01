@@ -28,9 +28,9 @@ struct FIL_tdstGF_
     unsigned char *p_ucBitMap;
     unsigned char ucNumberOfLod;
     unsigned char ucBytesPerPixel;
-    unsigned long ulWidth;
-    unsigned long ulHeight;
-    unsigned long ulFormat;
+    unsigned int ulWidth;
+    unsigned int ulHeight;
+    unsigned int ulFormat;
 };
 
 struct FIL_tdstPictureFile_
@@ -42,9 +42,9 @@ struct FIL_tdstPictureFile_
 
 struct FIL_tdstGFHeader_
 {
-    unsigned long ulFormat;
-    unsigned long ulWidth;
-    unsigned long ulHeight;
+    unsigned int ulFormat;
+    unsigned int ulWidth;
+    unsigned int ulHeight;
     unsigned char ucBytesPerPixel;
     unsigned char ucNumberOfLod;
     unsigned char ucRepeatByte;
@@ -60,8 +60,8 @@ struct FIL_tdstGFHeader_
 
 struct FIL_tdstPixel_
 {
-    long lType;
-    union { unsigned long ulValue; float fValue; } a4_uComponent[4];
+    int lType;
+    union { unsigned int ulValue; float fValue; } a4_uComponent[4];
 };
 
 /* uwType: "BM" */
@@ -81,24 +81,24 @@ struct FIL_tdstPixel_
 struct FIL_tdstBMPFileHeader_
 {
     unsigned short uwType;
-    unsigned long ulSize;
-    unsigned long ulReserved;
-    unsigned long ulOffBits;
+    unsigned int ulSize;
+    unsigned int ulReserved;
+    unsigned int ulOffBits;
 };
 
 struct FIL_tdstBMPInfoHeader_
 {
-    unsigned long ulSize;
-    unsigned long ulWidth;
-    unsigned long ulHeight;
+    unsigned int ulSize;
+    unsigned int ulWidth;
+    unsigned int ulHeight;
     unsigned short uwPlanes;
     unsigned short uwBitCount;
-    unsigned long ulCompression;
-    unsigned long ulSizeImage;
-    unsigned long ulXPelsPerMeter;
-    unsigned long ulYPelsPerMeter;
-    unsigned long ulClrUsed;
-    unsigned long ulClrImportant;
+    unsigned int ulCompression;
+    unsigned int ulSizeImage;
+    unsigned int ulXPelsPerMeter;
+    unsigned int ulYPelsPerMeter;
+    unsigned int ulClrUsed;
+    unsigned int ulClrImportant;
 };
 
 struct FIL_tdstTGAHeader_

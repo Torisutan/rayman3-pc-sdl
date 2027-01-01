@@ -11,12 +11,12 @@ struct GEO_tdstTripledIndex_;
 struct MAT_tdstTransformation_;
 
 typedef struct GLI_tdstShadowVolume_ {
-    long lNotUsed;
+    int lNotUsed;
     void *p_vElement;
     struct MTH4D_tdstMatrix_ *p_stMatrix;
     struct GEO_tdstGeometricObject_ *p_stObj;
-    unsigned long ulNbPoints;
-    unsigned long ulNbFaces;
+    unsigned int ulNbPoints;
+    unsigned int ulNbFaces;
     struct MTH3D_tdstVector_ *d_stPoints;
     struct GEO_tdstTripledIndex_ *d_stFaces;
     struct MAT_tdstTransformation_ *p_stTransformation;
@@ -25,7 +25,7 @@ typedef struct GLI_tdstShadowVolume_ {
 extern ACP_tdxHandleOfMaterial GLI_g_hShadowMaterial;
 extern ACP_tdxBool GLI_g_bDynShadowIsOn;
 
-unsigned char GLI_ucAddShadowVolume(void *p_vElement, long lNotUsed);
+unsigned char GLI_ucAddShadowVolume(void *p_vElement, int lNotUsed);
 void GLI_vResetShadowVolumes(void);
 void GLI_vDrawDynamicShadows(struct GLD_tdstViewportAttributes_ *p_stVpt);
 
@@ -34,6 +34,6 @@ void GLI_vComputeShadowVolumeOfObject(void);
 void GLI_vCreateShadowMaterial(void);
 void GLI_vComputeEdgesOfObject(void);
 
-extern unsigned long GLI_g_ulNbHatchTextures;
+extern unsigned int GLI_g_ulNbHatchTextures;
 
 #endif

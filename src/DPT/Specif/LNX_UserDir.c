@@ -21,12 +21,12 @@ ACP_tdxBool DPT_fn_bGetSystemFolders(char *szSettings, char *szSaves)
 }
 
 /* the original game never ran here */
-ACP_tdxBool DPT_fn_bGetOldIniFile(char *szPath, long lSize)
+ACP_tdxBool DPT_fn_bGetOldIniFile(char *szPath, int lSize)
 {
     return FALSE;
 }
 
-ACP_tdxBool DPT_fn_bGetVirtualPath(const char *szPath, char *szVirtual, long lSize)
+ACP_tdxBool DPT_fn_bGetVirtualPath(const char *szPath, char *szVirtual, int lSize)
 {
     return FALSE;
 }

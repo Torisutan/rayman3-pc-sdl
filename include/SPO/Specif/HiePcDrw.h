@@ -10,7 +10,7 @@ extern ACP_tdxBool bViewingInMirror;
 extern ACP_tdxIndex g_xFixIndexSave;
 extern unsigned char g_ucContext;
 extern int g_cDrawAModifier;
-extern long g_lDisplayPriority;
+extern int g_lDisplayPriority;
 
 void GLI_fn_vDrawMirror(int bMirror);
 void GLI_lSendVisualSetToViewportWithRLI2Flag(struct GLD_tdstViewportAttributes_* p_stVpt, struct GEO_tdstVisualSet_* p_stVisualSet, struct MTH3D_tdstVector_* p_xCenter, int lDrawModeMask, void* hISI, unsigned int ulSuperObjectFlag);

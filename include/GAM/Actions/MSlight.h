@@ -60,7 +60,7 @@ void fn_vMSLightSetOnOff(MS_tdxHandleToMSLight h_MSLight, unsigned char ucOnOff)
 void fn_vMSLightSetOnlyLocalLight(MS_tdxHandleToMSLight h_MSLight, ACP_tdxBool bOnlyLocalLight);
 void fn_vMSLightSetPulse(MS_tdxHandleToMSLight h_MSLight, ACP_tdxBool bOnOff, MTH_tdxReal xStep, MTH_tdxReal xMaxRange);
 void fn_vMSLightSetRLIParameter(MS_tdxHandleToMSLight hMSLight, int lNbRLI, int lIndex1, int lIndex2, int lPercent);
-void fn_vMSLightSetTypeOfLight(MS_tdxHandleToMSLight h_MSLight, long lTypeOfLight);
+void fn_vMSLightSetTypeOfLight(MS_tdxHandleToMSLight h_MSLight, int lTypeOfLight);
 void fn_vUpdateLight(HIE_tdxHandleToSuperObject hSupObject);
 MTH_tdxReal fn_xComputeAngleOfPerso(struct HIE_tdstSuperObject_* p_SuperObjPerso);
 

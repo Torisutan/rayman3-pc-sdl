@@ -5,7 +5,7 @@
 #define C_iAllLevels 1000                      /* down to a single pixel; what OpenGL begins with */
 
 /* how OpenGL reads the formats of the engine */
-static ACP_tdxBool fn_bGetFormat(enum GLI_tdeTextureFormat_ eFormat, GLint *p_iKept, GLenum *p_eFormat, GLenum *p_eType, unsigned long *p_ulSize)
+static ACP_tdxBool fn_bGetFormat(enum GLI_tdeTextureFormat_ eFormat, GLint *p_iKept, GLenum *p_eFormat, GLenum *p_eType, unsigned int *p_ulSize)
 {
     *p_iKept = GL_RGBA8;
     *p_eFormat = GL_BGRA;
@@ -57,17 +57,17 @@ ACP_tdxBool GLI_GL3_fn_bIsTextureFormatSupported(enum GLI_tdeTextureFormat_ eFor
 {
     GLint iKept;
     GLenum eReadFormat, eType;
-    unsigned long ulSize;
+    unsigned int ulSize;
 
     return fn_bGetFormat(eFormat, &iKept, &eReadFormat, &eType, &ulSize);
 }
 
-struct GLI_tdstDriverTexture_ *GLI_GL3_fn_p_stCreateTexture(unsigned long ulWidth, unsigned long ulHeight, unsigned long ulNbLevels, enum GLI_tdeTextureFormat_ eFormat)
+struct GLI_tdstDriverTexture_ *GLI_GL3_fn_p_stCreateTexture(unsigned int ulWidth, unsigned int ulHeight, unsigned int ulNbLevels, enum GLI_tdeTextureFormat_ eFormat)
 {
     struct GLI_tdstDriverTexture_ *p_stTexture;
     GLint iKept;
     GLenum eReadFormat, eType;
-    unsigned long ulSize, i;
+    unsigned int ulSize, i;
 
     if (!fn_bGetFormat(eFormat, &iKept, &eReadFormat, &eType, &ulSize))
         return NULL;
@@ -87,7 +87,7 @@ struct GLI_tdstDriverTexture_ *GLI_GL3_fn_p_stCreateTexture(unsigned long ulWidt
     return p_stTexture;
 }
 
-struct GLI_tdstDriverTexture_ *GLI_GL3_fn_p_stCreateRenderTexture(unsigned long ulWidth, unsigned long ulHeight)
+struct GLI_tdstDriverTexture_ *GLI_GL3_fn_p_stCreateRenderTexture(unsigned int ulWidth, unsigned int ulHeight)
 {
     struct GLI_tdstDriverTexture_ *p_stTexture = GLI_GL3_fn_p_stCreateTexture(ulWidth, ulHeight, 1, GLI_GL3_fn_eGetScreenFormat());
     ACP_tdxBool bDone;
@@ -103,7 +103,7 @@ struct GLI_tdstDriverTexture_ *GLI_GL3_fn_p_stCreateRenderTexture(unsigned long 
 }
 
 /* bmp or png */
-struct GLI_tdstDriverTexture_ *GLI_GL3_fn_p_stLoadTextureFromFile(const char *p_szFileName, unsigned long *p_ulWidth, unsigned long *p_ulHeight)
+struct GLI_tdstDriverTexture_ *GLI_GL3_fn_p_stLoadTextureFromFile(const char *p_szFileName, unsigned int *p_ulWidth, unsigned int *p_ulHeight)
 {
     struct GLI_tdstDriverTexture_ *p_stTexture = NULL;
     SDL_Surface *p_stSurface = GLI_SHR_fn_p_stLoadPicture(p_szFileName);
@@ -133,11 +133,11 @@ void GLI_GL3_fn_vReleaseTexture(struct GLI_tdstDriverTexture_ *p_stTexture)
     SDL_free(p_stTexture);
 }
 
-static void fn_vSendPixels(struct GLI_tdstDriverTexture_ *p_stTexture, unsigned long ulLevel, const void *p_vPixels, unsigned long ulPitch, enum GLI_tdeTextureFormat_ eFormat)
+static void fn_vSendPixels(struct GLI_tdstDriverTexture_ *p_stTexture, unsigned int ulLevel, const void *p_vPixels, unsigned int ulPitch, enum GLI_tdeTextureFormat_ eFormat)
 {
     GLint iKept;
     GLenum eReadFormat, eType;
-    unsigned long ulSize;
+    unsigned int ulSize;
 
     if (!fn_bGetFormat(eFormat, &iKept, &eReadFormat, &eType, &ulSize))
         return;
@@ -149,22 +149,22 @@ static void fn_vSendPixels(struct GLI_tdstDriverTexture_ *p_stTexture, unsigned 
     GLI_SHR_g_stStates.ulChanged |= GLI_SHR_E_ChangedTextures;
 }
 
-void GLI_GL3_fn_vCopyInTexture(struct GLI_tdstDriverTexture_ *p_stTexture, unsigned long ulLevel, const void *p_vPixels, unsigned long ulPitch, enum GLI_tdeTextureFormat_ eFormat)
+void GLI_GL3_fn_vCopyInTexture(struct GLI_tdstDriverTexture_ *p_stTexture, unsigned int ulLevel, const void *p_vPixels, unsigned int ulPitch, enum GLI_tdeTextureFormat_ eFormat)
 {
     fn_vSendPixels(p_stTexture, ulLevel, p_vPixels, ulPitch, eFormat);
 }
 
-static unsigned long fn_ulGetPitch(const struct GLI_tdstDriverTexture_ *p_stTexture)
+static unsigned int fn_ulGetPitch(const struct GLI_tdstDriverTexture_ *p_stTexture)
 {
     GLint iKept;
     GLenum eReadFormat, eType;
-    unsigned long ulSize = 0;
+    unsigned int ulSize = 0;
 
     fn_bGetFormat(p_stTexture->eFormat, &iKept, &eReadFormat, &eType, &ulSize);
     return p_stTexture->ulWidth * ulSize;
 }
 
-void *GLI_GL3_fn_p_vLockTexture(struct GLI_tdstDriverTexture_ *p_stTexture, long *p_lPitch)
+void *GLI_GL3_fn_p_vLockTexture(struct GLI_tdstDriverTexture_ *p_stTexture, int *p_lPitch)
 {
     *p_lPitch = fn_ulGetPitch(p_stTexture);
     if (p_stTexture->p_ucLocked == NULL)
@@ -184,7 +184,7 @@ void GLI_GL3_fn_vColorTexture(struct GLI_tdstDriverTexture_ *p_stTexture)
 {
     const struct GLI_tdstPaletteColor_ *a_stColors = GLI_SHR_fn_a_stGetPalette();
     struct GLI_tdstPaletteColor_ *d_stPixels;
-    unsigned long i, ulNb = p_stTexture->ulWidth * p_stTexture->ulHeight;
+    unsigned int i, ulNb = p_stTexture->ulWidth * p_stTexture->ulHeight;
 
     if (p_stTexture->eFormat != GLI_E_FormatPalette || p_stTexture->ulPalette == GLI_SHR_g_ulPaletteState || p_stTexture->p_ucLocked == NULL)
         return;
@@ -216,7 +216,7 @@ void GLI_GL3_fn_vEndRenderInTexture(void)
     GLI_SHR_fn_vSetViewport(0, 0, GLI_GL3_g_stScreen.ulWidth, GLI_GL3_g_stScreen.ulHeight);
 }
 
-static struct GLI_tdstDriverTexture_ *fn_p_stCreatePicture(unsigned long ulWidth, unsigned long ulHeight, enum GLI_tdeTextureFormat_ eFormat)
+static struct GLI_tdstDriverTexture_ *fn_p_stCreatePicture(unsigned int ulWidth, unsigned int ulHeight, enum GLI_tdeTextureFormat_ eFormat)
 {
     struct GLI_tdstDriverTexture_ *p_stTexture = GLI_GL3_fn_p_stCreateTexture(ulWidth, ulHeight, 1, eFormat);
 
@@ -229,10 +229,10 @@ static struct GLI_tdstDriverTexture_ *fn_p_stCreatePicture(unsigned long ulWidth
     return NULL;
 }
 
-void GLI_GL3_fn_vDrawPicture(const struct GLI_tdstPicture_ *p_stPicture, long lLeft, long lTop, long lRight, long lBottom)
+void GLI_GL3_fn_vDrawPicture(const struct GLI_tdstPicture_ *p_stPicture, int lLeft, int lTop, int lRight, int lBottom)
 {
     struct GLI_tdstDriverTexture_ *p_stTexture = fn_p_stCreatePicture(p_stPicture->ulWidth, p_stPicture->ulHeight, p_stPicture->eFormat);
-    ACP_tdxBool bSameSize = lRight - lLeft == (long)p_stPicture->ulWidth && lBottom - lTop == (long)p_stPicture->ulHeight;
+    ACP_tdxBool bSameSize = lRight - lLeft == (int)p_stPicture->ulWidth && lBottom - lTop == (int)p_stPicture->ulHeight;
 
     if (p_stTexture == NULL)
         return;
@@ -244,13 +244,13 @@ void GLI_GL3_fn_vDrawPicture(const struct GLI_tdstPicture_ *p_stPicture, long lL
     GLI_GL3_fn_vReleaseTexture(p_stTexture);
 }
 
-ACP_tdxBool GLI_GL3_fn_bReadDrawnPicture(struct GLI_tdstPicture_ *p_stPicture, long lLeft, long lTop, long lRight, long lBottom)
+ACP_tdxBool GLI_GL3_fn_bReadDrawnPicture(struct GLI_tdstPicture_ *p_stPicture, int lLeft, int lTop, int lRight, int lBottom)
 {
     struct GLI_tdstDriverTexture_ *p_stTexture;
-    ACP_tdxBool bSameSize = lRight - lLeft == (long)GLI_GL3_g_stScreen.ulWidth && lBottom - lTop == (long)GLI_GL3_g_stScreen.ulHeight;
+    ACP_tdxBool bSameSize = lRight - lLeft == (int)GLI_GL3_g_stScreen.ulWidth && lBottom - lTop == (int)GLI_GL3_g_stScreen.ulHeight;
     GLint iKept;
     GLenum eFormat, eType;
-    unsigned long ulSize;
+    unsigned int ulSize;
 
     if (!fn_bGetFormat(p_stPicture->eFormat, &iKept, &eFormat, &eType, &ulSize))
         return FALSE;

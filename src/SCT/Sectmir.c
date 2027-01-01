@@ -22,7 +22,7 @@
 #include "GLI/Specif/PC_Surface.h"
 
 
-unsigned long SCT_g_ulDisplayingAgos = 0;
+unsigned int SCT_g_ulDisplayingAgos = 0;
 ACP_tdxBool g_bMirrorOnly = 0;
 unsigned int SCT_g_DrawingMirrored = 0;
 
@@ -84,7 +84,7 @@ int fn_iZCompare(const void * arg1, const void * arg2)
     return x;
 }
 
-void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p_stAbsolutePositionOfCamera, short _hDevice, short _hViewport, struct GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdxHandleToSuperObject _hSprObjSector, long _lDrawMask)
+void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p_stAbsolutePositionOfCamera, short _hDevice, short _hViewport, struct GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdxHandleToSuperObject _hSprObjSector, int _lDrawMask)
 {
     HIE_tdxHandleToSuperObject hHandleOfMirror[6];
     HIE_tdxHandleToSuperObject hSectorOfMirror[6];
@@ -114,8 +114,8 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p
     IPO_tdxHandleToInstanciatedPhysicalObject hMirrorIPO;
     ACP_tdxBool bTVMode;
     struct MTH3D_tdstVector_ stVector;
-    unsigned long dwClipLeft, dwClipRight, dwClipTop, dwClipBottom;
-    unsigned long dwMinLeft, dwMaxRight, dwMinTop, dwMaxBottom;
+    unsigned int dwClipLeft, dwClipRight, dwClipTop, dwClipBottom;
+    unsigned int dwMinLeft, dwMaxRight, dwMinTop, dwMaxBottom;
 
     hMainCamera = CAM_fn_hGetActiveCamera(0);
     hMirrorIPO = NULL;
@@ -367,7 +367,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(struct MTH3D_tdstVector_* _p
                     MTH_tdxReal xThreshold;
                     ACP_tdxHandleOfMaterial hMaterial;
                     struct GLI_tdstTexture_* p_stTexture;
-                    unsigned long ulTextureOp;
+                    unsigned int ulTextureOp;
 
                     hVisualSet = PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(hMirrorIPO));
                     GLI_vGetVisualSetLOD(hVisualSet, 0, &xThreshold, &hObject);
@@ -466,7 +466,7 @@ void SCT_fn_vPreClippingForOnePortal(HIE_tdxHandleToSuperObject _hIPOMirror)
 void SCT_fn_vDoPreClippingForPortal(HIE_tdxHandleToSuperObject _hSector)
 {
     HIE_tdxHandleToSuperObject hChild;
-    long i;
+    int i;
 
     LST2_M_DynamicForEachElementOf(_hSector, hChild, i)
     {
@@ -480,7 +480,7 @@ void SCT_fn_vDoPreClippingForPortal(HIE_tdxHandleToSuperObject _hSector)
 void SCT_fn_vInitMirrorFlagForAllSectors(HIE_tdxHandleToSuperObject _hStaticRoot)
 {
     HIE_tdxHandleToSuperObject hSector;
-    long i;
+    int i;
 
     LST2_M_DynamicForEachElementOf(_hStaticRoot, hSector, i)
     {

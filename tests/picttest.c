@@ -13,7 +13,7 @@ FILE *FIL_fn_p_stOpen(const char *szPath, const char *szMode) { return fopen(szP
 unsigned char FIL_fn_bValidatePath(char *_p_szStartPath, char *_p_szFileName) { return 1; }
 void FIL_fn_vSwapRedAndBlue(struct FIL_tdstGF_ *p_stGF)     /* as in PC_File.c */
 {
-    unsigned long i;
+    unsigned int i;
 
     for (i = 0; p_stGF->ucBytesPerPixel == 3 && i < p_stGF->ulWidth * p_stGF->ulHeight; i++)
     {
@@ -25,16 +25,16 @@ void FIL_fn_vSwapRedAndBlue(struct FIL_tdstGF_ *p_stGF)     /* as in PC_File.c *
 }
 
 static int gs_iBad;
-static void fn_vCheck(const char *szWhat, long lIs, long lMin, long lMax)
+static void fn_vCheck(const char *szWhat, int lIs, int lMin, int lMax)
 {
     if (lIs < lMin || lIs > lMax)
     {
-        printf("%s: %ld instead of %ld to %ld\n", szWhat, lIs, lMin, lMax);
+        printf("%s: %d instead of %d to %d\n", szWhat, lIs, lMin, lMax);
         gs_iBad++;
     }
 }
 
-static unsigned int fn_uiHash(const unsigned char *p, unsigned long ulSize)
+static unsigned int fn_uiHash(const unsigned char *p, unsigned int ulSize)
 {
     unsigned int uiHash = 2166136261u;
 
@@ -44,10 +44,10 @@ static unsigned int fn_uiHash(const unsigned char *p, unsigned long ulSize)
 }
 
 /* highest difference of two pictures, -1: not the same kind */
-static long fn_lCompare(const struct FIL_tdstGF_ *p, const struct FIL_tdstGF_ *q)
+static int fn_lCompare(const struct FIL_tdstGF_ *p, const struct FIL_tdstGF_ *q)
 {
-    unsigned long i;
-    long lWorst = 0;
+    unsigned int i;
+    int lWorst = 0;
 
     if (q->p_ucBitMap == NULL || p->ulWidth != q->ulWidth || p->ulHeight != q->ulHeight || p->ucBytesPerPixel != q->ucBytesPerPixel || p->ulFormat != q->ulFormat)
         return -1;
@@ -59,10 +59,10 @@ static long fn_lCompare(const struct FIL_tdstGF_ *p, const struct FIL_tdstGF_ *q
 
 int main(void)
 {
-    static const unsigned long a3_ulWidth[3] = { 512, 639, 17 };
+    static const unsigned int a3_ulWidth[3] = { 512, 639, 17 };
     struct FIL_tdstGF_ stGF, stRead;
     unsigned char *p_ucCopy;
-    unsigned long i, x, y, ulSize;
+    unsigned int i, x, y, ulSize;
     int iBytes;
     FILE *pFile;
 
@@ -101,10 +101,10 @@ int main(void)
                 if (getenv("PICTTEST_HASH") && stRead.p_ucBitMap && (pFile = fopen("picttest.jpg", "rb")) != NULL)
                 {
                     unsigned char *p_ucFile = malloc(1 << 20);
-                    unsigned long ulFile = (unsigned long)fread(p_ucFile, 1, 1 << 20, pFile);
+                    unsigned int ulFile = (unsigned int)fread(p_ucFile, 1, 1 << 20, pFile);
 
                     fclose(pFile);
-                    printf("%lu wide: file %lu bytes %08x, read again %08x\n", stGF.ulWidth, ulFile, fn_uiHash(p_ucFile, ulFile), fn_uiHash(stRead.p_ucBitMap, ulSize));
+                    printf("%u wide: file %u bytes %08x, read again %08x\n", stGF.ulWidth, ulFile, fn_uiHash(p_ucFile, ulFile), fn_uiHash(stRead.p_ucBitMap, ulSize));
                     free(p_ucFile);
                 }
                 free(stRead.p_ucBitMap);

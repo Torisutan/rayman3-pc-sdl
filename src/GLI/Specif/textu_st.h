@@ -19,7 +19,7 @@ struct GLI_tdstTexture_ {
     void* p_vBitMap;
     void* p_vColorTable;
     struct GLI_tdstDriverTexture_* p_stSpecParam;
-    unsigned long ulTextureCaps;
+    unsigned int ulTextureCaps;
     unsigned short uwHeight;
     unsigned short uwWidth;
     unsigned short uwRealHeight;
@@ -27,12 +27,12 @@ struct GLI_tdstTexture_ {
     MTH_tdxReal xAddU;
     MTH_tdxReal xAddV;
     int lIncrementIsEnable;
-    unsigned long ulChromakeyColorRGBA;
-    unsigned long ulBlendColorRGBA;
-    long lNumberOfLod;
-    unsigned long ulCompressionCounter;
-    unsigned long ulTypeOfCompression;
-    unsigned long ulTypeOfMipMapping;
+    unsigned int ulChromakeyColorRGBA;
+    unsigned int ulBlendColorRGBA;
+    int lNumberOfLod;
+    unsigned int ulCompressionCounter;
+    unsigned int ulTypeOfCompression;
+    unsigned int ulTypeOfMipMapping;
     struct GLI_tdstTexture_* p_TextureOfSubstitution;
     unsigned char ucBilinearMode;
     unsigned char ucCyclingMode;

@@ -115,6 +115,7 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 | distinct errors of the current MSVC | 801 | 0 |
 | maths functions that differ from the original | 0 | 0 |
 | functions called without a declaration | 194 | 0 |
+| `long`, 64 bits wide on Linux x86_64 (tools/nolong.py) | 2759 | 0 |
 | raw values | 1464 | 72 |
 <!-- end -->
 

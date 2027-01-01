@@ -78,7 +78,7 @@ void fn_vPlayNewLipsSynchro(struct tdstAChannel_* p_stChannel, struct tdstFamily
     char cPhonem;
     struct MTH3D_tdstVector_ stVector;
     static char cLastPhonem = '*';
-    static unsigned long ulTrameCounter;
+    static unsigned int ulTrameCounter;
     static struct MTH3D_tdstVector_ stLastVector;
 
     cPhonem = (char)SND_fn_s32GetLastMarker();

@@ -57,7 +57,7 @@ void fn_v_EngMain_EmptyFunction__Fv(void)
 {
 }
 
-short fn_hGetGLDDevice(unsigned long _ulValue)
+short fn_hGetGLDDevice(unsigned int _ulValue)
 {
     return g_h_AllCm_MainDisplayDevice;
 }

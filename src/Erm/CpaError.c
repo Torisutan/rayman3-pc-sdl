@@ -31,7 +31,7 @@ unsigned char Erm_fn_ucInitErrMsg(void)
     return (g_ucErmNbOfModule++);
 }
 
-unsigned short Erm_fn_uwCheckError(unsigned char ucModuleId, unsigned long ulChannelId)
+unsigned short Erm_fn_uwCheckError(unsigned char ucModuleId, unsigned int ulChannelId)
 {
     unsigned char ucI;
     for (ucI = 0;
@@ -58,7 +58,7 @@ unsigned short Erm_fn_uwCheckError(unsigned char ucModuleId, unsigned long ulCha
     }
 }
 
-struct tdstLastErrorInfo_ *Erm_fn_p_stFindstMyLastErrorInfo(unsigned long ulChannelId)
+struct tdstLastErrorInfo_ *Erm_fn_p_stFindstMyLastErrorInfo(unsigned int ulChannelId)
 {
     unsigned char ucI;
     for (ucI = 0;

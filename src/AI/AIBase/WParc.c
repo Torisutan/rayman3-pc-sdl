@@ -19,7 +19,7 @@
 #include "MEC.h"
 #include "AIMacros.h"
 
-struct WP_tdstArc_ *WPARC_CreateArc(WP_tdhGraphNode hNode, long lWeight, unsigned long ulCapability);
+struct WP_tdstArc_ *WPARC_CreateArc(WP_tdhGraphNode hNode, int lWeight, unsigned int ulCapability);
 void WPARC_fn_vDestroyArc(WP_tdHandleOfArc hArc);
 
 void fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum, char* szMsg)
@@ -50,7 +50,7 @@ void WPARCLST_fn_vDestroy(WP_tdHandleOfListOfArc hList)
 }
 
 void __cdecl WPARCLST_fn_vAdd(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode,
-                              long lWeight, unsigned long ulCapability)
+                              int lWeight, unsigned int ulCapability)
 {
     WP_tdHandleOfArc hNewArc;
     signed char bOK = 0;
@@ -112,7 +112,7 @@ int WPARCLST_fn_lChangeCapabilities(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGra
     return -1;
 }
 
-int WPARCLST_fn_lGetCapabilities(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, unsigned long * p_ulCapability)
+int WPARCLST_fn_lGetCapabilities(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, unsigned int * p_ulCapability)
 {
     WP_tdHandleOfArc hElement;
 
@@ -148,7 +148,7 @@ int WPARCLST_fn_lChangeWeight(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode
     return -1;
 }
 
-int WPARCLST_fn_lGetWeight(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, long * p_lWeight)
+int WPARCLST_fn_lGetWeight(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, int * p_lWeight)
 {
     WP_tdHandleOfArc hElement;
     if (hListOfArc && hNode) {
@@ -166,7 +166,7 @@ int WPARCLST_fn_lGetWeight(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hN
     return -1;
 }
 
-struct WP_tdstArc_ *WPARC_CreateArc(WP_tdhGraphNode hNode, long lWeight, unsigned long ulCapability)
+struct WP_tdstArc_ *WPARC_CreateArc(WP_tdhGraphNode hNode, int lWeight, unsigned int ulCapability)
 {
     WP_tdHandleOfArc hNewArc;
 

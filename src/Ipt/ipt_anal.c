@@ -13,11 +13,11 @@
 
 void __cdecl IPT_fn_vReadInput(unsigned int ulCurrentTime)
 {
-    unsigned long          i;
+    unsigned int          i;
     IPT_tdxHandleToEntryElement hEntryElement;
     unsigned char          ucIsActionValid;
     unsigned char          ucAnyDeviceHasInput = IPT_C_FALSE;
-    long                   lState;
+    int                   lState;
 
     IPT_fn_vInitNewPads(TRUE);
     if (IPT_g_hInputStructure.ucOnePadActivate == IPT_C_ActivateDevice)
@@ -58,15 +58,15 @@ void __cdecl IPT_fn_vReadInput(unsigned int ulCurrentTime)
                     if (ucIsActionValid == IPT_C_TRUE && (unsigned char)IPT_fn_bIsValidated(hEntryElement))
                     {
                         lState = hEntryElement->lState + 1;
-                        if (lState > LONG_MAX)
-                            lState = LONG_MAX;
+                        if (lState > INT_MAX)
+                            lState = INT_MAX;
                         hEntryElement->lState = lState;
                     }
                     else if (ucIsActionValid == IPT_C_FALSE && (unsigned char)IPT_fn_bIsInvalidated(hEntryElement))
                     {
                         lState = hEntryElement->lState - 1;
-                        if (lState < LONG_MIN)
-                            lState = LONG_MIN;
+                        if (lState < INT_MIN)
+                            lState = INT_MIN;
                         hEntryElement->lState = lState;
                     }
                     else if (ucIsActionValid == IPT_C_FALSE && (unsigned char)IPT_fn_bIsValidated(hEntryElement))
@@ -104,12 +104,12 @@ ACP_tdxBool IPT_fn_bIsInvalidated(IPT_tdxHandleToEntryElement _hEntryElement)
         (unsigned char)1 : (unsigned char)0;
 }
 
-long IPT_fn_lHowManyFrame(IPT_tdxHandleToEntryElement hEntryElement)
+int IPT_fn_lHowManyFrame(IPT_tdxHandleToEntryElement hEntryElement)
 {
     return hEntryElement != NULL ? hEntryElement->lState : -2;
 }
 
-unsigned long IPT_fn_ulHowManyAbsoluteFrame(IPT_tdxHandleToEntryElement hEntryElement)
+unsigned int IPT_fn_ulHowManyAbsoluteFrame(IPT_tdxHandleToEntryElement hEntryElement)
 {
     return hEntryElement != NULL ? (hEntryElement->lState >= 0 ? hEntryElement->lState : -hEntryElement->lState) : 0;
 }

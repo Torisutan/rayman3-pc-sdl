@@ -10,9 +10,9 @@ struct GLD_tdstViewportAttributes_;
 struct MTH3D_tdstVector_;
 
 extern int GLI_lGetVisualSetNumbertOfLOD(struct GEO_tdstVisualSet_* p_stVisualSet);
-extern struct GEO_tdstVisualSet_* GLI_p_stCreateTMPVisualSet(long lNbLOD);
+extern struct GEO_tdstVisualSet_* GLI_p_stCreateTMPVisualSet(int lNbLOD);
 void GLI_lSendVisualSetToViewportWithRLI2(struct GLD_tdstViewportAttributes_* p_stVpt, struct GEO_tdstVisualSet_* p_stVisualSet, struct MTH3D_tdstVector_* p_xCenter, int lDrawModeMask, ACP_tdxHandleToRadiosity hISI);
-void GLI_vGetVisualSetLOD(struct GEO_tdstVisualSet_* p_stVisualSet, long lNumberOfLodToGet, MTH_tdxReal * p_xThreshold, struct GEO_tdstGeometricObject_** h_stObject);
+void GLI_vGetVisualSetLOD(struct GEO_tdstVisualSet_* p_stVisualSet, int lNumberOfLodToGet, MTH_tdxReal * p_xThreshold, struct GEO_tdstGeometricObject_** h_stObject);
 void* GLI_hComputeBlendRLI(GEO_tdxHandleToVisualSet hVisualSet, unsigned char ucIndex1, unsigned char ucIndex2, short xNumISILOD, MTH_tdxReal xPercent);
 ACP_tdxHandleToRadiosity GLI_hGetRLI(GEO_tdxHandleToVisualSet hVisualSet, unsigned char ucIndex);
 void GLI_lSendVisualSetToViewport2(struct GLD_tdstViewportAttributes_* p_stVpt, struct GEO_tdstVisualSet_* p_stVisualSet, struct MTH3D_tdstVector_* p_xCenter, int lDrawModeMask);

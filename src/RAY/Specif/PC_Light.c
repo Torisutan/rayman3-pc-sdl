@@ -12,7 +12,7 @@
 
 static struct GEO_tdstColor_ gs_a_stTabColor[10000];
 
-void RAY_vComputeAllSector(struct HIE_tdstSuperObject_ *p_stSuperObj, long bShadows);
+void RAY_vComputeAllSector(struct HIE_tdstSuperObject_ *p_stSuperObj, int bShadows);
 
 void RAY_vComputeLightMap(struct GEO_tdstColor_ *p_stColor, float *p_fLightMap, ACP_tdxIndex xNbVertex)
 {
@@ -22,11 +22,11 @@ void RAY_vComputeLightMap(struct GEO_tdstColor_ *p_stColor, float *p_fLightMap, 
 
     for (i = 0; i < xNbVertex; i++)
     {
-        if (*(unsigned long *)&p_stColor[i].xR & MTH_C_ulSignOfFloat)
+        if (*(unsigned int *)&p_stColor[i].xR & MTH_C_ulSignOfFloat)
             p_stColor[i].xR = 0.0f;
-        if (*(unsigned long *)&p_stColor[i].xG & MTH_C_ulSignOfFloat)
+        if (*(unsigned int *)&p_stColor[i].xG & MTH_C_ulSignOfFloat)
             p_stColor[i].xG = 0.0f;
-        if (*(unsigned long *)&p_stColor[i].xB & MTH_C_ulSignOfFloat)
+        if (*(unsigned int *)&p_stColor[i].xB & MTH_C_ulSignOfFloat)
             p_stColor[i].xB = 0.0f;
         xLum = (MTH_M_xMax(p_stColor[i].xR, MTH_M_xMax(p_stColor[i].xG, p_stColor[i].xB)) + MTH_M_xMin(p_stColor[i].xR, MTH_M_xMin(p_stColor[i].xG, p_stColor[i].xB))) * 0.5f;
         if (xLum > 1.0f)
@@ -41,10 +41,10 @@ void RAY_vComputeLightMap(struct GEO_tdstColor_ *p_stColor, float *p_fLightMap, 
     }
 }
 
-void RAY_vConvertIPOLights(struct HIE_tdstSuperObject_ *p_stNode, long bLightMap)
+void RAY_vConvertIPOLights(struct HIE_tdstSuperObject_ *p_stNode, int bLightMap)
 {
     void *hVisualSet;
-    long lNbLOD;
+    int lNbLOD;
     short sLOD;
     ACP_tdxIndex xNbVertex;
     ACP_tdxHandleToRadiosity hRLI;
@@ -77,10 +77,10 @@ void RAY_vConvertIPOLights(struct HIE_tdstSuperObject_ *p_stNode, long bLightMap
         RAY_vConvertIPOLights(p_stChild, bLightMap);
 }
 
-void RAY_vComputeAllIPOInSector(struct HIE_tdstSuperObject_ *p_stNode, long bShadows)
+void RAY_vComputeAllIPOInSector(struct HIE_tdstSuperObject_ *p_stNode, int bShadows)
 {
     void          *hVisualSet;
-    long           lNbLOD;
+    int           lNbLOD;
     short          sLOD;
     ACP_tdxIndex   xNbVertex;
     ACP_tdxHandleToRadiosity hRLI;
@@ -126,7 +126,7 @@ void RAY_vComputeAllIPOInSector(struct HIE_tdstSuperObject_ *p_stNode, long bSha
     HIE_fn_vPopMatrix();
 }
 
-void RAY_vComputeAllSectorRec(struct HIE_tdstSuperObject_ *p_stSuperObj, long bShadows)
+void RAY_vComputeAllSectorRec(struct HIE_tdstSuperObject_ *p_stSuperObj, int bShadows)
 {
     SECT_tdxHandleOfElementLstStaticLights hStaticLightsElement;
     GLI_tdxHandleToLight hLight;
@@ -161,7 +161,7 @@ void RAY_vComputeAllSectorRec(struct HIE_tdstSuperObject_ *p_stSuperObj, long bS
     HIE_fn_vPopMatrix();
 }
 
-void RAY_vComputeAllSector(struct HIE_tdstSuperObject_ *p_stSuperObj, long bShadows)
+void RAY_vComputeAllSector(struct HIE_tdstSuperObject_ *p_stSuperObj, int bShadows)
 {
     HIE_fn_bLoadIdentity();
     HIE_fn_vInvalidateAllGlobalMatrices();

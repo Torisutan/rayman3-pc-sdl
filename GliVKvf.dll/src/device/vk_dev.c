@@ -27,7 +27,7 @@ static VkSwapchainKHR gs_hSwapchain;
 static VkImage gs_a_hShown[C_ulMaxShown];
 static VkSemaphore gs_a_hDrawn[C_ulMaxShown];   /* one for each picture of the window: it can be shown */
 static VkSemaphore gs_a_hTaken[C_ulMaxShown + 1];       /* in turn: a picture of the window is free */
-static unsigned long gs_ulNbShown, gs_ulTaken;
+static unsigned int gs_ulNbShown, gs_ulTaken;
 static int gs_iWidth, gs_iHeight;               /* of the window when gs_hSwapchain was made */
 
 static ACP_tdxBool fn_bSayMissing(const char *szName)
@@ -221,7 +221,7 @@ static ACP_tdxBool fn_bOpenCard(void)
 
 static void fn_vReleaseSwapchain(void)
 {
-    unsigned long i;
+    unsigned int i;
 
     M_VK(DeviceWaitIdle)(GLI_VK_g_hDevice);
     for (i = 0; i < C_ulMaxShown; i++)

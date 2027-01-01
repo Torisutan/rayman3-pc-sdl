@@ -4,7 +4,7 @@
 
 struct HIE_tdstSuperObject_;
 
-extern unsigned long SCT_g_ulDisplayingAgos;
+extern unsigned int SCT_g_ulDisplayingAgos;
 extern unsigned int g_ulMinSize;
 
 void GAM_MultiVP_fn_vDisplayAllInOneViewPort(unsigned char _ucIndex);

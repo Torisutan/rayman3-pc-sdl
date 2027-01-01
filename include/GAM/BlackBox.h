@@ -2,8 +2,8 @@
 #define __GAM_BLACKBOX_H__
 
 void SAV2_fn_vFirstInit(void);
-int fn_bBbStartMonitoring(long lChannel);
-int fn_bBbStopMonitoring(long lChannel);
-short fn_wBbDeclareVariable2Monitor(void *_p_vAddress, long _lType, char *_szName, long _lOption);
+int fn_bBbStartMonitoring(int lChannel);
+int fn_bBbStopMonitoring(int lChannel);
+short fn_wBbDeclareVariable2Monitor(void *_p_vAddress, int _lType, char *_szName, int _lOption);
 
 #endif

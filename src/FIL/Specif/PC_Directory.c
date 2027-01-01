@@ -31,7 +31,7 @@ void FIL_fn_vClosePictureFile(struct FIL_tdstPictureFile_ *p_stFile)
         fclose((FILE *)p_stFile->p_cData);
 }
 
-unsigned long FIL_fn_ulReadPictureFile(void *p_vBuffer, unsigned long ulSize, unsigned long ulNumber, struct FIL_tdstPictureFile_ *p_stFile)
+unsigned int FIL_fn_ulReadPictureFile(void *p_vBuffer, unsigned int ulSize, unsigned int ulNumber, struct FIL_tdstPictureFile_ *p_stFile)
 {
     if (!p_stFile->bInMemory)
         return fread(p_vBuffer, ulSize, ulNumber, (FILE *)p_stFile->p_cData);
@@ -40,7 +40,7 @@ unsigned long FIL_fn_ulReadPictureFile(void *p_vBuffer, unsigned long ulSize, un
     return ulSize * ulNumber;
 }
 
-void FIL_fn_vSeekPictureFile(struct FIL_tdstPictureFile_ *p_stFile, long lOffset)
+void FIL_fn_vSeekPictureFile(struct FIL_tdstPictureFile_ *p_stFile, int lOffset)
 {
     if (!p_stFile->bInMemory)
         fseek((FILE *)p_stFile->p_cData, lOffset, SEEK_SET);

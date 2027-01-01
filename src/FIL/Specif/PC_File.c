@@ -14,7 +14,7 @@
 
 struct FIL_tdstInternalGeneral_ g_stInternalGeneral;
 
-FIL_tdxHandleToFileNameList FIL_fn_hSearchFile(char *_szFileName, unsigned long ulAttrib)
+FIL_tdxHandleToFileNameList FIL_fn_hSearchFile(char *_szFileName, unsigned int ulAttrib)
 {
     FIL_tdxHandleToFileNameList hFileNameList;
 
@@ -28,7 +28,7 @@ FIL_tdxHandleToFileNameList FIL_fn_hSearchFile(char *_szFileName, unsigned long 
 void FIL_fn_vDestroySearchedFile(FIL_tdxHandleToFileNameList _hFileNameList)
 {
     FIL_tdxHandleToFileNameListElement hElement, hNextElement;
-    long i;
+    int i;
 
     LST2_M_DynamicForEachMovingElementOf(&_hFileNameList->hFileNameListAnchor, hElement, hNextElement, i)
     {
@@ -82,10 +82,10 @@ unsigned char __cdecl FIL_fn_bValidatePath(char *_p_szStartPath, char *_p_szFile
     return FIL_fn_bMakeFolder(szFullPath);
 }
 
-unsigned long __cdecl FIL_fn_ulGetFileSize(char *szFileName)
+unsigned int __cdecl FIL_fn_ulGetFileSize(char *szFileName)
 {
     FILE *p_stFile = FIL_fn_p_stOpen(szFileName, "rb");
-    long lLength = 0;
+    int lLength = 0;
 
     if (p_stFile != NULL)
     {
@@ -93,15 +93,15 @@ unsigned long __cdecl FIL_fn_ulGetFileSize(char *szFileName)
         lLength = ftell(p_stFile);
         fclose(p_stFile);
     }
-    return (unsigned long)lLength;
+    return (unsigned int)lLength;
 }
 
-unsigned long FIL_fn_ulGetNumberOfPixels(struct FIL_tdstGF_ *p_stGF)
+unsigned int FIL_fn_ulGetNumberOfPixels(struct FIL_tdstGF_ *p_stGF)
 {
-    unsigned long ulSize;
-    unsigned long ulWidth = p_stGF->ulWidth;
-    unsigned long ulHeight = p_stGF->ulHeight;
-    unsigned long i;
+    unsigned int ulSize;
+    unsigned int ulWidth = p_stGF->ulWidth;
+    unsigned int ulHeight = p_stGF->ulHeight;
+    unsigned int i;
 
     ulSize = ulWidth * ulHeight;
     if (ulWidth != 1)
@@ -133,11 +133,11 @@ void FIL_fn_vFreePicture(struct FIL_tdstGF_ *p_stGF)
 
 void FIL_fn_vInvertPicture(struct FIL_tdstGF_ *p_stGF)
 {
-    unsigned long ulWidth = p_stGF->ulWidth;
-    unsigned long ulHeight = p_stGF->ulHeight;
+    unsigned int ulWidth = p_stGF->ulWidth;
+    unsigned int ulHeight = p_stGF->ulHeight;
     unsigned char *p_ucLine;
     unsigned char *p_ucBitMap;
-    unsigned long ulLod, ulNumberOfLod, y;
+    unsigned int ulLod, ulNumberOfLod, y;
 
     p_ucLine = (unsigned char *)HMU_fn_p_vMalloc(ulWidth * p_stGF->ucBytesPerPixel, 1);
     p_ucBitMap = p_stGF->p_ucBitMap;
@@ -164,7 +164,7 @@ void FIL_fn_vInvertPicture(struct FIL_tdstGF_ *p_stGF)
 
 void FIL_fn_vSwapRedAndBlue(struct FIL_tdstGF_ *p_stGF)
 {
-    unsigned long i;
+    unsigned int i;
     unsigned char ucTemp;
 
     if (p_stGF->ucBytesPerPixel == 3)
@@ -218,11 +218,11 @@ void FIL_fn_vDividePixel(struct FIL_tdstPixel_ *p_stColor, float fDivisor)
     }
 }
 
-void FIL_fn_vHalvePictureWidth(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, unsigned long ulFormat)
+void FIL_fn_vHalvePictureWidth(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, unsigned int ulFormat)
 {
-    unsigned long ulWidth, ulHeight;
+    unsigned int ulWidth, ulHeight;
     unsigned char *p_ucDst, *p_ucSrc, *p_ucEnd;
-    unsigned long *p_ulDst, *p_ulSrc, *p_ulEnd, ulAlpha;
+    unsigned int *p_ulDst, *p_ulSrc, *p_ulEnd, ulAlpha;
     unsigned short *p_uwDst, *p_uwSrc, *p_uwEnd;
     struct FIL_tdstPixel_ stColor1, stColor2;
 
@@ -243,8 +243,8 @@ void FIL_fn_vHalvePictureWidth(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ 
     p_stDest->ulHeight = p_stSource->ulHeight;
     p_stDest->ulWidth = p_stSource->ulWidth >> 1;
     p_stDest->p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(p_stDest->ucBytesPerPixel * p_stDest->ulHeight * p_stDest->ulWidth, 1);
-    p_ulSrc = (unsigned long *)p_stSource->p_ucBitMap;
-    p_ulDst = (unsigned long *)p_stDest->p_ucBitMap;
+    p_ulSrc = (unsigned int *)p_stSource->p_ucBitMap;
+    p_ulDst = (unsigned int *)p_stDest->p_ucBitMap;
     p_ulEnd = p_ulDst + ulWidth * ulHeight;
     p_uwSrc = (unsigned short *)p_ulSrc;
     p_uwDst = (unsigned short *)p_ulDst;
@@ -319,12 +319,12 @@ void FIL_fn_vHalvePictureWidth(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ 
     }
 }
 
-void FIL_fn_vHalvePictureHeight(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, unsigned long ulFormat)
+void FIL_fn_vHalvePictureHeight(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, unsigned int ulFormat)
 {
-    unsigned long ulWidth, ulHeight;
-    long x, y;
+    unsigned int ulWidth, ulHeight;
+    int x, y;
     unsigned char *p_ucDst, *p_ucSrc;
-    unsigned long *p_ulDst, *p_ulSrc, ulAlpha;
+    unsigned int *p_ulDst, *p_ulSrc, ulAlpha;
     unsigned short *p_uwDst, *p_uwSrc;
     struct FIL_tdstPixel_ stColor1, stColor2;
 
@@ -345,17 +345,17 @@ void FIL_fn_vHalvePictureHeight(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_
     p_stDest->ulHeight = p_stSource->ulHeight >> 1;
     p_stDest->ulWidth = p_stSource->ulWidth;
     p_stDest->p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(p_stDest->ucBytesPerPixel * p_stDest->ulHeight * p_stDest->ulWidth, 1);
-    p_ulSrc = (unsigned long *)p_stSource->p_ucBitMap;
-    p_ulDst = (unsigned long *)p_stDest->p_ucBitMap;
+    p_ulSrc = (unsigned int *)p_stSource->p_ucBitMap;
+    p_ulDst = (unsigned int *)p_stDest->p_ucBitMap;
     p_uwSrc = (unsigned short *)p_ulSrc;
     p_uwDst = (unsigned short *)p_ulDst;
     p_ucSrc = (unsigned char *)p_ulSrc;
     p_ucDst = (unsigned char *)p_ulDst;
     if (p_stSource->ulFormat == FIL_C_ulFormat888)
     {
-        for (y = 0; y < (long)ulHeight; y++)
+        for (y = 0; y < (int)ulHeight; y++)
         {
-            for (x = 0; x < (long)ulWidth; x++)
+            for (x = 0; x < (int)ulWidth; x++)
             {
                 stColor1.lType = FIL_C_lPixelInteger;
                 stColor1.a4_uComponent[2].ulValue = p_ucSrc[0];
@@ -380,9 +380,9 @@ void FIL_fn_vHalvePictureHeight(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_
     }
     if (p_stSource->ulFormat == FIL_C_ulFormat8888)
     {
-        for (y = 0; y < (long)ulHeight; y++)
+        for (y = 0; y < (int)ulHeight; y++)
         {
-            for (x = 0; x < (long)ulWidth; x++)
+            for (x = 0; x < (int)ulWidth; x++)
             {
                 if (ulFormat == FIL_C_ulFormat1555)
                 {
@@ -399,9 +399,9 @@ void FIL_fn_vHalvePictureHeight(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_
     }
     else if (p_stSource->ulFormat == FIL_C_ulFormat565)
     {
-        for (y = 0; y < (long)ulHeight; y++)
+        for (y = 0; y < (int)ulHeight; y++)
         {
-            for (x = 0; x < (long)ulWidth; x++)
+            for (x = 0; x < (int)ulWidth; x++)
             {
                 *p_uwDst = ((p_uwSrc[p_stSource->ulWidth] >> 1) & FIL_C_uwHalf565) + ((p_uwSrc[0] >> 1) & FIL_C_uwHalf565);
                 p_uwDst++;
@@ -412,9 +412,9 @@ void FIL_fn_vHalvePictureHeight(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_
     }
     else if (p_stSource->ulFormat == FIL_C_ulFormat4444)
     {
-        for (y = 0; y < (long)ulHeight; y++)
+        for (y = 0; y < (int)ulHeight; y++)
         {
-            for (x = 0; x < (long)ulWidth; x++)
+            for (x = 0; x < (int)ulWidth; x++)
             {
                 *p_uwDst = ((p_uwSrc[p_stSource->ulWidth] >> 1) & FIL_C_uwHalf4444) + ((p_uwSrc[0] >> 1) & FIL_C_uwHalf4444);
                 p_uwDst++;
@@ -425,9 +425,9 @@ void FIL_fn_vHalvePictureHeight(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_
     }
     else if (p_stSource->ulFormat == FIL_C_ulFormat1555)
     {
-        for (y = 0; y < (long)ulHeight; y++)
+        for (y = 0; y < (int)ulHeight; y++)
         {
-            for (x = 0; x < (long)ulWidth; x++)
+            for (x = 0; x < (int)ulWidth; x++)
             {
                 *p_uwDst = (((p_uwSrc[p_stSource->ulWidth] >> 1) & FIL_C_uwHalf1555) + ((p_uwSrc[0] >> 1) & FIL_C_uwHalf1555)) | (p_uwSrc[0] & p_uwSrc[p_stSource->ulWidth] & FIL_C_uwAlpha1555);
                 p_uwDst++;
@@ -438,7 +438,7 @@ void FIL_fn_vHalvePictureHeight(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_
     }
 }
 
-void FIL_fn_vHalvePicture(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, unsigned long ulFormat)
+void FIL_fn_vHalvePicture(struct FIL_tdstGF_ *p_stDest, struct FIL_tdstGF_ *p_stSource, unsigned int ulFormat)
 {
     struct FIL_tdstGF_ stTemp;
 

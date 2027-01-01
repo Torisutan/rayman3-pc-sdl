@@ -31,7 +31,7 @@ void Erm_fn_v_PrintErrMsg(char* p_cTxt1, char* p_cTxt2) {}
 void Erm_fn_v_PrintErrMsgWithPersonalMsg(char* p_cTxt1, char* p_cTxt2, char* p_cTxt3) {}
 void GLI_vRemoveLights(void) {}
 /* no highlights on the PC: what is asked for is none */
-void GLI_xGetMaterialSpecularCoef(ACP_tdxHandleOfMaterial hMaterial, long* p_lSpecularExponent, struct GEO_tdstColor_* p_stColor)    /* FIX(BUGS.md#17) */
+void GLI_xGetMaterialSpecularCoef(ACP_tdxHandleOfMaterial hMaterial, int* p_lSpecularExponent, struct GEO_tdstColor_* p_stColor)    /* FIX(BUGS.md#17) */
 {
     *p_lSpecularExponent = 0;
     p_stColor->xR = p_stColor->xG = p_stColor->xB = p_stColor->xA = 0.0f;
@@ -42,26 +42,26 @@ void Mmg_fn_cCheckAlignmentValidity(void) {}
 void PLA_fn_vCleanMorphTargets(struct tdstEngineObject_* p_stObject) {}
 void ProcessOldMovieEffect(void) {}
 void SND_fn_vChangeVolumeSound(SND_tdxObjectId s32_ObjectId, int s32_Volume, int s32_TypeId, int s32_Handle) {}
-void SND_fn_vSetDopplerFactorSound(long lFactor) {}
+void SND_fn_vSetDopplerFactorSound(int lFactor) {}
 void SND_fn_vSetMusicFadeOut(float xFadeOut) {}
 void SND_fn_vSetStereoSound(int iStereo) {}
 void fn_vLightSavedValueSAI(struct tdstMSLight_* h_MSLight) {}
 void fn_vMSSoundSavedValueSAI(struct tdstMSSound_* h_MSSound) {}
 void fn_vSecondPassOfMindLoading(struct AI_tdstMind_* p_stMind, ACP_tdxBool _bPersoInFix, enum tdeObjectTreeInit_ _eObjectInit) {}
 
-long fn_s32RetObjectCoordinateNull(SND_tdxObjectId s32_ObjectId) { return 0; }
-long GLI_fn_lGetCurrentDisplayMode(void) { return 0; }
+int fn_s32RetObjectCoordinateNull(SND_tdxObjectId s32_ObjectId) { return 0; }
+int GLI_fn_lGetCurrentDisplayMode(void) { return 0; }
 struct _SND_tdstBlockEvent* SND_fn_pstGetLastEventForObjectTypeSound(int s32_TypeId) { return NULL; }
-int fn_bBbStartMonitoring(long lChannel) { return 0; }
-int fn_bBbStopMonitoring(long lChannel) { return 0; }
-long GLI_DRV_bEndScene(void) { return 1; }
-long GLI_fn_iSaveCurrentDisplayMode(void) { return 1; }
-long GLI_fn_lGetDisplayModeDescription(long lMode, char *szName) { return 1; }
-long GLI_fn_lGetNumberOfDisplayModes(void) { return 1; }
-long GLI_fn_lRequestNewDisplayMode(long lSlot) { return 1; }
-long GLI_fn_vSetBrightness(long lValue) { return 1; }
-long GLI_lIsDisplayModeAvailable(long lSlot) { return 1; }
-long GLI_fn_lGetBrightness(void) { return 100; }
+int fn_bBbStartMonitoring(int lChannel) { return 0; }
+int fn_bBbStopMonitoring(int lChannel) { return 0; }
+int GLI_DRV_bEndScene(void) { return 1; }
+int GLI_fn_iSaveCurrentDisplayMode(void) { return 1; }
+int GLI_fn_lGetDisplayModeDescription(int lMode, char *szName) { return 1; }
+int GLI_fn_lGetNumberOfDisplayModes(void) { return 1; }
+int GLI_fn_lRequestNewDisplayMode(int lSlot) { return 1; }
+int GLI_fn_vSetBrightness(int lValue) { return 1; }
+int GLI_lIsDisplayModeAvailable(int lSlot) { return 1; }
+int GLI_fn_lGetBrightness(void) { return 100; }
 
 struct COL_tdstCollideObject_* PCS_fn_hGetZdmGeoObjOfPhysicalCollSet(struct tdstPhysicalCollSet_* _hPhyCollSet)
 {

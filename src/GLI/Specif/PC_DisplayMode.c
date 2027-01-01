@@ -14,37 +14,37 @@
 #include "GLI/DevVpt.h"
 
 GLI_tdstDisplayMode      GLI_g_stDisplayMode;
-unsigned long            GLI_g_ulFadeCurrentFrameOut;
-unsigned long            GLI_g_ulFadeNumberOfFrameOut;
-unsigned long            GLI_g_ulFadeCurrentFrameIn;
-unsigned long            GLI_g_ulFadeNumberOfFrameIn;
+unsigned int            GLI_g_ulFadeCurrentFrameOut;
+unsigned int            GLI_g_ulFadeNumberOfFrameOut;
+unsigned int            GLI_g_ulFadeCurrentFrameIn;
+unsigned int            GLI_g_ulFadeNumberOfFrameIn;
 
 
-void GLI_vStartFadeOut(unsigned long ulNumberOfFrame);
+void GLI_vStartFadeOut(unsigned int ulNumberOfFrame);
 void GLI_vDrawFadeOut(void);
 
 
-long GLI_fn_lIsFullScreenMode(void)
+int GLI_fn_lIsFullScreenMode(void)
 {
     return GLI_g_stDisplayMode.bFullScreen;
 }
 
-long GLI_fn_lDisplayModeWidth(void)
+int GLI_fn_lDisplayModeWidth(void)
 {
     return GLI_g_stDisplayMode.lWidth;
 }
 
-long GLI_fn_lDisplayModeHeight(void)
+int GLI_fn_lDisplayModeHeight(void)
 {
     return GLI_g_stDisplayMode.lHeight;
 }
 
-long GLI_fn_lDisplayModeBPP(void)
+int GLI_fn_lDisplayModeBPP(void)
 {
     return GLI_g_stDisplayMode.lBitsPerPixel;
 }
 
-void GLI_fn_vDoCompleteFadeOut(unsigned long ulNumberOfFrame)
+void GLI_fn_vDoCompleteFadeOut(unsigned int ulNumberOfFrame)
 {
     struct GLD_tdstViewportAttributes_ stViewAttrib;
     struct GLI_tdstPicture_ *p_stPicture;
@@ -74,7 +74,7 @@ void GLI_fn_vDoCompleteFadeOut(unsigned long ulNumberOfFrame)
     GAM_fn_vReleaseDrawSemaphore(g_stEngineStructure.hDrawSem);
 }
 
-void GLI_vStartFadeOut(unsigned long ulNumberOfFrame)
+void GLI_vStartFadeOut(unsigned int ulNumberOfFrame)
 {
     GLI_g_ulFadeNumberOfFrameOut = ulNumberOfFrame;
     GLI_g_ulFadeCurrentFrameOut = 0;
@@ -101,7 +101,7 @@ void GLI_vDrawFadeOut(void)
     }
 }
 
-void GLI_fn_vDoCompleteFadeIn(unsigned long ulNumberOfFrame)
+void GLI_fn_vDoCompleteFadeIn(unsigned int ulNumberOfFrame)
 {
     struct GLD_tdstViewportAttributes_ stViewAttrib;
     struct GLD_stPixelFormat stPixelFormat;

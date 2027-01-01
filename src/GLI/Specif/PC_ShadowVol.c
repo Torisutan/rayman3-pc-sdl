@@ -18,15 +18,15 @@
 
 ACP_tdxHandleOfMaterial  GLI_g_hShadowMaterial;
 
-unsigned long            GLI_g_ulDynShadowCpt;
-unsigned long            GLI_g_ulNbShadowVolumes;
-unsigned long            GLI_g_ulNbShadowFaces;
-unsigned long            GLI_g_ulNbShadowPoints;
-unsigned long            GLI_g_ulShadowNotUsed;
+unsigned int            GLI_g_ulDynShadowCpt;
+unsigned int            GLI_g_ulNbShadowVolumes;
+unsigned int            GLI_g_ulNbShadowFaces;
+unsigned int            GLI_g_ulNbShadowPoints;
+unsigned int            GLI_g_ulShadowNotUsed;
 
 ACP_tdxBool            GLI_g_bDynShadowClosed;
 ACP_tdxBool            GLI_g_bDynShadowIsOn;
-long GLI_g_lModifierIntensity = 100;
+int GLI_g_lModifierIntensity = 100;
 struct MTH3D_tdstVector_ GLI_g_stDynShadowDirection = { 0.0f, 0.0f, -1.0f };
 float                    GLI_g_fDynShadowLenght = 10.0f;
 
@@ -38,7 +38,7 @@ float                    GLI_g_fDynShadowLenght = 10.0f;
 GLI_tdstShadowVolume     GLI_g_a_stShadowVolumes[C_ShadowVolumes];
 struct MTH3D_tdstVector_ GLI_g_a_stShadowPoints[C_ShadowVolumePoints];
 struct GEO_tdstTripledIndex_ GLI_g_a_stShadowFaces[C_ShadowVolumeFaces];
-long                     GLI_g_lShadowElementIsClosed;
+int                     GLI_g_lShadowElementIsClosed;
 struct MTH3D_tdstVector_ GLI_g_stLocalShadowDirection;
 float                    GLI_g_fDynShadowStart;
 struct MTH3D_tdstVector_ GLI_g_stMoveToShadowEnd;
@@ -46,14 +46,14 @@ struct MTH3D_tdstVector_ GLI_g_stMoveToShadowStart;
 void GLI_vCloseShadowVolumeAtNearPlane(GLI_tdstShadowVolume *p_stVolume);
 void GLI_vComputeShadowVolumeOfObject(void);
 
-unsigned short GLI_uwGetIndexOfEdge(short xPoint1, short xPoint2, unsigned long *p_ulNbEdges, struct GEO_tdstDoubledIndex_ *p_stEdge);
+unsigned short GLI_uwGetIndexOfEdge(short xPoint1, short xPoint2, unsigned int *p_ulNbEdges, struct GEO_tdstDoubledIndex_ *p_stEdge);
 
 ACP_tdxBool GLI_g_bDynShadowsAreHidden = 0;
-unsigned long GLI_g_ulNbHatchTextures = 0;
+unsigned int GLI_g_ulNbHatchTextures = 0;
 int GLI_g_AnimatedTextureToUse = 0;
 ACP_tdxBool GLI_g_bDeviceHasStencil = 0;
 
-void GLI_vSetModifierIntensity(long lIntensity1, long lIntensity2)
+void GLI_vSetModifierIntensity(int lIntensity1, int lIntensity2)
 {
     if (GLI_BIG_GLOBALS->lModifierIntensity1 != lIntensity1 || GLI_BIG_GLOBALS->lModifierIntensity2 != lIntensity2)
     {
@@ -63,7 +63,7 @@ void GLI_vSetModifierIntensity(long lIntensity1, long lIntensity2)
     }
 }
 
-unsigned char GLI_ucAddShadowVolume(void *p_vElement, long lNotUsed)
+unsigned char GLI_ucAddShadowVolume(void *p_vElement, int lNotUsed)
 {
     if (GLI_g_ulNbShadowVolumes < C_ShadowVolumes)
     {
@@ -184,7 +184,7 @@ void GLI_vCloseShadowVolumeAtNearPlane(GLI_tdstShadowVolume *p_stVolume)
 void GLI_vDrawShadowVolumes(ACP_tdxBool bFirstPass)
 {
     ACP_tdxBool bSaved = g_cSinusEffectState;
-    unsigned long i;
+    unsigned int i;
 
     g_cSinusEffectState = FALSE;
     if (bFirstPass)
@@ -221,7 +221,7 @@ void GLI_vSetDynShadowParam(ACP_tdxBool bOnOff, struct MTH3D_tdstVector_ *p_stLi
     GLI_g_bDynShadowClosed = ucCloseState;
 }
 
-long GLI_lIsFaceLit(struct MTH3D_tdstVector_ *p_stPoint1, struct MTH3D_tdstVector_ *p_stPoint2, struct MTH3D_tdstVector_ *p_stPoint3, struct MTH3D_tdstVector_ *p_stDirection)
+int GLI_lIsFaceLit(struct MTH3D_tdstVector_ *p_stPoint1, struct MTH3D_tdstVector_ *p_stPoint2, struct MTH3D_tdstVector_ *p_stPoint3, struct MTH3D_tdstVector_ *p_stDirection)
 {
     struct MTH3D_tdstVector_ stNormal, stVector1, stVector2;
 
@@ -231,7 +231,7 @@ long GLI_lIsFaceLit(struct MTH3D_tdstVector_ *p_stPoint1, struct MTH3D_tdstVecto
     return (MTH3D_M_xDotProductVector(&stNormal, p_stDirection) <= 0.0f) ? TRUE : FALSE;
 }
 
-void GLI_vAddShadowVolumeOfClosedElement(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lNotUsed)
+void GLI_vAddShadowVolumeOfClosedElement(struct GEO_tdstElementIndexedTriangles_ *p_stElement, int lNotUsed)
 {
     GLI_tdstShadowVolume *p_stVolume;
     struct MTH3D_tdstVector_ *d_stPoints, *p_stPoint, *p_stNewPoint;
@@ -388,7 +388,7 @@ void GLI_vAddShadowVolumeOfClosedElement(struct GEO_tdstElementIndexedTriangles_
     }
 }
 
-void GLI_vAddShadowVolumeOfOpenElement(struct GEO_tdstElementIndexedTriangles_ *p_stElement, long lNotUsed)
+void GLI_vAddShadowVolumeOfOpenElement(struct GEO_tdstElementIndexedTriangles_ *p_stElement, int lNotUsed)
 {
     GLI_tdstShadowVolume *p_stVolume;
     struct MTH3D_tdstVector_ *d_stPoints, *p_stPoint, *p_stNewPoint;
@@ -599,9 +599,9 @@ void GLI_vAddShadowVolumeOfOpenElement(struct GEO_tdstElementIndexedTriangles_ *
 void GLI_vComputeEdgesOfObject(void)
 {
     ACP_tdxIndex xElement;
-    unsigned long ulNbEdges = 0;
+    unsigned int ulNbEdges = 0;
     struct GEO_tdstDoubledIndex_ *d_stEdges = (struct GEO_tdstDoubledIndex_ *)GLI_BIG_GLOBALS->GLI_aDEF_stColorsRLID;
-    unsigned long i;
+    unsigned int i;
 
     for (xElement = 0; xElement < GLI_BIG_GLOBALS->p_stObj->xNbElements; xElement++)
     {
@@ -619,7 +619,7 @@ void GLI_vComputeEdgesOfObject(void)
             }
             else
                 p_stElement->d_stListOfFacesEdges = p_stFaceEdges = (struct GEO_tdstTripledIndex_ *)HMU_fn_p_vMalloc(p_stElement->xNbFaces * sizeof(struct GEO_tdstTripledIndex_), 1);
-            for (i = 0; i < (unsigned long)p_stElement->xNbFaces; p_stFace++, p_stFaceEdges++, i++)
+            for (i = 0; i < (unsigned int)p_stElement->xNbFaces; p_stFace++, p_stFaceEdges++, i++)
             {
                 p_stFaceEdges->a3_xIndex[0] = GLI_uwGetIndexOfEdge(p_stFace->a3_xIndex[0], p_stFace->a3_xIndex[1], &ulNbEdges, d_stEdges);
                 p_stFaceEdges->a3_xIndex[1] = GLI_uwGetIndexOfEdge(p_stFace->a3_xIndex[1], p_stFace->a3_xIndex[2], &ulNbEdges, d_stEdges);
@@ -632,10 +632,10 @@ void GLI_vComputeEdgesOfObject(void)
     GLI_BIG_GLOBALS->p_stObj->xNbEdgesDI = (ACP_tdxIndex)ulNbEdges;
 }
 
-unsigned short GLI_uwGetIndexOfEdge(short xPoint1, short xPoint2, unsigned long *p_ulNbEdges, struct GEO_tdstDoubledIndex_ *p_stEdge)
+unsigned short GLI_uwGetIndexOfEdge(short xPoint1, short xPoint2, unsigned int *p_ulNbEdges, struct GEO_tdstDoubledIndex_ *p_stEdge)
 {
-    unsigned long i;
-    unsigned long ulNbEdges = *p_ulNbEdges;
+    unsigned int i;
+    unsigned int ulNbEdges = *p_ulNbEdges;
 
     for (i = 0; i < ulNbEdges; i++)
     {

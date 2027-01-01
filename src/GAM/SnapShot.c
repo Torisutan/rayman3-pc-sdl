@@ -15,9 +15,9 @@
 
 #define C_MaxSnapShot 100
 
-long g_lCurrentSnapShot = -1;
-long g_lLastSnapShot = -1;
-unsigned long g_ulNextSnapShot;
+int g_lCurrentSnapShot = -1;
+int g_lLastSnapShot = -1;
+unsigned int g_ulNextSnapShot;
 
 
 void fn_vSaveSnapShot(void)
@@ -39,16 +39,16 @@ void fn_vSaveSnapShot(void)
     while (!bFree && g_ulNextSnapShot < 10000)
     {
         bFree = 1;
-        sprintf(szFileName, "%s\\Snap%04lu.bmp", DPT_fn_szGetSnapShotFolder(), g_ulNextSnapShot);
+        sprintf(szFileName, "%s\\Snap%04u.bmp", DPT_fn_szGetSnapShotFolder(), g_ulNextSnapShot);
         if (FIL_fn_bIsFileExist(szFileName))
             bFree = 0;
-        sprintf(szFileName, "%s\\Snap%04lu.jpg", DPT_fn_szGetSnapShotFolder(), g_ulNextSnapShot);
+        sprintf(szFileName, "%s\\Snap%04u.jpg", DPT_fn_szGetSnapShotFolder(), g_ulNextSnapShot);
         if (FIL_fn_bIsFileExist(szFileName))
             bFree = 0;
-        sprintf(szFileName, "%s\\Snap%04lu.png", DPT_fn_szGetSnapShotFolder(), g_ulNextSnapShot);
+        sprintf(szFileName, "%s\\Snap%04u.png", DPT_fn_szGetSnapShotFolder(), g_ulNextSnapShot);
         if (FIL_fn_bIsFileExist(szFileName))
             bFree = 0;
-        sprintf(szFileName, "%s\\Snap%04lu.gf", DPT_fn_szGetSnapShotFolder(), g_ulNextSnapShot);
+        sprintf(szFileName, "%s\\Snap%04u.gf", DPT_fn_szGetSnapShotFolder(), g_ulNextSnapShot);
         if (FIL_fn_bIsFileExist(szFileName))
             bFree = 0;
         g_ulNextSnapShot++;
@@ -57,7 +57,7 @@ void fn_vSaveSnapShot(void)
 
     strcpy(szFormat, "Bmp");
     GAM_fn_vReadUbiIniString("Rayman3", "SnapShotFormat", sizeof(szFormat), szFormat);
-    sprintf(szFileName, "%s\\Snap%04lu.%s", DPT_fn_szGetSnapShotFolder(), g_ulNextSnapShot, szFormat);
+    sprintf(szFileName, "%s\\Snap%04u.%s", DPT_fn_szGetSnapShotFolder(), g_ulNextSnapShot, szFormat);
     if (!_stricmp(szFormat, "Bmp"))
         FIL_fn_vSaveBMP(szFileName, &stGF);
     else if (!_stricmp(szFormat, "Jpg"))
@@ -72,27 +72,27 @@ void fn_vSaveSnapShot(void)
 int fn_bGetFreeSnapShotName(char *p_szLevelName, char *p_szSnapShotName)
 {
     char szFileName[260];
-    unsigned long i;
+    unsigned int i;
 
     for (i = 0; i < C_MaxSnapShot; i++)
     {
-        sprintf(szFileName, "%s\\%s%02lu.bmp", DPT_fn_szGetSnapShotFolder(), p_szLevelName, i);
+        sprintf(szFileName, "%s\\%s%02u.bmp", DPT_fn_szGetSnapShotFolder(), p_szLevelName, i);
         if (!FIL_fn_bIsFileExist(szFileName))
         {
-            sprintf(p_szSnapShotName, "%s%02lu", p_szLevelName, i);
+            sprintf(p_szSnapShotName, "%s%02u", p_szLevelName, i);
             return 1;
         }
     }
     return 0;
 }
 
-long fn_lListSnapShots(void)
+int fn_lListSnapShots(void)
 {
     char szFilter[260];
     FIL_tdxHandleToFileNameList hFileNameList;
     FIL_tdxHandleToFileNameListElement hElement;
-    long lFound = -1;
-    long i;
+    int lFound = -1;
+    int i;
 
     g_bAlbumMustBeReloaded = 1;
     g_lLastSnapShot = -1;
@@ -114,7 +114,7 @@ long fn_lListSnapShots(void)
     return lFound;
 }
 
-long fn_lGetPreviousSnapShot(char *p_szFileName, int bSame)
+int fn_lGetPreviousSnapShot(char *p_szFileName, int bSame)
 {
     if (g_lCurrentSnapShot != -1)
     {
@@ -130,9 +130,9 @@ long fn_lGetPreviousSnapShot(char *p_szFileName, int bSame)
     return -1;
 }
 
-long fn_lGetNextSnapShot(char *p_szFileName, int bSame)
+int fn_lGetNextSnapShot(char *p_szFileName, int bSame)
 {
-    long lCurrent;
+    int lCurrent;
 
     if (g_lCurrentSnapShot != -1)
     {

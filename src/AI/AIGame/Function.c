@@ -69,7 +69,7 @@ void fn_vComputeCollideResult(HIE_tdxHandleToSuperObject hSender)
     HIE_tdxHandleToSuperObject hSector1;
     SECT_tdxHandleOfElementLstGraphicInteraction hList;
     HIE_tdxHandleToSuperObject hSector;
-    long i;
+    int i;
     GMT_tdxHandleToCollideMaterial hColMatHit = NULL;
     SECT_tdxHandleOfElementLstActivityInteraction hInterList;
     HIE_tdxHandleToSuperObject hCurrentPerso;
@@ -164,7 +164,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stCode4VitessePadAnalogique(
     {
     case eFunc_VitessePadAnalogique:
         {
-            long                  lSpeedFromIA;
+            int                  lSpeedFromIA;
             MTH_tdxReal           xXvalue, xYvalue, xSpeedX, xSpeedY;
             struct MTH3D_tdstVector_      stSpeedVector;
 
@@ -1531,7 +1531,7 @@ struct tdstNodeInterpret_* fn_p_stVisualMaterialFunction(struct HIE_tdstSuperObj
 	enum tdeFuncId_ eFuncId;
 	ACP_tdxHandleOfMaterial hVisualMaterial;
 	struct GEO_tdstColor_ stColor;
-	long lValue;
+	int lValue;
 	float fU;
 	float fV;
 	eFuncId = M_eFuncIdInterpret(p_stTree-1);
@@ -1587,8 +1587,8 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stColorFunction(
     struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {
 	enum tdeFuncId_ eFuncId=M_eFuncIdInterpret(p_stTree-1);
-	long lValue=0;
-	long color1=0,color2=0;
+	int lValue=0;
+	int color1=0,color2=0;
 	union RGBAStruct_ rgba;
 
 	RGBA_Color(rgba)=0;
@@ -1689,14 +1689,14 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stEvalRGB(
 struct tdstNodeInterpret_ *__cdecl fn_p_stEvalRed(
     struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {
-    long lValue;
+    int lValue;
 
     p_stTree = fn_p_stEvalRedOrGreenOrBlueOrAlpha(p_SuperObjPerso, p_stTree, &lValue);
     M_GetSetParam_RedValue(p_stValue)=lValue;
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stEvalRedOrGreenOrBlueOrAlpha(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * lValue)
+struct tdstNodeInterpret_* fn_p_stEvalRedOrGreenOrBlueOrAlpha(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int * lValue)
 {
     struct tdstGetSetParam_ stParam;
 
@@ -1711,7 +1711,7 @@ struct tdstNodeInterpret_* fn_p_stEvalRedOrGreenOrBlueOrAlpha(struct HIE_tdstSup
 struct tdstNodeInterpret_ *__cdecl fn_p_stEvalGreen(
     struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {
-    long lValue;
+    int lValue;
 
     p_stTree = fn_p_stEvalRedOrGreenOrBlueOrAlpha(p_SuperObjPerso, p_stTree, &lValue);
     M_GetSetParam_GreenValue(p_stValue)=lValue;
@@ -1721,7 +1721,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stEvalGreen(
 struct tdstNodeInterpret_ *__cdecl fn_p_stEvalBlue(
     struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {
-    long lValue;
+    int lValue;
 
     p_stTree = fn_p_stEvalRedOrGreenOrBlueOrAlpha(p_SuperObjPerso, p_stTree, &lValue);
     M_GetSetParam_BlueValue(p_stValue)=lValue;
@@ -1739,7 +1739,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stEvalRGBA(
 struct tdstNodeInterpret_ *__cdecl fn_p_stEvalAlpha(
     struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {
-    long lValue;
+    int lValue;
 
     p_stTree = fn_p_stEvalRedOrGreenOrBlueOrAlpha(p_SuperObjPerso, p_stTree, &lValue);
     M_GetSetParam_AlphaValue(p_stValue)=lValue;
@@ -1984,7 +1984,7 @@ struct tdstNodeInterpret_* fn_p_st_PAD2_Function(struct HIE_tdstSuperObject_* p_
 struct tdstNodeInterpret_* fn_p_st_TXT_Function(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     char* pszString;
-    long lNumberOfLines;
+    int lNumberOfLines;
     char* pszTempString;
     struct tdstGetSetParam_ stParam;
     enum tdeFuncId_ eFuncId;
@@ -2145,7 +2145,7 @@ struct tdstNodeInterpret_* fn_p_stMCFunc(struct HIE_tdstSuperObject_* p_SuperObj
 struct tdstNodeInterpret_* fn_p_stMonitoringSetVariable(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
     struct HIE_tdstSuperObject_* p_stResultOwnerPerso;
-    long lChannel;
+    int lChannel;
     char* szVarName;
     struct tdstGetSetParam_ stValue;
     struct AI_tdstMind_* p_stMind;
@@ -2183,7 +2183,7 @@ struct tdstNodeInterpret_* fn_p_st_SinusEffect_GetPosition(struct HIE_tdstSuperO
 
 struct tdstNodeInterpret_* fn_p_st_SFX_GetLightReflectionStatus(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    long lValue;
+    int lValue;
 
     if (GLI_M_bIsEffectActive(GLI_C_lEffectLightReflection))
         lValue = 1;
@@ -2196,7 +2196,7 @@ struct tdstNodeInterpret_* fn_p_st_SFX_GetLightReflectionStatus(struct HIE_tdstS
 
 struct tdstNodeInterpret_* fn_p_st_SFX_GetWaterCirclesStatus(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    long lValue;
+    int lValue;
 
     if (GLI_M_bIsEffectActive(GLI_C_lEffectWaterCircles))
         lValue = 1;

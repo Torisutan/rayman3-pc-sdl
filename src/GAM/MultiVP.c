@@ -27,9 +27,9 @@ void fn_vCreateGameViewPort(unsigned char _ucIndex);
 void fn_vCreateFixCamera(unsigned char _ucIndex);
 void fn_vInitCameraMatrix(struct GLI_tdstCamera_* _p_tdstCamera);
 void fn_vDeleteFixViewPorts(void);
-void fn_vChangeViewPortPercent(unsigned char _ucVPIndex, unsigned long _ulMode, unsigned long _ulWhat, unsigned long _ulWidth, unsigned long _ulHeight, unsigned long _ulClipTop, unsigned long _ulClipLeft, unsigned long _ulClipBottom, unsigned long _ulClipRight, long _lPosX, long _lPosY);
+void fn_vChangeViewPortPercent(unsigned char _ucVPIndex, unsigned int _ulMode, unsigned int _ulWhat, unsigned int _ulWidth, unsigned int _ulHeight, unsigned int _ulClipTop, unsigned int _ulClipLeft, unsigned int _ulClipBottom, unsigned int _ulClipRight, int _lPosX, int _lPosY);
 
-long fn_lCreateFixViewPorts(void)
+int fn_lCreateFixViewPorts(void)
 {
     unsigned char ucIndex;
 
@@ -355,7 +355,7 @@ void fn_vReputGameViewportCamera(void)
     for (uc_ViewPortIndex = 0; uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode; uc_ViewPortIndex++) GLI_xSetViewportCamera(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[uc_ViewPortIndex], g_stEngineStructure.a_p_stGameViewportCamera[uc_ViewPortIndex]);
 }
 
-void fn_vChangeViewPortPercent(unsigned char _ucVPIndex, unsigned long _ulMode, unsigned long _ulWhat, unsigned long _ulWidth, unsigned long _ulHeight, unsigned long _ulClipTop, unsigned long _ulClipLeft, unsigned long _ulClipBottom, unsigned long _ulClipRight, long _lPosX, long _lPosY)
+void fn_vChangeViewPortPercent(unsigned char _ucVPIndex, unsigned int _ulMode, unsigned int _ulWhat, unsigned int _ulWidth, unsigned int _ulHeight, unsigned int _ulClipTop, unsigned int _ulClipLeft, unsigned int _ulClipBottom, unsigned int _ulClipRight, int _lPosX, int _lPosY)
 {
     struct GLD_tdstViewportAttributes_ stViewAttrib;
     struct GLI_tdstCamera_ *p_stCam;
@@ -391,14 +391,14 @@ void fn_vChangeViewPortPercent(unsigned char _ucVPIndex, unsigned long _ulMode, 
         }
         else if (_ulWhat == 4)
         {
-            stViewAttrib.iOffsetPosX = _lPosX * (long)stViewAttrib.dwWidth / 1000;
-            stViewAttrib.iOffsetPosY = _lPosY * (long)stViewAttrib.dwHeight / 1000;
+            stViewAttrib.iOffsetPosX = _lPosX * (int)stViewAttrib.dwWidth / 1000;
+            stViewAttrib.iOffsetPosY = _lPosY * (int)stViewAttrib.dwHeight / 1000;
         }
         else if (_ulWhat == 5)
         {
             GLD_bGetDeviceAttributes(g_stEngineStructure.hGLDDevice, &stDeviceAttr);
-            stViewAttrib.iOffsetPosX = _lPosX * (long)stDeviceAttr.dwWidth / 100;
-            stViewAttrib.iOffsetPosY = _lPosY * (long)stDeviceAttr.dwHeight / 100;
+            stViewAttrib.iOffsetPosX = _lPosX * (int)stDeviceAttr.dwWidth / 100;
+            stViewAttrib.iOffsetPosY = _lPosY * (int)stDeviceAttr.dwHeight / 100;
         }
         if (_ulMode == 1)
         {
@@ -414,7 +414,7 @@ void fn_vChangeViewPortPercent(unsigned char _ucVPIndex, unsigned long _ulMode, 
     GAM_fn_vReleaseDrawSemaphore(g_stEngineStructure.hDrawSem);
 }
 
-void fn_vChangeViewportRatio(unsigned char _ucVPIndex, unsigned long ulMode, MTH_tdxReal xRatio)
+void fn_vChangeViewportRatio(unsigned char _ucVPIndex, unsigned int ulMode, MTH_tdxReal xRatio)
 {
     struct GLI_tdstCamera_ *p_stCam;
 

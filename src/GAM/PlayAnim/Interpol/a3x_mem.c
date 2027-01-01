@@ -29,7 +29,7 @@ struct tdstA3dGENERAL_* gp_stA3dGENERAL;
 
 void fn_vFirstInitAnimStacks(void)
 {
-    long i, j;
+    int i, j;
 
     for (i = 0; i < C_NbAnimBanks; i++)
     {
@@ -67,7 +67,7 @@ void fn_v_InitInterpol(void)
     fn_v_InitSinTab();
 }
 
-void fn_vSetMaxPosOfAnimStack(long lBank, unsigned short uwType, unsigned long ulNumber)
+void fn_vSetMaxPosOfAnimStack(int lBank, unsigned short uwType, unsigned int ulNumber)
 {
     if (g_tdstStackInfos[lBank][uwType].ulMaxPos == 0)
         g_tdstStackInfos[lBank][uwType].ulMaxPos = ulNumber;
@@ -75,7 +75,7 @@ void fn_vSetMaxPosOfAnimStack(long lBank, unsigned short uwType, unsigned long u
 
 void fn_vDesInitAnimStacksOfLevel(void)
 {
-    unsigned long i;
+    unsigned int i;
     unsigned short j;
 
     for (i = 1; i < C_NbAnimBanks; i++)

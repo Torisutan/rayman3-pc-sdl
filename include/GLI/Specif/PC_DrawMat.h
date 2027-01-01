@@ -12,12 +12,12 @@ extern struct GLI_tdstMultiMaterial_ *GLI_g_p_stCurrentMultiMaterial;
 void GLI_vPrepareHatchedMaterial(void);
 void GLI_vPrepareMaterial(void);
 void GLI_vRefreshFog(void);
-long GLI_DRV_bBeginScene(void);
+int GLI_DRV_bBeginScene(void);
 void GLI_vSetZWriteOfMaterial(void);
 void GLI_vSetMaterialStatesOfSortedElement(void);
 void GLI_vSetMaterialStatesOfWorldSprites(void);
-void GLI_vPrepareMultiTextureMaterial(unsigned long ulFunction);
-long GLI_lSetNextTextureStage(long *p_lStage, struct GLI_tdstElementBuffers_ *p_stBuffers, unsigned long ulFunction);
+void GLI_vPrepareMultiTextureMaterial(unsigned int ulFunction);
+int GLI_lSetNextTextureStage(int *p_lStage, struct GLI_tdstElementBuffers_ *p_stBuffers, unsigned int ulFunction);
 
 struct GEO_tdstElementIndexedTriangles_;
 void GLI_vSelectMultiTextureFunctionWithRLI(struct GEO_tdstElementIndexedTriangles_ *p_stElement, float **d_dfVertexTransparency);

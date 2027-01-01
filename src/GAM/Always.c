@@ -22,12 +22,12 @@
 
 static int g_swAlwaysNumber = -1;
 
-static __inline void HIE_fn_SO_vSetFlags( HIE_tdxHandleToSuperObject _hSO, unsigned long _ulFlags )
+static __inline void HIE_fn_SO_vSetFlags( HIE_tdxHandleToSuperObject _hSO, unsigned int _ulFlags )
 {
 	_hSO->ulFlags = _ulFlags;
 }
 
-static __inline HIE_tdxHandleToSuperObject HIE_fn_hGetElementFromSuperObjectTab(HIE_tdxHandleToSuperObject _hTab, long _lIndex)
+static __inline HIE_tdxHandleToSuperObject HIE_fn_hGetElementFromSuperObjectTab(HIE_tdxHandleToSuperObject _hTab, int _lIndex)
 {
 	return _hTab+_lIndex;
 }
@@ -312,7 +312,7 @@ void fn_vFreeAlwaysModel(int otPersonalType)
 
 void fn_vKillAllAlways(void)
 {
-    unsigned long i;
+    unsigned int i;
     struct tdstEngineObject_ *p_stEngineObject;
     HIE_tdxHandleToSuperObject hSO;
 
@@ -344,7 +344,7 @@ unsigned int fn_ulGetNumberOfAlwaysBelongingToMe(HIE_tdxHandleToSuperObject _hGe
 {
     struct tdstEngineObject_* hAlwaysObject;
     unsigned int ulReturn;
-    unsigned long i;
+    unsigned int i;
 
     ulReturn = 0;
 

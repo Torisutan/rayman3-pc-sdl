@@ -49,12 +49,12 @@ static int fn_bCanBeRead(const char *szPath)
 }
 
 /* the names found, each with a "," behind it */
-static const char *fn_szSearch(const char *szPattern, unsigned long ulAttrib)
+static const char *fn_szSearch(const char *szPattern, unsigned int ulAttrib)
 {
     static char szNames[1024];
     struct FIL_tdstFileNameList_ stList;
     FIL_tdxHandleToFileNameListElement hElement;
-    long i;
+    int i;
 
     szNames[0] = 0;
     LST2_M_DynamicInitAnchor(&stList.hFileNameListAnchor);
@@ -67,7 +67,7 @@ static const char *fn_szSearch(const char *szPattern, unsigned long ulAttrib)
     return szNames;
 }
 
-static void fn_vCheckSearch(const char *szPattern, unsigned long ulAttrib, const char *szWanted)
+static void fn_vCheckSearch(const char *szPattern, unsigned int ulAttrib, const char *szWanted)
 {
     const char *szFound = fn_szSearch(szPattern, ulAttrib);
 

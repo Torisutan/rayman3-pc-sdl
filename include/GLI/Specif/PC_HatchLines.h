@@ -23,17 +23,17 @@ typedef struct tdstHatchLine_
     unsigned char ucType;  /* GLI_C_ucHatch... */
     unsigned char ucNewAxis;
     struct MTH3D_tdstVector_ stAxis;
-    long lNotUsed;
+    int lNotUsed;
 } tdstHatchLine;
 
 extern unsigned char GLI_g_ucOutlineIsOn;
 
-void GLI_vSetOutline(unsigned char ucActive, unsigned long ulColor, MTH_tdxReal xWidth);
+void GLI_vSetOutline(unsigned char ucActive, unsigned int ulColor, MTH_tdxReal xWidth);
 void GLI_vPrepareOutlineOfObject(void);
 
-extern unsigned long GLI_g_ulOutlineColor;
-void GLI_vMarkDoubledHatchLines(tdstHatchLine *a_stLine, unsigned long ulNumberOfLines);
-unsigned long GLI_ulComputeHatchLines(tdstHatchLine *a_stLine, unsigned long ulMaxLines, tdstHatchTriangle *p_stTriangle, MTH_tdxReal xStepU, MTH_tdxReal xStepV, MTH_tdxReal xNoise, MTH_tdxReal xNoiseZ);
+extern unsigned int GLI_g_ulOutlineColor;
+void GLI_vMarkDoubledHatchLines(tdstHatchLine *a_stLine, unsigned int ulNumberOfLines);
+unsigned int GLI_ulComputeHatchLines(tdstHatchLine *a_stLine, unsigned int ulMaxLines, tdstHatchTriangle *p_stTriangle, MTH_tdxReal xStepU, MTH_tdxReal xStepV, MTH_tdxReal xNoise, MTH_tdxReal xNoiseZ);
 
 typedef struct tdstHatchEnd_
 {

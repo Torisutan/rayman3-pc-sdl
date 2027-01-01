@@ -25,7 +25,7 @@ void INO_fn_vUpdateLastError(unsigned short uwErrorCode)
     Erm_M_UpdateLastError(INO, C_ucErmDefaultChannel, uwErrorCode, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
 }
 
-void * __cdecl INO_fn_p_vAlloc(unsigned long ulSize)
+void * __cdecl INO_fn_p_vAlloc(unsigned int ulSize)
 {
     void *p_vMem;
 
@@ -568,13 +568,13 @@ unsigned short __cdecl INO_fn_uwGetHistoricRecordSecondWord(struct stDevice *pDe
         [((pDevice->m_wHistoricHead - wHistoryNum) + pDevice->m_wHistoricSize) % pDevice->m_wHistoricSize].uwDirection;
 }
 
-unsigned long __cdecl INO_fn_ulGetHistoricRecordFirstDword(struct stDevice *pDevice, short wHistoryNum)
+unsigned int __cdecl INO_fn_ulGetHistoricRecordFirstDword(struct stDevice *pDevice, short wHistoryNum)
 {
     return ((struct INO_tdstJoyRecord_ *)pDevice->m_pvHistoric)
         [((pDevice->m_wHistoricHead - wHistoryNum) + pDevice->m_wHistoricSize) % pDevice->m_wHistoricSize].ulButtons;
 }
 
-MTH_tdxReal INO_fn_xGetJoyAxisValue(struct stDevice *_pDevice, long _lAxis)
+MTH_tdxReal INO_fn_xGetJoyAxisValue(struct stDevice *_pDevice, int _lAxis)
 {
     MTH_tdxReal xRange;
 

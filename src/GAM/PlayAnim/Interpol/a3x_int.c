@@ -9,7 +9,7 @@ short ax_SinTab[8192];
 
 void fn_v_InitSinTab(void)
 {
-    long slCnt1;
+    int slCnt1;
 
     for (slCnt1 = 0; slCnt1 < 4096; slCnt1++)
         ax_SinTab[slCnt1] = (short)(32767.0 * sin((6.28318530718f * slCnt1) / 8192) + 0.5);

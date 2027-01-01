@@ -162,8 +162,8 @@ void CAM_fn_vChangeAVectorParameter
 	struct MTH3D_tdstVector_			*_p_stCurrentValue,
 	struct MTH3D_tdstVector_			*_p_stVisibilityValue,
 	struct MTH3D_tdstVector_			*_p_stWorkValue,
-	long						_lTypeOfChange,
-	long						_lChangingMode,
+	int						_lTypeOfChange,
+	int						_lChangingMode,
 	struct MTH3D_tdstVector_			*_p_stValue
 )
 {
@@ -585,8 +585,8 @@ struct tdstNodeInterpret_ *__cdecl CAM_fn_p_stActivate(
     HIE_tdxHandleToSuperObject hCamera;
     struct tdstGetSetParam_      stValue;
     ACP_tdxBool             bActive;
-    long                    lTypeOfChange;
-    long                    lValue;
+    int                    lTypeOfChange;
+    int                    lValue;
     enum tdeProcedureId_    eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
@@ -909,7 +909,7 @@ struct tdstNodeInterpret_ *__cdecl CAM_fn_p_stChangeConstants(struct HIE_tdstSup
 
     MS_tdxHandleToCineinfo hCineInfo;
 	HIE_tdxHandleToSuperObject hCamera;
-	long				lMode;
+	int				lMode;
 	MTH_tdxReal					xVal;
 
 	struct tdstGetSetParam_			stValue;
@@ -1009,8 +1009,8 @@ struct tdstNodeInterpret_* CAM_fn_p_stSetForce(struct HIE_tdstSuperObject_* p_Su
 {
     MS_tdxHandleToCineinfo hCineInfo;
     HIE_tdxHandleToSuperObject hCamera;
-    long                            lChangingMode;
-    long                            lTypeOfChange;
+    int                            lChangingMode;
+    int                            lTypeOfChange;
     struct tdstGetSetParam_              stValue;
     unsigned short                  uwFlag = 0;
     enum tdeProcedureId_            eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
@@ -1148,8 +1148,8 @@ struct tdstNodeInterpret_ *CAM_fn_p_stForceMovingOnRail(struct HIE_tdstSuperObje
 	HIE_tdxHandleToSuperObject hCamera;
     MS_tdxHandleToCineinfo hCineinfo;
  	struct CAM_tdstUpdateCamera_		stStruct;
-	long						lCurrentIndex;
-	long						lNbWp;
+	int						lCurrentIndex;
+	int						lNbWp;
 	WP_tdhWayPoint hWayPoint;
 	WP_tdhWayPoint hNextWayPoint =  NULL;
 	WP_tdhWayPoint hPreviousWayPoint = NULL;
@@ -1168,7 +1168,7 @@ struct tdstNodeInterpret_ *CAM_fn_p_stForceMovingOnRail(struct HIE_tdstSuperObje
 	ACP_tdxBool					bWantedPositionIsAlreadyComputed = FALSE;
 	enum tdeProcedureId_		eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
-	static long					lSens = 1;
+	static int					lSens = 1;
 
 	fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId),p_SuperObjPerso,&hCamera);
 

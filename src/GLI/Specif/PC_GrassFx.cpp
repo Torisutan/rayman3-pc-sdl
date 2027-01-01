@@ -33,11 +33,11 @@ public:
     void EndGrassLayers(void);
 
     GEO_tdstElementIndexedTriangles_ *m_hKey;
-    long                              m_lLayer;
+    int                              m_lLayer;
     struct GLI_tdstMatrix_                         m_stMatrix;
     struct GLI_tdstMatrix_                         m_stLayerMatrix;
     ACP_tdxBool                              m_bLast;
-    unsigned long                     m_ulZWrite;
+    unsigned int                     m_ulZWrite;
 };
 
 class CGrassFxList
@@ -115,7 +115,7 @@ ACP_tdxBool CGrassFx::NextGrassLayer(void)
     {
         m_stLayerMatrix.a4_a4_x[3][2] -= GLI_C_fGrassLayerHeight;
         GLI_g_p_stDriver->vSetTransform(GLI_E_TransformWorld, &m_stLayerMatrix);
-        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateAlphaRef, (unsigned long)(MTH_tdllInteger)(m_lLayer * 57.5f + 10.0f));
+        GLI_g_p_stDriver->vSetRenderState(GLI_E_StateAlphaRef, (unsigned int)(MTH_tdllInteger)(m_lLayer * 57.5f + 10.0f));
     }
     else
     {
@@ -261,11 +261,11 @@ extern "C" void GLI_vClearGrassFx(void)
     GLI_g_oGrassFxList.Clear();
 }
 
-extern "C" long GLI_lIsGrassFxElement(struct GEO_tdstElementIndexedTriangles_* p_stElement)
+extern "C" int GLI_lIsGrassFxElement(struct GEO_tdstElementIndexedTriangles_* p_stElement)
 {
     struct GLI_tdstMaterial_* p_stMaterial = p_stElement->hVisualMaterial;
-    long bFound = FALSE;
-    unsigned long i;
+    int bFound = FALSE;
+    unsigned int i;
     char *p_szName;
 
     for (i = 0; i < 4; i++)

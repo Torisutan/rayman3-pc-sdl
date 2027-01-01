@@ -11,6 +11,6 @@ struct GLI_tdstAligned3DVector_ {
 
 struct GLI_tdstAligned2DVector_;
 struct GLI_tdstCamera_;
-void GLI_xSerialProjection(struct GLI_tdstCamera_ *p_stCam, long lNbOfVertex, struct GLI_tdstAligned3DVector_ *p_stSource, struct GLI_tdstAligned2DVector_ *p_stDest);
+void GLI_xSerialProjection(struct GLI_tdstCamera_ *p_stCam, int lNbOfVertex, struct GLI_tdstAligned3DVector_ *p_stSource, struct GLI_tdstAligned2DVector_ *p_stDest);
 
 #endif

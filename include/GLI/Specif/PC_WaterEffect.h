@@ -14,16 +14,16 @@ struct MTH3D_tdstVector_;
 extern ACP_tdxBool GLI_g_bWaterEffectMustBeComputed;
 
 void GLI_vReleaseWaterEffect(void);
-void GLI_vSetRandomWaterImpulses(unsigned long ulActive, unsigned long ulNbImpulses);
+void GLI_vSetRandomWaterImpulses(unsigned int ulActive, unsigned int ulNbImpulses);
 ACP_tdxBool GLI_bIsWaterEffectSupported(const struct GLI_tdstDriverCaps_ *p_stCaps);
 void GLI_vGenerateWaterImpulse(struct MTH3D_tdstVector_ *p_stPosition);
-void GLI_vGenerateWaterSplash(struct MTH3D_tdstVector_ *p_stPosition, float fRadius, unsigned long ulNbImpulses);
+void GLI_vGenerateWaterSplash(struct MTH3D_tdstVector_ *p_stPosition, float fRadius, unsigned int ulNbImpulses);
 void GLI_vDrawWaterCircles(void);
-long GLI_lIsWaterEffectElement(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
+int GLI_lIsWaterEffectElement(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
 
-void GLI_vSetWaterEffectSize(unsigned long ulSize);
-void GLI_vCreateWaterEffect(unsigned long ulFVF, MTH_tdxReal *p_xSource, enum GLI_tdePrimitive_ ePrimitive, unsigned long ulNbVertices, unsigned long ulNbPrimitives, struct GLI_tdstDriverBuffer_ *p_stIndexBuffer);
+void GLI_vSetWaterEffectSize(unsigned int ulSize);
+void GLI_vCreateWaterEffect(unsigned int ulFVF, MTH_tdxReal *p_xSource, enum GLI_tdePrimitive_ ePrimitive, unsigned int ulNbVertices, unsigned int ulNbPrimitives, struct GLI_tdstDriverBuffer_ *p_stIndexBuffer);
 
-extern unsigned long GLI_g_ulWaterEffectStage;
+extern unsigned int GLI_g_ulWaterEffectStage;
 
 #endif

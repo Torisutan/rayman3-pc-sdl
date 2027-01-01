@@ -67,14 +67,14 @@ void GEO_xReinitZFarTransparencyLevel(void)
     GEO_g_xZFarTransparencyLevel = 1.0f;
 }
 
-long GEO_lMainCullingSphere
+int GEO_lMainCullingSphere
 (
 struct GLD_tdstViewportAttributes_	*p_stVpt ,
 struct MTH3D_tdstVector_			*p_stShereCenter ,
 MTH_tdxReal					xRadius,
 struct MAT_tdstTransformation_	*p_stMatrix,
 struct MAT_tdstTransformation_	*p_stMatrixW,
-long _lCullingResult
+int _lCullingResult
 )
 {
 
@@ -225,23 +225,23 @@ void GEO_fn_vComputeCameraParametersForCulling(struct GLD_tdstViewportAttributes
     GEO_g_xZFar = _xZFar;
 }
 
-long GEO_lCullingSphereNoMMM(
+int GEO_lCullingSphereNoMMM(
     struct GLD_tdstViewportAttributes_ *p_stVpt,
     struct MTH3D_tdstVector_        *p_stShereCenter,
     MTH_tdxReal              xRadius,
     struct MAT_tdstTransformation_ *p_stMatrix,
-    long                     _lCullingresult)
+    int                     _lCullingresult)
 {
     return GEO_lMainCullingSphere(
         p_stVpt, p_stShereCenter, xRadius,
         HIE_hRetrieveCurrentMatrix(), p_stMatrix, _lCullingresult);
 }
 
-long GEO_lCullingBox(
+int GEO_lCullingBox(
 	struct GLD_tdstViewportAttributes_	*p_stVpt,
 	struct MTH3D_tdstVector_			*p_stMin,
 	struct MTH3D_tdstVector_			*p_stMax,
-	long						_lCullingResult)
+	int						_lCullingResult)
 {
 	struct MTH3D_tdstVector_				stMinWithCamera, stMaxWithCamera;
 	MTH_tdxReal						xCompute = 0.0f, xValue0, xValue1, xValue2, xValue3, xValue4, xValue5;

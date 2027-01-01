@@ -105,7 +105,7 @@ struct tdstNodeInterpret_* fn_p_stWorldMapProc(struct HIE_tdstSuperObject_* p_Su
 struct tdstNodeInterpret_* fn_p_st_InputProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 struct tdstNodeInterpret_* fn_p_st_PAD2_Procedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree);
 
-extern long AI_PAD_lCurXValue, AI_PAD_lCurYValue;
+extern int AI_PAD_lCurXValue, AI_PAD_lCurYValue;
 
 /* the axis that is imposed, then the one that is proposed; the third follows from them */
 enum tdeOrientationMode_ {

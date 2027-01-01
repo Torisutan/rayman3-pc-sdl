@@ -55,7 +55,7 @@ void GAM_fn_vCreateListOfLevel(void)
     FIL_tdxHandleToFileNameList hFileNameList;
     FIL_tdxHandleToFileNameListElement hFileNameListElement;
     FIL_tdxHandleToFileNameListElement hNextFileNameListElement;
-    long i;
+    int i;
 
     sprintf(szPath, "%s/*", fn_szGetLevelsDataPath());
     hFileNameList = FIL_fn_hSearchFile(szPath, FIL_C_ulAttribDirectory);
@@ -77,7 +77,7 @@ void GAM_fn_vReadMapNames(void)
 {
     FIL_tdxHandleToFileNameList hFileNameList = FIL_fn_hSearchFile("\\GAMEDATAbin\\*.*", FIL_C_ulAttribDirectory);
     FIL_tdxHandleToFileNameListElement hElement, hNextElement;
-    long i;
+    int i;
 
     g_ucNbMapNames = 0;
     LST2_M_DynamicForEachMovingElementOf(&hFileNameList->hFileNameListAnchor, hElement, hNextElement, i)
@@ -105,7 +105,7 @@ void fn_vSetDefaultGameDataPath(void)
     fn_vSetGameDataPath(szPath);
 }
 
-long __cdecl fn_lAToI(char *szString)
+int __cdecl fn_lAToI(char *szString)
 {
 
     if ((szString[0]<'0'&&szString[0]>'9')&&szString[0]!='+'&&szString[0]!='-')
@@ -142,7 +142,7 @@ void fn_vSetLevelName(char* _szName)
     }
     else
     {
-        long lSubMap, lEntry;
+        int lSubMap, lEntry;
 
         *p_cDelimiter++ = 0;
         if (g_stEngineStructure.lSubMapNumber == 0)
@@ -195,13 +195,13 @@ ACP_tdxBool fn_bIsNextLevelNameValid(void)
 
 void GAM_fn_vAskToChangeLevel(char* szNewLevelName, ACP_tdxBool bSaveGame)
 {
-    long lSubMapNumber;
+    int lSubMapNumber;
     char szLevelName[80];
     char* p_cDelimiter;
     HIE_tdxHandleToSuperObject hMaincharacter;
     POS_tdxHandleToPosition hNewPosition;
     POS_tdxHandleToPosition hGlobalMatrix;
-    long lEntryNumber;
+    int lEntryNumber;
     HIE_tdxHandleToSuperObject hSectorBeforeTeleport;
     HIE_tdxHandleToSuperObject hSectorAfterTeleport;
     HIE_tdxHandleToSuperObject hCamera;
@@ -233,7 +233,7 @@ void GAM_fn_vAskToChangeLevel(char* szNewLevelName, ACP_tdxBool bSaveGame)
         else
         {
             lSubMapNumber = fn_lAToI(p_cDelimiter);
-            if (lSubMapNumber != (long)((fn_lGetSubMapNumber() & 0xFFFF0000) >> 16))
+            if (lSubMapNumber != (int)((fn_lGetSubMapNumber() & 0xFFFF0000) >> 16))
             {
                 hMaincharacter = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
                 p_cDelimiter = strchr(++p_cDelimiter, '$');
@@ -420,7 +420,7 @@ void fn_vResetEngineFromPaused(void)
 
 void GAM_fn_vGetRandomMapAndDemoName(char** pp_cMapName, char** pp_cDemoName)
 {
-    long lRandomValue;
+    int lRandomValue;
     *pp_cMapName = 0;
     *pp_cDemoName = 0;
     if (g_stEngineStructure.ucNumberOfDemos > 0)

@@ -5,7 +5,7 @@
 
 struct GLI_GL3_tdstFunctions_ GLI_GL3_g_stFunctions;
 struct GLI_tdstDriverTexture_ GLI_GL3_g_stScreen;
-unsigned long GLI_GL3_g_ulTargetWidth, GLI_GL3_g_ulTargetHeight;
+unsigned int GLI_GL3_g_ulTargetWidth, GLI_GL3_g_ulTargetHeight;
 ACP_tdxBool GLI_GL3_g_bScreenHasAlpha;
 
 static SDL_Window *gs_p_stWindow;

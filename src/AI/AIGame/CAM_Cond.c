@@ -5,7 +5,7 @@
 #include "AI/AIBase/AIMacros.h"
 #include "MEC/dnmcame.h"
 
-struct tdstNodeInterpret_* CAM_fn_p_stIs(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
+struct tdstNodeInterpret_* CAM_fn_p_stIs(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int * p_lValue)
 {
     HIE_tdxHandleToSuperObject hCamera;
     MS_tdxHandleToCineinfo hCineInfo;
@@ -46,7 +46,7 @@ struct tdstNodeInterpret_* CAM_fn_p_stIs(struct HIE_tdstSuperObject_* p_SuperObj
         return p_stTree;
     case eCond_Cam_IsViewportOwner:
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-        *p_lValue = (stValue.uDummy.uParam.lValue == (long)hIntCineInfo->eTypeOfViewport);
+        *p_lValue = (stValue.uDummy.uParam.lValue == (int)hIntCineInfo->eTypeOfViewport);
         return p_stTree;
     case eCond_Cam_IsFlagNoDynamicTarget:
         *p_lValue = hIntCineInfo->uwIAFlags & C_IAFlags_NoDynamicTarget;

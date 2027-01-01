@@ -39,12 +39,12 @@ struct GEO_tdstGeometricObject_ {
     ACP_tdxIndex xNbEdgesDI;
     unsigned char ucOutlined;
     unsigned char ucNotUsed;
-    unsigned long ulNotUsed1;
+    unsigned int ulNotUsed1;
     int bUsedForShadowDrawing;
     int bUsedForShadowCreating;
     unsigned int bIsStatic;
-    unsigned long ulNotUsed2;
-    unsigned long ulSpecialDrawFlags;
+    unsigned int ulNotUsed2;
+    unsigned int ulSpecialDrawFlags;
 };
 
 struct GEO_tdstParallelBox_ {

@@ -55,7 +55,7 @@ void VID_fn_vPlayVideoNow(void)
     VIDSPE_fn_vPlayVideoNow(0, 1, -1);
 }
 
-void VID_fn_vPlayVideoFileNow(char *p_szFileName, unsigned char bCanBeInterrupt, unsigned char bLoop, unsigned char bStopSound, long lVolume)
+void VID_fn_vPlayVideoFileNow(char *p_szFileName, unsigned char bCanBeInterrupt, unsigned char bLoop, unsigned char bStopSound, int lVolume)
 {
     VID_g_stGeneralVideos.stNextVideoToPlay.bCanBeInterrupt = bCanBeInterrupt;
     VID_g_stGeneralVideos.stNextVideoToPlay.bLoop = bLoop;

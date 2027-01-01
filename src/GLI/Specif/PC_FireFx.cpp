@@ -45,7 +45,7 @@ public:
     C_Vector                          m_stPosition;
     float                             m_fNotUsed;
     tdstFireParticle                 *m_d_stParticles;
-    unsigned long                     m_ulNbParticles;
+    unsigned int                     m_ulNbParticles;
     ACP_tdxBool                              m_bFirst;
     float                             m_fLastTime;
 };
@@ -88,7 +88,7 @@ CFireFx::~CFireFx()
 
 void CFireFx::StartFire(MTH3D_tdstVector_ *p_stPosition, GLI_tdstMaterial_ *p_stMaterial)
 {
-    unsigned long i, ulNb;
+    unsigned int i, ulNb;
 
     m_stPosition = *p_stPosition;
     p_stMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[0] = p_stMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[1] =
@@ -121,7 +121,7 @@ void CFireFx::MoveFireParticles(float fTime)
 {
     tdstFireParticle *d_stParticles;
     C_Vector          stMove;
-    unsigned long     i, ulNb;
+    unsigned int     i, ulNb;
     float             fUp, fShrink, fCentre;
 
     if (g_stEngineStructure.bEngineFrozen)
@@ -157,7 +157,7 @@ void CFireFx::MoveFireParticles(float fTime)
 void CFireFx::DrawFireParticles(GLD_tdstViewportAttributes_ *p_stViewport, GLI_tdstMaterial_ *p_stMaterial)
 {
     tdstFireParticle *d_stParticles = m_d_stParticles, *p = d_stParticles;
-    unsigned long     i, ulNb;
+    unsigned int     i, ulNb;
 
     GLI_vSetGlobalAlpha(0.9f);
     ulNb = m_ulNbParticles;
@@ -251,11 +251,11 @@ extern "C" void GLI_vAddFireFx(GEO_tdstElementIndexedTriangles_ *p_stElement)
         GLI_g_oFireFxList.Add(new CFireFx(p_stElement));
 }
 
-extern "C" long GLI_lIsFireFxElement(struct GEO_tdstElementIndexedTriangles_* p_stElement)
+extern "C" int GLI_lIsFireFxElement(struct GEO_tdstElementIndexedTriangles_* p_stElement)
 {
     struct GLI_tdstMaterial_* p_stMaterial = p_stElement->hVisualMaterial;
-    long bFound = FALSE;
-    unsigned long i;
+    int bFound = FALSE;
+    unsigned int i;
     char *p_szName;
 
     for (i = 0; i < 4; i++)

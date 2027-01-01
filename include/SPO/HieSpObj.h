@@ -63,7 +63,7 @@ static __inline ACP_tdxBool HIE_fn_SO_bIsSuperimposed(HIE_tdxHandleToSuperObject
     return (ACP_tdxBool)(_hSO->ulFlags & HIE_C_Flag_ulSuperimposed);
 }
 
-static __inline unsigned long HIE_fn_SO_ulGetFlags( HIE_tdxHandleToSuperObject _hSO )
+static __inline unsigned int HIE_fn_SO_ulGetFlags( HIE_tdxHandleToSuperObject _hSO )
 {
 	return _hSO->ulFlags;
 }
@@ -75,7 +75,7 @@ static __inline ACP_tdxBool HIE_fn_bGetSuperObjectExcluLight(HIE_tdxHandleToSupe
 
 static __inline ACP_tdxBool HIE_fn_bIsGlobalMatrixValid(HIE_tdxHandleToSuperObject _hSprObj)
 {
-	long lFrame;
+	int lFrame;
 
 	lFrame = HIE_M_xGetSuperObjectMember(_hSprObj,lLastComputeFrame);
 	return (ACP_tdxBool) (lFrame == HIE_gs_lCurrentFrame || lFrame == HIE_C_lCounterNotValid);
@@ -86,7 +86,7 @@ static __inline MTH_tdxReal HIE_fn_fGetSuperObjectTransparenceLevel(HIE_tdxHandl
 	return( HIE_M_xGetSuperObjectMember( _hSuperObj,fTransparenceLevel ) );
 }
 
-static __inline long HIE_fn_hGetIndexFromSuperObjectTabAndElement(HIE_tdxHandleToSuperObject _hTab, HIE_tdxHandleToSuperObject _hElement)
+static __inline int HIE_fn_hGetIndexFromSuperObjectTabAndElement(HIE_tdxHandleToSuperObject _hTab, HIE_tdxHandleToSuperObject _hElement)
 {
 	return _hElement-_hTab;
 }
@@ -116,22 +116,22 @@ static __inline GEO_tdxHandleToMatrix HIE_fn_hGetSuperObjectMatrix(HIE_tdxHandle
 	return HIE_M_xGetSuperObjectMember(_hSprObj,hLocalMatrix);
 }
 
-static __inline long HIE_fn_lGetNumberOfChildren(HIE_tdxHandleToSuperObject _hSprObj)
+static __inline int HIE_fn_lGetNumberOfChildren(HIE_tdxHandleToSuperObject _hSprObj)
 {
 	return HIE_M_lGetNumberOfChildren(_hSprObj);
 }
 
-static __inline long HIE_fn_lGetSuperObjectDrawMask(HIE_tdxHandleToSuperObject _hSprObj)
+static __inline int HIE_fn_lGetSuperObjectDrawMask(HIE_tdxHandleToSuperObject _hSprObj)
 {
 	return HIE_M_xGetSuperObjectMember(_hSprObj, lDrawModeMask);
 }
 
-static __inline unsigned long HIE_fn_ulGetSuperObjectType(HIE_tdxHandleToSuperObject _hSprObj)
+static __inline unsigned int HIE_fn_ulGetSuperObjectType(HIE_tdxHandleToSuperObject _hSprObj)
 {
     return HIE_M_xGetSuperObjectMember(_hSprObj,ulTypeOfLinkedObject);
 }
 
-static __inline void HIE_fn_vSetSuperObjectDrawMask(HIE_tdxHandleToSuperObject _hSprObj, long _lDrawMask)
+static __inline void HIE_fn_vSetSuperObjectDrawMask(HIE_tdxHandleToSuperObject _hSprObj, int _lDrawMask)
 {
 	_hSprObj->lDrawModeMask = _lDrawMask;
 }

@@ -21,7 +21,7 @@ extern struct HIE_tdstSuperObject_* gp_stActualWorld;
 void fn_vDisplayAll(unsigned char _ucViewPortIndex);
 ACP_tdxBool DEMO_fn_bUpdateDynamicHierarchy(void);
 ACP_tdxBool GAM_fn_bIsCharacterActive(HIE_tdxHandleToSuperObject hSuperObj);
-long GAM_fn_lGetNbPersoActive(void);
+int GAM_fn_lGetNbPersoActive(void);
 void GAM_fn_vAddActorsFromNewlyActiveSectors(void);
 void GAM_fn_vAddAlwaysActiveActors(ACP_tdxBool _bIsAnInit);
 void GAM_fn_vRemoveActorsFromNewlyInactiveSectors(void);

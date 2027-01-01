@@ -96,7 +96,7 @@ struct tdstState_* fn_h3dDataGetWantedState(struct tdst3dData_* h_3dData)
 	return(h_3dData->h_WantedState);
 }
 
-static __inline HIE_tdxHandleToSuperObject HIE_fn_hGetElementFromSuperObjectTab(HIE_tdxHandleToSuperObject _hTab, long _lIndex)
+static __inline HIE_tdxHandleToSuperObject HIE_fn_hGetElementFromSuperObjectTab(HIE_tdxHandleToSuperObject _hTab, int _lIndex)
 {
 	return _hTab+_lIndex;
 }
@@ -1007,7 +1007,7 @@ void PLA_fn_vComputeNextFrame(struct HIE_tdstSuperObject_* p_stSuperObject)
 
 void PLA_fn_vInitMatrixHeap(void)
 {
-    unsigned long i;
+    unsigned int i;
 
 
     for (i = 0; i < __PLA_NB_MAX_SUPOBJ__ + 1; i++)
@@ -1039,8 +1039,8 @@ void PLA_fn_vInitSupObjHeap(void)
         p_stSO++;
     }
 
-    PLA_g_ulCurrentPosInSupObjHeap = 0L;
-    PLA_g_ulNbAllocInSupObjHeap = 0L;
+    PLA_g_ulCurrentPosInSupObjHeap = 0;
+    PLA_g_ulNbAllocInSupObjHeap = 0;
 }
 
 void __cdecl PLA_fn_vCreateSupObjHeap(void)
@@ -1063,8 +1063,8 @@ void PLA_fn_vCreateAndInitHeaps(void)
     PLA_fn_vCreateSupObjHeap();
     PLA_fn_vInitMatrixHeap();
     PLA_fn_vInitSupObjHeap();
-    PLA_g_ulMaxOccupationOfSupObjHeap = 0L;
-    PLA_g_ulMaxOccupationOfChannels = 0L;
+    PLA_g_ulMaxOccupationOfSupObjHeap = 0;
+    PLA_g_ulMaxOccupationOfChannels = 0;
 }
 
 HIE_tdxHandleToSuperObject PLA_fn_hFindNextFreeSupObj(void)
@@ -1104,7 +1104,7 @@ HIE_tdxHandleToSuperObject PLA_fn_hFindNextFreeSupObj(void)
 
 void __cdecl PLA_fn_vReleaseSuperObjectInHeap(HIE_tdxHandleToSuperObject _hSupObj)
 {
-	long lPos;
+	int lPos;
 
 #ifdef _DEBUG
 
@@ -1169,7 +1169,7 @@ void PLA_fn_vInitAllChildInHeapNewAnim( struct HIE_tdstSuperObject_* p_stSuperOb
     struct tdstElement3d_       *p_stElt3d;
     struct tdstElement3d_       *p_stStopElt3d;
     struct tdstAChannel_* p_stNewChannel;
-    unsigned long               ulNextChannelNumber;
+    unsigned int               ulNextChannelNumber;
     struct tdstCouple_* p_stNewCouples, *p_stOldCouples;
     CHN_tdxHandleToChannel hChannelArray;
     struct tdstAChannel_* p_stLastFrameChannel;
@@ -1197,7 +1197,7 @@ void PLA_fn_vInitAllChildInHeapNewAnim( struct HIE_tdstSuperObject_* p_stSuperOb
     }
     if (p_stOldCouples != p_stNewCouples)
     {
-        unsigned long   i;
+        unsigned int   i;
         bHieChanged = 1;
         if (p_stOldCouples)
         {
@@ -1611,7 +1611,7 @@ ACP_tdxBool PLA_fn_bSetNewStateWithRandom(struct HIE_tdstSuperObject_ *p_stSuper
     fn_v3dDataSetFlagModifState(h_Current3dData, TRUE);
 
     p_stNextAnim = fn_h3dDataGetWantedState(h_Current3dData)->p_stAnim;
-    uwFrameNumber = (unsigned char)RND_fn_lGetLongRandomValue((long)g_Randomhandle, 0,
+    uwFrameNumber = (unsigned char)RND_fn_lGetLongRandomValue((int)g_Randomhandle, 0,
                                                               p_stNextAnim->uwNumberOfFrames - 1);
     fn_v3dDataSetForcedFrame(h_Current3dData, uwFrameNumber);
     fn_v3dDataSetLastFrame(h_Current3dData, uwFrameNumber - 1);

@@ -27,9 +27,9 @@ struct WP_tdstListOfArc_ {
 
 int WPARCLST_fn_lChangeCapabilities(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, unsigned int ulCapability, int lValue);
 int WPARCLST_fn_lChangeWeight(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, int lWeight);
-int WPARCLST_fn_lGetCapabilities(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, unsigned long * p_ulCapability);
-int WPARCLST_fn_lGetWeight(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, long * p_lWeight);
-void WPARCLST_fn_vAdd(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, long lWeight, unsigned long ulCapability);
+int WPARCLST_fn_lGetCapabilities(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, unsigned int * p_ulCapability);
+int WPARCLST_fn_lGetWeight(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, int * p_lWeight);
+void WPARCLST_fn_vAdd(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode, int lWeight, unsigned int ulCapability);
 void WPARCLST_fn_vDestroy(WP_tdHandleOfListOfArc hList);
 WP_tdHandleOfListOfArc WPARCLST_fn_hInit(void);
 

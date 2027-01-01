@@ -255,7 +255,7 @@ struct GLI_tdstPaletteColor_
 /* a picture of the engine's own, line by line from the top without gaps: loading screens, the picture a fade begins with, shots */
 struct GLI_tdstPicture_
 {
-    unsigned long ulWidth, ulHeight;
+    unsigned int ulWidth, ulHeight;
     enum GLI_tdeTextureFormat_ eFormat;         /* GLI_E_Format565 or GLI_E_Format8888 */
     unsigned char ucBitsPerPixel;
     unsigned char *p_ucPixels;
@@ -307,10 +307,10 @@ enum GLI_tdeClear_
 /* what the game asks for and what it gets */
 struct GLI_tdstDriverDevice_
 {
-    unsigned long ulAdapter;                    /* number of the graphics card */
-    unsigned long ulWidth;
-    unsigned long ulHeight;
-    long lBitsPerPixel;                         /* in a window the driver replaces it by that of the desktop */
+    unsigned int ulAdapter;                    /* number of the graphics card */
+    unsigned int ulWidth;
+    unsigned int ulHeight;
+    int lBitsPerPixel;                         /* in a window the driver replaces it by that of the desktop */
     ACP_tdxBool bFullScreen;
     ACP_tdxBool bTnL;                           /* the card transforms and lights the vertices */
     ACP_tdxBool bHasStencil;                    /* set by the driver */
@@ -318,8 +318,8 @@ struct GLI_tdstDriverDevice_
 
 struct GLI_tdstDriverCaps_
 {
-    unsigned long ulRefreshRate;                /* of the monitor, 0: not known */
-    unsigned long ulMaxStreams;
+    unsigned int ulRefreshRate;                /* of the monitor, 0: not known */
+    unsigned int ulMaxStreams;
     ACP_tdxBool bMipMapping;
     ACP_tdxBool bCanEndStages;                  /* GLI_E_OpDisable; the reflections of light and the heat ask for it */
     ACP_tdxBool bCanAddSignedAndSubtract;       /* for the water circles */
@@ -345,64 +345,64 @@ typedef struct GLI_tdstDriver_
     ACP_tdxBool (*bCreateDevice)(struct GLI_tdstDriverDevice_ *p_stDevice);
     void (*vReleaseDevice)(void);
     void (*vGetCaps)(struct GLI_tdstDriverCaps_ *p_stCaps);
-    void (*vClear)(unsigned long ulClear, unsigned long ulColor, MTH_tdxReal xZ, unsigned long ulStencil);     /* ulClear: GLI_tdeClear_, ulColor: 0xAARRGGBB */
+    void (*vClear)(unsigned int ulClear, unsigned int ulColor, MTH_tdxReal xZ, unsigned int ulStencil);     /* ulClear: GLI_tdeClear_, ulColor: 0xAARRGGBB */
     void (*vShowPicture)(void);                 /* the picture is finished, the next one begins */
 
-    void (*vSetRenderState)(enum GLI_tdeRenderState_ eState, unsigned long ulValue);
-    void (*vSetStageState)(unsigned long ulStage, enum GLI_tdeStageState_ eState, unsigned long ulValue);
-    void (*vSetTransform)(unsigned long eTransform, const struct GLI_tdstMatrix_ *p_stMatrix);
+    void (*vSetRenderState)(enum GLI_tdeRenderState_ eState, unsigned int ulValue);
+    void (*vSetStageState)(unsigned int ulStage, enum GLI_tdeStageState_ eState, unsigned int ulValue);
+    void (*vSetTransform)(unsigned int eTransform, const struct GLI_tdstMatrix_ *p_stMatrix);
     void (*vSetMaterial)(const struct GLI_tdstDriverMaterial_ *p_stMaterial);
-    void (*vSetLight)(unsigned long ulLight, const struct GLI_tdstDriverLight_ *p_stLight);
-    void (*vEnableLight)(unsigned long ulLight, ACP_tdxBool bOn);
-    void (*vSetViewport)(unsigned long ulLeft, unsigned long ulTop, unsigned long ulWidth, unsigned long ulHeight);
+    void (*vSetLight)(unsigned int ulLight, const struct GLI_tdstDriverLight_ *p_stLight);
+    void (*vEnableLight)(unsigned int ulLight, ACP_tdxBool bOn);
+    void (*vSetViewport)(unsigned int ulLeft, unsigned int ulTop, unsigned int ulWidth, unsigned int ulHeight);
 
     enum GLI_tdeTextureFormat_ (*eGetScreenFormat)(void);
     ACP_tdxBool (*bIsTextureFormatSupported)(enum GLI_tdeTextureFormat_ eFormat);
     /* these three give NULL when it does not work */
-    struct GLI_tdstDriverTexture_ *(*p_stCreateTexture)(unsigned long ulWidth, unsigned long ulHeight, unsigned long ulNbLevels, enum GLI_tdeTextureFormat_ eFormat);
-    struct GLI_tdstDriverTexture_ *(*p_stCreateRenderTexture)(unsigned long ulWidth, unsigned long ulHeight);     /* as the screen, with depth; one at a time */
-    struct GLI_tdstDriverTexture_ *(*p_stLoadTextureFromFile)(const char *p_szFileName, unsigned long *p_ulWidth, unsigned long *p_ulHeight);
+    struct GLI_tdstDriverTexture_ *(*p_stCreateTexture)(unsigned int ulWidth, unsigned int ulHeight, unsigned int ulNbLevels, enum GLI_tdeTextureFormat_ eFormat);
+    struct GLI_tdstDriverTexture_ *(*p_stCreateRenderTexture)(unsigned int ulWidth, unsigned int ulHeight);     /* as the screen, with depth; one at a time */
+    struct GLI_tdstDriverTexture_ *(*p_stLoadTextureFromFile)(const char *p_szFileName, unsigned int *p_ulWidth, unsigned int *p_ulHeight);
     void (*vReleaseTexture)(struct GLI_tdstDriverTexture_ *p_stTexture);
     /* one level, converted to the format of the texture; ulPitch: bytes of a line */
-    void (*vCopyInTexture)(struct GLI_tdstDriverTexture_ *p_stTexture, unsigned long ulLevel, const void *p_vPixels, unsigned long ulPitch, enum GLI_tdeTextureFormat_ eFormat);
+    void (*vCopyInTexture)(struct GLI_tdstDriverTexture_ *p_stTexture, unsigned int ulLevel, const void *p_vPixels, unsigned int ulPitch, enum GLI_tdeTextureFormat_ eFormat);
     /* the first level, what was in it is still there; NULL when it does not work */
-    void *(*p_vLockTexture)(struct GLI_tdstDriverTexture_ *p_stTexture, long *p_lPitch);
+    void *(*p_vLockTexture)(struct GLI_tdstDriverTexture_ *p_stTexture, int *p_lPitch);
     void (*vUnlockTexture)(struct GLI_tdstDriverTexture_ *p_stTexture);
-    void (*vSetTexture)(unsigned long ulStage, struct GLI_tdstDriverTexture_ *p_stTexture);
-    void (*vSetPalette)(unsigned long ulPalette, const struct GLI_tdstPaletteColor_ *a_stColors);
-    void (*vSelectPalette)(unsigned long ulPalette);
+    void (*vSetTexture)(unsigned int ulStage, struct GLI_tdstDriverTexture_ *p_stTexture);
+    void (*vSetPalette)(unsigned int ulPalette, const struct GLI_tdstPaletteColor_ *a_stColors);
+    void (*vSelectPalette)(unsigned int ulPalette);
     ACP_tdxBool (*bBeginRenderInTexture)(struct GLI_tdstDriverTexture_ *p_stTexture);
     void (*vEndRenderInTexture)(void);
 
     /* bCanBeRead: the game reads it again. Both give NULL when it does not work. */
-    struct GLI_tdstDriverBuffer_ *(*p_stCreateVertexBuffer)(unsigned long ulSize, unsigned long ulFormat, ACP_tdxBool bCanBeRead);
-    struct GLI_tdstDriverBuffer_ *(*p_stCreateIndexBuffer)(unsigned long ulSize, ACP_tdxBool bCanBeRead);
+    struct GLI_tdstDriverBuffer_ *(*p_stCreateVertexBuffer)(unsigned int ulSize, unsigned int ulFormat, ACP_tdxBool bCanBeRead);
+    struct GLI_tdstDriverBuffer_ *(*p_stCreateIndexBuffer)(unsigned int ulSize, ACP_tdxBool bCanBeRead);
     void (*vReleaseBuffer)(struct GLI_tdstDriverBuffer_ *p_stBuffer);
-    unsigned long (*ulGetBufferSize)(struct GLI_tdstDriverBuffer_ *p_stBuffer);
+    unsigned int (*ulGetBufferSize)(struct GLI_tdstDriverBuffer_ *p_stBuffer);
     /* ulSize 0: up to the end; NULL when it does not work */
-    void *(*p_vLockBuffer)(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned long ulOffset, unsigned long ulSize, enum GLI_tdeLock_ eLock);
+    void *(*p_vLockBuffer)(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned int ulOffset, unsigned int ulSize, enum GLI_tdeLock_ eLock);
     ACP_tdxBool (*bUnlockBuffer)(struct GLI_tdstDriverBuffer_ *p_stBuffer);
 
     /* a format that takes something from the second stream; 0 when it does not work */
-    unsigned long (*ulCreateVertexFormat)(unsigned long ulFormat);
-    void (*vDeleteVertexFormat)(unsigned long ulFormat);
-    void (*vSetVertexFormat)(unsigned long ulFormat);       /* GLI_tdeVertexFormat_ or one from ulCreateVertexFormat */
-    void (*vSetVertexStream)(unsigned long ulStream, struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned long ulVertexSize);
-    void (*vSetIndices)(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned long ulFirstVertex);     /* the vertex that index 0 means */
-    void (*vDrawPrimitives)(enum GLI_tdePrimitive_ ePrimitive, unsigned long ulFirstVertex, unsigned long ulNbPrimitives);
-    void (*vDrawIndexedPrimitives)(enum GLI_tdePrimitive_ ePrimitive, unsigned long ulNbVertices, unsigned long ulFirstIndex, unsigned long ulNbPrimitives);
+    unsigned int (*ulCreateVertexFormat)(unsigned int ulFormat);
+    void (*vDeleteVertexFormat)(unsigned int ulFormat);
+    void (*vSetVertexFormat)(unsigned int ulFormat);       /* GLI_tdeVertexFormat_ or one from ulCreateVertexFormat */
+    void (*vSetVertexStream)(unsigned int ulStream, struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned int ulVertexSize);
+    void (*vSetIndices)(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned int ulFirstVertex);     /* the vertex that index 0 means */
+    void (*vDrawPrimitives)(enum GLI_tdePrimitive_ ePrimitive, unsigned int ulFirstVertex, unsigned int ulNbPrimitives);
+    void (*vDrawIndexedPrimitives)(enum GLI_tdePrimitive_ ePrimitive, unsigned int ulNbVertices, unsigned int ulFirstIndex, unsigned int ulNbPrimitives);
 
     /* stretched into a rectangle of the picture being drawn */
-    void (*vDrawPicture)(const struct GLI_tdstPicture_ *p_stPicture, long lLeft, long lTop, long lRight, long lBottom);
+    void (*vDrawPicture)(const struct GLI_tdstPicture_ *p_stPicture, int lLeft, int lTop, int lRight, int lBottom);
     /* the picture being drawn, stretched into a rectangle of p_stPicture */
-    ACP_tdxBool (*bReadDrawnPicture)(struct GLI_tdstPicture_ *p_stPicture, long lLeft, long lTop, long lRight, long lBottom);
+    ACP_tdxBool (*bReadDrawnPicture)(struct GLI_tdstPicture_ *p_stPicture, int lLeft, int lTop, int lRight, int lBottom);
     /* a new picture of what the player sees; NULL when it does not work */
     struct GLI_tdstPicture_ *(*p_stGetShownPicture)(void);
 } GLI_tdstDriver;
 
 /* the colours of vertices and states: 0xAARRGGBB */
 #define GLI_M_ulDriverColor(ulAlpha, ulRed, ulGreen, ulBlue) \
-    ((((unsigned long)(ulAlpha) & 0xFF) << 24) | (((ulRed) & 0xFF) << 16) | (((ulGreen) & 0xFF) << 8) | ((ulBlue) & 0xFF))
+    ((((unsigned int)(ulAlpha) & 0xFF) << 24) | (((ulRed) & 0xFF) << 16) | (((ulGreen) & 0xFF) << 8) | ((ulBlue) & 0xFF))
 
 extern const GLI_tdstDriver GLI_g_stDriverD3D8;
 extern const GLI_tdstDriver GLI_g_stDriverGL3;      /* GliGL3vf.dll/ */

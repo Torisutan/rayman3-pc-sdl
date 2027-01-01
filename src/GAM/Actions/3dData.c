@@ -22,7 +22,7 @@ void __cdecl fn_v3dDataFreeInitValueSAI(struct tdst3dData_* h_3dData);
 void fn_v3dDataSetFrameRate(struct tdst3dData_* h_3dData, unsigned char ucFrameRate);
 void fn_v3dDataSetBrainComputationFrequency(struct tdst3dData_* h_3dData, unsigned char _ucFrequency);
 void fn_v3dDataSetLightComputationFrequency(struct tdst3dData_* h_3dData, unsigned char _ucFrequency);
-int fn_bTestSubAnim(HIE_tdxHandleToSuperObject _hCharacter, long ulNumberOfSubAnim);
+int fn_bTestSubAnim(HIE_tdxHandleToSuperObject _hCharacter, int ulNumberOfSubAnim);
 
 float g_fGlobalAccelerationFactorForAnims = 1.0f;
 
@@ -103,7 +103,7 @@ struct tdst3dData_* fn_h_3dDataRealAlloc(void)
 void __cdecl fn_v3dDataFree(struct tdstEngineObject_ *p_stObject)
 {
     tdxHandleToSubAnimInUse hThisSubAnim, hNextSubAnim;
-    long i;
+    int i;
 
     if (p_stObject == NULL)
         M_GameFatalError(E_uwGameMiniStructObjectNull);
@@ -334,11 +334,11 @@ void fn_v3dDataSetFrameRate(struct tdst3dData_* h_3dData, unsigned char ucFrameR
     h_3dData->ucFrameRate = ucFrameRate2;
 }
 
-void __cdecl fn_v3dDataFactorFrameRate(struct tdst3dData_* _h3dData, unsigned long _ulFactor100)
+void __cdecl fn_v3dDataFactorFrameRate(struct tdst3dData_* _h3dData, unsigned int _ulFactor100)
 {
-    unsigned long ulNbFrames;
+    unsigned int ulNbFrames;
     unsigned char ucFrameRate =
-        (unsigned char)(fn_scGetSpeedInState(fn_h3dDataGetCurrentState(_h3dData)) * _ulFactor100 / 100L);
+        (unsigned char)(fn_scGetSpeedInState(fn_h3dDataGetCurrentState(_h3dData)) * _ulFactor100 / 100);
 
     if (ucFrameRate > 1)
     {
@@ -461,7 +461,7 @@ void fn_vFreeArrayOfElts3d(struct tdst3dData_* h_3dData)
     h_3dData->wSizeOfArrayOfElts3d = 0;
 }
 
-void fn_vAddSubAnimation(HIE_tdxHandleToSuperObject _hCharacter, long ulNumberOfSubAnim, ACP_tdxBool bStop, unsigned int ulLoop, ACP_tdxBool bMerge, MTH_tdxReal xFrame)
+void fn_vAddSubAnimation(HIE_tdxHandleToSuperObject _hCharacter, int ulNumberOfSubAnim, ACP_tdxBool bStop, unsigned int ulLoop, ACP_tdxBool bMerge, MTH_tdxReal xFrame)
 {
     struct tdst3dData_* h3dData;
     tdxHandleToSubAnimInUse hNewSubAnimInUse;
@@ -516,7 +516,7 @@ void fn_vAddSubAnimation(HIE_tdxHandleToSuperObject _hCharacter, long ulNumberOf
     GAM_fn_vPopAllocMode();
 }
 
-void fn_vRemoveSubAnimation(HIE_tdxHandleToSuperObject _hCharacter, long ulNumberOfSubAnim)
+void fn_vRemoveSubAnimation(HIE_tdxHandleToSuperObject _hCharacter, int ulNumberOfSubAnim)
 {
     tdxHandleToSubAnimInUse hNextSubAnimInUse;
     tdxHandleToSubAnimInUse hSubAnimInUse;
@@ -525,7 +525,7 @@ void fn_vRemoveSubAnimation(HIE_tdxHandleToSuperObject _hCharacter, long ulNumbe
     int i;
 
     h3dData = _hCharacter->hLinkedObject.p_stCharacter->h_3dData;
-    if ((unsigned long)ulNumberOfSubAnim < (unsigned long)h3dData->h_Family->hForSubAnimArray.lNumberOfElementsSLk)
+    if ((unsigned int)ulNumberOfSubAnim < (unsigned int)h3dData->h_Family->hForSubAnimArray.lNumberOfElementsSLk)
     {
         fn_vPushAllocModeAccordingToObject(_hCharacter);
         for (i = 0, hSubAnimInFamily = h3dData->h_Family->hForSubAnimArray.hFirstElementSLk; i < ulNumberOfSubAnim; i++, hSubAnimInFamily = hSubAnimInFamily->hNextBrotherSLk);
@@ -546,7 +546,7 @@ void fn_vRemoveSubAnimation(HIE_tdxHandleToSuperObject _hCharacter, long ulNumbe
     }
 }
 
-void fn_vSetCustombitSubAnim(HIE_tdxHandleToSuperObject _hCharacter, long ulNumberOfSubAnim, unsigned int ulBitNumber, int bValue)
+void fn_vSetCustombitSubAnim(HIE_tdxHandleToSuperObject _hCharacter, int ulNumberOfSubAnim, unsigned int ulBitNumber, int bValue)
 {
     tdxHandleToSubAnim hSubAnimInFamily;
     tdxHandleToSubAnimInUse hSubAnimInUse;
@@ -574,7 +574,7 @@ void fn_vSetCustombitSubAnim(HIE_tdxHandleToSuperObject _hCharacter, long ulNumb
     }
 }
 
-int fn_bTestCustomBitSubAnim(HIE_tdxHandleToSuperObject _hCharacter, long ulNumberOfSubAnim, unsigned int ulBitNumber)
+int fn_bTestCustomBitSubAnim(HIE_tdxHandleToSuperObject _hCharacter, int ulNumberOfSubAnim, unsigned int ulBitNumber)
 {
     tdxHandleToSubAnim hSubAnimInFamily;
     tdxHandleToSubAnimInUse hSubAnimInUse;
@@ -597,7 +597,7 @@ int fn_bTestCustomBitSubAnim(HIE_tdxHandleToSuperObject _hCharacter, long ulNumb
     return 0;
 }
 
-int fn_bTestSubAnim(HIE_tdxHandleToSuperObject _hCharacter, long ulNumberOfSubAnim)
+int fn_bTestSubAnim(HIE_tdxHandleToSuperObject _hCharacter, int ulNumberOfSubAnim)
 {
     struct tdst3dData_* h3dData;
     tdxHandleToSubAnim hSubAnimInFamily;
@@ -630,7 +630,7 @@ void fn_vRemoveAllSubAnimations(HIE_tdxHandleToSuperObject _hCharacter)
     }
 }
 
-void fn_vStopSubAnimationAtEnd(HIE_tdxHandleToSuperObject _hCharacter, long ulNumberOfSubAnim)
+void fn_vStopSubAnimationAtEnd(HIE_tdxHandleToSuperObject _hCharacter, int ulNumberOfSubAnim)
 {
     tdxHandleToSubAnimInUse hSubAnimInUse;
     struct tdstSubAnim_* param0;
@@ -654,7 +654,7 @@ int fn_bSubAnimRunning(HIE_tdxHandleToSuperObject _hCharacter)
     return _hCharacter->hLinkedObject.p_stCharacter->h_3dData->hForSubAnimInUseArray.lNumberOfElementsDyn > 0;
 }
 
-int fn_bTestSubAnimNearEnd(HIE_tdxHandleToSuperObject _hCharacter, long ulNumberOfSubAnim)
+int fn_bTestSubAnimNearEnd(HIE_tdxHandleToSuperObject _hCharacter, int ulNumberOfSubAnim)
 {
     tdxHandleToSubAnimInUse hSubAnimInUse;
     tdxHandleToSubAnim hSubAnimInFamily;

@@ -137,13 +137,13 @@ union tduGetSetParamForNode_ {
    M_GetSetParam_CapsValue(p_stValue)=(CapsValue); \
    M_GetSetParam_Type(p_stValue)=E_vt_Caps;
 #define M_Full_GetSetParam_ColorValue(p_stValue,ColorValue) \
-   M_GetSetParam_ColorValue(p_stValue)=(long) (ColorValue); \
+   M_GetSetParam_ColorValue(p_stValue)=(int) (ColorValue); \
    M_GetSetParam_Type(p_stValue)=E_vt_Color;
 #define M_Full_GetSetParam_Float(p_stValue,xValue) \
    M_GetSetParam_xValue(p_stValue)=(xValue); \
    M_GetSetParam_Type(p_stValue)=E_vt_Float;
 #define M_Full_GetSetParam_Integer(p_stValue,lValue) \
-   M_GetSetParam_lValue(p_stValue)=(long) (lValue); \
+   M_GetSetParam_lValue(p_stValue)=(int) (lValue); \
    M_GetSetParam_Type(p_stValue)=E_vt_Integer;
 #define M_Full_GetSetParam_Perso(p_stValue,pPerso) \
    M_GetSetParam_p_stEngineObjValue(p_stValue) = ((pPerso==NULL)?NULL:M_GetEngineObject(pPerso)); \

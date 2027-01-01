@@ -141,7 +141,7 @@ void INO_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices(void)
         memset(gs_a_stDeviceEffects[i].a_stPrecreated, 0, sizeof(gs_a_stDeviceEffects[i].a_stPrecreated));
 }
 
-void INO_fn_vStartPreCreatedFFBEffect(unsigned long ulCurrentTime, struct stDevice* hDev, signed char cEffectNumber)
+void INO_fn_vStartPreCreatedFFBEffect(unsigned int ulCurrentTime, struct stDevice* hDev, signed char cEffectNumber)
 {
     INO_tdstEffect *p_stEffect = fn_p_stGetPrecreatedEffect(hDev, cEffectNumber);
 
@@ -149,7 +149,7 @@ void INO_fn_vStartPreCreatedFFBEffect(unsigned long ulCurrentTime, struct stDevi
         fn_vStartEffect(fn_p_stGetEffects(hDev), p_stEffect);
 }
 
-void INO_fn_vStopPreCreatedFFBEffect(unsigned long ulCurrentTime, struct stDevice* hDev, signed char cEffectNumber)
+void INO_fn_vStopPreCreatedFFBEffect(unsigned int ulCurrentTime, struct stDevice* hDev, signed char cEffectNumber)
 {
     INO_tdstEffect *p_stEffect = fn_p_stGetPrecreatedEffect(hDev, cEffectNumber);
 
@@ -157,7 +157,7 @@ void INO_fn_vStopPreCreatedFFBEffect(unsigned long ulCurrentTime, struct stDevic
         p_stEffect->eState = INO_E_EffectReady;
 }
 
-signed char INO_fn_cCreateAndLaunchConstantFFBEffect(unsigned long ulCurrentTime, struct stDevice* hDev,
+signed char INO_fn_cCreateAndLaunchConstantFFBEffect(unsigned int ulCurrentTime, struct stDevice* hDev,
     MTH_tdxReal xFadeInStartValue, MTH_tdxReal xFadeInTime, MTH_tdxReal xConstantValue, MTH_tdxReal xConstantTime,
     MTH_tdxReal xFadeOutStopValue, MTH_tdxReal xFadeOutTime)
 {
@@ -172,7 +172,7 @@ signed char INO_fn_cCreateAndLaunchConstantFFBEffect(unsigned long ulCurrentTime
     return cEffectNumber;
 }
 
-void INO_fn_vStopFFBEffect(unsigned long ulCurrentTime, struct stDevice* hDev, signed char cEffectNumber)
+void INO_fn_vStopFFBEffect(unsigned int ulCurrentTime, struct stDevice* hDev, signed char cEffectNumber)
 {
     INO_tdstEffect *p_stEffect = fn_p_stGetEffect(hDev, cEffectNumber);
 
@@ -180,7 +180,7 @@ void INO_fn_vStopFFBEffect(unsigned long ulCurrentTime, struct stDevice* hDev, s
         p_stEffect->eState = INO_E_EffectFree;
 }
 
-void INO_fn_vStopAllFFBEffectForDevice(unsigned long ulCurrentTime, struct stDevice* hDev)
+void INO_fn_vStopAllFFBEffectForDevice(unsigned int ulCurrentTime, struct stDevice* hDev)
 {
     signed char i;
 
@@ -188,7 +188,7 @@ void INO_fn_vStopAllFFBEffectForDevice(unsigned long ulCurrentTime, struct stDev
         INO_fn_vStopFFBEffect(ulCurrentTime, hDev, i);
 }
 
-void INO_fn_vStopAllFFBEffectForAllDevice(unsigned long ulCurrentTime)
+void INO_fn_vStopAllFFBEffectForAllDevice(unsigned int ulCurrentTime)
 {
     int i;
 
@@ -196,7 +196,7 @@ void INO_fn_vStopAllFFBEffectForAllDevice(unsigned long ulCurrentTime)
         memset(gs_a_stDeviceEffects[i].a_stEffect, 0, sizeof(gs_a_stDeviceEffects[i].a_stEffect));
 }
 
-signed char INO_fn_cStopFFBEffectWithFade(unsigned long ulCurrentTime, struct stDevice* hDev, signed char cEffectNumber,
+signed char INO_fn_cStopFFBEffectWithFade(unsigned int ulCurrentTime, struct stDevice* hDev, signed char cEffectNumber,
     MTH_tdxReal xFadeOutStopValue, MTH_tdxReal xFadeOutTime)
 {
     INO_tdstEffect *p_stEffect = fn_p_stGetEffect(hDev, cEffectNumber);
@@ -210,7 +210,7 @@ signed char INO_fn_cStopFFBEffectWithFade(unsigned long ulCurrentTime, struct st
     return cNewEffectNumber;
 }
 
-void INO_fn_vPauseAllFFBEffectForAllDevice(unsigned long ulCurrentTime)
+void INO_fn_vPauseAllFFBEffectForAllDevice(unsigned int ulCurrentTime)
 {
     gs_bPaused = TRUE;
 }
@@ -220,12 +220,12 @@ void INO_fn_vResumeAllFFBEffectForAllDevice(void)
     gs_bPaused = FALSE;
 }
 
-void INO_fn_vForceFeedBackRunTime(unsigned long ulCurrentTime, struct stDevice* hDev)
+void INO_fn_vForceFeedBackRunTime(unsigned int ulCurrentTime, struct stDevice* hDev)
 {
     INO_tdstDeviceEffects *p_stEffects = fn_p_stGetEffects(hDev);
     INO_tdstEffect        *p_stEffect;
     MTH_tdxReal            xElapsed, xValue, xStrength = 0.0f;
-    unsigned long          ulTime;
+    unsigned int          ulTime;
     int                    i;
 
     if (p_stEffects == NULL)

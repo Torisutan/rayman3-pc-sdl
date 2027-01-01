@@ -514,7 +514,7 @@ void MOR_fn_vMorphTo(struct MOR_stMorphStruct_* mp)
 
 void MOR_fn_vApplyChangesToLODs(struct MOR_stMorphStruct_ *mp)
 {
-    long i;
+    int i;
 
     for (i = 0; i < GLI_lGetVisualSetNumbertOfLOD(mp->pMorphedPhysicalObject->_hVisualSet); i++)
         GLI_vApplyChangesToObjectVertices(mp->pMorphedPhysicalObject->_hVisualSet->d_p_stLodDefinitions[i].p_stGeometricObject, 0);
@@ -525,7 +525,7 @@ void MOR_fn_vMorphTo2(struct MOR_stMorphStruct_ *mp)
     MTH_tdxReal xMorphRatio;
     short i;
     short k;
-    unsigned long j;
+    unsigned int j;
     struct PO_tdstPhysicalObject_ *phy1;
     PO_tdxHandleToPhysicalObject hMorphedPO;
     struct GEO_tdstGeometricObject_ *geo1;

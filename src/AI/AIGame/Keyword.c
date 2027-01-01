@@ -387,7 +387,7 @@ struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTre
 {
     char szForErrorString[200];
     struct tdstNodeInterpret_ *p_stTempTree;
-    long lValue;
+    int lValue;
 
     M_EvalNextParameter(p_stValue);
     lValue = M_ReturnParam_lValue(p_stValue);
@@ -415,7 +415,7 @@ struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTre
     else
 
     {
-        long i;
+        int i;
         p_stTempTree = p_stTree;
         for (i = 0; i < lValue; i++)
         {

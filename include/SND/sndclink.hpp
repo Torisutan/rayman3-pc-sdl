@@ -25,9 +25,9 @@ extern "C" void __stdcall SND_fn_vClearLastTheme(void);
 #define SND_C_lHandlePlaying  0
 #define SND_C_lHandleFinished 2
 #define SND_C_lHandleNotFound  3
-extern "C" long __stdcall SND_fn_s32GetSoundHandleState(SND_tdxObjectId s32_ObjectId, long s32_TypeId, long s32_HandleId);
-extern "C" void SND_fn_vSetVolumeLineSound(long s32_LineId, long s32_VolValue);
-extern "C" long SND_fn_s32GetVolumeLineSound(long s32_LineId);
+extern "C" int __stdcall SND_fn_s32GetSoundHandleState(SND_tdxObjectId s32_ObjectId, int s32_TypeId, int s32_HandleId);
+extern "C" void SND_fn_vSetVolumeLineSound(int s32_LineId, int s32_VolValue);
+extern "C" int SND_fn_s32GetVolumeLineSound(int s32_LineId);
 unsigned char fn_bLockSound(unsigned char bIgnoreIfCantAccess);
 void fn_vUnlockSound(void);
 
@@ -423,7 +423,7 @@ unsigned char fn_bRemoveVolumeModifier(const char *sz_Name);
 float int2dB(int s32_volume);
 
 void fn_vShowSoundError(const char *czMessage, const char *czFile, int iLine);
-extern "C" void SND_fn_vKillAllObjectTypeSound(long s32_TypeId);
-extern "C" long __stdcall SND_fn_s32AddVolumeLineSound(void);
+extern "C" void SND_fn_vKillAllObjectTypeSound(int s32_TypeId);
+extern "C" int __stdcall SND_fn_s32AddVolumeLineSound(void);
 
 #endif

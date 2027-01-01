@@ -16,15 +16,15 @@ MTH_tdxReal        *GLI_g_d_xHatchNoise;
 MTH_tdxReal         GLI_g_xHatchNoiseXY;
 MTH_tdxReal         GLI_g_xHatchNoiseZ;
 unsigned char GLI_g_ucOutlineIsOn;
-unsigned long GLI_g_ulOutlineColor = 0xFFFF0000;
+unsigned int GLI_g_ulOutlineColor = 0xFFFF0000;
 MTH_tdxReal         GLI_g_xOutlineWidth = 1.5f;
 
 void GLI_vComputeHatchLine(tdstHatchLine *p_stLine, tdstHatchEnd *p_stEnd1, tdstHatchEnd *p_stEnd2, MTH_tdxReal xV);
-void GLI_vComputeHatchEnd(tdstHatchTriangle *p_stTriangle, tdstHatchEnd *p_stEnd, long lEdge, MTH_tdxReal xU);
+void GLI_vComputeHatchEnd(tdstHatchTriangle *p_stTriangle, tdstHatchEnd *p_stEnd, int lEdge, MTH_tdxReal xU);
 
 void GLI_vCreateHatchNoise(void)
 {
-    long i;
+    int i;
 
     GAM_fn_vPushAllocMode(0);
     GLI_g_d_xHatchNoise = (float *)HMU_fn_p_vMalloc(C_HatchNoiseSize * sizeof(float), 1);
@@ -33,9 +33,9 @@ void GLI_vCreateHatchNoise(void)
     GAM_fn_vPopAllocMode();
 }
 
-long GLI_lGetHatchNoiseIndex(MTH_tdxReal xU, MTH_tdxReal xV)
+int GLI_lGetHatchNoiseIndex(MTH_tdxReal xU, MTH_tdxReal xV)
 {
-    return (long)((xU * 1.5f + xV * 3.0f) * 1024.0f) & C_HatchNoiseMask;
+    return (int)((xU * 1.5f + xV * 3.0f) * 1024.0f) & C_HatchNoiseMask;
 }
 
 unsigned char GLI_ucIsHatchCrossingEdge(MTH_tdxReal xU, struct MTH2D_tdstVector_ *p_stUV1, struct MTH2D_tdstVector_ *p_stUV2)
@@ -63,10 +63,10 @@ ACP_tdxBool GLI_bAreHatchPointsEqual(MTH_tdxReal *p_xPoint1, MTH_tdxReal *p_xPoi
     return FALSE;
 }
 
-void GLI_vMarkDoubledHatchLines(tdstHatchLine *a_stLine, unsigned long ulNumberOfLines)
+void GLI_vMarkDoubledHatchLines(tdstHatchLine *a_stLine, unsigned int ulNumberOfLines)
 {
-    unsigned long i;
-    unsigned long j;
+    unsigned int i;
+    unsigned int j;
 
     for (i = 0; i < ulNumberOfLines; i++)
     {
@@ -89,7 +89,7 @@ static __inline void MTH4D_vMulScalarVector(struct MTH4D_tdstVector_ *_p_stDest,
 
 static __inline MTH_tdxReal GLI_xGetFirstHatchStep(MTH_tdxReal xMin, MTH_tdxReal xStep, MTH_tdxReal xInvStep)
 {
-    MTH_tdxReal x = (long)(xMin * xInvStep) * xStep;
+    MTH_tdxReal x = (int)(xMin * xInvStep) * xStep;
 
     return (x < xMin) ? x + xStep : x;
 }
@@ -103,7 +103,7 @@ static __inline MTH_tdxReal GLI_xGetLastHatchStep(MTH_tdxReal xStart, MTH_tdxRea
     return x + xStep * 0.5f;
 }
 
-unsigned long GLI_ulComputeHatchLines(tdstHatchLine *a_stLine, unsigned long ulMaxLines, tdstHatchTriangle *p_stTriangle, MTH_tdxReal xStepU, MTH_tdxReal xStepV, MTH_tdxReal xNoise, MTH_tdxReal xNoiseZ)
+unsigned int GLI_ulComputeHatchLines(tdstHatchLine *a_stLine, unsigned int ulMaxLines, tdstHatchTriangle *p_stTriangle, MTH_tdxReal xStepU, MTH_tdxReal xStepV, MTH_tdxReal xNoise, MTH_tdxReal xNoiseZ)
 {
     tdstHatchEnd stEnd1, stEnd2;
     tdstHatchEnd *p_stFirst, *p_stLast;
@@ -114,8 +114,8 @@ unsigned long GLI_ulComputeHatchLines(tdstHatchLine *a_stLine, unsigned long ulM
     MTH_tdxReal xLength, xU, xV, xMinU, xMaxU, xMinV, xMaxV;
     MTH_tdxReal xInvU, xInvV;
     MTH_tdxReal xOldMinU, xOldMaxU, xOldMinV, xOldMaxV;
-    unsigned long ulNumberOfLines;
-    long i, lNumberOfEdges;
+    unsigned int ulNumberOfLines;
+    int i, lNumberOfEdges;
     char a3_cEdge[3];
     unsigned char ucFirst;
 
@@ -206,8 +206,8 @@ unsigned long GLI_ulComputeHatchLines(tdstHatchLine *a_stLine, unsigned long ulM
 
 void GLI_vComputeHatchLine(tdstHatchLine *p_stLine, tdstHatchEnd *p_stEnd1, tdstHatchEnd *p_stEnd2, MTH_tdxReal xV)
 {
-    unsigned long i;
-    long  lNoise;
+    unsigned int i;
+    int  lNoise;
     MTH_tdxReal xDelta;
     MTH_tdxReal xT;
     MTH_tdxReal xInvT;
@@ -230,11 +230,11 @@ void GLI_vComputeHatchLine(tdstHatchLine *p_stLine, tdstHatchEnd *p_stEnd1, tdst
     }
 }
 
-void GLI_vComputeHatchEnd(tdstHatchTriangle *p_stTriangle, tdstHatchEnd *p_stEnd, long lEdge, MTH_tdxReal xU)
+void GLI_vComputeHatchEnd(tdstHatchTriangle *p_stTriangle, tdstHatchEnd *p_stEnd, int lEdge, MTH_tdxReal xU)
 {
-    unsigned long i;
-    long  lPoint1;
-    long  lPoint2;
+    unsigned int i;
+    int  lPoint1;
+    int  lPoint2;
     MTH_tdxReal xT;
     MTH_tdxReal xInvT;
 
@@ -269,7 +269,7 @@ void GLI_vComputeHatchEnd(tdstHatchTriangle *p_stTriangle, tdstHatchEnd *p_stEnd
     p_stEnd->xV = xInvT * p_stTriangle->a3_stUV[lPoint1].xY + xT * p_stTriangle->a3_stUV[lPoint2].xY;
 }
 
-void GLI_vSetOutline(unsigned char ucActive, unsigned long ulColor, MTH_tdxReal xWidth)
+void GLI_vSetOutline(unsigned char ucActive, unsigned int ulColor, MTH_tdxReal xWidth)
 {
     GLI_g_ucOutlineIsOn = ucActive;
     GLI_g_ulOutlineColor = ulColor;

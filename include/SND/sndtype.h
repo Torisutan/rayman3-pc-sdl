@@ -5,9 +5,9 @@
 
 #define SND_CALL __stdcall
 
-typedef long SndReal;
-typedef long SndBool;
-typedef unsigned long tdxId;
+typedef int SndReal;
+typedef int SndBool;
+typedef unsigned int tdxId;
 
 typedef struct _SND_tdstBlockEvent SND_tdstBlockEvent;
 typedef struct _SndVector SndVector;
@@ -43,14 +43,14 @@ struct _RollOffParam
     unsigned char ucBackgroundVol;
 };
 
-typedef void (SND_CALL *SND_td_pfn_vSoundCallback)(long par);
+typedef void (SND_CALL *SND_td_pfn_vSoundCallback)(int par);
 
 typedef SndReal (*td_pfn_rRetSoundCoord)(SND_tdxObjectId obj);
 typedef unsigned char (*td_pfn_ucRetSoundMidi)(SND_tdxObjectId obj);
 typedef void (*td_pfn_vRetSoundExtraCoef)(SND_tdxObjectId obj, SND_tduRefEvt evt, SndReal *pitch, SndReal *pan, SndReal *vol);
-typedef long (*td_pfn_lRetSoundLong)(SND_tdxObjectId obj);
-typedef long (*td_pfn_lRetSoundSwitch)(SND_tdxObjectId obj, long type_switch);
-typedef SndBool (*td_pfn_bRetSoundLink)(SND_tdxObjectId obj, long micro);
+typedef int (*td_pfn_lRetSoundLong)(SND_tdxObjectId obj);
+typedef int (*td_pfn_lRetSoundSwitch)(SND_tdxObjectId obj, int type_switch);
+typedef SndBool (*td_pfn_bRetSoundLink)(SND_tdxObjectId obj, int micro);
 
 struct _tdstAllRetObjectSound
 {

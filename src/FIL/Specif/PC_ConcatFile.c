@@ -23,7 +23,7 @@ void FIL_fn_vLoadTGA(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_s
 void FIL_fn_vLoadBMP(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_stGF);
 FIL_tdxHandleToFileInConcatFile __cdecl FIL_fn_hOpenFileInConcatFile( FIL_tdxHandleToConcatFile hConcatFile, char *p_szPath, char *p_szFilename);
 void __cdecl FIL_fn_vCloseFileInConcatFile(FIL_tdxHandleToFileInConcatFile *hHandleToFile);
-long __cdecl FIL_fn_lReadFileInConcatFile(void *p_vBuffer, long lSize, long lNumber, FIL_tdxHandleToFileInConcatFile hHandleToFile);
+int __cdecl FIL_fn_lReadFileInConcatFile(void *p_vBuffer, int lSize, int lNumber, FIL_tdxHandleToFileInConcatFile hHandleToFile);
 
 unsigned char g_ucFILModuleId = C_ucModuleNotInitialized;
 
@@ -32,9 +32,9 @@ void FIL_fn_vSaveGF(char *p_szFileName, struct FIL_tdstGF_ *p_stGF)
     FILE *pFile;
     struct FIL_tdstGFHeader_ stHeader;
     unsigned char *p_ucOldBitMap;
-    unsigned long a256_ulNumber[256];
-    unsigned long ulSize, ulPaletteSize, i, j;
-    long lComponent;
+    unsigned int a256_ulNumber[256];
+    unsigned int ulSize, ulPaletteSize, i, j;
+    int lComponent;
     unsigned char ucCount;
 
     stHeader.ucRepeatByte = 0;
@@ -149,7 +149,7 @@ void FIL_fn_vLoadGF(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_st
 {
     struct FIL_tdstPictureFile_ stFile;
     struct FIL_tdstGFHeader_ stHeader;
-    unsigned long ulSize, ulPaletteSize, ulComponent, i, j;
+    unsigned int ulSize, ulPaletteSize, ulComponent, i, j;
     unsigned char ucByte, ucValue, ucCount;
     char szPath[260];
 
@@ -240,7 +240,7 @@ void FIL_fn_vLoadGFFromConcatFile(FIL_tdxHandleToConcatFile hConcatFile, char *p
 {
     FIL_tdxHandleToFileInConcatFile hFile;
     struct FIL_tdstGFHeader_ stHeader;
-    unsigned long ulSize, ulPaletteSize, ulComponent, i, j;
+    unsigned int ulSize, ulPaletteSize, ulComponent, i, j;
     unsigned char ucByte, ucValue, ucCount;
 
     p_stGF->p_ucBitMap = NULL;
@@ -318,7 +318,7 @@ void FIL_fn_vLoadTGA(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_s
     char szPath[260];
     unsigned char a4_ucPixel[4];
     unsigned char ucByte;
-    unsigned long i, j;
+    unsigned int i, j;
 
     if (p_szFileName != NULL)
     {
@@ -375,7 +375,7 @@ void FIL_fn_vLoadTGA(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_s
                 }
                 else
                 {
-                    Erm_fn_v_UpdateLastError(6, g_ucFILModuleId, 0, 9, (long)-1, g_stInternalGeneral.ucDisplayInformation, C_ucNeverStopForDebug, szPath);
+                    Erm_fn_v_UpdateLastError(6, g_ucFILModuleId, 0, 9, (int)-1, g_stInternalGeneral.ucDisplayInformation, C_ucNeverStopForDebug, szPath);
                     Erm_fn_ClearLastError(0);
                     p_stGF->p_ucBitMap = NULL;
                     p_stGF->ucNumberOfLod = 0;
@@ -444,8 +444,8 @@ void FIL_fn_vLoadTGA(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_s
 void FIL_fn_vSaveBMP(char *p_szFileName, struct FIL_tdstGF_ *p_stGF)
 {
     FILE *pFile;
-    long x, y;
-    unsigned long ulSize;
+    int x, y;
+    unsigned int ulSize;
     struct FIL_tdstBMP_ stBMP;
 
     ulSize = p_stGF->ucBytesPerPixel * p_stGF->ulWidth * p_stGF->ulHeight;
@@ -475,7 +475,7 @@ void FIL_fn_vSaveBMP(char *p_szFileName, struct FIL_tdstGF_ *p_stGF)
         fwrite(&stBMP.stHeader.stFileHeader, sizeof(struct FIL_tdstBMPFileHeader_), 1, pFile);
         fwrite(&stBMP.stHeader.stInfoHeader, sizeof(struct FIL_tdstBMPInfoHeader_), 1, pFile);
         for (y = p_stGF->ulHeight - 1; y >= 0; y--)
-            for (x = 0; x < (long)p_stGF->ulWidth; x++)
+            for (x = 0; x < (int)p_stGF->ulWidth; x++)
                 fwrite(&stBMP.p_ucBitMap[(y * p_stGF->ulWidth + x) * p_stGF->ucBytesPerPixel], 1, p_stGF->ucBytesPerPixel, pFile);
         fclose(pFile);
     }
@@ -493,7 +493,7 @@ void FIL_fn_vLoadBMP(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_s
     struct FIL_tdstPictureFile_ stFile;
     struct FIL_tdstBMP_ stBMP;
     char szPath[260];
-    unsigned long ulPaletteSize;
+    unsigned int ulPaletteSize;
 
     if (p_szFileName != NULL)
     {
@@ -545,7 +545,7 @@ void FIL_fn_vLoadBMP(char *p_szPath, char *p_szFileName, struct FIL_tdstGF_ *p_s
     }
 }
 
-FIL_tdxHandleToConcatFile FIL_fn_hCreateConcatFileHandle(unsigned long ulNumberOfPath,unsigned long ulNumberOfFiles)
+FIL_tdxHandleToConcatFile FIL_fn_hCreateConcatFileHandle(unsigned int ulNumberOfPath,unsigned int ulNumberOfFiles)
 {
     FIL_tdxHandleToConcatFile hConcatFile;
 
@@ -562,7 +562,7 @@ FIL_tdxHandleToConcatFile FIL_fn_hCreateConcatFileHandle(unsigned long ulNumberO
 
 void __cdecl fn_vDestroyConcatFileHandle(FIL_tdxHandleToConcatFile hConcatFile)
 {
-    unsigned long i;
+    unsigned int i;
 
     if (hConcatFile->d_szPathList != NULL) {
         for (i = 0; i < hConcatFile->ulNumberOfPath; ++i) {
@@ -581,7 +581,7 @@ void __cdecl fn_vDestroyConcatFileHandle(FIL_tdxHandleToConcatFile hConcatFile)
     HMU_fn_vFree((void **)&hConcatFile, 1);
 }
 
-unsigned char __cdecl FIL_fn_bSetConcatPathElement(FIL_tdxHandleToConcatFile hConcatFile, unsigned long ulPathNumber, char *p_szPathName)
+unsigned char __cdecl FIL_fn_bSetConcatPathElement(FIL_tdxHandleToConcatFile hConcatFile, unsigned int ulPathNumber, char *p_szPathName)
 {
     ACP_tdxBool bResult;
 
@@ -595,7 +595,7 @@ unsigned char __cdecl FIL_fn_bSetConcatPathElement(FIL_tdxHandleToConcatFile hCo
     return bResult;
 }
 
-unsigned char __cdecl FIL_fn_bSetConcatFileElement(FIL_tdxHandleToConcatFile hConcatFile, unsigned long ulFileNumber, char *p_szFileName)
+unsigned char __cdecl FIL_fn_bSetConcatFileElement(FIL_tdxHandleToConcatFile hConcatFile, unsigned int ulFileNumber, char *p_szFileName)
 {
     ACP_tdxBool bResult;
 
@@ -611,12 +611,12 @@ unsigned char __cdecl FIL_fn_bSetConcatFileElement(FIL_tdxHandleToConcatFile hCo
 
 void __cdecl FIL_fn_vBuildConcatCompleteFileName(char *szCompleteFilename,
                                                   FIL_tdxHandleToConcatFile hConcatFile,
-                                                  unsigned long ulIndex)
+                                                  unsigned int ulIndex)
 {
     struct FIL_tdstConcatFile_ *pConcatFile = (struct FIL_tdstConcatFile_ *)hConcatFile;
     struct FIL_tdstConcatFileElement_ *pEntry = &pConcatFile->d_stConcatFileElement[ulIndex];
 
-    if (pEntry->lPathNumber == -1L) {
+    if (pEntry->lPathNumber == -1) {
         strcpy(szCompleteFilename, pEntry->p_szFileName);
     } else {
         sprintf(szCompleteFilename, "%s\\%s",
@@ -625,11 +625,11 @@ void __cdecl FIL_fn_vBuildConcatCompleteFileName(char *szCompleteFilename,
     }
 }
 
-long __cdecl fn_lCheckForFileinAVI(FILE *pFile, const char *szSectionName, const char *szExtension)
+int __cdecl fn_lCheckForFileinAVI(FILE *pFile, const char *szSectionName, const char *szExtension)
 {
-    long lResult;
-    long lScanEnd;
-    long lPos;
+    int lResult;
+    int lScanEnd;
+    int lPos;
     unsigned char ucNameLength;
     char szRecordName[260];
 
@@ -659,12 +659,12 @@ long __cdecl fn_lCheckForFileinAVI(FILE *pFile, const char *szSectionName, const
     return lResult;
 }
 
-FILE * __cdecl fn_p_stExtendedFopenForCNTinAVI(char *szSectionAtPath, long *p_lOffset)
+FILE * __cdecl fn_p_stExtendedFopenForCNTinAVI(char *szSectionAtPath, int *p_lOffset)
 {
     char *pcAt;
     char *pcDot;
     FILE *pFile;
-    long  lOffset;
+    int  lOffset;
 
     char szSection[260];
     char szFilePath[260];
@@ -715,13 +715,13 @@ FILE * __cdecl fn_p_stExtendedFopenForCNTinAVI(char *szSectionAtPath, long *p_lO
 struct FIL_tdstConcatFile_* __cdecl FIL_fn_vOpenConcatFile(char *p_szFilename)
 {
     FILE               *pFile;
-    long                lSectionBase;
-    unsigned long       ulNumberOfPath;
-    unsigned long       ulNumberOfFile;
+    int                lSectionBase;
+    unsigned int       ulNumberOfPath;
+    unsigned int       ulNumberOfFile;
     FIL_tdxHandleToConcatFile hConcatFile;
     unsigned char       ucComputedCheckSum;
-    unsigned long       i, j;
-    unsigned long       ulNameLen;
+    unsigned int       i, j;
+    unsigned int       ulNameLen;
     char                szNameBuf[260];
 
     hConcatFile = NULL;
@@ -762,7 +762,7 @@ struct FIL_tdstConcatFile_* __cdecl FIL_fn_vOpenConcatFile(char *p_szFilename)
         {
             Erm_fn_ClearLastError(0);
             Erm_fn_v_UpdateLastError(6, g_ucFILModuleId, 0, 4,
-                                    (long)-1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, p_szFilename);
+                                    (int)-1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, p_szFilename);
         }
 
         for (i = 0; i < hConcatFile->ulNumberOfFile; i++)
@@ -805,9 +805,9 @@ FIL_tdxHandleToFileInConcatFile __cdecl FIL_fn_hOpenFileInConcatFile(
     char *pcBasename;
     char *pcSlash;
     struct FIL_tdstFileInConcatFile_ *pHandle;
-    unsigned long uLen;
+    unsigned int uLen;
     FILE *pFile;
-    unsigned long ulIdx;
+    unsigned int ulIdx;
     char szCompleteName[260];
 
     pHandle = NULL;
@@ -899,11 +899,11 @@ FIL_tdxHandleToFileInConcatFile __cdecl FIL_fn_hOpenFileInConcatFile(
     return pHandle;
 }
 
-unsigned long __cdecl FIL_vFillCacheFromFile(FIL_tdxHandleToFileInConcatFile hHandleToFile)
+unsigned int __cdecl FIL_vFillCacheFromFile(FIL_tdxHandleToFileInConcatFile hHandleToFile)
 {
-    unsigned long ulBytesRead;
-    unsigned long ulIdx;
-    unsigned long ulOffset = 0;
+    unsigned int ulBytesRead;
+    unsigned int ulIdx;
+    unsigned int ulOffset = 0;
 
     if ((hHandleToFile->ulFileActualSeek - hHandleToFile->ulFileBeginSeek) & 3)
     {
@@ -927,9 +927,9 @@ unsigned long __cdecl FIL_vFillCacheFromFile(FIL_tdxHandleToFileInConcatFile hHa
         for (ulIdx = 0; ulIdx < (ulBytesRead >> 2); ulIdx++)
         {
             if (hHandleToFile->ulFileXorCode)
-                ((unsigned long *)hHandleToFile->p_ucCache)[ulIdx] ^= hHandleToFile->ulFileXorCode;
+                ((unsigned int *)hHandleToFile->p_ucCache)[ulIdx] ^= hHandleToFile->ulFileXorCode;
             if (hHandleToFile->ulFileCheckSum)
-                hHandleToFile->ulCacheCheckSum += ((unsigned long *)hHandleToFile->p_ucCache)[ulIdx];
+                hHandleToFile->ulCacheCheckSum += ((unsigned int *)hHandleToFile->p_ucCache)[ulIdx];
         }
     }
     return ulBytesRead;
@@ -944,7 +944,7 @@ void __cdecl FIL_fn_vCloseFileInConcatFile(FIL_tdxHandleToFileInConcatFile *hHan
         ((*hHandleToFile)->ulCacheCheckSum != (*hHandleToFile)->ulFileCheckSum)) {
         Erm_fn_ClearLastError(0);
         Erm_fn_v_UpdateLastError(6, g_ucFILModuleId, 0, 5,
-                                (long)-1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+                                (int)-1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
     }
 
     if ((*hHandleToFile)->bUseConcatFile == 0) {
@@ -957,24 +957,24 @@ void __cdecl FIL_fn_vCloseFileInConcatFile(FIL_tdxHandleToFileInConcatFile *hHan
     *hHandleToFile = NULL;
 }
 
-long __cdecl FIL_fn_lReadFileInConcatFile(void *p_vBuffer, long lSize, long lNumber,
+int __cdecl FIL_fn_lReadFileInConcatFile(void *p_vBuffer, int lSize, int lNumber,
                                           FIL_tdxHandleToFileInConcatFile hHandleToFile)
 {
-    unsigned long ulBytesAsked;
-    unsigned long ulBytesNeeded;
-    long          lItemsRead;
+    unsigned int ulBytesAsked;
+    unsigned int ulBytesNeeded;
+    int          lItemsRead;
     unsigned char *pOut;
 
     lItemsRead = 0;
     if (hHandleToFile != NULL)
     {
         ulBytesAsked = lSize * lNumber;
-        if ((long)ulBytesAsked > 0)
+        if ((int)ulBytesAsked > 0)
         {
             ulBytesNeeded = (ulBytesAsked <= hHandleToFile->ulFileEndSeek - hHandleToFile->ulFileActualSeek - hHandleToFile->ulCacheSeek + hHandleToFile->ulCacheSize)
                             ? ulBytesAsked
                             : hHandleToFile->ulFileEndSeek - hHandleToFile->ulFileActualSeek - hHandleToFile->ulCacheSeek + hHandleToFile->ulCacheSize;
-            lItemsRead = (long)ulBytesNeeded / lSize;
+            lItemsRead = (int)ulBytesNeeded / lSize;
             pOut = (unsigned char *)p_vBuffer;
             while (ulBytesNeeded)
             {

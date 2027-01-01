@@ -368,9 +368,9 @@ unsigned short INO_fn_uwGetAsciiOfKey(unsigned short uwKey)
     return ulKey < 0x100 && ulKey != SDLK_DELETE ? (unsigned short)ulKey : 0;      /* the texts of the game are in Latin 1 */
 }
 
-static long fn_lLimitMove(float xMove)
+static int fn_lLimitMove(float xMove)
 {
-    return (long)SDL_clamp(xMove, -(float)INO_C_lMaxMouseMove, (float)INO_C_lMaxMouseMove);
+    return (int)SDL_clamp(xMove, -(float)INO_C_lMaxMouseMove, (float)INO_C_lMaxMouseMove);
 }
 
 short INO_fn_wReadMouse(struct stDevice *pDevice)
@@ -399,11 +399,11 @@ short INO_fn_wReadMouse(struct stDevice *pDevice)
 }
 
 /* the rest around the middle starts at 0 again behind the dead zone, as with DirectInput */
-static long fn_lGetAxis(SDL_Gamepad *p_stGamepad, SDL_GamepadAxis eAxis)
+static int fn_lGetAxis(SDL_Gamepad *p_stGamepad, SDL_GamepadAxis eAxis)
 {
-    long lDeadZone = C_lAxisRange * INO_C_ulDeadZone / 10000;
-    long lValue = SDL_max(SDL_GetGamepadAxis(p_stGamepad, eAxis), -C_lAxisRange);
-    long lSize = SDL_abs(lValue) - lDeadZone;
+    int lDeadZone = C_lAxisRange * INO_C_ulDeadZone / 10000;
+    int lValue = SDL_max(SDL_GetGamepadAxis(p_stGamepad, eAxis), -C_lAxisRange);
+    int lSize = SDL_abs(lValue) - lDeadZone;
 
     if (lSize <= 0)
         return 0;
@@ -412,7 +412,7 @@ static long fn_lGetAxis(SDL_Gamepad *p_stGamepad, SDL_GamepadAxis eAxis)
 }
 
 /* the right stick moves the axes that the settings name for the camera */
-static void fn_vSetCameraAxis(struct INO_tdstJoyState_ *p_stJoy, long lAxis, long lValue)
+static void fn_vSetCameraAxis(struct INO_tdstJoyState_ *p_stJoy, int lAxis, int lValue)
 {
     if (lAxis > INO_E_AxisY && lAxis < INO_C_wNbMaxAxis)
         p_stJoy->a_lAxis[lAxis] = lValue;
@@ -461,7 +461,7 @@ void INO_fn_vRumble(struct stDevice *pDevice, MTH_tdxReal xStrength)
         SDL_RumbleGamepad(gs_a_stPort[iPort].p_stGamepad, uwStrength, uwStrength, C_ulRumbleTime);
 }
 
-unsigned long INO_fn_ulGetTime(void)
+unsigned int INO_fn_ulGetTime(void)
 {
-    return (unsigned long)SDL_GetTicks();
+    return (unsigned int)SDL_GetTicks();
 }

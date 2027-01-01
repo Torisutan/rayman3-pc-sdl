@@ -111,7 +111,7 @@ struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTre
     struct tdstGetSetParam_    stParam;
     HIE_tdxHandleToSuperObject hPerso;
     struct COL_tdstCollideObject_ *hGeoObj;
-    long                  lZoneNumber;
+    int                  lZoneNumber;
     struct MTH3D_tdstVector_      stVectorMin,
     stVectorMax;
     ACP_tdxIndex          xMaxPoint,
@@ -122,7 +122,7 @@ struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTre
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hPerso);
 
     M_EvalNextParameter( &stParam );
-    lZoneNumber = (long) M_GetSetParam_lZDMIdValue( &stParam );
+    lZoneNumber = (int) M_GetSetParam_lZDMIdValue( &stParam );
 
     switch( eFuncId )
     {
@@ -473,7 +473,7 @@ struct tdstNodeInterpret_* fn_p_stGetNormalCollideVector(
     {
     case eFunc_GetNormalCollideVector2:
         {
-            long lWhichObstacle;
+            int lWhichObstacle;
             M_EvalNextParameter(p_stValue);
             lWhichObstacle = M_GetSetParam_lValue(p_stValue);
             switch ( lWhichObstacle )
@@ -509,7 +509,7 @@ struct tdstNodeInterpret_* fn_p_stGetNormalCollideVector(
     case eFunc_GetNormalSlopeVector:
     case eFunc_GetNormalSlopeVectorAndAngle:
         {
-            unsigned long ulSurfState = DNM_M_ulReportGetSurfaceState(p_stDynamReport);
+            unsigned int ulSurfState = DNM_M_ulReportGetSurfaceState(p_stDynamReport);
             if ( (ulSurfState & C_WOT_ulMobile) == C_WOT_ulMobile )
             {
                 p_stObstacle = DNM_M_p_stReportGetCharacter(p_stDynamReport);
@@ -635,7 +635,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_st3DFunc(
 {
     enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree-1);
     unsigned char ucChannel;
-    long lGlobalAxis = 1;
+    int lGlobalAxis = 1;
     struct MTH3D_tdstVector_ stDstVector;
     POS_tdxHandleToPosition hObjectMatrix;
 
@@ -1073,7 +1073,7 @@ struct tdstNodeInterpret_* fn_p_stGetCollision(struct HIE_tdstSuperObject_* p_Su
 	enum tdeFuncId_ eFuncId=M_eFuncIdInterpret(p_stTree-1);
 	struct MTH3D_tdstVector_ *p_stPoint;
 	struct MTH3D_tdstVector_ *p_stVector,stVectorSave;
-	unsigned long ulMode;
+	unsigned int ulMode;
 	int	bCompute = FALSE;
 
 	M_EvalNextParameter(p_stValue);
@@ -1137,8 +1137,8 @@ struct tdstNodeInterpret_* fn_p_stGetCollisionWithCollideMaterial(struct HIE_tds
 {
     struct MTH3D_tdstVector_ *p_stPoint;
     struct MTH3D_tdstVector_ *p_stVector,stVectorSave;
-    unsigned long ulMode;
-    unsigned long xTestedMask;
+    unsigned int ulMode;
+    unsigned int xTestedMask;
     int	bCompute = FALSE;
 
     M_EvalNextParameter(p_stValue);
@@ -1161,7 +1161,7 @@ struct tdstNodeInterpret_* fn_p_stGetCollisionWithCollideMaterial(struct HIE_tds
     ulMode=M_GetSetParam_ulValue (p_stValue);
 
     M_EvalNextParameter(p_stValue);
-    xTestedMask = (unsigned long) M_GetSetParam_xMaskValue(p_stValue);
+    xTestedMask = (unsigned int) M_GetSetParam_xMaskValue(p_stValue);
 
     if (bCompute ||
     g_ulCollideTimeCounter != g_stEngineStructure.stEngineTimer.ulCurrentTimerCount ||
@@ -1189,8 +1189,8 @@ struct tdstNodeInterpret_ *fn_p_stGetFirstCollisionInfo(struct HIE_tdstSuperObje
 {
 	struct tdstGetSetParam_ stParam;
 	struct MTH3D_tdstVector_ stVectorSave;
-	unsigned long ulMaterialId;
-	unsigned long ulMode;
+	unsigned int ulMaterialId;
+	unsigned int ulMode;
 	unsigned char ucVarId;
 	struct AI_tdstMind_ *p_stMind;
 	struct tdstEngineObject_ *p_stEngineObject;
@@ -1658,7 +1658,7 @@ struct tdstNodeInterpret_ *fn_p_GetPriviligedActivationZdx(struct HIE_tdstSuperO
 {
 	struct tdstGetSetParam_					stParam;
 	HIE_tdxHandleToSuperObject hPerso;
-	long							lZoneNumber;
+	int							lZoneNumber;
 	tdeCollSetPrivilegedActivation	ePrivilege;
 	enum tdeFuncId_					eFuncId = M_eFuncIdInterpret(p_stTree-1);
 	MS_tdxHandleToCollSet hCollSet;
@@ -1668,7 +1668,7 @@ struct tdstNodeInterpret_ *fn_p_GetPriviligedActivationZdx(struct HIE_tdstSuperO
 	hCollSet = M_GetMSHandle(hPerso,CollSet);
 
 	M_EvalNextParameter( &stParam );
-	lZoneNumber = (long) M_GetSetParam_lZDMIdValue( &stParam );
+	lZoneNumber = (int) M_GetSetParam_lZDMIdValue( &stParam );
 	lZoneNumber--;
 
 	switch( eFuncId )
@@ -1873,9 +1873,9 @@ struct tdstNodeInterpret_ *fn_p_GetBooleanInArray(
     enum tdeFuncId_             eFuncId = M_eFuncIdInterpret(p_stTree-1);
     struct AI_tdstMind_ *               p_stMind;
     unsigned char               ucArrayId;
-    unsigned long               ulFirstIndex;
-    unsigned long               ulIndexFirstLong;
-    unsigned long               ulIndexFirstBit;
+    unsigned int               ulFirstIndex;
+    unsigned int               ulIndexFirstLong;
+    unsigned int               ulIndexFirstBit;
 
     M_vEvalNextVarId(p_stMind, ucArrayId);
 
@@ -1896,7 +1896,7 @@ struct tdstNodeInterpret_ *fn_p_GetBooleanInArray(
             if (fn_ucGetDsgVar(ucArrayId, (unsigned char)ulIndexFirstLong, p_stMind, p_stValue)
                 == 1)
             {
-                unsigned long ulValue = M_GetSetParam_lValue(p_stValue);
+                unsigned int ulValue = M_GetSetParam_lValue(p_stValue);
 
                 M_Full_GetSetParam_Integer(p_stValue, (ulValue & (1U << ulIndexFirstBit)) ? 1 : 0);
             }
@@ -1904,11 +1904,11 @@ struct tdstNodeInterpret_ *fn_p_GetBooleanInArray(
         }
     case eFunc_GetNumberOfBooleanInArray:
         {
-            unsigned long ulLastIndex;
-            unsigned long ulIndexLastLong;
-            unsigned long ulIndexLastBit;
-            unsigned long ulNumberOfBits;
-            unsigned long ulIndexLong;
+            unsigned int ulLastIndex;
+            unsigned int ulIndexLastLong;
+            unsigned int ulIndexLastBit;
+            unsigned int ulNumberOfBits;
+            unsigned int ulIndexLong;
 
             M_EvalNextParameter(p_stValue);
             ulLastIndex = M_GetSetParam_lValue(p_stValue);
@@ -1923,10 +1923,10 @@ struct tdstNodeInterpret_ *fn_p_GetBooleanInArray(
                 if (fn_ucGetDsgVar(ucArrayId, (unsigned char)ulIndexLong, p_stMind, p_stValue)
                     == 1)
                 {
-                    unsigned long ulValue     = M_GetSetParam_lValue(p_stValue);
-                    unsigned long ulFirstBit  = (ulIndexLong == ulIndexFirstLong ? ulIndexFirstBit : 0);
-                    unsigned long ulLastBit   = (ulIndexLong == ulIndexLastLong  ? ulIndexLastBit  : 31);
-                    unsigned long ulIndexBit;
+                    unsigned int ulValue     = M_GetSetParam_lValue(p_stValue);
+                    unsigned int ulFirstBit  = (ulIndexLong == ulIndexFirstLong ? ulIndexFirstBit : 0);
+                    unsigned int ulLastBit   = (ulIndexLong == ulIndexLastLong  ? ulIndexLastBit  : 31);
+                    unsigned int ulIndexBit;
 
                     for (ulIndexBit = ulFirstBit; ulIndexBit <= ulLastBit; ulIndexBit++)
                     {
@@ -2024,7 +2024,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stIsDisplayModeAvailable(
 struct tdstNodeInterpret_ *__cdecl fn_p_stGetNameResolution(
     struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {
-	long	lValue;
+	int	lValue;
 	static char	szName[60];
 
     M_EvalNextParameter(p_stValue);
@@ -2156,28 +2156,28 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stComputeXor(
 {
     struct tdstGetSetParam_       stParam1, stParam2;
     enum tdeFuncId_       eFuncId = M_eFuncIdInterpret(p_stTree-1);
-    unsigned long         ulResult = 0;
-    unsigned long         ulValue1;
+    unsigned int         ulResult = 0;
+    unsigned int         ulValue1;
 
     M_EvalNextParameter(&stParam1);
-    ulValue1 = (unsigned long)M_GetSetParam_lValue(&stParam1);
+    ulValue1 = (unsigned int)M_GetSetParam_lValue(&stParam1);
     /* eFunc_GetMemoryValue read the original's program, for its copy protection; no script of the game asks for it */
     if (eFuncId != eFunc_GetMemoryValue)
     {
         M_EvalNextParameter(&stParam2);
         switch (eFuncId)
         {
-        case eFunc_Xor:         ulResult = ulValue1 ^ (unsigned long)M_GetSetParam_lValue(&stParam2); break;
-        case eFunc_And:       ulResult = ulValue1 & (unsigned long)M_GetSetParam_lValue(&stParam2); break;
-        case eFunc_Or:        ulResult = ulValue1 | (unsigned long)M_GetSetParam_lValue(&stParam2); break;
-        case eFunc_DivUnsigned: ulResult = ulValue1 / (unsigned long)M_GetSetParam_lValue(&stParam2); break;
-        case eFunc_MulUnsigned: ulResult = ulValue1 * (unsigned long)M_GetSetParam_lValue(&stParam2); break;
-        case eFunc_AddUnsigned: ulResult = ulValue1 + (unsigned long)M_GetSetParam_lValue(&stParam2); break;
-        case eFunc_SubUnsigned: ulResult = ulValue1 - (unsigned long)M_GetSetParam_lValue(&stParam2); break;
+        case eFunc_Xor:         ulResult = ulValue1 ^ (unsigned int)M_GetSetParam_lValue(&stParam2); break;
+        case eFunc_And:       ulResult = ulValue1 & (unsigned int)M_GetSetParam_lValue(&stParam2); break;
+        case eFunc_Or:        ulResult = ulValue1 | (unsigned int)M_GetSetParam_lValue(&stParam2); break;
+        case eFunc_DivUnsigned: ulResult = ulValue1 / (unsigned int)M_GetSetParam_lValue(&stParam2); break;
+        case eFunc_MulUnsigned: ulResult = ulValue1 * (unsigned int)M_GetSetParam_lValue(&stParam2); break;
+        case eFunc_AddUnsigned: ulResult = ulValue1 + (unsigned int)M_GetSetParam_lValue(&stParam2); break;
+        case eFunc_SubUnsigned: ulResult = ulValue1 - (unsigned int)M_GetSetParam_lValue(&stParam2); break;
         }
     }
 
-    M_GetSetParam_lValue(p_stValue) = (long)ulResult;
+    M_GetSetParam_lValue(p_stValue) = (int)ulResult;
     M_GetSetParam_Type(p_stValue) = E_vt_PositiveInteger;
     return p_stTree;
 }
@@ -2257,7 +2257,7 @@ struct tdstNodeInterpret_ *fn_p_stCreditsManagementFunctions(struct HIE_tdstSupe
             int header;
             int i;
             int caract;
-            long offset;
+            int offset;
             int r;
             int c;
 

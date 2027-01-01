@@ -7,12 +7,12 @@
 
 #define C_ulNbPalettes 8
 
-unsigned long GLI_SHR_g_ulPaletteState = 1;
+unsigned int GLI_SHR_g_ulPaletteState = 1;
 
 static struct GLI_tdstPaletteColor_ gs_a_a_stPalettes[C_ulNbPalettes][GLI_C_ulNbColorsOfPalette];
-static unsigned long gs_ulPalette;
+static unsigned int gs_ulPalette;
 
-void GLI_SHR_fn_vSetPalette(unsigned long ulPalette, const struct GLI_tdstPaletteColor_ *a_stColors)
+void GLI_SHR_fn_vSetPalette(unsigned int ulPalette, const struct GLI_tdstPaletteColor_ *a_stColors)
 {
     if (ulPalette >= C_ulNbPalettes)
         return;
@@ -20,7 +20,7 @@ void GLI_SHR_fn_vSetPalette(unsigned long ulPalette, const struct GLI_tdstPalett
     GLI_SHR_g_ulPaletteState++;
 }
 
-void GLI_SHR_fn_vSelectPalette(unsigned long ulPalette)
+void GLI_SHR_fn_vSelectPalette(unsigned int ulPalette)
 {
     if (ulPalette >= C_ulNbPalettes || ulPalette == gs_ulPalette)
         return;
@@ -37,7 +37,7 @@ void GLI_SHR_fn_vGetCaps(struct GLI_tdstDriverCaps_ *p_stCaps)
 {
     const SDL_DisplayMode *p_stMode = SDL_GetCurrentDisplayMode(SDL_GetDisplayForWindow(GAM_fn_p_stGetWindow()));
 
-    p_stCaps->ulRefreshRate = p_stMode != NULL ? (unsigned long)(p_stMode->refresh_rate + 0.5f) : 0;
+    p_stCaps->ulRefreshRate = p_stMode != NULL ? (unsigned int)(p_stMode->refresh_rate + 0.5f) : 0;
     p_stCaps->ulMaxStreams = GLI_SHR_C_ulNbStreams;
     p_stCaps->bMipMapping = TRUE;
     p_stCaps->bCanEndStages = TRUE;
@@ -67,7 +67,7 @@ SDL_Surface *GLI_SHR_fn_p_stLoadPicture(const char *p_szFileName)
 }
 
 /* the picture shown last is still where it was drawn */
-struct GLI_tdstPicture_ *GLI_SHR_fn_p_stReadPicture(unsigned long ulWidth, unsigned long ulHeight)
+struct GLI_tdstPicture_ *GLI_SHR_fn_p_stReadPicture(unsigned int ulWidth, unsigned int ulHeight)
 {
     struct GLI_tdstPicture_ *p_stPicture = GLI_fn_p_stCreatePicture(ulWidth, ulHeight, 32);
 

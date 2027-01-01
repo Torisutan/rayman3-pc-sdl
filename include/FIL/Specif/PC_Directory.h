@@ -7,8 +7,8 @@ struct FIL_tdstPictureFile_;
 
 void FIL_fn_vOpenPictureFile(struct FIL_tdstPictureFile_ *p_stFile, char *p_szName, char *p_szMode, ACP_tdxBool bInMemory);
 void FIL_fn_vClosePictureFile(struct FIL_tdstPictureFile_ *p_stFile);
-unsigned long FIL_fn_ulReadPictureFile(void *p_vBuffer, unsigned long ulSize, unsigned long ulNumber, struct FIL_tdstPictureFile_ *p_stFile);
+unsigned int FIL_fn_ulReadPictureFile(void *p_vBuffer, unsigned int ulSize, unsigned int ulNumber, struct FIL_tdstPictureFile_ *p_stFile);
 
-void FIL_fn_vSeekPictureFile(struct FIL_tdstPictureFile_ *p_stFile, long lOffset);
+void FIL_fn_vSeekPictureFile(struct FIL_tdstPictureFile_ *p_stFile, int lOffset);
 
 #endif

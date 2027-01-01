@@ -474,7 +474,7 @@ void __cdecl MEC_fn_vAdjustScaleData
 	DNM_M_vDynamicsSetAddSpeed (p_stDynamic,&stTranslation);
 }
 
-ACP_tdxBool MEC_fn_bCollision ( long * p_lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stDynamics *p_stDynamic, struct HIE_tdstSuperObject_ *p_stSupObj, struct MAT_tdstTransformation_ *p_stStartPosition, struct MAT_tdstTransformation_ *p_stEndPosition, ACP_tdxBool bBackFace )
+ACP_tdxBool MEC_fn_bCollision ( int * p_lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stDynamics *p_stDynamic, struct HIE_tdstSuperObject_ *p_stSupObj, struct MAT_tdstTransformation_ *p_stStartPosition, struct MAT_tdstTransformation_ *p_stEndPosition, ACP_tdxBool bBackFace )
 {
 	int lCounter;
 	struct DNM_stMecObstacle *p_stTmpObstacle;

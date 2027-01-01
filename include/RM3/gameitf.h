@@ -3,7 +3,7 @@
 
 extern short g_h_AllCm_MainDisplayDevice;
 
-short fn_hGetGLDDevice(unsigned long _ulValue);
+short fn_hGetGLDDevice(unsigned int _ulValue);
 void fn_v_EngMain_EmptyFunction__Fv(void);
 
 int GAM_fn_bIsApplicationRunning(void);

@@ -13,7 +13,7 @@ struct MTH3D_tdstVector_;
 
 #define MTH_EPSILON_TO(_result)                 \
     do {                                        \
-        unsigned long _mthBits;                 \
+        unsigned int _mthBits;                 \
         _result = 0.00100000005f;          \
     } while (0)
 #define DNM_M_vSetEndFlags(_pulFlags, _ulValue) \
@@ -55,10 +55,10 @@ struct MTH3D_tdstVector_;
 extern ACP_tdxBool g_bHighSpeed;
 extern int g_lCallCounter;
 
-long MEC_fn_lComputeCall(struct DNM_stDynamics *p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, MTH_tdxReal xDT, MTH_tdxReal xCoef);
+int MEC_fn_lComputeCall(struct DNM_stDynamics *p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, MTH_tdxReal xDT, MTH_tdxReal xCoef);
 void MEC_fn_vBaseObstacleManagement(struct DNM_stDynamics* p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, MTH_tdxReal xDT);
 void MEC_fn_vClimbObstacleManagement(struct DNM_stDynamics* p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, MTH_tdxReal xDT);
-void MEC_fn_vCollideBaseMechanic(struct DNM_stDynamics *p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, long lObstacle, struct DNM_stMecObstacle *a_stObstacle, MTH_tdxReal xDT);
+void MEC_fn_vCollideBaseMechanic(struct DNM_stDynamics *p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, int lObstacle, struct DNM_stMecObstacle *a_stObstacle, MTH_tdxReal xDT);
 void MEC_fn_vGiObstacleManagement(struct DNM_stDynamics* p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, MTH_tdxReal xDT);
 void MEC_fn_vGroundGuess(struct DNM_stDynamics* p_stDynamic, MTH_tdxReal xDT);
 void MEC_fn_vGroundObstacleManagement(struct DNM_stDynamics* p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, MTH_tdxReal xDT);

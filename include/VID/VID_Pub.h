@@ -30,7 +30,7 @@ void VID_fn_vPlayVideoNow(void);
 void VID_fn_vSetVideoSoundVolume(unsigned int ulVideoSoundVolume);
 
 void VID_fn_vFirstInit(void);
-void VID_fn_vPlayVideoFileNow(char *p_szFileName, unsigned char bCanBeInterrupt, unsigned char bLoop, unsigned char bStopSound, long lVolume);
+void VID_fn_vPlayVideoFileNow(char *p_szFileName, unsigned char bCanBeInterrupt, unsigned char bLoop, unsigned char bStopSound, int lVolume);
 
 extern int VID_g_bIsPlaying;
 

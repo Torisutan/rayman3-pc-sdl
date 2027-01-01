@@ -118,8 +118,8 @@ void fn_vGetDeformationInfoForChannel(unsigned int ulChannelNumber, struct tdstP
 void fn_vPutBackOldGeometricObjectsBeforeAnimPlayer(void);
 
 #define PLA_C_wRandomFrame	 -32768
-#define __PLA_LIM_SUPOBJ_ALLOC__	512L
-#define __PLA_NB_MAX_SUPOBJ__		1024L
+#define __PLA_LIM_SUPOBJ_ALLOC__	512
+#define __PLA_NB_MAX_SUPOBJ__		1024
 
 void PLA_fn_vInitStateOfSupObjHeap(void);
 

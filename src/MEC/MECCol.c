@@ -91,14 +91,14 @@ void __cdecl MEC_fn_vReportCollideActor (HIE_tdxHandleToSuperObject hCollideSupO
 }
 
 void __cdecl MEC_fn_vReportCollision (struct DNM_stDynamics *p_stDynamic, HIE_tdxHandleToSuperObject hSupObj,
-                                      long lNbObstacle, struct DNM_stMecObstacle *a_stObstacle, long lObstacle)
+                                      int lNbObstacle, struct DNM_stMecObstacle *a_stObstacle, int lObstacle)
 {
 	MTH_tdxReal xDotProduct;
 	MTH_tdxReal xPreviousRate, xCurrentRate;
 	struct MTH3D_tdstVector_ stVerticalVector;
 	struct MTH3D_tdstVector_* p_stNormalVector;
 	struct DNM_stMecObstacle* p_stTmpObstacle = NULL;
-	long lCounter;
+	int lCounter;
 	ACP_tdxBool bStop = FALSE;
 	ACP_tdxBool bObstacle = FALSE;
 	ACP_tdxBool bCeil = FALSE;
@@ -304,10 +304,10 @@ void MEC_fn_vFillCollisionReport(struct DNM_stDynamics* p_stDynamic)
 }
 
 ACP_tdxBool MEC_fn_vComputeAdjustVector (struct MTH3D_tdstVector_ *p_stAdjustVector, struct DNM_stDynamics *p_stDynamic,
-                                                 long lObstacle, struct DNM_stMecObstacle *p_stObstacle, long lObstacleMin)
+                                                 int lObstacle, struct DNM_stMecObstacle *p_stObstacle, int lObstacleMin)
 {
-	long lCounter;
-	long xObstacleType;
+	int lCounter;
+	int xObstacleType;
 	ACP_tdxBool bAdjustVector = (ACP_tdxBool)0;
 	ACP_tdxBool bContinue;
 	ACP_tdxBool bConflict = (ACP_tdxBool)0;
@@ -405,15 +405,15 @@ ACP_tdxBool MEC_fn_vComputeAdjustVector (struct MTH3D_tdstVector_ *p_stAdjustVec
 	return !bConflict;
 }
 
-void __cdecl MEC_fn_vEdgeAnalysis ( struct DNM_stDynamics *p_stDynamic, long lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stMecObstacle *p_stGround )
+void __cdecl MEC_fn_vEdgeAnalysis ( struct DNM_stDynamics *p_stDynamic, int lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stMecObstacle *p_stGround )
 {
-	long lCounter;
+	int lCounter;
 	struct MTH3D_tdstVector_ stContact, stVector, stEdgeVector, stVector1;
 	struct DNM_stMecObstacle *p_stTmpObstacle;
 	struct DNM_stMecObstacle *p_stNotGround = NULL;
 	ACP_tdxBool bNotGround = FALSE;
 
-	long lGround = 0;
+	int lGround = 0;
 
 	MTH_tdxReal xDotProd;
 
@@ -550,9 +550,9 @@ void __cdecl MEC_fn_vEdgeAnalysis ( struct DNM_stDynamics *p_stDynamic, long lOb
 	}
 }
 
-void __cdecl MEC_fn_vCrashAnalysis (struct DNM_stDynamics *p_stDynamic, long lObstacle, struct DNM_stMecObstacle *p_stObstacle)
+void __cdecl MEC_fn_vCrashAnalysis (struct DNM_stDynamics *p_stDynamic, int lObstacle, struct DNM_stMecObstacle *p_stObstacle)
 {
-	long lCounter;
+	int lCounter;
 	struct DNM_stMecObstacle *p_stTmpObstacle;
 	struct DNM_stMecObstacle *p_stGroundObstacle, *p_stCeilObstacle;
 

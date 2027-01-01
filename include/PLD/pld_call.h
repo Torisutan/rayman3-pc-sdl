@@ -283,7 +283,7 @@ struct stStructDef_ {
 struct stCharSettings {
     HIE_tdxHandleToSuperObject hCharacter;
     struct MAT_tdstTransformation_ tdstMatrix;
-    unsigned long ulFlags;
+    unsigned int ulFlags;
     unsigned char ucTransparency;
 };
 
@@ -357,7 +357,7 @@ extern struct MTH3D_tdstVector_ *g_ax_pVectors[C_NbAnimBanks];
 extern struct tdstStackInfos_ g_tdstStackInfos[C_NbAnimBanks][eNbAnimStack];
 extern struct tdstSubMapPosition_* gs_hFirstSubMapPosition;
 extern int G_DMM_CurrentAllocMode;
-extern unsigned long g_NbPersoWithSettingsInFix;
+extern unsigned int g_NbPersoWithSettingsInFix;
 extern struct _stSPOLinks* g_a_LinksOfSuperObjectInFix;
 extern struct LST2_tdstAnchorToDEMO_tdxHandleToDemoSOElementOpt* g_hDemoSOList;
 extern unsigned int g_ulEngineClass;

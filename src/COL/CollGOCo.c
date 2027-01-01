@@ -77,7 +77,7 @@ void COL_fn_vAddInStaticCollisionTable (MTH_tdxReal _xT,
                                         MTH_tdxReal      _xSphereRadius,
                                         struct MTH3D_tdstVector_ * _p_stEndPosition)
 {
-    long            i;
+    int            i;
     struct COL_tdstCollisionCase_ * p_stCollisionCase;
 
 	GMT_tdxHandleToCollideMaterial hCollideMaterial;

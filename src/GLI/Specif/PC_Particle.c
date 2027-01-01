@@ -40,10 +40,10 @@ void GLI_vPrepareDisplayingAGOs(struct GLD_tdstViewportAttributes_ *_p_stViewpor
 
 static MTH_tdxReal TOBY_xFraction(MTH_tdxReal xValue)
 {
-    return xValue - (float)(long)xValue;
+    return xValue - (float)(int)xValue;
 }
 
-static void TOBY_vAddVertex(GLI_tdstSpriteVertex **p_p_stVertex, struct MTH3D_tdstVector_ *p_stPosition, MTH_tdxReal xU, MTH_tdxReal xV, unsigned long ulColor)
+static void TOBY_vAddVertex(GLI_tdstSpriteVertex **p_p_stVertex, struct MTH3D_tdstVector_ *p_stPosition, MTH_tdxReal xU, MTH_tdxReal xV, unsigned int ulColor)
 {
     (*p_p_stVertex)->stPosition = *p_stPosition;
     (*p_p_stVertex)->ulColor = ulColor;
@@ -53,7 +53,7 @@ static void TOBY_vAddVertex(GLI_tdstSpriteVertex **p_p_stVertex, struct MTH3D_td
 }
 
 /* corners in turn: (U0, V), (U0, V + 1/4), (U1, V + 1/4), (U1, V) */
-static void TOBY_vAddQuad(GLI_tdstSpriteVertex **p_p_stVertex, struct MTH3D_tdstVector_ *a4_stCorner, MTH_tdxReal xU0, MTH_tdxReal xU1, MTH_tdxReal xV, unsigned long ulColor)
+static void TOBY_vAddQuad(GLI_tdstSpriteVertex **p_p_stVertex, struct MTH3D_tdstVector_ *a4_stCorner, MTH_tdxReal xU0, MTH_tdxReal xU1, MTH_tdxReal xV, unsigned int ulColor)
 {
     TOBY_vAddVertex(p_p_stVertex, &a4_stCorner[0], xU0, xV, ulColor);
     TOBY_vAddVertex(p_p_stVertex, &a4_stCorner[1], xU0, xV + 0.25f, ulColor);
@@ -69,7 +69,7 @@ static void TOBY_vAddBand(GLI_tdstSpriteVertex **p_p_stVertex, struct _Toby_Part
     struct MTH3D_tdstVector_ a4_stCorner[4];
     struct MTH3D_tdstVector_ stRadius;
     MTH_tdxReal xU = TOBY_xFraction((float)(fabs(g_ffFrameTime) * p_stBand->xSpeed));
-    long lAxis;
+    int lAxis;
 
     for (lAxis = 0; lAxis < 3; lAxis++)
     {
@@ -92,7 +92,7 @@ static void TOBY_vAddSprites(GLI_tdstSpriteVertex **p_p_stVertex, GLI_tdstSprite
 
     xTime = (float)(fabs(g_ffFrameTime) * p_stSprites->xSpeed);
     xTime = TOBY_xFraction(xTime) + p_stSprites->xOffset;
-    xFirst = xTime - (float)(long)(xTime * (1.0f / p_stSprites->xStep)) * p_stSprites->xStep;
+    xFirst = xTime - (float)(int)(xTime * (1.0f / p_stSprites->xStep)) * p_stSprites->xStep;
     xLast = xFirst + xLength;
     xEnd = xLength * (1.0f / p_stSprites->xStep);
 
@@ -144,10 +144,10 @@ static void TOBY_vDrawSegment(struct _Toby_Part_ *p_stSegment)
     GLI_tdstSpriteVertex *p_stFirst;
     GLI_tdstSpriteVertex *p_stVertex;
     MTH_tdxReal xLength;
-    unsigned long ulNbVertices;
-    unsigned long i;
+    unsigned int ulNbVertices;
+    unsigned int i;
 
-    xLength = (float)(long)(MTH3D_M_xVectorGap(&p_stSegment->stStart, &p_stSegment->stEnd) * (1.0f / TOBY_C_xTextureLength) + 1.0f);
+    xLength = (float)(int)(MTH3D_M_xVectorGap(&p_stSegment->stStart, &p_stSegment->stEnd) * (1.0f / TOBY_C_xTextureLength) + 1.0f);
     GLI_M_vLockSpriteVertices(GLI_C_ulNbSpriteVertices);
     p_stFirst = p_stVertex = &GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex];
     for (i = 0; i < sizeof(gs_a_stBands) / sizeof(gs_a_stBands[0]); i++)

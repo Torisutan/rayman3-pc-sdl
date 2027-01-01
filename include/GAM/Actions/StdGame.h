@@ -14,25 +14,25 @@ struct tdstStandardGame_;
 
 ACP_tdxBool fn_bStandardGameIsAPlatform(HIE_tdxHandleToSuperObject hSupObj);
 HIE_tdxHandleToSuperObject fn_h_StandardGameGetSuperObject(MS_tdxHandleToStandardGame h_StdGame);
-int fn_lStandardGameGetCustomLongSO(HIE_tdxHandleToSuperObject _hSO, long _lIndex);
+int fn_lStandardGameGetCustomLongSO(HIE_tdxHandleToSuperObject _hSO, int _lIndex);
 unsigned char fn_ucStandardGameGetTransparencyZoneMaxSO(HIE_tdxHandleToSuperObject hSupObj);
 unsigned char fn_ucStandardGameGetTransparencyZoneMinSO(HIE_tdxHandleToSuperObject hSupObj);
 unsigned char fn_ucStdGameCheckValidity(HIE_tdxHandleToSuperObject _h_SprObj);
 unsigned int fn_ulStandardGameGetCustomBitsSO(HIE_tdxHandleToSuperObject hSupObj);
 void fn_vSetHitPointsMaxToInitValue(struct tdstEngineObject_* _p_stObject);
 void fn_vSetHitPointsToInitValue(struct tdstEngineObject_* _p_stObject);
-void fn_vStandardGameGetCustomVectorSO(HIE_tdxHandleToSuperObject _hSO, long _lIndex, struct MTH3D_tdstVector_* _p_stVec);
+void fn_vStandardGameGetCustomVectorSO(HIE_tdxHandleToSuperObject _hSO, int _lIndex, struct MTH3D_tdstVector_* _p_stVec);
 void fn_vStandardGameSetCustomBitsSO(HIE_tdxHandleToSuperObject hSupObj, unsigned int ulCustomBits);
-void fn_vStandardGameSetCustomFloatSO(HIE_tdxHandleToSuperObject _hSO, long _lIndex, MTH_tdxReal _xValue);
-void fn_vStandardGameSetCustomLongSO(HIE_tdxHandleToSuperObject _hSO, long _lIndex, int _lValue);
-void fn_vStandardGameSetCustomVectorSO(HIE_tdxHandleToSuperObject _hSO, long _lIndex, struct MTH3D_tdstVector_* _p_stVec);
+void fn_vStandardGameSetCustomFloatSO(HIE_tdxHandleToSuperObject _hSO, int _lIndex, MTH_tdxReal _xValue);
+void fn_vStandardGameSetCustomLongSO(HIE_tdxHandleToSuperObject _hSO, int _lIndex, int _lValue);
+void fn_vStandardGameSetCustomVectorSO(HIE_tdxHandleToSuperObject _hSO, int _lIndex, struct MTH3D_tdstVector_* _p_stVec);
 void fn_vStandardGameSetSuperObject(MS_tdxHandleToStandardGame h_StdGame, HIE_tdxHandleToSuperObject h_SuperObject);
 void fn_vStdGameAlloc(struct tdstEngineObject_* p_stObject);
 void fn_vStdGameCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdstEngineObject_* _p_stObjectSrc);
 void fn_vStdGameDesinit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);
 void fn_vStdGameFree(struct tdstEngineObject_* p_stObject);
 void fn_vStdGameInit(struct tdstEngineObject_* p_stObject, enum tdeObjectTreeInit_ eObjectInit);
-MTH_tdxReal fn_xStandardGameGetCustomFloatSO(HIE_tdxHandleToSuperObject _hSO, long _lIndex);
+MTH_tdxReal fn_xStandardGameGetCustomFloatSO(HIE_tdxHandleToSuperObject _hSO, int _lIndex);
 unsigned int fn_ulStdGameSizeOf(void);
 
 #define GAM_C_Always	0x10
@@ -118,23 +118,23 @@ unsigned char fn_ucStandardGameGetTractionFactor(MS_tdxHandleToStandardGame h_St
     { return ( h_StdGame->ucTractionFactor ); }
 
 static __inline
-unsigned long fn_ulStandardGameGetAICustomBits(MS_tdxHandleToStandardGame _hStdGame)
+unsigned int fn_ulStandardGameGetAICustomBits(MS_tdxHandleToStandardGame _hStdGame)
     { return _hStdGame->ulAICustomBits; }
 
 INLINE
-unsigned long fn_ulStandardGameGetCustomBits(MS_tdxHandleToStandardGame _hStdGame)
+unsigned int fn_ulStandardGameGetCustomBits(MS_tdxHandleToStandardGame _hStdGame)
     { return _hStdGame->ulCustomBits; }
 
 INLINE
-unsigned long fn_ulStandardGameGetLastTrame(MS_tdxHandleToStandardGame h_StdGame)
+unsigned int fn_ulStandardGameGetLastTrame(MS_tdxHandleToStandardGame h_StdGame)
     { return(h_StdGame->ulLastTrame); }
 
 static __inline
-void fn_vStandardGameSetAICustomBits(MS_tdxHandleToStandardGame _hStdGame,unsigned long _ulAICustomBits)
+void fn_vStandardGameSetAICustomBits(MS_tdxHandleToStandardGame _hStdGame,unsigned int _ulAICustomBits)
     { _hStdGame->ulAICustomBits = _ulAICustomBits; }
 
 INLINE
-void fn_vStandardGameSetCustomBits(MS_tdxHandleToStandardGame _hStdGame,unsigned long _ulCustomBits)
+void fn_vStandardGameSetCustomBits(MS_tdxHandleToStandardGame _hStdGame,unsigned int _ulCustomBits)
     { _hStdGame->ulCustomBits = _ulCustomBits; }
 
 INLINE
@@ -181,7 +181,7 @@ void fn_vStandardGameSetIsDesactivateAtAll(MS_tdxHandleToStandardGame h_StdGame,
     }
 
 INLINE
-void fn_vStandardGameSetLastTrame(MS_tdxHandleToStandardGame h_StdGame,unsigned long ulLastTrame)
+void fn_vStandardGameSetLastTrame(MS_tdxHandleToStandardGame h_StdGame,unsigned int ulLastTrame)
 { h_StdGame->ulLastTrame=ulLastTrame; }
 
 static __inline

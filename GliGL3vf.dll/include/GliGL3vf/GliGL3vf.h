@@ -103,15 +103,15 @@ struct GLI_tdstDriverTexture_
     GLuint uiTexture;
     GLuint uiFrame;                             /* only when something is rendered into it */
     GLuint uiDepth;
-    unsigned long ulWidth, ulHeight;
+    unsigned int ulWidth, ulHeight;
     enum GLI_tdeTextureFormat_ eFormat;
     unsigned char *p_ucLocked;                  /* what the game writes and reads; there from the first lock on */
-    unsigned long ulPalette;                    /* state of the palette its colours were made with */
+    unsigned int ulPalette;                    /* state of the palette its colours were made with */
 };
 
 /* gl_dev.c */
 extern struct GLI_tdstDriverTexture_ GLI_GL3_g_stScreen;       /* the picture being drawn */
-extern unsigned long GLI_GL3_g_ulTargetWidth, GLI_GL3_g_ulTargetHeight;        /* what is drawn into now */
+extern unsigned int GLI_GL3_g_ulTargetWidth, GLI_GL3_g_ulTargetHeight;        /* what is drawn into now */
 extern ACP_tdxBool GLI_GL3_g_bScreenHasAlpha;
 ACP_tdxBool GLI_GL3_fn_bCreateDevice(struct GLI_tdstDriverDevice_ *p_stDevice);
 void GLI_GL3_fn_vReleaseDevice(void);
@@ -121,35 +121,35 @@ ACP_tdxBool GLI_GL3_fn_bCreateFrame(struct GLI_tdstDriverTexture_ *p_stTexture, 
 
 /* gl_draw.c; the states are in GliShared */
 ACP_tdxBool GLI_GL3_fn_bInitDraw(void);
-void GLI_GL3_fn_vClear(unsigned long ulClear, unsigned long ulColor, MTH_tdxReal xZ, unsigned long ulStencil);
+void GLI_GL3_fn_vClear(unsigned int ulClear, unsigned int ulColor, MTH_tdxReal xZ, unsigned int ulStencil);
 void GLI_GL3_fn_vMakeBlack(void);
-void GLI_GL3_fn_vDrawPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned long ulFirstVertex, unsigned long ulNbPrimitives);
-void GLI_GL3_fn_vDrawIndexedPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned long ulNbVertices, unsigned long ulFirstIndex, unsigned long ulNbPrimitives);
+void GLI_GL3_fn_vDrawPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned int ulFirstVertex, unsigned int ulNbPrimitives);
+void GLI_GL3_fn_vDrawIndexedPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned int ulNbVertices, unsigned int ulFirstIndex, unsigned int ulNbPrimitives);
 
 /* gl_buf.c */
 GLuint GLI_GL3_fn_uiUseBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer);
-struct GLI_tdstDriverBuffer_ *GLI_GL3_fn_p_stCreateVertexBuffer(unsigned long ulSize, unsigned long ulFormat, ACP_tdxBool bCanBeRead);
-struct GLI_tdstDriverBuffer_ *GLI_GL3_fn_p_stCreateIndexBuffer(unsigned long ulSize, ACP_tdxBool bCanBeRead);
+struct GLI_tdstDriverBuffer_ *GLI_GL3_fn_p_stCreateVertexBuffer(unsigned int ulSize, unsigned int ulFormat, ACP_tdxBool bCanBeRead);
+struct GLI_tdstDriverBuffer_ *GLI_GL3_fn_p_stCreateIndexBuffer(unsigned int ulSize, ACP_tdxBool bCanBeRead);
 void GLI_GL3_fn_vReleaseBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer);
-unsigned long GLI_GL3_fn_ulGetBufferSize(struct GLI_tdstDriverBuffer_ *p_stBuffer);
-void *GLI_GL3_fn_p_vLockBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned long ulOffset, unsigned long ulSize, enum GLI_tdeLock_ eLock);
+unsigned int GLI_GL3_fn_ulGetBufferSize(struct GLI_tdstDriverBuffer_ *p_stBuffer);
+void *GLI_GL3_fn_p_vLockBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned int ulOffset, unsigned int ulSize, enum GLI_tdeLock_ eLock);
 ACP_tdxBool GLI_GL3_fn_bUnlockBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer);
 
 /* gl_tex.c */
 enum GLI_tdeTextureFormat_ GLI_GL3_fn_eGetScreenFormat(void);
 ACP_tdxBool GLI_GL3_fn_bIsTextureFormatSupported(enum GLI_tdeTextureFormat_ eFormat);
-struct GLI_tdstDriverTexture_ *GLI_GL3_fn_p_stCreateTexture(unsigned long ulWidth, unsigned long ulHeight, unsigned long ulNbLevels, enum GLI_tdeTextureFormat_ eFormat);
-struct GLI_tdstDriverTexture_ *GLI_GL3_fn_p_stCreateRenderTexture(unsigned long ulWidth, unsigned long ulHeight);
-struct GLI_tdstDriverTexture_ *GLI_GL3_fn_p_stLoadTextureFromFile(const char *p_szFileName, unsigned long *p_ulWidth, unsigned long *p_ulHeight);
+struct GLI_tdstDriverTexture_ *GLI_GL3_fn_p_stCreateTexture(unsigned int ulWidth, unsigned int ulHeight, unsigned int ulNbLevels, enum GLI_tdeTextureFormat_ eFormat);
+struct GLI_tdstDriverTexture_ *GLI_GL3_fn_p_stCreateRenderTexture(unsigned int ulWidth, unsigned int ulHeight);
+struct GLI_tdstDriverTexture_ *GLI_GL3_fn_p_stLoadTextureFromFile(const char *p_szFileName, unsigned int *p_ulWidth, unsigned int *p_ulHeight);
 void GLI_GL3_fn_vReleaseTexture(struct GLI_tdstDriverTexture_ *p_stTexture);
-void GLI_GL3_fn_vCopyInTexture(struct GLI_tdstDriverTexture_ *p_stTexture, unsigned long ulLevel, const void *p_vPixels, unsigned long ulPitch, enum GLI_tdeTextureFormat_ eFormat);
-void *GLI_GL3_fn_p_vLockTexture(struct GLI_tdstDriverTexture_ *p_stTexture, long *p_lPitch);
+void GLI_GL3_fn_vCopyInTexture(struct GLI_tdstDriverTexture_ *p_stTexture, unsigned int ulLevel, const void *p_vPixels, unsigned int ulPitch, enum GLI_tdeTextureFormat_ eFormat);
+void *GLI_GL3_fn_p_vLockTexture(struct GLI_tdstDriverTexture_ *p_stTexture, int *p_lPitch);
 void GLI_GL3_fn_vUnlockTexture(struct GLI_tdstDriverTexture_ *p_stTexture);
 void GLI_GL3_fn_vColorTexture(struct GLI_tdstDriverTexture_ *p_stTexture);     /* before it is drawn: with the palette selected */
 ACP_tdxBool GLI_GL3_fn_bBeginRenderInTexture(struct GLI_tdstDriverTexture_ *p_stTexture);
 void GLI_GL3_fn_vEndRenderInTexture(void);
-void GLI_GL3_fn_vDrawPicture(const struct GLI_tdstPicture_ *p_stPicture, long lLeft, long lTop, long lRight, long lBottom);
-ACP_tdxBool GLI_GL3_fn_bReadDrawnPicture(struct GLI_tdstPicture_ *p_stPicture, long lLeft, long lTop, long lRight, long lBottom);
+void GLI_GL3_fn_vDrawPicture(const struct GLI_tdstPicture_ *p_stPicture, int lLeft, int lTop, int lRight, int lBottom);
+ACP_tdxBool GLI_GL3_fn_bReadDrawnPicture(struct GLI_tdstPicture_ *p_stPicture, int lLeft, int lTop, int lRight, int lBottom);
 struct GLI_tdstPicture_ *GLI_GL3_fn_p_stGetShownPicture(void);
 
 #endif

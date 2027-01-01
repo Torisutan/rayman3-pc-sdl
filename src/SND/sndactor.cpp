@@ -37,12 +37,12 @@ extern "C" int SND_fn_iInitSound(void)
     return C_iSoundIsInit;
 }
 
-extern "C" long SND_fn_iTestInitSound(void)
+extern "C" int SND_fn_iTestInitSound(void)
 {
     return g_bSoundIsInit ? C_iSoundIsInit : C_iSoundIsNotInit;
 }
 
-extern "C" long SND_fn_iDesInitSound(void)
+extern "C" int SND_fn_iDesInitSound(void)
 {
     usnd_vDesInitSystem();
     return C_iSoundIsInit;
@@ -61,7 +61,7 @@ extern "C" void __stdcall SND_fn_vSetDefaultRollOff(RollOffParam *rolloff)
     CLinkTypeActorCont::mfn_roGetInstance().mfn_vSetDefaultRolloff(rolloff);
 }
 
-extern "C" long SND_fn_lAddObjectTypeSound2(tdstAllRetObjectSound *pst_IActor, long s32_VolId)
+extern "C" int SND_fn_lAddObjectTypeSound2(tdstAllRetObjectSound *pst_IActor, int s32_VolId)
 {
     return CLinkTypeActorCont::mfn_roGetInstance().mfn_s32AddActorType(s32_VolId, pst_IActor);
 }
@@ -81,7 +81,7 @@ void SND_fn_vScanActor(void)
     }
 }
 
-extern "C" void SND_fn_vKillObjectSound2(SND_tdxObjectId s32_ObjectId, long s32_TypeId)
+extern "C" void SND_fn_vKillObjectSound2(SND_tdxObjectId s32_ObjectId, int s32_TypeId)
 {
     CLinkTypeActor *poType;
 
@@ -90,18 +90,18 @@ extern "C" void SND_fn_vKillObjectSound2(SND_tdxObjectId s32_ObjectId, long s32_
         poType->mfn_bExecuteActorInTypeActorInstance(E_CmdStop, s32_ObjectId);
 }
 
-extern "C" void SND_fn_vKillAllObjectTypeSound(long s32_TypeId)
+extern "C" void SND_fn_vKillAllObjectTypeSound(int s32_TypeId)
 {
     CLinkTypeActorCont::mfn_roGetInstance().mfn_bExecuteActorType(E_CmdPause, s32_TypeId);
     CLinkTypeActorCont::mfn_roGetInstance().mfn_bExecuteActorType(E_CmdStop, s32_TypeId);
 }
 
-extern "C" void SND_fn_vPauseAllObjectTypeSound(long s32_TypeId)
+extern "C" void SND_fn_vPauseAllObjectTypeSound(int s32_TypeId)
 {
     CLinkTypeActorCont::mfn_roGetInstance().mfn_bExecuteActorType(E_CmdPause, s32_TypeId);
 }
 
-extern "C" void SND_fn_vResumeAllObjectTypeSound(long s32_TypeId)
+extern "C" void SND_fn_vResumeAllObjectTypeSound(int s32_TypeId)
 {
     CLinkTypeActorCont::mfn_roGetInstance().mfn_bExecuteActorType(E_CmdResume, s32_TypeId);
 }

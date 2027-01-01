@@ -4,14 +4,14 @@
 /* where the video is on the screen */
 struct VID_tdstRect_
 {
-    unsigned long ulLeft;
-    unsigned long ulTop;
-    unsigned long ulRight;
-    unsigned long ulBottom;
+    unsigned int ulLeft;
+    unsigned int ulTop;
+    unsigned int ulRight;
+    unsigned int ulBottom;
 };
 
-void VIDSPE_fn_vPlayVideoNow(char* p_szDirectFileName, unsigned char bStopSound, long lVolume);
-void VIDSPE_fn_vSetVideoSoundVolume(unsigned long ulVideoSoundVolume);
+void VIDSPE_fn_vPlayVideoNow(char* p_szDirectFileName, unsigned char bStopSound, int lVolume);
+void VIDSPE_fn_vSetVideoSoundVolume(unsigned int ulVideoSoundVolume);
 
 void VID_fn_vReleaseVideoTexture(void);
 void VID_fn_vRestoreVideoTexture(void);

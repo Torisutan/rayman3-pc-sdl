@@ -17,6 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 FIRST = "60fc6ec"
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import names  # noqa: E402
+import nolong  # noqa: E402
 
 
 def git(*a, cwd=ROOT, env=None, data=None):
@@ -33,7 +34,7 @@ def write_tree(lines):
 
 
 def named(commit):
-    """tree of a commit with the port's names"""
+    """tree of a commit with the port's names and without `long`"""
     table = names.table()
     lines = git("ls-tree", "-r", commit).decode("utf-8").splitlines()
     blobs = [x.split()[2] for x in lines]
@@ -46,7 +47,8 @@ def named(commit):
         at = end + 2 + size
         head, path = x.split("\t")
         if path.startswith(("src/", "include/")):
-            new = names.rename(body.decode("latin1"), table).encode("latin1")
+            new = names.rename(body.decode("latin1"), table)
+            new = (new if path in nolong.KEEP else nolong.convert(new)).encode("latin1")
             if new != body:
                 head = head[:-40] + git("hash-object", "-w", "--stdin", data=new).decode().strip()
         out.append(head + "\t" + path)

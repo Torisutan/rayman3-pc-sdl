@@ -4,7 +4,7 @@
 #include "MTH.h"
 
 int   a3_lSinEffectFreqRLISaved[3];
-long				a3_lSinEffectFreqSaved[3];
+int				a3_lSinEffectFreqSaved[3];
 MTH_tdxReal			a3_xSinEffectBase[3];
 MTH_tdxReal a3_xSinEffectBaseRLI[3];
 MTH_tdxReal a3_xSinEffectBaseRLISaved[3];
@@ -14,8 +14,8 @@ signed char				g_cSinusEffectStateSaved;
 struct MTH3D_tdstVector_	stSinEffectAmpSaved;
 struct MTH3D_tdstVector_	stSinEffectVector;
 struct MTH3D_tdstVector_	stSinEffectVectorSaved;
-long				xSinusEffectDepthStart;
-long				xSinusEffectDepthStartSaved;
+int				xSinusEffectDepthStart;
+int				xSinusEffectDepthStartSaved;
 static float GLI_fSinEffectBase;
 MTH_tdxReal                GLI_PC_g_xFloatToIntMagic = 0.0f;
 static ACP_tdxBool GLI_PC_s_bCosTableNotInit = 1;
@@ -27,7 +27,7 @@ MTH_tdxReal g_xSinusSizeMulz = 1.0f;
 
 signed char g_cSinusEffectFlag;
 
-long  a3_lSinEffectFreq[3];
+int  a3_lSinEffectFreq[3];
 
 signed char g_cSinusEffectState;
 struct MTH3D_tdstVector_ stSinEffectAmp;
@@ -58,7 +58,7 @@ signed char GLI_fn_SinusEffect_cIsSecondViewportAffected(void)
     return g_cSinusEffectFlag & 1;
 }
 
-void __cdecl GLI_fn_SinusEffect_vSetFreq(long _lXFreq, long _lYFreq, long _lZFreq)
+void __cdecl GLI_fn_SinusEffect_vSetFreq(int _lXFreq, int _lYFreq, int _lZFreq)
 {
     a3_lSinEffectFreq[0] = _lXFreq;
     a3_lSinEffectFreq[1] = _lYFreq;
@@ -131,7 +131,7 @@ void GLI_fn_vSetSinusPreMultiplier(float X, float Y, float Z)
     g_xSinusSizeMulz = Z;
 }
 
-void GLI_vUpdateEffectData(unsigned long _ulDeltaT)
+void GLI_vUpdateEffectData(unsigned int _ulDeltaT)
 {
     MTH_tdxReal xFactor;
 
@@ -155,11 +155,11 @@ void GLI_vSinusEffetOn3DVertex(struct MTH3D_tdstVector_ *p_stOut, struct MTH3D_t
     else
         xBase = GLI_PC_g_xFloatToIntMagic;
     xIndex = a3_xSinEffectBase[0] + (p_stIn->xY * g_xSinusSizeMuly + p_stIn->xZ * g_xSinusSizeMulz) + xBase;
-    xNewX = p_stIn->xX + stSinEffectAmp.xX * a64_fSinTable[(*(unsigned long *)&xIndex) & C_ulSinTableMask];
+    xNewX = p_stIn->xX + stSinEffectAmp.xX * a64_fSinTable[(*(unsigned int *)&xIndex) & C_ulSinTableMask];
     xIndex = a3_xSinEffectBase[1] + (p_stIn->xZ * g_xSinusSizeMulz + p_stIn->xX * g_xSinusSizeMulx) + xBase;
-    xNewY = p_stIn->xY + stSinEffectAmp.xY * a64_fSinTable[(*(unsigned long *)&xIndex) & C_ulSinTableMask];
+    xNewY = p_stIn->xY + stSinEffectAmp.xY * a64_fSinTable[(*(unsigned int *)&xIndex) & C_ulSinTableMask];
     xIndex = a3_xSinEffectBase[2] + (p_stIn->xY * g_xSinusSizeMuly + p_stIn->xX * g_xSinusSizeMulx) + xBase;
-    xNewZ = p_stIn->xZ + stSinEffectAmp.xZ * a64_fSinTable[(*(unsigned long *)&xIndex) & C_ulSinTableMask];
+    xNewZ = p_stIn->xZ + stSinEffectAmp.xZ * a64_fSinTable[(*(unsigned int *)&xIndex) & C_ulSinTableMask];
     p_stOut->xX = xNewX;
     p_stOut->xY = xNewY;
     p_stOut->xZ = xNewZ;
@@ -171,7 +171,7 @@ void GLI_vApplySinusToVertexAndNormal(struct MTH3D_tdstVector_ *p_stOut, struct 
     MTH_tdxReal xNewX;
     MTH_tdxReal xNewY;
     MTH_tdxReal xNewZ;
-    unsigned long ulIndex;
+    unsigned int ulIndex;
     MTH_tdxReal xSin;
 
     if (GLI_BIG_GLOBALS->lDisplayMenuIsDetected != 0)
@@ -207,11 +207,11 @@ void GLI_vApplySinusToVertexWithFactor(struct MTH3D_tdstVector_ *p_stOut, struct
     else
         xBase = GLI_PC_g_xFloatToIntMagic;
     xIndex = a3_xSinEffectBase[0] + (p_stIn->xY * g_xSinusSizeMuly + p_stIn->xZ * g_xSinusSizeMulz) + xBase;
-    xNewX = p_stIn->xX + stSinEffectAmp.xX * a64_fSinTable[(*(unsigned long *)&xIndex) & C_ulSinTableMask] * xFactor;
+    xNewX = p_stIn->xX + stSinEffectAmp.xX * a64_fSinTable[(*(unsigned int *)&xIndex) & C_ulSinTableMask] * xFactor;
     xIndex = a3_xSinEffectBase[1] + (p_stIn->xZ * g_xSinusSizeMulz + p_stIn->xX * g_xSinusSizeMulx) + xBase;
-    xNewY = p_stIn->xY + stSinEffectAmp.xY * a64_fSinTable[(*(unsigned long *)&xIndex) & C_ulSinTableMask] * xFactor;
+    xNewY = p_stIn->xY + stSinEffectAmp.xY * a64_fSinTable[(*(unsigned int *)&xIndex) & C_ulSinTableMask] * xFactor;
     xIndex = a3_xSinEffectBase[2] + (p_stIn->xY * g_xSinusSizeMuly + p_stIn->xX * g_xSinusSizeMulx) + xBase;
-    xNewZ = p_stIn->xZ + stSinEffectAmp.xZ * a64_fSinTable[(*(unsigned long *)&xIndex) & C_ulSinTableMask] * xFactor;
+    xNewZ = p_stIn->xZ + stSinEffectAmp.xZ * a64_fSinTable[(*(unsigned int *)&xIndex) & C_ulSinTableMask] * xFactor;
     p_stOut->xX = xNewX;
     p_stOut->xY = xNewY;
     p_stOut->xZ = xNewZ;
@@ -219,7 +219,7 @@ void GLI_vApplySinusToVertexWithFactor(struct MTH3D_tdstVector_ *p_stOut, struct
 
 void __cdecl GLI_vInitWaterplaneModule(void)
 {
-    long lCounter;
+    int lCounter;
 
     GLI_PC_g_xFloatToIntMagic = (float)(pow(2.0, 23.0) * 3.0);
     if (GLI_PC_s_bCosTableNotInit)
@@ -285,10 +285,10 @@ void GLI_vComputeSinusNormal(struct MTH3D_tdstVector_ *p_stIn, struct MTH3D_tdst
     else
         xBase = GLI_PC_g_xFloatToIntMagic;
     xIndex = a3_xSinEffectBase[0] + (p_stIn->xY * g_xSinusSizeMuly + p_stIn->xZ * g_xSinusSizeMulz) + xBase;
-    p_stNormal->xX = -a64_fSinTable[(*(unsigned long *)&xIndex) & C_ulSinTableMask];
+    p_stNormal->xX = -a64_fSinTable[(*(unsigned int *)&xIndex) & C_ulSinTableMask];
     xIndex = a3_xSinEffectBase[1] + (p_stIn->xZ * g_xSinusSizeMulz + p_stIn->xX * g_xSinusSizeMulx) + xBase;
-    p_stNormal->xY = -a64_fSinTable[(*(unsigned long *)&xIndex) & C_ulSinTableMask];
+    p_stNormal->xY = -a64_fSinTable[(*(unsigned int *)&xIndex) & C_ulSinTableMask];
     xIndex = a3_xSinEffectBase[2] + (p_stIn->xY * g_xSinusSizeMuly + p_stIn->xX * g_xSinusSizeMulx) + xBase;
-    p_stNormal->xZ = a64_fSinTable[(*(unsigned long *)&xIndex) & C_ulSinTableMask];
+    p_stNormal->xZ = a64_fSinTable[(*(unsigned int *)&xIndex) & C_ulSinTableMask];
     MTH3D_M_vNormalizeVector(p_stNormal, p_stNormal);
 }

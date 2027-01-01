@@ -4,22 +4,22 @@
 
 #define min(a,b)            (((a) < (b)) ? (a) : (b))
 
-unsigned long IPT_fn_ulSizeOfHistoric(void)
+unsigned int IPT_fn_ulSizeOfHistoric(void)
 {
     return IPT_g_hInputStructure.sEventHistoricSize;
 }
 
-ACP_tdxBool IPT_fn_bIsEmptyHistoricElement(unsigned long _ulElement)
+ACP_tdxBool IPT_fn_bIsEmptyHistoricElement(unsigned int _ulElement)
 {
     return IPT_g_hInputStructure.hEventHistoric[_ulElement].bf6DeviceType == 0;
 }
 
-ACP_tdxBool IPT_fn_bIsKeyboardHistoricElement(unsigned long _ulElement)
+ACP_tdxBool IPT_fn_bIsKeyboardHistoricElement(unsigned int _ulElement)
 {
     return IPT_g_hInputStructure.hEventHistoric[_ulElement].bf6DeviceType == IPT_E_KeyboardDeviceEvent;
 }
 
-ACP_tdxBool IPT_fn_bIsPadHistoricElement(unsigned long _ulElement)
+ACP_tdxBool IPT_fn_bIsPadHistoricElement(unsigned int _ulElement)
 {
     return IPT_g_hInputStructure.hEventHistoric[_ulElement].bf6DeviceType >= IPT_E_Pad00DeviceEvent
         && IPT_g_hInputStructure.hEventHistoric[_ulElement].bf6DeviceType <= IPT_E_Pad15DeviceEvent;
@@ -27,9 +27,9 @@ ACP_tdxBool IPT_fn_bIsPadHistoricElement(unsigned long _ulElement)
 
 void __cdecl IPT_fn_vActualizeHistoric(void)
 {
-    long            i,j;
-    long            lPadNumber;
-    long            lFound = 0;
+    int            i,j;
+    int            lPadNumber;
+    int            lFound = 0;
     struct stDevice *hDevice;
     struct stDevice *hKeyboardDevice;
     unsigned short  uwJustReleased;

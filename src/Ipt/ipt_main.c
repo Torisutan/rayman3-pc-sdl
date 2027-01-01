@@ -278,10 +278,10 @@ void __cdecl IPT_fn_vFirstInitInput(void)
     Erm_M_InitErrMsg(IPT);
 }
 
-struct stDevice* __cdecl IPT_fn_hInitOnePad(long i, long bKeepMapping)
+struct stDevice* __cdecl IPT_fn_hInitOnePad(int i, int bKeepMapping)
 {
     struct stDevice* hDevice;
-    long          j;
+    int          j;
 
     hDevice = INO_fn_hCreateDevice(INO_C_uwJoystick, 2);
     if (hDevice != NULL)
@@ -336,7 +336,7 @@ void IPT_fn_vInitNewPads(ACP_tdxBool bKeepMapping)
 void IPT_fn_vInitDevices(void)
 {
     struct stDevice* hDevice;
-    long          i;
+    int          i;
 
     if (INO_fn_wInit())
     {
@@ -426,7 +426,7 @@ ACP_tdxBool IPT_fn_bIsEnabled(void)
 IPT_tdxHandleToEntryElement __cdecl IPT_fn_hGetEntryActionHandleForOptions(char *szName)
 {
     IPT_tdxHandleToEntryElement hFound;
-    unsigned long         ulI;
+    unsigned int         ulI;
 
     hFound = NULL;
     for (ulI = 0; ulI < IPT_g_hInputStructure.ulNumberOfEntryElement; ulI++)
@@ -450,7 +450,7 @@ char *IPT_fn_szGetEntryActionName(IPT_tdxHandleToEntryElement hKeyActionHandle)
 ACP_tdxBool IPT_fn_bIsAValidEntryActionHandle(IPT_tdxHandleToEntryElement hKeyActionHandle)
 {
     ACP_tdxBool bReturn = IPT_C_FALSE;
-    unsigned long i;
+    unsigned int i;
 
     if (hKeyActionHandle != NULL)
         for (i = 0; i < IPT_g_hInputStructure.ulNumberOfEntryElement; i++)
@@ -459,12 +459,12 @@ ACP_tdxBool IPT_fn_bIsAValidEntryActionHandle(IPT_tdxHandleToEntryElement hKeyAc
     return bReturn;
 }
 
-unsigned long IPT_fn_ulNumberOfEntryAction(void)
+unsigned int IPT_fn_ulNumberOfEntryAction(void)
 {
     return IPT_g_hInputStructure.ulNumberOfEntryElement;
 }
 
-char *IPT_fn_szEntryActionNumber(unsigned long _ulEntryAction)
+char *IPT_fn_szEntryActionNumber(unsigned int _ulEntryAction)
 {
     char *szName = NULL;
 
@@ -487,7 +487,7 @@ void IPT_fn_vActivateAllEntryElements(void)
 void __cdecl IPT_fn_vDesactivateAllEntryElements(void)
 {
     IPT_tdxHandleToEntryElement hEntryElement;
-    unsigned long         ulI;
+    unsigned int         ulI;
 
     for (ulI = 0, hEntryElement = IPT_g_hInputStructure.d_stEntryElementArray;
          ulI < IPT_g_hInputStructure.ulNumberOfEntryElement;
@@ -525,7 +525,7 @@ ACP_tdxBool IPT_fn_bGetActivationFlagOfEntryElement(IPT_tdxHandleToEntryElement 
 struct IPT_tdstCommandElement_ *IPT_fn_hGetCommandHandle(char *_szCommandName)
 {
     struct IPT_tdstCommandElement_ *hCommand = NULL;
-    unsigned long i;
+    unsigned int i;
 
     for (i = 0; i < IPT_g_hInputStructure.ulNumberOfCommandElement; i++)
         if (_stricmp(IPT_g_hInputStructure.d_stCommandElementArray[i].p_szCommandName, _szCommandName) == 0)
@@ -563,7 +563,7 @@ ACP_tdxBool IPT_fn_bIsKeyboardControlAvailable(void)
 ACP_tdxBool IPT_fn_bIsPaddleControlAvailable(void)
 {
     ACP_tdxBool bReturn = IPT_C_FALSE;
-    unsigned long i;
+    unsigned int i;
 
     for (i = IPT_E_Pad00DeviceEvent; i <= IPT_E_Pad15DeviceEvent; i++)
         if (IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice == IPT_C_ActivateDevice)
@@ -574,7 +574,7 @@ ACP_tdxBool IPT_fn_bIsPaddleControlAvailable(void)
 ACP_tdxBool IPT_fn_bIsJoystickControlAvailable(void)
 {
     ACP_tdxBool bReturn = IPT_C_FALSE;
-    unsigned long i;
+    unsigned int i;
 
     for (i = IPT_E_Pad00DeviceEvent; i <= IPT_E_Pad15DeviceEvent; i++)
         if (IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice == IPT_C_ValideDevice
@@ -698,7 +698,7 @@ ACP_tdxBool IPT_fn_bChangeIPTValue(IPT_tdxHandleToEntryElement _hElement, unsign
 {
     short                 swPadNumber;
     unsigned char         ucReturn = IPT_C_FALSE;
-    unsigned long         i;
+    unsigned int         i;
     ACP_tdxBool         bFlag = IPT_C_FALSE;
     struct stDevice *hPad;
     struct stDevice *hKeyboard = IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle;
@@ -790,7 +790,7 @@ ACP_tdxBool IPT_fn_bChangeIPTValue(IPT_tdxHandleToEntryElement _hElement, unsign
 
 void IPT_fn_vResetIPTValueToDefault(IPT_tdxHandleToEntryElement _hElement)
 {
-    unsigned long i;
+    unsigned int i;
 
     for (i = 0; i < _hElement->ulNumberOfKeyWordElement; i++)
     {
@@ -819,13 +819,13 @@ char* IPT_fn_szGetStringOf(IPT_tdxHandleToEntryElement _hElement)
     return NULL;
 }
 
-unsigned long IPT_fn_ulGetUniqueValueForHandle(IPT_tdxHandleToEntryElement _hElement)
+unsigned int IPT_fn_ulGetUniqueValueForHandle(IPT_tdxHandleToEntryElement _hElement)
 {
-    unsigned long                 ulReturn;
+    unsigned int                 ulReturn;
     IPT_tdxHandleToKeyWordElement hNextElement;
 
     if (_hElement == NULL)
-        return (unsigned long)-1;
+        return (unsigned int)-1;
     hNextElement = _hElement->d_stKeyWordElementArray;
     if (hNextElement->u_ElementUnion.swKeyWord == IPT_E_KeyWord_PadJustPressed ||
         hNextElement->u_ElementUnion.swKeyWord == IPT_E_KeyWord_PadJustReleased ||
@@ -857,10 +857,10 @@ unsigned long IPT_fn_ulGetUniqueValueForHandle(IPT_tdxHandleToEntryElement _hEle
         ulReturn |= hNextElement->u_ElementUnion.swKey;
         return ulReturn;
     }
-    return (unsigned long)-1;
+    return (unsigned int)-1;
 }
 
-void IPT_fn_vSetUniqueValueForHandle(IPT_tdxHandleToEntryElement _hElement, unsigned long _ulValue)
+void IPT_fn_vSetUniqueValueForHandle(IPT_tdxHandleToEntryElement _hElement, unsigned int _ulValue)
 {
     IPT_tdxHandleToKeyWordElement hNextElement;
 

@@ -806,10 +806,10 @@ void fn_vUpdateFrameForSubAnim(void* _p_stSuperObject, struct tdstFrame3d_* _p_s
 }
 
 /* how much the animation _p_stChannel already has and the sub animation count, _ulFrame frames from the start or the end of the latter */
-static void fn_vSetPercentOfMerge(struct tdstAChannel_* _p_stChannel, unsigned long _ulFrame)
+static void fn_vSetPercentOfMerge(struct tdstAChannel_* _p_stChannel, unsigned int _ulFrame)
 {
     static const MTH_tdxReal a_xPercent[] = { 0.2f, 0.4f, 0.6f, 0.8f, 1.0f };
-    unsigned long ulLast = sizeof(a_xPercent) / sizeof(a_xPercent[0]) - 1;
+    unsigned int ulLast = sizeof(a_xPercent) / sizeof(a_xPercent[0]) - 1;
 
     if (_ulFrame > ulLast)
         _ulFrame = ulLast;

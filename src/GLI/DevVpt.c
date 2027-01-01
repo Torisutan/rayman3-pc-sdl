@@ -16,15 +16,15 @@
 
 
 
-static unsigned long GLD_PC_s_bSmoothWaitArmed = 0;
-static unsigned long GLD_PC_s_ulSmoothWaitFrames = 0;
+static unsigned int GLD_PC_s_bSmoothWaitArmed = 0;
+static unsigned int GLD_PC_s_ulSmoothWaitFrames = 0;
 static float         GLD_g_fTimerRatio = 0;
 unsigned char g_ucGLDModuleId = C_ucModuleNotInitialized;
 static unsigned short GLD_gs_wTimerForSmoothSyncro = 0xBEEFu;
 
-static unsigned long g_bGLDBlockSwaping = 0;
+static unsigned int g_bGLDBlockSwaping = 0;
 int GLI_gs_lBackGroundColor = 0;
-static unsigned long g_bGLDSwapInProgress = 0;
+static unsigned int g_bGLDSwapInProgress = 0;
 
 #define C_NB_MAX_DEVICES            16
 
@@ -40,7 +40,7 @@ struct GLD_stDevice* g_pstGLDDevices[ C_NB_MAX_DEVICES ];
 
 
 ACP_tdxBool GLD_bClearDeviceWithChoice(GLD_tdhDevice hDev, short sChoice);
-long __cdecl GLD_PC_lFindFreeDeviceHandle(short *p_hDev);
+int __cdecl GLD_PC_lFindFreeDeviceHandle(short *p_hDev);
 static ACP_tdxBool fn_bGetVPHandle( GLD_tdhDevice hDev, GLD_tdhViewport *phVP );
 void __cdecl GLD_PC_fn_vRestartFrameTimer(void);
 ACP_tdxBool GLD_bDeleteDeviceAndViewport(GLD_tdhDevice hDev, GLD_tdhViewport hVP);
@@ -51,7 +51,7 @@ void __cdecl GLD_vCloseErr(void)
     exit(-4);
 }
 
-long __cdecl GLD_fn_bInitGLD(void)
+int __cdecl GLD_fn_bInitGLD(void)
 {
     int           iSlot;
     struct GLD_stDevice* *ppDeviceTable;
@@ -172,7 +172,7 @@ ACP_tdxBool GLD_bCreateDevice(struct GLD_tdstDeviceAttributes_ *pstDevAttrib, sh
     return 1;
 }
 
-long __cdecl GLD_PC_lFindFreeDeviceHandle(short *p_hDev)
+int __cdecl GLD_PC_lFindFreeDeviceHandle(short *p_hDev)
 {
     short sSlot;
 
@@ -425,7 +425,7 @@ ACP_tdxBool GLD_bWriteToViewportFinished(GLD_tdhDevice hNotUsed, GLD_tdhViewport
 void __cdecl GLD_PC_fn_vRestartFrameTimer(void)
 {
     if (GLD_gs_wTimerForSmoothSyncro == 0xBEEFu) {
-        unsigned long ulFrequency;
+        unsigned int ulFrequency;
 
         GLD_gs_wTimerForSmoothSyncro = TMR_fn_wCreateTimer(1);
         TMR_fn_wGetTimerFrequency(GLD_gs_wTimerForSmoothSyncro, &ulFrequency);

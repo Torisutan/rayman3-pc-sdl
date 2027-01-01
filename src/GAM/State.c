@@ -8,14 +8,14 @@
 #include "SCT.h"
 #include "SND.h"
 
-unsigned long fn_ulStateSizeOf();
+unsigned int fn_ulStateSizeOf();
 
 void fn_vSetAnimInState(tdxHandleToState h_State, struct tdstAnim3d_* p_stAnim)
 {
     h_State->p_stAnim = p_stAnim;
 }
 
-unsigned long fn_ulStateSizeOf()
+unsigned int fn_ulStateSizeOf()
 {
 	return (sizeof(struct tdstState_));
 }
@@ -58,7 +58,7 @@ unsigned char fn_ucGetStateCustomBits(tdxHandleToState h_State)
 tdxHandleToState fn_h_TmpStateAlloc(void)
 {
     tdxHandleToState h_State;
-    unsigned long ulSize;
+    unsigned int ulSize;
 
     ulSize = fn_ulStateSizeOf();
     h_State = (struct tdstState_*)HMU_fn_p_vMalloc(ulSize, 1);

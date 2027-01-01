@@ -133,9 +133,9 @@ static __inline MTH_tdxReal MTH_M_xSqrOpt( MTH_tdxReal xA )
 #define MTH_M_xDoubleToFloat( X )           (float) (X)
 #define MTH_M_xDoubleToReal             MTH_M_xDoubleToFloat
 #define MTH_M_xFloatToDouble( X )           (double) (X)
-#define MTH_M_xFloatToFixed16_16( X )       (long)( (X) * 65536.0F )
+#define MTH_M_xFloatToFixed16_16( X )       (int)( (X) * 65536.0F )
 #define MTH_M_xFloatToFloat( X )            (X)
-#define MTH_M_xFloatToLong( X )             (long) ( X )
+#define MTH_M_xFloatToLong( X )             (int) ( X )
 #define MTH_M_xFloatToReal              MTH_M_xFloatToFloat
 #define MTH_M_xLongToFloat( X )             (float) (X)
 #define MTH_M_xLongToReal               MTH_M_xLongToFloat

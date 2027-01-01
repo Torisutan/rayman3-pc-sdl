@@ -4,15 +4,15 @@
 struct GLI_tdstDriverBuffer_
 {
     GLuint uiBuffer;
-    unsigned long ulSize;
+    unsigned int ulSize;
     unsigned char *p_ucCopy;                    /* only when the game reads it again; the others are written directly */
-    unsigned long ulChangedBegin, ulChangedEnd; /* of p_ucCopy, not sent yet; end 0: nothing */
+    unsigned int ulChangedBegin, ulChangedEnd; /* of p_ucCopy, not sent yet; end 0: nothing */
 };
 
 /* what has been written is sent only now: loading a level, the game locks the whole buffer for every object it adds */
 GLuint GLI_GL3_fn_uiUseBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer)
 {
-    unsigned long ulBegin, ulSize;
+    unsigned int ulBegin, ulSize;
 
     if (p_stBuffer == NULL)
         return 0;
@@ -31,7 +31,7 @@ GLuint GLI_GL3_fn_uiUseBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer)
 }
 
 /* always bound as something to copy: what is bound for drawing belongs to gl_draw.c */
-static struct GLI_tdstDriverBuffer_ *fn_p_stCreateBuffer(unsigned long ulSize, ACP_tdxBool bCanBeRead)
+static struct GLI_tdstDriverBuffer_ *fn_p_stCreateBuffer(unsigned int ulSize, ACP_tdxBool bCanBeRead)
 {
     struct GLI_tdstDriverBuffer_ *p_stBuffer = (struct GLI_tdstDriverBuffer_ *)SDL_calloc(1, sizeof(struct GLI_tdstDriverBuffer_));
 
@@ -49,12 +49,12 @@ static struct GLI_tdstDriverBuffer_ *fn_p_stCreateBuffer(unsigned long ulSize, A
     return p_stBuffer;
 }
 
-struct GLI_tdstDriverBuffer_ *GLI_GL3_fn_p_stCreateVertexBuffer(unsigned long ulSize, unsigned long ulFormat, ACP_tdxBool bCanBeRead)
+struct GLI_tdstDriverBuffer_ *GLI_GL3_fn_p_stCreateVertexBuffer(unsigned int ulSize, unsigned int ulFormat, ACP_tdxBool bCanBeRead)
 {
     return fn_p_stCreateBuffer(ulSize, bCanBeRead);
 }
 
-struct GLI_tdstDriverBuffer_ *GLI_GL3_fn_p_stCreateIndexBuffer(unsigned long ulSize, ACP_tdxBool bCanBeRead)
+struct GLI_tdstDriverBuffer_ *GLI_GL3_fn_p_stCreateIndexBuffer(unsigned int ulSize, ACP_tdxBool bCanBeRead)
 {
     return fn_p_stCreateBuffer(ulSize, bCanBeRead);
 }
@@ -67,12 +67,12 @@ void GLI_GL3_fn_vReleaseBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer)
     SDL_free(p_stBuffer);
 }
 
-unsigned long GLI_GL3_fn_ulGetBufferSize(struct GLI_tdstDriverBuffer_ *p_stBuffer)
+unsigned int GLI_GL3_fn_ulGetBufferSize(struct GLI_tdstDriverBuffer_ *p_stBuffer)
 {
     return p_stBuffer->ulSize;
 }
 
-void *GLI_GL3_fn_p_vLockBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned long ulOffset, unsigned long ulSize, enum GLI_tdeLock_ eLock)
+void *GLI_GL3_fn_p_vLockBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned int ulOffset, unsigned int ulSize, enum GLI_tdeLock_ eLock)
 {
     GLbitfield ulAccess = GL_MAP_WRITE_BIT;
 

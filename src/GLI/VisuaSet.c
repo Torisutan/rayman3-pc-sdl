@@ -11,7 +11,7 @@
 #include "HMU/Scr/HMU_Public.h"
 
 
-struct GEO_tdstVisualSet_* GLI_p_stCreateTMPVisualSet(long lNbLOD)
+struct GEO_tdstVisualSet_* GLI_p_stCreateTMPVisualSet(int lNbLOD)
 {
     struct GEO_tdstVisualSet_ *p_stLocalVS;
     ACP_tdxIndex xLodCounter;
@@ -43,7 +43,7 @@ struct GEO_tdstVisualSet_* GLI_p_stCreateTMPVisualSet(long lNbLOD)
     return (p_stLocalVS);
 }
 
-void GLI_vGetVisualSetLOD(struct GEO_tdstVisualSet_* p_stVisualSet, long lNumberOfLodToGet, MTH_tdxReal * p_xThreshold, struct GEO_tdstGeometricObject_** h_stObject)
+void GLI_vGetVisualSetLOD(struct GEO_tdstVisualSet_* p_stVisualSet, int lNumberOfLodToGet, MTH_tdxReal * p_xThreshold, struct GEO_tdstGeometricObject_** h_stObject)
 {
     if (lNumberOfLodToGet < p_stVisualSet->xNbLodDefinitions)
     {
@@ -67,7 +67,7 @@ int GLI_lGetVisualSetNumbertOfLOD(struct GEO_tdstVisualSet_* p_stVisualSet)
 
 ACP_tdxHandleOfObject GLI_hGetVisualSetGeometricForADistance(struct GEO_tdstVisualSet_* p_stVSE, MTH_tdxReal xThreshold)
 {
-    long i;
+    int i;
 
     if (p_stVSE->xType == 0)
     {
@@ -155,7 +155,7 @@ void GLI_lSendVisualSetToViewportBV2(struct GLD_tdstViewportAttributes_ *p_stVpt
 {
     struct MTH3D_tdstVector_ stVector;
     MTH_tdxReal xDistance;
-    long xLOD;
+    int xLOD;
 
     GLI_xSetRLIForNextObjectToDraw(NULL, NULL);
     GLI_vSetLightMapForNextObjectToDraw(NULL);
@@ -185,7 +185,7 @@ void GLI_lSendVisualSetToViewport2(struct GLD_tdstViewportAttributes_ *p_stVpt, 
 {
     struct MTH3D_tdstVector_ stVector;
     MTH_tdxReal xDistance;
-    long xLOD;
+    int xLOD;
 
     if (p_stVisualSet->xType == 0)
     {

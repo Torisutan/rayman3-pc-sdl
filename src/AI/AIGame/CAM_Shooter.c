@@ -234,7 +234,7 @@ struct tdstNodeInterpret_* fn_p_BackMode(HIE_tdxHandleToSuperObject hCamera, str
 
     CSH_g_hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
     pcs = &a_stCamShooter[CSH_g_hCineInfo->hCurrent->eTypeOfViewport];
-    p_stValue->uDummy.uParam.lValue = (long)fn_BackMode(pcs);
+    p_stValue->uDummy.uParam.lValue = (int)fn_BackMode(pcs);
     p_stValue->eType = E_vt_Integer;
     return p_stTree;
 }
@@ -1827,7 +1827,7 @@ void CSH_fn_vCheckCollisions(struct CAM_Shooter_* pcs)
     fn_GetPersoHorizon(&vHorizon, pcs->pCamera);
     if (!pcs->bObstacleCollision && bOk)
     {
-        pcs->iIndexSector = (long)(fn_xAngleVectorVertical(&vDir, &vHorizon) * 0.63661975f);
+        pcs->iIndexSector = (int)(fn_xAngleVectorVertical(&vDir, &vHorizon) * 0.63661975f);
         xAngle = pcs->iIndexSector * 1.5707964f;
         MTH3D_M_vCopyVector(&pcs->vCheckCollisionShift, &vHorizon);
         MTH3D_M_vCopyVector(&pcs->vCheckCollisionShift1, &vHorizon);

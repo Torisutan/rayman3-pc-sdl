@@ -17,20 +17,20 @@
 #include "Erm/Specif/ErmBreak.h"
 
 
-long                     g_lGliInit;
-long                     GLI_g_lFirstInit = 1;
-unsigned long            GLI_g_ulFrameLength;
+int                     g_lGliInit;
+int                     GLI_g_lFirstInit = 1;
+unsigned int            GLI_g_ulFrameLength;
 
 ACP_tdxHandleOfMaterial gs_hDefaultMaterial;
 MTH_tdxReal GLI_g_a_xLightMap[512];
 struct GLI_tdstInternalGlobalValuesFor3dEngine_* GLI_BIG_GLOBALS;
 
-long GLI_xIsGliInit(void)
+int GLI_xIsGliInit(void)
 {
     return g_lGliInit == 1;
 }
 
-void GLI_vActivateEffects(unsigned long ulMask, ACP_tdxBool bSet)
+void GLI_vActivateEffects(unsigned int ulMask, ACP_tdxBool bSet)
 {
     if (bSet)
         GLI_BIG_GLOBALS->lActiveEffects |= ulMask;
@@ -38,7 +38,7 @@ void GLI_vActivateEffects(unsigned long ulMask, ACP_tdxBool bSet)
         GLI_BIG_GLOBALS->lActiveEffects &= ~ulMask;
 }
 
-void GLI_vAllowEffects(unsigned long ulMask, ACP_tdxBool bSet)
+void GLI_vAllowEffects(unsigned int ulMask, ACP_tdxBool bSet)
 {
     if (bSet)
         GLI_BIG_GLOBALS->lAllowedEffects |= ulMask;
@@ -80,7 +80,7 @@ void GLI_xInitGli(void)
         GLI_g_lFirstInit = 0;
         if (GLI_g_stCaps.fRefreshRate < 40.0f || GLI_g_stCaps.fRefreshRate >= 210.0f)
             GLI_g_stCaps.fRefreshRate = 60.0f;
-        GLI_g_ulFrameLength = (unsigned long)(MTH_tdllInteger)(fn_ulTimerTickPerSecond(1) / GLI_g_stCaps.fRefreshRate);
+        GLI_g_ulFrameLength = (unsigned int)(MTH_tdllInteger)(fn_ulTimerTickPerSecond(1) / GLI_g_stCaps.fRefreshRate);
         fn_vInitFrameLenght();
         g_lGliInit = 1;
         GLI_vCreateBlitTexture();
@@ -101,8 +101,8 @@ void GLI_vCloseGli(void)
 void GLI_vInitLightMap(struct GLI_tdstTexture_ *p_stTexture)
 {
     unsigned char *p_ucBuffer = NULL;
-    long lNbValues = 512;
-    long i;
+    int lNbValues = 512;
+    int i;
 
     if (p_stTexture != NULL)
     {

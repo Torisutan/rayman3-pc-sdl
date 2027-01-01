@@ -17,7 +17,7 @@
 
 struct tdstNodeInterpret_* fn_p_stExecuteActionInit(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    long lNbFrame;
+    int lNbFrame;
     tdxHandleToState h_WantedState;
     enum tdeMetaActionId_ eMetaActionId;
 

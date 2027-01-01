@@ -2,9 +2,9 @@
 #define __FMN_SCEECD_H__
 
 struct SectorCache_ {
-    unsigned long SectorNumber;
+    unsigned int SectorNumber;
     signed char bValid;
-    unsigned long lastaccess;
+    unsigned int lastaccess;
 };
 
 struct stFile_ {

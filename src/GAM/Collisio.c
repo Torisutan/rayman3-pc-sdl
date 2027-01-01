@@ -27,8 +27,8 @@ int COL_lHaveITakeSThgIntoTheMug(struct DNM_stMecObstacle* _a_stResultObstacle, 
     static MTH_tdxReal xSlideCoef = MTH_C_ZERO;
     static MTH_tdxReal xReboundCoef = MTH_C_ZERO;
     ACP_tdxIndex i;
-    long lResult = 0;
-    long lParameter2 = 0;
+    int lResult = 0;
+    int lParameter2 = 0;
     struct DNM_stMecObstacle* p_stCurrentResultObstacle;
 
     if (g_ucIsEdInGhostMode && CAM_fn_bSuperObjectIsACamera(_p_stSupObj))
@@ -200,7 +200,7 @@ void __cdecl COL_fn_vNewStaticCollisionForCharacter(HIE_tdxHandleToSuperObject _
     struct GEO_tdstParallelBox_ stBackupParallelBox;
     MTH_tdxReal xBackupSphereRadius = MTH_C_ONE;
 
-    long i, j;
+    int i, j;
 
     hDynamicZDM = fn_hMakeOneObjectFromManyZdx(C_ucTypeZdm, _hCharacter);
 
@@ -311,7 +311,7 @@ void __cdecl COL_fn_vStaticCollisionWithPartOfTreeForSector(struct HIE_tdstSuper
                                                             struct MAT_tdstTransformation_ *_p_stStartMatrix,
                                                             struct MAT_tdstTransformation_ *_p_stEndMatrix)
 {
-  unsigned long p;
+  unsigned int p;
   struct HIE_tdstSuperObject_ *pChild;
   void *p_stStaticGeoColl;
   void *hPhysicalObject;
@@ -320,7 +320,7 @@ void __cdecl COL_fn_vStaticCollisionWithPartOfTreeForSector(struct HIE_tdstSuper
   struct GEO_tdstParallelBox_* hParallelBoxStatic = NULL;
   struct GEO_tdstBoundingSphere_* hBoundingSphereStatic = NULL;
   void *hBoundingVolumeStatic;
-  long lType;
+  int lType;
 
   if (HIE_fn_SO_bIsNotPickable(_p_stSuperObj))
   {

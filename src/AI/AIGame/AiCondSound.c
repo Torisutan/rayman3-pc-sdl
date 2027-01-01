@@ -3,14 +3,14 @@
 #include "SCT.h"
 #include "SND.h"
 
-struct tdstNodeInterpret_* fn_p_stIsInStereoMode(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
+struct tdstNodeInterpret_* fn_p_stIsInStereoMode(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int * p_lValue)
 {
     (void)p_SuperObjPerso;
     *p_lValue = SND_fn_bGetStereoSound();
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stIsTypePlaying(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
+struct tdstNodeInterpret_* fn_p_stIsTypePlaying(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int * p_lValue)
 {
     enum tdeCondId_ eCondId;
     int s32_TypeId;
@@ -31,7 +31,7 @@ struct tdstNodeInterpret_* fn_p_stIsTypePlaying(struct HIE_tdstSuperObject_* p_S
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stIsEventValid(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
+struct tdstNodeInterpret_* fn_p_stIsEventValid(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int * p_lValue)
 {
     int st_Param[4];
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, (struct tdstGetSetParam_*)st_Param);

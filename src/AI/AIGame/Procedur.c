@@ -311,7 +311,7 @@ struct tdstNodeInterpret_ *fn_p_stMiscProcedure(struct HIE_tdstSuperObject_ *p_S
     HIE_tdxHandleToSuperObject hChild;
     struct DNM_stDynamics *p_stDynamic;
     MS_tdxHandleToDynam hDynam;
-    long lIndex;
+    int lIndex;
     char *pMapName;
     M_EvalNextParameter(&stValue);
     switch (eProcedureId)
@@ -910,7 +910,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stBuildObjectTableFromTableAndStringProc
     case eProc_BuildObjectTableFromFormattedString:
     {
         MTH_tdxReal         xScreenWidth;
-        long          lStart, lEnd;
+        int          lStart, lEnd;
         struct stTfmtStatus_ stStatus;
 
         pszChar = fn_szGetStringFromTextOrStringParam(&stParam);
@@ -1341,7 +1341,7 @@ struct tdstNodeInterpret_* fn_p_stTraceProcedure(struct HIE_tdstSuperObject_* p_
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
 
     if (s_iActivated)
-        printf("trace %ld\n", (stValue.eType == E_vt_Float) ? MTH_M_xRealToLong(stValue.uDummy.uParam.xValue) : stValue.uDummy.uParam.lValue);
+        printf("trace %d\n", (stValue.eType == E_vt_Float) ? MTH_M_xRealToLong(stValue.uDummy.uParam.xValue) : stValue.uDummy.uParam.lValue);
 
     return p_stTree;
 }
@@ -1623,7 +1623,7 @@ struct tdstNodeInterpret_* fn_p_stChangeActionProcedure(struct HIE_tdstSuperObje
     struct tdstGetSetParam_ stParam;
     tdxHandleToState h_WantedState;
     ACP_tdxBool bHandleSkippedEventsIfRelevant ;
-    unsigned long ulNbFramesForMerging = 0;
+    unsigned int ulNbFramesForMerging = 0;
     MTH_tdxReal xNLParameter = 0.0f;
     ACP_tdxBool bProportional = 0;
 
@@ -1886,7 +1886,7 @@ struct tdstNodeInterpret_* fn_p_stVisualMaterialProcedure(struct HIE_tdstSuperOb
     ACP_tdxHandleOfMaterial hVisualMaterial;
     struct tdstNodeInterpret_* p_stTreeOrg = p_stTree;
     struct GEO_tdstColor_ stColor;
-    long lValue = 0;
+    int lValue = 0;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     hVisualMaterial = stParam.uDummy.uParam.hVisualMaterial;
@@ -2092,16 +2092,16 @@ struct tdstNodeInterpret_* fn_p_st_SinusEffect_SetRLIParams(struct HIE_tdstSuper
 #define AI_C_lBitSet    1
 #define AI_C_lBitToggle 2
 
-static unsigned long fn_ulChangeBit(unsigned long _ulMask, int _lBit, int _lType)
+static unsigned int fn_ulChangeBit(unsigned int _ulMask, int _lBit, int _lType)
 {
     switch (_lType)
     {
     case AI_C_lBitClear:
-        return _ulMask & ~(1UL << _lBit);
+        return _ulMask & ~(1U << _lBit);
     case AI_C_lBitSet:
-        return _ulMask | (1UL << _lBit);
+        return _ulMask | (1U << _lBit);
     case AI_C_lBitToggle:
-        return _ulMask ^ (1UL << _lBit);
+        return _ulMask ^ (1U << _lBit);
     }
     return _ulMask;
 }
@@ -2296,8 +2296,8 @@ struct tdstNodeInterpret_* fn_p_stAGOProcedure(struct HIE_tdstSuperObject_* p_Su
 	{
 	case eProc_MultiPlayer_LanceIcone:
 	{
-		long NumeroVp;
-		long NumeroIcone;
+		int NumeroVp;
+		int NumeroIcone;
 		struct MTH3D_tdstVector_ stV1, stV2;
 		MTH_tdxReal xTransparency;
 
@@ -2318,8 +2318,8 @@ struct tdstNodeInterpret_* fn_p_stAGOProcedure(struct HIE_tdstSuperObject_* p_Su
 
 	case eProc_MultiPlayer_LanceGauge:
 	{
-		long NumeroVp;
-		long NumeroGauge;
+		int NumeroVp;
+		int NumeroGauge;
 		ACP_tdxHandleOfMaterial hVisualMaterial1;
 		struct MTH3D_tdstVector_ stV1, stV2;
 		MTH_tdxReal xNiveau, xTransparency;
@@ -2346,8 +2346,8 @@ struct tdstNodeInterpret_* fn_p_stAGOProcedure(struct HIE_tdstSuperObject_* p_Su
 	case eProc_MultiPlayer_LanceBitmapFile:
 	case eProc_MultiPlayer_LanceBitmapMemory:
 	{
-		long NumeroVp;
-		long NumeroBitmap;
+		int NumeroVp;
+		int NumeroBitmap;
 		char *p_ucFilenameOrMemoryAddress;
 		struct MTH3D_tdstVector_ stVect1, stVect2;
 
@@ -2378,7 +2378,7 @@ struct tdstNodeInterpret_* fn_p_stAGOProcedure(struct HIE_tdstSuperObject_* p_Su
 	case eProc_LaunchAGO:
 	{
 		ACP_tdxHandleOfMaterial hVisualMaterial;
-		unsigned long PartType;
+		unsigned int PartType;
 		float fRate;
 
 		M_EvalNextParameter(&stParam);
@@ -2398,7 +2398,7 @@ struct tdstNodeInterpret_* fn_p_stAGOProcedure(struct HIE_tdstSuperObject_* p_Su
 
 	case eProc_SetAGOClipping:
 	{
-		long NumeroVp, lTop, lLeft, lBottom, lRight;
+		int NumeroVp, lTop, lLeft, lBottom, lRight;
 		float fRate;
 
 		M_EvalNextParameter(&stParam);
@@ -2411,13 +2411,13 @@ struct tdstNodeInterpret_* fn_p_stAGOProcedure(struct HIE_tdstSuperObject_* p_Su
 		lBottom = M_GetSetParam_lValue(&stParam);
 		M_EvalNextParameter(&stParam);
 		fRate = lTop * 0.001f;
-		lTop = (long)(g_stEngineStructure.a_stFixViewportAttr[0].dwTopInPix + g_stEngineStructure.a_stFixViewportAttr[0].dwHeight  *fRate);
+		lTop = (int)(g_stEngineStructure.a_stFixViewportAttr[0].dwTopInPix + g_stEngineStructure.a_stFixViewportAttr[0].dwHeight  *fRate);
 		fRate = lBottom * 0.001f;
-		lBottom = (long)(g_stEngineStructure.a_stFixViewportAttr[0].dwTopInPix + g_stEngineStructure.a_stFixViewportAttr[0].dwHeight  *fRate);
+		lBottom = (int)(g_stEngineStructure.a_stFixViewportAttr[0].dwTopInPix + g_stEngineStructure.a_stFixViewportAttr[0].dwHeight  *fRate);
 		fRate = lLeft * 0.001f;
-		lLeft = (long)(g_stEngineStructure.a_stFixViewportAttr[0].dwLeftInPix + g_stEngineStructure.a_stFixViewportAttr[0].dwWidth  *fRate);
+		lLeft = (int)(g_stEngineStructure.a_stFixViewportAttr[0].dwLeftInPix + g_stEngineStructure.a_stFixViewportAttr[0].dwWidth  *fRate);
 		fRate = M_GetSetParam_lValue(&stParam) * 0.001f;
-		lRight = (long)(g_stEngineStructure.a_stFixViewportAttr[0].dwLeftInPix + g_stEngineStructure.a_stFixViewportAttr[0].dwWidth * fRate);
+		lRight = (int)(g_stEngineStructure.a_stFixViewportAttr[0].dwLeftInPix + g_stEngineStructure.a_stFixViewportAttr[0].dwWidth * fRate);
 		AGO_g_iIndexOfClippedSprite = NumeroVp;
 		GAM_fn_vSetFixClippingCoordinates(lTop, lLeft, lBottom, lRight);
 		return p_stTree;
@@ -2550,18 +2550,18 @@ struct tdstNodeInterpret_* fn_p_stJFFTXTProcedure(struct HIE_tdstSuperObject_* p
 {
 	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 	struct tdstGetSetParam_ stParam;
-	long StringNumber;
+	int StringNumber;
 	struct MTH3D_tdstVector_ stPosition;
 	MTH_tdxReal xParameter;
-	long ID;
+	int ID;
 	char *pszString;
-	long Position;
+	int Position;
 
 	switch (eProcedureId)
 	{
 	case eProc_MultiPlayer_JFFTXT_Affiche:
 	{
-		long NumeroVp;
+		int NumeroVp;
 		M_EvalNextParameter(&stParam);
 		NumeroVp = M_GetSetParam_lValue(&stParam);
 		M_EvalNextParameter(&stParam);
@@ -2581,7 +2581,7 @@ struct tdstNodeInterpret_* fn_p_stJFFTXTProcedure(struct HIE_tdstSuperObject_* p
 
 	case eProc_MultiPlayer_JFFTXT_AfficheOver3D:
 	{
-		long NumeroVp;
+		int NumeroVp;
 		struct MTH3D_tdstVector_ stOffset;
 		MTH_tdxReal xSize;
 		M_EvalNextParameter(&stParam);
@@ -2611,7 +2611,7 @@ struct tdstNodeInterpret_* fn_p_stJFFTXTProcedure(struct HIE_tdstSuperObject_* p
 
 	case eProc_MultiPlayer_JFFTXT_AfficheOver3DAttenuated:
 	{
-		long NumeroVp;
+		int NumeroVp;
 		MTH_tdxReal xSize;
 		MTH_tdxReal xNear;
 		MTH_tdxReal xFar;
@@ -2797,8 +2797,8 @@ struct tdstNodeInterpret_* fn_p_stJFFTXTProcedure(struct HIE_tdstSuperObject_* p
 
 struct tdstNodeInterpret_* fn_p_stJFFTXTSettings(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    unsigned long ulRed;
-    unsigned long ulGreen;
+    unsigned int ulRed;
+    unsigned int ulGreen;
     struct tdstGetSetParam_ stParam;
     enum tdeProcedureId_ eProcedureId;
     int StringNumber;
@@ -2842,7 +2842,7 @@ struct tdstNodeInterpret_* fn_p_stJFFTXTGetBdBox(struct HIE_tdstSuperObject_* p_
 	unsigned char ucVarId;
 	struct AI_tdstMind_ *p_stMind;
 	struct tdstGetSetParam_ stParam;
-	long StringNumber;
+	int StringNumber;
 	int *x1, *y1f, *x2, *y2;
 
 	M_EvalNextParameter(&stParam);
@@ -3031,7 +3031,7 @@ struct tdstNodeInterpret_* fn_p_stSetVSyncWait(struct HIE_tdstSuperObject_* p_Su
 {
     enum tdeProcedureId_ eProcedureId;
     struct tdstGetSetParam_ stParam;
-    long lValue;
+    int lValue;
 
     eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
 
@@ -3226,11 +3226,11 @@ struct tdstNodeInterpret_* fn_p_stSAV2SaveProcedure(struct HIE_tdstSuperObject_*
 	enum SAV2_tdeDataType_ ucType;
 	ACP_tdxBool bStatic;
 	ACP_tdxBool bSave;
-	unsigned long i;
+	unsigned int i;
 	struct AI_tdstMind_ *p_stMind;
 	unsigned char ucArrayId;
 	struct tdstArray_ *p_stArray;
-	unsigned long ulMyVarSize;
+	unsigned int ulMyVarSize;
 	enum SAV2_tdeDataType_ eDataType;
 
 	if (eProcedureId != eProc_SAV2_DeleteAllPipeline && eProcedureId != eProc_SAV2_DeleteAll && eProcedureId != eProc_SAV2_ActualizeExistingSave && eProcedureId != eProc_SAV2_GetSaveNameFromSaveNumber && eProcedureId != eProc_SAV2_AutoSaveOnDisk)
@@ -3310,7 +3310,7 @@ struct tdstNodeInterpret_* fn_p_stSAV2SaveProcedure(struct HIE_tdstSuperObject_*
 
 	case eProc_SAV2_GetValueStringIndex:
 	{
-		unsigned long lIndex;
+		unsigned int lIndex;
 
 		M_EvalNextParameter(&stParam);
 		if (stParam.eType == E_vt_Float)
@@ -3428,7 +3428,7 @@ struct tdstNodeInterpret_* fn_p_stLogFileProcedure(struct HIE_tdstSuperObject_* 
 struct tdstNodeInterpret_* fn_p_stFFBProcedures(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
-    unsigned long ulCurrentTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+    unsigned int ulCurrentTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
     struct tdstGetSetParam_ stParam;
     unsigned char ucDevice = 0;
 
@@ -3533,7 +3533,7 @@ struct tdstNodeInterpret_* fn_p_stMonitoringStart(struct HIE_tdstSuperObject_* p
 
 struct tdstNodeInterpret_* fn_p_stCreateToby(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    long ID;
+    int ID;
     struct tdstGetSetParam_ stParam;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -3719,7 +3719,7 @@ struct tdstNodeInterpret_* fn_p_stSetCurrentValueAsInit(struct HIE_tdstSuperObje
 struct tdstNodeInterpret_* fn_p_stWaterEffect_SetRandomPerturbationGeneration(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstGetSetParam_ stParam;
-    long lValue1, lValue2;
+    int lValue1, lValue2;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     lValue1 = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue;
@@ -3748,7 +3748,7 @@ struct tdstNodeInterpret_* fn_p_stWaterEffect_GenerateSplash(struct HIE_tdstSupe
     struct tdstGetSetParam_ stParam;
     struct MTH3D_tdstVector_ stPosition;
     MTH_tdxReal xValue;
-    long lValue;
+    int lValue;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     stPosition = stParam.uDummy.uParam.stVectorValue;
@@ -3765,7 +3765,7 @@ struct tdstNodeInterpret_* fn_p_stWaterEffect_GenerateSplash(struct HIE_tdstSupe
 struct tdstNodeInterpret_* fn_p_stSFX_ActivateLightReflection(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstGetSetParam_ stParam;
-    long lValue;
+    int lValue;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     lValue = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue;
@@ -3778,7 +3778,7 @@ struct tdstNodeInterpret_* fn_p_stSFX_ActivateLightReflection(struct HIE_tdstSup
 struct tdstNodeInterpret_* fn_p_stSFX_ActivateWaterCircles(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstGetSetParam_ stParam;
-    long lValue;
+    int lValue;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     lValue = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue;
@@ -3828,7 +3828,7 @@ struct tdstNodeInterpret_* fn_p_st2DMenuProcedure(struct HIE_tdstSuperObject_* p
 struct tdstNodeInterpret_* fn_p_stAllowNormalsRecomputing(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
     struct tdstGetSetParam_ stParam;
-    long lValue;
+    int lValue;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     lValue = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uDummy.uParam.xValue) : stParam.uDummy.uParam.lValue;

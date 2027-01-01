@@ -26,12 +26,12 @@ ACP_tdxIndex ISI_fn_xGetNbVertexRLILOD(void* _hISI, short _xNumISILOD);
 ACP_tdxIndex ISI_fn_xGetNbVertexRLI(void* _hISI);
 float* ISI_fn_dCreateLightMapU(void* _hISI, short _xNumISILOD, ACP_tdxIndex _xNbVertexRLI);
 
-void ISI_fn_vConvertSquaredColors(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap);
-void ISI_fn_vConvertColors(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fTable);
-void ISI_fn_vConvertColorsWithLightMap(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap);
+void ISI_fn_vConvertSquaredColors(unsigned int *p_ulDst, short *p_sSrc, int lCount, float *p_fLightMap);
+void ISI_fn_vConvertColors(unsigned int *p_ulDst, short *p_sSrc, int lCount, float *p_fTable);
+void ISI_fn_vConvertColorsWithLightMap(unsigned int *p_ulDst, short *p_sSrc, int lCount, float *p_fLightMap);
 ACP_tdxIndex ISI_fn_xGetNbLOD(ACP_tdxHandleToRadiosity hRLI);
-void ISI_ColGEOToISI(short *psDst, const float *pfSrc, long lCount);
-void ISI_ColISIToGEO(float *pfDst, const short *psSrc, long lCount);
+void ISI_ColGEOToISI(short *psDst, const float *pfSrc, int lCount);
+void ISI_ColISIToGEO(float *pfDst, const short *psSrc, int lCount);
 
 void* ISI_fn_hCreateISI(ACP_tdxIndex _xNbISILOD);
 struct ISI_tdstColor_* ISI_fn_hCreateISILOD(void* _hISI, short _xNumISILOD, ACP_tdxIndex _xNbVertexRLI);

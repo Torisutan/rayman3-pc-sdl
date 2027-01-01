@@ -135,7 +135,7 @@ void fn_vActivateChannel(HIE_tdxHandleToSuperObject _hPerso, unsigned short _uwC
     struct tdstAChannel_* p_stChannel;
     HIE_tdxHandleToSuperObject hModule;
 
-    unsigned long ulNbChannels;
+    unsigned int ulNbChannels;
     CHN_tdxHandleToChannel hChannelArray = fn_h3dDataGetChannelSOList(h_3dData);
 
     if (hChannelArray == NULL)
@@ -156,7 +156,7 @@ void fn_vActivateChannel(HIE_tdxHandleToSuperObject _hPerso, unsigned short _uwC
     else
     {
 
-        unsigned long ulI;
+        unsigned int ulI;
         for (ulI = 0; ulI < ulNbChannels; ulI++)
         {
             p_stChannel = &hChannelArray[ulI];

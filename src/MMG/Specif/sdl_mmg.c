@@ -21,7 +21,7 @@ void MMG_fn_vLeaveCriticalSection(void)
     SDL_UnlockMutex(gs_p_stMmgMutex);
 }
 
-unsigned long MMG_fn_ulGetCurrentThreadId(void)
+unsigned int MMG_fn_ulGetCurrentThreadId(void)
 {
-    return (unsigned long)SDL_GetCurrentThreadID();
+    return (unsigned int)SDL_GetCurrentThreadID();
 }

@@ -261,7 +261,7 @@ void __cdecl fn_vReInitActorsWhenSectorBecomesActive(HIE_tdxHandleToSuperObject 
 	SECT_tdxHandleOfElementLstCharacter hCharacterList, hNextCharacterList;
 	HIE_tdxHandleToSuperObject hTreatCharacter;
 	struct tdstEngineObject_ *p_stTreatObject;
-	long j;
+	int j;
 
 	for
 	(

@@ -14,18 +14,18 @@
 #include "GLI/Specif/PC_TextureCompression.h"
 #include "GLI/Specif/PC_TextureFormat.h"
 
-long GLI_gs_lConvertBufferMipMappingSizeInBytes;
+int GLI_gs_lConvertBufferMipMappingSizeInBytes;
 void *GLI_gs_p_ConvertBufferMipMapping;
 
-unsigned long         GLI_gsCurrentMemoryChannel;
+unsigned int         GLI_gsCurrentMemoryChannel;
 FIL_tdxHandleToConcatFile GLI_g_hConcatTexturesFile = NULL;
 
 /* the key TexturesMem of the ini file; read, but nothing is done with it on the PC */
-long g_lTextureMode = GLI_C_lTextureModeAgp;
+int g_lTextureMode = GLI_C_lTextureModeAgp;
 
 void GLI_vDownLoadTexturesOfChannel(unsigned char ucChannel);
 
-unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[GLI_C_lNbMaxTextures];
+unsigned int GLI_gs_aDEFTableOfTextureMemoryChannels[GLI_C_lNbMaxTextures];
 struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[GLI_C_lNbMaxTextures];
 
 void __cdecl GLI_PC_fn_vParseTexturesMemIni(char *szValue)
@@ -48,7 +48,7 @@ void __cdecl GLI_PC_fn_vParseTexturesMemIni(char *szValue)
         g_lTextureMode = GLI_C_lTextureModeAgp;
 }
 
-long __cdecl GLI_lGetTextureMode(void)
+int __cdecl GLI_lGetTextureMode(void)
 {
     return g_lTextureMode;
 }
@@ -64,7 +64,7 @@ void GLI_TEX_vKillMemoryChannel(unsigned char ucChannel)
     GLI_fn_vUnallocTextureInChannel(ucChannel);
 }
 
-long __cdecl GLI_lGetLog2n(long lSize)
+int __cdecl GLI_lGetLog2n(int lSize)
 {
     if (lSize > 0x2000)
         return 13;
@@ -122,16 +122,16 @@ struct GLI_tdstTexture_ *__cdecl GLI_p_stCreateTextureWithSize(unsigned short uw
     return p_stTexture;
 }
 
-long GLI_lReadTextureFile(struct GLI_tdstTexture_ *p_stTexture, char *szFileName, void *p_vBuffer)
+int GLI_lReadTextureFile(struct GLI_tdstTexture_ *p_stTexture, char *szFileName, void *p_vBuffer)
 {
     struct FIL_tdstGF_ stGF;
     struct FIL_tdstGF_ stReduced;
     char szName[260];
-    long lFormat;
-    long lLod;
-    unsigned long ulWidth, ulHeight, ulSize, ulNumberOfPixels, x, y, ulValue;
+    int lFormat;
+    int lLod;
+    unsigned int ulWidth, ulHeight, ulSize, ulNumberOfPixels, x, y, ulValue;
     unsigned char *p_ucBuffer;
-    unsigned long *p_ulDest;
+    unsigned int *p_ulDest;
 
     if (p_stTexture->ulTextureCaps & GLI_C_ulTextureIsGradient)
         p_stTexture->uwRealHeight = p_stTexture->uwHeight = 1;
@@ -185,12 +185,12 @@ long GLI_lReadTextureFile(struct GLI_tdstTexture_ *p_stTexture, char *szFileName
         if (stGF.ulFormat == FIL_C_ulFormat888 || stGF.ulFormat == FIL_C_ulFormat8888)
         {
             ulSize = p_stTexture->uwRealWidth;
-            p_ulDest = ((unsigned long *)p_vBuffer) + ulSize;
+            p_ulDest = ((unsigned int *)p_vBuffer) + ulSize;
             for (y = 1; y < ulSize; y++)
             {
                 for (x = 0; x < ulSize; x++)
                 {
-                    ulValue = (((unsigned long *)p_vBuffer)[x] & 0xff) - (((unsigned long *)p_vBuffer)[0] & 0xff) + (((unsigned long *)p_vBuffer)[y] & 0xff);
+                    ulValue = (((unsigned int *)p_vBuffer)[x] & 0xff) - (((unsigned int *)p_vBuffer)[0] & 0xff) + (((unsigned int *)p_vBuffer)[y] & 0xff);
                     if (ulValue > 0xff)
                         ulValue = 0xff;
                     *p_ulDest++ = ((((0xffffff00 | ulValue) << 8) | ulValue) << 8) | ulValue;
@@ -218,9 +218,9 @@ long GLI_lReadTextureFile(struct GLI_tdstTexture_ *p_stTexture, char *szFileName
     return lFormat;
 }
 
-long GLI_lReadTexture(struct GLI_tdstTexture_ *p_stTexture, void *p_vBuffer)
+int GLI_lReadTexture(struct GLI_tdstTexture_ *p_stTexture, void *p_vBuffer)
 {
-    long lFormat;
+    int lFormat;
 
     if (p_stTexture != NULL && (p_stTexture->ulTextureCaps & GLI_C_ulTextureIsInFile))
     {
@@ -235,8 +235,8 @@ void __cdecl GLI_vRealyComputeLod(struct GLI_tdstTexture_ *p_stTexture)
 {
     if ((p_stTexture->uwHeight > 1) && (p_stTexture->uwWidth > 1))
     {
-        long lLodH = GLI_lGetLog2n(p_stTexture->uwHeight);
-        long lLodW = GLI_lGetLog2n(p_stTexture->uwWidth);
+        int lLodH = GLI_lGetLog2n(p_stTexture->uwHeight);
+        int lLodW = GLI_lGetLog2n(p_stTexture->uwWidth);
 
         if (lLodH > lLodW)
             p_stTexture->lNumberOfLod = GLI_lGetLog2n(p_stTexture->uwHeight) + 1;
@@ -247,7 +247,7 @@ void __cdecl GLI_vRealyComputeLod(struct GLI_tdstTexture_ *p_stTexture)
 
 void TEX_fn_vComputeLODForAllTextures(unsigned char ucChannel)
 {
-    long lIdx;
+    int lIdx;
 
     for (lIdx = 0; lIdx < GLI_C_lNbMaxTextures; lIdx++)
     {
@@ -299,7 +299,7 @@ void GLI_vDownLoadAllTextures(void)
     GLI_vUnAllocLoadingBloc();
 }
 
-long GLI_DRV_lGetTextureSize(struct GLI_tdstTexture_ *p_stTexture, long lFormat)
+int GLI_DRV_lGetTextureSize(struct GLI_tdstTexture_ *p_stTexture, int lFormat)
 {
     signed char cPixelSize = 0;
     signed char cNumberOfLod;
@@ -314,11 +314,11 @@ long GLI_DRV_lGetTextureSize(struct GLI_tdstTexture_ *p_stTexture, long lFormat)
     return GLI_lComputeSizeOfTexture(cPixelSize, cNumberOfLod, p_stTexture->uwWidth, p_stTexture->uwHeight);
 }
 
-void GLI_vPrintTextureError(struct GLI_tdstTexture_ *p_stTexture, long lError, char *szText)
+void GLI_vPrintTextureError(struct GLI_tdstTexture_ *p_stTexture, int lError, char *szText)
 {
     char szMessage[128];
 
-    sprintf(szMessage, "texture.c :%s : %lX -> ", szText, lError);
+    sprintf(szMessage, "texture.c :%s : %X -> ", szText, lError);
     if (p_stTexture)
         Erm_fn_v_PrintErrMsg(szMessage, p_stTexture->szFileName);
     else

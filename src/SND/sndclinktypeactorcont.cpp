@@ -25,12 +25,12 @@ static void fn_vGhostObjectExtraCoef(SND_tdxObjectId l_Object, SND_tduRefEvt u_E
 {
 }
 
-static long fn_s32GhostObjectSwitch(SND_tdxObjectId l_Object, long l_TypeSwitch)
+static int fn_s32GhostObjectSwitch(SND_tdxObjectId l_Object, int l_TypeSwitch)
 {
     return 0;
 }
 
-static SndBool fn_bGhostObjectLink(SND_tdxObjectId l_Object, long l_Micro)
+static SndBool fn_bGhostObjectLink(SND_tdxObjectId l_Object, int l_Micro)
 {
     return 1;
 }

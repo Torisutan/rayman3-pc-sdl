@@ -96,16 +96,16 @@ struct tdstNodeInterpret_* fn_p_stCode4FormateTexte(struct HIE_tdstSuperObject_*
 	char *p_szStringDestination;
 	char *p_szStringModif;
 	char szTempString[5];
-	unsigned long ulTimeInMilli;
-	unsigned long ulTimeInSec;
-	unsigned long ulHour;
-	unsigned long ulMinute;
-	unsigned long ulSecond;
-	unsigned long ulMilliSecond;
-	unsigned long ulComplexDate;
-	unsigned long ulYear;
-	unsigned long ulMounth;
-	unsigned long ulDay;
+	unsigned int ulTimeInMilli;
+	unsigned int ulTimeInSec;
+	unsigned int ulHour;
+	unsigned int ulMinute;
+	unsigned int ulSecond;
+	unsigned int ulMilliSecond;
+	unsigned int ulComplexDate;
+	unsigned int ulYear;
+	unsigned int ulMounth;
+	unsigned int ulDay;
 	char *pszStringFormat;
 	char *pszStringSource;
 	char *pszStringDestination;
@@ -137,7 +137,7 @@ struct tdstNodeInterpret_* fn_p_stCode4FormateTexte(struct HIE_tdstSuperObject_*
 			{
 				if (((p_szStringModif[1] == 'y') || (p_szStringModif[1] == 'Y')) && ((p_szStringModif[2] == 'y') || (p_szStringModif[2] == 'Y')) && ((p_szStringModif[3] == 'y') || (p_szStringModif[3] == 'Y')))
 				{
-					sprintf(szTempString, "%04lu", ulYear);
+					sprintf(szTempString, "%04u", ulYear);
 					p_szStringModif[0] = szTempString[0];
 					p_szStringModif[1] = szTempString[1];
 					p_szStringModif[2] = szTempString[2];
@@ -145,37 +145,37 @@ struct tdstNodeInterpret_* fn_p_stCode4FormateTexte(struct HIE_tdstSuperObject_*
 				}
 				if ((p_szStringModif[1] == 'y') || (p_szStringModif[1] == 'Y'))
 				{
-					sprintf(szTempString, "%04lu", ulYear);
+					sprintf(szTempString, "%04u", ulYear);
 					p_szStringModif[0] = szTempString[2];
 					p_szStringModif[1] = szTempString[3];
 				}
 				else if ((p_szStringModif[1] == 'n') || (p_szStringModif[1] == 'N'))
 				{
-					sprintf(szTempString, "%02lu", ulMounth);
+					sprintf(szTempString, "%02u", ulMounth);
 					p_szStringModif[0] = szTempString[0];
 					p_szStringModif[1] = szTempString[1];
 				}
 				else if ((p_szStringModif[1] == 'd') || (p_szStringModif[1] == 'D'))
 				{
-					sprintf(szTempString, "%02lu", ulDay);
+					sprintf(szTempString, "%02u", ulDay);
 					p_szStringModif[0] = szTempString[0];
 					p_szStringModif[1] = szTempString[1];
 				}
 				else if ((p_szStringModif[1] == 'h') || (p_szStringModif[1] == 'H'))
 				{
-					sprintf(szTempString, "%02lu", ulHour);
+					sprintf(szTempString, "%02u", ulHour);
 					p_szStringModif[0] = szTempString[0];
 					p_szStringModif[1] = szTempString[1];
 				}
 				else if ((p_szStringModif[1] == 'm') || (p_szStringModif[1] == 'M'))
 				{
-					sprintf(szTempString, "%02lu", ulMinute);
+					sprintf(szTempString, "%02u", ulMinute);
 					p_szStringModif[0] = szTempString[0];
 					p_szStringModif[1] = szTempString[1];
 				}
 				else if ((p_szStringModif[1] == 's') || (p_szStringModif[1] == 'S'))
 				{
-					sprintf(szTempString, "%02lu", ulSecond);
+					sprintf(szTempString, "%02u", ulSecond);
 					p_szStringModif[0] = szTempString[0];
 					p_szStringModif[1] = szTempString[1];
 				}
@@ -183,14 +183,14 @@ struct tdstNodeInterpret_* fn_p_stCode4FormateTexte(struct HIE_tdstSuperObject_*
 				{
 					if (((p_szStringModif[1] == 'i') || (p_szStringModif[1] == 'I')) && ((p_szStringModif[2] == 'i') || (p_szStringModif[2] == 'I')))
 					{
-						sprintf(szTempString, "%03lu", ulMilliSecond);
+						sprintf(szTempString, "%03u", ulMilliSecond);
 						p_szStringModif[0] = szTempString[0];
 						p_szStringModif[1] = szTempString[1];
 						p_szStringModif[2] = szTempString[2];
 					}
 					else if ((p_szStringModif[1] == 'i') || (p_szStringModif[1] == 'I'))
 					{
-						sprintf(szTempString, "%02lu", ulMilliSecond);
+						sprintf(szTempString, "%02u", ulMilliSecond);
 						p_szStringModif[0] = szTempString[0];
 						p_szStringModif[1] = szTempString[1];
 					}
@@ -1339,7 +1339,7 @@ struct tdstNodeInterpret_* fn_v_TranslateObjectsLinkedToSpos(struct HIE_tdstSupe
     WP_tdHandleOfGraph hGraph;
     int ulNumberOfWP;
     int nb;
-    long TypeOfWP;
+    int TypeOfWP;
     WP_tdhWayPoint hWP;
     HIE_tdxHandleToSuperObject hPerso;
 
@@ -1423,7 +1423,7 @@ struct tdstNodeInterpret_* fn_v_RotateObjectsLinkedToSpos(struct HIE_tdstSuperOb
     WP_tdHandleOfGraph hGraph;
     int ulNumberOfWP;
     int nb;
-    long TypeOfWP;
+    int TypeOfWP;
     WP_tdhWayPoint hWP;
     HIE_tdxHandleToSuperObject hPerso;
 
@@ -1949,7 +1949,7 @@ struct tdstNodeInterpret_* fn_p_stSubAnimProc(struct HIE_tdstSuperObject_* p_Sup
 {
 	HIE_tdxHandleToSuperObject hNewSuperObjPerso;
 	struct tdstGetSetParam_ stParam;
-	unsigned long ulSubAnimNumber;
+	unsigned int ulSubAnimNumber;
 	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
 
 	fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
@@ -1972,7 +1972,7 @@ struct tdstNodeInterpret_* fn_p_stSubAnimProc(struct HIE_tdstSuperObject_* p_Sup
 	case eProc_StartSubAnimSmooth:
 		{
 			ACP_tdxBool bStop;
-			unsigned long ulLoop;
+			unsigned int ulLoop;
 			M_EvalNextParameter(&stParam);
 			bStop = (unsigned char)(M_GetSetParam_lValue(&stParam) != 0);
 			M_EvalNextParameter(&stParam);
@@ -1984,7 +1984,7 @@ struct tdstNodeInterpret_* fn_p_stSubAnimProc(struct HIE_tdstSuperObject_* p_Sup
 	case eProc_StartSubAnimWithFrame:
 		{
 			ACP_tdxBool bStop;
-			unsigned long ulLoop;
+			unsigned int ulLoop;
 			MTH_tdxReal xFrame;
 			M_EvalNextParameter(&stParam);
 			bStop = (unsigned char)(M_GetSetParam_lValue(&stParam) != 0);
@@ -1998,7 +1998,7 @@ struct tdstNodeInterpret_* fn_p_stSubAnimProc(struct HIE_tdstSuperObject_* p_Sup
 	case eProc_StartSubAnimSmoothWithFrame:
 		{
 			ACP_tdxBool bStop;
-			unsigned long ulLoop;
+			unsigned int ulLoop;
 			MTH_tdxReal xFrame;
 			M_EvalNextParameter(&stParam);
 			bStop = (unsigned char)(M_GetSetParam_lValue(&stParam) != 0);
@@ -2017,7 +2017,7 @@ struct tdstNodeInterpret_* fn_p_stSubAnimProc(struct HIE_tdstSuperObject_* p_Sup
 		break;
 	case eProc_WriteCBSubAnim:
 		{
-			unsigned long ulBitNumber;
+			unsigned int ulBitNumber;
 
 			M_EvalNextParameter(&stParam);
 			ulBitNumber = M_GetSetParam_ulValue(&stParam);

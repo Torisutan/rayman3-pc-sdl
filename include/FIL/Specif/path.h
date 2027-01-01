@@ -20,7 +20,7 @@ struct FIL_tdstWantedName_
 struct FIL_tdstSearch_
 {
     const char *szEnd;              /* the names end with this */
-    unsigned long ulAttrib;
+    unsigned int ulAttrib;
     char **d_szNames;
     int iNbNames;
 };
@@ -40,10 +40,10 @@ ACP_tdxBool FIL_fn_bMakeFolder(const char *szFolder);
 
 ACP_tdxBool FIL_fn_bSetCurrentFolder(const char *szFolder);
 /* without a separator at the end */
-ACP_tdxBool FIL_fn_bGetCurrentFolder(char *szFolder, long lSize);
+ACP_tdxBool FIL_fn_bGetCurrentFolder(char *szFolder, int lSize);
 
 /* adds the names that fit, in order of the alphabet. szPattern: a folder, then "*", "*.*" or "*.ext"; ulAttrib: FIL_C_ulAttrib... */
-void FIL_fn_vSearchInFile(FIL_tdxHandleToFileNameList hFileNameList, const char *szPattern, unsigned long ulAttrib);
+void FIL_fn_vSearchInFile(FIL_tdxHandleToFileNameList hFileNameList, const char *szPattern, unsigned int ulAttrib);
 
 #ifdef __cplusplus
 }

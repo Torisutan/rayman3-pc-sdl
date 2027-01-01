@@ -5,9 +5,9 @@
 
 struct GLI_tdstTexture_;
 
-extern unsigned long GLI_g_ulFrameLength;
+extern unsigned int GLI_g_ulFrameLength;
 
-void GLI_vActivateEffects(unsigned long ulMask, ACP_tdxBool bSet);
+void GLI_vActivateEffects(unsigned int ulMask, ACP_tdxBool bSet);
 void GLI_vInitLightMap(struct GLI_tdstTexture_ *p_stTexture);
 
 struct GLI_tdstMaterial_;

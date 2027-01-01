@@ -572,7 +572,7 @@ void fn_SetState(struct LinkActorType_* p_link, enum LinkState_ eState, int bIni
     fn_StateConstructor(p_link);
 }
 
-void fn_CollisionRayCastLnKProc(struct LinkActorType_* p_link, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode)
+void fn_CollisionRayCastLnKProc(struct LinkActorType_* p_link, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned int ulMode)
 {
     MTH3D_M_vCopyVector(&g_stCollideParameterPoint, p_vPoint);
     MTH3D_M_vCopyVector(&g_stCollideParameterVector, p_vDirection);

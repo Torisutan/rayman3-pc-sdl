@@ -229,7 +229,7 @@ struct AGO2_Part_ *AGO2_vCreatePart(unsigned int ulParticleType, struct AGO_V4D_
     p = &g_pAGO2Parts[g_ulNumberOfAgos2];
     memset(p, 0, sizeof(struct AGO2_Part_));
     p->ulType = 0;
-    p->AnimTime = (long)g_ffFrameTime;
+    p->AnimTime = (int)g_ffFrameTime;
     p->fAnimTimeScale = 1.0f;
     p->ulBaseID = ulParticleType;
     MTH3D_M_vCopyVector(&p->Position, Position); p->Position.xW = 0.0f;      /* FIX(BUGS.md#21) */
@@ -900,8 +900,8 @@ unsigned char AGO2_CreateSerialCameraParticleSnow(unsigned int ulParticleType, s
         RandomValue = AGO2_M_xRand(10.0f, 100.0f);
         RandomValueX = AGO2_M_xRand(-RandomValue, RandomValue);
         RandomValueY = AGO2_M_xRand(-RandomValue, RandomValue);
-        pParticleArray[i].Pads[0] = (long)AGO2_M_xRand(0.2f, 1.2f);
-        pParticleArray[i].Pads[1] = (long)AGO2_M_xRand(-10.0f, 10.0f);
+        pParticleArray[i].Pads[0] = (int)AGO2_M_xRand(0.2f, 1.2f);
+        pParticleArray[i].Pads[1] = (int)AGO2_M_xRand(-10.0f, 10.0f);
         pParticleArray[i].Position.xX = RandomValue * Direction->xX + Position->xX + RandomValueX;
         pParticleArray[i].Position.xY = RandomValue * Direction->xY + RandomValueY + Position->xY;
         pParticleArray[i].Position.xZ = RandomValue * Direction->xZ + Position->xZ + 15.0f;
@@ -963,8 +963,8 @@ void AGO2_ProcessSnowParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(stru
             RandomValueX = AGO2_M_xRand(-RandomValue, RandomValue);
             RandomValueY = AGO2_M_xRand(-RandomValue, RandomValue);
             RandomValueZ = AGO2_M_xRand(-RandomValue, RandomValue);
-            pParticleArray->Pads[0] = (long)AGO2_M_xRand(0.2f, 1.2f);
-            pParticleArray->Pads[1] = (long)AGO2_M_xRand(-10.0f, 10.0f);
+            pParticleArray->Pads[0] = (int)AGO2_M_xRand(0.2f, 1.2f);
+            pParticleArray->Pads[1] = (int)AGO2_M_xRand(-10.0f, 10.0f);
             pParticleArray->Position.xX = RandomValue * AGO_g_CameraDirectionForRain.xX + AGO_g_CameraCoordinatesForRain.xX + RandomValueX;
             pParticleArray->Position.xY = RandomValue * AGO_g_CameraDirectionForRain.xY + AGO_g_CameraCoordinatesForRain.xY + RandomValueY;
             pParticleArray->Position.xZ = RandomValue * AGO_g_CameraDirectionForRain.xZ + AGO_g_CameraCoordinatesForRain.xZ + RandomValueZ;
@@ -1218,8 +1218,8 @@ unsigned char AGO2_CreateBees(unsigned int ulParticleType, struct AGO2_Part_ *p,
         RandomValueX = AGO2_M_xRand(-RandomValue, RandomValue);
         RandomValueY = AGO2_M_xRand(-RandomValue, RandomValue);
         RandomValueZ = AGO2_M_xRand(-RandomValue, RandomValue);
-        pParticleArray[i].Pads[0] = (long)AGO2_M_xRand(-5.0f, 5.0f);
-        pParticleArray[i].Pads[1] = (long)AGO2_M_xRand(-5.0f, 5.0f);
+        pParticleArray[i].Pads[0] = (int)AGO2_M_xRand(-5.0f, 5.0f);
+        pParticleArray[i].Pads[1] = (int)AGO2_M_xRand(-5.0f, 5.0f);
         pParticleArray[i].xTransparency = AGO2_M_xRand(-5.0f, 5.0f);
         pParticleArray[i].Position.xX = Position->xX + RandomValueX;
         pParticleArray[i].Position.xY = Position->xY + RandomValueY;
@@ -1459,8 +1459,8 @@ void AGO2_DisplayFireWall(struct AGO2_Part_ *p)
         Pos.xZ = stStep.xZ * TimeDif + stStart.xZ + 1.0f;
         TimeDif = g_ffFrameTime - (float)p->AnimTime;
         TimeDif = TimeDif * 0.83333331f;
-        TimeDif = TimeDif - (float)(long)TimeDif;
-        CurrentAnim = (long)(TimeDif * 16.0f);
+        TimeDif = TimeDif - (float)(int)TimeDif;
+        CurrentAnim = (int)(TimeDif * 16.0f);
         for (i = 0; i < 10; i++)
         {
             y = CurrentAnim >> 2;
@@ -1514,8 +1514,8 @@ void AGO2_DisplayFireWall2(struct AGO2_Part_ *p)
         Pos.xZ = stStep.xZ * TimeDif + stStart.xZ + 2.0f;
         TimeDif = g_ffFrameTime - (float)p->AnimTime;
         TimeDif = TimeDif * 1.3333334f;
-        TimeDif = TimeDif - (float)(long)TimeDif;
-        CurrentAnim = (long)(TimeDif * 16.0f);
+        TimeDif = TimeDif - (float)(int)TimeDif;
+        CurrentAnim = (int)(TimeDif * 16.0f);
         for (i = 0; i < 30; i++)
         {
             y = CurrentAnim >> 2;

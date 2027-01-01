@@ -21,7 +21,7 @@ const GLI_tdstDriver *GLI_g_p_stDriver = &GLI_g_stDriverGL3;
 
 void GLI_fn_vSelectDriver(const char *szName)
 {
-    unsigned long i;
+    unsigned int i;
 
     for (i = 0; i < SDL_arraysize(gs_a_p_stDrivers); i++)
         if (!SDL_strcasecmp(gs_a_p_stDrivers[i]->szName, szName))
@@ -30,7 +30,7 @@ void GLI_fn_vSelectDriver(const char *szName)
 
 const GLI_tdstDriver *GLI_fn_p_stGetNextDriver(void)
 {
-    unsigned long i;
+    unsigned int i;
 
     for (i = 0; gs_a_p_stDrivers[i] != GLI_g_p_stDriver; i++)
         ;

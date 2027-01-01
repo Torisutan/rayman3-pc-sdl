@@ -425,7 +425,7 @@ struct tdstNodeInterpret_* fn_p_stSetDopplerEffect(struct HIE_tdstSuperObject_* 
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);
 
-    SND_fn_vSetDopplerFactorSound((long)(st_Param.uDummy.uParam.xValue * 65536.0f));
+    SND_fn_vSetDopplerFactorSound((int)(st_Param.uDummy.uParam.xValue * 65536.0f));
     return p_stTree;
 }
 

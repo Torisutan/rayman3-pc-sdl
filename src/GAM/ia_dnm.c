@@ -227,7 +227,7 @@ void __cdecl fn_vMakeCharacterMechanicallyReact(struct HIE_tdstSuperObject_ *p_s
 
 void fn_vMakeCharacterReact(struct HIE_tdstSuperObject_* p_stSuperObj)
 {
-    unsigned long ulCurrentBits;
+    unsigned int ulCurrentBits;
     MS_tdxHandleToStandardGame hStdGame = M_GetMSHandle(p_stSuperObj, StandardGame);
 
     if (!g_InGameMenu2DActivated && fn_otStandardGameGetFamilyType(hStdGame) != C_InvalidObjectType)

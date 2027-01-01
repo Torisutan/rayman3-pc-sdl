@@ -23,7 +23,7 @@ struct GLI_VK_tdstBlock_
     {
         VkDeviceSize ulOffset, ulSize;
     } *d_stFree;                                /* in order, never two that touch */
-    unsigned long ulNbFree, ulMaxFree;
+    unsigned int ulNbFree, ulMaxFree;
 };
 
 struct GLI_VK_tdstUpload_
@@ -53,17 +53,17 @@ struct GLI_VK_tdstSlot_
     VkCommandPool hPool;
     VkCommandBuffer hUploads, hDraws;
     struct GLI_VK_tdstUpload_ *d_stUploads;
-    unsigned long ulNbUploads, ulUpload;
+    unsigned int ulNbUploads, ulUpload;
     struct GLI_VK_tdstGarbage_ *d_stGarbage;
-    unsigned long ulNbGarbage, ulMaxGarbage;
+    unsigned int ulNbGarbage, ulMaxGarbage;
     VkDescriptorPool *d_hSetPools;
-    unsigned long ulNbSetPools, ulNbSets;
+    unsigned int ulNbSetPools, ulNbSets;
     struct
     {
         struct GLI_VK_tdstSetKey_ stKey;
         VkDescriptorSet hSet;
     } a_stKnownSets[C_ulNbKnownSets];
-    unsigned long ulNbKnownSets;
+    unsigned int ulNbKnownSets;
 };
 
 VkCommandBuffer GLI_VK_g_hCommands;
@@ -76,7 +76,7 @@ static VkSemaphore gs_hFinished;                /* counts the submissions done *
 static uint64_t gs_ulFinished;
 
 /* one more at the end of an array; FALSE: no memory, nothing has changed */
-static ACP_tdxBool fn_bGrow(void **p_d_v, unsigned long ulNb, unsigned long ulSize)
+static ACP_tdxBool fn_bGrow(void **p_d_v, unsigned int ulNb, unsigned int ulSize)
 {
     void *d_v = SDL_realloc(*p_d_v, (size_t)ulNb * ulSize);
 
@@ -95,7 +95,7 @@ static VkDeviceSize fn_ulRoundUp(VkDeviceSize ulValue, VkDeviceSize ulStep)
 
 static ACP_tdxBool fn_bTakeRange(struct GLI_VK_tdstBlock_ *p_stBlock, VkDeviceSize ulSize, VkDeviceSize ulStep, struct GLI_VK_tdstMemory_ *p_stMemory)
 {
-    unsigned long i;
+    unsigned int i;
 
     /* taking the middle of a range makes two of it */
     if (p_stBlock->ulNbFree + 1 > p_stBlock->ulMaxFree)
@@ -151,7 +151,7 @@ static void fn_vFreeMemory(const struct GLI_VK_tdstMemory_ *p_stMemory)
 {
     struct GLI_VK_tdstBlock_ *p_stBlock = p_stMemory->p_stBlock;
     struct GLI_VK_tdstRange_ *d_st;
-    unsigned long i;
+    unsigned int i;
     ACP_tdxBool bBefore, bBehind;
 
     if (p_stBlock == NULL)
@@ -249,7 +249,7 @@ static ACP_tdxBool fn_bGetMemory(const VkMemoryRequirements *p_stNeeds, VkMemory
 {
     if (fn_bGetMemoryOfType(p_stNeeds, ulWanted | ulNeeded, p_stMemory) || fn_bGetMemoryOfType(p_stNeeds, ulNeeded, p_stMemory))
         return TRUE;
-    GLI_SHR_fn_vSay("no memory, bytes wanted:", (unsigned long)p_stNeeds->size);
+    GLI_SHR_fn_vSay("no memory, bytes wanted:", (unsigned int)p_stNeeds->size);
     return FALSE;
 }
 
@@ -282,7 +282,7 @@ static VkImageAspectFlags fn_ulGetAspect(VkFormat eFormat)
     return eFormat == GLI_VK_g_eDepthFormat ? VK_IMAGE_ASPECT_DEPTH_BIT | VK_IMAGE_ASPECT_STENCIL_BIT : VK_IMAGE_ASPECT_COLOR_BIT;
 }
 
-VkImageView GLI_VK_fn_hCreateView(VkImage hImage, VkFormat eFormat, unsigned long ulNbLevels, ACP_tdxBool bAlphaIsOne)
+VkImageView GLI_VK_fn_hCreateView(VkImage hImage, VkFormat eFormat, unsigned int ulNbLevels, ACP_tdxBool bAlphaIsOne)
 {
     VkImageViewCreateInfo stInfo = { VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO };
     VkImageView hView;
@@ -298,7 +298,7 @@ VkImageView GLI_VK_fn_hCreateView(VkImage hImage, VkFormat eFormat, unsigned lon
     return M_VK(CreateImageView)(GLI_VK_g_hDevice, &stInfo, NULL, &hView) == VK_SUCCESS ? hView : VK_NULL_HANDLE;
 }
 
-ACP_tdxBool GLI_VK_fn_bCreateImage(struct GLI_VK_tdstImage_ *p_stImage, unsigned long ulWidth, unsigned long ulHeight, unsigned long ulNbLevels, VkFormat eFormat, VkImageUsageFlags ulUsage)
+ACP_tdxBool GLI_VK_fn_bCreateImage(struct GLI_VK_tdstImage_ *p_stImage, unsigned int ulWidth, unsigned int ulHeight, unsigned int ulNbLevels, VkFormat eFormat, VkImageUsageFlags ulUsage)
 {
     VkImageCreateInfo stInfo = { VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO };
     VkMemoryRequirements stNeeds;
@@ -454,7 +454,7 @@ VkCommandBuffer GLI_VK_fn_hGetUploadCommands(void)
 static VkDescriptorSet fn_hCreateSet(VkDescriptorSetLayout hLayout, const struct GLI_VK_tdstSetKey_ *p_stKey)
 {
     struct GLI_VK_tdstSlot_ *p_stSlot = gs_p_stSlot;
-    unsigned long ulPool = p_stSlot->ulNbSets / C_ulNbSetsOfPool, i;
+    unsigned int ulPool = p_stSlot->ulNbSets / C_ulNbSetsOfPool, i;
     VkDescriptorSetAllocateInfo stInfo = { VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO };
     VkDescriptorBufferInfo a2_stBlocks[2];
     VkDescriptorImageInfo a_stTextures[GLI_SHR_C_ulNbStages];
@@ -518,7 +518,7 @@ VkDescriptorSet GLI_VK_fn_hGetDescriptorSet(VkDescriptorSetLayout hLayout, const
     struct GLI_VK_tdstSetKey_ stKey;
     const uint32_t *a_ulKey = (const uint32_t *)&stKey;
     uint32_t ulHash = 2166136261u;
-    unsigned long i;
+    unsigned int i;
 
     memset(&stKey, 0, sizeof(stKey));
     memcpy(stKey.a2_hBlocks, a2_hBlocks, sizeof(stKey.a2_hBlocks));
@@ -558,7 +558,7 @@ static void fn_vWaitFor(uint64_t ulSubmission)
 /* the card has done with everything of the slot */
 static void fn_vEmptySlot(struct GLI_VK_tdstSlot_ *p_stSlot)
 {
-    unsigned long i, ulNb = p_stSlot->ulNbUploads;
+    unsigned int i, ulNb = p_stSlot->ulNbUploads;
 
     for (i = 0; i < p_stSlot->ulNbGarbage; i++)
         fn_vDestroy(&p_stSlot->d_stGarbage[i]);
@@ -684,7 +684,7 @@ ACP_tdxBool GLI_VK_fn_bInitMemory(void)
 /* the card is idle and everything else has been thrown away */
 void GLI_VK_fn_vReleaseMemory(void)
 {
-    unsigned long i, j;
+    unsigned int i, j;
 
     for (i = 0; i < C_ulNbSlots; i++)
     {

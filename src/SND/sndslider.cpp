@@ -1,7 +1,7 @@
 #include "SND/sndclink.hpp"
 #include "SND/sndcJingle.hpp"
 
-extern "C" long __stdcall SND_fn_s32AddVolumeLineSound(void)
+extern "C" int __stdcall SND_fn_s32AddVolumeLineSound(void)
 {
     static int s32_LineId = 0;
     int s32_Answer = -1;
@@ -15,7 +15,7 @@ extern "C" long __stdcall SND_fn_s32AddVolumeLineSound(void)
     return s32_Answer;
 }
 
-extern "C" long __stdcall SND_fn_bRemoveVolumeLineSound(long s32_LineId)
+extern "C" int __stdcall SND_fn_bRemoveVolumeLineSound(int s32_LineId)
 {
     int b_Answer = 0;
     char ch_Buffer[256];
@@ -28,7 +28,7 @@ extern "C" long __stdcall SND_fn_bRemoveVolumeLineSound(long s32_LineId)
     return b_Answer;
 }
 
-extern "C" void SND_fn_vSetVolumeLineSound(long s32_LineId, long s32_VolValue)
+extern "C" void SND_fn_vSetVolumeLineSound(int s32_LineId, int s32_VolValue)
 {
     char ch_Buffer[256];
 
@@ -36,7 +36,7 @@ extern "C" void SND_fn_vSetVolumeLineSound(long s32_LineId, long s32_VolValue)
         fn_bSetVolumeModifier(ch_Buffer, Jingle::fs_uGetVolume(s32_VolValue, s32_LineId));
 }
 
-extern "C" long SND_fn_s32GetVolumeLineSound(long s32_LineId)
+extern "C" int SND_fn_s32GetVolumeLineSound(int s32_LineId)
 {
     int s32_Answer = -1;
     char ch_Buffer[256];

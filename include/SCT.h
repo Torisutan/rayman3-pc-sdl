@@ -13,6 +13,6 @@ struct SECT_tdstSector_;
 extern ACP_tdxBool g_bMirrorOnly;
 extern unsigned char g_ucSCTModuleId;
 
-void GLI_vSetModifierIntensity(long lParam1, long lParam2);
+void GLI_vSetModifierIntensity(int lParam1, int lParam2);
 
 #endif

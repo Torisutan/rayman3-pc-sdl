@@ -70,7 +70,7 @@ struct GLI_tdstMultiMaterial_ {
     unsigned char c_ColorOperator;
     unsigned char c_UVSource;
     unsigned char c_Flags;
-    unsigned long ulTextureProperties;
+    unsigned int ulTextureProperties;
     float a2_fStaticTrans[2];
     float a2_fSpeedTrans[2];
     float a2_fSpeedRot[2];
@@ -79,25 +79,25 @@ struct GLI_tdstMultiMaterial_ {
     float a2_fDynamicRot[2];
     float fScaleU;
     float fScaleV;
-    unsigned long ulSetMaterialFunction;
+    unsigned int ulSetMaterialFunction;
 };
 
 struct GLI_tdstMaterial_ {
-    unsigned long ulMaterialType;
+    unsigned int ulMaterialType;
     struct GEO_tdstColor_ stAmbient;
     struct GEO_tdstColor_ stDiffuse;
     struct GEO_tdstColor_ stSpecular;
     struct GEO_tdstColor_ stColor;
-    unsigned long dwActualRefreshNumber;
+    unsigned int dwActualRefreshNumber;
     struct GLI_tdstAnimatedTextureNode_* p_stFistAnimatedTExtureNode;
     struct GLI_tdstAnimatedTextureNode_* p_stActualAnimatedTExtureNode;
     unsigned short uwNumberOfDisplayNode;
     MTH_tdxReal xActualDisplayTimeSinceStartOfLastTexture;
     unsigned short uwNotUsed;
     unsigned short uwFlags;
-    unsigned long ulCoefChangeCounter;
-    unsigned long ulMultiTextureType;
-    unsigned long ulNbTextureStages;
+    unsigned int ulCoefChangeCounter;
+    unsigned int ulMultiTextureType;
+    unsigned int ulNbTextureStages;
     struct GLI_tdstMultiMaterial_ a_stMultiMaterial[4];
 };
 

@@ -9,27 +9,27 @@
 #include "GLI/Specif/PC_TextureFormat.h"
 
 
-long GLI_lCompressTexturesSizeInX(ACP_tdxHandleOfTexture hTexture, long lFormat)
+int GLI_lCompressTexturesSizeInX(ACP_tdxHandleOfTexture hTexture, int lFormat)
 {
-    long lSizeBefore;
+    int lSizeBefore;
 
     lSizeBefore = GLI_DRV_lGetTextureSize(hTexture, lFormat);
     hTexture->uwWidth >>= 1;
     return lSizeBefore - GLI_DRV_lGetTextureSize(hTexture, lFormat);
 }
 
-long GLI_lCompressTexturesSizeInY(ACP_tdxHandleOfTexture hTexture, long lFormat)
+int GLI_lCompressTexturesSizeInY(ACP_tdxHandleOfTexture hTexture, int lFormat)
 {
-    long lSizeBefore;
+    int lSizeBefore;
 
     lSizeBefore = GLI_DRV_lGetTextureSize(hTexture, lFormat);
     hTexture->uwHeight >>= 1;
     return lSizeBefore - GLI_DRV_lGetTextureSize(hTexture, lFormat);
 }
 
-long GLI_lCompressTextureSize(ACP_tdxHandleOfTexture hTexture, long lFormat)
+int GLI_lCompressTextureSize(ACP_tdxHandleOfTexture hTexture, int lFormat)
 {
-    long lSize;
+    int lSize;
 
     if (hTexture->uwHeight <= 4 || hTexture->uwWidth <= 4)
         return 0;
@@ -40,14 +40,14 @@ long GLI_lCompressTextureSize(ACP_tdxHandleOfTexture hTexture, long lFormat)
     return lSize - GLI_DRV_lGetTextureSize(hTexture, lFormat);
 }
 
-long TEX_lComputeCompression(unsigned char ucChannel)
+int TEX_lComputeCompression(unsigned char ucChannel)
 {
-    long lSize;
-    long lLimit;
-    long lIdx;
-    long lRound;
-    long lCredit;
-    unsigned long ulMaxSize;
+    int lSize;
+    int lLimit;
+    int lIdx;
+    int lRound;
+    int lCredit;
+    unsigned int ulMaxSize;
 
     lSize = GLI_lComputeTexturesSize(ucChannel);
     if (ucChannel == HMU_fn_ucGetLevelNormalMemoryBlock())

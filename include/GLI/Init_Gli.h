@@ -5,6 +5,6 @@ void GLI_vSignalCurrentMemoryChannel(unsigned char ucCurrentChannel);
 
 void GLI_xInitGli(void);
 void GLI_vCloseGli(void);
-long GLI_xIsGliInit(void);
+int GLI_xIsGliInit(void);
 
 #endif

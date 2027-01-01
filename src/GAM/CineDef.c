@@ -119,7 +119,7 @@ void CINE_CheckEndCineActor(CINE_tdxHandleToCineActor hCineActor)
     HIE_tdxHandleToSuperObject hCharacter;
     MS_tdxHandleToDynam hDynam;
     ACP_tdxBool bSubAnimRun;
-    long i;
+    int i;
 
     bEnd = FALSE;
     hCharacter = fn_h_StandardGameGetSuperObject(hCineActor->p_stActor->h_StandardGame);
@@ -294,7 +294,7 @@ void fn_vLaunchEngineCinematics(CINE_tdxHandleToCine hCine)
     MS_tdxHandleTo3dData h_Current3dData;
     MS_tdxHandleToStandardGame hStdGame;
     MS_tdxHandleToDynam hDynam;
-    unsigned long ulCurrentBits;
+    unsigned int ulCurrentBits;
 
     if (CINE_bCheckEndAllActors(hCine))
         return;
@@ -378,7 +378,7 @@ void fn_vStopEngineCinematics(CINE_tdxHandleToCine hCine)
     struct AI_tdstMind_* p_stMind;
     tdxHandleToSubAnimInUse hNextSubAnimInUse;
     tdxHandleToSubAnimInUse hSubAnimInUse;
-    long i;
+    int i;
 
     if (!CINE_bCheckEndAllActors(hCine))
         return;

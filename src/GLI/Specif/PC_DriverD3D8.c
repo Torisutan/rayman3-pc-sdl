@@ -10,12 +10,12 @@
 #include "RM3/Specif/PC_gameitf.h"
 
 static HWND gs_hWindow;
-static unsigned long gs_ulAdapter;
+static unsigned int gs_ulAdapter;
 static IDirect3D8 *gs_p_stD3D;
 static IDirect3DDevice8 *gs_p_stDevice;
 static IDirect3DSurface8 *gs_p_stBackBuffer;
 
-static long fn_lGetBitsPerPixel(D3DFORMAT eFormat)
+static int fn_lGetBitsPerPixel(D3DFORMAT eFormat)
 {
     if (eFormat == D3DFMT_X1R5G5B5 || eFormat == D3DFMT_R5G6B5)
         return 16;
@@ -90,7 +90,7 @@ static ACP_tdxBool fn_bCreateDevice(struct GLI_tdstDriverDevice_ *p_stDevice)
 /* until nothing holds them any more: full screen can only begin again when the old device is really gone */
 static void fn_vReleaseDevice(void)
 {
-    unsigned long ulNbLeft;
+    unsigned int ulNbLeft;
 
     if (gs_p_stDevice != NULL)
     {
@@ -99,7 +99,7 @@ static void fn_vReleaseDevice(void)
         gs_p_stBackBuffer = NULL;
         ulNbLeft = gs_p_stDevice->lpVtbl->Release(gs_p_stDevice);
         if (ulNbLeft != 0)
-            SDL_LogWarn(SDL_LOG_CATEGORY_RENDER, "Direct3D: %lu textures and buffers were never released", ulNbLeft);
+            SDL_LogWarn(SDL_LOG_CATEGORY_RENDER, "Direct3D: %u textures and buffers were never released", ulNbLeft);
         while (ulNbLeft != 0)
             ulNbLeft = gs_p_stDevice->lpVtbl->Release(gs_p_stDevice);
         gs_p_stDevice = NULL;
@@ -112,7 +112,7 @@ static void fn_vReleaseDevice(void)
 
 static void fn_vGetCaps(struct GLI_tdstDriverCaps_ *p_stCaps)
 {
-    const unsigned long ulAddSignedAndSubtract = D3DTEXOPCAPS_ADDSIGNED | D3DTEXOPCAPS_SUBTRACT;
+    const unsigned int ulAddSignedAndSubtract = D3DTEXOPCAPS_ADDSIGNED | D3DTEXOPCAPS_SUBTRACT;
     D3DDISPLAYMODE stMode;
     D3DCAPS8 stCaps;
 
@@ -127,7 +127,7 @@ static void fn_vGetCaps(struct GLI_tdstDriverCaps_ *p_stCaps)
     p_stCaps->bCanAddSignedAndSubtract = (stCaps.TextureOpCaps & ulAddSignedAndSubtract) == ulAddSignedAndSubtract;
 }
 
-static void fn_vClear(unsigned long ulClear, unsigned long ulColor, MTH_tdxReal xZ, unsigned long ulStencil)
+static void fn_vClear(unsigned int ulClear, unsigned int ulColor, MTH_tdxReal xZ, unsigned int ulStencil)
 {
     gs_p_stDevice->lpVtbl->Clear(gs_p_stDevice, 0, NULL, ulClear, ulColor, xZ, ulStencil);
 }
@@ -139,18 +139,18 @@ static void fn_vShowPicture(void)
     gs_p_stDevice->lpVtbl->BeginScene(gs_p_stDevice);
 }
 
-static void fn_vSetRenderState(enum GLI_tdeRenderState_ eState, unsigned long ulValue)
+static void fn_vSetRenderState(enum GLI_tdeRenderState_ eState, unsigned int ulValue)
 {
     gs_p_stDevice->lpVtbl->SetRenderState(gs_p_stDevice, eState, ulValue);
 }
 
-static void fn_vSetStageState(unsigned long ulStage, enum GLI_tdeStageState_ eState, unsigned long ulValue)
+static void fn_vSetStageState(unsigned int ulStage, enum GLI_tdeStageState_ eState, unsigned int ulValue)
 {
     gs_p_stDevice->lpVtbl->SetTextureStageState(gs_p_stDevice, ulStage, eState, ulValue);
 }
 
 /* the structures of the table are Direct3D's with other names */
-static void fn_vSetTransform(unsigned long eTransform, const struct GLI_tdstMatrix_ *p_stMatrix)
+static void fn_vSetTransform(unsigned int eTransform, const struct GLI_tdstMatrix_ *p_stMatrix)
 {
     gs_p_stDevice->lpVtbl->SetTransform(gs_p_stDevice, eTransform, (const D3DMATRIX *)p_stMatrix);
 }
@@ -160,17 +160,17 @@ static void fn_vSetMaterial(const struct GLI_tdstDriverMaterial_ *p_stMaterial)
     gs_p_stDevice->lpVtbl->SetMaterial(gs_p_stDevice, (const D3DMATERIAL8 *)p_stMaterial);
 }
 
-static void fn_vSetLight(unsigned long ulLight, const struct GLI_tdstDriverLight_ *p_stLight)
+static void fn_vSetLight(unsigned int ulLight, const struct GLI_tdstDriverLight_ *p_stLight)
 {
     gs_p_stDevice->lpVtbl->SetLight(gs_p_stDevice, ulLight, (const D3DLIGHT8 *)p_stLight);
 }
 
-static void fn_vEnableLight(unsigned long ulLight, ACP_tdxBool bOn)
+static void fn_vEnableLight(unsigned int ulLight, ACP_tdxBool bOn)
 {
     gs_p_stDevice->lpVtbl->LightEnable(gs_p_stDevice, ulLight, bOn);
 }
 
-static void fn_vSetViewport(unsigned long ulLeft, unsigned long ulTop, unsigned long ulWidth, unsigned long ulHeight)
+static void fn_vSetViewport(unsigned int ulLeft, unsigned int ulTop, unsigned int ulWidth, unsigned int ulHeight)
 {
     D3DVIEWPORT8 stViewport;
 
@@ -203,7 +203,7 @@ static ACP_tdxBool fn_bIsTextureFormatSupported(enum GLI_tdeTextureFormat_ eForm
     return gs_p_stD3D->lpVtbl->CheckDeviceFormat(gs_p_stD3D, gs_ulAdapter, D3DDEVTYPE_HAL, D3DFMT_X8R8G8B8, 0, D3DRTYPE_TEXTURE, (D3DFORMAT)eFormat) == 0;
 }
 
-static struct GLI_tdstDriverTexture_ *fn_p_stCreateTexture(unsigned long ulWidth, unsigned long ulHeight, unsigned long ulNbLevels, enum GLI_tdeTextureFormat_ eFormat)
+static struct GLI_tdstDriverTexture_ *fn_p_stCreateTexture(unsigned int ulWidth, unsigned int ulHeight, unsigned int ulNbLevels, enum GLI_tdeTextureFormat_ eFormat)
 {
     IDirect3DTexture8 *p_stTexture = NULL;
     HRESULT hr = gs_p_stDevice->lpVtbl->CreateTexture(gs_p_stDevice, ulWidth, ulHeight, ulNbLevels, 0, (D3DFORMAT)eFormat, D3DPOOL_MANAGED, &p_stTexture);
@@ -227,7 +227,7 @@ static void fn_vReleaseTexture(struct GLI_tdstDriverTexture_ *p_stTexture)
     fn_p_stD3D(p_stTexture)->lpVtbl->Release(fn_p_stD3D(p_stTexture));
 }
 
-static struct GLI_tdstDriverTexture_ *fn_p_stCreateRenderTexture(unsigned long ulWidth, unsigned long ulHeight)
+static struct GLI_tdstDriverTexture_ *fn_p_stCreateRenderTexture(unsigned int ulWidth, unsigned int ulHeight)
 {
     HRESULT hr = gs_p_stDevice->lpVtbl->CreateTexture(gs_p_stDevice, ulWidth, ulHeight, 1, D3DUSAGE_RENDERTARGET, (D3DFORMAT)fn_eGetScreenFormat(), D3DPOOL_DEFAULT, &gs_p_stRenderTexture);
 
@@ -244,7 +244,7 @@ static struct GLI_tdstDriverTexture_ *fn_p_stCreateRenderTexture(unsigned long u
     return NULL;
 }
 
-static struct GLI_tdstDriverTexture_ *fn_p_stLoadTextureFromFile(const char *p_szFileName, unsigned long *p_ulWidth, unsigned long *p_ulHeight)
+static struct GLI_tdstDriverTexture_ *fn_p_stLoadTextureFromFile(const char *p_szFileName, unsigned int *p_ulWidth, unsigned int *p_ulHeight)
 {
     IDirect3DTexture8 *p_stTexture = NULL;
     D3DSURFACE_DESC stDesc;
@@ -257,7 +257,7 @@ static struct GLI_tdstDriverTexture_ *fn_p_stLoadTextureFromFile(const char *p_s
     return (struct GLI_tdstDriverTexture_ *)p_stTexture;
 }
 
-static void fn_vCopyInTexture(struct GLI_tdstDriverTexture_ *p_stTexture, unsigned long ulLevel, const void *p_vPixels, unsigned long ulPitch, enum GLI_tdeTextureFormat_ eFormat)
+static void fn_vCopyInTexture(struct GLI_tdstDriverTexture_ *p_stTexture, unsigned int ulLevel, const void *p_vPixels, unsigned int ulPitch, enum GLI_tdeTextureFormat_ eFormat)
 {
     IDirect3DSurface8 *p_stSurface;
     D3DSURFACE_DESC stDesc;
@@ -273,7 +273,7 @@ static void fn_vCopyInTexture(struct GLI_tdstDriverTexture_ *p_stTexture, unsign
     p_stSurface->lpVtbl->Release(p_stSurface);
 }
 
-static void *fn_p_vLockTexture(struct GLI_tdstDriverTexture_ *p_stTexture, long *p_lPitch)
+static void *fn_p_vLockTexture(struct GLI_tdstDriverTexture_ *p_stTexture, int *p_lPitch)
 {
     D3DLOCKED_RECT stRect;
 
@@ -288,18 +288,18 @@ static void fn_vUnlockTexture(struct GLI_tdstDriverTexture_ *p_stTexture)
     fn_p_stD3D(p_stTexture)->lpVtbl->UnlockRect(fn_p_stD3D(p_stTexture), 0);
 }
 
-static void fn_vSetTexture(unsigned long ulStage, struct GLI_tdstDriverTexture_ *p_stTexture)
+static void fn_vSetTexture(unsigned int ulStage, struct GLI_tdstDriverTexture_ *p_stTexture)
 {
     gs_p_stDevice->lpVtbl->SetTexture(gs_p_stDevice, ulStage, fn_p_stD3D(p_stTexture));
 }
 
 /* Direct3D has the alpha in peFlags */
-static void fn_vSetPalette(unsigned long ulPalette, const struct GLI_tdstPaletteColor_ *a_stColors)
+static void fn_vSetPalette(unsigned int ulPalette, const struct GLI_tdstPaletteColor_ *a_stColors)
 {
     gs_p_stDevice->lpVtbl->SetPaletteEntries(gs_p_stDevice, ulPalette, (const PALETTEENTRY *)a_stColors);
 }
 
-static void fn_vSelectPalette(unsigned long ulPalette)
+static void fn_vSelectPalette(unsigned int ulPalette)
 {
     gs_p_stDevice->lpVtbl->SetCurrentTexturePalette(gs_p_stDevice, ulPalette);
 }
@@ -328,7 +328,7 @@ static void fn_vEndRenderInTexture(void)
     gs_p_stDevice->lpVtbl->BeginScene(gs_p_stDevice);
 }
 
-static void fn_vDrawPicture(const struct GLI_tdstPicture_ *p_stPicture, long lLeft, long lTop, long lRight, long lBottom)
+static void fn_vDrawPicture(const struct GLI_tdstPicture_ *p_stPicture, int lLeft, int lTop, int lRight, int lBottom)
 {
     RECT stSource, stDest;
 
@@ -342,8 +342,8 @@ static void fn_vDrawPicture(const struct GLI_tdstPicture_ *p_stPicture, long lLe
 static ACP_tdxBool fn_bCopySurfaceToPicture(IDirect3DSurface8 *p_stSurface, const RECT *p_stRect, struct GLI_tdstPicture_ *p_stPicture)
 {
     D3DLOCKED_RECT stLockedRect;
-    unsigned long ulPitch = p_stPicture->ulWidth * p_stPicture->ucBitsPerPixel / 8;
-    unsigned long i;
+    unsigned int ulPitch = p_stPicture->ulWidth * p_stPicture->ucBitsPerPixel / 8;
+    unsigned int i;
 
     if (FAILED(p_stSurface->lpVtbl->LockRect(p_stSurface, &stLockedRect, p_stRect, D3DLOCK_READONLY)))
         return FALSE;
@@ -353,7 +353,7 @@ static ACP_tdxBool fn_bCopySurfaceToPicture(IDirect3DSurface8 *p_stSurface, cons
     return TRUE;
 }
 
-static ACP_tdxBool fn_bReadDrawnPicture(struct GLI_tdstPicture_ *p_stPicture, long lLeft, long lTop, long lRight, long lBottom)
+static ACP_tdxBool fn_bReadDrawnPicture(struct GLI_tdstPicture_ *p_stPicture, int lLeft, int lTop, int lRight, int lBottom)
 {
     IDirect3DSurface8 *p_stSurface;
     D3DSURFACE_DESC stDesc;
@@ -364,7 +364,7 @@ static ACP_tdxBool fn_bReadDrawnPicture(struct GLI_tdstPicture_ *p_stPicture, lo
         return FALSE;
     gs_p_stBackBuffer->lpVtbl->GetDesc(gs_p_stBackBuffer, &stDesc);
     SetRect(&stDest, lLeft, lTop, lRight, lBottom);
-    bSameSize = lRight - lLeft == (long)stDesc.Width && lBottom - lTop == (long)stDesc.Height;
+    bSameSize = lRight - lLeft == (int)stDesc.Width && lBottom - lTop == (int)stDesc.Height;
     D3DXLoadSurfaceFromSurface(p_stSurface, NULL, &stDest, gs_p_stBackBuffer, NULL, NULL, bSameSize ? D3DX_FILTER_LINEAR : D3DX_DEFAULT, 0);
     bDone = fn_bCopySurfaceToPicture(p_stSurface, NULL, p_stPicture);
     p_stSurface->lpVtbl->Release(p_stSurface);
@@ -408,10 +408,10 @@ static struct GLI_tdstPicture_ *fn_p_stGetShownPicture(void)
 /* the buffer of the table is Direct3D's own. The interfaces of both kinds have the same entries in the same order. */
 #define fn_p_stBuffer(p_stBuffer) ((IDirect3DVertexBuffer8 *)(p_stBuffer))
 
-static struct GLI_tdstDriverBuffer_ *fn_p_stCreateVertexBuffer(unsigned long ulSize, unsigned long ulFormat, ACP_tdxBool bCanBeRead)
+static struct GLI_tdstDriverBuffer_ *fn_p_stCreateVertexBuffer(unsigned int ulSize, unsigned int ulFormat, ACP_tdxBool bCanBeRead)
 {
     IDirect3DVertexBuffer8 *p_stBuffer;
-    unsigned long ulUsage = D3DUSAGE_DYNAMIC;
+    unsigned int ulUsage = D3DUSAGE_DYNAMIC;
     HRESULT hr;
 
     if (!GLI_bIsTnL())
@@ -424,10 +424,10 @@ static struct GLI_tdstDriverBuffer_ *fn_p_stCreateVertexBuffer(unsigned long ulS
     return (struct GLI_tdstDriverBuffer_ *)p_stBuffer;
 }
 
-static struct GLI_tdstDriverBuffer_ *fn_p_stCreateIndexBuffer(unsigned long ulSize, ACP_tdxBool bCanBeRead)
+static struct GLI_tdstDriverBuffer_ *fn_p_stCreateIndexBuffer(unsigned int ulSize, ACP_tdxBool bCanBeRead)
 {
     IDirect3DIndexBuffer8 *p_stBuffer;
-    unsigned long ulUsage = D3DUSAGE_WRITEONLY;
+    unsigned int ulUsage = D3DUSAGE_WRITEONLY;
     HRESULT hr;
 
     if (bCanBeRead)
@@ -447,14 +447,14 @@ static void fn_vReleaseBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer)
     fn_p_stBuffer(p_stBuffer)->lpVtbl->Release(fn_p_stBuffer(p_stBuffer));
 }
 
-static unsigned long fn_ulGetBufferSize(struct GLI_tdstDriverBuffer_ *p_stBuffer)
+static unsigned int fn_ulGetBufferSize(struct GLI_tdstDriverBuffer_ *p_stBuffer)
 {
     D3DVERTEXBUFFER_DESC stDesc;        /* that of indices is the same without its end */
 
     return SUCCEEDED(fn_p_stBuffer(p_stBuffer)->lpVtbl->GetDesc(fn_p_stBuffer(p_stBuffer), &stDesc)) ? stDesc.Size : 0;
 }
 
-static void *fn_p_vLockBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned long ulOffset, unsigned long ulSize, enum GLI_tdeLock_ eLock)
+static void *fn_p_vLockBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned int ulOffset, unsigned int ulSize, enum GLI_tdeLock_ eLock)
 {
     BYTE *p_ucData;
 
@@ -477,10 +477,10 @@ static ACP_tdxBool fn_bUnlockBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer)
 #define C_ulRegisterFloat3 2
 #define C_ulRegisterColorBytes 4
 
-static unsigned long fn_ulCreateVertexFormat(unsigned long ulFormat)
+static unsigned int fn_ulCreateVertexFormat(unsigned int ulFormat)
 {
     DWORD a16_ulDeclaration[16], *p_ulNext = a16_ulDeclaration, ulFormatOfDevice;
-    unsigned long i, ulNbTexCoords = (ulFormat & GLI_C_ulVertexTexCountMask) >> GLI_C_ulVertexTexCountShift;
+    unsigned int i, ulNbTexCoords = (ulFormat & GLI_C_ulVertexTexCountMask) >> GLI_C_ulVertexTexCountShift;
     HRESULT hr;
 
     *p_ulNext++ = D3DVSD_STREAM(0);
@@ -507,32 +507,32 @@ static unsigned long fn_ulCreateVertexFormat(unsigned long ulFormat)
     return ulFormatOfDevice;
 }
 
-static void fn_vDeleteVertexFormat(unsigned long ulFormat)
+static void fn_vDeleteVertexFormat(unsigned int ulFormat)
 {
     gs_p_stDevice->lpVtbl->DeleteVertexShader(gs_p_stDevice, ulFormat);
 }
 
-static void fn_vSetVertexFormat(unsigned long ulFormat)
+static void fn_vSetVertexFormat(unsigned int ulFormat)
 {
     gs_p_stDevice->lpVtbl->SetVertexShader(gs_p_stDevice, ulFormat);
 }
 
-static void fn_vSetVertexStream(unsigned long ulStream, struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned long ulVertexSize)
+static void fn_vSetVertexStream(unsigned int ulStream, struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned int ulVertexSize)
 {
     gs_p_stDevice->lpVtbl->SetStreamSource(gs_p_stDevice, ulStream, fn_p_stBuffer(p_stBuffer), ulVertexSize);
 }
 
-static void fn_vSetIndices(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned long ulFirstVertex)
+static void fn_vSetIndices(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned int ulFirstVertex)
 {
     gs_p_stDevice->lpVtbl->SetIndices(gs_p_stDevice, (IDirect3DIndexBuffer8 *)p_stBuffer, ulFirstVertex);
 }
 
-static void fn_vDrawPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned long ulFirstVertex, unsigned long ulNbPrimitives)
+static void fn_vDrawPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned int ulFirstVertex, unsigned int ulNbPrimitives)
 {
     gs_p_stDevice->lpVtbl->DrawPrimitive(gs_p_stDevice, (D3DPRIMITIVETYPE)ePrimitive, ulFirstVertex, ulNbPrimitives);
 }
 
-static void fn_vDrawIndexedPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned long ulNbVertices, unsigned long ulFirstIndex, unsigned long ulNbPrimitives)
+static void fn_vDrawIndexedPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned int ulNbVertices, unsigned int ulFirstIndex, unsigned int ulNbPrimitives)
 {
     gs_p_stDevice->lpVtbl->DrawIndexedPrimitive(gs_p_stDevice, (D3DPRIMITIVETYPE)ePrimitive, 0, ulNbVertices, ulFirstIndex, ulNbPrimitives);
 }

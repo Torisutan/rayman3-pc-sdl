@@ -13,7 +13,7 @@ using namespace usnd;
 #define C_lSilence        (-10000)
 
 /* hundredths of a decibel */
-static const long gs_a128_lVolume[128] =
+static const int gs_a128_lVolume[128] =
 {
     -10000, -4216, -3632, -3284, -3035, -2841, -2682, -2547, -2431, -2327, -2235, -2152,
     -2075, -2005, -1940, -1880, -1823, -1770, -1720, -1672, -1627, -1584, -1543, -1504,
@@ -27,7 +27,7 @@ static const long gs_a128_lVolume[128] =
     -143, -135, -127, -119, -111, -103, -95, -87, -80, -72, -65, -57,
     -50, -43, -35, -28, -21, -14, -7, 0
 };
-static const long gs_a129_lPan[129] =
+static const int gs_a129_lPan[129] =
 {
     -9999, -8801, -7414, -6603, -6027, -5580, -5214, -4904, -4636, -4398, -4186, -3993,
     -3817, -3654, -3503, -3362, -3230, -3105, -2987, -2875, -2769, -2667, -2569, -2476,
@@ -47,7 +47,7 @@ static SDL_AudioStream *gs_p_stStream = NULL;
 static sSoundBuffer    *gs_p_stFirst = NULL;
 static unsigned int     gs_uiFrequency = 44100;
 
-static float fn_fGain(long lHundredths)
+static float fn_fGain(int lHundredths)
 {
     return lHundredths <= C_lSilence ? 0.0f : SDL_powf(10.0f, lHundredths / 2000.0f);
 }

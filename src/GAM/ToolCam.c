@@ -19,14 +19,14 @@
 #include "PLD.h"
 #include "VID.h"
 
-struct tdstViewportManagement_ *CAM_fn_p_stGetViewPortManagement(long lViewport)
+struct tdstViewportManagement_ *CAM_fn_p_stGetViewPortManagement(int lViewport)
 {
     if (lViewport > 4 || lViewport < 0)
         return NULL;
     return &g_stEngineStructure.a_hViewportArray[lViewport];
 }
 
-HIE_tdxHandleToSuperObject __cdecl CAM_fn_hGetActiveCamera(long _lViewportNumber)
+HIE_tdxHandleToSuperObject __cdecl CAM_fn_hGetActiveCamera(int _lViewportNumber)
 {
 	tdxHandleToViewportManagement hViewport;
 
@@ -34,7 +34,7 @@ HIE_tdxHandleToSuperObject __cdecl CAM_fn_hGetActiveCamera(long _lViewportNumber
 	return (hViewport->hCamera);
 }
 
-void __cdecl CAM_fn_vAssignCameraToAViewport(long _lViewportNumber, void *_hCamera)
+void __cdecl CAM_fn_vAssignCameraToAViewport(int _lViewportNumber, void *_hCamera)
 {
 	tdxHandleToViewportManagement hViewport;
 
@@ -45,7 +45,7 @@ void __cdecl CAM_fn_vAssignCameraToAViewport(long _lViewportNumber, void *_hCame
 
 void CAM_fn_vReInitCameras(void)
 {
-    long i;
+    int i;
     struct tdstNodeCamera_* p_stNodeCamera;
     struct tdstNodeCamera_* p_stNextNodeCamera;
     struct tdstViewportManagement_ *p_stViewport;
@@ -112,7 +112,7 @@ ACP_tdxBool CAM_fn_bSuperObjectIsACamera(HIE_tdxHandleToSuperObject _h_SprObj)
     }
 }
 
-void CAM_fn_vActualizeAViewport(long _lViewport)
+void CAM_fn_vActualizeAViewport(int _lViewport)
 {
     struct tdstViewportManagement_ *p_stViewport;
     HIE_tdxHandleToSuperObject hCamera;
@@ -181,7 +181,7 @@ void CAM_fn_vCameraManagement(void)
     MS_tdxHandleToInternalCineinfo hIntCineinfo;
     HIE_tdxHandleToSuperObject hCamera;
     struct tdstNodeCamera_* p_stNodeCamera;
-    long i;
+    int i;
     struct tdstViewportManagement_ *p_stViewport;
 
     if (g_DEMO_KeybTest != 2)

@@ -163,9 +163,9 @@ MTH_tdxReal MEC_fn_xGetRebound(struct DNM_stDynamics* p_stDynamic, struct DNM_st
     return xRebound;
 }
 
-void __cdecl MEC_fn_vComputeCollisionTranslation ( long lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct MTH3D_tdstVector_ *p_stMove )
+void __cdecl MEC_fn_vComputeCollisionTranslation ( int lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct MTH3D_tdstVector_ *p_stMove )
 {
-	long lCounter;
+	int lCounter;
 	MTH_tdxReal xRate;
 	struct DNM_stMecObstacle *p_stTmpObstacle;
 	struct MTH3D_tdstVector_ stVector;
@@ -196,10 +196,10 @@ void __cdecl MEC_fn_vComputeCollisionTranslation ( long lObstacle, struct DNM_st
 	}
 }
 
-void MEC_fn_vDeleteWallEdge (long lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stDynamics *p_stDynamic)
+void MEC_fn_vDeleteWallEdge (int lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stDynamics *p_stDynamic)
 {
-	long lCounter;
-	long lCounter1;
+	int lCounter;
+	int lCounter1;
 	struct DNM_stMecObstacle *p_stTmpObstacle;
 	struct DNM_stMecObstacle *p_stTmpObstacle1;
 	struct MTH3D_tdstVector_ stVector;
@@ -243,9 +243,9 @@ void MEC_fn_vDeleteWallEdge (long lObstacle, struct DNM_stMecObstacle *p_stObsta
 	}
 }
 
-void __cdecl MEC_fn_vDeleteUnderGroundWall ( long lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stDynamics *p_stDynamic, struct DNM_stMecObstacle *p_stGroundObstacle )
+void __cdecl MEC_fn_vDeleteUnderGroundWall ( int lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stDynamics *p_stDynamic, struct DNM_stMecObstacle *p_stGroundObstacle )
 {
-	long lCounter;
+	int lCounter;
 	struct DNM_stMecObstacle *p_stTmpObstacle, *p_stGroundEdge;
 	struct MTH3D_tdstVector_ *p_stNormal;
 	struct MTH3D_tdstVector_ stContact, stVector;
@@ -444,12 +444,12 @@ unsigned char MEC_fn_EdgeAnalysisForCliff(struct DNM_stDynamics* p_stDynamic, in
 
 struct DNM_stMecObstacle * __cdecl MEC_fn_pSelectGround (
 	struct DNM_stDynamics    *p_stDynamic,
-	long                 lObstacle,
+	int                 lObstacle,
 	struct DNM_stMecObstacle *p_stObstacle,
 	struct MTH3D_tdstVector_    *p_stMove,
 	ACP_tdxBool         *bFirstGround )
 {
-	long lCounter;
+	int lCounter;
 	struct DNM_stMecObstacle *p_stTmpObstacle;
 	struct MTH3D_tdstVector_ stVector;
 	struct DNM_stMecObstacle *p_stGroundObstacle = NULL;
@@ -503,9 +503,9 @@ struct DNM_stMecObstacle * __cdecl MEC_fn_pSelectGround (
 	return p_stGroundObstacle;
 }
 
-ACP_tdxBool MEC_fn_bDetectStep ( struct DNM_stDynamics *p_stDynamic, long lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stMecObstacle *p_stGroundObstacle, struct MTH3D_tdstVector_* p_stMoveDirection )
+ACP_tdxBool MEC_fn_bDetectStep ( struct DNM_stDynamics *p_stDynamic, int lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stMecObstacle *p_stGroundObstacle, struct MTH3D_tdstVector_* p_stMoveDirection )
 {
-	long lCounter;
+	int lCounter;
 	ACP_tdxBool bStep = FALSE;
 	ACP_tdxBool bStepCandidate = FALSE;
 	ACP_tdxBool bFindGround = FALSE;
@@ -603,7 +603,7 @@ void __cdecl MEC_fn_vTranslateMatrixOn (struct DNM_stDynamics *p_stDynamic, stru
 	POS_tdxHandleToPosition hCurrentMatrix, hPreviousMatrix;
 	struct MTH3D_tdstVector_ *p_stCurrentVector, *p_stPreviousVector;
 	struct MTH3D_tdstVector_ stVector;
-	long lx, ly, lz;
+	int lx, ly, lz;
 
 	hCurrentMatrix = DNM_M_p_stDynamicsGetCurrentMatrix (p_stDynamic);
 	hPreviousMatrix = DNM_M_p_stDynamicsGetPreviousMatrix (p_stDynamic);
@@ -663,11 +663,11 @@ void MEC_fn_vAdjustSpeed (struct DNM_stDynamics* p_stDynamic, MTH_tdxReal xDT)
 
 float MEC_fn_vRoundReal(MTH_tdxReal xReal, MTH_tdxReal xEpsilon)
 {
-    long lValue;
+    int lValue;
     MTH_tdxReal xValue;
 
     xValue = xReal / xEpsilon;
-    lValue = (long)xValue;
+    lValue = (int)xValue;
     xReal = (float)lValue;
     return xReal * xEpsilon;
 }
@@ -705,10 +705,10 @@ MTH_tdxReal MEC_fn_xConvertScale ( MTH_tdxReal xValue, ACP_tdxBool _bFrameComp )
 	return xTmpValue;
 }
 
-void __cdecl MEC_fn_vDeleteOnGroundBackFace ( long lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stDynamics *p_stDynamic, struct MTH3D_tdstVector_ *p_stVector, struct DNM_stMecObstacle *p_stGroundObstacle )
+void __cdecl MEC_fn_vDeleteOnGroundBackFace ( int lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stDynamics *p_stDynamic, struct MTH3D_tdstVector_ *p_stVector, struct DNM_stMecObstacle *p_stGroundObstacle )
 {
 	struct MTH3D_tdstVector_ stVector, stAdjustVector;
-	long lCounter;
+	int lCounter;
 	MTH_tdxReal xDotProd;
 	struct DNM_stMecObstacle *p_stCurrentObstacle;
 
@@ -748,9 +748,9 @@ void __cdecl MEC_fn_vDeleteOnGroundBackFace ( long lObstacle, struct DNM_stMecOb
 	}
 }
 
-void __cdecl MEC_fn_vDeleteGiBackFace ( long lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stDynamics *p_stDynamic, struct MTH3D_tdstVector_ *p_stVector )
+void __cdecl MEC_fn_vDeleteGiBackFace ( int lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stDynamics *p_stDynamic, struct MTH3D_tdstVector_ *p_stVector )
 {
-	long lCounter;
+	int lCounter;
 	MTH_tdxReal xDotProd;
 	struct MTH3D_tdstVector_ stVerticalVector;
 
@@ -783,9 +783,9 @@ void __cdecl MEC_fn_vDeleteGiBackFace ( long lObstacle, struct DNM_stMecObstacle
 	}
 }
 
-void __cdecl MEC_fn_vDeleteClimbBackFace ( long lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stDynamics *p_stDynamic, struct MTH3D_tdstVector_ *p_stVector )
+void __cdecl MEC_fn_vDeleteClimbBackFace ( int lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stDynamics *p_stDynamic, struct MTH3D_tdstVector_ *p_stVector )
 {
-	long lCounter;
+	int lCounter;
 	MTH_tdxReal xDotProd;
 
 	for (lCounter=0; lCounter<lObstacle; lCounter++)
@@ -824,10 +824,10 @@ void __cdecl MEC_fn_vDeleteClimbBackFace ( long lObstacle, struct DNM_stMecObsta
 	}
 }
 
-void MEC_fn_vDeleteBaseBackFace(long lObstacle, struct DNM_stMecObstacle* p_stObstacle, struct DNM_stDynamics* p_stDynamic)
+void MEC_fn_vDeleteBaseBackFace(int lObstacle, struct DNM_stMecObstacle* p_stObstacle, struct DNM_stDynamics* p_stDynamic)
 {
 	struct MTH3D_tdstVector_ stVector, stTmp;
-	long lCounter;
+	int lCounter;
 	MTH_tdxReal xDotProd;
 
 	for (lCounter = 0; lCounter < lObstacle; lCounter++)
@@ -872,9 +872,9 @@ void MEC_fn_vDeleteBaseBackFace(long lObstacle, struct DNM_stMecObstacle* p_stOb
 	}
 }
 
-void __cdecl MEC_fn_vDeleteNoCollidedGroundFace ( long lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stDynamics *p_stDynamic )
+void __cdecl MEC_fn_vDeleteNoCollidedGroundFace ( int lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stDynamics *p_stDynamic )
 {
-	long lCounter;
+	int lCounter;
 	struct DNM_stMecObstacle *p_stCurrentObstacle;
 
 	for (lCounter = 0; lCounter < lObstacle; lCounter++)
@@ -892,9 +892,9 @@ void __cdecl MEC_fn_vDeleteNoCollidedGroundFace ( long lObstacle, struct DNM_stM
 	}
 }
 
-void __cdecl MEC_fn_vDeleteHangingObstacle ( long lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stDynamics *p_stDynamic )
+void __cdecl MEC_fn_vDeleteHangingObstacle ( int lObstacle, struct DNM_stMecObstacle *p_stObstacle, struct DNM_stDynamics *p_stDynamic )
 {
-	long lCounter;
+	int lCounter;
 	struct MTH3D_tdstVector_  stVector;
 	struct DNM_stMecObstacle *p_stTmpObstacle;
 	struct DNM_stMecObstacle *p_stGroundObstacle = NULL;
@@ -944,9 +944,9 @@ void __cdecl MEC_fn_vDeleteHangingObstacle ( long lObstacle, struct DNM_stMecObs
 	}
 }
 
-void __cdecl MEC_fn_vDeleteNullTranslationObstacle ( long lObstacle, struct DNM_stMecObstacle *a_stObstacle )
+void __cdecl MEC_fn_vDeleteNullTranslationObstacle ( int lObstacle, struct DNM_stMecObstacle *a_stObstacle )
 {
-	long lCounter;
+	int lCounter;
 	struct DNM_stMecObstacle *p_stTmpObstacle;
 
 	for (lCounter = 0; lCounter < lObstacle; lCounter++)
@@ -1026,7 +1026,7 @@ ACP_tdxBool MEC_fn_bNoMove(struct DNM_stDynamics* p_stDynamic)
     return 1;
 }
 
-void __cdecl MEC_fn_vSlowMode (struct DNM_stDynamics *p_stDynamic, long lMode)
+void __cdecl MEC_fn_vSlowMode (struct DNM_stDynamics *p_stDynamic, int lMode)
 {
 	POS_tdxHandleToPosition hPreviousMatrix, hCurrentMatrix;
 	struct MTH3D_tdstVector_ *p_stPreviousPosition, *p_stCurrentPosition;
@@ -1049,7 +1049,7 @@ void __cdecl MEC_fn_vSlowMode (struct DNM_stDynamics *p_stDynamic, long lMode)
 	MTH3D_M_vMulScalarVector ( p_stSpeed, xInvMode , p_stSpeed );
 }
 
-void __cdecl MEC_fn_vNormalMode (struct DNM_stDynamics *p_stDynamic, long lMode)
+void __cdecl MEC_fn_vNormalMode (struct DNM_stDynamics *p_stDynamic, int lMode)
 {
 	POS_tdxHandleToPosition hPreviousMatrix, hCurrentMatrix;
 	struct MTH3D_tdstVector_ *p_stPreviousPosition, *p_stCurrentPosition;

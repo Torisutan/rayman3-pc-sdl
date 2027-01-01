@@ -15,11 +15,11 @@
 #define C_lIniKey      2
 
 /* The whole file, ended by '\0' (*p_lSize without it); NULL when it cannot be read */
-static char *fn_p_cReadIni(const char *szFileName, long *p_lSize)
+static char *fn_p_cReadIni(const char *szFileName, int *p_lSize)
 {
     FILE *p_stFile = FIL_fn_p_stOpen(szFileName, "rb");
     char *d_cText;
-    long  lSize;
+    int  lSize;
 
     if (p_stFile == NULL)
         return NULL;
@@ -31,7 +31,7 @@ static char *fn_p_cReadIni(const char *szFileName, long *p_lSize)
         fclose(p_stFile);
         return NULL;
     }
-    lSize = (long)fread(d_cText, 1, (size_t)lSize, p_stFile);
+    lSize = (int)fread(d_cText, 1, (size_t)lSize, p_stFile);
     fclose(p_stFile);
     d_cText[lSize] = '\0';
     *p_lSize = lSize;
@@ -39,7 +39,7 @@ static char *fn_p_cReadIni(const char *szFileName, long *p_lSize)
 }
 
 /* Length of the line at p_cLine without its end; *p_p_cNext = next line */
-static long fn_lLineLength(const char *p_cLine, const char *p_cEnd, const char **p_p_cNext)
+static int fn_lLineLength(const char *p_cLine, const char *p_cEnd, const char **p_p_cNext)
 {
     const char *p_cScan = p_cLine;
 
@@ -48,10 +48,10 @@ static long fn_lLineLength(const char *p_cLine, const char *p_cEnd, const char *
     *p_p_cNext = (p_cScan < p_cEnd) ? p_cScan + 1 : p_cEnd;
     if (p_cScan > p_cLine && p_cScan[-1] == '\r')
         p_cScan--;
-    return (long)(p_cScan - p_cLine);
+    return (int)(p_cScan - p_cLine);
 }
 
-static void fn_vTrim(const char **p_p_cText, long *p_lLength)
+static void fn_vTrim(const char **p_p_cText, int *p_lLength)
 {
     while (*p_lLength > 0 && (**p_p_cText == ' ' || **p_p_cText == '\t'))
     {
@@ -63,11 +63,11 @@ static void fn_vTrim(const char **p_p_cText, long *p_lLength)
 }
 
 /* What the line is; its section name, or its key name and value */
-static long fn_lParseIniLine(const char *p_cLine, long lLength,
-                                const char **p_p_cName, long *p_lName,
-                                const char **p_p_cValue, long *p_lValue)
+static int fn_lParseIniLine(const char *p_cLine, int lLength,
+                                const char **p_p_cName, int *p_lName,
+                                const char **p_p_cValue, int *p_lValue)
 {
-    long lChar;
+    int lChar;
 
     fn_vTrim(&p_cLine, &lLength);
     if (lLength > 0 && p_cLine[0] == '[')
@@ -100,9 +100,9 @@ static long fn_lParseIniLine(const char *p_cLine, long lLength,
 }
 
 /* Name of lLength characters equal to szName, without case */
-static int fn_bSameName(const char *p_cName, long lLength, const char *szName)
+static int fn_bSameName(const char *p_cName, int lLength, const char *szName)
 {
-    long lChar;
+    int lChar;
 
     for (lChar = 0; lChar < lLength; lChar++)
     {
@@ -115,13 +115,13 @@ static int fn_bSameName(const char *p_cName, long lLength, const char *szName)
 }
 
 /* cut to fit; the value of the key, or the default without its trailing blanks; the characters copied */
-unsigned long FIL_fn_ulGetProfileString(const char *szSection, const char *szKey, const char *szDefault, char *szReturn, unsigned long ulSize, const char *szFileName)
+unsigned int FIL_fn_ulGetProfileString(const char *szSection, const char *szKey, const char *szDefault, char *szReturn, unsigned int ulSize, const char *szFileName)
 {
     char       *d_cText;
     const char *p_cLine, *p_cNext, *p_cEnd, *p_cName, *p_cValue;
     const char *p_cResult = szDefault;
-    long        lSize = 0, lLength, lName, lValue, lType;
-    long        lResult = (long)strlen(szDefault);
+    int        lSize = 0, lLength, lName, lValue, lType;
+    int        lResult = (int)strlen(szDefault);
     int         bInSection = 0;
 
     while (lResult > 0 && szDefault[lResult - 1] == ' ')
@@ -145,29 +145,29 @@ unsigned long FIL_fn_ulGetProfileString(const char *szSection, const char *szKey
             break;
         }
     }
-    if ((unsigned long)lResult > ulSize - 1)
-        lResult = (long)ulSize - 1;
+    if ((unsigned int)lResult > ulSize - 1)
+        lResult = (int)ulSize - 1;
     memmove(szReturn, p_cResult, (size_t)lResult);      /* the default may be the buffer itself */
     szReturn[lResult] = '\0';
     free(d_cText);
-    return (unsigned long)lResult;
+    return (unsigned int)lResult;
 }
 
-long FIL_fn_lGetProfileInt(const char *szSection, const char *szKey, long lDefault, const char *szFileName)
+int FIL_fn_lGetProfileInt(const char *szSection, const char *szKey, int lDefault, const char *szFileName)
 {
     char szValue[30];
 
     if (!FIL_fn_ulGetProfileString(szSection, szKey, "", szValue, sizeof(szValue), szFileName))
         return lDefault;
-    return (long)strtoull(szValue, NULL, szValue[0] == '0' && tolower((unsigned char)szValue[1]) == 'x' ? 16 : 10);
+    return (int)strtoull(szValue, NULL, szValue[0] == '0' && tolower((unsigned char)szValue[1]) == 'x' ? 16 : 10);
 }
 
 /* lLength characters inserted into the text at lPos */
-static int fn_bInsertText(struct FIL_tdstIniText_ *p_stText, long lPos, const char *p_cText, long lLength)
+static int fn_bInsertText(struct FIL_tdstIniText_ *p_stText, int lPos, const char *p_cText, int lLength)
 {
     if (p_stText->lLength + lLength + 1 > p_stText->lCapacity)
     {
-        long  lCapacity = (p_stText->lLength + lLength + 1) * 2;
+        int  lCapacity = (p_stText->lLength + lLength + 1) * 2;
         char *d_cNew    = (char *)realloc(p_stText->d_cText, (size_t)lCapacity);
 
         if (d_cNew == NULL)
@@ -199,10 +199,10 @@ static int fn_bEndLastLine(struct FIL_tdstIniText_ *p_stText)
 }
 
 /* "key=value" and a line end inserted at lPos, after a line end of its own if the text there has none */
-static int fn_bInsertKey(struct FIL_tdstIniText_ *p_stText, long lPos, const char *p_cKey, long lKey,
+static int fn_bInsertKey(struct FIL_tdstIniText_ *p_stText, int lPos, const char *p_cKey, int lKey,
                             const char *szValue)
 {
-    long lValue = (long)strlen(szValue);
+    int lValue = (int)strlen(szValue);
     int  bOk    = 1;
 
     if (lPos > 0 && p_stText->d_cText[lPos - 1] != '\n')
@@ -226,7 +226,7 @@ int FIL_fn_bWriteProfileString(const char *szSection, const char *szKey,
     struct FIL_tdstIniText_ stText = { NULL, 0, 0 };
     char       *d_cText;
     const char *p_cLine, *p_cNext, *p_cEnd, *p_cName, *p_cValue;
-    long        lSize = 0, lLength, lName, lValue, lType, lInsertPos = 0;
+    int        lSize = 0, lLength, lName, lValue, lType, lInsertPos = 0;
     int         bInSection = 0, bSectionSeen = 0, bDone = 0, bOk = 1, bAdd;
     FILE       *p_stFile;
 
@@ -246,7 +246,7 @@ int FIL_fn_bWriteProfileString(const char *szSection, const char *szKey,
         {
             if (bInSection && bAdd && !bDone)
             {
-                bOk  = fn_bInsertKey(&stText, lInsertPos, szKey, (long)strlen(szKey), szValue);
+                bOk  = fn_bInsertKey(&stText, lInsertPos, szKey, (int)strlen(szKey), szValue);
                 bDone = 1;
             }
             bInSection = !bSectionSeen && fn_bSameName(p_cName, lName, szSection);
@@ -265,21 +265,21 @@ int FIL_fn_bWriteProfileString(const char *szSection, const char *szKey,
                 {
                     /* only the value changes: the text up to '=', the blanks after the old
                        value and the line end stay (a last line without one gets it below) */
-                    long lEqual = 0, lValueEnd = lLength;
+                    int lEqual = 0, lValueEnd = lLength;
 
                     while (p_cLine[lEqual] != '=')
                         lEqual++;
                     while (lValueEnd > lEqual + 1 && (p_cLine[lValueEnd - 1] == ' ' || p_cLine[lValueEnd - 1] == '\t'))
                         lValueEnd--;
                     bOk = FIL_M_bAppendText(&stText, p_cLine, lEqual + 1)
-                       && FIL_M_bAppendText(&stText, szValue, (long)strlen(szValue))
-                       && FIL_M_bAppendText(&stText, p_cLine + lValueEnd, (long)(p_cNext - p_cLine - lValueEnd));
+                       && FIL_M_bAppendText(&stText, szValue, (int)strlen(szValue))
+                       && FIL_M_bAppendText(&stText, p_cLine + lValueEnd, (int)(p_cNext - p_cLine - lValueEnd));
                     lInsertPos = stText.lLength;
                 }
                 continue;
             }
         }
-        bOk = bOk && FIL_M_bAppendText(&stText, p_cLine, (long)(p_cNext - p_cLine));
+        bOk = bOk && FIL_M_bAppendText(&stText, p_cLine, (int)(p_cNext - p_cLine));
         if (bInSection && lType != C_lIniOther)
             lInsertPos = stText.lLength;
     }
@@ -290,16 +290,16 @@ int FIL_fn_bWriteProfileString(const char *szSection, const char *szKey,
             bOk = fn_bEndLastLine(&stText);
             lInsertPos = stText.lLength;
         }
-        bOk = bOk && fn_bInsertKey(&stText, lInsertPos, szKey, (long)strlen(szKey), szValue);
+        bOk = bOk && fn_bInsertKey(&stText, lInsertPos, szKey, (int)strlen(szKey), szValue);
     }
     if (bOk && !bSectionSeen && bAdd)
     {
         bOk = fn_bEndLastLine(&stText);
         bOk = bOk && FIL_M_bAppendText(&stText, "[", 1)
-                  && FIL_M_bAppendText(&stText, szSection, (long)strlen(szSection))
+                  && FIL_M_bAppendText(&stText, szSection, (int)strlen(szSection))
                   && FIL_M_bAppendText(&stText, "]", 1)
                   && FIL_M_bAppendText(&stText, C_szIniEol, C_lIniEol)
-                  && fn_bInsertKey(&stText, stText.lLength, szKey, (long)strlen(szKey), szValue);
+                  && fn_bInsertKey(&stText, stText.lLength, szKey, (int)strlen(szKey), szValue);
     }
     /* Win32 ends the file it rewrites with a line end, even when nothing else changed */
     bOk = bOk && fn_bEndLastLine(&stText);

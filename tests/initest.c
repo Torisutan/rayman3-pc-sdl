@@ -92,7 +92,7 @@ int main(int argc, char **argv)
         const char *szSection = M_szAny(gs_a_szName), *szKey = M_szAny(gs_a_szName), *szValue = M_szAny(gs_a_szValue), *szDefault = M_szAny(gs_a_szValue);
         int   iSize = fn_iMakeFile(szText), iOurs, iWindows;
         DWORD dwSize = fn_iRandom(3) ? 255 : 1 + fn_iRandom(12);
-        unsigned long ulOurs, ulWindows;
+        unsigned int ulOurs, ulWindows;
         const char *szWhat = NULL;
 
         fn_vSave(szA, szText, iSize);
@@ -129,6 +129,6 @@ int main(int argc, char **argv)
     }
     remove(szA);
     remove(szB);
-    printf("%d of %d differ, %lu ms\n", iBad, iNbTests, GetTickCount() - dwStart);
+    printf("%d of %d differ, %u ms\n", iBad, iNbTests, GetTickCount() - dwStart);
     return iBad != 0;
 }

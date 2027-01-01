@@ -27,7 +27,7 @@ ACP_tdxBool fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_stVpt)
     MTH_tdxReal a4_a4_xCorner[4][4];
     MTH_tdxReal a4_a2_xUV[4][2];
     MTH_tdxReal xAlpha;
-    long lSavedFog;
+    int lSavedFog;
 
     p_stVptAttr = (struct GLD_tdstViewportAttributes_ *)p_stVpt;
     hSectorObject = (struct SECT_tdstSector_ *)HIE_fn_hGetSuperObjectObject((struct HIE_tdstSuperObject_ *)hCamSector);
@@ -102,8 +102,8 @@ int GLI_vDrawWorldSpriteWithUVsOpt(struct MTH3D_tdstVector_ *p_stCenter, ACP_tdx
 {
     struct MTH3D_tdstVector_ stX;
     struct MTH3D_tdstVector_ stY;
-    unsigned long ulColor;
-    long lDrawModeMask;
+    unsigned int ulColor;
+    int lDrawModeMask;
 
     lDrawModeMask = GLI_BIG_GLOBALS->lDrawModeMask;
     g_bTakeCareOfAnimationCoordination = 1;
@@ -117,7 +117,7 @@ int GLI_vDrawWorldSpriteWithUVsOpt(struct MTH3D_tdstVector_ *p_stCenter, ACP_tdx
     GLI_BIG_GLOBALS->lDrawModeMask = lDrawModeMask;
     g_bTakeCareOfAnimationCoordination = 0;
     g_bOneShotAnim = 0;
-    ulColor = ((unsigned long)(unsigned char)(long)(GLI_BIG_GLOBALS->xGlobalAlpha * 255.0f) << 24) | 0xFFFFFF;
+    ulColor = ((unsigned int)(unsigned char)(int)(GLI_BIG_GLOBALS->xGlobalAlpha * 255.0f) << 24) | 0xFFFFFF;
     stX.xX = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_0.xX * xSizeX;
     stX.xY = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_0.xY * xSizeX;
     stX.xZ = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_0.xZ * xSizeX;
@@ -154,9 +154,9 @@ int GLI_vDrawWorldSpriteWithUVAnimation(ACP_tdxHandleOfMaterial hMaterial, struc
 {
     struct MTH3D_tdstVector_ stX;
     struct MTH3D_tdstVector_ stY;
-    unsigned long ulColor;
-    long lDrawModeMask;
-    unsigned long ulNbFrames, ulRow;
+    unsigned int ulColor;
+    int lDrawModeMask;
+    unsigned int ulNbFrames, ulRow;
     MTH_tdxReal xFrame, xSpeed, xU0, xV0, xU1, xV1;
 
     lDrawModeMask = GLI_BIG_GLOBALS->lDrawModeMask;
@@ -171,7 +171,7 @@ int GLI_vDrawWorldSpriteWithUVAnimation(ACP_tdxHandleOfMaterial hMaterial, struc
     GLI_BIG_GLOBALS->lDrawModeMask = lDrawModeMask;
     g_bTakeCareOfAnimationCoordination = 0;
     g_bOneShotAnim = 0;
-    ulColor = ((unsigned long)(unsigned char)(long)(GLI_BIG_GLOBALS->xGlobalAlpha * 255.0f) << 24) | 0xFFFFFF;
+    ulColor = ((unsigned int)(unsigned char)(int)(GLI_BIG_GLOBALS->xGlobalAlpha * 255.0f) << 24) | 0xFFFFFF;
     stX.xX = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_0.xX * xSizeX;
     stX.xY = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_0.xY * xSizeX;
     stX.xZ = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_0.xZ * xSizeX;
@@ -192,17 +192,17 @@ int GLI_vDrawWorldSpriteWithUVAnimation(ACP_tdxHandleOfMaterial hMaterial, struc
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].stPosition.xY = p_stCenter->xY + stX.xY - stY.xY;
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].stPosition.xY = p_stCenter->xY - stX.xY - stY.xY;
     GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 1].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 2].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNextSpriteVertex + 3].ulColor = ulColor;
-    ulNbFrames = (unsigned long)(MTH_tdllInteger)hMaterial->stDiffuse.xR;
+    ulNbFrames = (unsigned int)(MTH_tdllInteger)hMaterial->stDiffuse.xR;
     xSpeed = hMaterial->stDiffuse.xG;
     if (xSpeed == 0.0f)
         xSpeed = 0.05f;
-    xFrame = (float)(unsigned long)(MTH_tdllInteger)((gs_fCoefOfMultiplicationForAnimatedTexture - AnimTime) / (g_AGO_AnimTimeScale * xSpeed) * 0.001f);
+    xFrame = (float)(unsigned int)(MTH_tdllInteger)((gs_fCoefOfMultiplicationForAnimatedTexture - AnimTime) / (g_AGO_AnimTimeScale * xSpeed) * 0.001f);
     if (xFrame >= (float)ulNbFrames)
         xFrame = (float)(ulNbFrames - 1);
-    ulRow = (unsigned long)(MTH_tdllInteger)(xFrame * 0.25f);
+    ulRow = (unsigned int)(MTH_tdllInteger)(xFrame * 0.25f);
     xV0 = ulRow * 0.25f;
     xV1 = xV0 + 0.25f;
-    xU0 = ((unsigned long)(MTH_tdllInteger)xFrame - ulRow * 4) * 0.25f;
+    xU0 = ((unsigned int)(MTH_tdllInteger)xFrame - ulRow * 4) * 0.25f;
     xU1 = xU0 + 0.25f;
     xV0 = 1.0f - xV0;
     xV1 = 1.0f - xV1;
@@ -222,8 +222,8 @@ int GLI_vDrawWorldSpriteWithUVsOrientedOpt(struct MTH3D_tdstVector_ *p_stCenter,
 {
     struct MTH3D_tdstVector_ stX;
     struct MTH3D_tdstVector_ stY;
-    unsigned long ulColor;
-    long lDrawModeMask;
+    unsigned int ulColor;
+    int lDrawModeMask;
     struct MTH3D_tdstVector_ stRotX;
     struct MTH3D_tdstVector_ stRotY;
     MTH_tdxReal xCos, xSin;
@@ -240,7 +240,7 @@ int GLI_vDrawWorldSpriteWithUVsOrientedOpt(struct MTH3D_tdstVector_ *p_stCenter,
     GLI_BIG_GLOBALS->lDrawModeMask = lDrawModeMask;
     g_bTakeCareOfAnimationCoordination = 0;
     g_bOneShotAnim = 0;
-    ulColor = ((unsigned long)(unsigned char)(long)(GLI_BIG_GLOBALS->xGlobalAlpha * 255.0f) << 24) | 0xFFFFFF;
+    ulColor = ((unsigned int)(unsigned char)(int)(GLI_BIG_GLOBALS->xGlobalAlpha * 255.0f) << 24) | 0xFFFFFF;
     stX.xX = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_0.xX * xSizeX;
     stX.xY = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_0.xY * xSizeX;
     stX.xZ = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_0.xZ * xSizeX;

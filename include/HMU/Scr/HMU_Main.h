@@ -19,7 +19,7 @@ typedef struct {
     tD_CHCR chcr;
 } sceDmaChan;
 typedef struct {
-    unsigned long data[14];
+    unsigned int data[14];
 }  sceGsStoreImage;
 
 struct sceGsStoreImage {

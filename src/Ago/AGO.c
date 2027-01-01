@@ -355,7 +355,7 @@ int AGO_ulGetElderOne(void)
     return ulOldestIndex;
 }
 
-struct AGO_Part_ *AGO_vCreatePart(unsigned long parm_ulType, struct MTH3D_tdstVector_ *pPosition,
+struct AGO_Part_ *AGO_vCreatePart(unsigned int parm_ulType, struct MTH3D_tdstVector_ *pPosition,
                           struct MTH3D_tdstVector_ *pDirection, MTH_tdxReal TimeLimit,
                           MTH_tdxReal fScaleX, MTH_tdxReal fScaleY,
                           void *pVisualMaterial)
@@ -371,7 +371,7 @@ struct AGO_Part_ *AGO_vCreatePart(unsigned long parm_ulType, struct MTH3D_tdstVe
 
     if (g_ulNumberOfAgos == AGO_MAX_NUMBER_OF_AGOS)
     {
-        long i = AGO_ulGetElderOne();
+        int i = AGO_ulGetElderOne();
         if (i == -1)
             return NULL;
         p = &g_AGO[i];
@@ -395,7 +395,7 @@ struct AGO_Part_ *AGO_vCreatePart(unsigned long parm_ulType, struct MTH3D_tdstVe
     p->CreationFrame   = AGO_g_CurrentFrame;
     p->LimitParam.fTimeLimit      = TimeLimit;
     p->VisualMaterial  = pVisualMaterial;
-    p->AnimTime        = (unsigned long)(MTH_tdllInteger)((float)(long)gs_fCoefOfMultiplicationForAnimatedTexture + g_AGO_AnimTimeLag);
+    p->AnimTime        = (unsigned int)(MTH_tdllInteger)((float)(int)gs_fCoefOfMultiplicationForAnimatedTexture + g_AGO_AnimTimeLag);
     p->fAnimTimeScale  = g_AGO_AnimTimeScale;
     p->Transparency    = MTH_M_xLongToReal(255);
     if ((parm_ulType == AGO_RAYMAN_PLOUF) && (pDirection != NULL))
@@ -773,10 +773,10 @@ void AGO_fn_vDisplayBitmaps(struct GLD_tdstViewportAttributes_ *p_stVpt)
         if (g_stTheBitmaps[i].p_stPicture && (g_stTheBitmaps[i].ucDestinationViewport == g_ucCurrentViewport))
         {
             GLI_g_p_stDriver->vDrawPicture(g_stTheBitmaps[i].p_stPicture,
-                                           (long)(p_stVpt->iOffsetPosX + p_stVpt->dwWidth * (g_stTheBitmaps[i].a_fCoords[0] * (1.0f / 100.0f))),
-                                           (long)(p_stVpt->iOffsetPosY + p_stVpt->dwHeight * (g_stTheBitmaps[i].a_fCoords[1] * (1.0f / 100.0f))),
-                                           (long)(p_stVpt->iOffsetPosX + p_stVpt->dwWidth * (g_stTheBitmaps[i].a_fCoords[2] * (1.0f / 100.0f))),
-                                           (long)(p_stVpt->iOffsetPosY + p_stVpt->dwHeight * (g_stTheBitmaps[i].a_fCoords[3] * (1.0f / 100.0f))));
+                                           (int)(p_stVpt->iOffsetPosX + p_stVpt->dwWidth * (g_stTheBitmaps[i].a_fCoords[0] * (1.0f / 100.0f))),
+                                           (int)(p_stVpt->iOffsetPosY + p_stVpt->dwHeight * (g_stTheBitmaps[i].a_fCoords[1] * (1.0f / 100.0f))),
+                                           (int)(p_stVpt->iOffsetPosX + p_stVpt->dwWidth * (g_stTheBitmaps[i].a_fCoords[2] * (1.0f / 100.0f))),
+                                           (int)(p_stVpt->iOffsetPosY + p_stVpt->dwHeight * (g_stTheBitmaps[i].a_fCoords[3] * (1.0f / 100.0f))));
         }
     }
 }
@@ -784,13 +784,13 @@ void AGO_fn_vDisplayBitmaps(struct GLD_tdstViewportAttributes_ *p_stVpt)
 void AGO_vProcessAllParts(struct GLD_tdstViewportAttributes_ *_p_stViewport)
 {
     struct AGO_Part_ *p;
-    unsigned long i;
-    unsigned long MustDestroy;
-    unsigned long Type;
+    unsigned int i;
+    unsigned int MustDestroy;
+    unsigned int Type;
     MTH_tdxReal AlphaTemp;
-    long Start;
-    long CurrentTexture;
-    long NextTexture;
+    int Start;
+    int CurrentTexture;
+    int NextTexture;
     static int LastFrozen = 0;
 
     if (!AGO_g_MainCharacterPreviousPositionIsValid)
@@ -991,11 +991,11 @@ void AGO_vProcessAllParts(struct GLD_tdstViewportAttributes_ *_p_stViewport)
 
 void AGO_vReDisplayAllParts(struct GLD_tdstViewportAttributes_ *_p_stViewport)
 {
-    unsigned long i;
+    unsigned int i;
     MTH_tdxReal AlphaTemp;
-    long Start;
-    long CurrentTexture;
-    long NextTexture;
+    int Start;
+    int CurrentTexture;
+    int NextTexture;
 
     GLI_vPrepareDisplayingAGOs(_p_stViewport);
     if (SCT_g_DrawingMirrored == 0 && !fn_bIsEngineInPause() && !EngineIsFrozen())
@@ -1161,7 +1161,7 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, struct GLD_tdstViewportAttribut
             MTH3D_M_vMulScalarVector(&vDir, 0.1f, &vDir);
             MTH3D_M_vCopyVector(&OldRegularPos, (struct MTH3D_tdstVector_ *)p->a3_fPosition);
             Time = g_ffFrameTime * 50.0f;
-            dPos = (float)(unsigned long)(MTH_tdllInteger)Time;
+            dPos = (float)(unsigned int)(MTH_tdllInteger)Time;
             dPos = Time - dPos;
             OldRegularPos.xX += vDir.xX * dPos;
             OldRegularPos.xY += vDir.xY * dPos;
@@ -1459,7 +1459,7 @@ void AGO_vDisplayPart(unsigned int ulPartNumber, struct GLD_tdstViewportAttribut
 void AGO_vProcessPart(unsigned int ulPartNumber, struct GLD_tdstViewportAttributes_ *_p_stViewport)
 {
     struct AGO_Part_ *p;
-    unsigned long ulTemp;
+    unsigned int ulTemp;
     MTH_tdxReal TempValue;
 
     p = &g_AGO[ulPartNumber];
@@ -3498,7 +3498,7 @@ void AGO_vAddParticleContd(unsigned int PartType, struct MTH3D_tdstVector_ *p_st
         break;
     case 500:
     {
-        unsigned long IntParam = (unsigned long)(MTH_tdllInteger)parameter;
+        unsigned int IntParam = (unsigned int)(MTH_tdllInteger)parameter;
         AGO_vCreateTriangle(
             AGO_gExtraParameter1,
             AGO_gExtraParameter2,
@@ -4384,7 +4384,7 @@ unsigned int LUM_TestPosition(float* pPosition)
 
 void LUM_vDisplayLums(struct GLD_tdstViewportAttributes_ *_p_stViewport)
 {
-    unsigned long i;
+    unsigned int i;
 
     GLI_vEndWorldSprites();
     if (LUM_g_NumberOfLums != 0)
@@ -4406,8 +4406,8 @@ void AGO_vFootStepsInit(void)
 
 void AGO_vCreateFootStep(float* Pos, float* Direction, struct MTH4D_tdstVector_ Normal, void* hVisualMaterial)
 {
-    unsigned long i;
-    unsigned long Mini;
+    unsigned int i;
+    unsigned int Mini;
     struct MTH4D_tdstVector_ Temp;
     struct tdstFootStep_* p;
 
@@ -4448,7 +4448,7 @@ void AGO_vCreateFootStep(float* Pos, float* Direction, struct MTH4D_tdstVector_ 
 
 void AGO_vProcessFootSteps(void)
 {
-    unsigned long i;
+    unsigned int i;
     float fDecrease;
 
     fDecrease = 0.01f * g_fTimeDifference;
@@ -4461,7 +4461,7 @@ void AGO_vProcessFootSteps(void)
 
 void AGO_vDisplayFootSteps(struct GLD_tdstViewportAttributes_ *_p_stViewport)
 {
-    unsigned long i;
+    unsigned int i;
 
     for (i = 0; i < AGO_g_NbFootSteps; i++)
     {

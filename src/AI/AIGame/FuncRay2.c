@@ -63,7 +63,7 @@ struct tdstNodeInterpret_ *fn_p_stCode4TextAffiche(
     struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {
     struct tdstGetSetParam_    stParam;
-    long ulEvent = 0 ;
+    int ulEvent = 0 ;
     struct tdstEngineObject_              *p_stEngineObject        = NULL ;
     struct HIE_tdstSuperObject_    *p_SuperObjPersoGenerated = NULL, *p_SuperObjPersoTreated   = NULL;
     MS_tdxHandleToDynam h_Dynam                  = NULL;
@@ -71,11 +71,11 @@ struct tdstNodeInterpret_ *fn_p_stCode4TextAffiche(
     struct stTfmtStatus_        stStatus;
     struct MTH3D_tdstVector_      stVertex;
     MTH_tdxReal           xPosX = MTH_C_ZERO, xPosY = MTH_C_ZERO, xPosZ = MTH_C_ZERO;
-    long                  lPosX, lPosY, lPosZ;
-    long                  lStart = 0, lEnd = -1;
+    int                  lPosX, lPosY, lPosZ;
+    int                  lStart = 0, lEnd = -1;
     MTH_tdxReal           xxPosX, xxPosY, xxPosZ;
-    unsigned long         ulTimer = 0, ulDeltaTimer = 0;
-    unsigned long         ulDelay;
+    unsigned int         ulTimer = 0, ulDeltaTimer = 0;
+    unsigned int         ulDelay;
     char                 *p_szString = NULL, szCopy[600];
     unsigned char         ucPersoId, ucNumberOfCurrentTextAffiche = 0, ucDelayId;
     short                 wPositionInString = 0;
@@ -110,9 +110,9 @@ struct tdstNodeInterpret_ *fn_p_stCode4TextAffiche(
     p_stEngineObject = M_GetSetParam_p_stEngineObjValue(&stParam);
     M_EvalNextParameter(&stParam);
     MTH3D_M_vGetVectorElements( &xxPosX, &xxPosY, &xxPosZ, &M_GetSetParam_stVectorValue(&stParam));
-    lPosX = (long)xxPosX;
-    lPosY = (long)xxPosY;
-    lPosZ = (long)xxPosZ;
+    lPosX = (int)xxPosX;
+    lPosY = (int)xxPosY;
+    lPosZ = (int)xxPosZ;
     M_EvalNextParameter(&stParam);
     p_szString = fn_szGetStringFromTextOrStringParam(&stParam);
     if (p_szString == NULL)
@@ -120,7 +120,7 @@ struct tdstNodeInterpret_ *fn_p_stCode4TextAffiche(
     if ( *p_szString == '/' && *(p_szString+1) == '-' )
     {
         char *szCur ;
-        long i ;
+        int i ;
         i = 0 ;
         szCur = p_szString + 2 ;
         switch ( *szCur )
@@ -211,7 +211,7 @@ struct tdstNodeInterpret_ *fn_p_stCode4TextAffiche(
                 p_SuperObjPersoGenerated = fn_p_stAllocateAlways(otObjectModelType, gp_stDynamicWorld, p_SuperObjPerso, 0, &stMatrix);
                 if ( p_SuperObjPersoGenerated != NULL )
                 {
-                    unsigned long ulTmpDelay = ulDelay;
+                    unsigned int ulTmpDelay = ulDelay;
                     p_SuperObjPersoGenerated->ucSuperImposedOnWhichViewport = ucDestinationViewport;
                     M_GetMSHandle(p_SuperObjPersoGenerated,3dData)->ucFlagEndState = TRUE;
                     ucNumberOfCurrentTextAffiche = TFMT_ucSetNumber4CurrentTextAffiche();
@@ -292,7 +292,7 @@ struct tdstNodeInterpret_ *fn_p_stCode4TextAffiche(
             bFirstTime               = g_stInfoTextAffiche[ ucNumberOfCurrentTextAffiche ].bFirstInit;
             if ( ulDeltaTimer>=ulDelay)
             {
-                unsigned long ulTmpDelay = g_stInfoTextAffiche[ ucNumberOfCurrentTextAffiche ].ulCurrentDelay;
+                unsigned int ulTmpDelay = g_stInfoTextAffiche[ ucNumberOfCurrentTextAffiche ].ulCurrentDelay;
                 ulDelay = ulTmpDelay;
                 if (!ulDelay)
                 {
@@ -319,8 +319,8 @@ struct tdstNodeInterpret_ *fn_p_stCode4TextAffiche(
             {
                 if (ulEvent)
                 {
-                    unsigned long ulTmpDelay = g_stInfoTextAffiche[ ucNumberOfCurrentTextAffiche ].ulCurrentDelay;
-                    unsigned long  ulCptDelay = ulTmpDelay;
+                    unsigned int ulTmpDelay = g_stInfoTextAffiche[ ucNumberOfCurrentTextAffiche ].ulCurrentDelay;
+                    unsigned int  ulCptDelay = ulTmpDelay;
                     ulEvent = TFMT_wPositionModulesAccordingToText2(&stStatus, p_SuperObjPersoGenerated, p_szString, lStart, lEnd, &bFirstTime, &wPositionInString, &ulCptDelay);
                     if( ulCptDelay != ulTmpDelay )
                     {
@@ -417,7 +417,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stCode4PointsDair(
 struct tdstNodeInterpret_ *__cdecl fn_p_stCode4PointsDeMagie(
     struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {
-  long lValue=0,
+  int lValue=0,
 	   lNumberOfMagicPoints;
   struct tdstGetSetParam_ stParam		;
   enum tdeFuncId_ eFuncId=M_eFuncIdInterpret(p_stTree-1);
@@ -515,7 +515,7 @@ HIE_tdxHandleToSuperObject fn_hGetClosestPersoInSector(HIE_tdxHandleToSuperObjec
     MTH_tdxReal xTmp;
     struct MTH3D_tdstVector_ stVector;
     MS_tdxHandleToStandardGame hStdGame;
-    unsigned long ulCustomBits;
+    unsigned int ulCustomBits;
 #ifdef ONLY4DEBUG
     char *cName, *cCloserName;
     MS_tdxHandleToBrain hBrain;
@@ -672,7 +672,7 @@ struct tdstNodeInterpret_* fn_p_stCode4PersoLePlusProche(struct HIE_tdstSuperObj
     struct MTH3D_tdstVector_ stMyVector;
     struct MAT_tdstTransformation_ stGlobToPerso;
     MTH_tdxReal xBestDist = MTH_C_InfinitPlus;
-    unsigned long ulCustomBitValue;
+    unsigned int ulCustomBitValue;
     MTH_tdxReal xXWeight = 0.0f, x2DWeight = 0.0f, x3DWeight = 0.0f;
     MTH_tdxReal xPrevWeight = -1.70141102e38f;
     struct MTH3D_tdstVector_ stActorSighting, stDirection;
@@ -787,8 +787,8 @@ struct tdstNodeInterpret_* fn_p_stGraphFunction(struct HIE_tdstSuperObject_* p_S
     WP_tdhWayPoint hWayPoint1;
     WP_tdhWayPoint hWayPoint2;
     unsigned int ulNewCaps;
-    long lWeight;
-    unsigned long ulCaps;
+    int lWeight;
+    unsigned int ulCaps;
     eFuncId = M_eFuncIdInterpret(p_stTree - 1);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
     hGraph = p_stValue->uDummy.uParam.hGraph;
@@ -965,9 +965,9 @@ struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTre
 {
     enum tdeFuncId_ eFuncId=M_eFuncIdInterpret(p_stTree-1);
     MS_tdxHandleToMSWay h_MSWay;
-    long lValue, lIndex;
-    long lWeight;
-    unsigned long ulNewCaps;
+    int lValue, lIndex;
+    int lWeight;
+    unsigned int ulNewCaps;
 
     HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId),p_SuperObjPerso,&hNewSuperObjPerso);
@@ -981,7 +981,7 @@ struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTre
             M_Full_GetSetParam_WayPoint(p_stValue, NULL );
             break;
         case eFunc_ReseauLitCapaciteLiaisonAIndex :
-            M_Full_GetSetParam_Caps(p_stValue, (unsigned long)0);
+            M_Full_GetSetParam_Caps(p_stValue, (unsigned int)0);
             default : break;
         }
         M_Full_GetSetParam_Integer(p_stValue, -1 );
@@ -1178,7 +1178,7 @@ struct tdstNodeInterpret_* fn_p_stGetCloserNetwork(struct HIE_tdstSuperObject_* 
 struct tdstNodeInterpret_* fn_p_stCloserAndCollisionWPInGraph(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
 	enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree-1);
-	long lIndex, lNbWPInGraph, lTypeOfWP;
+	int lIndex, lNbWPInGraph, lTypeOfWP;
 	WP_tdHandleOfGraph hGraph;
 	WP_tdhWayPoint hBestWP = NULL;
 	WP_tdhWayPoint hWayPoint;
@@ -1233,7 +1233,7 @@ struct tdstNodeInterpret_* fn_p_stCloserAndCollisionWPInGraph(struct HIE_tdstSup
 struct tdstNodeInterpret_* fn_p_stCloserWPInGraph(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
 	enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree-1);
-	long lValue = 0, lIndex, lNbWPInGraph, lTypeOfWPToTest = 0, lTypeOfWP;
+	int lValue = 0, lIndex, lNbWPInGraph, lTypeOfWPToTest = 0, lTypeOfWP;
 	WP_tdHandleOfGraph hGraph;
 	WP_tdhWayPoint hBestWP = NULL;
 	WP_tdhWayPoint hWayPoint = NULL, hWayPoint1 = NULL, hWayPoint2 = NULL;
@@ -1269,7 +1269,7 @@ struct tdstNodeInterpret_* fn_p_stCloserWPInGraph(struct HIE_tdstSuperObject_* p
 		M_EvalNextParameter(p_stValue);
 		xAngle = M_ReturnParam_xValue(p_stValue);
 		M_EvalNextParameter(p_stValue);
-		lTypeOfWPToTest = (long)M_GetSetParam_CapsValue(p_stValue);
+		lTypeOfWPToTest = (int)M_GetSetParam_CapsValue(p_stValue);
 		M_EvalNextParameter(p_stValue);
 		hWayPoint1 = M_GetSetParam_WayPointValue(p_stValue);
 		M_EvalNextParameter(p_stValue);
@@ -1289,7 +1289,7 @@ struct tdstNodeInterpret_* fn_p_stCloserWPInGraph(struct HIE_tdstSuperObject_* p
 	case eFunc_NetworkCloserCollisionWPOfType:
 	case eFunc_NetworkCloserWPOfExactType:
 		M_EvalNextParameter(p_stValue);
-		lTypeOfWPToTest = (long)M_GetSetParam_CapsValue(p_stValue);
+		lTypeOfWPToTest = (int)M_GetSetParam_CapsValue(p_stValue);
 		M_EvalNextParameter(p_stValue);
 		hWayPoint1 = M_GetSetParam_WayPointValue(p_stValue);
 		M_EvalNextParameter(p_stValue);
@@ -1381,7 +1381,7 @@ struct tdstNodeInterpret_* fn_p_stCloserWPInGraph(struct HIE_tdstSuperObject_* p
 
 	case eFunc_ReseauWPLePlusDansLAxe2:
 		M_EvalNextParameter(p_stValue);
-		lTypeOfWPToTest = (long)M_GetSetParam_CapsValue(p_stValue);
+		lTypeOfWPToTest = (int)M_GetSetParam_CapsValue(p_stValue);
 
 	/* falls through */
 	case eFunc_ReseauWPLePlusDansLAxe:
@@ -1449,13 +1449,13 @@ struct tdstNodeInterpret_ *fn_p_stTravelOnAGraph(
     struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {
 	enum tdeFuncId_		         eFuncId = M_eFuncIdInterpret(p_stTree-1);
-	long                       lIndex;
-	unsigned long ulCapaToTest = 0;
-	long lTypeOfWPToTest = 0;
+	int                       lIndex;
+	unsigned int ulCapaToTest = 0;
+	int lTypeOfWPToTest = 0;
 	WP_tdHandleOfListOfArc hListOfArc = NULL;
-	long lWeightToTest = 0;
-	long lTypeOfWP = 0L;
-	long lValue = 0;
+	int lWeightToTest = 0;
+	int lTypeOfWP = 0;
+	int lValue = 0;
 	WP_tdHandleOfGraph hGraph;
 	WP_tdhWayPoint hWayPoint, hWayPoint2;
 	WP_tdhGraphNode hCurrentNode;
@@ -1464,7 +1464,7 @@ struct tdstNodeInterpret_ *fn_p_stTravelOnAGraph(
 
 	if ( (eFuncId == eFunc_NetworkAffectTypeOfConnectedWP) || (eFuncId == eFunc_NetworkAffectTypeOfConnectedWPWithCapa) ) {
 		M_EvalNextParameter( p_stValue );
-		lTypeOfWP = (long)M_GetSetParam_CapsValue(p_stValue);
+		lTypeOfWP = (int)M_GetSetParam_CapsValue(p_stValue);
 	}
 	M_EvalNextParameter( p_stValue );
 	hWayPoint = M_GetSetParam_WayPointValue(p_stValue) ;
@@ -1475,18 +1475,18 @@ struct tdstNodeInterpret_ *fn_p_stTravelOnAGraph(
 		M_EvalNextParameter( p_stValue );
 		lWeightToTest = M_GetSetParam_lValue(p_stValue);
 		M_EvalNextParameter( p_stValue );
-		ulCapaToTest = (unsigned long)M_GetSetParam_CapsValue(p_stValue);
+		ulCapaToTest = (unsigned int)M_GetSetParam_CapsValue(p_stValue);
 		break;
 	case eFunc_NetworkNextWPWithCapa:
 	case eFunc_NetworkNextWPWithExactCapa:
 	case eFunc_NetworkAffectTypeOfConnectedWPWithCapa:
 		M_EvalNextParameter( p_stValue );
-		ulCapaToTest = (unsigned long)M_GetSetParam_CapsValue(p_stValue);
+		ulCapaToTest = (unsigned int)M_GetSetParam_CapsValue(p_stValue);
 		break;
 	case eFunc_NetworkNextWPOfType:
 	case eFunc_NetworkNextWPOfExactType:
 		M_EvalNextParameter( p_stValue );
-		lTypeOfWPToTest = (long)M_GetSetParam_CapsValue(p_stValue);
+		lTypeOfWPToTest = (int)M_GetSetParam_CapsValue(p_stValue);
 		break;
 	}
 
@@ -1516,8 +1516,8 @@ struct tdstNodeInterpret_ *fn_p_stTravelOnAGraph(
 		{
 			hWayPoint2 = (struct WP_tdstWayPoint_*) NULL;
 			if ( hListOfArc ) {
-				long lBestWeight = WPG_C_lMaxWeight;
-				long lMaxWeight = 0;
+				int lBestWeight = WPG_C_lMaxWeight;
+				int lMaxWeight = 0;
 				WP_tdHandleOfArc hElement;
 				LST2_M_DynamicForEachElementOf(&hListOfArc->m_hArc, hElement, lIndex) {
 
@@ -1544,7 +1544,7 @@ struct tdstNodeInterpret_ *fn_p_stTravelOnAGraph(
 	case eFunc_NetworkAffectTypeOfConnectedWP:
 	case eFunc_NetworkAffectTypeOfConnectedWPWithCapa:
 		{
-			long lNbOfConnectedWP = 0;
+			int lNbOfConnectedWP = 0;
 			if (lValue == eChangeCaps_AddOnlyHere)
 			{
 				LST2_M_DynamicForEachElementOf(&hGraph->m_hListOfNode, hCurrentNode, lIndex) {
@@ -1633,10 +1633,10 @@ struct tdstNodeInterpret_* fn_p_stGetSituationOnRail(struct HIE_tdstSuperObject_
     struct tdstGetSetParam_			stParam;
     MTH_tdxReal					xDist;
     MS_tdxHandleToMSWay			h_MSWay;
-    long						lCurrentIndex;
-    long						lNbWp;
+    int						lCurrentIndex;
+    int						lNbWp;
     WP_tdhWayPoint hWayPoint;
-    long						lValue=0;
+    int						lValue=0;
     struct MTH3D_tdstVector_			stWpPosition;
     struct MTH3D_tdstVector_			stPersoPosition;
 
@@ -1705,7 +1705,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stPersoCapabilityFunction(
     struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {
 	enum tdeFuncId_ eFuncId=M_eFuncIdInterpret(p_stTree-1);
-  unsigned long ubf32Capabilities = 0;
+  unsigned int ubf32Capabilities = 0;
 
   struct tdstEngineObject_ * hEngineObj;
 
@@ -1980,7 +1980,7 @@ void fn_vInternGetZDxCenter(
     struct MTH3D_tdstVector_ *_p_stReturnVector
 )
 {
-    long lI, lMax;
+    int lI, lMax;
     struct COL_tdstCollideObject_ *hGeoObj;
     ACP_tdxBool bFoundOne = 0;
 
@@ -2130,7 +2130,7 @@ HIE_tdxHandleToSuperObject fn_hGetNearestActorInSectorWithAnyCustombit(HIE_tdxHa
 
 		if ( hCharacterSO != _hMe && !fn_bIsCharacterMaskedForResearch(hCharacterSO) )
 		{
-			unsigned long ulCustomBits;
+			unsigned int ulCustomBits;
 
 			switch ( _lFuncId )
 			{
@@ -2167,7 +2167,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stGetNearestActorInCurrentSector(
     enum tdeFuncId_       eFuncId = M_eFuncIdInterpret(p_stTree - 1);
     HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     struct tdstGetSetParam_    stParam;
-    unsigned long         ulCustomBitValue;
+    unsigned int         ulCustomBitValue;
     HIE_tdxHandleToSuperObject hCurrentSectorPerso;
     HIE_tdxHandleToSuperObject hCloserSO = NULL;
 
@@ -2204,7 +2204,7 @@ struct tdstNodeInterpret_* fn_p_stDotProduct(struct HIE_tdstSuperObject_* p_Supe
 
 struct tdstNodeInterpret_* fn_p_stGetCPUCounter(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    unsigned long ulValue;
+    unsigned int ulValue;
 
     ulValue = TMR_fn_ulFastGetInternalCounter();
     M_Full_GetSetParam_Integer(p_stValue, ulValue);
@@ -2223,7 +2223,7 @@ struct tdstNodeInterpret_* fn_p_stFunctTurnToPosition(struct HIE_tdstSuperObject
 	struct MTH3D_tdstVector_ stDir;
 	struct MTH3D_tdstVector_ stXvect, stYvect, stZvect;
 	MTH_tdxReal xValue, xAngle, xCos, xSin;
-	unsigned long ulCurrentBits;
+	unsigned int ulCurrentBits;
 
 	fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
 	hMatrix = hNewSuperObjPerso->hGlobalMatrix;

@@ -374,7 +374,7 @@ void fn_v_RotateOneCharacterLinkedToOneSPO(HIE_tdxHandleToSuperObject _hPerso, s
 
 void fn_v_TranslateSOL(struct tdstSuperObjectLinks_* _hSOL, struct MTH3D_tdstVector_* _p_stTranslation)
 {
-    unsigned long ul;
+    unsigned int ul;
     HIE_tdxHandleToSuperObject hCharacter;
 
     fn_v_TranslateOneSpoImmediateTeleportation(_hSOL->h_SPORef, _p_stTranslation);
@@ -401,7 +401,7 @@ void fn_v_TranslateSOL(struct tdstSuperObjectLinks_* _hSOL, struct MTH3D_tdstVec
 
 void fn_vReinitSOLTranslation(struct tdstSuperObjectLinks_* _hSOL)
 {
-    unsigned long ul;
+    unsigned int ul;
     HIE_tdxHandleToSuperObject hSuperObj;
     struct MTH3D_tdstVector_ stPosition;
 
@@ -436,7 +436,7 @@ void fn_vReinitSOLRotation(struct tdstSuperObjectLinks_* _hSOL)
     struct MTH3D_tdstVector_ stI;
     struct MTH3D_tdstVector_ stJ;
     struct MTH3D_tdstVector_ stK;
-    unsigned long ul;
+    unsigned int ul;
     HIE_tdxHandleToSuperObject hSuperObj;
 
     MAT_fn_vGetRotationVectors(&_hSOL->POS_SPO_Init, &stI, &stJ, &stK);

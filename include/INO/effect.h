@@ -31,7 +31,7 @@ typedef struct INO_tdstDeviceEffects_
 {
     INO_tdstEffect a_stEffect[INO_C_cNbMaxEffect];
     INO_tdstEffect a_stPrecreated[INO_C_cNbMaxPrecreatedEffect];
-    unsigned long  ulLastTime;
+    unsigned int  ulLastTime;
 } INO_tdstDeviceEffects;
 
 ACP_tdxBool INO_fn_bGetEffectValue(const INO_tdstEffect *p_stEffect, MTH_tdxReal *p_xValue);    /* FALSE: it is over */

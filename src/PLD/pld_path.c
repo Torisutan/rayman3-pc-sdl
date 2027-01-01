@@ -123,7 +123,7 @@ char* PLD_szLanguageName(char* szName)
     return PLD_g_szAreaFileName;
 }
 
-char *PLD_szNameOfType(long lType, char *szName)
+char *PLD_szNameOfType(int lType, char *szName)
 {
     return a_p_fn_szNameFunction[lType](szName);
 }
@@ -154,7 +154,7 @@ char *PLD_szAddMultiPlayerSuffix(char *szName)
     return szName;
 }
 
-char *PLD_szLocationFromAreaId(long lType, char *szName)
+char *PLD_szLocationFromAreaId(int lType, char *szName)
 {
     return PLD_szPrependGamedataName(PLD_szAddMultiPlayerSuffix(PLD_szNameOfType(lType, szName)));
 }

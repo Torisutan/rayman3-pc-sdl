@@ -35,7 +35,7 @@ struct tdstCurrentModeInfo_* g_d_stCurrentModeInfo;
 
 #define C_ucMallocHeaderSize (1)
 
-#define C_TypeOfOverflowCheckKeyForBlockWithoutFree unsigned long
+#define C_TypeOfOverflowCheckKeyForBlockWithoutFree unsigned int
 #define C_ulOverflowCheckKey				(0XE123456E)
 
 
@@ -53,7 +53,7 @@ struct tdstCurrentModeInfo_* g_d_stCurrentModeInfo;
 void Mmg_fn_vWriteOverflowCheckKey (char * p_cTarget){
 		char * p_cScan;
 		char * p_cSource;
-		unsigned long ulOverflowCheckKey = C_ulOverflowCheckKey;
+		unsigned int ulOverflowCheckKey = C_ulOverflowCheckKey;
 
 
 		for (p_cScan = p_cTarget, p_cSource = (char*) (&ulOverflowCheckKey);
@@ -66,7 +66,7 @@ void Mmg_fn_vWriteOverflowCheckKey (char * p_cTarget){
 signed char Mmg_fn_b_cIsItEqualToOverflowCheckKey (char * p_cTarget){
 		char * p_cScan;
 		char * p_cSource;
-		unsigned long ulOverflowCheckKey = C_ulOverflowCheckKey;
+		unsigned int ulOverflowCheckKey = C_ulOverflowCheckKey;
 
 
 		for (p_cScan = p_cTarget, p_cSource = (char*) (&ulOverflowCheckKey);
@@ -78,8 +78,8 @@ signed char Mmg_fn_b_cIsItEqualToOverflowCheckKey (char * p_cTarget){
 }
 
 void Mmg_fn_vInitSpecificBlock (unsigned char _ucBlockId, unsigned char _ucModuleId,
-                                struct tdstBlockInfoPriv_ *_p_stMyBlocksInfo, unsigned long _ulSize,
-                                unsigned long _ulMaxNbStaticMalloc, unsigned char _ucAlignment,
+                                struct tdstBlockInfoPriv_ *_p_stMyBlocksInfo, unsigned int _ulSize,
+                                unsigned int _ulMaxNbStaticMalloc, unsigned char _ucAlignment,
                                 unsigned char _ucMode)
 {
 #if defined(NITRO) && defined(NITRO_USE_SINGLE_HEAP)
@@ -338,7 +338,7 @@ void Mmg_fn_vDeleteBlock (unsigned char ucBlockId, unsigned char ucModuleId, str
 
 }
 
-void * fn_p_vDynAlloc (unsigned long ulSize, unsigned char ucChannel){
+void * fn_p_vDynAlloc (unsigned int ulSize, unsigned char ucChannel){
 
         unitAlloc *p_uaMalloc;
 
@@ -389,7 +389,7 @@ void fn_vDynFree (void *p_vMemBlock, unsigned char ucChannel)
 	Mmg_MLeaveCriticalSection();
 }
 
-void *__cdecl fn_p_vDynRealloc(void *p_vMemBlock, unsigned long ulSize, unsigned char ucChannel)
+void *__cdecl fn_p_vDynRealloc(void *p_vMemBlock, unsigned int ulSize, unsigned char ucChannel)
 {
         unitAlloc *p_uaTmp, *p_uaSizeMalloc;
         ptrdiff_t lDiffSize;
@@ -451,7 +451,7 @@ void *__cdecl fn_p_vDynRealloc(void *p_vMemBlock, unsigned long ulSize, unsigned
 		}
 }
 
-void *__cdecl fn_p_vStaAlloc (unsigned long ulSize, unsigned char ucChannel){
+void *__cdecl fn_p_vStaAlloc (unsigned int ulSize, unsigned char ucChannel){
 
 		struct tdstBlockInfoPriv_ * p_stMyBlockInfo = (struct tdstBlockInfoPriv_ *) g_d_stCurrentModeInfo[ucChannel].p_vTdstBlockInfoOrTdstDynInfo;
 
@@ -948,12 +948,12 @@ void __cdecl fn_vStaFree (void *p_vMemBlock, unsigned char ucChannel){
 		Mmg_MLeaveCriticalSection();
 }
 
-void * fn_p_vStaRealloc (void *p_vMemBlock, unsigned long ulSize, unsigned char ucChannel){
+void * fn_p_vStaRealloc (void *p_vMemBlock, unsigned int ulSize, unsigned char ucChannel){
 
 #ifdef __DEBUG_MALLOC_MODE__
         struct tdstMallocInfo_ * p_stMallocInfo;
         struct tdstMallocInfo_ *p_stMyMallocInfo;
-        unsigned long ulMyNbMalloc;
+        unsigned int ulMyNbMalloc;
         struct tdstCurrentModeInfo_ stCurrentModeInfo = g_d_stCurrentModeInfo[ucChannel];
 #ifdef __ERROR_STRINGS__
         char szErrTxt[C_ucSizeOfErrTxt];
@@ -1277,7 +1277,7 @@ void * fn_p_vStaRealloc (void *p_vMemBlock, unsigned long ulSize, unsigned char 
                                 }
                         }
 
-                        else if (lDiffSize >= (long)C_ucFreeHeaderSize){
+                        else if (lDiffSize >= (int)C_ucFreeHeaderSize){
 
 
 
@@ -1409,7 +1409,7 @@ void * fn_p_vStaRealloc (void *p_vMemBlock, unsigned long ulSize, unsigned char 
                                 {
 
                                         ulSize += (*p_uaBeforeFreeSpace);
-                                        lDiffSize = lDiffSize + (long)(*p_uaBeforeFreeSpace);
+                                        lDiffSize = lDiffSize + (int)(*p_uaBeforeFreeSpace);
 
 
                                         if (p_uaBeforeFreeSpace == p_uaBeforeBeforeFreeSpace){
@@ -1613,7 +1613,7 @@ void * fn_p_vStaRealloc (void *p_vMemBlock, unsigned long ulSize, unsigned char 
 
 
                                 ulSize += (*p_uaBeforeFreeSpace);
-                                lDiffSize = lDiffSize + (long)(*p_uaBeforeFreeSpace);
+                                lDiffSize = lDiffSize + (int)(*p_uaBeforeFreeSpace);
 
 
                                 if (p_uaBeforeBeforeFreeSpace == p_uaBeforeFreeSpace){
@@ -1800,7 +1800,7 @@ void * fn_p_vStaRealloc (void *p_vMemBlock, unsigned long ulSize, unsigned char 
 
 
                                 ulSize += (*p_uaAfterFreeSpace);
-                                lDiffSize = lDiffSize + (long)(*p_uaAfterFreeSpace);
+                                lDiffSize = lDiffSize + (int)(*p_uaAfterFreeSpace);
 
 
 
@@ -1958,7 +1958,7 @@ void fn_vGenFree(void* p_vMemBlock, unsigned char ucChannel)
                 fn_vDynFree (p_vMemBlock, ucChannel);
 }
 
-void* fn_p_vGenRealloc(void* p_vMemBlock, unsigned long ulSize, unsigned char ucChannel)
+void* fn_p_vGenRealloc(void* p_vMemBlock, unsigned int ulSize, unsigned char ucChannel)
 {
 #ifdef R3_SANITIZE      /* always somewhere else, so that the old place can be closed */
         if (Mmg_M_ucIsStaticMode(ucChannel) && p_vMemBlock && ulSize)
@@ -2022,7 +2022,7 @@ void *__cdecl Mmg_fn_p_vGiveTheBeginingAddress(unsigned short uwModuleBlockId)
 	return (((struct tdstBlockInfo_ *)g_a_p_stMmgModuleBlocksInfo[ucModuleId])[ucBlockId].p_cBeginBlock);
 }
 
-unsigned char __cdecl Mmg_fn_ucGiveChannelId(unsigned long ulThreadId,
+unsigned char __cdecl Mmg_fn_ucGiveChannelId(unsigned int ulThreadId,
                                              unsigned char ucGroupId)
 {
 	unsigned char ucI= 1;
@@ -2115,7 +2115,7 @@ void __cdecl Mmg_fn_vFirstInitMmgModule(unsigned char ucMaxNbChannel)
     Mmg_MCreateCriticalSection();
 }
 
-void Mmg_fn_v_InitMmg(unsigned char ucModuleId, unsigned char ucMaxBlocksNb, unsigned long ulMaxNbDynamicMalloc)
+void Mmg_fn_v_InitMmg(unsigned char ucModuleId, unsigned char ucMaxBlocksNb, unsigned int ulMaxNbDynamicMalloc)
 {
 	unsigned char ucI;
 	struct tdstBlockInfoPriv_ *p_stMyBlockInfo;

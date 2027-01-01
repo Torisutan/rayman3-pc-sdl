@@ -22,7 +22,7 @@ int main(int argc, char *argv[])
         HBINK hBink = BinkOpen(argv[i], BINKNOSKIP);
         struct VID_tdstVideo_ *p_stVideo = VID_fn_p_stOpenVideo(argv[i], 1, 0);
         unsigned char *p_ucOld, *p_ucNew;
-        unsigned long ulPicture, ulSize, j, ulDiffer = 0, ulWorst = 0;
+        unsigned int ulPicture, ulSize, j, ulDiffer = 0, ulWorst = 0;
         double dSum = 0, dCount = 0;
 
         if (!hBink || !p_stVideo)
@@ -33,7 +33,7 @@ int main(int argc, char *argv[])
         }
         if (hBink->Width != p_stVideo->ulWidth || hBink->Height != p_stVideo->ulHeight || hBink->Frames != p_stVideo->ulNbPictures)
         {
-            printf("%s: %lu x %lu, %lu pictures instead of %lu x %lu, %lu\n", argv[i], p_stVideo->ulWidth, p_stVideo->ulHeight, p_stVideo->ulNbPictures, hBink->Width, hBink->Height, hBink->Frames);
+            printf("%s: %u x %u, %u pictures instead of %u x %u, %u\n", argv[i], p_stVideo->ulWidth, p_stVideo->ulHeight, p_stVideo->ulNbPictures, hBink->Width, hBink->Height, hBink->Frames);
             iWrong++;
         }
         ulSize = hBink->Width * hBink->Height * 4;
@@ -41,12 +41,12 @@ int main(int argc, char *argv[])
         p_ucNew = (unsigned char *)calloc(ulSize, 1);
         for (ulPicture = 1; ulPicture <= hBink->Frames; ulPicture++)
         {
-            unsigned long ulHere = 0;
+            unsigned int ulHere = 0;
 
             BinkDoFrame(hBink);
             if (!VID_fn_bNextPicture())
             {
-                printf("%s: ends before picture %lu\n", argv[i], ulPicture);
+                printf("%s: ends before picture %u\n", argv[i], ulPicture);
                 iWrong++;
                 break;
             }
@@ -55,7 +55,7 @@ int main(int argc, char *argv[])
             for (j = 0; j < ulSize; j++)
                 if ((j & 3) != 3)
                 {
-                    unsigned long d = abs(p_ucOld[j] - p_ucNew[j]);
+                    unsigned int d = abs(p_ucOld[j] - p_ucNew[j]);
 
                     dSum += d;
                     if (d > ulHere)
@@ -68,7 +68,7 @@ int main(int argc, char *argv[])
             if (ulPicture < hBink->Frames)
                 BinkNextFrame(hBink);
         }
-        printf("%s: %lu of %lu pictures differ, mean %.4f, at most %lu of 255\n", strrchr(argv[i], '/') ? strrchr(argv[i], '/') + 1 : argv[i], ulDiffer, ulPicture - 1, dSum / dCount, ulWorst);
+        printf("%s: %u of %u pictures differ, mean %.4f, at most %u of 255\n", strrchr(argv[i], '/') ? strrchr(argv[i], '/') + 1 : argv[i], ulDiffer, ulPicture - 1, dSum / dCount, ulWorst);
         iWrong += ulWorst != 0;
         free(p_ucOld);
         free(p_ucNew);

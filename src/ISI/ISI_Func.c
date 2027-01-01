@@ -3,7 +3,7 @@
 
 #include "MTH.h"
 
-void ISI_ColISIToGEO(float *pfDst, const short *psSrc, long lCount)
+void ISI_ColISIToGEO(float *pfDst, const short *psSrc, int lCount)
 {
     float       *pf    = pfDst;
     const short *ps    = psSrc;
@@ -18,19 +18,19 @@ void ISI_ColISIToGEO(float *pfDst, const short *psSrc, long lCount)
     }
 }
 
-void ISI_ColGEOToISI(short *psDst, const float *pfSrc, long lCount)
+void ISI_ColGEOToISI(short *psDst, const float *pfSrc, int lCount)
 {
-    long lX;
-    long lY;
-    long lZ;
-    long lW;
+    int lX;
+    int lY;
+    int lZ;
+    int lW;
 
     while (lCount--)
     {
-        lX = (long)(pfSrc[0] * ISI_tdxColorCompFac);
-        lY = (long)(pfSrc[1] * ISI_tdxColorCompFac);
-        lZ = (long)(pfSrc[2] * ISI_tdxColorCompFac);
-        lW = (long)(pfSrc[3] * ISI_tdxColorCompFac);
+        lX = (int)(pfSrc[0] * ISI_tdxColorCompFac);
+        lY = (int)(pfSrc[1] * ISI_tdxColorCompFac);
+        lZ = (int)(pfSrc[2] * ISI_tdxColorCompFac);
+        lW = (int)(pfSrc[3] * ISI_tdxColorCompFac);
         if (lX < ISI_tdxColorCompMin) lX = ISI_tdxColorCompMin; else if (lX > ISI_tdxColorCompMax) lX = ISI_tdxColorCompMax;
         if (lY < ISI_tdxColorCompMin) lY = ISI_tdxColorCompMin; else if (lY > ISI_tdxColorCompMax) lY = ISI_tdxColorCompMax;
         if (lZ < ISI_tdxColorCompMin) lZ = ISI_tdxColorCompMin; else if (lZ > ISI_tdxColorCompMax) lZ = ISI_tdxColorCompMax;
@@ -44,11 +44,11 @@ void ISI_ColGEOToISI(short *psDst, const float *pfSrc, long lCount)
     }
 }
 
-void ISI_fn_vConvertColorsWithLightMap(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap)
+void ISI_fn_vConvertColorsWithLightMap(unsigned int *p_ulDst, short *p_sSrc, int lCount, float *p_fLightMap)
 {
-    unsigned long *p_ul = p_ulDst;
-    unsigned long *p_ulEnd = p_ul + lCount;
-    long lR, lG, lB, lA;
+    unsigned int *p_ul = p_ulDst;
+    unsigned int *p_ulEnd = p_ul + lCount;
+    int lR, lG, lB, lA;
     MTH_tdxReal x;
     short *p_sColor = p_sSrc;
 
@@ -56,25 +56,25 @@ void ISI_fn_vConvertColorsWithLightMap(unsigned long *p_ulDst, short *p_sSrc, lo
     {
         x = (*p_fLightMap >= 1.0f) ? 1.0f : *p_fLightMap;
         x = (float)sqrt(x);
-        lR = (long)(p_sColor[0] * x);
-        lG = (long)(p_sColor[1] * x);
-        lB = (long)(p_sColor[2] * x);
-        lA = (long)(p_sColor[3] * x);
+        lR = (int)(p_sColor[0] * x);
+        lG = (int)(p_sColor[1] * x);
+        lB = (int)(p_sColor[2] * x);
+        lA = (int)(p_sColor[3] * x);
         if (lR > 0xff) lR = 0xff; else if (lR < 0) lR = 0;
         if (lG > 0xff) lG = 0xff; else if (lG < 0) lG = 0;
         if (lB > 0xff) lB = 0xff; else if (lB < 0) lB = 0;
         if (lA > 0xff) lA = 0xff; else if (lA < 0) lA = 0;
-        *p_ul++ = ((((((unsigned long)lA << 8) | lR) << 8) | lG) << 8) | lB;
+        *p_ul++ = ((((((unsigned int)lA << 8) | lR) << 8) | lG) << 8) | lB;
         p_sColor += 4;
         p_fLightMap++;
     }
 }
 
-void ISI_fn_vConvertSquaredColors(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap)
+void ISI_fn_vConvertSquaredColors(unsigned int *p_ulDst, short *p_sSrc, int lCount, float *p_fLightMap)
 {
-    unsigned long *p_ul = p_ulDst;
-    unsigned long *p_ulEnd = p_ul + lCount;
-    long lR, lG, lB, lA;
+    unsigned int *p_ul = p_ulDst;
+    unsigned int *p_ulEnd = p_ul + lCount;
+    int lR, lG, lB, lA;
     MTH_tdxReal x;
     MTH_tdxReal xR, xG, xB, xA;
     short *p_sColor = p_sSrc;
@@ -88,15 +88,15 @@ void ISI_fn_vConvertSquaredColors(unsigned long *p_ulDst, short *p_sSrc, long lC
             xG = p_sColor[1] * 0.00390625f;
             xB = p_sColor[2] * 0.00390625f;
             xA = p_sColor[3] * 0.00390625f;
-            lR = (long)(xR * xR * x * 256.0f);
-            lG = (long)(xG * xG * x * 256.0f);
-            lB = (long)(xB * xB * x * 256.0f);
-            lA = (long)(xA * xA * x * 256.0f);
+            lR = (int)(xR * xR * x * 256.0f);
+            lG = (int)(xG * xG * x * 256.0f);
+            lB = (int)(xB * xB * x * 256.0f);
+            lA = (int)(xA * xA * x * 256.0f);
             if (lR > 0xff) lR = 0xff; else if (lR < 0) lR = 0;
             if (lG > 0xff) lG = 0xff; else if (lG < 0) lG = 0;
             if (lB > 0xff) lB = 0xff; else if (lB < 0) lB = 0;
             if (lA > 0xff) lA = 0xff; else if (lA < 0) lA = 0;
-            *p_ul++ = ((((((unsigned long)lA << 8) | lR) << 8) | lG) << 8) | lB;
+            *p_ul++ = ((((((unsigned int)lA << 8) | lR) << 8) | lG) << 8) | lB;
             p_sColor += 4;
             p_fLightMap++;
         }
@@ -109,25 +109,25 @@ void ISI_fn_vConvertSquaredColors(unsigned long *p_ulDst, short *p_sSrc, long lC
             xG = p_sColor[1] * 0.00390625f;
             xB = p_sColor[2] * 0.00390625f;
             xA = p_sColor[3] * 0.00390625f;
-            lR = (long)(xR * xR * 256.0f);
-            lG = (long)(xG * xG * 256.0f);
-            lB = (long)(xB * xB * 256.0f);
-            lA = (long)(xA * xA * 256.0f);
+            lR = (int)(xR * xR * 256.0f);
+            lG = (int)(xG * xG * 256.0f);
+            lB = (int)(xB * xB * 256.0f);
+            lA = (int)(xA * xA * 256.0f);
             if (lR > 0xff) lR = 0xff; else if (lR < 0) lR = 0;
             if (lG > 0xff) lG = 0xff; else if (lG < 0) lG = 0;
             if (lB > 0xff) lB = 0xff; else if (lB < 0) lB = 0;
             if (lA > 0xff) lA = 0xff; else if (lA < 0) lA = 0;
-            *p_ul++ = ((((((unsigned long)lA << 8) | lR) << 8) | lG) << 8) | lB;
+            *p_ul++ = ((((((unsigned int)lA << 8) | lR) << 8) | lG) << 8) | lB;
             p_sColor += 4;
         }
     }
 }
 
-void ISI_fn_vConvertColors(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fTable)
+void ISI_fn_vConvertColors(unsigned int *p_ulDst, short *p_sSrc, int lCount, float *p_fTable)
 {
-    unsigned long *p_ul = p_ulDst;
-    unsigned long *p_ulEnd = p_ul + lCount;
-    long lR, lG, lB, lA;
+    unsigned int *p_ul = p_ulDst;
+    unsigned int *p_ulEnd = p_ul + lCount;
+    int lR, lG, lB, lA;
     MTH_tdxReal xR, xG, xB;
     MTH_tdxReal xLum, xCoef;
     short *p_sColor = p_sSrc;
@@ -144,7 +144,7 @@ void ISI_fn_vConvertColors(unsigned long *p_ulDst, short *p_sSrc, long lCount, f
             if (lG > 0xff) lG = 0xff; else if (lG < 0) lG = 0;
             if (lB > 0xff) lB = 0xff; else if (lB < 0) lB = 0;
             if (lA > 0xff) lA = 0xff; else if (lA < 0) lA = 0;
-            *p_ul++ = ((((((unsigned long)lA << 8) | lR) << 8) | lG) << 8) | lB;
+            *p_ul++ = ((((((unsigned int)lA << 8) | lR) << 8) | lG) << 8) | lB;
             p_sColor += 4;
         }
     }
@@ -159,22 +159,22 @@ void ISI_fn_vConvertColors(unsigned long *p_ulDst, short *p_sSrc, long lCount, f
             xR = lR * (1.0f / 255.0f);
             xG = lG * (1.0f / 255.0f);
             xB = lB * (1.0f / 255.0f);
-            if (*(long *)&xR & MTH_C_ulSignOfFloat) xR = 0.0f;
-            if (*(long *)&xG & MTH_C_ulSignOfFloat) xG = 0.0f;
-            if (*(long *)&xB & MTH_C_ulSignOfFloat) xB = 0.0f;
+            if (*(int *)&xR & MTH_C_ulSignOfFloat) xR = 0.0f;
+            if (*(int *)&xG & MTH_C_ulSignOfFloat) xG = 0.0f;
+            if (*(int *)&xB & MTH_C_ulSignOfFloat) xB = 0.0f;
             xLum = (MTH_M_xMax(xR, MTH_M_xMax(xG, xB)) + MTH_M_xMin(xR, MTH_M_xMin(xG, xB))) * 0.25f;
             if (xLum <= 0.5f)
             {
-                xCoef = p_fTable[-(long)(xLum * -255.0f)];
-                lR = (long)(lR * xCoef * xR);
-                lG = (long)(lG * xCoef * xG);
-                lB = (long)(lB * xCoef * xB);
+                xCoef = p_fTable[-(int)(xLum * -255.0f)];
+                lR = (int)(lR * xCoef * xR);
+                lG = (int)(lG * xCoef * xG);
+                lB = (int)(lB * xCoef * xB);
             }
             if (lR > 0xff) lR = 0xff; else if (lR < 0) lR = 0;
             if (lG > 0xff) lG = 0xff; else if (lG < 0) lG = 0;
             if (lB > 0xff) lB = 0xff; else if (lB < 0) lB = 0;
             if (lA > 0xff) lA = 0xff; else if (lA < 0) lA = 0;
-            *p_ul++ = ((((((unsigned long)lA << 8) | lR) << 8) | lG) << 8) | lB;
+            *p_ul++ = ((((((unsigned int)lA << 8) | lR) << 8) | lG) << 8) | lB;
             p_sColor += 4;
         }
     }

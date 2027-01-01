@@ -27,7 +27,7 @@ public:
             m_bStarted = true;
         }
     }
-    unsigned int f_uiSeek(long lOffset, int iFrom)
+    unsigned int f_uiSeek(int lOffset, int iFrom)
     {
         f_vStart(iFrom);
         return SND_fn_iSeekFile(m_pFile, lOffset, iFrom);

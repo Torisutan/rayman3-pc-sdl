@@ -27,7 +27,7 @@ void AGO_GetMainCharacterPosition(struct MTH3D_tdstVector_* pPos)
     pPos->xZ = pMat->stCol_3.xZ;
 }
 
-void AGO2_MEM_vCopyLongs(unsigned long *p_ulDest, unsigned long *p_ulSource, unsigned int uiSize)
+void AGO2_MEM_vCopyLongs(unsigned int *p_ulDest, unsigned int *p_ulSource, unsigned int uiSize)
 {
     unsigned int i;
 
@@ -92,7 +92,7 @@ void AGO2_MEM_Shrink(void)
         if (Found)
         {
             if (pCurrentPosition != pSmallest)
-                AGO2_MEM_vCopyLongs((unsigned long *)pCurrentPosition, (unsigned long *)pSmallest, g_AGO2_MEM_HandleDescriptors[SmallestIndex].Size);
+                AGO2_MEM_vCopyLongs((unsigned int *)pCurrentPosition, (unsigned int *)pSmallest, g_AGO2_MEM_HandleDescriptors[SmallestIndex].Size);
             g_AGO2_MEM_HandleDescriptors[SmallestIndex].Shrinked = 1;
             g_AGO2_MEM_HandleDescriptors[SmallestIndex].Pointer = pCurrentPosition;
             pCurrentPosition += g_AGO2_MEM_HandleDescriptors[SmallestIndex].Size;

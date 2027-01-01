@@ -37,13 +37,13 @@ void Mmg_fn_vDeleteBlock(unsigned char ucBlockId, unsigned char ucMode, struct t
 void Mmg_fn_vDisableAllocationError(void);
 void Mmg_fn_vEnableAllocationError(void);
 void Mmg_fn_vFirstInitMmgModule(unsigned char ucMaxNbChannel);
-void Mmg_fn_vInitSpecificBlock(unsigned char _ucBlockId, unsigned char _ucModuleId, struct tdstBlockInfoPriv_ *_p_stMyBlocksInfo, unsigned long _ulSize, unsigned long _ulMaxNbStaticMalloc, unsigned char _ucAlignment, unsigned char _ucMode);
+void Mmg_fn_vInitSpecificBlock(unsigned char _ucBlockId, unsigned char _ucModuleId, struct tdstBlockInfoPriv_ *_p_stMyBlocksInfo, unsigned int _ulSize, unsigned int _ulMaxNbStaticMalloc, unsigned char _ucAlignment, unsigned char _ucMode);
 void Mmg_fn_vWhereIs(void* p_vPtr, unsigned short* p_uwModuleBlockId, void** pp_vBeginAdr);
-void Mmg_fn_v_InitMmg(unsigned char ucModuleId, unsigned char ucMaxBlocksNb, unsigned long ulMaxNbDynamicMalloc);
+void Mmg_fn_v_InitMmg(unsigned char ucModuleId, unsigned char ucMaxBlocksNb, unsigned int ulMaxNbDynamicMalloc);
 void Mmg_fn_v_SetModeAlloc(unsigned char ucModuleId, unsigned char ucNewMode, unsigned char ucChannel);
-void* fn_p_vDynAlloc(unsigned long ulSize, unsigned char ucChannel);
+void* fn_p_vDynAlloc(unsigned int ulSize, unsigned char ucChannel);
 void* fn_p_vGenAlloc(unsigned int ulSize, unsigned char ucChannel);
-void *fn_p_vStaAlloc(unsigned long ulSize, unsigned char ucChannel);
+void *fn_p_vStaAlloc(unsigned int ulSize, unsigned char ucChannel);
 void fn_vGenFree(void* p_vMemBlock, unsigned char ucChannel);
 void fn_vStaFree(void* p_vMemBlock, unsigned char ucChannel);
 
@@ -51,7 +51,7 @@ void fn_vStaFree(void* p_vMemBlock, unsigned char ucChannel);
 void MMG_fn_vCreateCriticalSection(void);
 void MMG_fn_vEnterCriticalSection(void);
 void MMG_fn_vLeaveCriticalSection(void);
-unsigned long MMG_fn_ulGetCurrentThreadId(void);
+unsigned int MMG_fn_ulGetCurrentThreadId(void);
 
 #define C_BlockWithFreeFlag 0
 #define C_BlockWithoutFreeFlag 1
@@ -95,8 +95,8 @@ unsigned long MMG_fn_ulGetCurrentThreadId(void);
 #define unitAlloc size_t        /* the size of a piece, or the address of the next free one */
 
 void *__cdecl Mmg_fn_p_vGiveTheBeginingAddress(unsigned short uwModuleBlockId);
-unsigned char __cdecl Mmg_fn_ucGiveChannelId(unsigned long ulThreadId, unsigned char ucGroupId);
-void* fn_p_vGenRealloc(void* p_vMemBlock, unsigned long ulSize, unsigned char ucChannel);
+unsigned char __cdecl Mmg_fn_ucGiveChannelId(unsigned int ulThreadId, unsigned char ucGroupId);
+void* fn_p_vGenRealloc(void* p_vMemBlock, unsigned int ulSize, unsigned char ucChannel);
 
 struct tdstInformationHeaderOfBolckWithoutFree_{
         unsigned char ucBoundededHeaderSize;
@@ -111,7 +111,7 @@ struct tdstGeneralChannelsInfo_{
 };
 
 struct tdstChannelInfo_{
-	unsigned long ulThreadId;
+	unsigned int ulThreadId;
 	unsigned char ucGroupId;
 };
 

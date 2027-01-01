@@ -24,7 +24,7 @@ enum {
 
 struct GLI_tdstLight_ {
     signed char b_lOnOff;
-    long bThisLightIsZBuffered;
+    int bThisLightIsZBuffered;
     unsigned short lTypeOfLight;
     MTH_tdxReal xFar;
     MTH_tdxReal xNear;
@@ -36,7 +36,7 @@ struct GLI_tdstLight_ {
     struct MAT_tdstTransformation_ stMatrix;
     struct GLI_tdstZBufferForLight_ stZBuffer;
     struct GEO_tdstColor_ stColor;
-    long lNotUsed;
+    int lNotUsed;
     ACP_tdxBool bValid;
     unsigned char ucObjectLighted;
     ACP_tdxBool bIsPainting;
@@ -50,7 +50,7 @@ struct GLI_tdstLight_ {
     MTH_tdxReal xIntensity_Min;
     MTH_tdxReal xIntensity_Max;
     struct GEO_tdstColor_ stBackgroundColor;
-    long bCreatesShadows;
+    int bCreatesShadows;
 };
 
 #endif

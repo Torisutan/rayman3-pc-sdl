@@ -157,7 +157,7 @@ struct tdstNodeInterpret_* fn_p_stStopMorph(struct HIE_tdstSuperObject_* p_Super
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stIsMorphing(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
+struct tdstNodeInterpret_* fn_p_stIsMorphing(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int * p_lValue)
 {
     HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     struct tdstGetSetParam_ stValue;
@@ -167,7 +167,7 @@ struct tdstNodeInterpret_* fn_p_stIsMorphing(struct HIE_tdstSuperObject_* p_Supe
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
 
-    *p_lValue = (long)MOR_fn_bIsChannelMorphed(p_SuperObjPerso, stValue.uDummy.uParam.wValue);
+    *p_lValue = (int)MOR_fn_bIsChannelMorphed(p_SuperObjPerso, stValue.uDummy.uParam.wValue);
 
     return p_stTree;
 }
@@ -178,7 +178,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stMorphing(
     enum tdeProcedureId_  eProcId = M_eProcedureIdInterpret(p_stTree-1);
     struct tdstGetSetParam_       stValue[4];
     HIE_tdxHandleToSuperObject hNewSuperObjPerso;
-    long                  xStartIndexInObjectTable, xChannelIndex;
+    int                  xStartIndexInObjectTable, xChannelIndex;
     ACP_tdxIndex          xEndIndexInObjectTable;
     MTH_tdxReal           xRatio;
 

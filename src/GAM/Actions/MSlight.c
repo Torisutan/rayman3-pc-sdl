@@ -42,7 +42,7 @@ struct GLI_tdstLight_ **__cdecl fn_pp_stMSLightGetLight(MS_tdxHandleToMSLight h_
     return(&(h_MSLight->p_stLight));
 }
 
-void __cdecl fn_vMSCreateLightWithType(void *h_MSLight, long lTypeOfLight)
+void __cdecl fn_vMSCreateLightWithType(void *h_MSLight, int lTypeOfLight)
 {
     GLI_xCreateLight((struct GLI_tdstLight_ **)fn_pp_stMSLightGetLight(h_MSLight), lTypeOfLight);
 }
@@ -318,14 +318,14 @@ void fn_vMSLightSetLightNodeInSector(MS_tdxHandleToMSLight _hMSLight,SECT_tdxHan
    _hMSLight->hLightInSector = _hLightNode;
 }
 
-void fn_vMSLightSetTypeOfLight(MS_tdxHandleToMSLight h_MSLight, long lTypeOfLight)
+void fn_vMSLightSetTypeOfLight(MS_tdxHandleToMSLight h_MSLight, int lTypeOfLight)
 {
     GLI_vSetLightType(fn_p_stMSLightGetLight(h_MSLight), lTypeOfLight);
 }
 
 unsigned char fn_ucMSLightGetOnOff(MS_tdxHandleToMSLight h_MSLight)
 {
-    long lOnOff;
+    int lOnOff;
     GLI_xGetLightState(fn_p_stMSLightGetLight(h_MSLight), &lOnOff);
     return lOnOff;
 }

@@ -31,9 +31,9 @@ short __stdcall TMR_fn_wSetTimerValue(short wTimerHandle, struct _stTimerCount* 
 short __stdcall TMR_fn_wStartTimer(short wTimerHandle);
 short __stdcall TMR_fn_wWait(unsigned int ulTimeToWait);
 short __stdcall TMR_fn_wInitLibrary(void);
-unsigned long TMR_fn_ulFastGetInternalCounter(void);
-long TMR_fn_lGetSystemDate(void);
-long TMR_fn_lGetSystemTime(void);
+unsigned int TMR_fn_ulFastGetInternalCounter(void);
+int TMR_fn_lGetSystemDate(void);
+int TMR_fn_lGetSystemTime(void);
 
 #define C_uwTimerMaxCount       16
 #define C_wTimerError			      32767
@@ -46,6 +46,6 @@ long TMR_fn_lGetSystemTime(void);
 #define C_wTimerUnused          0
 
 short __stdcall TMR_fn_wStopTimer( short wTimerHandle );
-short __stdcall TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p_ulFrequency );
+short __stdcall TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned int *p_ulFrequency );
 
 #endif

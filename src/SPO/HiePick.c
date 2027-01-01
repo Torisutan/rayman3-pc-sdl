@@ -67,7 +67,7 @@ short fn_xIntersectSegmentWithRepositioningSuperObject(struct MTH3D_tdstVector_*
     static struct MTH3D_tdstVector_ stMaxPoint;
     static ACP_tdxBool bBoxBoundingVolume;
     static ACP_tdxBool bIntersect;
-    static long lType;
+    static int lType;
     static struct MTH3D_tdstVector_ stVertexALocal;
     static struct MTH3D_tdstVector_ stVectAB;
     static struct MAT_tdstTransformation_ stInvMatrix;
@@ -75,7 +75,7 @@ short fn_xIntersectSegmentWithRepositioningSuperObject(struct MTH3D_tdstVector_*
     void* hCollSet;
     struct MTH3D_tdstVector_* p_stMaxPoint;
     struct MTH3D_tdstVector_* p_stMinPoint;
-    unsigned long ulSpoFlags;
+    unsigned int ulSpoFlags;
     HIE_tdxHandleToSuperObject hChild;
 
     ulSpoFlags = _hSprObj->ulFlags;
@@ -230,7 +230,7 @@ signed char HIE_cDetectObjectIntersectSegmentWithSuperObject(struct MTH3D_tdstVe
     static struct MTH3D_tdstVector_ stMinPoint;
     static struct MTH3D_tdstVector_ stMaxPoint;
     static ACP_tdxBool bIntersect;
-    static long lType;
+    static int lType;
     static struct MTH3D_tdstVector_ stVertexALocal, stVectAB;
     static struct MAT_tdstTransformation_ stInvMatrix;
     void *hCollSet;

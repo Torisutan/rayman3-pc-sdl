@@ -185,7 +185,7 @@ void SCT_fn_vTestChangeSectorWithHistory(void* _pUnused, struct MTH3D_tdstVector
     SECT_tdxHandleOfSectorObject hCurrentSectorObject;
     HIE_tdxHandleToSuperObject hCurrentSector;
     HIE_tdxHandleToSuperObject hCollideSector;
-    long iInd;
+    int iInd;
 
     hCurrentSector = *_p_hSectorSOWhereIWas;
     hCurrentSectorObject = (struct SECT_tdstSector_*) HIE_fn_hGetSuperObjectObject(hCurrentSector);

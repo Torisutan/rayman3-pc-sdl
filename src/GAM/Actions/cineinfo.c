@@ -404,7 +404,7 @@ void CAM_fn_vRemindTime(MS_tdxHandleToCineinfo _hCineinfo, float _dt)
 void CAM_fn_vAverageSpeed(MS_tdxHandleToCineinfo _hCineinfo,MTH_tdxReal xTimeWindow,struct MTH3D_tdstVector_ *p_result)
 {
 	MTH_tdxReal				xCurrentTime,tmpTime;
-	unsigned long			ulIndex;
+	unsigned int			ulIndex;
 	struct MTH3D_tdstVector_		*p_stTmp;
 
 	fn_vInitAveragePositionDatasIfNecessary(_hCineinfo);
@@ -434,7 +434,7 @@ void CAM_fn_vAverageSpeed(MS_tdxHandleToCineinfo _hCineinfo,MTH_tdxReal xTimeWin
 void CAM_fn_vAveragePosition(MS_tdxHandleToCineinfo _hCineinfo,MTH_tdxReal xTimeWindow,struct MTH3D_tdstVector_ *p_result)
 {
 	MTH_tdxReal				xCurrentTime,tmpTime;
-	unsigned long			ulIndex;
+	unsigned int			ulIndex;
 	struct MTH3D_tdstVector_		*p_stTmp;
 
 	fn_vInitAveragePositionDatasIfNecessary(_hCineinfo);

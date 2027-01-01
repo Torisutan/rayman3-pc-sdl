@@ -27,6 +27,6 @@ void fn_v_InterpolBetweenKeys(struct tdstKeyFrame_* _p_stKey1, struct tdstKeyFra
 void fn_vDesInitAnimStacksOfLevel(void);
 
 void fn_vFirstInitAnimStacks(void);
-void fn_vSetMaxPosOfAnimStack(long lBank, unsigned short uwType, unsigned long ulNumber);
+void fn_vSetMaxPosOfAnimStack(int lBank, unsigned short uwType, unsigned int ulNumber);
 
 #endif

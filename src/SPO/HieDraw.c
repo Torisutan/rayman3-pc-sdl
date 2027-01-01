@@ -61,9 +61,9 @@ HIE_tdxHandleToSuperObject g_hFakeInstance;
   (( (_lDrawMask&GLI_C_lIsNotVisibleInRealWorld)     &&   (_lDrawMask&GLI_C_lIsNotDrawingInMirror) ) || \
    ( (_lDrawMask&GLI_C_lIsNotVisibleInSymetricWorld) &&  !(_lDrawMask&GLI_C_lIsNotDrawingInMirror) ))
 
-void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt, HIE_tdxHandleToSuperObject _hSprObj , long _lDrawMask);
+void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt, HIE_tdxHandleToSuperObject _hSprObj , int _lDrawMask);
 
-long g_lDisplayPriority = 0;
+int g_lDisplayPriority = 0;
 unsigned char g_ucNbRLIUse = 0;
 unsigned char g_ucIndex1 = 0;
 unsigned char g_ucIndex2 = 0;
@@ -174,12 +174,12 @@ POS_tdxHandleToPosition HIE_hRetrieveCurrentMatrix(void)
 
 void HIE_fn_vSendStaticWorldToViewport(GLD_tdxHandleToViewportAttributes _hVpt,
                                         HIE_tdxHandleToSuperObject _hSprObj,
-                                        long _DrawMask,
-                                        long _lCullingResult)
+                                        int _DrawMask,
+                                        int _lCullingResult)
 {
     ACP_tdxIndex i;
     HIE_tdxHandleToSuperObject hChild;
-    long lCullingResult;
+    int lCullingResult;
     void * hParallelBox;
     struct MTH3D_tdstVector_ *p_stBdvMinPoint, *p_stBdvMaxPoint;
     struct MTH3D_tdstVector_ stMinPoint, stMaxPoint;
@@ -236,7 +236,7 @@ void HIE_fn_vSendStaticWorldToViewport(GLD_tdxHandleToViewportAttributes _hVpt,
 
 void HIE_fn_vSendCharacterModulesToViewPort(void *hVpt,
                                              HIE_tdxHandleToSuperObject hSprObj,
-                                             long DrawMask)
+                                             int DrawMask)
 {
     HIE_tdxHandleToSuperObject hChild;
     GLI_tdxHandleToLight hLight;
@@ -317,8 +317,8 @@ void HIE_fn_SendListOfFakeInstanceToViewport(GLD_tdxHandleToViewportAttributes _
     struct MTH3D_tdstVector_ stPosition;
     struct MTH3D_tdstVector_ stX, stY, stZ;
     HIE_tdxHandleToSuperObject hChild;
-    unsigned long i;
-    long DrawMask;
+    unsigned int i;
+    int DrawMask;
 
     g_hFakeInstance = pCharList->pReferenceObject;
     pCharList->SDL = 1;
@@ -365,9 +365,9 @@ void HIE_fn_SendListOfFakeInstanceToViewport(GLD_tdxHandleToViewportAttributes _
     g_hFakeInstance = NULL;
 }
 
-void HIE_fn_vSendCheapCharactersToViewport(GLD_tdxHandleToViewportAttributes hVpt, HIE_tdxHandleToSuperObject hSprObj, long DrawMask)
+void HIE_fn_vSendCheapCharactersToViewport(GLD_tdxHandleToViewportAttributes hVpt, HIE_tdxHandleToSuperObject hSprObj, int DrawMask)
 {
-    unsigned long i;
+    unsigned int i;
 
     for (i = 0; i < g_lNbListOfCheapCharacterList; i++)
     {
@@ -378,7 +378,7 @@ void HIE_fn_vSendCheapCharactersToViewport(GLD_tdxHandleToViewportAttributes hVp
     }
 }
 
-void HIE_fn_vSendCharacterToViewport(GLD_tdxHandleToViewportAttributes _hVpt, HIE_tdxHandleToSuperObject _hSprObj, long _DrawMask, long _lCullingResult)
+void HIE_fn_vSendCharacterToViewport(GLD_tdxHandleToViewportAttributes _hVpt, HIE_tdxHandleToSuperObject _hSprObj, int _DrawMask, int _lCullingResult)
 {
     void* pvTmp;
     HIE_tdxHandleToSuperObject hChild;
@@ -386,7 +386,7 @@ void HIE_fn_vSendCharacterToViewport(GLD_tdxHandleToViewportAttributes _hVpt, HI
     void *hBoundingSphere;
     ACP_tdxBool bCanComputeLight, bDisplayed, bIsACinematicActor, bOnPlatform, bDynamicShadowOn;
     MTH_tdxReal xTransparencyZoneLevel, xTransparencyZoneMax, xMaxZone, xMinZone;
-    unsigned long ulCustomBit, ulFlags, ulDrawMask;
+    unsigned int ulCustomBit, ulFlags, ulDrawMask;
     unsigned char ucIndex1, ucIndex2, ucNbRLIUse;
     MTH_tdxReal xPercent;
     struct MTH3D_tdstVector_ *p_stSphereCenter;
@@ -394,8 +394,8 @@ void HIE_fn_vSendCharacterToViewport(GLD_tdxHandleToViewportAttributes _hVpt, HI
     HIE_tdxHandleToSuperObject hFather;
     POS_tdxHandleToPosition hMatrix;
     struct tdst3dData_ *h_3dData;
-    long iLight;
-    unsigned long i;
+    int iLight;
+    unsigned int i;
 
     hLight = NULL;
     xTransparencyZoneLevel = 0.0f;
@@ -652,7 +652,7 @@ void HIE_fn_hFindAllMirrorsInHierarchy(GLD_tdxHandleToViewportAttributes hVpt, H
     struct MTH3D_tdstVector_                stMaxPoint;
     struct MAT_tdstTransformation_        stIdentityMatrix;
     ACP_tdxBool                     bHasABoxBoundingVolume;
-    long                            lType;
+    int                            lType;
 
     lType = HIE_fn_ulGetSuperObjectType(hSprObj);
     bHasABoxBoundingVolume = HIE_fn_SO_bHasABoxBoundingVolume(hSprObj);
@@ -726,8 +726,8 @@ void HIE_fn_vSendSPOToFixViewport
 (
     GLD_tdxHandleToViewportAttributes   _hVpt,
     HIE_tdxHandleToSuperObject _hSprObj,
-    long                                _DrawMask,
-    long                                _lCullingResult
+    int                                _DrawMask,
+    int                                _lCullingResult
 )
 {
     ACP_tdxIndex                        i;
@@ -737,7 +737,7 @@ void HIE_fn_vSendSPOToFixViewport
     ACP_tdxBool                         bDisplayed;
     struct MTH3D_tdstVector_                    stSphereCenter;
     MTH_tdxReal                         xSphereRadius = 0.0f;
-    unsigned long                       ulCustomBit;
+    unsigned int                       ulCustomBit;
     unsigned char                       ucIndex1, ucIndex2, ucNbRLIUse ;
     MTH_tdxReal                         xPercent ;
 
@@ -857,7 +857,7 @@ ACP_tdxBool HIE_fn_bSendSPOToFixViewport(struct GLD_tdstViewportAttributes_* p_s
 
 struct GEO_tdstGeometricObject_ *HIE_fn_p_stGetGeometricObjectFromSuperObject(HIE_tdxHandleToSuperObject h_SuperObject)
 {
-    unsigned long   ulSOType;
+    unsigned int   ulSOType;
     void           *h_PO;
     MTH_tdxReal     p_xThreshold;
     struct GEO_tdstGeometricObject_ *p_stObject;
@@ -887,7 +887,7 @@ struct GEO_tdstGeometricObject_ *HIE_fn_p_stGetGeometricObjectFromSuperObject(HI
 void HIE_fn_vRenderOnNearPlane(HIE_tdxHandleToSuperObject _hSprObj)
 {
     HIE_tdxHandleToSuperObject hChild;
-    long i;
+    int i;
     struct GEO_tdstVisualSet_ *p_stVisualSet;
 
     if (HIE_fn_ulGetSuperObjectType(_hSprObj) == HIE_C_ulPO)
@@ -908,9 +908,9 @@ void HIE_fn_vRenderOnNearPlane(HIE_tdxHandleToSuperObject _hSprObj)
 
 void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
 									 HIE_tdxHandleToSuperObject _hSprObj ,
-									 long _lDrawMask)
+									 int _lDrawMask)
 {
-    unsigned long	ulType;
+    unsigned int	ulType;
     MTH_tdxReal		fGlobalAlphaTemp;
     MTH_tdxReal		fCullingTransparency;
     void * hBV = NULL;

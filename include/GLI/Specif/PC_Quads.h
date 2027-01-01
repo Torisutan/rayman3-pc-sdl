@@ -18,8 +18,8 @@ extern struct MTH3D_tdstVector_ GLI_g_stXVect;
 extern struct MTH3D_tdstVector_ GLI_g_stYVect;
 extern struct GLD_tdstViewportAttributes_ *GLI_g_p_stCurrentViewport;
 
-struct GLI_tdstDriverBuffer_ *GLI_p_stCreateQuadVertexBuffer(long lNbVertices);
-struct GLI_tdstDriverBuffer_ *GLI_p_stCreateQuadIndexBuffer(long lNbQuads);
+struct GLI_tdstDriverBuffer_ *GLI_p_stCreateQuadVertexBuffer(int lNbVertices);
+struct GLI_tdstDriverBuffer_ *GLI_p_stCreateQuadIndexBuffer(int lNbQuads);
 void GLI_v_CalculateInverseCamMat(struct MAT_tdstTransformation_ *p_stInverse, struct GLD_tdstViewportAttributes_ *p_stVpt);
 void GLI_vDrawHatchedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
 

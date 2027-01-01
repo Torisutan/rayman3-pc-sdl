@@ -11,7 +11,7 @@ struct MTH3D_tdstVector_;
 #define AI_C_ulRayCastActors  1
 #define AI_C_ulRayCastAll     2
 
-void fn_CollisionRayCast(HIE_tdxHandleToSuperObject hSender, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned long ulMode);
+void fn_CollisionRayCast(HIE_tdxHandleToSuperObject hSender, struct MTH3D_tdstVector_* p_vPoint, struct MTH3D_tdstVector_* p_vDirection, unsigned int ulMode);
 void fn_GetPersoBanking(struct MTH3D_tdstVector_* p_stDest, HIE_tdxHandleToSuperObject hSuperObjPerso);
 void fn_GetPersoHorizon(struct MTH3D_tdstVector_* p_stDest, HIE_tdxHandleToSuperObject hSuperObjPerso);
 void fn_GetPersoNegativeSighting(struct MTH3D_tdstVector_* p_stDest, HIE_tdxHandleToSuperObject hSuperObjPerso);

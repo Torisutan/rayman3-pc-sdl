@@ -43,9 +43,9 @@ void fn_vTimerWait(unsigned int ulTicksToWait)
 /* the original reads the cycles of the processor: here those of one with 3 GHz */
 #define TMR_C_ulCyclesPerSecond 3000000000u
 
-unsigned long TMR_fn_ulFastGetInternalCounter(void)
+unsigned int TMR_fn_ulFastGetInternalCounter(void)
 {
-    return (unsigned long)(SDL_GetPerformanceCounter() * (TMR_C_ulCyclesPerSecond / SDL_GetPerformanceFrequency()));
+    return (unsigned int)(SDL_GetPerformanceCounter() * (TMR_C_ulCyclesPerSecond / SDL_GetPerformanceFrequency()));
 }
 
 static void fn_vGetLocalTime(SDL_DateTime *p_stTime)
@@ -57,7 +57,7 @@ static void fn_vGetLocalTime(SDL_DateTime *p_stTime)
 }
 
 /* days, every month with 31 of them */
-long TMR_fn_lGetSystemDate(void)
+int TMR_fn_lGetSystemDate(void)
 {
     SDL_DateTime stTime;
 
@@ -66,7 +66,7 @@ long TMR_fn_lGetSystemDate(void)
 }
 
 /* milliseconds since midnight */
-long TMR_fn_lGetSystemTime(void)
+int TMR_fn_lGetSystemTime(void)
 {
     SDL_DateTime stTime;
 

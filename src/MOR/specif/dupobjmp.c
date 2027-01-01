@@ -10,7 +10,7 @@ void MOR_fn_vDeleteGeometricObject(ACP_tdxHandleOfObject *_ppGeometricObject)
 {
     struct GEO_tdstGeometricObject_ **ppGeo = (struct GEO_tdstGeometricObject_ **)_ppGeometricObject;
     struct GEO_tdstGeometricObject_  *pGeo  = *ppGeo;
-    long i;
+    int i;
 
     pGeo->d_stListOfEdgesDI = NULL;
     pGeo->xNbEdgesDI = 0;

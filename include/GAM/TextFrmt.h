@@ -47,9 +47,9 @@ extern unsigned int TFMT_ga_ulNbScale;
 extern int g_bFreeTextAfficheBlocs[30];
 
 void TEXT_vComputeLengthOgString(char* p_szString, struct stTfmtStatus_* p_stStatus);
-long TFMT_lProcessFormater(struct stTfmtStatus_ *p_stStatus, char *szString, ACP_tdxBool *p_bLineBreak, ACP_tdxBool *p_bStartLine);
+int TFMT_lProcessFormater(struct stTfmtStatus_ *p_stStatus, char *szString, ACP_tdxBool *p_bLineBreak, ACP_tdxBool *p_bStartLine);
 char* TFMT_pszReadNextChar(struct stTfmtStatus_* _p_stStatus, HIE_tdxHandleToSuperObject _hSuperObjPerso, char* _pszCurrentChar, unsigned char* _p_ucReturnedChar, ACP_tdxBool * _p_bLineBreak);
-char* TFMT_pszReadNextChar2(struct stTfmtStatus_* _p_stStatus, HIE_tdxHandleToSuperObject _hSuperObjPerso, char* _pszCurrentChar, unsigned char* _p_ucReturnedChar, ACP_tdxBool * _p_bLineBreak, int bDisplayFullString, short* wCurrentChar, unsigned int* ulEvent, unsigned long ** ulDelay, short* wCurrentChar4Channels, unsigned short* p_uwIndexOfChar);
+char* TFMT_pszReadNextChar2(struct stTfmtStatus_* _p_stStatus, HIE_tdxHandleToSuperObject _hSuperObjPerso, char* _pszCurrentChar, unsigned char* _p_ucReturnedChar, ACP_tdxBool * _p_bLineBreak, int bDisplayFullString, short* wCurrentChar, unsigned int* ulEvent, unsigned int ** ulDelay, short* wCurrentChar4Channels, unsigned short* p_uwIndexOfChar);
 void TFMT_ucClearNumberOfCurrentTextAffiche(struct HIE_tdstSuperObject_* p_SuperObjPersoTreated);
 unsigned char TFMT_ucNumberOfCurrentTextAffiche(struct HIE_tdstSuperObject_* p_SuperObjPersoTreated);
 unsigned char TFMT_ucSetNumber4CurrentTextAffiche(void);
@@ -60,7 +60,7 @@ void TFMT_vSetDefaultValuesCharacter(MTH_tdxReal _xCharWidth, MTH_tdxReal _xLine
 void TFMT_vUpdateScaleTable(char* szText);
 void TFMT_vUpdateSpacingTable(char* szText);
 short TFMT_wPositionModulesAccordingToText(struct stTfmtStatus_* _p_stStatus, HIE_tdxHandleToSuperObject _hSuperObjPerso, char* _pszText, int _lStart, int _lEnd, MTH_tdxReal _xScreenWidth, struct stTfmtLineResults_* _d_stLineResults, short _wNbLines);
-unsigned int TFMT_wPositionModulesAccordingToText2(struct stTfmtStatus_* _p_stStatus, HIE_tdxHandleToSuperObject _hSuperObjPerso, char* _pszText, int _lStart, int _lEnd, ACP_tdxBool * bFirstTimeZ, short* pwCurrentChar, unsigned long * ulDelay);
+unsigned int TFMT_wPositionModulesAccordingToText2(struct stTfmtStatus_* _p_stStatus, HIE_tdxHandleToSuperObject _hSuperObjPerso, char* _pszText, int _lStart, int _lEnd, ACP_tdxBool * bFirstTimeZ, short* pwCurrentChar, unsigned int * ulDelay);
 void fn_vImplementChannelUpdate(HIE_tdxHandleToSuperObject _hSuperObjPerso, short _wCurrentChar4Channels, short _wSourceObject, MTH_tdxReal _xBaseCharX, MTH_tdxReal _xBaseCharZ, MTH_tdxReal _xCurCharWidth, MTH_tdxReal _xRandomPosRadius, MTH_tdxReal _xCurCharZoom);
 
 void fn_vImplementFirstTimeChannelCreation(MS_tdxHandleTo3dData h_Current3dData, unsigned short uwNbChannels);

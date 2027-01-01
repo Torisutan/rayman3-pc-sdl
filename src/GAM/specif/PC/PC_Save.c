@@ -1,7 +1,7 @@
 #include <windows.h>
 #include "GAM/GamSave2.h"
 
-int SAV2_fn_bIsEnoughSpaceOnDisk(char* p_szPath, unsigned long ulSize)
+int SAV2_fn_bIsEnoughSpaceOnDisk(char* p_szPath, unsigned int ulSize)
 {
     ULARGE_INTEGER stFree;
 

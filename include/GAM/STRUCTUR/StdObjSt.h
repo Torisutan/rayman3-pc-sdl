@@ -1,7 +1,7 @@
 #ifndef __GAM_STRUCTUR_STDOBJST_H__
 #define __GAM_STRUCTUR_STDOBJST_H__
 
-typedef long tdObjectType;
+typedef int tdObjectType;
 enum tdeObjectinitInit_
 {
 	OI_WhenPlayerGoOutOfActionZone = 0,

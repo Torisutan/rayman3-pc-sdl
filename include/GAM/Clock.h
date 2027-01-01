@@ -7,8 +7,8 @@
 struct _stTimerCount;
 
 extern MTH_tdxReal GAM_g_a_xMat[5];
-extern unsigned long GAM_g_ulMai;
-extern unsigned long GAM_g_ulMatc;
+extern unsigned int GAM_g_ulMai;
+extern unsigned int GAM_g_ulMatc;
 extern struct _stTimerCount g_stRealTimerCount;
 extern struct _stTimerCount g_stRealTimerCountPaused;
 

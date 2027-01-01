@@ -488,7 +488,7 @@ void CS_fn_vSetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType, MS_t
 void CS_fn_vSetPrivilegedActivationZone(unsigned char _ucZoneType, MS_tdxHandleToCollSet _hCollSet, short _wIndex, tdeCollSetPrivilegedActivation _ePrivilege)
 {
     short wDecal = (short)(_wIndex << 1);
-    unsigned long ulFB = CS_fn_ulGetPrivilegedActivationZoneInCollSet(_ucZoneType, _hCollSet);
+    unsigned int ulFB = CS_fn_ulGetPrivilegedActivationZoneInCollSet(_ucZoneType, _hCollSet);
 
     switch (_ePrivilege)
     {

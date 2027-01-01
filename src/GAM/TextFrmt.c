@@ -406,10 +406,10 @@ short TFMT_wPositionModulesAccordingToText(
     return wCurrentLine;
 }
 
-long TFMT_lProcessFormater(struct stTfmtStatus_ *p_stStatus, char *szString,
+int TFMT_lProcessFormater(struct stTfmtStatus_ *p_stStatus, char *szString,
                                   ACP_tdxBool *p_bLineBreak, ACP_tdxBool *p_bStartLine)
 {
-    long i = 1;
+    int i = 1;
 
     switch (*(szString++))
     {
@@ -459,7 +459,7 @@ long TFMT_lProcessFormater(struct stTfmtStatus_ *p_stStatus, char *szString,
 
 void TEXT_vComputeLengthOgString(char* p_szString, struct stTfmtStatus_* p_stStatus)
 {
-    long lNbChar = 0;
+    int lNbChar = 0;
     MTH_tdxReal xZoom, xMaxScreenWidth = MTH_C_ZERO;
     ACP_tdxBool bLineBreak = FALSE, bStartLine = FALSE;
 
@@ -494,7 +494,7 @@ void TEXT_vComputeLengthOgString(char* p_szString, struct stTfmtStatus_* p_stSta
     p_stStatus->xScreenWidth = MTH_M_xMax(p_stStatus->xScreenWidth, xMaxScreenWidth);
 }
 
-char* TFMT_pszReadNextChar2(struct stTfmtStatus_* _p_stStatus, HIE_tdxHandleToSuperObject _hSuperObjPerso, char * _pszCurrentChar, unsigned char* _p_ucReturnedChar, ACP_tdxBool * _p_bLineBreak, int bDisplayFullString, short * wCurrentChar, unsigned int* ulEvent, unsigned long ** ulDelay, short * wCurrentChar4Channels, unsigned short* p_uwIndexOfChar)
+char* TFMT_pszReadNextChar2(struct stTfmtStatus_* _p_stStatus, HIE_tdxHandleToSuperObject _hSuperObjPerso, char * _pszCurrentChar, unsigned char* _p_ucReturnedChar, ACP_tdxBool * _p_bLineBreak, int bDisplayFullString, short * wCurrentChar, unsigned int* ulEvent, unsigned int ** ulDelay, short * wCurrentChar4Channels, unsigned short* p_uwIndexOfChar)
 {
     unsigned char ucChar;
     unsigned short uwLenString;
@@ -568,7 +568,7 @@ char* TFMT_pszReadNextChar2(struct stTfmtStatus_* _p_stStatus, HIE_tdxHandleToSu
             {
                 **ulDelay = atoi(_pszCurrentChar + ++(*wCurrentChar));
                 if (ucChar == 'P' || ucChar == 'p')
-                    **ulDelay = -(long)**ulDelay;
+                    **ulDelay = -(int)**ulDelay;
                 while (_pszCurrentChar[(*wCurrentChar)++] != ':')
                     ;
                 *_p_ucReturnedChar = 0;
@@ -733,7 +733,7 @@ void fn_vImplementChannelUpdate(HIE_tdxHandleToSuperObject _hSuperObjPerso, shor
     }
 }
 
-unsigned int TFMT_wPositionModulesAccordingToText2(struct stTfmtStatus_* _p_stStatus, HIE_tdxHandleToSuperObject _hSuperObjPerso, char* _pszText, int _lStart, int _lEnd, ACP_tdxBool * bFirstTimeZ, short* pwCurrentChar, unsigned long * ulDelay)
+unsigned int TFMT_wPositionModulesAccordingToText2(struct stTfmtStatus_* _p_stStatus, HIE_tdxHandleToSuperObject _hSuperObjPerso, char* _pszText, int _lStart, int _lEnd, ACP_tdxBool * bFirstTimeZ, short* pwCurrentChar, unsigned int * ulDelay)
 {
     MS_tdxHandleTo3dData h_Current3dData;
     short wCurrentChar = 0, wCurrentChar4Channels = 0;
@@ -903,7 +903,7 @@ void TFMT_ucClearNumberOfCurrentTextAffiche(struct HIE_tdstSuperObject_* p_Super
 
 void __cdecl TFMT_vInitScapingTable(MTH_tdxReal _xValue)
 {
-    long i;
+    int i;
 
     for (i = 0; i < TFMT_MAX_WIDTHTABLEELMENT; i++)
         TFMT_ga_fLetterSpacing[i] = _xValue;

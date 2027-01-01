@@ -216,7 +216,7 @@ HIE_tdxHandleToSuperObject GAM_fn_hGetCurrentSector(HIE_tdxHandleToSuperObject _
 
 void fn_vSectInfoLaunchEventsFromS1ToS2(HIE_tdxHandleToSuperObject _hSector1,HIE_tdxHandleToSuperObject _hSector2)
 {
-	unsigned long  ulI;
+	unsigned int  ulI;
 	SCT_tdxHandleOfLstSoundEvent hSoundEventList;
 	union _SND_tduRefEvt stEvent;
 
@@ -310,9 +310,9 @@ void GAM_fn_vSetObjectSectorSynchro(HIE_tdxHandleToSuperObject hCharacter, HIE_t
     }
 }
 
-POS_tdxHandleToPosition __cdecl GAM_fn_hGetSubMapPosition(long lSubMap, long lEntry)
+POS_tdxHandleToPosition __cdecl GAM_fn_hGetSubMapPosition(int lSubMap, int lEntry)
 {
-    long lSubMapNumber;
+    int lSubMapNumber;
     struct tdstSubMapPosition_ *p_stLink;
 
     lSubMapNumber = GAM_M_MakeSubMapNumber(lSubMap, lEntry);

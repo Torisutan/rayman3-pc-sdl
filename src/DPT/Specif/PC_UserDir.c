@@ -15,18 +15,18 @@ ACP_tdxBool DPT_fn_bGetSystemFolders(char *szSettings, char *szSaves)
     return TRUE;
 }
 
-ACP_tdxBool DPT_fn_bGetOldIniFile(char *szPath, long lSize)
+ACP_tdxBool DPT_fn_bGetOldIniFile(char *szPath, int lSize)
 {
     unsigned int uiLength = GetWindowsDirectoryA(szPath, lSize);
 
-    if (uiLength == 0 || uiLength + sizeof("\\UbiSoft\\Ubi.ini") > (unsigned long)lSize)
+    if (uiLength == 0 || uiLength + sizeof("\\UbiSoft\\Ubi.ini") > (unsigned int)lSize)
         return FALSE;
     strcat(szPath, "\\UbiSoft\\Ubi.ini");
     return TRUE;
 }
 
 /* C:\Name is in %LOCALAPPDATA%\VirtualStore\Name */
-ACP_tdxBool DPT_fn_bGetVirtualPath(const char *szPath, char *szVirtual, long lSize)
+ACP_tdxBool DPT_fn_bGetVirtualPath(const char *szPath, char *szVirtual, int lSize)
 {
     const char *szLocal = getenv("LOCALAPPDATA");
 

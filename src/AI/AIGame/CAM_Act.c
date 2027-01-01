@@ -23,7 +23,7 @@
 void fnv_MoveAToB(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct MTH3D_tdstVector_ *_p_stSource, struct MTH3D_tdstVector_ *_p_stDest, struct MTH3D_tdstVector_ *_p_stCurrent, int _iTime, int _iAccel)
 {
     MTH_tdxReal         xDist, xActDist, xSpeed, xTemp;
-    long                lTime;
+    int                lTime;
     struct MTH3D_tdstVector_    stTempVector;
 
     MTH3D_M_vSubVector(&stTempVector, _p_stDest, _p_stSource);
@@ -58,7 +58,7 @@ void fnv_MoveAToB(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct MTH3D_tds
 void fnv_TurnAWithB(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct MTH3D_tdstVector_ *_p_stSource, struct MTH3D_tdstVector_ *_p_stPointAxis, struct MTH3D_tdstVector_ *_p_stAxis, struct MTH3D_tdstVector_ *_p_stCurrent, MTH_tdxReal _xAngle, int _iTime, int _iAccel)
 {
     MTH_tdxReal         xActAngle, xSpeed, xTemp;
-    long                lTime;
+    int                lTime;
     struct MTH3D_tdstVector_    stTempVector, stTempVector1;
     struct MTH_stRotation    stRotation;
 
@@ -184,12 +184,12 @@ unsigned char fn_ucCamCineMoveAToBTgtC(struct HIE_tdstSuperObject_* p_SuperObjPe
 {
     MS_tdxHandleToCineinfo hCineinfo;
     struct MTH3D_tdstVector_        stTempVector, stCurrentCameraPos;
-    unsigned long           ulEndTimer;
+    unsigned int           ulEndTimer;
 
     hCineinfo = M_GetMSHandle(p_SuperObjPerso, Cineinfo);
 
-    ulEndTimer = (unsigned long) fn_lGetActionParamlValue(5, p_SuperObjPerso);
-    ulEndTimer += (unsigned long) fn_lGetActionParamlValue(3, p_SuperObjPerso);
+    ulEndTimer = (unsigned int) fn_lGetActionParamlValue(5, p_SuperObjPerso);
+    ulEndTimer += (unsigned int) fn_lGetActionParamlValue(3, p_SuperObjPerso);
     if (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount >= ulEndTimer)
     {
         CAM_fn_vForceCameraPos(p_SuperObjPerso, fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso));
@@ -226,12 +226,12 @@ unsigned char fn_ucCamCineMoveAToBTgtAC(struct HIE_tdstSuperObject_* p_SuperObjP
 {
     MS_tdxHandleToCineinfo hCineinfo;
     struct MTH3D_tdstVector_        stTempVector, stTempVector1, stCurrentCameraPos;
-    unsigned long           ulEndTimer;
+    unsigned int           ulEndTimer;
 
     hCineinfo = M_GetMSHandle(p_SuperObjPerso, Cineinfo);
 
-    ulEndTimer = (unsigned long) fn_lGetActionParamlValue(5, p_SuperObjPerso);
-    ulEndTimer += (unsigned long) fn_lGetActionParamlValue(3, p_SuperObjPerso);
+    ulEndTimer = (unsigned int) fn_lGetActionParamlValue(5, p_SuperObjPerso);
+    ulEndTimer += (unsigned int) fn_lGetActionParamlValue(3, p_SuperObjPerso);
     if
     (
     g_stEngineStructure.stEngineTimer.ulCurrentTimerCount >= ulEndTimer
@@ -286,7 +286,7 @@ unsigned char fn_ucCamCinePosATgtB(struct HIE_tdstSuperObject_* p_SuperObjPerso)
 	if
 	(
 		g_stEngineStructure.stEngineTimer.ulCurrentTimerCount >=
-		((unsigned long) fn_lGetActionParamlValue(3, p_SuperObjPerso)+(unsigned long) fn_lGetActionParamlValue(2, p_SuperObjPerso))
+		((unsigned int) fn_lGetActionParamlValue(3, p_SuperObjPerso)+(unsigned int) fn_lGetActionParamlValue(2, p_SuperObjPerso))
 	)
 	{
 
@@ -312,7 +312,7 @@ unsigned char fn_ucCamCinePosAMoveTgtBToC(struct HIE_tdstSuperObject_* p_SuperOb
 	if
 	(
 		g_stEngineStructure.stEngineTimer.ulCurrentTimerCount >=
-		((unsigned long) fn_lGetActionParamlValue(5, p_SuperObjPerso)+(unsigned long) fn_lGetActionParamlValue(3, p_SuperObjPerso))
+		((unsigned int) fn_lGetActionParamlValue(5, p_SuperObjPerso)+(unsigned int) fn_lGetActionParamlValue(3, p_SuperObjPerso))
 	)
 	{
 		MTH3D_M_vSetVectorElements(&stTempVector1, MTH_C_ZERO, MTH_C_ZERO, MTH_C_ONE);
@@ -347,12 +347,12 @@ unsigned char fn_ucCamCinePosATgtBTurnPosH(struct HIE_tdstSuperObject_* p_SuperO
     MS_tdxHandleToCineinfo hCineinfo;
     struct MTH3D_tdstVector_            stTempVector, stCurrentCameraPos, stAxis;
     struct MAT_tdstTransformation_   *p_stPersoGlobalMatrix;
-    unsigned long               ulEndTimer;
+    unsigned int               ulEndTimer;
 
     hCineinfo = M_GetMSHandle(p_SuperObjPerso, Cineinfo);
 
-    ulEndTimer = (unsigned long) fn_lGetActionParamlValue(5, p_SuperObjPerso);
-    ulEndTimer += (unsigned long) fn_lGetActionParamlValue(3, p_SuperObjPerso);
+    ulEndTimer = (unsigned int) fn_lGetActionParamlValue(5, p_SuperObjPerso);
+    ulEndTimer += (unsigned int) fn_lGetActionParamlValue(3, p_SuperObjPerso);
     if (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount >= ulEndTimer)
     {
 
@@ -389,12 +389,12 @@ unsigned char fn_ucCamCinePosATgtBTurnPosV(struct HIE_tdstSuperObject_* p_SuperO
     MS_tdxHandleToCineinfo hCineinfo;
     struct MTH3D_tdstVector_            stTempVector, stCurrentCameraPos, stAxis;
     struct MAT_tdstTransformation_   *p_stPersoGlobalMatrix;
-    unsigned long               ulEndTimer;
+    unsigned int               ulEndTimer;
 
     hCineinfo = M_GetMSHandle(p_SuperObjPerso, Cineinfo);
 
-    ulEndTimer = (unsigned long) fn_lGetActionParamlValue(5, p_SuperObjPerso);
-    ulEndTimer += (unsigned long) fn_lGetActionParamlValue(3, p_SuperObjPerso);
+    ulEndTimer = (unsigned int) fn_lGetActionParamlValue(5, p_SuperObjPerso);
+    ulEndTimer += (unsigned int) fn_lGetActionParamlValue(3, p_SuperObjPerso);
     if (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount >= ulEndTimer)
     {
 
@@ -431,12 +431,12 @@ unsigned char fn_ucCamCinePosATgtBTurnTgtH(struct HIE_tdstSuperObject_* p_SuperO
     MS_tdxHandleToCineinfo hCineinfo;
     struct MTH3D_tdstVector_            stCurrentCameraPos, stTempVector, stTempVector1, stAxis;
     struct MAT_tdstTransformation_   *p_stPersoGlobalMatrix;
-    unsigned long               ulEndTimer;
+    unsigned int               ulEndTimer;
 
     hCineinfo = M_GetMSHandle(p_SuperObjPerso, Cineinfo);
 
-    ulEndTimer = (unsigned long) fn_lGetActionParamlValue(5, p_SuperObjPerso);
-    ulEndTimer += (unsigned long) fn_lGetActionParamlValue(3, p_SuperObjPerso);
+    ulEndTimer = (unsigned int) fn_lGetActionParamlValue(5, p_SuperObjPerso);
+    ulEndTimer += (unsigned int) fn_lGetActionParamlValue(3, p_SuperObjPerso);
     if (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount >= ulEndTimer)
     {
 
@@ -474,12 +474,12 @@ unsigned char fn_ucCamCinePosATgtBTurnTgtV(struct HIE_tdstSuperObject_* p_SuperO
     MS_tdxHandleToCineinfo hCineinfo;
     struct MTH3D_tdstVector_            stCurrentCameraPos, stTempVector, stTempVector1, stAxis;
     struct MAT_tdstTransformation_   *p_stPersoGlobalMatrix;
-    unsigned long               ulEndTimer;
+    unsigned int               ulEndTimer;
 
     hCineinfo = M_GetMSHandle(p_SuperObjPerso, Cineinfo);
 
-    ulEndTimer = (unsigned long) fn_lGetActionParamlValue(5, p_SuperObjPerso);
-    ulEndTimer += (unsigned long) fn_lGetActionParamlValue(3, p_SuperObjPerso);
+    ulEndTimer = (unsigned int) fn_lGetActionParamlValue(5, p_SuperObjPerso);
+    ulEndTimer += (unsigned int) fn_lGetActionParamlValue(3, p_SuperObjPerso);
     if (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount >= ulEndTimer)
     {
 

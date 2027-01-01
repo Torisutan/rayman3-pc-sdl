@@ -21,9 +21,9 @@ struct MTH3D_tdstMatrix_ {
 #include "MTH/MTH_Real.h"
 
 #define MTH3D_M_vCopyVector( VectDest, VectA) \
-    { ((unsigned long *) (VectDest))[0] = ((unsigned long *) (VectA))[0]; \
-      ((unsigned long *) (VectDest))[1] = ((unsigned long *) (VectA))[1]; \
-      ((unsigned long *) (VectDest))[2] = ((unsigned long *) (VectA))[2]; \
+    { ((unsigned int *) (VectDest))[0] = ((unsigned int *) (VectA))[0]; \
+      ((unsigned int *) (VectDest))[1] = ((unsigned int *) (VectA))[1]; \
+      ((unsigned int *) (VectDest))[2] = ((unsigned int *) (VectA))[2]; \
     }
 
 #define MTH3D_M_vNullVector( VectDest)    { (VectDest)->xZ=(VectDest)->xY=(VectDest)->xX=MTH_C_ZERO; }

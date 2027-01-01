@@ -1629,7 +1629,7 @@ void AGO3_SpriteZoom::Display(GLD_tdstViewportAttributes_* hVp)
 void AGO3_ScrollMatUV::Init(MTH3D_tdstVector_* pPosition, MTH3D_tdstVector_* pDirection, GLI_tdstMaterial_* pMat1, float fDuration)
 {
     float fAcceleration;
-    long iSwitch;
+    int iSwitch;
     m_Finished = 0;
     m_Position = *pPosition;
     m_pMat1 = pMat1;

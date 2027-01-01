@@ -9,22 +9,22 @@ char GLI_gs_szTexturesPath[256];
 ACP_tdxHandleOfMaterial GLI_gs_a_hVisualMaterials[320];
 struct GLI_tdstMaterial_ **GLI_g_pArrayOfVisualMaterial = GLI_gs_a_hVisualMaterials;
 
-long __cdecl TEX_fn_lGetTextureRealHeight(struct GLI_tdstTexture_ *p_stTexture)
+int __cdecl TEX_fn_lGetTextureRealHeight(struct GLI_tdstTexture_ *p_stTexture)
 {
     return p_stTexture->uwRealHeight;
 }
 
-long __cdecl TEX_fn_lGetTextureRealWidth(struct GLI_tdstTexture_ *p_stTexture)
+int __cdecl TEX_fn_lGetTextureRealWidth(struct GLI_tdstTexture_ *p_stTexture)
 {
     return p_stTexture->uwRealWidth;
 }
 
-long __cdecl TEX_fn_lGetTextureCaps(struct GLI_tdstTexture_ *p_stTexture)
+int __cdecl TEX_fn_lGetTextureCaps(struct GLI_tdstTexture_ *p_stTexture)
 {
     return p_stTexture->ulTextureCaps;
 }
 
-void __cdecl TEX_fn_vSetTextureCaps(struct GLI_tdstTexture_ *p_stTexture, long _lTextureCaps)
+void __cdecl TEX_fn_vSetTextureCaps(struct GLI_tdstTexture_ *p_stTexture, int _lTextureCaps)
 {
     p_stTexture->ulTextureCaps = _lTextureCaps;
 }
@@ -97,10 +97,10 @@ void __cdecl GLI_fn_vUnallocAllTextures(void)
     }
 }
 
-long GLI_lComputeTexturesSize(unsigned char ucChannel)
+int GLI_lComputeTexturesSize(unsigned char ucChannel)
 {
     int  i;
-    long lSize = 0;
+    int lSize = 0;
 
     for (i = 0; i < GLI_C_lNbMaxTextures; i++)
     {
@@ -110,10 +110,10 @@ long GLI_lComputeTexturesSize(unsigned char ucChannel)
     return lSize;
 }
 
-long GLI_lGetBigestSizeOfTexture(void)
+int GLI_lGetBigestSizeOfTexture(void)
 {
     int  i;
-    long lSize, lBiggest = 0;
+    int lSize, lBiggest = 0;
 
     for (i = 0; i < GLI_C_lNbMaxTextures; i++)
     {
@@ -127,10 +127,10 @@ long GLI_lGetBigestSizeOfTexture(void)
     return lBiggest;
 }
 
-long GLI_lGetBigestSizeOfTextureInChannel(unsigned char ucChannel)
+int GLI_lGetBigestSizeOfTextureInChannel(unsigned char ucChannel)
 {
     int  i;
-    long lSize, lBiggest = 0;
+    int lSize, lBiggest = 0;
 
     for (i = 0; i < GLI_C_lNbMaxTextures; i++)
     {

@@ -11,11 +11,11 @@
 #include "FIL/Specif/path.h"
 
 unsigned char g_ucSAV2ModuleId = 0xFF;
-unsigned long SAV2_g_ulKey;
+unsigned int SAV2_g_ulKey;
 ACP_tdxBool SAV2_g_bKeyIsInFile;
 char* SAV2_g_p_cBuffer;
-unsigned long SAV2_g_ulBufferSize;
-unsigned long SAV2_g_ulBufferPos;
+unsigned int SAV2_g_ulBufferSize;
+unsigned int SAV2_g_ulBufferPos;
 
 
 void SAV2_fn_vActualizeMenuOptionsBeforeSave(void);
@@ -468,10 +468,10 @@ void SAV2_fn_vSetValueForSave(char* p_szElementName, void* p_stParam)
     SAV2_fn_vSetASingleValue(p_szElementName, p_stParam);
 }
 
-void SAV2_fn_vWriteCrypted(void* p_vData, unsigned long ulSize, unsigned long ulCount, FILE* hFile)
+void SAV2_fn_vWriteCrypted(void* p_vData, unsigned int ulSize, unsigned int ulCount, FILE* hFile)
 {
-    long i = ulSize * ulCount;
-    unsigned long ulKey;
+    int i = ulSize * ulCount;
+    unsigned int ulKey;
     char c;
 
     if (!SAV2_g_bKeyIsInFile)
@@ -488,10 +488,10 @@ void SAV2_fn_vWriteCrypted(void* p_vData, unsigned long ulSize, unsigned long ul
     }
 }
 
-unsigned long SAV2_fn_ulReadCrypted(void* p_vData, unsigned long ulSize, unsigned long ulCount, FILE* hFile)
+unsigned int SAV2_fn_ulReadCrypted(void* p_vData, unsigned int ulSize, unsigned int ulCount, FILE* hFile)
 {
-    long i = ulSize * ulCount;
-    unsigned long ulRead = 0;
+    int i = ulSize * ulCount;
+    unsigned int ulRead = 0;
 
     if (!SAV2_g_bKeyIsInFile)
     {
@@ -508,7 +508,7 @@ unsigned long SAV2_fn_ulReadCrypted(void* p_vData, unsigned long ulSize, unsigne
     return ulRead;
 }
 
-void SAV2_fn_vGrowBuffer(unsigned long ulSize)
+void SAV2_fn_vGrowBuffer(unsigned int ulSize)
 {
     if (SAV2_g_ulBufferSize < ulSize)
     {
@@ -520,7 +520,7 @@ void SAV2_fn_vGrowBuffer(unsigned long ulSize)
 
 void SAV2_fn_vLoadBuffer(FILE* hFile)
 {
-    long lPos = 0;
+    int lPos = 0;
     unsigned char ucCount;
 
     SAV2_g_bKeyIsInFile = 0;
@@ -563,7 +563,7 @@ void SAV2_fn_vFreeBuffer(void)
 
 void SAV2_fn_vSaveBuffer(FILE* hFile)
 {
-    unsigned long ulPos;
+    unsigned int ulPos;
     unsigned char ucCount;
 
     if (SAV2_g_p_cBuffer)
@@ -598,16 +598,16 @@ void SAV2_fn_vSaveBuffer(FILE* hFile)
     }
 }
 
-void SAV2_fn_vWriteInBuffer(void* p_vData, unsigned long ulSize, unsigned long ulCount, FILE* hFile)
+void SAV2_fn_vWriteInBuffer(void* p_vData, unsigned int ulSize, unsigned int ulCount, FILE* hFile)
 {
     SAV2_fn_vGrowBuffer(SAV2_g_ulBufferPos + ulSize * ulCount);
     memcpy(SAV2_g_p_cBuffer + SAV2_g_ulBufferPos, p_vData, ulSize * ulCount);
     SAV2_g_ulBufferPos += ulSize * ulCount;
 }
 
-void SAV2_fn_vReadFromBuffer(void* p_vData, unsigned long ulSize, unsigned long ulCount, FILE* hFile)
+void SAV2_fn_vReadFromBuffer(void* p_vData, unsigned int ulSize, unsigned int ulCount, FILE* hFile)
 {
-    unsigned long ulLength = ulSize * ulCount;
+    unsigned int ulLength = ulSize * ulCount;
 
     memcpy(p_vData, SAV2_g_p_cBuffer + SAV2_g_ulBufferPos, ulLength);
     SAV2_g_ulBufferPos += ulLength;

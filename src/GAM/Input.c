@@ -65,7 +65,7 @@ void __cdecl fnRandomPad(void)
 void fnIncDeltaTime(void)
 {
 	struct _stTimerCount stRealTimeCountTmp;
-	unsigned long ulDeltaTime;
+	unsigned int ulDeltaTime;
 
 		TMR_fn_wReadTimer(g_stEngineStructure.stEngineTimer.sTimerHandle,&stRealTimeCountTmp);
 

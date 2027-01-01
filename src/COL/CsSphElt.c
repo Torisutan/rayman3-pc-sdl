@@ -632,7 +632,7 @@ void COL_fn_vCollideStaticElementSpheresWithStaticOctree ( struct COL_tdstGVForC
 						{
 
 							struct MTH3D_tdstVector_ *p_stEdgeNormal;
-							long xEdgeIndex;
+							int xEdgeIndex;
 							struct MTH3D_tdstVector_ *p_stVertexA, *p_stVertexB, *p_stVertexC, *p_stVertexTmp;
 
 							p_stVertexA = p_stGV->p_stStaticColObj->d_stListOfPoints + (p_stGV->p_stStaticElementIndexedTriangles->d_stListOfFacesTripled + xDataElementIndex)->a3_xIndex[0];

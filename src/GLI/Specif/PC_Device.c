@@ -36,37 +36,37 @@
 #include "RM3/exitcode.h"
 
 #define GLI_C_lNbFrameRates 60
-long                         GLI_g_lDeviceIsFullScreen = 1;
+int                         GLI_g_lDeviceIsFullScreen = 1;
 static unsigned char         gs_ucFirstFrame = 1;
-static unsigned long         gs_ulTimerFrequency;
+static unsigned int         gs_ulTimerFrequency;
 static MTH_tdxReal                 gs_xRefreshRate;
 static MTH_tdxReal                 gs_a_xFrameRates[GLI_C_lNbFrameRates];
-static long                  gs_lDeviceWidth;
-static long                  gs_lDeviceHeight;
-long                         GLI_g_lDeviceBPP;
+static int                  gs_lDeviceWidth;
+static int                  gs_lDeviceHeight;
+int                         GLI_g_lDeviceBPP;
 GLI_tdstRenderStates GLI_g_stRenderStates;
 struct GLI_tdstDriverMaterial_                 GLI_g_stDriverMaterial;
 GLI_tdstTextureStage GLI_g_a_stTextureStages[GLI_C_lNbTextureStages];
-unsigned long GLI_g_ulAdapter;
+unsigned int GLI_g_ulAdapter;
 ACP_tdxBool GLI_g_bTnL;
 ACP_tdxBool GLI_g_bTexturesCompressed;
 ACP_tdxBool GLI_g_bTrilinear;
 static struct _stTimerCount  gs_stLastFrameCount;
 static struct _stTimerCount  gs_stCurrentFrameCount;
 static short                 gs_wFrameTimer;
-static long                  gs_lFrameRateIndex;
+static int                  gs_lFrameRateIndex;
 
-static __inline long GLI_lGetTextureEffect(char* p_szName);
+static __inline int GLI_lGetTextureEffect(char* p_szName);
 
 GLI_tdstDisplayMode  GLI_g_stWantedDisplayMode;
 char                 GLI_g_szSnapShotFormat[] = "Bmp";
 struct FIL_tdstGF_   GLI_g_stSnapShot;
 
 
-static ACP_tdxBool GLI_bCreateDriverDevice(long bFullScreen, unsigned long ulWidth, unsigned long ulHeight, long lBPP);
+static ACP_tdxBool GLI_bCreateDriverDevice(int bFullScreen, unsigned int ulWidth, unsigned int ulHeight, int lBPP);
 void __cdecl GLI_vEnd2DSpritesWithUVs(void);
 
-static __inline long GLI_lGetTextureEffect(char* p_szName)
+static __inline int GLI_lGetTextureEffect(char* p_szName)
 {
     if (p_szName != NULL && *p_szName != 0)
     {
@@ -86,7 +86,7 @@ static __inline long GLI_lGetTextureEffect(char* p_szName)
     return GLI_C_lTextureEffectNone;
 }
 
-void GLI_vCreateDevice(long bFullScreen, unsigned long ulWidth, unsigned long ulHeight, unsigned long ulBPP)
+void GLI_vCreateDevice(int bFullScreen, unsigned int ulWidth, unsigned int ulHeight, unsigned int ulBPP)
 {
 
     GAM_fn_vPushAllocMode(0);
@@ -117,10 +117,10 @@ void GLI_vCreateDevice(long bFullScreen, unsigned long ulWidth, unsigned long ul
     GLI_g_p_stDriver->vSetViewport(0, 0, ulWidth, ulHeight);
 }
 
-static ACP_tdxBool GLI_bCreateDriverDevice(long bFullScreen, unsigned long ulWidth, unsigned long ulHeight, long lBPP)
+static ACP_tdxBool GLI_bCreateDriverDevice(int bFullScreen, unsigned int ulWidth, unsigned int ulHeight, int lBPP)
 {
     struct GLI_tdstDriverDevice_ stDevice;
-    long i;
+    int i;
 
     memset(&GLI_g_stRenderStates, 0, sizeof(GLI_g_stRenderStates));
     memset(GLI_g_a_stTextureStages, 0, sizeof(GLI_g_a_stTextureStages));
@@ -211,7 +211,7 @@ void GLI_vCloseDevice(void)
     GLI_g_p_stDriver->vReleaseDevice();
 }
 
-void GLI_vClearDevice(ACP_tdxBool bClearZBuffer, ACP_tdxBool bClearTarget, unsigned long ulColor)
+void GLI_vClearDevice(ACP_tdxBool bClearZBuffer, ACP_tdxBool bClearTarget, unsigned int ulColor)
 {
     if (GLI_xIsGliInit())
     {
@@ -224,7 +224,7 @@ void GLI_vClearDevice(ACP_tdxBool bClearZBuffer, ACP_tdxBool bClearTarget, unsig
     }
 }
 
-void GLI_vClearZBuffer(long lParam1, long lParam2, long lParam3, long lParam4)
+void GLI_vClearZBuffer(int lParam1, int lParam2, int lParam3, int lParam4)
 {
     GLI_vClearDevice(TRUE, FALSE, 0);
 }
@@ -238,7 +238,7 @@ void GLI_DRV_vFlipDeviceWithSyncro(void)
         return;
     if (gs_ucFirstFrame)
     {
-        long i;
+        int i;
 
         gs_ucFirstFrame = FALSE;
         GLI_g_p_stDriver->vGetCaps(&stCaps);
@@ -262,7 +262,7 @@ void GLI_DRV_vFlipDeviceWithSyncro(void)
         {
             MTH_tdxReal xMinRate = gs_xRefreshRate;
             MTH_tdxReal xHalfRate;
-            unsigned long i;
+            unsigned int i;
 
             for (i = 0; i < GLI_C_lNbFrameRates - 1; i++)
                 xMinRate = MTH_M_xMin(xMinRate, gs_a_xFrameRates[i]);
@@ -296,7 +296,7 @@ void GLI_DRV_vFlipDeviceWithSyncro(void)
     GLI_g_p_stDriver->vShowPicture();
 }
 
-unsigned long GLI_ulIsObjectInTransition(ACP_tdxHandleOfObject hObject)
+unsigned int GLI_ulIsObjectInTransition(ACP_tdxHandleOfObject hObject)
 {
     ACP_tdxHandleOfObject *p_hObject;
     ACP_tdxHandleOfObject *p_hLast;
@@ -315,8 +315,8 @@ void GLI_vDetectTextureEffectsOfObject(ACP_tdxHandleOfObject hObject)
 {
     struct GEO_tdstElementIndexedTriangles_* p_stElement;
     struct GLI_tdstMaterial_* p_stMaterial;
-    long  bFound = FALSE;
-    long  i;
+    int  bFound = FALSE;
+    int  i;
     short xElement;
 
     for (xElement = 0; xElement < hObject->xNbElements; xElement++)
@@ -385,7 +385,7 @@ void GLI_vFreeVertexBuffersOfAllObjects(void)
 {
     ACP_tdxHandleOfObject *p_hObject;
     ACP_tdxHandleOfObject *p_hLast;
-    long i;
+    int i;
 
     p_hLast = GLI_g_d_hObjectsWithBuffers + GLI_g_lNbObjectsWithBuffers;
     for (i = 0, p_hObject = GLI_g_d_hObjectsWithBuffers; p_hObject < p_hLast; i++, p_hObject++)
@@ -427,7 +427,7 @@ void __cdecl GLI_vSetTrilinear(unsigned char ucValue)
     GLI_g_bTrilinear = ucValue;
 }
 
-void __cdecl GLI_vSetAdapter(unsigned long ulAdapter)
+void __cdecl GLI_vSetAdapter(unsigned int ulAdapter)
 {
     GLI_g_ulAdapter = ulAdapter;
 }
@@ -447,7 +447,7 @@ void GLI_vDisplayWorldTriangle(struct GLD_tdstViewportAttributes_ *p_stVpt, stru
     GLI_vDrawWorldTriangleWithUVs(p_stVpt, a3_stPoint, a3_stUV, hMaterial);
 }
 
-static void GLI_vCopy32To24BitsPerPixel(unsigned char *p_ucDest, const unsigned char *p_ucSource, unsigned long ulNbPixels)
+static void GLI_vCopy32To24BitsPerPixel(unsigned char *p_ucDest, const unsigned char *p_ucSource, unsigned int ulNbPixels)
 {
     for (; ulNbPixels > 0; ulNbPixels--)
     {
@@ -458,10 +458,10 @@ static void GLI_vCopy32To24BitsPerPixel(unsigned char *p_ucDest, const unsigned 
     }
 }
 
-ACP_tdxBool GLI_bGetFrontBuffer(unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer)
+ACP_tdxBool GLI_bGetFrontBuffer(unsigned int ulWidth, unsigned int ulHeight, unsigned char *p_ucBuffer)
 {
     struct GLI_tdstPicture_ *p_stPicture;
-    unsigned long       ulLine;
+    unsigned int       ulLine;
 
     if (p_ucBuffer == NULL)
         return FALSE;
@@ -474,15 +474,15 @@ ACP_tdxBool GLI_bGetFrontBuffer(unsigned long ulWidth, unsigned long ulHeight, u
     return TRUE;
 }
 
-ACP_tdxBool GLI_bGetReducedBackBuffer(unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer)
+ACP_tdxBool GLI_bGetReducedBackBuffer(unsigned int ulWidth, unsigned int ulHeight, unsigned char *p_ucBuffer)
 {
     struct GLI_tdstPicture_ *p_stPicture;
-    unsigned long       ulBorder;
+    unsigned int       ulBorder;
     ACP_tdxBool                bDone;
 
     if (p_ucBuffer == NULL)
         return FALSE;
-    ulBorder = (unsigned long)(MTH_tdllInteger)((float)ulHeight - (float)gs_lDeviceHeight / (float)gs_lDeviceWidth * (float)ulHeight);
+    ulBorder = (unsigned int)(MTH_tdllInteger)((float)ulHeight - (float)gs_lDeviceHeight / (float)gs_lDeviceWidth * (float)ulHeight);
     p_stPicture = GLI_fn_p_stCreatePicture(ulWidth, ulHeight, 32);
     if (p_stPicture == NULL)
         return FALSE;

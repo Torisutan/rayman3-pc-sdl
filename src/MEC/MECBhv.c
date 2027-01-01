@@ -56,7 +56,7 @@ static __inline void POS_fn_vCopyTranslation(POS_tdxHandleToPosition _hDst, POS_
 	*p_stDstColumn = *p_stSrcColumn;
 }
 
-void MEC_fn_vCollideBaseMechanic ( struct DNM_stDynamics *p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, long lObstacle, struct DNM_stMecObstacle *a_stObstacle, MTH_tdxReal xDT )
+void MEC_fn_vCollideBaseMechanic ( struct DNM_stDynamics *p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, int lObstacle, struct DNM_stMecObstacle *a_stObstacle, MTH_tdxReal xDT )
 {
 	POS_tdxHandleToPosition hCurrentMatrix, hPreviousMatrix, hAbsolutePreviousMatrix = NULL;
 	struct MTH3D_tdstVector_ stIncidentVector, stResultantVector;
@@ -83,10 +83,10 @@ void MEC_fn_vCollideBaseMechanic ( struct DNM_stDynamics *p_stDynamic, HIE_tdxHa
 	struct MTH3D_tdstVector_ stVerticalVector;
 	struct DNM_stMecObstacle *p_stObstacle, *p_stTmpObstacle, *p_stGroundObstacle, *p_stMobileObstacle;
 	HIE_tdxHandleToSuperObject hSupObjCol;
-	long lCounter;
-	long lObstacleCounter = 0;
-	long lGroundObstacle = 0;
-	long lWaterObstacle;
+	int lCounter;
+	int lObstacleCounter = 0;
+	int lGroundObstacle = 0;
+	int lWaterObstacle;
 	MTH3D_M_vNullVector (&stNormalizeIncidentVector);
 	hPreviousMatrix = DNM_M_p_stDynamicsGetPreviousMatrix (p_stDynamic);
 	hCurrentMatrix = DNM_M_p_stDynamicsGetCurrentMatrix (p_stDynamic);
@@ -447,7 +447,7 @@ void MEC_fn_vBaseObstacleManagement(struct DNM_stDynamics* p_stDynamic, HIE_tdxH
     struct MAT_tdstTransformation_ stInitialMatrix;
     POS_tdxHandleToPosition hInitialMatrix;
     POS_tdxHandleToPosition hCurrentMatrix;
-    long lObstacle;
+    int lObstacle;
 
     hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
     p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags |= DNM_C_MechanicChange;
@@ -478,10 +478,10 @@ void MEC_fn_vBaseObstacleManagement(struct DNM_stDynamics* p_stDynamic, HIE_tdxH
 
 void MEC_fn_vGiObstacleManagement ( struct DNM_stDynamics *p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, MTH_tdxReal xDT )
 {
-	long lObstacle;
-	long lCounter=0;
-	long lCounter1=0;
-	long lFace=0;
+	int lObstacle;
+	int lCounter=0;
+	int lCounter1=0;
+	int lFace=0;
 	ACP_tdxBool bGiFace = FALSE;
 
 	MTH_tdxReal xNormalMove;
@@ -740,10 +740,10 @@ void MEC_fn_vGiObstacleManagement ( struct DNM_stDynamics *p_stDynamic, HIE_tdxH
 
 void MEC_fn_vClimbObstacleManagement ( struct DNM_stDynamics *p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, MTH_tdxReal xDT )
 {
-	long lObstacle;
-	long lCounter=0;
-	long lCounter1=0;
-	long lCounter2=0;
+	int lObstacle;
+	int lCounter=0;
+	int lCounter1=0;
+	int lCounter2=0;
 
 	ACP_tdxBool bStop = FALSE;
 
@@ -1089,8 +1089,8 @@ void MEC_fn_vClimbObstacleManagement ( struct DNM_stDynamics *p_stDynamic, HIE_t
 
 void MEC_fn_vGroundObstacleManagement ( struct DNM_stDynamics *p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, MTH_tdxReal xDT )
 {
-	long lObstacle, lObstacle2;
-	long lCounter, lObstacleCounter;
+	int lObstacle, lObstacle2;
+	int lCounter, lObstacleCounter;
 
 	MTH_tdxReal xSlide;
 	MTH_tdxReal xFactor;
@@ -1650,7 +1650,7 @@ void MEC_fn_vGroundGuess (struct DNM_stDynamics *p_stDynamic, MTH_tdxReal xDT)
 
 void MEC_fn_vSwimObstacleManagement ( struct DNM_stDynamics *p_stDynamic, HIE_tdxHandleToSuperObject hSupObj, MTH_tdxReal xDT )
 {
-	long lObstacle;
+	int lObstacle;
 	POS_tdxHandleToPosition hCurrentMatrix, hInitialMatrix;
 	struct MAT_tdstTransformation_ stInitialMatrix;
 	POS_tdxHandleToPosition hPreviousMatrix, hAbsolutePreviousMatrix = NULL;
@@ -1678,10 +1678,10 @@ void MEC_fn_vSwimObstacleManagement ( struct DNM_stDynamics *p_stDynamic, HIE_td
 	MTH_tdxReal xSlide, xRebound;
 	ACP_tdxBool bWaterBlock = FALSE;
 	struct DNM_stMecObstacle *p_stObstacle, *p_stTmpObstacle, *p_stGroundObstacle;
-	long lCounter;
-	long lObstacleCounter = 0;
-	long lGroundObstacle = 0;
-	long lWaterObstacle;
+	int lCounter;
+	int lObstacleCounter = 0;
+	int lGroundObstacle = 0;
+	int lWaterObstacle;
 
 	MTH3D_M_vNullVector (&stNormalizeIncidentVector);
 

@@ -72,7 +72,7 @@ void SCT_fn_vInitMaterialForGoThrough(void)
     bNotCreateDefaultMaterial = 1;
 }
 
-void SECT_fn_vSendDynamicLightsOfASector(struct GLD_tdstViewportAttributes_ *_p_stVpt, SECT_tdxHandleOfSectorObject _hSectorObject, long _lCullingResult)
+void SECT_fn_vSendDynamicLightsOfASector(struct GLD_tdstViewportAttributes_ *_p_stVpt, SECT_tdxHandleOfSectorObject _hSectorObject, int _lCullingResult)
 {
     SECT_tdxHandleOfElementLstDNMLights hElement;
     SECT_tdxHandleOfElementLstDNMLights hPrev = NULL;
@@ -105,7 +105,7 @@ void SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(struct GLD_tdstViewportAtt
 	GLI_vAddAGOLightsToViewport(_p_stVpt);
 }
 
-short SECT_fn_xSendStaticLightsToViewportForChar(struct GLD_tdstViewportAttributes_ *_p_stVpt, HIE_tdxHandleToSuperObject _hSprObjSector, long _lCullingResult)
+short SECT_fn_xSendStaticLightsToViewportForChar(struct GLD_tdstViewportAttributes_ *_p_stVpt, HIE_tdxHandleToSuperObject _hSprObjSector, int _lCullingResult)
 {
     short xNotAdd = 0;
     SECT_tdxHandleOfSectorObject hSectorObject = (struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
@@ -155,15 +155,15 @@ void SECT_fn_vSendFogToViewport(struct GLD_tdstViewportAttributes_ *_p_stVpt, HI
     GLI_vFogOff();
 }
 
-long SCT_fn_lSendSectorToViewportStatic(struct MTH3D_tdstVector_ *_p_stAbsolutePositionOfCamera, struct GLD_tdstViewportAttributes_ *_p_stVpt,
-                                        HIE_tdxHandleToSuperObject _hSprObjSector, long _lDrawMask)
+int SCT_fn_lSendSectorToViewportStatic(struct MTH3D_tdstVector_ *_p_stAbsolutePositionOfCamera, struct GLD_tdstViewportAttributes_ *_p_stVpt,
+                                        HIE_tdxHandleToSuperObject _hSprObjSector, int _lDrawMask)
 {
 	SECT_tdxHandleOfSectorObject hSectorObject;
 	struct MTH3D_tdstVector_						*p_stBdvMinPoint;
 	struct MTH3D_tdstVector_						*p_stBdvMaxPoint;
 	struct MTH3D_tdstVector_						*p_stBorderMinPoint;
 	struct MTH3D_tdstVector_						*p_stBorderMaxPoint;
-	long									lCullingResult = GEO_C_lCullingOut;
+	int									lCullingResult = GEO_C_lCullingOut;
 	struct MTH3D_tdstVector_						stDeltaMin, stDeltaMax;
 
 	hSectorObject =(struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
@@ -190,7 +190,7 @@ long SCT_fn_lSendSectorToViewportStatic(struct MTH3D_tdstVector_ *_p_stAbsoluteP
 			if (!(MTH_M_bIsNullWithEpsilon(MTH3D_M_xNorm1Vector(&stDeltaMin), SCT_PC_C_xBorderEpsilon) &&
 				  MTH_M_bIsNullWithEpsilon(MTH3D_M_xNorm1Vector(&stDeltaMax), SCT_PC_C_xBorderEpsilon)))
 			{
-				long lMinInOut, lMaxInOut;
+				int lMinInOut, lMaxInOut;
 
 				lMinInOut = (MTH_M_bLessZero(stDeltaMin.xX) ? 1 : -1) + (MTH_M_bLessZero(stDeltaMin.xY) ? 1 : -1) + (MTH_M_bLessZero(stDeltaMin.xZ) ? 1 : -1);
 				if ( (lMinInOut == -3) || (lMinInOut == 3) )
@@ -229,14 +229,14 @@ long SCT_fn_lSendSectorToViewportStatic(struct MTH3D_tdstVector_ *_p_stAbsoluteP
 	return lCullingResult;
 }
 
-void SCT_fn_vSendSectorToViewportDynamic(struct MTH3D_tdstVector_ *_p_stAbsolutePositionOfCamera, struct GLD_tdstViewportAttributes_ *_p_stVpt, HIE_tdxHandleToSuperObject _hSprObjSector, long _lDrawMask, long _lCullingResult)
+void SCT_fn_vSendSectorToViewportDynamic(struct MTH3D_tdstVector_ *_p_stAbsolutePositionOfCamera, struct GLD_tdstViewportAttributes_ *_p_stVpt, HIE_tdxHandleToSuperObject _hSprObjSector, int _lDrawMask, int _lCullingResult)
 {
 	ACP_tdxIndex xI, xNbLights;
 	SECT_tdxHandleOfSectorObject hSectorObject = (struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
 	SECT_tdxHandleOfElementLstCharacter hCharacter;
 	HIE_tdxHandleToSuperObject hCharacterSO;
-	long lDrawmaskOfCharacter;
-	unsigned long ulCustomBits;
+	int lDrawmaskOfCharacter;
+	unsigned int ulCustomBits;
 
 	if ((_lCullingResult != GEO_C_lCullingOut) || g_bInGameMenu)
 	{
@@ -272,22 +272,22 @@ void SCT_fn_vSendSectorToViewportDynamic(struct MTH3D_tdstVector_ *_p_stAbsolute
 		}
 
 		if (xNbLights)
-			GLI_vPopLightsInViewport(_p_stVpt, (unsigned long)xNbLights);
+			GLI_vPopLightsInViewport(_p_stVpt, (unsigned int)xNbLights);
 	}
 }
 
-void SCT_fn_vSendSectorWhereIAmToViewport(struct MTH3D_tdstVector_ *_p_stAbsolutePositionOfCamera, struct GLD_tdstViewportAttributes_ *_p_stVpt, HIE_tdxHandleToSuperObject _hSprObjSector, long _lDrawMask)
+void SCT_fn_vSendSectorWhereIAmToViewport(struct MTH3D_tdstVector_ *_p_stAbsolutePositionOfCamera, struct GLD_tdstViewportAttributes_ *_p_stVpt, HIE_tdxHandleToSuperObject _hSprObjSector, int _lDrawMask)
 {
 	ACP_tdxIndex												xI;
 	SECT_tdxHandleOfSectorObject hSectorObject;
 	SECT_tdxHandleOfElementLstGraphicInteraction hGraphicInteractionChild;
-	long														*a_lCullingResultArray;
+	int														*a_lCullingResultArray;
 
 	hSectorObject = (struct SECT_tdstSector_*)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
 
 	GLI_vSetModifierIntensity(hSectorObject->lModifierMulIntensity, hSectorObject->lModifierAddIntensity);
 
-	a_lCullingResultArray = alloca(sizeof(long) * (LST2_M_StaticGetNumberOfElements(&(hSectorObject->stListOfSectorsInGraphicInteraction)) +1 ));
+	a_lCullingResultArray = alloca(sizeof(int) * (LST2_M_StaticGetNumberOfElements(&(hSectorObject->stListOfSectorsInGraphicInteraction)) +1 ));
 
 	/* FIX(BUGS.md#25): the menu does not cull the sectors, so every object is tested */
 	for (xI = 0; xI <= LST2_M_StaticGetNumberOfElements(&(hSectorObject->stListOfSectorsInGraphicInteraction)); xI++)

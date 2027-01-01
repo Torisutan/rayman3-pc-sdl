@@ -148,7 +148,7 @@ void fn_vTreatCharactersInSector(HIE_tdxHandleToSuperObject hCharacter)
 {
     ACP_tdxBool bSectorChange = TRUE;
     MS_tdxHandleTo3dData h_Current3dData;
-    unsigned long ulCurrentBits;
+    unsigned int ulCurrentBits;
     ACP_tdxBool bNoDisplay;
     struct tdstAnim3d_ *p_stCurrentAnim;
     struct tdstState_ *p_stCurrentState;
@@ -384,7 +384,7 @@ void fn_vTreatCameraHierarchy(HIE_tdxHandleToSuperObject hSuperObj, ACP_tdxBool 
     ACP_tdxBool bTmp = FALSE;
     struct tdstEngineObject_* p_stObj;
     HIE_tdxHandleToSuperObject hChild;
-    long i;
+    int i;
 
     HIE_fn_vPushMatrix(hSuperObj);
     if ((HIE_fn_ulGetSuperObjectType(hSuperObj) == HIE_C_ulActor)
@@ -568,7 +568,7 @@ void fn_vRecurseDestructChildLink(HIE_tdxHandleToSuperObject _hSuperObjRoot)
 void fn_vDestructAllFatherSonLinks(void)
 {
 	HIE_tdxHandleToSuperObject hChild, hNextChild, hMainCharacter;
-	long xI;
+	int xI;
 
 	hMainCharacter = MC_fn_hGetCharacterInMainCharacterNode( MC_fn_hGetFirstMainCharNode());
 	HIE_M_ForEachMovingChildOf(hMainCharacter,hChild,hNextChild,xI)
@@ -584,9 +584,9 @@ void fn_vDestructAllFatherSonLinks(void)
 	fn_vRecurseDestructChildLink(gp_stInactiveDynamicWorld);
 }
 
-long GAM_fn_lGetNbPersoActivableInSector(HIE_tdxHandleToSuperObject hSector)
+int GAM_fn_lGetNbPersoActivableInSector(HIE_tdxHandleToSuperObject hSector)
 {
-	long lNbPerso=0;
+	int lNbPerso=0;
 	SECT_tdxHandleOfElementLstCharacter hCharacterList;
 	int i;
 
@@ -598,11 +598,11 @@ long GAM_fn_lGetNbPersoActivableInSector(HIE_tdxHandleToSuperObject hSector)
 	return lNbPerso;
 }
 
-long GAM_fn_lGetNbPersoActive()
+int GAM_fn_lGetNbPersoActive()
 {
     HIE_tdxHandleToSuperObject hActiveSector;
     SECT_tdxHandleOfElementLstActivityInteraction hActivityList;
-    long lNbPerso;
+    int lNbPerso;
     int i;
 
     hActiveSector = fn_h_SectInfoGetCurrentSector(M_GetMSHandle(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()), SectInfo));
@@ -771,7 +771,7 @@ void GAM_fn_vUpdateDynamicHierarchy_New(void)
 void GAM_fn_vDesactivateSectorAndNeighbours(HIE_tdxHandleToSuperObject hSectorSO)
 {
     SECT_tdxHandleOfElementLstActivityInteraction hNode;
-    long i;
+    int i;
 
     SECT_fn_cSetWantedActivity(hSectorSO, SECT_C_cInactive);
     SECT_M_ForEachActivityNodeInActivityInteractionList(hSectorSO, hNode, i)
@@ -781,7 +781,7 @@ void GAM_fn_vDesactivateSectorAndNeighbours(HIE_tdxHandleToSuperObject hSectorSO
 void GAM_fn_vActivateSectorAndNeighbours(HIE_tdxHandleToSuperObject hSectorSO)
 {
     SECT_tdxHandleOfElementLstActivityInteraction hNode;
-    long i;
+    int i;
 
     SECT_fn_cSetWantedActivity(hSectorSO, SECT_C_cActive);
     SECT_M_ForEachActivityNodeInActivityInteractionList(hSectorSO, hNode, i)

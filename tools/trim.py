@@ -11,6 +11,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import names  # noqa: E402
+import nolong  # noqa: E402
 
 DOC = os.path.join(names.ROOT, "docs", "LOOP.md")
 PROTOTYPE = re.compile(r"(?m)^(?!typedef|return|else)(?:extern )?[A-Za-z_][^\n;{}=#()]*?(?<!::)\b([A-Za-z_]\w*)[ \t]*\([^\n;{}]*\)[ \t]*;")   # Class::ms_oObject(...) is no prototype
@@ -55,6 +56,7 @@ def measure():
         count("calls of the folded empty function", p, len(re.findall(r"\bFUN_00401100\b", t)))
         count("inline assembly", p, len(re.findall(r"\b__?asm\b", t)))
         count("volatile, register", p, len(re.findall(r"\b(?:volatile|register)\b", t)))
+        count("`long`, 64 bits wide on Linux x86_64 (tools/nolong.py)", p, 0 if p in nolong.KEEP else len(re.findall(r"\blong\b", re.sub(r"\blong\s+long\b", "", t))))
         # the levels' scripts give effects these numbers, the code itself knows them by nothing else (AGO_pub.h)
         effects = p in ("src/Ago/AGO.c", "src/Ago/AGO3.cpp")
         count("raw values", p, sum(not (effects and m[0].startswith("case")) for m in RAW.finditer(t)) if source else 0)
@@ -95,7 +97,7 @@ def main():
     risen = ["%s: %d, was %d" % (k, n, kept[k][1]) for k, n in now.items() if k in kept and n > kept[k][1]]
     for k, n in now.items():
         old = kept.get(k, (n, n))
-        print("%-52s %5d  %+d" % (k, n, n - old[1]))
+        print("%-58s %5d  %+d" % (k, n, n - old[1]))
         kept[k] = (old[0], n)
     if risen:
         sys.exit("RISEN, nothing written:\n  " + "\n  ".join(risen))

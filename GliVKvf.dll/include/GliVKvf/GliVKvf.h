@@ -71,12 +71,12 @@ struct GLI_tdstDriverTexture_
     struct GLI_VK_tdstImage_ stImage;
     struct GLI_VK_tdstImage_ stDepth;           /* of textures that are drawn into */
     VkImageView hReadView;                      /* alpha reads as 1 when the format has none */
-    unsigned long ulWidth, ulHeight, ulNbLevels;
+    unsigned int ulWidth, ulHeight, ulNbLevels;
     enum GLI_tdeTextureFormat_ eFormat;
     ACP_tdxBool bCanBeDrawnInto;
     uint64_t ulDrawn;                           /* the last submission whose draws need it */
     unsigned char *p_ucLocked;                  /* as the game sees it; with a palette the only place of the numbers */
-    unsigned long ulPalette;                    /* GLI_SHR_g_ulPaletteState its colours are of */
+    unsigned int ulPalette;                    /* GLI_SHR_g_ulPaletteState its colours are of */
 };
 
 extern struct GLI_VK_tdstFunctions_ GLI_VK_g_stFunctions;
@@ -100,8 +100,8 @@ extern uint64_t GLI_VK_g_ulSubmission;                          /* number of the
 ACP_tdxBool GLI_VK_fn_bInitMemory(void);
 void GLI_VK_fn_vReleaseMemory(void);
 ACP_tdxBool GLI_VK_fn_bCreateBuffer(struct GLI_VK_tdstBuffer_ *p_stBuffer, VkDeviceSize ulSize, VkBufferUsageFlags ulUsage, VkMemoryPropertyFlags ulWanted, VkMemoryPropertyFlags ulNeeded);
-ACP_tdxBool GLI_VK_fn_bCreateImage(struct GLI_VK_tdstImage_ *p_stImage, unsigned long ulWidth, unsigned long ulHeight, unsigned long ulNbLevels, VkFormat eFormat, VkImageUsageFlags ulUsage);
-VkImageView GLI_VK_fn_hCreateView(VkImage hImage, VkFormat eFormat, unsigned long ulNbLevels, ACP_tdxBool bAlphaIsOne);
+ACP_tdxBool GLI_VK_fn_bCreateImage(struct GLI_VK_tdstImage_ *p_stImage, unsigned int ulWidth, unsigned int ulHeight, unsigned int ulNbLevels, VkFormat eFormat, VkImageUsageFlags ulUsage);
+VkImageView GLI_VK_fn_hCreateView(VkImage hImage, VkFormat eFormat, unsigned int ulNbLevels, ACP_tdxBool bAlphaIsOne);
 /* they go when the card has done with them */
 void GLI_VK_fn_vReleaseBuffer(struct GLI_VK_tdstBuffer_ *p_stBuffer);
 void GLI_VK_fn_vReleaseImage(struct GLI_VK_tdstImage_ *p_stImage);
@@ -120,19 +120,19 @@ ACP_tdxBool GLI_VK_fn_bInitDraw(void);
 void GLI_VK_fn_vReleaseDraw(void);
 void GLI_VK_fn_vSetTarget(struct GLI_tdstDriverTexture_ *p_stTexture);
 void GLI_VK_fn_vEndRendering(void);                             /* before copying and other layouts */
-void GLI_VK_fn_vClear(unsigned long ulClear, unsigned long ulColor, MTH_tdxReal xZ, unsigned long ulStencil);
-void GLI_VK_fn_vDrawPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned long ulFirstVertex, unsigned long ulNbPrimitives);
-void GLI_VK_fn_vDrawIndexedPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned long ulNbVertices, unsigned long ulFirstIndex, unsigned long ulNbPrimitives);
+void GLI_VK_fn_vClear(unsigned int ulClear, unsigned int ulColor, MTH_tdxReal xZ, unsigned int ulStencil);
+void GLI_VK_fn_vDrawPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned int ulFirstVertex, unsigned int ulNbPrimitives);
+void GLI_VK_fn_vDrawIndexedPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned int ulNbVertices, unsigned int ulFirstIndex, unsigned int ulNbPrimitives);
 
 /* vk_buf.c */
 void GLI_VK_fn_vReleaseBuffers(void);
 void GLI_VK_fn_vSendBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer);
 VkBuffer GLI_VK_fn_hUseBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer);        /* for drawing now */
-struct GLI_tdstDriverBuffer_ *GLI_VK_fn_p_stCreateVertexBuffer(unsigned long ulSize, unsigned long ulFormat, ACP_tdxBool bCanBeRead);
-struct GLI_tdstDriverBuffer_ *GLI_VK_fn_p_stCreateIndexBuffer(unsigned long ulSize, ACP_tdxBool bCanBeRead);
+struct GLI_tdstDriverBuffer_ *GLI_VK_fn_p_stCreateVertexBuffer(unsigned int ulSize, unsigned int ulFormat, ACP_tdxBool bCanBeRead);
+struct GLI_tdstDriverBuffer_ *GLI_VK_fn_p_stCreateIndexBuffer(unsigned int ulSize, ACP_tdxBool bCanBeRead);
 void GLI_VK_fn_vReleaseDriverBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer);
-unsigned long GLI_VK_fn_ulGetBufferSize(struct GLI_tdstDriverBuffer_ *p_stBuffer);
-void *GLI_VK_fn_p_vLockBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned long ulOffset, unsigned long ulSize, enum GLI_tdeLock_ eLock);
+unsigned int GLI_VK_fn_ulGetBufferSize(struct GLI_tdstDriverBuffer_ *p_stBuffer);
+void *GLI_VK_fn_p_vLockBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer, unsigned int ulOffset, unsigned int ulSize, enum GLI_tdeLock_ eLock);
 ACP_tdxBool GLI_VK_fn_bUnlockBuffer(struct GLI_tdstDriverBuffer_ *p_stBuffer);
 
 /* vk_tex.c */
@@ -141,17 +141,17 @@ ACP_tdxBool GLI_VK_fn_bHasAlpha(const struct GLI_tdstDriverTexture_ *p_stTexture
 void GLI_VK_fn_vUseTexture(struct GLI_tdstDriverTexture_ *p_stTexture);         /* for drawing now */
 enum GLI_tdeTextureFormat_ GLI_VK_fn_eGetScreenFormat(void);
 ACP_tdxBool GLI_VK_fn_bIsTextureFormatSupported(enum GLI_tdeTextureFormat_ eFormat);
-struct GLI_tdstDriverTexture_ *GLI_VK_fn_p_stCreateTexture(unsigned long ulWidth, unsigned long ulHeight, unsigned long ulNbLevels, enum GLI_tdeTextureFormat_ eFormat);
-struct GLI_tdstDriverTexture_ *GLI_VK_fn_p_stCreateRenderTexture(unsigned long ulWidth, unsigned long ulHeight);
-struct GLI_tdstDriverTexture_ *GLI_VK_fn_p_stLoadTextureFromFile(const char *p_szFileName, unsigned long *p_ulWidth, unsigned long *p_ulHeight);
+struct GLI_tdstDriverTexture_ *GLI_VK_fn_p_stCreateTexture(unsigned int ulWidth, unsigned int ulHeight, unsigned int ulNbLevels, enum GLI_tdeTextureFormat_ eFormat);
+struct GLI_tdstDriverTexture_ *GLI_VK_fn_p_stCreateRenderTexture(unsigned int ulWidth, unsigned int ulHeight);
+struct GLI_tdstDriverTexture_ *GLI_VK_fn_p_stLoadTextureFromFile(const char *p_szFileName, unsigned int *p_ulWidth, unsigned int *p_ulHeight);
 void GLI_VK_fn_vReleaseTexture(struct GLI_tdstDriverTexture_ *p_stTexture);
-void GLI_VK_fn_vCopyInTexture(struct GLI_tdstDriverTexture_ *p_stTexture, unsigned long ulLevel, const void *p_vPixels, unsigned long ulPitch, enum GLI_tdeTextureFormat_ eFormat);
-void *GLI_VK_fn_p_vLockTexture(struct GLI_tdstDriverTexture_ *p_stTexture, long *p_lPitch);
+void GLI_VK_fn_vCopyInTexture(struct GLI_tdstDriverTexture_ *p_stTexture, unsigned int ulLevel, const void *p_vPixels, unsigned int ulPitch, enum GLI_tdeTextureFormat_ eFormat);
+void *GLI_VK_fn_p_vLockTexture(struct GLI_tdstDriverTexture_ *p_stTexture, int *p_lPitch);
 void GLI_VK_fn_vUnlockTexture(struct GLI_tdstDriverTexture_ *p_stTexture);
 ACP_tdxBool GLI_VK_fn_bBeginRenderInTexture(struct GLI_tdstDriverTexture_ *p_stTexture);
 void GLI_VK_fn_vEndRenderInTexture(void);
-void GLI_VK_fn_vDrawPicture(const struct GLI_tdstPicture_ *p_stPicture, long lLeft, long lTop, long lRight, long lBottom);
-ACP_tdxBool GLI_VK_fn_bReadDrawnPicture(struct GLI_tdstPicture_ *p_stPicture, long lLeft, long lTop, long lRight, long lBottom);
+void GLI_VK_fn_vDrawPicture(const struct GLI_tdstPicture_ *p_stPicture, int lLeft, int lTop, int lRight, int lBottom);
+ACP_tdxBool GLI_VK_fn_bReadDrawnPicture(struct GLI_tdstPicture_ *p_stPicture, int lLeft, int lTop, int lRight, int lBottom);
 struct GLI_tdstPicture_ *GLI_VK_fn_p_stGetShownPicture(void);
 
 #endif

@@ -3,6 +3,6 @@
 
 #include "acp_base.h"
 struct HIE_tdstSuperObject_;
-void RAY_vComputeAllSector(struct HIE_tdstSuperObject_ *p_stSuperObj, long bShadows);
+void RAY_vComputeAllSector(struct HIE_tdstSuperObject_ *p_stSuperObj, int bShadows);
 
 #endif

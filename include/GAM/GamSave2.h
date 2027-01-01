@@ -136,7 +136,7 @@ void SAV2_fn_vFreeListOfExistingSaves(void);
 void SAV2_fn_vLastDesInit(void);
 void fn_vInitLoadingLevelProperties(void);
 
-int SAV2_fn_bIsEnoughSpaceOnDisk(char* p_szPath, unsigned long ulSize);
+int SAV2_fn_bIsEnoughSpaceOnDisk(char* p_szPath, unsigned int ulSize);
 
 extern char SAV2_g_szSaveAfterTransition[256];
 

@@ -23,7 +23,7 @@ typedef struct TOBY_tdstSprites_
     MTH_tdxReal xTurn;
     ACP_tdxBool bFromSide;     /* the spiral starts a quarter of a turn further */
     MTH_tdxReal xU;
-    unsigned long ulColor;
+    unsigned int ulColor;
 } TOBY_tdstSprites;
 
 #endif

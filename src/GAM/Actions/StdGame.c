@@ -298,27 +298,27 @@ unsigned char fn_ucStandardGameGetTransparencyZoneMaxSO(HIE_tdxHandleToSuperObje
     return hStdGame ? hStdGame->ucTransparencyZoneMax : 0x50;
 }
 
-MTH_tdxReal fn_xStandardGameGetCustomFloatSO(HIE_tdxHandleToSuperObject _hSO, long _lIndex)
+MTH_tdxReal fn_xStandardGameGetCustomFloatSO(HIE_tdxHandleToSuperObject _hSO, int _lIndex)
 {
     if ((_lIndex < 2) && (_lIndex >= 0))
         return _hSO->hLinkedObject.p_stCharacter->h_StandardGame->a_xCustomFloats[_lIndex];
     return 0.0f;
 }
 
-void fn_vStandardGameSetCustomFloatSO(HIE_tdxHandleToSuperObject _hSO, long _lIndex, MTH_tdxReal _xValue)
+void fn_vStandardGameSetCustomFloatSO(HIE_tdxHandleToSuperObject _hSO, int _lIndex, MTH_tdxReal _xValue)
 {
     if ((_lIndex < 2) && (_lIndex >= 0))
         _hSO->hLinkedObject.p_stCharacter->h_StandardGame->a_xCustomFloats[_lIndex] = _xValue;
 }
 
-int fn_lStandardGameGetCustomLongSO(HIE_tdxHandleToSuperObject _hSO, long _lIndex)
+int fn_lStandardGameGetCustomLongSO(HIE_tdxHandleToSuperObject _hSO, int _lIndex)
 {
     if ((_lIndex < 2) && (_lIndex >= 0))
         return _hSO->hLinkedObject.p_stCharacter->h_StandardGame->a_lCustomLongs[_lIndex];
     return 0;
 }
 
-void fn_vStandardGameSetCustomLongSO(HIE_tdxHandleToSuperObject _hSO, long _lIndex, int _lValue)
+void fn_vStandardGameSetCustomLongSO(HIE_tdxHandleToSuperObject _hSO, int _lIndex, int _lValue)
 {
     struct tdstStandardGame_* p_stStandardGame;
     if ((_lIndex < 2) && (_lIndex >= 0))
@@ -328,7 +328,7 @@ void fn_vStandardGameSetCustomLongSO(HIE_tdxHandleToSuperObject _hSO, long _lInd
     }
 }
 
-void fn_vStandardGameGetCustomVectorSO(HIE_tdxHandleToSuperObject _hSO, long _lIndex, struct MTH3D_tdstVector_* _p_stVec)
+void fn_vStandardGameGetCustomVectorSO(HIE_tdxHandleToSuperObject _hSO, int _lIndex, struct MTH3D_tdstVector_* _p_stVec)
 {
     struct MTH3D_tdstVector_* p_stTmpVec;
 
@@ -339,7 +339,7 @@ void fn_vStandardGameGetCustomVectorSO(HIE_tdxHandleToSuperObject _hSO, long _lI
     }
 }
 
-void fn_vStandardGameSetCustomVectorSO(HIE_tdxHandleToSuperObject _hSO, long _lIndex, struct MTH3D_tdstVector_* _p_stVec)
+void fn_vStandardGameSetCustomVectorSO(HIE_tdxHandleToSuperObject _hSO, int _lIndex, struct MTH3D_tdstVector_* _p_stVec)
 {
     struct MTH3D_tdstVector_* p_stTmpVec;
 

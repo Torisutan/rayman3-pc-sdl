@@ -59,8 +59,8 @@ struct GEO_tdstElementIndexedTriangles_ {
     ACP_tdxIndex xNbStripIndices;
     ACP_tdxIndex xNbListTriangles;
     short* a2_d_xOptimizedIndices[2];
-    unsigned long ulMultiTextureFunction;
-    long lOnlyTextureStage;
+    unsigned int ulMultiTextureFunction;
+    int lOnlyTextureStage;
 };
 
 struct GEO_tdstElementLines_ {

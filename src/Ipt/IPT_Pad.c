@@ -100,7 +100,7 @@ void IPT_fn_vSetAllOutputValueForPadNumber(unsigned char ucPadNumber, struct MTH
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.lSector = lSector;
 }
 
-void IPT_fn_vGetAllOutputValueForPadNumber(unsigned char ucPadNumber, struct MTH3D_tdstVector_ *p_stGlobalVector, short *p_wHorizontalAxis, short *p_wVerticalAxis, MTH_tdxReal *p_xAnalogForce, MTH_tdxReal *p_xTrueAnalogForce, MTH_tdxReal *p_xRotationAngle, long *p_lSector)
+void IPT_fn_vGetAllOutputValueForPadNumber(unsigned char ucPadNumber, struct MTH3D_tdstVector_ *p_stGlobalVector, short *p_wHorizontalAxis, short *p_wVerticalAxis, MTH_tdxReal *p_xAnalogForce, MTH_tdxReal *p_xTrueAnalogForce, MTH_tdxReal *p_xRotationAngle, int *p_lSector)
 {
     *p_stGlobalVector = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.stGlobalVector;
     *p_wHorizontalAxis = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.wHorizontalAxis;

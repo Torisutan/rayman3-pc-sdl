@@ -47,12 +47,12 @@ static __inline unsigned char TestCollidedMaterial(GMT_tdxHandleToGameMaterial h
 }
 
 struct tdstNodeInterpret_ *fn_p_stZDMCollideWithObstacle(
-struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, long *p_lValue)
+struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, int *p_lValue)
 {
     struct tdstGetSetParam_ stParam;
     HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     GMT_tdxMask xTestMask;
-    unsigned long ulSurfState;
+    unsigned int ulSurfState;
     struct DNM_stReport *p_stDynamReport;
 
     enum tdeCondId_ eCondId=M_eCondIdInterpret(p_stTree-1);
@@ -60,7 +60,7 @@ struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTre
     fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
     if ((p_stDynamReport=fn_pstGetDNMReport(hNewSuperObjPerso))==NULL)
     {
-        *p_lValue = (long)FALSE;
+        *p_lValue = (int)FALSE;
         return p_stTree;
     }
 
@@ -74,22 +74,22 @@ struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTre
     {
     case eCond_IsZDMCollideWithObstacle :
         if (ulSurfState!=C_WOT_ulNoObstacle)
-            *p_lValue = (long)fn_bTestTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(DNM_M_p_stReportGetObstacle(p_stDynamReport)), xTestMask);
+            *p_lValue = (int)fn_bTestTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(DNM_M_p_stReportGetObstacle(p_stDynamReport)), xTestMask);
         break;
 
     case eCond_IsZDMCollideWithWall :
         if (ulSurfState & C_WOT_ulWall)
-            *p_lValue = (long)fn_bTestTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(DNM_M_p_stReportGetWall(p_stDynamReport)), xTestMask);
+            *p_lValue = (int)fn_bTestTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(DNM_M_p_stReportGetWall(p_stDynamReport)), xTestMask);
         break;
 
     case eCond_IsZDMCollideWithGround :
         if (ulSurfState & (C_WOT_ulGround ))
-            *p_lValue = (long)fn_bTestTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(DNM_M_p_stReportGetGround(p_stDynamReport)), xTestMask);
+            *p_lValue = (int)fn_bTestTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(DNM_M_p_stReportGetGround(p_stDynamReport)), xTestMask);
         break;
 
     case eCond_IsZDMCollideWithCeiling :
         if (ulSurfState & ( C_WOT_ulCeiling))
-            *p_lValue = (long)fn_bTestTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(DNM_M_p_stReportGetCeil(p_stDynamReport)), xTestMask);
+            *p_lValue = (int)fn_bTestTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(DNM_M_p_stReportGetCeil(p_stDynamReport)), xTestMask);
         break;
     default:
         break;
@@ -98,13 +98,13 @@ struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTre
 }
 
 struct tdstNodeInterpret_ *fn_p_stMechanicOption(
-    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, long *p_lValue)
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, int *p_lValue)
 {
     enum tdeCondId_      eCondId = M_eCondIdInterpret(p_stTree - 1);
     HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     MS_tdxHandleToDynam h_Dynam;
     struct DNM_stDynamics    *pstDynamic;
-    unsigned long        bOption;
+    unsigned int        bOption;
 
     fn_vGetUltraOperatorPerso(
         fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
@@ -180,7 +180,7 @@ struct tdstNodeInterpret_ *fn_p_stMechanicOption(
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stCheckAnimEnd(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
+struct tdstNodeInterpret_* fn_p_stCheckAnimEnd(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int * p_lValue)
 {
     enum tdeCondId_ eCondId;
     HIE_tdxHandleToSuperObject hNewSuperObjPerso;
@@ -204,7 +204,7 @@ struct tdstNodeInterpret_* fn_p_stCheckAnimEnd(struct HIE_tdstSuperObject_* p_Su
     }
 }
 
-struct tdstNodeInterpret_* fn_p_stCheckAnimSmooth(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
+struct tdstNodeInterpret_* fn_p_stCheckAnimSmooth(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int * p_lValue)
 {
     HIE_tdxHandleToSuperObject hNewSuperObjPerso;
     enum tdeCondId_ eCondId;
@@ -220,7 +220,7 @@ struct tdstNodeInterpret_* fn_p_stCheckAnimSmooth(struct HIE_tdstSuperObject_* p
     }
 }
 
-struct tdstNodeInterpret_* fn_p_stHierarchySon(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
+struct tdstNodeInterpret_* fn_p_stHierarchySon(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int * p_lValue)
 {
     MS_tdxHandleToDynam h_Dynam;
     struct DNM_stDynamics* pstDynamic;
@@ -259,13 +259,13 @@ struct tdstNodeInterpret_* fn_p_stHierarchySon(struct HIE_tdstSuperObject_* p_Su
 }
 
 struct tdstNodeInterpret_ *__cdecl fn_p_stCheckCapabilities(
-    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, long *p_lValue)
+    struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, int *p_lValue)
 {
 	enum tdeCondId_ eCondId = M_eCondIdInterpret(p_stTree-1);
   struct tdstGetSetParam_ stParam;
 
-  unsigned long ubf32CapabilityToTest = 0;
-  unsigned long  ubf32BitOfCapability = 0;
+  unsigned int ubf32CapabilityToTest = 0;
+  unsigned int  ubf32BitOfCapability = 0;
   unsigned char ucBitNumber;
   struct tdstEngineObject_ * hEngineObj;
 
@@ -342,7 +342,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stCheckCapabilities(
 	return(p_stTree);
 }
 
-struct tdstNodeInterpret_* fn_p_stIsPersoActive(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
+struct tdstNodeInterpret_* fn_p_stIsPersoActive(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int * p_lValue)
 {
     struct tdstGetSetParam_ stParam;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -353,7 +353,7 @@ struct tdstNodeInterpret_* fn_p_stIsPersoActive(struct HIE_tdstSuperObject_* p_S
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stIsCollisionFlag(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
+struct tdstNodeInterpret_* fn_p_stIsCollisionFlag(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int * p_lValue)
 {
     MS_tdxHandleToCollSet hCollSet;
     enum tdeCondId_ eCondId;
@@ -381,7 +381,7 @@ struct tdstNodeInterpret_* fn_p_stIsCollisionFlag(struct HIE_tdstSuperObject_* p
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stIsOf(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
+struct tdstNodeInterpret_* fn_p_stIsOf(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int * p_lValue)
 {
 	enum tdeCondId_ eCondId=M_eCondIdInterpret(p_stTree-1);
 	HIE_tdxHandleToSuperObject hNewSuperObjPerso;
@@ -418,7 +418,7 @@ struct tdstNodeInterpret_* fn_p_stIsOf(struct HIE_tdstSuperObject_* p_SuperObjPe
 	return(p_stTree);
 }
 
-struct tdstNodeInterpret_* fn_p_stAJoypadIsConnected(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
+struct tdstNodeInterpret_* fn_p_stAJoypadIsConnected(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int * p_lValue)
 {
     struct tdstGetSetParam_ stParam;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
@@ -426,25 +426,25 @@ struct tdstNodeInterpret_* fn_p_stAJoypadIsConnected(struct HIE_tdstSuperObject_
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stAKeyJustPressed(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
+struct tdstNodeInterpret_* fn_p_stAKeyJustPressed(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int * p_lValue)
 {
     *p_lValue = IPT_fn_bAKeyJustPressed();
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stAButtonPadJustPressed(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
+struct tdstNodeInterpret_* fn_p_stAButtonPadJustPressed(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int * p_lValue)
 {
     *p_lValue = IPT_fn_bAButtonPadJustPressed();
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stDemoCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
+struct tdstNodeInterpret_* fn_p_stDemoCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int * p_lValue)
 {
     *p_lValue = g_stEngineStructure.xDemoMode;
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stTooFarCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
+struct tdstNodeInterpret_* fn_p_stTooFarCondition(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int * p_lValue)
 {
     struct tdstStandardGame_* param0;
     HIE_tdxHandleToSuperObject hNewSuperObjPerso;
@@ -464,7 +464,7 @@ struct tdstNodeInterpret_* fn_p_stTooFarCondition(struct HIE_tdstSuperObject_* p
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stCheckSubAnim(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
+struct tdstNodeInterpret_* fn_p_stCheckSubAnim(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int * p_lValue)
 {
     enum tdeCondId_ eCondId;
     HIE_tdxHandleToSuperObject hNewSuperObjPerso;
@@ -490,7 +490,7 @@ struct tdstNodeInterpret_* fn_p_stCheckSubAnim(struct HIE_tdstSuperObject_* p_Su
     }
 }
 
-struct tdstNodeInterpret_* fn_p_stCheckCustomBitSubAnim(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
+struct tdstNodeInterpret_* fn_p_stCheckCustomBitSubAnim(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int * p_lValue)
 {
     enum tdeCondId_ eCondId;
     HIE_tdxHandleToSuperObject hNewSuperObjPerso;
@@ -511,13 +511,13 @@ struct tdstNodeInterpret_* fn_p_stCheckCustomBitSubAnim(struct HIE_tdstSuperObje
     }
 }
 
-struct tdstNodeInterpret_* fn_p_stLoadInProgress(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
+struct tdstNodeInterpret_* fn_p_stLoadInProgress(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int * p_lValue)
 {
     *p_lValue = FALSE;
     return p_stTree;
 }
 
-struct tdstNodeInterpret_* fn_p_stCheckSAV2LastError(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, long * p_lValue)
+struct tdstNodeInterpret_* fn_p_stCheckSAV2LastError(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int * p_lValue)
 {
     enum tdeCondId_ eCondId;
     eCondId = (p_stTree - 1)->uDummy.uId.eCondId;
@@ -531,7 +531,7 @@ struct tdstNodeInterpret_* fn_p_stCheckSAV2LastError(struct HIE_tdstSuperObject_
     }
 }
 
-struct tdstNodeInterpret_ *fn_p_stCheckMCStatus(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, long *p_lValue)
+struct tdstNodeInterpret_ *fn_p_stCheckMCStatus(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, int *p_lValue)
 {
 	struct tdstGetSetParam_ stParam;
 

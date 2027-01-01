@@ -11,7 +11,7 @@ bool SND_fn_bGetCurrentDirectory(char *czDir, int iMaxChar);
 
 FILE *SND_fn_pOpenFile(const char *czName, const char *czMode);
 int SND_fn_iCloseFile(FILE *p_File);
-int SND_fn_iSeekFile(FILE *p_File, long lOffset, int iFrom);
+int SND_fn_iSeekFile(FILE *p_File, int lOffset, int iFrom);
 int SND_fn_iGetFilePos(FILE *p_File);
 unsigned int SND_fn_uiReadFile(void *pv_Data, unsigned int uiSize, unsigned int uiCount, FILE *p_File);
 int SND_fn_iIsEndOfFile(FILE *p_File);

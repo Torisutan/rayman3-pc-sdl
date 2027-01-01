@@ -23,7 +23,7 @@ void HIE_vSetCharactereRLI(unsigned char ucNbRLI, unsigned char ucIndex1, unsign
 
 void __cdecl fn_vAddTimerValues(struct _stTimerCount* stOp1, struct _stTimerCount* stOp2)
 {
-    unsigned long ulTmpValue;
+    unsigned int ulTmpValue;
 
     ulTmpValue = stOp1->m_ulLowPart + stOp2->m_ulLowPart;
     if ( ulTmpValue < stOp1->m_ulLowPart )
@@ -346,7 +346,7 @@ short __stdcall TMR_fn_wResetTimer( short wTimerHandle )
     return (0);
 }
 
-short __stdcall TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p_ulFrequency )
+short __stdcall TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned int *p_ulFrequency )
 {
     if ( TimerLibOk == 0 )
     {

@@ -20,32 +20,32 @@ void fn_vChangeDetailsValue(unsigned int _ulValue)
     g_stGameOptions.ulDetails = _ulValue;
 }
 
-void GAM_fn_vSetVolumeMusic(long s32_Value)
+void GAM_fn_vSetVolumeMusic(int s32_Value)
 {
     g_stGameOptions.s32VolumeMusic = M_ClampVolume(s32_Value);
     SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineMusic, g_stGameOptions.s32VolumeMusic);
 }
 
-void GAM_fn_vSetVolumeSound(long s32_Value)
+void GAM_fn_vSetVolumeSound(int s32_Value)
 {
     g_stGameOptions.s32VolumeSound = M_ClampVolume(s32_Value);
     SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineSound, g_stGameOptions.s32VolumeSound);
     VID_fn_vSetVideoSoundVolume(g_stGameOptions.s32VolumeSound);
 }
 
-void GAM_fn_vSetVolumeVoice(long s32_Value)
+void GAM_fn_vSetVolumeVoice(int s32_Value)
 {
     g_stGameOptions.s32VolumeVoice = M_ClampVolume(s32_Value);
     SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineVoices, g_stGameOptions.s32VolumeVoice);
 }
 
-void GAM_fn_vSetVolumeAmbiance(long s32_Value)
+void GAM_fn_vSetVolumeAmbiance(int s32_Value)
 {
     g_stGameOptions.s32VolumeAmbiance = M_ClampVolume(s32_Value);
     SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineAmbiance, g_stGameOptions.s32VolumeAmbiance);
 }
 
-void GAM_fn_vSetVolumeMenu(long s32_Value)
+void GAM_fn_vSetVolumeMenu(int s32_Value)
 {
     g_stGameOptions.s32VolumeMenu = M_ClampVolume(s32_Value);
     SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineMenu, g_stGameOptions.s32VolumeMenu);

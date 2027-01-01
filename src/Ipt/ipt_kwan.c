@@ -62,8 +62,8 @@
 
 typedef unsigned char (IPT_tdfn_bIsKeyWordValid)(struct IPT_tdstKeyWordElement_ *);
 
-long IPT_g_lCameraHorizontalAxis = 2;
-long IPT_g_lCameraVerticalAxis = 5;
+int IPT_g_lCameraHorizontalAxis = 2;
+int IPT_g_lCameraVerticalAxis = 5;
 float IPT_g_fNormCorrectionTable[46] =
 {
     1.0f, 1.000247f, 1.000987f, 1.00222f, 1.003943f, 1.006154f, 1.00885f, 1.012026f, 1.01568f, 1.019804f,
@@ -211,7 +211,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_KeyReleased(IPT_tdxHandleToKeyWordE
 unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadJustPressed(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
-    unsigned long  ulPadNumber;
+    unsigned int  ulPadNumber;
     struct stDevice *hDev;
     struct INO_tdstJoyState_ *pState;
     unsigned short uwDirs;
@@ -244,7 +244,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadJustPressed(IPT_tdxHandleToKeyWo
 unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadJustReleased(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
-    unsigned long  ulPadNumber;
+    unsigned int  ulPadNumber;
     struct stDevice *hDev;
     struct INO_tdstJoyState_ *pState;
     unsigned short uwDirs;
@@ -277,7 +277,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadJustReleased(IPT_tdxHandleToKeyW
 unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadPressed(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
-    unsigned long  ulPadNumber;
+    unsigned int  ulPadNumber;
     struct stDevice *hDev;
     struct INO_tdstJoyState_ *pState;
     unsigned short uwDirs;
@@ -332,7 +332,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadPressed(IPT_tdxHandleToKeyWordEl
 unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadReleased(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
-    unsigned long  ulPadNumber;
+    unsigned int  ulPadNumber;
     struct stDevice *hDev;
     struct INO_tdstJoyState_ *pState;
     unsigned short uwDirs;
@@ -374,11 +374,11 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_PadReleased(IPT_tdxHandleToKeyWordE
 unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAxeValue(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
-    long           ulJoyNumber;
-    unsigned long  ulActionNumber;
-    long           lMinValue, lMaxValue;
+    int           ulJoyNumber;
+    unsigned int  ulActionNumber;
+    int           lMinValue, lMaxValue;
     float          dfPosition = 0.0f, dfTest;
-    long           lValue;
+    int           lValue;
     struct stDevice *hDev;
 
     IPT_g_hNextParameter = _hKeyWordElement + 1;
@@ -422,7 +422,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAxeValue(IPT_tdxHandleToKey
         }
 
         dfTest = dfPosition * IPT_KW_xJoyAxisScale;
-        lValue = (long)dfTest;
+        lValue = (int)dfTest;
         ucReturn = (lValue >= lMinValue && lValue <= lMaxValue) ? IPT_C_TRUE : IPT_C_FALSE;
         if (ucReturn == IPT_C_TRUE)
         {
@@ -451,14 +451,14 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAxeValue(IPT_tdxHandleToKey
 unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAngularValue(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char   ucReturn = IPT_C_FALSE;
-    unsigned long   ulJoyNumber;
-    unsigned long   ulActionNumberX;
-    unsigned long   ulActionNumberY;
-    long            lMinValue, lMaxValue;
+    unsigned int   ulJoyNumber;
+    unsigned int   ulActionNumberX;
+    unsigned int   ulActionNumberY;
+    int            lMinValue, lMaxValue;
     float           fAxisA = 0.0f;
     float           fAxisB = 0.0f;
     float           fAngle;
-    long            lAngle;
+    int            lAngle;
     struct stDevice *hDev;
 
     IPT_g_hNextParameter = _hKeyWordElement + 1;
@@ -537,7 +537,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAngularValue(IPT_tdxHandleT
             fAngle = (float)(atan2(fAxisB, fAxisA) * MTH_C_180ByPi);
         }
 
-        lAngle = (long)fAngle;
+        lAngle = (int)fAngle;
         ucReturn = (lAngle >= lMinValue && lAngle <= lMaxValue) ? IPT_C_TRUE : IPT_C_FALSE;
         if (ucReturn == IPT_C_TRUE)
             g_h_ActualEntryInput->xAnalogicValue = fAngle;
@@ -550,14 +550,14 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickAngularValue(IPT_tdxHandleT
 unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickTrueNormValue(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char   ucReturn = IPT_C_FALSE;
-    unsigned long   ulJoyNumber;
-    unsigned long   ulActionNumberX;
-    unsigned long   ulActionNumberY;
-    long            lMinValue, lMaxValue;
+    unsigned int   ulJoyNumber;
+    unsigned int   ulActionNumberX;
+    unsigned int   ulActionNumberY;
+    int            lMinValue, lMaxValue;
     MTH_tdxReal     xAxisA = 0.0f;
     MTH_tdxReal     xAxisB = 0.0f;
     float           dNorm;
-    long            lNorm;
+    int            lNorm;
     struct stDevice *hDev;
 
     IPT_g_hNextParameter = _hKeyWordElement + 1;
@@ -630,7 +630,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickTrueNormValue(IPT_tdxHandle
         }
 
         dNorm = (float)sqrt(xAxisA * xAxisA + xAxisB * xAxisB) * 100.0f;
-        lNorm = (long)dNorm;
+        lNorm = (int)dNorm;
         ucReturn = (lNorm >= lMinValue && lNorm <= lMaxValue) ? IPT_C_TRUE : IPT_C_FALSE;
         if (ucReturn == IPT_C_TRUE)
             g_h_ActualEntryInput->xAnalogicValue = (float)dNorm;
@@ -643,18 +643,18 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickTrueNormValue(IPT_tdxHandle
 unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickCorrectedNormValue(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char   ucReturn = IPT_C_FALSE;
-    unsigned long   ulJoyNumber;
-    unsigned long   ulActionNumberX;
-    unsigned long   ulActionNumberY;
-    long            lMinValue, lMaxValue;
+    unsigned int   ulJoyNumber;
+    unsigned int   ulActionNumberX;
+    unsigned int   ulActionNumberY;
+    int            lMinValue, lMaxValue;
     MTH_tdxReal     xAxisA = 0.0f;
     MTH_tdxReal     xAxisB = 0.0f;
     double          dAngle;
     MTH_tdxReal     xNorm;
     MTH_tdxReal     xAngle;
-    long            lIndex;
+    int            lIndex;
     MTH_tdxReal     xValue;
-    long            lValue;
+    int            lValue;
     struct stDevice *hDev;
 
     IPT_g_hNextParameter = _hKeyWordElement + 1;
@@ -731,12 +731,12 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickCorrectedNormValue(IPT_tdxH
         xNorm = (float)sqrt(xAxisA * xAxisA + xAxisB * xAxisB) * 100.0f;
 
         xAngle = 7.853981633974482E-1 - fabs(dAngle - 7.853981633974482E-1);
-        lIndex = (long)(xAngle * -MTH_C_180ByPi);
+        lIndex = (int)(xAngle * -MTH_C_180ByPi);
         xValue = xNorm / IPT_g_fNormCorrectionTable[-lIndex];
 
         xValue = min(100.0f, max(MTH_C_ZERO, xValue));
 
-        lValue = (long)xValue;
+        lValue = (int)xValue;
         ucReturn = (lValue >= lMinValue && lValue <= lMaxValue) ? IPT_C_TRUE : IPT_C_FALSE;
         if (ucReturn == IPT_C_TRUE)
             g_h_ActualEntryInput->xAnalogicValue = xValue;
@@ -749,7 +749,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickCorrectedNormValue(IPT_tdxH
 unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickJustPressed(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
-    unsigned long  ulJoyNumber;
+    unsigned int  ulJoyNumber;
     struct stDevice *hDev;
 
     IPT_g_hNextParameter = _hKeyWordElement + 1;
@@ -770,7 +770,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickJustPressed(IPT_tdxHandleTo
 unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickJustReleased(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
-    unsigned long  ulJoyNumber;
+    unsigned int  ulJoyNumber;
     struct stDevice *hDev;
 
     IPT_g_hNextParameter = _hKeyWordElement + 1;
@@ -791,7 +791,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickJustReleased(IPT_tdxHandleT
 unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickPressed(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
-    unsigned long  ulJoyNumber;
+    unsigned int  ulJoyNumber;
     struct stDevice *hDev;
 
     IPT_g_hNextParameter = _hKeyWordElement + 1;
@@ -812,7 +812,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickPressed(IPT_tdxHandleToKeyW
 unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickReleased(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
-    unsigned long  ulJoyNumber;
+    unsigned int  ulJoyNumber;
     struct stDevice *hDev;
 
     IPT_g_hNextParameter = _hKeyWordElement + 1;
@@ -833,7 +833,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickReleased(IPT_tdxHandleToKey
 unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadJustPressed(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
-    unsigned long  ulPadNumber;
+    unsigned int  ulPadNumber;
     struct stDevice *hDev;
     struct INO_tdstJoyState_ *pState;
     unsigned short uwDirs;
@@ -866,7 +866,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadJustPressed(IPT_tdxHan
 unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadJustReleased(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
-    unsigned long  ulPadNumber;
+    unsigned int  ulPadNumber;
     struct stDevice *hDev;
     struct INO_tdstJoyState_ *pState;
     unsigned short uwDirs;
@@ -900,7 +900,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadJustReleased(IPT_tdxHa
 unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadPressed(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
-    unsigned long  ulPadNumber;
+    unsigned int  ulPadNumber;
     struct stDevice *hDev;
 
     IPT_g_hNextParameter = _hKeyWordElement + 1;
@@ -937,7 +937,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadPressed(IPT_tdxHandleT
 unsigned char __cdecl IPT_fn_bIsKeyWordValid_JoystickOrPadReleased(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char  ucReturn = IPT_C_FALSE;
-    unsigned long  ulPadNumber;
+    unsigned int  ulPadNumber;
     struct stDevice *hDev;
 
     IPT_g_hNextParameter = _hKeyWordElement + 1;
@@ -1026,7 +1026,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_ActionInvalidated(IPT_tdxHandleToKe
 unsigned char __cdecl IPT_fn_bIsKeyWordValid_Sequence(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char ucReturn = IPT_C_TRUE;
-    unsigned long i;
+    unsigned int i;
 
     IPT_g_ulSequenceAnalyseNumber = 0;
     IPT_g_hNextParameter = _hKeyWordElement + 2;
@@ -1080,7 +1080,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_SequenceKeyEnd(IPT_tdxHandleToKeyWo
 unsigned char __cdecl IPT_fn_bIsKeyWordValid_SequencePad(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char ucReturn = IPT_C_FALSE;
-    unsigned long ulPadNumber;
+    unsigned int ulPadNumber;
 
     IPT_g_hNextParameter = _hKeyWordElement + 1;
     ulPadNumber = IPT_g_hNextParameter->u_ElementUnion.swPadNumber;
@@ -1103,7 +1103,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_SequencePad(IPT_tdxHandleToKeyWordE
 unsigned char __cdecl IPT_fn_bIsKeyWordValid_SequencePadEnd(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
     unsigned char ucReturn = IPT_C_FALSE;
-    unsigned long ulPadNumber;
+    unsigned int ulPadNumber;
 
     IPT_g_hNextParameter = _hKeyWordElement + 1;
     ulPadNumber = IPT_g_hNextParameter->u_ElementUnion.swPadNumber;
@@ -1127,9 +1127,9 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseAxeValue(IPT_tdxHandleToKeyWor
 {
     unsigned char ucReturn;
     struct stDevice *hDevice;
-    long lAxis, lMinValue, lMaxValue;
+    int lAxis, lMinValue, lMaxValue;
     float dfPosition = MTH_C_ZERO;
-    long lTest;
+    int lTest;
     struct INO_tdstMouseState_ *p_stMouse;
 
     if (IPT_PC_g_bMouseEnabled == 0)
@@ -1168,7 +1168,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseAxeValue(IPT_tdxHandleToKeyWor
         }
     }
 
-    lTest = (long)(dfPosition * IPT_KW_xJoyAxisScale);
+    lTest = (int)(dfPosition * IPT_KW_xJoyAxisScale);
     ucReturn = (lTest >= lMinValue && lTest <= lMaxValue) ? IPT_C_TRUE : IPT_C_FALSE;
 
     if (ucReturn == IPT_C_TRUE)
@@ -1183,7 +1183,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseAxePosition(IPT_tdxHandleToKey
 {
     unsigned char ucReturn = IPT_C_FALSE;
     struct stDevice *hDevice;
-    long lAxis;
+    int lAxis;
     float dfPosition = MTH_C_ZERO;
     struct INO_tdstMouseState_ *p_stMouse;
 
@@ -1236,7 +1236,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseJustPressed(IPT_tdxHandleToKey
 
 unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseJustReleased(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
-    long            bReturn = IPT_C_FALSE;
+    int            bReturn = IPT_C_FALSE;
     struct stDevice *hDev;
     unsigned short  uwAction;
 
@@ -1266,7 +1266,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseJustReleased(IPT_tdxHandleToKe
 
 unsigned char __cdecl IPT_fn_bIsKeyWordValid_MousePressed(IPT_tdxHandleToKeyWordElement _hKeyWordElement)
 {
-    long            bReturn = IPT_C_FALSE;
+    int            bReturn = IPT_C_FALSE;
     struct stDevice *hDev;
     unsigned short  uwAction;
 

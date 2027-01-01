@@ -18,15 +18,15 @@ static const uint32_t gs_a_ulPixelShader[] =
 /* what Vulkan wants to know long before the draw; the other states are set as they come */
 struct GLI_VK_tdstPipeline_
 {
-    unsigned long ulVertexFormat;
-    unsigned long eSrcBlend, eDestBlend, eBlendOp;      /* 0: no blending */
-    unsigned long ulColorWrite;
+    unsigned int ulVertexFormat;
+    unsigned int eSrcBlend, eDestBlend, eBlendOp;      /* 0: no blending */
+    unsigned int ulColorWrite;
     ACP_tdxBool bTargetHasAlpha;
     VkPipeline hPipeline;
 };
 
 static struct GLI_VK_tdstPipeline_ *gs_d_stPipelines;
-static unsigned long gs_ulNbPipelines;
+static unsigned int gs_ulNbPipelines;
 static VkPipelineCache gs_hCache;
 static VkDescriptorSetLayout gs_hSetLayout;
 static VkPipelineLayout gs_hLayout;
@@ -89,9 +89,9 @@ static void fn_vBeginRendering(void)
 }
 
 /* only the part in the viewport, whatever may be written */
-void GLI_VK_fn_vClear(unsigned long ulClear, unsigned long ulColor, MTH_tdxReal xZ, unsigned long ulStencil)
+void GLI_VK_fn_vClear(unsigned int ulClear, unsigned int ulColor, MTH_tdxReal xZ, unsigned int ulStencil)
 {
-    const unsigned long *a4_ul = GLI_SHR_g_stStates.a4_ulViewport;
+    const unsigned int *a4_ul = GLI_SHR_g_stStates.a4_ulViewport;
     VkClearAttachment a2_stClears[2];
     VkClearRect stRect;
     uint32_t ulNb = 0;
@@ -127,7 +127,7 @@ void GLI_VK_fn_vClear(unsigned long ulClear, unsigned long ulColor, MTH_tdxReal 
 
 /* ---- states ---- */
 
-static VkCompareOp fn_eGetCompare(unsigned long eCompare)
+static VkCompareOp fn_eGetCompare(unsigned int eCompare)
 {
     switch (eCompare)
     {
@@ -144,7 +144,7 @@ static VkCompareOp fn_eGetCompare(unsigned long eCompare)
     return VK_COMPARE_OP_ALWAYS;
 }
 
-static VkBlendFactor fn_eGetBlend(unsigned long eBlend, ACP_tdxBool bTargetHasAlpha)
+static VkBlendFactor fn_eGetBlend(unsigned int eBlend, ACP_tdxBool bTargetHasAlpha)
 {
     switch (eBlend)
     {
@@ -167,7 +167,7 @@ static VkBlendFactor fn_eGetBlend(unsigned long eBlend, ACP_tdxBool bTargetHasAl
     return VK_BLEND_FACTOR_ONE;
 }
 
-static VkStencilOp fn_eGetStencilOp(unsigned long eOp)
+static VkStencilOp fn_eGetStencilOp(unsigned int eOp)
 {
     switch (eOp)
     {
@@ -186,7 +186,7 @@ static VkStencilOp fn_eGetStencilOp(unsigned long eOp)
 
 static void fn_vSetStates(void)
 {
-    const unsigned long *a_ul = GLI_SHR_g_stStates.a_ulStates;
+    const unsigned int *a_ul = GLI_SHR_g_stStates.a_ulStates;
     VkCommandBuffer hCommands = GLI_VK_g_hCommands;
 
     M_VK(CmdSetDepthTestEnable)(hCommands, a_ul[GLI_E_StateZEnable] != 0);
@@ -205,7 +205,7 @@ static void fn_vSetStates(void)
 
 static void fn_vSetViewport(void)
 {
-    const unsigned long *a4_ul = GLI_SHR_g_stStates.a4_ulViewport;
+    const unsigned int *a4_ul = GLI_SHR_g_stStates.a4_ulViewport;
     VkViewport stViewport;
     VkRect2D stAll = { { 0, 0 } };
 
@@ -250,7 +250,7 @@ static VkPipeline fn_hCreatePipeline(const struct GLI_VK_tdstPipeline_ *p_stWant
     VkGraphicsPipelineCreateInfo stInfo = { VK_STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO };
     VkFormat eColorFormat = GLI_VK_C_eColorFormat;
     VkPipeline hPipeline;
-    unsigned long i;
+    unsigned int i;
 
     GLI_SHR_fn_vGetVertexParts(p_stWanted->ulVertexFormat, a_stParts);
     for (i = 0; i < GLI_SHR_E_NbAttributes; i++)
@@ -317,9 +317,9 @@ static VkPipeline fn_hCreatePipeline(const struct GLI_VK_tdstPipeline_ *p_stWant
 
 static VkPipeline fn_hGetPipeline(void)
 {
-    const unsigned long *a_ul = GLI_SHR_g_stStates.a_ulStates;
+    const unsigned int *a_ul = GLI_SHR_g_stStates.a_ulStates;
     struct GLI_VK_tdstPipeline_ st, *d_st;
-    unsigned long i;
+    unsigned int i;
 
     memset(&st, 0, sizeof(st));
     st.ulVertexFormat = GLI_SHR_g_stStates.ulVertexFormat;
@@ -350,7 +350,7 @@ static VkPipeline fn_hGetPipeline(void)
 
 /* ---- before a draw ---- */
 
-static VkSampler fn_hGetSampler(const unsigned long *a_ulStage)
+static VkSampler fn_hGetSampler(const unsigned int *a_ulStage)
 {
     VkSampler *p_h = &gs_a_a_a_a_a_hSamplers[a_ulStage[GLI_E_StageAddressU] == GLI_E_AddressClamp][a_ulStage[GLI_E_StageAddressV] == GLI_E_AddressClamp]
                       [a_ulStage[GLI_E_StageMagFilter] == GLI_E_FilterLinear][a_ulStage[GLI_E_StageMinFilter] == GLI_E_FilterLinear][SDL_min(a_ulStage[GLI_E_StageMipFilter], GLI_E_FilterLinear)];
@@ -370,7 +370,7 @@ static VkSampler fn_hGetSampler(const unsigned long *a_ulStage)
     return *p_h;
 }
 
-static ACP_tdxBool fn_bSendBlock(int i, const void *p_vBlock, unsigned long ulSize)
+static ACP_tdxBool fn_bSendBlock(int i, const void *p_vBlock, unsigned int ulSize)
 {
     VkDeviceSize ulOffset;
     void *p_v = GLI_VK_fn_p_vGetUpload(ulSize, &gs_a2_hBlocks[i], &ulOffset);
@@ -425,7 +425,7 @@ static ACP_tdxBool fn_bPrepareDraw(enum GLI_tdePrimitive_ ePrimitive)
     static VkImageView s_a_hViews[GLI_SHR_C_ulNbStages];
     static VkSampler s_a_hSamplers[GLI_SHR_C_ulNbStages];
     static VkPipeline s_hPipeline;
-    unsigned long ulChanged, i;
+    unsigned int ulChanged, i;
 
     /* first: copies end the rendering */
     if (GLI_SHR_g_stStates.ulChanged & GLI_SHR_E_ChangedTextures)
@@ -468,7 +468,7 @@ static ACP_tdxBool fn_bPrepareDraw(enum GLI_tdePrimitive_ ePrimitive)
 
         if (hSet == VK_NULL_HANDLE)
         {
-            GLI_SHR_fn_vSay("no descriptor set, submission", (unsigned long)GLI_VK_g_ulSubmission);
+            GLI_SHR_fn_vSay("no descriptor set, submission", (unsigned int)GLI_VK_g_ulSubmission);
             return FALSE;
         }
         M_VK(CmdBindDescriptorSets)(GLI_VK_g_hCommands, VK_PIPELINE_BIND_POINT_GRAPHICS, gs_hLayout, 0, 1, &hSet, 2, gs_a2_ulBlocks);
@@ -479,14 +479,14 @@ static ACP_tdxBool fn_bPrepareDraw(enum GLI_tdePrimitive_ ePrimitive)
     return TRUE;
 }
 
-void GLI_VK_fn_vDrawPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned long ulFirstVertex, unsigned long ulNbPrimitives)
+void GLI_VK_fn_vDrawPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned int ulFirstVertex, unsigned int ulNbPrimitives)
 {
     if (GLI_SHR_g_stStates.a_stStreams[0].p_stBuffer == NULL || ulNbPrimitives == 0 || !fn_bPrepareDraw(ePrimitive))
         return;
     M_VK(CmdDraw)(GLI_VK_g_hCommands, GLI_SHR_fn_ulGetNbVertices(ePrimitive, ulNbPrimitives), 1, ulFirstVertex, 0);
 }
 
-void GLI_VK_fn_vDrawIndexedPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned long ulNbVertices, unsigned long ulFirstIndex, unsigned long ulNbPrimitives)
+void GLI_VK_fn_vDrawIndexedPrimitives(enum GLI_tdePrimitive_ ePrimitive, unsigned int ulNbVertices, unsigned int ulFirstIndex, unsigned int ulNbPrimitives)
 {
     if (GLI_SHR_g_stStates.a_stStreams[0].p_stBuffer == NULL || GLI_SHR_g_stStates.p_stIndices == NULL || ulNbPrimitives == 0 || !fn_bPrepareDraw(ePrimitive))
         return;
@@ -507,7 +507,7 @@ static VkShaderModule fn_hCreateShader(const uint32_t *a_ulCode, size_t ulSize)
 
 ACP_tdxBool GLI_VK_fn_bInitDraw(void)
 {
-    static const unsigned long s_ulWhite = 0xFFFFFFFF;
+    static const unsigned int s_ulWhite = 0xFFFFFFFF;
     VkDescriptorSetLayoutBinding a_stBindings[2 + GLI_SHR_C_ulNbStages];
     VkDescriptorSetLayoutCreateInfo stSet = { VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO };
     VkPipelineLayoutCreateInfo stLayout = { VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO };
@@ -548,7 +548,7 @@ ACP_tdxBool GLI_VK_fn_bInitDraw(void)
 void GLI_VK_fn_vReleaseDraw(void)
 {
     VkSampler *a_hSamplers = &gs_a_a_a_a_a_hSamplers[0][0][0][0][0];
-    unsigned long i;
+    unsigned int i;
 
     for (i = 0; i < gs_ulNbPipelines; i++)
         M_VK(DestroyPipeline)(GLI_VK_g_hDevice, gs_d_stPipelines[i].hPipeline, NULL);

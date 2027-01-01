@@ -48,7 +48,7 @@ void GAM_fn_vTreatExeParameters(void)
     fn_vSetDefaultGameDataPath();
 }
 
-void GAM_fn_vReadUbiIniString(char *szSection, char *szKey, long lSize, char *szValue)
+void GAM_fn_vReadUbiIniString(char *szSection, char *szKey, int lSize, char *szValue)
 {
 
     FIL_fn_ulGetProfileString(szSection, szKey, szValue, szValue, lSize, DPT_fn_szGetUbiIniFile());

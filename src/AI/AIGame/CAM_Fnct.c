@@ -19,7 +19,7 @@ MTH_tdxReal __cdecl CAM_fn_xGetARealParameter
     MTH_tdxReal                *_p_xCurrentValue,
     MTH_tdxReal                *_p_xWorkValue,
     MTH_tdxReal                *_p_xVisValue,
-    long                        _lCurrentValue
+    int                        _lCurrentValue
 )
 {
     MTH_tdxReal         xValue = MTH_C_ZERO;
@@ -53,7 +53,7 @@ struct MTH3D_tdstVector_ *__cdecl CAM_fn_p_stGetAVectorParameter
     struct MTH3D_tdstVector_           *_p_stCurrentValue,
     struct MTH3D_tdstVector_           *_p_stWorkValue,
     struct MTH3D_tdstVector_           *_p_stVisValue,
-    long                        _lCurrentValue
+    int                        _lCurrentValue
 )
 {
     struct MTH3D_tdstVector_ *p_stValue = NULL;
@@ -85,7 +85,7 @@ struct tdstNodeInterpret_ *__cdecl CAM_fn_p_stGetVectorParameter(
 {
     HIE_tdxHandleToSuperObject hCamera;
     MS_tdxHandleToCineinfo hCineInfo;
-    long                        lCurrentValue;
+    int                        lCurrentValue;
     struct MTH3D_tdstVector_           *p_stInitialValue = NULL;
     struct MTH3D_tdstVector_           *p_stCurrentValue = NULL;
     struct MTH3D_tdstVector_           *p_stWorkValue = NULL;
@@ -139,7 +139,7 @@ struct tdstNodeInterpret_ *__cdecl CAM_fn_p_stGetRealParameter(
 {
     HIE_tdxHandleToSuperObject hCamera;
     MS_tdxHandleToCineinfo hCineInfo;
-    long                 lCurrentValue;
+    int                 lCurrentValue;
     MTH_tdxReal         *p_xInitialValue = NULL;
     MTH_tdxReal         *p_xCurrentValue = NULL;
     MTH_tdxReal         *p_xWorkValue = NULL;
@@ -538,13 +538,13 @@ struct tdstNodeInterpret_* CAM_fn_p_stGetSetMirrorFlag(struct HIE_tdstSuperObjec
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
         bValue = p_stValue->uDummy.uParam.ucValue;
         CAM_fn_vSetMirrorFlag(hCineinfo, bValue);
-        p_stValue->uDummy.uParam.lValue = (long)bValue; p_stValue->eType = E_vt_Integer;
+        p_stValue->uDummy.uParam.lValue = (int)bValue; p_stValue->eType = E_vt_Integer;
 
         p_stValue->uDummy.uParam.ucValue = bValue; return p_stTree;
 
     case eFct_Cam_GetMirrorFlag:
         bValue = CAM_fn_bGetMirrorFlag(hCineinfo);
-        p_stValue->uDummy.uParam.lValue = (long)bValue; p_stValue->eType = E_vt_Integer;
+        p_stValue->uDummy.uParam.lValue = (int)bValue; p_stValue->eType = E_vt_Integer;
         return p_stTree;
     }
 

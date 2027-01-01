@@ -2,7 +2,7 @@
 #define __GAM_SPECIF_PC_LOADGAME_H__
 
 #include "acp_base.h"
-void GAM_fn_vReadUbiIniString(char *szSection, char *szKey, long lSize, char *szValue);
+void GAM_fn_vReadUbiIniString(char *szSection, char *szKey, int lSize, char *szValue);
 void GAM_fn_vReadUbiIniFileForGame(void);
 /* the CD a level came on */
 #define GAM_C_iFirstCD  0

@@ -11,19 +11,19 @@ struct FIL_tdstGF_;
 struct FIL_tdstConcatFileElement_
 {
     char *p_szFileName;
-    long lPathNumber;
-    long lOffset;
-    unsigned long ulFileLength;
-    unsigned long ulXorCode;
-    unsigned long ulCheckSum;
+    int lPathNumber;
+    int lOffset;
+    unsigned int ulFileLength;
+    unsigned int ulXorCode;
+    unsigned int ulCheckSum;
 };
 
 struct FIL_tdstConcatFile_
 {
     FILE *p_stFile;
 
-    unsigned long ulNumberOfPath;
-    unsigned long ulNumberOfFile;
+    unsigned int ulNumberOfPath;
+    unsigned int ulNumberOfFile;
     ACP_tdxBool bUseXorCode;
     ACP_tdxBool bUseCheckSum;
 
@@ -41,17 +41,17 @@ struct FIL_tdstFileInConcatFile_
     ACP_tdxBool bCacheIsEmpty;
     FILE *p_stFile;
 
-    unsigned long ulFileLength;
-    unsigned long ulFileBeginSeek;
-    unsigned long ulFileCurrentSeek;
-    unsigned long ulFileActualSeek;
-    unsigned long ulFileEndSeek;
-    unsigned long ulFileXorCode;
-    unsigned long ulFileCheckSum;
+    unsigned int ulFileLength;
+    unsigned int ulFileBeginSeek;
+    unsigned int ulFileCurrentSeek;
+    unsigned int ulFileActualSeek;
+    unsigned int ulFileEndSeek;
+    unsigned int ulFileXorCode;
+    unsigned int ulFileCheckSum;
 
-    unsigned long ulCacheSeek;
-    unsigned long ulCacheSize;
-    unsigned long ulCacheCheckSum;
+    unsigned int ulCacheSeek;
+    unsigned int ulCacheSize;
+    unsigned int ulCacheCheckSum;
     unsigned char *p_ucCache;
 };
 
@@ -61,7 +61,7 @@ struct FIL_tdstFileInConcatFile_
 struct FIL_tdstRiffChunk_
 {
     char a4_cId[4];
-    long lSize;
+    int lSize;
 };
 
 struct FIL_tdstRiffHeader_

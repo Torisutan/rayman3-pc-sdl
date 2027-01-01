@@ -52,8 +52,8 @@ void fn_vChangeEngineMode(unsigned char eNewMode);
 void GAM_fn_vActualizeAllGameViewportSize(void);
 void GAM_fn_vCreateGameDeviceAndViewPorts(void);
 void GAM_fn_vDestroyGameDeviceAndViewPorts(void);
-void fn_vChangeViewPortPercent(unsigned char _ucVPIndex, unsigned long _ulMode, unsigned long _ulWhat, unsigned long _ulWidth, unsigned long _ulHeight, unsigned long _ulClipTop, unsigned long _ulClipLeft, unsigned long _ulClipBottom, unsigned long _ulClipRight, long _lPosX, long _lPosY);
-void fn_vChangeViewportRatio(unsigned char _ucVPIndex, unsigned long ulMode, MTH_tdxReal xRatio);
+void fn_vChangeViewPortPercent(unsigned char _ucVPIndex, unsigned int _ulMode, unsigned int _ulWhat, unsigned int _ulWidth, unsigned int _ulHeight, unsigned int _ulClipTop, unsigned int _ulClipLeft, unsigned int _ulClipBottom, unsigned int _ulClipRight, int _lPosX, int _lPosY);
+void fn_vChangeViewportRatio(unsigned char _ucVPIndex, unsigned int ulMode, MTH_tdxReal xRatio);
 void fn_vReputGameViewportCamera(void);
 
 extern struct stLoadingLevelProperty GAM_g_a_stLoadingLevel_Properties[2];

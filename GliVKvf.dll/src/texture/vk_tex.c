@@ -5,10 +5,10 @@
 #define C_ulPendingMax (64 * 1024 * 1024)       /* bytes of textures in one submission: loading a level shows few pictures */
 
 static struct GLI_tdstDriverTexture_ *gs_p_stTextures;
-static unsigned long gs_ulPending;
+static unsigned int gs_ulPending;
 
 /* bytes of a pixel, 0: the driver does not know the format */
-static unsigned long fn_ulGetPixelSize(enum GLI_tdeTextureFormat_ eFormat)
+static unsigned int fn_ulGetPixelSize(enum GLI_tdeTextureFormat_ eFormat)
 {
     switch (eFormat)
     {
@@ -28,12 +28,12 @@ static unsigned long fn_ulGetPixelSize(enum GLI_tdeTextureFormat_ eFormat)
 }
 
 /* a line to 0xAARRGGBB */
-static void fn_vConvertLine(uint32_t *d_ulTo, const void *p_vFrom, unsigned long ulNb, enum GLI_tdeTextureFormat_ eFormat)
+static void fn_vConvertLine(uint32_t *d_ulTo, const void *p_vFrom, unsigned int ulNb, enum GLI_tdeTextureFormat_ eFormat)
 {
     const unsigned char *d_uc = (const unsigned char *)p_vFrom;
     const uint16_t *d_uw = (const uint16_t *)p_vFrom;
     const struct GLI_tdstPaletteColor_ *a_stColors = GLI_SHR_fn_a_stGetPalette();
-    unsigned long i;
+    unsigned int i;
 
 #define M_ulFrom4(ul) (((ul) & 15) * 17)
 #define M_ulFrom5(ul) ((((ul) & 31) * 255 + 15) / 31)
@@ -93,7 +93,7 @@ ACP_tdxBool GLI_VK_fn_bIsTextureFormatSupported(enum GLI_tdeTextureFormat_ eForm
 
 /* ---- making and releasing ---- */
 
-static struct GLI_tdstDriverTexture_ *fn_p_stCreate(unsigned long ulWidth, unsigned long ulHeight, unsigned long ulNbLevels, enum GLI_tdeTextureFormat_ eFormat, ACP_tdxBool bCanBeDrawnInto)
+static struct GLI_tdstDriverTexture_ *fn_p_stCreate(unsigned int ulWidth, unsigned int ulHeight, unsigned int ulNbLevels, enum GLI_tdeTextureFormat_ eFormat, ACP_tdxBool bCanBeDrawnInto)
 {
     VkImageUsageFlags ulUsage = VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT;
     struct GLI_tdstDriverTexture_ *p_stTexture;
@@ -122,12 +122,12 @@ static struct GLI_tdstDriverTexture_ *fn_p_stCreate(unsigned long ulWidth, unsig
     return NULL;
 }
 
-struct GLI_tdstDriverTexture_ *GLI_VK_fn_p_stCreateTexture(unsigned long ulWidth, unsigned long ulHeight, unsigned long ulNbLevels, enum GLI_tdeTextureFormat_ eFormat)
+struct GLI_tdstDriverTexture_ *GLI_VK_fn_p_stCreateTexture(unsigned int ulWidth, unsigned int ulHeight, unsigned int ulNbLevels, enum GLI_tdeTextureFormat_ eFormat)
 {
     return fn_p_stCreate(ulWidth, ulHeight, ulNbLevels, eFormat, FALSE);
 }
 
-struct GLI_tdstDriverTexture_ *GLI_VK_fn_p_stCreateRenderTexture(unsigned long ulWidth, unsigned long ulHeight)
+struct GLI_tdstDriverTexture_ *GLI_VK_fn_p_stCreateRenderTexture(unsigned int ulWidth, unsigned int ulHeight)
 {
     return fn_p_stCreate(ulWidth, ulHeight, 1, GLI_VK_fn_eGetScreenFormat(), TRUE);
 }
@@ -175,9 +175,9 @@ static VkCommandBuffer fn_hGetCommandsFor(const struct GLI_tdstDriverTexture_ *p
     return GLI_VK_g_hCommands;
 }
 
-static void fn_vSendPixels(struct GLI_tdstDriverTexture_ *p_stTexture, unsigned long ulLevel, const void *p_vPixels, unsigned long ulPitch, enum GLI_tdeTextureFormat_ eFormat)
+static void fn_vSendPixels(struct GLI_tdstDriverTexture_ *p_stTexture, unsigned int ulLevel, const void *p_vPixels, unsigned int ulPitch, enum GLI_tdeTextureFormat_ eFormat)
 {
-    unsigned long ulWidth = SDL_max(p_stTexture->ulWidth >> ulLevel, 1), ulHeight = SDL_max(p_stTexture->ulHeight >> ulLevel, 1), i;
+    unsigned int ulWidth = SDL_max(p_stTexture->ulWidth >> ulLevel, 1), ulHeight = SDL_max(p_stTexture->ulHeight >> ulLevel, 1), i;
     VkBufferImageCopy stCopy;
     VkCommandBuffer hCommands;
     VkBuffer hUpload;
@@ -203,7 +203,7 @@ static void fn_vSendPixels(struct GLI_tdstDriverTexture_ *p_stTexture, unsigned 
     GLI_VK_fn_vSetLayout(hCommands, &p_stTexture->stImage, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL);
 }
 
-void GLI_VK_fn_vCopyInTexture(struct GLI_tdstDriverTexture_ *p_stTexture, unsigned long ulLevel, const void *p_vPixels, unsigned long ulPitch, enum GLI_tdeTextureFormat_ eFormat)
+void GLI_VK_fn_vCopyInTexture(struct GLI_tdstDriverTexture_ *p_stTexture, unsigned int ulLevel, const void *p_vPixels, unsigned int ulPitch, enum GLI_tdeTextureFormat_ eFormat)
 {
     gs_ulPending += SDL_max(p_stTexture->ulWidth >> ulLevel, 1) * SDL_max(p_stTexture->ulHeight >> ulLevel, 1) * sizeof(uint32_t);
     if (gs_ulPending > C_ulPendingMax)
@@ -214,7 +214,7 @@ void GLI_VK_fn_vCopyInTexture(struct GLI_tdstDriverTexture_ *p_stTexture, unsign
     fn_vSendPixels(p_stTexture, ulLevel, p_vPixels, ulPitch, eFormat);
 }
 
-void *GLI_VK_fn_p_vLockTexture(struct GLI_tdstDriverTexture_ *p_stTexture, long *p_lPitch)
+void *GLI_VK_fn_p_vLockTexture(struct GLI_tdstDriverTexture_ *p_stTexture, int *p_lPitch)
 {
     *p_lPitch = p_stTexture->ulWidth * fn_ulGetPixelSize(p_stTexture->eFormat);
     if (p_stTexture->p_ucLocked == NULL)
@@ -245,8 +245,8 @@ void GLI_VK_fn_vUseTexture(struct GLI_tdstDriverTexture_ *p_stTexture)
     p_stTexture->ulDrawn = GLI_VK_g_ulSubmission;
 }
 
-static void fn_vBlit(VkCommandBuffer hCommands, struct GLI_VK_tdstImage_ *p_stFrom, unsigned long ulLevelFrom, const SDL_Rect *p_stPartFrom,
-                     struct GLI_VK_tdstImage_ *p_stTo, unsigned long ulLevelTo, const SDL_Rect *p_stPartTo)
+static void fn_vBlit(VkCommandBuffer hCommands, struct GLI_VK_tdstImage_ *p_stFrom, unsigned int ulLevelFrom, const SDL_Rect *p_stPartFrom,
+                     struct GLI_VK_tdstImage_ *p_stTo, unsigned int ulLevelTo, const SDL_Rect *p_stPartTo)
 {
     ACP_tdxBool bSameSize = p_stPartFrom->w == p_stPartTo->w && p_stPartFrom->h == p_stPartTo->h;
     VkImageBlit stBlit;
@@ -273,7 +273,7 @@ static void fn_vMakeLevels(struct GLI_tdstDriverTexture_ *p_stTexture)
 {
     VkCommandBuffer hCommands = fn_hGetCommandsFor(p_stTexture);
     SDL_Rect stFrom = { 0, 0, 0, 0 }, stTo = { 0, 0, 0, 0 };
-    unsigned long i;
+    unsigned int i;
 
     stFrom.w = p_stTexture->ulWidth;
     stFrom.h = p_stTexture->ulHeight;
@@ -290,11 +290,11 @@ static void fn_vMakeLevels(struct GLI_tdstDriverTexture_ *p_stTexture)
 }
 
 /* bmp or png; the album shows it smaller than it is */
-struct GLI_tdstDriverTexture_ *GLI_VK_fn_p_stLoadTextureFromFile(const char *p_szFileName, unsigned long *p_ulWidth, unsigned long *p_ulHeight)
+struct GLI_tdstDriverTexture_ *GLI_VK_fn_p_stLoadTextureFromFile(const char *p_szFileName, unsigned int *p_ulWidth, unsigned int *p_ulHeight)
 {
     struct GLI_tdstDriverTexture_ *p_stTexture = NULL;
     SDL_Surface *p_stSurface = GLI_SHR_fn_p_stLoadPicture(p_szFileName);
-    unsigned long ulNbLevels = 1;
+    unsigned int ulNbLevels = 1;
 
     if (p_stSurface == NULL)
         return NULL;
@@ -331,10 +331,10 @@ void GLI_VK_fn_vEndRenderInTexture(void)
 /* ---- pictures ---- */
 
 /* Vulkan wants both parts inside; what is outside goes, on the other side as much of it */
-static ACP_tdxBool fn_bClip(SDL_Rect *p_stFrom, SDL_Rect *p_stTo, long lWidth, long lHeight)
+static ACP_tdxBool fn_bClip(SDL_Rect *p_stFrom, SDL_Rect *p_stTo, int lWidth, int lHeight)
 {
     SDL_Rect stAll = *p_stTo, stFrom = *p_stFrom;
-    long lRight = SDL_min(stAll.x + stAll.w, lWidth), lBottom = SDL_min(stAll.y + stAll.h, lHeight);
+    int lRight = SDL_min(stAll.x + stAll.w, lWidth), lBottom = SDL_min(stAll.y + stAll.h, lHeight);
 
     p_stTo->x = SDL_max(stAll.x, 0);
     p_stTo->y = SDL_max(stAll.y, 0);
@@ -349,7 +349,7 @@ static ACP_tdxBool fn_bClip(SDL_Rect *p_stFrom, SDL_Rect *p_stTo, long lWidth, l
     return TRUE;
 }
 
-static SDL_Rect fn_stGetRect(long lLeft, long lTop, long lRight, long lBottom)
+static SDL_Rect fn_stGetRect(int lLeft, int lTop, int lRight, int lBottom)
 {
     SDL_Rect st;
 
@@ -360,7 +360,7 @@ static SDL_Rect fn_stGetRect(long lLeft, long lTop, long lRight, long lBottom)
     return st;
 }
 
-void GLI_VK_fn_vDrawPicture(const struct GLI_tdstPicture_ *p_stPicture, long lLeft, long lTop, long lRight, long lBottom)
+void GLI_VK_fn_vDrawPicture(const struct GLI_tdstPicture_ *p_stPicture, int lLeft, int lTop, int lRight, int lBottom)
 {
     struct GLI_tdstDriverTexture_ *p_stScreen = GLI_VK_g_p_stScreen;
     struct GLI_tdstDriverTexture_ *p_stTexture = GLI_VK_fn_p_stCreateTexture(p_stPicture->ulWidth, p_stPicture->ulHeight, 1, p_stPicture->eFormat);
@@ -382,7 +382,7 @@ void GLI_VK_fn_vDrawPicture(const struct GLI_tdstPicture_ *p_stPicture, long lLe
 
 static void fn_vWritePixels(struct GLI_tdstPicture_ *p_stPicture, const uint32_t *d_ulFrom, ACP_tdxBool bHasAlpha)
 {
-    unsigned long i, ulNb = p_stPicture->ulWidth * p_stPicture->ulHeight;
+    unsigned int i, ulNb = p_stPicture->ulWidth * p_stPicture->ulHeight;
 
     for (i = 0; i < ulNb; i++)
     {
@@ -395,7 +395,7 @@ static void fn_vWritePixels(struct GLI_tdstPicture_ *p_stPicture, const uint32_t
     }
 }
 
-ACP_tdxBool GLI_VK_fn_bReadDrawnPicture(struct GLI_tdstPicture_ *p_stPicture, long lLeft, long lTop, long lRight, long lBottom)
+ACP_tdxBool GLI_VK_fn_bReadDrawnPicture(struct GLI_tdstPicture_ *p_stPicture, int lLeft, int lTop, int lRight, int lBottom)
 {
     struct GLI_tdstDriverTexture_ *p_stScreen = GLI_VK_g_p_stScreen, *p_stTexture;
     SDL_Rect stFrom = fn_stGetRect(0, 0, p_stScreen->ulWidth, p_stScreen->ulHeight), stTo = fn_stGetRect(lLeft, lTop, lRight, lBottom);

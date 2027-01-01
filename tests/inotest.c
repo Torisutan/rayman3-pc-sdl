@@ -13,16 +13,16 @@
 #include "IPT.h"
 #include "MMG.h"
 
-long IPT_g_lCameraHorizontalAxis = 2;
-long IPT_g_lCameraVerticalAxis = 5;
+int IPT_g_lCameraHorizontalAxis = 2;
+int IPT_g_lCameraVerticalAxis = 5;
 
 /* what INO.c needs of the memory and error modules */
 unsigned char g_ucMmgModuleId;
 void Erm_fn_ClearLastError(unsigned int ulChannelId) { }
 unsigned char Erm_fn_ucInitErrMsg(void) { return 1; }
 void Erm_fn_v_UpdateLastError(unsigned short a, unsigned char b, unsigned int c, unsigned short uwError, int d, unsigned char e, unsigned char f, char *g) { printf("error %u\n", uwError); }
-unsigned short Erm_fn_uwCheckError(unsigned char ucModuleId, unsigned long ulChannelId) { return 0; }
-void Mmg_fn_v_InitMmg(unsigned char ucModuleId, unsigned char ucMaxBlocksNb, unsigned long ulMaxNbDynamicMalloc) { }
+unsigned short Erm_fn_uwCheckError(unsigned char ucModuleId, unsigned int ulChannelId) { return 0; }
+void Mmg_fn_v_InitMmg(unsigned char ucModuleId, unsigned char ucMaxBlocksNb, unsigned int ulMaxNbDynamicMalloc) { }
 void Mmg_fn_v_SetModeAlloc(unsigned char ucModuleId, unsigned char ucNewMode, unsigned char ucChannel) { }
 void *fn_p_vGenAlloc(unsigned int ulSize, unsigned char ucChannel) { return malloc(ulSize); }
 void fn_vGenFree(void *p_vMemBlock, unsigned char ucChannel) { free(p_vMemBlock); }

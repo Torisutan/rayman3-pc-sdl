@@ -162,7 +162,7 @@ unsigned char __cdecl SAI_fn_bInsertAnElementInList(
         break;
      case SAI_eType32:
         hListEntry->eFlags = (SAI_tdeFlags)(eUserFlags | SAI_eType32);
-        hListEntry->uData.ulLongData = *(unsigned long *)p_stData;
+        hListEntry->uData.ulLongData = *(unsigned int *)p_stData;
         break;
      case SAI_eType64:
         hListEntry->eFlags = (SAI_tdeFlags)(eUserFlags | SAI_eType64);
@@ -232,7 +232,7 @@ ACP_tdxBool SAI_fn_bRestoreAnElementFromList(struct SAI_tdstListEntry_* hListEnt
         *(short*)hListEntry->p_vDataPointer = hListEntry->uData.uwShortData;
         break;
     case SAI_eType32:
-        *(long*)hListEntry->p_vDataPointer = hListEntry->uData.ulLongData;
+        *(int*)hListEntry->p_vDataPointer = hListEntry->uData.ulLongData;
         break;
     case SAI_eType64:
         *(tdLong64*)hListEntry->p_vDataPointer = hListEntry->uData.i64Long64Data;

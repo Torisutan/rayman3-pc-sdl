@@ -10,7 +10,7 @@ void GLI_vMoveWaterFx(struct MTH3D_tdstVector_ *p_stPosition, struct MTH3D_tdstV
 void GLI_vClearWaterFx(void);
 void GLI_vUpdateWaitingWaterFx(void);
 void GLI_vAddWaterFx(void *hObject, struct GEO_tdstElementIndexedTriangles_ *p_stElement, void *hRLI);
-long GLI_lIsWaterFxElement(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
+int GLI_lIsWaterFxElement(struct GEO_tdstElementIndexedTriangles_ *p_stElement);
 void GLI_vDrawWater(struct GEO_tdstElementIndexedTriangles_ *p_stElement, struct GLI_tdstMatrix_ *p_stMatrix);
 
 #endif

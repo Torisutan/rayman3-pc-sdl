@@ -30,12 +30,12 @@ static AVCodecContext *fn_p_stOpenDecoder(const AVStream *p_stStream)
 }
 
 /* what Bink made of its volume (measured) */
-static float fn_fGain(long lVolume)
+static float fn_fGain(int lVolume)
 {
     return SDL_clamp((lVolume / 256 - 1) / 127.0f, 0.0f, 1.0f);
 }
 
-static void fn_vOpenSound(int iSoundTrack, long lVolume)
+static void fn_vOpenSound(int iSoundTrack, int lVolume)
 {
     AVStream *p_stFound = NULL;
     SDL_AudioSpec stSpec;
@@ -80,7 +80,7 @@ void VID_fn_vCloseVideo(void)
     memset(&gs_stVideo, 0, sizeof(gs_stVideo));
 }
 
-struct VID_tdstVideo_ *VID_fn_p_stOpenVideo(const char *szFileName, int iSoundTrack, long lVolume)
+struct VID_tdstVideo_ *VID_fn_p_stOpenVideo(const char *szFileName, int iSoundTrack, int lVolume)
 {
     char szSystem[FIL_C_lMaxSystemPath];
     int iStream;
@@ -105,7 +105,7 @@ struct VID_tdstVideo_ *VID_fn_p_stOpenVideo(const char *szFileName, int iSoundTr
     }
     gs_stVideo.ulWidth = gs_p_stPictures->width;
     gs_stVideo.ulHeight = gs_p_stPictures->height;
-    gs_stVideo.ulNbPictures = (unsigned long)gs_p_stPictureStream->duration;
+    gs_stVideo.ulNbPictures = (unsigned int)gs_p_stPictureStream->duration;
     fn_vOpenSound(iSoundTrack, lVolume);
     return &gs_stVideo;
 }
@@ -134,7 +134,7 @@ int VID_fn_iGetNbPicturesDue(void)
     return (int)(ui64Time * stRate.num / (SDL_NS_PER_SECOND * stRate.den)) + 1 - (int)gs_stVideo.ulPicture;
 }
 
-void VID_fn_vRest(unsigned long ulTime)
+void VID_fn_vRest(unsigned int ulTime)
 {
     SDL_Delay(ulTime);
 }
@@ -183,10 +183,10 @@ static unsigned char fn_ucClamp(int iValue)
     return (unsigned char)SDL_clamp(iValue, 0, 255);
 }
 
-void VID_fn_vCopyPicture(void *p_vDest, long lPitch, long lNbBits)
+void VID_fn_vCopyPicture(void *p_vDest, int lPitch, int lNbBits)
 {
     const AVFrame *p_stPicture = gs_p_stPicture;
-    unsigned long x, y;
+    unsigned int x, y;
 
     if (p_stPicture->format != AV_PIX_FMT_YUV420P)
         return;
@@ -195,7 +195,7 @@ void VID_fn_vCopyPicture(void *p_vDest, long lPitch, long lNbBits)
         const unsigned char *p_ucY = p_stPicture->data[0] + (int)y * p_stPicture->linesize[0];
         const unsigned char *p_ucU = p_stPicture->data[1] + (int)(y / 2) * p_stPicture->linesize[1];
         const unsigned char *p_ucV = p_stPicture->data[2] + (int)(y / 2) * p_stPicture->linesize[2];
-        unsigned long  *p_ulDest = (unsigned long *)((char *)p_vDest + y * lPitch);
+        unsigned int  *p_ulDest = (unsigned int *)((char *)p_vDest + y * lPitch);
         unsigned short *p_uwDest = (unsigned short *)p_ulDest;
 
         for (x = 0; x < gs_stVideo.ulWidth; x++)

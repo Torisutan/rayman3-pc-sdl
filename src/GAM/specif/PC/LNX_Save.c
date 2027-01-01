@@ -3,7 +3,7 @@
 #include "GAM/GamSave2.h"
 #include "FIL/Specif/path.h"
 
-int SAV2_fn_bIsEnoughSpaceOnDisk(char* p_szPath, unsigned long ulSize)
+int SAV2_fn_bIsEnoughSpaceOnDisk(char* p_szPath, unsigned int ulSize)
 {
     char szSystem[FIL_C_lMaxSystemPath];
     struct statvfs stDisk;

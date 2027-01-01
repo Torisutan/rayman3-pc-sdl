@@ -65,7 +65,7 @@ void GEO_fn_vAddObjectToSphere(
     struct MTH3D_tdstVector_        *p_stCenter,
     MTH_tdxReal             *p_xRadius)
 {
-    long              i, lElement;
+    int              i, lElement;
     struct MTH3D_tdstVector_ *p_stPoint;
     struct MTH3D_tdstVector_  stElCenter;
     MTH_tdxReal       xElRadius;

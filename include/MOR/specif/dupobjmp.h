@@ -4,6 +4,6 @@
 
 struct GEO_tdstGeometricObject_;
 
-void GLI_DRV_vFreeVertexBuffersForElementsInObject(ACP_tdxHandleOfObject hObject, long lDrawMask);
+void GLI_DRV_vFreeVertexBuffersForElementsInObject(ACP_tdxHandleOfObject hObject, int lDrawMask);
 
 #endif

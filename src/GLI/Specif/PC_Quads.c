@@ -34,15 +34,15 @@
     xR = (float)p_stRLI->xRed * (1.0f / 255.0f); \
     xG = (float)p_stRLI->xGreen * (1.0f / 255.0f); \
     xB = (float)p_stRLI->xBlue * (1.0f / 255.0f); \
-    if (*(long *)&xR & MTH_C_ulSignOfFloat) \
+    if (*(int *)&xR & MTH_C_ulSignOfFloat) \
         xR = 0.0f; \
-    if (*(long *)&xG & MTH_C_ulSignOfFloat) \
+    if (*(int *)&xG & MTH_C_ulSignOfFloat) \
         xG = 0.0f; \
-    if (*(long *)&xB & MTH_C_ulSignOfFloat) \
+    if (*(int *)&xB & MTH_C_ulSignOfFloat) \
         xB = 0.0f; \
     xL = (MTH_M_xMax(xR, MTH_M_xMax(xG, xB)) + MTH_M_xMin(xR, MTH_M_xMin(xG, xB))) * 0.25f; \
     if (xL <= 0.5f) \
-        xCoef = GLI_g_a_xLightMap[-(long)(xL * -255.0f)]; \
+        xCoef = GLI_g_a_xLightMap[-(int)(xL * -255.0f)]; \
     else \
         xCoef = 1.0f; \
     stTriangle.a3_xColor[_i][0] = xR * xCoef * xR; \
@@ -71,7 +71,7 @@
 /* a buffer of kept lines starts with their number */
 #define C_HatchBufferHeader         4         /* in longs */
 
-unsigned long            GLI_g_ulNbQuadVertices;
+unsigned int            GLI_g_ulNbQuadVertices;
 struct GLI_tdstDriverBuffer_ *GLI_g_p_stQuadVertexBuffer;
 struct GLI_tdstDriverBuffer_ *GLI_g_p_stQuadIndexBuffer;
 ACP_tdxHandleOfMaterial GLI_g_hQuadMaterial;
@@ -107,13 +107,13 @@ static void GLI_vGetSizeOfHatchSprites(ACP_tdxHandleOfMaterial hMaterial, MTH_td
 }
 
 /* the blue of the diffuse colour holds how the frames lie in the texture, a byte each */
-static void GLI_vGetFramesOfHatchSprites(ACP_tdxHandleOfMaterial hMaterial, unsigned long *p_ulNbColumns, unsigned long *p_ulNbRows, unsigned long *p_ulNbFrames)
+static void GLI_vGetFramesOfHatchSprites(ACP_tdxHandleOfMaterial hMaterial, unsigned int *p_ulNbColumns, unsigned int *p_ulNbRows, unsigned int *p_ulNbFrames)
 {
     struct GEO_tdstColor_ stDiffuse;
-    unsigned long ulFrames;
+    unsigned int ulFrames;
 
     GLI_xGetMaterialDiffuseCoef(hMaterial, &stDiffuse);
-    ulFrames = (unsigned long)(MTH_tdllInteger)stDiffuse.xB;
+    ulFrames = (unsigned int)(MTH_tdllInteger)stDiffuse.xB;
     *p_ulNbColumns = ulFrames & 0xff;
     *p_ulNbRows = (ulFrames >> 8) & 0xff;
     *p_ulNbFrames = (ulFrames >> 16) & 0xff;
@@ -160,7 +160,7 @@ static __inline void GLI_fn_vAddQuad(struct MTH3D_tdstVector_ *p_stCenter, struc
 {
     struct MTH3D_tdstVector_ stInCamera;
     MTH_tdxReal xAlpha, xDistance;
-    unsigned long ulColor;
+    unsigned int ulColor;
 
     MTH4D_M_vMulMatrixVertexWithoutBuffer(&stInCamera, &GLI_g_p_stCurrentCam->stMatrix.stTransformMatrix, p_stCenter);
     xDistance = stInCamera.xZ * stInCamera.xZ;
@@ -171,7 +171,7 @@ static __inline void GLI_fn_vAddQuad(struct MTH3D_tdstVector_ *p_stCenter, struc
         xAlpha = xAlpha * (xDistance - 9.0f) * 0.0625f;
     if (GLI_g_p_stQuadVertices != NULL)
     {
-        ulColor = ((((((unsigned long)(long)(xAlpha * 255.0f) << 8) | (long)(p_stColor->xR * 255.0f)) << 8) | (long)(p_stColor->xG * 255.0f)) << 8) | (long)(p_stColor->xB * 255.0f);
+        ulColor = ((((((unsigned int)(int)(xAlpha * 255.0f) << 8) | (int)(p_stColor->xR * 255.0f)) << 8) | (int)(p_stColor->xG * 255.0f)) << 8) | (int)(p_stColor->xB * 255.0f);
         GLI_g_p_stQuadVertex[0].stPosition.xX = p_stCenter->xX - GLI_g_stXVect.xX - GLI_g_stYVect.xX;
         GLI_g_p_stQuadVertex[0].stPosition.xY = p_stCenter->xY - GLI_g_stXVect.xY - GLI_g_stYVect.xY;
         GLI_g_p_stQuadVertex[0].stPosition.xZ = p_stCenter->xZ - GLI_g_stXVect.xZ - GLI_g_stYVect.xZ;
@@ -204,10 +204,10 @@ static __inline void GLI_fn_vAddQuad(struct MTH3D_tdstVector_ *p_stCenter, struc
         GLI_vFlushQuads();
 }
 
-void GLI_vDrawHatchSprites(ACP_tdxHandleOfMaterial hMaterial, struct tdstHatchLine_ *d_stParticles, unsigned long ulNbParticles)
+void GLI_vDrawHatchSprites(ACP_tdxHandleOfMaterial hMaterial, struct tdstHatchLine_ *d_stParticles, unsigned int ulNbParticles)
 {
     MTH_tdxReal xSizeX, xSizeY;
-    unsigned long i;
+    unsigned int i;
 
     GLI_vGetSizeOfHatchSprites(hMaterial, &xSizeX, &xSizeY);
     GLI_vStartDrawingHatchSprites(xSizeX, xSizeY, GLI_g_p_stCurrentViewport);
@@ -244,10 +244,10 @@ void GLI_v_CalculateInverseCamMat(struct MAT_tdstTransformation_ *p_stInverse, s
     MAT_fn_vInvert(p_stInverse, &GLI_g_p_stCurrentCam->stMatrix);
 }
 
-void GLI_vDrawAnimatedHatchSprites(ACP_tdxHandleOfMaterial hMaterial, struct tdstHatchLine_ *d_stParticles, unsigned long ulNbParticles)
+void GLI_vDrawAnimatedHatchSprites(ACP_tdxHandleOfMaterial hMaterial, struct tdstHatchLine_ *d_stParticles, unsigned int ulNbParticles)
 {
     struct MAT_tdstTransformation_ stInverse;
-    unsigned long ulNbColumns, ulNbRows, ulNbFrames, ulFrame, ulRow, ulColor, i, ulStep;
+    unsigned int ulNbColumns, ulNbRows, ulNbFrames, ulFrame, ulRow, ulColor, i, ulStep;
     MTH_tdxReal xSizeX, xSizeY, xStepU, xStepV, xU, xV;
     MTH_tdxReal xSumX, xSumY, xSumZ, xDiffX, xDiffY, xDiffZ;
     MTH_tdxReal xX, xY, xZ;
@@ -257,7 +257,7 @@ void GLI_vDrawAnimatedHatchSprites(ACP_tdxHandleOfMaterial hMaterial, struct tds
     xStepV = 1.0f / (float)ulNbRows;
     if (ulNbParticles == 0)
         return;
-    ulFrame = (unsigned long)(MTH_tdllInteger)(g_ffFrameTime * C_xHatchFramesPerSecond) % ulNbFrames;
+    ulFrame = (unsigned int)(MTH_tdllInteger)(g_ffFrameTime * C_xHatchFramesPerSecond) % ulNbFrames;
     GLI_vGetSizeOfHatchSprites(hMaterial, &xSizeX, &xSizeY);
     GLI_v_CalculateInverseCamMat(&stInverse, GLI_g_p_stCurrentViewport);
     GLI_vStartDrawingHatchSprites(xSizeX, xSizeY, GLI_g_p_stCurrentViewport);
@@ -279,11 +279,11 @@ void GLI_vDrawAnimatedHatchSprites(ACP_tdxHandleOfMaterial hMaterial, struct tds
         xZ = d_stParticles[i].a4_xPoint[2];
         ulRow = ulFrame / ulNbColumns;
         xU = -((float)(ulFrame - ulRow * ulNbColumns) * xStepU);
-        xV = (float)(long)ulRow * xStepV + 1.0f;
+        xV = (float)(int)ulRow * xStepV + 1.0f;
         ulFrame++;
         if (ulFrame == ulNbFrames)
             ulFrame = 0;
-        ulColor = ((((((unsigned long)(long)(d_stParticles[i].a4_xColor[3] * 255.0f) << 8) | (long)(d_stParticles[i].a4_xColor[0] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[1] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[2] * 255.0f);
+        ulColor = ((((((unsigned int)(int)(d_stParticles[i].a4_xColor[3] * 255.0f) << 8) | (int)(d_stParticles[i].a4_xColor[0] * 255.0f)) << 8) | (int)(d_stParticles[i].a4_xColor[1] * 255.0f)) << 8) | (int)(d_stParticles[i].a4_xColor[2] * 255.0f);
         GLI_g_p_stQuadVertex[0].stPosition.xX = xX - xSumX;
         GLI_g_p_stQuadVertex[0].stPosition.xY = xY - xSumY;
         GLI_g_p_stQuadVertex[0].stPosition.xZ = xZ - xSumZ;
@@ -317,13 +317,13 @@ void GLI_vDrawAnimatedHatchSprites(ACP_tdxHandleOfMaterial hMaterial, struct tds
     GLI_v_StopDrawingRain(NULL);
 }
 
-void GLI_vDrawAlignedHatchSprites(ACP_tdxHandleOfMaterial hMaterial, struct tdstHatchLine_ *d_stParticles, unsigned long ulNbParticles)
+void GLI_vDrawAlignedHatchSprites(ACP_tdxHandleOfMaterial hMaterial, struct tdstHatchLine_ *d_stParticles, unsigned int ulNbParticles)
 {
     struct MAT_tdstTransformation_ stInverse;
     MTH_tdxReal xSizeX, xSizeY;
     MTH_tdxReal xSumX, xSumY, xSumZ, xDiffX, xDiffY, xDiffZ;
     MTH_tdxReal xX, xY, xZ;
-    unsigned long ulColor, i, j, ulStep;
+    unsigned int ulColor, i, j, ulStep;
     ACP_tdxBool bNewAxis;
 
     if (ulNbParticles == 0)
@@ -357,7 +357,7 @@ void GLI_vDrawAlignedHatchSprites(ACP_tdxHandleOfMaterial hMaterial, struct tdst
             xX = d_stParticles[i].a4_xPoint[0];
             xY = d_stParticles[i].a4_xPoint[1];
             xZ = d_stParticles[i].a4_xPoint[2];
-            ulColor = ((((((unsigned long)(long)(d_stParticles[i].a4_xColor[3] * 255.0f) << 8) | (long)(d_stParticles[i].a4_xColor[0] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[1] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[2] * 255.0f);
+            ulColor = ((((((unsigned int)(int)(d_stParticles[i].a4_xColor[3] * 255.0f) << 8) | (int)(d_stParticles[i].a4_xColor[0] * 255.0f)) << 8) | (int)(d_stParticles[i].a4_xColor[1] * 255.0f)) << 8) | (int)(d_stParticles[i].a4_xColor[2] * 255.0f);
             GLI_g_p_stQuadVertex[0].stPosition.xX = xX - xSumX;
             GLI_g_p_stQuadVertex[0].stPosition.xY = xY - xSumY;
             GLI_g_p_stQuadVertex[0].stPosition.xZ = xZ - xSumZ;
@@ -397,14 +397,14 @@ void GLI_vDrawAlignedHatchSprites(ACP_tdxHandleOfMaterial hMaterial, struct tdst
     GLI_v_StopDrawingRain(NULL);
 }
 
-void GLI_vDrawAnimatedAlignedHatchSprites(ACP_tdxHandleOfMaterial hMaterial, struct tdstHatchLine_ *d_stParticles, unsigned long ulNbParticles)
+void GLI_vDrawAnimatedAlignedHatchSprites(ACP_tdxHandleOfMaterial hMaterial, struct tdstHatchLine_ *d_stParticles, unsigned int ulNbParticles)
 {
     struct MAT_tdstTransformation_ stInverse;
-    unsigned long ulNbColumns, ulNbRows, ulNbFrames, ulFrame, ulRow, ulColor, i, ulStep;
+    unsigned int ulNbColumns, ulNbRows, ulNbFrames, ulFrame, ulRow, ulColor, i, ulStep;
     MTH_tdxReal xSizeX, xSizeY, xStepU, xStepV, xU, xV;
     MTH_tdxReal xSumX, xSumY, xSumZ, xDiffX, xDiffY, xDiffZ;
     MTH_tdxReal xX, xY, xZ;
-    unsigned long j;
+    unsigned int j;
     ACP_tdxBool bNewAxis;
 
     GLI_vGetFramesOfHatchSprites(hMaterial, &ulNbColumns, &ulNbRows, &ulNbFrames);
@@ -412,7 +412,7 @@ void GLI_vDrawAnimatedAlignedHatchSprites(ACP_tdxHandleOfMaterial hMaterial, str
     xStepV = 1.0f / (float)ulNbRows;
     if (ulNbParticles == 0)
         return;
-    ulFrame = (unsigned long)(MTH_tdllInteger)(g_ffFrameTime * C_xHatchFramesPerSecond) % ulNbFrames;
+    ulFrame = (unsigned int)(MTH_tdllInteger)(g_ffFrameTime * C_xHatchFramesPerSecond) % ulNbFrames;
     GLI_vGetSizeOfHatchSprites(hMaterial, &xSizeX, &xSizeY);
     GLI_v_CalculateInverseCamMat(&stInverse, GLI_g_p_stCurrentViewport);
     GLI_vStartDrawingHatchSprites(xSizeX, xSizeY, GLI_g_p_stCurrentViewport);
@@ -446,11 +446,11 @@ void GLI_vDrawAnimatedAlignedHatchSprites(ACP_tdxHandleOfMaterial hMaterial, str
             xZ = d_stParticles[i].a4_xPoint[2];
             ulRow = ulFrame / ulNbColumns;
             xU = -((float)(ulFrame - ulRow * ulNbColumns) * xStepU);
-            xV = (float)(long)ulRow * xStepV + 1.0f;
+            xV = (float)(int)ulRow * xStepV + 1.0f;
             ulFrame++;
             if (ulFrame == ulNbFrames)
                 ulFrame = 0;
-            ulColor = ((((((unsigned long)(long)(d_stParticles[i].a4_xColor[3] * 255.0f) << 8) | (long)(d_stParticles[i].a4_xColor[0] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[1] * 255.0f)) << 8) | (long)(d_stParticles[i].a4_xColor[2] * 255.0f);
+            ulColor = ((((((unsigned int)(int)(d_stParticles[i].a4_xColor[3] * 255.0f) << 8) | (int)(d_stParticles[i].a4_xColor[0] * 255.0f)) << 8) | (int)(d_stParticles[i].a4_xColor[1] * 255.0f)) << 8) | (int)(d_stParticles[i].a4_xColor[2] * 255.0f);
             GLI_g_p_stQuadVertex[0].stPosition.xX = xX - xSumX;
             GLI_g_p_stQuadVertex[0].stPosition.xY = xY - xSumY;
             GLI_g_p_stQuadVertex[0].stPosition.xZ = xZ - xSumZ;
@@ -511,20 +511,20 @@ void GLI_vDrawHatchedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
     struct tdstHatchLine_ a_stLine[C_HatchLines];
     struct tdstHatchLine_ *d_stLines;
     struct tdstHatchTriangle_ stTriangle;
-    long *p_lNbLines = NULL;
+    int *p_lNbLines = NULL;
     struct MTH3D_tdstVector_ *d_stPoints = GLI_BIG_GLOBALS->p_stObj->d_stListOfPoints;
     ACP_tdxBool bStatic = FALSE;
     ACP_tdxBool bAnimated, bAligned;
-    unsigned long ulNbDrawnLines, ulTexture;
-    long *p_lBuffer = (long *)p_stElement->p_xSpecialValue;
-    unsigned long ulNbLines = 0;
+    unsigned int ulNbDrawnLines, ulTexture;
+    int *p_lBuffer = (int *)p_stElement->p_xSpecialValue;
+    unsigned int ulNbLines = 0;
     void *hISI;
     MTH_tdxReal xDistance;
     MTH_tdxReal xStepU, xStepV, xNoiseU, xNoiseV, xTransU, xTransV;
     struct GEO_tdstTripledIndex_ *p_stFace, *p_stFaceUV;
     struct ACP_tdst2DUVValues_ *d_stUV;
-    unsigned long i;
-    long lPoint1, lPoint2, lPoint3;
+    unsigned int i;
+    int lPoint1, lPoint2, lPoint3;
 
     if (GLI_g_hCurrentIPO)
         hISI = GMT_fn_hGetCollideMaterial((struct GMT_tdstGameMaterial_ *)GLI_g_hCurrentIPO);
@@ -547,7 +547,7 @@ void GLI_vDrawHatchedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
     {
         if (bStatic)
         {
-            p_lBuffer = (long *)HMU_fn_p_vMalloc(C_HatchLines * sizeof(struct tdstHatchLine_) + C_HatchBufferHeader * sizeof(long), 1);
+            p_lBuffer = (int *)HMU_fn_p_vMalloc(C_HatchLines * sizeof(struct tdstHatchLine_) + C_HatchBufferHeader * sizeof(int), 1);
             memset(p_lBuffer + C_HatchBufferHeader, 0, 20);
             d_stLines = (struct tdstHatchLine_ *)(p_lBuffer + C_HatchBufferHeader);
             p_lNbLines = p_lBuffer;
@@ -568,7 +568,7 @@ void GLI_vDrawHatchedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
         p_stFace = p_stElement->d_stListOfFacesTripled;
         p_stFaceUV = p_stElement->d_stListOfFacesTripledIndexUV;
         d_stUV = p_stElement->d_stListOfElementUV;
-        for (i = 0; i < (unsigned long)p_stElement->xNbFaces; i++)
+        for (i = 0; i < (unsigned int)p_stElement->xNbFaces; i++)
         {
             struct ISI_tdstColor_ *p_stRLI;
             MTH_tdxReal xAlpha = 1.0f;
@@ -638,7 +638,7 @@ void GLI_vDrawHatchedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
     if (xDistance <= C_xHatchNearDistance)
         ulNbDrawnLines = ulNbLines;
     else
-        ulNbDrawnLines = (unsigned long)(MTH_tdllInteger)((float)ulNbLines * (1.0f - (xDistance - C_xHatchNearDistance) * C_xInvHatchFadeDistance));
+        ulNbDrawnLines = (unsigned int)(MTH_tdllInteger)((float)ulNbLines * (1.0f - (xDistance - C_xHatchNearDistance) * C_xInvHatchFadeDistance));
     GLI_g_ulNbHatchTextures = p_stElement->hVisualMaterial->uwNumberOfDisplayNode ? p_stElement->hVisualMaterial->uwNumberOfDisplayNode : 1;
     GLI_g_bLightingIsOff = TRUE;
     for (ulTexture = 0; ulTexture < GLI_g_ulNbHatchTextures; ulTexture++)
@@ -659,17 +659,17 @@ void GLI_vDrawHatchedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
     GLI_g_bLightingIsOff = FALSE;
 }
 
-struct GLI_tdstDriverBuffer_ *GLI_p_stCreateQuadVertexBuffer(long lNbVertices)
+struct GLI_tdstDriverBuffer_ *GLI_p_stCreateQuadVertexBuffer(int lNbVertices)
 {
     return GLI_g_p_stDriver->p_stCreateVertexBuffer(lNbVertices * sizeof(struct GLI_tdstSpriteVertex_), GLI_C_ulSpriteVertexFormat, FALSE);
 }
 
-struct GLI_tdstDriverBuffer_ *GLI_p_stCreateQuadIndexBuffer(long lNbQuads)
+struct GLI_tdstDriverBuffer_ *GLI_p_stCreateQuadIndexBuffer(int lNbQuads)
 {
     struct GLI_tdstDriverBuffer_ *p_stIndexBuffer;
     unsigned short *p_uwIndex;
-    unsigned long ulNbVertices;
-    unsigned long i;
+    unsigned int ulNbVertices;
+    unsigned int i;
 
     ulNbVertices = lNbQuads * 4;
     p_stIndexBuffer = GLI_g_p_stDriver->p_stCreateIndexBuffer(ulNbVertices * 6 / 4 * sizeof(short), TRUE);
