@@ -1,4 +1,4 @@
-# Linux packages (tools/linux/package.sh), 32 and 64 bits. The AppImage and the folder on Ubuntu 22.04 with an SDL built here: they run where glibc
+# Linux packages (tools/linux/package.sh), 32 and 64 bits, x86 and ARM. The AppImage and the folder on Ubuntu 22.04 with an SDL built here: they run where glibc
 # is 2.35 or newer. The .deb on Ubuntu 26.04, the first with SDL 3.4 for i386. No game data, so nothing is played here: the program of the
 # folder is started without a game and has to say so (exit code 10, RM3/exitcode.h).
 name: linux
@@ -20,18 +20,19 @@ permissions:
 
 jobs:
   package:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.runner || 'ubuntu-latest' }}
     container: ${{ matrix.image }}
     strategy:
       fail-fast: false
       matrix:
         kind: [appimage, deb]
-        arch: [i686, x86_64]
+        arch: [i686, x86_64, aarch64]
         include:
           - { kind: appimage, image: 'ubuntu:22.04', packages: appimage tarball }
           - { kind: deb, image: 'ubuntu:26.04', packages: deb }
           - { arch: i686, deb: i386, lib: i386-linux-gnu, name: linux, compilers: gcc-multilib g++-multilib, flags: -m32, toolchain: --toolchain $PWD/tools/linux-i686.cmake }
           - { arch: x86_64, deb: amd64, lib: x86_64-linux-gnu, name: x64, compilers: gcc g++ }
+          - { arch: aarch64, deb: arm64, lib: aarch64-linux-gnu, name: x64, compilers: gcc g++, runner: ubuntu-24.04-arm }
     env:
       APPIMAGE_EXTRACT_AND_RUN: 1
       DEBIAN_FRONTEND: noninteractive
@@ -39,7 +40,7 @@ jobs:
     steps:
       - name: Tools
         run: |
-          dpkg --add-architecture i386
+          [ ${{ matrix.arch }} != i686 ] || dpkg --add-architecture i386
           apt-get update
           apt-get install -y --no-install-recommends ca-certificates curl git file xz-utils make ninja-build ${{ matrix.compilers }} \
             pkgconf python3 python3-pip desktop-file-utils libjpeg-turbo8-dev:${{ matrix.deb }} libvulkan-dev
@@ -58,10 +59,30 @@ jobs:
             libxi-dev:${{ matrix.deb }} libxfixes-dev:${{ matrix.deb }} libxrandr-dev:${{ matrix.deb }} libxss-dev:${{ matrix.deb }} libxtst-dev:${{ matrix.deb }} libwayland-dev:${{ matrix.deb }} libxkbcommon-dev:${{ matrix.deb }} \
             libdecor-0-dev:${{ matrix.deb }} libegl-dev:${{ matrix.deb }} libgl-dev:${{ matrix.deb }} libgles-dev:${{ matrix.deb }} libdrm-dev:${{ matrix.deb }} libgbm-dev:${{ matrix.deb }} libasound2-dev:${{ matrix.deb }} \
             libpulse-dev:${{ matrix.deb }} libpipewire-0.3-dev:${{ matrix.deb }} libdbus-1-dev:${{ matrix.deb }} libudev-dev:${{ matrix.deb }}
+          [ ${{ matrix.arch }} != aarch64 ] || exit 0        # no package for ARM: built below
           curl -fsSL --retry 5 --retry-all-errors -o /tmp/shaderc.deb "$SHADERC_URL"
           echo "$SHADERC_SHA256  /tmp/shaderc.deb" | sha256sum -c -
           dpkg-deb -x /tmp/shaderc.deb /opt/shaderc
           ln -s /opt/shaderc/usr/bin/glslc /usr/local/bin/glslc
+      - name: Kept glslc for ARM
+        if: matrix.kind == 'appimage' && matrix.arch == 'aarch64'
+        uses: actions/cache@v4
+        with:
+          path: /opt/glslc
+          key: glslc-v2022.3-ubuntu22.04-aarch64
+      - name: glslc for ARM
+        if: matrix.kind == 'appimage' && matrix.arch == 'aarch64'
+        run: |
+          if [ ! -x /opt/glslc/glslc ]; then
+            git clone -q --depth 1 --branch v2022.3 https://github.com/google/shaderc /tmp/shaderc
+            (cd /tmp/shaderc && python3 utils/git-sync-deps)
+            cmake -S /tmp/shaderc -B /tmp/shaderc-build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS=-w \
+              -DSHADERC_SKIP_TESTS=ON -DSHADERC_SKIP_EXAMPLES=ON -DSHADERC_SKIP_COPYRIGHT_CHECK=ON -DSPIRV_SKIP_TESTS=ON
+            cmake --build /tmp/shaderc-build --target glslc_exe
+            install -D /tmp/shaderc-build/glslc/glslc /opt/glslc/glslc
+          fi
+          ln -s /opt/glslc/glslc /usr/local/bin/glslc
+          glslc --version
 
       - uses: actions/checkout@v7
         with:
@@ -107,7 +128,7 @@ jobs:
       - name: AppImage tools
         if: matrix.kind == 'appimage'
         run: |
-          curl -fsSL --retry 5 --retry-all-errors -o build/appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          curl -fsSL --retry 5 --retry-all-errors -o build/appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-${{ matrix.arch == 'aarch64' && 'aarch64' || 'x86_64' }}.AppImage
           curl -fsSL --retry 5 --retry-all-errors -o build/runtime https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-${{ matrix.arch }}
           chmod +x build/appimagetool
 
