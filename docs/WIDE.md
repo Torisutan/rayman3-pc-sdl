@@ -60,6 +60,6 @@ knows their layout for both sizes. So, if step 1 holds: one loader for all, with
      Visual C++'s check of the stack found what had gone unnoticed on Linux: four functions of the AI gave `fn_p_stEvalTree` an `int[4]` for a `tdstGetSetParam_`, which is larger
      in 64 bits. AddressSanitizer on Linux x86_64 (61 levels, 600 pictures each) finds these and, now that they are fixed, nothing else.
    - [ ] aarch64
-   The arithmetic is checked with `tools/mathtest.py` and `tools/lnxmath.py`
+   The arithmetic (`tools/mathtest.py`, `tools/lnxmath.py`, 2027-01-01): 0 of 89 functions differ from retail, in the 32-bit and in the 64-bit programs for Windows and Linux
 
 If step 1 explains too little, the loaders are written by hand as in Rayman 2.

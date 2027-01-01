@@ -38,6 +38,12 @@
 #define NB_WORDS 128
 
 typedef float F;
+/* what the functions return that give a float: on the FPU of 32-bit x86 it has all its digits, elsewhere it is one */
+#if defined(_M_IX86) || defined(__i386__)
+typedef double R;
+#else
+typedef float R;
+#endif
 typedef unsigned char B;
 
 void MTH_fn_vInit(void);
@@ -125,23 +131,29 @@ void fn_vTurnMatrixX(F *, F);
 void fn_vTurnMatrixY(F *, F);
 void fn_vTurnMatrixZ(F *, F);
 void MEC_vTurnAroundZAxis(F *, F);
+#if defined(_WIN64) || defined(__LP64__)     /* mathwide.c */
+#define MEC_vTurnAroundZAxis fn_vTurnAroundZAxis
+#define GLI_vInitMaterialAnimation fn_vInitMaterialAnimation
+void fn_vTurnAroundZAxis(F *, F);
+void fn_vInitMaterialAnimation(F *);
+#endif
 void GLI_vSetLightAlphas(F *, F, F);
 void GLI_xAdjustCameraToViewport2(F *, F *, F *);
 void GLI_vInitMaterialAnimation(F *);         /* the animated texture stages of a material */
 void AGO2_vInitCosTable(void);        /* builds AGO2_g_pfCosTable */
 /* retail returns these on the FPU stack without rounding them */
-double POS_fn_xGetMaxScale(F *);
-double fn_xComputeBestEcartDirectionAngle(F, F);
-double fn_xComputeDirectionAngle(F *);
-double fn_xRealModuloAround(F, F, F);
+R POS_fn_xGetMaxScale(F *);
+R fn_xComputeBestEcartDirectionAngle(F, F);
+R fn_xComputeDirectionAngle(F *);
+R fn_xRealModuloAround(F, F, F);
 double CAM_fn_xComputeRotation(F *, F *, F *);
-double CAM_fn_xSetAngleInInterval02Pi(F);
-double CAM_fn_xSetAngleInIntervalPiPi(F);
-double fn_xRModulus(F, F);
-double INT_fn_xDistancePointToLine(F *, F *, F *, F *, F *);
-double CAM_fn_xComputeVerticalAngle(F *, F *, F *);
-double MEC_fn_vRoundReal(F, F);
-double SHW_fn_vComputeZofShadowPoint(F *, F *, F, F, F);
+R CAM_fn_xSetAngleInInterval02Pi(F);
+R CAM_fn_xSetAngleInIntervalPiPi(F);
+R fn_xRModulus(F, F);
+R INT_fn_xDistancePointToLine(F *, F *, F *, F *, F *);
+R CAM_fn_xComputeVerticalAngle(F *, F *, F *);
+R MEC_fn_vRoundReal(F, F);
+R SHW_fn_vComputeZofShadowPoint(F *, F *, F, F, F);
 
 /* What the words of a record are: c coordinate, u component of a direction (-1..1), n three words of a vector of length about 1,
  * p size (positive), t 0..1, a angle, m a transformation (type, matrix by columns, scale: 21 words), r the same with a rotation in it,

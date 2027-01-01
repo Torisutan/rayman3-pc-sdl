@@ -50,8 +50,8 @@ else()
     set(CMAKE_CXX_STANDARD 14)
     set(CMAKE_C_FLAGS_RELEASE "-O2")
     set(CMAKE_CXX_FLAGS_RELEASE "-O2")
-    # each operation rounds to its type: no fused ones; 32 bits need more, tools/linux-i686.cmake
-    add_compile_options(-ffp-contract=off -fms-extensions -fno-strict-aliasing -w)
+    # each operation rounds to its type: no fused ones; 32 bits need more, tools/linux-i686.cmake. char has a sign, on ARM too
+    add_compile_options(-ffp-contract=off -fsigned-char -fms-extensions -fno-strict-aliasing -w)
     add_compile_definitions(_GNU_SOURCE _FILE_OFFSET_BITS=64 __cdecl= __stdcall= __fastcall=)
     add_link_options(-no-pie)
 endif()
