@@ -200,6 +200,7 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
 - [x] `recomplauncher.json` (2027-01-01) and the exit codes it explains (`RM3/exitcode.h`): 10, 14, 15 and 18 seen on Linux, 11 on Windows. Not yet tried with the
       launcher itself
 - [x] packages for Linux (2027-01-01): `tools/linux/package.sh`, built by `.github/workflows/linux.yml`; icon by `tools/make_icon.py`. The AppImage of the first run reaches the title screen in WSL (software OpenGL)
+- [x] v0.1.2 (2027-01-01): ARM packages, widescreen, fast monitors; the files of the release compared with v0.1.1 in all levels (Windows, 64 bits)
 - [x] first release, v0.1.0 (2027-01-01): entry in `.recomp.json` under `launchers`, status
       `released`; `python -I tools/screenshots.py` for the pictures of the README
 - [x] widescreen (2027-01-01): [DEVIATIONS.md](DEVIATIONS.md). In 4:3 compared with v0.1.1 in all levels. In 16:9 the middle of the picture was compared with
