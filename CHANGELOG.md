@@ -1,9 +1,14 @@
 # Changelog
 
-## Not released yet
+## v0.1.1 (2027-01-01)
 
 - The game no longer ends at the start when the folder `videos` or the video of the start is missing; the original does ([BUGS.md](docs/BUGS.md), 122).
-- 64-bit programs for Windows x64 and Linux x86_64, beside the 32-bit ones.
+- 64-bit programs for Windows x64 and Linux x86_64, beside the 32-bit ones. In all 61 levels they show the same pictures, except the secret code in the credits, which is random.
+- RecompLauncher: `recomplauncher.json` names the 64-bit programs too, and Play opens the game itself.
+- Can be built for 64-bit ARM (Linux): all 61 levels run there, with the same pictures except that code. No download for it yet.
+- The Windows zips are built by GitHub from the public source, like the Linux packages.
+
+Known limits: those of v0.1.0, except that there are 64-bit programs now. Their sound has not been listened to yet.
 
 ## v0.1.0 (2027-01-01)
 

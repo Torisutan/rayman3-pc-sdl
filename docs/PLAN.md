@@ -187,11 +187,11 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
         `sk8_*`, `staff`, `knaar_70`, `flash_30`, `intro_15`, `menu_00` and `wood_50` vary by themselves. `menu_10` was 2.2 times too bright in one run and equal in the nine
         after it, cause unknown (filling fresh memory with patterns does not bring it back). With Vulkan (lavapipe) the same:
         no crash, 51 levels at most 0.02 %, the others those that vary by themselves, and `fact_22` with 0.03 % (equal with OpenGL)
-- [ ] then aarch64 on a small ARM machine
+- [x] aarch64 on a small ARM machine: all 61 levels equal to Linux x86_64 but for the secret code in `staff` (2027-01-01); no packages yet
 - [x] level loader that widens the 32-bit data, tried in the 32-bit program: [WIDE.md](WIDE.md)
 - [x] Linux x86_64: all 61 levels equal to the 32-bit program ([WIDE.md](WIDE.md), step 4)
 - [x] Windows x64: all 61 levels equal to the 32-bit program (2027-01-01)
-- [x] 64-bit packages (2027-01-01): zip for Windows x64, AppImage, folder and `.deb` for Linux x86_64, all started with the game except the `.deb`; not published yet
+- [x] 64-bit packages (2027-01-01): zip for Windows x64, AppImage, folder and `.deb` for Linux x86_64, all started with the game except the `.deb`; published with v0.1.1
 
 ### Phase 5: player features
 - [x] zip for Windows (2027-01-01): `tools/win/package.py`

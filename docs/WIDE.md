@@ -59,8 +59,10 @@ knows their layout for both sizes. So, if step 1 holds: one loader for all, with
      compared on a real graphics card: no pixel differs from the 32-bit program with OpenGL, nor in the six runs with Vulkan. Not tried: its sound, playing by hand.
      Visual C++'s check of the stack found what had gone unnoticed on Linux: four functions of the AI gave `fn_p_stEvalTree` an `int[4]` for a `tdstGetSetParam_`, which is larger
      in 64 bits. AddressSanitizer on Linux x86_64 (61 levels, 600 pictures each) finds these and, now that they are fixed, nothing else.
-   - [ ] aarch64 (since 2027-01-01, a small ARM machine with Debian 13 and an SDL 3.4 of its own): builds, the arithmetic is retail's in all 89 functions, and 300 pictures of
-     `wood_50` are equal to those of Linux x86_64 in every pixel. Nothing had to change in the sources, only `-fsigned-char`. All levels: running
+   - [x] aarch64 (2027-01-01, a small ARM machine with Debian 13 and an SDL 3.4 of its own): builds, the arithmetic is retail's in all 89 functions, and 300 pictures of
+     `wood_50` are equal to those of Linux x86_64 in every pixel. Nothing had to change in the sources, only `-fsigned-char`. All 61 levels, 1000 pictures
+     each, and the session `moves`, every 100th compared: equal to Linux x86_64, except the secret code in
+     `staff`: with the address of `g_aForKeyAlgo` of the ARM program as its seed, x86_64 draws the same picture. Software OpenGL; its graphics chip was not tried
    The arithmetic (`tools/mathtest.py`, `tools/lnxmath.py`, 2027-01-01): 0 of 89 functions differ from retail, in the 32-bit and in the 64-bit programs for Windows and Linux
    Saved games (2027-01-01, Windows): a new game saved by the 32-bit and by the 64-bit program gives the same 510 bytes, but for the 16 random ones. Each program continues the
    save of the other, 28 pictures equal. Only a save from the beginning of the game was tried.

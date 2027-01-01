@@ -17,16 +17,17 @@ You need your own copy of the game. This repository and its downloads contain no
 
 ## Status
 
-The first release is [v0.1.0](https://github.com/Torisutan/rayman3-pc-sdl/releases/latest), 32 bits, for Windows and Linux. Most of it was tested by
+The newest release is [v0.1.1](https://github.com/Torisutan/rayman3-pc-sdl/releases/latest), 64 and 32 bits, for Windows and Linux. Most of it was tested by
 programs, little by hand, and nobody has played it through yet: reports are welcome.
 
 ## Download
 
 From the [releases](https://github.com/Torisutan/rayman3-pc-sdl/releases/latest); the game asks once for the folder of your installed game (GOG release), which is only read.
 
-- **Windows 10 or later:** `rayman3-pc-sdl-v...-win32.zip`, unpack it into a folder of its own and start `Rayman3.exe`.
-- **Linux:** `rayman3-pc-sdl-...-i686.AppImage` (make it executable), or the folder `...-linux-i686.tar.xz` (start `AppRun`), or the `.deb` (`i386`, Ubuntu 26.04
-  or later). They are 32-bit programs and need the 32-bit glibc (2.35 or newer), graphics driver and window and audio libraries of the system.
+- **Windows 10 or later:** `rayman3-pc-sdl-v...-win64.zip` (`win32.zip` for a 32-bit Windows), unpack it into a folder of its own and start `Rayman3.exe`.
+- **Linux:** `rayman3-pc-sdl-...-x86_64.AppImage` (make it executable), or the folder `...-linux-x86_64.tar.xz` (start `AppRun`), or the `.deb` (`amd64`, Ubuntu 26.04
+  or later). They need glibc 2.35 or newer. The same with `i686` and `i386` are 32-bit programs, which need the 32-bit glibc, graphics driver and window and audio
+  libraries of the system.
 - **RecompLauncher:** every download carries the file it needs (`recomplauncher.json`): it asks for your installed game folder (the one that holds `Gamedatabin`), sets the
   renderer, and keeps settings and saved games in its own folder for the game. Until the game is listed there: unpack the download, then in the launcher Settings > Developers,
   turn on Developer tools, "Add a build", and pick that folder.
@@ -44,11 +45,9 @@ From the [releases](https://github.com/Torisutan/rayman3-pc-sdl/releases/latest)
 - Settings and saved games in the user's folder; no setup program needed
 - Crashes and other bugs of the original fixed on the way: [docs/BUGS.md](docs/BUGS.md)
 
-**In work:**
+- 64 bits: the programs for Linux x86_64, Windows x64 and 64-bit ARM (Linux, only from the source so far) show the same pictures as the 32-bit ones in all 61 levels
 
-- 64 bits: the programs for Linux x86_64 and Windows x64 show the same pictures as the 32-bit ones in all 61 levels and can be built from the source; ARM follows
-
-**Next:** ARM, widescreen, high frame rates.
+**Next:** downloads for ARM, widescreen, high frame rates.
 
 Little of it has been played by hand so far; most is tested by programs. Plan, findings and state: [docs/PLAN.md](docs/PLAN.md), renderer:
 [docs/RENDERER.md](docs/RENDERER.md), current work and counts: [docs/LOOP.md](docs/LOOP.md), errors of the decompilation:
