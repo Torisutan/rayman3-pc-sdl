@@ -1,0 +1,21 @@
+# Changelog
+
+## v0.1.0 (not released yet)
+
+The first release: Rayman 3: Hoodlum Havoc (PC, 2003) with a current engine, 32 bits, for Windows and Linux. It plays the data of your own copy of
+the game (GOG release) and should look, sound and play like the original.
+
+- **Windows 10 and later without extra installs**: no setup program, no CD check, no DirectX 8, no `binkw32.dll`. The game asks once for the folder
+  of the installed game, which is only read.
+- **Linux**: AppImage, plain folder and `.deb`.
+- **Renderers**: Vulkan 1.3, or OpenGL 3.3 where Vulkan cannot begin. Alt+F11 changes it in the game. Both were compared with Direct3D 8 in all 61 levels.
+- **Gamepads** have the layout of the original Xbox release, with vibration; stick and directional pad work in the menu, A enters, B goes back.
+- **Settings and saved games** are in the user's folder; those of the original game are copied once.
+- **Crashes and other errors of the original fixed**: [docs/BUGS.md](docs/BUGS.md).
+
+Known limits:
+
+- Most of it was tested by programs: recorded sessions and the beginning of every level. Nobody has played it through yet.
+- On Linux it was only tested on virtual screens, without a real graphics card and without listening to the sound.
+- No widescreen and no higher frame rates yet; the menu shows the names of keys, not of gamepad buttons.
+- Where `Drivers/themeprog.hxc` is missing from the game's folder the program crashes when the sound begins.

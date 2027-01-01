@@ -63,7 +63,7 @@ jobs:
           dpkg-deb -x /tmp/shaderc.deb /opt/shaderc
           ln -s /opt/shaderc/usr/bin/glslc /usr/local/bin/glslc
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -127,7 +127,7 @@ jobs:
           code=0; RAYMAN3_GAME_DIR=/nowhere SDL_VIDEO_DRIVER=dummy timeout 30 "$P" || code=$?
           echo "exit code $code"; [ $code = 10 ]
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: rayman3-pc-sdl-${{ env.VERSION }}-linux-${{ matrix.kind }}
           if-no-files-found: error
