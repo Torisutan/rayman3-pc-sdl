@@ -8,7 +8,7 @@ static const GLI_tdstDriver *const gs_a_p_stDrivers[] =
     &GLI_g_stDriverVK,
 #endif
     &GLI_g_stDriverGL3,
-#ifdef _WIN32
+#ifdef GLI_DIRECT3D8
     &GLI_g_stDriverD3D8,
 #endif
 };

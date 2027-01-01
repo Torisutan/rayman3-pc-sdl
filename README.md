@@ -23,7 +23,7 @@ Work in progress: there is no release yet. The game runs on Windows (32 bits) an
 - Draws what the original draws: in the recorded test sessions every picture makes the same Direct3D calls as the original program
 - Arithmetic without the old floating-point unit, with the results of the original bit for bit
 - Renderers of its own: Vulkan 1.3 (the default) and OpenGL 3.3, compared with Direct3D 8 in all 61 levels; where one cannot begin the next takes its
-  place. `Renderer=Vulkan`, `OpenGL3` or, on Windows, `Direct3D8` in `Ubi.ini` chooses, Alt+F11 changes it in the game
+  place. `Renderer=Vulkan`, `OpenGL3` or, if built with it, `Direct3D8` in `Ubi.ini` chooses, Alt+F11 changes it in the game
 - Window, keyboard, mouse, gamepads with vibration, files and sound through SDL3
 - Gamepads have the layout of the original Xbox release: A jump, X fist, B life bar and grimace, Y look, LT roll, RT lock on, right stick camera; in the menu A enters, B goes back
 - Videos through FFmpeg, without `binkw32.dll`
@@ -43,9 +43,9 @@ Little of it has been played by hand so far; most is tested by programs. Plan, f
 
 ## Building
 
-- **Windows:** Visual Studio 2022 or later with the C++ x86 tools and its vcpkg, Python 3, the Vulkan SDK for the Vulkan renderer, and for the Direct3D 8
-  renderer the libraries of the DirectX 8 SDK, `d3dx8.lib` from 8.1. `local.json` (see `local.json.example`) names their folders and the installed game.
-  `python -I tools/build.py` gives `build/msvc/Rayman3.exe`.
+- **Windows:** Visual Studio 2022 or later with the C++ x86 tools and its vcpkg, Python 3, the Vulkan SDK for the Vulkan renderer.
+  `python -I tools/build.py` gives `build/msvc/Rayman3.exe`. The Direct3D 8 renderer is only in it if `local.json` (see `local.json.example`) names the
+  folders with the libraries of the DirectX 8 SDK and with `d3dx8.lib` of 8.1; nothing else needs them.
 - **Linux:** `python3 -I tools/build.py`; what it needs stands at its top.
 
 `RAYMAN3_GAME_DIR` names the folder of the installed game, `RAYMAN3_USER_DIR` one folder for settings and saved games.

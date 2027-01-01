@@ -5,7 +5,7 @@ A NAME that starts with "clang" is built with the clang-cl that comes with Visua
 On Linux: the 32-bit Linux program with gcc -> build/NAME/Rayman3 (NAME: linux), FFmpeg first if it is not there yet. Needs cmake, ninja, glslc,
 gcc-multilib, g++-multilib, libsdl3-dev:i386, libjpeg-turbo8-dev:i386 (elsewhere the 32-bit libjpeg) and the headers of Vulkan.
 
-Paths of the DirectX 8 libraries from local.json. Low priority, six compilers (R3_JOBS: another number)."""
+Paths of the DirectX 8 libraries from local.json; without them the program has no Direct3D 8 renderer. Low priority, six compilers (R3_JOBS: another number)."""
 import hashlib
 import json
 import os
@@ -20,7 +20,7 @@ sys.path.insert(0, HERE)
 import lowprio  # noqa: E402,F401
 
 ROOT = os.path.dirname(HERE)
-LOCAL = json.load(open(os.path.join(ROOT, "local.json"))) if sys.platform == "win32" else {}
+LOCAL = json.load(open(os.path.join(ROOT, "local.json"))) if sys.platform == "win32" and os.path.exists(os.path.join(ROOT, "local.json")) else {}
 VSWHERE = "C:/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe"
 
 
@@ -51,7 +51,7 @@ def build(name="msvc", options=()):
         clang = os.path.join(env["VSINSTALLDIR"], "VC", "Tools", "Llvm", "x64", "bin", "clang-cl.exe").replace("\\", "/")
         options = ["-DCMAKE_%s_COMPILER%s" % (x, y) for x in ("C", "CXX") for y in ("=" + clang, "_TARGET=i686-pc-windows-msvc")] + list(options)
     text = ""
-    for command in (["cmake", "-G", "Ninja", "-S", ROOT, "-B", folder, "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_PREFIX_PATH=" + libraries(env), "-DR3_DX8=" + LOCAL["dx8"], "-DR3_D3DX81=" + LOCAL["d3dx81"], *options],
+    for command in (["cmake", "-G", "Ninja", "-S", ROOT, "-B", folder, "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_PREFIX_PATH=" + libraries(env), "-DR3_DX8=" + LOCAL.get("dx8", ""), "-DR3_D3DX81=" + LOCAL.get("d3dx81", ""), *options],
                     ["cmake", "--build", folder, "-j", os.environ.get("R3_JOBS", "6"), "--", "-k", "0"]):
         p = subprocess.run(command, env=env, capture_output=True, text=True, errors="replace")
         text += p.stdout + p.stderr

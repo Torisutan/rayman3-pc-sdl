@@ -1,9 +1,9 @@
-# Rayman 3, built with a current compiler: 32 bits, SSE2, still on Direct3D 8 like the original.
+# Rayman 3, built with a current compiler: 32 bits, SSE2.
 #
 #   cmake -G Ninja -S . -B build/msvc -DCMAKE_BUILD_TYPE=Release      in an x86 prompt; tools/build.py does both
 #   cmake -G Ninja -S . -B build/linux -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=tools/linux-i686.cmake -DCMAKE_PREFIX_PATH=<FFmpeg>
 #
-# R3_DX8, R3_D3DX81   folders with the import libraries of the DirectX 8 SDK and with d3dx8.lib of 8.1
+# R3_DX8, R3_D3DX81   folders with the import libraries of the DirectX 8 SDK and with d3dx8.lib of 8.1: with both the program has the Direct3D 8 renderer, too
 cmake_minimum_required(VERSION 3.25)
 project(Rayman3 C CXX)
 
@@ -62,6 +62,11 @@ if(NOT WIN32)
         list(REMOVE_ITEM SOURCES "${OTHER}")
         list(APPEND SOURCES "${FILE}")
     endforeach()
+endif()
+if(WIN32 AND R3_DX8 AND R3_D3DX81)
+    set(R3_DIRECT3D8 ON)
+else()
+    set(R3_DIRECT3D8 OFF)
     list(FILTER SOURCES EXCLUDE REGEX "/PC_DriverD3D8.c$")
 endif()
 # the OpenGL driver carries its shaders
@@ -134,10 +139,14 @@ if(MSVC)
     target_link_options(Rayman3 PRIVATE /SAFESEH:NO /BASE:0x400000 /FIXED /DYNAMICBASE:NO /MAP /INCREMENTAL:NO)
 endif()
 
+if(R3_DIRECT3D8)
+    target_compile_definitions(Rayman3 PRIVATE GLI_DIRECT3D8)
+    target_link_options(Rayman3 PRIVATE /NODEFAULTLIB:libci)       # d3dx8.lib names the old compiler's stream library, but uses nothing of it
+    target_link_directories(Rayman3 PRIVATE "${R3_D3DX81}" "${R3_DX8}")     # in this order: the SDK has an older d3dx8.lib too
+    target_link_libraries(Rayman3 PRIVATE d3d8 dxguid d3dx8)
+endif()
 if(MSVC)
-target_link_options(Rayman3 PRIVATE /NODEFAULTLIB:libci)       # d3dx8.lib names the old compiler's stream library, but uses nothing of it
-target_link_directories(Rayman3 PRIVATE "${R3_D3DX81}" "${R3_DX8}")     # in this order: the SDK has an older d3dx8.lib too
-target_link_libraries(Rayman3 PRIVATE d3d8 dxguid d3dx8 ${AVFORMAT} ${AVCODEC} ${AVUTIL} bcrypt
+    target_link_libraries(Rayman3 PRIVATE ${AVFORMAT} ${AVCODEC} ${AVUTIL} bcrypt
     legacy_stdio_definitions winmm shlwapi ole32 uuid)
 else()
     target_link_libraries(Rayman3 PRIVATE ${AVFORMAT} ${AVCODEC} ${AVUTIL} m)

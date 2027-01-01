@@ -34,7 +34,7 @@ def main():
     data = os.path.join(run.RUN, "Gamedatabin")
     levels = sys.argv[1:] or sorted(x for x in os.listdir(data) if os.path.exists(os.path.join(data, x, x + ".lvl")))
     keys = open(os.path.join(run.r.ROOT, "docs", "keys-intro.txt")).read().strip().split("=", 1)[1]
-    env = dict(os.environ, R3_KEYS=keys + "," + v.WALK)
+    env = dict(os.environ, R3_PORT=name, R3_KEYS=keys + "," + v.WALK)
     env.setdefault("R3_FRAMES", "1000")
     run.port(name)
     with open(os.path.join(run.r.REF, name + ".txt"), "w") as out:

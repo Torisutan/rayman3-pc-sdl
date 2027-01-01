@@ -123,6 +123,8 @@ not leave it.
       `.hxc` and `.hos` name PCM and ADPCM only, and there is no chain of MPEG frames in `Data.hst`, `Data.hos` and the `.bnh` files
 - [x] jpeg-6b, libpng and zlib are gone (2027-01-01): PNG through SDL 3.4, JPEG through libjpeg-turbo from vcpkg (`FIL/Specif/sdl_PictLib.c`, `tools/picttest.py`).
       Only photos use them, when `SnapShotFormat` in `Ubi.ini` names the format; the game's data has neither. The JPEG files are the old library's byte for byte
+- [x] the DirectX 8 SDK is an option of the build (2027-01-01): without its two folders in `local.json` the program has Vulkan and OpenGL only, and building
+      needs nothing old. `wood_50` after 900 pictures is the same picture with either build
 - [x] protection removed (the CD check and the search for the CD are gone since 2026-12-31: nothing called the search, so neither ever found one)
 - [ ] proof: scenarios and a sweep of all levels equal the reference in every frame, with both compilers
 
@@ -188,7 +190,7 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
 - [ ] level loader that widens the 32-bit data; Windows x64, Linux x86_64
 
 ### Phase 5: player features
-- [ ] first release: building without the old compiler; zip for Windows, AppImage and packages for Linux; `recomplauncher.json` (format of
+- [ ] first release: zip for Windows, AppImage and packages for Linux; `recomplauncher.json` (format of
       https://recomplauncher.com/schema/recomplauncher.json, as in rayman2-pc-sdl) and its entry in `.recomp.json` under `launchers`, status `released`; exit
       codes for the launcher; `python -I tools/screenshots.py` for the pictures of the README
 - [ ] widescreen, high frame rates by interpolation, port options

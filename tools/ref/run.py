@@ -6,10 +6,12 @@ It is muted, and videos are skipped.
 R3_WATCH=a variable or an address: every write to it goes to the log.
 R3_LEVEL=a folder of GAMEDATABIN: a new game starts there.
 R3_RENDERER=OpenGL3 or Vulkan: the port draws with that driver, the graphics card is the real one.
+msvc: the port as tools/build.py made it in build/msvc; R3_PORT=NAME: in build/NAME.
 SHOTS: a picture every so many frames, as PNG. Addresses in the log get the names of the functions."""
 import _winapi
 import bisect
 import concurrent.futures as cf
+import filecmp
 import hashlib
 import os
 import re
@@ -186,6 +188,10 @@ def main():
     numbers = [x for x in args if x.isdigit()] + ["20", "0"][len([x for x in args if x.isdigit()]):]
     folder()
     launcher, dll = tools()
+    if which == "msvc":     # never an older copy; the same one stays, another program may be using the folder
+        made, there = os.path.join(r.ROOT, "build", os.environ.get("R3_PORT", "msvc"), "Rayman3.exe"), os.path.join(RUN, "msvc.exe")
+        if not os.path.exists(there) or not filecmp.cmp(made, there, shallow=False):
+            port(os.environ.get("R3_PORT", "msvc"))
     exe = build() if which == "ours" and "again" not in args and not os.environ.get("R3_FRAMES") else os.path.join(RUN, which + ".exe")
     base = os.path.basename(exe)[:-4]
     for f in os.listdir(RUN):

@@ -40,7 +40,7 @@ texture coordinates from the second stream is made by the driver (`ulCreateVerte
 (bits per pixel of a window, stencil), `vGetCaps` tells the rest. When no device can be made, a message says it (bug 114). The window itself is SDL's (`rm3/Specif/sdl_gameitf.c`); `hWindow` is still the one of Windows.
 
 Step 2, state of 2026-12-31: the driver is there and draws everything the sessions show. `Renderer=OpenGL3` under `[Rayman3]` in `Ubi.ini` chooses it,
-`Direct3D8` is still what a game gets without the line (`GLI_fn_vSelectDriver`, before the window is made).
+before the window is made (`GLI_fn_vSelectDriver`). Without the line it is Vulkan, where that cannot begin OpenGL (2027-01-01); Direct3D 8 is an option of the build.
 - `gl_dev.c` context, own picture, showing it; `gl_draw.c` brings the states to OpenGL and draws; `gl_buf.c`, `gl_tex.c`.
 - `GliShared/` holds what the Vulkan driver uses as well: the states as the engine set them, matrices, lights and the data for the shaders
   (`src/shr_states.c`, `GLI_FixedFunction.h`), and the shaders themselves (`shaders/`), compiled into the program.
