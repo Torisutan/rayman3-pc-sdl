@@ -14,6 +14,7 @@
 #include "GLI/Specif/PC_DrawObj.h"
 #include "VIG/Specif/PC_Vignette.h"
 #include "RM3/gameitf.h"
+#include "GLI/Area2D.h"
 
 
 
@@ -49,6 +50,8 @@ void fn_vDisplayFix(unsigned char _ucVPIndex)
         if (g_InGameMenu2DActivated)
             fn_vDisplayInGameMenu2D(&g_stEngineStructure.a_stViewportAttr[_ucVPIndex]);
         GLI_xSendListToViewport(&g_stEngineStructure.a_stFixViewportAttr[_ucVPIndex]);
+        if (!_strnicmp(fn_p_szGetLevelName(), "toudi_", 6))      /* the level in 2D: its scenery, drawn just now, ends where a 4:3 picture does */
+            GLI_fn_vDrawBlackSides(&g_stEngineStructure.a_stFixViewportAttr[_ucVPIndex]);
         if (!GLD_bWriteToViewportFinished(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[_ucVPIndex]))
         {
             M_GameFatalError(E_uwGameCantWriteToViewPortFinished);

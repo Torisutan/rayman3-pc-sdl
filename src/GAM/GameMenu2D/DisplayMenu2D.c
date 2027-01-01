@@ -91,16 +91,10 @@ void fn_vGetTextSizeInPercent(char* szText, float* p_fWidth, float* p_fHeight)
 /* the menu's picture, and black beside it where the screen is wider */
 static void fn_vDrawMenuPicture(void)
 {
-    float fLeft = (float)GLI_fn_lGet2DLeft(g_p_stVpt->dwWidth);
-
     GLI_g_bPictureIn2DArea = TRUE;
     GLI_vDraw2DSpriteWithPercentAndUVs(g_p_stVpt, 0.0f, 0.0f, 100.0f, 100.0f, 0.0f, 1.0f, 0.0f, 1.0f, g_hBGMaterialForMenu2D);
     GLI_g_bPictureIn2DArea = FALSE;
-    if (fLeft > 0.0f)
-    {
-        GLI_vDraw2DRectangleWithColor(0.0f, fLeft, 0.0f, (float)g_p_stVpt->dwHeight, NULL, 0xFF000000);
-        GLI_vDraw2DRectangleWithColor((float)g_p_stVpt->dwWidth - fLeft, (float)g_p_stVpt->dwWidth, 0.0f, (float)g_p_stVpt->dwHeight, NULL, 0xFF000000);
-    }
+    GLI_fn_vDrawBlackSides(g_p_stVpt);
 }
 
 void fn_vDrawBackground(void)
