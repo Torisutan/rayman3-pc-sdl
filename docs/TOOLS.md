@@ -26,6 +26,7 @@ Processor Pack, the retail `Rayman3.exe` (GOG) and a clone of the decompilation.
 | `python -I tools/win/package.py VERSION` | the zip of a Windows release -> `dist/`: program without Direct3D 8, README, licences |
 | `tools/linux/package.sh VERSION PROGRAM OUT_DIR deb appimage tarball` | the Linux packages; `.github/workflows/linux.yml` builds them on GitHub |
 | `python -I tools/make_icon.py OUT.ico` | the icon |
+| `python -I tools/wide.py [LEVEL]` | 64 bits: follows the structures of a level along the types of the sources (from `tools/wide_types.py`), counts which pointers of the file it meets |
 | `tools/picttest.py` | photos as PNG and JPEG, written and read again |
 | `python -I tools/ref/angles.py` | which sines and arcs retail rounds at once, and what our source does |
 | `python -I tools/ref/levels.py` | the same for the start of every level, also with `msvc` |

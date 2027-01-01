@@ -15,9 +15,16 @@ As in rayman2-pc-sdl the levels are widened when they are loaded, not before, an
 loader for every kind of structure. Here `.ptr` already says where the pointers are; what is missing is where the structures begin and what they are. The compiler
 knows their layout for both sizes. So, if step 1 holds: one loader for all, with tables made from the debug information of a 32-bit and a 64-bit build.
 
-1. [ ] `tools/wide.py`: walks a level from its first structure along the types of the 32-bit build. Every pointer of `.ptr` has to be met at a place where the types have
-   a pointer, and every pointer of the types that is not null has to be in `.ptr`. What is not met shows wrong or missing types (`void *`, unions, arrays whose length
-   stands elsewhere); those need a rule by hand. Measure: pointers explained, per level.
+1. [x] `tools/wide.py`: walks a level from its first structures (`PLD_fn_vLoadFix`, `PLD_fn_vLoadLevel`) along the types of the 32-bit build, which `tools/wide_types.py`
+   takes from the debug information. Result of 2027-01-01, all 61 levels: 99.30 % of the pointers of `.ptr` are met, at least 98.3 % in every level, although an object
+   that contradicts `.ptr` (the type has a pointer where the file has another number) is not followed. So one loader for all structures is possible.
+   Not covered yet: the animation files of the families (`Anim/ani*.lvl`).
+   - Needed by hand: what a union holds (linked object, script node, script variable), the kind of a geometric element, the length of arrays, the size of a dynamics
+     block (`ulEndFlags`). About 40 short rules, all in the tool.
+   - [ ] rules still missing: target of an object table (`wTypeOfTarget`), event (`ucTypeOfEvent`), visual set (`xType`), morph object, actor in the script memory
+   - [ ] not met: bounding volumes behind a `COL_tdstBoundingSphere_` (presumably boxes), object type lists, scenes (`CINE_tdstCine_`), viewports
+   - Members the sources call a number and the files fill with a pointer, to be typed: `szName`, `szLevelList`, `szAnimationSectionName`, `d_pTextsArray`,
+     `p_szVideoName`, `ulNoComportInit`, `ulNoComportInitDefault`, and in `MOR_stMorphObject_`, `MOR_stMorphVector_`, `ISI_tdstISILOD_`
 2. [ ] the 302 places, each with a type that is as wide as a pointer; numbers in place of sizes of structures
 3. [ ] the loader, tried first in the 32-bit build: it copies a level structure by structure, and the sessions must give the same pictures
 4. [ ] 64-bit builds: Linux x86_64, Windows x64, then aarch64. The arithmetic is checked with `tools/mathtest.py` and `tools/lnxmath.py`
