@@ -1141,6 +1141,10 @@ MTH_tdxReal fn_xPowerOfFrames(MTH_tdxReal _xValue, int _iNbFrames)
     MTH_tdxReal xSquare = MTH_M_xMul(_xValue, _xValue);
     MTH_tdxReal xCube = MTH_M_xMul(xSquare, _xValue);
 
+    /* FIX(BUGS.md#125): the values are meant for 1/60 s */
+    if (M_bHasShortFrames(g_stEngineStructure.stEngineTimer) && MTH_M_bGreaterZero(_xValue))
+        return (MTH_tdxReal)MTH_fn_dPow(_xValue, _iNbFrames * M_xGetFrameLength(g_stEngineStructure.stEngineTimer) / GAM_C_xNominalFrameLength);
+
     switch (_iNbFrames)
     {
     case 1:

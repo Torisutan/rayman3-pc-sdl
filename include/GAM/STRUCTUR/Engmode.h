@@ -127,6 +127,11 @@ enum tdeEngineMode_
 #define C_NumberOfCounter 16
 #define M_ulGetUsefulDeltaTimeInMilliSeconds(stTimer) ((stTimer).ulUsefulDeltaTime)
 #define M_xGetFrameLength(stTimer) ((stTimer).xFrameLength)
+
+/* the game is made for 60 steps a second; a faster monitor makes more, shorter ones */
+#define GAM_C_xNominalFrameLength (1.0f / 60.0f)
+#define GAM_C_xFrameLengthEpsilon 1.0e-3f
+#define M_bHasShortFrames(stTimer) ((stTimer).xFrameLength < GAM_C_xNominalFrameLength - GAM_C_xFrameLengthEpsilon)
 #define M_xGetUsefulDeltaTimeInSeconds(stTimer)\
 	(MTH_M_xMul(MTH_M_xLongToReal(stTimer.ulUsefulDeltaTime),\
 				MTH_M_xInv(MTH_M_xLongToReal(1000))))

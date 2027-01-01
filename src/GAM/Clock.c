@@ -51,6 +51,20 @@ void __cdecl fn_vInitFrameLenght(void)
     g_stEngineStructure.stEngineTimer.xFrameLength = xTicks / (MTH_tdxReal)fn_ulTimerTickPerSecond(1);
 }
 
+/* FIX(BUGS.md#126): the part of a millisecond that is cut off goes into the next step; the game runs as fast as with 60 steps of 16 ms */
+#define C_xSpeedAt60Hz (16.0f * 60.0f / 1000.0f)
+
+static unsigned int fn_ulKeepPartOfMs(MTH_tdxReal xTime)
+{
+    static MTH_tdxReal s_xRemainder;
+    unsigned int ulTime;
+
+    xTime = xTime * C_xSpeedAt60Hz + s_xRemainder;
+    ulTime = (unsigned int)xTime;
+    s_xRemainder = xTime - (MTH_tdxReal)ulTime;
+    return ulTime;
+}
+
 unsigned int fn_ulDetermineUsefulDT(void)
 {
     MTH_tdxReal xAverage;
@@ -90,6 +104,8 @@ unsigned int fn_ulDetermineUsefulDT(void)
             xAverage += GAM_g_a_xMat[i];
         xAverage /= (float)(GAM_g_ulMatc + 1);
     }
+    if (M_bHasShortFrames(g_stEngineStructure.stEngineTimer))
+        return fn_ulKeepPartOfMs(xAverage);
     return MTH_M_xRealToLong(xAverage);
 }
 
