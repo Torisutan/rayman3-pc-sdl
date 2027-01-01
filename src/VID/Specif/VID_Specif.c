@@ -68,11 +68,7 @@ void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound,
     /* the videos with speech have a track for each language */
     gs_p_stVideo = VID_fn_p_stOpenVideo(szFileName, fn_iGetCurrentLanguage() + 1, lVolume == C_lDefaultVolume ? gs_lVideoVolume : lVolume);
     if (gs_p_stVideo == NULL)
-    {
-        if (p_szDirectFileName != NULL)
-            Erm_fn_v_UpdateLastError(6, g_ucVIDModuleId, 0, 7, -1, 0xFF, 0xFF, szFileName);
-        return;
-    }
+        return;                                                         /* FIX(BUGS.md#122) */
     gs_bStopVideo = 0;
     gs_ucVideoBPP = GLI_ucCreateVideoTexture(&gs_p_stTexture, gs_p_stVideo->ulWidth, gs_p_stVideo->ulHeight, 32);
     if (gs_p_stTexture == NULL)

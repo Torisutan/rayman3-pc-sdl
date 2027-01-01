@@ -130,8 +130,15 @@ static void fn_vJump(unsigned long ulFrom, void *p_vTo)
 {
     unsigned char *p = (unsigned char *)ulFrom;
 
-    mprotect((void *)(ulFrom & ~4095ul), 8192, PROT_READ | PROT_WRITE | PROT_EXEC);
-#ifdef __LP64__             /* this library is further away than a relative jump reaches */
+    unsigned long ulPage = sysconf(_SC_PAGESIZE);
+
+    mprotect((void *)(ulFrom & ~(ulPage - 1)), 2 * ulPage, PROT_READ | PROT_WRITE | PROT_EXEC);
+#ifdef __aarch64__
+    ((unsigned int *)p)[0] = 0x58000050;        /* ldr x16, the address behind the next instruction */
+    ((unsigned int *)p)[1] = 0xD61F0200;        /* br x16 */
+    *(void **)(p + 8) = p_vTo;
+    __builtin___clear_cache((char *)p, (char *)p + 16);
+#elif defined(__LP64__)             /* this library is further away than a relative jump reaches */
     memcpy(p, "\x48\xB8", 2);                      /* mov rax, p_vTo */
     memcpy(p + 2, &p_vTo, 8);
     memcpy(p + 10, "\xFF\xE0", 2);                 /* jmp rax */

@@ -100,6 +100,7 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 119 | `fn_vPreviousSelection` (`GAM/GameMenu2D/DefineMenu2D.c`) | None seen. | On a page without entries to choose the selection goes to -1, and the table of grayed entries is read before its beginning. | Asked only where there is something to choose. |
 | 120 | `SND_fn_iInitSound` (`SND/sndactor.cpp`) | Without the file `Drivers\themeprog.hxc` the game crashes after the logo videos (seen in retail, read of address 0). | Whether the sound programs could be read is not looked at; the first sound wants to use them. | A message names the file, and the program ends. |
 | 121 | `fn_p_stBooleanCondition` (`AI/AIGame/Cond.c`, retail: 0x004f5b86) | None seen: no script of the 61 levels uses it. | The exclusive or of the scripts computes its second value and then takes the first one twice: always false. | Takes the second value. |
+| 122 | `VIDSPE_fn_vPlayVideoNow` (`VID/Specif/VID_Specif.c`) | Without the folder `videos`, or without the video of the start in it, the game ends by itself before the title. Seen in retail. | The missing file is reported as an error that nobody handles; the next request for memory (`INO_fn_p_vAlloc`) takes it for its own failure, and that is fatal. | No error is reported: the video is left out, as it is already for the videos inside the game. |
 
 ## Open: a fix would change what the player sees, decided when the game runs
 

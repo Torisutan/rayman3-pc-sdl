@@ -21,8 +21,8 @@ def play(program, game, folder, level, renderer="OpenGL3", pictures="1000", ever
         os.makedirs(os.path.join(folder, d), mode=0o700)
     library = os.path.join(folder, "lnxrun.so")
     with open(program, "rb") as f:
-        bits = "-m64" if f.read(5)[4] == 2 else "-m32"
-    subprocess.run(["gcc", bits, "-shared", "-fPIC", "-O1", "-Wall", os.path.join(HERE, "lnxrun.c"), "-o", library], check=True)
+        bits = ["-m32"] if f.read(5)[4] == 1 else []
+    subprocess.run(["gcc", *bits, "-shared", "-fPIC", "-O1", "-Wall", os.path.join(HERE, "lnxrun.c"), "-o", library], check=True)
     where = {x.split()[2]: x.split()[0] for x in subprocess.run(["nm", program], capture_output=True, text=True).stdout.splitlines() if len(x.split()) == 3}
     with open(os.path.join(folder, "user", "Ubi.ini"), "w", newline="\r\n") as f:
         f.write("[Rayman3]\nGli_Mode=0 - 800 x 600 x 32\nLanguage=English\nTexturesFile=Tex32_1.cnt\nVignettesFile=Vignette.cnt\nTnL=1\nTriLinear=1\nTexturesCompressed=0\nTexturesMem=Agp\nSoundOnHD=1\nComplete=1\nRenderer=%s\n" % renderer)
@@ -44,7 +44,7 @@ def play(program, game, folder, level, renderer="OpenGL3", pictures="1000", ever
         env["R3_WATCH"] = ",".join("%x" % (int(where[s.split("+")[0]], 16) + int((s + "+0").split("+")[1])) for s in env["R3_WATCH"].split(","))
     if "R3_SOUND" in os.environ:
         paced, conf = os.path.join(folder, "paced.so"), os.path.join(folder, "asound.conf")
-        subprocess.run(["gcc", bits, "-shared", "-fPIC", "-O2", "-DPIC", os.path.join(HERE, "paced.c"), "-lasound", "-o", paced], check=True)
+        subprocess.run(["gcc", *bits, "-shared", "-fPIC", "-O2", "-DPIC", os.path.join(HERE, "paced.c"), "-lasound", "-o", paced], check=True)
         with open(conf, "w") as f:
             f.write('pcm_type.paced { lib "%s" }\npcm.!default { type plug slave.pcm { type paced folder "%s" } }\nctl.!default { type null }\n' % (paced, folder))
         env.update(ALSA_CONFIG_PATH=conf, SDL_AUDIO_DRIVER="alsa")

@@ -59,7 +59,8 @@ knows their layout for both sizes. So, if step 1 holds: one loader for all, with
      compared on a real graphics card: no pixel differs from the 32-bit program with OpenGL, nor in the six runs with Vulkan. Not tried: its sound, playing by hand.
      Visual C++'s check of the stack found what had gone unnoticed on Linux: four functions of the AI gave `fn_p_stEvalTree` an `int[4]` for a `tdstGetSetParam_`, which is larger
      in 64 bits. AddressSanitizer on Linux x86_64 (61 levels, 600 pictures each) finds these and, now that they are fixed, nothing else.
-   - [ ] aarch64
+   - [ ] aarch64 (since 2027-01-01, a small ARM machine with Debian 13 and an SDL 3.4 of its own): builds, the arithmetic is retail's in all 89 functions, and 300 pictures of
+     `wood_50` are equal to those of Linux x86_64 in every pixel. Nothing had to change in the sources, only `-fsigned-char`. All levels: running
    The arithmetic (`tools/mathtest.py`, `tools/lnxmath.py`, 2027-01-01): 0 of 89 functions differ from retail, in the 32-bit and in the 64-bit programs for Windows and Linux
 
 If step 1 explains too little, the loaders are written by hand as in Rayman 2.

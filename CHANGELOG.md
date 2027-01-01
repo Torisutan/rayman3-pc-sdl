@@ -1,5 +1,10 @@
 # Changelog
 
+## Not released yet
+
+- The game no longer ends at the start when the folder `videos` or the video of the start is missing; the original does ([BUGS.md](docs/BUGS.md), 122).
+- 64-bit programs for Windows and Linux can be built from the source.
+
 ## v0.1.0 (2027-01-01)
 
 The first release: Rayman 3: Hoodlum Havoc (PC, 2003) with a current engine, 32 bits, for Windows and Linux. It plays the data of your own copy of
