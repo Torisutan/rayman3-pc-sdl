@@ -38,7 +38,10 @@ def libraries(env, bits=32):
     root, triplet = ("vcpkg", "x86-windows-static") if bits == 32 else ("vcpkg64", "x64-windows-static")
     done, wanted = os.path.join(ROOT, "build", root, "done.json"), "".join(open(os.path.join(ROOT, *x)).read() for x in (("vcpkg.json",), ("ports", "ffmpeg", "portfile.cmake"), ("ports", "ffmpeg", "vcpkg.json")))
     if not os.path.exists(done) or open(done).read() != wanted:
-        p = subprocess.run([os.path.join(env["VSINSTALLDIR"], "VC", "vcpkg", "vcpkg.exe"), "install", "--triplet", triplet, "--x-install-root=build/" + root],
+        vcpkg = os.path.join(env["VSINSTALLDIR"], "VC", "vcpkg", "vcpkg.exe")
+        if not os.path.exists(vcpkg):       # not chosen when Visual Studio was installed: one of its own
+            vcpkg = os.path.join(os.environ.get("VCPKG_INSTALLATION_ROOT", "C:/vcpkg"), "vcpkg.exe")
+        p = subprocess.run([vcpkg, "install", "--triplet", triplet, "--x-install-root=build/" + root],
                            cwd=ROOT, env=env, capture_output=True, text=True, errors="replace")
         if p.returncode:
             sys.exit(p.stdout[-3000:] + p.stderr)

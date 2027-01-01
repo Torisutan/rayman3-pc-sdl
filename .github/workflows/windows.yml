@@ -1,0 +1,82 @@
+# Windows zips (tools/win/package.py), 32 and 64 bits. No game data, so nothing is played here: the program of the zip is started without a game
+# and has to say so (exit code 10, RM3/exitcode.h).
+name: windows
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths-ignore: ['docs/**', '**.md']
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { bits: 32, name: release, libraries: vcpkg }
+          - { bits: 64, name: x64release, libraries: vcpkg64 }
+    defaults:
+      run:
+        shell: bash
+    env:
+      R3_JOBS: 4
+      PYTHONUTF8: 1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Version
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            v=${GITHUB_REF_NAME#v}
+          else        # as in linux.yml
+            v=$(git describe --tags --long --match 'v[0-9]*' 2>/dev/null | sed 's/^v//; s/-\([0-9]*\)-\(g[0-9a-f]*\)$/+git\1.\2/')
+            [ -n "$v" ] || v=0.0.0+git$(git rev-list --count HEAD).g$(git rev-parse --short HEAD)
+          fi
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+          echo "version $v"
+
+      - name: Vulkan SDK
+        env:
+          VULKAN_VERSION: 1.4.370.0
+          VULKAN_SHA256: 05b984f7279c82b5e4cee9db326ade1f759230fa07a37f5f1f486f158f3a4102
+        run: |
+          curl -fsSL --retry 5 -o "$RUNNER_TEMP/vulkan.exe" "https://sdk.lunarg.com/sdk/download/$VULKAN_VERSION/windows/vulkansdk-windows-X64-$VULKAN_VERSION.exe"
+          echo "$VULKAN_SHA256 *$RUNNER_TEMP/vulkan.exe" | sed 's/\\/\//g' | sha256sum -c -
+          "$RUNNER_TEMP/vulkan.exe" --root 'C:\VulkanSDK' --accept-licenses --default-answer --confirm-command install
+          ls /c/VulkanSDK/Bin/glslc.exe
+          echo 'VULKAN_SDK=C:\VulkanSDK' >> "$GITHUB_ENV"
+
+      - uses: actions/cache@v5
+        with:
+          path: build/${{ matrix.libraries }}
+          key: ${{ matrix.libraries }}-${{ runner.os }}-${{ hashFiles('vcpkg.json', 'ports/**') }}
+
+      - name: Build and package
+        run: |
+          python -I tools/win/package.py "$VERSION" ${{ matrix.name }} || { tail -n 60 build/${{ matrix.name }}/build.log; exit 1; }
+          ls -l dist
+
+      - name: Start without a game
+        run: |
+          python -I -m zipfile -e dist/*.zip "$RUNNER_TEMP/game"
+          code=0; RAYMAN3_GAME_DIR='C:\nowhere' SDL_VIDEO_DRIVER=dummy timeout 60 "$RUNNER_TEMP/game/Rayman3.exe" || code=$?
+          echo "exit code $code"; [ $code = 10 ]
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: rayman3-pc-sdl-${{ env.VERSION }}-win${{ matrix.bits }}
+          if-no-files-found: error
+          path: dist/*.zip

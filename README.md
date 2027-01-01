@@ -1,5 +1,7 @@
 # rayman3-pc-sdl
 
+<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 A portable engine for **Rayman 3: Hoodlum Havoc** (PC, 2003), built from the decompiled source of
 [rayman3-pc-decomp](https://github.com/Torisutan/rayman3-pc-decomp). It builds with current compilers and replaces DirectX, Bink and the rest of the
 old Windows parts with SDL3, FFmpeg and own renderers. The original engine structure (modules, names, data structures, coding style) is kept.
@@ -25,7 +27,9 @@ From the [releases](https://github.com/Torisutan/rayman3-pc-sdl/releases/latest)
 - **Windows 10 or later:** `rayman3-pc-sdl-v...-win32.zip`, unpack it into a folder of its own and start `Rayman3.exe`.
 - **Linux:** `rayman3-pc-sdl-...-i686.AppImage` (make it executable), or the folder `...-linux-i686.tar.xz` (start `AppRun`), or the `.deb` (`i386`, Ubuntu 26.04
   or later). They are 32-bit programs and need the 32-bit glibc (2.35 or newer), graphics driver and window and audio libraries of the system.
-- **RecompLauncher:** add this repository there.
+- **RecompLauncher:** every download carries the file it needs (`recomplauncher.json`): it asks for your installed game folder (the one that holds `Gamedatabin`), sets the
+  renderer, and keeps settings and saved games in its own folder for the game. Until the game is listed there: unpack the download, then in the launcher Settings > Developers,
+  turn on Developer tools, "Add a build", and pick that folder.
 
 **Done:**
 

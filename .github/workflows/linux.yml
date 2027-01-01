@@ -58,7 +58,7 @@ jobs:
             libxi-dev:${{ matrix.deb }} libxfixes-dev:${{ matrix.deb }} libxrandr-dev:${{ matrix.deb }} libxss-dev:${{ matrix.deb }} libxtst-dev:${{ matrix.deb }} libwayland-dev:${{ matrix.deb }} libxkbcommon-dev:${{ matrix.deb }} \
             libdecor-0-dev:${{ matrix.deb }} libegl-dev:${{ matrix.deb }} libgl-dev:${{ matrix.deb }} libgles-dev:${{ matrix.deb }} libdrm-dev:${{ matrix.deb }} libgbm-dev:${{ matrix.deb }} libasound2-dev:${{ matrix.deb }} \
             libpulse-dev:${{ matrix.deb }} libpipewire-0.3-dev:${{ matrix.deb }} libdbus-1-dev:${{ matrix.deb }} libudev-dev:${{ matrix.deb }}
-          curl -fsSL -o /tmp/shaderc.deb "$SHADERC_URL"
+          curl -fsSL --retry 5 --retry-all-errors -o /tmp/shaderc.deb "$SHADERC_URL"
           echo "$SHADERC_SHA256  /tmp/shaderc.deb" | sha256sum -c -
           dpkg-deb -x /tmp/shaderc.deb /opt/shaderc
           ln -s /opt/shaderc/usr/bin/glslc /usr/local/bin/glslc
@@ -87,7 +87,7 @@ jobs:
           PKG_CONFIG_LIBDIR: /usr/lib/${{ matrix.lib }}/pkgconfig:/usr/share/pkgconfig
         run: |
           mkdir -p build
-          curl -fsSL -o build/sdl3.tar.gz https://github.com/libsdl-org/SDL/releases/download/release-$SDL3_VERSION/SDL3-$SDL3_VERSION.tar.gz
+          curl -fsSL --retry 5 --retry-all-errors -o build/sdl3.tar.gz https://github.com/libsdl-org/SDL/releases/download/release-$SDL3_VERSION/SDL3-$SDL3_VERSION.tar.gz
           echo "$SDL3_SHA256  build/sdl3.tar.gz" | sha256sum -c -
           tar xzf build/sdl3.tar.gz -C build
           cmake -S build/SDL3-$SDL3_VERSION -B build/sdl3-build -G Ninja ${{ matrix.toolchain }} -DCMAKE_BUILD_TYPE=Release \
@@ -107,8 +107,8 @@ jobs:
       - name: AppImage tools
         if: matrix.kind == 'appimage'
         run: |
-          curl -fsSL -o build/appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
-          curl -fsSL -o build/runtime https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-${{ matrix.arch }}
+          curl -fsSL --retry 5 --retry-all-errors -o build/appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          curl -fsSL --retry 5 --retry-all-errors -o build/runtime https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-${{ matrix.arch }}
           chmod +x build/appimagetool
 
       - name: Package
