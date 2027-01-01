@@ -21,8 +21,8 @@ Boxes are ticked only when the item's proof has run. Findings and next steps go 
   possible. `tools/ref/same.py` shows whose machine code a change touches: for names and headers none may.
 - Bugs of the original engine are fixed, each with `/* FIX(BUGS.md#n) */` and a row in [BUGS.md](BUGS.md). A fix that changes what the
   player sees waits until it can be compared in the running game.
-- Errors of the decompilation go into [DECOMP_ERRORS.md](DECOMP_ERRORS.md), other departures from retail into `docs/DEVIATIONS.md` (made
-  with its first entry). One concern per commit.
+- Errors of the decompilation go into [DECOMP_ERRORS.md](DECOMP_ERRORS.md), other departures from retail into
+  [DEVIATIONS.md](DEVIATIONS.md). One concern per commit.
 
 ## Conventions
 
@@ -202,7 +202,9 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
 - [x] packages for Linux (2027-01-01): `tools/linux/package.sh`, built by `.github/workflows/linux.yml`; icon by `tools/make_icon.py`. The AppImage of the first run reaches the title screen in WSL (software OpenGL)
 - [x] first release, v0.1.0 (2027-01-01): entry in `.recomp.json` under `launchers`, status
       `released`; `python -I tools/screenshots.py` for the pictures of the README
-- [ ] widescreen, high frame rates by interpolation, port options
+- [x] widescreen (2027-01-01): [DEVIATIONS.md](DEVIATIONS.md). Seen at 16:9, 21:9 and 32:9 in a few scenes; 4:3 compared with v0.1.1 in all levels. Open: score and life bar at the
+      outer edges, photos in the album, effects over the whole screen (water, heat), a menu for the size
+- [ ] high frame rates by interpolation, port options
 
 ## State
 

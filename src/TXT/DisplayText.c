@@ -16,6 +16,7 @@
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DrawMat.h"
 #include "GLI/material.h"
+#include "GLI/Area2D.h"
 
 float TXT_g_CurrentHeightRatio = 1.0f;
 float TXT_g_CurrentWidthRatio = 1.0f;
@@ -332,7 +333,7 @@ void TXT_vAffiche(struct GLD_tdstViewportAttributes_* p_stVpt, float fFrameLengh
                         g_bCanResize2DSpriteWithPercentAccordingToViewportRatio = 0;
                     else
                         g_bCanResize2DSpriteWithPercentAccordingToViewportRatio = 1;
-                    x1.xX = p->a3_Pos[0] * (float)p_stVpt->dwWidth * 0.001f;
+                    x1.xX = p->a3_Pos[0] * (float)GLI_fn_ulGet2DWidth(p_stVpt->dwWidth) * 0.001f;
                     x1.xY = p->a3_Pos[1] * (float)p_stVpt->dwHeight * 0.001f;
                     TXT_g_StringExtents[2] = x1.xX;
                     TXT_g_StringExtents[0] = x1.xX;
@@ -344,9 +345,9 @@ void TXT_vAffiche(struct GLD_tdstViewportAttributes_* p_stVpt, float fFrameLengh
                     TXT_g_GettingExtents = 0;
                     TXT_vReinitStates();
 
-                    x1.xX = MTH_M_xSub(TXT_g_StringExtents[0] * 100.0f / (float)p_stVpt->dwWidth, 1.0f);
+                    x1.xX = MTH_M_xSub(TXT_g_StringExtents[0] * 100.0f / (float)GLI_fn_ulGet2DWidth(p_stVpt->dwWidth), 1.0f);
                     x1.xY = MTH_M_xSub(TXT_g_StringExtents[1] * 100.0f / (float)p_stVpt->dwHeight, 1.0f);
-                    x2.xX = MTH_M_xAdd(TXT_g_StringExtents[2] * 100.0f / (float)p_stVpt->dwWidth, 1.0f);
+                    x2.xX = MTH_M_xAdd(TXT_g_StringExtents[2] * 100.0f / (float)GLI_fn_ulGet2DWidth(p_stVpt->dwWidth), 1.0f);
                     x2.xY = MTH_M_xAdd(TXT_g_StringExtents[3] * 100.0f / (float)p_stVpt->dwHeight, 1.0f);
                     GLI_vDisplayFrame(&x1, &x2, MTH_M_xMul(p->ucTransparency, 0.7f), p_stVpt);
                     g_GLI_bForceAAAColor = 1;
@@ -451,7 +452,7 @@ float fn_fDrawAChar(float fX, float fY, unsigned char cChar)
     fV *= g_fOOTexHeight;
     fWidth = g_fCurrentSizeFontW * (float)stDefC.uwW;
     fHeight = g_fCurrentSizeFontH * (float)stDefC.uwH;
-    fWidth = TXT_g_CurrentWidthRatio * (fWidth * (0.0015625f * (float)g_p_stVpt->dwWidth));
+    fWidth = TXT_g_CurrentWidthRatio * (fWidth * (0.0015625f * (float)GLI_fn_ulGet2DWidth(g_p_stVpt->dwWidth)));
     fHeight = TXT_g_CurrentHeightRatio * (fHeight * (0.0020833f * (float)g_p_stVpt->dwHeight));
 
     if (!g_ucPreviousChar)
@@ -465,6 +466,8 @@ float fn_fDrawAChar(float fX, float fY, unsigned char cChar)
 
     if (!TXT_g_GettingExtents)
     {
+        float fLeft = (float)GLI_fn_lGet2DLeft(g_p_stVpt->dwWidth);
+
         if (TXT_g_WeirdThing)
         {
             dx1 = FLOAT_RANGED_RANDOM(-0.7f * fWidth, 0.0f);
@@ -476,13 +479,13 @@ float fn_fDrawAChar(float fX, float fY, unsigned char cChar)
             GLI_vSetGlobalAlpha(FLOAT_RANGED_RANDOM(80.0f, 200.0f));
             GLI_vSetMaterialStatesOfSortedElement();
 
-            GLI_vDraw2DSpriteWithUVWithOptimization(g_p_stVpt, fX + dx1, fX + fWidth + dx2, fY + dy1, fY + fHeight + dy2, fUorigin + fU, fUorigin, 1.0f - (fVorigin + fV), 1.0f - fVorigin, g_hMaterialForText);
+            GLI_vDraw2DSpriteWithUVWithOptimization(g_p_stVpt, fX + dx1 + fLeft, fX + fWidth + dx2 + fLeft, fY + dy1, fY + fHeight + dy2, fUorigin + fU, fUorigin, 1.0f - (fVorigin + fV), 1.0f - fVorigin, g_hMaterialForText);
 
             GLI_vSetGlobalAlpha(alphaval);
         }
         else
         {
-            GLI_vDraw2DSpriteWithUVWithOptimization(g_p_stVpt, fX, fX + fWidth, fY, fY + fHeight, fUorigin + fU, fUorigin, 1.0f - (fVorigin + fV), 1.0f - fVorigin, g_hMaterialForText);
+            GLI_vDraw2DSpriteWithUVWithOptimization(g_p_stVpt, fX + fLeft, fX + fWidth + fLeft, fY, fY + fHeight, fUorigin + fU, fUorigin, 1.0f - (fVorigin + fV), 1.0f - fVorigin, g_hMaterialForText);
         }
     }
     else
@@ -701,7 +704,7 @@ float TXT_fn_fGetCharPixelWidth(unsigned char cChar, unsigned char ucFont, float
         return 16.0f;
 
     fCharWidth = (float)g_ListOfFonts[ucFont].TabOfCharacter[cChar].uwW;
-    fScreenWidth = (float)((struct GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth * 0.0015625f;
+    fScreenWidth = (float)GLI_fn_ulGet2DWidth(((struct GLD_tdstViewportAttributes_*)g_p_stVpt)->dwWidth) * 0.0015625f;
     return fCharWidth * fScreenWidth * TXT_g_CurrentWidthRatio * fSizeW;
 }
 
@@ -869,7 +872,7 @@ void TXT_vDrawString(struct GLD_tdstViewportAttributes_* p_stVpt, struct _JFFTXT
 
     TXT_g_CurrentWidthRatio = 1.0f;
     TXT_g_CurrentHeightRatio = 1.0f;
-    fRatioVpt = (float)p_stVpt->dwHeight / (float)p_stVpt->dwWidth;
+    fRatioVpt = (float)p_stVpt->dwHeight / (float)GLI_fn_ulGet2DWidth(p_stVpt->dwWidth);
     if (fRatioVpt > 0.75f)
     {
         TXT_g_CurrentHeightRatio = 0.75f / fRatioVpt;
@@ -925,7 +928,7 @@ void TXT_vDrawString(struct GLD_tdstViewportAttributes_* p_stVpt, struct _JFFTXT
             g_szTmpStringToDisplay[L] = 0;
             szString = pDest;
 
-            fX = p->a3_Pos[0] * (float)p_stVpt->dwWidth * (1.0f / 1000.0f);
+            fX = p->a3_Pos[0] * (float)GLI_fn_ulGet2DWidth(p_stVpt->dwWidth) * (1.0f / 1000.0f);
 
             if (g_szTmpStringToDisplay[0] == '\\')
             {
@@ -983,7 +986,7 @@ void TXT_GetBoundingBox2(struct GLD_tdstViewportAttributes_* p_stVpt, unsigned c
         TXT_g_CurrentWidthRatio = 1.0f;
         TXT_g_CurrentHeightRatio = 1.0f;
         g_p_stVpt = p_stVpt;
-        fRatioVpt = (float)p_stVpt->dwHeight / (float)p_stVpt->dwWidth;
+        fRatioVpt = (float)p_stVpt->dwHeight / (float)GLI_fn_ulGet2DWidth(p_stVpt->dwWidth);
         if (fRatioVpt > 0.75f)
         {
             TXT_g_CurrentHeightRatio = 0.75f / fRatioVpt;
@@ -1004,13 +1007,13 @@ void TXT_GetBoundingBox2(struct GLD_tdstViewportAttributes_* p_stVpt, unsigned c
                 switch (String[2])
                 {
                 case 'c':
-                    *x1 = (int)((float)XPosText - 50.0f * W / (float)p_stVpt->dwWidth);
+                    *x1 = (int)((float)XPosText - 50.0f * W / (float)GLI_fn_ulGet2DWidth(p_stVpt->dwWidth));
                     break;
                 case 'l':
                     *x1 = XPosText;
                     break;
                 case 'r':
-                    *x1 = (int)((float)XPosText - 100.0f * W / (float)p_stVpt->dwWidth);
+                    *x1 = (int)((float)XPosText - 100.0f * W / (float)GLI_fn_ulGet2DWidth(p_stVpt->dwWidth));
                     break;
                 }
                 break;
@@ -1019,7 +1022,7 @@ void TXT_GetBoundingBox2(struct GLD_tdstViewportAttributes_* p_stVpt, unsigned c
 
         *y2 = YPosText;
         *y1f = (int)((float)*y2 - 100.0f * H / (float)p_stVpt->dwHeight);
-        *x2 = (int)((float)*x1 + 100.0f * W / (float)p_stVpt->dwWidth);
+        *x2 = (int)((float)*x1 + 100.0f * W / (float)GLI_fn_ulGet2DWidth(p_stVpt->dwWidth));
     }
 }
 

@@ -20,6 +20,7 @@
 #include "GAM/specif/PC/DrawSem.h"
 #include "DPT.h"
 #include "FIL.h"
+#include "GLI/Area2D.h"
 
 
 #define C_lVolumeUnit        206       /* for one unit of the sound options */
@@ -84,6 +85,8 @@ void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound,
     GLD_bGetViewportAttributes(0, 0, &stViewAttrib);
     /* the videos have half the width */
     fRatio = (float)((double)stViewAttrib.dwWidth / (double)(gs_p_stVideo->ulWidth * 2));
+    if (gs_p_stVideo->ulHeight * fRatio > (float)stViewAttrib.dwHeight)         /* a screen wider than the video */
+        fRatio = (float)stViewAttrib.dwHeight / (float)gs_p_stVideo->ulHeight;
     ulWidth = (unsigned int)(MTH_tdllInteger)(gs_p_stVideo->ulWidth * fRatio * 2.0f);
     ulHeight = (unsigned int)(MTH_tdllInteger)(gs_p_stVideo->ulHeight * fRatio);
     gs_stVideoRect.ulTop = (stViewAttrib.dwHeight - ulHeight) / 2;

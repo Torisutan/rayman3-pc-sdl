@@ -30,6 +30,7 @@
 #include "GLI/Specif/PC_WaterEffect.h"
 #include "GLI/Specif/PC_Device.h"
 #include "AI/AIGame/AI_URL.h"
+#include "GLI/Area2D.h"
 
 #define CHEAT_CODE_DELTA_TIME	1
 #define CHEAT_CODE_INVERT_PAD	2
@@ -2415,9 +2416,9 @@ struct tdstNodeInterpret_* fn_p_stAGOProcedure(struct HIE_tdstSuperObject_* p_Su
 		fRate = lBottom * 0.001f;
 		lBottom = (int)(g_stEngineStructure.a_stFixViewportAttr[0].dwTopInPix + g_stEngineStructure.a_stFixViewportAttr[0].dwHeight  *fRate);
 		fRate = lLeft * 0.001f;
-		lLeft = (int)(g_stEngineStructure.a_stFixViewportAttr[0].dwLeftInPix + g_stEngineStructure.a_stFixViewportAttr[0].dwWidth  *fRate);
+		lLeft = (int)(g_stEngineStructure.a_stFixViewportAttr[0].dwLeftInPix + GLI_fn_lGet2DLeft(g_stEngineStructure.a_stFixViewportAttr[0].dwWidth) + GLI_fn_ulGet2DWidth(g_stEngineStructure.a_stFixViewportAttr[0].dwWidth) * fRate);
 		fRate = M_GetSetParam_lValue(&stParam) * 0.001f;
-		lRight = (int)(g_stEngineStructure.a_stFixViewportAttr[0].dwLeftInPix + g_stEngineStructure.a_stFixViewportAttr[0].dwWidth * fRate);
+		lRight = (int)(g_stEngineStructure.a_stFixViewportAttr[0].dwLeftInPix + GLI_fn_lGet2DLeft(g_stEngineStructure.a_stFixViewportAttr[0].dwWidth) + GLI_fn_ulGet2DWidth(g_stEngineStructure.a_stFixViewportAttr[0].dwWidth) * fRate);
 		AGO_g_iIndexOfClippedSprite = NumeroVp;
 		GAM_fn_vSetFixClippingCoordinates(lTop, lLeft, lBottom, lRight);
 		return p_stTree;

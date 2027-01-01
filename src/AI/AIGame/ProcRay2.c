@@ -22,6 +22,7 @@
 #include "AI/AIGame/Specif/AITools.h"
 #include "POS.h"
 #include "RAY/Specif/PC_Light.h"
+#include "GLI/Area2D.h"
 
 tdstExtendDatas4Ray stExtendDatas4Ray;
 
@@ -766,8 +767,8 @@ struct tdstNodeInterpret_ *fn_p_stSPOSuperimpoed(struct HIE_tdstSuperObject_ *p_
 			lTop = (int)(fRate * fSize + fPos);
 			fRate = (float)lBottom * (1.0f / 1000.0f);
 			lBottom = (int)(fRate * fSize + fPos);
-			fSize = (float)g_stEngineStructure.a_stFixViewportAttr[4].dwWidth;
-			fPos = (float)g_stEngineStructure.a_stFixViewportAttr[4].dwLeftInPix;
+			fSize = (float)GLI_fn_ulGet2DWidth(g_stEngineStructure.a_stFixViewportAttr[4].dwWidth);
+			fPos = (float)(g_stEngineStructure.a_stFixViewportAttr[4].dwLeftInPix + GLI_fn_lGet2DLeft(g_stEngineStructure.a_stFixViewportAttr[4].dwWidth));
 			fRate = (float)lLeft * (1.0f / 1000.0f);
 			lLeft = (int)(fRate * fSize + fPos);
 			fRate = (float)lRight * (1.0f / 1000.0f);
@@ -1025,7 +1026,7 @@ struct tdstNodeInterpret_* fn_p_stFixePositionFade(struct HIE_tdstSuperObject_* 
 
     MTH3D_M_vCopyVector(&hMatrix->stTransformMatrix.stCol_3, &stVertex);
     hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
-    xX = (float)g_stEngineStructure.a_stFixViewportAttr[0].dwWidth * (1.0f / 640.0f);
+    xX = (float)GLI_fn_ulGet2DWidth(g_stEngineStructure.a_stFixViewportAttr[0].dwWidth) * (1.0f / 640.0f);
     stScale.xX = xX;
     stScale.xY = 1.0f;
     stScale.xZ = xX;

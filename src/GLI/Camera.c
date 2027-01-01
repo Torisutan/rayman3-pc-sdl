@@ -7,6 +7,7 @@
 #include "AI.h"
 #include "GLI/Specif/PC_LinearOp.h"
 #include "COL/CsSphElt.h"
+#include "GLI/Area2D.h"
 
 
 static struct GLI_tdstCamera_ *p_stCamAntiBug;
@@ -67,7 +68,7 @@ void GLI_vGet3DVertexFromScreenPos(struct GLD_tdstViewportAttributes_ *p_stVpt, 
     struct GLI_tdstCamera_ *p_stCam;
     MTH_tdxReal xWidth, xRatio, xScreen, xInvDepth;
 
-    xWidth = (float)p_stVpt->dwWidth;
+    xWidth = (float)GLI_fn_ulGet2DWidth(p_stVpt->dwWidth);
     xRatio = xWidth * (1.0f / 640.0f);
     stScreen.xX = xX * 640.0f;
     stScreen.xY = xY * 480.0f;
@@ -147,6 +148,8 @@ void GLI_xAdjustCameraToViewport2 ( struct GLD_tdstDeviceAttributes_ *p_stDev,
             xPos = MTH_M_xLongToReal((int)(p_stVpt->dwClipRightInPix - p_stVpt->iOffsetPosX - p_stVpt->dwWidth / 2));
             if (xVptRatio >= 0.75f)
                 xDist = (float)((float)(p_stVpt->dwWidth / 2) / tan(MTH_M_xMul(p_stCam->xAlphaX, MTH_C_Inv2)));
+            else if (GLI_fn_ulGet2DWidth(p_stVpt->dwWidth) != p_stVpt->dwWidth)      /* the original widens the angle: wrong planes from 32:9 */
+                xDist = MTH_M_xDiv(MTH_M_xLongToReal(p_stVpt->dwWidth / 2), tan(MTH_M_xMul(p_stCam->xAlphaX, MTH_C_Inv2)) * MTH_M_xDiv(0.75f, xVptRatio));
             else
                 xDist = MTH_M_xDiv(MTH_M_xLongToReal(p_stVpt->dwWidth / 2), tan(MTH_M_xMul(MTH_M_xMul(MTH_M_xDiv(0.75f, xVptRatio), p_stCam->xAlphaX), MTH_C_Inv2)));
             xNorm = MTH_M_xSqrAddSqr(xPos, xDist);

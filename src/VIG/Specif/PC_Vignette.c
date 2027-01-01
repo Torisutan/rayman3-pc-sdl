@@ -22,6 +22,8 @@
 #include "GLI/DevVpt.h"
 #include "GAM/specif/PC/DrawSem.h"
 #include "RM3/exitcode.h"
+#include "GLI/Area2D.h"
+#include "GLI/Specif/PC_Device.h"
 
 
 static char *VIG_fn_szFindText(char *p_szString, char *p_szSearched);
@@ -85,6 +87,17 @@ void __cdecl VIG_fn_vRefreshActualVignette(void)
         VIG_fn_vDisplayVignette(0);
 }
 
+/* in the area of the 2D display, and black beside it where the screen is wider */
+static void fn_vDrawVignette(struct GLD_tdstViewportAttributes_ *p_stViewAttrib)
+{
+    int lLeft = GLI_fn_lGet2DLeft(p_stViewAttrib->dwWidth);
+
+    if (lLeft > 0)
+        GLI_vClearDevice(FALSE, TRUE, 0);
+    GLI_g_p_stDriver->vDrawPicture(VIG_g_stActualVignette.p_stPicture, p_stViewAttrib->dwClipLeftInPix + lLeft, p_stViewAttrib->dwClipTopInPix,
+        p_stViewAttrib->dwClipRightInPix - lLeft, p_stViewAttrib->dwClipBottomInPix);
+}
+
 void __cdecl VIG_fn_vDisplayVignette(ACP_tdxBool bFade)
 {
     struct GLD_tdstViewportAttributes_ stViewAttrib;
@@ -96,7 +109,7 @@ void __cdecl VIG_fn_vDisplayVignette(ACP_tdxBool bFade)
         GAM_fn_vWaitDrawSemaphore(GLI_PC_g_hOverlaySemaphore);
         GLD_bGetViewportAttributes(VIG_g_hGLDDevice, VIG_g_hGLDViewport, &stViewAttrib);
         if (VIG_g_stActualVignette.p_stPicture != NULL)
-            GLI_g_p_stDriver->vDrawPicture(VIG_g_stActualVignette.p_stPicture, stViewAttrib.dwClipLeftInPix, stViewAttrib.dwClipTopInPix, stViewAttrib.dwClipRightInPix, stViewAttrib.dwClipBottomInPix);
+            fn_vDrawVignette(&stViewAttrib);
         GAM_fn_vReleaseDrawSemaphore(GLI_PC_g_hOverlaySemaphore);
         if (bFade)
             GLI_fn_vDoCompleteFadeIn(4);
@@ -121,7 +134,7 @@ void __cdecl GLI_RefreshUiSurfaceUnsynchronized(void)
 
     GLD_bGetViewportAttributes(VIG_g_hGLDDevice, VIG_g_hGLDViewport, &stViewAttrib);
     if (VIG_g_stActualVignette.p_stPicture != NULL)
-        GLI_g_p_stDriver->vDrawPicture(VIG_g_stActualVignette.p_stPicture, stViewAttrib.dwClipLeftInPix, stViewAttrib.dwClipTopInPix, stViewAttrib.dwClipRightInPix, stViewAttrib.dwClipBottomInPix);
+        fn_vDrawVignette(&stViewAttrib);
 }
 
 void __cdecl VIG_fn_vSetPointToMemoryBuffer(int lX, int lY, MTH_tdxReal *a_xColor)

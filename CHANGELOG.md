@@ -3,6 +3,7 @@
 ## Not released yet
 
 - Packages for 64-bit ARM (Linux): AppImage, folder and `.deb`.
+- Widescreen: menus, texts, score and life bar keep their shape in the middle of a screen wider than 4:3, and videos are no longer cut off ([DEVIATIONS.md](docs/DEVIATIONS.md)). The size is the line `Gli_Mode` in `Ubi.ini`, for example `Gli_Mode=0 - 1920 x 1080 x 32`; the game has no menu for it yet.
 
 ## v0.1.1 (2027-01-01)
 

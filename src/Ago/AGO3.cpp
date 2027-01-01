@@ -18,6 +18,7 @@ extern "C" {
 #include "GLI/Specif/u_draw.h"
 }
 #include "ago/AGO3.h"
+#include "GLI/Area2D.h"
 
 inline void* operator new(size_t, void* p)
 {
@@ -2966,7 +2967,7 @@ void AGO3_DigitalScoreDisplay::SetSizes(float fContainerWidthPercentage)
     float fDeviceHeight;
     GLD_tdstDeviceAttributes_ stDeviceAttr;
     GLD_bGetDeviceAttributes(g_stEngineStructure.hGLDDevice, &stDeviceAttr);
-    fDeviceWidth = (float)stDeviceAttr.dwWidth;
+    fDeviceWidth = (float)GLI_fn_ulGet2DWidth(stDeviceAttr.dwWidth);
     fDeviceHeight = (float)stDeviceAttr.dwHeight;
     if (fDeviceHeight != 0.0f)
         fRatio = fDeviceWidth / fDeviceHeight;
@@ -4143,11 +4144,11 @@ void AGO3_Transition::DisplayLoadingMessage(GLD_tdstViewportAttributes_* hVp)
             g_p_stVpt = hVp;
             TXT_vReinitStates();
             TXT_fn_fComputePixelLengthOfString(m_szLoadingMessage, &fMessageLenght, &fHeight);
-            fMessageLenght = 100.0f * (fMessageLenght / (float)hVp->dwWidth);
+            fMessageLenght = 100.0f * (fMessageLenght / (float)GLI_fn_ulGet2DWidth(hVp->dwWidth));
             fHeight = 100.0f * (fHeight / (float)hVp->dwHeight);
             fMessageLenght *= 10.0f;
             TXT_fn_fComputePixelLengthOfString(m_szThreeDots, &fThreeDotsLength, &fHeight);
-            fThreeDotsLength = 100.0f * (fThreeDotsLength / (float)hVp->dwWidth);
+            fThreeDotsLength = 100.0f * (fThreeDotsLength / (float)GLI_fn_ulGet2DWidth(hVp->dwWidth));
             fHeight = 100.0f * (fHeight / (float)hVp->dwHeight);
             g_p_stVpt = 0;
             fThreeDotsLength *= 10.0f;

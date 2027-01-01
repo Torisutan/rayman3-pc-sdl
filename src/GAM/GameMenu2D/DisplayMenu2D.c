@@ -11,6 +11,7 @@
 #include "ago.h"
 #include "GLI/Specif/mater_st.h"
 #include "GAM/SnapShot.h"
+#include "GLI/Area2D.h"
 
 
 #define M2D_C_ulTextColor     0xFFF5E9CF
@@ -83,28 +84,44 @@ struct tdstMenu2DPages_ aMenu2DPages[35];
 void fn_vGetTextSizeInPercent(char* szText, float* p_fWidth, float* p_fHeight)
 {
     TXT_fn_fComputePixelLengthOfString(szText, p_fWidth, p_fHeight);
-    *p_fWidth = 100.0f * (*p_fWidth / (float)g_p_stVpt->dwWidth);
+    *p_fWidth = 100.0f * (*p_fWidth / (float)GLI_fn_ulGet2DWidth(g_p_stVpt->dwWidth));
     *p_fHeight = 100.0f * (*p_fHeight / (float)g_p_stVpt->dwHeight);
+}
+
+/* the menu's picture, and black beside it where the screen is wider */
+static void fn_vDrawMenuPicture(void)
+{
+    float fLeft = (float)GLI_fn_lGet2DLeft(g_p_stVpt->dwWidth);
+
+    GLI_g_bPictureIn2DArea = TRUE;
+    GLI_vDraw2DSpriteWithPercentAndUVs(g_p_stVpt, 0.0f, 0.0f, 100.0f, 100.0f, 0.0f, 1.0f, 0.0f, 1.0f, g_hBGMaterialForMenu2D);
+    GLI_g_bPictureIn2DArea = FALSE;
+    if (fLeft > 0.0f)
+    {
+        GLI_vDraw2DRectangleWithColor(0.0f, fLeft, 0.0f, (float)g_p_stVpt->dwHeight, NULL, 0xFF000000);
+        GLI_vDraw2DRectangleWithColor((float)g_p_stVpt->dwWidth - fLeft, (float)g_p_stVpt->dwWidth, 0.0f, (float)g_p_stVpt->dwHeight, NULL, 0xFF000000);
+    }
 }
 
 void fn_vDrawBackground(void)
 {
     GLI_Material_fn_lSetTextureOp(g_hBGMaterialForMenu2D, 0, GLI_C_ucOperatorOpaque);
     GLI_vSetGlobalAlpha(255.0f);
-    GLI_vDraw2DSpriteWithPercentAndUVs(g_p_stVpt, 0.0f, 0.0f, 100.0f, 100.0f, 0.0f, 1.0f, 0.0f, 1.0f, g_hBGMaterialForMenu2D);
+    fn_vDrawMenuPicture();
 }
 
 void fn_vDrawForeground(void)
 {
     GLI_Material_fn_lSetTextureOp(g_hBGMaterialForMenu2D, 0, GLI_C_ucOperatorTransparent);
     GLI_vSetGlobalAlpha(255.0f);
-    GLI_vDraw2DSpriteWithPercentAndUVs(g_p_stVpt, 0.0f, 0.0f, 100.0f, 100.0f, 0.0f, 1.0f, 0.0f, 1.0f, g_hBGMaterialForMenu2D);
+    fn_vDrawMenuPicture();
 }
 
 void fn_vDrawRectangleWithPercent(float fLeft, float fRight, float fTop, float fBottom, unsigned int ulColor)
 {
     GLI_vSetGlobalAlpha((float)(ulColor >> 24));
-    GLI_vDraw2DRectangleWithColor(fLeft * (float)g_p_stVpt->dwWidth * (1.0f / 100.0f), fRight * (float)g_p_stVpt->dwWidth * (1.0f / 100.0f),
+    GLI_vDraw2DRectangleWithColor(fLeft * (float)GLI_fn_ulGet2DWidth(g_p_stVpt->dwWidth) * (1.0f / 100.0f) + (float)GLI_fn_lGet2DLeft(g_p_stVpt->dwWidth),
+        fRight * (float)GLI_fn_ulGet2DWidth(g_p_stVpt->dwWidth) * (1.0f / 100.0f) + (float)GLI_fn_lGet2DLeft(g_p_stVpt->dwWidth),
         fTop * (float)g_p_stVpt->dwHeight * (1.0f / 100.0f), fBottom * (float)g_p_stVpt->dwHeight * (1.0f / 100.0f), g_hSelectedFrameMaterialForMenu2D, ulColor);
     GLI_vSetGlobalAlpha(255.0f);
 }

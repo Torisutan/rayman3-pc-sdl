@@ -47,7 +47,7 @@ From the [releases](https://github.com/Torisutan/rayman3-pc-sdl/releases/latest)
 
 - 64 bits: the programs for Linux x86_64, Windows x64 and 64-bit ARM (Linux, only from the source so far) show the same pictures as the 32-bit ones in all 61 levels
 
-**Next:** downloads for ARM, widescreen, high frame rates.
+**Next release:** downloads for ARM, widescreen. **After it:** high frame rates.
 
 Little of it has been played by hand so far; most is tested by programs. Plan, findings and state: [docs/PLAN.md](docs/PLAN.md), renderer:
 [docs/RENDERER.md](docs/RENDERER.md), current work and counts: [docs/LOOP.md](docs/LOOP.md), errors of the decompilation:

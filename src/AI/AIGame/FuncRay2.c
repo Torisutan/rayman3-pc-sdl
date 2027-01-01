@@ -23,6 +23,7 @@
 #include "MNC/load/loadarea.h"
 #include "ago.h"
 #include "AI/AIGame/AI_URL.h"
+#include "GLI/Area2D.h"
 
 #define AI_FR2_xNormEpsilon (1.0e-9f)
 #define C_ucTypeNone 255        /* no kind of zone */
@@ -244,7 +245,7 @@ struct tdstNodeInterpret_ *fn_p_stCode4TextAffiche(
                     if(TEXT_gc_ViewportFixed)
                     {
                         struct MTH3D_tdstVector_ stScale;
-                        stScale.xX = g_stEngineStructure.a_stFixViewportAttr[ucViewPortIndex].dwWidth * (1.0f / 640.0f);
+                        stScale.xX = GLI_fn_ulGet2DWidth(g_stEngineStructure.a_stFixViewportAttr[ucViewPortIndex].dwWidth) * (1.0f / 640.0f);
                         stScale.xY = 1.0f;
                         stScale.xZ = g_stEngineStructure.a_stFixViewportAttr[ucViewPortIndex].dwHeight * (1.0f / 480.0f);
                         HIE_fn_SO_vSetSuperimposedFlag(p_SuperObjPersoGenerated);

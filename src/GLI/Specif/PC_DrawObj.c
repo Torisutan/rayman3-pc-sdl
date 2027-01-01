@@ -26,6 +26,7 @@
 #include "ago/AGO_pub.h"
 #include "ago/AGO.h"
 #include "Erm/Specif/ErmBreak.h"
+#include "GLI/Area2D.h"
 
 ACP_tdxBool            GLI_g_a2_bVertexBufferLocked[2];
 int                     GLI_g_lCurrentVertexBuffer;
@@ -1345,11 +1346,18 @@ void GLI_vDrawWorldSemiLookatSpriteWithUVs(struct MTH3D_tdstVector_ *p_stA, stru
 void GLI_vBegin2DSpriteWithPercent(struct GLD_tdstViewportAttributes_ *p_stVpt, MTH_tdxReal *p_xLeft, MTH_tdxReal *p_xTop, MTH_tdxReal *p_xRight, MTH_tdxReal *p_xBottom, ACP_tdxHandleOfMaterial hMaterial)
 {
     MTH_tdxReal xRatio;
+    unsigned int ulWidth = GLI_fn_ulGet2DWidth(p_stVpt->dwWidth);
+    int lLeft = p_stVpt->iOffsetPosX + GLI_fn_lGet2DLeft(p_stVpt->dwWidth);
 
-    xRatio = (float)p_stVpt->dwWidth / (float)p_stVpt->dwHeight * 0.75f;
-    *p_xRight = MTH_M_xMul(MTH_M_xMul(*p_xRight, 0.01f), (float)p_stVpt->dwWidth) + (float)p_stVpt->iOffsetPosX;
+    xRatio = (float)ulWidth / (float)p_stVpt->dwHeight * 0.75f;
+    if (*p_xLeft <= 0.0f && *p_xRight >= 100.0f && !GLI_g_bPictureIn2DArea)
+    {
+        ulWidth = p_stVpt->dwWidth;
+        lLeft = p_stVpt->iOffsetPosX;
+    }
+    *p_xRight = MTH_M_xMul(MTH_M_xMul(*p_xRight, 0.01f), (float)ulWidth) + (float)lLeft;
     *p_xTop = MTH_M_xMul(MTH_M_xMul(*p_xTop, 0.01f), (float)p_stVpt->dwHeight) + (float)p_stVpt->iOffsetPosY;
-    *p_xLeft = MTH_M_xMul(MTH_M_xMul(*p_xLeft, 0.01f), (float)p_stVpt->dwWidth) + (float)p_stVpt->iOffsetPosX;
+    *p_xLeft = MTH_M_xMul(MTH_M_xMul(*p_xLeft, 0.01f), (float)ulWidth) + (float)lLeft;
     *p_xBottom = MTH_M_xMul(MTH_M_xMul(*p_xBottom, 0.01f), (float)p_stVpt->dwHeight) + (float)p_stVpt->iOffsetPosY;
     *p_xTop *= xRatio;
     *p_xBottom *= xRatio;
@@ -1614,7 +1622,7 @@ void GLI_vDisplayLifeBars(void)
     float MaxLife = GLI_g_TheLifeBar.MaxLife, CurrentLife = GLI_g_TheLifeBar.CurrentLife;
     struct GLD_tdstDeviceAttributes_ stDevAttrib;
     struct GLI_tdstScreenVertex_ *p_stVertex;
-    float fWidth, fHeight, fPercentX, fPercentY, fSizeX;
+    float fWidth, fLeft, fHeight, fPercentX, fPercentY, fSizeX;
     float fXLeft, fXRight, fYTop, fYBottom, fYTopNew, fX2, fX3, fX4a, fX4b, fY4a, fY4b;
     float fTexToScreenX, fTexToScreenY, fXtender, fExtendScreenSize;
     float Life_fX4a, Life_fX4b, Life_fY4a, Life_fY4b, Life_fX5a, Life_fX6a, Life_fXCurrent;
@@ -1628,7 +1636,8 @@ void GLI_vDisplayLifeBars(void)
     if (GLI_g_LifeBarIsInit == 0)
         return;
     GLD_bGetDeviceAttributes(g_stEngineStructure.hGLDDevice, &stDevAttrib);
-    fWidth = (float)stDevAttrib.dwWidth;
+    fWidth = (float)GLI_fn_ulGet2DWidth(stDevAttrib.dwWidth);
+    fLeft = (float)GLI_fn_lGet2DLeft(stDevAttrib.dwWidth);
     fHeight = (float)stDevAttrib.dwHeight;
     fPercentX = fWidth * 0.01f;
     fPercentY = fHeight * 0.01f;
@@ -1648,8 +1657,8 @@ void GLI_vDisplayLifeBars(void)
     fTexToScreenY = 20.0f / (LB_MainPart[1] - LB_MainPart[3]) * fPercentY;
     fXRight = GLI_g_TheLifeBar.PosRightX;
     fYBottom = GLI_g_TheLifeBar.PosBottomY;
-    fXLeft = (fXRight - fSizeX) * fPercentX;
-    fXRight *= fPercentX;
+    fXLeft = (fXRight - fSizeX) * fPercentX + fLeft;
+    fXRight = fXRight * fPercentX + fLeft;
     fYTop = (fYBottom - 20.0f) * fPercentY;
     fYBottom *= fPercentY;
     Life_fX4a = (LB_LifePosition[0] - LB_MainPart[0]) * fTexToScreenX + fXLeft;
@@ -1974,7 +1983,7 @@ void GLI_vDisplayBigBossLifeBars(void)
     unsigned int ulColor = GLI_g_BigBossLifeBarIsInit | 0x00FFFFFF;
     struct GLD_tdstDeviceAttributes_ stDevAttrib;
     struct GLI_tdstScreenVertex_ *p_stVertex;
-    float fWidth, fHeight, fPercentX, fPercentY, fSizeX;
+    float fWidth, fLeft, fHeight, fPercentX, fPercentY, fSizeX;
     float fXLeft, fXRight, fYTop, fYBottom, fYTopNew, fX2, fX3, fX4a, fX4b, fY4a, fY4b;
     float fTexToScreenX, fTexToScreenY, fExtendScreenSize;
     float Life_fX4a, Life_fX4b, Life_fY4a, Life_fY4b, Life_fX5a, Life_fX6a, Life_fXCurrent;
@@ -1985,7 +1994,8 @@ void GLI_vDisplayBigBossLifeBars(void)
     if (GLI_g_BigBossLifeBarIsInit == 0)
         return;
     GLD_bGetDeviceAttributes(g_stEngineStructure.hGLDDevice, &stDevAttrib);
-    fWidth = (float)stDevAttrib.dwWidth;
+    fWidth = (float)GLI_fn_ulGet2DWidth(stDevAttrib.dwWidth);
+    fLeft = (float)GLI_fn_lGet2DLeft(stDevAttrib.dwWidth);
     fHeight = (float)stDevAttrib.dwHeight;
     fPercentX = fWidth * 0.01f;
     fPercentY = fHeight * 0.01f;
@@ -2002,7 +2012,7 @@ void GLI_vDisplayBigBossLifeBars(void)
     fSizeX = 20.0f / (fWidth / fHeight) * (LB_MainPart[2] - LB_MainPart[0]) / (LB_MainPart[1] - LB_MainPart[3]);
     fTexToScreenX = fSizeX / (LB_MainPart[2] - LB_MainPart[0]) * fPercentX;
     fTexToScreenY = 20.0f / (LB_MainPart[1] - LB_MainPart[3]) * fPercentY;
-    fXRight = GLI_g_BigBossLifeBar.PosRightX * fPercentX;
+    fXRight = GLI_g_BigBossLifeBar.PosRightX * fPercentX + fLeft;
     fXLeft = fXRight - (BBLB_MainPart[2] - BBLB_MainPart[0]) * fTexToScreenX;
     fYBottom = GLI_g_BigBossLifeBar.PosBottomY * fPercentY;
     fYTop = fYBottom - (BBLB_MainPart[1] - BBLB_MainPart[3]) * fTexToScreenY;
@@ -2010,7 +2020,7 @@ void GLI_vDisplayBigBossLifeBars(void)
     Life_fX4b = (BBLB_LifePosition[2] - BBLB_MainPart[0]) * fTexToScreenX + fXLeft;
     Life_fY4a = (BBLB_MainPart[1] - BBLB_LifePosition[1]) * fTexToScreenY + fYTop;
     Life_fY4b = (BBLB_MainPart[1] - BBLB_LifePosition[3]) * fTexToScreenY + fYTop;
-    fX3 = (100.0f - GLI_g_TheLifeBar.PosRightX) * fPercentX;
+    fX3 = (100.0f - GLI_g_TheLifeBar.PosRightX) * fPercentX + fLeft;
     Life_fX6a = (BBLB_LifePosLeft[0] - BBLB_LowerCorner[0]) * fTexToScreenX + fX3;
     Life_fX5a = (BBLB_BarLeft[2] - BBLB_BarLeft[0]) * fTexToScreenX + Life_fX6a;
     iCurrentIcon = (unsigned int)(int)GLI_g_BigBossLifeBar.CenterIcon;

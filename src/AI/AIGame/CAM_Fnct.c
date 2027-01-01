@@ -10,6 +10,7 @@
 
 #include "GLI.h"
 #include "GLI/Specif/PC_LinearOp.h"
+#include "GLI/Area2D.h"
 
 
 MTH_tdxReal __cdecl CAM_fn_xGetARealParameter
@@ -576,7 +577,7 @@ void fn_vGetViewportCoordinates(struct MTH3D_tdstVector_* pDestination2D, struct
         xRatioY = 1.0f;
         xRatioX = 1.0f;
     }
-    pDestination2D->xX = (stProjected.xX - _p_stViewport->dwLeftInPixForClip) / _p_stViewport->dwWidth * xRatioX * 100.0f;
+    pDestination2D->xX = (stProjected.xX - (_p_stViewport->dwLeftInPixForClip + GLI_fn_lGet2DLeft(_p_stViewport->dwWidth))) / GLI_fn_ulGet2DWidth(_p_stViewport->dwWidth) * xRatioX * 100.0f;
     pDestination2D->xY = (stProjected.xY - _p_stViewport->dwTopInPixForClip) / _p_stViewport->dwHeight * xRatioY * 100.0f;
     pDestination2D->xZ = stProjected.xOoZ;
 }

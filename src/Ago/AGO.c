@@ -22,6 +22,7 @@
 #include "GLI/Specif/PC_Surface.h"
 #include "GLI/Specif/PC_WaterFx.h"
 #include "SND/sound3D.h"
+#include "GLI/Area2D.h"
 
 static __inline void AGO_vCrossProductVector4D(struct MTH4D_tdstVector_* p_stDst, struct MTH4D_tdstVector_* p_stA, struct MTH4D_tdstVector_* p_stB);
 static __inline float AGO_xDotProductVector4D(struct MTH4D_tdstVector_* p_stA, struct MTH4D_tdstVector_* p_stB);
@@ -773,9 +774,9 @@ void AGO_fn_vDisplayBitmaps(struct GLD_tdstViewportAttributes_ *p_stVpt)
         if (g_stTheBitmaps[i].p_stPicture && (g_stTheBitmaps[i].ucDestinationViewport == g_ucCurrentViewport))
         {
             GLI_g_p_stDriver->vDrawPicture(g_stTheBitmaps[i].p_stPicture,
-                                           (int)(p_stVpt->iOffsetPosX + p_stVpt->dwWidth * (g_stTheBitmaps[i].a_fCoords[0] * (1.0f / 100.0f))),
+                                           (int)(p_stVpt->iOffsetPosX + GLI_fn_lGet2DLeft(p_stVpt->dwWidth) + GLI_fn_ulGet2DWidth(p_stVpt->dwWidth) * (g_stTheBitmaps[i].a_fCoords[0] * (1.0f / 100.0f))),
                                            (int)(p_stVpt->iOffsetPosY + p_stVpt->dwHeight * (g_stTheBitmaps[i].a_fCoords[1] * (1.0f / 100.0f))),
-                                           (int)(p_stVpt->iOffsetPosX + p_stVpt->dwWidth * (g_stTheBitmaps[i].a_fCoords[2] * (1.0f / 100.0f))),
+                                           (int)(p_stVpt->iOffsetPosX + GLI_fn_lGet2DLeft(p_stVpt->dwWidth) + GLI_fn_ulGet2DWidth(p_stVpt->dwWidth) * (g_stTheBitmaps[i].a_fCoords[2] * (1.0f / 100.0f))),
                                            (int)(p_stVpt->iOffsetPosY + p_stVpt->dwHeight * (g_stTheBitmaps[i].a_fCoords[3] * (1.0f / 100.0f))));
         }
     }
