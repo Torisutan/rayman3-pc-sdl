@@ -10,5 +10,6 @@ What the port does differently on purpose, apart from fixed errors ([BUGS.md](BU
 | 4 | `Gli_Mode` in `Ubi.ini` | numbers only, from the setup program | also `Desktop`: full screen in the size of the desktop; 4:3 on a monitor narrower than that, where the original's menus are out of place. `Desktop` is the default for a player without settings | `GLI_vParseDisplayMode` in `PC_Device.c` |
 | 5 | `toudi_00`, the level in 2D, on a screen wider than 4:3 | shows where its scenery ends | black sides | `fn_vDisplayFix` in `GAM/specif/PC/DspFix.c` |
 | 6 | Options, `Video` | the consoles had this page, the PC had a setup program | full screen, size and renderer; Enter takes them at once and keeps them in `Ubi.ini`, Back leaves everything as it was | `GAM/GameMenu2D/ScreenMenu2D.c`, `GAM_fn_vAskForScreen` in `sdl_gameitf.c` |
+| 7 | A photo for the album on a screen wider than 4:3 | the whole width, with black above and below in the album's 4:3 frame | the middle of the picture, which fills the frame | `GLI_bGetReducedBackBuffer` in `GLI/Specif/PC_Device.c` |
 
 The view of the levels needed no change: the original already shows more at the sides on a wider screen.

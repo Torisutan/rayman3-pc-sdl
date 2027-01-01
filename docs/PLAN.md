@@ -206,9 +206,10 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
 - [x] widescreen (2027-01-01): [DEVIATIONS.md](DEVIATIONS.md). In 4:3 compared with v0.1.1 in all levels. In 16:9 the middle of the picture was compared with
       the 4:3 picture in the first 1000 frames of all levels: every text and display is in its place; what differs are random things and the movements of characters
       seen earlier. Picture 1000 of each level looked at as a whole. 21:9 and 32:9 seen in a few scenes
-- [ ] widescreen, open: effects that come later than those frames (under water, heat);
-      a photo in the album; score and life bar at the outer edges; the size chosen in the game instead of `Ubi.ini`
-      (`Gli_Mode=Desktop` is there since 2027-01-01; tried on Linux at 16:9 and 5:4, not yet on Windows)
+- [x] widescreen, late effects and photos (2027-01-01): a photo was taken by a test build and seen in the album. Heat and circles on water are in the code only: no texture
+      of the game has `_heatfx` or `watereffect` in its name. Reflections (`_reflect1`, `_reflect2`; only in full screen, as in the original) seen in `swamp_60` and `swamp_82`,
+      on Linux with OpenGL, in 16:9 as in 4:3
+- [ ] widescreen, open: score and life bar at the outer edges, if wanted
 - [x] high frame rates: no interpolation is needed, the engine makes as many steps a second as the monitor has pictures, up to 209. `R3_RATE=120` of
       `tools/ref/lnxrun.py` plays a level on such a monitor. What depended on the length of a step: BUGS.md 123 to 126. The start of all 61 levels was compared
       at 60 and 120 Hz (2027-01-01); not seen yet: longer play, and a real fast monitor

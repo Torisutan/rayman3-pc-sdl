@@ -491,21 +491,28 @@ ACP_tdxBool GLI_bGetFrontBuffer(unsigned int ulWidth, unsigned int ulHeight, uns
     return TRUE;
 }
 
+/* the picture drawn, in the shape of the screen in the middle of ulWidth x ulHeight; of a screen wider than 4:3 only the middle, the frame of the album is 4:3 */
 ACP_tdxBool GLI_bGetReducedBackBuffer(unsigned int ulWidth, unsigned int ulHeight, unsigned char *p_ucBuffer)
 {
     struct GLI_tdstPicture_ *p_stPicture;
-    unsigned int       ulBorder;
+    unsigned int       ulBorder, ulLine, ulWholeWidth = ulWidth;
     ACP_tdxBool                bDone;
 
     if (p_ucBuffer == NULL)
         return FALSE;
-    ulBorder = (unsigned int)(MTH_tdllInteger)((float)ulHeight - (float)gs_lDeviceHeight / (float)gs_lDeviceWidth * (float)ulHeight);
-    p_stPicture = GLI_fn_p_stCreatePicture(ulWidth, ulHeight, 32);
+    if (gs_lDeviceWidth * 3 > gs_lDeviceHeight * 4)
+    {
+        ulBorder = ulHeight / 4;
+        ulWholeWidth = (unsigned int)((float)gs_lDeviceWidth / (float)gs_lDeviceHeight * 0.75f * (float)ulWidth);
+    }
+    else
+        ulBorder = (unsigned int)(MTH_tdllInteger)((float)ulHeight - (float)gs_lDeviceHeight / (float)gs_lDeviceWidth * (float)ulHeight);
+    p_stPicture = GLI_fn_p_stCreatePicture(ulWholeWidth, ulHeight, 32);
     if (p_stPicture == NULL)
         return FALSE;
-    bDone = GLI_g_p_stDriver->bReadDrawnPicture(p_stPicture, 0, ulBorder / 2, ulWidth - 1, ulHeight - ulBorder + ulBorder / 2);
-    if (bDone)
-        GLI_vCopy32To24BitsPerPixel(p_ucBuffer, p_stPicture->p_ucPixels, ulWidth * ulHeight);
+    bDone = GLI_g_p_stDriver->bReadDrawnPicture(p_stPicture, 0, ulBorder / 2, ulWholeWidth - 1, ulHeight - ulBorder + ulBorder / 2);
+    for (ulLine = 0; bDone && ulLine < ulHeight; ulLine++)
+        GLI_vCopy32To24BitsPerPixel(p_ucBuffer + ulLine * ulWidth * 3, p_stPicture->p_ucPixels + (ulLine * ulWholeWidth + (ulWholeWidth - ulWidth) / 2) * 4, ulWidth);
     GLI_fn_vFreePicture(&p_stPicture);
     return bDone;
 }
