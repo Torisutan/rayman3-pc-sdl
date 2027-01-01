@@ -194,7 +194,10 @@ def home(name):
     if os.environ.get("R3_MODE") and not os.path.exists(os.path.join(user, "Ubi.ini")):
         os.makedirs(user, exist_ok=True)
         with open(os.path.join(RUN, "UbiSoft", "Ubi.ini")) as f, open(os.path.join(user, "Ubi.ini"), "w") as to:
-            to.write(re.sub("(?m)^Gli_Mode=.*$", "Gli_Mode=" + os.environ["R3_MODE"], f.read()))
+            text = re.sub("(?m)^Gli_Mode=.*$", "Gli_Mode=" + os.environ["R3_MODE"], f.read())
+            if os.environ.get("R3_RENDERER", "default") != "default":       # another run may just have written its own
+                text = re.sub("(?m)^Renderer=.*$", "Renderer=" + os.environ["R3_RENDERER"], text)
+            to.write(text)
     return path
 
 

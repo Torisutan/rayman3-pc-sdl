@@ -174,8 +174,9 @@ enum {
 enum {
     eOptionsEntry_Controls = 0,
     eOptionsEntry_Audio = 1,
-    eOptionsEntry_Save = 2,
-    eOptionsEntry_Number = 3
+    eOptionsEntry_Video = 2,        /* not in the original */
+    eOptionsEntry_Save = 3,
+    eOptionsEntry_Number = 4
 };
 enum {
     eControlMenuEntry_KeyDefinition = 0,
@@ -196,8 +197,10 @@ enum {
     eAudioOptionEntry_Stereo = 3
 };
 enum {
-    eVideoOptionEntry_CenterScreen = 0,
-    eVideoOptionEntry_OnOff = 1
+    eVideoOptionEntry_FullScreen = 0,
+    eVideoOptionEntry_Size = 1,
+    eVideoOptionEntry_Renderer = 2,
+    eVideoOptionEntry_Number = 3
 };
 enum {
     eStartMenuEntry_New = 0,

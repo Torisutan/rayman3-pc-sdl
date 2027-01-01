@@ -28,6 +28,7 @@
 #include "GLI/Specif/PC_Device.h"
 #include "DPT/DPT.h"
 #include "GAM/SnapShot.h"
+#include "GAM/GameMenu2D/ScreenMenu2D.h"
 
 /* free space that is asked for before a file is written */
 #define C_ulSizeOfSave     2000
@@ -200,7 +201,7 @@ void M2D_fn_vListSnapShots(void)
 
 void M2D_fn_vDefineVideoOptionPage(void)
 {
-    aMenu2DPages[g_VideoOptionPage].NbEntry = aMenu2DPages[g_VideoOptionPage].NbSelection = 0;
+    aMenu2DPages[g_VideoOptionPage].NbEntry = aMenu2DPages[g_VideoOptionPage].NbSelection = eVideoOptionEntry_Number;
 }
 
 int fn_vDefinePalVideoPages(int IndSubMenuPage)
@@ -654,6 +655,7 @@ void fn_vInitMenuPages(void)
     strcpy(aMenu2DPages[g_OptionsPage].Title, FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Options].hText));
     strcpy(aMenu2DPages[g_OptionsPage].aText[eOptionsEntry_Controls], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Controls].hText));
     strcpy(aMenu2DPages[g_OptionsPage].aText[eOptionsEntry_Audio], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Audio].hText));
+    strcpy(aMenu2DPages[g_OptionsPage].aText[eOptionsEntry_Video], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_Video].hText));
     strcpy(aMenu2DPages[g_OptionsPage].aText[eOptionsEntry_Save], FON_fn_szGetTextPointerForHandle(g_aBinDataForMenu[eMenuText_SaveOptions].hText));
     aMenu2DPages[g_OptionsPage].NbEntry = aMenu2DPages[g_OptionsPage].NbSelection = eOptionsEntry_Number;
 
@@ -933,8 +935,7 @@ void fn_vGotoSubMenu(int SubPage)
         g_NotLeft = 1;
         g_NoBonusShortcut = 1;
         g_NoGameShortcut = 1;
-        if (SubPage == g_VideoOptionPage ||
-            SubPage == g_AlbumPage ||
+        if (SubPage == g_AlbumPage ||
             SubPage == g_HallOfFamePage ||
             (SubPage == g_CinematicPage && g_NbCinematicOpen == 0))
         {
@@ -1272,10 +1273,7 @@ void fn_vManageMenu2D(void)
                         fn_vDecreaseGrad();
                 }
                 else if (g_CurrentMenu2DPage == g_VideoOptionPage)
-                {
-                    if (g_CurrentSelection == eVideoOptionEntry_OnOff)
-                        fn_vChangeCurrentValue(1);
-                }
+                    M2D_fn_vChangeScreenOption(-1);
                 else if (g_CurrentMenu2DPage == g_ControlOptionPage)
                     fn_vChangeCurrentValue(1);
                 else if (g_CurrentMenu2DPage == g_AlbumPage)
@@ -1300,10 +1298,7 @@ void fn_vManageMenu2D(void)
                         fn_vIncreaseGrad();
                 }
                 else if (g_CurrentMenu2DPage == g_VideoOptionPage)
-                {
-                    if (g_CurrentSelection == eVideoOptionEntry_OnOff)
-                        fn_vChangeCurrentValue(0);
-                }
+                    M2D_fn_vChangeScreenOption(1);
                 else if (g_CurrentMenu2DPage == g_ControlOptionPage)
                     fn_vChangeCurrentValue(0);
                 else if (g_CurrentMenu2DPage == g_AlbumPage)
@@ -1475,6 +1470,10 @@ void fn_vManageMenu2D(void)
                                 M2D_fn_vStoreVolumes();
                                 fn_vGotoSubMenu(g_AudioOptionPage);
                                 break;
+                            case eOptionsEntry_Video:
+                                M2D_fn_vStoreScreenOptions();
+                                fn_vGotoSubMenu(g_VideoOptionPage);
+                                break;
                             case eOptionsEntry_Save:
                                 M2D_fn_vSaveGame();
                                 g_CurrentActionMenu2D = eActionHelp;
@@ -1592,15 +1591,9 @@ void fn_vManageMenu2D(void)
                         }
                         break;
                     case eVideoOptionTypePage:
-                        switch (g_CurrentSelection)
-                        {
-                            case eVideoOptionEntry_CenterScreen:
-                                fn_vGotoSubMenu(g_CenterScreenPage);
-                                break;
-                            case eVideoOptionEntry_OnOff:
-                                break;
-                        }
-                        break;
+                        M2D_fn_vApplyScreenOptions();
+                        ReturnFromSubMenu();
+                        return;
                     case eStartMenuTypePage:
                         switch (g_CurrentSelection)
                         {

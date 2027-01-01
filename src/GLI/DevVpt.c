@@ -274,6 +274,41 @@ void fn_vUpdateViewportSizesInPixels( struct GLD_stDevice *p_stDev, struct GLD_s
     p_stVP->stViewAttrib.dwBottomInPix = p_stVP->stViewAttrib.dwHeight;
 }
 
+void GLD_fn_vChangeSizeOfDevice(short hDev, unsigned int ulWidth, unsigned int ulHeight)
+{
+    struct GLD_stDevice *p_stDev = GLD_pGetDevice(hDev);
+    struct GLD_stViewport *p_stView;
+    struct GLI_tdstCamera_ *p_stCam;
+    unsigned int ulOldWidth, ulOldHeight;
+    GLD_tdhViewport hView;
+    int i;
+
+    if (p_stDev == NULL)
+        return;
+    ulOldWidth = p_stDev->stDevAttrib.dwWidth;
+    ulOldHeight = p_stDev->stDevAttrib.dwHeight;
+    p_stDev->stDevAttrib.dwWidth = p_stDev->stDevAttrib.dwFullScreenModeX = ulWidth;
+    p_stDev->stDevAttrib.dwHeight = p_stDev->stDevAttrib.dwFullScreenModeY = ulHeight;
+    for (i = 0; i < C_NB_MAX_VPT_IN_DEV; i++)
+    {
+        p_stView = p_stDev->pstViewports[i];
+        if (p_stView == NULL)
+            continue;
+        p_stView->stViewAttrib.iOffsetPosX = p_stView->stViewAttrib.iOffsetPosX * (int)ulWidth / (int)ulOldWidth;
+        p_stView->stViewAttrib.iOffsetPosY = p_stView->stViewAttrib.iOffsetPosY * (int)ulHeight / (int)ulOldHeight;
+        fn_vUpdateViewportSizesInPixels(p_stDev, p_stView);
+        p_stView->stViewAttrib.dwInitialWidth = p_stView->stViewAttrib.dwWidth;
+        p_stView->stViewAttrib.dwInitialHeight = p_stView->stViewAttrib.dwHeight;
+        hView = M_GLD_NewViewportHandleFromOld(hDev, i);
+        if (p_stView->stViewAttrib.p_vSpecificToXD == NULL)
+            continue;
+        p_stCam = NULL;
+        GLI_xGetViewportCamera(hDev, hView, &p_stCam);
+        if (p_stCam != NULL)
+            GLI_xAdjustCameraToViewport(hDev, hView, p_stCam);
+    }
+}
+
 ACP_tdxBool GLD_bGetDeviceAttributes(GLD_tdhDevice hDev, struct GLD_tdstDeviceAttributes_* pstDevAttrib)
 {
     struct GLD_stDevice* p_stDev;

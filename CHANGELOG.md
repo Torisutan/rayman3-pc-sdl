@@ -1,5 +1,9 @@
 # Changelog
 
+## Not released yet
+
+- The options have a page Video: full screen, size of the picture and renderer, changed without a new start, in the five languages of the game.
+
 ## v0.1.2 (2027-01-01)
 
 - Packages for 64-bit ARM (Linux): AppImage, folder and `.deb`.

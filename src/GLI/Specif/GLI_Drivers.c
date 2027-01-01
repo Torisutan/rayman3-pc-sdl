@@ -28,11 +28,16 @@ void GLI_fn_vSelectDriver(const char *szName)
             GLI_g_p_stDriver = gs_a_p_stDrivers[i];
 }
 
-const GLI_tdstDriver *GLI_fn_p_stGetNextDriver(void)
+const GLI_tdstDriver *GLI_fn_p_stGetDriverAfter(const GLI_tdstDriver *p_stDriver)
 {
     unsigned int i;
 
-    for (i = 0; gs_a_p_stDrivers[i] != GLI_g_p_stDriver; i++)
+    for (i = 0; gs_a_p_stDrivers[i] != p_stDriver; i++)
         ;
     return gs_a_p_stDrivers[(i + 1) % SDL_arraysize(gs_a_p_stDrivers)];
+}
+
+const GLI_tdstDriver *GLI_fn_p_stGetNextDriver(void)
+{
+    return GLI_fn_p_stGetDriverAfter(GLI_g_p_stDriver);
 }

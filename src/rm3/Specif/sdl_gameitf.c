@@ -48,10 +48,12 @@ static ACP_tdxBool    gs_bClipCursor = 0;
 /* the renderer to go on with, NULL: the same; the one before it while the new one begins */
 static const GLI_tdstDriver *gs_p_stWantedDriver = NULL;
 static const GLI_tdstDriver *gs_p_stLastDriver = NULL;
+static char           gs_szWantedMode[64];       /* Gli_Mode to go on with, empty: the same */
 /* the first of those that could not begin, NULL: none */
 static const GLI_tdstDriver *gs_p_stFirstFailed = NULL;
 
 static int fn_bReplaceMainWindow(void);
+static void fn_vTakeWantedMode(void);
 
 void fn_v_EngMain_EmptyFunction__Fv(void)
 {
@@ -178,6 +180,7 @@ int GAM_fn_iRestoreApplication(int _iReason)
                 gs_p_stLastDriver = GLI_g_p_stDriver;
                 GLI_g_p_stDriver = gs_p_stWantedDriver;
                 gs_p_stWantedDriver = NULL;
+                fn_vTakeWantedMode();
                 if (!fn_bReplaceMainWindow())
                     GAM_fn_bTakeOtherDriver();
             }
@@ -338,6 +341,33 @@ static SDL_Window *fn_p_stCreateWindow(int bFullScreen)
     else if (GLI_g_p_stDriver->eWindow == GLI_E_WindowVulkan)
         ulFlags |= SDL_WINDOW_VULKAN;
     return SDL_CreateWindow(C_szTitle, iWidth, iHeight, ulFlags);
+}
+
+void GAM_fn_vAskForScreen(const GLI_tdstDriver *p_stDriver, const char *szMode)
+{
+    gs_p_stWantedDriver = p_stDriver != NULL ? p_stDriver : GLI_g_p_stDriver;
+    SDL_strlcpy(gs_szWantedMode, szMode != NULL ? szMode : "", sizeof(gs_szWantedMode));
+    GAM_PC_g_bApplicationActive = 0;        /* as if another window were in front; fn_vTreatMessages goes on */
+}
+
+static void fn_vTakeWantedMode(void)
+{
+    int i;
+
+    if (gs_szWantedMode[0] == 0)
+        return;
+    GLI_vParseDisplayMode(gs_szWantedMode);
+    GAM_PC_g_bFullScreen = GLI_fn_lIsFullScreenMode();
+    GLD_fn_vChangeSizeOfDevice(g_h_AllCm_MainDisplayDevice, GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight());
+    for (i = 0; i < (int)SDL_arraysize(g_stEngineStructure.a_hGLDViewport); i++)
+    {
+        GLD_bGetViewportAttributes(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[i], &g_stEngineStructure.a_stViewportAttr[i]);
+        GLD_bGetViewportAttributes(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDFixViewport[i], &g_stEngineStructure.a_stFixViewportAttr[i]);
+    }
+    GAM_fn_vWriteStringInUbiIniFile("Rayman3", "Gli_Mode", gs_szWantedMode);
+    SDL_SetWindowFullscreen(gs_p_stWindow, false);      /* the next window takes its place */
+    SDL_SyncWindow(gs_p_stWindow);
+    gs_szWantedMode[0] = 0;
 }
 
 /* a window is made for one kind of renderer */

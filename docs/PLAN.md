@@ -212,7 +212,8 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
 - [x] high frame rates: no interpolation is needed, the engine makes as many steps a second as the monitor has pictures, up to 209. `R3_RATE=120` of
       `tools/ref/lnxrun.py` plays a level on such a monitor. What depended on the length of a step: BUGS.md 123 to 126. The start of all 61 levels was compared
       at 60 and 120 Hz (2027-01-01); not seen yet: longer play, and a real fast monitor
-- [ ] port options
+- [x] port options (2027-01-01): the page Video of the options, full screen, size and renderer, changed in the game (`GAM/GameMenu2D/ScreenMenu2D.c`). Tried in the menu
+      and in a level with Vulkan and OpenGL; full screen only on an invisible screen on Linux
 
 ## State
 

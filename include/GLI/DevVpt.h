@@ -35,6 +35,7 @@ struct GLD_tdstDeviceAttributes_;
 ACP_tdxBool GLD_bFlipDeviceWithSynchro(short hDev, enum GLD_tdeSynchro_ eSynchro);
 ACP_tdxBool GLD_bIsDeviceHandleValid(short hDev);
 ACP_tdxBool GLD_bClearDevice(short hDev);
+void GLD_fn_vChangeSizeOfDevice(short hDev, unsigned int ulWidth, unsigned int ulHeight);      /* with its viewports and their cameras */
 ACP_tdxBool GLD_bCreateDevice(struct GLD_tdstDeviceAttributes_ *pstDevAttrib, short *p_hDev);
 
 #endif

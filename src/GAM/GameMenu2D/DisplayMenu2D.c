@@ -569,34 +569,7 @@ void fn_vDrawControlOptionPage(void)
 
 void fn_vDrawVideoOptionPage(void)
 {
-    char szMsg[50];
-    unsigned int i;
-    int g_XTextOld;
-
-    g_XTextOld = 0;
-    for (i = 0; i < aMenu2DPages[g_CurrentMenu2DPage].NbSelection; i++)
-    {
-        if (i == 1)
-        {
-            g_XTextOld = g_XText;
-            g_XText -= 12.0f;
-        }
-        if (i == g_CurrentSelection)
-        {
-            sprintf(szMsg, "%s", aMenu2DPages[g_CurrentMenu2DPage].aText[i]);
-            fn_vDrawSelectedText(10.0f * g_XText, 400 + 110 * i, szMsg);
-        }
-        else
-        {
-            sprintf(szMsg, "\\jc\\z250:%s", aMenu2DPages[g_CurrentMenu2DPage].aText[i]);
-            fn_vDrawTextWithShadow(10.0f * g_XText, 400 + 110 * i, szMsg, M2D_C_ulTextColor);
-        }
-        if (i == 1)
-        {
-            fn_vDrawOnOff(10.0f * g_XText + 250.0f, 400 + 110 * i, aMenu2DPages[g_CurrentMenu2DPage].aValue[i]);
-            g_XText = g_XTextOld;
-        }
-    }
+    fn_vDrawClassicPage();
 }
 
 void fn_vDrawScrollArrows(void)
