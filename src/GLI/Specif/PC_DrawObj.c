@@ -1637,7 +1637,7 @@ void GLI_vDisplayLifeBars(void)
         return;
     GLD_bGetDeviceAttributes(g_stEngineStructure.hGLDDevice, &stDevAttrib);
     fWidth = (float)GLI_fn_ulGet2DWidth(stDevAttrib.dwWidth);
-    fLeft = (float)GLI_fn_lGet2DLeft(stDevAttrib.dwWidth);
+    fLeft = 2.0f * (float)GLI_fn_lGet2DLeft(stDevAttrib.dwWidth);        /* at the right edge of the screen, not of the area */
     fHeight = (float)stDevAttrib.dwHeight;
     fPercentX = fWidth * 0.01f;
     fPercentY = fHeight * 0.01f;

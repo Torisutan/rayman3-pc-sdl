@@ -1,10 +1,10 @@
 # Changelog
 
-## Not released yet
+## v0.1.3 (2027-01-01)
 
 - The options have a page Video: full screen, size of the picture and renderer, changed without a new start, in the five languages of the game.
 - New players start in full screen, in the size of their desktop. Settings that are already there stay.
-- Widescreen: a photo fills its frame in the album.
+- Widescreen: the score stands at the left edge of the screen and the life bar at the right one; a photo fills its frame in the album.
 
 ## v0.1.2 (2027-01-01)
 

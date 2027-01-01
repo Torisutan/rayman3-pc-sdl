@@ -3406,7 +3406,9 @@ void AGO3_DigitalScoreDisplay::Process(void)
 
 void AGO3_DigitalScoreDisplay::DisplayGlow(GLD_tdstViewportAttributes_* hVp)
 {
-    GLI_vDraw2DSpriteWithPercentAndUVs(hVp, m_a_fGlowingPos[0], m_a_fGlowingPos[1], m_a_fGlowingPos[2], m_a_fGlowingPos[3], m_a_fGlowing[0], m_a_fGlowing[2], m_a_fGlowing[1], m_a_fGlowing[3], m_pMat1);
+    float fSide = GLI_fn_fGetPercentBeside2DArea(hVp->dwWidth);
+
+    GLI_vDraw2DSpriteWithPercentAndUVs(hVp, m_a_fGlowingPos[0] - fSide, m_a_fGlowingPos[1], m_a_fGlowingPos[2] - fSide, m_a_fGlowingPos[3], m_a_fGlowing[0], m_a_fGlowing[2], m_a_fGlowing[1], m_a_fGlowing[3], m_pMat1);
 }
 
 void AGO3_DigitalScoreDisplay::DisplayScore(GLD_tdstViewportAttributes_* hVp)
@@ -3426,7 +3428,7 @@ void AGO3_DigitalScoreDisplay::DisplayScore(GLD_tdstViewportAttributes_* hVp)
 
     if (m_hHandleID == 1 && m_bVisible[0])
     {
-        fX = m_Position.Vector[0];
+        fX = m_Position.Vector[0] - GLI_fn_fGetPercentBeside2DArea(hVp->dwWidth);
         fBaseY = m_Position.Vector[1];
         GLI_vSetGlobalAlpha(255.0f);
         if (m_dwVibrationType >= 3)

@@ -210,7 +210,7 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
 - [x] widescreen, late effects and photos (2027-01-01): a photo was taken by a test build and seen in the album. Heat and circles on water are in the code only: no texture
       of the game has `_heatfx` or `watereffect` in its name. Reflections (`_reflect1`, `_reflect2`; only in full screen, as in the original) seen in `swamp_60` and `swamp_82`,
       on Linux with OpenGL, in 16:9 as in 4:3
-- [ ] widescreen, open: score and life bar at the outer edges, if wanted
+- [x] widescreen: score and life bar at the outer edges (2027-01-01, wish of the user); seen in 16:9 and 21:9, the life bar of a boss not seen in the game
 - [x] high frame rates: no interpolation is needed, the engine makes as many steps a second as the monitor has pictures, up to 209. `R3_RATE=120` of
       `tools/ref/lnxrun.py` plays a level on such a monitor. What depended on the length of a step: BUGS.md 123 to 126. The start of all 61 levels was compared
       at 60 and 120 Hz (2027-01-01); not seen yet: longer play, and a real fast monitor

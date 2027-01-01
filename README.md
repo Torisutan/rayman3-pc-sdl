@@ -17,7 +17,7 @@ You need your own copy of the game. This repository and its downloads contain no
 
 ## Status
 
-The newest release is [v0.1.2](https://github.com/Torisutan/rayman3-pc-sdl/releases/latest), 64 and 32 bits, for Windows and Linux (x86 and 64-bit ARM). Most of it was tested by
+The newest release is [v0.1.3](https://github.com/Torisutan/rayman3-pc-sdl/releases/latest), 64 and 32 bits, for Windows and Linux (x86 and 64-bit ARM). Most of it was tested by
 programs, little by hand, and nobody has played it through yet: reports are welcome.
 
 ## Download
@@ -38,8 +38,8 @@ From the [releases](https://github.com/Torisutan/rayman3-pc-sdl/releases/latest)
 - Draws what the original draws: in the recorded test sessions every picture makes the same Direct3D calls as the original program
 - Arithmetic without the old floating-point unit, with the results of the original bit for bit
 - Renderers of its own: Vulkan 1.3 (the default) and OpenGL 3.3, compared with Direct3D 8 in all 61 levels; where one cannot begin the next takes its
-  place. `Renderer=Vulkan`, `OpenGL3` or, if built with it, `Direct3D8` in `Ubi.ini` chooses, Alt+F11 changes it in the game. `Gli_Mode=Desktop` there is
-  full screen in the size of the desktop, widescreen too
+  place. The options of the game choose it, page Video, and Alt+F11 changes it at any time
+- Full screen, size of the picture and renderer in the options of the game, page Video; a new player starts in full screen, in the size of the desktop
 - Window, keyboard, mouse, gamepads with vibration, files and sound through SDL3
 - Gamepads have the layout of the original Xbox release: A jump, X fist, B life bar and grimace, Y look, LT roll, RT lock on, right stick camera; in the menu A enters, B goes back
 - Videos through FFmpeg, without `binkw32.dll`
@@ -48,10 +48,8 @@ From the [releases](https://github.com/Torisutan/rayman3-pc-sdl/releases/latest)
 
 - 64 bits: the programs for Linux x86_64, Windows x64 and 64-bit ARM (Linux) show the same pictures as the 32-bit ones in all 61 levels
 
-- Widescreen: `Gli_Mode` in `Ubi.ini`, menus and score keep their shape in the middle ([docs/DEVIATIONS.md](docs/DEVIATIONS.md))
+- Widescreen: menus and texts keep their shape in the middle, score and life bar stand at the edges ([docs/DEVIATIONS.md](docs/DEVIATIONS.md))
 - Fast monitors: as many pictures a second as the monitor shows, up to 209, at the same speed of the game
-
-**Next release:** full screen, size and renderer in the options of the game.
 
 Little of it has been played by hand so far; most is tested by programs. Plan, findings and state: [docs/PLAN.md](docs/PLAN.md), renderer:
 [docs/RENDERER.md](docs/RENDERER.md), current work and counts: [docs/LOOP.md](docs/LOOP.md), errors of the decompilation:

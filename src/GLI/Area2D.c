@@ -19,6 +19,11 @@ int GLI_fn_lGet2DLeft(unsigned int ulWidth)
     return (int)(ulWidth - GLI_fn_ulGet2DWidth(ulWidth)) / 2;
 }
 
+float GLI_fn_fGetPercentBeside2DArea(unsigned int ulWidth)
+{
+    return 100.0f * (float)GLI_fn_lGet2DLeft(ulWidth) / (float)GLI_fn_ulGet2DWidth(ulWidth);
+}
+
 void GLI_fn_vDrawBlackSides(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     float fLeft = (float)GLI_fn_lGet2DLeft(p_stVpt->dwWidth);
