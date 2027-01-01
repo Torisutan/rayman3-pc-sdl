@@ -187,7 +187,9 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
         `sk8_*`, `staff`, `knaar_70`, `flash_30`, `intro_15`, `menu_00` and `wood_50` vary by themselves. `menu_10` was 2.2 times too bright in one run and equal in the nine
         after it, cause unknown (filling fresh memory with patterns does not bring it back). With Vulkan (lavapipe) the same:
         no crash, 51 levels at most 0.02 %, the others those that vary by themselves, and `fact_22` with 0.03 % (equal with OpenGL)
-- [x] aarch64 on a small ARM machine: all 61 levels equal to Linux x86_64 but for the secret code in `staff` (2027-01-01); no packages yet
+- [x] aarch64 on a small ARM machine: all 61 levels equal to Linux x86_64 but for the secret code in `staff` (2027-01-01)
+- [x] packages for aarch64 (2027-01-01), built by GitHub: the AppImage with OpenGL and the folder with Vulkan (both software) reach the title screen on the small ARM machine;
+      the `.deb` was only started without a game. Not published yet
 - [x] level loader that widens the 32-bit data, tried in the 32-bit program: [WIDE.md](WIDE.md)
 - [x] Linux x86_64: all 61 levels equal to the 32-bit program ([WIDE.md](WIDE.md), step 4)
 - [x] Windows x64: all 61 levels equal to the 32-bit program (2027-01-01)

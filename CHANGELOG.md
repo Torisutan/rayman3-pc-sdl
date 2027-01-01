@@ -1,5 +1,9 @@
 # Changelog
 
+## Not released yet
+
+- Packages for 64-bit ARM (Linux): AppImage, folder and `.deb`.
+
 ## v0.1.1 (2027-01-01)
 
 - The game no longer ends at the start when the folder `videos` or the video of the start is missing; the original does ([BUGS.md](docs/BUGS.md), 122).
