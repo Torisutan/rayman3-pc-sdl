@@ -36,8 +36,6 @@
 #define CHEAT_CODE_RANDOM_PAD	3
 #define PRF_C_lMaxNbCheatCodeVariable 4
 
-#define MMG_PC_C_lTamperDsgMemShift        0x78
-#define MMG_PC_C_lTamperIntelligenceShift  0x60
 
 struct _stMenuPause myMenuPause;
 
@@ -79,68 +77,6 @@ int GlobalLoopCpt[50];
 float TEXT_gaf_FloatParameters[10];
 int TEXT_gai_IntParameters[10];
 struct _tdstCheapCharacterList g_aListOfCheapCharacterList[10];
-
-void __cdecl MMG_PC_fn_vTamperRandomEntry(void)
-{
-    struct HIE_tdstSuperObject_ *p_stNode;
-    struct HIE_tdstSuperObject_ *p_stRoot;
-    struct tdstEngineObject_ *p_stObj;
-    MS_tdxHandleToStandardGame hStdGame;
-    MS_tdxHandleToBrain hBrain;
-    struct AI_tdstMind_ *p_stMind;
-    int iLeft;
-
-    iLeft = rand();
-    p_stRoot = gp_stDynamicWorld;
-    for (;;)
-    {
-        for (p_stNode = p_stRoot->hFirstElementDyn; p_stNode != NULL; p_stNode = p_stNode->hNextBrotherDyn)
-        {
-            p_stObj = (struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(p_stNode);
-            hStdGame = p_stObj->h_StandardGame;
-            if (hStdGame != NULL && (fn_ulStandardGameGetCustomBits(hStdGame) & GAM_C_CustBitNoAI) == 0)
-            {
-                hBrain = p_stObj->h_Brain;
-                if (hBrain != NULL)
-                {
-                    p_stMind = hBrain->p_stMind;
-                    if (p_stMind != NULL)
-                    {
-                        if (iLeft == 0)
-                        {
-                            p_stMind->p_stIntelligence = (struct tdstIntelligence_ *)
-                                ((char *)p_stMind->p_stIntelligence + MMG_PC_C_lTamperIntelligenceShift);
-                            p_stMind->p_stDsgMem = (struct tdstDsgMem_ *)
-                                ((char *)p_stMind->p_stDsgMem + MMG_PC_C_lTamperDsgMemShift);
-                            return;
-                        }
-                        iLeft--;
-                    }
-                }
-            }
-        }
-    }
-}
-
-void __cdecl fn_vFillTableForExecuteVariable(unsigned long *_p_ulTable)
-{
-    _p_ulTable[6] = (unsigned long)strchr;
-    _p_ulTable[13] = 0;
-    _p_ulTable[2] = 0;
-    _p_ulTable[7] = 0;
-    _p_ulTable[0] = 0;
-    _p_ulTable[4] = 0;
-    _p_ulTable[10] = 0;
-    _p_ulTable[3] = 0;
-    _p_ulTable[14] = 0;
-    _p_ulTable[5] = 0;
-    _p_ulTable[15] = 0;
-    _p_ulTable[9] = 0;
-    _p_ulTable[8] = 0;
-    _p_ulTable[11] = 0;
-    _p_ulTable[12] = 0;
-    _p_ulTable[1] = (unsigned long)MMG_PC_fn_vTamperRandomEntry;
-}
 
 struct tdstNodeInterpret_* fn_p_stR3SetValue(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {

@@ -68,8 +68,6 @@ unsigned char g_ucNbRLIUse = 0;
 unsigned char g_ucIndex1 = 0;
 unsigned char g_ucIndex2 = 0;
 int g_cDrawAModifier = 0;
-int GLI_g_CurrentSkinMaterial;
-int GLI_g_CurrentSkinIndex;
 ACP_tdxBool bViewingInMirror;
 MTH_tdxReal g_xPercent;
 struct HIE_tdstSuperObject_* gd_hFixSPO[32];
@@ -323,8 +321,6 @@ void HIE_fn_SendListOfFakeInstanceToViewport(GLD_tdxHandleToViewportAttributes _
     long DrawMask;
 
     g_hFakeInstance = pCharList->pReferenceObject;
-    GLI_g_CurrentSkinIndex = -1;
-    GLI_g_CurrentSkinMaterial = 0;
     pCharList->SDL = 1;
     POS_fn_vGetTranslationVector(g_hFakeInstance->hLocalMatrix, &stPosition);
     DrawMask = HIE_fn_lGetSuperObjectDrawMask(g_hFakeInstance);
@@ -438,8 +434,6 @@ void HIE_fn_vSendCharacterToViewport(GLD_tdxHandleToViewportAttributes _hVpt, HI
 
     h_3dData = M_GetMSHandle(_hSprObj, 3dData);
     bIsACinematicActor = (ACP_tdxBool)(h_3dData->h_CurrentCineActor != NULL);
-    GLI_g_CurrentSkinIndex = -1;
-    GLI_g_CurrentSkinMaterial = 0;
     if (h_3dData->NbSkinMaterials != 0)
     {
         for (i = 0; i < h_3dData->NbSkinMaterials; i++)
@@ -626,8 +620,6 @@ void HIE_fn_vSendCharacterToViewport(GLD_tdxHandleToViewportAttributes _hVpt, HI
         HIE_fn_vPopMatrix();
         HIE_fn_vPopOnCameraMatrixStack();
     }
-    GLI_g_CurrentSkinIndex = -1;
-    GLI_g_CurrentSkinMaterial = 0;
 }
 
 int HIE_fn_bFindMirrorInHierarchy(HIE_tdxHandleToSuperObject _hSprObj)

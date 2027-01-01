@@ -58,14 +58,14 @@ unsigned long MMG_fn_ulGetCurrentThreadId(void);
 #define C_Check_AlignementFlag 4
 #define C_Check_OverflowFlag 8
 #define C_FillTheBlockWithCleanKeyFlag 2
-#define C_p_cBlockNotValidKey ((char *)(0XFFFFFFFF))
+#define C_p_cBlockNotValidKey ((char *)(size_t)0XFFFFFFFF)
 #define C_ucFalse (0)
 #define C_ucMmgDefaultChannel (0)
 #define C_ucMmgDefaultGroup (0)
 #define C_ucTrue (0xFF)
 #define C_ulDefaultMaxNbDynamicMalloc (100000)
-#define C_uwAllocSize (4)
-#define C_uwShiftAllocSize (2)
+#define C_uwAllocSize ((int)sizeof(unitAlloc))
+#define C_uwShiftAllocSize (sizeof(unitAlloc) == 8 ? 3 : 2)
 #define E_ucDynamic (0xFF)
 #define Mmg_MCreateCriticalSection() MMG_fn_vCreateCriticalSection()
 #define Mmg_MEnterCriticalSection() MMG_fn_vEnterCriticalSection()
@@ -74,11 +74,11 @@ unsigned long MMG_fn_ulGetCurrentThreadId(void);
  \
         \
 				 \
-                if ( (ulSize) & (unsigned long)(ucAlignment-1)) {\
+                if ( (ulSize) & (size_t)(ucAlignment-1)) {\
 				 \
                   \
                   \
-                (ulSize) = ((ulSize) & (~((unsigned long)(ucAlignment-1)))) + ucAlignment;\
+                (ulSize) = ((ulSize) & (~((size_t)(ucAlignment-1)))) + ucAlignment;\
                 }
 #define Mmg_M_InitMmg(ModuleName) Mmg_M_InitMmgV5_1_0(ModuleName, C_ulDefaultMaxNbDynamicMalloc)
 #define Mmg_M_InitMmgV5_1_0(ModuleName, ulMaxNbDynamicMalloc) Mmg_fn_v_InitMmg(g_uc##ModuleName##ModuleId, E_uc##ModuleName##MaxBlocksNb, ulMaxNbDynamicMalloc)
@@ -92,7 +92,7 @@ unsigned long MMG_fn_ulGetCurrentThreadId(void);
 #define Mmg_fn_p_vAlloc4Ch(ulSize, ucChannel) fn_p_vGenAlloc((ulSize), (ucChannel))
 #define Mmg_fn_vFree4Ch(p_vMmgBlock, ucChannel) fn_vGenFree (p_vMmgBlock, ucChannel)
 #define __CPAMMG_EXTERN extern
-#define unitAlloc unsigned long
+#define unitAlloc size_t        /* the size of a piece, or the address of the next free one */
 
 void *__cdecl Mmg_fn_p_vGiveTheBeginingAddress(unsigned short uwModuleBlockId);
 unsigned char __cdecl Mmg_fn_ucGiveChannelId(unsigned long ulThreadId, unsigned char ucGroupId);

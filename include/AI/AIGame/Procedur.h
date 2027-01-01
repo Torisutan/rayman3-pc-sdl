@@ -186,7 +186,6 @@ void fn_vUpdateCharacterSkinList(struct tdst3dData_* h_3dData, ACP_tdxHandleOfMa
 struct MAT_tdstTransformation_;
 void __cdecl fn_vUpdateSuperObjectAfter3DChanges( struct HIE_tdstSuperObject_ *_p_SuperObj, POS_tdxHandleToPosition _hGLobalMovedMatrix, struct MTH3D_tdstVector_ *_p_stNewPosition, ACP_tdxBool _bIsAnActor);
 
-void __cdecl fn_vFillTableForExecuteVariable(unsigned long *_p_ulTable);
 
 struct _stMenuPause {
     int pauseEnabled;

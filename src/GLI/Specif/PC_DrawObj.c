@@ -2826,7 +2826,7 @@ void GLI_vAddObjectToTable(ACP_tdxHandleOfObject hObject, void *p_vNotUsed, ACP_
         }
         d_hObjects[*p_lNbObjects] = hObject;
         if (d_pvTransitions != NULL)
-            d_pvTransitions[*p_lNbObjects] = (void *)GLI_ulIsObjectInTransition(hObject);
+            d_pvTransitions[*p_lNbObjects] = (void *)(size_t)GLI_ulIsObjectInTransition(hObject);
         (*p_lNbObjects)++;
     }
 }

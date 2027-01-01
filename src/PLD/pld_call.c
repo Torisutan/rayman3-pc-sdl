@@ -171,7 +171,9 @@ char* PLD_fn_pcLoadArea(enum _tdeAreaName _eAreaId, char* _szAreaName)
 
 void PLD_fn_vSetSoundEvent(char *p_cBase, long lOffset)
 {
-    *(unsigned long *)(p_cBase + lOffset) = (unsigned long)SND_fn_pstGetBlockEventFromId(*(unsigned long *)(p_cBase + lOffset));
+    union _SND_tduRefEvt *p_uRefEvt = (union _SND_tduRefEvt *)(p_cBase + lOffset);
+
+    p_uRefEvt->pstPtr = SND_fn_pstGetBlockEventFromId(p_uRefEvt->Id);
 }
 
 char *PLD_fn_szGetFamilyBankName(unsigned char ucId)
@@ -237,7 +239,7 @@ void PLD_fn_vLoadFix(void)
     PLD_fn_vReadStruct(eStructChar, 30, &p_cAddress, szUnused);
     PLD_fn_vReadStruct(eStructChar, sizeof(g_stEngineStructure.szNextLevelName), &p_cAddress, g_stEngineStructure.szNextLevelName);
     PLD_fn_vReadStruct(eStructChar, sizeof(g_stEngineStructure.szFirstLevelName), &p_cAddress, g_stEngineStructure.szFirstLevelName);
-    p_cAddress += 4 - ((unsigned long)p_cAddress & 3);
+    p_cAddress += 4 - ((size_t)p_cAddress & 3);
     PLD_M_vRead(unsigned char, g_stEngineStructure.ucNbLanguages);
     PLD_M_vRead(struct tdstLanguageStructure_ *, g_stEngineStructure.p_stLanguageTable);
     PLD_M_vRead(unsigned long, ulNbTextures);

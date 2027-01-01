@@ -212,44 +212,14 @@ unsigned short __cdecl fn_xMaskOfObstacle(struct DNM_stObstacle *_p_stObstacle)
     return 0;
 }
 
-typedef unsigned long (*tdfn_ulExecVar)(unsigned char *p_ucData, unsigned long *p_ulTable);
-
+/* called code of the copy protection out of the script's variables; no script of the game does it */
 struct tdstNodeInterpret_ *fn_p_ExecuteVariable(
     struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree, struct tdstGetSetParam_ *p_stValue)
 {
-    struct AI_tdstMind_ *p_stMind;
-    enum tdeFuncId_ eFuncId;
-    unsigned long ulVarId1;
-    unsigned long lResult = 0;
-    tdfn_ulExecVar pfnCode;
-    unsigned long a_ulTable[16];
-    unsigned char *p_ucDatas;
-    unsigned long ulDataVarId;
-
-    eFuncId = M_eFuncIdInterpret(p_stTree-1);
-    if (eFuncId == eFunc_ExecuteVariable)
-    {
-        M_vEvalNextVarId(p_stMind, ulVarId1);
-        pfnCode = (tdfn_ulExecVar)((struct tdstArray_ *)M_GetDsgVarAddr(p_stMind, ulVarId1))->d_ArrayElement;
-        if (*(unsigned char *)pfnCode != 0)
-        {
-            M_vEvalNextVarId(p_stMind, ulDataVarId);
-            p_ucDatas = (unsigned char *)((struct tdstArray_ *)M_GetDsgVarAddr(p_stMind, ulDataVarId))->d_ArrayElement;
-            fn_vFillTableForExecuteVariable(a_ulTable);
-            M_EvalNextParameter(p_stValue);
-            if (M_ReturnParam_lValue(p_stValue) != 0)
-            {
-                *p_ucDatas = 0;       /* the letter of the CD drive */
-            }
-            lResult = pfnCode(p_ucDatas, a_ulTable);
-        }
-        else
-        {
-            p_stTree = fn_p_stSkipThisArgument(p_stTree);
-            p_stTree = fn_p_stSkipThisArgument(p_stTree);
-        }
-    }
-    M_Full_GetSetParam_Integer(p_stValue, lResult);
+    p_stTree = fn_p_stSkipThisArgument(p_stTree);
+    p_stTree = fn_p_stSkipThisArgument(p_stTree);
+    p_stTree = fn_p_stSkipThisArgument(p_stTree);
+    M_Full_GetSetParam_Integer(p_stValue, 0);
     return p_stTree;
 }
 
@@ -1516,7 +1486,7 @@ struct tdstNodeInterpret_* fn_p_stGameMaterialFunction(struct HIE_tdstSuperObjec
     GMT_tdxHandleToGameMaterial hGameMaterial;
     enum tdeFuncId_ eFuncId;
 
-    hGameMaterial = (struct GMT_tdstGameMaterial_*)0xcdcdcdcd;
+    hGameMaterial = GMT_C_ulInvalidHandle;
     eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
     fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
     switch (eFuncId)

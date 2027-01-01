@@ -163,7 +163,7 @@ void fn_vCreateVertexBuffersOfFamilies(long _lPass)
             for (i = 0; i < lNbObjects; i++)
             {
                 GLI_lCreateObjectVertexBuffers(&g_a512_hBufferedObjects[i], &g_a512_hBufferedRadiosities[i], &g_a512_pvBufferedTransitions[i], 1, g_a512_pvBufferedTransitions[0], 0);
-                if ((void*)_lPass == g_a512_pvBufferedTransitions[i])
+                if ((void*)(size_t)_lPass == g_a512_pvBufferedTransitions[i])
                     GLI_lAddObjectToVertexBuffers(g_a512_hBufferedObjects[i], g_a512_hBufferedRadiosities[i], g_a512_pvBufferedTransitions[i], TRUE);
                 GLI_vCopyObjectVertexBuffers();
             }

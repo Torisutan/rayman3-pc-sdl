@@ -25,16 +25,16 @@ knows their layout for both sizes. So, if step 1 holds: one loader for all, with
    - Structures overlap nowhere (looked at in `wood_50`; the dynamics blocks only seem to, by their variable size). What holds no pointers has the same layout in both
      sizes, so the loader copies everything between the structures as it is and needs no lengths for it. `long` has to go from these types first (64 bits on Linux).
    - No member of the level data that the files fill with a pointer is declared as a number any more (`tools/wide.py LEVEL` lists them).
-2. [ ] the 302 places, each with a type that is as wide as a pointer; numbers in place of sizes of structures. Left of them: the seven in the loader (`MNC/load/loadarea.c`), which step 3
+2. [x] the 302 places, each with a type that is as wide as a pointer; numbers in place of sizes of structures. Left of them: the seven in the loader (`MNC/load/loadarea.c`), which step 3
    replaces. Objects and channels of the sound system are `SND_tdxObjectId` and `SND_tdxSampleChannel` (`SND/sndids.h`), as wide as a pointer.
-   Windows x64, where `long` stays 32 bits, still has 72 warnings in all, the loader included (Visual C++, `/w14311 /w14312`): mainly the memory manager `MMG/cpammg.c`, which counts
-   addresses in `unsigned long`; single ones in `PLD`, `SAI`, `GMT`, `AI`, `GLI`.
+   Windows x64, where `long` stays 32 bits, had 66 more places (Visual C++, `/w14311 /w14312`), most in the memory manager `MMG/cpammg.c`: done, a unit of it is as wide
+   as a pointer. Six are left, all in the same loader.
    The compiler does not see them all. Found by reading and done: the nodes of the scripts were copied through `ulValue` and stepped over with `+ 8`, nine places read
    members at written out offsets. Every `lValue` and `ulValue` of a script value was looked at on 2027-01-01: comparisons, conditions and
    loops use `xWideValue`, and `fn_p_stEvalTree` widens every number, because scripts give 0 for a handle. The elements of an array have the size of their type
    (`M_ARRAY_ELEMENT`): numbers and vectors stay as in the files, only handles grow. A module in a script is a number, not a pointer.
-   `fn_p_ExecuteVariable` calls x86 code out of the level data, impossible in 64 bits; none of the 178,000 function nodes of the 61 levels is this one.
-   Left: the 66 warnings of Windows x64 outside the loader.
+   `fn_p_ExecuteVariable` called x86 code of the copy protection out of the level data, impossible in 64 bits; none of the 178,000 function nodes of the 61 levels
+   is this one. It skips its arguments now.
 3. [ ] the loader, tried first in the 32-bit build: it copies a level structure by structure, and the sessions must give the same pictures
 4. [ ] 64-bit builds: Linux x86_64, Windows x64, then aarch64. The arithmetic is checked with `tools/mathtest.py` and `tools/lnxmath.py`
 

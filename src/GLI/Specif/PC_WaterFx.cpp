@@ -513,8 +513,8 @@ void CWaterFx::CreateWater(void)
     m_fStepY = (m_stMax.xY - m_stMin.xY) / m_ulNbCellsY;
     m_a2_p_xBlock[0] = (short *)HMU_fn_p_vMalloc(m_ulNbColumns * m_ulNbLines * sizeof(short) + 4, 1);
     m_a2_p_xBlock[1] = (short *)HMU_fn_p_vMalloc(m_ulNbLines * m_ulNbColumns * sizeof(short) + 4, 1);
-    m_a2_p_xHeight[0] = (short *)(((unsigned long)m_a2_p_xBlock[0] + 4) & ~7);
-    m_a2_p_xHeight[1] = (short *)(((unsigned long)m_a2_p_xBlock[1] + 4) & ~7);
+    m_a2_p_xHeight[0] = (short *)(((size_t)m_a2_p_xBlock[0] + 4) & ~7);
+    m_a2_p_xHeight[1] = (short *)(((size_t)m_a2_p_xBlock[1] + 4) & ~7);
     m_ulNbVertices = m_ulNbColumns * m_ulNbLines;
     m_ulNbPrimitives = 2 * ((m_ulNbLines - 3) * (m_ulNbColumns + 2) + 2 * m_ulNbColumns);
     if (m_p_stVertices == NULL)

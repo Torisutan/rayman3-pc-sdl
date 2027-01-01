@@ -44,8 +44,6 @@ typedef struct GLI_tdstDrawElement_
     struct tdstFogParams_ stFog;
     struct ISI_tdstColor_ *p_stRLI;
     long lCurrentDrawMask;
-    long xSkinIndex;
-    long hSkinMaterial;
     long lActorIsDrawn;
     struct GLI_tdstDrawElement_ *p_stNext;
     long lPriority;

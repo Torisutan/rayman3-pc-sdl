@@ -17,8 +17,6 @@ struct _tdstCheapCharacterList;
 extern unsigned int g_lNbListOfCheapCharacterList;
 extern short g_p_hHandleOfElementForShadow[10];
 extern struct GLD_tdstDeviceAttributes_ g_stDevAttrib;
-extern int GLI_g_CurrentSkinIndex;
-extern int GLI_g_CurrentSkinMaterial;
 extern ACP_tdxHandleOfMaterial g_hShadowPolygonVisualMaterial;
 extern struct GEO_tdstGeometricObject_* g_p_hHandleOfGeometricShadowObject[10];
 extern struct GLI_tdstTexture_* g_p_stTextureOfTextureShadow;

@@ -5,7 +5,7 @@
 
 #include "POS.h"
 
-#define C_FirstFreeValueForBlockWithoutFree ((char *)0XFFFFFFFF)
+#define C_FirstFreeValueForBlockWithoutFree ((char *)(size_t)0XFFFFFFFF)
 #define C_uaCleanKey (0XAAAAAAAA)
 #define C_uaCleanKeyForBlockWithoutFree '\xAA'
 #define C_ucFreeHeaderSize (2)
@@ -91,7 +91,7 @@ void Mmg_fn_vInitSpecificBlock (unsigned char _ucBlockId, unsigned char _ucModul
 #else
 
         char * p_cBegin;
-        unsigned long ulI;
+        size_t ulI;
         unitAlloc * p_uaPtr;
 		struct tdstBlockInfoPriv_ *p_stMyBlockInfo = _p_stMyBlocksInfo+_ucBlockId;
 		unsigned char ucAlignment;
@@ -174,7 +174,7 @@ void Mmg_fn_vInitSpecificBlock (unsigned char _ucBlockId, unsigned char _ucModul
 
 
 #ifdef __FATAL_ERR_MMG__
-        ulI = (unsigned long) p_cBegin;
+        ulI = (size_t)p_cBegin;
 
 
         Mmg_M_BigBoundSize (ulI, ucAlignment);
@@ -248,11 +248,11 @@ void Mmg_fn_vInitSpecificBlock (unsigned char _ucBlockId, unsigned char _ucModul
 			else{
 #ifdef D_CheckSystemForBlockWithoutFree
 
-				unsigned long lTemporaryValue;
+				size_t lTemporaryValue;
 
 				struct tdstInformationHeaderOfBolckWithoutFree_ *p_stInfoBlockHeader;
 				p_stMyBlockInfo->p_cMaxMem = p_cBegin+sizeof(struct tdstInformationHeaderOfBolckWithoutFree_);
-				lTemporaryValue = (unsigned long)p_stMyBlockInfo->p_cMaxMem;
+				lTemporaryValue = (size_t)p_stMyBlockInfo->p_cMaxMem;
 				Mmg_M_BigBoundSize (lTemporaryValue, ucAlignment);
 				p_stMyBlockInfo->p_cMaxMem = (char*)lTemporaryValue;
 
@@ -342,7 +342,7 @@ void * fn_p_vDynAlloc (unsigned long ulSize, unsigned char ucChannel){
 
         unitAlloc *p_uaMalloc;
 
-        unsigned long ulMalloc;
+        size_t ulMalloc;
 
         if (ulSize == 0){
                 return NULL;
@@ -357,7 +357,7 @@ void * fn_p_vDynAlloc (unsigned long ulSize, unsigned char ucChannel){
 
 
         p_uaMalloc = (unitAlloc *) CPA_MALLOC (ulSize<<C_uwShiftAllocSize);
-        ulMalloc = (unsigned long) p_uaMalloc;
+        ulMalloc = (size_t)p_uaMalloc;
 
 
         Mmg_M_BigBoundSize (ulMalloc, C_uwAllocSize);
@@ -392,7 +392,7 @@ void fn_vDynFree (void *p_vMemBlock, unsigned char ucChannel)
 void *__cdecl fn_p_vDynRealloc(void *p_vMemBlock, unsigned long ulSize, unsigned char ucChannel)
 {
         unitAlloc *p_uaTmp, *p_uaSizeMalloc;
-        long lDiffSize;
+        ptrdiff_t lDiffSize;
 
 		Mmg_MEnterCriticalSection();
 
@@ -410,7 +410,7 @@ void *__cdecl fn_p_vDynRealloc(void *p_vMemBlock, unsigned long ulSize, unsigned
 			ulSize += (C_ucMallocHeaderSize + C_ucMallocFooterSize);
 
 			p_uaSizeMalloc = ((unitAlloc *) p_vMemBlock) - C_ucMallocHeaderSize;
-			lDiffSize = (long)(*p_uaSizeMalloc - ulSize);
+			lDiffSize = (ptrdiff_t)(*p_uaSizeMalloc - ulSize);
 
 			if (lDiffSize == 0){
 
@@ -427,7 +427,7 @@ void *__cdecl fn_p_vDynRealloc(void *p_vMemBlock, unsigned long ulSize, unsigned
 
 					p_uaTmp = (unitAlloc *) fn_p_vDynAlloc ((ulSize -(C_ucMallocHeaderSize + C_ucMallocFooterSize))<<C_uwShiftAllocSize, ucChannel);
 
-					memcpy ((void *) p_uaTmp, p_vMemBlock, ((unsigned long)((*p_uaSizeMalloc - (unsigned long)lDiffSize - C_ucMallocFooterSize - C_ucMallocHeaderSize)))<< C_uwShiftAllocSize);
+					memcpy ((void *) p_uaTmp, p_vMemBlock, ((size_t)((*p_uaSizeMalloc - (size_t)lDiffSize - C_ucMallocFooterSize - C_ucMallocHeaderSize)))<< C_uwShiftAllocSize);
 
 					fn_vDynFree (p_vMemBlock, ucChannel);
 
@@ -685,7 +685,7 @@ void *__cdecl fn_p_vStaAlloc (unsigned long ulSize, unsigned char ucChannel){
 
 		}
 		else{
-			unsigned long ulI;
+			size_t ulI;
 #ifdef D_CheckSystemForBlockWithoutFree
 			struct tdstInformationHeaderOfBolckWithoutFree_ *p_stInfoHeaderBolck =
 				(struct tdstInformationHeaderOfBolckWithoutFree_ *) p_stMyBlockInfo->p_cBeginBlock;
@@ -755,7 +755,7 @@ void *__cdecl fn_p_vStaAlloc (unsigned long ulSize, unsigned char ucChannel){
 #endif
 
 
-			ulI = (unsigned long) p_stMyBlockInfo->p_cMaxMem + 1;
+			ulI = (size_t)p_stMyBlockInfo->p_cMaxMem + 1;
 
 			p_stMyBlockInfo->p_cMaxMem += ulSize;
 
@@ -968,7 +968,7 @@ void * fn_p_vStaRealloc (void *p_vMemBlock, unsigned long ulSize, unsigned char 
         unitAlloc *p_uaAfterFreeSpace;
         unitAlloc *p_uaAfterAfterFreeSpace;
         unitAlloc uaBeforeFreeSize = 0, uaAfterFreeSize;
-        long lDiffSize;
+        ptrdiff_t lDiffSize;
         unsigned char b_ucFound = C_ucFalse;
 
 #ifdef _DEBUG
@@ -1030,7 +1030,7 @@ void * fn_p_vStaRealloc (void *p_vMemBlock, unsigned long ulSize, unsigned char 
                 ulSize += (C_ucMallocHeaderSize + C_ucMallocFooterSize);
 
                 p_uaSizeMalloc = ((unitAlloc *) p_vMemBlock) - C_ucMallocHeaderSize;
-                lDiffSize = (long)(*p_uaSizeMalloc - ulSize);
+                lDiffSize = (ptrdiff_t)(*p_uaSizeMalloc - ulSize);
 
 
 
@@ -1122,7 +1122,7 @@ void * fn_p_vStaRealloc (void *p_vMemBlock, unsigned long ulSize, unsigned char 
                         p_uaTmp = p_uaSizeMalloc + *p_uaSizeMalloc - *p_uaBeforeFreeSpace;
 
 
-                        memmove (p_uaBeforeFreeSpace, p_uaSizeMalloc, (*p_uaSizeMalloc - (unsigned long)lDiffSize - C_ucMallocFooterSize)<< C_uwShiftAllocSize );
+                        memmove (p_uaBeforeFreeSpace, p_uaSizeMalloc, (*p_uaSizeMalloc - (size_t)lDiffSize - C_ucMallocFooterSize)<< C_uwShiftAllocSize );
                         *(p_uaTmp+1) = (unitAlloc) p_uaAfterFreeSpace;
                         *p_uaTmp = (unitAlloc) (((unitAlloc *)p_vMemBlock) - p_uaBeforeFreeSpace - C_ucMallocHeaderSize);
 
@@ -1211,7 +1211,7 @@ void * fn_p_vStaRealloc (void *p_vMemBlock, unsigned long ulSize, unsigned char 
                                 p_uaTmp = p_uaSizeMalloc + *p_uaSizeMalloc - lDiffSize - *p_uaBeforeFreeSpace;
 
 
-                                memmove (p_uaBeforeFreeSpace, p_uaSizeMalloc, (*p_uaSizeMalloc - (unsigned long)lDiffSize - C_ucMallocFooterSize)<< C_uwShiftAllocSize );
+                                memmove (p_uaBeforeFreeSpace, p_uaSizeMalloc, (*p_uaSizeMalloc - (size_t)lDiffSize - C_ucMallocFooterSize)<< C_uwShiftAllocSize );
                                 *(p_uaTmp+1) = (unitAlloc) p_uaAfterFreeSpace;
                                 *p_uaTmp = (unitAlloc)(((unitAlloc *)p_vMemBlock) - p_uaBeforeFreeSpace - C_ucMallocHeaderSize + lDiffSize);
 
@@ -1473,7 +1473,7 @@ void * fn_p_vStaRealloc (void *p_vMemBlock, unsigned long ulSize, unsigned char 
 
 
 
-                                        *p_uaTmp = (unitAlloc) (uaBeforeFreeSize - (unsigned long)lDiffSize);
+                                        *p_uaTmp = (unitAlloc) (uaBeforeFreeSize - (size_t)lDiffSize);
                                         *(p_uaTmp +1) = (unitAlloc) p_uaAfterFreeSpace;
 
 

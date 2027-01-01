@@ -442,12 +442,6 @@ void GLI_xSendObjectToViewportWithLightsFlag(struct GLD_tdstViewportAttributes_ 
     GLI_xSendObjectToViewportWithLights(p_stVpt, p_stObj, lDrawModeMask);
 }
 
-#define GLI_M_vSetSkin() \
-    if (p_stElement->hSkinMaterial) \
-    { \
-        GLI_vSetCurrentAnimatedTextureNumber((struct GLI_tdstMaterial_ *)p_stElement->hSkinMaterial, p_stElement->xSkinIndex); \
-        GLI_vLockAnimatedTexture((struct GLI_tdstMaterial_ *)p_stElement->hSkinMaterial); \
-    }
 #define GLI_M_vSetTexture() \
     if (GLI_g_a_stTextureStages[0].p_stTexture != GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam) \
     { \
@@ -542,7 +536,6 @@ void GLI_xSendListToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
             p_stGlobals->p_stObj = p_stElement->p_stObj;
             GLI_g_hCurrentIPO = p_stElement->hIPO;
             GLI_g_p_stCurrentRLI = p_stElement->p_stRLI;
-            GLI_M_vSetSkin();
             GLI_vFogOff();
             GLI_M_vSetRenderState(GLI_g_stRenderStates.ulFogEnable, GLI_E_StateFogEnable, FALSE);
             p_stGlobals->p_stActiveFog = NULL;
@@ -617,7 +610,6 @@ void GLI_xSendListToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
                 GLI_vApplyChangesToObjectVertices(p_stGlobals->p_stObj, FALSE);
             GLI_g_hCurrentIPO = p_stElement->hIPO;
             GLI_g_p_stCurrentRLI = p_stElement->p_stRLI;
-            GLI_M_vSetSkin();
             if (p_stElement->stFog.stColor.xR < -9000.0f)
             {
                 GLI_vFogOff();
@@ -696,7 +688,6 @@ void GLI_xSendListToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
             p_stGlobals->p_stObj = p_stElement->p_stObj;
             GLI_g_hCurrentIPO = p_stElement->hIPO;
             GLI_g_p_stCurrentRLI = p_stElement->p_stRLI;
-            GLI_M_vSetSkin();
             GLI_vFogOff();
             GLI_M_vSetRenderState(GLI_g_stRenderStates.ulFogEnable, GLI_E_StateFogEnable, FALSE);
             GLI_M_vSetWorldMatrix();
@@ -921,8 +912,6 @@ void GLI_vAddElementToDrawList(void *p_vElement, long lType, struct GLI_tdstDraw
     else
         p_stList->stElements.p_stCurrent->stFog.stColor.xR = -10001.0f;
     p_stList->stElements.p_stCurrent->lCurrentDrawMask = GLI_BIG_GLOBALS->lCurrentDrawMask;
-    p_stList->stElements.p_stCurrent->xSkinIndex = GLI_g_CurrentSkinIndex;
-    p_stList->stElements.p_stCurrent->hSkinMaterial = GLI_g_CurrentSkinMaterial;
     p_stList->stElements.p_stCurrent->lActorIsDrawn = lActorIsDrawn;
     p_stList->stElements.p_stCurrent->lPriority = g_lDisplayPriority;
     p_stElement = p_stList->stElements.p_stCurrent++;

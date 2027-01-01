@@ -29,6 +29,6 @@ ACP_tdxBool GMT_fn_xMultipleTestCollideIdentifierFromGameMaterial(GMT_tdxHandleT
 ACP_tdxBool GMT_fn_xTestCollideIdentifierTypeOfGameMaterial(GMT_tdxHandleToGameMaterial hGameMat, short wType);
 ACP_tdxBool GMT_fn_xTestCollideMaterialTypeOfIdentifier(GMT_tdxHandleToCollideMaterial _hCollideMat, unsigned short _uwType);
 
-#define GMT_C_ulInvalidHandle (struct GMT_tdstGameMaterial_*)(0xcdcdcdcd)
+#define GMT_C_ulInvalidHandle ((struct GMT_tdstGameMaterial_*)(size_t)0xcdcdcdcd)
 
 #endif

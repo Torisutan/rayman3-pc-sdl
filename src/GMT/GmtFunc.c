@@ -93,7 +93,7 @@ void GMT_fn_vInitGameMaterialErrorAndMemory(void)
 
 int GMT_fn_b_ulIsValid(GMT_tdxHandleToGameMaterial hGameMat)
 {
-    return hGameMat != (struct GMT_tdstGameMaterial_*)0xCDCDCDCD && hGameMat != NULL;
+    return hGameMat != GMT_C_ulInvalidHandle && hGameMat != NULL;
 }
 
 int GMT_fn_hGetSoundMaterial(GMT_tdxHandleToGameMaterial hGameMat)
