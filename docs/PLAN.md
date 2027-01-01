@@ -121,7 +121,9 @@ not leave it.
 - [ ] every other use of `sin`, `cos`, `acos` and every sum of three or more looked through
 - [x] maplay, the MPEG decoder (GPL), is gone (2027-01-01), and the engine's MPEG sound with it: the PC game has none. All 5696 entries of `Data.hst` are ADPCM,
       `.hxc` and `.hos` name PCM and ADPCM only, and there is no chain of MPEG frames in `Data.hst`, `Data.hos` and the `.bnh` files
-- [ ] JPEG, PNG from vcpkg; protection removed (the CD check and the search for the CD are gone since 2026-12-31: nothing called the search, so neither ever found one)
+- [x] jpeg-6b, libpng and zlib are gone (2027-01-01): PNG through SDL 3.4, JPEG through libjpeg-turbo from vcpkg (`FIL/Specif/sdl_PictLib.c`, `tools/picttest.py`).
+      Only photos use them, when `SnapShotFormat` in `Ubi.ini` names the format; the game's data has neither. The JPEG files are the old library's byte for byte
+- [x] protection removed (the CD check and the search for the CD are gone since 2026-12-31: nothing called the search, so neither ever found one)
 - [ ] proof: scenarios and a sweep of all levels equal the reference in every frame, with both compilers
 
 ### Phase 2: SDL3
@@ -170,7 +172,7 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
   - [x] scripts no longer read the memory of the program (2026-12-31): two instructions of the copy protection, used by no script in the 123 level files of the GOG version
   - [x] linking and first start (2026-12-31): `cmake` with `tools/linux-i686.cmake`, 32 bits; SDL of the distribution, FFmpeg configured as in `ports/ffmpeg`.
         Logo video, loading screen and title screen on Mesa's software renderer
-  - [x] FFmpeg and the build in one command, `python3 -I tools/build.py` (2026-12-31); still needs `build/ref/lib`, which `tools/ref/libs.py` makes on Windows
+  - [x] FFmpeg and the build in one command, `python3 -I tools/build.py` (2026-12-31); without anything prepared on Windows since 2027-01-01
   - [x] random numbers of Microsoft's library (`src/ACP/Specif/LNX_CLib.c`): glibc's go up to 0x7FFFFFFF, parts of the sound engine count on 0x7FFF
   - [x] arithmetic (2026-12-31): `tools/lnxmath.py`, 0 of 89 results differ from the retail program's
   - [x] sound (2026-12-31): `lnxrun.py` with `R3_SOUND` records through ALSA with the silent device of `wine.py`; `tools/soundcmp.py` and `tools/soundlag.py`

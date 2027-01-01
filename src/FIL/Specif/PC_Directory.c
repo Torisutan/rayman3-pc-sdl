@@ -40,15 +40,6 @@ unsigned long FIL_fn_ulReadPictureFile(void *p_vBuffer, unsigned long ulSize, un
     return ulSize * ulNumber;
 }
 
-unsigned long FIL_fn_ulWritePictureFile(void *p_vBuffer, unsigned long ulSize, unsigned long ulNumber, struct FIL_tdstPictureFile_ *p_stFile)
-{
-    if (!p_stFile->bInMemory)
-        return fwrite(p_vBuffer, ulSize, ulNumber, (FILE *)p_stFile->p_cData);
-    memcpy(p_stFile->p_cData, p_vBuffer, ulSize * ulNumber);
-    p_stFile->p_cData += ulSize * ulNumber;
-    return ulSize * ulNumber;
-}
-
 void FIL_fn_vSeekPictureFile(struct FIL_tdstPictureFile_ *p_stFile, long lOffset)
 {
     if (!p_stFile->bInMemory)

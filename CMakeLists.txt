@@ -4,13 +4,11 @@
 #   cmake -G Ninja -S . -B build/linux -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=tools/linux-i686.cmake -DCMAKE_PREFIX_PATH=<FFmpeg>
 #
 # R3_DX8, R3_D3DX81   folders with the import libraries of the DirectX 8 SDK and with d3dx8.lib of 8.1
-# R3_THIRDPARTY       sources of jpeg-6b, libpng-1.0.9 and zlib-1.1.3, as tools/ref/libs.py prepares them
 cmake_minimum_required(VERSION 3.25)
 project(Rayman3 C CXX)
 
 set(R3_DX8 "" CACHE PATH "DirectX 8 import libraries")
 set(R3_D3DX81 "" CACHE PATH "folder of d3dx8.lib")
-set(R3_THIRDPARTY "${CMAKE_SOURCE_DIR}/build/ref/lib" CACHE PATH "prepared third-party sources")
 
 if(NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
     message(FATAL_ERROR "The level data holds 32-bit pointers: build for x86.")
@@ -122,6 +120,8 @@ find_path(AV_INCLUDE libavformat/avformat.h REQUIRED)
 set_source_files_properties("${CMAKE_SOURCE_DIR}/src/VID/Specif/sdl_video.c" PROPERTIES INCLUDE_DIRECTORIES "${AV_INCLUDE}")
 find_package(SDL3 CONFIG REQUIRED)       # tools/build.py: from vcpkg.json, into build/vcpkg
 target_link_libraries(Rayman3 PRIVATE SDL3::SDL3)
+find_package(JPEG REQUIRED)               # libjpeg-turbo
+target_link_libraries(Rayman3 PRIVATE JPEG::JPEG)
 # a call without a declaration, or against it, is an error (tools/syntax.py)
 if(NOT MSVC)
     target_compile_options(Rayman3 PRIVATE $<$<COMPILE_LANGUAGE:C>:-Werror=implicit-function-declaration -Werror=incompatible-pointer-types -Werror=int-conversion>)
@@ -134,27 +134,6 @@ if(MSVC)
     target_link_options(Rayman3 PRIVATE /SAFESEH:NO /BASE:0x400000 /FIXED /DYNAMICBASE:NO /MAP /INCREMENTAL:NO)
 endif()
 
-function(thirdparty name folder)
-    list(TRANSFORM ARGN PREPEND "${R3_THIRDPARTY}/${folder}/")
-    add_library(${name} STATIC ${ARGN})
-    target_include_directories(${name} PUBLIC "${R3_THIRDPARTY}/${folder}")
-    target_compile_options(${name} PRIVATE $<IF:$<BOOL:${MSVC}>,/W0,-w> $<$<BOOL:${R3_SANITIZE}>:/fsanitize=address>)
-    target_link_libraries(Rayman3 PRIVATE $<LINK_ONLY:${name}>)
-endfunction()
-thirdparty(zlib zlib-1.1.3
-    adler32.c crc32.c deflate.c infblock.c infcodes.c inffast.c inflate.c inftrees.c infutil.c trees.c zutil.c)
-thirdparty(png libpng-1.0.9
-    png.c pngerror.c pngget.c pngmem.c pngread.c pngrio.c pngrtran.c pngrutil.c pngset.c pngtrans.c pngwio.c pngwrite.c
-    pngwtran.c pngwutil.c)
-thirdparty(jpeg jpeg-6b
-    jcapimin.c jcapistd.c jccoefct.c jccolor.c jcdctmgr.c jchuff.c jcinit.c jcmainct.c jcmarker.c jcmaster.c jcomapi.c
-    jcparam.c jcphuff.c jcprepct.c jcsample.c jdapimin.c jdapistd.c jdatadst.c jdatasrc.c jdcoefct.c jdcolor.c
-    jddctmgr.c jdhuff.c jdinput.c jdmainct.c jdmarker.c jdmaster.c jdmerge.c jdphuff.c jdpostct.c jdsample.c jerror.c
-    jfdctflt.c jfdctfst.c jfdctint.c jidctflt.c jidctfst.c jidctint.c jidctred.c jmemmgr.c jmemnobs.c jquant1.c
-    jquant2.c jutils.c)
-target_compile_definitions(png PRIVATE PNG_USER_MEM_SUPPORTED PNG_NO_STDIO)
-target_link_libraries(png PRIVATE zlib)
-target_compile_definitions(jpeg PRIVATE FUN_0055e220=FIL_fn_ulReadPictureFile FUN_0055e270=FIL_fn_ulWritePictureFile)
 if(MSVC)
 target_link_options(Rayman3 PRIVATE /NODEFAULTLIB:libci)       # d3dx8.lib names the old compiler's stream library, but uses nothing of it
 target_link_directories(Rayman3 PRIVATE "${R3_D3DX81}" "${R3_DX8}")     # in this order: the SDK has an older d3dx8.lib too

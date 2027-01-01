@@ -1,5 +1,7 @@
 {
   "vc6": "C:\\path\\to\\msvc600_sp5_vcpp",
+  "dx8": "C:\\path\\to\\DirectX 8 SDK\\lib",
+  "d3dx81": "C:\\path\\to\\folder of d3dx8.lib 8.1",
   "game": "C:\\path\\to\\installed\\Rayman 3",
   "retail": "path/to/Rayman3.exe",
   "decomp": "path/to/rayman3-pc-decomp"

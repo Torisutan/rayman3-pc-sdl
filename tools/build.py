@@ -3,7 +3,7 @@
 A NAME that starts with "clang" is built with the clang-cl that comes with Visual Studio.
 
 On Linux: the 32-bit Linux program with gcc -> build/NAME/Rayman3 (NAME: linux), FFmpeg first if it is not there yet. Needs cmake, ninja, glslc,
-gcc-multilib, g++-multilib, libsdl3-dev:i386, the headers of Vulkan, and build/ref/lib, which tools/ref/libs.py makes on Windows.
+gcc-multilib, g++-multilib, libsdl3-dev:i386, libjpeg-turbo8-dev:i386 (elsewhere the 32-bit libjpeg) and the headers of Vulkan.
 
 Paths of the DirectX 8 libraries from local.json. Low priority, six compilers (R3_JOBS: another number)."""
 import hashlib

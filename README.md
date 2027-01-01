@@ -43,13 +43,10 @@ Little of it has been played by hand so far; most is tested by programs. Plan, f
 
 ## Building
 
-Not yet possible with current tools alone: four old libraries (JPEG, PNG, zlib, MPEG) are fetched and prepared by `tools/ref/libs.py`, which also builds
-them as in the original and so needs Visual C++ 6.0 SP5 with the Processor Pack, the DirectX 8 SDK and a clone of the decompilation. `local.json` (see
-`local.json.example`) names them and the installed game.
-
-- **Windows:** Visual Studio 2022 or later with the C++ x86 tools and its vcpkg, Python 3, the Vulkan SDK for the Vulkan renderer. `python -I tools/ref/libs.py`,
-  then `python -I tools/build.py` gives `build/msvc/Rayman3.exe`.
-- **Linux:** `build/ref/lib` from Windows, then `python3 -I tools/build.py`; what it needs stands at its top.
+- **Windows:** Visual Studio 2022 or later with the C++ x86 tools and its vcpkg, Python 3, the Vulkan SDK for the Vulkan renderer, and for the Direct3D 8
+  renderer the libraries of the DirectX 8 SDK, `d3dx8.lib` from 8.1. `local.json` (see `local.json.example`) names their folders and the installed game.
+  `python -I tools/build.py` gives `build/msvc/Rayman3.exe`.
+- **Linux:** `python3 -I tools/build.py`; what it needs stands at its top.
 
 `RAYMAN3_GAME_DIR` names the folder of the installed game, `RAYMAN3_USER_DIR` one folder for settings and saved games.
 
@@ -60,3 +57,5 @@ The other tools, for comparing with the original and for tests: [docs/TOOLS.md](
 Rayman is a trademark of Ubisoft. The screenshots show the original game's artwork, which belongs to Ubisoft. This project is not affiliated with or endorsed by Ubisoft.
 
 The videos are read with [FFmpeg](https://ffmpeg.org) (LGPL 2.1 or later, built from its own source by `ports/ffmpeg` without its GPL parts).
+
+Photos in JPEG format go through [libjpeg-turbo](https://libjpeg-turbo.org). This software is based in part on the work of the Independent JPEG Group.
