@@ -6,7 +6,6 @@
 #include "SND/sndcactormodifiers.hpp"
 #include "SND/sndsampledata.hpp"
 #include "SND/sndclink.hpp"
-#include "SND/maplay.hpp"
 
 using namespace usnd;
 
@@ -21,8 +20,6 @@ void usnd::CMutex::f_vEnter(void) {}
 void usnd::CMutex::f_vLeave(void) {}
 
 usnd::CAdpcmReader::~CAdpcmReader() {}
-Ibitstream::~Ibitstream() {}
-void Obuffer::write_buffer(int fd) {}
 
 usnd::CResObjStatePool::CResObjStatePool(void)
 {

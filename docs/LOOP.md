@@ -72,7 +72,7 @@ which `switch` (`CASES`): add the group there, look at the dry run, then `--writ
 
 MSVC `/W4 /permissive-` and `/analyze` were gone through on 2026-12-30 (`tools/warnings.py`, `tools/warnings.py C4018` shows the places); a kind at 0
 is in `ERRORS` of `tools/syntax.py`. Left on purpose: C4100 (functions of a table share their parameters), C4244 (settled with the CPA types; about 130 of 378 lines read, all meant), C4201 (standard
-since C11), C5205 (maplay, will be replaced), C28251 (`WinMain`, goes with SDL), and of `/analyze` the possible null pointers, mostly the pattern "report the error, go on" (only the unusual ones were read). A new kind is a finding.
+since C11), C28251 (`WinMain`, goes with SDL), and of `/analyze` the possible null pointers, mostly the pattern "report the error, go on" (only the unusual ones were read). A new kind is a finding.
 
 Stop and ask only for what the user alone can decide. Bugs of the engine go into BUGS.md, errors of the decompilation into DECOMP_ERRORS.md.
 
@@ -115,7 +115,7 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 | distinct errors of the current MSVC | 801 | 0 |
 | maths functions that differ from the original | 0 | 0 |
 | functions called without a declaration | 194 | 0 |
-| raw values | 1464 | 75 |
+| raw values | 1464 | 72 |
 <!-- end -->
 
 ## Next files
@@ -134,5 +134,5 @@ Each stage starts when the one before is clean, and then stays on: a warning is 
 | `src/SND/sndcadpcmdecoderblock.cpp` | 4 | 4 raw values, 0 generic |
 | `src/GAM/specif/PC/Demos.c` | 3 | 3 raw values, 0 generic |
 | `src/ISI/ISI.c` | 3 | 3 raw values, 0 generic |
-| `src/SND/ibitstr.cpp` | 3 | 3 raw values, 0 generic |
+| `src/SND/sndcuuid.cpp` | 3 | 2 raw values, 1 types defined in .c files |
 <!-- end -->

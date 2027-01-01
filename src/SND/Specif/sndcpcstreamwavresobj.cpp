@@ -79,13 +79,6 @@ usnd::CPCStreamWavResObj::CPCStreamWavResObj(CPCWavResData &ro_ResData)
 
         po_Source = new CAdpcmSource(st_Format, po_Flow, uiNbSamples, uiSize, -1);
     }
-    else if (po_Edi->m_p_stFormat->wFormatTag == sSampleFormat::ms_iFormatMpeg)
-    {
-        unsigned int uiNbSamples = po_Edi->m_p_stMpegInfo->m_uiNbSamples;
-        unsigned int uiSkip = po_Edi->m_p_stMpegInfo->m_uiOffset;
-
-        po_Source = new CMpegSource(st_Format, po_Flow, uiNbSamples, 0, uiSkip);
-    }
     m_poSource = new CReadAheadSource(st_Format, gs_uiReadAheadTime * st_Format.m_uiFrequency / 1000, po_Source);
 }
 

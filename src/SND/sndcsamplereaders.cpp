@@ -2,61 +2,12 @@
 
 using namespace usnd;
 
-static float        gs_fMpegCompression = 16.0f;
+const int usnd::sSampleFormat::ms_iFormatPcm = 1;
+const int usnd::sSampleFormat::ms_iFormatAdpcm = 2;
 
 static inline unsigned int fs_uiRead(CSrcFlow *po_Flow, void *pv_Data, unsigned short uwNbBlockBytes, unsigned int uiNbBlocks)
 {
     return po_Flow->fv_uiRead(pv_Data, uwNbBlockBytes, uiNbBlocks);
-}
-
-usnd::CMpegSource::CMpegSource(const sSampleFormat &ro_Format, CSrcFlow *po_Flow, unsigned int uiNbSamples, unsigned int uiPos, unsigned int uiSkip)
-    : m_uiNbSamples(uiNbSamples), m_uiSkip(uiSkip), m_uiPos(0), m_poFlow(po_Flow), m_oFormat(ro_Format), m_poDecoder(NULL)
-{
-    fv_uiSetPos(uiPos);
-}
-
-usnd::CMpegSource::~CMpegSource()
-{
-    if (m_poDecoder)
-        delete m_poDecoder;
-    if (m_poFlow)
-        delete m_poFlow;
-}
-
-void usnd::CMpegSource::fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int *pi_End)
-{
-    if (m_poDecoder)
-        m_poDecoder->fv_vPull(ro_Data, uiOutput, pi_End);
-    else
-    {
-        ro_Data.m_uiNbSamples = 0;
-        if (pi_End)
-            *pi_End = E_PullEnd;
-    }
-}
-
-unsigned int usnd::CMpegSource::fv_uiSetPos(unsigned int uiPos)
-{
-    CSrcFlow *po_Flow = m_poFlow;
-
-    if (po_Flow)
-    {
-        unsigned int uiNbFrames = (uiPos + m_uiSkip) / SND_C_uiNbMpegFrameSamples;
-        unsigned int uiOffset = (unsigned int)(long long)(uiNbFrames / (m_oFormat.m_uwNbBlockBytes * m_oFormat.m_uiFrequency / gs_fMpegCompression));
-        unsigned int uiSkip = m_uiSkip - uiNbFrames * SND_C_uiNbMpegFrameSamples + uiPos;
-        unsigned int uiResult = po_Flow->fv_uiSetPos(uiOffset, CFlow::E_Begin);
-
-        if (m_poDecoder)
-            delete m_poDecoder;
-        m_poDecoder = new CMpegChain(m_poFlow, m_oFormat, m_uiNbSamples - uiPos, uiSkip);
-        if (uiResult != 0xFFFFFFFF)
-        {
-            m_uiPos = uiPos;
-            return uiPos;
-        }
-    }
-    m_uiPos = m_uiNbSamples;
-    return m_uiPos;
 }
 
 usnd::CAdpcmSource::CAdpcmSource(const sSampleFormat &ro_Format, CSrcFlow *po_Flow, unsigned int uiNbSamples, unsigned int uiNotUsed, int iDataSize)

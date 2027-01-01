@@ -1,7 +1,7 @@
 #ifndef SND_SNDSAMPLEDATA_HPP
 #define SND_SNDSAMPLEDATA_HPP
 
-#include "SND/maplay.hpp"
+#include <stddef.h>
 #include "SND/sndflow.hpp"
 
 namespace usnd
@@ -15,7 +15,6 @@ struct sSampleFormat
         : m_iFormat(iFormat), m_uiNbChannels(ucNbChannels), m_uiFrequency(uiFrequency), m_ucNbBits(ucNbBits), m_uwNbBlockBytes(uwNbBlockBytes) {}
     static const int ms_iFormatPcm;
     static const int ms_iFormatAdpcm;
-    static const int ms_iFormatMpeg;
     int            m_iFormat;
     unsigned int   m_uiNbChannels;
     unsigned int   m_uiFrequency;
@@ -61,128 +60,6 @@ class CPullingBox
 public:
     void f_vConnect(CPulledBox *po_Source) { fv_vConnectIn(po_Source, 0, 0); }
     virtual void fv_vConnectIn(CPulledBox *po_Source, unsigned int uiOutput, unsigned int uiInput) = 0;
-};
-
-/* pulls no more than a given number of samples at once */
-class CBlockBox : public CPulledBox, public CPullingBox
-{
-public:
-    CBlockBox(unsigned int uiNbSamples) : m_uiSourceOutput(C_uiNoOutput), m_uiNbSamples(uiNbSamples), m_poSource(NULL) {}
-    ~CBlockBox() {}
-    virtual void fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int *pi_End);
-    virtual void fv_vConnectIn(CPulledBox *po_Source, unsigned int uiOutput, unsigned int uiInput);
-    unsigned int  m_uiSourceOutput;
-    unsigned int  m_uiNbSamples;
-    CPulledBox *m_poSource;
-};
-
-/* leaves out the first samples */
-class CSkipBox : public CPullingBox, public CPulledBox
-{
-public:
-    CSkipBox(unsigned int uiNbSamples) : m_uiSourceOutput(C_uiNoOutput), m_uiNbSamples(uiNbSamples), m_bDone(false), m_poSource(NULL) {}
-    ~CSkipBox();
-
-    void f_vReset(unsigned int uiNbSamples)
-    {
-        m_uiNbSamples = uiNbSamples;
-        m_bDone = false;
-    }
-    virtual void fv_vConnectIn(CPulledBox *po_Source, unsigned int uiOutput, unsigned int uiInput);
-    virtual void fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int *pi_End);
-    unsigned int  m_uiSourceOutput;
-    unsigned int  m_uiNbSamples;
-    bool          m_bDone;
-    CPulledBox *m_poSource;
-};
-
-/* a few blocks, filled when they are needed */
-class CBufferBox : public CPulledBox, public CPullingBox
-{
-public:
-    CBufferBox(const sSampleFormat &ro_Format, unsigned int uiNbSamples, unsigned int uiNbBlocks);
-    ~CBufferBox();
-    virtual void fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int *pi_End);
-    virtual void fv_vConnectIn(CPulledBox *po_Source, unsigned int uiOutput, unsigned int uiInput);
-    void f_vReadFromBuffer(CWaveBlock &ro_Data, unsigned int uiSize);
-    bool f_bFillBlock(void);
-
-    void f_vReset(void)
-    {
-        m_p_ucRead = m_p_ucBuffer;
-        m_p_ucWrite = m_p_ucBuffer;
-        m_uiNbBytes = 0;
-        m_bEnd = false;
-    }
-    unsigned int      m_uiSourceOutput;
-    unsigned int      m_uiNbSamples;
-    unsigned int      m_uiNbBlocks;
-    unsigned char    *m_p_ucBuffer;
-    unsigned char    *m_p_ucEnd;
-    unsigned char    *m_p_ucRead;
-    unsigned char    *m_p_ucWrite;
-    unsigned int      m_uiNbBytes;
-    bool              m_bEnd;
-    sSampleFormat  m_oFormat;
-    CPulledBox *m_poSource;
-};
-
-class CMpegInput
-{
-public:
-    virtual ~CMpegInput() {}
-    virtual unsigned int fv_uiRead(void *pv_Data, unsigned int uiSize) = 0;
-};
-
-class CMpegFlowInput : public CMpegInput
-{
-public:
-    SND_M_UsndNewDelete
-    CMpegFlowInput(CSrcFlow *po_Flow);
-    virtual unsigned int fv_uiRead(void *pv_Data, unsigned int uiSize);
-    CSrcFlow *m_poFlow;
-};
-
-/* samples of a frame; of MPEG 2 with its low frequencies it is half */
-#define SND_C_uiNbMpegFrameSamples 1152
-
-class CMpegDecoder
-{
-public:
-    SND_M_UsndNewDelete
-    CMpegDecoder(void);
-    bool f_bOpenStream(CMpegInput *po_Input, unsigned int uiNbSamples);
-    unsigned int f_uiDecodeFrame(void *pv_Data, unsigned int uiNbChannels);
-    void f_vCloseStream(void);
-
-private:
-    void f_vSetLayer(unsigned int uiLayer);
-    void f_vDecodeSubbands(void);
-
-    Crc16            *m_poCrc;
-    SynthesisFilter  *m_poFilter1;
-    SynthesisFilter  *m_poFilter2;      /* of the right channel */
-    Obuffer          *m_poBuffer;
-    LayerIII_Decoder *m_poLayer3;
-    unsigned int      m_uiLayer;
-    Ibitstream       *m_poStream;
-    Header           *m_poHeader;
-    e_channels        m_iChannels;
-    bool              m_bEnd;
-};
-
-class CMpegBox : public CPulledBox
-{
-public:
-    SND_M_UsndNewDelete
-    CMpegBox(CSrcFlow *po_Flow, const sSampleFormat &ro_Format, unsigned int uiNbSamples);
-    virtual ~CMpegBox();
-    void f_vRestart(CSrcFlow *po_Flow, unsigned int uiNbSamples);
-    virtual void fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int *pi_End);
-    CMpegDecoder *m_poDecoder;
-    CMpegFlowInput *m_poReader;
-    unsigned int      m_uiNbSamples;
-    unsigned int      m_uiPos;
 };
 
 class CBaseSource : public CPulledBox
@@ -368,38 +245,6 @@ public:
     CSrcFlow       *m_poFlow;
 };
 
-class CMpegChain : public CBaseSource
-{
-public:
-    CMpegChain(CSrcFlow *po_Flow, const sSampleFormat &ro_Format, unsigned int uiNbSamples, unsigned int uiSkip);
-    virtual ~CMpegChain();
-    virtual void fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int *pi_End);
-    virtual unsigned int fv_uiSetPos(unsigned int uiPos);
-    unsigned int  m_uiNbSamples;
-    unsigned int  m_uiSkip;
-    unsigned int  m_uiStart;
-    CBufferBox  m_oBuffer;
-    CSkipBox m_oSkip;
-    CBlockBox m_oBlocks;
-    CMpegBox m_oMpeg;
-    CSrcFlow     *m_poFlow;
-};
-
-class CMpegSource : public CBaseSource
-{
-public:
-    CMpegSource(const sSampleFormat &ro_Format, CSrcFlow *po_Flow, unsigned int uiNbSamples, unsigned int uiPos, unsigned int uiSkip);
-    virtual ~CMpegSource();
-    virtual void fv_vPull(CWaveBlock &ro_Data, unsigned int uiOutput, int *pi_End);
-    virtual unsigned int fv_uiSetPos(unsigned int uiPos);
-    unsigned int   m_uiNbSamples;
-    unsigned int   m_uiSkip;
-    unsigned int   m_uiPos;
-    CSrcFlow      *m_poFlow;
-    sSampleFormat   m_oFormat;
-    CMpegChain *m_poDecoder;
-};
-
 /* a ring of samples, filled ahead by fs_vReadAheadAll; m_bToDelete: its owner is gone, fs_vReadAheadAll deletes it */
 class CReadAheadBuffer : public CPullingBox, public CPulledBox
 {
@@ -513,15 +358,6 @@ public:
     const sSampleFormat &f_roGetFormat(void) { return m_poBuffer->f_roGetBufferFormat(); }
     CReadAheadThreadBuffer *m_poBuffer;
 };
-
-}
-
-inline bool Ibitstream::read(void *pv_Data, unsigned int uiSize, unsigned int *p_uiNbRead)
-{
-    if (!m_poReader)
-        return false;
-    *p_uiNbRead = m_poReader->fv_uiRead(pv_Data, uiSize);
-    return *p_uiNbRead == uiSize;
 
 }
 

@@ -32,8 +32,8 @@ def environment():
 
 
 def libraries(env):
-    """what vcpkg.json asks for -> build/vcpkg/x86-windows-static; again when that file changes"""
-    done, wanted = os.path.join(ROOT, "build", "vcpkg", "done.json"), open(os.path.join(ROOT, "vcpkg.json")).read()
+    """what vcpkg.json asks for -> build/vcpkg/x86-windows-static; again when that file or a port changes"""
+    done, wanted = os.path.join(ROOT, "build", "vcpkg", "done.json"), "".join(open(os.path.join(ROOT, *x)).read() for x in (("vcpkg.json",), ("ports", "ffmpeg", "portfile.cmake"), ("ports", "ffmpeg", "vcpkg.json")))
     if not os.path.exists(done) or open(done).read() != wanted:
         p = subprocess.run([os.path.join(env["VSINSTALLDIR"], "VC", "vcpkg", "vcpkg.exe"), "install", "--triplet", "x86-windows-static", "--x-install-root=build/vcpkg"],
                            cwd=ROOT, env=env, capture_output=True, text=True, errors="replace")

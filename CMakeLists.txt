@@ -4,7 +4,7 @@
 #   cmake -G Ninja -S . -B build/linux -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=tools/linux-i686.cmake -DCMAKE_PREFIX_PATH=<FFmpeg>
 #
 # R3_DX8, R3_D3DX81   folders with the import libraries of the DirectX 8 SDK and with d3dx8.lib of 8.1
-# R3_THIRDPARTY       sources of jpeg-6b, libpng-1.0.9, zlib-1.1.3 and maplay, as tools/ref/libs.py prepares them
+# R3_THIRDPARTY       sources of jpeg-6b, libpng-1.0.9 and zlib-1.1.3, as tools/ref/libs.py prepares them
 cmake_minimum_required(VERSION 3.25)
 project(Rayman3 C CXX)
 
@@ -152,20 +152,9 @@ thirdparty(jpeg jpeg-6b
     jddctmgr.c jdhuff.c jdinput.c jdmainct.c jdmarker.c jdmaster.c jdmerge.c jdphuff.c jdpostct.c jdsample.c jerror.c
     jfdctflt.c jfdctfst.c jfdctint.c jidctflt.c jidctfst.c jidctint.c jidctred.c jmemmgr.c jmemnobs.c jquant1.c
     jquant2.c jutils.c)
-thirdparty(maplay maplay
-    bit_res.cpp crc.cpp header.cpp huffman.cpp ibitstr.cpp inv_mdct.cpp l3table.cpp layer3.cpp scalfact.cpp sublay1.cpp
-    sublay2.cpp synfilt.cpp)
 target_compile_definitions(png PRIVATE PNG_USER_MEM_SUPPORTED PNG_NO_STDIO)
 target_link_libraries(png PRIVATE zlib)
 target_compile_definitions(jpeg PRIVATE FUN_0055e220=FIL_fn_ulReadPictureFile FUN_0055e270=FIL_fn_ulWritePictureFile)
-target_compile_definitions(maplay PRIVATE DAMN_INTEL_BYTE_ORDER $<$<BOOL:${MSVC}>:INTEL386>)     # GPL: to be replaced before a program is released
-if(MSVC)
-    target_compile_options(maplay PRIVATE /Zc:forScope-)
-else()
-    target_compile_options(maplay PRIVATE -fpermissive)
-endif()
-file(WRITE "${CMAKE_BINARY_DIR}/old/iostream.h" "#include <iostream>\nusing namespace std;\n")     # maplay is older than the standard
-target_include_directories(maplay PRIVATE "${CMAKE_BINARY_DIR}/old")
 if(MSVC)
 target_link_options(Rayman3 PRIVATE /NODEFAULTLIB:libci)       # d3dx8.lib names the old compiler's stream library, but uses nothing of it
 target_link_directories(Rayman3 PRIVATE "${R3_D3DX81}" "${R3_DX8}")     # in this order: the SDK has an older d3dx8.lib too

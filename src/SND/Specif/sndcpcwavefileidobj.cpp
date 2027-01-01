@@ -67,14 +67,6 @@ void usnd::CPCWaveFileIdObj::f_vCreateSample(void)
             po_Source = new CAdpcmSource(st_Format, po_Flow, uiNbSamples, uiSize, -1);
             po_Sample = new CPCStaticSample(uiNbSamples, st_Format, false);
         }
-        else if (p_stFormat->wFormatTag == sSampleFormat::ms_iFormatMpeg)
-        {
-            sSampleFormat st_Format(sSampleFormat::ms_iFormatPcm, (unsigned char)p_stFormat->nChannels, p_stFormat->nSamplesPerSec, (unsigned char)p_stFormat->wBitsPerSample, p_stFormat->nBlockAlign);
-            unsigned int uiNbSamples = po_File->m_p_stMpegInfo->m_uiNbSamples;
-
-            po_Source = new CMpegSource(st_Format, po_Flow, uiNbSamples, 0, po_File->m_p_stMpegInfo->m_uiOffset);
-            po_Sample = new CPCStaticSample(uiNbSamples, st_Format, false);
-        }
         po_Sample->fv_vConnectIn(po_Source, 0, 0);
         po_Sample->fv_bLoadSamples();
         m_poSample = po_Sample;
