@@ -1,10 +1,17 @@
 # Changelog
 
-## Not released yet
+## v0.1.2 (2027-01-01)
 
 - Packages for 64-bit ARM (Linux): AppImage, folder and `.deb`.
 - Widescreen: menus, texts, score and life bar keep their shape in the middle of a screen wider than 4:3, and videos are no longer cut off ([DEVIATIONS.md](docs/DEVIATIONS.md)). The size is the line `Gli_Mode` in `Ubi.ini`: `Gli_Mode=Desktop` is full screen in the size of the desktop, `Gli_Mode=0 - 1600 x 900 x 32` a window, with `1` in front full screen. The game has no menu for it yet.
 - Fast monitors: the game no longer runs too fast at 210 Hz and more, its speed is the same at every rate from 60 Hz, the black bars of cutscenes go away above 100 Hz, and keys and stick react as at 60 Hz ([BUGS.md](docs/BUGS.md), 123 to 126). All are errors of the original, and in v0.1.1.
+
+Known limits:
+
+- Nobody has played it through yet; most of it was tested by programs: recorded sessions and the beginning of every level.
+- Fast monitors were only simulated, and widescreen was looked at in the beginning of the levels, the pause, the options and the album. `Gli_Mode=Desktop` was not tried on Windows.
+- On Linux it was only tested on virtual screens and, for ARM, on a small ARM machine; the sound of the 64-bit programs has not been listened to.
+- The menu shows the names of keys, not of gamepad buttons.
 
 ## v0.1.1 (2027-01-01)
 

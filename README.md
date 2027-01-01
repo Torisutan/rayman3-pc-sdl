@@ -17,7 +17,7 @@ You need your own copy of the game. This repository and its downloads contain no
 
 ## Status
 
-The newest release is [v0.1.1](https://github.com/Torisutan/rayman3-pc-sdl/releases/latest), 64 and 32 bits, for Windows and Linux. Most of it was tested by
+The newest release is [v0.1.2](https://github.com/Torisutan/rayman3-pc-sdl/releases/latest), 64 and 32 bits, for Windows and Linux (x86 and 64-bit ARM). Most of it was tested by
 programs, little by hand, and nobody has played it through yet: reports are welcome.
 
 ## Download
@@ -27,7 +27,7 @@ From the [releases](https://github.com/Torisutan/rayman3-pc-sdl/releases/latest)
 - **Windows 10 or later:** `rayman3-pc-sdl-v...-win64.zip` (`win32.zip` for a 32-bit Windows), unpack it into a folder of its own and start `Rayman3.exe`.
 - **Linux:** `rayman3-pc-sdl-...-x86_64.AppImage` (make it executable), or the folder `...-linux-x86_64.tar.xz` (start `AppRun`), or the `.deb` (`amd64`, Ubuntu 26.04
   or later). They need glibc 2.35 or newer. The same with `i686` and `i386` are 32-bit programs, which need the 32-bit glibc, graphics driver and window and audio
-  libraries of the system.
+  libraries of the system; with `aarch64` and `arm64` they are for 64-bit ARM, such as a Raspberry Pi with a 64-bit system.
 - **RecompLauncher:** every download carries the file it needs (`recomplauncher.json`): it asks for your installed game folder (the one that holds `Gamedatabin`), sets the
   renderer, and keeps settings and saved games in its own folder for the game. Until the game is listed there: unpack the download, then in the launcher Settings > Developers,
   turn on Developer tools, "Add a build", and pick that folder.
@@ -46,9 +46,12 @@ From the [releases](https://github.com/Torisutan/rayman3-pc-sdl/releases/latest)
 - Settings and saved games in the user's folder; no setup program needed
 - Crashes and other bugs of the original fixed on the way: [docs/BUGS.md](docs/BUGS.md)
 
-- 64 bits: the programs for Linux x86_64, Windows x64 and 64-bit ARM (Linux, only from the source so far) show the same pictures as the 32-bit ones in all 61 levels
+- 64 bits: the programs for Linux x86_64, Windows x64 and 64-bit ARM (Linux) show the same pictures as the 32-bit ones in all 61 levels
 
-**Next release:** downloads for ARM, widescreen. **After it:** high frame rates.
+- Widescreen: `Gli_Mode` in `Ubi.ini`, menus and score keep their shape in the middle ([docs/DEVIATIONS.md](docs/DEVIATIONS.md))
+- Fast monitors: as many pictures a second as the monitor shows, up to 209, at the same speed of the game
+
+**Next:** options of the port in the menu.
 
 Little of it has been played by hand so far; most is tested by programs. Plan, findings and state: [docs/PLAN.md](docs/PLAN.md), renderer:
 [docs/RENDERER.md](docs/RENDERER.md), current work and counts: [docs/LOOP.md](docs/LOOP.md), errors of the decompilation:
