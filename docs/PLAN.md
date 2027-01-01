@@ -202,8 +202,11 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
 - [x] packages for Linux (2027-01-01): `tools/linux/package.sh`, built by `.github/workflows/linux.yml`; icon by `tools/make_icon.py`. The AppImage of the first run reaches the title screen in WSL (software OpenGL)
 - [x] first release, v0.1.0 (2027-01-01): entry in `.recomp.json` under `launchers`, status
       `released`; `python -I tools/screenshots.py` for the pictures of the README
-- [x] widescreen (2027-01-01): [DEVIATIONS.md](DEVIATIONS.md). Seen at 16:9, 21:9 and 32:9 in a few scenes; 4:3 compared with v0.1.1 in all levels. Open: score and life bar at the
-      outer edges, photos in the album, effects over the whole screen (water, heat), a menu for the size
+- [x] widescreen (2027-01-01): [DEVIATIONS.md](DEVIATIONS.md). In 4:3 compared with v0.1.1 in all levels. In 16:9 the middle of the picture was compared with
+      the 4:3 picture in the first 1000 frames of all levels: every text and display is in its place; what differs are random things and the movements of characters
+      seen earlier. 21:9 and 32:9 seen in a few scenes
+- [ ] widescreen, open: `toudi_00` (the level in 2D) shows the end of its scenery at the upper left; effects that come later than those frames (under water, heat);
+      a photo in the album; score and life bar at the outer edges; the size chosen in the game instead of `Ubi.ini`
 - [ ] high frame rates by interpolation, port options
 
 ## State
