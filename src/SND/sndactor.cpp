@@ -81,7 +81,7 @@ void SND_fn_vScanActor(void)
     }
 }
 
-extern "C" void SND_fn_vKillObjectSound2(long s32_ObjectId, long s32_TypeId)
+extern "C" void SND_fn_vKillObjectSound2(SND_tdxObjectId s32_ObjectId, long s32_TypeId)
 {
     CLinkTypeActor *poType;
 

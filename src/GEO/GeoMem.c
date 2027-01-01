@@ -12,7 +12,7 @@ unsigned int fn_uiGetSomeBytes(unsigned int* _puiArray, unsigned int NbInts, uns
     Seeds[1] = g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart;
     Seeds[2] = g_stEngineStructure.stEngineTimer.ulTrameNumber;
     Seeds[3] = (unsigned int)(MTH_tdllInteger)(12345.0f * g_stEngineStructure.h_StdCamCaracter->hGlobalMatrix->stTransformMatrix.stCol_3.xY);
-    Seeds[4] = (unsigned int)_puiArray;
+    Seeds[4] = (unsigned int)(size_t)_puiArray;
     Seeds[5] = SomeOtherValue;
 
     for (i = 0; i < NbInts; i++)

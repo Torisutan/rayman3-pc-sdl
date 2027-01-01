@@ -14,7 +14,7 @@ usnd::CPCStaticSample::~CPCStaticSample()
     m_poSamples->f_vRemoveUser();
 }
 
-bool usnd::CPCStaticSample::f_bIsValidChannel(unsigned int uiChannel)
+bool usnd::CPCStaticSample::f_bIsValidChannel(SND_tdxSampleChannel uiChannel)
 {
     CPCStaticSound *poSound = m_poSounds;
 
@@ -46,7 +46,7 @@ bool usnd::CPCStaticSample::fv_bLoadSamples(void)
     return false;
 }
 
-unsigned int usnd::CPCStaticSample::fv_uiOpenChannel(void)
+SND_tdxSampleChannel usnd::CPCStaticSample::fv_uiOpenChannel(void)
 {
     CPCStaticSound *poSound = new CPCStaticSound(m_poSamples);
 
@@ -54,10 +54,10 @@ unsigned int usnd::CPCStaticSample::fv_uiOpenChannel(void)
     if (poSound->m_poNext)
         m_poSounds->m_poPrev = poSound;
     m_poSounds = poSound;
-    return (unsigned int)poSound;
+    return (SND_tdxSampleChannel)poSound;
 }
 
-void usnd::CPCStaticSample::fv_vCloseChannel(unsigned int uiChannel)
+void usnd::CPCStaticSample::fv_vCloseChannel(SND_tdxSampleChannel uiChannel)
 {
     CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
     CPCStaticSound *poPrev = poSound->m_poPrev;
@@ -73,14 +73,14 @@ void usnd::CPCStaticSample::fv_vCloseChannel(unsigned int uiChannel)
     poSound->m_bDeleteWhenStopped = true;
 }
 
-bool usnd::CPCStaticSample::fv_bPlay(unsigned int uiChannel)
+bool usnd::CPCStaticSample::fv_bPlay(SND_tdxSampleChannel uiChannel)
 {
     CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
 
     return poSound->f_bStart();
 }
 
-bool usnd::CPCStaticSample::fv_bSetEopCB(unsigned int uiChannel, void (*pfn_vProc)(void *), void *pv_User)
+bool usnd::CPCStaticSample::fv_bSetEopCB(SND_tdxSampleChannel uiChannel, void (*pfn_vProc)(void *), void *pv_User)
 {
     CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
 
@@ -88,14 +88,14 @@ bool usnd::CPCStaticSample::fv_bSetEopCB(unsigned int uiChannel, void (*pfn_vPro
     return true;
 }
 
-void usnd::CPCStaticSample::fv_vStop(unsigned int uiChannel)
+void usnd::CPCStaticSample::fv_vStop(SND_tdxSampleChannel uiChannel)
 {
     CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
 
     poSound->f_vStop();
 }
 
-void usnd::CPCStaticSample::fv_vPause(unsigned int uiChannel)
+void usnd::CPCStaticSample::fv_vPause(SND_tdxSampleChannel uiChannel)
 {
     CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
 
@@ -104,7 +104,7 @@ void usnd::CPCStaticSample::fv_vPause(unsigned int uiChannel)
     poSound->f_bChangeState(CPCStaticSound::ms_iStateToStart, CPCStaticSound::ms_iStatePaused);
 }
 
-void usnd::CPCStaticSample::fv_vResume(unsigned int uiChannel)
+void usnd::CPCStaticSample::fv_vResume(SND_tdxSampleChannel uiChannel)
 {
     CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
 
@@ -113,14 +113,14 @@ void usnd::CPCStaticSample::fv_vResume(unsigned int uiChannel)
     poSound->f_bChangeState(CPCStaticSound::ms_iStateToPause, CPCStaticSound::ms_iStatePlaying);
 }
 
-bool usnd::CPCStaticSample::fv_bIsPlaying(unsigned int uiChannel)
+bool usnd::CPCStaticSample::fv_bIsPlaying(SND_tdxSampleChannel uiChannel)
 {
     CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
 
     return (poSound->m_iState & (CPCStaticSound::ms_iStateStopped | CPCStaticSound::ms_iStateToStop)) == 0 ? true : false;
 }
 
-void usnd::CPCStaticSample::fv_vSetVol(float f_Volume, unsigned int uiChannel)
+void usnd::CPCStaticSample::fv_vSetVol(float f_Volume, SND_tdxSampleChannel uiChannel)
 {
     CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
 
@@ -132,35 +132,35 @@ void usnd::CPCStaticSample::fv_vSetVol(float f_Volume, unsigned int uiChannel)
         poSound->m_fVolume = f_Volume;
 }
 
-float usnd::CPCStaticSample::fv_fGetVol(unsigned int uiChannel)
+float usnd::CPCStaticSample::fv_fGetVol(SND_tdxSampleChannel uiChannel)
 {
     CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
 
     return poSound->f_fGetVolume();
 }
 
-void usnd::CPCStaticSample::fv_vSetPitch(float f_Pitch, unsigned int uiChannel)
+void usnd::CPCStaticSample::fv_vSetPitch(float f_Pitch, SND_tdxSampleChannel uiChannel)
 {
     CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
 
     poSound->m_fPitch = f_Pitch;
 }
 
-float usnd::CPCStaticSample::fv_fGetPitch(unsigned int uiChannel)
+float usnd::CPCStaticSample::fv_fGetPitch(SND_tdxSampleChannel uiChannel)
 {
     CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
 
     return poSound->f_fGetPitch();
 }
 
-void usnd::CPCStaticSample::fv_vSetPan(float f_Pan, unsigned int uiChannel)
+void usnd::CPCStaticSample::fv_vSetPan(float f_Pan, SND_tdxSampleChannel uiChannel)
 {
     CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
 
     poSound->m_fPan = f_Pan;
 }
 
-float usnd::CPCStaticSample::fv_fGetPan(unsigned int uiChannel)
+float usnd::CPCStaticSample::fv_fGetPan(SND_tdxSampleChannel uiChannel)
 {
     CPCStaticSound *poSound = (CPCStaticSound *)uiChannel;
 

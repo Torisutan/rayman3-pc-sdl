@@ -1,6 +1,7 @@
 #ifndef __AI_AIGAME_AIPROCSOUND_H__
 #define __AI_AIGAME_AIPROCSOUND_H__
 
+#include "SND/sndids.h"
 #include "MTH/MTH_Real.h"
 #include "GAM/GameMenu2D/SoundMenu2D.h"
 #include "SND/sndmarker.h"
@@ -18,8 +19,8 @@ struct stMusicMarkerSlot* SND_fn_p_stGetMusicMarkerSlots(void);
 int __stdcall SND_fn_bGetLastTheme(union _SND_tduRefEvt* p_RefEvt);
 int __stdcall SND_fn_bRemoveSemaphoreSound(int s32_SemaphoreId);
 int __stdcall SND_fn_s32AddSemaphoreSound(int s32_SemaphoreId, int s32_SemaphoreSize);
-int __stdcall SND_fn_s32SendRequestJingle(int s32_ObjectId, int s32_ChannelId, int s32_TypeId, union _SND_tduRefEvt u_RefEvt, int s32_Prio, void (*pfn_Proc)(int), int s32_VolumeLine);
-int __stdcall SND_fn_s32SendRequestSemaphoreSound(int s32_SemaphoreId, int s32_ObjectId, int s32_ChannelId, int s32_TypeId, union _SND_tduRefEvt u_RefEvt, int s32_Prio, void (*pfn_Proc)(int));
+int __stdcall SND_fn_s32SendRequestJingle(SND_tdxObjectId s32_ObjectId, SND_tdxObjectId s32_ChannelId, int s32_TypeId, union _SND_tduRefEvt u_RefEvt, int s32_Prio, void (*pfn_Proc)(int), int s32_VolumeLine);
+int __stdcall SND_fn_s32SendRequestSemaphoreSound(int s32_SemaphoreId, SND_tdxObjectId s32_ObjectId, SND_tdxObjectId s32_ChannelId, int s32_TypeId, union _SND_tduRefEvt u_RefEvt, int s32_Prio, void (*pfn_Proc)(int));
 void SND_fn_vPauseAllObjectTypeSound(int s32_TypeId);
 void SND_fn_vResumeAllObjectTypeSound(int s32_TypeId);
 void __stdcall SND_fn_vSaveLastTheme(void);

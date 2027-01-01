@@ -245,7 +245,7 @@ int fn_bGetMicroPosition(int s32_ObjectId, struct _stVector* pst_Vector)
     return b_Answer;
 }
 
-long fn_rGetMicroCoordinateX(long s32_ObjectId)
+long fn_rGetMicroCoordinateX(SND_tdxObjectId s32_ObjectId)
 {
     struct _stVector st_Vector;
     int r_Answer;
@@ -256,7 +256,7 @@ long fn_rGetMicroCoordinateX(long s32_ObjectId)
     return r_Answer;
 }
 
-long fn_rGetMicroCoordinateY(long s32_ObjectId)
+long fn_rGetMicroCoordinateY(SND_tdxObjectId s32_ObjectId)
 {
     struct _stVector st_Vector;
     int r_Answer;
@@ -267,7 +267,7 @@ long fn_rGetMicroCoordinateY(long s32_ObjectId)
     return r_Answer;
 }
 
-long fn_rGetMicroCoordinateZ(long s32_ObjectId)
+long fn_rGetMicroCoordinateZ(SND_tdxObjectId s32_ObjectId)
 {
     struct _stVector st_Vector;
     int r_Answer;
@@ -330,7 +330,7 @@ int fn_bGetMicroVelocity(int s32_ObjectId, struct _stVector *pst_Vector)
     return b_Answer;
 }
 
-long fn_rGetMicroVelocityX(long s32_ObjectId)
+long fn_rGetMicroVelocityX(SND_tdxObjectId s32_ObjectId)
 {
     struct _stVector st_Vector;
     int r_Answer;
@@ -341,7 +341,7 @@ long fn_rGetMicroVelocityX(long s32_ObjectId)
     return r_Answer;
 }
 
-long fn_rGetMicroVelocityY(long s32_ObjectId)
+long fn_rGetMicroVelocityY(SND_tdxObjectId s32_ObjectId)
 {
     struct _stVector st_Vector;
     int r_Answer;
@@ -352,7 +352,7 @@ long fn_rGetMicroVelocityY(long s32_ObjectId)
     return r_Answer;
 }
 
-long fn_rGetMicroVelocityZ(long s32_ObjectId)
+long fn_rGetMicroVelocityZ(SND_tdxObjectId s32_ObjectId)
 {
     struct _stVector st_Vector;
     int r_Answer;
@@ -409,7 +409,7 @@ int fn_bGetMicroNormal(int s32_ObjectId, struct _stVector* pst_Vector)
     return b_Answer;
 }
 
-long fn_rGetMicroNormalX(long s32_ObjectId)
+long fn_rGetMicroNormalX(SND_tdxObjectId s32_ObjectId)
 {
     struct _stVector st_Vector;
     int r_Answer;
@@ -420,7 +420,7 @@ long fn_rGetMicroNormalX(long s32_ObjectId)
     return r_Answer;
 }
 
-long fn_rGetMicroNormalY(long s32_ObjectId)
+long fn_rGetMicroNormalY(SND_tdxObjectId s32_ObjectId)
 {
     struct _stVector st_Vector;
     int r_Answer;
@@ -431,7 +431,7 @@ long fn_rGetMicroNormalY(long s32_ObjectId)
     return r_Answer;
 }
 
-long fn_rGetMicroNormalZ(long s32_ObjectId)
+long fn_rGetMicroNormalZ(SND_tdxObjectId s32_ObjectId)
 {
     struct _stVector st_Vector;
     int r_Answer;
@@ -488,7 +488,7 @@ int fn_bGetMicroTangent(int s32_ObjectId, struct _stVector* pst_Vector)
     return b_Answer;
 }
 
-long fn_rGetMicroTangentX(long s32_ObjectId)
+long fn_rGetMicroTangentX(SND_tdxObjectId s32_ObjectId)
 {
     struct _stVector st_Vector;
     int r_Answer;
@@ -499,7 +499,7 @@ long fn_rGetMicroTangentX(long s32_ObjectId)
     return r_Answer;
 }
 
-long fn_rGetMicroTangentY(long s32_ObjectId)
+long fn_rGetMicroTangentY(SND_tdxObjectId s32_ObjectId)
 {
     struct _stVector st_Vector;
     int r_Answer;
@@ -511,7 +511,7 @@ long fn_rGetMicroTangentY(long s32_ObjectId)
     return r_Answer;
 }
 
-long fn_rGetMicroTangentZ(long s32_ObjectId)
+long fn_rGetMicroTangentZ(SND_tdxObjectId s32_ObjectId)
 {
     struct _stVector st_Vector;
     int r_Answer;
@@ -523,7 +523,7 @@ long fn_rGetMicroTangentZ(long s32_ObjectId)
     return r_Answer;
 }
 
-long RetMicroSonoreFILTRE(long s32_ObjectId)
+long RetMicroSonoreFILTRE(SND_tdxObjectId s32_ObjectId)
 {
     return 0;
 }

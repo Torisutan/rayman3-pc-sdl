@@ -1,6 +1,7 @@
 #ifndef SND_SNDCLINK_HPP
 #define SND_SNDCLINK_HPP
 
+#include "SND/sndids.h"
 #include <math.h>
 #include "SND/sndtype.h"
 
@@ -24,7 +25,7 @@ extern "C" void __stdcall SND_fn_vClearLastTheme(void);
 #define SND_C_lHandlePlaying  0
 #define SND_C_lHandleFinished 2
 #define SND_C_lHandleNotFound  3
-extern "C" long __stdcall SND_fn_s32GetSoundHandleState(long s32_ObjectId, long s32_TypeId, long s32_HandleId);
+extern "C" long __stdcall SND_fn_s32GetSoundHandleState(SND_tdxObjectId s32_ObjectId, long s32_TypeId, long s32_HandleId);
 extern "C" void SND_fn_vSetVolumeLineSound(long s32_LineId, long s32_VolValue);
 extern "C" long SND_fn_s32GetVolumeLineSound(long s32_LineId);
 unsigned char fn_bLockSound(unsigned char bIgnoreIfCantAccess);
@@ -143,7 +144,7 @@ struct CExtraEventActor
     };
     SND_M_UsndNewDelete
     CExtraEventActor(void);
-    CExtraEventActor(int s32_ACPObjectId);
+    CExtraEventActor(SND_tdxObjectId s32_ACPObjectId);
     ~CExtraEventActor();
     unsigned char mfn_bIsValid(void)
     {
@@ -162,8 +163,8 @@ struct CExtraEventActor
     unsigned char mfn_bApplySectorActivation(void);
     unsigned int mfn_uiGetResObjsOfHandle(int s32_Handle, CResObj **ppo_Objs, unsigned int ui_Max);
     void f_vDesInit(void);
-    void f_vInit(const CLinkTypeActor &ro_ActorType, int s32_ACPObjectId, int s32_ACPChannelId, const CEventResData *poResData);
-    void f_vInitActorObj(int s32_ACPObjectId);
+    void f_vInit(const CLinkTypeActor &ro_ActorType, SND_tdxObjectId s32_ACPObjectId, SND_tdxObjectId s32_ACPChannelId, const CEventResData *poResData);
+    void f_vInitActorObj(SND_tdxObjectId s32_ACPObjectId);
     void f_vInsertAfter(CExtraEventActor *pParam);
     void f_vIsolate(void);
     static int ss32RefreshChannelCount[8];
@@ -175,8 +176,8 @@ struct CExtraEventActor
     TTypedVar<float> *mpoVolumeModifier;
     TTypedVar<float> *mpoPitchModifier;
     CLinkTypeActor   *mpoActorType;
-    int               ms32ACPObjectId;
-    int               ms32ACPChannelId;
+    SND_tdxObjectId               ms32ACPObjectId;
+    SND_tdxObjectId               ms32ACPChannelId;
     tdeEventType      meExtraCoeff;
     float             mfCoeffA;
     float             mfCoeffB;
@@ -194,7 +195,7 @@ struct CExtraEventActorPool
     static CExtraEventActor ms_oPosPool;
     static CExtraEventActor ms_oNoPosPool;
     static void f_vSalvageActor(CExtraEventActor *poActor);
-    static CExtraEventActor *fs_poGetAnActor(int s32_ObjectId);
+    static CExtraEventActor *fs_poGetAnActor(SND_tdxObjectId s32_ObjectId);
 };
 
 struct CLinkActor
@@ -203,15 +204,15 @@ struct CLinkActor
     CLinkActor(void);
     virtual ~CLinkActor();
     unsigned char mfn_bSynchroniseActorInstance(void);
-    unsigned char mfn_bExecuteActorInstance(int s32_CmdId, int s32_ChannelId);
-    CExtraEventActor *mfn_poAddExtraEventActorInstance(int s32_ChannelId, const CEventResData *poResData);
-    CExtraEventActor *mfn_poGetExtraEventActorInstance(int s32_ChannelId, const CEventResData *po_ResData);
+    unsigned char mfn_bExecuteActorInstance(int s32_CmdId, SND_tdxObjectId s32_ChannelId);
+    CExtraEventActor *mfn_poAddExtraEventActorInstance(SND_tdxObjectId s32_ChannelId, const CEventResData *poResData);
+    CExtraEventActor *mfn_poGetExtraEventActorInstance(SND_tdxObjectId s32_ChannelId, const CEventResData *po_ResData);
     void f_vInsertAfter(CLinkActor *pParam);
     void f_vIsolate(void);
     void f_vDesInit(void);
-    void f_vInit(CLinkTypeActor &ro_Type, int s32_ObjectId);
+    void f_vInit(CLinkTypeActor &ro_Type, SND_tdxObjectId s32_ObjectId);
     CLinkTypeActor  *mpoType;
-    int              ms32ACPObjectId;
+    SND_tdxObjectId              ms32ACPObjectId;
     CExtraEventActor m_oExtraActors;
     CLinkActor      *m_poNext;
     CLinkActor      *m_poPrevious;
@@ -231,10 +232,10 @@ public:
     CLinkTypeActor(TTypedVar<float> &ro_VolumeModifier, int s32_TypeId, int s32_LineId, const tdstAllRetObjectSound *pst_IActor);
     virtual ~CLinkTypeActor();
     unsigned char mfn_bSoundPlaying(void);
-    unsigned char mfn_bExecuteActorInTypeActorInstance(int s32_CmdId, int s32_ObjectId);
+    unsigned char mfn_bExecuteActorInTypeActorInstance(int s32_CmdId, SND_tdxObjectId s32_ObjectId);
     void mfn_vSynchronizeActorInTypeActorInstance(void);
-    CLinkActor *mfn_poAddActorInTypeActorInstance(int s32_ObjectId, int s32_Unused);
-    CLinkActor *mfn_poGetActorFromIdInTypeActorInstance(int s32_ActorId);
+    CLinkActor *mfn_poAddActorInTypeActorInstance(SND_tdxObjectId s32_ObjectId, SND_tdxObjectId s32_ChannelId);
+    CLinkActor *mfn_poGetActorFromIdInTypeActorInstance(SND_tdxObjectId s32_ActorId);
     CLinkActor             m_oActors;
     TTypedVar<float>      &mroVolumeModifier;
     int                    ms32TypeId;
@@ -266,9 +267,9 @@ class CSoundSemaphoreInfo
 {
 public:
     SND_M_UsndNewDelete
-    CSoundSemaphoreInfo(int s32_ObjectId, int s32_TypeId, int s32_HandleId)
+    CSoundSemaphoreInfo(SND_tdxObjectId s32_ObjectId, int s32_TypeId, int s32_HandleId)
         : ms32ObjectId(s32_ObjectId), ms32TypeId(s32_TypeId), ms32HandleId(s32_HandleId) {}
-    int ms32ObjectId;
+    SND_tdxObjectId ms32ObjectId;
     int ms32TypeId;
     int ms32HandleId;
 };
@@ -279,7 +280,7 @@ public:
     SND_M_UsndNewDelete
     CSoundSemaphore(unsigned int u32_ChannelId, unsigned int u32_ChannelSize);
     ~CSoundSemaphore();
-    unsigned char mfn_bAddSoundRequest(int s32_ObjectId, int s32_TypeId, int s32_HandleId);
+    unsigned char mfn_bAddSoundRequest(SND_tdxObjectId s32_ObjectId, int s32_TypeId, int s32_HandleId);
     void f_vSynchro(void);
     unsigned char f_bDeleteHandle(int s32_HandleId);
     unsigned int mu32ChannelId;

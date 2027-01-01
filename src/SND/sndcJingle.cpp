@@ -6,7 +6,7 @@ JingleList *Jingle::ms_pFirst;
 JingleList *JingleList::ms_pFree;
 JingleElt *JingleElt::ms_pFree;
 
-void Jingle::fs_vAddJingle(int s32_ObjectId, int s32_TypeId, int s32_HandleId, int iVolumeLine)
+void Jingle::fs_vAddJingle(SND_tdxObjectId s32_ObjectId, int s32_TypeId, int s32_HandleId, int iVolumeLine)
 {
     JingleList *pList = fs_pFind(iVolumeLine);
     JingleElt *pElt;

@@ -41,7 +41,7 @@ void GLI_xSetMaterialSpecularCoef(ACP_tdxHandleOfMaterial hMaterial, int lSpecul
 void Mmg_fn_cCheckAlignmentValidity(void) {}
 void PLA_fn_vCleanMorphTargets(struct tdstEngineObject_* p_stObject) {}
 void ProcessOldMovieEffect(void) {}
-void SND_fn_vChangeVolumeSound(int s32_Handle, int s32_Volume, int s32_TypeId, int s32_ObjectId) {}
+void SND_fn_vChangeVolumeSound(SND_tdxObjectId s32_ObjectId, int s32_Volume, int s32_TypeId, int s32_Handle) {}
 void SND_fn_vSetDopplerFactorSound(long lFactor) {}
 void SND_fn_vSetMusicFadeOut(float xFadeOut) {}
 void SND_fn_vSetStereoSound(int iStereo) {}
@@ -49,7 +49,7 @@ void fn_vLightSavedValueSAI(struct tdstMSLight_* h_MSLight) {}
 void fn_vMSSoundSavedValueSAI(struct tdstMSSound_* h_MSSound) {}
 void fn_vSecondPassOfMindLoading(struct AI_tdstMind_* p_stMind, ACP_tdxBool _bPersoInFix, enum tdeObjectTreeInit_ _eObjectInit) {}
 
-long fn_s32RetObjectCoordinateNull(long s32_ObjectId) { return 0; }
+long fn_s32RetObjectCoordinateNull(SND_tdxObjectId s32_ObjectId) { return 0; }
 long GLI_fn_lGetCurrentDisplayMode(void) { return 0; }
 struct _SND_tdstBlockEvent* SND_fn_pstGetLastEventForObjectTypeSound(int s32_TypeId) { return NULL; }
 int fn_bBbStartMonitoring(long lChannel) { return 0; }
@@ -168,7 +168,7 @@ void GEO_vGetGameMaterialOfIndexedTriangles(ACP_tdxHandleOfObject hObject, ACP_t
     COL_vGetGameMaterialOfIndexedTriangles((struct COL_tdstCollideObject_*)hObject, hElement, p_hMaterial);
 }
 
-int fn_bObjectPositionNull(int s32_ObjectId, int s32_ChannelId, struct _stVector* pst_Vector)
+int fn_bObjectPositionNull(SND_tdxObjectId s32_ObjectId, SND_tdxObjectId s32_ChannelId, struct _stVector* pst_Vector)
 {
     int b_Answer = 0;
 

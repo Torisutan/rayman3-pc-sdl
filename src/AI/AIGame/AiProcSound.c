@@ -30,8 +30,8 @@ struct tdstNodeInterpret_* fn_p_stSoundProcedureSendRequest(struct HIE_tdstSuper
     struct tdstGetSetParam_ st_Param;
     HIE_tdxHandleToSuperObject h_UltraAbleObject;
     int s32_SemaphoreId;
-    int s32_ObjectId;
-    int s32_ChannelId;
+    SND_tdxObjectId s32_ObjectId;
+    SND_tdxObjectId s32_ChannelId;
     tdxHandleToFamilyList h_Family;
     struct tdstGetSetParam_ stParam1 = {0};
     int s32_TypeId;
@@ -62,12 +62,12 @@ struct tdstNodeInterpret_* fn_p_stSoundProcedureSendRequest(struct HIE_tdstSuper
     {
     case eProc_SND_SendSoundRequestSemaphore:
     case eProc_SND_SendSoundRequest:
-        s32_ObjectId = (int)h_UltraAbleObject;
+        s32_ObjectId = (SND_tdxObjectId)h_UltraAbleObject;
         s32_TypeId = g_lSoundObjectTypeAnim;
         break;
     case eProc_SND_SendVoiceRequestSemaphore:
     case eProc_SND_SendVoiceRequest:
-        s32_ObjectId = (int)h_UltraAbleObject;
+        s32_ObjectId = (SND_tdxObjectId)h_UltraAbleObject;
         s32_TypeId = g_lSoundObjectTypeVoice;
         break;
     case eProc_SND_SendMusicRequestWithMarkers:
@@ -90,24 +90,24 @@ struct tdstNodeInterpret_* fn_p_stSoundProcedureSendRequest(struct HIE_tdstSuper
     case eProc_SND_SendVoiceRequestWithLipsChannel:
         s32_TypeId = g_lSoundObjectTypeVoice;
         g_bUseMarkersForNextRequest = SND_E_LipsMarkers;
-        s32_ObjectId = (int)h_UltraAbleObject;
+        s32_ObjectId = (SND_tdxObjectId)h_UltraAbleObject;
         p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam1);
         s32_ChannelId = stParam1.uDummy.uParam.lValue;
         fn_vTakeControlOfLipChannel(h_UltraAbleObject->hLinkedObject.p_stCharacter, s32_ChannelId);
-        s32_ChannelId = (int)fn_hGetChannelSuperObject(M_GetMSHandle(h_UltraAbleObject, 3dData), (unsigned short)s32_ChannelId);
+        s32_ChannelId = (SND_tdxObjectId)fn_hGetChannelSuperObject(M_GetMSHandle(h_UltraAbleObject, 3dData), (unsigned short)s32_ChannelId);
         if (s32_ChannelId == 0)
             s32_ChannelId = -1;
         SND_fn_vResetLastMarker();
         break;
     case eProc_SND_SendVoiceRequestWithLipsAuto:
-        s32_ObjectId = (int)h_UltraAbleObject;
+        s32_ObjectId = (SND_tdxObjectId)h_UltraAbleObject;
         s32_TypeId = g_lSoundObjectTypeVoice;
         h_Family = M_GetMSHandle(h_UltraAbleObject, 3dData)->h_Family;
         g_bUseMarkersForNextRequest = SND_E_LipsMarkers;
         if (h_Family->ulLipsChannel != -1)
         {
             fn_vTakeControlOfLipChannel(h_UltraAbleObject->hLinkedObject.p_stCharacter, h_Family->ulLipsChannel);
-            s32_ChannelId = (int)fn_hGetChannelSuperObject(M_GetMSHandle(h_UltraAbleObject, 3dData), (unsigned short)h_Family->ulLipsChannel);
+            s32_ChannelId = (SND_tdxObjectId)fn_hGetChannelSuperObject(M_GetMSHandle(h_UltraAbleObject, 3dData), (unsigned short)h_Family->ulLipsChannel);
             if (s32_ChannelId == 0)
                 s32_ChannelId = -1;
         }
@@ -130,40 +130,40 @@ struct tdstNodeInterpret_* fn_p_stSoundProcedureChangeVolumeId(struct HIE_tdstSu
 {
     enum tdeProcedureId_ e_ProcedureId;
     struct tdstGetSetParam_ st_Param;
-    int s32_ObjectId;
+    int s32_Handle;
     int s32_TypeId;
     int s32_Volume;
-    int s32_Handle;
+    SND_tdxObjectId s32_ObjectId;
     HIE_tdxHandleToSuperObject h_UltraAbleObject;
 
     e_ProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(e_ProcedureId), p_SuperObjPerso, &h_UltraAbleObject);
-    s32_Handle = (int)h_UltraAbleObject;
+    s32_ObjectId = (SND_tdxObjectId)h_UltraAbleObject;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);
     s32_Volume = st_Param.uDummy.uParam.lValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);
-    s32_ObjectId = st_Param.uDummy.uParam.lValue;
+    s32_Handle = st_Param.uDummy.uParam.lValue;
 
     switch (e_ProcedureId)
     {
     case eProc_SND_ChangeVolumeIdAmbiance:
         s32_TypeId = g_lSoundObjectTypeAmbiance;
-        s32_Handle = -1;
+        s32_ObjectId = -1;
         break;
     case eProc_SND_ChangeVolumeIdVoice:
         s32_TypeId = g_lSoundObjectTypeVoice;
         break;
     case eProc_SND_ChangeVolumeIdMusic:
         s32_TypeId = g_lSoundObjectTypeMusic;
-        s32_Handle = -1;
+        s32_ObjectId = -1;
         break;
     default:
         s32_TypeId = -1;
-        s32_Handle = s32_TypeId;
+        s32_ObjectId = s32_TypeId;
         break;
     }
 
-    SND_fn_vChangeVolumeSound(s32_Handle, s32_Volume, s32_TypeId, s32_ObjectId);
+    SND_fn_vChangeVolumeSound(s32_ObjectId, s32_Volume, s32_TypeId, s32_Handle);
     return p_stTree;
 }
 

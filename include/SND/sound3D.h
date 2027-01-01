@@ -1,13 +1,14 @@
 #ifndef __SND_SOUND3D_H__
 #define __SND_SOUND3D_H__
 
+#include "SND/sndids.h"
 #include "SND/sndtype.h"
 
 struct HIE_tdstSuperObject_;
 
 int SND_fn_bGetStereoSound(void);
 struct _SND_tdstBlockEvent* SND_fn_pstGetLastEventForObjectTypeSound(int s32_TypeId);
-void SND_fn_vChangeVolumeSound(int s32_Handle, int s32_Volume, int s32_TypeId, int s32_ObjectId);
+void SND_fn_vChangeVolumeSound(SND_tdxObjectId s32_ObjectId, int s32_Volume, int s32_TypeId, int s32_Handle);
 void SND_fn_vKillAllObjectTypeSound(int s32_TypeId);
 void SND_fn_vPauseSound(void);
 void SND_fn_vResumeSound(void);

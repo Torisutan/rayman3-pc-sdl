@@ -157,13 +157,13 @@ CExtraEventActor::CExtraEventActor(void)
 {
 }
 
-CExtraEventActor::CExtraEventActor(int s32_ACPObjectId)
+CExtraEventActor::CExtraEventActor(SND_tdxObjectId s32_ACPObjectId)
     : m_poNext(0), m_poPrevious(0), m_poIntSwitchVar(0), mpoActorObj(0), mpoVolumeModifier(0), mpoPitchModifier(0), mpoActorType(0)
 {
     f_vInitActorObj(s32_ACPObjectId);
 }
 
-void CExtraEventActor::f_vInitActorObj(int s32_ACPObjectId)
+void CExtraEventActor::f_vInitActorObj(SND_tdxObjectId s32_ACPObjectId)
 {
     ms32ACPObjectId = s32_ACPObjectId;
     if (ms32ACPObjectId != -1)
@@ -179,7 +179,7 @@ void CExtraEventActor::f_vInitActorObj(int s32_ACPObjectId)
     }
 }
 
-void CExtraEventActor::f_vInit(const CLinkTypeActor &ro_ActorType, int s32_ACPObjectId, int s32_ACPChannelId, const CEventResData *poResData)
+void CExtraEventActor::f_vInit(const CLinkTypeActor &ro_ActorType, SND_tdxObjectId s32_ACPObjectId, SND_tdxObjectId s32_ACPChannelId, const CEventResData *poResData)
 {
     int i;
     int min;
@@ -611,7 +611,7 @@ unsigned char CExtraEventActor::mfn_bExecute(int s32_CmdId, const CUUID &roId)
     return bAnswer;
 }
 
-CExtraEventActor *CExtraEventActorPool::fs_poGetAnActor(int s32_ACPObjectId)
+CExtraEventActor *CExtraEventActorPool::fs_poGetAnActor(SND_tdxObjectId s32_ACPObjectId)
 {
     CExtraEventActor *poEventActor;
 

@@ -1,6 +1,7 @@
 #ifndef __GAM_ACTIONS_MS_MICRO_H__
 #define __GAM_ACTIONS_MS_MICRO_H__
 
+#include "SND/sndids.h"
 #include "HDL.h"
 
 #include "acp_base.h"
@@ -32,23 +33,23 @@ struct tdstIndexMicros_ {
 };
 
 void GAM_fn_vChangeCharacterForMicro(HIE_tdxHandleToSuperObject _hCharacter);
-long RetMicroSonoreFILTRE(long s32_ObjectId);
+long RetMicroSonoreFILTRE(SND_tdxObjectId s32_ObjectId);
 int fn_bGetMicroNormal(int s32_ObjectId, struct _stVector* pst_Vector);
 int fn_bGetMicroTangent(int s32_ObjectId, struct _stVector* pst_Vector);
 int fn_bGetMicroVelocity(int s32_ObjectId, struct _stVector* pst_Vector);
 struct tdstEngineObject_* fn_hReturnHandleMicroFromIndex(int lIndex);
-long fn_rGetMicroCoordinateX(long s32_ObjectId);
-long fn_rGetMicroCoordinateY(long s32_ObjectId);
-long fn_rGetMicroCoordinateZ(long s32_ObjectId);
-long fn_rGetMicroNormalX(long s32_ObjectId);
-long fn_rGetMicroNormalY(long s32_ObjectId);
-long fn_rGetMicroNormalZ(long s32_ObjectId);
-long fn_rGetMicroTangentX(long s32_ObjectId);
-long fn_rGetMicroTangentY(long s32_ObjectId);
-long fn_rGetMicroTangentZ(long s32_ObjectId);
-long fn_rGetMicroVelocityX(long s32_ObjectId);
-long fn_rGetMicroVelocityY(long s32_ObjectId);
-long fn_rGetMicroVelocityZ(long s32_ObjectId);
+long fn_rGetMicroCoordinateX(SND_tdxObjectId s32_ObjectId);
+long fn_rGetMicroCoordinateY(SND_tdxObjectId s32_ObjectId);
+long fn_rGetMicroCoordinateZ(SND_tdxObjectId s32_ObjectId);
+long fn_rGetMicroNormalX(SND_tdxObjectId s32_ObjectId);
+long fn_rGetMicroNormalY(SND_tdxObjectId s32_ObjectId);
+long fn_rGetMicroNormalZ(SND_tdxObjectId s32_ObjectId);
+long fn_rGetMicroTangentX(SND_tdxObjectId s32_ObjectId);
+long fn_rGetMicroTangentY(SND_tdxObjectId s32_ObjectId);
+long fn_rGetMicroTangentZ(SND_tdxObjectId s32_ObjectId);
+long fn_rGetMicroVelocityX(SND_tdxObjectId s32_ObjectId);
+long fn_rGetMicroVelocityY(SND_tdxObjectId s32_ObjectId);
+long fn_rGetMicroVelocityZ(SND_tdxObjectId s32_ObjectId);
 void fn_vAddMicro(struct tdstEngineObject_* hEngObj);
 void fn_vDeleteMicro(struct tdstEngineObject_* _hEngObj);
 void fn_vInitMicrosFunction(void);

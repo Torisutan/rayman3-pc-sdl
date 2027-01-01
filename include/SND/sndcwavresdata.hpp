@@ -1,6 +1,7 @@
 #ifndef SND_SNDCWAVRESDATA_HPP
 #define SND_SNDCWAVRESDATA_HPP
 
+#include "SND/sndids.h"
 #include <string.h>
 #include "SND/sndcediwavefile.hpp"
 #include "SND/smap.hpp"
@@ -163,28 +164,28 @@ class CBaseRenderer : public CPullingBox
 public:
     SND_M_UsndNewDelete
     virtual ~CBaseRenderer() {}
-    virtual unsigned int fv_uiOpenChannel(void) = 0;
-    virtual void fv_vCloseChannel(unsigned int uiChannel) = 0;
-    virtual bool fv_bSetEopCB(unsigned int uiChannel, void (*pfn_vProc)(void *), void *pv_User) { return false; }
-    virtual bool fv_bPlay(unsigned int uiChannel) = 0;
-    virtual void fv_vStop(unsigned int uiChannel) = 0;
-    virtual void fv_vPause(unsigned int uiChannel) = 0;
-    virtual void fv_vResume(unsigned int uiChannel) = 0;
-    virtual bool fv_bIsPlaying(unsigned int uiChannel) = 0;
-    virtual void fv_vSetVol(float f_Volume, unsigned int uiChannel) = 0;
-    virtual float fv_fGetVol(unsigned int uiChannel) = 0;
-    virtual void fv_vSetPitch(float f_Pitch, unsigned int uiChannel) = 0;
-    virtual float fv_fGetPitch(unsigned int uiChannel) = 0;
+    virtual SND_tdxSampleChannel fv_uiOpenChannel(void) = 0;
+    virtual void fv_vCloseChannel(SND_tdxSampleChannel uiChannel) = 0;
+    virtual bool fv_bSetEopCB(SND_tdxSampleChannel uiChannel, void (*pfn_vProc)(void *), void *pv_User) { return false; }
+    virtual bool fv_bPlay(SND_tdxSampleChannel uiChannel) = 0;
+    virtual void fv_vStop(SND_tdxSampleChannel uiChannel) = 0;
+    virtual void fv_vPause(SND_tdxSampleChannel uiChannel) = 0;
+    virtual void fv_vResume(SND_tdxSampleChannel uiChannel) = 0;
+    virtual bool fv_bIsPlaying(SND_tdxSampleChannel uiChannel) = 0;
+    virtual void fv_vSetVol(float f_Volume, SND_tdxSampleChannel uiChannel) = 0;
+    virtual float fv_fGetVol(SND_tdxSampleChannel uiChannel) = 0;
+    virtual void fv_vSetPitch(float f_Pitch, SND_tdxSampleChannel uiChannel) = 0;
+    virtual float fv_fGetPitch(SND_tdxSampleChannel uiChannel) = 0;
 };
 
 class C2DRenderer : public CBaseRenderer
 {
 public:
     virtual ~C2DRenderer() {}
-    virtual void fv_vSetPan(float f_Pan, unsigned int uiChannel) = 0;
-    virtual float fv_fGetPan(unsigned int uiChannel) = 0;
-    virtual void fv_vSetSpace(float f_Space, unsigned int uiChannel) {}
-    virtual float fv_fGetSpace(unsigned int uiChannel) { return 1.0f; }
+    virtual void fv_vSetPan(float f_Pan, SND_tdxSampleChannel uiChannel) = 0;
+    virtual float fv_fGetPan(SND_tdxSampleChannel uiChannel) = 0;
+    virtual void fv_vSetSpace(float f_Space, SND_tdxSampleChannel uiChannel) {}
+    virtual float fv_fGetSpace(SND_tdxSampleChannel uiChannel) { return 1.0f; }
 };
 
 struct sFreeBuffer
@@ -488,20 +489,20 @@ public:
     CPCStreamSample(const sSampleFormat &ro_Format, unsigned int uiMilliSeconds);
     virtual void fv_vConnectIn(CPulledBox *po_Source, unsigned int uiOutput, unsigned int uiInput);
     virtual ~CPCStreamSample();
-    virtual unsigned int fv_uiOpenChannel(void);
-    virtual void fv_vCloseChannel(unsigned int uiChannel);
-    virtual bool fv_bSetEopCB(unsigned int uiChannel, void (*pfn_vProc)(void *), void *pv_User);
-    virtual bool fv_bPlay(unsigned int uiChannel);
-    virtual void fv_vStop(unsigned int uiChannel);
-    virtual void fv_vPause(unsigned int uiChannel);
-    virtual void fv_vResume(unsigned int uiChannel);
-    virtual bool fv_bIsPlaying(unsigned int uiChannel);
-    virtual void fv_vSetVol(float f_Volume, unsigned int uiChannel);
-    virtual float fv_fGetVol(unsigned int uiChannel);
-    virtual void fv_vSetPitch(float f_Pitch, unsigned int uiChannel);
-    virtual float fv_fGetPitch(unsigned int uiChannel);
-    virtual void fv_vSetPan(float f_Pan, unsigned int uiChannel);
-    virtual float fv_fGetPan(unsigned int uiChannel);
+    virtual SND_tdxSampleChannel fv_uiOpenChannel(void);
+    virtual void fv_vCloseChannel(SND_tdxSampleChannel uiChannel);
+    virtual bool fv_bSetEopCB(SND_tdxSampleChannel uiChannel, void (*pfn_vProc)(void *), void *pv_User);
+    virtual bool fv_bPlay(SND_tdxSampleChannel uiChannel);
+    virtual void fv_vStop(SND_tdxSampleChannel uiChannel);
+    virtual void fv_vPause(SND_tdxSampleChannel uiChannel);
+    virtual void fv_vResume(SND_tdxSampleChannel uiChannel);
+    virtual bool fv_bIsPlaying(SND_tdxSampleChannel uiChannel);
+    virtual void fv_vSetVol(float f_Volume, SND_tdxSampleChannel uiChannel);
+    virtual float fv_fGetVol(SND_tdxSampleChannel uiChannel);
+    virtual void fv_vSetPitch(float f_Pitch, SND_tdxSampleChannel uiChannel);
+    virtual float fv_fGetPitch(SND_tdxSampleChannel uiChannel);
+    virtual void fv_vSetPan(float f_Pan, SND_tdxSampleChannel uiChannel);
+    virtual float fv_fGetPan(SND_tdxSampleChannel uiChannel);
     unsigned int f_uiFillBuffer(void *pv_Data);
     sSampleFormat   m_oFormat;
     unsigned int   m_uiSourceOutput;
@@ -517,20 +518,20 @@ public:
     CPCStaticSample(unsigned int uiNbSamples, const sSampleFormat &ro_Format, bool bLoop);
     virtual void fv_vConnectIn(CPulledBox *po_Source, unsigned int uiOutput, unsigned int uiInput);
     virtual ~CPCStaticSample();
-    virtual unsigned int fv_uiOpenChannel(void);
-    virtual void fv_vCloseChannel(unsigned int uiChannel);
-    virtual bool fv_bSetEopCB(unsigned int uiChannel, void (*pfn_vProc)(void *), void *pv_User);
-    virtual bool fv_bPlay(unsigned int uiChannel);
-    virtual void fv_vStop(unsigned int uiChannel);
-    virtual void fv_vPause(unsigned int uiChannel);
-    virtual void fv_vResume(unsigned int uiChannel);
-    virtual bool fv_bIsPlaying(unsigned int uiChannel);
-    virtual void fv_vSetVol(float f_Volume, unsigned int uiChannel);
-    virtual float fv_fGetVol(unsigned int uiChannel);
-    virtual void fv_vSetPitch(float f_Pitch, unsigned int uiChannel);
-    virtual float fv_fGetPitch(unsigned int uiChannel);
-    virtual void fv_vSetPan(float f_Pan, unsigned int uiChannel);
-    virtual float fv_fGetPan(unsigned int uiChannel);
+    virtual SND_tdxSampleChannel fv_uiOpenChannel(void);
+    virtual void fv_vCloseChannel(SND_tdxSampleChannel uiChannel);
+    virtual bool fv_bSetEopCB(SND_tdxSampleChannel uiChannel, void (*pfn_vProc)(void *), void *pv_User);
+    virtual bool fv_bPlay(SND_tdxSampleChannel uiChannel);
+    virtual void fv_vStop(SND_tdxSampleChannel uiChannel);
+    virtual void fv_vPause(SND_tdxSampleChannel uiChannel);
+    virtual void fv_vResume(SND_tdxSampleChannel uiChannel);
+    virtual bool fv_bIsPlaying(SND_tdxSampleChannel uiChannel);
+    virtual void fv_vSetVol(float f_Volume, SND_tdxSampleChannel uiChannel);
+    virtual float fv_fGetVol(SND_tdxSampleChannel uiChannel);
+    virtual void fv_vSetPitch(float f_Pitch, SND_tdxSampleChannel uiChannel);
+    virtual float fv_fGetPitch(SND_tdxSampleChannel uiChannel);
+    virtual void fv_vSetPan(float f_Pan, SND_tdxSampleChannel uiChannel);
+    virtual float fv_fGetPan(SND_tdxSampleChannel uiChannel);
     virtual bool fv_bLoadSamples(void);
 
     void f_vStopAllSounds(void)
@@ -544,7 +545,7 @@ public:
             poSound->m_bDeleteWhenStopped = true;
         }
     }
-    bool f_bIsValidChannel(unsigned int uiChannel);
+    bool f_bIsValidChannel(SND_tdxSampleChannel uiChannel);
     void f_vSetLooping(bool bLoop);
     unsigned int   m_uiSourceOutput;
     CPulledBox  *m_poSource;
@@ -619,7 +620,7 @@ public:
     void f_vSetPitchSourceUsed(unsigned int uiSource, bool bUsed);
     bool f_bIsPitchSourceUsed(unsigned int uiSource);
     C2DParams      m_o2DParams;
-    unsigned int           m_uiChannel;
+    SND_tdxSampleChannel m_uiChannel;
     C2DRenderer  *m_poSample;
 
     float          m_a3_fVolume[E_NbSources];

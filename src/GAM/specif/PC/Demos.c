@@ -605,7 +605,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         else
         {
             LST2_M_StaticGetElementNumber(g_hDemoSOList, p_stListElement, wSO_Number, i);
-            SND_fn_s32SendRequestSound((long)p_stListElement->hCharacterSupObject, -1, lSoundObjetType, uRefEvt, 0, NULL);
+            SND_fn_s32SendRequestSound((SND_tdxObjectId)p_stListElement->hCharacterSupObject, -1, lSoundObjetType, uRefEvt, 0, NULL);
         }
         break;
     }

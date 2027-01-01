@@ -201,7 +201,7 @@ void CINE_SendRequestsEndSounds(CINE_tdxHandleToCineActor hElement)
         {
             uRefEvt.pstPtr = hElement->pSoundRequestEnd;
 
-            SND_fn_s32SendRequestSound((int)p_stSuperObjCine, -1, g_lSoundObjectTypeAnim, uRefEvt, 0, 0);
+            SND_fn_s32SendRequestSound((SND_tdxObjectId)p_stSuperObjCine, -1, g_lSoundObjectTypeAnim, uRefEvt, 0, 0);
         }
     }
 
@@ -221,7 +221,7 @@ void CINE_SendRequestsEndSounds(CINE_tdxHandleToCineActor hElement)
         {
             uRefEvt.pstPtr = hElement->pVoiceRequestEnd;
 
-            SND_fn_s32SendRequestSound((int)p_stSuperObjCine, -1, g_lSoundObjectTypeVoice, uRefEvt, 0, 0);
+            SND_fn_s32SendRequestSound((SND_tdxObjectId)p_stSuperObjCine, -1, g_lSoundObjectTypeVoice, uRefEvt, 0, 0);
         }
     }
 
@@ -251,7 +251,7 @@ void CINE_SendRequestsBeginSounds(CINE_tdxHandleToCineActor hElement)
         {
             uRefEvt.pstPtr = hElement->pSoundRequestBegin;
 
-            SND_fn_s32SendRequestSound((int)p_stSuperObjCine, -1, g_lSoundObjectTypeAnim, uRefEvt, 0, 0);
+            SND_fn_s32SendRequestSound((SND_tdxObjectId)p_stSuperObjCine, -1, g_lSoundObjectTypeAnim, uRefEvt, 0, 0);
         }
     }
 
@@ -271,7 +271,7 @@ void CINE_SendRequestsBeginSounds(CINE_tdxHandleToCineActor hElement)
         {
             uRefEvt.pstPtr = hElement->pVoiceRequestBegin;
 
-            SND_fn_s32SendRequestSound((int)p_stSuperObjCine, -1, g_lSoundObjectTypeVoice, uRefEvt, 0, 0);
+            SND_fn_s32SendRequestSound((SND_tdxObjectId)p_stSuperObjCine, -1, g_lSoundObjectTypeVoice, uRefEvt, 0, 0);
         }
     }
 

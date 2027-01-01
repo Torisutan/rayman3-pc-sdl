@@ -25,7 +25,7 @@ CLinkTypeActor::~CLinkTypeActor()
 {
 }
 
-CLinkActor *CLinkTypeActor::mfn_poGetActorFromIdInTypeActorInstance(int s32_ActorId)
+CLinkActor *CLinkTypeActor::mfn_poGetActorFromIdInTypeActorInstance(SND_tdxObjectId s32_ActorId)
 {
     CLinkActor *poActor;
 
@@ -37,7 +37,7 @@ CLinkActor *CLinkTypeActor::mfn_poGetActorFromIdInTypeActorInstance(int s32_Acto
     return NULL;
 }
 
-CLinkActor *CLinkTypeActor::mfn_poAddActorInTypeActorInstance(int s32_ObjectId, int s32_Unused)
+CLinkActor *CLinkTypeActor::mfn_poAddActorInTypeActorInstance(SND_tdxObjectId s32_ObjectId, SND_tdxObjectId s32_ChannelId)
 {
     CLinkActor *poActor;
 
@@ -71,7 +71,7 @@ void CLinkTypeActor::mfn_vSynchronizeActorInTypeActorInstance(void)
     }
 }
 
-unsigned char CLinkTypeActor::mfn_bExecuteActorInTypeActorInstance(int s32_CmdId, int s32_ObjectId)
+unsigned char CLinkTypeActor::mfn_bExecuteActorInTypeActorInstance(int s32_CmdId, SND_tdxObjectId s32_ObjectId)
 {
     CLinkActor *poActor;
     unsigned char bAnswer;

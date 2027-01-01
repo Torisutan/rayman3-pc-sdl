@@ -1,12 +1,13 @@
 #ifndef SND_SNDCJINGLE_HPP
 #define SND_SNDCJINGLE_HPP
 
+#include "SND/sndids.h"
 #include <stddef.h>
 #include "SND/smap.hpp"
 
 struct JingleElt
 {
-    JingleElt(int s32_ObjectId, int s32_TypeId, int s32_HandleId)
+    JingleElt(SND_tdxObjectId s32_ObjectId, int s32_TypeId, int s32_HandleId)
         : m_pNext(0), m_pPrev(0), m_ObjectId(s32_ObjectId), m_TypeId(s32_TypeId), m_HandleId(s32_HandleId) {}
     void *operator new(size_t uiSize);
     void operator delete(void *pv)
@@ -16,7 +17,7 @@ struct JingleElt
     }
     JingleElt *m_pNext;
     JingleElt *m_pPrev;
-    int m_ObjectId;
+    SND_tdxObjectId m_ObjectId;
     int m_TypeId;
     int m_HandleId;
     static JingleElt *ms_pFree;
@@ -58,7 +59,7 @@ struct Jingle
 {
     static float ms_fVolReduction;
     static JingleList *ms_pFirst;
-    static void fs_vAddJingle(int s32_ObjectId, int s32_TypeId, int s32_HandleId, int iVolumeLine);
+    static void fs_vAddJingle(SND_tdxObjectId s32_ObjectId, int s32_TypeId, int s32_HandleId, int iVolumeLine);
     static JingleList *fs_pFind(int iVolumeLine);
     static void fs_vSynchronise(void);
     static int fs_uGetVolume(int uVol, int iVolumeLine);

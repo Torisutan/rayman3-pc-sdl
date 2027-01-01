@@ -1,6 +1,7 @@
 #ifndef __GAM_GAMEMENU2D_SOUNDMENU2D_H__
 #define __GAM_GAMEMENU2D_SOUNDMENU2D_H__
 
+#include "SND/sndids.h"
 #include "SND/sndtype.h"
 
 enum {
@@ -27,7 +28,7 @@ enum {
 
 extern struct _SND_tdstBlockEvent* g_aSoundEvent[eSoundMenu2DNumber];
 
-int __stdcall SND_fn_s32SendRequestSound(int s32_ObjectId, int s32_ChannelId, int s32_TypeId,
+int __stdcall SND_fn_s32SendRequestSound(SND_tdxObjectId s32_ObjectId, SND_tdxObjectId s32_ChannelId, int s32_TypeId,
                                union _SND_tduRefEvt u_RefEvt, void* pData, void* pData2);
 void fn_vDeinitSoundInGameMenu2D(unsigned int uiResume);
 void fn_vPlaySoundInGameMenu2D(unsigned int uiGameMenuSoundID);

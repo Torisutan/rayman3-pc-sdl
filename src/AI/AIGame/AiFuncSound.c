@@ -28,11 +28,11 @@ struct tdstNodeInterpret_* fn_p_stOptionGetHandleState(struct HIE_tdstSuperObjec
 {
     enum tdeFuncId_ eFuncId;
     int s32_TypeId;
-    int s32_ObjectId;
+    SND_tdxObjectId s32_ObjectId;
     struct tdstGetSetParam_ st_Param;
 
     eFuncId = (p_stTree - 1)->uDummy.uId.eFuncId;
-    s32_ObjectId = (int)p_SuperObjPerso;
+    s32_ObjectId = (SND_tdxObjectId)p_SuperObjPerso;
 
     switch (eFuncId)
     {

@@ -11,31 +11,31 @@ CRolloffParam CLinkTypeActorCont::moRolloff(10.0f, 100.0f, -100.0f);
 
 static int gs_s32NextActorTypeId;
 
-static SndReal fn_s32GhostObjectCoordinate(long l_Object)
+static SndReal fn_s32GhostObjectCoordinate(SND_tdxObjectId l_Object)
 {
     return 0;
 }
 
-static unsigned char fn_u8GhostObjectReverb(long l_Object)
+static unsigned char fn_u8GhostObjectReverb(SND_tdxObjectId l_Object)
 {
     return 0;
 }
 
-static void fn_vGhostObjectExtraCoef(long l_Object, SND_tduRefEvt u_Event, SndReal *pr_Pitch, SndReal *pr_Pan, SndReal *pr_Vol)
+static void fn_vGhostObjectExtraCoef(SND_tdxObjectId l_Object, SND_tduRefEvt u_Event, SndReal *pr_Pitch, SndReal *pr_Pan, SndReal *pr_Vol)
 {
 }
 
-static long fn_s32GhostObjectSwitch(long l_Object, long l_TypeSwitch)
+static long fn_s32GhostObjectSwitch(SND_tdxObjectId l_Object, long l_TypeSwitch)
 {
     return 0;
 }
 
-static SndBool fn_bGhostObjectLink(long l_Object, long l_Micro)
+static SndBool fn_bGhostObjectLink(SND_tdxObjectId l_Object, long l_Micro)
 {
     return 1;
 }
 
-static int fn_bObjectPosition(int s32_Unused0, int s32_Unused1, struct _stVector *pst_Vector)
+static int fn_bObjectPosition(SND_tdxObjectId s32_ObjectId, SND_tdxObjectId s32_ChannelId, struct _stVector *pst_Vector)
 {
     int b_Answer = 0;
 
@@ -49,12 +49,12 @@ static int fn_bObjectPosition(int s32_Unused0, int s32_Unused1, struct _stVector
     return b_Answer;
 }
 
-static int fn_bGhostObjectLinkBis(int s32_Unused0, int s32_Unused1, int s32_Unused2)
+static int fn_bGhostObjectLinkBis(SND_tdxObjectId s32_ObjectId, SND_tdxObjectId s32_ChannelId, int s32_MicroId)
 {
     return 1;
 }
 
-static int fn_bGhostObjectRollOff(int s32_Unused0, int s32_Unused1, struct _RollOffParam *pst_RollOff)
+static int fn_bGhostObjectRollOff(SND_tdxObjectId s32_ObjectId, SND_tdxObjectId s32_ChannelId, struct _RollOffParam *pst_RollOff)
 {
     int b_Answer = 0;
 
@@ -68,7 +68,7 @@ static int fn_bGhostObjectRollOff(int s32_Unused0, int s32_Unused1, struct _Roll
     return b_Answer;
 }
 
-static int fn_bGhostObjectInfo(int s32_Unused0, int s32_Unused1, char *pch_String, int s32_Size)
+static int fn_bGhostObjectInfo(SND_tdxObjectId s32_ObjectId, SND_tdxObjectId s32_ChannelId, char *pch_String, int s32_Size)
 {
     return strncpy(pch_String, "Nul string", s32_Size) != NULL;
 }

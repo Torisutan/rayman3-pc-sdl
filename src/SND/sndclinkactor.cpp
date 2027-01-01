@@ -11,7 +11,7 @@ CLinkActor::~CLinkActor()
     f_vDesInit();
 }
 
-void CLinkActor::f_vInit(CLinkTypeActor &ro_Type, int s32_ObjectId)
+void CLinkActor::f_vInit(CLinkTypeActor &ro_Type, SND_tdxObjectId s32_ObjectId)
 {
     mpoType = &ro_Type;
     ms32ACPObjectId = s32_ObjectId;
@@ -50,7 +50,7 @@ void CLinkActor::f_vInsertAfter(CLinkActor *pParam)
     pParam->m_poNext = this;
 }
 
-CExtraEventActor *CLinkActor::mfn_poGetExtraEventActorInstance(int s32_ChannelId, const CEventResData *po_ResData)
+CExtraEventActor *CLinkActor::mfn_poGetExtraEventActorInstance(SND_tdxObjectId s32_ChannelId, const CEventResData *po_ResData)
 {
     CExtraEventActor *poEEActor;
     tdeEventType e_Type;
@@ -64,7 +64,7 @@ CExtraEventActor *CLinkActor::mfn_poGetExtraEventActorInstance(int s32_ChannelId
     return NULL;
 }
 
-CExtraEventActor *CLinkActor::mfn_poAddExtraEventActorInstance(int s32_ChannelId, const CEventResData *poResData)
+CExtraEventActor *CLinkActor::mfn_poAddExtraEventActorInstance(SND_tdxObjectId s32_ChannelId, const CEventResData *poResData)
 {
     static int s32_InstanceId = 0;
     CExtraEventActor *poEventActor;
@@ -85,7 +85,7 @@ CExtraEventActor *CLinkActor::mfn_poAddExtraEventActorInstance(int s32_ChannelId
     return poEventActor;
 }
 
-unsigned char CLinkActor::mfn_bExecuteActorInstance(int s32_CmdId, int s32_ChannelId)
+unsigned char CLinkActor::mfn_bExecuteActorInstance(int s32_CmdId, SND_tdxObjectId s32_ChannelId)
 {
     unsigned char b_Answer;
     CExtraEventActor *poEEActor;
