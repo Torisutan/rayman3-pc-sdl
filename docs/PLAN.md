@@ -112,8 +112,9 @@ not leave it.
 - [ ] the 135 ledger functions `symbols.py` does not confirm explained (35 not found, 100 differ)
 - [x] the 209 missing functions, delivered by the decompilation (`tools/ref/take_over.py`)
 - [x] the import with its libraries links with VC6
-- [ ] reference: runs menu and first level; exe and hash frozen
-- [ ] test harness: scripted input, virtual clock, fixed random seed, a state hash per frame; two runs give the same
+- [x] reference: the retail program itself, MD5 above, runs every level beside the port (`tools/ref/both.py`, `levels.py`)
+- [x] test harness (`tools/ref/run.py`, `wine.py`, `lnxrun.py`): scripted input, virtual clock, a hash of each picture's Direct3D calls. Two runs give the same but for
+      the levels that vary by themselves, in retail too ([LOOP.md](LOOP.md), [WIDE.md](WIDE.md)); `fact_40` is one of them: about 1 run in 20, v0.1.2 as well
 
 ### Phase 1: modern 32-bit build
 - [ ] CMake with MSVC and clang; one declaration per function; contradictions are errors
