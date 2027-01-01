@@ -19,7 +19,7 @@ struct AGO2_Types_ g_pAGO2Types[50];
 unsigned int g_ulNumberOfAgos2 = 0;
 unsigned char g_pAGO2TypesDisplayed[50];
 struct AGO_V4D_ AGO_g_CameraDirectionForRain;
-int g_AGO2_p_stViewport;
+struct GLD_tdstViewportAttributes_ *g_AGO2_p_stViewport;
 struct AGO_V4D_ AGO_g_BeeTargetPosition;
 struct AGO2_Part_ g_pAGO2Parts[300];
 float AGO2_g_pfCosTable[512];
@@ -234,8 +234,8 @@ struct AGO2_Part_ *AGO2_vCreatePart(unsigned int ulParticleType, struct AGO_V4D_
     p->ulBaseID = ulParticleType;
     MTH3D_M_vCopyVector(&p->Position, Position); p->Position.xW = 0.0f;      /* FIX(BUGS.md#21) */
     MTH3D_M_vCopyVector(&p->Direction, Direction); p->Direction.xW = 0.0f;
-    p->pMaterial1 = (long)pMaterial1;
-    p->pMaterial2 = (long)pMaterial2;
+    p->pMaterial1 = pMaterial1;
+    p->pMaterial2 = pMaterial2;
     p->pDisplayFnct = g_pAGO2Types[ulParticleType].pDisplayFunction;
     p->pProcessFnct = g_pAGO2Types[ulParticleType].pProcessFunction;
     p->pTransparencyFunction = g_pAGO2Types[ulParticleType].pTransparencyFunction;
@@ -326,7 +326,7 @@ void AGO2_vDisplayAllParts(struct GLD_tdstViewportAttributes_ *_p_stViewport)
     unsigned int DisplayPending;
     unsigned int SkipThisOne;
 
-    g_AGO2_p_stViewport = (int)_p_stViewport;
+    g_AGO2_p_stViewport = _p_stViewport;
     xAlphaTemp = GLI_vGetGlobalAlpha();
     memset(g_pAGO2TypesDisplayed, 0, sizeof(g_pAGO2TypesDisplayed));
     for (i = 0; i < g_ulNumberOfAgos2; i++)
@@ -354,9 +354,9 @@ void AGO2_vDisplayAllParts(struct GLD_tdstViewportAttributes_ *_p_stViewport)
                         if (g_pAGO2Types[BaseID].pStartDisplayFunction)
                             g_pAGO2Types[BaseID].pStartDisplayFunction(_p_stViewport);
                         DisplayPending = 1;
-                        pCurrentMaterial = (void *)p->pMaterial1;
+                        pCurrentMaterial = p->pMaterial1;
                     }
-                    else if ((void *)p->pMaterial1 != pCurrentMaterial)
+                    else if (p->pMaterial1 != pCurrentMaterial)
                     {
                         NextMaterialIndex = j;
                         SkipThisOne = 1;
@@ -407,7 +407,7 @@ void AGO2_vClearParticlesOfThatTypeWithChannel(unsigned int PartType, unsigned i
 void AGO2_DisplayOrdinarySprite(struct AGO2_Part_* p)
 {
     GLI_vSetGlobalAlpha(p->xTransparency);
-    if (GLI_vDrawWorldSpriteOpt((struct MTH3D_tdstVector_*)&p->Position, (struct GLI_tdstMaterial_*)p->pMaterial1, p->xSize[0], p->xSize[1], (struct GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, p->AnimTime))
+    if (GLI_vDrawWorldSpriteOpt((struct MTH3D_tdstVector_*)&p->Position, p->pMaterial1, p->xSize[0], p->xSize[1], g_AGO2_p_stViewport, p->AnimTime))
 
         p->ulType |= 1;
 }
@@ -545,7 +545,7 @@ void AGO2_DisplayFlow(struct AGO2_Part_* p)
             printf("AGO2MEM DECONNE UN MAX !!!\n");
             return;
         }
-        GLI_vDisplaySerialFlow((struct GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, (struct AGO2_RainParticle_ *)pParticleArray, p->GroupNumber, (void*)p->pMaterial1, p->xSize[0], p->xSize[1]);
+        GLI_vDisplaySerialFlow(g_AGO2_p_stViewport, (struct AGO2_RainParticle_ *)pParticleArray, p->GroupNumber, p->pMaterial1, p->xSize[0], p->xSize[1]);
     }
 }
 
@@ -671,10 +671,10 @@ void AGO2_DisplayLightning(struct AGO2_Part_* p)
     struct AGO2_Part_* pPart;
 
     pPart = p;
-    GLI_v_DisplayLightning((struct GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport,
+    GLI_v_DisplayLightning(g_AGO2_p_stViewport,
                             (struct MTH3D_tdstVector_*)&pPart->Position,
                             (struct MTH3D_tdstVector_*)&pPart->Direction,
-                            (struct GLI_tdstMaterial_ *)pPart->pMaterial1, pPart->xSize[0]);
+                            pPart->pMaterial1, pPart->xSize[0]);
     pPart->ulType |= 1;
 }
 
@@ -857,7 +857,7 @@ void AGO2_DisplayRainParticleSpriteGroup(struct AGO2_Part_* p)
             return;
         }
         if (p->GroupNumber)
-            GLI_vDisplaySerialParticleRain((struct GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, pParticleArray, p->GroupNumber, (void*)p->pMaterial1, p->xSize[0], p->xSize[1]);
+            GLI_vDisplaySerialParticleRain(g_AGO2_p_stViewport, pParticleArray, p->GroupNumber, p->pMaterial1, p->xSize[0], p->xSize[1]);
     }
 }
 
@@ -1177,7 +1177,7 @@ void AGO2_DisplayLeaves(struct AGO2_Part_* p)
             printf("AGO2MEM DECONNE UN MAX !!!\n");
             return;
         }
-        GLI_vDisplaySerialLeaves((struct GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, pParticleArray, p->GroupNumber, (void*)p->pMaterial1, p->xSize[0], p->xSize[1]);
+        GLI_vDisplaySerialLeaves(g_AGO2_p_stViewport, pParticleArray, p->GroupNumber, p->pMaterial1, p->xSize[0], p->xSize[1]);
     }
 }
 
@@ -1293,7 +1293,7 @@ void AGO2_DisplayBees(struct AGO2_Part_* p)
             printf("AGO2MEM DECONNE UN MAX !!!\n");
             return;
         }
-        GLI_vDisplaySerialBees((struct GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport, (struct AGO2_BeeParticle_*)pParticleArray, p->GroupNumber, (void*)p->pMaterial1, (void*)p->pMaterial2, p->xSize[0], p->xSize[1]);
+        GLI_vDisplaySerialBees(g_AGO2_p_stViewport, (struct AGO2_BeeParticle_*)pParticleArray, p->GroupNumber, p->pMaterial1, p->pMaterial2, p->xSize[0], p->xSize[1]);
     }
 }
 
@@ -1469,7 +1469,7 @@ void AGO2_DisplayFireWall(struct AGO2_Part_ *p)
             GLI_vSetGlobalAlpha(AGO2_M_xRand(127.0f, 255.0f));
             U2 = U1 + 0.25f;
             V2 = V1 + 0.25f;
-            GLI_vDrawWorldSpriteWithUVsOpt(&Pos, (struct GLI_tdstMaterial_ *)p->pMaterial1, 1.0f, 2.0f, U1, V1, U2, V2, (struct GLD_tdstViewportAttributes_ *)g_AGO2_p_stViewport, p->AnimTime);
+            GLI_vDrawWorldSpriteWithUVsOpt(&Pos, p->pMaterial1, 1.0f, 2.0f, U1, V1, U2, V2, g_AGO2_p_stViewport, p->AnimTime);
             CurrentAnim += i + 10;
             while (CurrentAnim >= 16)
                 CurrentAnim -= 16;
@@ -1524,7 +1524,7 @@ void AGO2_DisplayFireWall2(struct AGO2_Part_ *p)
             GLI_vSetGlobalAlpha(255.0f);
             U2 = U1 + 0.25f;
             V2 = V1 + 0.25f;
-            GLI_vDrawWorldSpriteWithUVsOpt(&Pos, (struct GLI_tdstMaterial_ *)p->pMaterial1, 3.0f, 3.0f, U1, V1, U2, V2, (struct GLD_tdstViewportAttributes_ *)g_AGO2_p_stViewport, p->AnimTime);
+            GLI_vDrawWorldSpriteWithUVsOpt(&Pos, p->pMaterial1, 3.0f, 3.0f, U1, V1, U2, V2, g_AGO2_p_stViewport, p->AnimTime);
             CurrentAnim += i + 10;
             while (CurrentAnim >= 16)
                 CurrentAnim -= 16;
@@ -1577,7 +1577,7 @@ void AGO2_DisplayFFRing(struct AGO2_Part_ *p)
         p2h[0] = p->Position.xX + (cos1 * p->Direction.xZ * 1.1f);
         p2h[1] = p->Position.xY + (sin1 * p->Direction.xZ * 1.1f);
         p2h[2] = p->Position.xZ + (2.0f * p->Direction.xX);
-        GLI_vDrawWorldQuadOpt((struct GLD_tdstViewportAttributes_ *)g_AGO2_p_stViewport, (struct MTH3D_tdstVector_ *)p2b, (struct MTH3D_tdstVector_ *)p1b, (struct MTH3D_tdstVector_ *)p1h, (struct MTH3D_tdstVector_ *)p2h, (struct GLI_tdstMaterial_ *)p->pMaterial1);
+        GLI_vDrawWorldQuadOpt(g_AGO2_p_stViewport, (struct MTH3D_tdstVector_ *)p2b, (struct MTH3D_tdstVector_ *)p1b, (struct MTH3D_tdstVector_ *)p1h, (struct MTH3D_tdstVector_ *)p2h, p->pMaterial1);
     }
     CurrentAngle = g_ffFrameTime * -5.6549869f;
     cos1 = (float)cos(CurrentAngle);
@@ -1599,7 +1599,7 @@ void AGO2_DisplayFFRing(struct AGO2_Part_ *p)
         p2h[0] = p->Position.xX + (cos1 * p->Direction.xZ * 0.33000001f);
         p2h[1] = p->Position.xY + (sin1 * p->Direction.xZ * 0.33000001f);
         p2h[2] = p->Position.xZ + p->Direction.xX;
-        GLI_vDrawWorldQuadOpt((struct GLD_tdstViewportAttributes_ *)g_AGO2_p_stViewport, (struct MTH3D_tdstVector_ *)p2b, (struct MTH3D_tdstVector_ *)p1b, (struct MTH3D_tdstVector_ *)p1h, (struct MTH3D_tdstVector_ *)p2h, (struct GLI_tdstMaterial_ *)p->pMaterial1);
+        GLI_vDrawWorldQuadOpt(g_AGO2_p_stViewport, (struct MTH3D_tdstVector_ *)p2b, (struct MTH3D_tdstVector_ *)p1b, (struct MTH3D_tdstVector_ *)p1h, (struct MTH3D_tdstVector_ *)p2h, p->pMaterial1);
     }
     CurrentHeight = -1.0f;
     AlphaVal = 255.0f;
@@ -1630,7 +1630,7 @@ void AGO2_DisplayFFRing(struct AGO2_Part_ *p)
             AlphaVal -= 5.0f;
             if (AlphaVal <= 0.0f)
                 AlphaVal = 0.0f;
-            GLI_vDrawWorldQuadOpt((struct GLD_tdstViewportAttributes_ *)g_AGO2_p_stViewport, (struct MTH3D_tdstVector_ *)p2b, (struct MTH3D_tdstVector_ *)p1b, (struct MTH3D_tdstVector_ *)p1h, (struct MTH3D_tdstVector_ *)p2h, (struct GLI_tdstMaterial_ *)p->pMaterial1);
+            GLI_vDrawWorldQuadOpt(g_AGO2_p_stViewport, (struct MTH3D_tdstVector_ *)p2b, (struct MTH3D_tdstVector_ *)p1b, (struct MTH3D_tdstVector_ *)p1h, (struct MTH3D_tdstVector_ *)p2h, p->pMaterial1);
         }
     }
     p->ulType |= 1;
@@ -1681,7 +1681,7 @@ void AGO2_DisplayFFWhirl(struct AGO2_Part_ *p)
             AlphaVal -= 5.0f;
             if (AlphaVal <= 0.0f)
                 AlphaVal = 0.0f;
-            GLI_vDrawWorldQuadOpt((struct GLD_tdstViewportAttributes_ *)g_AGO2_p_stViewport, (struct MTH3D_tdstVector_ *)p2b, (struct MTH3D_tdstVector_ *)p1b, (struct MTH3D_tdstVector_ *)p1h, (struct MTH3D_tdstVector_ *)p2h, (struct GLI_tdstMaterial_ *)p->pMaterial1);
+            GLI_vDrawWorldQuadOpt(g_AGO2_p_stViewport, (struct MTH3D_tdstVector_ *)p2b, (struct MTH3D_tdstVector_ *)p1b, (struct MTH3D_tdstVector_ *)p1h, (struct MTH3D_tdstVector_ *)p2h, p->pMaterial1);
         }
     }
     CurrentHeight = 0.0f;
@@ -1715,7 +1715,7 @@ void AGO2_DisplayFFWhirl(struct AGO2_Part_ *p)
             AlphaVal -= 4.5f;
             if (AlphaVal <= 0.0f)
                 AlphaVal = 0.0f;
-            GLI_vDrawWorldQuadOpt((struct GLD_tdstViewportAttributes_ *)g_AGO2_p_stViewport, (struct MTH3D_tdstVector_ *)p2b, (struct MTH3D_tdstVector_ *)p1b, (struct MTH3D_tdstVector_ *)p1h, (struct MTH3D_tdstVector_ *)p2h, (struct GLI_tdstMaterial_ *)p->pMaterial1);
+            GLI_vDrawWorldQuadOpt(g_AGO2_p_stViewport, (struct MTH3D_tdstVector_ *)p2b, (struct MTH3D_tdstVector_ *)p1b, (struct MTH3D_tdstVector_ *)p1h, (struct MTH3D_tdstVector_ *)p2h, p->pMaterial1);
         }
     }
     CurrentHeight = 0.0f;
@@ -1749,7 +1749,7 @@ void AGO2_DisplayFFWhirl(struct AGO2_Part_ *p)
             AlphaVal -= 4.0f;
             if (AlphaVal <= 0.0f)
                 AlphaVal = 0.0f;
-            GLI_vDrawWorldQuadOpt((struct GLD_tdstViewportAttributes_ *)g_AGO2_p_stViewport, (struct MTH3D_tdstVector_ *)p2b, (struct MTH3D_tdstVector_ *)p1b, (struct MTH3D_tdstVector_ *)p1h, (struct MTH3D_tdstVector_ *)p2h, (struct GLI_tdstMaterial_ *)p->pMaterial1);
+            GLI_vDrawWorldQuadOpt(g_AGO2_p_stViewport, (struct MTH3D_tdstVector_ *)p2b, (struct MTH3D_tdstVector_ *)p1b, (struct MTH3D_tdstVector_ *)p1h, (struct MTH3D_tdstVector_ *)p2h, p->pMaterial1);
         }
     }
     p->ulType |= 1;
@@ -1992,7 +1992,7 @@ void AGO2_DisplayForceField(struct AGO2_Part_* p)
             if (pParticleArray->fTransparency > 0.0f)
             {
                 GLI_vSetGlobalAlpha(255.0f * pParticleArray->fTransparency);
-                GLI_vDrawWorldQuadWithUVsOpt((struct GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport,
+                GLI_vDrawWorldQuadWithUVsOpt(g_AGO2_p_stViewport,
                                              (struct MTH3D_tdstVector_ *)&pParticleArray->Points[0],
                                              (struct MTH3D_tdstVector_ *)&pParticleArray->Points[1],
                                              (struct MTH3D_tdstVector_ *)&pParticleArray->Points[2],
@@ -2001,7 +2001,7 @@ void AGO2_DisplayForceField(struct AGO2_Part_* p)
                                              pParticleArray->VertexUVs[0][1],
                                              pParticleArray->VertexUVs[1][0],
                                              pParticleArray->VertexUVs[1][1],
-                                             (struct GLI_tdstMaterial_*)p->pMaterial1);
+                                             p->pMaterial1);
                 pParticleArray->HasBeenDisplayed = 1;
             }
             pParticleArray++;
@@ -2030,7 +2030,7 @@ void AGO2_DisplayBalloon(struct AGO2_Part_* p)
             if (pParticleArray->fTransparency > 0.0f)
             {
                 GLI_vSetGlobalAlpha(pParticleArray->fTransparency);
-                GLI_vDrawWorldQuadWithUVsOpt((struct GLD_tdstViewportAttributes_*)g_AGO2_p_stViewport,
+                GLI_vDrawWorldQuadWithUVsOpt(g_AGO2_p_stViewport,
                                              (struct MTH3D_tdstVector_ *)&pParticleArray->Points[0],
                                              (struct MTH3D_tdstVector_ *)&pParticleArray->Points[1],
                                              (struct MTH3D_tdstVector_ *)&pParticleArray->Points[2],
@@ -2039,7 +2039,7 @@ void AGO2_DisplayBalloon(struct AGO2_Part_* p)
                                              pParticleArray->VertexUVs[0][1],
                                              pParticleArray->VertexUVs[1][0],
                                              pParticleArray->VertexUVs[1][1],
-                                             (struct GLI_tdstMaterial_*)p->pMaterial1);
+                                             p->pMaterial1);
                 pParticleArray->HasBeenDisplayed = 1;
             }
             pParticleArray++;
@@ -2096,8 +2096,8 @@ void DisplayIcePic(struct AGO2_Part_ *p, float radius, float smallRadius, struct
     DestVtx.xX = p->Position.xX + R1.xX * radius;
     DestVtx.xY = p->Position.xY + R1.xY * radius;
     DestVtx.xZ = p->Position.xZ + R1.xZ * radius;
-    GLI_vDrawWorldQuadWithUVsOpt((struct GLD_tdstViewportAttributes_ *)g_AGO2_p_stViewport, (struct MTH3D_tdstVector_ *)&SourceVtx1, (struct MTH3D_tdstVector_ *)&SourceVtx2, (struct MTH3D_tdstVector_ *)&SourceVtx3, (struct MTH3D_tdstVector_ *)&DestVtx, 0.0f, 0.0f, 1.0f, 1.0f, (struct GLI_tdstMaterial_ *)p->pMaterial1);
-    GLI_vDrawWorldQuadWithUVsOpt((struct GLD_tdstViewportAttributes_ *)g_AGO2_p_stViewport, (struct MTH3D_tdstVector_ *)&SourceVtx2, (struct MTH3D_tdstVector_ *)&SourceVtx1, (struct MTH3D_tdstVector_ *)&DestVtx, (struct MTH3D_tdstVector_ *)&SourceVtx3, 0.0f, 0.0f, 1.0f, 1.0f, (struct GLI_tdstMaterial_ *)p->pMaterial1);
+    GLI_vDrawWorldQuadWithUVsOpt(g_AGO2_p_stViewport, (struct MTH3D_tdstVector_ *)&SourceVtx1, (struct MTH3D_tdstVector_ *)&SourceVtx2, (struct MTH3D_tdstVector_ *)&SourceVtx3, (struct MTH3D_tdstVector_ *)&DestVtx, 0.0f, 0.0f, 1.0f, 1.0f, p->pMaterial1);
+    GLI_vDrawWorldQuadWithUVsOpt(g_AGO2_p_stViewport, (struct MTH3D_tdstVector_ *)&SourceVtx2, (struct MTH3D_tdstVector_ *)&SourceVtx1, (struct MTH3D_tdstVector_ *)&DestVtx, (struct MTH3D_tdstVector_ *)&SourceVtx3, 0.0f, 0.0f, 1.0f, 1.0f, p->pMaterial1);
 }
 
 void AGO2_DisplayIce(struct AGO2_Part_* p)
@@ -2357,7 +2357,7 @@ void AGO2_DisplayCylinder(struct AGO2_Part_ *p)
         P4.xX = p->Direction.xX + (c1 * V1.xX + s1 * V2.xX);
         P4.xY = p->Direction.xY + (c1 * V1.xY + s1 * V2.xY);
         P4.xZ = p->Direction.xZ + (c1 * V1.xZ + s1 * V2.xZ);
-        GLI_vDrawWorldQuadWithUVsOpt((struct GLD_tdstViewportAttributes_ *)g_AGO2_p_stViewport, (struct MTH3D_tdstVector_ *)&P3, (struct MTH3D_tdstVector_ *)&P1, (struct MTH3D_tdstVector_ *)&P2, (struct MTH3D_tdstVector_ *)&P4, CurrentV, 0.0f, OldV, 1.0f, (struct GLI_tdstMaterial_ *)p->pMaterial1);
+        GLI_vDrawWorldQuadWithUVsOpt(g_AGO2_p_stViewport, (struct MTH3D_tdstVector_ *)&P3, (struct MTH3D_tdstVector_ *)&P1, (struct MTH3D_tdstVector_ *)&P2, (struct MTH3D_tdstVector_ *)&P4, CurrentV, 0.0f, OldV, 1.0f, p->pMaterial1);
         P1.xX = P3.xX;
         P1.xY = P3.xY;
         P1.xZ = P3.xZ;
@@ -2367,7 +2367,7 @@ void AGO2_DisplayCylinder(struct AGO2_Part_ *p)
         OldV = CurrentV;
         angle += 0.628f;
     }
-    GLI_vDrawWorldQuadWithUVsOpt((struct GLD_tdstViewportAttributes_ *)g_AGO2_p_stViewport, (struct MTH3D_tdstVector_ *)&FirstP1, (struct MTH3D_tdstVector_ *)&P1, (struct MTH3D_tdstVector_ *)&P2, (struct MTH3D_tdstVector_ *)&FirstP2, CurrentV + 0.1f, 0.0f, CurrentV, 1.0f, (struct GLI_tdstMaterial_ *)p->pMaterial1);
+    GLI_vDrawWorldQuadWithUVsOpt(g_AGO2_p_stViewport, (struct MTH3D_tdstVector_ *)&FirstP1, (struct MTH3D_tdstVector_ *)&P1, (struct MTH3D_tdstVector_ *)&P2, (struct MTH3D_tdstVector_ *)&FirstP2, CurrentV + 0.1f, 0.0f, CurrentV, 1.0f, p->pMaterial1);
 }
 
 void AGO2_DisplayAuraStorm(struct AGO2_Part_ *p)
@@ -2467,7 +2467,7 @@ void AGO2_DisplayAuraStorm(struct AGO2_Part_ *p)
         anglex += (0.81100f * time);
         GLI_vSetGlobalAlpha(((anglex - FRAC(anglex)) * 128.0f));
 
-        GLI_vDrawWorldTwoTrianglesWithUVs((struct GLD_tdstViewportAttributes_ *)g_AGO2_p_stViewport, (struct MTH3D_tdstVector_ *)&P3, (struct MTH3D_tdstVector_ *)&PMIDHIGH, (struct MTH3D_tdstVector_ *)&PMID, 0.0f, 1.0f, 0.5f, 0.0f, (struct MTH3D_tdstVector_ *)&PMIDHIGH, (struct MTH3D_tdstVector_ *)&P4, (struct MTH3D_tdstVector_ *)&PMID, 0.5f, 1.0f, 1.0f, 0.0f, (struct GLI_tdstMaterial_ *)p->pMaterial1);
+        GLI_vDrawWorldTwoTrianglesWithUVs(g_AGO2_p_stViewport, (struct MTH3D_tdstVector_ *)&P3, (struct MTH3D_tdstVector_ *)&PMIDHIGH, (struct MTH3D_tdstVector_ *)&PMID, 0.0f, 1.0f, 0.5f, 0.0f, (struct MTH3D_tdstVector_ *)&PMIDHIGH, (struct MTH3D_tdstVector_ *)&P4, (struct MTH3D_tdstVector_ *)&PMID, 0.5f, 1.0f, 1.0f, 0.0f, p->pMaterial1);
 
         fi += 1.0f;
     }
@@ -2517,7 +2517,7 @@ unsigned int AGO2_MEM_Alloc(unsigned int Size)
     }
 
     g_AGO2_MEM_HandleDescriptors[g_AGO2_MEM_NbOfAllocatedBlocs].Pointer = g_AGO2_MEM_FreeZones[MinZone].pStart;
-    memset((void*)g_AGO2_MEM_HandleDescriptors[g_AGO2_MEM_NbOfAllocatedBlocs].Pointer, 0, TempSize);
+    memset(g_AGO2_MEM_HandleDescriptors[g_AGO2_MEM_NbOfAllocatedBlocs].Pointer, 0, TempSize);
     g_AGO2_MEM_HandleDescriptors[g_AGO2_MEM_NbOfAllocatedBlocs].Handle = g_AGO2_MEM_CurrentHandle;
     g_AGO2_MEM_HandleDescriptors[g_AGO2_MEM_NbOfAllocatedBlocs].Size = TempSize;
     Pointer = (unsigned int*)g_AGO2_MEM_HandleDescriptors[g_AGO2_MEM_NbOfAllocatedBlocs].Pointer;

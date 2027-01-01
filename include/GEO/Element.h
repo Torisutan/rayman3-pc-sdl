@@ -51,7 +51,7 @@ struct GEO_tdstElementIndexedTriangles_ {
     short* d_stListOfIndexUsedByThisElement;
     ACP_tdxIndex xNumberOfIndexsUsed;
     ACP_tdxIndex xIndexOfParallelBox;
-    int p_xSpecialValue;
+    void *p_xSpecialValue;   /* the vertex buffers of the driver; quads: their indices */
     ACP_tdxBool bVisibleInPortal;
     unsigned char ucNotUsed;
     ACP_tdxIndex xNbOptimizedVertices;

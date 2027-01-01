@@ -47,7 +47,7 @@ char* AGO2_MEM_GetPointerFromHandle(unsigned int Handle)
     if (i == g_AGO2_MEM_NbOfAllocatedBlocs) {
         return 0;
     }
-    return (char*)(g_AGO2_MEM_HandleDescriptors[i].Pointer + 16);
+    return g_AGO2_MEM_HandleDescriptors[i].Pointer + 16;
 }
 
 void AGO2_MEM_Init(void)
@@ -55,8 +55,8 @@ void AGO2_MEM_Init(void)
     g_AGO2_MEM_NbOfAllocatedBlocs = 0;
     g_AGO2_MEM_CurrentHandle = 1;
     g_AGO2_MEM_NumberOfFreeZones = 1;
-    g_AGO2_MEM_FreeZones[0].pStart = (int)g_AGO2_Main_Memory;
-    g_AGO2_MEM_FreeZones[0].pEnd = (int)(g_AGO2_Main_Memory + sizeof(g_AGO2_Main_Memory));
+    g_AGO2_MEM_FreeZones[0].pStart = g_AGO2_Main_Memory;
+    g_AGO2_MEM_FreeZones[0].pEnd = (g_AGO2_Main_Memory + sizeof(g_AGO2_Main_Memory));
     g_AGO2_MEM_FreeZones[0].Size = sizeof(g_AGO2_Main_Memory);
 }
 
@@ -70,8 +70,8 @@ void AGO2_MEM_Shrink(void)
 
     g_AGO2_MEM_NumberOfFreeZones = 1;
     pCurrentPosition = g_AGO2_Main_Memory;
-    g_AGO2_MEM_FreeZones[0].pStart = (long)g_AGO2_Main_Memory;
-    g_AGO2_MEM_FreeZones[0].pEnd = (long)(g_AGO2_Main_Memory + sizeof(g_AGO2_Main_Memory));
+    g_AGO2_MEM_FreeZones[0].pStart = g_AGO2_Main_Memory;
+    g_AGO2_MEM_FreeZones[0].pEnd = (g_AGO2_Main_Memory + sizeof(g_AGO2_Main_Memory));
     g_AGO2_MEM_FreeZones[0].Size = sizeof(g_AGO2_Main_Memory);
     for (i = 0; i < g_AGO2_MEM_NbOfAllocatedBlocs; i++)
         g_AGO2_MEM_HandleDescriptors[i].Shrinked = 0;
@@ -82,10 +82,10 @@ void AGO2_MEM_Shrink(void)
         Found = 0;
         for (i = 0; i < g_AGO2_MEM_NbOfAllocatedBlocs; i++)
         {
-            if (!g_AGO2_MEM_HandleDescriptors[i].Shrinked && (char *)g_AGO2_MEM_HandleDescriptors[i].Pointer < pSmallest)
+            if (!g_AGO2_MEM_HandleDescriptors[i].Shrinked && g_AGO2_MEM_HandleDescriptors[i].Pointer < pSmallest)
             {
                 Found = 1;
-                pSmallest = (char *)g_AGO2_MEM_HandleDescriptors[i].Pointer;
+                pSmallest = g_AGO2_MEM_HandleDescriptors[i].Pointer;
                 SmallestIndex = i;
             }
         }
@@ -94,7 +94,7 @@ void AGO2_MEM_Shrink(void)
             if (pCurrentPosition != pSmallest)
                 AGO2_MEM_vCopyLongs((unsigned long *)pCurrentPosition, (unsigned long *)pSmallest, g_AGO2_MEM_HandleDescriptors[SmallestIndex].Size);
             g_AGO2_MEM_HandleDescriptors[SmallestIndex].Shrinked = 1;
-            g_AGO2_MEM_HandleDescriptors[SmallestIndex].Pointer = (long)pCurrentPosition;
+            g_AGO2_MEM_HandleDescriptors[SmallestIndex].Pointer = pCurrentPosition;
             pCurrentPosition += g_AGO2_MEM_HandleDescriptors[SmallestIndex].Size;
             g_AGO2_MEM_FreeZones[0].pStart += g_AGO2_MEM_HandleDescriptors[SmallestIndex].Size;
         }
@@ -128,14 +128,14 @@ void AGO2_MEM_FreeFromHandle(unsigned int Handle)
     }
 
     pCurrentDescriptor = &g_AGO2_MEM_HandleDescriptors[HandleDescIndex];
-    pBlock = (void*)pCurrentDescriptor->Pointer;
-    pEnd = (void*)(pCurrentDescriptor->Pointer + pCurrentDescriptor->Size);
+    pBlock = pCurrentDescriptor->Pointer;
+    pEnd = pCurrentDescriptor->Pointer + pCurrentDescriptor->Size;
 
     for (k = 0; k < g_AGO2_MEM_NumberOfFreeZones; k++) {
-        if (g_AGO2_MEM_FreeZones[k].pStart == (int)pEnd) {
+        if (g_AGO2_MEM_FreeZones[k].pStart == pEnd) {
             FreeZoneAfter = k;
         }
-        else if (g_AGO2_MEM_FreeZones[k].pEnd == (int)pBlock) {
+        else if (g_AGO2_MEM_FreeZones[k].pEnd == pBlock) {
             FreeZoneBefore = k;
         }
     }
@@ -152,17 +152,17 @@ void AGO2_MEM_FreeFromHandle(unsigned int Handle)
             g_AGO2_MEM_NumberOfFreeZones--;
         }
         else if (FreeZoneAfter != 1000) {
-            g_AGO2_MEM_FreeZones[FreeZoneAfter].pStart = (int)pBlock;
+            g_AGO2_MEM_FreeZones[FreeZoneAfter].pStart = pBlock;
             g_AGO2_MEM_FreeZones[FreeZoneAfter].Size += pCurrentDescriptor->Size;
         }
         else if (FreeZoneBefore != 1000) {
-            g_AGO2_MEM_FreeZones[FreeZoneBefore].pEnd = (int)pEnd;
+            g_AGO2_MEM_FreeZones[FreeZoneBefore].pEnd = pEnd;
             g_AGO2_MEM_FreeZones[FreeZoneBefore].Size += pCurrentDescriptor->Size;
         }
     }
     else {
-        g_AGO2_MEM_FreeZones[g_AGO2_MEM_NumberOfFreeZones].pStart = (int)pBlock;
-        g_AGO2_MEM_FreeZones[g_AGO2_MEM_NumberOfFreeZones].pEnd = (int)pEnd;
+        g_AGO2_MEM_FreeZones[g_AGO2_MEM_NumberOfFreeZones].pStart = pBlock;
+        g_AGO2_MEM_FreeZones[g_AGO2_MEM_NumberOfFreeZones].pEnd = pEnd;
         g_AGO2_MEM_FreeZones[g_AGO2_MEM_NumberOfFreeZones].Size = pCurrentDescriptor->Size;
         g_AGO2_MEM_NumberOfFreeZones++;
         if (g_AGO2_MEM_NumberOfFreeZones == 1000) {

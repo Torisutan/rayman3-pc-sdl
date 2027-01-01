@@ -25,7 +25,7 @@ long AI_PAD_lCurXValue, AI_PAD_lCurYValue;
 #define PRF_C_lMaxNbCheatCodeVariable 4
 
 
-int COLANTIBUG_hHandleOfCharacter;
+struct HIE_tdstSuperObject_ *COLANTIBUG_hHandleOfCharacter;
 
 #define AI_M_SetOption(_ulFlags, _ulMask) \
     { \
@@ -2321,7 +2321,7 @@ struct tdstNodeInterpret_ *fn_p_stChangeActorSpoFlag(struct HIE_tdstSuperObject_
 	M_EvalNextParameter(&stValue);
 	lSet = M_GetSetParam_lValue(&stValue);
 
-	COLANTIBUG_hHandleOfCharacter = (int)hNewSuperObjPerso;
+	COLANTIBUG_hHandleOfCharacter = hNewSuperObjPerso;
 	ulFlags = hNewSuperObjPerso->ulFlags;
 	ulMask = 1U << lFlag;
 	if (lSet)

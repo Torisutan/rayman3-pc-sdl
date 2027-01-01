@@ -34,7 +34,7 @@ struct AI_tdstBatchOrder_ {
     unsigned char ucBatchOrderType;
 };
 
-extern int COLANTIBUG_hHandleOfCharacter;
+extern struct HIE_tdstSuperObject_ *COLANTIBUG_hHandleOfCharacter;
 extern MTH_tdxReal MEC_g_xBaseCoeff;
 extern MTH_tdxReal MEC_g_xWalkCoeff;
 

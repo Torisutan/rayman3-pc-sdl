@@ -20,8 +20,8 @@ struct AGO2_Part_ {
     unsigned int ulType;
     unsigned int ulBaseID;
     unsigned int Channel;
-    int pMaterial1;
-    int pMaterial2;
+    struct GLI_tdstMaterial_ *pMaterial1;
+    struct GLI_tdstMaterial_ *pMaterial2;
     void (*pDisplayFnct)(struct AGO2_Part_*);
     void (*pProcessFnct)(struct AGO2_Part_*);
     void (*pTransparencyFunction)(struct AGO2_Part_*);
@@ -122,7 +122,7 @@ struct AGO2_BeeParticle_ {
 extern struct AGO_V4D_ AGO_g_BeeTargetPosition;
 extern struct AGO_V4D_ AGO_g_CameraCoordinatesForRain;
 extern struct AGO_V4D_ AGO_g_CameraDirectionForRain;
-extern int g_AGO2_p_stViewport;
+extern struct GLD_tdstViewportAttributes_ *g_AGO2_p_stViewport;
 extern struct AGO2_Part_ g_pAGO2Parts[300];
 extern unsigned char g_pAGO2TypesDisplayed[50];
 extern unsigned int g_ulNumberOfAgos2;

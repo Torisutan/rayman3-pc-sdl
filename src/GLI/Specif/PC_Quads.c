@@ -551,7 +551,7 @@ void GLI_vDrawHatchedTriangles(struct GEO_tdstElementIndexedTriangles_ *p_stElem
             memset(p_lBuffer + C_HatchBufferHeader, 0, 20);
             d_stLines = (struct tdstHatchLine_ *)(p_lBuffer + C_HatchBufferHeader);
             p_lNbLines = p_lBuffer;
-            p_stElement->p_xSpecialValue = (int)p_lBuffer;
+            p_stElement->p_xSpecialValue = p_lBuffer;
         }
         else
             d_stLines = a_stLine;

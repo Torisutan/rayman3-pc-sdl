@@ -57,8 +57,8 @@ struct _tdstCheapCharacterList {
 extern int iNumLoop;
 extern unsigned int g_ulOverRideRayTraceSpoMask;
 extern int GlobalLoopCpt[50];
-extern int GlobalLoopInit[50];
-extern int GlobalLoopTree[50];
+extern struct tdstNodeInterpret_ *GlobalLoopInit[50];
+extern struct tdstNodeInterpret_ *GlobalLoopTree[50];
 extern unsigned char g_DoAutoSaveWhenChangeMap;
 extern struct _tdstCheapCharacterList g_aListOfCheapCharacterList[10];
 extern struct HIE_tdstSuperObject_ *AGO_g_SuperObjectForAGOs;

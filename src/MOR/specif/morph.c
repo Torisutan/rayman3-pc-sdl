@@ -850,7 +850,7 @@ ACP_tdxHandleOfObject MOR_fn_xCopyGeometricObjectForMorph(struct GEO_tdstGeometr
         }
         if (_pGeometricObjectToCopy->d_xListOfElementsTypes[i] == GEO_C_xElementIndexedTriangles)
         {
-            ((struct GEO_tdstElementIndexedTriangles_ *)pNew->d_stListOfElements[i])->p_xSpecialValue = 0;
+            ((struct GEO_tdstElementIndexedTriangles_ *)pNew->d_stListOfElements[i])->p_xSpecialValue = NULL;
             ((struct GEO_tdstElementIndexedTriangles_ *)pNew->d_stListOfElements[i])->d_stListOfFacesEdges = ((struct GEO_tdstElementIndexedTriangles_ *)_pGeometricObjectToCopy->d_stListOfElements[i])->d_stListOfFacesEdges;
             ((struct GEO_tdstElementIndexedTriangles_ *)pNew->d_stListOfElements[i])->d_stListOfFacesAdjacent = ((struct GEO_tdstElementIndexedTriangles_ *)_pGeometricObjectToCopy->d_stListOfElements[i])->d_stListOfFacesAdjacent;
         }

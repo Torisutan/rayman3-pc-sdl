@@ -4,19 +4,15 @@
 struct MTH3D_tdstVector_;
 
 struct AGO2_MEM_FreeZone_ {
-
-    union {
-        int pStart;
-        char cStart;
-    };
-    int pEnd;
+    char *pStart;
+    char *pEnd;
     unsigned int Size;
 };
 
 struct AGO2_MEM_HandleDescriptors_ {
     unsigned int Handle;
     unsigned int Size;
-    int Pointer;
+    char *Pointer;
     unsigned int Shrinked;
 };
 

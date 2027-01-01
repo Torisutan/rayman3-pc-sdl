@@ -42,8 +42,8 @@ struct IPT_tdstDevice_ {
     IPT_tdxHandleToEntryElement hKeySpeedUp;
     ACP_tdxBool bCancelKeyboardInertia;
     unsigned char _unknown_01[3];
-    int hJoystickButtons[16];
-    int hKeyButtons[16];
+    struct IPT_tdstEntryElement_ *hJoystickButtons[16];
+    struct IPT_tdstEntryElement_ *hKeyButtons[16];
     struct IPT_tdstPadReadingOutput_ stPadReadingOutput;
 };
 

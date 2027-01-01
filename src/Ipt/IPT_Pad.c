@@ -183,8 +183,8 @@ int IPT_fn_xGetSectorForPadNumber(unsigned char ucPadNumber)
 
 void IPT_fn_vSetKeyAndPadButtonForPadNumber(unsigned char ucPadNumber, unsigned char ucButtonNumber, IPT_tdxHandleToEntryElement hPadButton, IPT_tdxHandleToEntryElement hKeyButton)
 {
-    IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickButtons[ucButtonNumber] = (int)hPadButton;
-    IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hKeyButtons[ucButtonNumber] = (int)hKeyButton;
+    IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickButtons[ucButtonNumber] = hPadButton;
+    IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hKeyButtons[ucButtonNumber] = hKeyButton;
 }
 
 ACP_tdxBool IPT_fn_bIsJustValidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber)
@@ -192,8 +192,8 @@ ACP_tdxBool IPT_fn_bIsJustValidatedPadButton(unsigned char ucPadNumber, unsigned
     IPT_tdxHandleToEntryElement hPadButton;
     struct IPT_tdstEntryElement_* param0;
 
-    hPadButton = (struct IPT_tdstEntryElement_*)IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickButtons[ucButtonNumber];
-    param0 = (struct IPT_tdstEntryElement_*)IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hKeyButtons[ucButtonNumber];
+    hPadButton = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickButtons[ucButtonNumber];
+    param0 = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hKeyButtons[ucButtonNumber];
 
     if (hPadButton && param0)
     {
@@ -215,8 +215,8 @@ ACP_tdxBool IPT_fn_bIsValidatedPadButton(unsigned char ucPadNumber, unsigned cha
     IPT_tdxHandleToEntryElement hPadButton;
     struct IPT_tdstEntryElement_* param0;
 
-    hPadButton = (struct IPT_tdstEntryElement_*)IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickButtons[ucButtonNumber];
-    param0 = (struct IPT_tdstEntryElement_*)IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hKeyButtons[ucButtonNumber];
+    hPadButton = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickButtons[ucButtonNumber];
+    param0 = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hKeyButtons[ucButtonNumber];
 
     return (((hPadButton != NULL) && (hPadButton->lState > 0)) || ((param0 != NULL) && (param0->lState > 0))) ? (unsigned char)1 : (unsigned char)0;
 }
@@ -226,8 +226,8 @@ ACP_tdxBool IPT_fn_bIsJustInvalidatedPadButton(unsigned char ucPadNumber, unsign
     IPT_tdxHandleToEntryElement hPadButton;
     struct IPT_tdstEntryElement_* param0;
 
-    hPadButton = (struct IPT_tdstEntryElement_*)IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickButtons[ucButtonNumber];
-    param0 = (struct IPT_tdstEntryElement_*)IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hKeyButtons[ucButtonNumber];
+    hPadButton = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickButtons[ucButtonNumber];
+    param0 = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hKeyButtons[ucButtonNumber];
 
     if (hPadButton && param0)
     {
@@ -249,8 +249,8 @@ ACP_tdxBool IPT_fn_bIsInvalidatedPadButton(unsigned char ucPadNumber, unsigned c
     IPT_tdxHandleToEntryElement hPadButton;
     struct IPT_tdstEntryElement_* param0;
 
-    hPadButton = (struct IPT_tdstEntryElement_*)IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickButtons[ucButtonNumber];
-    param0 = (struct IPT_tdstEntryElement_*)IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hKeyButtons[ucButtonNumber];
+    hPadButton = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickButtons[ucButtonNumber];
+    param0 = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hKeyButtons[ucButtonNumber];
 
     return (((hPadButton != NULL) && (hPadButton->lState < 0)) && ((param0 != NULL) && (param0->lState < 0))) ? (unsigned char)1 : (unsigned char)0;
 }

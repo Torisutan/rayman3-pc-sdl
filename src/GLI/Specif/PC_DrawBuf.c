@@ -481,7 +481,7 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
     }
     GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
     p_stBuffers->lNotUsed = 0;
-    p_stElement->p_xSpecialValue = (int)p_stBuffers;
+    p_stElement->p_xSpecialValue = p_stBuffers;
     return 1;
 }
 
@@ -748,7 +748,7 @@ long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short 
         return 0;
     }
     GLI_g_ucVertexBufferLockFlags &= ~GLI_C_ucBuffersInUse;
-    p_stElement->p_xSpecialValue = (int)p_stBuffers;
+    p_stElement->p_xSpecialValue = p_stBuffers;
     return 1;
 }
 
@@ -884,7 +884,7 @@ ACP_tdxBool GLI_bCopyElementBuffers(ACP_tdxHandleOfObject hDestObject, ACP_tdxHa
         HMU_fn_vFree((void **)&p_stNewBuffers, 1);
         return FALSE;
     }
-    p_stDestElement->p_xSpecialValue = (int)p_stNewBuffers;
+    p_stDestElement->p_xSpecialValue = p_stNewBuffers;
     return TRUE;
 }
 
@@ -971,7 +971,7 @@ long GLI_lCreateEmptyElementBuffers(ACP_tdxHandleOfObject hObject, short xElemen
     p_stBuffers->lNotUsed = 0;
     for (i = 0; i < 5; i++)
         p_stBuffers->a5_p_stColorBuffer[i] = NULL;
-    p_stElement->p_xSpecialValue = (int)p_stBuffers;
+    p_stElement->p_xSpecialValue = p_stBuffers;
     return 1;
 }
 

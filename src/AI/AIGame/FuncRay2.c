@@ -2313,7 +2313,7 @@ struct tdstNodeInterpret_ *fn_p_stFunctPS2(struct HIE_tdstSuperObject_ *p_SuperO
         switch (Val1)
         {
         case eMagicBox_HadShadowLastFrame:
-            ulValue = SHW_bDidCharacterHaveAShadowLastFrame((struct HIE_tdstSuperObject_ *)COLANTIBUG_hHandleOfCharacter);
+            ulValue = SHW_bDidCharacterHaveAShadowLastFrame(COLANTIBUG_hHandleOfCharacter);
             break;
         case eMagicBox_1530:
             break;

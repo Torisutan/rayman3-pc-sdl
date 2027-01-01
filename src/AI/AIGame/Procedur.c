@@ -73,8 +73,8 @@ MTH_tdxReal GLI_xFogFar;
 MTH_tdxReal GLI_xFogNear;
 ACP_tdxBool GLI_g_bSaveFog;
 struct tdstFogParams_ GLI_g_stSaveFog;
-int GlobalLoopInit[50];
-int GlobalLoopTree[50];
+struct tdstNodeInterpret_ *GlobalLoopInit[50];
+struct tdstNodeInterpret_ *GlobalLoopTree[50];
 int GlobalLoopCpt[50];
 float TEXT_gaf_FloatParameters[10];
 int TEXT_gai_IntParameters[10];
@@ -2303,14 +2303,14 @@ struct tdstNodeInterpret_* fn_p_stLoopKeyWord(struct HIE_tdstSuperObject_* p_Sup
 
     p_stTreeInit = p_stTree - 1;
 
-    GlobalLoopInit[iNumLoop] = (int)p_stTreeInit;
+    GlobalLoopInit[iNumLoop] = p_stTreeInit;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
     GlobalLoopCpt[iNumLoop] = stValue.uDummy.uParam.lValue;
     if (GlobalLoopCpt[iNumLoop] == 0)
         return fn_p_stSkipLoop(p_stTreeInit);
 
-    GlobalLoopTree[iNumLoop] = (int)p_stTree;
+    GlobalLoopTree[iNumLoop] = p_stTree;
     iNumLoop++;
 
     return p_stTree;
@@ -2322,7 +2322,7 @@ struct tdstNodeInterpret_* fn_p_stEndLoopKeyWord(struct HIE_tdstSuperObject_* p_
         return p_stTree;
     GlobalLoopCpt[iNumLoop - 1]--;
     if (GlobalLoopCpt[iNumLoop - 1] > 0)
-        return (struct tdstNodeInterpret_*)GlobalLoopTree[iNumLoop - 1];
+        return GlobalLoopTree[iNumLoop - 1];
     iNumLoop--;
     return p_stTree;
 }
@@ -2343,7 +2343,7 @@ struct tdstNodeInterpret_* fn_p_stBreakKeyword(struct HIE_tdstSuperObject_* p_Su
     if (lValue > iNumLoop - 1)
         lValue = iNumLoop - 1;
 
-    p_stTree = fn_p_stSkipLoop((struct tdstNodeInterpret_*)GlobalLoopInit[iNumLoop - lValue - 1]);
+    p_stTree = fn_p_stSkipLoop(GlobalLoopInit[iNumLoop - lValue - 1]);
     iNumLoop -= lValue + 1;
 
     return p_stTree;
