@@ -1,7 +1,7 @@
 """wine.py pack [NAME] : on Windows: the harness, the port of build/NAME (msvc) and retail with the addresses they need -> build/ref/wine.tar.gz
 wine.py GAME [JOBS] [LEVEL ...] : on Linux, in the unpacked folder: a new game in each level, the port beside retail, JOBS games at once
 
-The same as levels.py, but many at a time: every game gets a folder, a screen (Xvfb) and a runtime folder of its own, the sound goes nowhere.
+The same as levels.py, but many at a time: every game gets a folder, a screen (Xvfb) and a runtime folder of its own, the sound goes into files.
 GAME: a folder with the game's data, only read. Default levels: `moves` (docs/keys-moves.txt) and all of them. Every game keeps about two
 cores busy, JOBS is a quarter of them unless given. One line a level: pictures, the first that differs and how many do, faults, reports.
 A few pictures that differ once and not in a second run are no finding. wine.py GAME JOBS twice LEVEL ... plays retail beside retail."""
@@ -21,7 +21,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 WALK = "800:200:40,850:203:30,890:46:10,910:200:60"
 SECONDS = 200
 SCREENS = itertools.count(90)
-SOUND = "R3_SOUND" in os.environ
+# 60 pictures a second, and the sound goes into files: when a sound ends decides what the game does next (chance), and sounds take real time.
+# R3_FAST=1: as fast as it goes, without the files; a few levels then differ from retail.
+SOUND = "R3_FAST" not in os.environ
 
 
 def pack(name="msvc"):

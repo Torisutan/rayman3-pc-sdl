@@ -215,7 +215,11 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
   (`tools/ref/both.py`). A new game starts in each of the 60 levels, walks and jumps like retail (`tools/ref/levels.py`, 1000
   pictures): 52 have the same calls in every picture. `fact_40`, `fact_55`, `tower_20`, `wood_19` differ in a few, as our source
   built with other rounding does; `sk8_*` and `moor_00` in a few that also differ between two runs of one program.
-- [ ] `fact_34`: 96 pictures from 882 on differ from retail in fast runs (Wine, 2027-01-01), none in slow ones; retail against itself never (5 runs). The program of `4477b66` does the same. Cause unknown, depends on the speed.
+- All 61 levels and `moves` at 60 pictures a second beside retail (Wine, 2027-01-01): 55 of 62 have the same calls in every picture, all the same textures.
+  `fact_34`, `fact_55`, `tower_20`, `wood_19`, which differed in earlier runs, are equal: when a sound ends decides whether the next one may start,
+  a random sound takes a number of `rand()`, and in a run faster than real time the two programs did not agree on that (`fact_34`, picture 878).
+  `sk8_*`, `moor_00`, `menu_00`, `staff` differ, known to vary by themselves.
+- [ ] `fact_40`: 2 to 5 pictures from 870 on differ from retail in most runs, at 60 pictures a second too; retail against itself does not (2 runs). Cause unknown.
 - 15 bugs of the engine fixed, 3 open; 19 errors of the decompilation, 16 corrected. The fixes have been compared with retail up to the
   start of the first level.
 - `tools/bugscan.py`: run it again when more files compile.

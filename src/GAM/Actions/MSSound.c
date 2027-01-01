@@ -115,7 +115,7 @@ void fn_vMSSoundSetBackGroundDistance(MS_tdxHandleToMSSound h_MSSound, int _xBac
 
 HIE_tdxHandleToSuperObject fn_hMSSoundGetMechaCharacter(MS_tdxHandleToMSSound h_MSSound)
 {
-    return *(struct HIE_tdstSuperObject_* *)((unsigned char*)h_MSSound + 0xC);
+    return h_MSSound->hMechaCharacter;
 }
 
 void fn_vMSSoundCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdstEngineObject_* _p_stObjectSrc)
@@ -125,7 +125,7 @@ void fn_vMSSoundCopyClone(struct tdstEngineObject_* _p_stObjectDest, struct tdst
 
 void fn_vMSSoundSetMechaCharacter(MS_tdxHandleToMSSound h_MSSound, HIE_tdxHandleToSuperObject _hMechaCharacter)
 {
-    *(struct HIE_tdstSuperObject_* *)((unsigned char*)h_MSSound + 0xC) = _hMechaCharacter;
+    h_MSSound->hMechaCharacter = _hMechaCharacter;
 }
 
 void __cdecl fn_vMSSoundInitValueSAI(MS_tdxHandleToMSSound h_MSSound)

@@ -436,5 +436,5 @@ void fn_vClearUnusedAlwaysInDemoMode(void)
 
 HIE_tdxHandleToSuperObject fn_hGetCharacterInAlwaysActiveCharacterNode(tdxHandleToAlwaysActiveCharacterNode hCharNode)
 {
-    return *(struct HIE_tdstSuperObject_* *)((char *)hCharNode + 0xc);
+    return hCharNode->hAlwActSuperObject;
 }

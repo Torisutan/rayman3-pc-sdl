@@ -301,8 +301,8 @@ static __int64 gs_i64Clock;             /* 10 MHz */
 static long gs_lTimesFirst = -1, gs_lTimesLast = -2;        /* R3_TIMES=FIRST-LAST: who asks for the time in these pictures */
 static BOOL fn_bMain(void) { return GetCurrentThreadId() == gs_dwMainThread || !gs_dwMainThread; }
 static long gs_lLooks, gs_lLooksFrame;
-/* Once the game shows pictures a look moves the clock only when there were very many in one picture, so that something waits for it: how
- * often the game looks depends on its other threads, and the smallest step changes how far everything moves. */
+/* A look moves the clock only when there were very many in one picture, so that something waits for it: how often a program looks depends on
+ * its other threads and differs between ours and retail. */
 static __int64 fn_i64Look(int iStep)
 {
     if (!fn_bMain())
@@ -312,7 +312,7 @@ static __int64 fn_i64Look(int iStep)
         gs_lLooksFrame = gs_lFrame;
         gs_lLooks = 0;
     }
-    if (!gs_lFrame || ++gs_lLooks > 20000)
+    if (++gs_lLooks > 20000)
         gs_i64Clock += iStep;
     return gs_i64Clock;
 }
@@ -830,7 +830,7 @@ static void fn_vCountPicture(void)
         RaiseException(WATCH_NOW, 0, 0, NULL);
     if (gs_pFrames)
     {
-        fprintf(gs_pFrames, "%ld draws %lu calls %lu hash %08lx clock %lu at %lu\n", gs_lFrame, gs_dwDraws, gs_dwCalls, gs_dwHash, (DWORD)(gs_i64Clock / 10000), GetTickCount());
+        fprintf(gs_pFrames, "%ld draws %lu calls %lu hash %08lx clock %lu.%04lu at %lu\n", gs_lFrame, gs_dwDraws, gs_dwCalls, gs_dwHash, (DWORD)(gs_i64Clock / 10000), (DWORD)(gs_i64Clock % 10000), GetTickCount());
         fflush(gs_pFrames);
         if (gs_pTrace)
             fflush(gs_pTrace);

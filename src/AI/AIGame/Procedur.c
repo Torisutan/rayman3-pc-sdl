@@ -694,7 +694,7 @@ struct tdstNodeInterpret_* fn_p_stListZDDZDEProcedure(struct HIE_tdstSuperObject
     eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-    p_stList = (struct tdstList_*)stValue.uDummy.uParam.lValue;
+    p_stList = stValue.uDummy.uParam.p_stList;
 
     if (eProcedureId == eProc_ListAffectTypeZDEWithTypeZDE)
     {
@@ -886,10 +886,10 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stListEnsembleProcedure(
     struct tdstList_ *p_stListA,*p_stListB,*p_stListC;
 
     M_EvalNextParameter(&stValue);
-    p_stListA=(struct tdstList_ *) M_GetSetParam_Dsg_List(&stValue);
+    p_stListA = M_GetSetParam_Dsg_List(&stValue);
 
     M_EvalNextParameter(&stValue);
-    p_stListB=(struct tdstList_ *) M_GetSetParam_Dsg_List(&stValue);
+    p_stListB = M_GetSetParam_Dsg_List(&stValue);
 
     if (eProcedureId==eProc_ListAdd)
     {
@@ -898,7 +898,7 @@ struct tdstNodeInterpret_ *__cdecl fn_p_stListEnsembleProcedure(
     else
     {
         M_EvalNextParameter(&stValue);
-        p_stListC=(struct tdstList_ *) M_GetSetParam_Dsg_List(&stValue);
+        p_stListC = M_GetSetParam_Dsg_List(&stValue);
 
         switch(eProcedureId)
         {
@@ -1377,7 +1377,7 @@ struct tdstNodeInterpret_* fn_p_stKeyboardProcedure(struct HIE_tdstSuperObject_*
     eProcedureId = (p_stTree - 1)->uDummy.uId.eProcedureId;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-    IPT_xHandle = (struct IPT_tdstEntryElement_*)stValue.uDummy.uParam.lValue;
+    IPT_xHandle = stValue.uDummy.uParam.hEntryElement;
 
     switch (eProcedureId)
     {
@@ -2428,7 +2428,7 @@ struct tdstNodeInterpret_* fn_p_stAGOProcedure(struct HIE_tdstSuperObject_* p_Su
 		if (eProcedureId == eProc_MultiPlayer_LanceBitmapFile)
 			p_ucFilenameOrMemoryAddress = fn_szGetStringFromTextOrStringParam(&stParam);
 		else if (eProcedureId == eProc_MultiPlayer_LanceBitmapMemory)
-			p_ucFilenameOrMemoryAddress = (char*)M_GetSetParam_lValue(&stParam);
+			p_ucFilenameOrMemoryAddress = M_GetSetParam_szString(&stParam);
 
 		if (p_ucFilenameOrMemoryAddress == NULL || *p_ucFilenameOrMemoryAddress == 0)
 			GAM_fn_bLoadBitmapForAGO(NumeroBitmap, NULL, 2, NumeroVp, &stVect1, &stVect2);
@@ -3757,7 +3757,7 @@ struct tdstNodeInterpret_* fn_p_stDemoProc(struct HIE_tdstSuperObject_* p_SuperO
 {
     int stParam[4];
     enum tdeProcedureId_ eProcedureId;
-    eProcedureId = *(enum tdeProcedureId_*)((char*)p_stTree - 8);
+    eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     if (eProcedureId != eProc_ExitFromDemo) {
         return p_stTree;
     }

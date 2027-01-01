@@ -1,6 +1,6 @@
 """soundcmp.py RETAIL OTHER ... : how loud the games are, left and right, in decibels, for every 30 pictures (half a second)
 
-The folders are what wine.py leaves with R3_SOUND=1: sound-*.raw (44100 Hz, 16 bits, stereo) with the time each begins, and the time of every
+The folders are what wine.py leaves: sound-*.raw (44100 Hz, 16 bits, stereo) with the time each begins, and the time of every
 picture in *.frames. All games show the same pictures, so the same picture should sound the same. The outputs may be late by different
 times: every folder is moved to where it follows the first one best. Two runs of retail say how much is normal."""
 import array

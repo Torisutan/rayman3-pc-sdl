@@ -242,19 +242,19 @@ struct tdstNodeInterpret_* fn_p_stButtonCondition(struct HIE_tdstSuperObject_* p
     switch (eCondId) {
     case eCond_PressedBut:
         M_EvalNextParameter(&stParam);
-        *p_lValue = IPT_fn_bIsValidated((struct IPT_tdstEntryElement_ *)M_GetSetParam_lValue(&stParam));
+        *p_lValue = IPT_fn_bIsValidated(M_GetSetParam_hEntryElement(&stParam));
         return p_stTree;
     case eCond_JustPressedBut:
         M_EvalNextParameter(&stParam);
-        *p_lValue = IPT_fn_bIsJustValidated((struct IPT_tdstEntryElement_ *)M_GetSetParam_lValue(&stParam));
+        *p_lValue = IPT_fn_bIsJustValidated(M_GetSetParam_hEntryElement(&stParam));
         return p_stTree;
     case eCond_ReleasedBut:
         M_EvalNextParameter(&stParam);
-        *p_lValue = IPT_fn_bIsInvalidated((struct IPT_tdstEntryElement_ *)M_GetSetParam_lValue(&stParam));
+        *p_lValue = IPT_fn_bIsInvalidated(M_GetSetParam_hEntryElement(&stParam));
         return p_stTree;
     case eCond_JustReleasedBut:
         M_EvalNextParameter(&stParam);
-        *p_lValue = IPT_fn_bIsJustInvalidated((struct IPT_tdstEntryElement_ *)M_GetSetParam_lValue(&stParam));
+        *p_lValue = IPT_fn_bIsJustInvalidated(M_GetSetParam_hEntryElement(&stParam));
         return p_stTree;
     case eCond_PressedPadBut:
         M_EvalNextParameter(&stParam);

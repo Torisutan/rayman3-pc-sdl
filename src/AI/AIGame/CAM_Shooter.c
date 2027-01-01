@@ -330,9 +330,9 @@ struct tdstNodeInterpret_* fn_p_GetViewFinderVMT(struct HIE_tdstSuperObject_* p_
     struct tdstGetSetParam_ stValue;
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-    stCamShooter_CV.hVMTViewFinder_white = (struct GLI_tdstMaterial_*)stValue.uDummy.uParam.ulValue;
+    stCamShooter_CV.hVMTViewFinder_white = stValue.uDummy.uParam.hVisualMaterial;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
-    stCamShooter_CV.hVMTViewFinder_red = (struct GLI_tdstMaterial_*)stValue.uDummy.uParam.ulValue;
+    stCamShooter_CV.hVMTViewFinder_red = stValue.uDummy.uParam.hVisualMaterial;
 
     return p_stTree;
 }

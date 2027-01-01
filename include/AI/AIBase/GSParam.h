@@ -74,6 +74,8 @@ union tduGetSetParam_ {
     WP_tdHandleOfGraph hGraph;
     struct tdstMacro_* p_stMacro;
     struct CINE_tdstCine_* p_stCine;
+    struct IPT_tdstEntryElement_* hEntryElement;
+    struct tdstList_* p_stList;
 };
 
 struct tdstGetSetParam_ {
@@ -118,6 +120,8 @@ union tduGetSetParamForNode_ {
     WP_tdHandleOfGraph hGraph;
     struct tdstMacro_* p_stMacro;
     struct CINE_tdstCine_* p_stCine;
+    struct IPT_tdstEntryElement_* hEntryElement;
+    struct tdstList_* p_stList;
 };
 
 #define C_INVALID_GET 0
@@ -157,7 +161,8 @@ union tduGetSetParamForNode_ {
 #define M_GetSetParam_CapsValue(n)          M_tduGetSetParam_ubf32Caps(M_GetSetParam_Param(n))
 #define M_GetSetParam_Clear(n)    M_tduGetSetParam_Clear(M_GetSetParam_Param(n));M_GetSetParam_Type(n)=E_vt_None;
 #define M_GetSetParam_ColorValue(n)         M_tduGetSetParam_ColorValue(M_GetSetParam_Param(n))
-#define M_GetSetParam_Dsg_List(n)              M_GetSetParam_lValue(n)
+#define M_GetSetParam_Dsg_List(n)           M_tduGetSetParam_p_stList(M_GetSetParam_Param(n))
+#define M_GetSetParam_hEntryElement(n)      M_tduGetSetParam_hEntryElement(M_GetSetParam_Param(n))
 #define M_GetSetParam_GraphValue(n)         M_tduGetSetParam_hGraph(M_GetSetParam_Param(n))
 #define M_GetSetParam_GreenValue(n)         M_tduGetSetParam_GreenValue(M_GetSetParam_Param(n))
 #define M_GetSetParam_Param(n)    (&((n)->uDummy.uParam))
@@ -208,6 +213,8 @@ union tduGetSetParamForNode_ {
 #define M_tduGetSetParam_HandleToState(n)      ((n)->tdxstHandleToState)
 #define M_tduGetSetParam_RedValue(n)			RGBA_Red(M_tduGetSetParam_Color(n))
 #define M_tduGetSetParam_cValue(n)				((n)->cValue)
+#define M_tduGetSetParam_hEntryElement(n)      ((n)->hEntryElement)
+#define M_tduGetSetParam_p_stList(n)           ((n)->p_stList)
 #define M_tduGetSetParam_hFamily(n)				     ((n)->hFamily)
 #define M_tduGetSetParam_hGameMaterial(n)      ((n)->hGameMaterial)
 #define M_tduGetSetParam_hGraph(n)				((n)->hGraph)

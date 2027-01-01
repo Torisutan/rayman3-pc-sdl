@@ -1951,7 +1951,7 @@ struct tdstNodeInterpret_* fn_p_stGetButtonName(struct HIE_tdstSuperObject_* p_S
 {
     struct tdstGetSetParam_ stParam;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
-    p_stValue->uDummy.uParam.szString = IPT_fn_szGetStringOf((struct IPT_tdstEntryElement_*)stParam.uDummy.uParam.lValue); p_stValue->eType = E_vt_String;
+    p_stValue->uDummy.uParam.szString = IPT_fn_szGetStringOf(stParam.uDummy.uParam.hEntryElement); p_stValue->eType = E_vt_String;
     return p_stTree;
 }
 

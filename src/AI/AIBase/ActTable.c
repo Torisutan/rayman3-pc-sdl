@@ -4,6 +4,8 @@
 #include "ActParam.h"
 #include "IPT.h"
 #include "AI/AIBase/Specif/ActTable.h"
+#include "GAM.h"
+#include "SCT.h"
 
 #define M_ActionTableNewActionReturn(p_stInt, N) (M_ActionTableEntryN(p_stInt, N).ucNewActionReturn)
 #define M_ActionTableNumNode(p_stInt, N)      (M_ActionTableEntryN(p_stInt, N).p_stNode)
@@ -175,29 +177,17 @@ void fn_vInitActionTable(struct tdstIntelligence_ *p_stIntelligence)
 
 struct tdstNodeInterpret_* fn_p_stGetTableAction(struct tdstIntelligence_* p_stIntelligence, unsigned char ucNEntry)
 {
-    g_ucUseDefaultActionReturn = *(&p_stIntelligence->p_stActionTable->p_stEntry->bUseDefaultActionReturn + ucNEntry * sizeof(struct tdstActionTableEntry_));
-    g_ucNewActionReturn = *(&p_stIntelligence->p_stActionTable->p_stEntry->ucNewActionReturn + ucNEntry * sizeof(struct tdstActionTableEntry_));
-    return *(struct tdstNodeInterpret_**)((unsigned char*)((unsigned char*)p_stIntelligence->p_stActionTable->p_stEntry + 0x60) + ucNEntry * sizeof(struct tdstActionTableEntry_));
+    struct tdstActionTableEntry_* p_stEntry = &p_stIntelligence->p_stActionTable->p_stEntry[ucNEntry];
+
+    g_ucUseDefaultActionReturn = p_stEntry->bUseDefaultActionReturn;
+    g_ucNewActionReturn = p_stEntry->ucNewActionReturn;
+    return p_stEntry->p_stNode;
 }
 
 void fn_vSetActionParamxValue(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso, MTH_tdxReal xValue)
 {
-    unsigned char* p;
-    unsigned char* base;
-    unsigned char* array;
-    unsigned int stride;
+    struct AI_tdstMind_* p_stMind = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
+    struct tdstActionTable_* p_stActionTable = (p_stMind->bDoingIntel ? p_stMind->p_stIntelligence : p_stMind->p_stReflex)->p_stActionTable;
 
-    p = *(unsigned char**)((char*)p_SuperObjPerso + 4);
-    p = *(unsigned char**)(p + 0xc);
-    p = *(unsigned char**)p;
-    if (*(unsigned char*)(p + 0x10) != 0)
-        p = *(unsigned char**)(p + 4);
-    else
-        p = *(unsigned char**)(p + 8);
-    base = *(unsigned char**)(p + 0x10);
-    stride = (unsigned int)*(unsigned char*)(base + 6);
-    array = *(unsigned char**)base;
-    ucN &= 0xff;
-    p = array + stride * 104 + (unsigned int)ucN * 12;
-    *(float*)p = xValue;
+    p_stActionTable->p_stEntry[p_stActionTable->ucCurrentEntry].stActionParam.a_uParam[ucN].xValue = xValue;
 }

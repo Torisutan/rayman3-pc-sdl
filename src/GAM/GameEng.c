@@ -532,10 +532,9 @@ void fn_vEngine(int lUnused)
 
 void fn_vReputCharacterSuperObjectAtTheWorld(HIE_tdxHandleToSuperObject h_SupObject)
 {
-    HIE_tdxHandleToSuperObject h_Character = h_SupObject->hLinkedObject.p_stSuperObject;
     HIE_fn_vChangeFather(h_SupObject,
                          gp_stDynamicWorld,
-                         *(unsigned char*)((char*)h_Character->hLinkedObject.p_stSuperObject + 0x28));
+                         h_SupObject->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType);
 }
 
 void fn_vRecurseDestructChildLink(HIE_tdxHandleToSuperObject _hSuperObjRoot)

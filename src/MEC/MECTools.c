@@ -627,9 +627,9 @@ void __cdecl MEC_fn_vTranslateMatrixOn (struct DNM_stDynamics *p_stDynamic, stru
 
 void MEC_fn_vAdjustScaleVector(struct DNM_stDynamics* p_stDynamic, struct MTH3D_tdstVector_* p_stVector)
 {
-    p_stVector->xX *= *(float*)((char*)p_stDynamic + 0x48);
-    p_stVector->xY *= *(float*)((char*)p_stDynamic + 0x4C);
-    p_stVector->xZ *= *(float*)((char*)p_stDynamic + 0x50);
+    p_stVector->xX *= p_stDynamic->m_tdstDynamicsBaseBlock.m_stScale.xX;
+    p_stVector->xY *= p_stDynamic->m_tdstDynamicsBaseBlock.m_stScale.xY;
+    p_stVector->xZ *= p_stDynamic->m_tdstDynamicsBaseBlock.m_stScale.xZ;
 }
 
 void MEC_fn_vAdjustSpeed (struct DNM_stDynamics* p_stDynamic, MTH_tdxReal xDT)

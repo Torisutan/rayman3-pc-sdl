@@ -1342,7 +1342,7 @@ struct tdstNodeInterpret_ *fn_p_stInputFunction(struct HIE_tdstSuperObject_ *p_S
 		IPT_tdxHandleToEntryElement hEntryElement;
 
 		M_EvalNextParameter(p_stValue);
-		hEntryElement = (struct IPT_tdstEntryElement_*)M_GetSetParam_lValue(p_stValue);
+		hEntryElement = M_GetSetParam_hEntryElement(p_stValue);
 		M_GetSetParam_ulValue(p_stValue) = IPT_fn_ulGetUniqueValueForHandle(hEntryElement);
 		M_GetSetParam_Type(p_stValue) = E_vt_Integer;
 		break;
@@ -1416,12 +1416,12 @@ struct tdstNodeInterpret_ *fn_p_stInputFunction(struct HIE_tdstSuperObject_ *p_S
 		M_EvalNextParameter(p_stValue);
 		if (eFuncId == eFunc_InputAnalogicValue)
 		{
-			M_GetSetParam_lValue(p_stValue) = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue((struct IPT_tdstEntryElement_*)M_GetSetParam_lValue(p_stValue)));
+			M_GetSetParam_lValue(p_stValue) = MTH_M_xRealToLong(IPT_fn_xGetAnalogicValue(M_GetSetParam_hEntryElement(p_stValue)));
 			M_GetSetParam_Type(p_stValue) = E_vt_Integer;
 		}
 		else if (eFuncId == eFunc_InputRealAnalogicValue)
 		{
-			M_GetSetParam_xValue(p_stValue) = MTH_M_xMul(IPT_fn_xGetAnalogicValue((struct IPT_tdstEntryElement_*)M_GetSetParam_lValue(p_stValue)), 1);
+			M_GetSetParam_xValue(p_stValue) = MTH_M_xMul(IPT_fn_xGetAnalogicValue(M_GetSetParam_hEntryElement(p_stValue)), 1);
 			M_GetSetParam_Type(p_stValue) = E_vt_Float;
 		}
 		break;
@@ -1532,7 +1532,7 @@ struct tdstNodeInterpret_* fn_p_stGameMaterialFunction(struct HIE_tdstSuperObjec
                 {
                     hMaterialCollide = GMT_fn_hGetCollideMaterial(hGameMaterial);
                     xMask = 0;
-                    if ((int)hMaterialCollide != -1)
+                    if (hMaterialCollide != GMT_C_InvalidCollideMaterial)
                         xMask = GMT_fn_hGetCollideMaterialIdentifier(hMaterialCollide);
                     p_stValue->uDummy.uParam.ulValue = xMask; p_stValue->eType = E_vt_Mask;
                 }
@@ -1551,7 +1551,7 @@ struct tdstNodeInterpret_* fn_p_stGameMaterialFunction(struct HIE_tdstSuperObjec
     default:
         break;
     }
-    p_stValue->uDummy.uParam.lValue = (int)hGameMaterial;
+    p_stValue->uDummy.uParam.hGameMaterial = hGameMaterial;
     p_stValue->eType = E_vt_GameMaterial;
     return p_stTree;
 }
@@ -2266,7 +2266,7 @@ struct tdstNodeInterpret_* fn_p_st_FormatMC(struct HIE_tdstSuperObject_* p_Super
 
 struct tdstNodeInterpret_* fn_p_st_GetPadInversions(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, struct tdstGetSetParam_* p_stValue)
 {
-    enum tdeFuncId_ eFuncId = *(enum tdeFuncId_ *)((char *)p_stTree - 8);
+    enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree - 1);
 
     switch (eFuncId)
     {

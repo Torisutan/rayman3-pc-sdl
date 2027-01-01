@@ -337,7 +337,6 @@ unsigned char fn_ucAtLeastOnePersoInZde(struct HIE_tdstSuperObject_* p_stPerso, 
 struct HIE_tdstSuperObject_* fn_p_stGetPersoInList(struct tdstList_* p_List, unsigned char ucPosition)
 {
     struct HIE_tdstSuperObject_* pNull;
-    int lOffset;
 
     if (p_List->ucNbElt == 0)
     {
@@ -349,7 +348,7 @@ struct HIE_tdstSuperObject_* fn_p_stGetPersoInList(struct tdstList_* p_List, uns
         return NULL;
 
     if (ucPosition == 0xff)
-        return *(struct HIE_tdstSuperObject_**)((int)p_List->p_hTabElt - 4 + (lOffset = p_List->ucNbElt * 4));
+        return p_List->p_hTabElt[p_List->ucNbElt - 1];
     else
         return p_List->p_hTabElt[ucPosition];
 }

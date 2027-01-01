@@ -436,7 +436,7 @@ struct tdstNodeInterpret_* fn_p_stSetLight(struct HIE_tdstSuperObject_* p_SuperO
 	if (eProcedureId != eProc_CalculeLumiere && eProcedureId != eProc_CalculeLumiereAvecOmbres)
 	{
 		M_EvalNextParameter(&stParam);
-		hLight = (GLI_tdxHandleToLight)M_GetSetParam_lValue(&stParam);
+		hLight = stParam.uDummy.uParam.p_stLight;
 	}
 	switch (eProcedureId)
 	{
@@ -517,7 +517,7 @@ struct tdstNodeInterpret_ *fn_p_stSetScrollSpeed(struct HIE_tdstSuperObject_ *p_
 	ACP_tdxHandleOfMaterial hMaterial;
 
 	M_EvalNextParameter(&stParam);
-	hMaterial = (ACP_tdxHandleOfMaterial)M_GetSetParam_lValue(&stParam);
+	hMaterial = stParam.uDummy.uParam.hVisualMaterial;
 	if (eProcedureId == eProc_FixeVitesseTexture)
 	{
 		MTH_tdxReal xU, xV;
@@ -2043,7 +2043,7 @@ struct tdstNodeInterpret_ *fn_p_stSOLEdit(struct HIE_tdstSuperObject_ *p_SuperOb
 	void *p_vObject;
 
 	M_EvalNextParameter(&stParam);
-	hSOL = (struct tdstSuperObjectLinks_ *)M_GetSetParam_lValue(&stParam);
+	hSOL = stParam.uDummy.uParam.hSOLinks;
 	switch (eProcedureId)
 	{
 	case eProc_SOLAddCharacter:
@@ -2087,7 +2087,7 @@ struct tdstNodeInterpret_ *fn_p_stSOLEdit(struct HIE_tdstSuperObject_ *p_SuperOb
 		break;
 	case eProc_SOLDeleteWaypoint:
 		M_EvalNextParameter(&stParam);
-		ulRef = GAM_AlreadyReferencedInSOLinks(hSOL, (void *)M_GetSetParam_lValue(&stParam));
+		ulRef = GAM_AlreadyReferencedInSOLinks(hSOL, M_GetSetParam_WayPointValue(&stParam));
 		if (ulRef && hSOL->ePersistenceOfLinkedObj[ulRef - 1] == eSOL_NonPersistent)
 			GAM_fn_vDeleteObjetFromSOLinks(hSOL, ulRef);
 		break;
