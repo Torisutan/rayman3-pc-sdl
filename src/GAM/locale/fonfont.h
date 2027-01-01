@@ -1,6 +1,9 @@
 #ifndef __GAM_LOCALE_FONFONT_H__
 #define __GAM_LOCALE_FONFONT_H__
 
+/* texts from this number on are the same in all languages */
+#define FON_C_FirstCommonText 20000
+
 struct FON_tdstGeneral_ {
     unsigned int ulElapsedTime;
     unsigned int hRandomHandle;
@@ -10,7 +13,7 @@ struct FON_tdstGeneral_ {
 };
 
 struct stLanguage_ {
-    int d_pTextsArray;
+    char **d_pTextsArray;
     unsigned short uwMaxNumberOfTexts;
     unsigned short uwNumberOfTexts;
 };

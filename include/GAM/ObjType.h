@@ -12,7 +12,7 @@ struct tdstObjectTypeElement_ {
     tdhHandleToObjectTypeElement hNextBrotherDyn;
     tdhHandleToObjectTypeElement hPrevBrotherDyn;
     struct LST2_tdstAnchorTotdhHandleToObjectTypeElementDyn* hFatherDyn;
-    int szName;
+    char *szName;
     unsigned char ucElementPriority;
     unsigned char ucPermanentId;
 };

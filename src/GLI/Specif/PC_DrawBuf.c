@@ -172,7 +172,7 @@ long GLI_lAddElementToObjectVertexBuffers(ACP_tdxHandleOfObject hObject, void *h
     {
         d_ulColor = (unsigned long *)HMU_fn_p_vMalloc(ISI_fn_xGetNbVertexRLI(hRLI) * sizeof(unsigned long), 1);
         p_xColor = (short *)ISI_fn_dGetVertexRLI(hRLI);
-        d_xLightMapU = (float *)ISI_fn_dGetVertexRLILODLightMapU(hRLI, 0);
+        d_xLightMapU = ISI_fn_dGetVertexRLILODLightMapU(hRLI, 0);
         if (p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != GLI_C_ucOperatorTransparent
             && (!hObject->d_dfVertexTransparency || hObject->ucTransparencyIsDeformed || !hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulSetMaterialFunction]))
         {
@@ -632,7 +632,7 @@ long GLI_lCreateElementBuffers(ACP_tdxHandleOfObject hObject, void *hRLI, short 
         d_ulColor = (unsigned long *)HMU_fn_p_vMalloc(ISI_fn_xGetNbVertexRLI(hRLI) * sizeof(unsigned long), 1);
         p_xColor = (short *)ISI_fn_dGetVertexRLI(hRLI);
         if (bWithLightMap)
-            d_xLightMapU = (float *)ISI_fn_dGetVertexRLILODLightMapU(hRLI, 0);
+            d_xLightMapU = ISI_fn_dGetVertexRLILODLightMapU(hRLI, 0);
         if (p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != GLI_C_ucOperatorTransparent
             && (!hObject->d_dfVertexTransparency || hObject->ucTransparencyIsDeformed || hObject->d_dfVertexTransparency[p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulSetMaterialFunction] == NULL))
         {

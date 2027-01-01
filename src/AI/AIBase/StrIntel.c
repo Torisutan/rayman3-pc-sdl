@@ -8,7 +8,7 @@ unsigned char g_ucAIModuleId = C_ucModuleNotInitialized;
 
 void __cdecl fn_vReinitComport(struct tdstIntelligence_ *p_stIntelligence)
 {
-    (void) fn_ucChangeComportIntell(p_stIntelligence, (struct tdstComport_ *)M_GetNoComportInit(p_stIntelligence));
+    (void) fn_ucChangeComportIntell(p_stIntelligence, M_GetNoComportInit(p_stIntelligence));
     M_GetPrevComport(p_stIntelligence) = M_GetCurrentComport(p_stIntelligence);
 }
 

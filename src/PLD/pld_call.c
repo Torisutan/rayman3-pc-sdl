@@ -113,18 +113,15 @@ struct MTH3D_tdstVector_ *g_ax_pVectors[C_NbAnimBanks];
 struct tdstA3dGENERAL_* g_ax_pA3dGENERAL[C_NbAnimBanks];
 struct tdstStackInfos_ g_tdstStackInfos[C_NbAnimBanks][eNbAnimStack];
 struct tdst_EntryActions_ g_st_3DOS_EntryActions;
-int gp_stLight;
+struct GLI_tdstLight_ *gp_stLight;
 HIE_tdxHandleToSuperObject SECT_g_hFatherSector;
 struct HIE_tdstSuperObject_* gp_stInactiveDynamicWorld;
 struct HIE_tdstSuperObject_* gp_stActualWorld;
 int G_DMM_CurrentAllocMode;
 struct _tdstFixInfo g_stFixInfo;
 struct _stSPOLinks* g_a_LinksOfSuperObjectInFix;
-int g_pcFixTimeStamp;
 char szLastFixLoaded[256];
-int g_pcAnimationsTimeStamp;
 unsigned long *g_d_ulSoundEventsOfFix;
-int g_pcLvlTimeStamp;
 unsigned int g_ulFixChecksum;
 unsigned long g_ulNbSoundEventsOfFix;
 
@@ -225,7 +222,6 @@ void PLD_fn_vLoadFix(void)
         sprintf(szBuffer, "fix data class (%08lx) does not match engine class (%08x)", ulClass, g_ulEngineClass);
         Erm_fn_vShowError("error", szBuffer);
     }
-    g_pcFixTimeStamp = (int)p_cAddress;
     p_cAddress += PLD_C_lSizeOfTimeStamp;
     p_cAddress += 12;
     PLD_M_vRead(struct MAT_tdstTransformation_ *, g_p_stIdentityMatrixOfFix);
@@ -392,7 +388,6 @@ void PLD_fn_vLoadFamilyAnimations(char *szName, unsigned char ucId)
     pcFamilyAnimCMBAddress = PLD_fn_pcLoadArea(E_FirstAnimationsArea + ucId - C_FirstFamilyAnimBank, szName);
     if (pcFamilyAnimCMBAddress)
     {
-        g_pcAnimationsTimeStamp = (int)pcFamilyAnimCMBAddress;
         pcFamilyAnimCMBAddress += PLD_C_lSizeOfTimeStamp;
         pcFamilyAnimCMBAddress += 4;
         PLD_fn_vReadAnimationsBanks(&pcFamilyAnimCMBAddress, ucId, 1);
@@ -472,7 +467,6 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
         sprintf(szError, "level data class (%08lx) does not match engine class (%08x)", ulClass, g_ulEngineClass);
         Erm_fn_vShowError("error", szError);
     }
-    g_pcLvlTimeStamp = (int)p_cAddress;
     HMU_fn_vInitNormalLevelMemory(0x100000);
     HMU_fn_vSetMemoriesInLevelMode();
     GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetLevelNormalMemoryBlock());
@@ -578,10 +572,10 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
     PLD_M_vRead(struct tdstSubMapPosition_ *, gs_hFirstSubMapPosition);
     PLD_fn_vReadStruct(eStructAlways, 1, &p_cAddress, &g_stAlways);
     PLD_fn_vReadStruct(eStructObjectTypes, 1, &p_cAddress, &g_stObjectTypes);
-    PLD_M_vRead(int, gp_stLight);
+    PLD_M_vRead(struct GLI_tdstLight_ *, gp_stLight);
     PLD_M_vRead(struct HIE_tdstSuperObject_ *, g_hCharacterLauchingSoundEvents);
-    PLD_M_vRead(int, g_hCollisionGeoObj);
-    PLD_M_vRead(int, g_hStaticCollisionGeoObj);
+    PLD_M_vRead(struct COL_tdstCollideObject_ *, g_hCollisionGeoObj);
+    PLD_M_vRead(struct COL_tdstCollideObject_ *, g_hStaticCollisionGeoObj);
     if (!fn_bLevelHasTransitionMemory())
     {
         PLD_M_vRead(struct tdstViewportManagement_ *, g_stEngineStructure.a_hViewportArray);
@@ -603,8 +597,8 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
     p_cAddress += 3;
     PLD_M_vRead(int *, COL_g_d_lTaggedFacesTable);
     PLD_M_vRead(int, COL_g_lMaxNumberOfTaggedFaces);
-    PLD_M_vRead(int, g_hCollisionGeoObj);
-    PLD_M_vRead(int, g_hStaticCollisionGeoObj);
+    PLD_M_vRead(struct COL_tdstCollideObject_ *, g_hCollisionGeoObj);
+    PLD_M_vRead(struct COL_tdstCollideObject_ *, g_hStaticCollisionGeoObj);
     PLD_M_vRead(unsigned long, ulMapSoundEventId);
     PLD_M_vRead(unsigned long, ulNbSoundEventsForLevel);
     PLD_M_vRead(unsigned long, ulNbSoundEventsForTransit);

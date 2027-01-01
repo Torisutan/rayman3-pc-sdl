@@ -13,7 +13,7 @@ struct VID_tdstGeneral_ {
 };
 
 struct VID_tdstVideoDescription_ {
-    int p_szVideoName;
+    char *p_szVideoName;
     char *p_szVideoFileName;
 };
 

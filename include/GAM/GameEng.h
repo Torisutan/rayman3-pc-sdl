@@ -6,6 +6,7 @@
 
 struct HIE_tdstSuperObject_;
 struct MTH3D_tdstVector_;
+struct GLI_tdstLight_;
 
 extern unsigned char g_ucIsEdInGhostMode;
 extern HIE_tdxHandleToSuperObject SECT_g_hFatherSector;
@@ -14,7 +15,7 @@ extern struct HIE_tdstSuperObject_* gp_stInactiveDynamicWorld;
 extern unsigned int g_a2_ulPos[2];
 extern unsigned int g_a2_ulSize[2];
 extern int g_bCinemascopeOn;
-extern int gp_stLight;
+extern struct GLI_tdstLight_ *gp_stLight;
 extern struct HIE_tdstSuperObject_* gp_stActualWorld;
 
 void fn_vDisplayAll(unsigned char _ucViewPortIndex);

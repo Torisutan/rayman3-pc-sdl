@@ -383,9 +383,9 @@ void IPO_fn_vInternalComputeRLI_Normal(IPO_tdxHandleToInstanciatedPhysicalObject
         xNumberOfVertices2 = xNumberOfVerticesInCurrent;
     xNumberOfVerticesToUse = (xNumberOfVertices1 < xNumberOfVertices2) ? xNumberOfVertices1 : xNumberOfVertices2;
 
-    p_fUV_LM1 = (float*)ISI_fn_dGetVertexRLILODLightMapU(_hIPO->a_hRadiosity[IPO_g_ucCurrentRadiosityIndex], 0);
-    p_fUV_LM2 = (float*)ISI_fn_dGetVertexRLILODLightMapU(_hIPO->a_hRadiosity[IPO_g_ucNextRadiosityIndex], 0);
-    p_fUV_LM = (float*)ISI_fn_dGetVertexRLILODLightMapU(_hIPO->_hCurrentRadiosity, 0);
+    p_fUV_LM1 = ISI_fn_dGetVertexRLILODLightMapU(_hIPO->a_hRadiosity[IPO_g_ucCurrentRadiosityIndex], 0);
+    p_fUV_LM2 = ISI_fn_dGetVertexRLILODLightMapU(_hIPO->a_hRadiosity[IPO_g_ucNextRadiosityIndex], 0);
+    p_fUV_LM = ISI_fn_dGetVertexRLILODLightMapU(_hIPO->_hCurrentRadiosity, 0);
 
     for (xCurrentVertex = 0; xCurrentVertex < xNumberOfVerticesToUse; xCurrentVertex++)
     {
@@ -501,14 +501,14 @@ void IPO_fn_vSetRadiosityFromIndex(IPO_tdxHandleToInstanciatedPhysicalObject _hI
             if (iNumberOfVerticesInCurrentRLI <= iNumberOfVerticesInSourceRLI)
             {
                 memcpy(ISI_fn_dGetVertexRLI(_hInstanciatedPhysicalObject->_hCurrentRadiosity), ISI_fn_dGetVertexRLI(_hInstanciatedPhysicalObject->a_hRadiosity[_cRadiosityIndex]), iNumberOfVerticesInCurrentRLI * sizeof(struct ISI_tdstColor_));
-                memcpy((void *)ISI_fn_dGetVertexRLILODLightMapU(_hInstanciatedPhysicalObject->_hCurrentRadiosity, 0), (void *)ISI_fn_dGetVertexRLILODLightMapU(_hInstanciatedPhysicalObject->a_hRadiosity[_cRadiosityIndex], 0), iNumberOfVerticesInCurrentRLI * sizeof(float));
+                memcpy(ISI_fn_dGetVertexRLILODLightMapU(_hInstanciatedPhysicalObject->_hCurrentRadiosity, 0), ISI_fn_dGetVertexRLILODLightMapU(_hInstanciatedPhysicalObject->a_hRadiosity[_cRadiosityIndex], 0), iNumberOfVerticesInCurrentRLI * sizeof(float));
             }
             else
             {
                 p_tdstColor = ISI_fn_dGetVertexRLI(_hInstanciatedPhysicalObject->_hCurrentRadiosity);
-                p_fLMU = (float *)ISI_fn_dGetVertexRLILODLightMapU(_hInstanciatedPhysicalObject->_hCurrentRadiosity, 0);
+                p_fLMU = ISI_fn_dGetVertexRLILODLightMapU(_hInstanciatedPhysicalObject->_hCurrentRadiosity, 0);
                 memcpy(ISI_fn_dGetVertexRLI(_hInstanciatedPhysicalObject->_hCurrentRadiosity), ISI_fn_dGetVertexRLI(_hInstanciatedPhysicalObject->a_hRadiosity[_cRadiosityIndex]), iNumberOfVerticesInSourceRLI * sizeof(struct ISI_tdstColor_));
-                memcpy((void *)ISI_fn_dGetVertexRLILODLightMapU(_hInstanciatedPhysicalObject->_hCurrentRadiosity, 0), (void *)ISI_fn_dGetVertexRLILODLightMapU(_hInstanciatedPhysicalObject->a_hRadiosity[_cRadiosityIndex], 0), iNumberOfVerticesInSourceRLI * sizeof(float));
+                memcpy(ISI_fn_dGetVertexRLILODLightMapU(_hInstanciatedPhysicalObject->_hCurrentRadiosity, 0), ISI_fn_dGetVertexRLILODLightMapU(_hInstanciatedPhysicalObject->a_hRadiosity[_cRadiosityIndex], 0), iNumberOfVerticesInSourceRLI * sizeof(float));
                 for (xCurrentIndex = iNumberOfVerticesInSourceRLI; xCurrentIndex < iNumberOfVerticesInCurrentRLI; xCurrentIndex++)
                 {
                     p_tdstColor[xCurrentIndex].xRed = 0;
@@ -522,7 +522,7 @@ void IPO_fn_vSetRadiosityFromIndex(IPO_tdxHandleToInstanciatedPhysicalObject _hI
         else
         {
             iNumberOfVerticesInCurrentRLI = ISI_fn_xGetNbVertexRLILOD(_hInstanciatedPhysicalObject->_hCurrentRadiosity, 0);
-            p_fLMU = (float *)ISI_fn_dGetVertexRLILODLightMapU(_hInstanciatedPhysicalObject->_hCurrentRadiosity, 0);
+            p_fLMU = ISI_fn_dGetVertexRLILODLightMapU(_hInstanciatedPhysicalObject->_hCurrentRadiosity, 0);
             p_tdstColor = ISI_fn_dGetVertexRLI(_hInstanciatedPhysicalObject->_hCurrentRadiosity);
             for (xCurrentIndex = 0; xCurrentIndex < iNumberOfVerticesInCurrentRLI; xCurrentIndex++)
             {
@@ -552,7 +552,7 @@ ACP_tdxBool IPO_fn_bSaveCurrentRLI(IPO_tdxHandleToInstanciatedPhysicalObject _hI
                 IPO_g_ucNumberOfRLITables = 1;
         }
         memcpy(ISI_fn_dGetVertexRLI(_hIPO->a_hRadiosity[0]), ISI_fn_dGetVertexRLI(_hIPO->_hCurrentRadiosity), ISI_fn_xGetNbVertexRLILOD(_hIPO->a_hRadiosity[0], 0) * sizeof(struct ISI_tdstColor_));
-        memcpy((void*)ISI_fn_dGetVertexRLILODLightMapU(_hIPO->a_hRadiosity[0], 0), (void*)ISI_fn_dGetVertexRLILODLightMapU(_hIPO->_hCurrentRadiosity, 0), ISI_fn_xGetNbVertexRLILOD(_hIPO->a_hRadiosity[0], 0) * sizeof(float));
+        memcpy(ISI_fn_dGetVertexRLILODLightMapU(_hIPO->a_hRadiosity[0], 0), ISI_fn_dGetVertexRLILODLightMapU(_hIPO->_hCurrentRadiosity, 0), ISI_fn_xGetNbVertexRLILOD(_hIPO->a_hRadiosity[0], 0) * sizeof(float));
         return 1;
     }
     return 0;

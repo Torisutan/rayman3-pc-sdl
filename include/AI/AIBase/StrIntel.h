@@ -26,7 +26,7 @@ struct tdstIntelligence_ {
     struct tdstComport_* p_stCurrentComport;
     struct tdstComport_* p_stPrevComport;
     struct tdstActionTable_* p_stActionTable;
-    unsigned int ulNoComportInit;
+    struct tdstComport_ *p_stComportInit;
 };
 
 struct tdstListOfMacro_ {
@@ -63,7 +63,7 @@ struct tdstNodeInterpret_ {
 struct tdstScriptAI_ {
     struct tdstComport_* p_stComport;
     unsigned int ulNbComport;
-    unsigned int ulNoComportInitDefault;
+    struct tdstComport_ *p_stComportInitDefault;
     unsigned char ucActionTableNbEntry;
 };
 
@@ -81,7 +81,7 @@ void fn_vReinitComport(struct tdstIntelligence_* p_stIntelligence);
 #define M_GetCurrentComport(p_stInt)       ((p_stInt)->p_stCurrentComport)
 #define M_GetCurrentSchedule(p_stInt)      ((p_stInt)->p_stCurrentSchedule)
 #define M_GetNbRules(p_stInt)              (M_GetComportNbRules(M_GetCurrentComport(p_stInt)))
-#define M_GetNoComportInit(p_stInt)        ((p_stInt)->ulNoComportInit)
+#define M_GetNoComportInit(p_stInt)        ((p_stInt)->p_stComportInit)
 #define M_GetNodeInterpret(p_Tree)          ((p_Tree)->p_stNodeInterpret)
 #define M_GetNodeInterpretN(p_Tree, NNode)  (&(M_GetNodeInterpret(p_Tree)[NNode]))
 #define M_GetPrevComport(p_stInt)		   ((p_stInt)->p_stPrevComport)

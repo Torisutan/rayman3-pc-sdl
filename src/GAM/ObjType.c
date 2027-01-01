@@ -30,6 +30,6 @@ char* fn_szFindPersonalTypeNameOfPersonalType(int otType)
     unsigned int i;
     LST2_M_DynamicGetElementNumber(&g_stObjectTypes.hPersonalType, hHandleToObjectTypeElement, (unsigned int)otType, i);
     if (hHandleToObjectTypeElement)
-        return (char*)hHandleToObjectTypeElement->szName;
+        return hHandleToObjectTypeElement->szName;
     return NULL;
 }

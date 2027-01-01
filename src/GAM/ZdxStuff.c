@@ -34,8 +34,8 @@ ACP_tdxBool fn_bIsAllDefaultPrivilegedActivationZoneOfCharacter(unsigned char uc
 int fn_lGetZdxListNumberOfElements(unsigned char ucZoneType, HIE_tdxHandleToSuperObject hSuperObj);
 struct tdstZoneSetEncapsulation_* fn_p_stCreateZoneSetEncapsulation(void);
 
-int g_hCollisionGeoObj;
-int g_hStaticCollisionGeoObj;
+struct COL_tdstCollideObject_ *g_hCollisionGeoObj;
+struct COL_tdstCollideObject_ *g_hStaticCollisionGeoObj;
 
 static __inline ZDX_tdxHandleToZoneSetList ZDX_hGetZoneSet(HIE_tdxHandleToSuperObject _hCharacter, unsigned char _ucType)
 {
@@ -1107,13 +1107,13 @@ void fn_vGetAllObjectsInZdd(HIE_tdxHandleToSuperObject _hSuperObj,
 struct COL_tdstCollideObject_* fn_hMakeOneObjectFromManyZdx(unsigned char _ucZoneType, HIE_tdxHandleToSuperObject _hCharacter)
 {
     return fn_hMakeOneObjectFromManyOthers(_ucZoneType, _hCharacter,
-        (struct COL_tdstCollideObject_*)g_hCollisionGeoObj);
+        g_hCollisionGeoObj);
 }
 
 struct COL_tdstCollideObject_* fn_hStaticMakeOneObjectFromManyZdx(unsigned char _ucZoneType, HIE_tdxHandleToSuperObject _hCharacter)
 {
     return fn_hMakeOneObjectFromManyOthers(_ucZoneType, _hCharacter,
-        (struct COL_tdstCollideObject_*)g_hStaticCollisionGeoObj);
+        g_hStaticCollisionGeoObj);
 }
 
 struct COL_tdstCollideObject_ *fn_hMakeOneObjectFromManyOthers(unsigned char _ucZoneType, HIE_tdxHandleToSuperObject _hCharacter, struct COL_tdstCollideObject_ *_hTargetObject)
@@ -1170,15 +1170,15 @@ void fn_vFirstTimeInitCollisionGeometricObject(void)
 {
     short hElement;
 
-    COL_vCreateCollideObject((struct COL_tdstCollideObject_**)&g_hCollisionGeoObj, 30, 4);
-    COL_vCreateElementSpheres((struct COL_tdstCollideObject_*)g_hCollisionGeoObj, &hElement, 10);
-    COL_vCreateElementAlignedBoxes((struct COL_tdstCollideObject_*)g_hCollisionGeoObj, &hElement, 10);
-    COL_vEndModifyObject((struct COL_tdstCollideObject_*)g_hCollisionGeoObj);
+    COL_vCreateCollideObject(&g_hCollisionGeoObj, 30, 4);
+    COL_vCreateElementSpheres(g_hCollisionGeoObj, &hElement, 10);
+    COL_vCreateElementAlignedBoxes(g_hCollisionGeoObj, &hElement, 10);
+    COL_vEndModifyObject(g_hCollisionGeoObj);
 
-    COL_vCreateCollideObject((struct COL_tdstCollideObject_**)&g_hStaticCollisionGeoObj, 30, 4);
-    COL_vCreateElementSpheres((struct COL_tdstCollideObject_*)g_hStaticCollisionGeoObj, &hElement, 10);
-    COL_vCreateElementAlignedBoxes((struct COL_tdstCollideObject_*)g_hStaticCollisionGeoObj, &hElement, 10);
-    COL_vEndModifyObject((struct COL_tdstCollideObject_*)g_hStaticCollisionGeoObj);
+    COL_vCreateCollideObject(&g_hStaticCollisionGeoObj, 30, 4);
+    COL_vCreateElementSpheres(g_hStaticCollisionGeoObj, &hElement, 10);
+    COL_vCreateElementAlignedBoxes(g_hStaticCollisionGeoObj, &hElement, 10);
+    COL_vEndModifyObject(g_hStaticCollisionGeoObj);
 }
 
 unsigned char fn_eGetPrivilegedActivationZoneOfCharacter(unsigned char ucZoneType,

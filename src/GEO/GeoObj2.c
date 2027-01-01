@@ -88,12 +88,12 @@ void GEO_vComputeObjectParallelBox(ACP_tdxHandleOfObject hObject, ACP_tdxIndex x
                     case GEO_C_xElementPoints:
                 p_stEIP = ((struct GEO_tdstElementPoints_**)hObject->d_stListOfElements)[xIndexElement];
                 if (!bInit && p_stEIP->xNbPoints) {
-                    MTH3D_M_vCopyVector(p_stMinPoint, &hObject->d_stListOfPoints[((short*)p_stEIP->d_xListOfPointIndex)[0]]);
-                    MTH3D_M_vCopyVector(p_stMaxPoint, &hObject->d_stListOfPoints[((short*)p_stEIP->d_xListOfPointIndex)[0]]);
+                    MTH3D_M_vCopyVector(p_stMinPoint, &hObject->d_stListOfPoints[p_stEIP->d_xListOfPointIndex[0]]);
+                    MTH3D_M_vCopyVector(p_stMaxPoint, &hObject->d_stListOfPoints[p_stEIP->d_xListOfPointIndex[0]]);
                     bInit = 1;
                 }
                 for (xIndexInElement = 0; xIndexInElement < p_stEIP->xNbPoints; xIndexInElement++) {
-                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[((short*)p_stEIP->d_xListOfPointIndex)[xIndexInElement]]);
+                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, &hObject->d_stListOfPoints[p_stEIP->d_xListOfPointIndex[xIndexInElement]]);
                 }
                 break;
                     case GEO_C_xElementLines:

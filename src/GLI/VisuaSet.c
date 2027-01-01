@@ -110,7 +110,7 @@ void GLI_lSendVisualSetToViewportWithRLI2(struct GLD_tdstViewportAttributes_ *p_
     if ((hISI != NULL) && (xLOD <= ISI_fn_xGetNbLOD(hISI)))
     {
         GLI_xSetRLIForNextObjectToDraw(ISI_fn_dGetVertexRLILOD(hISI, xLOD), p_stVisualSet->d_p_stLodDefinitions[xLOD].p_stGeometricObject);
-        GLI_vSetLightMapForNextObjectToDraw((void *)ISI_fn_dGetVertexRLILODLightMapU(hISI, xLOD));
+        GLI_vSetLightMapForNextObjectToDraw(ISI_fn_dGetVertexRLILODLightMapU(hISI, xLOD));
     }
     if (p_stVisualSet->d_p_stLodDefinitions[xLOD].p_stGeometricObject != NULL)
         GLI_xSendObjectToViewportWithLights(p_stVpt, p_stVisualSet->d_p_stLodDefinitions[xLOD].p_stGeometricObject, lDrawModeMask);
@@ -145,7 +145,7 @@ void GLI_lSendVisualSetToViewportWithRLI2Flag(struct GLD_tdstViewportAttributes_
     if ((hISI != NULL) && (xLOD <= ISI_fn_xGetNbLOD(hISI)))
     {
         GLI_xSetRLIForNextObjectToDraw(ISI_fn_dGetVertexRLILOD(hISI, xLOD), p_stVisualSet->d_p_stLodDefinitions[xLOD].p_stGeometricObject);
-        GLI_vSetLightMapForNextObjectToDraw((void *)ISI_fn_dGetVertexRLILODLightMapU(hISI, xLOD));
+        GLI_vSetLightMapForNextObjectToDraw(ISI_fn_dGetVertexRLILODLightMapU(hISI, xLOD));
     }
     if (p_stVisualSet->d_p_stLodDefinitions[xLOD].p_stGeometricObject != NULL)
         GLI_xSendObjectToViewportWithLightsFlag(p_stVpt, p_stVisualSet->d_p_stLodDefinitions[xLOD].p_stGeometricObject, lDrawModeMask, ulSuperObjectFlag);

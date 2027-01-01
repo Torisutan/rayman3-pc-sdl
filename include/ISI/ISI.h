@@ -13,13 +13,13 @@ struct ISI_tdstISI_ {
 struct ISI_tdstISILOD_ {
     ACP_tdxIndex xNbVertexRLI;
     struct ISI_tdstColor_* d_stVertexRLI;
-    int d_fLightMapU;
+    float *d_fLightMapU;
 };
 
 unsigned char IPT_fn_ucGetFirstValidJoystick(void);
 struct ISI_tdstColor_* ISI_fn_dGetVertexRLI(void* _hISI);
 struct ISI_tdstColor_* ISI_fn_dGetVertexRLILOD(void* _hISI, short _xNumISILOD);
-int ISI_fn_dGetVertexRLILODLightMapU(void* _hISI, short _xNumISILOD);
+float *ISI_fn_dGetVertexRLILODLightMapU(void* _hISI, short _xNumISILOD);
 void ISI_fn_vFreeISI(void* _hISI);
 ACP_tdxIndex ISI_fn_xGetNbVertexRLILOD(void* _hISI, short _xNumISILOD);
 

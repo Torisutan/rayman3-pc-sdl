@@ -11,8 +11,8 @@ struct HIE_tdstSuperObject_;
 struct MAT_tdstTransformation_;
 struct tdstCsaList_;
 
-extern int g_hCollisionGeoObj;
-extern int g_hStaticCollisionGeoObj;
+extern struct COL_tdstCollideObject_ *g_hCollisionGeoObj;
+extern struct COL_tdstCollideObject_ *g_hStaticCollisionGeoObj;
 
 struct GEO_tdstGeometricObject_;
 

@@ -74,7 +74,7 @@ struct GEO_tdstElementLines_ {
 
 struct GEO_tdstElementPoints_ {
     MTH_tdxReal xFatness;
-    int d_xListOfPointIndex;
+    short *d_xListOfPointIndex;
     ACP_tdxHandleOfMaterial hVisualMaterial;
     ACP_tdxIndex xNbPoints;
     ACP_tdxIndex xIndexOfParallelBox;
@@ -91,7 +91,7 @@ struct GEO_tdstElementSprite_ {
     ACP_tdxIndex xNbSprites;
     ACP_tdxIndex xIndexOfParallelBox;
     signed char cFastDraw;
-    int p_stOwnerObject;
+    void *p_stOwnerObject;
 };
 
 struct GEO_tdstElementTMeshes_ {
@@ -99,7 +99,7 @@ struct GEO_tdstElementTMeshes_ {
     ACP_tdxIndex xNbMeshAtoms;
     ACP_tdxIndex xNbFaces;
     ACP_tdxIndex xNbUV;
-    int d_stListOfMeshAtoms;
+    void *d_stListOfMeshAtoms;
     struct MTH3D_tdstVector_* d_stListOfFacesNormals;
     struct ACP_tdst2DUVValues_* d_stListOfElementUV;
     ACP_tdxIndex xIndexOfParallelBox;

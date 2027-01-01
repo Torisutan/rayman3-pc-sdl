@@ -46,7 +46,7 @@ float* ISI_fn_dCreateLightMapU(void* _hISI, short _xNumISILOD, ACP_tdxIndex _xNb
     float* d_fLightMapU;
 
     d_fLightMapU = (float*)HMU_fn_p_vMalloc(_xNbVertexRLI * sizeof(float), 0);
-    ((struct ISI_tdstISI_*)_hISI)->d_stISILOD[_xNumISILOD].d_fLightMapU = (long)d_fLightMapU;
+    ((struct ISI_tdstISI_*)_hISI)->d_stISILOD[_xNumISILOD].d_fLightMapU = d_fLightMapU;
     for (xI = 0; xI < _xNbVertexRLI; xI++)
         d_fLightMapU[xI] = 0.5f;
     return d_fLightMapU;
@@ -93,9 +93,9 @@ void* ISI_hComputeBlendRLI(void* hRLI1, void* hRLI2, short xNumISILOD, MTH_tdxRe
     p_stTabCol2 = hISI2->d_stISILOD[xNumISILOD].d_stVertexRLI;
 
     p_stBlendTabU = (float*)HMU_fn_p_vMalloc(xNbVertex * sizeof(float), 0);
-    hBlendISI->d_stISILOD[xNumISILOD].d_fLightMapU = (long)p_stBlendTabU;
-    p_stTabU1 = (float*)hISI1->d_stISILOD[xNumISILOD].d_fLightMapU;
-    p_stTabU2 = (float*)hISI2->d_stISILOD[xNumISILOD].d_fLightMapU;
+    hBlendISI->d_stISILOD[xNumISILOD].d_fLightMapU = p_stBlendTabU;
+    p_stTabU1 = hISI1->d_stISILOD[xNumISILOD].d_fLightMapU;
+    p_stTabU2 = hISI2->d_stISILOD[xNumISILOD].d_fLightMapU;
 
     xPercentComplement = 1.0f - xPercent;
     for (xI = 0; xI < xNbVertex; xI++)
@@ -142,16 +142,9 @@ struct ISI_tdstColor_* ISI_fn_dGetVertexRLILOD(void* _hISI, short _xNumISILOD)
     return hISI->d_stISILOD[_xNumISILOD].d_stVertexRLI;
 }
 
-int ISI_fn_dGetVertexRLILODLightMapU(void* _hISI, short _xNumISILOD)
+float *ISI_fn_dGetVertexRLILODLightMapU(void* _hISI, short _xNumISILOD)
 {
-
-    char* pcLOD;
-    int iIndex;
-    struct ISI_tdstISI_* hISI;
-    hISI = (struct ISI_tdstISI_*)_hISI;
-    pcLOD = (char*)hISI->d_stISILOD;
-    pcLOD = pcLOD + 8;
-    return ((int*)pcLOD)[iIndex = (int)_xNumISILOD * 3];
+    return ((struct ISI_tdstISI_*)_hISI)->d_stISILOD[_xNumISILOD].d_fLightMapU;
 }
 
 ACP_tdxIndex ISI_fn_xGetNbVertexRLI(void* _hISI)

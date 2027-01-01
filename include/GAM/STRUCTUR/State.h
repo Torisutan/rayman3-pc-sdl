@@ -28,8 +28,8 @@ struct tdstState_ {
     struct LST2_tdstAnchorTotdxHandleToProhibitOpt hForProhibitArray;
     tdxHandleToState h_NextState;
     void *h_LinkedMechanicsIdCard;
-    int szLevelList;
-    int szAnimationSectionName;
+    char *szLevelList;
+    char *szAnimationSectionName;
     unsigned char ucRepeatAnimation;
     signed char scSpeedAnim;
     unsigned char ucTransitionStatusFlag;

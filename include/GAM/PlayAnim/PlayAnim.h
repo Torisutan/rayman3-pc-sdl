@@ -31,7 +31,7 @@ struct CINE_tdstChannelLink_ {
 struct GEO_tdstDeformationBorder_ {
     struct MTH3D_tdstVector_ stLinkNeutralPosition;
     struct MTH3D_tdstMatrix_ stLinkNeutralOrientation;
-    int p_xVertexTable;
+    short *p_xVertexTable;
     unsigned short uwNumberOfVertices;
     unsigned char ucLinkIndex;
     unsigned char Align;

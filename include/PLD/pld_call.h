@@ -360,9 +360,6 @@ extern int G_DMM_CurrentAllocMode;
 extern unsigned long g_NbPersoWithSettingsInFix;
 extern struct _stSPOLinks* g_a_LinksOfSuperObjectInFix;
 extern struct LST2_tdstAnchorToDEMO_tdxHandleToDemoSOElementOpt* g_hDemoSOList;
-extern int g_pcAnimationsTimeStamp;
-extern int g_pcFixTimeStamp;
-extern int g_pcLvlTimeStamp;
 extern unsigned int g_ulEngineClass;
 extern unsigned int g_ulFixChecksum;
 

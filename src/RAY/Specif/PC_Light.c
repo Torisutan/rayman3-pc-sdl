@@ -66,7 +66,7 @@ void RAY_vConvertIPOLights(struct HIE_tdstSuperObject_ *p_stNode, long bLightMap
             {
                 d_stVertexColor = ISI_fn_dGetVertexRLILOD(hRLI, sLOD);
                 ISI_ColISIToGEO(&gs_a_stTabColor[0].xR, (short *)d_stVertexColor, xNbVertex);
-                RAY_vComputeLightMap(gs_a_stTabColor, (float *)ISI_fn_dGetVertexRLILODLightMapU(hRLI, sLOD), xNbVertex);
+                RAY_vComputeLightMap(gs_a_stTabColor, ISI_fn_dGetVertexRLILODLightMapU(hRLI, sLOD), xNbVertex);
             }
             d_stVertexColor = ISI_fn_dGetVertexRLILOD(hRLI, sLOD);
             ISI_ColGEOToISI((short *)d_stVertexColor, &gs_a_stTabColor[0].xR, xNbVertex);
@@ -113,7 +113,7 @@ void RAY_vComputeAllIPOInSector(struct HIE_tdstSuperObject_ *p_stNode, long bSha
         {
             GLI_vGetVisualSetLOD(hVisualSet, sLOD, &xThreshold, &hObject);
             xNbVertex = ISI_fn_xGetNbVertexRLILOD(hRLI, sLOD);
-            p_fLightMap = (float *)ISI_fn_dGetVertexRLILODLightMapU(hRLI, sLOD);
+            p_fLightMap = ISI_fn_dGetVertexRLILODLightMapU(hRLI, sLOD);
             for (i = 0; i < xNbVertex; i++)
                 p_fLightMap[i] = 0.5f;
             d_stVertexColor = ISI_fn_dGetVertexRLILOD(hRLI, sLOD);

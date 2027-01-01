@@ -8,7 +8,7 @@ struct RND_tdstRandom_ {
     unsigned int hLastUsedIndex;
     unsigned int ulMaxValueInTable;
     MTH_tdxReal xInverseMaxValueInTable;
-    int p_ulTable;
+    unsigned int *p_ulTable;
 };
 
 extern struct RND_tdstRandom_ RND_g_stRandomStructure;
