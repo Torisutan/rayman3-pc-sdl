@@ -1,4 +1,4 @@
-rayman3-pc-sdl {version}, Windows (32 bits)
+rayman3-pc-sdl {version}, Windows ({bits} bits)
 https://github.com/Torisutan/rayman3-pc-sdl
 
 Rayman 3: Hoodlum Havoc (PC, 2003) with a current engine, built from the decompiled source: SDL3 in place

@@ -1,12 +1,12 @@
 #!/bin/sh
-# Linux packages of the 32-bit program: an AppImage, its folder as an archive, a .deb. Never game data.
+# Linux packages of the program, 32 or 64 bits, for the processor it was built for: an AppImage, its folder as an archive, a .deb. Never game data.
 #
 #   tools/linux/package.sh VERSION PROGRAM OUT_DIR [deb] [appimage] [tarball]
 #
-# PROGRAM: what tools/build.py made, build/linux/Rayman3. It is installed as usr/bin/rayman3-pc-sdl; it asks for the game's folder itself.
-# appimage, tarball: SDL3_LIB, the 32-bit libSDL3.so.0 that goes in. It has to load X11, Wayland and the sound systems when it runs, as
+# PROGRAM: what tools/build.py made, build/linux/Rayman3 or build/x64/Rayman3. It is installed as usr/bin/rayman3-pc-sdl; it asks for the game's folder itself.
+# appimage, tarball: SDL3_LIB, the libSDL3.so.0 that goes in, for the same processor. It has to load X11, Wayland and the sound systems when it runs, as
 #   SDL's own build does; one that is linked with them (Debian's) does not start where one is missing and is refused.
-# appimage: APPIMAGETOOL and APPIMAGE_RUNTIME (the type 2 runtime for i686).
+# appimage: APPIMAGETOOL and APPIMAGE_RUNTIME (the type 2 runtime for that processor).
 # glibc and the graphics drivers always come from the system: build where glibc is old (.github/workflows/linux.yml).
 set -eu
 
@@ -18,9 +18,14 @@ shift 3
 
 ME=rayman3-pc-sdl
 ID=io.github.torisutan.rayman3_pc_sdl
-ARCH=i686
 SRC=$(readlink -f "$(dirname "$0")/../..")
-[ "$(od -An -t x1 -j 4 -N 1 "$PROGRAM" | tr -d ' ')" = 01 ] || { echo "package.sh: $PROGRAM is not a 32-bit program" >&2; exit 1; }
+machine() { od -An -t u2 -j 18 -N 2 "$(readlink -f "$1")" | tr -d ' '; }        # e_machine of an ELF file
+case "$(machine "$PROGRAM")" in
+3)   ARCH=i686;    DEB_ARCH=i386 ;;
+62)  ARCH=x86_64;  DEB_ARCH=amd64 ;;
+183) ARCH=aarch64; DEB_ARCH=arm64 ;;
+*)   echo "package.sh: $PROGRAM is no program for x86 or ARM" >&2; exit 1 ;;
+esac
 mkdir -p "$OUT"
 OUT=$(readlink -f "$OUT")
 ROOT=$OUT/root
@@ -40,8 +45,9 @@ install -D -m 644 "$SRC/tools/linux/copyright" "$ROOT/usr/share/doc/$ME/copyrigh
 # the folder of the AppImage
 make_appdir() {
     : "${SDL3_LIB:?needed for $1}"
+    [ "$(machine "$SDL3_LIB")" = "$(machine "$PROGRAM")" ] || { echo "package.sh: $SDL3_LIB is for another processor" >&2; exit 1; }
     for f in "$SDL3_LIB" "$ROOT/usr/bin/$ME"; do
-        extra=$(needed "$f" | grep -v -x -E 'libSDL3\.so\.0|lib(c|m|gcc_s)\.so\.6|lib(dl|pthread)\.so\.[0-9]|librt\.so\.1|libgcc_s\.so\.1|ld-linux\.so\.2' || true)
+        extra=$(needed "$f" | grep -v -x -E 'libSDL3\.so\.0|lib(c|m|gcc_s)\.so\.6|lib(dl|pthread)\.so\.[0-9]|librt\.so\.1|libgcc_s\.so\.1|ld-linux(-x86-64|-aarch64)?\.so\.[12]' || true)
         [ -z "$extra" ] || { echo "package.sh: $f needs" $extra >&2; exit 1; }
     done
     APPDIR=$OUT/AppDir
@@ -70,7 +76,7 @@ for target in "$@"; do
         cat > "$PKG/DEBIAN/control" <<EOF
 Package: $ME
 Version: $VERSION
-Architecture: i386
+Architecture: $DEB_ARCH
 Maintainer: Torisutan <Torisutan@users.noreply.github.com>
 Installed-Size: $(du -sk "$ROOT" | cut -f1)
 Depends: libc6, libsdl3-0 (>= 3.4)
@@ -82,7 +88,7 @@ Description: engine for Rayman 3: Hoodlum Havoc (no game data)
  version, with SDL3, a Vulkan 1.3 and an OpenGL 3.3 renderer. It plays the data
  of your own copy of the game and asks for its folder at the first start.
 EOF
-        dpkg-deb --root-owner-group --build "$PKG" "$OUT/${ME}_${VERSION}_i386.deb"
+        dpkg-deb --root-owner-group --build "$PKG" "$OUT/${ME}_${VERSION}_$DEB_ARCH.deb"
         rm -rf "$PKG"
         ;;
     appimage)

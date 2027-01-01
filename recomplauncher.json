@@ -13,7 +13,7 @@
     }
   ],
   "start": {
-    "program": ["Rayman3.exe", "rayman3-pc-sdl-i686.AppImage", "AppRun"],
+    "program": ["Rayman3.exe", "rayman3-pc-sdl-x86_64.AppImage", "rayman3-pc-sdl-i686.AppImage", "AppRun"],
     "env": {
       "RAYMAN3_GAME_DIR": "{input:game}",
       "RAYMAN3_USER_DIR": "{data}"

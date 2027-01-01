@@ -1,4 +1,4 @@
-# Linux packages (tools/linux/package.sh), 32 bits. The AppImage and the folder on Ubuntu 22.04 with an SDL built here: they run where glibc
+# Linux packages (tools/linux/package.sh), 32 and 64 bits. The AppImage and the folder on Ubuntu 22.04 with an SDL built here: they run where glibc
 # is 2.35 or newer. The .deb on Ubuntu 26.04, the first with SDL 3.4 for i386. No game data, so nothing is played here: the program of the
 # folder is started without a game and has to say so (exit code 10, RM3/exitcode.h).
 name: linux
@@ -25,13 +25,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        kind: [appimage, deb]
+        arch: [i686, x86_64]
         include:
-          - kind: appimage
-            image: ubuntu:22.04
-            packages: appimage tarball
-          - kind: deb
-            image: ubuntu:26.04
-            packages: deb
+          - { kind: appimage, image: 'ubuntu:22.04', packages: appimage tarball }
+          - { kind: deb, image: 'ubuntu:26.04', packages: deb }
+          - { arch: i686, deb: i386, lib: i386-linux-gnu, name: linux, compilers: gcc-multilib g++-multilib, flags: -m32, toolchain: --toolchain tools/linux-i686.cmake }
+          - { arch: x86_64, deb: amd64, lib: x86_64-linux-gnu, name: x64, compilers: gcc g++ }
     env:
       APPIMAGE_EXTRACT_AND_RUN: 1
       DEBIAN_FRONTEND: noninteractive
@@ -41,11 +41,11 @@ jobs:
         run: |
           dpkg --add-architecture i386
           apt-get update
-          apt-get install -y --no-install-recommends ca-certificates curl git file xz-utils make ninja-build gcc-multilib g++-multilib \
-            pkgconf python3 python3-pip desktop-file-utils libjpeg-turbo8-dev:i386 libvulkan-dev
+          apt-get install -y --no-install-recommends ca-certificates curl git file xz-utils make ninja-build ${{ matrix.compilers }} \
+            pkgconf python3 python3-pip desktop-file-utils libjpeg-turbo8-dev:${{ matrix.deb }} libvulkan-dev
       - name: Tools of Ubuntu 26.04
         if: matrix.kind == 'deb'
-        run: apt-get install -y --no-install-recommends cmake glslc libsdl3-dev:i386
+        run: apt-get install -y --no-install-recommends cmake glslc libsdl3-dev:${{ matrix.deb }}
       - name: Tools for Ubuntu 22.04
         if: matrix.kind == 'appimage'
         env:
@@ -54,10 +54,10 @@ jobs:
         run: |
           pip3 install 'cmake==3.31.6'
           # the headers of what SDL loads when it runs (its docs/README-linux.md)
-          apt-get install -y --no-install-recommends appstream wayland-protocols libwayland-bin libx11-dev:i386 libxext-dev:i386 libxcursor-dev:i386 \
-            libxi-dev:i386 libxfixes-dev:i386 libxrandr-dev:i386 libxss-dev:i386 libxtst-dev:i386 libwayland-dev:i386 libxkbcommon-dev:i386 \
-            libdecor-0-dev:i386 libegl-dev:i386 libgl-dev:i386 libgles-dev:i386 libdrm-dev:i386 libgbm-dev:i386 libasound2-dev:i386 \
-            libpulse-dev:i386 libpipewire-0.3-dev:i386 libdbus-1-dev:i386 libudev-dev:i386
+          apt-get install -y --no-install-recommends appstream wayland-protocols libwayland-bin libx11-dev:${{ matrix.deb }} libxext-dev:${{ matrix.deb }} libxcursor-dev:${{ matrix.deb }} \
+            libxi-dev:${{ matrix.deb }} libxfixes-dev:${{ matrix.deb }} libxrandr-dev:${{ matrix.deb }} libxss-dev:${{ matrix.deb }} libxtst-dev:${{ matrix.deb }} libwayland-dev:${{ matrix.deb }} libxkbcommon-dev:${{ matrix.deb }} \
+            libdecor-0-dev:${{ matrix.deb }} libegl-dev:${{ matrix.deb }} libgl-dev:${{ matrix.deb }} libgles-dev:${{ matrix.deb }} libdrm-dev:${{ matrix.deb }} libgbm-dev:${{ matrix.deb }} libasound2-dev:${{ matrix.deb }} \
+            libpulse-dev:${{ matrix.deb }} libpipewire-0.3-dev:${{ matrix.deb }} libdbus-1-dev:${{ matrix.deb }} libudev-dev:${{ matrix.deb }}
           curl -fsSL -o /tmp/shaderc.deb "$SHADERC_URL"
           echo "$SHADERC_SHA256  /tmp/shaderc.deb" | sha256sum -c -
           dpkg-deb -x /tmp/shaderc.deb /opt/shaderc
@@ -84,37 +84,37 @@ jobs:
         env:
           SDL3_VERSION: 3.4.20
           SDL3_SHA256: f3bb06f55bed9557227a700af2ea62e49497ebdf58037732a731a5fb3ef8581f
-          PKG_CONFIG_LIBDIR: /usr/lib/i386-linux-gnu/pkgconfig:/usr/share/pkgconfig
+          PKG_CONFIG_LIBDIR: /usr/lib/${{ matrix.lib }}/pkgconfig:/usr/share/pkgconfig
         run: |
-          mkdir -p build && cd build
-          curl -fsSL -o sdl3.tar.gz https://github.com/libsdl-org/SDL/releases/download/release-$SDL3_VERSION/SDL3-$SDL3_VERSION.tar.gz
-          echo "$SDL3_SHA256  sdl3.tar.gz" | sha256sum -c -
-          tar xzf sdl3.tar.gz
-          cmake -S SDL3-$SDL3_VERSION -B sdl3-build -G Ninja --toolchain "$PWD/../tools/linux-i686.cmake" -DCMAKE_BUILD_TYPE=Release \
+          mkdir -p build
+          curl -fsSL -o build/sdl3.tar.gz https://github.com/libsdl-org/SDL/releases/download/release-$SDL3_VERSION/SDL3-$SDL3_VERSION.tar.gz
+          echo "$SDL3_SHA256  build/sdl3.tar.gz" | sha256sum -c -
+          tar xzf build/sdl3.tar.gz -C build
+          cmake -S build/SDL3-$SDL3_VERSION -B build/sdl3-build -G Ninja ${{ matrix.toolchain }} -DCMAKE_BUILD_TYPE=Release \
             -DSDL_SHARED=ON -DSDL_STATIC=OFF -DSDL_TEST_LIBRARY=OFF -DSDL_TESTS=OFF -DSDL_EXAMPLES=OFF \
-            -DCMAKE_INSTALL_PREFIX="$PWD/sdl3" -DCMAKE_INSTALL_LIBDIR=lib
-          cmake --build sdl3-build
-          cmake --install sdl3-build
-          echo "SDL3_LIB=$PWD/sdl3/lib/libSDL3.so.0" >> "$GITHUB_ENV"
-          echo "SDL3_DIR=-DSDL3_DIR=$PWD/sdl3/lib/cmake/SDL3" >> "$GITHUB_ENV"
+            -DCMAKE_INSTALL_PREFIX="$PWD/build/sdl3" -DCMAKE_INSTALL_LIBDIR=lib
+          cmake --build build/sdl3-build
+          cmake --install build/sdl3-build
+          echo "SDL3_LIB=$PWD/build/sdl3/lib/libSDL3.so.0" >> "$GITHUB_ENV"
+          echo "SDL3_DIR=-DSDL3_DIR=$PWD/build/sdl3/lib/cmake/SDL3" >> "$GITHUB_ENV"
 
       - name: Build
         run: |
-          python3 -I tools/build.py linux ${SDL3_DIR:-} -DJPEG_LIBRARY=/usr/lib/i386-linux-gnu/libjpeg.a \
-            "-DCMAKE_EXE_LINKER_FLAGS=-m32 -static-libstdc++ -static-libgcc" || { tail -n 60 build/linux/build.log; exit 1; }
-          grep -q 'GLSLC:.*NOTFOUND\|VULKAN_INCLUDE:.*NOTFOUND' build/linux/CMakeCache.txt && { echo "no Vulkan renderer"; exit 1; } || true
+          python3 -I tools/build.py ${{ matrix.name }} ${SDL3_DIR:-} -DJPEG_LIBRARY=/usr/lib/${{ matrix.lib }}/libjpeg.a \
+            "-DCMAKE_EXE_LINKER_FLAGS=${{ matrix.flags }} -static-libstdc++ -static-libgcc" || { tail -n 60 build/${{ matrix.name }}/build.log; exit 1; }
+          grep -q 'GLSLC:.*NOTFOUND\|VULKAN_INCLUDE:.*NOTFOUND' build/${{ matrix.name }}/CMakeCache.txt && { echo "no Vulkan renderer"; exit 1; } || true
 
       - name: AppImage tools
         if: matrix.kind == 'appimage'
         run: |
           curl -fsSL -o build/appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
-          curl -fsSL -o build/runtime https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-i686
+          curl -fsSL -o build/runtime https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-${{ matrix.arch }}
           chmod +x build/appimagetool
 
       - name: Package
         run: |
           APPIMAGETOOL=$PWD/build/appimagetool APPIMAGE_RUNTIME=$PWD/build/runtime \
-            sh tools/linux/package.sh "$VERSION" build/linux/Rayman3 dist ${{ matrix.packages }}
+            sh tools/linux/package.sh "$VERSION" build/${{ matrix.name }}/Rayman3 dist ${{ matrix.packages }}
           ls -l dist
 
       - name: Start without a game
@@ -129,7 +129,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: rayman3-pc-sdl-${{ env.VERSION }}-linux-${{ matrix.kind }}
+          name: rayman3-pc-sdl-${{ env.VERSION }}-${{ matrix.arch }}-${{ matrix.kind }}
           if-no-files-found: error
           path: |
             dist/*.deb

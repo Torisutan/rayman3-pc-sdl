@@ -2,13 +2,15 @@
 
 A NAME that starts with "clang" is built with the clang-cl that comes with Visual Studio, one that starts with "x64" with 64 bits.
 
-On Linux: the 32-bit Linux program with gcc -> build/NAME/Rayman3 (NAME: linux), FFmpeg first if it is not there yet. Needs cmake, ninja, glslc,
-gcc-multilib, g++-multilib, libsdl3-dev:i386, libjpeg-turbo8-dev:i386 (elsewhere the 32-bit libjpeg) and the headers of Vulkan.
+On Linux: the 32-bit Linux program with gcc -> build/NAME/Rayman3 (NAME: linux), FFmpeg first if it is not there yet; the 64-bit one of the computer
+(x86_64, aarch64) with a NAME that starts with "x64", and always where the computer is no x86. Needs cmake, ninja, glslc, SDL 3.4, libjpeg and the
+headers of Vulkan; for 32 bits gcc-multilib, g++-multilib, libsdl3-dev:i386 and libjpeg-turbo8-dev:i386 (elsewhere the 32-bit libjpeg).
 
 Paths of the DirectX 8 libraries from local.json; without them the program has no Direct3D 8 renderer. Low priority, six compilers (R3_JOBS: another number)."""
 import hashlib
 import json
 import os
+import platform
 import re
 import shutil
 import subprocess
@@ -63,9 +65,9 @@ def build(name="msvc", options=()):
     return p.returncode, text
 
 
-def ffmpeg():
-    """FFmpeg as ports/ffmpeg describes it, 32 bits for Linux -> build/ffmpeg/out; again when the description changes"""
-    port, folder = open(os.path.join(ROOT, "ports", "ffmpeg", "portfile.cmake")).read(), os.path.join(ROOT, "build", "ffmpeg")
+def ffmpeg(bits=32):
+    """FFmpeg as ports/ffmpeg describes it, for Linux -> build/ffmpeg/out, with 64 bits build/ffmpeg64/out; again when the description changes"""
+    port, folder = open(os.path.join(ROOT, "ports", "ffmpeg", "portfile.cmake")).read(), os.path.join(ROOT, "build", "ffmpeg" if bits == 32 else "ffmpeg64")
     version = json.load(open(os.path.join(ROOT, "ports", "ffmpeg", "vcpkg.json")))["version"]
     done, out = os.path.join(folder, "done.txt"), os.path.join(folder, "out")
     if os.path.exists(done) and open(done).read() == port + version:
@@ -82,7 +84,8 @@ def ffmpeg():
     options = [x for x in re.search(r"set\(OPTIONS (.*?)\)", port, re.S)[1].split()]
     with open(os.path.join(folder, "build.log"), "w") as log:
         for command, where in ((["tar", "xzf", archive, "-C", folder], folder),
-                               ([os.path.join(folder, "FFmpeg-n%s" % version, "configure"), "--prefix=" + out, *options, "--arch=x86_32", "--extra-cflags=-m32 -msse2 -mfpmath=sse", "--extra-ldflags=-m32"], objects),
+                               ([os.path.join(folder, "FFmpeg-n%s" % version, "configure"), "--prefix=" + out, *options,
+                                 *(["--arch=x86_32", "--extra-cflags=-m32 -msse2 -mfpmath=sse", "--extra-ldflags=-m32"] if bits == 32 else [])], objects),
                                (["make", "-j", os.environ.get("R3_JOBS", "6")], objects), (["make", "install"], objects)):
             if subprocess.run(command, cwd=where, stdout=log, stderr=subprocess.STDOUT).returncode:
                 sys.exit("FFmpeg: %s failed, see %s" % (os.path.basename(command[0]), log.name))
@@ -93,8 +96,10 @@ def ffmpeg():
 def linux(name="linux", options=()):
     """the Linux program -> build/NAME/Rayman3: (exit code, output)"""
     folder = os.path.join(ROOT, "build", name)
+    bits = 64 if name.startswith("x64") or platform.machine() not in ("x86_64", "i686") else 32
+    toolchain = ["-DCMAKE_TOOLCHAIN_FILE=" + os.path.join(ROOT, "tools", "linux-i686.cmake")] if bits == 32 else []
     text = ""
-    for command in (["cmake", "-G", "Ninja", "-S", ROOT, "-B", folder, "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_TOOLCHAIN_FILE=" + os.path.join(ROOT, "tools", "linux-i686.cmake"), "-DCMAKE_PREFIX_PATH=" + ffmpeg(), *options],
+    for command in (["cmake", "-G", "Ninja", "-S", ROOT, "-B", folder, "-DCMAKE_BUILD_TYPE=Release", *toolchain, "-DCMAKE_PREFIX_PATH=" + ffmpeg(bits), *options],
                     ["cmake", "--build", folder, "-j", os.environ.get("R3_JOBS", "6"), "--", "-k", "0"]):
         p = subprocess.run(command, capture_output=True, text=True, errors="replace")
         text += p.stdout + p.stderr
