@@ -1,5 +1,6 @@
 # game data, retail binaries, dumps and everything generated live in build/
 build/
+dist/
 local.json
 __pycache__/
 *.pyc

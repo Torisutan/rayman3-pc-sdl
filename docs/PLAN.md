@@ -190,7 +190,8 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
 - [ ] level loader that widens the 32-bit data; Windows x64, Linux x86_64
 
 ### Phase 5: player features
-- [ ] first release: zip for Windows, AppImage and packages for Linux; `recomplauncher.json` (format of
+- [x] zip for Windows (2027-01-01): `tools/win/package.py`; not published yet
+- [ ] first release: AppImage and packages for Linux; `recomplauncher.json` (format of
       https://recomplauncher.com/schema/recomplauncher.json, as in rayman2-pc-sdl) and its entry in `.recomp.json` under `launchers`, status `released`; exit
       codes for the launcher; `python -I tools/screenshots.py` for the pictures of the README
 - [ ] widescreen, high frame rates by interpolation, port options

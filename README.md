@@ -33,9 +33,9 @@ Work in progress: there is no release yet. The game runs on Windows (32 bits) an
 **In work:**
 
 - Linux: every level is being compared with the Windows build
-- JPEG, PNG and MPEG decoders from current libraries; the old MPEG decoder has to go before a first release
+- The first release: a zip for Windows, then packages for Linux
 
-**Next:** a release, 64-bit, ARM, widescreen, high frame rates.
+**Next:** 64-bit, ARM, widescreen, high frame rates.
 
 Little of it has been played by hand so far; most is tested by programs. Plan, findings and state: [docs/PLAN.md](docs/PLAN.md), renderer:
 [docs/RENDERER.md](docs/RENDERER.md), current work and counts: [docs/LOOP.md](docs/LOOP.md), errors of the decompilation:
