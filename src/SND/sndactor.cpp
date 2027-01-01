@@ -5,15 +5,13 @@
 #include "SND/sndcclassinfo.hpp"
 #include "SND/sndsystem.hpp"
 #include "SND/sndinifile.hpp"
+#include "SND/sndtype.h"
 
 
 usnd::streebase::sTreeLink usnd::streebase::_NilElmt = { NULL, NULL, NULL, usnd::streebase::_Black };
 
 #include "SND/snddatadirectory.hpp"
 #include "SND/sndcwavresdata.hpp"
-
-#define C_iSoundIsInit 3
-#define C_iSoundIsNotInit -1
 
 int g_pauseCnt;
 bool g_bSoundIsInit;
@@ -32,7 +30,8 @@ extern "C" int SND_fn_iInitSound(void)
         CLinkTypeActorCont &ro_Cont = CLinkTypeActorCont::mfn_roGetInstance();
 
         ro_Cont.mfn_vSetDefaultRolloff(&st_RollOff);
-        CLinkTypeActorCont::mfn_roGetInstance().mfn_bInitActorResData();
+        if (!CLinkTypeActorCont::mfn_roGetInstance().mfn_bInitActorResData())
+            return C_iSoundIsNotInit;       /* FIX(BUGS.md#120) */
         g_bSoundIsInit = true;
     }
     return C_iSoundIsInit;

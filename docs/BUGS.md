@@ -98,6 +98,7 @@ compiled; **no fix has been seen running yet**, there is no game to run (docs/PL
 | 117 | `FIL_fn_vSearchInFile` (`FIL/Specif/sdl_Path.c`, with `SAV2_fn_bActualizeExistingSave`) | None seen: a saved game whose attribute "archive" has been taken away, as some programs for backups do, is missing in the list of the menu. | The search asks for files with this attribute only. | Every file is one. |
 | 118 | `GLI_vDisplayLifeBars` (`GLI/Specif/PC_DrawObj.c`, retail: 0x00478880) | None seen with Direct3D. The round part of the life bar is written to where the buffer was the last time, maybe into memory already released, and drawn with what the buffer happens to hold. Found by AddressSanitizer on Linux in `menu_20`. | The address is taken before the buffer is locked anew with its contents discarded, which may give another one. | Taken after the lock. |
 | 119 | `fn_vPreviousSelection` (`GAM/GameMenu2D/DefineMenu2D.c`) | None seen. | On a page without entries to choose the selection goes to -1, and the table of grayed entries is read before its beginning. | Asked only where there is something to choose. |
+| 120 | `SND_fn_iInitSound` (`SND/sndactor.cpp`) | Without the file `Drivers\themeprog.hxc` the game crashes after the logo videos (seen in retail, read of address 0). | Whether the sound programs could be read is not looked at; the first sound wants to use them. | A message names the file, and the program ends. |
 
 ## Open: a fix would change what the player sees, decided when the game runs
 

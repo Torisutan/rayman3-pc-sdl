@@ -105,7 +105,8 @@ unsigned char CLinkTypeActorCont::mfn_bInitActorResData(void)
     if (!SND_fn_bResolveFileName("themeprog.hxc", szDataPath))
         if (!SND_fn_bResolveFileName("themeprog.hxb", szDataPath))
             if (!SND_fn_bResolveFileName("drivers\\themeprog.hxb", szDataPath))
-                SND_fn_bResolveFileName("drivers\\themeprog.hxc", szDataPath);
+                if (!SND_fn_bResolveFileName("drivers\\themeprog.hxc", szDataPath))
+                    return 0;
 
     if (!g_oIdObjLoader.f_bLoadBank(szDataPath))
         return 0;

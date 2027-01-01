@@ -18,4 +18,3 @@ Known limits:
 - Most of it was tested by programs: recorded sessions and the beginning of every level. Nobody has played it through yet.
 - On Linux it was only tested on virtual screens, without a real graphics card and without listening to the sound.
 - No widescreen and no higher frame rates yet; the menu shows the names of keys, not of gamepad buttons.
-- Where `Drivers/themeprog.hxc` is missing from the game's folder the program crashes when the sound begins.

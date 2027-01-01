@@ -134,4 +134,8 @@ struct stMusicMarkerSlot {
     int iBufferSize;
 };
 
+/* answer of SND_fn_iInitSound: whether the sound programs (Drivers\themeprog.hxc) are there */
+#define C_iSoundIsInit    3
+#define C_iSoundIsNotInit -1
+
 #endif

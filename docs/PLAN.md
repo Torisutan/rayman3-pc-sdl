@@ -185,7 +185,8 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
   - [ ] levels (`tools/ref/lnxrun.py`: clock, keys and pictures as under Wine; `flash_20` from the logo video to picture 1000 and the session `moves`, 1910 pictures, equal in every 20th picture to the Windows build with OpenGL): pictures equal to those of the Windows build; mouse, a real screen
   - [x] all 61 levels with OpenGL compared with the Windows build (2027-01-01, `lnxrun.py`, 16 pictures each): no crash; 51 levels at most 0.02 % of the pixels off.
         `sk8_*`, `staff`, `knaar_70`, `flash_30`, `intro_15`, `menu_00` and `wood_50` vary by themselves. `menu_10` was 2.2 times too bright in one run and equal in the nine
-        after it, cause unknown (filling fresh memory with patterns does not bring it back). Vulkan on Linux: not yet compared for all levels
+        after it, cause unknown (filling fresh memory with patterns does not bring it back). With Vulkan (lavapipe) the same:
+        no crash, 51 levels at most 0.02 %, the others those that vary by themselves, and `fact_22` with 0.03 % (equal with OpenGL)
 - [ ] then aarch64 on a small ARM machine
 - [ ] level loader that widens the 32-bit data; Windows x64, Linux x86_64
 
@@ -196,7 +197,6 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
 - [x] packages for Linux (2027-01-01): `tools/linux/package.sh`, built by `.github/workflows/linux.yml`; icon by `tools/make_icon.py`. The AppImage of the first run reaches the title screen in WSL (software OpenGL)
 - [ ] first release: entry in `.recomp.json` under `launchers`, status
       `released`; `python -I tools/screenshots.py` for the pictures of the README
-- [ ] without `Drivers/themeprog.hxc` in the game's folder the program crashes when the sound begins (`CExtraEventActor::f_vInitActorObj`); a message and code 18 would be right
 - [ ] widescreen, high frame rates by interpolation, port options
 
 ## State

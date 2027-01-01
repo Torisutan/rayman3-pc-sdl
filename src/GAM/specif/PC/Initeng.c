@@ -11,6 +11,7 @@
 #include "SCT.h"
 #include "TXT.h"
 #include "RM3.h"
+#include "RM3/exitcode.h"
 #include "SPO.h"
 #include "VID.h"
 #include "FIL.h"
@@ -61,7 +62,11 @@ void fn_vInitSoundDataDirectories(void)
 
 void fn_vInitSoundEngine(void)
 {
-    SND_fn_iInitSound();
+    if (SND_fn_iInitSound() == C_iSoundIsNotInit)           /* FIX(BUGS.md#120) */
+    {
+        Erm_fn_vShowError("Rayman 3 Error", "The file Drivers\\themeprog.hxc of the installed game is missing or damaged.");
+        exit(GAM_E_ExitNoFile);
+    }
     SND_fn_vSetDopplerFactorSound(0);
     SND_fn_bInitDataLoadSnd(gs_szApplicationName);
 }
