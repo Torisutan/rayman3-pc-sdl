@@ -4,6 +4,7 @@
 
 - Packages for 64-bit ARM (Linux): AppImage, folder and `.deb`.
 - Widescreen: menus, texts, score and life bar keep their shape in the middle of a screen wider than 4:3, and videos are no longer cut off ([DEVIATIONS.md](docs/DEVIATIONS.md)). The size is the line `Gli_Mode` in `Ubi.ini`: `Gli_Mode=Desktop` is full screen in the size of the desktop, `Gli_Mode=0 - 1600 x 900 x 32` a window, with `1` in front full screen. The game has no menu for it yet.
+- Fast monitors: the game no longer runs too fast at 210 Hz and more, and the black bars of cutscenes go away above 100 Hz ([BUGS.md](docs/BUGS.md), 123 and 124). Both are errors of the original, and in v0.1.1.
 
 ## v0.1.1 (2027-01-01)
 

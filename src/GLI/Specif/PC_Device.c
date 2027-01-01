@@ -233,7 +233,6 @@ void GLI_vClearZBuffer(int lParam1, int lParam2, int lParam3, int lParam4)
 void GLI_DRV_vFlipDeviceWithSyncro(void)
 {
     MTH_tdxReal xMaxRate = 60.0f;
-    struct GLI_tdstDriverCaps_ stCaps;
 
     if (!GLI_xIsGliInit())
         return;
@@ -242,8 +241,7 @@ void GLI_DRV_vFlipDeviceWithSyncro(void)
         int i;
 
         gs_ucFirstFrame = FALSE;
-        GLI_g_p_stDriver->vGetCaps(&stCaps);
-        gs_a_xFrameRates[0] = gs_xRefreshRate = (stCaps.ulRefreshRate == 0) ? 60.0f : (float)stCaps.ulRefreshRate;
+        gs_a_xFrameRates[0] = gs_xRefreshRate = GLI_g_stCaps.fRefreshRate;
         for (i = 1; i < GLI_C_lNbFrameRates - 1; i++)
             gs_a_xFrameRates[i] = gs_a_xFrameRates[i - 1];
         gs_wFrameTimer = TMR_fn_wCreateTimer(C_wTimerFrequencyMedium);
@@ -273,6 +271,8 @@ void GLI_DRV_vFlipDeviceWithSyncro(void)
                 xMaxRate = xHalfRate * 1.2f;
             if (xMaxRate > xHalfRate && xMaxRate < gs_xRefreshRate)
                 xMaxRate = xHalfRate * 1.2f;
+            if (GLI_g_ulRefreshesPerPicture > 1 && xMaxRate > gs_xRefreshRate)      /* the monitor does not hold it back */
+                xMaxRate = gs_xRefreshRate;
             if (xFrameTime != 0.0)
             {
                 MTH_tdxReal xRate = 1.0f / xFrameTime;

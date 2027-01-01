@@ -208,7 +208,9 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
 - [ ] widescreen, open: effects that come later than those frames (under water, heat);
       a photo in the album; score and life bar at the outer edges; the size chosen in the game instead of `Ubi.ini`
       (`Gli_Mode=Desktop` is there since 2027-01-01; tried on Linux at 16:9 and 5:4, not yet on Windows)
-- [ ] high frame rates by interpolation, port options
+- [ ] high frame rates: no interpolation is needed, the engine makes as many steps a second as the monitor has pictures, up to 209. `R3_RATE=120` of
+      `tools/ref/lnxrun.py` plays a level on such a monitor; to be looked at: what else depends on the length of a step (BUGS.md 123 and 124 did)
+- [ ] port options
 
 ## State
 

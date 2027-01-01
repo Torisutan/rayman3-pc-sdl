@@ -126,11 +126,20 @@ void fn_vToggleCinemascope(int bValue)
         g_bCinemascopeOn = -1;
 }
 
+#define C_ulTimeOfOnePercent 10        /* milliseconds */
+
 void fn_vUpdateCinemascope(void)
 {
+    static unsigned int s_ulTime;
+
     if (g_bCinemascopeOn)
     {
-        g_a2_ulSize[1] = (unsigned int)(MTH_tdllInteger)((float)g_a2_ulSize[1] - (float)((float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime * g_bCinemascopeOn * 0.1));
+        s_ulTime += g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime;
+        if (s_ulTime >= C_ulTimeOfOnePercent)       /* FIX(BUGS.md#124): less changes nothing, the size is a whole number */
+        {
+            g_a2_ulSize[1] = (unsigned int)(MTH_tdllInteger)((float)g_a2_ulSize[1] - (float)((float)s_ulTime * g_bCinemascopeOn * 0.1));
+            s_ulTime = 0;
+        }
         if (g_a2_ulSize[1] < g_ulMinSize)
             g_a2_ulSize[1] = g_ulMinSize;
         if (g_a2_ulSize[1] > 100)

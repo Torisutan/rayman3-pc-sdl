@@ -78,8 +78,6 @@ void GLI_xInitGli(void)
         }
         GLI_vCreateDevice(GLI_fn_lIsFullScreenMode(), GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight(), GLI_fn_lDisplayModeBPP());
         GLI_g_lFirstInit = 0;
-        if (GLI_g_stCaps.fRefreshRate < 40.0f || GLI_g_stCaps.fRefreshRate >= 210.0f)
-            GLI_g_stCaps.fRefreshRate = 60.0f;
         GLI_g_ulFrameLength = (unsigned int)(MTH_tdllInteger)(fn_ulTimerTickPerSecond(1) / GLI_g_stCaps.fRefreshRate);
         fn_vInitFrameLenght();
         g_lGliInit = 1;

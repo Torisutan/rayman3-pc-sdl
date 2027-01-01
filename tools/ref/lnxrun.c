@@ -30,6 +30,9 @@ static int *gs_a_p_iWatch[16];              /* R3_WATCH: addresses whose values 
 static int gs_iNbWatch;
 static long gs_lFrame, gs_lLooks, gs_lLooksFrame, gs_lEnd, gs_lShotEvery;
 static long long gs_llClock;                /* 10 MHz */
+static long gs_lRate = 60, gs_lKeyRate = 60;                  /* R3_RATE: pictures a second, and what the monitor says; the keys keep their time. N/M: the game makes only M of them */
+#define C_lLogoPictures 220                 /* a video has one picture with every picture of the game: as many at any rate */
+#define M_lAtRate(lFrame) ((lFrame) <= C_lLogoPictures ? (lFrame) : C_lLogoPictures + ((lFrame) - C_lLogoPictures) * gs_lKeyRate / 60)
 static pthread_t gs_stMain;
 static FILE *gs_p_stFrames;
 static char gs_szFolder[512];              /* the game goes to its own folder */
@@ -57,6 +60,18 @@ Uint64 SDL_GetTicksNS(void) { return fn_llLook(10) * 100; }
 Uint64 SDL_GetTicks(void) { return fn_llLook(10) / 10000; }
 bool SDL_GetCurrentTime(SDL_Time *p_llTime) { *p_llTime = (126890000000000000LL - 116444736000000000LL + fn_llLook(0)) * 100; return true; }
 time_t time(time_t *p) { time_t t = (126890000000000000LL - 116444736000000000LL + fn_llLook(0)) / 10000000; if (p) *p = t; return t; }
+
+const SDL_DisplayMode *SDL_GetCurrentDisplayMode(SDL_DisplayID uiDisplay)
+{
+    static SDL_DisplayMode st;
+    const SDL_DisplayMode *p_st = ((const SDL_DisplayMode *(*)(SDL_DisplayID))dlsym(RTLD_NEXT, "SDL_GetCurrentDisplayMode"))(uiDisplay);
+
+    if (!p_st || gs_lRate == 60)
+        return p_st;
+    st = *p_st;
+    st.refresh_rate = (float)gs_lRate;
+    return &st;
+}
 
 static bool gs_bSound;
 static long long fn_llRealTime(void)        /* nanoseconds, as in paced.c */
@@ -271,7 +286,7 @@ SDL_AudioStream *SDL_OpenAudioDeviceStream(SDL_AudioDeviceID uiDevice, const SDL
         return M_Next(SDL_OpenAudioDeviceStream)(uiDevice, p_stSpec, pfn, p_vParam);
     gs_pfnGetSound = pfn;
     gs_p_vSoundParam = p_vParam;
-    gs_iBytesAPicture = p_stSpec->freq / 60 * SDL_AUDIO_FRAMESIZE(*p_stSpec);
+    gs_iBytesAPicture = p_stSpec->freq / gs_lRate * SDL_AUDIO_FRAMESIZE(*p_stSpec);
     return gs_p_stStream = SDL_CreateAudioStream(p_stSpec, p_stSpec);
 }
 bool SDL_ResumeAudioStreamDevice(SDL_AudioStream *p_stStream) { return p_stStream == gs_p_stStream || M_Next(SDL_ResumeAudioStreamDevice)(p_stStream); }
@@ -286,7 +301,7 @@ static void fn_vStepSound(void)
     int iError = 0;
 
     pthread_mutex_lock(&gs_stStep);
-    gs_llClock += 166667;
+    gs_llClock += gs_lRate == 60 ? 166667 : 10000000 / gs_lRate;
     pthread_cond_broadcast(&gs_stStepped);
     while (!(fn_bAsleep(E_ThreadSound) && fn_bAsleep(E_ThreadReadAhead)) && !gs_bEnd && !iError)
         fn_vWaitAtMost(&gs_stAsleep, 60, &iError);
@@ -308,7 +323,7 @@ static void fn_vCount(void)
         fn_vKeepPace();
     gs_lFrame++;
     if (gs_bSound)
-        gs_llClock += 166667;
+        gs_llClock += gs_lRate == 60 ? 166667 : 10000000 / gs_lRate;
     else
         fn_vStepSound();
     if (gs_p_stPad)
@@ -391,12 +406,22 @@ __attribute__((constructor)) static void fn_vStart(void)
     gs_bSound = getenv("R3_SOUND") != NULL;
     if (getenv("R3_CLOCK"))
         gs_llClock = atoll(getenv("R3_CLOCK"));
+    if (getenv("R3_RATE"))
+        gs_lKeyRate = sscanf(getenv("R3_RATE"), "%ld/%ld", &gs_lRate, &gs_lKeyRate) == 2 ? gs_lKeyRate : gs_lRate;
     for (p = getenv("R3_KEYS"); p && gs_iNbKeys < 256; p = strchr(p, ','))
         if (sscanf(p += *p == ',', "%ld:%ld:%ld", &gs_a_stKey[gs_iNbKeys].lFrame, &gs_a_stKey[gs_iNbKeys].lKey, &gs_a_stKey[gs_iNbKeys].lFrames) == 3)
+        {
+            gs_a_stKey[gs_iNbKeys].lFrames = gs_a_stKey[gs_iNbKeys].lFrames * gs_lKeyRate / 60;
+            gs_a_stKey[gs_iNbKeys].lFrame = M_lAtRate(gs_a_stKey[gs_iNbKeys].lFrame);
             gs_iNbKeys++;
+        }
     for (p = getenv("R3_PAD"); p && gs_iNbPad < 256; p = strchr(p, ','))
         if (sscanf(p += *p == ',', "%ld:%ld:%ld", &gs_a_stPad[gs_iNbPad].lFrame, &gs_a_stPad[gs_iNbPad].lButton, &gs_a_stPad[gs_iNbPad].lFrames) == 3)
+        {
+            gs_a_stPad[gs_iNbPad].lFrames = gs_a_stPad[gs_iNbPad].lFrames * gs_lKeyRate / 60;
+            gs_a_stPad[gs_iNbPad].lFrame = M_lAtRate(gs_a_stPad[gs_iNbPad].lFrame);
             gs_iNbPad++;
+        }
     for (p = getenv("R3_WATCH"); p && *p && gs_iNbWatch < 16; p += *p == ',')
         gs_a_p_iWatch[gs_iNbWatch++] = (int *)strtoul(p, &p, 16);
     if (getenv("R3_LEVEL"))

@@ -10,6 +10,10 @@
 ACP_tdxBool                     GLI_gs_bLightReflectionSupported;
 ACP_tdxBool                     GLI_gs_bLightReflectionTested;
 struct tdstGliCaps_      GLI_g_stCaps;
+unsigned int                    GLI_g_ulRefreshesPerPicture = 1;
+
+#define C_xLowestRefreshRate    40.0f
+#define C_xHighestRefreshRate   210.0f      /* the steps of the engine are counted in milliseconds */
 
 ACP_tdxBool GLI_bIsLightReflectionSupported(const struct GLI_tdstDriverCaps_ *p_stCaps)
 {
@@ -21,12 +25,23 @@ ACP_tdxBool GLI_bIsLightReflectionSupported(const struct GLI_tdstDriverCaps_ *p_
     return GLI_gs_bLightReflectionSupported;
 }
 
+/* FIX(BUGS.md#123): a monitor faster than the engine can count gets a picture with every second refresh, or every third ... */
+static void GLI_vSetRefreshRate(MTH_tdxReal xRate)
+{
+    GLI_g_ulRefreshesPerPicture = 1;
+    if (xRate < C_xLowestRefreshRate)
+        xRate = 60.0f;
+    while (xRate / GLI_g_ulRefreshesPerPicture >= C_xHighestRefreshRate)
+        GLI_g_ulRefreshesPerPicture++;
+    GLI_g_stCaps.fRefreshRate = xRate / GLI_g_ulRefreshesPerPicture;
+}
+
 void GLI_vReadDeviceCaps(void)
 {
     struct GLI_tdstDriverCaps_ stCaps;
 
     GLI_g_p_stDriver->vGetCaps(&stCaps);
-    GLI_g_stCaps.fRefreshRate = (float)stCaps.ulRefreshRate;
+    GLI_vSetRefreshRate((float)stCaps.ulRefreshRate);
     GLI_g_stCaps.ulMaxStreams = stCaps.ulMaxStreams;
     if (stCaps.bMipMapping)
         GLI_g_stCaps.ulTextureCaps |= GLI_C_ulCapsMipMapping;
