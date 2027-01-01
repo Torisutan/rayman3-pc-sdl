@@ -80,3 +80,9 @@ jobs:
           name: rayman3-pc-sdl-${{ env.VERSION }}-win${{ matrix.bits }}
           if-no-files-found: error
           path: dist/*.zip
+
+      - uses: actions/upload-artifact@v7        # the addresses in a player's Rayman3.log, and for tools/ref/run.py
+        with:
+          name: map-${{ env.VERSION }}-win${{ matrix.bits }}
+          if-no-files-found: error
+          path: build/${{ matrix.name }}/Rayman3.map
