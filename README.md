@@ -42,7 +42,7 @@ From the [releases](https://github.com/Torisutan/rayman3-pc-sdl/releases/latest)
 
 **In work:**
 
-- 64 bits: the Linux x86_64 program shows the same pictures as the 32-bit one in all 61 levels and can be built from the source; Windows x64 follows
+- 64 bits: the programs for Linux x86_64 and Windows x64 show the same pictures as the 32-bit ones in all 61 levels and can be built from the source; ARM follows
 
 **Next:** ARM, widescreen, high frame rates.
 

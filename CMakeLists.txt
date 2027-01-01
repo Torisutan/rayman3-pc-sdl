@@ -1,4 +1,4 @@
-# Rayman 3, built with a current compiler: 32 bits, SSE2; or 64 bits on Linux x86_64 (docs/WIDE.md).
+# Rayman 3, built with a current compiler: 32 bits, SSE2; or 64 bits (docs/WIDE.md).
 #
 #   cmake -G Ninja -S . -B build/msvc -DCMAKE_BUILD_TYPE=Release      in an x86 prompt; tools/build.py does both
 #   cmake -G Ninja -S . -B build/linux -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE=tools/linux-i686.cmake -DCMAKE_PREFIX_PATH=<FFmpeg>
@@ -13,9 +13,6 @@ endif()
 set(R3_DX8 "" CACHE PATH "DirectX 8 import libraries")
 set(R3_D3DX81 "" CACHE PATH "folder of d3dx8.lib")
 
-if(WIN32 AND NOT CMAKE_SIZEOF_VOID_P EQUAL 4)
-    message(FATAL_ERROR "Windows x64 was never tried: build for x86.")
-endif()
 if(NOT MSVC AND NOT CMAKE_SYSTEM_NAME STREQUAL "Linux")
     message(FATAL_ERROR "Windows with MSVC or clang-cl, Linux with gcc or clang.")
 endif()
@@ -27,7 +24,10 @@ set(CMAKE_C_FLAGS_RELEASE "${R3_OPTIMIZE}")
 set(CMAKE_CXX_FLAGS_RELEASE "${R3_OPTIMIZE}")
 
 # Every operation rounds to `float` as on the original's FPU at 24 bits (docs/PLAN.md, "Arithmetic")
-add_compile_options(/arch:SSE2 /fp:precise /Gy)
+add_compile_options(/fp:precise /Gy)
+if(CMAKE_SIZEOF_VOID_P EQUAL 4)
+    add_compile_options(/arch:SSE2)
+endif()
 if(CMAKE_C_COMPILER_ID STREQUAL "Clang")
     # lld makes a wrong import table of the DirectX SDK's old libraries: the first call of Direct3D goes nowhere
     set(CMAKE_LINKER "${CMAKE_LINKER_LINK}")
@@ -66,7 +66,7 @@ if(NOT WIN32)
         list(APPEND SOURCES "${FILE}")
     endforeach()
 endif()
-if(WIN32 AND R3_DX8 AND R3_D3DX81)
+if(WIN32 AND R3_DX8 AND R3_D3DX81 AND CMAKE_SIZEOF_VOID_P EQUAL 4)
     set(R3_DIRECT3D8 ON)
 else()
     set(R3_DIRECT3D8 OFF)
@@ -149,7 +149,10 @@ else()
     target_compile_options(Rayman3 PRIVATE /W0 $<$<COMPILE_LANGUAGE:C>:/we4013 /we4020 /we4024 /we4028 /we4029 /we4047 /we4133>)
 endif()
 if(MSVC)
-    target_link_options(Rayman3 PRIVATE /SAFESEH:NO /BASE:0x400000 /FIXED /DYNAMICBASE:NO /MAP /INCREMENTAL:NO)
+    target_link_options(Rayman3 PRIVATE /MAP /INCREMENTAL:NO)
+    if(CMAKE_SIZEOF_VOID_P EQUAL 4)
+        target_link_options(Rayman3 PRIVATE /SAFESEH:NO /BASE:0x400000 /FIXED /DYNAMICBASE:NO)
+    endif()
 endif()
 
 option(R3_WIDEN "rebuild the structures of the levels as a 64-bit program must, to test it in this one (src/MNC/load/WideArea.c)" OFF)

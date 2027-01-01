@@ -11,6 +11,35 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* an address, and how it is written: as in the program's .map. The 32-bit programs stand where they were linked for, the 64-bit one anywhere */
+#ifdef _WIN64
+typedef unsigned __int64 tdxAddress;
+#define C_xLinkedFor 0x140000000
+#define M_Reg(Name) R##Name
+#else
+typedef DWORD tdxAddress;
+#define M_Reg(Name) E##Name
+#endif
+static tdxAddress gs_xMoved;        /* by so much */
+#define M_Shown(x) ((unsigned __int64)((tdxAddress)(x) - gs_xMoved))
+#define F "%08I64x"
+
+/* "ADDRESS,ADDRESS,..." of the .map: how many */
+static int fn_iReadAddresses(const char *sz, tdxAddress *p, int iMax)
+{
+    unsigned __int64 x;
+    int n = 0;
+
+    while (n < iMax && sscanf(sz, "%I64x", &x) == 1)
+    {
+        p[n++] = (tdxAddress)x + gs_xMoved;
+        sz = strchr(sz, ',');
+        if (!sz++)
+            break;
+    }
+    return n;
+}
+
 #ifdef RUN_DLL
 
 static char gs_szFolder[MAX_PATH], gs_szProgram[MAX_PATH];     /* the program without .exe */
@@ -18,11 +47,11 @@ static CRITICAL_SECTION gs_stLock;
 static DWORD gs_dwStart;
 static long gs_lEnd;                /* R3_FRAMES: the program ends after so many pictures */
 static long gs_lFrame, gs_lShotEvery, gs_lFaults, gs_lMissing;
-static DWORD gs_dwWatch;             /* R3_WATCH: every write to these four bytes by the main thread is logged */
+static tdxAddress gs_xWatch;            /* R3_WATCH: every write to these four bytes by the main thread is logged */
 static long gs_lWrites;
-static DWORD gs_a_dwCalled[3];       /* R3_CALLS: every call to these functions by the main thread, see fn_vLogCall, in PROGRAM.calls */
+static tdxAddress gs_a_xCalled[3];      /* R3_CALLS: every call to these functions by the main thread, see fn_vLogCall, in PROGRAM.calls */
 static FILE *gs_pCalls, *gs_pTrace;
-static DWORD gs_dwTextLow, gs_dwTextHigh;
+static tdxAddress gs_xTextLow, gs_xTextHigh;
 
 static void fn_vLog(const char *szFormat, ...)
 {
@@ -46,20 +75,21 @@ static void fn_vLog(const char *szFormat, ...)
 }
 
 /* the return addresses on a stack: every value that points behind a call in the program */
-static void fn_vLogStack(DWORD *p_dwStack)
+static void fn_vLogStack(void *pvStack)
 {
+    tdxAddress *p_xStack = (tdxAddress *)((tdxAddress)pvStack & ~(tdxAddress)(sizeof(tdxAddress) - 1));
     char szLine[1024];
     int i, n = 0;
 
     szLine[0] = 0;
-    for (i = 0; i < 1500 && n < 40 && !IsBadReadPtr(p_dwStack + i, 4); i++)
+    for (i = 0; i < 1500 && n < 40 && !IsBadReadPtr(p_xStack + i, sizeof(tdxAddress)); i++)
     {
-        BYTE *p = (BYTE *)p_dwStack[i];
-        if ((DWORD)p < gs_dwTextLow + 8 || (DWORD)p >= gs_dwTextHigh)
+        BYTE *p = (BYTE *)p_xStack[i];
+        if ((tdxAddress)p < gs_xTextLow + 8 || (tdxAddress)p >= gs_xTextHigh)
             continue;
         if (p[-5] == 0xE8 || (p[-6] == 0xFF && p[-5] == 0x15) || (p[-2] == 0xFF && (p[-1] & 0x38) == 0x10) || (p[-3] == 0xFF && (p[-2] & 0x38) == 0x10))
         {
-            sprintf(szLine + strlen(szLine), " %08lx", (DWORD)p);
+            sprintf(szLine + strlen(szLine), " " F, M_Shown(p));
             n++;
         }
     }
@@ -71,22 +101,27 @@ static BYTE *gs_a_pRdtsc[8];
 static int gs_iRdtsc;
 static long gs_lTraceFirst = -1, gs_lTraceLast = -2;
 /* the function, who called, six arguments, and for those that are addresses the sixteen floats there */
-static void fn_vLogCall(DWORD dwCalled, DWORD *p)
+static void fn_vLogCall(CONTEXT *c)
 {
+    tdxAddress *p = (tdxAddress *)c->M_Reg(sp), a_x[7];
     int i, k;
 
     if (!gs_pCalls || (gs_lTraceFirst >= 0 && (gs_lFrame + 1 < gs_lTraceFirst || gs_lFrame + 1 > gs_lTraceLast)))
         return;
-    fprintf(gs_pCalls, "%ld %08lx %08lx esp=%08lx", gs_lFrame + 1, dwCalled, p[0], (DWORD)p);
+    memcpy(a_x, p, sizeof(a_x));
+#ifdef _WIN64
+    a_x[1] = c->Rcx, a_x[2] = c->Rdx, a_x[3] = c->R8, a_x[4] = c->R9;       /* numbers with a point are in xmm0 to xmm3, not shown */
+#endif
+    fprintf(gs_pCalls, "%ld " F " " F " esp=" F, gs_lFrame + 1, M_Shown(c->M_Reg(ip)), M_Shown(a_x[0]), (unsigned __int64)(tdxAddress)p);
     for (i = 1; i < 7; i++)
     {
-        if (p[i] < 0x10000 || IsBadReadPtr((void *)p[i], 64) || (p[i] >= gs_dwTextLow && p[i] < gs_dwTextHigh))
-            fprintf(gs_pCalls, " %08lx=%.9g", p[i], ((float *)p)[i]);
+        if (a_x[i] < 0x10000 || IsBadReadPtr((void *)a_x[i], 64) || (a_x[i] >= gs_xTextLow && a_x[i] < gs_xTextHigh))
+            fprintf(gs_pCalls, " " F "=%.9g", (unsigned __int64)a_x[i], *(float *)&a_x[i]);
         else
         {
             fprintf(gs_pCalls, " {");
             for (k = 0; k < 16; k++)
-                fprintf(gs_pCalls, k ? " %.9g" : "%.9g", ((float *)p[i])[k]);
+                fprintf(gs_pCalls, k ? " %.9g" : "%.9g", ((float *)a_x[i])[k]);
             fprintf(gs_pCalls, "}");
         }
     }
@@ -104,10 +139,10 @@ static LONG WINAPI fn_lFault(EXCEPTION_POINTERS *p)
     if (e->ExceptionCode == WATCH_NOW)      /* the thread's own debug registers can only be set from here */
     {
         if (e->NumberParameters == 1)       /* raised by the program itself while something is looked for: with the address */
-            gs_dwWatch = (DWORD)e->ExceptionInformation[0];
+            gs_xWatch = (tdxAddress)e->ExceptionInformation[0];
         gs_bWatching = TRUE;
         c->ContextFlags |= CONTEXT_DEBUG_REGISTERS;
-        c->Dr0 = gs_dwWatch;
+        c->Dr0 = gs_xWatch;
         c->Dr7 |= 0x000D0001;
         return EXCEPTION_CONTINUE_EXECUTION;
     }
@@ -116,28 +151,28 @@ static LONG WINAPI fn_lFault(EXCEPTION_POINTERS *p)
         int i;
 
         for (i = 0; i < gs_iRdtsc; i++)
-            if (gs_a_pRdtsc[i] == (BYTE *)c->Eip)
+            if (gs_a_pRdtsc[i] == (BYTE *)c->M_Reg(ip))
             {
                 __int64 t = fn_i64Look(10) * 300;
 
-                c->Eax = (DWORD)t;
-                c->Edx = (DWORD)(t >> 32);
-                c->Eip += 2;
+                c->M_Reg(ax) = (DWORD)t;
+                c->M_Reg(dx) = (DWORD)(t >> 32);
+                c->M_Reg(ip) += 2;
                 return EXCEPTION_CONTINUE_EXECUTION;
             }
     }
-    if (e->ExceptionCode == EXCEPTION_SINGLE_STEP && c->Eip && (c->Eip == gs_a_dwCalled[0] || c->Eip == gs_a_dwCalled[1] || c->Eip == gs_a_dwCalled[2]))
+    if (e->ExceptionCode == EXCEPTION_SINGLE_STEP && c->M_Reg(ip) && (c->M_Reg(ip) == gs_a_xCalled[0] || c->M_Reg(ip) == gs_a_xCalled[1] || c->M_Reg(ip) == gs_a_xCalled[2]))
     {
-        fn_vLogCall(c->Eip, (DWORD *)c->Esp);
+        fn_vLogCall(c);
         c->EFlags |= 0x10000;                               /* go on behind the breakpoint */
         return EXCEPTION_CONTINUE_EXECUTION;
     }
-    if (e->ExceptionCode == EXCEPTION_SINGLE_STEP && gs_dwWatch)
+    if (e->ExceptionCode == EXCEPTION_SINGLE_STEP && gs_xWatch)
     {
         if ((gs_lTraceFirst < 0 || (gs_lFrame + 1 >= gs_lTraceFirst && gs_lFrame + 1 <= gs_lTraceLast)) && InterlockedIncrement(&gs_lWrites) <= 400)
         {
-            fn_vLog("WATCH stack %08lx wrote %08lx", c->Eip, *(DWORD *)gs_dwWatch);
-            fn_vLogStack((DWORD *)c->Esp);
+            fn_vLog("WATCH stack " F " wrote %08lx", M_Shown(c->M_Reg(ip)), *(DWORD *)gs_xWatch);
+            fn_vLogStack((void *)c->M_Reg(sp));
         }
         return EXCEPTION_CONTINUE_EXECUTION;
     }
@@ -149,26 +184,27 @@ static LONG WINAPI fn_lFault(EXCEPTION_POINTERS *p)
     {
         if (gs_pTrace)
             fflush(gs_pTrace);
-        fn_vLog("FAULT %08lx at %08lx (%s %08lx) eax %08lx ebx %08lx ecx %08lx edx %08lx esi %08lx edi %08lx ebp %08lx esp %08lx",
-                e->ExceptionCode, c->Eip, e->NumberParameters ? e->ExceptionInformation[0] ? "write" : "read" : "-",
-                e->NumberParameters > 1 ? e->ExceptionInformation[1] : 0, c->Eax, c->Ebx, c->Ecx, c->Edx, c->Esi, c->Edi, c->Ebp, c->Esp);
-        fn_vLogStack((DWORD *)c->Esp);
+        fn_vLog("FAULT %08lx at " F " (%s " F ") ax " F " bx " F " cx " F " dx " F " si " F " di " F " bp " F " sp " F,
+                e->ExceptionCode, M_Shown(c->M_Reg(ip)), e->NumberParameters ? e->ExceptionInformation[0] ? "write" : "read" : "-",
+                (unsigned __int64)(e->NumberParameters > 1 ? e->ExceptionInformation[1] : 0), (unsigned __int64)c->M_Reg(ax), (unsigned __int64)c->M_Reg(bx), (unsigned __int64)c->M_Reg(cx), (unsigned __int64)c->M_Reg(dx),
+                (unsigned __int64)c->M_Reg(si), (unsigned __int64)c->M_Reg(di), (unsigned __int64)c->M_Reg(bp), (unsigned __int64)c->M_Reg(sp));
+        fn_vLogStack((void *)c->M_Reg(sp));
     }
     return EXCEPTION_CONTINUE_SEARCH;
 }
 
 /* where every thread stands R3_WHERE seconds after the start; nothing is written while a thread is stopped, it may own a lock */
-static DWORD gs_a_dwStack[1500];
+static tdxAddress gs_a_xStack[1500];
 static DWORD WINAPI fn_dwWhere(void *pvSeconds)
 {
     HANDLE (WINAPI *pfnOpen)(DWORD, BOOL, DWORD) = (HANDLE (WINAPI *)(DWORD, BOOL, DWORD))GetProcAddress(GetModuleHandleA("kernel32"), "OpenThread");
     HANDLE hSnap, hThread;
     THREADENTRY32 t;
     CONTEXT c;
-    DWORD dwDone;
+    SIZE_T dwDone;
     int i;
 
-    Sleep((DWORD)pvSeconds * 1000);
+    Sleep((DWORD)(tdxAddress)pvSeconds * 1000);
     hSnap = CreateToolhelp32Snapshot(TH32CS_SNAPTHREAD, 0);
     t.dwSize = sizeof(t);
     for (i = Thread32First(hSnap, &t); i; i = Thread32Next(hSnap, &t))
@@ -176,16 +212,16 @@ static DWORD WINAPI fn_dwWhere(void *pvSeconds)
         if (t.th32OwnerProcessID != GetCurrentProcessId() || t.th32ThreadID == GetCurrentThreadId())
             continue;
         hThread = pfnOpen(THREAD_ALL_ACCESS, FALSE, t.th32ThreadID);
-        memset(gs_a_dwStack, 0, sizeof(gs_a_dwStack));
+        memset(gs_a_xStack, 0, sizeof(gs_a_xStack));
         c.ContextFlags = CONTEXT_CONTROL;
         SuspendThread(hThread);
         GetThreadContext(hThread, &c);
-        for (i = sizeof(gs_a_dwStack); i > 0 && !ReadProcessMemory(GetCurrentProcess(), (void *)c.Esp, gs_a_dwStack, i, &dwDone); i -= 256)
+        for (i = sizeof(gs_a_xStack); i > 0 && !ReadProcessMemory(GetCurrentProcess(), (void *)c.M_Reg(sp), gs_a_xStack, i, &dwDone); i -= 256)
             ;
         ResumeThread(hThread);
         CloseHandle(hThread);
-        fn_vLog("thread %lu stands at stack %08lx", t.th32ThreadID, c.Eip);
-        fn_vLogStack(gs_a_dwStack);
+        fn_vLog("thread %lu stands at stack " F, t.th32ThreadID, M_Shown(c.M_Reg(ip)));
+        fn_vLogStack(gs_a_xStack);
     }
     return 0;
 }
@@ -203,9 +239,9 @@ static void *fn_pvPatch(void **p_pvSlot, void *pvNew)
     DWORD dwOld;
     void *pvOld = *p_pvSlot;
 
-    VirtualProtect(p_pvSlot, 4, PAGE_EXECUTE_READWRITE, &dwOld);
+    VirtualProtect(p_pvSlot, sizeof(void *), PAGE_EXECUTE_READWRITE, &dwOld);
     *p_pvSlot = pvNew;
-    VirtualProtect(p_pvSlot, 4, dwOld, &dwOld);
+    VirtualProtect(p_pvSlot, sizeof(void *), dwOld, &dwOld);
     return pvOld;
 }
 
@@ -322,10 +358,10 @@ static __int64 fn_i64Look(int iStep)
 /* a box of SDL's: its description is the parameter (flags, window, title, text, number of buttons, buttons); answered with the last button */
 static INT_PTR WINAPI h_DialogBoxIndirectParamW(HINSTANCE hInstance, const void *pvTemplate, HWND hWnd, DLGPROC pfn, LPARAM lParam)
 {
-    const DWORD *p = (const DWORD *)lParam;
+    struct tdstBox { DWORD dwFlags; void *pvWindow; const char *szTitle, *szText; int iButtons; } *p = (struct tdstBox *)lParam;
 
-    fn_vLog("MESSAGE [%s] %s", (const char *)p[2], (const char *)p[3]);
-    return 100 + p[4] - 1;
+    fn_vLog("MESSAGE [%s] %s", p->szTitle, p->szText);
+    return 100 + p->iButtons - 1;
 }
 static BOOL WINAPI h_QueryPerformanceFrequency(LARGE_INTEGER *p) { if (!gs_bVirtual) return QueryPerformanceFrequency(p); p->QuadPart = 10000000; return TRUE; }
 static BOOL WINAPI h_QueryPerformanceCounter(LARGE_INTEGER *p) { if (!gs_bVirtual) return QueryPerformanceCounter(p); p->QuadPart = fn_i64Look(10); return TRUE; }
@@ -338,7 +374,7 @@ static void WINAPI h_GetSystemTimeAsFileTime(FILETIME *p)
         if (gs_lFrame >= gs_lTimesFirst && gs_lFrame <= gs_lTimesLast)
         {
             fn_vLog("time %lu, looks %ld", (DWORD)(gs_i64Clock / 10), gs_lLooks);
-            fn_vLogStack((DWORD *)&p);
+            fn_vLogStack((void *)&p);
         }
     }
     else
@@ -371,7 +407,7 @@ static int WINAPI h_vkQueuePresentKHR(void *, void *);
 static int WINAPI h_vkCreateSwapchainKHR(void *pDevice, void *pInfo, void *pMemory, void *pSwapchain)
 {
     if (!gs_bVisible)
-        *(int *)((BYTE *)pInfo + 72) = 0;       /* presentMode: VK_PRESENT_MODE_IMMEDIATE_KHR, nobody sees it, no waiting for the monitor */
+        *(int *)((BYTE *)pInfo + (sizeof(void *) == 8 ? 88 : 72)) = 0;       /* presentMode: VK_PRESENT_MODE_IMMEDIATE_KHR, nobody sees it, no waiting for the monitor */
     return o_vkCreateSwapchainKHR(pDevice, pInfo, pMemory, pSwapchain);
 }
 static tdfnVulkan WINAPI h_vkGetDeviceProcAddr(void *pDevice, const char *szName)
@@ -394,7 +430,7 @@ static int (WINAPI *o_vkCreateWin32SurfaceKHR)(void *, void *, void *, void *);
 static void fn_vSetGame(HWND hWnd);
 static int WINAPI h_vkCreateWin32SurfaceKHR(void *pInstance, void *pInfo, void *pMemory, void *pSurface)
 {
-    fn_vSetGame(*(HWND *)((BYTE *)pInfo + 16));
+    fn_vSetGame(*(HWND *)((BYTE *)pInfo + (sizeof(void *) == 8 ? 32 : 16)));
     return o_vkCreateWin32SurfaceKHR(pInstance, pInfo, pMemory, pSurface);
 }
 static tdfnVulkan WINAPI h_vkGetInstanceProcAddr(void *pInstance, const char *szName)
@@ -413,7 +449,7 @@ static tdfnVulkan WINAPI h_vkGetInstanceProcAddr(void *pInstance, const char *sz
 }
 static FARPROC WINAPI h_GetProcAddress(HMODULE hModule, const char *szName)
 {
-    if ((DWORD)szName >= 0x10000 && !strcmp(szName, "vkGetInstanceProcAddr"))
+    if ((tdxAddress)szName >= 0x10000 && !strcmp(szName, "vkGetInstanceProcAddr"))
     {
         fn_vLog("Vulkan");
         gs_dwMainThread = GetCurrentThreadId();
@@ -422,21 +458,21 @@ static FARPROC WINAPI h_GetProcAddress(HMODULE hModule, const char *szName)
         *(FARPROC *)&o_vkGetInstanceProcAddr = GetProcAddress(hModule, szName);
         return (FARPROC)h_vkGetInstanceProcAddr;
     }
-    if ((DWORD)szName >= 0x10000 && !strcmp(szName, "wglCreateContext"))        /* SDL gets ready for OpenGL: what Direct3DCreate8 is for the others */
+    if ((tdxAddress)szName >= 0x10000 && !strcmp(szName, "wglCreateContext"))        /* SDL gets ready for OpenGL: what Direct3DCreate8 is for the others */
     {
         fn_vLog("OpenGL");
         gs_dwMainThread = GetCurrentThreadId();
         if (!gs_bVisible)
             fn_vMute();
     }
-    if ((DWORD)szName >= 0x10000 && !strcmp(szName, "wglGetProcAddress"))
+    if ((tdxAddress)szName >= 0x10000 && !strcmp(szName, "wglGetProcAddress"))
     {
         o_wglGetProcAddress = (PROC (WINAPI *)(const char *))GetProcAddress(hModule, szName);
         return (FARPROC)h_wglGetProcAddress;
     }
-    if (gs_bVirtual && (DWORD)szName >= 0x10000 && !strcmp(szName, "GetSystemTimePreciseAsFileTime"))
+    if (gs_bVirtual && (tdxAddress)szName >= 0x10000 && !strcmp(szName, "GetSystemTimePreciseAsFileTime"))
         return NULL;
-    if ((DWORD)szName >= 0x10000 && !strcmp(szName, "TaskDialogIndirect"))      /* SDL then shows its boxes through the function below */
+    if ((tdxAddress)szName >= 0x10000 && !strcmp(szName, "TaskDialogIndirect"))      /* SDL then shows its boxes through the function below */
         return NULL;
     return GetProcAddress(hModule, szName);
 }
@@ -532,7 +568,7 @@ static void fn_vTrace(const char *szFormat, ...)
     if (gs_lFrame + 1 == gs_lStackFrame && ++gs_lStackCall >= gs_lStackFirst && gs_lStackCall < gs_lStackFirst + 3)
     {
         fn_vLog("call %ld %s", gs_lStackCall, sz);
-        fn_vLogStack((DWORD *)&szFormat);
+        fn_vLogStack((void *)&szFormat);
     }
 }
 
@@ -830,7 +866,7 @@ static void fn_vCountPicture(void)
     gs_lFrame++;
     gs_i64Clock += 166667;
     fn_vStageEvents();
-    if (gs_dwWatch && gs_lTraceFirst > 0 && gs_lFrame + 1 >= gs_lTraceFirst && !gs_bWatching)
+    if (gs_xWatch && gs_lTraceFirst > 0 && gs_lFrame + 1 >= gs_lTraceFirst && !gs_bWatching)
         RaiseException(WATCH_NOW, 0, 0, NULL);
     if (gs_pFrames)
     {
@@ -1122,16 +1158,22 @@ static HANDLE WINAPI h_CreateFileA(const char *szName, DWORD dwAccess, DWORD b, 
 /* the port has no Bink and does not ask Windows for keys: R3_VIDEO=ADDRESS,ADDRESS are its functions for the same, replaced here */
 static int h_iGetNbPicturesDue(void) { return 1; }
 static BYTE h_bIsKeyDown(BYTE ucKey) { return gs_bSkip && ucKey == 0x39; }      /* the space bar */
-static void fn_vJump(DWORD dwFrom, void *pvTo)
+static void fn_vJump(tdxAddress xFrom, void *pvTo)
 {
-    BYTE *p = (BYTE *)dwFrom;
+    BYTE *p = (BYTE *)xFrom;
     DWORD dwOld;
 
     if (!p)
         return;
-    VirtualProtect(p, 5, PAGE_EXECUTE_READWRITE, &dwOld);
+    VirtualProtect(p, 16, PAGE_EXECUTE_READWRITE, &dwOld);
+#ifdef _WIN64
+    p[0] = 0xFF, p[1] = 0x25;       /* jmp to the address behind it; functions begin every 16 bytes */
+    *(DWORD *)(p + 2) = 0;
+    *(void **)(p + 6) = pvTo;
+#else
     p[0] = 0xE9;
-    *(DWORD *)(p + 1) = (DWORD)pvTo - dwFrom - 5;
+    *(DWORD *)(p + 1) = (DWORD)pvTo - xFrom - 5;
+#endif
 }
 
 static void (WINAPI *o_ExitProcess)(UINT);
@@ -1173,16 +1215,16 @@ static void fn_vInstall(void)
     void *(WINAPI *pfnAdd)(ULONG, void *) = (void *(WINAPI *)(ULONG, void *))GetProcAddress(GetModuleHandleA("kernel32"), "AddVectoredExceptionHandler");
     int i, n = 0;
 
-    gs_dwTextLow = (DWORD)pBase + pSection->VirtualAddress;
-    gs_dwTextHigh = gs_dwTextLow + pSection->Misc.VirtualSize;
+    gs_xTextLow = (tdxAddress)pBase + pSection->VirtualAddress;
+    gs_xTextHigh = gs_xTextLow + pSection->Misc.VirtualSize;
     for (; pImport->Name; pImport++)
     {
-        DWORD *pName = (DWORD *)(pBase + (pImport->OriginalFirstThunk ? pImport->OriginalFirstThunk : pImport->FirstThunk));
+        tdxAddress *pName = (tdxAddress *)(pBase + (pImport->OriginalFirstThunk ? pImport->OriginalFirstThunk : pImport->FirstThunk));
         void **p_pvSlot = (void **)(pBase + pImport->FirstThunk);
 
         for (; *pName; pName++, p_pvSlot++)
         {
-            if (*pName & 0x80000000)
+            if (*pName >> (sizeof(tdxAddress) * 8 - 1))
                 continue;
             for (i = 0; i < sizeof(gs_a_stHook) / sizeof(gs_a_stHook[0]); i++)
                 if (!strcmp((char *)pBase + *pName + 2, gs_a_stHook[i].szName))
@@ -1199,21 +1241,21 @@ static void fn_vInstall(void)
         pfnAdd(1, fn_lFault);
     if (gs_bVirtual)        /* the processor's counter: a breakpoint in its place, answered in fn_lFault */
     {
-        BYTE *pCode = (BYTE *)gs_dwTextLow;
+        BYTE *pCode = (BYTE *)gs_xTextLow;
         DWORD dwOld;
 
-        VirtualProtect(pCode, gs_dwTextHigh - gs_dwTextLow, PAGE_EXECUTE_READWRITE, &dwOld);
-        /* the same two bytes also occur inside addresses; behind the instruction eax is stored, edx popped, edi or edx pushed.
+        VirtualProtect(pCode, (SIZE_T)(gs_xTextHigh - gs_xTextLow), PAGE_EXECUTE_READWRITE, &dwOld);
+        /* the same two bytes also occur inside addresses; behind the instruction eax is stored, edx popped, edi or edx pushed; with 64 bits rdx is shifted.
            The log says how many were found: 3 in retail and in the port */
-        for (; pCode < (BYTE *)gs_dwTextHigh - 3; pCode++)
-            if (pCode[0] == 0x0F && pCode[1] == 0x31 && (pCode[2] == 0x89 || pCode[2] == 0x5A || pCode[2] == 0x57 || pCode[2] == 0x52) && gs_iRdtsc < 8)
+        for (; pCode < (BYTE *)gs_xTextHigh - 5; pCode++)
+            if (pCode[0] == 0x0F && pCode[1] == 0x31 && (pCode[2] == 0x89 || (pCode[2] == 0x48 && pCode[3] == 0xC1 && pCode[4] == 0xE2) || pCode[2] == 0x5A || pCode[2] == 0x57 || pCode[2] == 0x52) && gs_iRdtsc < 8)
             {
                 gs_a_pRdtsc[gs_iRdtsc++] = pCode;
                 pCode[0] = 0xCC;
                 pCode[1] = 0x90;
             }
     }
-    fn_vLog("%d imports and %d rdtsc replaced, code %08lx-%08lx", n, gs_iRdtsc, gs_dwTextLow, gs_dwTextHigh);
+    fn_vLog("%d imports and %d rdtsc replaced, code " F "-" F, n, gs_iRdtsc, M_Shown(gs_xTextLow), M_Shown(gs_xTextHigh));
 }
 
 BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, void *pvUnused)
@@ -1225,6 +1267,9 @@ BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, void *pvUnused)
     {
         InitializeCriticalSection(&gs_stLock);
         gs_dwStart = GetTickCount();
+#ifdef _WIN64
+        gs_xMoved = (tdxAddress)GetModuleHandleA(NULL) - C_xLinkedFor;
+#endif
         GetModuleFileNameA(NULL, gs_szFolder, MAX_PATH);
         strcpy(gs_szProgram, gs_szFolder);
         *strrchr(gs_szProgram, '.') = 0;
@@ -1232,10 +1277,10 @@ BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, void *pvUnused)
         if (GetEnvironmentVariableA("R3_SHOTS", szValue, sizeof(szValue)))
             gs_lShotEvery = atol(szValue);
         if (GetEnvironmentVariableA("R3_WATCH", szValue, sizeof(szValue)))
-            gs_dwWatch = strtoul(szValue, NULL, 16);
+            fn_iReadAddresses(szValue, &gs_xWatch, 1);
         if (GetEnvironmentVariableA("R3_CALLS", szValue, sizeof(szValue)))
         {
-            sscanf(szValue, "%lx,%lx,%lx", &gs_a_dwCalled[0], &gs_a_dwCalled[1], &gs_a_dwCalled[2]);
+            fn_iReadAddresses(szValue, gs_a_xCalled, 3);
             sprintf(szPath, "%s.calls", gs_szProgram);
             gs_pCalls = fopen(szPath, "w");
         }
@@ -1278,32 +1323,87 @@ BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, void *pvUnused)
         if (GetEnvironmentVariableA("R3_LEVEL", szValue, sizeof(szValue)))      /* ADDRESS:NAME, the first level of a new game */
         {
             static char gs_szLevel[64];
+            tdxAddress xNames = 0;
 
             strcpy(gs_szLevel, strchr(szValue, ':') + 1);
-            fn_vLog("level %s instead of %s", gs_szLevel, ((char **)strtoul(szValue, NULL, 16))[1]);
-            ((char **)strtoul(szValue, NULL, 16))[1] = gs_szLevel;
+            fn_iReadAddresses(szValue, &xNames, 1);
+            fn_vLog("level %s instead of %s", gs_szLevel, ((char **)xNames)[1]);
+            ((char **)xNames)[1] = gs_szLevel;
         }
         if (GetEnvironmentVariableA("R3_VIDEO", szValue, sizeof(szValue)))
         {
-            DWORD dwDue = 0, dwKey = 0;
+            tdxAddress a_x[4] = { 0, 0, 0, 0 };
 
-            sscanf(szValue, "%lx,%lx,%lx,%lx", &dwDue, &dwKey, (DWORD *)&gs_pfnGetShown, (DWORD *)&gs_pfnFreePicture);
+            fn_iReadAddresses(szValue, a_x, 4);
+            *(tdxAddress *)&gs_pfnGetShown = a_x[2];
+            *(tdxAddress *)&gs_pfnFreePicture = a_x[3];
             if (gs_bVirtual)
-                fn_vJump(dwDue, h_iGetNbPicturesDue);
+                fn_vJump(a_x[0], h_iGetNbPicturesDue);
             if (!gs_bVisible)
-                fn_vJump(dwKey, h_bIsKeyDown);
+                fn_vJump(a_x[1], h_bIsKeyDown);
         }
         fn_vInstall();
         if (GetEnvironmentVariableA("R3_WHERE", szValue, sizeof(szValue)))
         {
             DWORD dwId;
-            CloseHandle(CreateRemoteThread(GetCurrentProcess(), NULL, 0, fn_dwWhere, (void *)atol(szValue), 0, &dwId));     /* AddressSanitizer's CreateThread waits for the thread, which cannot start in here */
+            CloseHandle(CreateRemoteThread(GetCurrentProcess(), NULL, 0, fn_dwWhere, (void *)(tdxAddress)atol(szValue), 0, &dwId));     /* AddressSanitizer's CreateThread waits for the thread, which cannot start in here */
         }
     }
     return TRUE;
 }
 
 #else
+
+/* R3_DEBUG: an end the program itself cannot see (damaged stack, abort) is printed with the addresses on the stack */
+static void fn_vDebug(HANDLE hProcess, DWORD dwSeconds)
+{
+    DWORD dwEnd = GetTickCount() + dwSeconds * 1000;
+    DEBUG_EVENT e;
+
+    while ((int)(dwEnd - GetTickCount()) > 0)
+    {
+        DWORD dwAnswer = DBG_CONTINUE;
+
+        if (!WaitForDebugEvent(&e, 1000))
+            continue;
+        if (e.dwDebugEventCode == EXIT_PROCESS_DEBUG_EVENT)
+        {
+            ContinueDebugEvent(e.dwProcessId, e.dwThreadId, DBG_CONTINUE);
+            return;
+        }
+        if (e.dwDebugEventCode == CREATE_PROCESS_DEBUG_EVENT)
+        {
+#ifdef _WIN64
+            gs_xMoved = (tdxAddress)e.u.CreateProcessInfo.lpBaseOfImage - C_xLinkedFor;
+#endif
+        }
+        if (e.dwDebugEventCode == EXCEPTION_DEBUG_EVENT && e.u.Exception.ExceptionRecord.ExceptionCode != EXCEPTION_BREAKPOINT)
+        {
+            dwAnswer = DBG_EXCEPTION_NOT_HANDLED;
+            if (!e.u.Exception.dwFirstChance || e.u.Exception.ExceptionRecord.ExceptionCode == 0xC0000409)
+            {
+                HANDLE (WINAPI *pfnOpen)(DWORD, BOOL, DWORD) = (HANDLE (WINAPI *)(DWORD, BOOL, DWORD))GetProcAddress(GetModuleHandleA("kernel32"), "OpenThread");
+                HANDLE hThread = pfnOpen(THREAD_ALL_ACCESS, FALSE, e.dwThreadId);
+                tdxAddress a_x[512];
+                SIZE_T dwDone = 0;
+                CONTEXT c;
+                int i;
+
+                c.ContextFlags = CONTEXT_CONTROL;
+                GetThreadContext(hThread, &c);
+                memset(a_x, 0, sizeof(a_x));
+                ReadProcessMemory(hProcess, (void *)c.M_Reg(sp), a_x, sizeof(a_x), &dwDone);
+                printf("STOPPED %08lx parameter %lx stack " F, e.u.Exception.ExceptionRecord.ExceptionCode, (DWORD)e.u.Exception.ExceptionRecord.ExceptionInformation[0], M_Shown(c.M_Reg(ip)));
+                for (i = 0; i < 512; i++)
+                    if (M_Shown(a_x[i]) >= (sizeof(void *) == 8 ? 0x140001000 : 0x401000) && M_Shown(a_x[i]) < (sizeof(void *) == 8 ? 0x140600000 : 0xA00000))
+                        printf(" " F, M_Shown(a_x[i]));
+                printf("\n");
+                fflush(stdout);
+            }
+        }
+        ContinueDebugEvent(e.dwProcessId, e.dwThreadId, dwAnswer);
+    }
+}
 
 int main(int argc, char **argv)
 {
@@ -1312,7 +1412,8 @@ int main(int argc, char **argv)
     char szCommand[MAX_PATH + 4], szFolder[MAX_PATH];
     HANDLE hThread;
     void *pvRemote;
-    DWORD dwDone, dwCode;
+    DWORD dwCode, dwId;
+    SIZE_T dwDone;
 
     if (argc < 4)
         return 2;
@@ -1323,18 +1424,18 @@ int main(int argc, char **argv)
     *strrchr(szFolder, '\\') = 0;
     if (getenv("R3_HOME"))
         strcpy(szFolder, getenv("R3_HOME"));
-    if (!CreateProcessA(argv[3], szCommand, NULL, NULL, FALSE, CREATE_SUSPENDED | IDLE_PRIORITY_CLASS, NULL, szFolder, &stStart, &stProcess))
+    if (!CreateProcessA(argv[3], szCommand, NULL, NULL, FALSE, CREATE_SUSPENDED | IDLE_PRIORITY_CLASS | (getenv("R3_DEBUG") ? DEBUG_ONLY_THIS_PROCESS : 0), NULL, szFolder, &stStart, &stProcess))
     {
         printf("does not start: %lu\n", GetLastError());
         return 2;
     }
     pvRemote = VirtualAllocEx(stProcess.hProcess, NULL, MAX_PATH, MEM_COMMIT, PAGE_READWRITE);
     WriteProcessMemory(stProcess.hProcess, pvRemote, argv[2], strlen(argv[2]) + 1, &dwDone);
-    if (getenv("R3_SANITIZER"))     /* its start hangs in a foreign thread: the main thread loads run.dll, before the program begins */
-        dwCode = QueueUserAPC((void *)GetProcAddress(GetModuleHandleA("kernel32"), "LoadLibraryA"), stProcess.hThread, (DWORD)pvRemote);
+    if (getenv("R3_SANITIZER") || getenv("R3_DEBUG"))     /* its start hangs in a foreign thread: the main thread loads run.dll, before the program begins */
+        dwCode = QueueUserAPC((void *)GetProcAddress(GetModuleHandleA("kernel32"), "LoadLibraryA"), stProcess.hThread, (tdxAddress)pvRemote);
     else
     {
-        hThread = CreateRemoteThread(stProcess.hProcess, NULL, 0, (LPTHREAD_START_ROUTINE)GetProcAddress(GetModuleHandleA("kernel32"), "LoadLibraryA"), pvRemote, 0, &dwDone);
+        hThread = CreateRemoteThread(stProcess.hProcess, NULL, 0, (LPTHREAD_START_ROUTINE)GetProcAddress(GetModuleHandleA("kernel32"), "LoadLibraryA"), pvRemote, 0, &dwId);
         WaitForSingleObject(hThread, 20000);
         GetExitCodeThread(hThread, &dwCode);
     }
@@ -1346,25 +1447,36 @@ int main(int argc, char **argv)
     }
     if (getenv("R3_WATCH") || getenv("R3_CALLS"))
     {
+        tdxAddress a_x[3] = { 0, 0, 0 };
         CONTEXT c;
 
+#ifdef _WIN64
+        c.ContextFlags = CONTEXT_INTEGER;
+        GetThreadContext(stProcess.hThread, &c);                /* before it runs rdx points to its PEB, where it stands is 16 bytes further */
+        ReadProcessMemory(stProcess.hProcess, (void *)(c.Rdx + 16), &gs_xMoved, sizeof(gs_xMoved), &dwDone);
+        gs_xMoved -= C_xLinkedFor;
+#endif
         c.ContextFlags = CONTEXT_DEBUG_REGISTERS;
         GetThreadContext(stProcess.hThread, &c);
         c.Dr7 = 0;
         if (getenv("R3_WATCH") && !getenv("R3_TRACE"))     /* else from the first traced picture on */
         {
-            c.Dr0 = strtoul(getenv("R3_WATCH"), NULL, 16);
+            fn_iReadAddresses(getenv("R3_WATCH"), a_x, 1);
+            c.Dr0 = a_x[0];
             c.Dr7 |= 0x000D0001;                            /* four bytes, writes */
         }
         if (getenv("R3_CALLS"))
         {
-            int n = sscanf(getenv("R3_CALLS"), "%lx,%lx,%lx", &c.Dr1, &c.Dr2, &c.Dr3);
+            int n = fn_iReadAddresses(getenv("R3_CALLS"), a_x, 3);
 
+            c.Dr1 = a_x[0], c.Dr2 = a_x[1], c.Dr3 = a_x[2];
             c.Dr7 |= n == 3 ? 0x54 : n == 2 ? 0x14 : 0x04;  /* the instructions there */
         }
         SetThreadContext(stProcess.hThread, &c);
     }
     ResumeThread(stProcess.hThread);
+    if (getenv("R3_DEBUG"))
+        fn_vDebug(stProcess.hProcess, atol(argv[1]));
     if (WaitForSingleObject(stProcess.hProcess, atol(argv[1]) * 1000) == WAIT_TIMEOUT)
     {
         TerminateProcess(stProcess.hProcess, 0);

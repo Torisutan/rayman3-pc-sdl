@@ -48,6 +48,9 @@ def play(program, game, folder, level, renderer="OpenGL3", pictures="1000", ever
         with open(conf, "w") as f:
             f.write('pcm_type.paced { lib "%s" }\npcm.!default { type plug slave.pcm { type paced folder "%s" } }\nctl.!default { type null }\n' % (paced, folder))
         env.update(ALSA_CONFIG_PATH=conf, SDL_AUDIO_DRIVER="alsa")
+    if b"__asan_init" in open(program, "rb").read():        # AddressSanitizer must come first; it goes on after an error, its reports are in out.txt
+        library = subprocess.run(["gcc", "-print-file-name=libasan.so"], capture_output=True, text=True).stdout.strip() + ":" + library
+        env.setdefault("ASAN_OPTIONS", "halt_on_error=0:detect_leaks=0")
     command = ["env", "LD_PRELOAD=" + library, program]
     if os.environ.get("R3_GDB"):
         command = ["gdb", "-batch", "-ex", "set print thread-events off", "-ex", "set env LD_PRELOAD " + library, "-ex", "set startup-with-shell off", "-ex", "run", "-ex", "bt 16", "-ex", "info registers", "-ex", "x/6i $pc", program]

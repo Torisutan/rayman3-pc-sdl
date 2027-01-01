@@ -190,7 +190,8 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
 - [ ] then aarch64 on a small ARM machine
 - [x] level loader that widens the 32-bit data, tried in the 32-bit program: [WIDE.md](WIDE.md)
 - [x] Linux x86_64: all 61 levels equal to the 32-bit program ([WIDE.md](WIDE.md), step 4)
-- [ ] Windows x64
+- [x] Windows x64: all 61 levels equal to the 32-bit program (2027-01-01)
+- [ ] 64-bit downloads
 
 ### Phase 5: player features
 - [x] zip for Windows (2027-01-01): `tools/win/package.py`; not published yet

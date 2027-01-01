@@ -1,6 +1,6 @@
 """build.py [NAME] [-DOPTION=VALUE ...] : the port with the current MSVC and CMake -> build/NAME/Rayman3.exe (NAME: msvc)
 
-A NAME that starts with "clang" is built with the clang-cl that comes with Visual Studio.
+A NAME that starts with "clang" is built with the clang-cl that comes with Visual Studio, one that starts with "x64" with 64 bits.
 
 On Linux: the 32-bit Linux program with gcc -> build/NAME/Rayman3 (NAME: linux), FFmpeg first if it is not there yet. Needs cmake, ninja, glslc,
 gcc-multilib, g++-multilib, libsdl3-dev:i386, libjpeg-turbo8-dev:i386 (elsewhere the 32-bit libjpeg) and the headers of Vulkan.
@@ -24,34 +24,36 @@ LOCAL = json.load(open(os.path.join(ROOT, "local.json"))) if sys.platform == "wi
 VSWHERE = "C:/Program Files (x86)/Microsoft Visual Studio/Installer/vswhere.exe"
 
 
-def environment():
-    """what an x86 prompt of the newest Visual Studio has"""
+def environment(bits=32):
+    """what an x86 or x64 prompt of the newest Visual Studio has"""
     vs = subprocess.run([VSWHERE, "-latest", "-products", "*", "-property", "installationPath"], capture_output=True, text=True, check=True).stdout.strip()
-    out = subprocess.run('"%s\\VC\\Auxiliary\\Build\\vcvars32.bat" >nul 2>nul && set' % vs, shell=True, capture_output=True, text=True, errors="replace").stdout
+    out = subprocess.run('"%s\\VC\\Auxiliary\\Build\\vcvars%d.bat" >nul 2>nul && set' % (vs, bits), shell=True, capture_output=True, text=True, errors="replace").stdout
     return dict(line.split("=", 1) for line in out.splitlines() if "=" in line)
 
 
-def libraries(env):
-    """what vcpkg.json asks for -> build/vcpkg/x86-windows-static; again when that file or a port changes"""
-    done, wanted = os.path.join(ROOT, "build", "vcpkg", "done.json"), "".join(open(os.path.join(ROOT, *x)).read() for x in (("vcpkg.json",), ("ports", "ffmpeg", "portfile.cmake"), ("ports", "ffmpeg", "vcpkg.json")))
+def libraries(env, bits=32):
+    """what vcpkg.json asks for -> build/vcpkg/x86-windows-static or build/vcpkg64/x64-windows-static; again when that file or a port changes"""
+    root, triplet = ("vcpkg", "x86-windows-static") if bits == 32 else ("vcpkg64", "x64-windows-static")
+    done, wanted = os.path.join(ROOT, "build", root, "done.json"), "".join(open(os.path.join(ROOT, *x)).read() for x in (("vcpkg.json",), ("ports", "ffmpeg", "portfile.cmake"), ("ports", "ffmpeg", "vcpkg.json")))
     if not os.path.exists(done) or open(done).read() != wanted:
-        p = subprocess.run([os.path.join(env["VSINSTALLDIR"], "VC", "vcpkg", "vcpkg.exe"), "install", "--triplet", "x86-windows-static", "--x-install-root=build/vcpkg"],
+        p = subprocess.run([os.path.join(env["VSINSTALLDIR"], "VC", "vcpkg", "vcpkg.exe"), "install", "--triplet", triplet, "--x-install-root=build/" + root],
                            cwd=ROOT, env=env, capture_output=True, text=True, errors="replace")
         if p.returncode:
             sys.exit(p.stdout[-3000:] + p.stderr)
         open(done, "w").write(wanted)
-    return os.path.join(ROOT, "build", "vcpkg", "x86-windows-static").replace("\\", "/")
+    return os.path.join(ROOT, "build", root, triplet).replace("\\", "/")
 
 
 def build(name="msvc", options=()):
     """(exit code, output)"""
-    env, folder = environment(), os.path.join(ROOT, "build", name)
+    bits = 64 if name.startswith("x64") else 32
+    env, folder = environment(bits), os.path.join(ROOT, "build", name)
     os.environ["PATH"] = next(v for k, v in env.items() if k.upper() == "PATH")
     if name.startswith("clang"):
         clang = os.path.join(env["VSINSTALLDIR"], "VC", "Tools", "Llvm", "x64", "bin", "clang-cl.exe").replace("\\", "/")
         options = ["-DCMAKE_%s_COMPILER%s" % (x, y) for x in ("C", "CXX") for y in ("=" + clang, "_TARGET=i686-pc-windows-msvc")] + list(options)
     text = ""
-    for command in (["cmake", "-G", "Ninja", "-S", ROOT, "-B", folder, "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_PREFIX_PATH=" + libraries(env), "-DR3_DX8=" + LOCAL.get("dx8", ""), "-DR3_D3DX81=" + LOCAL.get("d3dx81", ""), *options],
+    for command in (["cmake", "-G", "Ninja", "-S", ROOT, "-B", folder, "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_PREFIX_PATH=" + libraries(env, bits), "-DR3_DX8=" + (LOCAL.get("dx8", "") if bits == 32 else ""), "-DR3_D3DX81=" + (LOCAL.get("d3dx81", "") if bits == 32 else ""), *options],
                     ["cmake", "--build", folder, "-j", os.environ.get("R3_JOBS", "6"), "--", "-k", "0"]):
         p = subprocess.run(command, env=env, capture_output=True, text=True, errors="replace")
         text += p.stdout + p.stderr

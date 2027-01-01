@@ -33,8 +33,8 @@ struct tdstNodeInterpret_* fn_p_stIsTypePlaying(struct HIE_tdstSuperObject_* p_S
 
 struct tdstNodeInterpret_* fn_p_stIsEventValid(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree, int * p_lValue)
 {
-    int st_Param[4];
-    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, (struct tdstGetSetParam_*)st_Param);
-    *p_lValue = st_Param[0] ? 1 : 0;
+    struct tdstGetSetParam_ st_Param;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);
+    *p_lValue = M_GetSetParam_xWideValue(&st_Param) ? 1 : 0;
     return p_stTree;
 }

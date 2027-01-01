@@ -5,7 +5,7 @@ Processor Pack, the retail `Rayman3.exe` (GOG) and a clone of the decompilation.
 
 | Command | Purpose |
 |---|---|
-| `python -I tools/build.py [NAME] ["-DR3_OPTIMIZE=..."]` | the port with the current MSVC and CMake: `build/NAME/Rayman3.exe` (default `msvc`; a NAME starting with `clang` uses clang); the Vulkan renderer needs the Vulkan SDK |
+| `python -I tools/build.py [NAME] ["-DR3_OPTIMIZE=..."]` | the port with the current MSVC and CMake: `build/NAME/Rayman3.exe` (default `msvc`; a NAME starting with `clang` uses clang, one starting with `x64` makes the 64-bit program); the Vulkan renderer needs the Vulkan SDK |
 | `python -I tools/ref/link.py` | builds the import with the original compiler, lists what is undefined |
 | `python -I tools/ref/missing.py DECOMP [SIBLING]` | sorts that list by cause |
 | `python -I tools/ref/symbols.py` | retail address of every symbol, read from the byte-exact functions |
@@ -15,7 +15,7 @@ Processor Pack, the retail `Rayman3.exe` (GOG) and a clone of the decompilation.
 | `python -I tools/trim.py --full` | counts what is left of the decompilation, updates LOOP.md; no count may rise |
 | `python -I tools/headers.py` | declarations in `.c` files that belong into headers; `--write` moves them |
 | `python tools/ref/both.py PICTURES [twice]` | our build and retail side by side, or ours twice: the first picture whose Direct3D calls differ |
-| `python tools/ref/run.py [retail] SECONDS SHOTS` | run our build with the original's compiler, or retail, hidden: log and pictures |
+| `python tools/ref/run.py [retail] SECONDS SHOTS` | run our build with the original's compiler, or retail, hidden: log and pictures; with `msvc` the port, 32 or 64 bits (`R3_PORT=x64`), `msvc1`, `msvc2`, ... several at once; `R3_DEBUG=1` shows where a program ended that could not say so itself |
 | `python -I tools/ref/sizes.py` | variables with less room than in retail |
 | `python -I tools/ref/calls.py FUNCTION` | every call of a function in the retail program |
 | `python -I tools/names.py` | proper names for generic ones, from `docs/NAMES.tsv` |
@@ -31,7 +31,7 @@ Processor Pack, the retail `Rayman3.exe` (GOG) and a clone of the decompilation.
 | `python -I tools/ref/angles.py` | which sines and arcs retail rounds at once, and what our source does |
 | `python -I tools/ref/levels.py` | the same for the start of every level, also with `msvc` |
 | `python3 -I tools/ref/wine.py` | the same on Linux with Wine, several levels at a time; `wine.py pack` on Windows collects what it needs; 60 pictures a second, as the sounds decide what the game does next (`R3_FAST=1`: without that, only for a first look; `R3_PACE=12`: 12 a second, where the computer does not manage 60) |
-| `python3 -I tools/ref/lnxrun.py PROGRAM GAME FOLDER LEVEL` | on Linux: a level of the Linux program with the clock and keys of `wine.py`, pictures as files; with `R3_SOUND` the sound, too, for `tools/soundcmp.py` and `tools/soundlag.py` |
+| `python3 -I tools/ref/lnxrun.py PROGRAM GAME FOLDER LEVEL` | on Linux: a level of the Linux program with the clock and keys of `wine.py`, pictures as files; with `R3_SOUND` the sound, too, for `tools/soundcmp.py` and `tools/soundlag.py`; a program built with `-fsanitize=address` goes on after an error, the reports are in `out.txt` |
 | `python3 -I tools/lnxmath.py` | on Linux: the arithmetic of the Linux program against the results `mathtest.py` got from retail on Windows |
 | `python -I tools/ref/order.py` | formulas whose terms the port calculates in another order than retail |
 | `python -I tools/reciprocal.py` | divisions by a constant, which retail does as a multiplication |

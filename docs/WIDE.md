@@ -55,7 +55,10 @@ knows their layout for both sizes. So, if step 1 holds: one loader for all, with
      (`SND/sndprogref.hpp`); the handle of no material is extended with its sign; and written-out sizes and offsets became types and members. The last
      kind crashed the collision of spheres and boxes (`COL/CollElts.c`), and morphed figures stood in a wrong pose, because `MOR/specif/morph.c` copied the data
      of the bones with the size of a cone, which is the same 12 bytes in 32 bits only.
-   - [ ] Windows x64: every file compiles without an error or a pointer warning
+   - [x] **Windows x64** (2027-01-01, `tools/build.py x64`, without the Direct3D 8 renderer): all 61 levels, 1000 pictures each, and the session `moves`, 1910, every 100th
+     compared on a real graphics card: no pixel differs from the 32-bit program with OpenGL, nor in the six runs with Vulkan. Not tried: its sound, playing by hand.
+     Visual C++'s check of the stack found what had gone unnoticed on Linux: four functions of the AI gave `fn_p_stEvalTree` an `int[4]` for a `tdstGetSetParam_`, which is larger
+     in 64 bits. AddressSanitizer on Linux x86_64 (61 levels, 600 pictures each) finds these and, now that they are fixed, nothing else.
    - [ ] aarch64
    The arithmetic is checked with `tools/mathtest.py` and `tools/lnxmath.py`
 

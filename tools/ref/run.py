@@ -6,7 +6,7 @@ It is muted, and videos are skipped.
 R3_WATCH=a variable or an address: every write to it goes to the log.
 R3_LEVEL=a folder of GAMEDATABIN: a new game starts there.
 R3_RENDERER=OpenGL3 or Vulkan: the port draws with that driver, the graphics card is the real one.
-msvc: the port as tools/build.py made it in build/msvc; R3_PORT=NAME: in build/NAME.
+msvc: the port as tools/build.py made it in build/msvc; R3_PORT=NAME: in build/NAME. msvc1, msvc2, ...: the same under this name, to run several at once.
 SHOTS: a picture every so many frames, as PNG. Addresses in the log get the names of the functions."""
 import _winapi
 import bisect
@@ -25,6 +25,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import link as r  # noqa: E402
 import names as n  # noqa: E402
 import same  # noqa: E402
+sys.path.insert(0, os.path.join(r.ROOT, "tools"))
+import build as b  # noqa: E402
 
 RUN = os.path.join(r.REF, "run")
 INI = """[Rayman3]
@@ -72,13 +74,13 @@ def build():
     return exe
 
 
-def port(name="msvc"):
-    """RUN/msvc.exe and msvc.map: the port that tools/build.py made in build/NAME"""
+def port(name="msvc", which="msvc"):
+    """RUN/WHICH.exe and WHICH.map: the port that tools/build.py made in build/NAME"""
     for end in (".exe", ".map"):
-        shutil.copy2(os.path.join(r.ROOT, "build", name, "Rayman3" + end), os.path.join(RUN, "msvc" + end))
-    shutil.copy2(os.path.join(os.path.dirname(r.LOCAL["retail"]), "binkw32.dll"), RUN)
+        shutil.copy2(os.path.join(r.ROOT, "build", name, "Rayman3" + end), os.path.join(RUN, which + end))
     cache = open(os.path.join(r.ROOT, "build", name, "CMakeCache.txt"), encoding="utf-8").read()
     if "R3_SANITIZE:BOOL=ON" in cache:
+        shutil.copy2(os.path.join(os.path.dirname(r.LOCAL["retail"]), "binkw32.dll"), RUN)
         compiler = re.search(r"(?m)^CMAKE_LINKER:\w+=(.+)$", cache)[1]
         shutil.copy2(os.path.join(os.path.dirname(compiler), "clang_rt.asan_dynamic-i386.dll"), RUN)
         # Bink's own address is the one of AddressSanitizer's table
@@ -96,15 +98,24 @@ def aliases():
     return c[:-1] + "obj"
 
 
-def tools():
-    """run.exe and run.dll, built when run.c changed"""
-    c, out = os.path.join(r.ROOT, "tools", "ref", "run.c"), []
-    for name, flags in (("run.exe", []), ("run.dll", ["/LD", "/DRUN_DLL"])):
+def is64(exe):
+    """whether the program has 64 bits"""
+    with open(exe, "rb") as f:
+        head = f.read(4096)
+    return struct.unpack_from("<H", head, struct.unpack_from("<I", head, 60)[0] + 4)[0] == 0x8664
+
+
+def tools(bits=32):
+    """run.exe and run.dll, for 64 bits run64.exe and run64.dll, built when run.c changed"""
+    c, out, more = os.path.join(r.ROOT, "tools", "ref", "run.c"), [], "64" if bits == 64 else ""
+    for name, flags in (("run%s.exe" % more, []), ("run%s.dll" % more, ["/LD", "/DRUN_DLL"])):
         path = os.path.join(RUN, name)
         out.append(path)
         if not os.path.exists(path) or os.path.getmtime(path) < os.path.getmtime(c):
-            p = subprocess.run([os.path.join(r.BIN, "CL.EXE"), "/nologo", "/O2", *flags, "/Fo" + path + ".obj", "/Fe" + path, c, "user32.lib", "gdi32.lib"],
-                               env=r.ENV, capture_output=True, text=True, errors="replace")
+            env = b.environment(64) if bits == 64 else r.ENV
+            cl = shutil.which("cl.exe", path=next(v for k, v in env.items() if k.upper() == "PATH")) if bits == 64 else os.path.join(r.BIN, "CL.EXE")
+            p = subprocess.run([cl, "/nologo", "/O2", *flags, "/Fo" + path + ".obj", "/Fe" + path, c, "user32.lib", "gdi32.lib"],
+                               env=env, capture_output=True, text=True, errors="replace")
             if p.returncode:
                 sys.exit(p.stdout)
     return out
@@ -129,12 +140,12 @@ def folder():
 
 
 def png(bmp):
-    b = open(bmp, "rb").read()
-    w, h = struct.unpack_from("<ii", b, 18)
+    data = open(bmp, "rb").read()
+    w, h = struct.unpack_from("<ii", data, 18)
     h = -h
     raw = bytearray()
     for y in range(h):
-        line = b[54 + y * w * 4:54 + (y + 1) * w * 4]
+        line = data[54 + y * w * 4:54 + (y + 1) * w * 4]
         rgb = bytearray(w * 3)
         rgb[0::3], rgb[1::3], rgb[2::3] = line[2::4], line[1::4], line[0::4]
         raw += b"\0" + rgb
@@ -153,14 +164,15 @@ def addresses(retail, name="ours"):
         new = n.table()
         return sorted((int(x[0], 16), "_" + new.get(x[2][1:], x[2][1:]) if x[2][:1] == "_" else x[2]) for x in rows if re.fullmatch(r"(0x)?[0-9a-f]{8}", x[0]))
     text = open(os.path.join(RUN, name + ".map"), errors="replace").read()
-    return sorted((int(a, 16), s) for s, a in re.findall(r"(?m)^ 000[1-5]:[0-9a-f]{8}\s+(\S+)\s+([0-9a-f]{8}) ", text))
+    return sorted((int(a, 16), s) for s, a in re.findall(r"(?m)^ 000[1-5]:[0-9a-f]{8}\s+(\S+)\s+([0-9a-f]{8}|[0-9a-f]{16}) ", text))
 
 
 def video(which):
     """what run.c replaces in the port instead of Bink's functions: "ADDRESS,ADDRESS", nothing for the other programs"""
     table = {s: a for a, s in reversed(addresses(which == "Rayman3", which))}
-    names = ("_VID_fn_iGetNbPicturesDue", "_INO_fn_bIsKeyDown", "_GLI_VK_fn_p_stGetShownPicture", "_GLI_fn_vFreePicture")
-    return ",".join("%08x" % table[x] for x in names if x in table) if names[0] in table else ""
+    names = ("VID_fn_iGetNbPicturesDue", "INO_fn_bIsKeyDown", "GLI_VK_fn_p_stGetShownPicture", "GLI_fn_vFreePicture")
+    found = [table.get("_" + x) or table.get(x) for x in names]         # without the line in front: 64 bits
+    return ",".join("%08x" % x for x in found if x) if found[0] else ""
 
 
 def home(name):
@@ -183,16 +195,16 @@ def home(name):
 
 def main():
     args = sys.argv[1:]
-    which = next((x for x in args if x in ("ours", "again", "msvc", "Rayman3")), "Rayman3" if "retail" in args else "ours")
+    which = next((x for x in args if x in ("ours", "again", "Rayman3") or re.fullmatch(r"msvc\d*", x)), "Rayman3" if "retail" in args else "ours")
     retail = which == "Rayman3"
     numbers = [x for x in args if x.isdigit()] + ["20", "0"][len([x for x in args if x.isdigit()]):]
     folder()
-    launcher, dll = tools()
-    if which == "msvc":     # never an older copy; the same one stays, another program may be using the folder
-        made, there = os.path.join(r.ROOT, "build", os.environ.get("R3_PORT", "msvc"), "Rayman3.exe"), os.path.join(RUN, "msvc.exe")
+    if which[:4] == "msvc":     # never an older copy; the same one stays, another program may be using the folder
+        made, there = os.path.join(r.ROOT, "build", os.environ.get("R3_PORT", "msvc"), "Rayman3.exe"), os.path.join(RUN, which + ".exe")
         if not os.path.exists(there) or not filecmp.cmp(made, there, shallow=False):
-            port(os.environ.get("R3_PORT", "msvc"))
+            port(os.environ.get("R3_PORT", "msvc"), which)
     exe = build() if which == "ours" and "again" not in args and not os.environ.get("R3_FRAMES") else os.path.join(RUN, which + ".exe")
+    launcher, dll = tools(64 if is64(exe) else 32)
     base = os.path.basename(exe)[:-4]
     for f in os.listdir(RUN):
         if f == base + ".log" or f.startswith(base + ".asan") or re.fullmatch(base + r"_\d+\.(bmp|png)", f):
@@ -201,7 +213,7 @@ def main():
         what = os.environ.get(option)
         if what:
             table = {s: a for a, s in reversed(addresses(retail, which))}
-            os.environ[option] = ",".join(x if re.fullmatch("[0-9a-f]{8}", x) else "%08x" % (table.get("_" + x) or table[x]) for x in what.split(","))
+            os.environ[option] = ",".join(x if re.fullmatch("[0-9a-f]{8,9}", x) else "%08x" % (table.get("_" + x) or table[x]) for x in what.split(","))
     if os.environ.get("R3_LEVEL"):
         os.environ["R3_LEVEL"] = "%08x:%s" % (next(a for a, s in addresses(retail, which) if s in ("g_aMapName", "_g_aMapName")), os.environ["R3_LEVEL"])
     os.environ["R3_VIDEO"] = video(which)
@@ -219,16 +231,16 @@ def main():
         a = int(m[0], 16)
         i = bisect.bisect_right(keys, a) - 1
         return m[0] if i < 0 or a - keys[i] > 0x8000 else "%s+%x" % (table[i][1], a - keys[i])
-    text = "\n".join(re.sub(r"\b00[4-7][0-9a-f]{5}\b", named, x) if re.search(r" (FAULT|WATCH|stack)\b", x) else x for x in text.splitlines())
+    text = "\n".join(re.sub(r"\b(?:00[4-7]|140)[0-9a-f]{5,6}\b", named, x) if re.search(r" (FAULT|WATCH|stack)\b", x) else x for x in text.splitlines())
     open(log, "w").write(text + "\n")
     if os.environ.get("R3_CALLS"):
         calls = os.path.join(RUN, base + ".calls")
         text = open(calls).read()
-        open(calls, "w").write(re.sub(r"\b00[4-7][0-9a-f]{5}\b", named, text))
+        open(calls, "w").write(re.sub(r"\b(?:00[4-7]|140)[0-9a-f]{5,6}\b", named, text))
     for f in sorted(os.listdir(RUN)):
         if re.fullmatch(base + r"_\d+\.bmp", f):
             png(os.path.join(RUN, f))
-    print(p.stdout.strip())
+    print(re.sub(r"\b(?:00[4-7]|140)[0-9a-f]{5,6}\b", named, p.stdout.strip()))
     for f in sorted(os.listdir(RUN)):
         if f.startswith(base + ".asan"):
             path = os.path.join(RUN, f)

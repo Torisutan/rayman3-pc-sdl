@@ -462,8 +462,8 @@ struct tdstNodeInterpret_* fn_p_stDynamProcedure(struct HIE_tdstSuperObject_* p_
 
 struct tdstNodeInterpret_* fn_p_stLogWindowProcedure(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    int stParam[4];
-    return fn_p_stEvalTree(p_SuperObjPerso, p_stTree, (struct tdstGetSetParam_*)stParam);
+    struct tdstGetSetParam_ stParam;
+    return fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
 }
 
 struct tdstNodeInterpret_ *fn_p_stHitPointsProcedure(struct HIE_tdstSuperObject_ *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree)
@@ -3691,13 +3691,13 @@ struct tdstNodeInterpret_* fn_p_stBulletTimeProc(struct HIE_tdstSuperObject_* p_
 
 struct tdstNodeInterpret_* fn_p_stDemoProc(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    int stParam[4];
+    struct tdstGetSetParam_ stParam;
     enum tdeProcedureId_ eProcedureId;
     eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
     if (eProcedureId != eProc_ExitFromDemo) {
         return p_stTree;
     }
-    return fn_p_stEvalTree(p_SuperObjPerso, p_stTree, (struct tdstGetSetParam_*)&stParam[0]);
+    return fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
 }
 
 struct tdstNodeInterpret_* fn_p_stSetCurrentValueAsInit(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
@@ -3790,8 +3790,8 @@ struct tdstNodeInterpret_* fn_p_stSFX_ActivateWaterCircles(struct HIE_tdstSuperO
 
 struct tdstNodeInterpret_* fn_p_stGcSetActiveMcSlot(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)
 {
-    int stParam[4];
-    return fn_p_stEvalTree(p_SuperObjPerso, p_stTree, (struct tdstGetSetParam_*)stParam);
+    struct tdstGetSetParam_ stParam;
+    return fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
 }
 
 struct tdstNodeInterpret_* fn_p_stGcResetToIpl(struct HIE_tdstSuperObject_* p_SuperObjPerso, struct tdstNodeInterpret_* p_stTree)

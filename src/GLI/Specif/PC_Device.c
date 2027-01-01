@@ -110,7 +110,7 @@ void GLI_vCreateDevice(int bFullScreen, unsigned int ulWidth, unsigned int ulHei
         exit(GAM_E_ExitNoDevice);
     }
     /* Direct3D 8 leaves the x87 at 24 bits, and the game has always counted like that: some functions of the C library still use it */
-#ifdef _WIN32
+#ifdef _M_IX86
     _controlfp(_PC_24, _MCW_PC);
 #endif
     GLI_vCreateDynamicBuffers();
