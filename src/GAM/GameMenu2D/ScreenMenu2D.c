@@ -14,8 +14,6 @@
 
 #define C_lMaxNbSizes 20
 
-typedef struct { int lWidth; int lHeight; } tdstScreenSize;
-
 /* the texts of the game have none of these; Latin 1, as its font */
 static const struct { const char *szLanguage, *szFullScreen, *szSize, *szRenderer; } gs_a_stTexts[] =
 {
@@ -26,16 +24,16 @@ static const struct { const char *szLanguage, *szFullScreen, *szSize, *szRendere
     { "Italian", "Schermo intero", "Dimensioni", "Renderer" }
 };
 
-static const tdstScreenSize gs_a_stCommonSizes[] =
+static const struct M2D_tdstScreenSize_ gs_a_stCommonSizes[] =
 {
     { 640, 480 }, { 800, 600 }, { 1024, 768 }, { 1280, 720 }, { 1280, 800 }, { 1280, 960 }, { 1600, 900 }, { 1600, 1200 },
     { 1920, 1080 }, { 1920, 1200 }, { 2560, 1080 }, { 2560, 1440 }, { 3440, 1440 }, { 3840, 2160 }
 };
 
-static tdstScreenSize gs_a_stSizes[C_lMaxNbSizes];
+static struct M2D_tdstScreenSize_ gs_a_stSizes[C_lMaxNbSizes];
 static int gs_lNbSizes, gs_lSize, gs_lSizeBefore;
 static ACP_tdxBool gs_bFullScreen;
-static tdstScreenSize gs_stDesktop;
+static struct M2D_tdstScreenSize_ gs_stDesktop;
 static const GLI_tdstDriver *gs_p_stDriver;
 static unsigned int gs_ulText;
 
@@ -110,7 +108,7 @@ void M2D_fn_vChangeScreenOption(int lDirection)
 
 void M2D_fn_vApplyScreenOptions(void)
 {
-    const tdstScreenSize *p_stSize = &gs_a_stSizes[gs_lSize];
+    const struct M2D_tdstScreenSize_ *p_stSize = &gs_a_stSizes[gs_lSize];
     ACP_tdxBool bNewMode = gs_lSize != gs_lSizeBefore || gs_bFullScreen != (GLI_fn_lIsFullScreenMode() != 0);
     char szMode[64];
 
