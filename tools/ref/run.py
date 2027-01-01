@@ -4,6 +4,7 @@ Builds the working tree (or takes the retail program), puts it beside a copy of 
 is only read) and starts it in a window that is never shown and never takes the focus, see run.c; R3_VISIBLE=1 shows it.
 It is muted, and videos are skipped.
 R3_WATCH=a variable or an address: every write to it goes to the log.
+R3_MODE="0 - 1280 x 720 x 32": that screen in place of 800 x 600, the port only.
 R3_LEVEL=a folder of GAMEDATABIN: a new game starts there.
 R3_RENDERER=OpenGL3 or Vulkan: the port draws with that driver, the graphics card is the real one.
 msvc: the port as tools/build.py made it in build/msvc; R3_PORT=NAME: in build/NAME. msvc1, msvc2, ...: the same under this name, to run several at once.
@@ -190,6 +191,10 @@ def home(name):
     user = os.path.join(path, "user")
     if os.path.isdir(user) and not os.environ.get("R3_SAVES"):
         shutil.rmtree(user)
+    if os.environ.get("R3_MODE") and not os.path.exists(os.path.join(user, "Ubi.ini")):
+        os.makedirs(user, exist_ok=True)
+        with open(os.path.join(RUN, "UbiSoft", "Ubi.ini")) as f, open(os.path.join(user, "Ubi.ini"), "w") as to:
+            to.write(re.sub("(?m)^Gli_Mode=.*$", "Gli_Mode=" + os.environ["R3_MODE"], f.read()))
     return path
 
 

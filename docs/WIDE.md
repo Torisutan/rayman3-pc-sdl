@@ -56,7 +56,10 @@ knows their layout for both sizes. So, if step 1 holds: one loader for all, with
      kind crashed the collision of spheres and boxes (`COL/CollElts.c`), and morphed figures stood in a wrong pose, because `MOR/specif/morph.c` copied the data
      of the bones with the size of a cone, which is the same 12 bytes in 32 bits only.
    - [x] **Windows x64** (2027-01-01, `tools/build.py x64`, without the Direct3D 8 renderer): all 61 levels, 1000 pictures each, and the session `moves`, 1910, every 100th
-     compared on a real graphics card: no pixel differs from the 32-bit program with OpenGL, nor in the six runs with Vulkan. Not tried: its sound, playing by hand.
+     compared on a real graphics card with Vulkan, the programs of v0.1.1: `moves` and 49 levels equal the 32-bit program in every pixel. The other 12 (`fact_50`, `fact_55`,
+     `flash_10`, `flash_30`, `intro_17`, `intro_20`, `menu_00`, `moor_00`, `moor_19`, `staff`, `tower_20`, `wood_50`) vary by themselves: eleven of them differ as much when a program
+     is compared with itself, and in `tower_20` twelve runs of each program draw the same variants, equally often. (An earlier comparison of this day, said to be of all levels, sent no
+     keys and saw the title screen only.) Not tried: its sound, playing by hand.
      Visual C++'s check of the stack found what had gone unnoticed on Linux: four functions of the AI gave `fn_p_stEvalTree` an `int[4]` for a `tdstGetSetParam_`, which is larger
      in 64 bits. AddressSanitizer on Linux x86_64 (61 levels, 600 pictures each) finds these and, now that they are fixed, nothing else.
    - [x] aarch64 (2027-01-01, a small ARM machine with Debian 13 and an SDL 3.4 of its own): builds, the arithmetic is retail's in all 89 functions, and 300 pictures of
