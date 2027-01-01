@@ -49,7 +49,7 @@ def main():
     if foreign:
         sys.exit("needs libraries that Windows does not bring: " + ", ".join(foreign))
     readme = open(os.path.join(build.ROOT, "tools", "win", "README.txt"), encoding="utf-8", newline="").read().replace("\r\n", "\n")
-    files = {"Rayman3.exe": program, "README.txt": readme.replace("{version}", "v" + version).replace("\n", "\r\n").encode()}
+    files = {"Rayman3.exe": program, "recomplauncher.json": open(os.path.join(build.ROOT, "recomplauncher.json"), "rb").read(), "README.txt": readme.replace("{version}", "v" + version).replace("\n", "\r\n").encode()}
     for x in LIBRARIES:
         files["licenses/%s.txt" % x] = open(os.path.join(build.ROOT, "build", "vcpkg", "x86-windows-static", "share", x, "copyright"), "rb").read()
     os.makedirs(os.path.join(build.ROOT, "dist"), exist_ok=True)

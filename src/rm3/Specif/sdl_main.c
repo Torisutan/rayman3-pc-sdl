@@ -8,6 +8,7 @@
 #include "GLI/Specif/GLI_Drivers.h"
 #include "RM3.h"
 #include "RM3/Specif/sdl_gameitf.h"
+#include "RM3/exitcode.h"
 
 /* start of the program */
 int main(int argc, char *argv[])
@@ -21,13 +22,13 @@ int main(int argc, char *argv[])
     if (!DPT_fn_bFindGameFolder())
     {
         Erm_fn_vShowError("Rayman 3 Error", "The data of Rayman 3 was not found. Please choose the folder of the installed game, the one with Gamedatabin, or put this program into it.");
-        return -1;
+        return GAM_E_ExitNoGameFolder;
     }
     DPT_fn_vInitUserFolder();
     FIL_fn_ulGetProfileString("Rayman3", "Language", "English", szLanguage, sizeof(szLanguage), DPT_fn_szGetUbiIniFile());
     GAM_fn_vInitTexts(szLanguage);
     if (GAM_fn_bIsSecondGame())
-        return -1;
+        return GAM_E_ExitSecondGame;
     FIL_fn_ulGetProfileString("Rayman3", "Gli_Mode", "", szGliMode, sizeof(szGliMode), DPT_fn_szGetUbiIniFile());
     FIL_fn_ulGetProfileString("Rayman3", "Renderer", "", szRenderer, sizeof(szRenderer), DPT_fn_szGetUbiIniFile());
     GLI_fn_vSelectDriver(szRenderer);

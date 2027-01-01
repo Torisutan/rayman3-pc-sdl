@@ -18,6 +18,7 @@
 #include "TXT.h"
 #include "GLI/Specif/PC_TextureFormat.h"
 #include "FIL/Specif/path.h"
+#include "RM3/exitcode.h"
 
 static __inline float fn_fUncompressNumber(short sValue);
 
@@ -361,7 +362,7 @@ void DEMO_fn_vLoadFromFile(char *szDemoName)
     while ((p_stFile = FIL_fn_p_stOpen(szFileName, "rb")) == NULL)
     {
         if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", Erm_C_uiMessageExclamation | Erm_C_uiMessageRetryCancel) == Erm_C_iMessageCancel)
-            exit(-1);
+            exit(GAM_E_ExitNoFile);
     }
     fread(&gl_DEMO_NumberOfFrames, 4, 1, p_stFile);
     fread(&ulSize, 4, 1, p_stFile);

@@ -191,9 +191,11 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
 
 ### Phase 5: player features
 - [x] zip for Windows (2027-01-01): `tools/win/package.py`; not published yet
-- [ ] first release: AppImage and packages for Linux; `recomplauncher.json` (format of
-      https://recomplauncher.com/schema/recomplauncher.json, as in rayman2-pc-sdl) and its entry in `.recomp.json` under `launchers`, status `released`; exit
-      codes for the launcher; `python -I tools/screenshots.py` for the pictures of the README
+- [x] `recomplauncher.json` (2027-01-01) and the exit codes it explains (`RM3/exitcode.h`): 10, 14, 15 and 18 seen on Linux, 11 on Windows. Not yet tried with the
+      launcher itself
+- [ ] first release: AppImage and packages for Linux (then their names into `start` of `recomplauncher.json`), entry in `.recomp.json` under `launchers`, status
+      `released`; `python -I tools/screenshots.py` for the pictures of the README
+- [ ] without `Drivers/themeprog.hxc` in the game's folder the program crashes when the sound begins (`CExtraEventActor::f_vInitActorObj`); a message and code 18 would be right
 - [ ] widescreen, high frame rates by interpolation, port options
 
 ## State

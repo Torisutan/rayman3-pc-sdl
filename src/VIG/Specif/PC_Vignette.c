@@ -21,6 +21,7 @@
 #include <time.h>
 #include "GLI/DevVpt.h"
 #include "GAM/specif/PC/DrawSem.h"
+#include "RM3/exitcode.h"
 
 
 static char *VIG_fn_szFindText(char *p_szString, char *p_szSearched);
@@ -62,7 +63,7 @@ void VIG_fn_vOpenBigFileVignette(char *p_szArchivePath)
     while ((VIG_g_hConcatVignetteFile = FIL_fn_vOpenConcatFile(p_szArchivePath)) == NULL)
     {
         if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", Erm_C_uiMessageExclamation | Erm_C_uiMessageRetryCancel) == Erm_C_iMessageCancel)
-            exit(-1);
+            exit(GAM_E_ExitNoFile);
     }
 }
 

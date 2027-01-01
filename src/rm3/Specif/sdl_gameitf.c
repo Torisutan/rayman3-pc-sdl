@@ -31,6 +31,7 @@
 #include "VID/VID_Pub.h"
 #include "DPT.h"
 #include "FIL.h"
+#include "RM3/exitcode.h"
 
 #define C_szTitle "Rayman III"
 
@@ -383,7 +384,7 @@ int GAM_fn_iRunGame(const char *szCmdLine, int bFullScreen)
     if (!fn_bCreateMainWindow(bFullScreen))
     {
         Erm_fn_vShowError("Rayman 3 Error", SDL_GetError());
-        return -1;
+        return GAM_E_ExitNoWindow;
     }
     GAM_fn_vActivateClipCursor();
     GAM_fn_vClipCursor();

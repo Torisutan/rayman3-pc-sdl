@@ -22,13 +22,14 @@
 #include "GLI/Specif/PC_DrawBuf.h"
 #include "GAM/transition.h"
 #include "GAM/Basic.h"
+#include "RM3/exitcode.h"
 
 void __cdecl GLI_fn_vOpenBigFileTextures(char *p_szArchivePath)
 {
     while ((GLI_g_hConcatTexturesFile = FIL_fn_vOpenConcatFile(p_szArchivePath)) == NULL)
     {
         if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", Erm_C_uiMessageExclamation | Erm_C_uiMessageRetryCancel) == Erm_C_iMessageCancel)
-            exit(-1);
+            exit(GAM_E_ExitNoFile);
     }
 }
 

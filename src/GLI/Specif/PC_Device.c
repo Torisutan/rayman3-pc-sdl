@@ -33,6 +33,7 @@
 #include "GLI/Specif/PC_GrassFx.h"
 #include "GLI/Specif/PC_WaterFx.h"
 #include "RM3/Specif/sdl_gameitf.h"
+#include "RM3/exitcode.h"
 
 #define GLI_C_lNbFrameRates 60
 long                         GLI_g_lDeviceIsFullScreen = 1;
@@ -106,7 +107,7 @@ void GLI_vCreateDevice(long bFullScreen, unsigned long ulWidth, unsigned long ul
         if (GAM_fn_bTakeOtherDriver())
             continue;
         Erm_fn_vShowError("Rayman 3 Error", "Rayman 3 cannot draw with this graphics card, its driver or the display mode chosen (Gli_Mode and Renderer in Ubi.ini).");
-        exit(-1);
+        exit(GAM_E_ExitNoDevice);
     }
     /* Direct3D 8 leaves the x87 at 24 bits, and the game has always counted like that: some functions of the C library still use it */
 #ifdef _WIN32

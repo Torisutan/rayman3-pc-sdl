@@ -10,6 +10,7 @@
 #include "MNC.h"
 #include "PLD.h"
 #include "FIL/Specif/path.h"
+#include "RM3/exitcode.h"
 
 struct MNC_tdstOldLinks_ g_a_stOldLinkPointers[MNC_C_NbMaxAreas];
 
@@ -57,7 +58,7 @@ static FILE *MNC_fn_pOpenFile(char *_szName, char *_szExtension)
     {
         /* FIX(BUGS.md#83) */
         if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", Erm_C_uiMessageExclamation | Erm_C_uiMessageRetryCancel) == Erm_C_iMessageCancel)
-            exit(-1);
+            exit(GAM_E_ExitNoFile);
     }
     return pFile;
 }
