@@ -51,8 +51,9 @@ NODE={21:"tdstLipsSynchroTable_",22:"tdstFamilyList_",23:"tdstEngineObject_",24:
 VAR={10:"tdstComport_",11:"tdstState_",13:"IPT_tdstEntryElement_",14:"_SND_tdstBlockEvent",15:"GLI_tdstLight_",16:"GMT_tdstGameMaterial_",17:"GLI_tdstMaterial_",18:"tdstEngineObject_",19:"WP_tdstWayPoint_",20:"WP_tdstGraph_",22:"HIE_tdstSuperObject_",23:"tdstSuperObjectLinks_"}
 ARR={27:18,28:19,29:20,31:22,32:23,33:14,34:17}
 GEOEL={1:"IndexedTriangles_",2:"FaceMapDescriptors_",3:"Sprite_",4:"TMeshes_",5:"Points_",6:"Lines_",7:"Spheres_",8:"AlignedBoxes_",9:"Cones_",13:"DeformationSetInfo_"}
-RULED={"HIE_tduLinkedObject_","tduGetSetParamForNode_","tduGetSetParam_","tduIdInterpret_"}
+RULED={"GEO_tduVSObject_","HIE_tduLinkedObject_","tduGetSetParamForNode_","tduGetSetParam_","tduIdInterpret_"}
 def offs(n): return {m[0]:m[1] for m in T[res(N[n])][3]}
+VOID={"IPO_tdstInstanciatedPhysicalObject_._hCurrentRadiosity":"ISI_tdstISI_","GLI_g_d_hRLIsOfObjectsWithBuffers[]":"ISI_tdstISI_","GLI_g_d_hRLIsOfObjectsWithBuffers":"ISI_tdstISI_","IPO_tdstInstanciatedPhysicalObject_.a_hRadiosity[]":"ISI_tdstISI_","g_hCollisionGeoObj":"COL_tdstCollideObject_","g_hStaticCollisionGeoObj":"COL_tdstCollideObject_","gp_stLight":"GLI_tdstLight_"}
 CNT={}   # (struct, field) -> (offset of the count, its width)
 for a in """GLI_tdstMaterial_.-
 tdstObjectsTablesList_.d_stObjectsTable=wNumberOfElement:2
@@ -80,6 +81,8 @@ tdstAlways_.d_stAlwaysSuperObject=ulMaxNumberOfAlways:4
 tdstAlways_.d_stAlwaysEngineObjectInit=ulMaxNumberOfAlways:4
 tdstAlways_.d_hAlwaysGenerator=ulMaxNumberOfAlways:4
 tdstListOfMacro_.p_stMacro=ucNbMacro:1
+ISI_tdstISI_.d_stISILOD=xNbISILOD:2
+MOR_stMorphObject_.d_stMorphVector=ulNbVectors:4
 tdstActionTable_.p_stEntry=ucNbEntries:1
 VID_tdstGeneral_.p_stVideos=ulNumberOfVideos:4
 VID_tdstGeneral_.a_stVideoLanguages=ulNumberOfLanguages:4""".split():
@@ -87,6 +90,8 @@ VID_tdstGeneral_.a_stVideoLanguages=ulNumberOfLanguages:4""".split():
         k,v=a.split("="); st,fd=k.split("."); cf,w=v.split(":"); CNT[st,offs(st)[fd]]=(offs(st)[cf],int(w))
 class Mem: pass
 N["HIE_tdstSuperObject_*"]=("ptrSO",); T[("ptrSO",)]=("ptr",N["HIE_tdstSuperObject_"])
+N["NotUsed*"]=("NU*",); T[("NU*",)]=("ptr",("NU",)); S_=N["HIE_tdstSuperObject_*"]; T[("NU",)]=("struct","NotUsed",16,[("hSuperObject",0,S_),("hNext",4,("NU*",)),("hPrev",8,("NU*",)),("hFather",12,("NUL*",))])
+T[("NUL*",)]=("ptr",("NUL",)); T[("NUL",)]=("struct","NotUsedList",12,[("hFirst",0,("NU*",)),("hLast",4,("NU*",))])
 CHAR=[k for k,t in T.items() if t[0]=='base' and t[1]=='char'][0]
 ADV=2; CPX=4
 GROW='grow' in sys.argv
@@ -94,6 +99,12 @@ def SZLIM(M,t,x):
     if name(t)=="DNM_stDynamics": e=M.rd(x+12); return 999 if e&CPX else 468 if e&ADV else 332
     if name(t)=="tdst_EntryActions_": return SZ[E["eStructEntryActions"]]
     return 1<<30
+@functools.cache
+def unruled(t): return [q for q in flat(t) if q[2].split(".")[0] not in RULED and q[2]!="tdstObjectsTableElement_.h_Target"]
+@functools.cache
+def sure(t): return [(q[0],q[2]) for q in flat(t) if not q[3] and q[2]!="tdstObjectsTableElement_.h_Target"]
+@functools.cache
+def slots(t): return {q[0] for q in flat(t)}
 def load(files):
     M=Mem(); M.b={}; M.P={}; raw={}
     base={0:0x10000000,2:0x20000000,1:0x30000000}
@@ -110,9 +121,11 @@ def load(files):
         for j in range(nl): M.P[base[w[4*j+1]]+w[4*j]]=base[w[4*j+3]]+w[4*j+2]
     return M
 def walk(files,hooks=None):
-    M=load(files); P=M.P; met={}; ruled=collections.Counter(); walk.ruled=ruled; outside=collections.Counter(); number=collections.Counter(); walk.number=number; RLI=[0]; BUF=[0]; edge={}; origin=collections.Counter(); where={}; walk.origin=origin; walk.where=where; walk.edge=edge; walk.outside=outside; seen={}; todo=[]; bad=collections.Counter(); hidden=collections.Counter(); objs={}
+    M=load(files); P=M.P; met={}; ruled=collections.Counter(); walk.ruled=ruled; outside=collections.Counter(); number=collections.Counter(); walk.number=number; RLI=[0]; SOUND=set(); met_sound=set(); walk.sound=(SOUND,met_sound); BUF=[0]; edge={}; origin=collections.Counter(); where={}; walk.origin=origin; walk.where=where; walk.edge=edge; walk.outside=outside; seen={}; todo=[]; bad=collections.Counter(); hidden=collections.Counter(); objs={}
     def slot(x,t,w,u):
+        if x in SOUND: met_sound.add(x); return
         if x in P:
+            if t is None or res(t) is None: t=N.get(VOID.get(w),t)
             met.setdefault(x,w); todo.append((P[x],t,w)); edge.setdefault((P[x],name(t)),(x,w))
         elif M.rd(x) and not u: bad[w]+=1
     def obj(x,t,w):
@@ -122,14 +135,14 @@ def walk(files,hooks=None):
         seen[x,name(t)]=w
         if M.rd(x) is None or M.rd(x+max(size(t)-4,0)&~3) is None: outside[name(t)+' <- '+w]+=1; return
         f=flat(t); lim=SZLIM(M,t,x)
-        wrong=[q[2] for q in f if q[0]<lim and not q[3] and x+q[0] not in P and M.rd(x+q[0]) not in(0,0xcdcdcdcd,0xffffffff)]
+        wrong=[k for o,k in sure(t) if x+o not in P and o<lim and x+o not in SOUND and M.rd(x+o) not in(0,0xcdcdcdcd,0xffffffff)]
+        if name(t)=="tdstEventInTable_" and b(x+4)>=2 and x not in P: seen[x,name(t)]=w; return   # a number, not a pointer
         if wrong:
             origin[w,name(t),tuple(wrong[:3])]+=1; where.setdefault((w,name(t),tuple(wrong[:3])),x)
             return
         if f or T[t][0] in("struct","union"): objs[x,t]=w
         n=name(t)
-        for o,tt,ww,u in f:
-            if ww.split(".")[0] in RULED: continue
+        for o,tt,ww,u in unruled(t):
             if o>=lim: continue
             c=CNT.get((n,o)); q=1
             if c: q=M.rd(x+c[0]&~3)>>8*(x+c[0]&3)&(1<<8*c[1])-1
@@ -139,13 +152,14 @@ def walk(files,hooks=None):
                 e=size(tt)
                 for i in range(1,q): todo.append((P[x+o]+i*e,tt,ww))
         for o in range(0,min(size(t),900),4):
-            if x+o in P and x+o not in met and not any(q[0]==o for q in f): met[x+o]="number"; number[n,o]+=1
+            if x+o in P and x+o not in met and o not in slots(t): met[x+o]="number"; number[n,o]+=1
         rule(x,n,w)
     def b(x,w=1): return M.rd(x&~3)>>8*(x&3)&(1<<8*w)-1
     def ty(x,n,w):
         if n in N: slot(x,N[n],w,False)
         else: slot(x,None,w,False)
     def var(x,v,w):
+        if v==18 and x in P and M.rd(P[x])==2: v=22
         if v in VAR: ty(x,VAR[v],"%s var %d"%(w,v))
         elif v==9:
             ty(x+4,"HIE_tdstSuperObject_*","list")
@@ -154,7 +168,7 @@ def walk(files,hooks=None):
         elif v>=24:
             if M.rd(x)!={24:5,25:7,26:8,30:21}.get(v,ARR.get(v)): ruled["array type differs %d %d"%(v,M.rd(x))]+=1; return
             if v in ARR:
-                for i in range(b(x+4)): ty(x+8+4*i,VAR[ARR[v]],"%s array %d"%(w,v))
+                for i in range(b(x+4)): ty(x+8+4*i,VAR[22 if v==27 and M.rd(P.get(x+8+4*i,x))==2 else ARR[v]],"%s array %d"%(w,v))
     def rule(x,n,w):
         if n=="HIE_tdstSuperObject_":
             k=M.rd(x)
@@ -169,6 +183,8 @@ def walk(files,hooks=None):
         elif n in("GEO_tdstGeometricObject_","COL_tdstCollideObject_"):
             g=n[0]=="G"; c=b(x+(38 if g else 2),2); ts=P.get(x+(16 if g else 12)); el=P.get(x+(20 if g else 16))
             if ts and el:
+                if g and x+8 in P:   # a table for every texture function, always eight
+                    for i in range(1,8): slot(P[x+8]+4*i,T[res(T[res(T[res(N[n])][3][2][2])][1])][1],"transparency",False)
                 for i in range(c):
                     k=b(ts+2*i,2); m=("GEO" if g else "COL")+"_tdstElement"+GEOEL.get(k,"?")
                     if m in N: ty(el+4*i,m,"element %s"%m)
@@ -181,11 +197,17 @@ def walk(files,hooks=None):
                     o=M.rd(info+16*i); v=M.rd(info+16*i+4)
                     for q,z in((x+4,"init"),(x+8,"memory")):
                         if q in P: var(P[q]+o,v,z)
+        elif n=="GEO_tdstVisualSet_":
+            if x+12 in P:
+                for i in range(b(x+4,2)): ty(P[x+12]+4*i,"MOR_stMorphObject_" if b(x+6,2) else "GEO_tdstGeometricObject_","visual set %d"%b(x+6,2))
+        elif n=="tdstObjectsTableElement_":
+            k=b(x+12,2)
+            if k!=0xffff: ty(x+4,"PO_tdstPhysicalObject_" if k in(0,4) else "tdstEventInTable_","object table target %d"%k)
         elif n=="COL_tdstOctreeNode_":
             if x+24 in P:
                 for i in range(1,8): ty(P[x+24]+4*i,n,w)
         elif n=="stLanguage_":
-            for i in range(b(x+4,2)) if x in P else (): slot(P[x]+4*i,CHAR,"text",False)
+            for i in range(b(x+6,2)) if x in P else (): slot(P[x]+4*i,CHAR,"text",True)
         elif n=="IPT_tdstKeyAndPadDefine_":
             if b(x,2)!=0xffff: todo.append((x+12,N[n],w))
         elif n=="IPO_tdstInstanciatedPhysicalObject_":
@@ -212,6 +234,11 @@ def walk(files,hooks=None):
         for i in range(n):
             for j in range(13):
                 if mx[13*i+j]>0: slot(r.x,T[res(T[res(G[tab[j]])][1])][1],tab[j],False); r.x+=4
+    def sounds(a,i,n,base):
+        for j in range(i,n): SOUND.add(base+M.rd(a+4*j))
+    def views():
+        slot(r.x,N["tdstViewportManagement_"],"viewports",False)
+        for i in range(1,5): todo.append((P[r.x]+16*i,N["tdstViewportManagement_"],"viewports"))
     def fix():
         r.x=0x10000000+12+4+40+12; rp("g_p_stIdentityMatrixOfFix"); rs("eStructFontGeneral",G["FON_g_stGeneral"]); nl=ru()&255; nd=ru()&255
         al=lambda f: size(T[res(eng[f])][1]) if 0 else T[res(eng[f])][2][-1]
@@ -221,18 +248,18 @@ def walk(files,hooks=None):
         r.x+=4*n; rs("eStructInputStructure",G["IPT_g_hInputStructure"]); rp("IPT_gd_hKeyAndPadDefine"); rs("eStructEntryActions",G["g_st_3DOS_EntryActions"])
         n=ru(); 
         for i in range(n): rt("tdstEngineObject_")
-        rs("eStructRandomStructure",G["RND_g_stRandomStructure"]); ru(); rp("g_d_ulSoundEventsOfFix"); w=M.rd(r.x); nb=w&255; nf=w>>8&255; r.x+=2
+        rs("eStructRandomStructure",G["RND_g_stRandomStructure"]); n=ru(); sounds(P.get(r.x),0,n,0x10000000); rp("g_d_ulSoundEventsOfFix"); w=M.rd(r.x); nb=w&255; nf=w>>8&255; r.x+=2
         rs("eStructFont",T[res(G["g_ListOfFonts"])][1],nf); r.x=(r.x+3)&~3
         for i in range(nb): rt("GLI_tdstTexture_")
         rs("eStructGeneralVideos",G["VID_g_stGeneralVideos"]); n=ru()
         for i in range(n): obj(r.x,N.get("stMusicMarkerSlot"),"root markers"); r.x+=40
         q=G["g_aBinDataForMenu"]; rs("eStructDataForMenu",T[res(q)][1],size(q)//size(T[res(q)][1]))
         for i in range(4+35): rt("GLI_tdstMaterial_")
-        print("fix header ends at %x, fonts %d %d, markers %d; last word a pointer: %s"%(r.x,nb,nf,n,r.x in P)); anims(P.get(r.x),1); return
+        print("fix header ends at %x, fonts %d %d, markers %d; last word a pointer: %s"%(r.x,nb,nf,n,r.x in P)); met[r.x]="animations"; anims(P.get(r.x),1); return
     def level():
         t=2 in files; texf=M.rd(texcount[0])
         if t:
-            r.x=0x20000000; slot(r.x,N["tdstViewportManagement_"],"viewports",False); r.x+=4; rs("eStructMainCharacterList",eng["hMainCharacterList"]); rt("GLI_tdstTexture_"); rt("GLI_tdstTexture_")
+            r.x=0x20000000; views(); r.x+=4; rs("eStructMainCharacterList",eng["hMainCharacterList"]); rt("GLI_tdstTexture_"); rt("GLI_tdstTexture_")
             for i in range(4): rt("HIE_tdstSuperObject_")
             BUF[0]=ru()
             for v in "GLI_g_d_ucObjectIsInTransition GLI_g_d_hObjectsWithBuffers GLI_g_d_hRLIsOfObjectsWithBuffers".split():
@@ -247,11 +274,11 @@ def walk(files,hooks=None):
         else: r.x+=16; rt("HIE_tdstSuperObject_")
         rp("gs_hFirstSubMapPosition"); rs("eStructAlways",G["g_stAlways"]); rs("eStructObjectTypes",G["g_stObjectTypes"])
         slot(r.x,None,"gp_stLight",False); r.x+=4; rt("HIE_tdstSuperObject_"); slot(r.x,None,"g_hCollisionGeoObj",False); r.x+=4; slot(r.x,None,"g_hStaticCollisionGeoObj",False); r.x+=4
-        if not t: rt("tdstViewportManagement_")
-        rs("eStructNotUsedList",None); rs("eStructFamilyList",eng["hFamilyList"]); rs("eStructAlwaysActiveCharactersList",eng["hAlwaysActiveCharactersList"])
+        if not t: views(); r.x+=4
+        rs("eStructNotUsedList",("NUL",)); rs("eStructFamilyList",eng["hFamilyList"]); rs("eStructAlwaysActiveCharactersList",eng["hAlwaysActiveCharactersList"])
         if not t: rs("eStructMainCharacterList",eng["hMainCharacterList"])
         rt("HIE_tdstSuperObject_"); ru(); ru(); slot(r.x,T[res(eng["p_hSOL"])][1],"p_hSOL",False); r.x+=4; rt("CINE_Manager_"); RLI[0]=M.rd(r.x)>>8&255; print("radiosity tables",RLI[0]); r.x+=4
-        rp("COL_g_d_lTaggedFacesTable"); ru(); slot(r.x,None,"g_hCollisionGeoObj",False); r.x+=4; slot(r.x,None,"g_hStaticCollisionGeoObj",False); r.x+=4; ru();ru();ru(); rp("g_d_ulSoundEventsOfFix"); rs("eStructSaiStructure",G["SAI_g_stInternalStructure"])
+        rp("COL_g_d_lTaggedFacesTable"); ru(); slot(r.x,None,"g_hCollisionGeoObj",False); r.x+=4; slot(r.x,None,"g_hStaticCollisionGeoObj",False); r.x+=4; ru(); n=ru(); q=ru(); sounds(P.get(r.x),0,q,0x20000000); sounds(P.get(r.x),q,n+q,0x30000000); rp("g_d_ulSoundEventsOfFix"); rs("eStructSaiStructure",G["SAI_g_stInternalStructure"])
         if not t:
             BUF[0]=ru()
             for v in "GLI_g_d_hObjectsWithBuffers GLI_g_d_hRLIsOfObjectsWithBuffers GLI_g_d_ucObjectIsInTransition".split():
@@ -263,7 +290,7 @@ def walk(files,hooks=None):
             for i in range(1,n): ty(P[r.x]+4*i,"GLI_tdstMaterial_","visual material")
         rp("GLI_g_pArrayOfVisualMaterial"); rp("g_hDemoSOList"); n=ru()
         for i in range(n): rt("HIE_tdstSuperObject_"); r.x+=SZ[E["eStructMatrix"]]+8
-        print("level header ends at %x, persos %d; last word a pointer: %s"%(r.x,n,r.x in P)); anims(P.get(r.x),4)
+        print("level header ends at %x, persos %d; last word a pointer: %s"%(r.x,n,r.x in P)); met[r.x]="animations"; anims(P.get(r.x),4)
     texcount=[0x10000000]
     def run():
         while todo: x,t,w=todo.pop(); obj(x,t,w)
@@ -304,7 +331,7 @@ if __name__=="__main__":
         if os.path.getsize(DIR+lv+"/transit.lvl")>4: f[2]=lv+"/transit"
         M,met,one,bad,hidden,grown,objs,seen=walk(f); P=M.P
         print("%s: %d pointers, met %d (%.1f%%) as single objects, %d (%.1f%%) with arrays"%(lv,len(P),one,100*one/len(P),len(met),100*len(met)/len(P)))
-        print("type says pointer, .ptr does not:",sum(bad.values()),bad.most_common(12)); print("void *:",hidden.most_common(25)); print("rules:",walk.ruled.most_common(30)); print("outside the area:",walk.outside.most_common(12)); print("pointer, but the type says number:",walk.number.most_common(20)); print("contradictions, not followed:",sum(walk.origin.values())); [print("  ",n,k,hex(walk.where[k]),[hex(M.rd(walk.where[k]+4*i) or 0) for i in range(8)]) for k,n in walk.origin.most_common(30)]; print("arrays:",grown.most_common(25))
+        print("type says pointer, .ptr does not:",sum(bad.values()),bad.most_common(12)); print("void *:",hidden.most_common(25)); print("rules:",walk.ruled.most_common(30)); print("outside the area:",walk.outside.most_common(12)); print("pointer, but the type says number:",walk.number.most_common(20)); print("sound numbers:",len(walk.sound[0]),"met",len(walk.sound[1])); print("contradictions, not followed:",sum(walk.origin.values())); [print("  ",n,k,hex(walk.where[k]),[hex(M.rd(walk.where[k]+4*i) or 0) for i in range(8)]) for k,n in walk.origin.most_common(30)]; print("arrays:",grown.most_common(25))
         # unexplained ones by the nearest object before
         K=sorted((x,size(t) or 1,name(t),w) for (x,t),w in objs.items()); xs=[k[0] for k in K]; near=collections.Counter()
         for x in P:

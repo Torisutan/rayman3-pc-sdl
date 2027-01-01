@@ -16,15 +16,16 @@ loader for every kind of structure. Here `.ptr` already says where the pointers 
 knows their layout for both sizes. So, if step 1 holds: one loader for all, with tables made from the debug information of a 32-bit and a 64-bit build.
 
 1. [x] `tools/wide.py`: walks a level from its first structures (`PLD_fn_vLoadFix`, `PLD_fn_vLoadLevel`) along the types of the 32-bit build, which `tools/wide_types.py`
-   takes from the debug information. Result of 2027-01-01, all 61 levels: 99.30 % of the pointers of `.ptr` are met, at least 98.3 % in every level, although an object
-   that contradicts `.ptr` (the type has a pointer where the file has another number) is not followed. So one loader for all structures is possible.
-   Not covered yet: the animation files of the families (`Anim/ani*.lvl`).
-   - Needed by hand: what a union holds (linked object, script node, script variable), the kind of a geometric element, the length of arrays, the size of a dynamics
-     block (`ulEndFlags`). About 40 short rules, all in the tool.
-   - [ ] rules still missing: target of an object table (`wTypeOfTarget`), event (`ucTypeOfEvent`), visual set (`xType`), morph object, actor in the script memory
-   - [ ] not met: bounding volumes behind a `COL_tdstBoundingSphere_` (presumably boxes), object type lists, scenes (`CINE_tdstCine_`), viewports
-   - Members the sources call a number and the files fill with a pointer, to be typed: `szName`, `szLevelList`, `szAnimationSectionName`, `d_pTextsArray`,
-     `p_szVideoName`, `ulNoComportInit`, `ulNoComportInitDefault`, and in `MOR_stMorphObject_`, `MOR_stMorphVector_`, `ISI_tdstISILOD_`
+   takes from the debug information. Result of 2027-01-01: in all 61 levels every pointer of `.ptr` is met, and no structure has a pointer where the file has another
+   number. So one loader for all structures is possible. The GOG release has no animation files of families: its 115 pairs are `fix`, 61 levels, 53 transitions.
+   - Needed by hand: about 50 short rules, all in the tool: what a union holds (linked object, script node, script variable, visual set), the kind of a geometric
+     element, the length of arrays that contain pointers, the size of a dynamics block (`ulEndFlags`).
+   - Learned: an object table holds events too (`wTypeOfTarget` 5); events of type 2 and up hold a number in `p_xEvent`; the numbers of sounds which the game
+     replaces by pointers after loading are all listed by the level; an actor in a script variable is given by itself or by its super object.
+   - Structures overlap nowhere (looked at in `wood_50`; the dynamics blocks only seem to, by their variable size). What holds no pointers has the same layout in both
+     sizes, so the loader copies everything between the structures as it is and needs no lengths for it. `long` has to go from these types first (64 bits on Linux).
+   - Members the sources call a number and the files fill with a pointer, to be typed: `szName` (object types), `szLevelList`, `szAnimationSectionName`, `d_pTextsArray`,
+     `p_szVideoName`, `ulNoComportInit`, `ulNoComportInitDefault`, `d_fLightMapU`, and one at 216 in `RND_tdstRandom_`.
 2. [ ] the 302 places, each with a type that is as wide as a pointer; numbers in place of sizes of structures
 3. [ ] the loader, tried first in the 32-bit build: it copies a level structure by structure, and the sessions must give the same pictures
 4. [ ] 64-bit builds: Linux x86_64, Windows x64, then aarch64. The arithmetic is checked with `tools/mathtest.py` and `tools/lnxmath.py`
