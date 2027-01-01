@@ -139,7 +139,7 @@ not leave it.
 - [x] start and settings (2026-12-31): `DPT/userdir.h`. Settings, saved games and pictures of the album are in `Documents\UbiSoft\Rayman 3`; the first
       start copies what the original left in the Windows folder, in the folder of the game and where Windows redirected them. `portable.txt` keeps
       all in the folder of the game; `RAYMAN3_USER_DIR` and `RAYMAN3_GAME_DIR` name the folders. No setup program and no DirectX test: missing
-      settings are written with defaults (800 x 600 in a window: Phase 3 decides anew). `tools/userdirtest.py` tests it, with letters of
+      settings are written with defaults (800 x 600 in a window, since 2027-01-01 full screen in the size of the desktop). `tools/userdirtest.py` tests it, with letters of
       several languages (names of files are UTF-8, `PC_Rayman3.manifest`)
 - [x] choosing the folder of the game in a dialog when it is not found, as in rayman2-pc-sdl (2026-12-31): `DPT/Specif/sdl_gamedir.c`, remembered in
       `%APPDATA%\rayman3-pc-sdl\gamedir`; `tools/userdirtest.py` answers for the player, the dialog itself was never seen
@@ -213,7 +213,7 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
       `tools/ref/lnxrun.py` plays a level on such a monitor. What depended on the length of a step: BUGS.md 123 to 126. The start of all 61 levels was compared
       at 60 and 120 Hz (2027-01-01); not seen yet: longer play, and a real fast monitor
 - [x] port options (2027-01-01): the page Video of the options, full screen, size and renderer, changed in the game (`GAM/GameMenu2D/ScreenMenu2D.c`). Tried in the menu
-      and in a level with Vulkan and OpenGL; full screen only on an invisible screen on Linux
+      and in a level with Vulkan and OpenGL; full screen on an invisible screen on Linux and, by hand, on Windows
 
 ## State
 

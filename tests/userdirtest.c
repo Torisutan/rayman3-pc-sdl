@@ -120,7 +120,7 @@ int main(int argc, char *argv[])
     fn_vWrite("new\\language.ini", "[Language]\r\nID=4\r\n");
     fn_vStart("new", "user1");
     fn_vCheck("language", fn_bSetting("Language", "German"));
-    fn_vCheck("mode", fn_bSetting("Gli_Mode", "0 - 800 x 600 x 32"));
+    fn_vCheck("mode", fn_bSetting("Gli_Mode", "Desktop"));
     fn_vCheck("vignettes", fn_bSetting("VignettesFile", "Vignette.cnt"));
     fn_vCheck("folder for saved games", SDL_GetPathInfo(fn_szPath("user1\\SaveGame"), NULL) && !strcmp(DPT_fn_szGetSaveGameFolder(), fn_szPath("user1\\SaveGame")));
     fn_vCheck("folder for pictures", SDL_GetPathInfo(fn_szPath("user1\\SnapShot"), NULL));

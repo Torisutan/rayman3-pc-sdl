@@ -18,7 +18,7 @@ static char gs_szSnapShot[260];
 /* settings the original's setup program wrote, for a player who has none */
 static const struct { const char *szKey; const char *szValue; } gs_a_stDefault[] =
 {
-    { "Gli_Mode", "0 - 800 x 600 x 32" },
+    { "Gli_Mode", "Desktop" },
     { "VignettesFile", "Vignette.cnt" },
     { "TnL", "1" },
     { "TriLinear", "1" },

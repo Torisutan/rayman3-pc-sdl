@@ -3,6 +3,7 @@
 ## Not released yet
 
 - The options have a page Video: full screen, size of the picture and renderer, changed without a new start, in the five languages of the game.
+- New players start in full screen, in the size of their desktop. Settings that are already there stay.
 
 ## v0.1.2 (2027-01-01)
 
