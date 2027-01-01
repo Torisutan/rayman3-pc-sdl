@@ -207,6 +207,7 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
       seen earlier. 21:9 and 32:9 seen in a few scenes
 - [ ] widescreen, open: `toudi_00` (the level in 2D) shows the end of its scenery at the upper left; effects that come later than those frames (under water, heat);
       a photo in the album; score and life bar at the outer edges; the size chosen in the game instead of `Ubi.ini`
+      (`Gli_Mode=Desktop` is there since 2027-01-01; tried on Linux at 16:9 and 5:4, not yet on Windows)
 - [ ] high frame rates by interpolation, port options
 
 ## State

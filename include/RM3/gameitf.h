@@ -18,5 +18,6 @@ void GAM_fn_vActivateClipCursor(void);
 char *GAM_fn_szGetCmdLine(void);
 
 int GAM_fn_bIsSecondGame(void);
+int GAM_fn_bGetDesktopSize(int *p_iWidth, int *p_iHeight);      /* in points of the picture */
 
 #endif

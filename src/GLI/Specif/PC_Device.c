@@ -21,6 +21,7 @@
 #include "MTH.h"
 #include "FIL/Specif/PC_ConcatFile.h"
 #include "FIL/Specif/PC_File.h"
+#include "RM3/gameitf.h"
 #include "GLI/Specif/PC_Device.h"
 #include "GLI/Specif/PC_DrawObj.h"
 #include "GLI/Specif/PC_Surface.h"
@@ -403,7 +404,23 @@ void GLI_vFreeVertexBuffersOfAllObjects(void)
 void __cdecl GLI_vParseDisplayMode(char *p_szMode)
 {
     char *p_cParse;
+    int iWidth, iHeight;
 
+    if (!_stricmp(p_szMode, "Desktop"))      /* not in the original: full screen in the size of the desktop */
+    {
+        if (!GAM_fn_bGetDesktopSize(&iWidth, &iHeight))
+        {
+            iWidth = 800;
+            iHeight = 600;
+        }
+        if (iHeight * 4 > iWidth * 3)       /* the 2D display is out of place on screens narrower than 4:3, in the original too */
+            iHeight = iWidth * 3 / 4;
+        GLI_g_stDisplayMode.bFullScreen = GLI_g_stWantedDisplayMode.bFullScreen = TRUE;
+        GLI_g_stDisplayMode.lWidth = GLI_g_stWantedDisplayMode.lWidth = iWidth;
+        GLI_g_stDisplayMode.lHeight = GLI_g_stWantedDisplayMode.lHeight = iHeight;
+        GLI_g_stDisplayMode.lBitsPerPixel = GLI_g_stWantedDisplayMode.lBitsPerPixel = 32;
+        return;
+    }
     GLI_g_stDisplayMode.bFullScreen = GLI_g_stWantedDisplayMode.bFullScreen = (*p_szMode == '1');
     if ((p_cParse = strchr(p_szMode, '-')) != NULL)
     {

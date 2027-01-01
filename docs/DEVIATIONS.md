@@ -7,5 +7,6 @@ What the port does differently on purpose, apart from fixed errors ([BUGS.md](BU
 | 1 | Menus, texts, score, life bars and loading pictures on a screen wider than 4:3 | stretched to the whole width or out of place | keep their shape, in a 4:3 area in the middle; black beside menus and loading pictures. Fades and effects over the whole width still cover the screen | `GLI/Area2D.h` |
 | 2 | Videos on a screen wider than 4:3 | as wide as the screen, cut off above and below | as high as the screen | `VID_Specif.c` |
 | 3 | What counts as outside the picture on a screen wider than 4:3 | the angle of view is widened in proportion, which is wrong from about 32:9 | calculated from the tangent | `GLI_xAdjustCameraToViewport2` in `GLI/Camera.c` |
+| 4 | `Gli_Mode` in `Ubi.ini` | numbers only, from the setup program | also `Desktop`: full screen in the size of the desktop; 4:3 on a monitor narrower than that, where the original's menus are out of place | `GLI_vParseDisplayMode` in `PC_Device.c` |
 
 The view of the levels needed no change: the original already shows more at the sides on a wider screen.

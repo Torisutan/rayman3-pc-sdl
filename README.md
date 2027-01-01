@@ -38,7 +38,8 @@ From the [releases](https://github.com/Torisutan/rayman3-pc-sdl/releases/latest)
 - Draws what the original draws: in the recorded test sessions every picture makes the same Direct3D calls as the original program
 - Arithmetic without the old floating-point unit, with the results of the original bit for bit
 - Renderers of its own: Vulkan 1.3 (the default) and OpenGL 3.3, compared with Direct3D 8 in all 61 levels; where one cannot begin the next takes its
-  place. `Renderer=Vulkan`, `OpenGL3` or, if built with it, `Direct3D8` in `Ubi.ini` chooses, Alt+F11 changes it in the game
+  place. `Renderer=Vulkan`, `OpenGL3` or, if built with it, `Direct3D8` in `Ubi.ini` chooses, Alt+F11 changes it in the game. `Gli_Mode=Desktop` there is
+  full screen in the size of the desktop, widescreen too
 - Window, keyboard, mouse, gamepads with vibration, files and sound through SDL3
 - Gamepads have the layout of the original Xbox release: A jump, X fist, B life bar and grimace, Y look, LT roll, RT lock on, right stick camera; in the menu A enters, B goes back
 - Videos through FFmpeg, without `binkw32.dll`

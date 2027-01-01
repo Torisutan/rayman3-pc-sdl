@@ -297,6 +297,23 @@ static int fn_bCreateMainDisplayScreen(void)
     return 0;
 }
 
+/* the settings are read before there is a window */
+int GAM_fn_bGetDesktopSize(int *p_iWidth, int *p_iHeight)
+{
+    const SDL_DisplayMode *p_stMode;
+
+    if (!SDL_InitSubSystem(SDL_INIT_VIDEO))
+        return 0;
+    p_stMode = SDL_GetDesktopDisplayMode(SDL_GetPrimaryDisplay());
+    if (p_stMode != NULL)
+    {
+        *p_iWidth = (int)(p_stMode->w * p_stMode->pixel_density + 0.5f);
+        *p_iHeight = (int)(p_stMode->h * p_stMode->pixel_density + 0.5f);
+    }
+    SDL_QuitSubSystem(SDL_INIT_VIDEO);
+    return p_stMode != NULL;
+}
+
 static SDL_Window *fn_p_stCreateWindow(int bFullScreen)
 {
     SDL_WindowFlags ulFlags = 0;
