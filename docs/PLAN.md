@@ -188,7 +188,7 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
         after it, cause unknown (filling fresh memory with patterns does not bring it back). With Vulkan (lavapipe) the same:
         no crash, 51 levels at most 0.02 %, the others those that vary by themselves, and `fact_22` with 0.03 % (equal with OpenGL)
 - [ ] then aarch64 on a small ARM machine
-- [ ] level loader that widens the 32-bit data; Windows x64, Linux x86_64
+- [ ] level loader that widens the 32-bit data; Windows x64, Linux x86_64: [WIDE.md](WIDE.md)
 
 ### Phase 5: player features
 - [x] zip for Windows (2027-01-01): `tools/win/package.py`; not published yet
