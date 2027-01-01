@@ -202,6 +202,7 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
       launcher itself
 - [x] packages for Linux (2027-01-01): `tools/linux/package.sh`, built by `.github/workflows/linux.yml`; icon by `tools/make_icon.py`. The AppImage of the first run reaches the title screen in WSL (software OpenGL)
 - [x] v0.1.2 (2027-01-01): ARM packages, widescreen, fast monitors; the files of the release compared with v0.1.1 in all levels (Windows, 64 bits)
+- [x] v0.1.3 (2027-01-01): page Video, full screen from the start, displays at the edges; what was tested: [HANDOFF.md](HANDOFF.md)
 - [x] first release, v0.1.0 (2027-01-01): entry in `.recomp.json` under `launchers`, status
       `released`; `python -I tools/screenshots.py` for the pictures of the README
 - [x] widescreen (2027-01-01): [DEVIATIONS.md](DEVIATIONS.md). In 4:3 compared with v0.1.1 in all levels. In 16:9 the middle of the picture was compared with
@@ -219,6 +220,7 @@ states, vertex and index buffers, no shader programs). These calls go behind a t
 
 ## State
 
+- Newest summary: [HANDOFF.md](HANDOFF.md).
 - **Work goes on by [LOOP.md](LOOP.md)**: its steps, counts that may only fall, strict compiler settings and when they start.
 - 2026-12-30: **the port, built by CMake with the current MSVC (`/O2`, SSE2), draws what retail draws, to the last bit of every
   Direct3D call**: the intro and first level (1000 pictures), a session in `Intro_20` that walks, jumps, hovers, hits and looks (1910),

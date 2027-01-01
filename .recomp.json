@@ -17,5 +17,5 @@
   ],
   "launchers": [{ "path": "recomplauncher.json", "in": "repo", "format": "RecompLauncher" }],
   "tags": ["sdl3", "gamepad"],
-  "notes": "64- and 32-bit builds for Windows and Linux (ARM too) with SDL3 in place of DirectX, own Vulkan and OpenGL renderers and FFmpeg in place of Bink; original bugs fixed. Widescreen and monitors above 60 Hz work. Needs your own copy of the game. The SHA-1 is that of Rayman3.exe (GOG)."
+  "notes": "64- and 32-bit builds for Windows and Linux (ARM too) with SDL3 in place of DirectX, own Vulkan and OpenGL renderers and FFmpeg in place of Bink; original bugs fixed. Widescreen and monitors above 60 Hz work, full screen, size and renderer are in the options of the game. Needs your own copy of the game. The SHA-1 is that of Rayman3.exe (GOG)."
 }

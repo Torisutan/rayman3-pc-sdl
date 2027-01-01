@@ -51,7 +51,7 @@ From the [releases](https://github.com/Torisutan/rayman3-pc-sdl/releases/latest)
 - Widescreen: menus and texts keep their shape in the middle, score and life bar stand at the edges ([docs/DEVIATIONS.md](docs/DEVIATIONS.md))
 - Fast monitors: as many pictures a second as the monitor shows, up to 209, at the same speed of the game
 
-Little of it has been played by hand so far; most is tested by programs. Plan, findings and state: [docs/PLAN.md](docs/PLAN.md), renderer:
+Little of it has been played by hand so far; most is tested by programs. State in short: [docs/HANDOFF.md](docs/HANDOFF.md), plan and findings: [docs/PLAN.md](docs/PLAN.md), renderer:
 [docs/RENDERER.md](docs/RENDERER.md), current work and counts: [docs/LOOP.md](docs/LOOP.md), errors of the decompilation:
 [docs/DECOMP_ERRORS.md](docs/DECOMP_ERRORS.md).
 
