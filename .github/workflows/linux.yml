@@ -30,7 +30,7 @@ jobs:
         include:
           - { kind: appimage, image: 'ubuntu:22.04', packages: appimage tarball }
           - { kind: deb, image: 'ubuntu:26.04', packages: deb }
-          - { arch: i686, deb: i386, lib: i386-linux-gnu, name: linux, compilers: gcc-multilib g++-multilib, flags: -m32, toolchain: --toolchain tools/linux-i686.cmake }
+          - { arch: i686, deb: i386, lib: i386-linux-gnu, name: linux, compilers: gcc-multilib g++-multilib, flags: -m32, toolchain: --toolchain $PWD/tools/linux-i686.cmake }
           - { arch: x86_64, deb: amd64, lib: x86_64-linux-gnu, name: x64, compilers: gcc g++ }
     env:
       APPIMAGE_EXTRACT_AND_RUN: 1
