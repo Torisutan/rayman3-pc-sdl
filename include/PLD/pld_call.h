@@ -311,6 +311,8 @@ enum
 };
 
 #define PLD_C_lSizeOfTimeStamp 40
+#define PLD_C_lSizeOfMusicMarkerSlot 40
+#define PLD_C_lNbViewports 5            /* in the array of a level */
 
 extern int COL_g_lMaxNumberOfTaggedFaces;
 extern HIE_tdxHandleToSuperObject g_hCharacterLauchingSoundEvents;
@@ -380,5 +382,14 @@ void PLD_fn_vUnLoadLevelFamilies(void);
 void PLD_fn_vUnLoadTransition(void);
 int __stdcall SND_fn_bDesInitDataLoadSnd(void);
 void __stdcall SND_fn_vFinishLoad(char* pIdStr);
+
+extern struct stStructDef_ g_stStructArray[];
+
+void PLD_fn_vAlign(char **p_pcAddress, unsigned int ulAlign);
+
+/* 64-bit programs: the structures the header of a loaded file begins with (PldWide.c), which leads to all others */
+void PLD_fn_vRebuildFix(char *_pcFix);
+void PLD_fn_vRebuildLevel(char *_pcTransition, char *_pcLevel);
+void PLD_fn_vRebuildFamilyAnimations(char *_pcStacks);
 
 #endif

@@ -39,7 +39,16 @@ knows their layout for both sizes. So, if step 1 holds: one loader for all, with
    (`M_ARRAY_ELEMENT`): numbers and vectors stay as in the files, only handles grow. A module in a script is a number, not a pointer.
    `fn_p_ExecuteVariable` called x86 code of the copy protection out of the level data, impossible in 64 bits; none of the 178,000 function nodes of the 61 levels
    is this one. It skips its arguments now.
-3. [ ] the loader, tried first in the 32-bit build: it copies a level structure by structure, and the sessions must give the same pictures
-4. [ ] 64-bit builds: Linux x86_64, Windows x64, then aarch64. The arithmetic is checked with `tools/mathtest.py` and `tools/lnxmath.py`
+3. [x] the loader (`MNC/load/WideArea.c`). The file stays in memory as it is and what has no pointers inside is used there; the 174 structures with pointers are
+   rebuilt beside it. `tools/wide_gen.py` writes their tables (`WideTab.h`, `WideTab.c`) from the types; the compiler puts in the native offsets, and a 32-bit
+   build checks the offsets of the files. `PLD/PldWide.c` names the pointers in the header of a file, from which all others are followed. A level is read together with
+   its transition, because the number of light tables stands in the header of the level.
+   **Try it in 32 bits:** `python -I tools/build.py widen -DR3_WIDEN=ON` rebuilds everything too, puts 64 bytes between structures that do not follow each other, and
+   writes `wide.log` with the pointers nobody rebuilt. None is left in `fix`, four in `Intro_20` and in `swamp_60`: `NotUsedList`, which `PLD_fn_vLoadLevel` skips.
+   `moves`, `swamp_60`, `knaar_10` and `tower_20` give the pictures of retail (4910, none differs; 2027-01-01).
+   What this found: the script memory of an object created in the game is written behind its mind, where the file leaves room
+   (`fn_vSimulateMindAllocationFromAnotherMind`); the loader leaves room there as well.
+4. [ ] 64-bit builds: Linux x86_64, Windows x64, then aarch64. Every file compiles without an error or a pointer warning on the first two. To do before the
+   first run: the sizes of the memory pools, and recorded demos, which read four bytes into values as wide as a pointer (`Demos.c`). The arithmetic is checked with `tools/mathtest.py` and `tools/lnxmath.py`
 
 If step 1 explains too little, the loaders are written by hand as in Rayman 2.

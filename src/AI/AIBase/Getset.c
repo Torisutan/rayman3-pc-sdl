@@ -1,6 +1,9 @@
+#include <stddef.h>
 #include "AI.h"
 #include "IPT.h"
 #include "MTH.h"
+#include "AI/AIBase/Array.h"
+#include "AI/AIBase/List.h"
 #include "AI/AIGame/Specif/AITools.h"
 #include "AI/AIGame/ConvFild.h"
 
@@ -32,7 +35,7 @@ unsigned int fn_ulSizeOfDsgVar(enum tdeDsgVarTypeId_ eDsgVarTypeId, unsigned cha
 {
     switch (eDsgVarTypeId) {
     case eDsgVarType_Caps: return 4;
-    case eDsgVarType_Graph: return 4;
+    case eDsgVarType_Graph: return sizeof(void *);
     case eDsgVarType_Boolean: return 1;
     case eDsgVarType__128To127: return 1;
     case eDsgVarType_0To255: return 1;
@@ -41,33 +44,34 @@ unsigned int fn_ulSizeOfDsgVar(enum tdeDsgVarTypeId_ eDsgVarTypeId, unsigned cha
     case eDsgVarType_Integer: return 4;
     case eDsgVarType_PositiveInteger: return 4;
     case eDsgVarType_Float: return 4;
-    case eDsgVarType_WayPoint: return 4;
-    case eDsgVarType_Perso: return 4;
-    case eDsgVarType_Input: return 4;
-    case eDsgVarType_SoundEvent: return 4;
-    case eDsgVarType_Light: return 4;
-    case eDsgVarType_SuperObject: return 4;
-    case eDsgVarType_SOLinks: return 4;
+    case eDsgVarType_WayPoint: return sizeof(void *);
+    case eDsgVarType_Perso: return sizeof(void *);
+    case eDsgVarType_Input: return sizeof(void *);
+    case eDsgVarType_SoundEvent: return sizeof(void *);
+    case eDsgVarType_Light: return sizeof(void *);
+    case eDsgVarType_SuperObject: return sizeof(void *);
+    case eDsgVarType_SOLinks: return sizeof(void *);
     case eDsgVarType_Text: return 4;
-    case eDsgVarType_List: return 8;
-    case eDsgVarType_Vector: return 12;
-    case eDsgVarType_Action: return 4;
-    case eDsgVarType_Comport: return 4;
-    case eDsgVarType_GameMaterial: return 4;
-    case eDsgVarType_VisualMaterial: return 4;
+    case eDsgVarType_List: return sizeof(struct tdstList_);
+    case eDsgVarType_Vector: return sizeof(struct MTH3D_tdstVector_);
+    case eDsgVarType_Action: return sizeof(void *);
+    case eDsgVarType_Comport: return sizeof(void *);
+    case eDsgVarType_GameMaterial: return sizeof(void *);
+    case eDsgVarType_VisualMaterial: return sizeof(void *);
     case eDsgVarType_VectorArray:
-        return (unsigned int)ucNbElt * 12 + 8;
+        return offsetof(struct tdstArray_, d_ArrayElement) + (unsigned int)ucNbElt * sizeof(struct MTH3D_tdstVector_);
     case eDsgVarType_IntegerArray:
     case eDsgVarType_FloatArray:
+    case eDsgVarType_TextArray:
+        return offsetof(struct tdstArray_, d_ArrayElement) + (unsigned int)ucNbElt * sizeof(int);
     case eDsgVarType_PersoArray:
     case eDsgVarType_WayPointArray:
     case eDsgVarType_GraphArray:
-    case eDsgVarType_TextArray:
     case eDsgVarType_SuperObjectArray:
     case eDsgVarType_SOLinksArray:
     case eDsgVarType_SoundEventArray:
     case eDsgVarType_VisualMatArray:
-        return ((unsigned int)ucNbElt - 1) * 4 + 12;
+        return offsetof(struct tdstArray_, d_ArrayElement) + (unsigned int)ucNbElt * sizeof(void *);
     default:
         return 0;
     }

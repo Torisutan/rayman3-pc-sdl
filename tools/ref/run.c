@@ -103,6 +103,8 @@ static LONG WINAPI fn_lFault(EXCEPTION_POINTERS *p)
 
     if (e->ExceptionCode == WATCH_NOW)      /* the thread's own debug registers can only be set from here */
     {
+        if (e->NumberParameters == 1)       /* raised by the program itself while something is looked for: with the address */
+            gs_dwWatch = (DWORD)e->ExceptionInformation[0];
         gs_bWatching = TRUE;
         c->ContextFlags |= CONTEXT_DEBUG_REGISTERS;
         c->Dr0 = gs_dwWatch;

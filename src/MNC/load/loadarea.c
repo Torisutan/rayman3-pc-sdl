@@ -66,7 +66,9 @@ static FILE *MNC_fn_pOpenFile(char *_szName, char *_szExtension)
 char* MNC_fn_pcLoadAreaWithAllocator(char* _szAreaName, unsigned int _u32AreaId, MNC_tfnAllocator_ _pfnAllocator)
 {
     FILE* pFile;
+#ifndef MNC_WIDE
     unsigned int* pu32Adr;
+#endif
     unsigned int u32FileSize;
     unsigned int u32NbRead;
     unsigned int i;
@@ -75,7 +77,9 @@ char* MNC_fn_pcLoadAreaWithAllocator(char* _szAreaName, unsigned int _u32AreaId,
     char* pcPtrFile;
     struct MNC_tdstPointer_* pstPtrTable;
     struct MNC_tdstLink_* pstLinksTable;
+#ifndef MNC_WIDE
     struct MNC_tdstOldLink_* pstOldLinkPointers;
+#endif
 
     g_a_pcEndOfArea[_u32AreaId] = NULL;
     pFile = MNC_fn_pOpenFile(_szAreaName, ".lvl");
@@ -90,11 +94,13 @@ char* MNC_fn_pcLoadAreaWithAllocator(char* _szAreaName, unsigned int _u32AreaId,
     HMU_fn_vSetMemoriesInBinaryMode();
     g_a_pcAreaBasePointers[_u32AreaId] = (char*)_pfnAllocator(u32FileSize);
     g_a_pcEndOfArea[_u32AreaId] = g_a_pcAreaBasePointers[_u32AreaId] + u32FileSize;
+#ifndef MNC_WIDE
     if (u32NbLinks == 0)
         g_a_stOldLinkPointers[_u32AreaId].pstOldLinks = NULL;
     else
         g_a_stOldLinkPointers[_u32AreaId].pstOldLinks = (struct MNC_tdstOldLink_*)_pfnAllocator(u32NbLinks * sizeof(struct MNC_tdstOldLink_));
     g_a_stOldLinkPointers[_u32AreaId].u32NbLinks = u32NbLinks;
+#endif
 
     u32NbRead = fread(g_a_pcAreaBasePointers[_u32AreaId], 1, u32FileSize, pFile);
     fclose(pFile);
@@ -112,8 +118,18 @@ char* MNC_fn_pcLoadAreaWithAllocator(char* _szAreaName, unsigned int _u32AreaId,
     u32NbPointers = *(unsigned int*)pcPtrFile;
     pstPtrTable = (struct MNC_tdstPointer_*)(pcPtrFile + sizeof(u32NbPointers));
     pstLinksTable = (struct MNC_tdstLink_*)(pstPtrTable + u32NbPointers);
-    pstOldLinkPointers = g_a_stOldLinkPointers[_u32AreaId].pstOldLinks;
 
+#ifdef MNC_WIDE
+    for (i = 0; i < u32NbPointers; i++)
+        pstPtrTable[i].u32AreaId = MNC_fn_u32GetRealAreaId(pstPtrTable[i].u32AreaId);
+    for (i = 0; i < u32NbLinks; i++)
+    {
+        pstLinksTable[i].u32AreaId = MNC_fn_u32GetRealAreaId(pstLinksTable[i].u32AreaId);
+        pstLinksTable[i].u32CMBAreaId = MNC_fn_u32GetRealAreaId(pstLinksTable[i].u32CMBAreaId);
+    }
+    MNC_fn_vWideOpenArea(_u32AreaId, pstPtrTable, u32NbPointers, pstLinksTable, u32NbLinks);
+#else
+    pstOldLinkPointers = g_a_stOldLinkPointers[_u32AreaId].pstOldLinks;
     for (i = 0; i < u32NbPointers; i++)
     {
         pu32Adr = (unsigned int*)(g_a_pcAreaBasePointers[_u32AreaId] + pstPtrTable[i].u32Offset);
@@ -128,6 +144,7 @@ char* MNC_fn_pcLoadAreaWithAllocator(char* _szAreaName, unsigned int _u32AreaId,
         pstOldLinkPointers++;
         *pu32Adr = (unsigned int)(g_a_pcAreaBasePointers[MNC_fn_u32GetRealAreaId(pstLinksTable[i].u32CMBAreaId)] + pstLinksTable[i].u32CMBOffset);
     }
+#endif
 
     HMU_fn_vFree((void **)&pcPtrFile, 0);
     return g_a_pcAreaBasePointers[_u32AreaId];
@@ -135,6 +152,9 @@ char* MNC_fn_pcLoadAreaWithAllocator(char* _szAreaName, unsigned int _u32AreaId,
 
 void MNC_fn_vUnLoadAreaWithDeallocator(unsigned int _u32AreaId, void (*_fn_vDeallocator)(void*))
 {
+#ifdef MNC_WIDE
+    MNC_fn_vWideUnloadArea(_u32AreaId, _u32AreaId != E_VertexBufferArea && _u32AreaId != E_FixArea && fn_bLevelHasTransitionMemory());
+#else
     struct MNC_tdstOldLink_* pstOldLinkPointers;
     unsigned int u32NbLinks;
     unsigned int i;
@@ -159,6 +179,7 @@ void MNC_fn_vUnLoadAreaWithDeallocator(unsigned int _u32AreaId, void (*_fn_vDeal
             pstOldLinkPointers++;
         }
     }
+#endif
 
     _fn_vDeallocator(g_a_pcAreaBasePointers[_u32AreaId]);
     if (g_a_stOldLinkPointers[_u32AreaId].pstOldLinks != NULL)

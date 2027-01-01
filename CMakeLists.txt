@@ -152,6 +152,11 @@ if(MSVC)
     target_link_options(Rayman3 PRIVATE /SAFESEH:NO /BASE:0x400000 /FIXED /DYNAMICBASE:NO /MAP /INCREMENTAL:NO)
 endif()
 
+option(R3_WIDEN "rebuild the structures of the levels as a 64-bit program must, to test it in this one (src/MNC/load/WideArea.c)" OFF)
+if(R3_WIDEN)
+    target_compile_definitions(Rayman3 PRIVATE MNC_WIDEN)
+endif()
+
 if(R3_DIRECT3D8)
     target_compile_definitions(Rayman3 PRIVATE GLI_DIRECT3D8)
     target_link_options(Rayman3 PRIVATE /NODEFAULTLIB:libci)       # d3dx8.lib names the old compiler's stream library, but uses nothing of it
