@@ -30,7 +30,7 @@ int g_lSoundVolumeLineSound = -1;
 int g_lSoundVolumeLineMusic = -1;
 int g_lSoundVolumeLineAmbiance = -1;
 int g_lSoundVolumeLineMenu = -1;
-int ga_pstBlockEventSlotMemory[10];
+struct _SND_tdstBlockEvent *ga_pstBlockEventSlotMemory[10];
 
 static __inline HIE_tdxHandleToSuperObject fn_hGetActorInline(int s32_ObjectId)
 {
@@ -627,12 +627,12 @@ int fn_bObjectTypeAmbianceInfo(int s32_ObjectId, int s32_Unused, char* pch_Buffe
 
 void GAM_fn_vSaveBlockEventSlotMemory(struct _SND_tdstBlockEvent* pst_BlockEvent, int s32_Index)
 {
-    ga_pstBlockEventSlotMemory[s32_Index] = (int)pst_BlockEvent;
+    ga_pstBlockEventSlotMemory[s32_Index] = pst_BlockEvent;
 }
 
 struct _SND_tdstBlockEvent* GAM_p_stGetBlockEventSlotMemory(int s32_Index)
 {
-    return (struct _SND_tdstBlockEvent*)ga_pstBlockEventSlotMemory[s32_Index];
+    return ga_pstBlockEventSlotMemory[s32_Index];
 }
 
 unsigned char MC_fn_ucIsCharacterInMainCharacterList(HIE_tdxHandleToSuperObject hCharacter)

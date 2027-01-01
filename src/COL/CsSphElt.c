@@ -698,7 +698,7 @@ void COL_fn_vCollideStaticElementSpheresWithStaticElements(struct COL_tdstGVForC
                 if (p_stGV->p_stStaticColObj->xNbParallelBoxes != 0)
                 {
                     xIndexBox = COL_xGetParallelBoxIndexOfElement(p_stGV->p_stStaticColObj, p_stGV->xStaticElementIndex);
-                    p_stGV->lBitsFieldOfIndexedSpheresInCollision = (xIndexBox == -1) ? -1 : *(int*)((unsigned int)a_DEF_lBitsFieldOfCollisionsWithBoundingBox + xIndexBox * 4);
+                    p_stGV->lBitsFieldOfIndexedSpheresInCollision = (xIndexBox == -1) ? -1 : a_DEF_lBitsFieldOfCollisionsWithBoundingBox[xIndexBox];
                     if (p_stGV->lBitsFieldOfIndexedSpheresInCollision == 0)
                         continue;
                 }

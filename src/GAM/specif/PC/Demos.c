@@ -64,7 +64,7 @@ unsigned short g_DEMO_FirstInitFlag = 0;
 unsigned short g_DEMO_AutoPlay = 0;
 unsigned short g_DEMO_LoadDemo = 0;
 int g_bTestInputDuringDemo = 0;
-int g_as32DemoAGOTable[32];
+tdxHandleToState g_a32_hDemoIntermState[32];
 char g_szDemoToLoad[20];
 char g_szMapNameToLoadWhenDemoFinished[20];
 unsigned char *g_aRemindedMoveModule[20];
@@ -402,14 +402,14 @@ void DEMO_fn_vSetMapToLoadWhenDemoFinished(char *_szMapName)
     g_szMapNameToLoadWhenDemoFinished[19] = 0;
 }
 
-int DEMO_fn_lGetIntermState(int lIndex)
+tdxHandleToState DEMO_fn_hGetIntermState(int lIndex)
 {
-    return g_as32DemoAGOTable[lIndex];
+    return g_a32_hDemoIntermState[lIndex];
 }
 
-void DEMO_fn_vSetIntermState(int lValue, int lIndex)
+void DEMO_fn_vSetIntermState(tdxHandleToState hState, int lIndex)
 {
-    g_as32DemoAGOTable[lIndex] = lValue;
+    g_a32_hDemoIntermState[lIndex] = hState;
 }
 
 tdxHandleToState DEMO_fn_hGetStateFromNumber(HIE_tdxHandleToSuperObject hSO, int lIndex)
@@ -1218,7 +1218,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         xNLParameter = fn_fUncompressNumber(s16CompressedNLParameter);
         fn_vChangeStorageBank(hSO->hLinkedObject.p_stCharacter->h_3dData->h_Family->ucStorageBank);
         h_ResultState = fn_hMergeAnimForInterpolation(fn_p_stGetAnimInState(h_PreviousState), uwPreviousFrame, h_WantedState, uwFirstFrameInWantedState, hSO, ulNbFramesForIntermAnim, xNLParameter);
-        DEMO_fn_vSetIntermState((int)h_ResultState, u16TmpStateId);
+        DEMO_fn_vSetIntermState(h_ResultState, u16TmpStateId);
         printf("-> tmp st %p\n", h_ResultState);
         break;
     }
@@ -1464,7 +1464,7 @@ void DEMO_fn_vGetACompleteCharacterPosition(HIE_tdxHandleToSuperObject hSO)
             {
                 wStateNumber = -1 - wStateNumber;
                 printf("switch to interm state # %d\n", wStateNumber);
-                p_stTmpState = (struct tdstState_ *)DEMO_fn_lGetIntermState(wStateNumber);
+                p_stTmpState = DEMO_fn_hGetIntermState(wStateNumber);
                 if (p_stTmpState == NULL)
                 {
                     printf("interm state is null : ignore it !\n");

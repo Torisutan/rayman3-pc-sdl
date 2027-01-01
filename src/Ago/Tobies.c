@@ -51,7 +51,7 @@ void Toby_Destroy(unsigned int IDNumber)
     }
 }
 
-void Toby_SetMaterial(void* unused, struct GLI_tdstMaterial_* hVisualMaterial)
+void Toby_SetMaterial(unsigned int IDNumber, struct GLI_tdstMaterial_* hVisualMaterial)
 {
     AGO_g_TobyMaterial = hVisualMaterial;
 }

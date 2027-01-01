@@ -3678,7 +3678,7 @@ struct tdstNodeInterpret_* fn_p_stTobySetMaterial(struct HIE_tdstSuperObject_* p
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
 
-    Toby_SetMaterial((void*)lValue, stParam.uDummy.uParam.hVisualMaterial);
+    Toby_SetMaterial(lValue, stParam.uDummy.uParam.hVisualMaterial);
     return p_stTree;
 }
 

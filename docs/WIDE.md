@@ -25,7 +25,7 @@ knows their layout for both sizes. So, if step 1 holds: one loader for all, with
    - Structures overlap nowhere (looked at in `wood_50`; the dynamics blocks only seem to, by their variable size). What holds no pointers has the same layout in both
      sizes, so the loader copies everything between the structures as it is and needs no lengths for it. `long` has to go from these types first (64 bits on Linux).
    - No member of the level data that the files fill with a pointer is declared as a number any more (`tools/wide.py LEVEL` lists them).
-2. [ ] the 302 places, each with a type that is as wide as a pointer; numbers in place of sizes of structures. 63 left: super objects as object numbers of the sound system, `GAM/Micros.c`, the handles in
+2. [ ] the 302 places, each with a type that is as wide as a pointer; numbers in place of sizes of structures. 48 left: super objects as object numbers of the sound system, `GAM/Micros.c`, the handles in
    `SND/Specif/sndcpc*sample.cpp`, the loader itself.
    The compiler does not see them all. Found by reading and done: the nodes of the scripts were copied through `ulValue` and stepped over with `+ 8`, nine places read
    members at written out offsets. Left: `Cond.c` compares two values of a script through `lValue`, also when they are pointers; every other `lValue` and `ulValue` of a

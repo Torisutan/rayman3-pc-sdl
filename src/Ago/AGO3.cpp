@@ -2627,7 +2627,7 @@ void AGO3_LightExplosion::Init(MTH3D_tdstVector_* p_stPosition, MTH3D_tdstVector
     m_pMat1 = pMat1;
     m_fCreationTime = g_ffFrameTime;
     if (AGO_bPrevAGOWasExtraParam)
-        m_pLightMat = (int)AGO_gExtraMaterial;
+        m_pLightMat = AGO_gExtraMaterial;
     MTH3D_M_vCopyVector(&m_stDirection, p_stDirection);
     m_fSize = fSize;
     m_bInit = 1;

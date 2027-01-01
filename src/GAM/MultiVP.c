@@ -73,7 +73,7 @@ void GAM_MultiVP_fn_vSetPlayerForViewPort(unsigned char _ucViewPortIndex, HIE_td
     if (hSprObjCamera)
         CAM_fn_vCineInfoSetSuperObjectTargeted(hSprObjCamera->hLinkedObject.p_stCharacter->h_Cineinfo->hCurrent, hCameraTargetSO);
 
-    g_stEngineStructure.a_hSO_CurrentMainPlayers[_ucViewPortIndex] = (int)hCameraTargetSO;
+    g_stEngineStructure.a_hSO_CurrentMainPlayers[_ucViewPortIndex] = hCameraTargetSO;
 }
 
 unsigned char GAM_MultiVP_fn_vGetViewPortFromPlayer(HIE_tdxHandleToSuperObject hCameraTargetSO)
@@ -85,7 +85,7 @@ unsigned char GAM_MultiVP_fn_vGetViewPortFromPlayer(HIE_tdxHandleToSuperObject h
     Found = 0;
     do
     {
-        if (g_stEngineStructure.a_hSO_CurrentMainPlayers[i] == (int)hCameraTargetSO)
+        if (g_stEngineStructure.a_hSO_CurrentMainPlayers[i] == hCameraTargetSO)
             Found = 1;
         else
             i++;

@@ -98,7 +98,6 @@ static __inline void HIE_fn_vSendCharacterModuleToViewPortPS2(GLD_tdxHandleToVie
         if (xAlpha > 10.0f)
         {
             GLI_vSetGlobalAlpha(xAlpha);
-            Global_CharacterModuleBeingDisplayed = (int)_hSprObj;
             if (_hSprObj->ulTypeOfLinkedObject == HIE_C_ulPO)
                 GLIPS2_vSendCharacterVisualSetToViewport(PO_fn_hGetVisualSet(_hSprObj->hLinkedObject.p_stPhysicalObject), _DrawMask);
             else if (_hSprObj->ulTypeOfLinkedObject == HIE_C_ulIPO)

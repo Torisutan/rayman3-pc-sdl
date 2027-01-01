@@ -64,7 +64,7 @@ struct AGO3_LE_SpriteData {
 };
 
 struct AGO3_LightExplosion : AGO3_Part {
-    int m_pLightMat;
+    struct GLI_tdstMaterial_ *m_pLightMat;
     MTH3D_tdstVector_ m_stDirection;
     float m_fSize;
     float m_fDuration;

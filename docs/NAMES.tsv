@@ -1105,7 +1105,7 @@ FUN_004d1570	fn_xGetDistanceActMax	use
 FUN_004d2290	fn_bIsCharacterMaskedForResearch	use
 FUN_004d57b0	GetRegKey	use
 FUN_0044c6c0	DEMO_fn_vStopAutoPlay	use
-FUN_0044c760	DEMO_fn_lGetIntermState	use
+FUN_0044c760	DEMO_fn_hGetIntermState	use
 FUN_0044c770	DEMO_fn_vSetIntermState	use
 FUN_0044c780	DEMO_fn_hGetStateFromNumber	use
 FUN_0044de70	MTH4D_vOrthonormalizeMatrix	use

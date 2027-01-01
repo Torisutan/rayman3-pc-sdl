@@ -21,7 +21,7 @@ extern int g_lSoundVolumeLineMenu;
 extern int g_lSoundVolumeLineMusic;
 extern int g_lSoundVolumeLineSound;
 extern int g_lSoundVolumeLineVoices;
-extern int ga_pstBlockEventSlotMemory[10];
+extern struct _SND_tdstBlockEvent *ga_pstBlockEventSlotMemory[10];
 
 int GAM_fn_bInitSoundTypes(void);
 void GAM_fn_vSaveBlockEventSlotMemory(struct _SND_tdstBlockEvent* pst_BlockEvent, int s32_Index);

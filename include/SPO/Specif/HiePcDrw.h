@@ -7,7 +7,6 @@ struct GLD_tdstViewportAttributes_;
 struct MTH3D_tdstVector_;
 
 extern ACP_tdxBool bViewingInMirror;
-extern int Global_CharacterModuleBeingDisplayed;
 extern ACP_tdxIndex g_xFixIndexSave;
 extern unsigned char g_ucContext;
 extern int g_cDrawAModifier;

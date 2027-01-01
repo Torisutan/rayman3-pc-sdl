@@ -800,8 +800,10 @@ static void fn_vStageEvents(void)
         PostMessageA(gs_hGame, WM_CLOSE, 0, 0);
 }
 
-/* R3_SOUND: the sound is recorded; no more than 60 pictures a second then, as long as the clock above says they take */
+/* R3_SOUND: the sound is recorded; no more than 60 pictures a second then, as long as the clock above says they take. R3_PACE: another number, where
+ * the computer does not manage 60: the slower of two programs else is further in its sounds */
 static BOOL gs_bSound;
+static long gs_lPace = 60;
 static void fn_vKeepPace(void)
 {
     static LARGE_INTEGER s_llNext;
@@ -815,7 +817,7 @@ static void fn_vKeepPace(void)
             break;
         Sleep(1);
     }
-    s_llNext.QuadPart = max(s_llNext.QuadPart, llNow.QuadPart - llFrequency.QuadPart / 60) + llFrequency.QuadPart / 60;
+    s_llNext.QuadPart = max(s_llNext.QuadPart, llNow.QuadPart - llFrequency.QuadPart / gs_lPace) + llFrequency.QuadPart / gs_lPace;
 }
 
 /* a picture is finished */
@@ -1238,6 +1240,8 @@ BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, void *pvUnused)
         gs_bVisible = GetEnvironmentVariableA("R3_VISIBLE", szValue, sizeof(szValue)) != 0;
         SetEnvironmentVariableA("SDL_GAMECONTROLLER_IGNORE_DEVICES_EXCEPT", "0x0000/0x0000");      /* no pad */
         gs_bSound = GetEnvironmentVariableA("R3_SOUND", szValue, sizeof(szValue)) != 0;
+        if (GetEnvironmentVariableA("R3_PACE", szValue, sizeof(szValue)) && atol(szValue) > 0)
+            gs_lPace = atol(szValue);
         if (GetEnvironmentVariableA("R3_AWAY", szValue, sizeof(szValue)))
             gs_lAway = atol(szValue);
         if (GetEnvironmentVariableA("R3_CLOSE", szValue, sizeof(szValue)))

@@ -20,7 +20,7 @@ struct HIE_tdstPickInfo_ {
 
 ACP_tdxBool HIE_bDetectIntersectSegmentWithSuperObject(struct MTH3D_tdstVector_* p_stVertexA, struct MTH3D_tdstVector_* p_stVectAB, HIE_tdxHandleToSuperObject _hSprObj);
 ACP_tdxBool HIE_bIntersectSegmentWithFirstSuperObject(struct MTH3D_tdstVector_ *_p_stVertexA, struct MTH3D_tdstVector_ *_p_stVectAB, HIE_tdxHandleToSuperObject hSprObj, struct MTH3D_tdstVector_ *_p_stHit, struct MTH3D_tdstVector_ *_p_stNormal, HIE_tdxHandleToSuperObject *_p_hSprObjHit, GMT_tdxHandleToCollideMaterial *_p_hColMat);
-signed char HIE_cDetectObjectIntersectSegmentWithSuperObject(struct MTH3D_tdstVector_* p_stVertexA, struct MTH3D_tdstVector_* p_stVectAB, HIE_tdxHandleToSuperObject _hSprObj, signed char cTypeOfSearch, long * a_lHandleOnResult, short* p_NbOfObjectsFound);
+signed char HIE_cDetectObjectIntersectSegmentWithSuperObject(struct MTH3D_tdstVector_* p_stVertexA, struct MTH3D_tdstVector_* p_stVectAB, HIE_tdxHandleToSuperObject _hSprObj, signed char cTypeOfSearch, struct COL_tdstCollideObject_** a_hHandleOnResult, short* p_NbOfObjectsFound);
 
 #define HIE_C_DepthPickingObjects 3
 

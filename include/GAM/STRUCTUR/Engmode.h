@@ -51,7 +51,7 @@ struct tdstEngineStructure_ {
     unsigned char ucNumberOfPlayersInMultiMode;
     unsigned char ucNumberOfColumnsInMultiMode;
     unsigned char ucMiniScreenRatioInMultiMode;
-    int a_hSO_CurrentMainPlayers[4];
+    HIE_tdxHandleToSuperObject a_hSO_CurrentMainPlayers[4];
     short hGLDDevice;
     short a_hGLDViewport[5];
     struct GLD_tdstViewportAttributes_ a_stViewportAttr[5];

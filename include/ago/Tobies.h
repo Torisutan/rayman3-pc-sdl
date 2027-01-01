@@ -32,7 +32,7 @@ void AGO2_vReInit(void);
 void Toby_AddSegment(unsigned int IDNumber, struct MTH3D_tdstVector_* pPos1, struct MTH3D_tdstVector_* pPos2);
 void Toby_Allocate(unsigned int IDNumber, unsigned int NumberOfSegments);
 void Toby_Destroy(unsigned int IDNumber);
-void Toby_SetMaterial(void* unused, struct GLI_tdstMaterial_* hVisualMaterial);
+void Toby_SetMaterial(unsigned int IDNumber, struct GLI_tdstMaterial_* hVisualMaterial);
 void Toby_SetTransparency(unsigned int IDNumber, float fAlphaValue);
 
 void Toby_DestroyAll(void);

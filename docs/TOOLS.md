@@ -30,7 +30,7 @@ Processor Pack, the retail `Rayman3.exe` (GOG) and a clone of the decompilation.
 | `tools/picttest.py` | photos as PNG and JPEG, written and read again |
 | `python -I tools/ref/angles.py` | which sines and arcs retail rounds at once, and what our source does |
 | `python -I tools/ref/levels.py` | the same for the start of every level, also with `msvc` |
-| `python3 -I tools/ref/wine.py` | the same on Linux with Wine, several levels at a time; `wine.py pack` on Windows collects what it needs; 60 pictures a second, as the sounds decide what the game does next (`R3_FAST=1`: without that, only for a first look) |
+| `python3 -I tools/ref/wine.py` | the same on Linux with Wine, several levels at a time; `wine.py pack` on Windows collects what it needs; 60 pictures a second, as the sounds decide what the game does next (`R3_FAST=1`: without that, only for a first look; `R3_PACE=12`: 12 a second, where the computer does not manage 60) |
 | `python3 -I tools/ref/lnxrun.py PROGRAM GAME FOLDER LEVEL` | on Linux: a level of the Linux program with the clock and keys of `wine.py`, pictures as files; with `R3_SOUND` the sound, too, for `tools/soundcmp.py` and `tools/soundlag.py` |
 | `python3 -I tools/lnxmath.py` | on Linux: the arithmetic of the Linux program against the results `mathtest.py` got from retail on Windows |
 | `python -I tools/ref/order.py` | formulas whose terms the port calculates in another order than retail |

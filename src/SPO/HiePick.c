@@ -219,7 +219,7 @@ ACP_tdxBool HIE_bIntersectSegmentWithFirstSuperObject(struct MTH3D_tdstVector_ *
     return 0;
 }
 
-signed char HIE_cDetectObjectIntersectSegmentWithSuperObject(struct MTH3D_tdstVector_ *p_stVertexA, struct MTH3D_tdstVector_ *p_stVectAB, HIE_tdxHandleToSuperObject _hSprObj, signed char cTypeOfSearch, long *a_lHandleOnResult, short *p_NbOfObjectsFound)
+signed char HIE_cDetectObjectIntersectSegmentWithSuperObject(struct MTH3D_tdstVector_ *p_stVertexA, struct MTH3D_tdstVector_ *p_stVectAB, HIE_tdxHandleToSuperObject _hSprObj, signed char cTypeOfSearch, struct COL_tdstCollideObject_ **a_hHandleOnResult, short *p_NbOfObjectsFound)
 {
     static void *hBoundingSphere;
     static void *hParallelBox;
@@ -236,7 +236,7 @@ signed char HIE_cDetectObjectIntersectSegmentWithSuperObject(struct MTH3D_tdstVe
     void *hCollSet;
     HIE_tdxHandleToSuperObject hChild;
     GLI_tdstPickedObject stPickedObject;
-    long a_lTempHandleOnResult[50];
+    struct COL_tdstCollideObject_ *a_hTempHandleOnResult[50];
 
     *p_NbOfObjectsFound = 0;
     hBoundingSphere = NULL;
@@ -309,13 +309,13 @@ signed char HIE_cDetectObjectIntersectSegmentWithSuperObject(struct MTH3D_tdstVe
             {
                 if (cTypeOfSearch == 0)
                 {
-                    *a_lHandleOnResult = (int)hSentCollideObject;
+                    *a_hHandleOnResult = hSentCollideObject;
                     *p_NbOfObjectsFound = 1;
                     return 1;
                 }
                 else if (*p_NbOfObjectsFound < 50)
                 {
-                    a_lHandleOnResult[*p_NbOfObjectsFound] = (int)hSentCollideObject;
+                    a_hHandleOnResult[*p_NbOfObjectsFound] = hSentCollideObject;
                     (*p_NbOfObjectsFound)++;
                 }
             }
@@ -323,7 +323,7 @@ signed char HIE_cDetectObjectIntersectSegmentWithSuperObject(struct MTH3D_tdstVe
             {
                 if (cTypeOfSearch == 0)
                 {
-                    *a_lHandleOnResult = (int)hSentCollideObject;
+                    *a_hHandleOnResult = hSentCollideObject;
                     *p_NbOfObjectsFound = 1;
                     return 2;
                 }
@@ -340,12 +340,12 @@ signed char HIE_cDetectObjectIntersectSegmentWithSuperObject(struct MTH3D_tdstVe
                 short TempNb;
                 short i;
 
-                cTempResult = HIE_cDetectObjectIntersectSegmentWithSuperObject(p_stVertexA, p_stVectAB, hChild, cTypeOfSearch, a_lTempHandleOnResult, &TempNb);
+                cTempResult = HIE_cDetectObjectIntersectSegmentWithSuperObject(p_stVertexA, p_stVectAB, hChild, cTypeOfSearch, a_hTempHandleOnResult, &TempNb);
                 if (cTypeOfSearch == 0)
                 {
                     if (cTempResult != 0)
                     {
-                        *a_lHandleOnResult = a_lTempHandleOnResult[0];
+                        *a_hHandleOnResult = a_hTempHandleOnResult[0];
                         return cTempResult;
                     }
                 }
@@ -355,7 +355,7 @@ signed char HIE_cDetectObjectIntersectSegmentWithSuperObject(struct MTH3D_tdstVe
                     {
                         if (*p_NbOfObjectsFound < 50)
                         {
-                            a_lHandleOnResult[*p_NbOfObjectsFound] = a_lTempHandleOnResult[i];
+                            a_hHandleOnResult[*p_NbOfObjectsFound] = a_hTempHandleOnResult[i];
                             (*p_NbOfObjectsFound)++;
                         }
                         else
@@ -367,7 +367,7 @@ signed char HIE_cDetectObjectIntersectSegmentWithSuperObject(struct MTH3D_tdstVe
     }
     if (cTypeOfSearch == 0)
     {
-        *a_lHandleOnResult = 0;
+        *a_hHandleOnResult = NULL;
         *p_NbOfObjectsFound = 0;
         return 0;
     }
@@ -377,7 +377,7 @@ signed char HIE_cDetectObjectIntersectSegmentWithSuperObject(struct MTH3D_tdstVe
 ACP_tdxBool HIE_bDetectIntersectSegmentWithSuperObject(struct MTH3D_tdstVector_ *p_stVertexA, struct MTH3D_tdstVector_ *p_stVectAB, HIE_tdxHandleToSuperObject _hSprObj)
 {
     short NumberOfObjectsFound = 0;
-    long lResult;
+    struct COL_tdstCollideObject_ *hResult;
 
-    return (ACP_tdxBool)(HIE_cDetectObjectIntersectSegmentWithSuperObject(p_stVertexA, p_stVectAB, _hSprObj, 0, &lResult, &NumberOfObjectsFound) != 0);
+    return (ACP_tdxBool)(HIE_cDetectObjectIntersectSegmentWithSuperObject(p_stVertexA, p_stVectAB, _hSprObj, 0, &hResult, &NumberOfObjectsFound) != 0);
 }
